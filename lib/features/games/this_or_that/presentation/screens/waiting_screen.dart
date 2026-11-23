@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
@@ -131,8 +132,8 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
       _isUpdatingChoice = true;
       _isEditing = false;
     });
-    ref.read(hapticsProvider).selection();
-    ref.read(soundServiceProvider).play(AppSound.gameTap);
+    // Through the games' feedback, so the gear's switches are heard.
+    ref.read(gameFeedbackProvider).fire(GameEvent.tap);
 
     try {
       final request = (
@@ -162,7 +163,11 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
       ref.invalidate(sendReminderProvider(widget.sessionId));
       await ref.read(sendReminderProvider(widget.sessionId).future);
       if (!mounted) return;
-      ref.read(hapticsProvider).light();
+      // A tap felt and no sound: no game event is that alone, so the gear's
+      // Vibration switch is asked here.
+      if (ref.read(gamePrefsProvider).haptics) {
+        ref.read(hapticsProvider).light();
+      }
       final partner = thisOrThatPartnerLabel(widget.partnerName);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('A gentle nudge was sent to $partner.')),

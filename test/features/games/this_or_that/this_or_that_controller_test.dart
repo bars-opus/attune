@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
@@ -76,6 +79,9 @@ void main() {
   /// When set, the session read waits on it instead of answering.
   Completer<ThisOrThatSession?>? holdSession;
 
+  /// What the device remembers: the games' settings.
+  late Map<String, Object> stored;
+
   /// How many relationship reads fail before one answers.
   late int relationshipFailures;
   late int relationshipReads;
@@ -97,6 +103,7 @@ void main() {
     rounds = [];
     sessionFails = false;
     holdSession = null;
+    stored = {};
     relationshipFailures = 0;
     relationshipReads = 0;
   });
@@ -149,7 +156,7 @@ void main() {
           probeContext = context;
           probeRef = ref;
         }),
-        prefs: await testPrefs(),
+        prefs: await testPrefs(stored),
         overrides: overrides(),
       ),
     );
@@ -165,7 +172,7 @@ void main() {
     await tester.pumpWidget(
       gameRouterHost(
         home: const GameLandingPage(gameType: 'this_or_that'),
-        prefs: await testPrefs(),
+        prefs: await testPrefs(stored),
         overrides: overrides(),
       ),
     );
@@ -413,6 +420,49 @@ void main() {
 
       verify(() => repository.sendReminder('s1', 'user-a')).called(1);
       expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+    });
+
+    group('the nudge\'s buzz follows the game\'s Vibration switch', () {
+      Future<FakeHaptics> nudge(WidgetTester tester) async {
+        sessions = [thisOrThatSession()];
+        cards = {
+          's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+        };
+        rounds = waitingRounds();
+        await pumpProbe(tester);
+        final haptics =
+            ProviderScope.containerOf(probeContext).read(hapticsProvider)
+                as FakeHaptics;
+        final sound =
+            ProviderScope.containerOf(probeContext).read(soundServiceProvider)
+                as FakeSoundService;
+        await thisOrThatController.onRemind(probeContext, probeRef, seen);
+        await tester.pump();
+        expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+        // It never made a sound.
+        expect(sound.played, isEmpty);
+        return haptics;
+      }
+
+      testWidgets('both on: one light tap', (tester) async {
+        // The control: what it did before.
+        final haptics = await nudge(tester);
+        expect(haptics.lightCount, 1);
+        expect(haptics.selectionCount + haptics.mediumCount, 0);
+      });
+
+      testWidgets('Vibration off: nothing felt', (tester) async {
+        stored = {GamePrefsNotifier.hapticsKey: false};
+        final haptics = await nudge(tester);
+        expect(haptics.lightCount, 0);
+        expect(haptics.selectionCount + haptics.mediumCount, 0);
+      });
+
+      testWidgets('Sound effects off: still one light tap', (tester) async {
+        stored = {GamePrefsNotifier.soundKey: false};
+        final haptics = await nudge(tester);
+        expect(haptics.lightCount, 1);
+      });
     });
 
     testWidgets('a nudge that fails says so', (tester) async {

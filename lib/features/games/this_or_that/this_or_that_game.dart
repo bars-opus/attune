@@ -4,6 +4,7 @@ import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -172,7 +173,11 @@ class ThisOrThatController extends GameController {
     try {
       ref.invalidate(sendReminderProvider(sessionId));
       await ref.read(sendReminderProvider(sessionId).future);
-      ref.read(hapticsProvider).light();
+      // A tap felt and no sound: no game event is that alone, so the gear's
+      // Vibration switch is asked here.
+      if (ref.read(gamePrefsProvider).haptics) {
+        ref.read(hapticsProvider).light();
+      }
       messenger.showSnackBar(
         SnackBar(content: Text('A gentle nudge was sent to $partnerName.')),
       );

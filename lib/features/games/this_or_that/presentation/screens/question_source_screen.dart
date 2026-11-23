@@ -1,6 +1,5 @@
-import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
@@ -51,8 +50,8 @@ class _QuestionSourceScreenState extends ConsumerState<QuestionSourceScreen> {
       _selectedKey = selectionKey;
       _error = null;
     });
-    ref.read(hapticsProvider).selection();
-    ref.read(soundServiceProvider).play(AppSound.gameTap);
+    // Through the games' feedback, so the gear's switches are heard.
+    ref.read(gameFeedbackProvider).fire(GameEvent.tap);
 
     try {
       final request = (
