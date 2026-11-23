@@ -24,6 +24,7 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
     this.names = const [],
     this.summary,
     this.onPlayAgain,
+    this.busy = false,
   });
 
   final GameTheme theme;
@@ -44,6 +45,10 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
   final VoidCallback? onPlayAgain;
 
   final VoidCallback onBackToGames;
+
+  /// Play again is starting a game: its button shows it is working, and
+  /// neither button takes a tap meanwhile.
+  final bool busy;
 
   @override
   ConsumerState<GameCompleteScreen> createState() => _GameCompleteScreenState();
@@ -104,12 +109,13 @@ class _GameCompleteScreenState extends ConsumerState<GameCompleteScreen> {
                           label: GameStrings.playAgain,
                           icon: Icons.replay_rounded,
                           onTap: widget.onPlayAgain,
+                          busy: widget.busy,
                         ),
                         const SizedBox(height: 12),
                       ],
                       GameSecondaryButton(
                         label: GameStrings.backToGames,
-                        onTap: widget.onBackToGames,
+                        onTap: widget.busy ? null : widget.onBackToGames,
                       ),
                     ],
                   ),

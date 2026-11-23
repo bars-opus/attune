@@ -548,12 +548,15 @@ class _FinishedGame extends ConsumerStatefulWidget {
 
 class _FinishedGameState extends ConsumerState<_FinishedGame> {
   /// Held from the first tap until the start has finished, so a second
-  /// tap cannot open a second game.
+  /// tap cannot open a second game. Drawn: Play again shows it is working
+  /// and Back to games waits.
   bool _starting = false;
 
   Future<void> _playAgain() async {
     if (_starting) return;
+    // Set before the frame, so a second tap in this one is refused too.
     _starting = true;
+    setState(() {});
     var opened = false;
     try {
       final id = await startThisOrThat(context, ref, tone: widget.tone);
@@ -562,7 +565,7 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       context.pushReplacementNamed('thisOrThatSessionRouter', extra: id);
     } finally {
       // Kept once the new game is opening: this screen is on its way out.
-      if (!opened) _starting = false;
+      if (!opened && mounted) setState(() => _starting = false);
     }
   }
 
@@ -574,6 +577,7 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       mostInterestingPick: widget.mostInterestingPick,
       onPlayAgain: _playAgain,
       onTryAnotherGame: () => Navigator.of(context).maybePop(),
+      busy: _starting,
     );
   }
 }

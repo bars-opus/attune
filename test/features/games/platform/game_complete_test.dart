@@ -2,6 +2,7 @@ import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +46,70 @@ void main() {
     await tester.pumpAndSettle();
     return fake;
   }
+
+  group('busy', () {
+    Future<List<String>> pumpBusy(
+      WidgetTester tester, {
+      required bool busy,
+    }) async {
+      useSurface(tester, phone);
+      final taps = <String>[];
+      await tester.pumpWidget(
+        gameHost(
+          GameCompleteScreen(
+            theme: theme,
+            headline: 'This or That',
+            word: 'COMPLETE',
+            busy: busy,
+            onPlayAgain: () => taps.add('again'),
+            onBackToGames: () => taps.add('back'),
+          ),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+      return taps;
+    }
+
+    Finder ring() => find.descendant(
+      of: find.byType(GamePrimaryButton),
+      matching: find.byType(CircularProgressIndicator),
+    );
+
+    testWidgets('Play again shows its ring and neither button takes a tap', (
+      tester,
+    ) async {
+      final taps = await pumpBusy(tester, busy: true);
+
+      expect(
+        tester.widget<GamePrimaryButton>(find.byType(GamePrimaryButton)).busy,
+        isTrue,
+      );
+      expect(ring(), findsOneWidget);
+      expect(
+        tester
+            .widget<GameSecondaryButton>(find.byType(GameSecondaryButton))
+            .onTap,
+        isNull,
+      );
+      await tester.tap(find.text('Play again'));
+      await tester.tap(find.text('Back to games'));
+      await tester.pump();
+      expect(taps, isEmpty);
+    });
+
+    testWidgets('not busy, both buttons answer', (tester) async {
+      // The control for the test above.
+      final taps = await pumpBusy(tester, busy: false);
+
+      expect(ring(), findsNothing);
+      await tester.tap(find.text('Play again'));
+      await tester.tap(find.text('Back to games'));
+      await tester.pump();
+      expect(taps, ['again', 'back']);
+    });
+  });
 
   testWidgets('spells the word one tile per letter', (tester) async {
     await pump(tester);

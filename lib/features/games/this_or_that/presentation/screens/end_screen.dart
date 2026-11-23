@@ -21,6 +21,7 @@ class EndScreen extends ConsumerWidget {
     required this.mostInterestingPick,
     required this.onPlayAgain,
     required this.onTryAnotherGame,
+    this.busy = false,
   });
 
   final int matchCount;
@@ -28,6 +29,10 @@ class EndScreen extends ConsumerWidget {
   final Map<String, dynamic> mostInterestingPick;
   final VoidCallback onPlayAgain;
   final VoidCallback onTryAnotherGame;
+
+  /// Play again is starting a game: the completion screen shows it is
+  /// working and takes no other tap.
+  final bool busy;
 
   double get matchRatio => totalRounds == 0 ? 0 : matchCount / totalRounds;
 
@@ -44,6 +49,7 @@ class EndScreen extends ConsumerWidget {
       names: ['You', partner],
       onPlayAgain: onPlayAgain,
       onBackToGames: onTryAnotherGame,
+      busy: busy,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

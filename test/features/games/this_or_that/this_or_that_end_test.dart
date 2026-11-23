@@ -679,6 +679,108 @@ void main() {
       );
     });
 
+    group('while Play again is starting', () {
+      // Made in each test, inside its fake time: a completer made in setUp
+      // belongs to the real zone, and what awaits it would never run.
+      late Completer<ThisOrThatSession> creating;
+
+      setUp(() {
+        when(
+          () => repository.createSession(
+            relationshipId: any(named: 'relationshipId'),
+            initiatorId: any(named: 'initiatorId'),
+            tone: any(named: 'tone'),
+            idempotencyKey: any(named: 'idempotencyKey'),
+          ),
+        ).thenAnswer((_) => creating.future);
+      });
+
+      GamePrimaryButton playAgain(WidgetTester tester) =>
+          tester.widget<GamePrimaryButton>(
+            find.widgetWithText(GamePrimaryButton, 'Play again'),
+          );
+
+      Finder ring() => find.descendant(
+        of: find.byType(GamePrimaryButton),
+        matching: find.byType(CircularProgressIndicator),
+      );
+
+      testWidgets('it shows it is working, and Back to games waits', (
+        tester,
+      ) async {
+        creating = Completer<ThisOrThatSession>();
+        await pumpRouter(tester, finished);
+        // The control: before the tap, nothing is running.
+        expect(playAgain(tester).busy, isFalse);
+        expect(ring(), findsNothing);
+
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+
+        expect(createdTones(repository), ['playful']);
+        expect(playAgain(tester).busy, isTrue);
+        expect(ring(), findsOneWidget);
+        await tester.tap(find.text('Back to games'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.byType(EndScreen), findsOneWidget);
+        expect(find.text('came from here'), findsNothing);
+
+        creating.complete(
+          thisOrThatSession(
+            id: 'new-session',
+            tone: 'playful',
+            status: 'invited',
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text('opened:thisOrThatSessionRouter:new-session'),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('when it fails, both buttons work again', (tester) async {
+        creating = Completer<ThisOrThatSession>();
+        await pumpRouter(tester, finished);
+
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+        expect(playAgain(tester).busy, isTrue);
+
+        creating.completeError(Exception('offline'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('The game could not start. Try again.'),
+          findsOneWidget,
+        );
+        expect(playAgain(tester).busy, isFalse);
+        expect(ring(), findsNothing);
+
+        // Play again answers a tap again...
+        creating = Completer<ThisOrThatSession>();
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+        expect(createdTones(repository), ['playful', 'playful']);
+        creating.completeError(Exception('offline'));
+        await tester.pumpAndSettle();
+        expect(playAgain(tester).busy, isFalse);
+
+        // ...and so does Back to games, once the messages are out of its way.
+        ScaffoldMessenger.of(
+          tester.element(find.byType(EndScreen)),
+        ).clearSnackBars();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Back to games'));
+        await tester.pumpAndSettle();
+        expect(find.text('came from here'), findsOneWidget);
+      });
+    });
+
     testWidgets('Play again that cannot start stays on the end', (
       tester,
     ) async {
