@@ -102,6 +102,89 @@ BEGIN
      IS DISTINCT FROM 'ANSWER_TOO_LONG' THEN
     RAISE EXCEPTION 'an unbounded answer was accepted';
   END IF;
+
+  -- The turn player's answer completes the round, and writes only their
+  -- column. Only the turn player ever answers a Truth or Dare card, so
+  -- under the two-answer rule no such round could ever finish.
+  INSERT INTO public.game_session_rounds(session_id, round_number, active_partner_id)
+  VALUES (v_session, 2, a) RETURNING id INTO v_round;
+
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  v_result := public.submit_truth_or_dare_answer(v_round, 'Done.');
+  IF v_result->>'ok' IS DISTINCT FROM 'true' THEN
+    RAISE EXCEPTION 'the turn player''s answer was rejected: %', v_result;
+  END IF;
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM true THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the turn player''s answer did not complete the round (result %)',
+      v_result;
+  END IF;
+  IF (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round)
+     IS DISTINCT FROM true THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the turn player''s answer did not mark the round row complete';
+  END IF;
+  SELECT answer_a, answer_b INTO v_a, v_b
+  FROM public.game_session_rounds WHERE id = v_round;
+  IF v_a IS DISTINCT FROM 'Done.' THEN
+    RAISE EXCEPTION 'the turn player''s answer was not stored, got %', v_a;
+  END IF;
+  IF v_b IS NOT NULL THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: completing a turn wrote the partner''s column (got %)', v_b;
+  END IF;
+
+  -- The other player's answer does not complete the turn player's round.
+  INSERT INTO public.game_session_rounds(session_id, round_number, active_partner_id)
+  VALUES (v_session, 3, a) RETURNING id INTO v_round;
+
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  v_result := public.submit_truth_or_dare_answer(v_round, 'Not my turn.');
+  IF v_result->>'ok' IS DISTINCT FROM 'true' THEN
+    RAISE EXCEPTION 'the other player''s answer was rejected: %', v_result;
+  END IF;
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM false THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the other player''s answer completed the turn player''s round (result %)',
+      v_result;
+  END IF;
+  IF (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round)
+     IS DISTINCT FROM false THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the other player''s answer marked the turn player''s round row complete';
+  END IF;
+
+  -- A round left open by the old rule closes when its turn player sends
+  -- again, and the stored answer is kept rather than replaced.
+  INSERT INTO public.game_session_rounds(
+    session_id, round_number, active_partner_id, answer_a, both_answered
+  )
+  VALUES (v_session, 4, a, 'Before.', false) RETURNING id INTO v_round;
+
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  v_result := public.submit_truth_or_dare_answer(v_round, 'Again.');
+  IF v_result->>'existing' IS DISTINCT FROM 'true' THEN
+    RAISE EXCEPTION
+      'a resend on an already-answered round was not idempotent: %', v_result;
+  END IF;
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM true THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: a round left open by the old rule did not close when its turn player sent again (result %)',
+      v_result;
+  END IF;
+  IF (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round)
+     IS DISTINCT FROM true THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the resend did not mark the stuck round row complete';
+  END IF;
+  SELECT answer_a INTO v_a FROM public.game_session_rounds WHERE id = v_round;
+  IF v_a IS DISTINCT FROM 'Before.' THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: closing a stuck round replaced the stored answer (got %)', v_a;
+  END IF;
 END $$;
 
 -- anon may not answer at all.
