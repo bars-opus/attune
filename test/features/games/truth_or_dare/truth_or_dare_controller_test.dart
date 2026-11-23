@@ -13,6 +13,7 @@ import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
@@ -79,6 +80,10 @@ void main() {
   /// When set, the session read waits on it instead of answering.
   Completer<GameSession?>? holdSession;
 
+  /// How many relationship reads fail before one answers.
+  late int relationshipFailures;
+  late int relationshipReads;
+
   late StreamController<void> events;
   late GameLandingState seen;
   late BuildContext probeContext;
@@ -92,11 +97,20 @@ void main() {
     recent = [];
     cards = {};
     holdSession = null;
+    relationshipFailures = 0;
+    relationshipReads = 0;
   });
 
   List<Override> overrides() => [
     ...truthOrDareOverrides(
       repository: repository,
+      relationshipId: () {
+        relationshipReads++;
+        if (relationshipReads <= relationshipFailures) {
+          throw Exception('offline');
+        }
+        return 'rel-1';
+      },
       activeSession: () {
         final hold = holdSession;
         if (hold != null) {
@@ -252,6 +266,181 @@ void main() {
       ),
       findsOneWidget,
     );
+
+    // The control: once the first start has run, back on the page, the same
+    // row starts a game again.
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, '3. Playful');
+    await tester.tap(find.text('3. Playful'));
+    await tester.pumpAndSettle();
+
+    expect(createdTones(repository), ['playful']);
+    expect(
+      find.text('opened:truthOrDareSessionRouter:new-session'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a game started from a row opens even when the rows change '
+      'meanwhile', (tester) async {
+    // The partner starts a game while ours is being created: the page
+    // re-reads, the tone rows go, and the row that was tapped with them.
+    // The start opens the game from the page's context, which stays.
+    final creating = Completer<GameSession>();
+    when(
+      () => repository.createSession(
+        relationshipId: any(named: 'relationshipId'),
+        initiatorId: any(named: 'initiatorId'),
+        tone: any(named: 'tone'),
+        idempotencyKey: any(named: 'idempotencyKey'),
+      ),
+    ).thenAnswer((_) => creating.future);
+    sessions = [null, truthOrDareSession(id: 's1')];
+    cards = {'s1': _card('active')};
+    await pumpPage(tester);
+    // Romantic: where its row stood, the new list has no row, so the row
+    // itself is taken out of the page rather than reused for another.
+    await scrollTo(tester, '2. Romantic');
+
+    await tester.tap(find.text('2. Romantic'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(createdTones(repository), ['romantic']);
+
+    events.add(null);
+    // The event, the re-read session, then its card.
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(reads, 2);
+    expect(find.text('Your turn'), findsOneWidget);
+    expect(find.text('2. Romantic'), findsNothing);
+    // The control: the page did re-read, and still lists the rest.
+    expect(find.text('1. Your prompts', skipOffstage: false), findsOneWidget);
+
+    creating.complete(
+      truthOrDareSession(
+        id: 'new-session',
+        tone: 'romantic',
+        status: 'invited',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('opened:truthOrDareSessionRouter:new-session'),
+      findsOneWidget,
+    );
+  });
+
+  group('Play decides by the status, never by the id', () {
+    // A fresh or finished state can carry the id of a session that is over:
+    // Play and Play again start a new game rather than reopen it.
+    for (final status in [
+      GameLandingStatus.finished,
+      GameLandingStatus.fresh,
+    ]) {
+      testWidgets('${status.name} with an old id starts a new game', (
+        tester,
+      ) async {
+        await pumpProbe(tester);
+
+        await truthOrDareController.onPrimary(
+          probeContext,
+          probeRef,
+          GameLandingState(status: status, sessionId: 'old'),
+        );
+        await tester.pumpAndSettle();
+
+        expect(createdTones(repository), ['connecting']);
+        expect(
+          find.text('opened:truthOrDareSessionRouter:new-session'),
+          findsOneWidget,
+        );
+        // The control is the test below, where the same id is opened.
+        expect(
+          find.text('opened:truthOrDareSessionRouter:old', skipOffstage: false),
+          findsNothing,
+        );
+      });
+    }
+
+    testWidgets('your turn with the same id opens it and starts nothing', (
+      tester,
+    ) async {
+      await pumpProbe(tester);
+
+      await truthOrDareController.onPrimary(
+        probeContext,
+        probeRef,
+        const GameLandingState(
+          status: GameLandingStatus.yourTurn,
+          sessionId: 'old',
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:truthOrDareSessionRouter:old'), findsOneWidget);
+      // The control is the two tests above, where Play starts a game.
+      verifyNoSessionCreated(repository);
+    });
+  });
+
+  group('a relationship that cannot be read', () {
+    testWidgets('Play says the game could not start, and starts nothing', (
+      tester,
+    ) async {
+      relationshipFailures = 1;
+      await pumpPage(tester);
+      expect(find.text('Play'), findsOneWidget);
+
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(
+        find.text('Could not start Truth or Dare right now.'),
+        findsOneWidget,
+      );
+      // The controls are the next test, where the same tap starts and opens
+      // the game.
+      verifyNoSessionCreated(repository);
+      expect(find.textContaining('opened:'), findsNothing);
+      // Meanwhile the page is as it was: Play, ready for another tap, with
+      // the tones under it.
+      expect(
+        tester.widget<GamePrimaryButton>(find.byType(GamePrimaryButton)).onTap,
+        isNotNull,
+      );
+      expect(find.text('Play'), findsOneWidget);
+      expect(find.text('1. Connecting'), findsOneWidget);
+    });
+
+    testWidgets('the next tap reads it again, and starts the game', (
+      tester,
+    ) async {
+      // The control that the failed read is not kept: a provider that
+      // remembered its error would fail every tap from here on.
+      relationshipFailures = 1;
+      await pumpPage(tester);
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Could not start Truth or Dare right now.'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+
+      expect(relationshipReads, 2);
+      expect(createdTones(repository), ['connecting']);
+      expect(
+        find.text('opened:truthOrDareSessionRouter:new-session'),
+        findsOneWidget,
+      );
+    });
   });
 
   testWidgets('Your turn opens the game in progress and starts nothing', (
@@ -265,6 +454,8 @@ void main() {
     await truthOrDareController.onPrimary(probeContext, probeRef, seen);
     await tester.pumpAndSettle();
 
+    // The control is 'Play starts a Connecting game and opens it', where
+    // the same call starts one.
     verifyNoSessionCreated(repository);
     expect(find.text('opened:truthOrDareSessionRouter:s1'), findsOneWidget);
   });
@@ -313,7 +504,9 @@ void main() {
       expect(tone.onTap, isNull, reason: tone.title);
     }
     // A row drawn from the last read, tapped while this one is out, starts
-    // nothing either: the read is asked again at the tap.
+    // nothing either: the read is asked again at the tap. The control is
+    // 'a tone row starts a game in that tone', where the same tap on a row
+    // with no read out starts and opens a game.
     await live.first.onTap!(probeContext);
     await tester.pump();
     verifyNoSessionCreated(repository);
@@ -422,6 +615,7 @@ void main() {
       // What CommunityQuestionsEntry(typeFilter: 'Truth') pushes.
       'From the community': 'opened:communityFeed:Truth',
     };
+    expect(expected, isNotEmpty);
     for (final row in expected.entries) {
       await tapEntry(tester, row.key);
       expect(find.text(row.value), findsOneWidget, reason: row.key);
@@ -429,6 +623,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('status:fresh'), findsOneWidget);
     }
+    // None of them starts a game. The control is 'a tone row starts a game
+    // in that tone', where a tone row does.
     verifyNoSessionCreated(repository);
   });
 

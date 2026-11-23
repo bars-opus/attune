@@ -92,7 +92,8 @@ void main() {
 
     expect(results, ['new-session']);
     expect(createdTones(repository), ['playful']);
-    // Playful asks nobody anything first.
+    // Playful asks nobody anything first. The control is 'Intimate asks
+    // first, and Cancel starts nothing', where the question shows.
     expect(find.text('Intimate tone'), findsNothing);
   });
 
@@ -178,6 +179,8 @@ void main() {
       findsOneWidget,
     );
     expect(results, [null]);
+    // The control is 'starts a game in the tone asked for and returns its
+    // id', where a relationship lets the same tap start one.
     verifyNoSessionCreated(repository);
   });
 
