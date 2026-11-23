@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
+import 'package:attune/features/games/platform/legacy/legacy_game_opener.dart';
 import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
 import 'package:attune/features/games/platform/shell/game_landing_screen.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
@@ -36,9 +37,11 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
   void onTapHeldChanged() => setState(() {});
 
   /// The page is in front again after a game, a sheet or anything else
-  /// covered it: the game re-reads its state.
+  /// covered it: the game re-reads its state, and a relationship read that
+  /// failed is tried again first.
   @override
   void onRouteResumed() {
+    retryFailedRelationshipRead(ref);
     ref
         .read(gameRegistryProvider)
         .byType(widget.gameType)

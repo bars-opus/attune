@@ -7,6 +7,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -125,13 +126,17 @@ Future<void> _pumpPage(
   Size surface = phone,
   List<RouteBase> routes = const [],
   ThemeData? theme,
+  List<Override> overrides = const [],
 }) async {
   useSurface(tester, surface);
   await tester.pumpWidget(
     gameRouterHost(
       home: GameLandingPage(gameType: gameType),
       prefs: await testPrefs(),
-      overrides: [gameRegistryProvider.overrideWithValue(GameRegistry(games))],
+      overrides: [
+        gameRegistryProvider.overrideWithValue(GameRegistry(games)),
+        ...overrides,
+      ],
       routes: routes,
       theme: theme,
     ),
@@ -662,6 +667,56 @@ void main() {
       await tester.tap(find.text('Got it'));
       await tester.pumpAndSettle();
       expect(controller.resumeCalls, 2);
+    });
+
+    testWidgets('coming back reads a failed relationship read again', (
+      tester,
+    ) async {
+      // A game opened with no network failed to read the relationship; the
+      // read is kept, error and all, unless it is dropped.
+      var relationshipReads = 0;
+      var relationshipFails = true;
+      final controller = _FakeController(
+        const GameLandingState(status: GameLandingStatus.fresh),
+      );
+      controller.primaryBody = (context) async {
+        unawaited(context.pushNamed('gamesHub'));
+        controller.finishPrimary();
+      };
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [demoGame(controller: controller)],
+        overrides: [
+          currentRelationshipIdProvider.overrideWith((ref) async {
+            relationshipReads++;
+            if (relationshipFails) throw Exception('offline');
+            return 'rel-1';
+          }),
+        ],
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GameLandingPage)),
+      );
+      await expectLater(
+        container.read(currentRelationshipIdProvider.future),
+        throwsException,
+      );
+      expect(relationshipReads, 1);
+
+      relationshipFails = false;
+      await tester.tap(find.byType(GamePrimaryButton));
+      await _settleRoute(tester);
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await _settleRoute(tester);
+
+      expect(controller.resumeCalls, 1);
+      expect(
+        await container.read(currentRelationshipIdProvider.future),
+        'rel-1',
+      );
+      expect(relationshipReads, 2);
     });
 
     testWidgets('re-reading happens after the frame, not while building', (

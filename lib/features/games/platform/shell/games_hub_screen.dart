@@ -36,9 +36,14 @@ class GamesHubScreen extends ConsumerStatefulWidget {
 class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
     with GameRouteResume<GamesHubScreen>, GameTapGuard<GamesHubScreen> {
   /// The hub is in front again after a game or a landing page: a game may
-  /// have started or ended there without an event the list heard.
+  /// have started or ended there without an event the list heard. A
+  /// relationship read that failed is tried again with it, or the list
+  /// would fail the same way.
   @override
-  void onRouteResumed() => ref.invalidate(activeGamesProvider);
+  void onRouteResumed() {
+    retryFailedRelationshipRead(ref);
+    ref.invalidate(activeGamesProvider);
+  }
 
   void _openLanding(GameDefinition definition) {
     runOnce(definition.gameType, () {

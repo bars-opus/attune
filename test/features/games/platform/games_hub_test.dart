@@ -616,6 +616,69 @@ void main() {
       expect(find.text('In play'), findsOneWidget);
     });
 
+    testWidgets('a relationship read that failed is read again, and the games '
+        'in progress appear', (tester) async {
+      // Opened once with no network: the relationship read fails, and is
+      // kept, error and all, for the rest of the app run unless dropped.
+      // The list reads it the way the app's own list does.
+      var relationshipReads = 0;
+      var relationshipFails = true;
+      useSurface(tester, phone);
+      events = StreamController<void>();
+      addTearDown(() => unawaited(events.close()));
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: const GamesHubScreen(),
+          prefs: await testPrefs(),
+          overrides: [
+            currentRelationshipIdProvider.overrideWith((ref) async {
+              relationshipReads++;
+              if (relationshipFails) throw Exception('offline');
+              return 'rel-1';
+            }),
+            activeGamesProvider.overrideWith((ref) async {
+              listReads++;
+              final relationshipId = await ref.read(
+                currentRelationshipIdProvider.future,
+              );
+              if (relationshipId == null) return const [];
+              return List.of(activeRows);
+            }),
+            gameCardProvider.overrideWith(
+              (ref, id) => Stream.value(cards[id]),
+            ),
+            gameSessionEventsProvider.overrideWith((ref) => events.stream),
+            currentUserIdProvider.overrideWithValue('me'),
+            gamePartnerNameProvider.overrideWith((ref) async => 'Ama'),
+          ],
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(relationshipReads, 1);
+      expect(find.text('In play'), findsNothing);
+
+      // The network is back, and a game is under way.
+      relationshipFails = false;
+      activeRows = [_row('s1', 'truth_or_dare')];
+      cards['s1'] = _card(status: 'active', turn: 'me');
+      await tester.tap(find.text('Truth or Dare'));
+      await settleRoute(tester);
+      expect(find.text('opened:gameLanding:truth_or_dare'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await settleBack(tester);
+      await pumpCard(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(relationshipReads, 2);
+      expect(listReads, 2);
+      expect(find.text('In play'), findsOneWidget);
+      expect(
+        find.descendant(of: sessionRow('s1'), matching: find.text('Your turn')),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('re-reading does not throw with another reader of the list', (
       tester,
     ) async {

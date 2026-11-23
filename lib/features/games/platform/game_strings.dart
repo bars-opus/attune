@@ -17,6 +17,9 @@ abstract final class GameStrings {
   static String roundOf(int round, int total) => 'Round $round of $total';
   static const String games = 'Games';
   static const String notAvailable = 'This game is not available.';
+  static const String couldNotStart = 'The game could not start. Try again.';
+  static const String needsRelationship =
+      'This game unlocks when a relationship is active.';
 
   // Hub
   static const String inPlay = 'In play';
