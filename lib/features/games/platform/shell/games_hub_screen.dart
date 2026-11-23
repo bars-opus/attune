@@ -16,6 +16,7 @@ import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_tap_guard.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
+import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,6 +64,17 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
           ref.read(gameRegistryProvider).byType(gameType)?.controller;
       if (controller != null) {
         return controller.openSession(context, ref, sessionId: sessionId);
+      }
+      if (chatGameDestinationForType(gameType) == null) {
+        // Nowhere to open it: its landing page says the game is not
+        // available, rather than the row doing nothing.
+        unawaited(
+          context.pushNamed(
+            'gameLanding',
+            pathParameters: {'gameType': gameType},
+          ),
+        );
+        return null;
       }
       return ref.read(legacyGameOpenerProvider)(
         context,

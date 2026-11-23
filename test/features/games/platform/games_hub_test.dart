@@ -310,7 +310,8 @@ void main() {
   testWidgets('names are words, never database values', (tester) async {
     // Stands in for the sheet's "every game_type that can reach
     // game_sessions resumes somewhere", and raw types never rendered. The
-    // app's own opener: it quietly does nothing for a type it cannot route.
+    // app's own opener, which has nowhere to send a type it cannot route:
+    // the row opens the landing page that says so instead.
     activeRows = [_row('s3', 'brand_new_game')];
     await pumpHub(tester, recordOpens: false);
 
@@ -320,7 +321,21 @@ void main() {
     await tester.tap(sessionRow('s3'));
     await settleRoute(tester);
     expect(tester.takeException(), isNull);
-    expect(find.byType(GamesHubScreen), findsOneWidget);
+    expect(find.text('opened:gameLanding:brand_new_game'), findsOneWidget);
+  });
+
+  testWidgets('a game this build cannot open at all opens its landing page, '
+      'which says so', (tester) async {
+    // A row never does nothing. The control is the test below: a type the
+    // chat can route still goes through the chat's routing.
+    activeRows = [_row('s3', 'brand_new_game')];
+    await pumpHub(tester);
+
+    await tester.tap(sessionRow('s3'));
+    await settleRoute(tester);
+
+    expect(find.text('opened:gameLanding:brand_new_game'), findsOneWidget);
+    expect(opened, isEmpty);
   });
 
   testWidgets('a game in progress opens through its own controller', (
@@ -349,15 +364,26 @@ void main() {
 
   testWidgets('a game this build does not know opens through the chat\'s '
       'routing', (tester) async {
-    // The control for the test above: with no definition, the legacy
-    // opener is asked, and it decides whether there is anywhere to go.
-    activeRows = [_row('s3', 'brand_new_game')];
-    await pumpHub(tester);
+    // The control for the test above: with no definition but a place in
+    // the chat's routing, the legacy opener is asked. Word Hunt is taken
+    // out of the catalogue to stand for such a game.
+    final catalogue = [
+      for (final definition in gameCatalogue)
+        if (definition.gameType != 'word_hunt') definition,
+    ];
+    expect(catalogue, hasLength(gameCatalogue.length - 1));
+    activeRows = [_row('s3', 'word_hunt')];
+    await pumpHub(
+      tester,
+      overrides: [
+        gameRegistryProvider.overrideWithValue(GameRegistry(catalogue)),
+      ],
+    );
 
     await tester.tap(sessionRow('s3'));
     await tester.pump();
 
-    expect(opened, [('brand_new_game', 's3')]);
+    expect(opened, [('word_hunt', 's3')]);
   });
 
   testWidgets('says nothing under Games while the name is unknown', (
