@@ -15,8 +15,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// against a spinner rather than the behaviour. What must hold is that
 /// none of them is a dead end.
 void main() {
-  // Each screen's explicit way out. This or That's is the games shell's
-  // Back button, which it points at its own confirmation.
+  // Each screen's explicit way out. This or That's and Truth or Dare's are
+  // the games shell's Back button, which each points at its own
+  // confirmation.
   const waitingScreens = <String, ({String path, String exit})>{
     'thirty_six_waiting_screen': (
       path:
@@ -28,7 +29,7 @@ void main() {
       path:
           'lib/features/games/truth_or_dare/presentation/screens/'
           'partner_watching_screen.dart',
-      exit: 'leading: IconButton',
+      exit: 'onBack: _confirmExit',
     ),
     'this_or_that_waiting_screen': (
       path:

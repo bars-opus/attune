@@ -1,6 +1,9 @@
 // lib/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/games/platform/feel/game_motion.dart';
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class CustomTruthOrDareCreateScreen extends ConsumerStatefulWidget {
@@ -24,38 +27,47 @@ class _CustomTruthOrDareCreateScreenState
     'truth': '🗣 Truth',
     'dare': '🎯 Dare',
   };
-  final List<String> _tones = [
-    'connecting',
-    'romantic',
-    'playful',
-    'spicy',
-    'intimate',
-  ];
-  final Map<String, String> _toneDisplay = {
-    'connecting': '💙 Connecting',
-    'romantic': '❤️ Romantic',
-    'playful': '😄 Playful',
-    'spicy': '🔥 Spicy',
-    'intimate': '🌙 Intimate',
-  };
 
   bool get _isValid =>
       _contentController.text.trim().isNotEmpty && !_isSubmitting;
 
+  @override
+  void initState() {
+    super.initState();
+    // Save question is worked out as the screen builds: without this it
+    // was worked out once, with the field empty, and never enabled.
+    _contentController.addListener(_draftChanged);
+  }
+
+  @override
+  void dispose() {
+    _contentController
+      ..removeListener(_draftChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _draftChanged() {
+    if (mounted) setState(() {});
+  }
+
   Future<void> _saveQuestion() async {
     if (!_isValid) return;
 
+    FocusScope.of(context).unfocus();
     setState(() => _isSubmitting = true);
 
+    // The provider keeps its answer, keyed by the question: dropped first,
+    // so saving the same words again writes again.
+    final create = createCustomTruthOrDareQuestionProvider((
+      questionType: _selectedType,
+      content: _contentController.text.trim(),
+      tone: _selectedTone,
+      isPrivate: _isPrivate,
+    ));
     try {
-      await ref.read(
-        createCustomTruthOrDareQuestionProvider((
-          questionType: _selectedType,
-          content: _contentController.text.trim(),
-          tone: _selectedTone,
-          isPrivate: _isPrivate,
-        )).future,
-      );
+      ref.invalidate(create);
+      await ref.read(create.future);
 
       if (mounted) {
         ScaffoldMessenger.of(
@@ -63,11 +75,13 @@ class _CustomTruthOrDareCreateScreenState
         ).showSnackBar(const SnackBar(content: Text('Question saved!')));
         Navigator.pop(context, true);
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Failed to save: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Your question could not be saved. Try again.'),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -76,127 +90,125 @@ class _CustomTruthOrDareCreateScreenState
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final palette = TruthOrDarePalette.of(context);
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Create custom question'),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          onPressed: () => Navigator.pop(context),
-        ),
+    return TruthOrDareScaffold(
+      title: 'Write a question',
+      scrollable: true,
+      bottom: TruthOrDarePrimaryAction(
+        label: 'Save question',
+        icon: Icons.check_rounded,
+        busy: _isSubmitting,
+        onPressed: _isValid ? _saveQuestion : null,
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Type selector
-            Text(
-              'Type',
-              style: textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Gap(Spacing.sm.h),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: Spacing.sm.w),
-              decoration: BoxDecoration(
-                border: Border.all(color: colorScheme.outline.withOpacity(0.3)),
-                borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value: _selectedType,
-                  isExpanded: true,
-                  items:
-                      _types.map((type) {
-                        return DropdownMenuItem(
-                          value: type,
-                          child: Text(_typeDisplay[type]!),
-                        );
-                      }).toList(),
-                  onChanged: (value) {
-                    if (value != null) setState(() => _selectedType = value);
-                  },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Type selector
+          const _SectionLabel(text: 'Type'),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final type in _types)
+                _Choice(
+                  label: _typeDisplay[type]!,
+                  selected: _selectedType == type,
+                  onSelected: () => setState(() => _selectedType = type),
                 ),
-              ),
-            ),
-            Gap(Spacing.lg.h),
+            ],
+          ),
+          const SizedBox(height: 20),
 
-            // Content
-            Text(
-              _selectedType == 'truth' ? 'Question' : 'Dare instruction',
-              style: textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+          // Content
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+            decoration: BoxDecoration(
+              color: palette.panel,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: palette.line),
             ),
-            Gap(Spacing.sm.h),
-            AppTextFormField(
-              controller: _contentController,
-              hintText:
-                  _selectedType == 'truth'
-                      ? 'e.g., What is something you have never told anyone?'
-                      : 'e.g., Send a voice note saying three things you love about your partner',
-              maxLines: 4,
-              maxLength: 200,
-              // buildCounter: (context, {required currentLength, required isFocused, maxLength}) =>
-              // null,
-              label: '',
-            ),
-            Gap(Spacing.lg.h),
-
-            // Tone selector
-            Text(
-              'Tone',
-              style: textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Gap(Spacing.sm.h),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: Spacing.sm.w),
-              decoration: BoxDecoration(
-                border: Border.all(color: colorScheme.outline.withOpacity(0.3)),
-                borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value: _selectedTone,
-                  isExpanded: true,
-                  items:
-                      _tones.map((tone) {
-                        return DropdownMenuItem(
-                          value: tone,
-                          child: Text(_toneDisplay[tone]!),
-                        );
-                      }).toList(),
-                  onChanged: (value) {
-                    if (value != null) setState(() => _selectedTone = value);
-                  },
-                ),
-              ),
-            ),
-            Gap(Spacing.lg.h),
-
-            // Privacy setting
-            Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Switch(
-                  value: _isPrivate,
-                  onChanged: (value) => setState(() => _isPrivate = value),
-                  activeColor: colorScheme.primary,
+                Text(
+                  _selectedType == 'truth' ? 'Question' : 'Dare instruction',
+                  style: textTheme.labelLarge?.copyWith(
+                    color: palette.mutedInk,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                Gap(Spacing.sm.w),
+                TextField(
+                  controller: _contentController,
+                  maxLines: 4,
+                  minLines: 2,
+                  maxLength: 200,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: textTheme.titleMedium?.copyWith(
+                    color: palette.ink,
+                    fontWeight: FontWeight.w600,
+                    height: 1.3,
+                  ),
+                  decoration: InputDecoration(
+                    hintText:
+                        _selectedType == 'truth'
+                            ? 'e.g., What is something you have never told anyone?'
+                            : 'e.g., Send a voice note saying three things you love about your partner',
+                    hintMaxLines: 3,
+                    border: InputBorder.none,
+                    contentPadding: const EdgeInsets.only(top: 8),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          // Tone selector
+          const _SectionLabel(text: 'Tone'),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final tone in truthOrDareTones)
+                _Choice(
+                  label: '${tone.emoji} ${tone.label}',
+                  selected: _selectedTone == tone.id,
+                  onSelected: () => setState(() => _selectedTone = tone.id),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+
+          // Privacy setting
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+            decoration: BoxDecoration(
+              color: palette.panel,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: palette.line),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  _isPrivate
+                      ? Icons.lock_outline_rounded
+                      : Icons.people_outline_rounded,
+                  color: _isPrivate ? palette.mutedInk : palette.truth,
+                ),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _isPrivate ? 'Private' : 'Shared with partner',
+                        _isPrivate ? 'Private' : 'Shared with your partner',
                         style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
+                          color: palette.ink,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       Text(
@@ -204,26 +216,91 @@ class _CustomTruthOrDareCreateScreenState
                             ? 'Only you can see and use this question'
                             : 'Your partner can see and use this question',
                         style: textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurface.withOpacity(0.6),
+                          color: palette.mutedInk,
                         ),
                       ),
                     ],
                   ),
                 ),
+                Switch(
+                  value: _isPrivate,
+                  onChanged: (value) => setState(() => _isPrivate = value),
+                ),
               ],
             ),
-            Gap(Spacing.xl.h),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-            // Save button
-            AppButton(
-              label: 'Save question',
-              onPressed: _isValid ? _saveQuestion : null,
-              size: ButtonSize.large,
-              width: double.infinity,
-              isLoading: _isSubmitting,
+/// One choice in a row: the white pill when chosen, as the shell's tabs
+/// are, and a dark panel otherwise.
+///
+/// Hand-built rather than a ChoiceChip: the chip's theme draws its
+/// unselected label too faint to read on the red, and its fill out of
+/// reach of the test that checks every word can be read where it sits.
+class _Choice extends StatelessWidget {
+  const _Choice({
+    required this.label,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = TruthOrDarePalette.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      container: true,
+      excludeSemantics: true,
+      onTap: onSelected,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onSelected,
+        child: AnimatedContainer(
+          duration: GameMotion.of(context, GameMotion.press),
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? palette.ink : palette.panel,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: selected ? palette.ink : palette.line),
+          ),
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: selected ? palette.canvas : palette.ink,
+              fontWeight: FontWeight.w700,
             ),
-          ],
+          ),
         ),
+      ),
+    );
+  }
+}
+
+/// A heading over a row of choices, in white: the first sits on the
+/// game's red.
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+        color: TruthOrDarePalette.of(context).ink,
+        fontWeight: FontWeight.w700,
       ),
     );
   }

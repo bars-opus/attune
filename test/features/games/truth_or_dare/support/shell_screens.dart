@@ -1,0 +1,276 @@
+import 'package:attune/features/games/data/models/game_session.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_content_width.dart';
+import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
+import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
+import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_history_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
+import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../platform/support/game_test_support.dart';
+import 'truth_or_dare_fakes.dart';
+
+/// One of Truth or Dare's screens, as a test pumps it.
+typedef TruthOrDareShellScreen =
+    ({
+      Widget Function() build,
+      List<Override> Function() overrides,
+      Future<void> Function(WidgetTester tester)? then,
+    });
+
+/// The session router over [session], for user-a, with the partner named
+/// [partnerName] (null: no name found) and the rounds played so far.
+TruthOrDareShellScreen routerScreen(
+  GameSession session, {
+  String? partnerName = 'Ama',
+  List<TruthOrDareRound> rounds = const [],
+}) => (
+  build: () => TruthOrDareSessionRouterScreen(sessionId: session.id),
+  overrides:
+      () => routerOverrides(session, partnerName: partnerName, rounds: rounds),
+  then: null,
+);
+
+/// What the session router reads, answered. With [sessionError], reading
+/// the session fails with it.
+List<Override> routerOverrides(
+  GameSession? session, {
+  String? partnerName = 'Ama',
+  List<TruthOrDareRound> rounds = const [],
+  Object? sessionError,
+}) => [
+  truthOrDareRepositoryProvider.overrideWithValue(MockTruthOrDareRepository()),
+  currentUserIdProvider.overrideWithValue('user-a'),
+  truthOrDareSessionProvider.overrideWith((_, __) async {
+    if (sessionError != null) throw sessionError;
+    return session;
+  }),
+  truthOrDareSessionRoundsProvider.overrideWith((_, __) async => rounds),
+  partnerNameProvider.overrideWith((_) async => partnerName),
+  relationshipMembersProvider.overrideWith(
+    (_, __) async => (userA: 'user-a', userB: 'user-b'),
+  ),
+  gameSessionLiveProvider.overrideWith((_, __) => const Stream<void>.empty()),
+];
+
+/// The prompt list's two decks: mine has a shared truth and a private
+/// dare unless [mine] reads it otherwise; the partner, named
+/// [partnerName], has shared nothing. [repository] answers the writes.
+List<Override> promptListOverrides({
+  String? partnerName = 'Ama',
+  Future<List<CustomTruthOrDareQuestion>> Function()? mine,
+  TruthOrDareRepository? repository,
+}) => [
+  truthOrDareRepositoryProvider.overrideWithValue(
+    repository ?? MockTruthOrDareRepository(),
+  ),
+  currentUserIdProvider.overrideWithValue('user-a'),
+  myCustomTruthOrDareQuestionsProvider.overrideWith(
+    (_) async =>
+        mine != null
+            ? await mine()
+            : [
+              customTruthOrDarePrompt(),
+              customTruthOrDarePrompt(
+                id: 'c2',
+                questionType: 'dare',
+                content: 'Plan our next date in under a minute, out loud.',
+                tone: 'playful',
+                isPrivate: true,
+                timesUsed: 1,
+              ),
+            ],
+  ),
+  partnerCustomTruthOrDareQuestionsProvider.overrideWith((_) async => const []),
+  partnerNameProvider.overrideWith((_) async => partnerName),
+];
+
+/// The screens this task moved onto the shell, settled under reduced
+/// motion: everything the session router draws itself that a player waits
+/// on or decides on, past games, the prompt list and the prompt form.
+Map<String, TruthOrDareShellScreen> truthOrDareShellScreens() => {
+  'invite_sent': routerScreen(
+    truthOrDareSession(status: 'invited', currentRound: 1),
+  ),
+  'invitation': routerScreen(
+    truthOrDareSession(
+      initiatorId: 'user-b',
+      status: 'invited',
+      currentRound: 1,
+    ),
+  ),
+  'invitation_intimate': routerScreen(
+    truthOrDareSession(
+      initiatorId: 'user-b',
+      tone: 'intimate',
+      status: 'invited',
+      currentRound: 1,
+    ),
+  ),
+  'expired': routerScreen(truthOrDareSession(status: 'abandoned')),
+  // Round 3, with no card drawn yet: the initiator, user-b, is up.
+  'partner_up': routerScreen(truthOrDareSession(initiatorId: 'user-b')),
+  'past_games': (
+    build: () => const TruthOrDareHistoryScreen(),
+    overrides:
+        () => [
+          currentUserIdProvider.overrideWithValue('user-a'),
+          truthOrDareSessionHistoryProvider.overrideWith(
+            (_) async => [
+              truthOrDareHistoryRow(),
+              truthOrDareHistoryRow(
+                id: 'h2',
+                tone: 'romantic',
+                on: DateTime(2026, 11, 2, 21),
+                truths: 5,
+                dares: 5,
+              ),
+            ],
+          ),
+        ],
+    then: null,
+  ),
+  'prompt_list': (
+    build: () => const CustomTruthOrDareListScreen(),
+    overrides: promptListOverrides,
+    then: null,
+  ),
+  'prompt_form': (
+    build: () => const CustomTruthOrDareCreateScreen(),
+    overrides:
+        () => [
+          truthOrDareRepositoryProvider.overrideWithValue(
+            MockTruthOrDareRepository(),
+          ),
+          currentUserIdProvider.overrideWithValue('user-a'),
+        ],
+    then: (tester) async {
+      final fields = find.byType(TextField);
+      expect(fields, findsOneWidget);
+      await tester.enterText(fields, 'What did you almost say to me today?');
+      await tester.pumpAndSettle();
+    },
+  ),
+};
+
+/// Pumps [screen] on [size] in a light app. [theme] is the app's theme,
+/// as [gameHost] takes it.
+Future<void> pumpTruthOrDareScreen(
+  WidgetTester tester,
+  TruthOrDareShellScreen screen, {
+  Size size = phone,
+  bool reduceMotion = true,
+  ThemeData? theme,
+}) async {
+  useSurface(tester, size);
+  await tester.pumpWidget(
+    gameHost(
+      screen.build(),
+      prefs: await testPrefs(),
+      reduceMotion: reduceMotion,
+      overrides: screen.overrides(),
+      theme: theme,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await screen.then?.call(tester);
+}
+
+/// The backdrop's colour at [y] on a screen [height] tall: Truth or Dare's
+/// red at the top, fading to the ground a little past halfway.
+Color truthOrDareBackdropAt(double y, double height) {
+  final gradient = truthOrDareTheme.backdrop;
+  final t = (y / height).clamp(0.0, 1.0);
+  final stops = gradient.stops!;
+  for (var i = 1; i < stops.length; i++) {
+    if (t <= stops[i]) {
+      final local = (t - stops[i - 1]) / (stops[i] - stops[i - 1]);
+      return Color.lerp(gradient.colors[i - 1], gradient.colors[i], local)!;
+    }
+  }
+  return gradient.colors.last;
+}
+
+/// Every word in a screen's body, and how well each can be read on what
+/// it is drawn on.
+///
+/// This or That's shell test judges only the words straight on the
+/// backdrop. Truth or Dare's lists and forms put most of their words on
+/// dark panels, chips and fields, where a widget that forgot the game is
+/// dark would draw the app's dark ink: so each word here is judged against
+/// the surface under it -- its nearest filled box or Material, laid over
+/// whatever is under that, down to the backdrop at the top of its line.
+/// A white button or tile face is a surface like any other.
+///
+/// [needed] is the WCAG bar for the text's size. Straight on the backdrop
+/// it is lowered to what white reaches at that spot: just under the header
+/// the red is light enough that nothing reaches 4.5:1, and there white,
+/// the most readable ink, is what a screen can do.
+List<({String text, double contrast, double needed})> truthOrDareInkWhereItSits(
+  WidgetTester tester,
+) {
+  final height = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  final found = <({String text, double contrast, double needed})>[];
+  final body = find.byType(GameContentWidth);
+  final texts = find.descendant(of: body, matching: find.byType(RichText));
+  for (final element in texts.evaluate()) {
+    // The fills under the text, nearest first, down to the first opaque one.
+    final fills = <Color>[];
+    element.visitAncestorElements((ancestor) {
+      final widget = ancestor.widget;
+      if (widget is GameContentWidth) return false;
+      Color? fill;
+      if (widget is DecoratedBox) {
+        final decoration = widget.decoration;
+        if (decoration is BoxDecoration) fill = decoration.color;
+        if (decoration is ShapeDecoration) fill = decoration.color;
+      } else if (widget is Material &&
+          widget.type != MaterialType.transparency) {
+        fill = widget.color;
+      }
+      if (fill != null && fill.a > 0) {
+        fills.add(fill);
+        if (fill.a >= 1) return false;
+      }
+      return true;
+    });
+
+    final rich = element.widget as RichText;
+    final text = rich.text.toPlainText();
+    if (text.trim().isEmpty) continue;
+    final isIcon = text.runes.every(
+      (rune) => (rune >= 0xE000 && rune <= 0xF8FF) || rune >= 0xF0000,
+    );
+    if (isIcon) continue;
+
+    final rect = tester.getRect(find.byElementPredicate((e) => e == element));
+    // The lighter end of the line's height is the harder one to read on.
+    final backdrop = truthOrDareBackdropAt(rect.top, height);
+    var surface = backdrop;
+    for (final fill in fills.reversed) {
+      surface = Color.alphaBlend(fill, surface);
+    }
+
+    final style = rich.text.style;
+    final ink = style?.color ?? const Color(0xFF000000);
+    final seen = contrast(Color.alphaBlend(ink, surface), surface);
+    final size = style?.fontSize ?? 14;
+    final bold = (style?.fontWeight?.value ?? 400) >= 700;
+    final large = size >= 24 || (size >= 18.66 && bold);
+    final bar = large ? 3.0 : 4.5;
+    final best = contrast(GameTheme.onGround, backdrop);
+    found.add((
+      text: text,
+      contrast: seen,
+      needed: fills.isEmpty && best < bar ? best : bar,
+    ));
+  }
+  return found;
+}

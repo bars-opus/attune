@@ -1,8 +1,10 @@
-import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/games/data/models/game_session.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/domain/services/truth_or_dare_scoring_service.dart';
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
@@ -10,7 +12,10 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/partner
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class TruthOrDareSessionRouterScreen extends ConsumerWidget {
   const TruthOrDareSessionRouterScreen({super.key, required this.sessionId});
@@ -32,20 +37,20 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
     final userId = ref.watch(currentUserIdProvider);
 
     if (userId == null) {
-      return const Scaffold(
-        body: Center(child: Text('Please sign in to continue.')),
+      return const _StatusScreen(
+        icon: Icons.lock_outline_rounded,
+        title: 'Please sign in to continue.',
       );
     }
 
     return sessionAsync.when(
-      loading:
-          () =>
-              const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (error, _) => Scaffold(body: Center(child: Text('Error: $error'))),
+      loading: () => const _LoadingScreen(),
+      error: (_, __) => const _ErrorScreen(),
       data: (session) {
         if (session == null) {
-          return const Scaffold(
-            body: Center(child: Text('Session not found.')),
+          return const _StatusScreen(
+            icon: Icons.search_off_rounded,
+            title: 'Session not found.',
           );
         }
 
@@ -55,25 +60,18 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
         );
 
         return partnerNameAsync.when(
-          loading:
-              () => const Scaffold(
-                body: Center(child: CircularProgressIndicator()),
-              ),
-          error:
-              (error, _) =>
-                  Scaffold(body: Center(child: Text('Error: $error'))),
+          loading: () => const _LoadingScreen(),
+          error: (_, __) => const _ErrorScreen(),
           data: (partnerName) {
             return membersAsync.when(
-              loading:
-                  () => const Scaffold(
-                    body: Center(child: CircularProgressIndicator()),
-                  ),
-              error:
-                  (error, _) =>
-                      Scaffold(body: Center(child: Text('Error: $error'))),
+              loading: () => const _LoadingScreen(),
+              error: (_, __) => const _ErrorScreen(),
               data: (members) {
                 final isPartnerA = userId == members.userA;
                 final isInitiator = userId == session.initiatorId;
+                // The stand-in the embedded screens are handed today; each
+                // shows it as "your partner" through
+                // GameStrings.partnerLabel, which knows it as no name.
                 final resolvedPartnerName = partnerName ?? 'Partner';
 
                 if (session.status == 'invited') {
@@ -123,37 +121,15 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                 }
 
                 if (session.status == 'abandoned') {
-                  return Scaffold(
-                    appBar: AppBar(title: const Text('Truth or Dare')),
-                    body: Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(Spacing.lg.w),
-                        child: SemanticContainerWidget(
-                          title: 'Session expired',
-                          content:
-                              'This session is no longer active. Start a new game when you are both ready.',
-                          icon: Icons.hourglass_disabled_outlined,
-                          backgroundColor:
-                              Theme.of(
-                                context,
-                              ).colorScheme.surfaceContainerHighest,
-                          borderColor: Theme.of(
-                            context,
-                          ).colorScheme.outline.withValues(alpha: 0.3),
-                          iconColor: Theme.of(context).colorScheme.onSurface,
-                          textTheme: Theme.of(context).textTheme,
-                          child: Padding(
-                            padding: EdgeInsets.only(top: Spacing.md.h),
-                            child: AppButton(
-                              label: 'Back to games',
-                              onPressed: () {
-                                context.pushReplacementNamed('truthOrDareGame');
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  return _StatusScreen(
+                    icon: Icons.hourglass_disabled_outlined,
+                    title: 'Session expired',
+                    message:
+                        'This session is no longer active. Start a new game whenever you like.',
+                    actionLabel: 'Back to games',
+                    onAction: () {
+                      context.pushReplacementNamed('truthOrDareGame');
+                    },
                   );
                 }
 
@@ -161,13 +137,8 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                   truthOrDareSessionRoundsProvider(session.id),
                 );
                 return roundsAsync.when(
-                  loading:
-                      () => const Scaffold(
-                        body: Center(child: CircularProgressIndicator()),
-                      ),
-                  error:
-                      (error, _) =>
-                          Scaffold(body: Center(child: Text('Error: $error'))),
+                  loading: () => const _LoadingScreen(),
+                  error: (_, __) => const _ErrorScreen(),
                   data:
                       (rounds) => _buildActiveFlow(
                         context: context,
@@ -407,28 +378,17 @@ class _WaitingForRevealScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Truth or Dare • Round $roundNumber/$totalRounds'),
-      ),
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.all(Spacing.lg.w),
-          child: SemanticContainerWidget(
-            title: '$partnerName is up',
-            content:
-                '$partnerName is about to flip the card and see '
-                'whether they got a truth or a dare.',
-            icon: Icons.visibility_outlined,
-            backgroundColor:
-                Theme.of(context).colorScheme.surfaceContainerHighest,
-            borderColor: Theme.of(
-              context,
-            ).colorScheme.outline.withValues(alpha: 0.3),
-            iconColor: Theme.of(context).colorScheme.primary,
-            textTheme: Theme.of(context).textTheme,
-          ),
-        ),
+    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    return TruthOrDareScaffold(
+      roundNumber: roundNumber,
+      totalRounds: totalRounds,
+      child: _Message(
+        icon: Icons.visibility_outlined,
+        title: '$partner is up',
+        message:
+            '$partner is about to flip the card and see '
+            'whether they got a truth or a dare.',
+        below: const TruthOrDareWaitingMark(),
       ),
     );
   }
@@ -442,32 +402,19 @@ class _InviteSentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Invitation sent')),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Invitation sent to $partnerName',
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.lg.h),
-            const CircularProgressIndicator(),
-            Gap(Spacing.lg.h),
-            AppButton(
-              label: 'Cancel invitation',
-              onPressed: onCancel,
-              customColor:
-                  Theme.of(context).colorScheme.surfaceContainerHighest,
-              textColor: Theme.of(context).colorScheme.onSurface,
-            ),
-          ],
+    return TruthOrDareScaffold(
+      title: 'Invitation sent',
+      bottom: SizedBox(
+        width: double.infinity,
+        child: GameSecondaryButton(
+          label: 'Cancel invitation',
+          onTap: onCancel,
         ),
+      ),
+      child: _Message(
+        icon: Icons.send_rounded,
+        title: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
+        below: const TruthOrDareWaitingMark(),
       ),
     );
   }
@@ -489,48 +436,156 @@ class _InvitationDecisionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isIntimate = tone == 'intimate';
-    return Scaffold(
-      appBar: AppBar(title: const Text('Game invite')),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              '$partnerName invited you to play',
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.md.h),
-            Text(
-              isIntimate
-                  ? 'This tone contains adult content. Do you want to play at this level?'
-                  : 'Truth or Dare • ${tone[0].toUpperCase()}${tone.substring(1)} tone • ~15 minutes',
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.xl.h),
-            AppButton(
-              label: isIntimate ? 'Yes, I’m in' : 'Let’s play!',
-              onPressed: () async => onAccept(),
-              width: double.infinity,
-            ),
-            Gap(Spacing.md.h),
-            AppButton(
-              label:
-                  isIntimate
-                      ? 'Decline — play at Spicy instead'
-                      : 'Maybe later',
-              onPressed: () async => onDecline(),
-              width: double.infinity,
-              customColor:
-                  Theme.of(context).colorScheme.surfaceContainerHighest,
-              textColor: Theme.of(context).colorScheme.onSurface,
-            ),
-          ],
-        ),
+    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    return TruthOrDareScaffold(
+      title: 'Game invite',
+      tone: tone,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TruthOrDarePrimaryAction(
+            label: isIntimate ? 'Yes, I’m in' : 'Let’s play!',
+            icon: Icons.play_arrow_rounded,
+            onPressed: () async => onAccept(),
+          ),
+          const SizedBox(height: 12),
+          GameSecondaryButton(
+            label:
+                isIntimate ? 'Decline — play at Spicy instead' : 'Maybe later',
+            onTap: () async => onDecline(),
+          ),
+        ],
       ),
+      child: _Message(
+        icon:
+            isIntimate
+                ? Icons.nights_stay_rounded
+                : Icons.local_fire_department_rounded,
+        title: '$partner invited you to play',
+        message:
+            isIntimate
+                ? 'This tone contains adult content. Do you want to play at this level?'
+                : 'Truth or Dare • ${truthOrDareToneLabel(tone)} tone • ~15 minutes',
+      ),
+    );
+  }
+}
+
+/// While the game is being read.
+class _LoadingScreen extends StatelessWidget {
+  const _LoadingScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    // The breathing mark, not a spinner: it holds still under reduced
+    // motion, as everything else in the games does.
+    return const TruthOrDareScaffold(
+      child: Center(child: TruthOrDareWaitingMark()),
+    );
+  }
+}
+
+/// A read that failed, in plain words: what the player can do, never the
+/// exception.
+class _ErrorScreen extends StatelessWidget {
+  const _ErrorScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return const _StatusScreen(
+      icon: Icons.cloud_off_rounded,
+      title: 'Something went wrong. Go back and try again.',
+    );
+  }
+}
+
+/// A screen with nothing to play: why, and where to go from here.
+class _StatusScreen extends StatelessWidget {
+  const _StatusScreen({
+    required this.icon,
+    required this.title,
+    this.message,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? message;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return TruthOrDareScaffold(
+      bottom:
+          actionLabel == null || onAction == null
+              ? null
+              : TruthOrDarePrimaryAction(
+                label: actionLabel!,
+                onPressed: onAction,
+              ),
+      child: _Message(icon: icon, title: title, message: message),
+    );
+  }
+}
+
+/// An icon on a dark disc, a heading and a line under it, centred in the
+/// body. White throughout: the upper body is on the game's red, where the
+/// muted ink would not read.
+class _Message extends StatelessWidget {
+  const _Message({
+    required this.icon,
+    required this.title,
+    this.message,
+    this.below,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? message;
+  final Widget? below;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = TruthOrDarePalette.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 76,
+          height: 76,
+          decoration: BoxDecoration(
+            color: palette.panel,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 34, color: palette.ink),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: textTheme.headlineSmall?.copyWith(
+            color: palette.ink,
+            fontWeight: FontWeight.w800,
+            height: 1.2,
+          ),
+        ),
+        if (message != null) ...[
+          const SizedBox(height: 10),
+          Text(
+            message!,
+            textAlign: TextAlign.center,
+            style: textTheme.bodyLarge?.copyWith(
+              color: palette.ink,
+              height: 1.4,
+            ),
+          ),
+        ],
+        if (below != null) ...[const SizedBox(height: 28), below!],
+      ],
     );
   }
 }

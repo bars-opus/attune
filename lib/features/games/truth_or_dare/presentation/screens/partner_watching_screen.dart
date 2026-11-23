@@ -127,11 +127,9 @@ class _PartnerWatchingScreenState extends ConsumerState<PartnerWatchingScreen> {
       scrollable: true,
       // A wait on a partner has no timeout, so there must always be a way
       // out that is not the system back gesture. Losing this was caught
-      // by waiting_screens_exit_test, which exists for exactly that.
-      leading: IconButton(
-        icon: const Icon(Icons.close_rounded),
-        onPressed: _confirmExit,
-      ),
+      // by waiting_screens_exit_test, which exists for exactly that. The
+      // shell's Back asks first.
+      onBack: _confirmExit,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

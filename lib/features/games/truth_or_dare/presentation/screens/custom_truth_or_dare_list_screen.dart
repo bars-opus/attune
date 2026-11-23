@@ -1,8 +1,13 @@
 // lib/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart
 
-import 'package:attune/features/auth/utility/auth_exports.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/custom_truth_or_dare_card.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomTruthOrDareListScreen extends ConsumerStatefulWidget {
   const CustomTruthOrDareListScreen({super.key});
@@ -22,153 +27,117 @@ class _CustomTruthOrDareListScreenState
     });
   }
 
+  Future<void> _openCreate() async {
+    final needsRefresh = await context.pushNamed('customTruthOrDareCreate');
+    if (needsRefresh == true) {
+      ref.invalidate(myCustomTruthOrDareQuestionsProvider);
+      ref.invalidate(partnerCustomTruthOrDareQuestionsProvider);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final palette = TruthOrDarePalette.of(context);
     final customQuestionsAsync = ref.watch(
       myCustomTruthOrDareQuestionsProvider,
     );
-    final partnerName = ref.watch(partnerNameProvider).valueOrNull ?? 'Partner';
+    // "Your partner" when the name is not known, never "Partner".
+    final partnerName = GameStrings.partnerLabel(
+      ref.watch(partnerNameProvider).valueOrNull,
+      sentenceStart: true,
+    );
 
     return DefaultTabController(
       length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Custom questions'),
-          bottom: TabBar(
-            tabs: [
-              const Tab(text: 'My questions'),
-              Tab(text: "$partnerName's questions"),
-            ],
-            indicatorColor: colorScheme.primary,
-            labelColor: colorScheme.primary,
-          ),
+      child: TruthOrDareScaffold(
+        title: 'Your prompts',
+        bottom: TruthOrDarePrimaryAction(
+          label: 'Write a question',
+          icon: Icons.add_rounded,
+          onPressed: _openCreate,
         ),
-        floatingActionButton: AppFab(
-          icon: Icons.add,
-          onPressed: () async {
-            final needsRefresh = await context.pushNamed(
-              'customTruthOrDareCreate',
-            );
-            if (needsRefresh == true) {
-              ref.invalidate(myCustomTruthOrDareQuestionsProvider);
-              ref.invalidate(partnerCustomTruthOrDareQuestionsProvider);
-            }
-          },
-        ),
-        body: TabBarView(
+        child: Column(
           children: [
-            // My questions tab
-            customQuestionsAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, stack) => Center(child: Text('Error: $error')),
-              data: (questions) {
-                if (questions.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.edit_note_outlined,
-                          size: 64,
-                          color: Colors.grey,
-                        ),
-                        Gap(Spacing.md.h),
-                        Text(
-                          'No custom questions yet',
-                          style: textTheme.titleMedium,
-                        ),
-                        Gap(Spacing.sm.h),
-                        Text(
-                          'Create your own Truth or Dare questions\nfor you and your partner',
-                          textAlign: TextAlign.center,
-                          style: textTheme.bodyMedium,
-                        ),
-                        Gap(Spacing.lg.h),
-                        AppButton(
-                          label: 'Create your first question',
-                          onPressed: () async {
-                            final needsRefresh = await context.pushNamed(
-                              'customTruthOrDareCreate',
+            Container(
+              height: 46,
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: palette.panel,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: palette.line),
+              ),
+              child: TabBar(
+                dividerColor: Colors.transparent,
+                indicatorSize: TabBarIndicatorSize.tab,
+                indicator: BoxDecoration(
+                  color: palette.ink,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                labelColor: palette.canvas,
+                unselectedLabelColor: palette.mutedInk,
+                // From the theme, so the labels keep its font: a bare style
+                // here would replace it.
+                labelStyle: Theme.of(
+                  context,
+                ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
+                unselectedLabelStyle: Theme.of(
+                  context,
+                ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                tabs: [
+                  const Tab(text: 'Mine'),
+                  Tab(
+                    child: Text(
+                      partnerName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  // My questions tab
+                  _PromptDeck(
+                    questions: customQuestionsAsync,
+                    emptyIcon: Icons.edit_note_outlined,
+                    emptyTitle: 'No custom questions yet',
+                    emptyMessage:
+                        'Create your own Truth or Dare questions for you and your partner.',
+                    itemBuilder:
+                        (question) => CustomTruthOrDareCard(
+                          question: question,
+                          isOwnQuestion: true,
+                          onDeleted: () {
+                            ref.invalidate(
+                              myCustomTruthOrDareQuestionsProvider,
                             );
-                            if (needsRefresh == true) {
-                              ref.invalidate(
-                                myCustomTruthOrDareQuestionsProvider,
-                              );
-                            }
+                          },
+                          onPrivacyChanged: () {
+                            ref.invalidate(
+                              myCustomTruthOrDareQuestionsProvider,
+                            );
+                            ref.invalidate(
+                              partnerCustomTruthOrDareQuestionsProvider,
+                            );
+                          },
+                          onSharedChanged: () {
+                            // For future community sharing
                           },
                         ),
-                      ],
+                  ),
+                  // Partner's questions tab
+                  _PromptDeck(
+                    questions: ref.watch(
+                      partnerCustomTruthOrDareQuestionsProvider,
                     ),
-                  );
-                }
-
-                return ListView.builder(
-                  padding: EdgeInsets.all(Spacing.md.w),
-                  itemCount: questions.length,
-                  itemBuilder: (context, index) {
-                    final question = questions[index];
-                    return CustomTruthOrDareCard(
-                      question: question,
-                      isOwnQuestion: true,
-                      onDeleted: () {
-                        ref.invalidate(myCustomTruthOrDareQuestionsProvider);
-                      },
-                      onPrivacyChanged: () {
-                        ref.invalidate(myCustomTruthOrDareQuestionsProvider);
-                        ref.invalidate(
-                          partnerCustomTruthOrDareQuestionsProvider,
-                        );
-                      },
-                      onSharedChanged: () {
-                        // For future community sharing
-                      },
-                    );
-                  },
-                );
-              },
-            ),
-            // Partner's questions tab
-            ref
-                .watch(partnerCustomTruthOrDareQuestionsProvider)
-                .when(
-                  loading:
-                      () => const Center(child: CircularProgressIndicator()),
-                  error: (error, stack) => Center(child: Text('Error: $error')),
-                  data: (questions) {
-                    if (questions.isEmpty) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.person_outline,
-                              size: 64,
-                              color: Colors.grey,
-                            ),
-                            Gap(Spacing.md.h),
-                            Text(
-                              'No shared questions yet',
-                              style: textTheme.titleMedium,
-                            ),
-                            Gap(Spacing.sm.h),
-                            Text(
-                              "$partnerName hasn't shared any custom questions yet.",
-                              textAlign: TextAlign.center,
-                              style: textTheme.bodyMedium,
-                            ),
-                          ],
-                        ),
-                      );
-                    }
-
-                    return ListView.builder(
-                      padding: EdgeInsets.all(Spacing.md.w),
-                      itemCount: questions.length,
-                      itemBuilder: (context, index) {
-                        final question = questions[index];
-                        return CustomTruthOrDareCard(
+                    emptyIcon: Icons.person_outline,
+                    emptyTitle: 'No shared questions yet',
+                    emptyMessage: '$partnerName has not shared a question yet.',
+                    itemBuilder:
+                        (question) => CustomTruthOrDareCard(
                           question: question,
                           isOwnQuestion: false,
                           onReported: () {
@@ -183,11 +152,113 @@ class _CustomTruthOrDareListScreenState
                               partnerCustomTruthOrDareQuestionsProvider,
                             );
                           },
-                        );
-                      },
-                    );
-                  },
+                        ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One tab's prompts, or why there are none.
+class _PromptDeck extends StatelessWidget {
+  const _PromptDeck({
+    required this.questions,
+    required this.emptyIcon,
+    required this.emptyTitle,
+    required this.emptyMessage,
+    required this.itemBuilder,
+  });
+
+  final AsyncValue<List<CustomTruthOrDareQuestion>> questions;
+  final IconData emptyIcon;
+  final String emptyTitle;
+  final String emptyMessage;
+  final Widget Function(CustomTruthOrDareQuestion question) itemBuilder;
+
+  @override
+  Widget build(BuildContext context) {
+    return questions.when(
+      loading:
+          () => const Center(
+            // Holds still under reduced motion, unlike a spinner.
+            child: TruthOrDareWaitingMark(),
+          ),
+      error:
+          (_, __) => const _DeckMessage(
+            icon: Icons.cloud_off_rounded,
+            title: 'Something went wrong. Go back and try again.',
+          ),
+      data: (items) {
+        if (items.isEmpty) {
+          return _DeckMessage(
+            icon: emptyIcon,
+            title: emptyTitle,
+            message: emptyMessage,
+          );
+        }
+        return ListView.separated(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: 12),
+          itemCount: items.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          itemBuilder: (_, index) => itemBuilder(items[index]),
+        );
+      },
+    );
+  }
+}
+
+class _DeckMessage extends StatelessWidget {
+  const _DeckMessage({required this.icon, required this.title, this.message});
+
+  final IconData icon;
+  final String title;
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = TruthOrDarePalette.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: palette.panel,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 30, color: palette.ink),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: textTheme.titleMedium?.copyWith(
+                color: palette.ink,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            if (message != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                message!,
+                textAlign: TextAlign.center,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: palette.ink,
+                  height: 1.4,
                 ),
+              ),
+            ],
           ],
         ),
       ),

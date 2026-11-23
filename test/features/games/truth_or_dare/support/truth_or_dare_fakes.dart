@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MockTruthOrDareRepository extends Mock implements TruthOrDareRepository {}
 
@@ -58,6 +59,77 @@ TruthOrDareRound truthOrDareRound({
     activePartnerId: activePartnerId,
     bothAnswered: bothAnswered,
   );
+}
+
+/// One of a player's own prompts, as the server returns one: a shared
+/// truth unless told otherwise.
+CustomTruthOrDareQuestion customTruthOrDarePrompt({
+  String id = 'c1',
+  String userId = 'user-a',
+  String questionType = 'truth',
+  String content = 'What is a small thing I do that you love?',
+  String tone = 'romantic',
+  bool isPrivate = false,
+  int timesUsed = 2,
+}) {
+  return CustomTruthOrDareQuestion(
+    id: id,
+    userId: userId,
+    questionType: questionType,
+    content: content,
+    tone: tone,
+    isPrivate: isPrivate,
+    timesUsed: timesUsed,
+    createdAt: DateTime.utc(2026, 11, 1),
+  );
+}
+
+/// A finished game as the history reads one.
+Map<String, dynamic> truthOrDareHistoryRow({
+  String id = 'h1',
+  String tone = 'playful',
+  DateTime? on,
+  int truths = 6,
+  int dares = 4,
+}) {
+  return {
+    'id': id,
+    'created_at': (on ?? DateTime(2026, 11, 14, 20)).toIso8601String(),
+    'tone': tone,
+    'truths_count': truths,
+    'dares_count': dares,
+  };
+}
+
+class MockSupabaseClient extends Mock implements SupabaseClient {}
+
+class _MockQueryBuilder extends Mock implements SupabaseQueryBuilder {}
+
+class _MockStreamFilterBuilder extends Mock
+    implements SupabaseStreamFilterBuilder {}
+
+class _MockStreamBuilder extends Mock implements SupabaseStreamBuilder {}
+
+/// A client whose round stream (`from(...).stream(...).eq(...)`) never
+/// sends anything: the partner-watching screen subscribes to one, and a
+/// test of its way out does not need the partner to finish.
+SupabaseClient silentRoundStreamClient() {
+  final client = MockSupabaseClient();
+  final query = _MockQueryBuilder();
+  final filter = _MockStreamFilterBuilder();
+  final stream = _MockStreamBuilder();
+  when(() => client.from(any())).thenAnswer((_) => query);
+  when(
+    () => query.stream(primaryKey: any(named: 'primaryKey')),
+  ).thenAnswer((_) => filter);
+  when(() => filter.eq(any(), any())).thenAnswer((_) => stream);
+  when(() => stream.listen(any())).thenAnswer(
+    (invocation) => const Stream<SupabaseStreamEvent>.empty().listen(
+      invocation.positionalArguments.first
+          as void Function(SupabaseStreamEvent)?,
+    ),
+  );
+  return client;
 }
 
 /// Answers createSession with a session in the tone asked for. Its id is
