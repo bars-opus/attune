@@ -22,6 +22,7 @@ DECLARE
   v_result jsonb;
   v_a text;
   v_b text;
+  v_revealed timestamptz;
 BEGIN
   INSERT INTO public.relationships(user_a, user_b, status)
   VALUES (a, b, 'active') RETURNING id INTO v_rel;
@@ -134,6 +135,10 @@ BEGIN
     RAISE EXCEPTION
       'CONTRACT VIOLATED: completing a turn wrote the partner''s column (got %)', v_b;
   END IF;
+  IF (SELECT revealed_at FROM public.game_session_rounds WHERE id = v_round) IS NULL THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the turn player''s answer completed the round without setting revealed_at';
+  END IF;
 
   -- The other player's answer does not complete the turn player's round.
   INSERT INTO public.game_session_rounds(session_id, round_number, active_partner_id)
@@ -154,6 +159,24 @@ BEGIN
      IS DISTINCT FROM false THEN
     RAISE EXCEPTION
       'CONTRACT VIOLATED: the other player''s answer marked the turn player''s round row complete';
+  END IF;
+
+  -- The other player sending again does not close the turn player's
+  -- round either: only the turn player's resend heals a round.
+  v_result := public.submit_truth_or_dare_answer(v_round, 'Still not my turn.');
+  IF v_result->>'existing' IS DISTINCT FROM 'true' THEN
+    RAISE EXCEPTION
+      'the other player''s resend was not idempotent: %', v_result;
+  END IF;
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM false THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the other player''s resend closed the turn player''s round (result %)',
+      v_result;
+  END IF;
+  IF (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round)
+     IS DISTINCT FROM false THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: the other player''s resend marked the turn player''s round row complete';
   END IF;
 
   -- A round left open by the old rule closes when its turn player sends
@@ -184,6 +207,84 @@ BEGIN
   IF v_a IS DISTINCT FROM 'Before.' THEN
     RAISE EXCEPTION
       'CONTRACT VIOLATED: closing a stuck round replaced the stored answer (got %)', v_a;
+  END IF;
+  IF (SELECT revealed_at FROM public.game_session_rounds WHERE id = v_round) IS NULL THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: closing a stuck round did not set revealed_at';
+  END IF;
+
+  -- Closing a stuck round keeps a reveal time it already has.
+  v_revealed := '2026-09-01 12:00:00+00';
+  INSERT INTO public.game_session_rounds(
+    session_id, round_number, active_partner_id, answer_a, both_answered, revealed_at
+  )
+  VALUES (v_session, 5, a, 'Before.', false, v_revealed) RETURNING id INTO v_round;
+
+  v_result := public.submit_truth_or_dare_answer(v_round, 'Again.');
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM true THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: a stuck round with a reveal time did not close on its turn player''s resend (result %)',
+      v_result;
+  END IF;
+  IF (SELECT revealed_at FROM public.game_session_rounds WHERE id = v_round)
+     IS DISTINCT FROM v_revealed THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: closing a stuck round replaced its existing revealed_at';
+  END IF;
+
+  -- A round with no turn player keeps the two-answer rule: its first
+  -- answerer sending again does not close it.
+  INSERT INTO public.game_session_rounds(session_id, round_number)
+  VALUES (v_session, 6) RETURNING id INTO v_round;
+
+  v_result := public.submit_truth_or_dare_answer(v_round, 'First.');
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM false THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: one answer completed a round with no turn player (result %)',
+      v_result;
+  END IF;
+  v_result := public.submit_truth_or_dare_answer(v_round, 'First, again.');
+  IF v_result->>'existing' IS DISTINCT FROM 'true' THEN
+    RAISE EXCEPTION
+      'a resend on a round with no turn player was not idempotent: %', v_result;
+  END IF;
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM false THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: a resend closed a round with no turn player (result %)',
+      v_result;
+  END IF;
+  IF (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round)
+     IS DISTINCT FROM false THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: a resend marked a round with no turn player complete';
+  END IF;
+
+  -- The rule holds for user_b as the turn player too: b's answer
+  -- completes b's round and writes only b's column.
+  INSERT INTO public.game_session_rounds(session_id, round_number, active_partner_id)
+  VALUES (v_session, 7, b) RETURNING id INTO v_round;
+
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  v_result := public.submit_truth_or_dare_answer(v_round, 'Done, from b.');
+  IF (v_result->>'both_answered')::boolean IS DISTINCT FROM true THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: user_b''s answer did not complete user_b''s turn (result %)',
+      v_result;
+  END IF;
+  IF (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round)
+     IS DISTINCT FROM true THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: user_b''s answer did not mark user_b''s round row complete';
+  END IF;
+  SELECT answer_a, answer_b INTO v_a, v_b
+  FROM public.game_session_rounds WHERE id = v_round;
+  IF v_a IS NOT NULL THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: completing user_b''s turn wrote user_a''s column (got %)', v_a;
+  END IF;
+  IF v_b IS DISTINCT FROM 'Done, from b.' THEN
+    RAISE EXCEPTION 'user_b''s turn answer was not stored, got %', v_b;
   END IF;
 END $$;
 
