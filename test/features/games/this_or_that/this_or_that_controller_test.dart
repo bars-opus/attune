@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/game_test_support.dart';
@@ -420,6 +421,98 @@ void main() {
 
       verify(() => repository.sendReminder('s1', 'user-a')).called(1);
       expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+    });
+
+    testWidgets('a nudge that was sent is not offered again', (tester) async {
+      // The server refuses a second within four hours: offered again, it
+      // would only say it could not be sent.
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpProbe(tester);
+      // The control: before any send, it is offered.
+      expect(seen.canRemind, isTrue);
+
+      await thisOrThatController.onRemind(probeContext, probeRef, seen);
+      await tester.pump();
+
+      expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+      expect(seen.status, GameLandingStatus.waiting);
+      expect(seen.canRemind, isFalse);
+    });
+
+    testWidgets('on the page, a sent nudge takes its button away', (
+      tester,
+    ) async {
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpPage(tester);
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+
+      await tester.tap(find.text('Send a reminder'));
+      await tester.pumpAndSettle();
+
+      verify(() => repository.sendReminder('s1', 'user-a')).called(1);
+      expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+      // The control is the tap above, on the button this looks for.
+      expect(find.text('Send a reminder'), findsNothing);
+    });
+
+    testWidgets('a nudge that failed is still offered', (tester) async {
+      when(
+        () => repository.sendReminder(any(), any()),
+      ).thenThrow(Exception('offline'));
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpProbe(tester);
+      expect(seen.canRemind, isTrue);
+
+      await thisOrThatController.onRemind(probeContext, probeRef, seen);
+      await tester.pump();
+
+      expect(find.text('The reminder could not be sent yet.'), findsOneWidget);
+      expect(seen.canRemind, isTrue);
+    });
+
+    testWidgets('a nudge sent as the page closes is not reported as failed', (
+      tester,
+    ) async {
+      final sending = Completer<bool>();
+      when(
+        () => repository.sendReminder(any(), any()),
+      ).thenAnswer((_) => sending.future);
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpProbe(tester);
+      expect(seen.canRemind, isTrue);
+
+      final reminding = thisOrThatController.onRemind(
+        probeContext,
+        probeRef,
+        seen,
+      );
+      await tester.pump();
+      // The page goes while the nudge is on its way; the app stays.
+      GoRouter.of(probeContext).go('/games');
+      await tester.pumpAndSettle();
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      sending.complete(true);
+      await reminding;
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('The reminder could not be sent yet.'), findsNothing);
     });
 
     group('the nudge\'s buzz follows the game\'s Vibration switch', () {

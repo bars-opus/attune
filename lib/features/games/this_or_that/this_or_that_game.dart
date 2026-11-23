@@ -43,6 +43,18 @@ final GameDefinition thisOrThatGame = GameDefinition(
   controller: const ThisOrThatController(),
 );
 
+/// How long the server refuses a second nudge for the same game.
+const Duration _nudgeGap = Duration(hours: 4);
+
+/// When a nudge was last sent from the landing page, by session id.
+///
+/// In memory only: the server refuses a second nudge within [_nudgeGap],
+/// so offering one sooner would only end in "could not be sent" for
+/// something that worked.
+final _nudgeSentProvider = StateProvider.family<DateTime?, String>(
+  (ref, sessionId) => null,
+);
+
 /// Reads the couple's This or That game and gets a player into it.
 class ThisOrThatController extends GameController {
   const ThisOrThatController();
@@ -110,8 +122,13 @@ class ThisOrThatController extends GameController {
     );
   }
 
-  /// Whether the waiting screen would offer a nudge right now.
+  /// Whether the waiting screen would offer a nudge right now, and none
+  /// went from this page within the server's gap.
   bool _canRemind(WidgetRef ref, ThisOrThatSession session) {
+    final sent = ref.watch(_nudgeSentProvider(session.id));
+    if (sent != null && DateTime.now().difference(sent) < _nudgeGap) {
+      return false;
+    }
     final viewerId = ref.watch(currentUserIdProvider);
     final members =
         ref
@@ -170,9 +187,15 @@ class ThisOrThatController extends GameController {
     final messenger = ScaffoldMessenger.of(context);
     final name = state.partnerName?.trim();
     final partnerName = name == null || name.isEmpty ? 'your partner' : name;
+    // Read before the wait: the page, and its ref, may be gone after it.
+    final sent = ref.read(_nudgeSentProvider(sessionId).notifier);
     try {
       ref.invalidate(sendReminderProvider(sessionId));
       await ref.read(sendReminderProvider(sessionId).future);
+      sent.state = DateTime.now();
+      // Sent, whatever happens to the page: one that has gone reports
+      // nothing, rather than a failure.
+      if (!context.mounted) return;
       // A tap felt and no sound: no game event is that alone, so the gear's
       // Vibration switch is asked here.
       if (ref.read(gamePrefsProvider).haptics) {
