@@ -20,7 +20,11 @@ class ThisOrThatCustomListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = ThisOrThatPalette.of(context);
-    final partnerName = ref.watch(partnerNameProvider).valueOrNull ?? 'Partner';
+    // "Your partner" when the name is not known, never "Partner".
+    final partnerName = thisOrThatPartnerLabel(
+      ref.watch(partnerNameProvider).valueOrNull,
+      sentenceStart: true,
+    );
 
     return DefaultTabController(
       length: 2,
