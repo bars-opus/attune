@@ -784,7 +784,7 @@ void main() {
       expect(find.text('Waiting for Ama'), findsOneWidget);
     });
 
-    testWidgets('a re-read of a game in progress shows no tone rows', (
+    testWidgets('a re-read of a game in progress keeps its state', (
       tester,
     ) async {
       sessions = [thisOrThatSession()];
@@ -798,16 +798,122 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(seen.status, GameLandingStatus.loading);
+      expect(reads, 2, reason: 'the re-read is out');
+      expect(seen.status, GameLandingStatus.yourTurn);
       expect(seen.sessionId, 's1');
+      expect(seen.caption, 'Round 3 of 10');
       expect(titles(), ['Your questions', 'Past games', 'From the community']);
 
-      // The control: a first read, with no game before it, draws the tones.
+      // The control: once the read says there is no game, the tones come.
       holdSession!.complete(null);
       holdSession = null;
       await tester.pumpAndSettle();
       expect(seen.status, GameLandingStatus.fresh);
       expect(titles(), contains('Connecting'));
+    });
+
+    testWidgets('a re-read with no game known is loading, its tones inert', (
+      tester,
+    ) async {
+      await pumpProbe(tester);
+      expect(seen.status, GameLandingStatus.fresh);
+      // The control: the tone rows are live before the re-read.
+      final before = thisOrThatController.entries(probeContext, probeRef, seen);
+      expect(before, isNotEmpty);
+      expect(before.first.title, 'Connecting');
+      expect(before.first.onTap, isNotNull);
+
+      holdSession = Completer<ThisOrThatSession?>();
+      thisOrThatController.onResume(probeRef);
+      await tester.pump();
+      await tester.pump();
+
+      expect(seen.status, GameLandingStatus.loading);
+      expect(seen.sessionId, isNull);
+      final during = thisOrThatController.entries(probeContext, probeRef, seen);
+      final tones = during.where((entry) => entry.subtitle != null).toList();
+      expect(tones, hasLength(5));
+      for (final tone in tones) {
+        expect(tone.onTap, isNull, reason: tone.title);
+      }
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('on the page, your turn and its round stay drawn while it '
+        're-reads', (tester) async {
+      sessions = [thisOrThatSession()];
+      cards = {'s1': _card('active')};
+      await pumpPage(tester);
+      expect(find.text('Your turn'), findsOneWidget);
+      expect(find.text('ROUND 3 OF 10'), findsOneWidget);
+
+      // A partner's move: the session is read again, and the read stalls.
+      holdSession = Completer<ThisOrThatSession?>();
+      events.add(null);
+      for (var frame = 0; frame < 4; frame++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(find.text('Your turn'), findsOneWidget, reason: 'frame $frame');
+        expect(find.text('ROUND 3 OF 10'), findsOneWidget);
+        expect(find.text('Play'), findsNothing);
+        expect(find.textContaining('Connecting'), findsNothing);
+      }
+      expect(reads, 2, reason: 'the re-read is out');
+      expect(
+        tester.widget<GamePrimaryButton>(find.byType(GamePrimaryButton)).onTap,
+        isNotNull,
+      );
+
+      // The control: a read that finds no game brings Play and the tones.
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      expect(find.text('Play'), findsOneWidget);
+      expect(find.text('ROUND 3 OF 10'), findsNothing);
+    });
+
+    testWidgets('on the page, a game waiting on Ama keeps its rows while it '
+        're-reads', (tester) async {
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = [
+        GameRound(
+          id: 'r3',
+          sessionId: 's1',
+          roundNumber: 3,
+          hasAnswerA: true,
+          hasAnswerB: false,
+          answerASubmittedAt: DateTime.now().subtract(const Duration(hours: 3)),
+          bothAnswered: false,
+        ),
+      ];
+      await pumpPage(tester);
+      // Before the re-read: what must still be there during it.
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+      expect(find.text('Send a reminder'), findsOneWidget);
+      expect(find.text('1. Open game'), findsOneWidget);
+
+      holdSession = Completer<ThisOrThatSession?>();
+      events.add(null);
+      for (var frame = 0; frame < 4; frame++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(find.text('Waiting for Ama'), findsOneWidget);
+        expect(find.text('Send a reminder'), findsOneWidget);
+        expect(find.text('1. Open game'), findsOneWidget);
+      }
+      expect(reads, 2, reason: 'the re-read is out');
+
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('opened:thisOrThatSessionRouter:s1'), findsOneWidget);
+
+      holdSession!.complete(thisOrThatSession());
+      holdSession = null;
+      await tester.pumpAndSettle();
     });
   });
 

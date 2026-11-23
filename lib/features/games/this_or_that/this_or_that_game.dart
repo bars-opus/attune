@@ -68,16 +68,13 @@ class ThisOrThatController extends GameController {
     });
 
     final active = ref.watch(activeThisOrThatSessionProvider);
-    // Any read in flight is loading, a re-read included (coming back from
-    // the game, a partner's move): what the last read said may be out of
-    // date, and a tone row drawn live from it could start a second game.
-    // A game the last read found keeps its id, so the page still knows one
-    // is under way.
-    if (active.isLoading) {
-      return GameLandingState(
-        status: GameLandingStatus.loading,
-        sessionId: active.valueOrNull?.id,
-      );
+    // A game the last read found keeps its state through a re-read (coming
+    // back, a partner's move), as the hub and the legacy games do: its
+    // button, round and rows stay drawn. Only a read in flight that knows
+    // of no game is loading, because only then are tone rows drawn, and a
+    // live one from an out-of-date read could start a second game.
+    if (active.isLoading && active.valueOrNull == null) {
+      return const GameLandingState(status: GameLandingStatus.loading);
     }
     if (!active.hasValue) {
       // A failed read is a fresh start, not a dead button: the game's own
