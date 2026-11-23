@@ -209,6 +209,93 @@ void main() {
       expect(seen.partnerName, 'Ama');
     });
 
+    group('a card that never arrives', () {
+      // Offline, the card's stream reports nothing at all: no value and no
+      // error. A disabled Play forever would shut the player out.
+      testWidgets('lets the player in once the wait is over', (tester) async {
+        await pumpLanding(tester);
+        expect(sessionCardPatience, const Duration(seconds: 6));
+
+        await tester.pump(const Duration(seconds: 5));
+        expect(seen.status, GameLandingStatus.loading);
+        expect(seen.sessionId, 's1');
+
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump();
+        expect(seen.status, GameLandingStatus.yourTurn);
+        expect(seen.sessionId, 's1');
+        expect(seen.partnerName, 'Ama');
+      });
+
+      testWidgets('a card in time is the state, and nothing flips later', (
+        tester,
+      ) async {
+        // The control for the test above: the wait only stands in for a
+        // card that has not come.
+        await pumpLanding(tester);
+
+        await tester.pump(const Duration(seconds: 2));
+        cards.add(card(status: 'invited'));
+        // The card, then the frame that draws it.
+        await tester.pump();
+        await tester.pump();
+        expect(seen.status, GameLandingStatus.waiting);
+
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pump();
+        expect(seen.status, GameLandingStatus.waiting);
+        expect(seen.sessionId, 's1');
+      });
+
+      testWidgets('a card that comes after the wait replaces it at once', (
+        tester,
+      ) async {
+        await pumpLanding(tester);
+
+        await tester.pump(const Duration(seconds: 7));
+        await tester.pump();
+        expect(seen.status, GameLandingStatus.yourTurn);
+
+        await tester.pump(const Duration(seconds: 1));
+        cards.add(card(status: 'invited'));
+        // The card, then the frame that draws it.
+        await tester.pump();
+        await tester.pump();
+        expect(seen.status, GameLandingStatus.waiting);
+        expect(seen.sessionId, 's1');
+      });
+
+      testWidgets('a signed-out viewer stays loading', (tester) async {
+        useSurface(tester, phone);
+        cards = StreamController<GameCardState?>();
+        addTearDown(cards.close);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              currentUserIdProvider.overrideWithValue(null),
+              gamePartnerNameProvider.overrideWith((ref) async => 'Ama'),
+              gameCardProvider.overrideWith((ref, id) => cards.stream),
+            ],
+            child: Consumer(
+              builder: (context, ref, _) {
+                seen = watchSessionLanding(
+                  ref,
+                  sessionId: 's1',
+                  initiatorId: 'me',
+                );
+                return const SizedBox();
+              },
+            ),
+          ),
+        );
+
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pump();
+        // The control is "lets the player in once the wait is over".
+        expect(seen.status, GameLandingStatus.loading);
+      });
+    });
+
     testWidgets('a card that fails to load still lets the player in', (
       tester,
     ) async {

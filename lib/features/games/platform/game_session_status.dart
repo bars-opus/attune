@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
@@ -59,15 +61,36 @@ GameLandingStatus _status(
   }
 }
 
+/// How long a session's card may take before the page lets the player in
+/// anyway. A wait, not an animation: it is not shortened by reduced motion.
+const Duration sessionCardPatience = Duration(seconds: 6);
+
+/// Completes once a session's card has been waited for [sessionCardPatience].
+///
+/// Watched only while that card is on its way: the card's stream reports
+/// nothing at all when offline, neither a value nor an error, and a page
+/// waiting on it would show a disabled button forever. A timer the page
+/// stops watching is cancelled with it.
+final _cardPatienceProvider = FutureProvider.autoDispose.family<void, String>((
+  ref,
+  sessionId,
+) {
+  final waited = Completer<void>();
+  final timer = Timer(sessionCardPatience, waited.complete);
+  ref.onDispose(timer.cancel);
+  return waited.future;
+});
+
 /// Watches one session live.
 ///
 /// Only a card still on its way, or a signed-out viewer, is
 /// GameLandingStatus.loading (with the sessionId set). A card that resolves
-/// to null (no such row), or fails with no earlier value, is
-/// GameLandingStatus.yourTurn with the sessionId and the partner's name when
-/// known: a disabled button would shut the player out, and the game's own
-/// screen handles a missing session. A failure after a card arrived keeps
-/// showing that card.
+/// to null (no such row), fails with no earlier value, or has not come
+/// within [sessionCardPatience], is GameLandingStatus.yourTurn with the
+/// sessionId and the partner's name when known: a disabled button would
+/// shut the player out, and the game's own screen handles a missing
+/// session. A card that comes after the wait replaces it at once. A failure
+/// after a card arrived keeps showing that card.
 GameLandingState watchSessionLanding(
   WidgetRef ref, {
   required String sessionId,
@@ -77,7 +100,10 @@ GameLandingState watchSessionLanding(
   final cardValue = ref.watch(gameCardProvider(sessionId));
   // The name is not waited for: the button falls back to "your partner".
   final partnerName = ref.watch(gamePartnerNameProvider).valueOrNull;
-  if (viewerId == null || (!cardValue.hasValue && !cardValue.hasError)) {
+  final cardOnItsWay = !cardValue.hasValue && !cardValue.hasError;
+  if (viewerId == null ||
+      (cardOnItsWay &&
+          !ref.watch(_cardPatienceProvider(sessionId)).hasValue)) {
     return GameLandingState(
       status: GameLandingStatus.loading,
       sessionId: sessionId,
