@@ -1,6 +1,7 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/community/presentation/widgets/community_questions_entry.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_dare.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
@@ -21,65 +22,17 @@ class _TruthOrDareToneSelectorScreenState
   String _selectedTone = 'connecting';
   bool _isStarting = false;
 
-  static const _tones = [
-    ('connecting', 'Connecting', '💙'),
-    ('romantic', 'Romantic', '❤️'),
-    ('playful', 'Playful', '😄'),
-    ('spicy', 'Spicy', '🔥'),
-    ('intimate', 'Intimate', '🌙'),
-  ];
-
   Future<void> _startGame() async {
     if (_isStarting) return;
-
-    final messenger = ScaffoldMessenger.of(context);
-    final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-
-    if (relationshipId == null) {
-      if (!mounted) return;
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Games unlock only for an active relationship.'),
-        ),
-      );
-      return;
-    }
-
-    if (_selectedTone == 'intimate') {
-      if (!mounted) return;
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder:
-            (context) => AlertDialog(
-              title: const Text('Intimate tone'),
-              content: const Text(
-                'This tone contains adult content intended for committed couples. Your partner will need to confirm before the game starts.',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context, false),
-                  child: const Text('Cancel'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(context, true),
-                  child: const Text('Yes, set Intimate'),
-                ),
-              ],
-            ),
-      );
-      if (confirmed != true) return;
-    }
-
+    // Busy before the first wait, so a second tap meanwhile starts nothing.
     setState(() => _isStarting = true);
     try {
-      final session = await ref.read(
-        createTruthOrDareSessionProvider((
-          relationshipId: relationshipId,
-          tone: _selectedTone,
-        )).future,
+      final sessionId = await startTruthOrDare(
+        context,
+        ref,
+        tone: _selectedTone,
       );
-
-      if (!mounted) return;
+      if (sessionId == null || !mounted) return;
       // pushReplacementNamed, not Navigator.pushReplacement with a
       // MaterialPageRoute: this screen is a GoRouter page-based route, and
       // completing one imperatively throws
@@ -91,14 +44,7 @@ class _TruthOrDareToneSelectorScreenState
       // Truth or Dare right now."
       context.pushReplacementNamed(
         'truthOrDareSessionRouter',
-        extra: session.id,
-      );
-    } catch (_) {
-      if (!mounted) return;
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Could not start Truth or Dare right now.'),
-        ),
+        extra: sessionId,
       );
     } finally {
       if (mounted) setState(() => _isStarting = false);
@@ -140,21 +86,21 @@ class _TruthOrDareToneSelectorScreenState
             style: textTheme.bodySmall?.copyWith(color: palette.mutedInk),
           ),
           Gap(Spacing.lg.h),
-          ..._tones.map((tone) {
-            final selected = _selectedTone == tone.$1;
+          ...truthOrDareTones.map((tone) {
+            final selected = _selectedTone == tone.id;
             final accent =
-                TruthOrDarePalette.of(context, tone: tone.$1).toneAccent;
+                TruthOrDarePalette.of(context, tone: tone.id).toneAccent;
 
             return Padding(
               padding: EdgeInsets.only(bottom: Spacing.sm.h),
               child: Semantics(
                 button: true,
                 selected: selected,
-                label: tone.$2,
+                label: tone.label,
                 child: GestureDetector(
                   onTap: () {
-                    if (_selectedTone == tone.$1) return;
-                    setState(() => _selectedTone = tone.$1);
+                    if (_selectedTone == tone.id) return;
+                    setState(() => _selectedTone = tone.id);
                     ref.read(hapticsProvider).selection();
                     ref.read(soundServiceProvider).play(AppSound.gameTap);
                   },
@@ -178,11 +124,11 @@ class _TruthOrDareToneSelectorScreenState
                     ),
                     child: Row(
                       children: [
-                        Text(tone.$3, style: const TextStyle(fontSize: 26)),
+                        Text(tone.emoji, style: const TextStyle(fontSize: 26)),
                         Gap(Spacing.md.w),
                         Expanded(
                           child: Text(
-                            tone.$2,
+                            tone.label,
                             style: textTheme.titleMedium?.copyWith(
                               color: palette.ink,
                               fontWeight:

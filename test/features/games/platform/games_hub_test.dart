@@ -16,7 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
+import '../truth_or_dare/support/truth_or_dare_fakes.dart';
 import 'support/demo_game.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
@@ -124,6 +126,7 @@ void main() {
     String? partnerName = 'Ama',
     List<Override> overrides = const [],
     ThemeData? theme,
+    List<RouteBase> routes = const [],
   }) async {
     useSurface(tester, surface);
     events = StreamController<void>();
@@ -136,6 +139,7 @@ void main() {
         prefs: await testPrefs(),
         textScale: textScale,
         theme: theme,
+        routes: routes,
         overrides: [
           activeGamesProvider.overrideWith((ref) async {
             listReads++;
@@ -271,12 +275,32 @@ void main() {
     tester,
   ) async {
     // Stands in for the sheet's "an active game is listed and resumes on
-    // tap".
-    activeRows = [_row('s1', 'truth_or_dare')];
+    // tap". Word Hunt: a game not yet redrawn, opened through the chat's
+    // routing.
+    activeRows = [_row('s1', 'word_hunt')];
     cards['s1'] = _card(status: 'active', turn: 'me');
     await pumpHub(tester);
 
     expect(find.text('In play'), findsOneWidget);
+    expect(
+      find.descendant(of: sessionRow('s1'), matching: find.text('Word Hunt')),
+      findsOneWidget,
+    );
+    await tester.tap(sessionRow('s1'));
+    await tester.pump();
+
+    expect(opened, [('word_hunt', 's1')]);
+  });
+
+  testWidgets('a Truth or Dare game in progress opens its session router', (
+    tester,
+  ) async {
+    // Redrawn on the shell: its own controller opens the session, and the
+    // chat's routing is not asked. The control is the test above.
+    activeRows = [_row('s1', 'truth_or_dare')];
+    cards['s1'] = _card(status: 'active', turn: 'me');
+    await pumpHub(tester, routes: truthOrDareStandIns());
+
     expect(
       find.descendant(
         of: sessionRow('s1'),
@@ -285,9 +309,10 @@ void main() {
       findsOneWidget,
     );
     await tester.tap(sessionRow('s1'));
-    await tester.pump();
+    await settleRoute(tester);
 
-    expect(opened, [('truth_or_dare', 's1')]);
+    expect(find.text('opened:truthOrDareSessionRouter:s1'), findsOneWidget);
+    expect(opened, isEmpty);
   });
 
   testWidgets('a coming-soon game already in progress still opens', (
@@ -461,7 +486,8 @@ void main() {
     // way.
     final live = StreamController<GameCardState?>();
     addTearDown(() => unawaited(live.close()));
-    activeRows = [_row('s1', 'truth_or_dare')];
+    // Word Hunt: a game not yet redrawn, so the opener records the tap.
+    activeRows = [_row('s1', 'word_hunt')];
     cardStreams['s1'] = live.stream;
     await pumpHub(tester);
 
@@ -473,7 +499,7 @@ void main() {
     // opened while loading all along.
     await tester.tap(sessionRow('s1'));
     await tester.pump();
-    expect(opened, [('truth_or_dare', 's1')]);
+    expect(opened, [('word_hunt', 's1')]);
     live.add(_card(status: 'active', turn: 'me'));
     await pumpCard(tester);
     expect(
@@ -768,21 +794,22 @@ void main() {
     testWidgets('two taps on a game in play in the same frame open it once', (
       tester,
     ) async {
-      activeRows = [_row('s1', 'truth_or_dare')];
+      // Word Hunt: a game not yet redrawn, so the opener records the taps.
+      activeRows = [_row('s1', 'word_hunt')];
       cards['s1'] = _card(status: 'active', turn: 'me');
       await pumpHub(tester);
 
       await tester.tap(sessionRow('s1'));
       await tester.tap(sessionRow('s1'));
       await tester.pump();
-      expect(opened, [('truth_or_dare', 's1')]);
+      expect(opened, [('word_hunt', 's1')]);
 
       // The control: the recorder opens nothing, so the hub is still in
       // front a frame later and the same tap opens it again.
       await tester.pump();
       await tester.tap(sessionRow('s1'));
       await tester.pump();
-      expect(opened, [('truth_or_dare', 's1'), ('truth_or_dare', 's1')]);
+      expect(opened, [('word_hunt', 's1'), ('word_hunt', 's1')]);
     });
   });
 

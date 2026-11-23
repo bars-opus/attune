@@ -22,6 +22,23 @@ abstract final class GameStrings {
   static const String needsRelationship =
       'This game unlocks when a relationship is active.';
 
+  // The partner
+  /// False for null, empty and the repositories' 'Partner' placeholder:
+  /// "Partner" is the stand-in the routers and providers pass when they
+  /// found no name.
+  static bool partnerKnown(String? name) {
+    final trimmed = name?.trim();
+    return trimmed != null && trimmed.isNotEmpty && trimmed != 'Partner';
+  }
+
+  /// The name, or 'your partner' ('Your partner' at the start of a
+  /// sentence). Never "Partner", and never "both of you". A known name
+  /// comes back as given.
+  static String partnerLabel(String? name, {bool sentenceStart = false}) {
+    if (partnerKnown(name)) return name!;
+    return sentenceStart ? 'Your partner' : 'your partner';
+  }
+
   // Hub
   static const String inPlay = 'In play';
   static const String playTogether = 'Play together';

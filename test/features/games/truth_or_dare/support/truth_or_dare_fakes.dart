@@ -1,0 +1,172 @@
+import 'dart:async';
+
+import 'package:attune/features/games/data/models/game_session.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    as hub;
+import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
+import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockTruthOrDareRepository extends Mock implements TruthOrDareRepository {}
+
+/// A session as the server returns one.
+GameSession truthOrDareSession({
+  String id = 's1',
+  String initiatorId = 'user-a',
+  String tone = 'connecting',
+  String status = 'active',
+  int totalRounds = 10,
+  int currentRound = 3,
+}) {
+  return GameSession(
+    id: id,
+    relationshipId: 'rel-1',
+    initiatorId: initiatorId,
+    gameType: 'truth_or_dare',
+    tone: tone,
+    status: status,
+    totalRounds: totalRounds,
+    currentRound: currentRound,
+    intimateConsentA: false,
+    intimateConsentB: false,
+    createdAt: DateTime.utc(2026, 11, 23),
+  );
+}
+
+/// A round as the server returns one: a truth for partner A unless told
+/// otherwise.
+TruthOrDareRound truthOrDareRound({
+  String id = 'r3',
+  String sessionId = 's1',
+  int roundNumber = 3,
+  String questionType = 'truth',
+  String questionText = 'What made you smile today?',
+  String? activePartnerId = 'user-a',
+  bool bothAnswered = false,
+}) {
+  return TruthOrDareRound(
+    id: id,
+    sessionId: sessionId,
+    roundNumber: roundNumber,
+    questionId: 'q-$id',
+    questionType: questionType,
+    questionText: questionText,
+    activePartnerId: activePartnerId,
+    bothAnswered: bothAnswered,
+  );
+}
+
+/// Answers createSession with a session in the tone asked for. Its id is
+/// the next of [ids] on each call, the last one repeating.
+void createSessionAnswers(
+  MockTruthOrDareRepository repository, {
+  List<String> ids = const ['new-session'],
+}) {
+  var calls = 0;
+  when(
+    () => repository.createSession(
+      relationshipId: any(named: 'relationshipId'),
+      initiatorId: any(named: 'initiatorId'),
+      tone: any(named: 'tone'),
+      idempotencyKey: any(named: 'idempotencyKey'),
+    ),
+  ).thenAnswer((invocation) async {
+    final tone = invocation.namedArguments[#tone] as String;
+    final id = ids[calls < ids.length ? calls : ids.length - 1];
+    calls++;
+    return truthOrDareSession(id: id, tone: tone, status: 'invited');
+  });
+}
+
+/// The tones createSession was called with, in order.
+List<String> createdTones(MockTruthOrDareRepository repository) {
+  return verify(
+    () => repository.createSession(
+      relationshipId: any(named: 'relationshipId'),
+      initiatorId: any(named: 'initiatorId'),
+      tone: captureAny(named: 'tone'),
+      idempotencyKey: any(named: 'idempotencyKey'),
+    ),
+  ).captured.cast<String>();
+}
+
+void verifyNoSessionCreated(MockTruthOrDareRepository repository) {
+  verifyNever(
+    () => repository.createSession(
+      relationshipId: any(named: 'relationshipId'),
+      initiatorId: any(named: 'initiatorId'),
+      tone: any(named: 'tone'),
+      idempotencyKey: any(named: 'idempotencyKey'),
+    ),
+  );
+}
+
+/// Truth or Dare's providers, answered.
+///
+/// Its providers file declares its own currentUserIdProvider and
+/// currentRelationshipIdProvider, beside the games hub's of the same names:
+/// the game reads its own and the shell (watchSessionLanding, the legacy
+/// opener) reads the hub's. Both sets are overridden here, to the same
+/// answers, unless [hubToo] is false for a test that overrides the hub's
+/// itself.
+///
+/// [relationshipId] answers each relationship read; left out, 'rel-1'.
+/// [activeSession] answers each read of the couple's game; left out, the
+/// provider is not overridden.
+List<Override> truthOrDareOverrides({
+  required TruthOrDareRepository repository,
+  String userId = 'user-a',
+  FutureOr<String?> Function()? relationshipId,
+  FutureOr<GameSession?> Function()? activeSession,
+  bool hubToo = true,
+}) {
+  Future<String?> readRelationship() async =>
+      relationshipId == null ? 'rel-1' : await relationshipId();
+  return [
+    truthOrDareRepositoryProvider.overrideWithValue(repository),
+    currentUserIdProvider.overrideWithValue(userId),
+    currentRelationshipIdProvider.overrideWith(
+      (ref) async => readRelationship(),
+    ),
+    partnerNameProvider.overrideWith((ref) async => 'Ama'),
+    relationshipMembersProvider.overrideWith(
+      (ref, id) async => (userA: 'user-a', userB: 'user-b'),
+    ),
+    if (activeSession != null)
+      activeTruthOrDareSessionProvider.overrideWith(
+        (ref) async => activeSession(),
+      ),
+    if (hubToo) ...[
+      hub.currentUserIdProvider.overrideWithValue(userId),
+      hub.currentRelationshipIdProvider.overrideWith(
+        (ref) async => readRelationship(),
+      ),
+    ],
+  ];
+}
+
+/// Stand-ins for the routes Truth or Dare's landing page pushes, for
+/// `gameRouterHost(routes: ...)`. Each shows `opened:<name>:<extra>`, as the
+/// host's own stand-ins do, and can be popped.
+List<RouteBase> truthOrDareStandIns() {
+  GoRoute standIn(String name, String path) => GoRoute(
+    path: path,
+    name: name,
+    builder:
+        (context, state) => Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: Text('opened:$name:${state.extra?.toString() ?? ''}'),
+          ),
+        ),
+  );
+  return [
+    standIn('truthOrDareSessionRouter', '/stand-in/truth-or-dare-session'),
+    standIn('customTruthOrDareList', '/stand-in/truth-or-dare-prompts'),
+    standIn('truthOrDareHistory', '/stand-in/truth-or-dare-history'),
+  ];
+}

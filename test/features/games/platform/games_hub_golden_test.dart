@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../this_or_that/support/shell_screens.dart';
 import '../this_or_that/support/this_or_that_fakes.dart';
+import '../truth_or_dare/support/truth_or_dare_fakes.dart';
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
 
@@ -243,10 +244,23 @@ void main() {
   >{
     'landing_truth_or_dare': (
       home: () => const GameLandingPage(gameType: 'truth_or_dare'),
-      overrides: overrides,
+      // No game in progress: Play, and the tones under it.
+      overrides:
+          () => [
+            ...overrides(),
+            ...truthOrDareOverrides(
+              repository: MockTruthOrDareRepository(),
+              activeSession: () => null,
+              hubToo: false,
+            ),
+          ],
       check: (tester) {
         expect(find.text('Truth or Dare'), findsOneWidget);
         expect(find.text('Play'), findsOneWidget);
+        expect(find.text('TRUTH'), findsOneWidget);
+        expect(find.text('DARE'), findsOneWidget);
+        // The first tone's row is in view; the rest are below it.
+        expect(find.text('1. Connecting'), findsOneWidget);
       },
     ),
     'landing_coming_soon': (
