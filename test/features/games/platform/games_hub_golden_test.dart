@@ -211,6 +211,8 @@ void main() {
           find.widgetWithText(GameSecondaryButton, 'Send a reminder'),
           findsOneWidget,
         );
+        // The way back into the game, first under the button.
+        expect(find.text('1. Open game'), findsOneWidget);
       },
     ),
   };

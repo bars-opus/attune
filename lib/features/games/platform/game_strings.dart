@@ -13,6 +13,7 @@ abstract final class GameStrings {
   static const String waitingForPartner = 'Waiting for your partner';
   static String waitingFor(String name) => 'Waiting for $name';
   static const String remind = 'Send a reminder';
+  static const String openGame = 'Open game';
   static String entryNumber(int number, String title) => '$number. $title';
   static String roundOf(int round, int total) => 'Round $round of $total';
   static const String games = 'Games';

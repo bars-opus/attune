@@ -70,7 +70,23 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
       );
     }
 
+    final waitingOn = live.sessionId;
     final entries = [
+      // Waiting is information, not a button, so the game itself is a row:
+      // its own screen is where a pick is changed, a nudge sent or an
+      // invitation cancelled.
+      if (live.status == GameLandingStatus.waiting && waitingOn != null)
+        GameEntry(
+          title: GameStrings.openGame,
+          onTap:
+              (_) => _runOnce(
+                () => controller.openSession(
+                  context,
+                  ref,
+                  sessionId: waitingOn,
+                ),
+              ),
+        ),
       for (final entry in controller.entries(context, ref, live))
         GameEntry(
           title: entry.title,

@@ -95,12 +95,17 @@ class _FakeController extends GameController {
     GameLandingState state,
   ) => rows;
 
+  /// The sessions [openSession] was asked for, oldest first.
+  final List<String> openedSessions = [];
+
   @override
   Future<void> openSession(
     BuildContext context,
     WidgetRef ref, {
     required String sessionId,
-  }) async {}
+  }) async {
+    openedSessions.add(sessionId);
+  }
 }
 
 GameDefinition _otherGame({List<String> howToPlay = const []}) {
@@ -842,6 +847,117 @@ void main() {
     expect(controller.primaryCalls, 1);
     controller.finishPrimary();
     await tester.pump();
+  });
+
+  group('waiting on the partner', () {
+    // The button is information while waiting, so a row is the way back
+    // into the game: changing a pick, a nudge, cancelling an invitation.
+    const waiting = GameLandingState(
+      status: GameLandingStatus.waiting,
+      sessionId: 's-1',
+      partnerName: 'Ama',
+    );
+    final rows = [
+      GameEntry(title: 'Your questions', onTap: (_) {}),
+      GameEntry(title: 'Past games', onTap: (_) {}),
+    ];
+
+    testWidgets('a game waiting on the partner can be opened from the first '
+        'row', (tester) async {
+      final controller = _FakeController(waiting, rows: rows);
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [demoGame(controller: controller)],
+      );
+
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+      expect(_button(tester).onTap, isNull, reason: 'the button stays as is');
+      expect(find.text('1. Open game'), findsOneWidget);
+      expect(find.text('2. Your questions'), findsOneWidget);
+      expect(find.text('3. Past games'), findsOneWidget);
+
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(controller.openedSessions, ['s-1']);
+      expect(controller.primaryCalls, 0);
+    });
+
+    testWidgets('two taps on Open game in the same frame open it once', (
+      tester,
+    ) async {
+      final controller = _FakeController(waiting, rows: rows);
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [demoGame(controller: controller)],
+      );
+
+      await tester.tap(find.text('1. Open game'));
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(controller.openedSessions, ['s-1']);
+    });
+
+    testWidgets('a game the player can act in has no Open game row', (
+      tester,
+    ) async {
+      // The control is the waiting test above, where the row is first.
+      final states = [
+        const GameLandingState(
+          status: GameLandingStatus.yourTurn,
+          sessionId: 's-1',
+        ),
+        const GameLandingState(status: GameLandingStatus.fresh),
+        // Waiting with no session to open: nothing to point the row at.
+        const GameLandingState(status: GameLandingStatus.waiting),
+      ];
+      expect(states, isNotEmpty);
+      for (final state in states) {
+        final controller = _FakeController(state, rows: rows);
+        await _pumpPage(
+          tester,
+          gameType: 'demo',
+          games: [demoGame(controller: controller)],
+        );
+        final reason = '${state.status} ${state.sessionId}';
+
+        expect(find.text('1. Your questions'), findsOneWidget, reason: reason);
+        expect(
+          find.textContaining('Open game'),
+          findsNothing,
+          reason: reason,
+        );
+      }
+    });
+
+    testWidgets('a coming-soon game waiting on the partner gets the row too', (
+      tester,
+    ) async {
+      final controller = _FakeController(waiting);
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [
+          demoGame(
+            availability: GameAvailability.comingSoon,
+            controller: controller,
+          ),
+        ],
+      );
+
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+      expect(find.text('Coming soon'), findsNothing);
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(controller.openedSessions, ['s-1']);
+    });
   });
 
   testWidgets('the reminder reaches the game', (tester) async {
