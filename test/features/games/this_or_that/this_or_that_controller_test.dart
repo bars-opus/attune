@@ -12,6 +12,7 @@ import 'package:attune/features/games/this_or_that/data/models/this_or_that_sess
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -72,6 +73,9 @@ void main() {
   /// When true, the session read fails.
   late bool sessionFails;
 
+  /// When set, the session read waits on it instead of answering.
+  Completer<ThisOrThatSession?>? holdSession;
+
   /// How many relationship reads fail before one answers.
   late int relationshipFailures;
   late int relationshipReads;
@@ -92,6 +96,7 @@ void main() {
     cards = {};
     rounds = [];
     sessionFails = false;
+    holdSession = null;
     relationshipFailures = 0;
     relationshipReads = 0;
   });
@@ -109,6 +114,11 @@ void main() {
     hub.currentUserIdProvider.overrideWithValue('user-a'),
     activeThisOrThatSessionProvider.overrideWith((ref) async {
       if (sessionFails) throw Exception('offline');
+      final hold = holdSession;
+      if (hold != null) {
+        reads++;
+        return hold.future;
+      }
       final answer =
           sessions[reads < sessions.length ? reads : sessions.length - 1];
       reads++;
@@ -534,6 +544,127 @@ void main() {
         find.text('opened:thisOrThatSessionRouter:new-session'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('while the session is being read', () {
+    testWidgets('on first open the tone rows are there but start nothing', (
+      tester,
+    ) async {
+      holdSession = Completer<ThisOrThatSession?>();
+      await pumpPage(tester);
+      expect(reads, 1);
+      await scrollTo(tester, '3. Playful');
+
+      await tester.tap(find.text('3. Playful'));
+      await tester.pumpAndSettle();
+      verifyNoSessionCreated(repository);
+      expect(find.textContaining('opened:'), findsNothing);
+
+      // The control: once the read says there is no game, the same tap
+      // starts one.
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      expect(find.text('Play'), findsOneWidget);
+      await tester.tap(find.text('3. Playful'));
+      await tester.pumpAndSettle();
+      expect(createdTones(repository), ['playful']);
+    });
+
+    testWidgets('an inert tone row looks it and says so', (tester) async {
+      final handle = tester.ensureSemantics();
+      holdSession = Completer<ThisOrThatSession?>();
+      await pumpPage(tester);
+      await scrollTo(tester, '3. Playful');
+
+      // Read now: the node is the same object once the row comes alive.
+      final inert =
+          tester.getSemantics(find.text('3. Playful')).getSemanticsData();
+      final inertInk = tester.widget<Text>(find.text('3. Playful')).style;
+
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      final live =
+          tester.getSemantics(find.text('3. Playful')).getSemanticsData();
+      final liveInk = tester.widget<Text>(find.text('3. Playful')).style;
+
+      // The control is the same row once the read has answered.
+      expect(live.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+      expect(live.hasFlag(SemanticsFlag.isEnabled), isTrue);
+      expect(live.hasAction(SemanticsAction.tap), isTrue);
+      expect(inert.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+      expect(inert.hasFlag(SemanticsFlag.isEnabled), isFalse);
+      expect(inert.hasAction(SemanticsAction.tap), isFalse);
+      expect(inertInk?.color, isNotNull);
+      expect(inertInk?.color, isNot(liveInk?.color));
+      handle.dispose();
+    });
+
+    testWidgets('coming back with the re-read still out, no tone row is live '
+        'at any frame', (tester) async {
+      sessions = [null];
+      cards = {'new-session': _card('invited')};
+      await pumpPage(tester);
+      final tone = tester.getCenter(find.text('1. Connecting'));
+
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+      expect(createdTones(repository), ['connecting']);
+      expect(
+        find.text('opened:thisOrThatSessionRouter:new-session'),
+        findsOneWidget,
+      );
+
+      // The re-read on coming back stays out while the player taps where a
+      // tone row is, frame after frame.
+      holdSession = Completer<ThisOrThatSession?>();
+      await tester.tap(find.byType(BackButton));
+      for (var frame = 0; frame < 60; frame++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        await tester.tapAt(tone);
+      }
+      await tester.pump();
+      expect(reads, 2);
+      // One game: Play's, counted above. No tap since started a second.
+      verifyNoSessionCreated(repository);
+      expect(find.text('1. Connecting'), findsOneWidget);
+
+      holdSession!.complete(
+        thisOrThatSession(id: 'new-session', status: 'invited'),
+      );
+      holdSession = null;
+      await tester.pumpAndSettle();
+
+      verifyNoSessionCreated(repository);
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+    });
+
+    testWidgets('a re-read of a game in progress shows no tone rows', (
+      tester,
+    ) async {
+      sessions = [thisOrThatSession()];
+      cards = {'s1': _card('active')};
+      await pumpProbe(tester);
+      expect(seen.status, GameLandingStatus.yourTurn);
+
+      holdSession = Completer<ThisOrThatSession?>();
+      thisOrThatController.onResume(probeRef);
+      // The re-read starts, then the frame that draws it.
+      await tester.pump();
+      await tester.pump();
+
+      expect(seen.status, GameLandingStatus.loading);
+      expect(seen.sessionId, 's1');
+      expect(titles(), ['Your questions', 'Past games', 'From the community']);
+
+      // The control: a first read, with no game before it, draws the tones.
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      expect(seen.status, GameLandingStatus.fresh);
+      expect(titles(), contains('Connecting'));
     });
   });
 

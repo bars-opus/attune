@@ -55,16 +55,21 @@ class ThisOrThatController extends GameController {
     });
 
     final active = ref.watch(activeThisOrThatSessionProvider);
-    // Kept through a refetch, so the page does not flash back to loading.
+    // Any read in flight is loading, a re-read included (coming back from
+    // the game, a partner's move): what the last read said may be out of
+    // date, and a tone row drawn live from it could start a second game.
+    // A game the last read found keeps its id, so the page still knows one
+    // is under way.
+    if (active.isLoading) {
+      return GameLandingState(
+        status: GameLandingStatus.loading,
+        sessionId: active.valueOrNull?.id,
+      );
+    }
     if (!active.hasValue) {
       // A failed read is a fresh start, not a dead button: the game's own
       // screens resume a session that is already open.
-      return GameLandingState(
-        status:
-            active.hasError
-                ? GameLandingStatus.fresh
-                : GameLandingStatus.loading,
-      );
+      return const GameLandingState(status: GameLandingStatus.fresh);
     }
 
     final session = active.value;
@@ -188,8 +193,14 @@ class ThisOrThatController extends GameController {
       GameLandingStatus.invited ||
       GameLandingStatus.yourTurn ||
       GameLandingStatus.waiting => true,
+      // A re-read of a game under way: it is still under way.
+      GameLandingStatus.loading => state.sessionId != null,
       _ => false,
     };
+    // Still reading where the couple stands: the tones are drawn where they
+    // will most likely be, so the list does not jump, but start nothing
+    // until the read says no game is on.
+    final reading = state.status == GameLandingStatus.loading;
     return [
       // A new game cannot start while one is under way.
       if (!inProgress)
@@ -200,7 +211,18 @@ class ThisOrThatController extends GameController {
             // The page's context, not the row's: a re-read while the game
             // is being created can take the tone rows away, and a game
             // started from a row that is gone must still open.
-            onTap: (_) => _startAndOpen(context, ref, tone: tone.id),
+            onTap:
+                reading
+                    ? null
+                    : (_) async {
+                      // Asked again at the tap: coming back to the page
+                      // starts a re-read only after the first frame has
+                      // drawn these rows from the last one.
+                      if (ref.read(activeThisOrThatSessionProvider).isLoading) {
+                        return;
+                      }
+                      await _startAndOpen(context, ref, tone: tone.id);
+                    },
           ),
       GameEntry(
         title: 'Your questions',

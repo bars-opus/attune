@@ -174,50 +174,67 @@ class _EntryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onTap = enabled ? entry.onTap : null;
+    // A row the game left without a tap is drawn dimmed, through the
+    // colour as the disabled button is, not through an Opacity widget. A
+    // row only waiting out another tap's start keeps its look: that wait
+    // is over within moments.
+    final inert = entry.onTap == null;
 
     return Column(
       children: [
-        InkWell(
-          onTap: onTap == null ? null : () => onTap(context),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            child: Row(
-              children: [
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: GameTheme.tile,
-                    shape: BoxShape.circle,
-                  ),
-                  child: SizedBox.square(
-                    dimension: 30,
-                    child: Icon(
-                      Icons.play_arrow_rounded,
-                      color: GameTheme.tileInk,
-                      size: 22,
+        Semantics(
+          container: true,
+          button: true,
+          enabled: onTap != null,
+          child: InkWell(
+            onTap: onTap == null ? null : () => onTap(context),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: Row(
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color:
+                          inert
+                              ? GameTheme.tile.withValues(alpha: 0.45)
+                              : GameTheme.tile,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const SizedBox.square(
+                      dimension: 30,
+                      child: Icon(
+                        Icons.play_arrow_rounded,
+                        color: GameTheme.tileInk,
+                        size: 22,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        GameStrings.entryNumber(number, entry.title),
-                        style: const TextStyle(fontSize: 17),
-                      ),
-                      if (entry.subtitle != null)
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          entry.subtitle!,
-                          style: const TextStyle(
-                            color: GameTheme.mutedOnGround,
-                            fontSize: 14,
+                          GameStrings.entryNumber(number, entry.title),
+                          style: TextStyle(
+                            // A live row keeps the ground's own ink.
+                            color: inert ? GameTheme.mutedOnGround : null,
+                            fontSize: 17,
                           ),
                         ),
-                    ],
+                        if (entry.subtitle != null)
+                          Text(
+                            entry.subtitle!,
+                            style: const TextStyle(
+                              color: GameTheme.mutedOnGround,
+                              fontSize: 14,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -1,8 +1,10 @@
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/demo_game.dart';
@@ -154,6 +156,58 @@ void main() {
         isEmpty,
         reason: 'dark ink on the dark ground',
       );
+    });
+
+    testWidgets('a row with no tap looks inert and is announced disabled', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final taps = <String>[];
+      await pump(
+        tester,
+        entries: [
+          const GameEntry(title: 'Gentle'),
+          GameEntry(title: 'Spicy', onTap: (_) => taps.add('Spicy')),
+        ],
+      );
+
+      final inert = tester.getSemantics(find.text('1. Gentle'));
+      final live = tester.getSemantics(find.text('2. Spicy'));
+      // The control is the live row beside it.
+      expect(live.hasFlag(SemanticsFlag.isButton), isTrue);
+      expect(live.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+      expect(live.hasFlag(SemanticsFlag.isEnabled), isTrue);
+      expect(inert.hasFlag(SemanticsFlag.isButton), isTrue);
+      expect(inert.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+      expect(inert.hasFlag(SemanticsFlag.isEnabled), isFalse);
+
+      // Dimmed through its ink and its mark's colour.
+      Color? markOf(String text) {
+        final row = find.ancestor(
+          of: find.text(text),
+          matching: find.byType(Row),
+        );
+        final mark = tester.widget<DecoratedBox>(
+          find
+              .descendant(of: row.first, matching: find.byType(DecoratedBox))
+              .first,
+        );
+        return (mark.decoration as BoxDecoration).color;
+      }
+
+      expect(
+        tester.widget<Text>(find.text('1. Gentle')).style?.color,
+        GameTheme.mutedOnGround,
+      );
+      expect(tester.widget<Text>(find.text('2. Spicy')).style?.color, isNull);
+      expect(markOf('2. Spicy'), GameTheme.tile);
+      expect(markOf('1. Gentle'), isNot(GameTheme.tile));
+
+      await tester.tap(find.text('1. Gentle'));
+      await tester.tap(find.text('2. Spicy'));
+      await tester.pump();
+      expect(taps, ['Spicy']);
+      handle.dispose();
     });
 
     testWidgets('pressing Play is reported', (tester) async {
