@@ -15,6 +15,9 @@ final gameWriteLandedProvider = StateProvider.family<int, String>(
 
 /// Tells the session gate a write in [sessionId] worked. Call before the
 /// re-read is asked for.
+///
+/// It marks only: it asks for no re-read. For the pair -- mark, then drop
+/// the reads -- call [gameWriteLanded].
 void markGameWriteLanded(ProviderContainer container, String sessionId) {
   container.read(gameWriteLandedProvider(sessionId).notifier).state++;
 }

@@ -114,11 +114,140 @@ void main() {
       isFalse,
     );
   });
+
+  test('the scan looks only at the class that builds the gate, and skips '
+      'comments', () {
+    // A ref.watch( in another class lower in the file: allowed.
+    expect(
+      watchesAfterGate(
+        'class _Router {\n'
+        '  Widget build() {\n'
+        '    return GameSessionGate(builder: (_, gate) => const Text(""));\n'
+        '  }\n'
+        '}\n'
+        '\n'
+        'class _Other {\n'
+        '  Widget build() => Text(ref.watch(partnerNameProvider));\n'
+        '}\n',
+      ),
+      isFalse,
+    );
+    // A comment that mentions it: allowed.
+    expect(
+      watchesAfterGate(
+        'class _Router {\n'
+        '  Widget build() {\n'
+        '    return GameSessionGate(\n'
+        '      // Never ref.watch( here: use gate.watch.\n'
+        '      builder: (_, gate) => const Text(""),\n'
+        '    );\n'
+        '  }\n'
+        '}\n',
+      ),
+      isFalse,
+    );
+    // A doc comment naming the gate above build, and the router's own
+    // ref.watch( in build above the gate: allowed.
+    expect(
+      watchesAfterGate(
+        'class _Router {\n'
+        '  /// Builds a GameSessionGate( over the game.\n'
+        '  Widget build() {\n'
+        '    final id = ref.watch(currentUserIdProvider);\n'
+        '    return GameSessionGate(builder: (_, gate) => Text(id));\n'
+        '  }\n'
+        '}\n',
+      ),
+      isFalse,
+    );
+    // A method below the gate in the same class: caught.
+    expect(
+      watchesAfterGate(
+        'class _Router {\n'
+        '  Widget build() {\n'
+        '    return GameSessionGate(builder: (_, gate) => _game(gate));\n'
+        '  }\n'
+        '\n'
+        '  Widget _game(GameGate gate) {\n'
+        '    final name = ref.watch(partnerNameProvider);\n'
+        '    return Text(name);\n'
+        '  }\n'
+        '}\n',
+      ),
+      isTrue,
+    );
+  });
+
+  test('no screen builds a write gate by hand', () {
+    // A screen gets its gates from the GameWriteGates mixin, which settles
+    // them when the screen is drawn again from above; a gate built by hand
+    // is back to each screen remembering to.
+    final files =
+        Directory('lib/features/games')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where(
+              (file) =>
+                  file.path.endsWith('.dart') &&
+                  !file.path.endsWith('platform/shell/game_write_gate.dart'),
+            )
+            .toList();
+    expect(files, isNotEmpty);
+    for (final file in files) {
+      expect(
+        buildsWriteGate(file.readAsStringSync()),
+        isFalse,
+        reason: '${file.path} calls GameWriteGate( itself',
+      );
+    }
+  });
+
+  test('the write gate scan finds a gate built by hand', () {
+    expect(
+      buildsWriteGate(
+        'late final GameWriteGate _send = GameWriteGate(\n'
+        '  rereading: () => false,\n'
+        '  onChanged: () {},\n'
+        ');\n',
+      ),
+      isTrue,
+    );
+    // The mixin's gate, and a comment naming the constructor: allowed.
+    expect(
+      buildsWriteGate(
+        '// Not GameWriteGate( by hand:\n'
+        'late final GameWriteGate _send = writeGate(rereading: () => false);\n',
+      ),
+      isFalse,
+    );
+  });
 }
 
-/// Whether `ref.watch(` appears anywhere after the first `GameSessionGate(`
-/// in [source].
+/// [source]'s lines that are not comments.
+List<String> codeLines(String source) =>
+    source
+        .split('\n')
+        .where((line) => !line.trimLeft().startsWith('//'))
+        .toList();
+
+/// Whether `ref.watch(` follows a `GameSessionGate(` in the class that
+/// builds it: from the gate to the class's closing `}` at column 0.
+/// Comment lines are skipped.
 bool watchesAfterGate(String source) {
-  final gate = source.indexOf('GameSessionGate(');
-  return gate >= 0 && source.indexOf('ref.watch(', gate) >= 0;
+  final lines = codeLines(source);
+  for (var i = 0; i < lines.length; i++) {
+    final at = lines[i].indexOf('GameSessionGate(');
+    if (at < 0) continue;
+    if (lines[i].substring(at).contains('ref.watch(')) return true;
+    for (var j = i + 1; j < lines.length; j++) {
+      if (lines[j].trimRight() == '}') break;
+      if (lines[j].contains('ref.watch(')) return true;
+    }
+  }
+  return false;
 }
+
+/// Whether [source] calls the `GameWriteGate(` constructor outside a
+/// comment.
+bool buildsWriteGate(String source) =>
+    codeLines(source).any((line) => line.contains(RegExp(r'\bGameWriteGate\(')));

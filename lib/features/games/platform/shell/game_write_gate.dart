@@ -20,9 +20,11 @@ import 'package:flutter/widgets.dart';
 /// Two ordering rules:
 /// - Ask for the re-read synchronously once [run] has returned true (or as
 ///   the very last step of the write closure).
-/// - Never await after asking for it inside the write closure: the data
-///   could land before the gate knows the write worked, and the screen
-///   would open on the old game.
+/// - Never await after asking for it inside the write closure. If you do,
+///   the data can land, and the screen be drawn again from above, before
+///   [run] has set [written]: that settle is a no-op, [written] is set
+///   after it, and the screen stays quiet until something else happens to
+///   redraw it.
 ///
 /// A screen makes its gates through [GameWriteGates], which redraws them
 /// through a guarded setState and settles them whenever the screen is
@@ -111,6 +113,14 @@ class GameWriteGate {
 /// rebuilt from above.
 ///
 /// A screen that overrides didUpdateWidget calls super, as always.
+///
+/// Read `widget.…` inside the `rereading` closure, never a value captured
+/// when the gate was made: a State reused for another session would
+/// otherwise look at the old session's read.
+///
+/// A screen that is its own route and stays on screen is never rebuilt
+/// from above: it calls [GameWriteGate.settle] itself, from a listener of
+/// the read it stands on.
 mixin GameWriteGates<T extends StatefulWidget> on State<T> {
   final List<GameWriteGate> _gates = [];
 
