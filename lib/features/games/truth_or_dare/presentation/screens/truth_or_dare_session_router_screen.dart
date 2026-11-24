@@ -14,6 +14,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_o
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_dare.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,7 +136,10 @@ class _TruthOrDareSessionRouterScreenState
     // the way out. With nowhere to go back to, it is read again here, and
     // shows that it has ended.
     final left = await Navigator.of(context).maybePop();
-    if (!left) container.invalidate(truthOrDareSessionProvider(sessionId));
+    if (!left) {
+      markTruthOrDareWriteLanded(container, sessionId);
+      container.invalidate(truthOrDareSessionProvider(sessionId));
+    }
   }
 
   @override
@@ -148,6 +152,16 @@ class _TruthOrDareSessionRouterScreenState
       ref.invalidate(truthOrDareSessionRoundsProvider(sessionId));
     });
     ref.watch(gameSessionLiveProvider(sessionId));
+    // A write of the player's worked and the game is being read again
+    // because of it: until that read has landed, a failure of it is the
+    // error screen with Try again, not the screen the write was made from
+    // with its controls given back (they would act on a game that has moved
+    // on). The last screen is kept only over refreshes the player did not
+    // cause.
+    ref.listen(truthOrDareWriteLandedProvider(sessionId), (_, _) {
+      _sessionShown = false;
+      _roundsShown = false;
+    });
 
     final sessionAsync = ref.watch(truthOrDareSessionProvider(sessionId));
     if (!sessionAsync.isLoading) {
@@ -245,7 +259,10 @@ class _TruthOrDareSessionRouterScreenState
                         final left = await Navigator.of(context).maybePop();
                         // Nowhere to go back to: the ended invitation shows
                         // here instead.
-                        if (!left) container.invalidate(sessionRead);
+                        if (!left) {
+                          markTruthOrDareWriteLanded(container, session.id);
+                          container.invalidate(sessionRead);
+                        }
                       },
                     );
                   }
@@ -269,8 +286,10 @@ class _TruthOrDareSessionRouterScreenState
                       ));
                       container.invalidate(accept);
                       await container.read(accept.future);
-                      // Only after a write that went through: a refresh that
-                      // failed would put the error screen in this one's place.
+                      // Only after a write that went through. A re-read of it
+                      // that fails is the error screen with Try again, not
+                      // this invitation with its buttons given back.
+                      markTruthOrDareWriteLanded(container, session.id);
                       container.invalidate(
                         truthOrDareSessionProvider(session.id),
                       );
@@ -295,6 +314,7 @@ class _TruthOrDareSessionRouterScreenState
                         container.invalidate(decline);
                         await container.read(decline.future);
                       }
+                      markTruthOrDareWriteLanded(container, session.id);
                       container.invalidate(
                         truthOrDareSessionProvider(session.id),
                       );
@@ -497,10 +517,13 @@ class _TruthOrDareSessionRouterScreenState
           ));
           // Cached for the app run: dropped first, so an advance that failed
           // once is asked again, not replayed. On success it refreshes the
-          // session and rounds itself; on a failure nothing here is
-          // refreshed, and the result says so in place.
+          // session and rounds itself (and the router is told the re-read is
+          // the player's own); on a failure nothing here is refreshed, and
+          // the result says so in place.
+          final container = ProviderScope.containerOf(context, listen: false);
           ref.invalidate(advance);
           await ref.read(advance.future);
+          markTruthOrDareWriteLanded(container, session.id);
         },
       );
     }
@@ -673,12 +696,15 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
 const String _notThrough = 'That did not go through. Try again.';
 
 /// Whether the game is still being read again after a write: the router's
-/// own screens keep their controls quiet until it is not.
-bool _sessionRereading(BuildContext context, String sessionId) =>
-    ProviderScope.containerOf(
-      context,
-      listen: false,
-    ).read(truthOrDareSessionProvider(sessionId)).isLoading;
+/// own screens keep their controls quiet until it is not. A re-read that
+/// failed has not settled: only one that brought the game back opens them.
+bool _sessionRereading(BuildContext context, String sessionId) {
+  final read = ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(truthOrDareSessionProvider(sessionId));
+  return read.isLoading || read.hasError;
+}
 
 /// Above the buttons while a write runs or after one failed: a still ring
 /// for a quieter button's write (the primary shows its own), or the

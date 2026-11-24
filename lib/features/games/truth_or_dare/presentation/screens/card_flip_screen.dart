@@ -11,6 +11,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -170,13 +171,24 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
       }
       if (!mounted) return;
       if (landed) {
-        ref.invalidate(truthOrDareSessionRoundsProvider(widget.sessionId));
+        _rereadAfterSave();
         return;
       }
       _fail();
       return;
     }
     if (!mounted) return;
+    _rereadAfterSave();
+  }
+
+  /// The round is saved: the router reads the rounds again and shows its
+  /// prompt. Told first that the re-read is the player's own, so one that
+  /// fails is its error with Try again, not this card left face up.
+  void _rereadAfterSave() {
+    markTruthOrDareWriteLanded(
+      ProviderScope.containerOf(context, listen: false),
+      widget.sessionId,
+    );
     ref.invalidate(truthOrDareSessionRoundsProvider(widget.sessionId));
   }
 

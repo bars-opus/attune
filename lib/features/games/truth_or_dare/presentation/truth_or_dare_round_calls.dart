@@ -104,9 +104,30 @@ final truthOrDareSkipsUsedProvider = Provider<
 /// round's screen shows what comes next. Through the container rather than
 /// a widget's ref: by the time a request comes back the router may already
 /// have put the next screen in this one's place.
+///
+/// The re-read is the player's own (a write of theirs worked, or the round
+/// they were watching closed), so the router is told first: a re-read of
+/// this kind that fails shows its error with Try again, not this screen
+/// with its controls given back.
 void refreshTruthOrDareRound(ProviderContainer container, String sessionId) {
+  markTruthOrDareWriteLanded(container, sessionId);
   container.invalidate(truthOrDareSessionRoundsProvider(sessionId));
   container.invalidate(truthOrDareSessionProvider(sessionId));
+}
+
+/// Counts the writes in a game that worked, each followed by a re-read the
+/// player caused. The session router listens: until such a re-read has
+/// landed, a failure of it is its error screen, not the last screen kept.
+/// (A refresh the player did not cause -- a live event -- that fails still
+/// keeps the last screen and what was typed into it.)
+final truthOrDareWriteLandedProvider = StateProvider.family<int, String>(
+  (ref, sessionId) => 0,
+);
+
+/// Tells the router a write in [sessionId] worked: call it before the
+/// re-read is asked for.
+void markTruthOrDareWriteLanded(ProviderContainer container, String sessionId) {
+  container.read(truthOrDareWriteLandedProvider(sessionId).notifier).state++;
 }
 
 /// Marks a preset prompt seen once its round is answered, best-effort.
@@ -143,9 +164,12 @@ Future<void> markTruthOrDarePromptSeen(
 }
 
 /// Whether the round is still being read again after a write: a round's
-/// screen keeps its controls quiet until it is not.
-bool truthOrDareRoundRereading(ProviderContainer container, String sessionId) =>
-    container.read(truthOrDareSessionRoundsProvider(sessionId)).isLoading;
+/// screen keeps its controls quiet until it is not. A re-read that failed
+/// has not settled: only one that brought the round back opens them.
+bool truthOrDareRoundRereading(ProviderContainer container, String sessionId) {
+  final read = container.read(truthOrDareSessionRoundsProvider(sessionId));
+  return read.isLoading || read.hasError;
+}
 
 /// Whether [context]'s screen was opened as its own route, by name, rather
 /// than drawn by the session router: only then does a round's screen hand

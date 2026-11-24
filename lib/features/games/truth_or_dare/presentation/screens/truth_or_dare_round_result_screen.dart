@@ -108,11 +108,15 @@ class _TruthOrDareRoundResultScreenState
     if (_written && !_rereading()) _written = false;
   }
 
-  /// Whether the session or its rounds are still being read again.
+  /// Whether the session or its rounds are still being read again. A
+  /// re-read that failed has not settled: only one that brought the game
+  /// back gives the button back.
   bool _rereading() {
     final sessionId = widget.sessionId;
     if (sessionId == null) return false;
-    return ref.read(truthOrDareSessionProvider(sessionId)).isLoading ||
+    final session = ref.read(truthOrDareSessionProvider(sessionId));
+    return session.isLoading ||
+        session.hasError ||
         truthOrDareRoundRereading(
           ProviderScope.containerOf(context, listen: false),
           sessionId,
