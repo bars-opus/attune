@@ -3,7 +3,6 @@
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
@@ -52,12 +51,31 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
   bool _isSubmitting = false;
   bool _failed = false;
 
+  /// The answer went in. Until the router has read the round again and
+  /// shown what is next, nothing here can be tapped: the screen above is
+  /// already out of date.
+  bool _sent = false;
+
   @override
   void initState() {
     super.initState();
     // The truth lands. Once per prompt: a refresh of the round from above
     // keeps this state, so it does not sound again.
     ref.read(gameFeedbackProvider).fire(GameEvent.reveal);
+  }
+
+  @override
+  void didUpdateWidget(TruthRevealScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Drawn again from above once the round has been read again, and still
+    // this screen: the round did not move on, so it is the player's again.
+    if (_sent &&
+        !truthOrDareRoundRereading(
+          ProviderScope.containerOf(context, listen: false),
+          widget.sessionId,
+        )) {
+      _sent = false;
+    }
   }
 
   @override
@@ -68,7 +86,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
 
   Future<void> _submitAnswer() async {
     final answer = _answerController.text.trim();
-    if (answer.isEmpty || _isSubmitting) return;
+    if (answer.isEmpty || _isSubmitting || _sent) return;
 
     // Read before the first await: once the answer is in, the router may
     // put the result in this screen's place, and what follows still runs.
@@ -93,47 +111,44 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
       if (data['error'] == true) {
         throw StateError(data['code']?.toString() ?? 'unknown');
       }
-
-      // Mark question as seen (preset only)
-      if (!widget.isCustom) {
-        final relationshipId = await container.read(
-          currentRelationshipIdProvider.future,
-        );
-        if (relationshipId != null) {
-          final questionId = await container.read(
-            truthOrDareRoundQuestionIdProvider,
-          )(widget.roundId);
-          await container
-              .read(truthOrDareRepositoryProvider)
-              .markQuestionSeen(
-                relationshipId: relationshipId,
-                questionId: questionId,
-                isCustom: widget.isCustom,
-              );
-        }
-      }
-
-      refreshTruthOrDareRound(container, widget.sessionId);
-      if (mounted && ownRoute) {
-        context.pushReplacementNamed(
-          'truthOrDareSessionRouter',
-          extra: widget.sessionId,
-        );
-      }
     } catch (_) {
       // Never the exception: what happened, and that the button still works.
-      if (mounted) setState(() => _failed = true);
-    } finally {
-      if (mounted) setState(() => _isSubmitting = false);
+      if (mounted) {
+        setState(() {
+          _isSubmitting = false;
+          _failed = true;
+        });
+      }
+      return;
     }
+
+    // In. The button shows busy until the router shows what is next.
+    if (mounted) {
+      setState(() {
+        _isSubmitting = false;
+        _sent = true;
+      });
+    }
+    refreshTruthOrDareRound(container, widget.sessionId);
+    if (mounted && ownRoute) {
+      context.pushReplacementNamed(
+        'truthOrDareSessionRouter',
+        extra: widget.sessionId,
+      );
+    }
+    await markTruthOrDarePromptSeen(
+      container,
+      roundId: widget.roundId,
+      isCustom: widget.isCustom,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = TruthOrDarePalette.of(context, tone: widget.tone);
     final textTheme = Theme.of(context).textTheme;
-    final canSubmit =
-        _answerController.text.trim().isNotEmpty && !_isSubmitting;
+    final quiet = _isSubmitting || _sent;
+    final canSubmit = _answerController.text.trim().isNotEmpty && !quiet;
     final partner = GameStrings.partnerLabel(widget.partnerName);
     final partnerFirst = GameStrings.partnerLabel(
       widget.partnerName,
@@ -158,7 +173,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
           TruthOrDarePrimaryAction(
             label: 'Send it',
             icon: Icons.send_rounded,
-            busy: _isSubmitting,
+            busy: quiet,
             onPressed: canSubmit ? _submitAnswer : null,
           ),
         ],
@@ -183,6 +198,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
           const SizedBox(height: 8),
           _AnswerField(
             controller: _answerController,
+            readOnly: quiet,
             hint: 'Say it how you would say it out loud...',
             // Rebuilds on every keystroke so the action enables the moment
             // there is something to send, rather than after a blur.
@@ -244,28 +260,60 @@ class TruthOrDareRoundFailure extends StatelessWidget {
 ///
 /// The panel is a box of its own around the field rather than the field's
 /// fill, so what the words are read against is one thing a test can find.
-class _AnswerField extends StatelessWidget {
+class _AnswerField extends StatefulWidget {
   const _AnswerField({
     required this.controller,
+    required this.readOnly,
     required this.hint,
     required this.onChanged,
     required this.palette,
   });
 
   final TextEditingController controller;
+  final bool readOnly;
   final String hint;
   final ValueChanged<String> onChanged;
   final TruthOrDarePalette palette;
 
   @override
+  State<_AnswerField> createState() => _AnswerFieldState();
+}
+
+class _AnswerFieldState extends State<_AnswerField> {
+  final FocusNode _focus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(_onFocus);
+  }
+
+  void _onFocus() => setState(() {});
+
+  @override
+  void dispose() {
+    _focus
+      ..removeListener(_onFocus)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final palette = widget.palette;
     final textTheme = Theme.of(context).textTheme;
+    // The focus ring is the panel's own edge: white when the field has the
+    // focus, the hairline when not. Two wide either way, so the words do
+    // not move when it changes.
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+      padding: const EdgeInsets.fromLTRB(17, 13, 17, 5),
       decoration: BoxDecoration(
         color: palette.panel,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: palette.line),
+        border: Border.all(
+          color: _focus.hasFocus ? palette.ink : palette.line,
+          width: 2,
+        ),
       ),
       // The cursor, selection and handles in the game's white: left alone
       // they follow the app's theme, green in a light app.
@@ -279,7 +327,9 @@ class _AnswerField extends StatelessWidget {
             selectionHandleColor: palette.ink,
           ),
           child: TextField(
-            controller: controller,
+            controller: widget.controller,
+            focusNode: _focus,
+            readOnly: widget.readOnly,
             maxLines: 5,
             minLines: 3,
             maxLength: 200,
@@ -289,9 +339,9 @@ class _AnswerField extends StatelessWidget {
               color: palette.ink,
               height: 1.35,
             ),
-            onChanged: onChanged,
+            onChanged: widget.onChanged,
             decoration: InputDecoration(
-              hintText: hint,
+              hintText: widget.hint,
               hintMaxLines: 3,
               hintStyle: textTheme.bodyLarge?.copyWith(
                 color: palette.mutedInk,

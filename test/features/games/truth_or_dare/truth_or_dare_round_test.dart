@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
@@ -14,6 +17,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/partner
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +25,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
@@ -40,6 +45,10 @@ void main() {
   const notSent = 'Your answer could not be sent. Try again.';
   const notSaved = 'That could not be saved. Try again.';
   const swapFailed = 'The swap did not work. Try again.';
+  const swapNotThrough = 'The swap did not go through.';
+  // The router's own sentence when a read of its fails, as far as it is
+  // the same in every wording of it.
+  final routerError = find.textContaining('Something went wrong');
   const swapUsed = 'You have used your swap for this game.';
   const swap = 'Swap this for a truth';
   const done = 'Done — I did it';
@@ -98,6 +107,7 @@ void main() {
     ThemeData? theme,
     Size surface = phone,
     double textScale = 1,
+    List<Override>? overriding,
   }) async {
     useSurface(tester, surface);
     // A fresh scope each time: a test that pumps several screens gets each
@@ -112,7 +122,7 @@ void main() {
         reduceMotion: true,
         textScale: textScale,
         theme: theme,
-        overrides: overrides(),
+        overrides: overriding ?? overrides(),
       ),
     );
     await tester.pumpAndSettle();
@@ -248,22 +258,28 @@ void main() {
     testWidgets('opened as its own route, it still returns to the game', (
       tester,
     ) async {
-      for (final (name, screen, act)
-          in <(String, Widget, Future<void> Function(WidgetTester))>[
-            (
-              'truthReveal',
-              truthOnRound(),
-              (WidgetTester tester) => send(tester),
-            ),
-            (
-              'dareReveal',
-              dareOnRound(),
-              (WidgetTester tester) async {
-                await tester.tap(find.text(done));
-                await tester.pumpAndSettle();
-              },
-            ),
-          ]) {
+      for (final (name, screen, act) in <
+        (String, Widget, Future<void> Function(WidgetTester))
+      >[
+        ('truthReveal', truthOnRound(), (WidgetTester tester) => send(tester)),
+        (
+          'dareReveal',
+          dareOnRound(),
+          (WidgetTester tester) async {
+            await tester.tap(find.text(done));
+            await tester.pumpAndSettle();
+          },
+        ),
+        // A swap, too: the truth it gives is the router's to show.
+        (
+          'dareReveal',
+          dareOnRound(),
+          (WidgetTester tester) async {
+            await tester.tap(find.text(swap));
+            await tester.pumpAndSettle();
+          },
+        ),
+      ]) {
         useSurface(tester, phone);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpWidget(
@@ -302,6 +318,7 @@ void main() {
         );
       }
       expect(calls.sent.map((sent) => sent.answer), [answer, 'completed']);
+      expect(calls.swaps.single.roundId, 'r3');
     });
 
     testWidgets('a truth that fails to send says so plainly and can be sent '
@@ -313,6 +330,7 @@ void main() {
         truthOrDareAnswerSent(),
       ];
       await pumpRouted(tester, truthOnRound());
+      await readRoundAndSession(tester);
       // The control for the line below.
       expect(find.text(notSent), findsNothing);
 
@@ -322,6 +340,9 @@ void main() {
       expect(find.textContaining('Exception'), findsNothing);
       expect(find.textContaining('network'), findsNothing);
       verifyMarkedSeen(0);
+      // A send that failed reads nothing again: the screen stays as it is.
+      await readRoundAndSession(tester);
+      expect((roundReads, sessionReads), (1, 1));
 
       // The server refuses it.
       await tester.tap(find.text('Send it'));
@@ -330,6 +351,8 @@ void main() {
       expect(find.text(notSent), findsOneWidget);
       expect(find.textContaining('SESSION_EXPIRED'), findsNothing);
       expect(find.textContaining('StateError'), findsNothing);
+      await readRoundAndSession(tester);
+      expect((roundReads, sessionReads), (1, 1));
 
       // The button still works, and the third send goes through.
       await tester.tap(find.text('Send it'));
@@ -408,11 +431,14 @@ void main() {
     testWidgets('a dare that fails to save says so plainly', (tester) async {
       calls.failSends = 1;
       await pumpRouted(tester, dareOnRound());
+      await readRoundAndSession(tester);
 
       await tester.tap(find.text(done));
       await tester.pumpAndSettle();
       expect(find.text(notSaved), findsOneWidget);
       expect(find.textContaining('Exception'), findsNothing);
+      await readRoundAndSession(tester);
+      expect((roundReads, sessionReads), (1, 1));
 
       await tester.tap(find.text(done));
       await tester.pumpAndSettle();
@@ -496,6 +522,7 @@ void main() {
         () => repository.useSkip(any(), any(), any()),
       ).thenThrow(Exception('rpc failed'));
       await pumpRouted(tester, dareOnRound());
+      await readRoundAndSession(tester);
 
       await tester.tap(find.text(swap));
       await tester.pumpAndSettle();
@@ -503,6 +530,8 @@ void main() {
       expect(find.text(swapFailed), findsOneWidget);
       expect(find.textContaining('Exception'), findsNothing);
       expect(calls.swaps, isEmpty);
+      await readRoundAndSession(tester);
+      expect((roundReads, sessionReads), (1, 1));
       // The swap was not spent, so it is still offered.
       expect(find.text(swap), findsOneWidget);
     });
@@ -828,4 +857,451 @@ void main() {
       }
     });
   }
+
+  group('after a write', () {
+    late _Held held;
+    setUp(() => held = _Held());
+    tearDown(() => held.close());
+
+    /// Truth or Dare's providers, the counted round and session, and the
+    /// round's requests held until the test answers them.
+    List<Override> holding() => [
+      ...truthOrDareOverrides(repository: repository),
+      ...counted(),
+      ...held.overrides(),
+    ];
+
+    GamePrimaryButton primary(WidgetTester tester) =>
+        tester.widget<GamePrimaryButton>(find.byType(GamePrimaryButton));
+
+    GameSecondaryButton swapButton(WidgetTester tester) =>
+        tester.widget<GameSecondaryButton>(find.byType(GameSecondaryButton));
+
+    testWidgets('two taps on Send it make one request', (tester) async {
+      await pump(tester, truthOnRound(), overriding: holding());
+      await tester.enterText(find.byType(TextField), answer);
+      await tester.pump();
+
+      await tester.tap(find.text('Send it'));
+      await tester.pump();
+      await tester.tap(find.text('Send it'));
+      await tester.pump();
+      expect(held.submits, hasLength(1));
+
+      held.submits.single.reply.complete(truthOrDareAnswerSent());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send it'));
+      await tester.pumpAndSettle();
+      expect(held.submits, hasLength(1));
+    });
+
+    testWidgets('two taps on Done make one request', (tester) async {
+      await pump(tester, dareOnRound(), overriding: holding());
+
+      await tester.tap(find.text(done));
+      await tester.pump();
+      await tester.tap(find.text(done));
+      await tester.pump();
+      expect(held.submits, hasLength(1));
+      expect(held.submits.single.answer, 'completed');
+
+      held.submits.single.reply.complete(truthOrDareAnswerSent());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(done));
+      await tester.pumpAndSettle();
+      expect(held.submits, hasLength(1));
+    });
+
+    testWidgets('two taps on the swap make one request', (tester) async {
+      final skip = Completer<void>();
+      when(
+        () => repository.useSkip(any(), any(), any()),
+      ).thenAnswer((_) => skip.future);
+      await pump(tester, dareOnRound(), overriding: holding());
+
+      await tester.tap(find.text(swap));
+      await tester.pump();
+      await tester.tap(find.byType(GameSecondaryButton));
+      await tester.pump();
+      verify(() => repository.useSkip(any(), any(), any())).called(1);
+
+      skip.complete();
+      await tester.pumpAndSettle();
+      expect(held.swaps, hasLength(1));
+      held.swaps.single.complete();
+      await tester.pumpAndSettle();
+      verifyNever(() => repository.useSkip(any(), any(), any()));
+      expect(held.swaps, hasLength(1));
+    });
+
+    testWidgets('after a swap that worked, Done before the re-read sends '
+        'nothing', (tester) async {
+      await pump(tester, dareOnRound(), overriding: holding());
+      // The control: before the swap, Done is there to tap.
+      expect(primary(tester).onTap, isNotNull);
+
+      await tester.tap(find.text(swap));
+      await tester.pumpAndSettle();
+      expect(held.swaps, hasLength(1));
+      held.swaps.single.complete();
+      await tester.pumpAndSettle();
+
+      // The round is a truth now; the router has not yet shown it.
+      expect(find.text(swapUsed), findsOneWidget);
+      expect(primary(tester).busy, isTrue);
+      await tester.tap(find.text(done));
+      await tester.pumpAndSettle();
+      expect(held.submits, isEmpty);
+    });
+
+    testWidgets('after a Done that worked, the swap does nothing', (
+      tester,
+    ) async {
+      await pump(tester, dareOnRound(), overriding: holding());
+      // The control: before Done, the swap is there to tap.
+      expect(swapButton(tester).onTap, isNotNull);
+
+      await tester.tap(find.text(done));
+      await tester.pump();
+      held.submits.single.reply.complete(truthOrDareAnswerSent());
+      await tester.pumpAndSettle();
+
+      expect(primary(tester).busy, isTrue);
+      expect(swapButton(tester).onTap, isNull);
+      await tester.tap(find.text(swap));
+      await tester.pumpAndSettle();
+      verifyNever(() => repository.useSkip(any(), any(), any()));
+      expect(held.swaps, isEmpty);
+    });
+
+    testWidgets('a rebuild from above with the same round, once it has been '
+        'read again, gives the controls back', (tester) async {
+      final rebuild = ValueNotifier(0);
+      addTearDown(rebuild.dispose);
+      await pump(
+        tester,
+        ValueListenableBuilder<int>(
+          valueListenable: rebuild,
+          builder: (context, _, __) => truthOnRound(),
+        ),
+        overriding: holding(),
+      );
+      await tester.enterText(find.byType(TextField), answer);
+      await tester.pump();
+      await tester.tap(find.text('Send it'));
+      await tester.pump();
+      held.submits.single.reply.complete(truthOrDareAnswerSent());
+      await tester.pumpAndSettle();
+      expect(primary(tester).busy, isTrue);
+
+      // Rebuilt while the round is still being read again: still quiet.
+      rebuild.value++;
+      await tester.pump();
+      expect(primary(tester).busy, isTrue);
+      expect(primary(tester).onTap, isNull);
+
+      // Read again, and the router drew this same screen: the round did not
+      // move on, so the player can act on it again.
+      await readRoundAndSession(tester);
+      rebuild.value++;
+      await tester.pumpAndSettle();
+      expect(primary(tester).busy, isFalse);
+      expect(primary(tester).onTap, isNotNull);
+      await tester.tap(find.text('Send it'));
+      await tester.pump();
+      expect(held.submits, hasLength(2));
+      held.submits.last.reply.complete(truthOrDareAnswerSent());
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('until the session says whether the swap is used, neither '
+        'the swap nor the notice is drawn', (tester) async {
+      for (final (label, answerRead, shows) in <
+        (String, void Function(Completer<int>), String)
+      >[
+        ('unused', (read) => read.complete(0), swap),
+        ('used', (read) => read.complete(1), swapUsed),
+        // A read that fails offers the swap, as before.
+        ('failed', (read) => read.completeError(Exception('offline')), swap),
+      ]) {
+        held.holdSkips = true;
+        await pump(
+          tester,
+          KeyedSubtree(key: ValueKey(label), child: dareOnRound()),
+          overriding: holding(),
+        );
+        expect(held.skips, isNotNull, reason: label);
+        expect(find.text(swap), findsNothing, reason: label);
+        expect(find.text(swapUsed), findsNothing, reason: label);
+        expect(find.byType(GameSecondaryButton), findsNothing, reason: label);
+
+        answerRead(held.skips!);
+        await tester.pumpAndSettle();
+        expect(find.text(shows), findsOneWidget, reason: label);
+      }
+    });
+
+    testWidgets('a swap whose round update fails says it did not go through', (
+      tester,
+    ) async {
+      calls.failSwaps = 1;
+      await pump(tester, dareOnRound());
+      await readRoundAndSession(tester);
+      // The control for the line below.
+      expect(find.text(swapNotThrough), findsNothing);
+
+      await tester.tap(find.text(swap));
+      await tester.pumpAndSettle();
+
+      expect(calls.swaps, hasLength(1));
+      // The swap was spent before the update: the notice says so, and the
+      // line does not offer a second try there is no button for.
+      expect(find.text(swapUsed), findsOneWidget);
+      expect(find.text(swapNotThrough), findsOneWidget);
+      expect(find.text(swapFailed), findsNothing);
+      expect(find.textContaining('Exception'), findsNothing);
+      await readRoundAndSession(tester);
+      expect((roundReads, sessionReads), (1, 1));
+    });
+
+    testWidgets('a saved answer whose prompt cannot be marked seen is still '
+        'sent', (tester) async {
+      when(
+        () => repository.markQuestionSeen(
+          relationshipId: any(named: 'relationshipId'),
+          questionId: any(named: 'questionId'),
+          isCustom: any(named: 'isCustom'),
+        ),
+      ).thenThrow(Exception('upsert failed'));
+      for (final (label, screen, act)
+          in <(String, Widget, Future<void> Function(WidgetTester))>[
+            ('truth', truthOnRound(), (tester) => send(tester)),
+            (
+              'dare',
+              dareOnRound(),
+              (tester) async {
+                await tester.tap(find.text(done));
+                await tester.pumpAndSettle();
+              },
+            ),
+          ]) {
+        roundReads = 0;
+        sessionReads = 0;
+        await pump(tester, KeyedSubtree(key: ValueKey(label), child: screen));
+        await readRoundAndSession(tester);
+
+        await act(tester);
+
+        expect(find.text(notSent), findsNothing, reason: label);
+        expect(find.text(notSaved), findsNothing, reason: label);
+        expect(find.textContaining('Exception'), findsNothing, reason: label);
+        await readRoundAndSession(tester);
+        expect((roundReads, sessionReads), (2, 2), reason: label);
+      }
+      verify(
+        () => repository.markQuestionSeen(
+          relationshipId: any(named: 'relationshipId'),
+          questionId: any(named: 'questionId'),
+          isCustom: any(named: 'isCustom'),
+        ),
+      ).called(2);
+    });
+
+    testWidgets('the answer field shows where the focus is', (tester) async {
+      await pump(tester, truthOnRound());
+      final palette = TruthOrDarePalette.of(
+        tester.element(find.byType(TextField)),
+      );
+
+      BoxDecoration panel() {
+        BoxDecoration? found;
+        tester.element(find.byType(EditableText)).visitAncestorElements((
+          ancestor,
+        ) {
+          final widget = ancestor.widget;
+          if (widget is DecoratedBox &&
+              widget.decoration is BoxDecoration &&
+              (widget.decoration as BoxDecoration).color == palette.panel) {
+            found = widget.decoration as BoxDecoration;
+          }
+          return found == null;
+        });
+        expect(found, isNotNull);
+        return found!;
+      }
+
+      final resting = panel().border! as Border;
+      await tester.tap(find.byType(TextField));
+      await tester.pumpAndSettle();
+      final focused = panel().border! as Border;
+
+      expect(focused, isNot(resting));
+      expect(focused.top.width, 2);
+      expect(
+        contrast(focused.top.color, palette.panel),
+        greaterThanOrEqualTo(3),
+      );
+    });
+
+    testWidgets('an error on the watched round surfaces nowhere', (
+      tester,
+    ) async {
+      await pump(tester, watchingRound(), overriding: holding());
+      // The control: a round that finishes still reads again.
+      held.round.add({'id': 'r3', 'both_answered': true});
+      await tester.pumpAndSettle();
+      await readRoundAndSession(tester);
+      final reads = (roundReads, sessionReads);
+      expect(reads.$1, greaterThanOrEqualTo(1));
+
+      held.round.addError(Exception('realtime dropped'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+      expect(find.textContaining('realtime'), findsNothing);
+      await readRoundAndSession(tester);
+      expect((roundReads, sessionReads), reads);
+    });
+
+    testWidgets('the watched round\'s stream hands its errors on', (
+      tester,
+    ) async {
+      final source = StreamController<List<Map<String, dynamic>>>();
+      addTearDown(source.close);
+      // Through the real provider, over a client whose round stream is
+      // [source].
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameHost(
+          watchingRound(),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          overrides: [
+            ...truthOrDareOverrides(repository: repository),
+            ...counted(),
+            supabaseClientProvider.overrideWithValue(roundStreamClient(source)),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(source.hasListener, isTrue);
+
+      source.add([
+        {'id': 'r3', 'both_answered': false},
+      ]);
+      await tester.pumpAndSettle();
+      source.addError(Exception('realtime dropped'));
+      await tester.pumpAndSettle();
+
+      // Not uncaught: the provider took it, and the screen let it be.
+      expect(tester.takeException(), isNull);
+      expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+    });
+  });
+
+  testWidgets('through the session router, a send that fails leaves the '
+      'prompt on screen with its plain line', (tester) async {
+    calls.failSends = 1;
+    var broken = false;
+    await pumpSession(
+      tester,
+      rounds: () {
+        if (broken) throw Exception('offline');
+        return [round()];
+      },
+    );
+    expect(find.byType(TruthRevealScreen), findsOneWidget);
+
+    await send(tester);
+
+    expect(find.byType(TruthRevealScreen), findsOneWidget);
+    expect(find.text(notSent), findsOneWidget);
+    expect(routerError, findsNothing);
+
+    // The positive control: the router does show its sentence when its own
+    // read fails, so its absence above is the send's doing.
+    broken = true;
+    ProviderScope.containerOf(
+      tester.element(find.byType(TruthRevealScreen)),
+    ).invalidate(truthOrDareSessionRoundsProvider('s1'));
+    await tester.pumpAndSettle();
+    expect(routerError, findsOneWidget);
+  });
+}
+
+/// The round's requests, each held until the test answers it.
+class _Held {
+  final submits = <({String answer, Completer<Map<String, dynamic>> reply})>[];
+  final swaps = <Completer<void>>[];
+
+  /// The skip-status read, when [holdSkips]; else it answers [skipsUsed].
+  bool holdSkips = false;
+  int skipsUsed = 0;
+  Completer<int>? skips;
+
+  final round = StreamController<Map<String, dynamic>>.broadcast();
+
+  Future<void> close() => round.close();
+
+  List<Override> overrides() => [
+    truthOrDareSubmitAnswerProvider.overrideWithValue(({
+      required String roundId,
+      required String answer,
+    }) {
+      final reply = Completer<Map<String, dynamic>>();
+      submits.add((answer: answer, reply: reply));
+      return reply.future;
+    }),
+    truthOrDareSwapRoundProvider.overrideWithValue(({
+      required String roundId,
+      required Map<String, dynamic> values,
+    }) {
+      final done = Completer<void>();
+      swaps.add(done);
+      return done.future;
+    }),
+    truthOrDareRoundStreamProvider.overrideWith((ref, id) => round.stream),
+    truthOrDareSkipsUsedProvider.overrideWithValue(({
+      required String sessionId,
+      required bool isPartnerA,
+    }) {
+      if (!holdSkips) return Future.value(skipsUsed);
+      return (skips = Completer<int>()).future;
+    }),
+    truthOrDareRoundQuestionIdProvider.overrideWithValue(
+      (roundId) async => 'q-$roundId',
+    ),
+  ];
+}
+
+class _Client extends Mock implements SupabaseClient {}
+
+class _Query extends Mock implements SupabaseQueryBuilder {}
+
+class _StreamFilter extends Mock implements SupabaseStreamFilterBuilder {}
+
+class _Stream extends Mock implements SupabaseStreamBuilder {}
+
+/// A client whose round stream (`from(...).stream(...).eq(...)`) is
+/// [source], listened to as the watcher listens: with one callback.
+SupabaseClient roundStreamClient(
+  StreamController<List<Map<String, dynamic>>> source,
+) {
+  final client = _Client();
+  final query = _Query();
+  final filter = _StreamFilter();
+  final stream = _Stream();
+  when(() => client.from(any())).thenAnswer((_) => query);
+  when(
+    () => query.stream(primaryKey: any(named: 'primaryKey')),
+  ).thenAnswer((_) => filter);
+  when(() => filter.eq(any(), any())).thenAnswer((_) => stream);
+  when(() => stream.listen(any())).thenAnswer(
+    (invocation) => source.stream.listen(
+      invocation.positionalArguments.first
+          as void Function(List<Map<String, dynamic>>)?,
+    ),
+  );
+  return client;
 }

@@ -97,10 +97,17 @@ class _PartnerWatchingScreenState extends ConsumerState<PartnerWatchingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(truthOrDareRoundStreamProvider(widget.roundId), (_, next) {
-      final row = next.valueOrNull;
-      if (row != null) _onRoundChanged(row);
-    });
+    // A change of the row, and nothing else: an error on the stream (a
+    // dropped realtime link) is let be -- the router's own live update
+    // still covers the round -- and an error carries the last row with it,
+    // which has been acted on already.
+    ref.listen(
+      truthOrDareRoundStreamProvider(widget.roundId),
+      (_, next) {
+        if (next case AsyncData(:final value)) _onRoundChanged(value);
+      },
+      onError: (_, __) {},
+    );
 
     final textTheme = Theme.of(context).textTheme;
     final isDare = widget.questionType == 'dare';

@@ -6,10 +6,11 @@ import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/game_test_support.dart';
 import 'support/shell_screens.dart';
+import 'support/truth_or_dare_fakes.dart';
 
 /// A round of Truth or Dare in play, on a phone, in a LIGHT app: the
-/// truth with an answer typed, the dare with its swap, the dare once the
-/// swap is used, and watching the partner's truth.
+/// truth as it opens and with an answer typed, the dare with its swap, the
+/// dare once the swap is used, and watching the partner's truth.
 ///
 /// For looking at: open the PNGs when they are regenerated.
 void main() {
@@ -36,4 +37,23 @@ void main() {
       );
     }, skip: !comparedHere);
   }
+
+  // The truth as a player first sees it: the hint in the field, Send it
+  // not yet live.
+  testWidgets('truth_empty on a phone', (tester) async {
+    await pumpTruthOrDareScreen(tester, (
+      build: () => truthOnRound(),
+      overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
+      then: null,
+    ));
+    expect(
+      find.text('Say it how you would say it out loud...'),
+      findsOneWidget,
+    );
+
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/truth_or_dare_round_truth_empty.phone.png'),
+    );
+  }, skip: !comparedHere);
 }

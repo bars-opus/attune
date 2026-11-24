@@ -59,6 +59,14 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
   bool _isLoading = false;
   bool _isSwapping = false;
 
+  /// A write went in: the dare done, or the swap made. Until the router has
+  /// read the round again and shown what is next, nothing here can be
+  /// tapped -- after a swap the round is a truth, and Done would close it
+  /// unanswered.
+  bool _settled = false;
+
+  bool get _quiet => _isLoading || _settled;
+
   /// What did not work last, in plain words; null when nothing failed.
   String? _failure;
 
@@ -69,6 +77,20 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
     // keeps this state, so it does not sound again.
     ref.read(gameFeedbackProvider).fire(GameEvent.reveal);
     _checkSkipStatus();
+  }
+
+  @override
+  void didUpdateWidget(DareRevealScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Drawn again from above once the round has been read again, and still
+    // this screen: the round did not move on, so it is the player's again.
+    if (_settled &&
+        !truthOrDareRoundRereading(
+          ProviderScope.containerOf(context, listen: false),
+          widget.sessionId,
+        )) {
+      _settled = false;
+    }
   }
 
   Future<void> _checkSkipStatus() async {
@@ -94,7 +116,7 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
   }
 
   Future<void> _useSkip() async {
-    if (_isSkipUsed != false || _isLoading) return;
+    if (_isSkipUsed != false || _quiet) return;
 
     final container = ProviderScope.containerOf(context, listen: false);
     final ownRoute = openedAsOwnTruthOrDareRoute(context);
@@ -148,32 +170,42 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
 
       // Mark skip used in session
       // Note: The skip count is already incremented via useSkip()
-
-      // The router above shows the truth for this round in this screen's
-      // place.
-      refreshTruthOrDareRound(container, widget.sessionId);
-      if (mounted && ownRoute) {
-        context.pushReplacementNamed(
-          'truthOrDareSessionRouter',
-          extra: widget.sessionId,
-        );
-      }
     } catch (_) {
-      if (mounted) {
-        setState(() => _failure = 'The swap did not work. Try again.');
-      }
-    } finally {
       if (mounted) {
         setState(() {
           _isLoading = false;
           _isSwapping = false;
+          // Spent before it failed (the count goes up before the round
+          // changes): there is no second try to offer.
+          _failure =
+              _isSkipUsed == true
+                  ? 'The swap did not go through.'
+                  : 'The swap did not work. Try again.';
         });
       }
+      return;
+    }
+
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+        _isSwapping = false;
+        _settled = true;
+      });
+    }
+    // The router above shows the truth for this round in this screen's
+    // place.
+    refreshTruthOrDareRound(container, widget.sessionId);
+    if (mounted && ownRoute) {
+      context.pushReplacementNamed(
+        'truthOrDareSessionRouter',
+        extra: widget.sessionId,
+      );
     }
   }
 
   Future<void> _completeDare() async {
-    if (_isLoading) return;
+    if (_quiet) return;
 
     final container = ProviderScope.containerOf(context, listen: false);
     final ownRoute = openedAsOwnTruthOrDareRoute(context);
@@ -194,40 +226,34 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
       if (data['error'] == true) {
         throw StateError(data['code']?.toString() ?? 'unknown');
       }
-
-      // Mark question as seen (preset only)
-      if (!widget.isCustom) {
-        final relationshipId = await container.read(
-          currentRelationshipIdProvider.future,
-        );
-        if (relationshipId != null) {
-          final questionId = await container.read(
-            truthOrDareRoundQuestionIdProvider,
-          )(widget.roundId);
-          await container
-              .read(truthOrDareRepositoryProvider)
-              .markQuestionSeen(
-                relationshipId: relationshipId,
-                questionId: questionId,
-                isCustom: widget.isCustom,
-              );
-        }
-      }
-
-      refreshTruthOrDareRound(container, widget.sessionId);
-      if (mounted && ownRoute) {
-        context.pushReplacementNamed(
-          'truthOrDareSessionRouter',
-          extra: widget.sessionId,
-        );
-      }
     } catch (_) {
       if (mounted) {
-        setState(() => _failure = 'That could not be saved. Try again.');
+        setState(() {
+          _isLoading = false;
+          _failure = 'That could not be saved. Try again.';
+        });
       }
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
+      return;
     }
+
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+        _settled = true;
+      });
+    }
+    refreshTruthOrDareRound(container, widget.sessionId);
+    if (mounted && ownRoute) {
+      context.pushReplacementNamed(
+        'truthOrDareSessionRouter',
+        extra: widget.sessionId,
+      );
+    }
+    await markTruthOrDarePromptSeen(
+      container,
+      roundId: widget.roundId,
+      isCustom: widget.isCustom,
+    );
   }
 
   @override
@@ -256,8 +282,8 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
           TruthOrDarePrimaryAction(
             label: 'Done — I did it',
             icon: Icons.check_circle_outline_rounded,
-            busy: _isLoading && !_isSwapping,
-            onPressed: _isLoading ? null : _completeDare,
+            busy: (_isLoading && !_isSwapping) || _settled,
+            onPressed: _quiet ? null : _completeDare,
           ),
         ],
       ),
@@ -295,12 +321,14 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
           // A dare you do not want to do must always have a way out that
           // costs nothing socially -- so it is a visible, plainly worded
           // button rather than something to hunt for.
-          if (_isSkipUsed != true)
+          // Neither until the session has said which: a button that cannot
+          // yet be tapped would look as live as one that can.
+          if (_isSkipUsed == false)
             GameSecondaryButton(
               label: _isSwapping ? 'Swapping…' : 'Swap this for a truth',
-              onTap: _isSkipUsed == false && !_isLoading ? _useSkip : null,
+              onTap: _quiet ? null : _useSkip,
             )
-          else
+          else if (_isSkipUsed == true)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(

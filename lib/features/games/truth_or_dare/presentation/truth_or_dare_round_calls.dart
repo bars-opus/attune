@@ -57,7 +57,9 @@ final truthOrDareSwapRoundProvider = Provider<
 /// Emits the round row as it changes, for the watcher.
 ///
 /// Subscribes with a single callback, as the watching screen did: a
-/// realtime stream of the one row, an empty event skipped.
+/// realtime stream of the one row, an empty event skipped. Its errors are
+/// handed on into this stream rather than left uncaught; the watcher lets
+/// them be, and the router's own live update still covers the round.
 final truthOrDareRoundStreamProvider = StreamProvider.autoDispose
     .family<Map<String, dynamic>, String>((ref, roundId) {
       final rows = StreamController<Map<String, dynamic>>();
@@ -69,6 +71,9 @@ final truthOrDareRoundStreamProvider = StreamProvider.autoDispose
           .listen((event) {
             if (event.isNotEmpty) rows.add(event.first);
           });
+      // Set on the subscription, not passed to listen: the one-callback
+      // listen is what the realtime client is asked, and stays so.
+      subscription.onError(rows.addError);
       ref.onDispose(() {
         subscription.cancel();
         rows.close();
@@ -103,6 +108,42 @@ void refreshTruthOrDareRound(ProviderContainer container, String sessionId) {
   container.invalidate(truthOrDareSessionRoundsProvider(sessionId));
   container.invalidate(truthOrDareSessionProvider(sessionId));
 }
+
+/// Marks a preset prompt seen once its round is answered, best-effort.
+///
+/// The answer is already saved by the time this runs, so a failure here
+/// changes nothing the player sees: the prompt may come up again in a
+/// later game, which is all "seen" guards against.
+Future<void> markTruthOrDarePromptSeen(
+  ProviderContainer container, {
+  required String roundId,
+  required bool isCustom,
+}) async {
+  if (isCustom) return;
+  try {
+    final relationshipId = await container.read(
+      currentRelationshipIdProvider.future,
+    );
+    if (relationshipId == null) return;
+    final questionId = await container.read(
+      truthOrDareRoundQuestionIdProvider,
+    )(roundId);
+    await container
+        .read(truthOrDareRepositoryProvider)
+        .markQuestionSeen(
+          relationshipId: relationshipId,
+          questionId: questionId,
+          isCustom: isCustom,
+        );
+  } catch (_) {
+    // Best-effort, as above.
+  }
+}
+
+/// Whether the round is still being read again after a write: a round's
+/// screen keeps its controls quiet until it is not.
+bool truthOrDareRoundRereading(ProviderContainer container, String sessionId) =>
+    container.read(truthOrDareSessionRoundsProvider(sessionId)).isLoading;
 
 /// Whether [context]'s screen was opened as its own route, by name, rather
 /// than drawn by the session router: only then does a round's screen hand
