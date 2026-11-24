@@ -218,9 +218,11 @@ void main() {
         'is_skip': true,
         'skip_replaced_type': 'dare',
         'is_custom': true,
-        'custom_question_data': jsonEncode(
-          truthOrDarePartnerPrompt()['custom_question_data'],
-        ),
+        // The prompt itself, and the dare it replaced (final review, F5).
+        'custom_question_data': jsonEncode({
+          ...truthOrDarePartnerPrompt()['custom_question_data'] as Map,
+          'swapped_from_question_id': 'q-r3',
+        }),
       });
     });
 

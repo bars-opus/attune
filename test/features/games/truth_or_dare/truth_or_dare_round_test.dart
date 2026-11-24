@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -477,8 +478,13 @@ void main() {
         'is_skip': true,
         'skip_replaced_type': 'dare',
         'is_custom': false,
-        'custom_question_data': null,
+        // The dare it replaced, kept so the game's later draws keep it out
+        // (final review, F5).
+        'custom_question_data': jsonEncode({
+          'swapped_from_question_id': 'q-r3',
+        }),
       });
+      expect(calls.questionIdReads, ['r3']);
       // Nothing was answered: a swap is not the dare done.
       expect(calls.sent, isEmpty);
       await readRoundAndSession(tester);

@@ -14,19 +14,88 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// A partner's own prompt names no question: `question_id` is a foreign key
 /// to game_questions, where its id is not, and the row would be refused
 /// (23503). Its text and author travel in `custom_question_data`.
+///
+/// A swap passes the dare it replaces as [swappedFromQuestionId]: kept in
+/// `custom_question_data` beside the prompt, so the game's later draws
+/// keep it out ([truthOrDareQuestionIdsUsed]).
 Map<String, dynamic> truthOrDarePromptColumns(
-  Map<String, dynamic> questionData,
-) {
+  Map<String, dynamic> questionData, {
+  String? swappedFromQuestionId,
+}) {
   final isCustom = questionData['is_custom'] == true;
+  final custom = questionData['custom_question_data'];
+  final data = <String, dynamic>{
+    if (custom is Map) ...Map<String, dynamic>.from(custom),
+    if (swappedFromQuestionId != null)
+      _swappedFromQuestionId: swappedFromQuestionId,
+  };
   return {
     'question_id': isCustom ? null : questionData['question_id'],
     'is_custom': isCustom,
     'custom_question_data':
-        questionData['custom_question_data'] != null
-            ? jsonEncode(questionData['custom_question_data'])
-            : null,
+        custom != null && custom is! Map
+            ? jsonEncode(custom)
+            : data.isEmpty
+            ? null
+            : jsonEncode(data),
   };
 }
+
+/// Chooses a round's catalogue prompt from [candidates] (the active prompts
+/// of the kind and tone), at random: among those the couple has not seen
+/// ([seenIds]) and that have not been played in this game
+/// ([usedInSession]); when none is unseen, among those not played in this
+/// game; and only when every one has been played in this game, among all.
+///
+/// A prompt played in this game counts as seen here even before it is
+/// marked so: a dare swapped away is never marked seen, and was the next
+/// dare drawn. Null when there is nothing to choose from.
+Map<String, dynamic>? chooseTruthOrDarePrompt({
+  required List<Map<String, dynamic>> candidates,
+  required Set<String> seenIds,
+  required Set<String> usedInSession,
+  required Random random,
+}) {
+  if (candidates.isEmpty) return null;
+  final unused =
+      candidates.where((q) => !usedInSession.contains(q['id'])).toList();
+  final unseen = unused.where((q) => !seenIds.contains(q['id'])).toList();
+  final pool =
+      unseen.isNotEmpty
+          ? unseen
+          : unused.isNotEmpty
+          ? unused
+          : candidates;
+  return pool[random.nextInt(pool.length)];
+}
+
+/// The catalogue prompts played in a game, from its rounds' rows: each
+/// round's own, and the dare a swap replaced (kept in the swapped round's
+/// `custom_question_data`, as written or as read back).
+Set<String> truthOrDareQuestionIdsUsed(List<Map<String, dynamic>> rounds) {
+  final used = <String>{};
+  for (final row in rounds) {
+    final id = row['question_id'];
+    if (id is String) used.add(id);
+    var data = row['custom_question_data'];
+    if (data is String && data.isNotEmpty) {
+      try {
+        data = jsonDecode(data);
+      } on FormatException {
+        data = null;
+      }
+    }
+    if (data is Map) {
+      final swappedFrom = data[_swappedFromQuestionId];
+      if (swappedFrom is String) used.add(swappedFrom);
+    }
+  }
+  return used;
+}
+
+/// Where a swapped round keeps the dare it replaced: there is no column for
+/// it, and the next draws of the game keep it out.
+const String _swappedFromQuestionId = 'swapped_from_question_id';
 
 /// The row [TruthOrDareRepository.createRoundForTurn] inserts.
 Map<String, dynamic> truthOrDareRoundInsertValues({
@@ -377,9 +446,12 @@ class TruthOrDareRepository {
       };
     }
 
-    // Step 2: Check unseen preset questions
+    // Step 2: a catalogue prompt, at random: one the couple has not seen,
+    // else one not yet played in this game, else any (see
+    // chooseTruthOrDarePrompt).
     final seenIds = await _getSeenQuestionIds(relationshipId);
-    final presetQuery = _supabase
+    final usedInSession = await _getSessionQuestionIds(sessionId);
+    final presetResponse = await _supabase
         .from('game_questions')
         .select('*')
         .eq('game_type', 'truth_or_dare')
@@ -387,58 +459,13 @@ class TruthOrDareRepository {
         .eq('tone', tone)
         .eq('active', true);
 
-    final presetResponse = await presetQuery;
-    final presetQuestions =
-        presetResponse
-            .map((json) => json)
-            .where((q) => !seenIds.contains(q['id']))
-            .toList();
-
-    if (presetQuestions.isNotEmpty) {
-      final selected = presetQuestions[0];
-      return {
-        'is_custom': false,
-        'question_id': selected['id'],
-        'question_text': selected['question_text'],
-        'question_type': questionType,
-        'custom_question_data': null,
-      };
-    }
-
-    // Step 3: Allow repeats from seen pool
-    final repeatResponse = await _supabase
-        .from('game_questions')
-        .select('*')
-        .eq('game_type', 'truth_or_dare')
-        .eq('question_subtype', questionType)
-        .eq('tone', tone)
-        .eq('active', true)
-        .inFilter('id', seenIds.toList())
-        .limit(1);
-
-    if (repeatResponse.isNotEmpty) {
-      final selected = repeatResponse.first;
-      return {
-        'is_custom': false,
-        'question_id': selected['id'],
-        'question_text': selected['question_text'],
-        'question_type': questionType,
-        'custom_question_data': null,
-      };
-    }
-
-    // Fallback: any active question of this type and tone
-    final fallbackResponse = await _supabase
-        .from('game_questions')
-        .select('*')
-        .eq('game_type', 'truth_or_dare')
-        .eq('question_subtype', questionType)
-        .eq('tone', tone)
-        .eq('active', true)
-        .limit(1);
-
-    if (fallbackResponse.isNotEmpty) {
-      final selected = fallbackResponse.first;
+    final selected = chooseTruthOrDarePrompt(
+      candidates: presetResponse,
+      seenIds: seenIds,
+      usedInSession: usedInSession,
+      random: Random.secure(),
+    );
+    if (selected != null) {
       return {
         'is_custom': false,
         'question_id': selected['id'],
@@ -506,6 +533,16 @@ class TruthOrDareRepository {
         .eq('relationship_id', relationshipId)
         .eq('game_type', 'truth_or_dare');
     return response.map((r) => r['question_id'] as String).toSet();
+  }
+
+  /// The catalogue prompts already played in [sessionId], a swapped-away
+  /// dare among them.
+  Future<Set<String>> _getSessionQuestionIds(String sessionId) async {
+    final response = await _supabase
+        .from('game_session_rounds')
+        .select('question_id, custom_question_data')
+        .eq('session_id', sessionId);
+    return truthOrDareQuestionIdsUsed(response);
   }
 
   // ============================================================

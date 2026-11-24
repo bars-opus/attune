@@ -151,6 +151,20 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
 
       if (mounted) setState(() => _isSkipUsed = true);
 
+      // The catalogue dare this replaces, kept beside the truth so the
+      // game's later draws keep it out. Best-effort: without it the swap
+      // still goes through.
+      String? swappedFrom;
+      if (!widget.isCustom) {
+        try {
+          swappedFrom = await container.read(
+            truthOrDareRoundQuestionIdProvider,
+          )(widget.roundId);
+        } catch (_) {
+          swappedFrom = null;
+        }
+      }
+
       // Update the round with the new question
       await container.read(truthOrDareSwapRoundProvider)(
         roundId: widget.roundId,
@@ -160,7 +174,10 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
           'chosen_type': 'truth',
           'is_skip': true,
           'skip_replaced_type': 'dare',
-          ...truthOrDarePromptColumns(questionData),
+          ...truthOrDarePromptColumns(
+            questionData,
+            swappedFromQuestionId: swappedFrom,
+          ),
         },
       );
 
