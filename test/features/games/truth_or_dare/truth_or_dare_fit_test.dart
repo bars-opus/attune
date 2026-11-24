@@ -214,7 +214,9 @@ void main() {
             ),
           ],
         ),
-        pinned: [primary],
+        // The player who did the dare waits while the partner reads it:
+        // no button, the line saying so (final review, F3).
+        pinned: [find.text('$longName is reading it.')],
         lead: promptCard,
       ),
       'end': (

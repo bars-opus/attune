@@ -372,12 +372,14 @@ class _TruthOrDareSessionRouterScreenState
                   : currentRound.answerB);
 
       // Named for whoever answered: the player looking, or their partner.
+      // Whoever answered waits while the partner reads; a round with no
+      // turn player is nobody's, and both can move on.
       final byYou = currentRound.activePartnerId == currentUserId;
       return TruthOrDareRoundResultScreen(
         key: ValueKey('truth-or-dare-result-${currentRound.id}'),
         questionType: currentRound.questionType,
         questionText: currentRound.questionText,
-        partnerName: byYou ? 'You' : partnerName,
+        partnerName: partnerName,
         byYou: byYou,
         sessionId: session.id,
         // Passed for both kinds now: a dare stores 'completed', which the

@@ -16,6 +16,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_o
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -394,6 +395,125 @@ void main() {
       expect(advances(), [(4, false)]);
     });
 
+    group('Next round is the reader\'s', () {
+      // Round 3, a truth user-a answered.
+      final answeredByA = finishedRound(
+        activePartnerId: 'user-a',
+        answer: 'The way you laughed at breakfast.',
+      );
+
+      testWidgets('the player who answered has no button: the partner is '
+          'reading it', (tester) async {
+        await pumpRouter(
+          tester,
+          session: () => truthOrDareSession(),
+          rounds: () => [answeredByA],
+        );
+        expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+        // Still the answer, named for who gave it.
+        expect(find.text('YOU'), findsOneWidget);
+        expect(find.text('The way you laughed at breakfast.'), findsOneWidget);
+        expect(find.byType(GamePrimaryButton), findsNothing);
+        expect(find.text('Next round'), findsNothing);
+        expect(find.text('Ama is reading it.'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(TruthOrDareRoundResultScreen),
+            matching: find.byType(TruthOrDareWaitingMark),
+          ),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('with no name for the partner, your partner is reading it', (
+        tester,
+      ) async {
+        await pumpRouter(
+          tester,
+          session: () => truthOrDareSession(),
+          rounds: () => [answeredByA],
+          partnerName: null,
+        );
+        expect(find.text('Your partner is reading it.'), findsOneWidget);
+        expect(find.textContaining('Partner is'), findsNothing);
+        expect(find.text('Next round'), findsNothing);
+      });
+
+      testWidgets('the player reading has the button, and it moves the game '
+          'on', (tester) async {
+        await pumpRouter(
+          tester,
+          session: () => truthOrDareSession(),
+          rounds: () => [answeredByA],
+          userId: 'user-b',
+        );
+        expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+        expect(find.text('The way you laughed at breakfast.'), findsOneWidget);
+        expect(find.textContaining('is reading it.'), findsNothing);
+        expect(primary(tester, 'Next round').busy, isFalse);
+
+        await tester.tap(find.text('Next round'));
+        await tester.pumpAndSettle();
+        expect(advances(), [(4, false)]);
+      });
+
+      testWidgets('on the last round, See how it went is the reader\'s too', (
+        tester,
+      ) async {
+        final last = finishedRound(
+          id: 'r5',
+          roundNumber: 5,
+          activePartnerId: 'user-a',
+        );
+        for (final (viewer, hasButton) in [
+          ('user-a', false),
+          ('user-b', true),
+        ]) {
+          await pumpRouter(
+            tester,
+            session: () => truthOrDareSession(totalRounds: 5, currentRound: 5),
+            rounds: () => [last],
+            userId: viewer,
+          );
+          expect(
+            find.text('See how it went'),
+            hasButton ? findsOneWidget : findsNothing,
+            reason: viewer,
+          );
+          expect(
+            find.textContaining('is reading it.'),
+            hasButton ? findsNothing : findsOneWidget,
+            reason: viewer,
+          );
+        }
+      });
+
+      testWidgets('a round with no turn player (older games) keeps the '
+          'button for both', (tester) async {
+        const old = TruthOrDareRound(
+          id: 'r3',
+          sessionId: 's1',
+          roundNumber: 3,
+          questionId: 'q-r3',
+          questionType: 'truth',
+          questionText: 'What made you smile today?',
+          answerB: 'Your note on the fridge.',
+          bothAnswered: true,
+        );
+        for (final viewer in ['user-a', 'user-b']) {
+          await pumpRouter(
+            tester,
+            session: () => truthOrDareSession(),
+            rounds: () => [old],
+            userId: viewer,
+          );
+          expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+          expect(find.text('Next round'), findsOneWidget, reason: viewer);
+          expect(find.textContaining('is reading it.'), findsNothing);
+        }
+      });
+    });
+
     testWidgets('the last round leads to the end', (tester) async {
       var completed = false;
       when(
@@ -422,6 +542,8 @@ void main() {
                 answer: 'completed',
               ),
             ],
+        // The reader: user-a did the dare, and moving on is user-b's.
+        userId: 'user-b',
       );
       expect(find.text('Next round'), findsNothing);
 

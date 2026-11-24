@@ -18,9 +18,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// arrives rather than simply being present: its tile rises and fades in a
 /// beat after the prompt, once, and the reveal sounds as it lands.
 ///
-/// [partnerName] is whoever answered: "You" when it was the player looking
-/// ([byYou]), otherwise the partner's name (or nothing, for "your
-/// partner").
+/// [partnerName] is the partner's name (or nothing, for "your partner"):
+/// the answer is theirs, unless the player looking answered ([byYou]) --
+/// then it is "You"'s, and the partner is the one reading it. Moving on is
+/// the reader's: whoever answered has no button.
 class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
   const TruthOrDareRoundResultScreen({
     super.key,
@@ -143,6 +144,28 @@ class _TruthOrDareRoundResultScreenState
     if (mounted) setState(() {});
   }
 
+  /// Next round, or See how it went on the last; a failure said above it.
+  Widget _next({required bool isLast}) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_failed) ...[
+          const TruthOrDareRoundFailure(
+            text: 'That did not go through. Try again.',
+          ),
+          const SizedBox(height: 10),
+        ],
+        TruthOrDarePrimaryAction(
+          label: isLast ? 'See how it went' : 'Next round',
+          icon: Icons.arrow_forward_rounded,
+          busy: _advancing || _written,
+          onPressed: _advance,
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isLast = widget.roundNumber >= widget.totalRounds;
@@ -152,24 +175,14 @@ class _TruthOrDareRoundResultScreenState
       totalRounds: widget.totalRounds,
       tone: widget.tone,
       scrollable: true,
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (_failed) ...[
-            const TruthOrDareRoundFailure(
-              text: 'That did not go through. Try again.',
-            ),
-            const SizedBox(height: 10),
-          ],
-          TruthOrDarePrimaryAction(
-            label: isLast ? 'See how it went' : 'Next round',
-            icon: Icons.arrow_forward_rounded,
-            busy: _advancing || _written,
-            onPressed: _advance,
-          ),
-        ],
-      ),
+      // Moving on is the reader's: the player who answered waits for them
+      // to read it, or they could be past it before it was seen. A round
+      // with no turn player (older games) is nobody's answer, so both have
+      // the button.
+      bottom:
+          widget.byYou
+              ? _Reading(partnerName: widget.partnerName)
+              : _next(isLast: isLast),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -204,6 +217,35 @@ class _TruthOrDareRoundResultScreenState
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The answerer's wait while the partner reads: the waiting mark and who
+/// is reading. White, as the watching screen's wait: it sits on the ground.
+class _Reading extends StatelessWidget {
+  const _Reading({required this.partnerName});
+
+  /// The partner's name, or nothing for "your partner".
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context) {
+    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const TruthOrDareWaitingMark(color: GameTheme.onGround),
+        const SizedBox(height: 12),
+        Text(
+          '$partner is reading it.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: GameTheme.onGround,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
     );
   }
 }
