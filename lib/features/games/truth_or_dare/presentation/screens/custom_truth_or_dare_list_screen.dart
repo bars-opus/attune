@@ -22,9 +22,13 @@ class _CustomTruthOrDareListScreenState
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      ref.read(myCustomTruthOrDareQuestionsProvider);
-    });
+    // Both decks are kept for the app run: read again each time this opens,
+    // so prompts written or shared since show, and a read that failed is
+    // asked again. Through the container: the screen's own ref cannot be
+    // used before initState has finished.
+    final container = ProviderScope.containerOf(context, listen: false);
+    container.invalidate(myCustomTruthOrDareQuestionsProvider);
+    container.invalidate(partnerCustomTruthOrDareQuestionsProvider);
   }
 
   Future<void> _openCreate() async {

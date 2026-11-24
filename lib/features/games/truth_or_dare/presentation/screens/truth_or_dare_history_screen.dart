@@ -20,9 +20,14 @@ class _TruthOrDareHistoryScreenState
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      ref.read(truthOrDareSessionHistoryProvider);
-    });
+    // Kept for the app run: read again each time this opens, so a game
+    // finished since shows, and a read that failed is asked again. Through
+    // the container: the screen's own ref cannot be used before initState
+    // has finished.
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).invalidate(truthOrDareSessionHistoryProvider);
   }
 
   @override
