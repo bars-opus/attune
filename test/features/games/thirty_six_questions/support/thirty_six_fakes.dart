@@ -1,0 +1,200 @@
+import 'dart:async';
+
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    as hub;
+import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
+import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
+import 'package:attune/features/games/thirty_six_questions/data/repositories/thirty_six_question_repository.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class MockThirtySixQuestionRepository extends Mock
+    implements ThirtySixQuestionRepository {}
+
+class _MockSupabaseClient extends Mock implements SupabaseClient {}
+
+/// A journey as the server returns one: in progress with nothing finished,
+/// unless told otherwise. [completed] is how many chapters are done, in
+/// order.
+ThirtySixQuestionJourney thirtySixJourney({
+  String id = 'j1',
+  String status = 'in_progress',
+  int completed = 0,
+}) {
+  final done = DateTime.utc(2026, 11, 20);
+  return ThirtySixQuestionJourney(
+    id: id,
+    relationshipId: 'rel-1',
+    status: status,
+    chapter1CompletedAt: completed >= 1 ? done : null,
+    chapter2CompletedAt: completed >= 2 ? done : null,
+    chapter3CompletedAt: completed >= 3 ? done : null,
+    createdAt: DateTime.utc(2026, 11, 1),
+    updatedAt: DateTime.utc(2026, 11, 20),
+  );
+}
+
+/// A chapter session as getJourneyChapters returns one: chapter 1, active.
+ThirtySixQuestionChapter thirtySixChapter({
+  String sessionId = 's1',
+  String journeyId = 'j1',
+  int chapterNumber = 1,
+  String status = 'active',
+}) {
+  return ThirtySixQuestionChapter(
+    sessionId: sessionId,
+    journeyId: journeyId,
+    chapterNumber: chapterNumber,
+    status: status,
+    createdAt: DateTime.utc(2026, 11, 21),
+  );
+}
+
+/// One round as the viewer sees it: round [number], unanswered by
+/// anyone unless told otherwise.
+ThirtySixRoundView thirtySixRoundView({
+  int number = 1,
+  String? id,
+  bool bothAnswered = false,
+  bool mine = false,
+  bool myAnswerRemoved = false,
+  String? partnerAnswer,
+  bool partnerAnswerRemoved = false,
+}) {
+  final hasMine = mine || bothAnswered || myAnswerRemoved;
+  return ThirtySixRoundView(
+    id: id ?? 'r$number',
+    number: number,
+    question: 'Question $number?',
+    bothAnswered: bothAnswered,
+    myAnswerId: hasMine ? 'a-me-$number' : null,
+    myAnswer: hasMine && !myAnswerRemoved ? 'My answer $number' : null,
+    myAnswerRemoved: myAnswerRemoved,
+    partnerAnswer:
+        partnerAnswer ??
+        (bothAnswered && !partnerAnswerRemoved ? 'Their answer $number' : null),
+    partnerAnswerRemoved: partnerAnswerRemoved,
+  );
+}
+
+/// A chapter session as the viewer may see it: twelve rounds, of which
+/// the first [revealed] are both answered and the first [mine] (at least
+/// [revealed]) carry the viewer's answer. [rounds] replaces them.
+ThirtySixChapterSnapshot thirtySixSnapshot({
+  String sessionId = 's1',
+  String journeyId = 'j1',
+  int chapter = 1,
+  String status = 'active',
+  bool viewerStarted = true,
+  String? abandonReason,
+  int mine = 0,
+  int revealed = 0,
+  List<ThirtySixRoundView>? rounds,
+}) {
+  return ThirtySixChapterSnapshot(
+    sessionId: sessionId,
+    journeyId: journeyId,
+    chapter: chapter,
+    status: status,
+    viewerStarted: viewerStarted,
+    abandonReason: abandonReason,
+    rounds:
+        rounds ??
+        [
+          for (var number = 1; number <= 12; number++)
+            thirtySixRoundView(
+              number: number,
+              bothAnswered: number <= revealed,
+              mine: number <= mine,
+            ),
+        ],
+  );
+}
+
+/// Stands in for the reads in `thirty_six_session_calls.dart`, and
+/// remembers what they were asked.
+class FakeThirtySixSessionCalls {
+  /// What each session reads as; a session not here reads as none.
+  final Map<String, ThirtySixChapterSnapshot?> snapshots = {};
+
+  /// Every session read, in order.
+  final List<String> reads = [];
+
+  /// How many reads fail before one goes through.
+  int failReads = 0;
+
+  /// Runs as a read is made, before it answers: a test notes what it sees
+  /// at that moment here.
+  void Function(String sessionId)? onRead;
+
+  /// What session_game_round_state is taken to say.
+  bool? partnerAnswered;
+
+  /// Every session the partner's answer was asked about, in order.
+  final List<String> partnerReads = [];
+
+  List<Override> overrides() => [
+    thirtySixChapterReaderProvider.overrideWithValue((sessionId) async {
+      reads.add(sessionId);
+      onRead?.call(sessionId);
+      if (failReads > 0) {
+        failReads--;
+        throw Exception('network down');
+      }
+      return snapshots[sessionId];
+    }),
+    thirtySixPartnerAnsweredProvider.overrideWithValue((sessionId) async {
+      partnerReads.add(sessionId);
+      return partnerAnswered;
+    }),
+  ];
+}
+
+/// 36 Questions' providers, answered.
+///
+/// Its providers file declares its own supabaseClientProvider,
+/// currentUserIdProvider and currentRelationshipIdProvider, beside the
+/// games hub's of the same names: the game reads its own and the shell
+/// reads the hub's. Both user and relationship reads are overridden, to
+/// the same answers, unless [hubToo] is false. The game's own client is a
+/// mock nothing is stubbed on: a read that slips past [calls] fails
+/// rather than reaching Supabase.
+///
+/// [relationshipId] answers each relationship read; left out, 'rel-1'.
+/// [journeys] answers each read of the couple's journeys, newest first;
+/// left out, none.
+List<Override> thirtySixOverrides({
+  required ThirtySixQuestionRepository repository,
+  FakeThirtySixSessionCalls? calls,
+  String? userId = 'user-a',
+  FutureOr<String?> Function()? relationshipId,
+  FutureOr<List<ThirtySixQuestionJourney>> Function()? journeys,
+  String? partnerName = 'Ama',
+  bool hubToo = true,
+}) {
+  Future<String?> readRelationship() async =>
+      relationshipId == null ? 'rel-1' : await relationshipId();
+  return [
+    supabaseClientProvider.overrideWithValue(_MockSupabaseClient()),
+    thirtySixQuestionRepositoryProvider.overrideWithValue(repository),
+    currentUserIdProvider.overrideWithValue(userId),
+    currentRelationshipIdProvider.overrideWith(
+      (ref) async => readRelationship(),
+    ),
+    partnerNameProvider.overrideWith((ref) async => partnerName),
+    thirtySixJourneysProvider.overrideWith(
+      (ref) async => journeys == null ? const [] : await journeys(),
+    ),
+    ...(calls ?? FakeThirtySixSessionCalls()).overrides(),
+    if (hubToo) ...[
+      hub.currentUserIdProvider.overrideWithValue(userId),
+      hub.currentRelationshipIdProvider.overrideWith(
+        (ref) async => readRelationship(),
+      ),
+    ],
+  ];
+}
