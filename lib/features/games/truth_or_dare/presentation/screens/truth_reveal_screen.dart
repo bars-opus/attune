@@ -3,6 +3,8 @@
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_answer_field.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
@@ -145,7 +147,6 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context, tone: widget.tone);
     final textTheme = Theme.of(context).textTheme;
     final quiet = _isSubmitting || _sent;
     final canSubmit = _answerController.text.trim().isNotEmpty && !quiet;
@@ -196,14 +197,13 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          _AnswerField(
+          GameAnswerField(
             controller: _answerController,
             readOnly: quiet,
             hint: 'Say it how you would say it out loud...',
             // Rebuilds on every keystroke so the action enables the moment
             // there is something to send, rather than after a blur.
             onChanged: (_) => setState(() {}),
-            palette: palette,
           ),
           const SizedBox(height: 10),
           Row(
@@ -239,127 +239,5 @@ class TruthOrDareRoundFailure extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      liveRegion: true,
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-          color: GameTheme.onGround,
-          fontWeight: FontWeight.w600,
-          height: 1.35,
-        ),
-      ),
-    );
-  }
-}
-
-/// The answer field: white words on the game's dark panel, whatever the
-/// app's theme is doing.
-///
-/// The panel is a box of its own around the field rather than the field's
-/// fill, so what the words are read against is one thing a test can find.
-class _AnswerField extends StatefulWidget {
-  const _AnswerField({
-    required this.controller,
-    required this.readOnly,
-    required this.hint,
-    required this.onChanged,
-    required this.palette,
-  });
-
-  final TextEditingController controller;
-  final bool readOnly;
-  final String hint;
-  final ValueChanged<String> onChanged;
-  final TruthOrDarePalette palette;
-
-  @override
-  State<_AnswerField> createState() => _AnswerFieldState();
-}
-
-class _AnswerFieldState extends State<_AnswerField> {
-  final FocusNode _focus = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-    _focus.addListener(_onFocus);
-  }
-
-  void _onFocus() => setState(() {});
-
-  @override
-  void dispose() {
-    _focus
-      ..removeListener(_onFocus)
-      ..dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = widget.palette;
-    final textTheme = Theme.of(context).textTheme;
-    // The focus ring is the panel's own edge: white when the field has the
-    // focus, the hairline when not. Two wide either way, so the words do
-    // not move when it changes.
-    return Container(
-      padding: const EdgeInsets.fromLTRB(17, 13, 17, 5),
-      decoration: BoxDecoration(
-        color: palette.panel,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: _focus.hasFocus ? palette.ink : palette.line,
-          width: 2,
-        ),
-      ),
-      // The cursor, selection and handles in the game's white: left alone
-      // they follow the app's theme, green in a light app.
-      child: DefaultSelectionStyle(
-        cursorColor: palette.ink,
-        selectionColor: palette.ink.withValues(alpha: 0.32),
-        child: TextSelectionTheme(
-          data: TextSelectionThemeData(
-            cursorColor: palette.ink,
-            selectionColor: palette.ink.withValues(alpha: 0.32),
-            selectionHandleColor: palette.ink,
-          ),
-          child: TextField(
-            controller: widget.controller,
-            focusNode: _focus,
-            readOnly: widget.readOnly,
-            maxLines: 5,
-            minLines: 3,
-            maxLength: 200,
-            textCapitalization: TextCapitalization.sentences,
-            cursorColor: palette.ink,
-            style: textTheme.bodyLarge?.copyWith(
-              color: palette.ink,
-              height: 1.35,
-            ),
-            onChanged: widget.onChanged,
-            decoration: InputDecoration(
-              hintText: widget.hint,
-              hintMaxLines: 3,
-              hintStyle: textTheme.bodyLarge?.copyWith(
-                color: palette.mutedInk,
-                height: 1.35,
-              ),
-              counterStyle: textTheme.bodySmall?.copyWith(
-                color: palette.mutedInk,
-              ),
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              filled: false,
-              isDense: true,
-              contentPadding: EdgeInsets.zero,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => GameFailureLine(text: text);
 }

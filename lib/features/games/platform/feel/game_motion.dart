@@ -21,6 +21,9 @@ abstract final class GameMotion {
   /// The gap between one piece starting and the next, in a staggered entry.
   static const Duration stagger = Duration(milliseconds: 45);
 
+  /// One breath of a waiting mark: a loop's period. Never run under reduced motion.
+  static const Duration breath = Duration(milliseconds: 1800);
+
   /// Overshoots a little, then comes back: the spring in a landing tile.
   static const Curve settleCurve = Curves.easeOutBack;
 

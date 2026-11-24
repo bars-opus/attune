@@ -68,4 +68,11 @@ abstract final class GameStrings {
 
   // Completion
   static const String backToGames = 'Back to games';
+
+  // A game's own screens: a read or a write that did not work
+  static const String somethingWentWrong = 'Something went wrong.';
+  static const String tryAgain = 'Try again';
+  static const String signInToContinue = 'Please sign in to continue.';
+  static const String notThrough = 'That did not go through. Try again.';
+  static const String working = 'Working';
 }

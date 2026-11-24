@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../platform/support/fit.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/shell_screens.dart';
 import 'support/truth_or_dare_fakes.dart';
@@ -361,51 +362,15 @@ void main() {
               await tester.pumpAndSettle();
               await fit.screen.then?.call(tester);
 
-              expect(tester.takeException(), isNull);
-              final screen = Offset.zero & surface;
-
-              // The pinned controls: each whole on screen, its words
-              // inside it, in order from top to bottom.
-              var pinnedTop = surface.height;
-              double? above;
-              for (final finder in fit.pinned) {
-                expect(finder, findsOneWidget);
-                final rect = tester.getRect(finder);
-                expect(rect.left, greaterThanOrEqualTo(screen.left));
-                expect(rect.top, greaterThanOrEqualTo(screen.top));
-                expect(rect.right, lessThanOrEqualTo(screen.right));
-                expect(rect.bottom, lessThanOrEqualTo(screen.bottom));
-                if (above != null) {
-                  expect(rect.top, greaterThanOrEqualTo(above));
-                }
-                above = rect.bottom;
-                if (rect.top < pinnedTop) pinnedTop = rect.top;
-                final words = find.descendant(
-                  of: finder,
-                  matching: find.byType(RichText),
-                );
-                for (final element in words.evaluate()) {
-                  final word = tester.getRect(
-                    find.byElementPredicate((e) => e == element),
-                  );
-                  expect(
-                    rect.inflate(0.5).contains(word.topLeft) &&
-                        rect.inflate(0.5).contains(word.bottomRight),
-                    isTrue,
-                    reason: 'a label is cut off',
-                  );
-                }
-              }
-
-              // The screen's own content shows above them: the first
-              // thing of its own starts on screen and some of it is in
-              // view before the pinned controls begin.
-              expect(fit.lead, findsWidgets);
-              final lead = tester.getRect(fit.lead.first);
-              expect(lead.bottom, greaterThan(0));
-              expect(lead.top, lessThan(pinnedTop - 24));
-              expect(lead.left, greaterThanOrEqualTo(0));
-              expect(lead.right, lessThanOrEqualTo(surface.width));
+              // No overflow; the pinned controls each whole on screen, in
+              // order, their words inside them; the screen's own content
+              // in view above them.
+              expectFits(
+                tester,
+                surface: surface,
+                pinned: fit.pinned,
+                lead: fit.lead,
+              );
 
               // The card of a flip is whole on screen, not under the
               // edge: it is the thing to tap.

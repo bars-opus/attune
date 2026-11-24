@@ -1,8 +1,6 @@
-import 'dart:math' as math;
-
-import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
@@ -128,10 +126,7 @@ class TruthOrDarePalette {
 /// game. A widget inside the screen's body is already under the backdrop's
 /// theme and does not need this.
 Widget truthOrDareDarkTheme(BuildContext context, {required Widget child}) {
-  return Theme(
-    data: gameMaterialTheme(context, truthOrDareTheme),
-    child: child,
-  );
+  return gameDarkTheme(context, truthOrDareTheme, child: child);
 }
 
 /// Leave game, for the screens of a game in play.
@@ -480,92 +475,17 @@ class TruthOrDarePrimaryAction extends StatelessWidget {
   }
 }
 
-/// A slow breathing mark for the waiting states.
-///
-/// Three dots that pulse in sequence. Deliberately unhurried: the player
-/// is waiting on a person, not a server, and a fast spinner would imply
-/// something is loading and stuck.
-class TruthOrDareWaitingMark extends StatefulWidget {
+/// A slow breathing mark for the waiting states: the games' waiting mark,
+/// in the session's tone unless [color] says otherwise.
+class TruthOrDareWaitingMark extends StatelessWidget {
   const TruthOrDareWaitingMark({super.key, this.color});
 
   final Color? color;
 
   @override
-  State<TruthOrDareWaitingMark> createState() => _TruthOrDareWaitingMarkState();
-}
-
-class _TruthOrDareWaitingMarkState extends State<TruthOrDareWaitingMark>
-    with SingleTickerProviderStateMixin {
-  // One breath: a loop's period, not a transition, so it has no
-  // GameMotion name. Under reduced motion it does not run at all.
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1800),
-  );
-
-  // didChangeDependencies, not initState: reduceMotionOf reads MediaQuery,
-  // and an inherited widget cannot be read before initState completes.
-  // Reading it here also means the mark stops if the setting changes
-  // mid-session rather than staying stuck however it started.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (reduceMotionOf(context)) {
-      _controller.stop();
-    } else if (!_controller.isAnimating) {
-      _controller.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context);
-    final tint = widget.color ?? palette.toneAccent;
-
-    if (reduceMotionOf(context)) {
-      return Icon(Icons.more_horiz_rounded, color: tint, size: 28);
-    }
-
-    return AnimatedBuilder(
-      animation: _controller,
-      builder:
-          (context, _) => CustomPaint(
-            size: const Size(56, 14),
-            painter: _WaitingDotsPainter(_controller.value, tint),
-          ),
+    return GameWaitingMark(
+      color: color ?? TruthOrDarePalette.of(context).toneAccent,
     );
   }
-}
-
-class _WaitingDotsPainter extends CustomPainter {
-  const _WaitingDotsPainter(this.progress, this.color);
-
-  final double progress;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const count = 3;
-    final gap = size.width / (count + 1);
-    for (var i = 0; i < count; i++) {
-      // Offset per dot so they breathe in sequence rather than together.
-      final phase = (progress + (i / count)) % 1;
-      final swell = 0.5 + 0.5 * math.sin(phase * 2 * math.pi);
-      canvas.drawCircle(
-        Offset(gap * (i + 1), size.height / 2),
-        3 + swell * 2.4,
-        Paint()..color = color.withValues(alpha: 0.35 + swell * 0.55),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_WaitingDotsPainter old) =>
-      old.progress != progress || old.color != color;
 }

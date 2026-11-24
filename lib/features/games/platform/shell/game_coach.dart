@@ -5,6 +5,7 @@ import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -190,6 +191,23 @@ class _CoachAction extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// For a screen whose How to play replays its tutorial: hand [coachReplay] to
+/// GameCoach.replay and [replayCoach] to the settings sheet.
+mixin GameCoachReplay<T extends StatefulWidget> on State<T> {
+  int _coachReplay = 0;
+
+  int get coachReplay => _coachReplay;
+
+  /// Closes what is open over this screen, then shows the tutorial from step one.
+  ///
+  /// The settings sheet calls this while it is still open: a tutorial
+  /// replayed under the sheet would not be seen.
+  void replayCoach() {
+    closeRoutesAbove(context);
+    setState(() => _coachReplay++);
   }
 }
 

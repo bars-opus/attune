@@ -1,9 +1,5 @@
-import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
-import 'package:attune/features/games/platform/game_theme.dart';
-import 'package:attune/features/games/platform/shell/game_coach.dart';
-import 'package:attune/features/games/platform/shell/game_content_width.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
@@ -23,15 +19,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../platform/support/game_test_support.dart';
+import '../../platform/support/ink_where_it_sits.dart';
+import '../../platform/support/shell_screen.dart';
 import 'truth_or_dare_fakes.dart';
 
+export '../../platform/support/ink_where_it_sits.dart'
+    show expectDialogReadable;
+
 /// One of Truth or Dare's screens, as a test pumps it.
-typedef TruthOrDareShellScreen =
-    ({
-      Widget Function() build,
-      List<Override> Function() overrides,
-      Future<void> Function(WidgetTester tester)? then,
-    });
+typedef TruthOrDareShellScreen = GameShellScreen;
 
 /// The session router over [session], for user-a, with the partner named
 /// [partnerName] (null: no name found) and the rounds played so far.
@@ -190,154 +186,24 @@ Future<void> pumpTruthOrDareScreen(
   Size size = phone,
   bool reduceMotion = true,
   ThemeData? theme,
-}) async {
-  useSurface(tester, size);
-  await tester.pumpWidget(
-    gameHost(
-      screen.build(),
-      prefs: await testPrefs(),
-      reduceMotion: reduceMotion,
-      overrides: screen.overrides(),
-      theme: theme,
-    ),
-  );
-  await tester.pumpAndSettle();
-  await screen.then?.call(tester);
-}
+}) => pumpGameScreen(
+  tester,
+  screen,
+  size: size,
+  reduceMotion: reduceMotion,
+  theme: theme,
+);
 
 /// The backdrop's colour at [y] on a screen [height] tall: Truth or Dare's
 /// red at the top, fading to the ground a little past halfway.
-Color truthOrDareBackdropAt(double y, double height) {
-  final gradient = truthOrDareTheme.backdrop;
-  final t = (y / height).clamp(0.0, 1.0);
-  final stops = gradient.stops!;
-  for (var i = 1; i < stops.length; i++) {
-    if (t <= stops[i]) {
-      final local = (t - stops[i - 1]) / (stops[i] - stops[i - 1]);
-      return Color.lerp(gradient.colors[i - 1], gradient.colors[i], local)!;
-    }
-  }
-  return gradient.colors.last;
-}
+Color truthOrDareBackdropAt(double y, double height) =>
+    gameBackdropAt(truthOrDareTheme, y, height);
 
 /// Every word in a screen's body, and how well each can be read on what
-/// it is drawn on.
-///
-/// This or That's shell test judges only the words straight on the
-/// backdrop. Truth or Dare's lists and forms put most of their words on
-/// dark panels, chips and fields, where a widget that forgot the game is
-/// dark would draw the app's dark ink: so each word here is judged against
-/// the surface under it -- its nearest filled box or Material, laid over
-/// whatever is under that, down to the backdrop at the top of its line.
-/// A white button or tile face is a surface like any other.
-///
-/// [needed] is the WCAG bar for the text's size. Straight on the backdrop
-/// it is lowered to what white reaches at that spot: just under the header
-/// the red is light enough that nothing reaches 4.5:1, and there white,
-/// the most readable ink, is what a screen can do.
+/// it is drawn on: the games' ink judge, on Truth or Dare's red.
 List<({String text, double contrast, double needed})> truthOrDareInkWhereItSits(
   WidgetTester tester,
-) {
-  final height = tester.view.physicalSize.height / tester.view.devicePixelRatio;
-  final found = <({String text, double contrast, double needed})>[];
-  final body = find.byType(GameContentWidth);
-  final texts = find.descendant(of: body, matching: find.byType(RichText));
-  for (final element in texts.evaluate()) {
-    // The fills under the text, nearest first, down to the first opaque one.
-    final fills = <Color>[];
-    element.visitAncestorElements((ancestor) {
-      final widget = ancestor.widget;
-      if (widget is GameContentWidth) return false;
-      Color? fill;
-      if (widget is DecoratedBox) {
-        final decoration = widget.decoration;
-        if (decoration is BoxDecoration) fill = decoration.color;
-        if (decoration is ShapeDecoration) fill = decoration.color;
-      } else if (widget is Material &&
-          widget.type != MaterialType.transparency) {
-        fill = widget.color;
-      }
-      if (fill != null && fill.a > 0) {
-        fills.add(fill);
-        if (fill.a >= 1) return false;
-      }
-      return true;
-    });
-
-    final rich = element.widget as RichText;
-    final text = rich.text.toPlainText();
-    if (text.trim().isEmpty) continue;
-    final isIcon = text.runes.every(
-      (rune) => (rune >= 0xE000 && rune <= 0xF8FF) || rune >= 0xF0000,
-    );
-    if (isIcon) continue;
-
-    final rect = tester.getRect(find.byElementPredicate((e) => e == element));
-    // The lighter end of the line's height is the harder one to read on.
-    final backdrop = truthOrDareBackdropAt(rect.top, height);
-    var surface = backdrop;
-    for (final fill in fills.reversed) {
-      surface = Color.alphaBlend(fill, surface);
-    }
-
-    final style = rich.text.style;
-    final ink = style?.color ?? const Color(0xFF000000);
-    final seen = contrast(Color.alphaBlend(ink, surface), surface);
-    final size = style?.fontSize ?? 14;
-    final bold = (style?.fontWeight?.value ?? 400) >= 700;
-    final large = size >= 24 || (size >= 18.66 && bold);
-    final bar = large ? 3.0 : 4.5;
-    final best = contrast(GameTheme.onGround, backdrop);
-    found.add((
-      text: text,
-      contrast: seen,
-      needed: fills.isEmpty && best < bar ? best : bar,
-    ));
-  }
-  return found;
-}
-
-/// The open dialog is in the game's dark theme, and its [texts] can be
-/// read on it: the surface is dark (a dialog that forgot the game, in a
-/// light app, is light and readable in its own way), and each text is in
-/// the dialog and reaches 4.5:1 on it.
-void expectDialogReadable(WidgetTester tester, List<String> texts) {
-  final dialog = find.byType(Dialog);
-  expect(dialog, findsOneWidget);
-  final surface =
-      tester
-          .widgetList<Material>(
-            find.descendant(of: dialog, matching: find.byType(Material)),
-          )
-          .firstWhere(
-            (material) =>
-                material.type != MaterialType.transparency &&
-                material.color != null &&
-                material.color!.a > 0,
-          )
-          .color!;
-  expect(
-    surface.computeLuminance(),
-    lessThan(0.05),
-    reason: 'the dialog is drawn in the game\'s dark theme',
-  );
-  expect(texts, isNotEmpty);
-  for (final text in texts) {
-    final words = find.descendant(
-      of: find.descendant(of: dialog, matching: find.text(text)),
-      matching: find.byType(RichText),
-    );
-    expect(words, findsOneWidget, reason: text);
-    final ink =
-        tester.widget<RichText>(words).text.style?.color ??
-        const Color(0xFF000000);
-    expect(
-      contrast(Color.alphaBlend(ink, surface), surface),
-      greaterThanOrEqualTo(4.5),
-      reason: '"$text" on the dialog',
-    );
-  }
-}
+) => inkWhereItSits(tester, theme: truthOrDareTheme);
 
 /// Round 3 of 10's truth for user-a, partner A, in Connecting.
 TruthRevealScreen truthOnRound({
@@ -537,15 +403,6 @@ Map<String, TruthOrDareShellScreen> truthOrDareEndScreens({
   ),
 };
 
-/// A tutorial store that has seen every game's tutorial, so a screen pumped
-/// with fresh preferences opens without the coach over it.
-class _TutorialSeen extends GameCoachStore {
-  _TutorialSeen(super.prefs);
-
-  @override
-  bool seen(String gameType) => true;
-}
-
 /// The card flip for user-a on round 3 of 10, partner A, in Connecting.
 CardFlipScreen flipOnRound({String partnerName = 'Ama'}) => CardFlipScreen(
   sessionId: 's1',
@@ -569,9 +426,7 @@ Map<String, TruthOrDareShellScreen> truthOrDareFlipScreens({
       flipAnswers(repository, types: [landsOn ?? 'truth']);
       return [
         ...truthOrDareOverrides(repository: repository),
-        gameCoachStoreProvider.overrideWith(
-          (ref) => _TutorialSeen(ref.watch(sharedPreferencesProvider)),
-        ),
+        tutorialsSeen(),
       ];
     },
     then:

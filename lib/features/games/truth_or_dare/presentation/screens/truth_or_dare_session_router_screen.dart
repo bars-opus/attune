@@ -1,7 +1,9 @@
-import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_message.dart';
+import 'package:attune/features/games/platform/shell/game_route_resume.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/domain/services/truth_or_dare_scoring_service.dart';
@@ -94,9 +96,9 @@ class _TruthOrDareSessionRouterScreenState
       _leaving = false;
       // Nothing here is read again: the game stays as it is on screen.
       if (mounted) {
-        ScaffoldMessenger.maybeOf(
-          context,
-        )?.showSnackBar(const SnackBar(content: Text(_notThrough)));
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          const SnackBar(content: Text(GameStrings.notThrough)),
+        );
       }
       return;
     }
@@ -115,10 +117,7 @@ class _TruthOrDareSessionRouterScreenState
   Future<bool?> _askToLeave(String partnerName) {
     // The sheet is still open over the game: closed first, so the question
     // is asked over the game, not under the sheet.
-    final route = ModalRoute.of(context);
-    if (route != null && !route.isCurrent) {
-      Navigator.of(context).popUntil((other) => other == route);
-    }
+    closeRoutesAbove(context);
     // One answer: a second tap in the same frame would pop this screen.
     var answered = false;
     void answer(BuildContext dialogContext, bool leave) {
@@ -186,7 +185,7 @@ class _TruthOrDareSessionRouterScreenState
     if (userId == null) {
       return const _StatusScreen(
         icon: Icons.lock_outline_rounded,
-        title: 'Please sign in to continue.',
+        title: GameStrings.signInToContinue,
       );
     }
 
@@ -622,7 +621,7 @@ class _WaitingForRevealScreen extends StatelessWidget {
     return TruthOrDareScaffold(
       roundNumber: roundNumber,
       totalRounds: totalRounds,
-      child: _Message(
+      child: GameMessage(
         icon: Icons.visibility_outlined,
         title: '$partner is up',
         message:
@@ -702,10 +701,6 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
   }
 }
 
-/// A write from one of the router's own screens failed: what happened, and
-/// that the button still works.
-const String _notThrough = 'That did not go through. Try again.';
-
 /// Whether the game is still being read again after a write: the router's
 /// own screens keep their controls quiet until it is not. A re-read that
 /// failed has not settled: only one that brought the game back opens them.
@@ -715,50 +710,6 @@ bool _sessionRereading(BuildContext context, String sessionId) {
     listen: false,
   ).read(truthOrDareSessionProvider(sessionId));
   return read.isLoading || read.hasError;
-}
-
-/// Above the buttons while a write runs or after one failed: a still ring
-/// for a quieter button's write (the primary shows its own), or the
-/// failure in plain words.
-class _WriteState extends StatelessWidget {
-  const _WriteState({required this.working, required this.failed});
-
-  final bool working;
-  final bool failed;
-
-  @override
-  Widget build(BuildContext context) {
-    if (failed) {
-      return const Padding(
-        padding: EdgeInsets.only(bottom: 12),
-        child: TruthOrDareRoundFailure(text: _notThrough),
-      );
-    }
-    if (!working) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      // Said once as "Working" when it appears. The ring itself is kept
-      // from a screen reader: held still, it would be read as "75%".
-      child: Semantics(
-        container: true,
-        liveRegion: true,
-        label: 'Working',
-        child: ExcludeSemantics(
-          child: Center(
-            child: SizedBox.square(
-              dimension: 22,
-              // Holds still under reduced motion, as the primary's ring does.
-              child: CircularProgressIndicator(
-                value: reduceMotionOf(context) ? 0.75 : null,
-                strokeWidth: 2.5,
-                color: TruthOrDarePalette.of(context).ink,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _InviteSentScreen extends StatefulWidget {
@@ -821,14 +772,14 @@ class _InviteSentScreenState extends State<_InviteSentScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _WriteState(working: quiet, failed: _failed),
+          GameWriteStatus(working: quiet, failed: _failed),
           GameSecondaryButton(
             label: 'Cancel invitation',
             onTap: quiet ? null : _cancel,
           ),
         ],
       ),
-      child: _Message(
+      child: GameMessage(
         icon: Icons.send_rounded,
         title: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
         // White: with no tone handed down, the mark would take Playful's.
@@ -918,7 +869,7 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _WriteState(
+          GameWriteStatus(
             working: _busy == _InvitationAction.decline,
             failed: _failed,
           ),
@@ -944,7 +895,7 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
           ),
         ],
       ),
-      child: _Message(
+      child: GameMessage(
         icon:
             isIntimate
                 ? Icons.nights_stay_rounded
@@ -992,14 +943,14 @@ class _ErrorScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return TruthOrDareScaffold(
       bottom: TruthOrDarePrimaryAction(
-        label: 'Try again',
+        label: GameStrings.tryAgain,
         icon: Icons.refresh_rounded,
         busy: busy,
         onPressed: onRetry,
       ),
-      child: const _Message(
+      child: const GameMessage(
         icon: Icons.cloud_off_rounded,
-        title: 'Something went wrong.',
+        title: GameStrings.somethingWentWrong,
       ),
     );
   }
@@ -1031,66 +982,7 @@ class _StatusScreen extends StatelessWidget {
                 label: actionLabel!,
                 onPressed: onAction,
               ),
-      child: _Message(icon: icon, title: title, message: message),
-    );
-  }
-}
-
-/// An icon on a dark disc, a heading and a line under it, centred in the
-/// body. White throughout: the upper body is on the game's red, where the
-/// muted ink would not read.
-class _Message extends StatelessWidget {
-  const _Message({
-    required this.icon,
-    required this.title,
-    this.message,
-    this.below,
-  });
-
-  final IconData icon;
-  final String title;
-  final String? message;
-  final Widget? below;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 76,
-          height: 76,
-          decoration: BoxDecoration(
-            color: palette.panel,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, size: 34, color: palette.ink),
-        ),
-        const SizedBox(height: 20),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: textTheme.headlineSmall?.copyWith(
-            color: palette.ink,
-            fontWeight: FontWeight.w800,
-            height: 1.2,
-          ),
-        ),
-        if (message != null) ...[
-          const SizedBox(height: 10),
-          Text(
-            message!,
-            textAlign: TextAlign.center,
-            style: textTheme.bodyLarge?.copyWith(
-              color: palette.ink,
-              height: 1.4,
-            ),
-          ),
-        ],
-        if (below != null) ...[const SizedBox(height: 28), below!],
-      ],
+      child: GameMessage(icon: icon, title: title, message: message),
     );
   }
 }

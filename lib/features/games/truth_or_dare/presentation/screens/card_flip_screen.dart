@@ -50,7 +50,7 @@ class CardFlipScreen extends ConsumerStatefulWidget {
 }
 
 class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, GameCoachReplay {
   /// The card at its largest. It shrinks, keeping its shape, where the
   /// body is smaller.
   static const Size _cardSize = Size(220, 300);
@@ -61,9 +61,6 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
 
   /// What the tutorial points at.
   final GlobalKey _cardKey = GlobalKey();
-
-  /// Raised by How to play, to show the tutorial again.
-  int _coachReplay = 0;
 
   /// Set before the first await of a tap, so a second tap turns nothing.
   bool _busy = false;
@@ -204,17 +201,6 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
     });
   }
 
-  /// How to play, on this screen, is the tutorial again rather than the
-  /// rules. The settings sheet calls this while it is still open, so it is
-  /// closed first: a tutorial replayed under the sheet would not be seen.
-  void _replayCoach() {
-    final route = ModalRoute.of(context);
-    if (route != null && !route.isCurrent) {
-      Navigator.of(context).popUntil((other) => other == route);
-    }
-    setState(() => _coachReplay++);
-  }
-
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -227,11 +213,13 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
       roundNumber: widget.roundNumber,
       totalRounds: widget.totalRounds,
       tone: widget.tone,
-      onHowToPlay: _replayCoach,
+      // How to play, on this screen, is the tutorial again rather than the
+      // rules.
+      onHowToPlay: replayCoach,
       // Around the body, not the screen: the bubble sits under the header.
       child: GameCoach(
         gameType: 'truth_or_dare',
-        replay: _coachReplay,
+        replay: coachReplay,
         steps: [
           GameCoachStep(
             text: 'Tap the card. It gives you a truth or a dare.',
