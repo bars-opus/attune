@@ -242,3 +242,66 @@ List<RouteBase> truthOrDareStandIns() {
     standIn('truthOrDareHistory', '/stand-in/truth-or-dare-history'),
   ];
 }
+
+/// A prompt as selectQuestionForRound hands one back: a preset [type]
+/// unless told otherwise.
+Map<String, dynamic> truthOrDarePrompt({
+  String type = 'truth',
+  String id = 'q1',
+  String? text,
+}) => {
+  'is_custom': false,
+  'question_id': id,
+  'question_text':
+      text ??
+      (type == 'dare'
+          ? 'Do your best impression of me.'
+          : 'What made you smile today?'),
+  'question_type': type,
+  'custom_question_data': null,
+};
+
+/// Answers what the card flip asks the repository: the card lands on each
+/// of [types] in turn (the last repeating), draws a prompt of that kind, and
+/// saves the round. A test changes one answer with its own `when`.
+void flipAnswers(
+  MockTruthOrDareRepository repository, {
+  List<String> types = const ['truth'],
+}) {
+  var draws = 0;
+  when(() => repository.selectRandomType()).thenAnswer((_) {
+    final type = types[draws < types.length ? draws : types.length - 1];
+    draws++;
+    return type;
+  });
+  when(
+    () => repository.selectQuestionForRound(
+      relationshipId: any(named: 'relationshipId'),
+      userId: any(named: 'userId'),
+      tone: any(named: 'tone'),
+      questionType: any(named: 'questionType'),
+      sessionId: any(named: 'sessionId'),
+    ),
+  ).thenAnswer(
+    (invocation) async => truthOrDarePrompt(
+      type: invocation.namedArguments[#questionType] as String,
+    ),
+  );
+  when(
+    () => repository.createRoundForTurn(
+      sessionId: any(named: 'sessionId'),
+      roundNumber: any(named: 'roundNumber'),
+      activePartnerId: any(named: 'activePartnerId'),
+      questionData: any(named: 'questionData'),
+    ),
+  ).thenAnswer(
+    (invocation) async => truthOrDareRound(
+      roundNumber: invocation.namedArguments[#roundNumber] as int,
+      questionType:
+          (invocation.namedArguments[#questionData]
+                  as Map<String, dynamic>)['question_type']
+              as String,
+      activePartnerId: invocation.namedArguments[#activePartnerId] as String,
+    ),
+  );
+}

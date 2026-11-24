@@ -71,6 +71,28 @@ void main() {
     expect(haptics.mediumCount, 1);
   });
 
+  test('a card turning, and landing on a truth or a dare, each have their '
+      'own clip', () {
+    expect(GameFeedback.sounds[GameEvent.flip], AppSound.gameCardFlip);
+    expect(GameFeedback.sounds[GameEvent.truth], AppSound.gameTruth);
+    expect(GameFeedback.sounds[GameEvent.dare], AppSound.gameDare);
+  });
+
+  test('a turn ticks, a truth taps and a dare lands harder', () async {
+    final c = await container();
+    final feedback = c.read(gameFeedbackProvider);
+
+    feedback.fire(GameEvent.flip);
+    expect(haptics.selectionCount, 1);
+
+    feedback.fire(GameEvent.truth);
+    expect(haptics.lightCount, 1);
+
+    feedback.fire(GameEvent.dare);
+    expect(haptics.mediumCount, 1);
+    expect(hapticTotal(), 3);
+  });
+
   test('sound off silences the clips but keeps the vibration', () async {
     final c = await container({GamePrefsNotifier.soundKey: false});
 

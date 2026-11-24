@@ -26,6 +26,15 @@ enum GameEvent {
 
   /// The game finished.
   complete,
+
+  /// A card began to turn.
+  flip,
+
+  /// The card landed on a truth.
+  truth,
+
+  /// The card landed on a dare.
+  dare,
 }
 
 class GameFeedback {
@@ -41,6 +50,9 @@ class GameFeedback {
     GameEvent.reveal: AppSound.gameReveal,
     GameEvent.turn: AppSound.gameAnswer,
     GameEvent.complete: AppSound.gameComplete,
+    GameEvent.flip: AppSound.gameCardFlip,
+    GameEvent.truth: AppSound.gameTruth,
+    GameEvent.dare: AppSound.gameDare,
   };
 
   void fire(GameEvent event) {
@@ -54,13 +66,16 @@ class GameFeedback {
     final haptics = _ref.read(hapticsProvider);
     switch (event) {
       case GameEvent.tap:
+      case GameEvent.flip:
         haptics.selection();
       case GameEvent.place:
       case GameEvent.reveal:
       case GameEvent.turn:
+      case GameEvent.truth:
         haptics.light();
       case GameEvent.match:
       case GameEvent.complete:
+      case GameEvent.dare:
         haptics.medium();
     }
   }

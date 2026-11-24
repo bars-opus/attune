@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -126,14 +128,12 @@ void main() {
       // The flip landing is the most dramatic moment in the game. One
       // sound for both verdicts wastes it -- a player should know which
       // they got before the text resolves.
-      final source =
-          File(
-            'lib/features/games/truth_or_dare/presentation/screens/'
-            'card_flip_screen.dart',
-          ).readAsStringSync();
-
-      expect(source.contains('AppSound.gameTruth'), isTrue);
-      expect(source.contains('AppSound.gameDare'), isTrue);
+      //
+      // The card flip names its events and the games' feedback picks the
+      // clips; truth_or_dare/truth_or_dare_flip_test plays a flip to each
+      // and hears these.
+      expect(GameFeedback.sounds[GameEvent.truth], AppSound.gameTruth);
+      expect(GameFeedback.sounds[GameEvent.dare], AppSound.gameDare);
     });
 
     test('the end of a session is not silent', () {
