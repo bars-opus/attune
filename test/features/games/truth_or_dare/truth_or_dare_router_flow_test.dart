@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -107,5 +111,214 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls.sent, hasLength(2));
     expect(calls.sent.last, (roundId: 'r3', answer: answer));
+  });
+
+  group('opening the game reads it again', () {
+    // The server's game, which moves on while the player is away: round 3
+    // of a game user-b started, so user-b ("Ama") is up, unless a test
+    // moves it on.
+    late int round;
+    late String initiator;
+    late List<TruthOrDareRound> rounds;
+    late int sessionReads;
+    late int roundsReads;
+    late bool readsFail;
+    // A read held until the test lets it land; null: answered at once.
+    Completer<void>? holdSession;
+    late StreamController<void> live;
+
+    setUp(() {
+      round = 3;
+      initiator = 'user-b';
+      rounds = const [];
+      sessionReads = 0;
+      roundsReads = 0;
+      readsFail = false;
+      holdSession = null;
+      live = StreamController<void>.broadcast();
+    });
+    tearDown(() => live.close());
+
+    /// A page with a way into the game, in one app run: the game can be
+    /// opened, left and opened again in the same container.
+    Future<void> pumpOpener(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameHost(
+          Builder(
+            builder:
+                (context) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed:
+                          () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder:
+                                  (_) => const TruthOrDareSessionRouterScreen(
+                                    sessionId: 's1',
+                                  ),
+                            ),
+                          ),
+                      child: const Text('open the game'),
+                    ),
+                  ),
+                ),
+          ),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          overrides: [
+            ...roundOverrides(calls, repository: repository),
+            truthOrDareSessionProvider.overrideWith((_, __) async {
+              sessionReads++;
+              final hold = holdSession;
+              if (hold != null) await hold.future;
+              if (readsFail) throw Exception('offline');
+              return truthOrDareSession(
+                initiatorId: initiator,
+                currentRound: round,
+              );
+            }),
+            truthOrDareSessionRoundsProvider.overrideWith((_, __) async {
+              roundsReads++;
+              if (readsFail) throw Exception('offline');
+              return rounds;
+            }),
+            // As production, and not dropped when the screen goes: one emit
+            // when the channel subscribes, then one per change, none of
+            // which reaches a screen that is not there.
+            gameSessionLiveProvider.overrideWith((_, __) async* {
+              yield null;
+              yield* live.stream;
+            }),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> open(WidgetTester tester) async {
+      await tester.tap(find.text('open the game'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> leave(WidgetTester tester) async {
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      expect(find.text('open the game'), findsOneWidget);
+    }
+
+    /// The router's own loading screen: the waiting mark alone.
+    final loading = find.byWidgetPredicate(
+      (widget) => widget.runtimeType.toString() == '_LoadingScreen',
+    );
+
+    testWidgets('left and opened again in the same app run, the game shows '
+        'where it stands now', (tester) async {
+      await pumpOpener(tester);
+      await open(tester);
+      expect(find.text('Ama is up'), findsOneWidget);
+      final sessionReadsFirstVisit = sessionReads;
+      final roundsReadsFirstVisit = roundsReads;
+
+      // Away, the partner plays round 3 and moves on: it is round 4, this
+      // player's turn. The change arrives while nobody is listening.
+      await leave(tester);
+      round = 4;
+      live.add(null);
+      await tester.pumpAndSettle();
+
+      await open(tester);
+      expect(sessionReads, greaterThan(sessionReadsFirstVisit));
+      expect(roundsReads, greaterThan(roundsReadsFirstVisit));
+      expect(find.text('Your turn'), findsOneWidget);
+      expect(find.byType(CardFlipScreen), findsOneWidget);
+      expect(find.text('Ama is up'), findsNothing);
+    });
+
+    testWidgets('while it is read again, the loading screen is drawn, not '
+        'the last visit\'s screen', (tester) async {
+      await pumpOpener(tester);
+      await open(tester);
+      expect(find.text('Ama is up'), findsOneWidget);
+      // The control: the loading screen is not what a settled game shows.
+      expect(loading, findsNothing);
+      await leave(tester);
+      round = 4;
+
+      final hold = Completer<void>();
+      holdSession = hold;
+      await tester.tap(find.text('open the game'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(loading, findsOneWidget);
+      expect(find.byType(TruthOrDareWaitingMark), findsOneWidget);
+      expect(find.text('Ama is up'), findsNothing);
+      expect(find.text('Your turn'), findsNothing);
+
+      hold.complete();
+      await tester.pumpAndSettle();
+      expect(loading, findsNothing);
+      expect(find.text('Your turn'), findsOneWidget);
+    });
+
+    testWidgets('a refresh that fails once the game is on screen keeps the '
+        'truth and what was typed', (tester) async {
+      // Round 3 of user-a's game: user-a's truth, open.
+      initiator = 'user-a';
+      rounds = [truthOrDareRound()];
+      await pumpOpener(tester);
+      await open(tester);
+      expect(find.byType(TruthRevealScreen), findsOneWidget);
+      await tester.enterText(find.byType(TextField), answer);
+      await tester.pump();
+
+      // The partner does something; reading the game again fails.
+      readsFail = true;
+      final readsBefore = sessionReads;
+      live.add(null);
+      await tester.pumpAndSettle();
+      expect(sessionReads, greaterThan(readsBefore));
+
+      expect(find.byType(TruthRevealScreen), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller?.text,
+        answer,
+      );
+      // The router's error sentence, shown for a first read that fails
+      // (below), is not what this player meets.
+      expect(find.text('Something went wrong.'), findsNothing);
+      expect(find.text('Try again'), findsNothing);
+    });
+
+    testWidgets('a first read that fails shows the error, with Try again', (
+      tester,
+    ) async {
+      readsFail = true;
+      await pumpOpener(tester);
+      await open(tester);
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+
+      // Try again reads it once more, and the game is there.
+      readsFail = false;
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ama is up'), findsOneWidget);
+      expect(find.text('Something went wrong.'), findsNothing);
+    });
+
+    testWidgets('opened again, a read that fails is the error, not the last '
+        'visit\'s game', (tester) async {
+      await pumpOpener(tester);
+      await open(tester);
+      expect(find.text('Ama is up'), findsOneWidget);
+      await leave(tester);
+
+      readsFail = true;
+      await open(tester);
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+      expect(find.text('Ama is up'), findsNothing);
+    });
   });
 }

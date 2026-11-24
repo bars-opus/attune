@@ -17,13 +17,39 @@ import 'package:attune/features/games/presentation/providers/game_session_live_p
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class ThisOrThatSessionRouterScreen extends ConsumerWidget {
+class ThisOrThatSessionRouterScreen extends ConsumerStatefulWidget {
   const ThisOrThatSessionRouterScreen({super.key, required this.sessionId});
 
   final String sessionId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ThisOrThatSessionRouterScreen> createState() =>
+      _ThisOrThatSessionRouterScreenState();
+}
+
+class _ThisOrThatSessionRouterScreenState
+    extends ConsumerState<ThisOrThatSessionRouterScreen> {
+  String get sessionId => widget.sessionId;
+
+  /// The session, and the rounds, have been read since this screen opened:
+  /// until then a read in flight is the loading screen, not the last read.
+  bool _sessionSettled = false;
+  bool _roundsSettled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Both reads are kept for the app run, and the live update only reaches
+    // a screen that is there: opened again, the game is read again, or the
+    // player meets where it stood when they left. Through the container:
+    // the screen's own ref cannot be used before initState has finished.
+    final container = ProviderScope.containerOf(context, listen: false);
+    container.invalidate(sessionProvider(sessionId));
+    container.invalidate(sessionRoundsProvider(sessionId));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     // Refreshes what this screen reads whenever the partner acts. Without
     // it, a player waiting on their turn saw nothing until they tapped
     // something — which in a turn-based game is most of the time.
@@ -34,6 +60,7 @@ class ThisOrThatSessionRouterScreen extends ConsumerWidget {
     ref.watch(gameSessionLiveProvider(sessionId));
 
     final sessionAsync = ref.watch(sessionProvider(sessionId));
+    if (!sessionAsync.isLoading) _sessionSettled = true;
     final userId = ref.watch(currentUserIdProvider);
 
     if (userId == null) {
@@ -45,6 +72,9 @@ class ThisOrThatSessionRouterScreen extends ConsumerWidget {
     }
 
     return sessionAsync.when(
+      // Riverpod keeps the last value while a read is redone: until this
+      // screen's first read is in, that is the last visit's game.
+      skipLoadingOnRefresh: _sessionSettled,
       loading: () => const _GameLoadingScreen(),
       error:
           (_, __) => _GameStatusScreen(
@@ -168,7 +198,9 @@ class ThisOrThatSessionRouterScreen extends ConsumerWidget {
                 final roundsAsync = ref.watch(
                   sessionRoundsProvider(session.id),
                 );
+                if (!roundsAsync.isLoading) _roundsSettled = true;
                 return roundsAsync.when(
+                  skipLoadingOnRefresh: _roundsSettled,
                   loading: () => const _GameLoadingScreen(),
                   error:
                       (_, __) => _GameStatusScreen(

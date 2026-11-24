@@ -1220,12 +1220,19 @@ void main() {
     expect(routerError, findsNothing);
 
     // The positive control: the router does show its sentence when its own
-    // read fails, so its absence above is the send's doing.
+    // read fails with nothing on screen to keep, so its absence above is
+    // the send's doing. (A refresh that fails over a round already on
+    // screen keeps the round and what was typed: final review, F1.)
     broken = true;
-    ProviderScope.containerOf(
-      tester.element(find.byType(TruthRevealScreen)),
-    ).invalidate(truthOrDareSessionRoundsProvider('s1'));
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpSession(
+      tester,
+      rounds: () {
+        if (broken) throw Exception('offline');
+        return [round()];
+      },
+    );
+    expect(find.byType(TruthRevealScreen), findsNothing);
     expect(routerError, findsOneWidget);
   });
 }

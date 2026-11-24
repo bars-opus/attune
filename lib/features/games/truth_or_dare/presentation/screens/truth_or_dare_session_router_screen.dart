@@ -19,13 +19,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class TruthOrDareSessionRouterScreen extends ConsumerWidget {
+class TruthOrDareSessionRouterScreen extends ConsumerStatefulWidget {
   const TruthOrDareSessionRouterScreen({super.key, required this.sessionId});
 
   final String sessionId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TruthOrDareSessionRouterScreen> createState() =>
+      _TruthOrDareSessionRouterScreenState();
+}
+
+class _TruthOrDareSessionRouterScreenState
+    extends ConsumerState<TruthOrDareSessionRouterScreen> {
+  String get sessionId => widget.sessionId;
+
+  /// The session, and the rounds, have been read since this screen opened:
+  /// until then a read in flight is the loading screen, not the last read.
+  bool _sessionSettled = false;
+  bool _roundsSettled = false;
+
+  /// A read since this screen opened has put the game on screen: a refresh
+  /// that fails after that keeps it there, with whatever was typed into it.
+  bool _sessionShown = false;
+  bool _roundsShown = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Both reads are kept for the app run, and the live update only reaches
+    // a screen that is there: opened again, the game is read again, or the
+    // player meets where it stood when they left. Through the container:
+    // the screen's own ref cannot be used before initState has finished.
+    final container = ProviderScope.containerOf(context, listen: false);
+    container.invalidate(truthOrDareSessionProvider(sessionId));
+    container.invalidate(truthOrDareSessionRoundsProvider(sessionId));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     // Refreshes what this screen reads whenever the partner acts. Without
     // it, a player waiting on their turn saw nothing until they tapped
     // something — which in a turn-based game is most of the time.
@@ -36,6 +67,10 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
     ref.watch(gameSessionLiveProvider(sessionId));
 
     final sessionAsync = ref.watch(truthOrDareSessionProvider(sessionId));
+    if (!sessionAsync.isLoading) {
+      _sessionSettled = true;
+      if (!sessionAsync.hasError) _sessionShown = true;
+    }
     final userId = ref.watch(currentUserIdProvider);
 
     if (userId == null) {
@@ -63,6 +98,10 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
         _ErrorScreen(onRetry: retry, busy: read.isLoading);
 
     return sessionAsync.when(
+      // Riverpod keeps the last value while a read is redone: until this
+      // screen's first read is in, that is the last visit's game.
+      skipLoadingOnRefresh: _sessionSettled,
+      skipError: _sessionShown,
       loading: () => const _LoadingScreen(),
       error: (_, __) => error(sessionAsync),
       data: (session) {
@@ -194,7 +233,13 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                 final roundsAsync = ref.watch(
                   truthOrDareSessionRoundsProvider(session.id),
                 );
+                if (!roundsAsync.isLoading) {
+                  _roundsSettled = true;
+                  if (!roundsAsync.hasError) _roundsShown = true;
+                }
                 return roundsAsync.when(
+                  skipLoadingOnRefresh: _roundsSettled,
+                  skipError: _roundsShown,
                   loading: () => const _LoadingScreen(),
                   error: (_, __) => error(roundsAsync),
                   data:
