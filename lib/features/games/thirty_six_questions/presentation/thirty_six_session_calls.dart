@@ -2,14 +2,15 @@ import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The reads a 36 Questions chapter's screens stand on, each behind a seam
 /// a test can stand in for. The repository is left as it is: these are
 /// the reads it has no single call for.
 
-/// Reads one chapter session whole. Null when there is none or nobody is
-/// signed in.
+/// Reads one chapter session whole. Null when there is none, it is not a
+/// 36 Questions session, or nobody is signed in.
 ///
 /// Three reads: the game_sessions row by id, its game_session_rounds rows
 /// by round_number, and the thirty_six_question_answers rows of those
@@ -29,7 +30,9 @@ final thirtySixChapterReaderProvider =
                 .select('*')
                 .eq('id', sessionId)
                 .maybeSingle();
-        if (session == null) return null;
+        if (session == null || session['game_type'] != '36_questions') {
+          return null;
+        }
         final rounds = await supabase
             .from('game_session_rounds')
             .select('*')
@@ -96,9 +99,10 @@ final thirtySixStandingProvider = FutureProvider<ThirtySixStanding>((
   ThirtySixChapterSnapshot? open;
   try {
     open = await ref.read(thirtySixChapterReaderProvider)(playing.sessionId);
-  } catch (_) {
+  } catch (error) {
     // Left null: the landing page still opens the chapter, and its own
     // screen reads it.
+    debugPrint('36 Questions: the chapter in play did not read: $error');
   }
   return ThirtySixStanding(
     journey: journey,
@@ -119,9 +123,13 @@ final thirtySixVisitProvider = StateProvider.autoDispose
 ///
 /// The partner's answer row cannot be read before the round is revealed,
 /// so this is the one way to know. The function answers for the couple's
-/// first round not revealed only: when the player has not answered it, it
-/// is their [ThirtySixChapterSnapshot.openRound] too. Null when the read
-/// fails, or no round is left unrevealed.
+/// first round not revealed, not for the player's: when the player has not
+/// answered that round, it is their [ThirtySixChapterSnapshot.openRound],
+/// so `true` is always about the question the player is on. `false` does
+/// NOT mean the partner has not answered the player's current question:
+/// a player ahead of their partner gets `false` about a round they have
+/// already answered. Null when the read fails, or no round is left
+/// unrevealed.
 final thirtySixPartnerAnsweredProvider =
     Provider<Future<bool?> Function(String sessionId)>((ref) {
       return (sessionId) async {
@@ -132,17 +140,25 @@ final thirtySixPartnerAnsweredProvider =
                 'session_game_round_state',
                 params: {'p_session_id': sessionId},
               );
-          if (result is! List || result.isEmpty) return null;
-          final row = Map<String, dynamic>.from(result.first as Map);
-          final viewer = row['viewer_answered'] as bool?;
-          final partner = row['partner_answered'] as bool?;
-          if (viewer == null || partner == null) return null;
-          return partner && !viewer;
-        } catch (_) {
+          return thirtySixPartnerAnsweredFrom(result);
+        } catch (error) {
+          debugPrint('36 Questions: session_game_round_state failed: $error');
           return null;
         }
       };
     });
+
+/// What [thirtySixPartnerAnsweredProvider] makes of the function's result:
+/// its one row `(viewer_answered, partner_answered)`, or none.
+bool? thirtySixPartnerAnsweredFrom(Object? result) {
+  if (result is! List || result.isEmpty) return null;
+  final first = result.first;
+  if (first is! Map) return null;
+  final viewer = first['viewer_answered'];
+  final partner = first['partner_answered'];
+  if (viewer is! bool || partner is! bool) return null;
+  return partner && !viewer;
+}
 
 /// The landing page's Join failed for this session: the invitation opens
 /// with its failure line already showing, and clears this.

@@ -19,20 +19,21 @@ class _MockSupabaseClient extends Mock implements SupabaseClient {}
 
 /// A journey as the server returns one: in progress with nothing finished,
 /// unless told otherwise. [completed] is how many chapters are done, in
-/// order.
+/// order; left out, all three for a completed journey and none otherwise.
 ThirtySixQuestionJourney thirtySixJourney({
   String id = 'j1',
   String status = 'in_progress',
-  int completed = 0,
+  int? completed,
 }) {
+  final stamped = completed ?? (status == 'completed' ? 3 : 0);
   final done = DateTime.utc(2026, 11, 20);
   return ThirtySixQuestionJourney(
     id: id,
     relationshipId: 'rel-1',
     status: status,
-    chapter1CompletedAt: completed >= 1 ? done : null,
-    chapter2CompletedAt: completed >= 2 ? done : null,
-    chapter3CompletedAt: completed >= 3 ? done : null,
+    chapter1CompletedAt: stamped >= 1 ? done : null,
+    chapter2CompletedAt: stamped >= 2 ? done : null,
+    chapter3CompletedAt: stamped >= 3 ? done : null,
     createdAt: DateTime.utc(2026, 11, 1),
     updatedAt: DateTime.utc(2026, 11, 20),
   );
@@ -65,6 +66,8 @@ ThirtySixRoundView thirtySixRoundView({
   String? partnerAnswer,
   bool partnerAnswerRemoved = false,
 }) {
+  // The server shows the partner's answer only once the round is revealed.
+  assert(partnerAnswer == null || bothAnswered);
   final hasMine = mine || bothAnswered || myAnswerRemoved;
   return ThirtySixRoundView(
     id: id ?? 'r$number',
@@ -169,7 +172,7 @@ class FakeThirtySixSessionCalls {
 /// left out, none.
 List<Override> thirtySixOverrides({
   required ThirtySixQuestionRepository repository,
-  FakeThirtySixSessionCalls? calls,
+  required FakeThirtySixSessionCalls calls,
   String? userId = 'user-a',
   FutureOr<String?> Function()? relationshipId,
   FutureOr<List<ThirtySixQuestionJourney>> Function()? journeys,
@@ -189,7 +192,7 @@ List<Override> thirtySixOverrides({
     thirtySixJourneysProvider.overrideWith(
       (ref) async => journeys == null ? const [] : await journeys(),
     ),
-    ...(calls ?? FakeThirtySixSessionCalls()).overrides(),
+    ...calls.overrides(),
     if (hubToo) ...[
       hub.currentUserIdProvider.overrideWithValue(userId),
       hub.currentRelationshipIdProvider.overrideWith(

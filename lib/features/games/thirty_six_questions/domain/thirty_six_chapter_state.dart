@@ -349,6 +349,21 @@ class ThirtySixStanding {
 
 /// The landing page's state for [standing].
 ///
+/// In this order; the first that holds decides (N is the chapter, the
+/// session is [ThirtySixStanding.openSessionId]):
+///
+/// | Standing | Status | Caption |
+/// |---|---|---|
+/// | No journey in progress; `lastJourney` is completed | `finished` | – |
+/// | No journey in progress otherwise | `fresh` | – |
+/// | A journey in progress, no chapter in play, or the one in play read as completed or abandoned | `fresh` | `Chapter N is next` (N = `journey.nextChapter`; none once all three are done) |
+/// | A chapter in play whose read failed (`open == null`) | `yourTurn` | – |
+/// | Invited, and the partner sent it | `invited` | `Chapter N · 12 questions` (`Chapter N` with no rounds) |
+/// | The viewer has a question to answer | `yourTurn` | `Chapter N · Question q of 12` |
+/// | The viewer has answered all; some are not yet revealed | `waiting` | `Chapter N · All 12 answered` |
+/// | Every question revealed | `yourTurn` | `Chapter N · Ready to finish` |
+/// | No rounds, not sent by the partner | `yourTurn` | – |
+///
 /// [partnerName] is passed on only when it is a name
 /// ([GameStrings.partnerKnown]); otherwise the page says "your partner".
 GameLandingState thirtySixLandingState(
@@ -356,10 +371,15 @@ GameLandingState thirtySixLandingState(
   String? partnerName,
 }) {
   final name = GameStrings.partnerKnown(partnerName) ? partnerName : null;
+  final open = standing.open;
+  // The chapter list and the chapter's own read are two reads: one that
+  // ended in between is no chapter in play.
+  final ended = open?.status == 'completed' || open?.status == 'abandoned';
+  final sessionId = ended ? null : standing.openSessionId;
   GameLandingState state(GameLandingStatus status, [String? caption]) =>
       GameLandingState(
         status: status,
-        sessionId: standing.openSessionId,
+        sessionId: sessionId,
         partnerName: name,
         caption: caption,
       );
@@ -372,7 +392,7 @@ GameLandingState thirtySixLandingState(
           : GameLandingStatus.fresh,
     );
   }
-  if (standing.openSessionId == null) {
+  if (sessionId == null) {
     final next = journey.nextChapter;
     // A journey with every chapter done and not yet closed has no next one
     // to name.
@@ -381,13 +401,17 @@ GameLandingState thirtySixLandingState(
       next <= thirtySixChapters.length ? 'Chapter $next is next' : null,
     );
   }
-  final open = standing.open;
   if (open == null) return state(GameLandingStatus.yourTurn);
 
   final chapter = 'Chapter ${open.chapter}';
   const total = thirtySixQuestionsPerChapter;
   if (open.status == 'invited' && !open.viewerStarted) {
-    return state(GameLandingStatus.invited, '$chapter · $total questions');
+    // A chapter with no rounds read may not have twelve questions to
+    // promise.
+    return state(
+      GameLandingStatus.invited,
+      open.rounds.isEmpty ? chapter : '$chapter · $total questions',
+    );
   }
   final question = open.openRound;
   if (question != null) {

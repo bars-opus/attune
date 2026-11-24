@@ -1,10 +1,17 @@
+import 'dart:convert';
+
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart'
+    as own;
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/thirty_six_fakes.dart';
 
@@ -49,6 +56,7 @@ void main() {
       expect(alone.lastJourney, isNull);
       expect(alone.openSessionId, isNull);
       expect(alone.chapters, isEmpty);
+      // Its positive control: the next standing asks for the journey.
       verifyNever(() => repository.getActiveJourney(any()));
 
       // No journey in progress: the newest journey, read again each time.
@@ -58,6 +66,7 @@ void main() {
       var journeyReads = 0;
       final between = container(onJourneys: () => ++journeyReads);
       final none = await between.read(thirtySixStandingProvider.future);
+      verify(() => repository.getActiveJourney('rel-1')).called(1);
       expect(none.journey, isNull);
       expect(none.lastJourney?.id, 'j0');
       expect(none.openSessionId, isNull);
@@ -65,6 +74,8 @@ void main() {
       between.invalidate(thirtySixStandingProvider);
       await between.read(thirtySixStandingProvider.future);
       expect(journeyReads, 2);
+      // Its positive control: the journey in progress below asks for its
+      // chapters.
       verifyNever(() => repository.getJourneyChapters(any()));
 
       // Between chapters: the journey and its chapters, nothing in play.
@@ -76,6 +87,7 @@ void main() {
         () => repository.getJourneyChapters('j1'),
       ).thenAnswer((_) async => [thirtySixChapter(status: 'completed')]);
       final next = await container().read(thirtySixStandingProvider.future);
+      verify(() => repository.getJourneyChapters('j1')).called(1);
       expect(next.journey, same(journey));
       expect(next.chapters.map((c) => c.sessionId), ['s1']);
       expect(next.openSessionId, isNull);
@@ -228,5 +240,154 @@ void main() {
     final fresh = made.read(thirtySixVisitProvider('s1'));
     expect(fresh.begun, isFalse);
     expect(fresh.lookingAtRoundId, isNull);
+  });
+
+  test('what session_game_round_state says of the partner, row by row', () {
+    Map<String, dynamic> row(bool? viewer, bool? partner) => {
+      'viewer_answered': viewer,
+      'partner_answered': partner,
+    };
+    // Cannot be told: no row (every round revealed), not a list, a flag
+    // missing.
+    expect(thirtySixPartnerAnsweredFrom(const []), isNull);
+    expect(thirtySixPartnerAnsweredFrom(null), isNull);
+    expect(thirtySixPartnerAnsweredFrom(row(false, true)), isNull);
+    expect(thirtySixPartnerAnsweredFrom([row(null, true)]), isNull);
+    expect(thirtySixPartnerAnsweredFrom([row(false, null)]), isNull);
+    // The partner has answered and the player has not.
+    expect(thirtySixPartnerAnsweredFrom([row(false, true)]), isTrue);
+    // Anything else.
+    expect(thirtySixPartnerAnsweredFrom([row(true, true)]), isFalse);
+    expect(thirtySixPartnerAnsweredFrom([row(true, false)]), isFalse);
+    expect(thirtySixPartnerAnsweredFrom([row(false, false)]), isFalse);
+  });
+
+  group('the reads, against the server', () {
+    late List<http.Request> requests;
+    late Map<String, Object?> session;
+
+    ProviderContainer served({Object? roundState}) {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-anon-key',
+        httpClient: MockClient((request) async {
+          requests.add(request);
+          final path = request.url.path;
+          final Object? body = switch (path) {
+            '/rest/v1/game_sessions' => [session],
+            '/rest/v1/game_session_rounds' => [
+              {
+                'id': 'r1',
+                'session_id': 's1',
+                'round_number': 1,
+                'question_text_snapshot': 'Question 1?',
+                'both_answered': false,
+              },
+            ],
+            '/rest/v1/thirty_six_question_answers' => [
+              {
+                'id': 'a1',
+                'round_id': 'r1',
+                'user_id': 'user-a',
+                'answer_text': 'Mine',
+                'is_removed': false,
+              },
+            ],
+            '/rest/v1/rpc/session_game_round_state' => roundState,
+            _ => null,
+          };
+          if (body == null) {
+            return http.Response('not found: $path', 404, request: request);
+          }
+          return http.Response(
+            jsonEncode(body),
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }),
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      addTearDown(client.dispose);
+      final made = ProviderContainer(
+        overrides: [
+          own.supabaseClientProvider.overrideWithValue(client),
+          own.currentUserIdProvider.overrideWithValue('user-a'),
+        ],
+      );
+      addTearDown(made.dispose);
+      return made;
+    }
+
+    setUp(() {
+      requests = [];
+      session = {
+        'id': 's1',
+        'game_type': '36_questions',
+        'journey_id': 'j1',
+        'chapter': 1,
+        'status': 'active',
+        'initiator_id': 'user-a',
+        'skips_used': 0,
+      };
+    });
+
+    test('the reader reads a 36 Questions session whole', () async {
+      final snapshot = await served().read(thirtySixChapterReaderProvider)(
+        's1',
+      );
+      expect(snapshot?.chapter, 1);
+      expect(snapshot?.rounds.single.myAnswer, 'Mine');
+      expect(requests.map((r) => r.url.path), [
+        '/rest/v1/game_sessions',
+        '/rest/v1/game_session_rounds',
+        '/rest/v1/thirty_six_question_answers',
+      ]);
+      expect(requests[0].url.queryParameters['id'], 'eq.s1');
+      expect(requests[1].url.queryParameters['session_id'], 'eq.s1');
+      expect(
+        requests[1].url.queryParameters['order'],
+        'round_number.asc.nullslast',
+      );
+      expect(requests[2].url.queryParameters['round_id'], 'in.("r1")');
+    });
+
+    test('the reader reads another game\'s session as none', () async {
+      session['game_type'] = 'truth_or_dare';
+      final snapshot = await served().read(thirtySixChapterReaderProvider)(
+        's1',
+      );
+      expect(snapshot, isNull);
+      // Its rounds are not asked for.
+      expect(requests.map((r) => r.url.path), ['/rest/v1/game_sessions']);
+    });
+
+    test(
+      'the partner\'s answer is read from session_game_round_state',
+      () async {
+        final container = served(
+          roundState: [
+            {'viewer_answered': false, 'partner_answered': true},
+          ],
+        );
+        expect(
+          await container.read(thirtySixPartnerAnsweredProvider)('s1'),
+          isTrue,
+        );
+        expect(
+          requests.single.url.path,
+          '/rest/v1/rpc/session_game_round_state',
+        );
+        expect(jsonDecode(requests.single.body), {'p_session_id': 's1'});
+
+        // A failed call cannot tell.
+        requests.clear();
+        expect(
+          await served().read(thirtySixPartnerAnsweredProvider)('s1'),
+          isNull,
+        );
+        expect(requests, isNotEmpty);
+      },
+    );
   });
 }

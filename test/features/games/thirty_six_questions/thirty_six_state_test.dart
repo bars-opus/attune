@@ -217,6 +217,26 @@ void main() {
       thirtySixStepFor(midway, const ThirtySixVisit(lookingAtRoundId: 'r3')),
       _step(ThirtySixStepKind.waiting, midway.round('r3')),
     );
+    // Looking at a round the viewer has NOT answered: not its wait, but
+    // the question (the open round) once the rows below are reached.
+    final twoMine = thirtySixSnapshot(mine: 2, revealed: 1);
+    expect(
+      thirtySixStepFor(twoMine, const ThirtySixVisit(lookingAtRoundId: 'r3')),
+      _step(ThirtySixStepKind.question, twoMine.round('r3')),
+    );
+    // Nor one whose answer the viewer removed before it was revealed.
+    final removed = thirtySixSnapshot(
+      rounds: [
+        thirtySixRoundView(number: 1, bothAnswered: true),
+        thirtySixRoundView(number: 2, mine: true),
+        thirtySixRoundView(number: 3, myAnswerRemoved: true),
+        thirtySixRoundView(number: 4),
+      ],
+    );
+    expect(
+      thirtySixStepFor(removed, const ThirtySixVisit(lookingAtRoundId: 'r3')),
+      _step(ThirtySixStepKind.question, removed.round('r3')),
+    );
 
     // 6. Completed, or every round revealed: completion.
     expect(
@@ -405,8 +425,36 @@ void main() {
       GameLandingStatus.fresh,
       caption: 'Chapter 1 is next',
     );
+    // All three chapters stamped and the journey not yet closed: nothing
+    // next to name.
+    row(
+      thirtySixLandingState(
+        ThirtySixStanding(journey: thirtySixJourney(completed: 3)),
+      ),
+      GameLandingStatus.fresh,
+    );
 
     final journey = thirtySixJourney(completed: 1);
+
+    // The chapter in play read as ended (it changed between the chapter
+    // list and its own read): no chapter in play.
+    for (final ended in ['completed', 'abandoned']) {
+      final state = thirtySixLandingState(
+        ThirtySixStanding(
+          journey: journey,
+          openSessionId: 's2',
+          open: thirtySixSnapshot(
+            sessionId: 's2',
+            chapter: 2,
+            status: ended,
+            mine: 4,
+          ),
+        ),
+      );
+      expect(state.status, GameLandingStatus.fresh, reason: ended);
+      expect(state.sessionId, isNull, reason: ended);
+      expect(state.caption, 'Chapter 2 is next', reason: ended);
+    }
 
     // A chapter in play whose read failed: your turn, its session.
     row(
@@ -499,6 +547,42 @@ void main() {
       sessionId: 's2',
       caption: 'Chapter 2 · Ready to finish',
     );
+
+    // No rounds, and the partner sent it: the invitation, with no count of
+    // questions it may not have.
+    row(
+      thirtySixLandingState(
+        playing(
+          thirtySixSnapshot(
+            sessionId: 's2',
+            chapter: 2,
+            status: 'invited',
+            viewerStarted: false,
+            rounds: const [],
+          ),
+        ),
+      ),
+      GameLandingStatus.invited,
+      sessionId: 's2',
+      caption: 'Chapter 2',
+    );
+
+    // No rounds, not sent by the partner: your turn, no caption.
+    for (final status in ['invited', 'active']) {
+      final state = thirtySixLandingState(
+        playing(
+          thirtySixSnapshot(
+            sessionId: 's2',
+            chapter: 2,
+            status: status,
+            rounds: const [],
+          ),
+        ),
+      );
+      expect(state.status, GameLandingStatus.yourTurn, reason: status);
+      expect(state.sessionId, 's2', reason: status);
+      expect(state.caption, isNull, reason: status);
+    }
   });
 
   test('an inviter with a question to answer is your turn, not waiting', () {
