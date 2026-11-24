@@ -171,6 +171,7 @@ void main() {
       // The completion screen sounds the win, once; the end screen no
       // longer plays its own. truth_or_dare/truth_or_dare_end_test hears
       // it through the router too.
+      useSurface(tester, phone);
       final sound = FakeSoundService();
       await tester.pumpWidget(
         gameHost(

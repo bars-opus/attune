@@ -5,7 +5,9 @@ import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,6 +33,7 @@ class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
     required this.onNext,
     this.tone,
     this.byYou = false,
+    this.sessionId,
   });
 
   final String questionType;
@@ -49,6 +52,11 @@ class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
   /// this one to yourself").
   final bool byYou;
 
+  /// The game this round is in. After an advance that went through, the
+  /// button stays quiet until the game has been read again; without it,
+  /// until the screen is next drawn from above.
+  final String? sessionId;
+
   @override
   ConsumerState<TruthOrDareRoundResultScreen> createState() =>
       _TruthOrDareRoundResultScreenState();
@@ -63,6 +71,11 @@ class _TruthOrDareRoundResultScreenState
 
   bool _advancing = false;
   bool _failed = false;
+
+  /// The advance went through. Until the game has been read again and the
+  /// router shows what is next, the button takes no tap: this round is
+  /// already behind.
+  bool _written = false;
 
   @override
   void initState() {
@@ -87,13 +100,32 @@ class _TruthOrDareRoundResultScreenState
   }
 
   @override
+  void didUpdateWidget(TruthOrDareRoundResultScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Drawn again from above once the game has been read again, and still
+    // this round: it did not move on, so the button is the player's again.
+    if (_written && !_rereading()) _written = false;
+  }
+
+  /// Whether the session or its rounds are still being read again.
+  bool _rereading() {
+    final sessionId = widget.sessionId;
+    if (sessionId == null) return false;
+    return ref.read(truthOrDareSessionProvider(sessionId)).isLoading ||
+        truthOrDareRoundRereading(
+          ProviderScope.containerOf(context, listen: false),
+          sessionId,
+        );
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
   Future<void> _advance() async {
-    if (_advancing) return;
+    if (_advancing || _written) return;
     // Set before the frame, so a second tap in this one is refused too.
     _advancing = true;
     setState(() => _failed = false);
@@ -101,11 +133,14 @@ class _TruthOrDareRoundResultScreenState
       await Future<void>.sync(widget.onNext);
     } catch (_) {
       // Never the exception: what happened, and that the button still works.
-      if (mounted) setState(() => _failed = true);
-    } finally {
       _advancing = false;
-      if (mounted) setState(() {});
+      if (mounted) setState(() => _failed = true);
+      return;
     }
+    // In. The button shows busy until the router shows what is next.
+    _advancing = false;
+    _written = true;
+    if (mounted) setState(() {});
   }
 
   @override
@@ -130,7 +165,7 @@ class _TruthOrDareRoundResultScreenState
           TruthOrDarePrimaryAction(
             label: isLast ? 'See how it went' : 'Next round',
             icon: Icons.arrow_forward_rounded,
-            busy: _advancing,
+            busy: _advancing || _written,
             onPressed: _advance,
           ),
         ],

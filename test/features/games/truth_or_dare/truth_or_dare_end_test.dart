@@ -342,8 +342,9 @@ void main() {
       expect(primary(tester, 'Next round').busy, isFalse);
       expect(ring(), findsNothing);
 
+      // Both in the same frame: the button has not been drawn busy yet, so
+      // only the screen's own guard refuses the second.
       await tester.tap(find.text('Next round'));
-      await tester.pump();
       await tester.tap(find.text('Next round'));
       await tester.pump();
 
@@ -354,6 +355,43 @@ void main() {
       advancing.complete();
       await tester.pumpAndSettle();
       verifyNoAdvance();
+    });
+
+    testWidgets('after Next round goes through, it stays quiet until the '
+        'game has been read again', (tester) async {
+      // The session's re-read is held, made here in the test's own time.
+      Completer<GameSession>? held;
+      await pumpRouter(
+        tester,
+        session: () => held?.future ?? truthOrDareSession(),
+        rounds: () => [finishedRound()],
+      );
+      held = Completer<GameSession>();
+
+      // The control: before the first tap, a tap writes.
+      await tester.tap(find.text('Next round'));
+      await tester.pump();
+      await tester.pump();
+      expect(advances(), [(4, false)]);
+
+      // In, and the game is being read again: busy, and a tap writes
+      // nothing.
+      expect(primary(tester, 'Next round').busy, isTrue);
+      await tester.tap(find.text('Next round'));
+      await tester.pump();
+      await tester.pump();
+      verifyNoAdvance();
+      expect(find.text(failed), findsNothing);
+
+      // Read again, and still this round: the button is the player's again.
+      final reread = held;
+      held = null;
+      reread.complete(truthOrDareSession());
+      await tester.pumpAndSettle();
+      expect(primary(tester, 'Next round').busy, isFalse);
+      await tester.tap(find.text('Next round'));
+      await tester.pumpAndSettle();
+      expect(advances(), [(4, false)]);
     });
 
     testWidgets('the last round leads to the end', (tester) async {
@@ -659,9 +697,9 @@ void main() {
         expect(primary(tester, 'Play again').busy, isFalse);
         expect(ring(), findsNothing);
 
+        // A second tap in the same frame is refused: the button has not
+        // been drawn busy yet, so only the screen's own guard stops it.
         await tester.tap(find.text('Play again'));
-        await tester.pump();
-        // A second tap in the same moment is refused.
         await tester.tap(find.text('Play again'));
         await tester.pump();
         await tester.pump();
@@ -713,6 +751,11 @@ void main() {
       await tester.pumpAndSettle();
 
       verifyNoSessionCreated(repository);
+      // The tap landed: the start said why it could not.
+      expect(
+        find.text('Games unlock only for an active relationship.'),
+        findsOneWidget,
+      );
       expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
       expect(find.textContaining('opened:'), findsNothing);
       expect(primary(tester, 'Play again').busy, isFalse);
@@ -862,8 +905,9 @@ void main() {
       // The control: before the tap, nothing is running.
       expect(ring(), findsNothing);
 
+      // Both in the same frame: only the screen's own guard refuses the
+      // second.
       await tester.tap(find.text('Let’s play!'));
-      await tester.pump();
       await tester.tap(find.text('Let’s play!'));
       await tester.pump();
 
@@ -880,6 +924,227 @@ void main() {
 
       accepting.complete(invited);
       await tester.pumpAndSettle();
+    });
+
+    /// Every accept asked of the repository since the last look.
+    int accepts() =>
+        verify(
+          () => repository.acceptSession(
+            sessionId: any(named: 'sessionId'),
+            userId: any(named: 'userId'),
+            intimateConsent: any(named: 'intimateConsent'),
+            fallbackTone: any(named: 'fallbackTone'),
+          ),
+        ).callCount;
+
+    void verifyNoAccept() => verifyNever(
+      () => repository.acceptSession(
+        sessionId: any(named: 'sessionId'),
+        userId: any(named: 'userId'),
+        intimateConsent: any(named: 'intimateConsent'),
+        fallbackTone: any(named: 'fallbackTone'),
+      ),
+    );
+
+    /// The ring a quieter button's write shows, outside the primary pill.
+    Finder quietRing() => find.byWidgetPredicate(
+      (widget) =>
+          widget is CircularProgressIndicator &&
+          find
+              .ancestor(
+                of: find.byWidget(widget),
+                matching: find.byType(GamePrimaryButton),
+              )
+              .evaluate()
+              .isEmpty,
+    );
+
+    testWidgets('after an accept goes through, nothing on the invitation '
+        'answers until it has been read again', (tester) async {
+      acceptAnswers(onAccepted: () {});
+      Completer<GameSession>? held;
+      await pumpRouter(tester, session: () => held?.future ?? invited);
+      held = Completer<GameSession>();
+
+      // The control: before the first tap, a tap writes.
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pump();
+      await tester.pump();
+      expect(accepts(), 1);
+
+      // In, and the game is being read again: Maybe later would end the
+      // game just started, and a second accept would start it over.
+      expect(primary(tester, 'Let’s play!').busy, isTrue);
+      await tester.tap(find.text('Maybe later'));
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pump();
+      await tester.pump();
+      verifyNoAccept();
+      verifyNever(() => repository.abandonSession(any()));
+
+      // Read again, and still the invitation: the buttons come back.
+      final reread = held;
+      held = null;
+      reread.complete(invited);
+      await tester.pumpAndSettle();
+      expect(primary(tester, 'Let’s play!').busy, isFalse);
+      await tester.tap(find.text('Maybe later'));
+      await tester.pumpAndSettle();
+      verify(() => repository.abandonSession('s1')).called(1);
+    });
+
+    testWidgets('after Maybe later goes through, nothing on the invitation '
+        'answers until it has been read again', (tester) async {
+      acceptAnswers(onAccepted: () {});
+      Completer<GameSession>? held;
+      await pumpRouter(tester, session: () => held?.future ?? invited);
+      held = Completer<GameSession>();
+
+      // The control: before the first tap, a tap writes.
+      await tester.tap(find.text('Maybe later'));
+      await tester.pump();
+      await tester.pump();
+      verify(() => repository.abandonSession('s1')).called(1);
+
+      expect(primary(tester, 'Let’s play!').busy, isTrue);
+      await tester.tap(find.text('Let’s play!'));
+      await tester.tap(find.text('Maybe later'));
+      await tester.pump();
+      await tester.pump();
+      verifyNoAccept();
+      verifyNever(() => repository.abandonSession(any()));
+
+      final reread = held;
+      held = null;
+      reread.complete(invited);
+      await tester.pumpAndSettle();
+      expect(primary(tester, 'Let’s play!').busy, isFalse);
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pumpAndSettle();
+      expect(accepts(), 1);
+    });
+
+    testWidgets('while Maybe later runs, a still ring says it is working, '
+        'and a second tap is refused', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final ending = Completer<void>();
+      when(
+        () => repository.abandonSession(any()),
+      ).thenAnswer((_) => ending.future);
+      await pumpRouter(tester, session: () => invited);
+      // The control: before the tap, nothing is running.
+      expect(quietRing(), findsNothing);
+      expect(find.bySemanticsLabel('Working'), findsNothing);
+
+      await tester.tap(find.text('Maybe later'));
+      await tester.tap(find.text('Maybe later'));
+      await tester.pump();
+
+      verify(() => repository.abandonSession('s1')).called(1);
+      expect(quietRing(), findsOneWidget);
+      expect(ring(), findsNothing);
+      // Said once as "Working", never as a percentage.
+      expect(find.bySemanticsLabel('Working'), findsOneWidget);
+      expect(find.semantics.byValue('75%'), findsNothing);
+
+      ending.complete();
+      await tester.pumpAndSettle();
+      semantics.dispose();
+    });
+
+    testWidgets('while Cancel invitation runs, a still ring says it is '
+        'working, and a second tap is refused', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final ending = Completer<void>();
+      when(
+        () => repository.abandonSession(any()),
+      ).thenAnswer((_) => ending.future);
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(status: 'invited', currentRound: 1),
+      );
+      expect(quietRing(), findsNothing);
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pump();
+
+      verify(() => repository.abandonSession('s1')).called(1);
+      expect(quietRing(), findsOneWidget);
+      expect(find.bySemanticsLabel('Working'), findsOneWidget);
+      expect(find.semantics.byValue('75%'), findsNothing);
+
+      ending.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('a Maybe later that fails says so in place, and can be tried '
+        'again', (tester) async {
+      var calls = 0;
+      var ended = false;
+      when(() => repository.abandonSession(any())).thenAnswer((_) async {
+        if (calls++ == 0) throw Exception('offline');
+        ended = true;
+      });
+      await pumpRouter(
+        tester,
+        session:
+            () => ended ? truthOrDareSession(status: 'abandoned') : invited,
+      );
+      // The control: nothing has failed yet.
+      expect(find.text(failed), findsNothing);
+
+      await tester.tap(find.text('Maybe later'));
+      await tester.pumpAndSettle();
+      expect(find.text(failed), findsOneWidget);
+      expect(find.text('Ama invited you to play'), findsOneWidget);
+      expect(find.text('Something went wrong.'), findsNothing);
+      expect(quietRing(), findsNothing);
+
+      await tester.tap(find.text('Maybe later'));
+      await tester.pumpAndSettle();
+      verify(() => repository.abandonSession('s1')).called(2);
+      expect(find.text('Session expired'), findsOneWidget);
+    });
+
+    testWidgets('an accept that goes through after the player left: coming '
+        'back reads the game again', (tester) async {
+      final accepting = Completer<GameSession>();
+      when(
+        () => repository.acceptSession(
+          sessionId: any(named: 'sessionId'),
+          userId: any(named: 'userId'),
+          intimateConsent: any(named: 'intimateConsent'),
+          fallbackTone: any(named: 'fallbackTone'),
+        ),
+      ).thenAnswer((_) => accepting.future);
+      await pumpRouter(
+        tester,
+        session:
+            () =>
+                accepting.isCompleted
+                    ? truthOrDareSession(initiatorId: 'user-b', currentRound: 1)
+                    : invited,
+      );
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pump();
+
+      // Gone before the accept came back.
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
+      accepting.complete(
+        truthOrDareSession(initiatorId: 'user-b', currentRound: 1),
+      );
+      await tester.pumpAndSettle();
+
+      // Back in: the game as it is now, not the invitation it was.
+      await tester.tap(find.text('open the game'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ama invited you to play'), findsNothing);
+      expect(find.text('Ama is up'), findsOneWidget);
     });
 
     testWidgets('declining Intimate still starts the game in Spicy', (
@@ -957,6 +1222,41 @@ void main() {
       expect(find.text('Ama is up'), findsOneWidget);
     });
 
+    testWidgets('Try again shows it is working while the game is read '
+        'again', (tester) async {
+      var reads = 0;
+      late Completer<GameSession> held;
+      await pumpRouter(
+        tester,
+        session: () {
+          if (reads++ == 0) throw Exception('offline');
+          return held.future;
+        },
+      );
+      // The control: before the tap, nothing is running.
+      expect(primary(tester, 'Try again').busy, isFalse);
+
+      held = Completer<GameSession>();
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(primary(tester, 'Try again').busy, isTrue);
+      expect(ring(), findsOneWidget);
+
+      // Failed again: said again, and the button works.
+      held.completeError(Exception('offline'));
+      await tester.pumpAndSettle();
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(primary(tester, 'Try again').busy, isFalse);
+
+      held = Completer<GameSession>();
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+      held.complete(truthOrDareSession(initiatorId: 'user-b'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ama is up'), findsOneWidget);
+    });
+
     testWidgets('from a failed read, Back still leaves', (tester) async {
       await pumpRouter(tester, session: () => throw Exception('offline'));
       expect(find.text('Something went wrong.'), findsOneWidget);
@@ -1006,6 +1306,16 @@ void main() {
     testWidgets('a partner whose name is not known is never "Partner"', (
       tester,
     ) async {
+      // What each screen says of them, exactly: the capital where a
+      // sentence starts with them, and none where it does not.
+      const said = <String, List<String>>{
+        'the result': ['YOUR PARTNER'],
+        'a dare result': ['YOUR PARTNER', 'Your partner did it.'],
+        'the end': ['You & your partner', 'Your partner: 1 truth, 1 dare.'],
+        'their turn': ['Your partner is up'],
+        'the invitation': ['Your partner invited you to play'],
+        'the invitation sent': ['Invitation sent to your partner'],
+      };
       final screens = <String, (GameSession, List<TruthOrDareRound>)>{
         'the result': (truthOrDareSession(), [finishedRound()]),
         'a dare result': (
@@ -1059,6 +1369,10 @@ void main() {
           findsWidgets,
           reason: label,
         );
+        expect(said[label], isNotEmpty, reason: label);
+        for (final sentence in said[label]!) {
+          expect(find.text(sentence), findsOneWidget, reason: label);
+        }
       }
     });
   });

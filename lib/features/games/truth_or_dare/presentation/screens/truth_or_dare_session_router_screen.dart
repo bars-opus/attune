@@ -56,11 +56,15 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
       ref.invalidate(relationshipMembersProvider);
     }
 
-    final error = _ErrorScreen(onRetry: retry);
+    // Busy while the read that failed is being read again: `when` stays on
+    // the error until it settles, and a second failure would otherwise look
+    // like a button that did nothing.
+    Widget error(AsyncValue<Object?> read) =>
+        _ErrorScreen(onRetry: retry, busy: read.isLoading);
 
     return sessionAsync.when(
       loading: () => const _LoadingScreen(),
-      error: (_, __) => error,
+      error: (_, __) => error(sessionAsync),
       data: (session) {
         if (session == null) {
           return const _StatusScreen(
@@ -76,11 +80,11 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
 
         return partnerNameAsync.when(
           loading: () => const _LoadingScreen(),
-          error: (_, __) => error,
+          error: (_, __) => error(partnerNameAsync),
           data: (partnerName) {
             return membersAsync.when(
               loading: () => const _LoadingScreen(),
-              error: (_, __) => error,
+              error: (_, __) => error(membersAsync),
               data: (members) {
                 final isPartnerA = userId == members.userA;
                 final isInitiator = userId == session.initiatorId;
@@ -92,60 +96,86 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                 if (session.status == 'invited') {
                   if (isInitiator) {
                     return _InviteSentScreen(
+                      sessionId: session.id,
                       partnerName: resolvedPartnerName,
                       onCancel: () async {
+                        // Read before the await: the session is read again
+                        // after a cancel that went through, even if this
+                        // screen has gone by then.
+                        final container = ProviderScope.containerOf(
+                          context,
+                          listen: false,
+                        );
                         final cancel = abandonTruthOrDareSessionProvider(
                           session.id,
                         );
                         // Cached for the app run: dropped first, so a cancel
                         // that failed once is asked again, not replayed.
-                        ref.invalidate(cancel);
-                        await ref.read(cancel.future);
-                        if (!context.mounted) return;
+                        container.invalidate(cancel);
+                        await container.read(cancel.future);
+                        final sessionRead = truthOrDareSessionProvider(
+                          session.id,
+                        );
+                        if (!context.mounted) {
+                          container.invalidate(sessionRead);
+                          return;
+                        }
                         final left = await Navigator.of(context).maybePop();
                         // Nowhere to go back to: the ended invitation shows
                         // here instead.
-                        if (!left && context.mounted) {
-                          ref.invalidate(truthOrDareSessionProvider(session.id));
-                        }
+                        if (!left) container.invalidate(sessionRead);
                       },
                     );
                   }
 
                   return _InvitationDecisionScreen(
+                    sessionId: session.id,
                     partnerName: resolvedPartnerName,
                     tone: session.tone,
                     onAccept: () async {
+                      // Read before the await: the session is read again
+                      // after an accept that went through, even if this
+                      // screen has gone by then.
+                      final container = ProviderScope.containerOf(
+                        context,
+                        listen: false,
+                      );
                       final accept = acceptTruthOrDareSessionProvider((
                         sessionId: session.id,
                         intimateConsent: session.tone == 'intimate',
                         fallbackTone: null,
                       ));
-                      ref.invalidate(accept);
-                      await ref.read(accept.future);
+                      container.invalidate(accept);
+                      await container.read(accept.future);
                       // Only after a write that went through: a refresh that
                       // failed would put the error screen in this one's place.
-                      if (!context.mounted) return;
-                      ref.invalidate(truthOrDareSessionProvider(session.id));
+                      container.invalidate(
+                        truthOrDareSessionProvider(session.id),
+                      );
                     },
                     onDecline: () async {
+                      final container = ProviderScope.containerOf(
+                        context,
+                        listen: false,
+                      );
                       if (session.tone == 'intimate') {
                         final accept = acceptTruthOrDareSessionProvider((
                           sessionId: session.id,
                           intimateConsent: false,
                           fallbackTone: 'spicy',
                         ));
-                        ref.invalidate(accept);
-                        await ref.read(accept.future);
+                        container.invalidate(accept);
+                        await container.read(accept.future);
                       } else {
                         final decline = abandonTruthOrDareSessionProvider(
                           session.id,
                         );
-                        ref.invalidate(decline);
-                        await ref.read(decline.future);
+                        container.invalidate(decline);
+                        await container.read(decline.future);
                       }
-                      if (!context.mounted) return;
-                      ref.invalidate(truthOrDareSessionProvider(session.id));
+                      container.invalidate(
+                        truthOrDareSessionProvider(session.id),
+                      );
                     },
                   );
                 }
@@ -166,7 +196,7 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                 );
                 return roundsAsync.when(
                   loading: () => const _LoadingScreen(),
-                  error: (_, __) => error,
+                  error: (_, __) => error(roundsAsync),
                   data:
                       (rounds) => _buildActiveFlow(
                         context: context,
@@ -304,6 +334,7 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
         questionText: currentRound.questionText,
         partnerName: byYou ? 'You' : partnerName,
         byYou: byYou,
+        sessionId: session.id,
         // Passed for both kinds now: a dare stores 'completed', which the
         // result screen renders as "They did it." Nulling it here meant a
         // finished dare read as "they kept this one to themselves".
@@ -498,6 +529,14 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
 /// that the button still works.
 const String _notThrough = 'That did not go through. Try again.';
 
+/// Whether the game is still being read again after a write: the router's
+/// own screens keep their controls quiet until it is not.
+bool _sessionRereading(BuildContext context, String sessionId) =>
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(truthOrDareSessionProvider(sessionId)).isLoading;
+
 /// Above the buttons while a write runs or after one failed: a still ring
 /// for a quieter button's write (the primary shows its own), or the
 /// failure in plain words.
@@ -518,14 +557,23 @@ class _WriteState extends StatelessWidget {
     if (!working) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Center(
-        child: SizedBox.square(
-          dimension: 22,
-          // Holds still under reduced motion, as the primary's ring does.
-          child: CircularProgressIndicator(
-            value: reduceMotionOf(context) ? 0.75 : null,
-            strokeWidth: 2.5,
-            color: TruthOrDarePalette.of(context).ink,
+      // Said once as "Working" when it appears. The ring itself is kept
+      // from a screen reader: held still, it would be read as "75%".
+      child: Semantics(
+        container: true,
+        liveRegion: true,
+        label: 'Working',
+        child: ExcludeSemantics(
+          child: Center(
+            child: SizedBox.square(
+              dimension: 22,
+              // Holds still under reduced motion, as the primary's ring does.
+              child: CircularProgressIndicator(
+                value: reduceMotionOf(context) ? 0.75 : null,
+                strokeWidth: 2.5,
+                color: TruthOrDarePalette.of(context).ink,
+              ),
+            ),
           ),
         ),
       ),
@@ -534,8 +582,13 @@ class _WriteState extends StatelessWidget {
 }
 
 class _InviteSentScreen extends StatefulWidget {
-  const _InviteSentScreen({required this.partnerName, required this.onCancel});
+  const _InviteSentScreen({
+    required this.sessionId,
+    required this.partnerName,
+    required this.onCancel,
+  });
 
+  final String sessionId;
   final String partnerName;
   final Future<void> Function() onCancel;
 
@@ -547,33 +600,51 @@ class _InviteSentScreenState extends State<_InviteSentScreen> {
   bool _busy = false;
   bool _failed = false;
 
+  /// The cancel went through. Until the game has been read again, Cancel
+  /// invitation takes no tap: the invitation is already ended.
+  bool _written = false;
+
+  @override
+  void didUpdateWidget(_InviteSentScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Drawn again once the game has been read again, and still this
+    // screen: the cancel did not take, so the button is the player's again.
+    if (_written && !_sessionRereading(context, widget.sessionId)) {
+      _written = false;
+    }
+  }
+
   Future<void> _cancel() async {
-    if (_busy) return;
+    if (_busy || _written) return;
+    // Set before the frame, so a second tap in this one is refused too.
     _busy = true;
     setState(() => _failed = false);
     try {
       await widget.onCancel();
     } catch (_) {
-      if (mounted) setState(() => _failed = true);
-    } finally {
       _busy = false;
-      if (mounted) setState(() {});
+      if (mounted) setState(() => _failed = true);
+      return;
     }
+    _busy = false;
+    _written = true;
+    if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final partnerName = widget.partnerName;
+    final quiet = _busy || _written;
     return TruthOrDareScaffold(
       title: 'Invitation sent',
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _WriteState(working: _busy, failed: _failed),
+          _WriteState(working: quiet, failed: _failed),
           GameSecondaryButton(
             label: 'Cancel invitation',
-            onTap: _busy ? null : _cancel,
+            onTap: quiet ? null : _cancel,
           ),
         ],
       ),
@@ -593,12 +664,14 @@ enum _InvitationAction { accept, decline }
 
 class _InvitationDecisionScreen extends StatefulWidget {
   const _InvitationDecisionScreen({
+    required this.sessionId,
     required this.partnerName,
     required this.tone,
     required this.onAccept,
     required this.onDecline,
   });
 
+  final String sessionId;
   final String partnerName;
   final String tone;
   final Future<void> Function() onAccept;
@@ -614,22 +687,39 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
   _InvitationAction? _busy;
   bool _failed = false;
 
+  /// An answer went through. Until the game has been read again, nothing
+  /// here takes a tap: Maybe later would end the game just started, and a
+  /// second accept would start it over.
+  bool _written = false;
+
+  @override
+  void didUpdateWidget(_InvitationDecisionScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Drawn again once the game has been read again, and still the
+    // invitation: the buttons are the player's again.
+    if (_written && !_sessionRereading(context, widget.sessionId)) {
+      _written = false;
+    }
+  }
+
   Future<void> _run(
     _InvitationAction action,
     Future<void> Function() write,
   ) async {
-    if (_busy != null) return;
+    if (_busy != null || _written) return;
     // Set before the frame, so a second tap in this one is refused too.
     _busy = action;
     setState(() => _failed = false);
     try {
       await write();
     } catch (_) {
-      if (mounted) setState(() => _failed = true);
-    } finally {
       _busy = null;
-      if (mounted) setState(() {});
+      if (mounted) setState(() => _failed = true);
+      return;
     }
+    _busy = null;
+    _written = true;
+    if (mounted) setState(() {});
   }
 
   @override
@@ -640,7 +730,7 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
       widget.partnerName,
       sentenceStart: true,
     );
-    final idle = _busy == null;
+    final idle = _busy == null && !_written;
     return TruthOrDareScaffold(
       title: 'Game invite',
       tone: tone,
@@ -655,7 +745,9 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
           TruthOrDarePrimaryAction(
             label: isIntimate ? 'Yes, I’m in' : 'Let’s play!',
             icon: Icons.play_arrow_rounded,
-            busy: _busy == _InvitationAction.accept,
+            // After an answer went through, whichever it was, the primary
+            // shows the game is on its way.
+            busy: _busy == _InvitationAction.accept || _written,
             onPressed:
                 idle
                     ? () => _run(_InvitationAction.accept, widget.onAccept)
@@ -709,9 +801,12 @@ class _LoadingScreen extends StatelessWidget {
 /// A read that failed, in plain words, never the exception: Try again reads
 /// it once more, and Back still leaves.
 class _ErrorScreen extends StatelessWidget {
-  const _ErrorScreen({required this.onRetry});
+  const _ErrorScreen({required this.onRetry, required this.busy});
 
   final VoidCallback onRetry;
+
+  /// What failed is being read again.
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -719,6 +814,7 @@ class _ErrorScreen extends StatelessWidget {
       bottom: TruthOrDarePrimaryAction(
         label: 'Try again',
         icon: Icons.refresh_rounded,
+        busy: busy,
         onPressed: onRetry,
       ),
       child: const _Message(
