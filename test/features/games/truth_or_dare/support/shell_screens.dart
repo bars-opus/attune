@@ -297,8 +297,10 @@ List<({String text, double contrast, double needed})> truthOrDareInkWhereItSits(
   return found;
 }
 
-/// The open dialog's [texts], each judged against the dialog's own surface:
-/// each is in the dialog, and each reaches 4.5:1 on it.
+/// The open dialog is in the game's dark theme, and its [texts] can be
+/// read on it: the surface is dark (a dialog that forgot the game, in a
+/// light app, is light and readable in its own way), and each text is in
+/// the dialog and reaches 4.5:1 on it.
 void expectDialogReadable(WidgetTester tester, List<String> texts) {
   final dialog = find.byType(Dialog);
   expect(dialog, findsOneWidget);
@@ -314,6 +316,11 @@ void expectDialogReadable(WidgetTester tester, List<String> texts) {
                 material.color!.a > 0,
           )
           .color!;
+  expect(
+    surface.computeLuminance(),
+    lessThan(0.05),
+    reason: 'the dialog is drawn in the game\'s dark theme',
+  );
   expect(texts, isNotEmpty);
   for (final text in texts) {
     final words = find.descendant(

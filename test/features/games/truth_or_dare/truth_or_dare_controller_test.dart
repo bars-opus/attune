@@ -282,6 +282,41 @@ void main() {
     );
   });
 
+  testWidgets('two taps on Play in one frame start one game', (tester) async {
+    // Through the real page and Truth or Dare's own Play: no frame between
+    // the taps, so the button has not been drawn busy for the second.
+    await pumpPage(tester);
+    final play = find.widgetWithText(GamePrimaryButton, GameStrings.play);
+    expect(play, findsOneWidget);
+
+    await tester.tap(play);
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+
+    expect(createdTones(repository), ['connecting']);
+    // One game screen, not one per tap.
+    expect(
+      find.text(
+        'opened:truthOrDareSessionRouter:new-session',
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
+
+    // The control: once the first start has run, back on the page, Play
+    // starts a game again.
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+
+    expect(createdTones(repository), ['connecting']);
+    expect(
+      find.text('opened:truthOrDareSessionRouter:new-session'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a game started from a row opens even when the rows change '
       'meanwhile', (tester) async {
     // The partner starts a game while ours is being created: the page

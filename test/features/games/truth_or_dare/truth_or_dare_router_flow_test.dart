@@ -5,6 +5,7 @@ import 'package:attune/features/games/presentation/providers/game_session_live_p
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
@@ -111,6 +112,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls.sent, hasLength(2));
     expect(calls.sent.last, (roundId: 'r3', answer: answer));
+  });
+
+  testWidgets('the player watching reaches the result when the live update '
+      'says the partner has answered', (tester) async {
+    // Round 3 of user-a's game is Ama's truth: user-a watches.
+    var answered = false;
+    var roundsRead = 0;
+    final live = StreamController<void>.broadcast();
+    addTearDown(live.close);
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameHost(
+        const TruthOrDareSessionRouterScreen(sessionId: 's1'),
+        prefs: await testPrefs(),
+        reduceMotion: true,
+        overrides: [
+          ...roundOverrides(calls, repository: repository),
+          truthOrDareSessionProvider.overrideWith(
+            (_, __) async => truthOrDareSession(),
+          ),
+          truthOrDareSessionRoundsProvider.overrideWith((_, __) async {
+            roundsRead++;
+            return [
+              answered
+                  ? finishedRound(answer: 'The way you hum when you cook.')
+                  : truthOrDareRound(activePartnerId: 'user-b'),
+            ];
+          }),
+          // The game's own live channel, in the test's hands: nothing from
+          // the watched round's own stream reaches this screen.
+          gameSessionLiveProvider.overrideWith((_, __) => live.stream),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+    expect(find.text('Ama is thinking.'), findsOneWidget);
+    // The control: nothing moves it on by itself.
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+    expect(find.byType(TruthOrDareRoundResultScreen), findsNothing);
+    final readsBefore = roundsRead;
+
+    // On the server, Ama answers: the round completes, and the channel says
+    // something changed.
+    answered = true;
+    live.add(null);
+    await tester.pumpAndSettle();
+
+    expect(roundsRead, greaterThan(readsBefore));
+    expect(find.byType(PartnerWatchingScreen), findsNothing);
+    expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+    expect(find.text('The way you hum when you cook.'), findsOneWidget);
+    // user-a is the one reading: moving on is theirs.
+    expect(find.text('Next round'), findsOneWidget);
   });
 
   group('opening the game reads it again', () {

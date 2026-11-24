@@ -813,5 +813,82 @@ void main() {
       expect(red.r, greaterThan(red.b + 0.2));
       expect(contrast(red, surface), greaterThan(4.5));
     });
+
+    group('its dialogs are readable in a light app', () {
+      /// The prompt list in the app's light theme, the partner's deck
+      /// holding one shared prompt.
+      Future<void> pumpList(WidgetTester tester) async {
+        await pumpTruthOrDareScreen(
+          tester,
+          (
+            build: () => const CustomTruthOrDareListScreen(),
+            overrides:
+                () => [
+                  truthOrDareRepositoryProvider.overrideWithValue(
+                    MockTruthOrDareRepository(),
+                  ),
+                  currentUserIdProvider.overrideWithValue('user-a'),
+                  myCustomTruthOrDareQuestionsProvider.overrideWith(
+                    (_) async => [customTruthOrDarePrompt()],
+                  ),
+                  partnerCustomTruthOrDareQuestionsProvider.overrideWith(
+                    (_) async => [
+                      customTruthOrDarePrompt(
+                        id: 'c9',
+                        userId: 'user-b',
+                        content: 'What song reminds you of us?',
+                      ),
+                    ],
+                  ),
+                  partnerNameProvider.overrideWith((_) async => 'Ama'),
+                ],
+            then: null,
+          ),
+          theme: AppTheme.lightTheme,
+        );
+        // The control: the app behind the game is light, where a dialog
+        // that forgot the game is dark would be drawn light.
+        expect(
+          Theme.of(
+            tester.element(find.byType(Navigator)),
+          ).scaffoldBackgroundColor.computeLuminance(),
+          greaterThan(0.5),
+        );
+      }
+
+      testWidgets('Delete', (tester) async {
+        await pumpList(tester);
+        await tester.tap(find.byTooltip('Question actions'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Delete'));
+        await tester.pumpAndSettle();
+
+        expectDialogReadable(tester, [
+          'Delete question?',
+          'This question will be removed for you and your partner.',
+          'Cancel',
+          'Delete',
+        ]);
+      });
+
+      testWidgets('Report', (tester) async {
+        await pumpList(tester);
+        await tester.tap(find.text('Ama'));
+        await tester.pumpAndSettle();
+        expect(find.text('What song reminds you of us?'), findsOneWidget);
+        await tester.tap(find.byTooltip('Question actions'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Report'));
+        await tester.pumpAndSettle();
+
+        expectDialogReadable(tester, [
+          'Report question',
+          'Why are you reporting this question?',
+          'Cancel',
+          'Inappropriate',
+          'Offensive',
+        ]);
+      });
+    });
   });
 }
