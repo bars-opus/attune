@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../truth_or_dare/support/truth_or_dare_fakes.dart';
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
 
@@ -67,6 +68,79 @@ void main() {
       expect(find.text('opened:gameLanding:this_or_that'), findsOneWidget);
       expect(
         find.textContaining('opened:thisOrThatSessionRouter'),
+        findsNothing,
+      );
+    });
+  });
+
+  group('openGameRoute, Truth or Dare', () {
+    Future<void> pumpCard(WidgetTester tester, {String? sessionId}) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: Builder(
+            builder:
+                (context) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed:
+                          () => unawaited(
+                            openGameRoute(
+                              context,
+                              ChatGameDestination.truthOrDare,
+                              relationshipId: 'r1',
+                              sessionId: sessionId,
+                            ),
+                          ),
+                      child: const Text('card'),
+                    ),
+                  ),
+                ),
+          ),
+          prefs: await testPrefs(),
+          routes: [
+            ...truthOrDareStandIns(),
+            // The old lobby, stood in so a push to it shows rather than
+            // throwing, and the tests below can say it never opens.
+            GoRoute(
+              path: '/stand-in/truth-or-dare-lobby',
+              name: 'truthOrDareGame',
+              builder:
+                  (context, state) => const Scaffold(
+                    body: Center(child: Text('opened:truthOrDareGame:')),
+                  ),
+            ),
+          ],
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('a Truth or Dare card opens that game, not the old lobby', (
+      tester,
+    ) async {
+      await pumpCard(tester, sessionId: 's1');
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:truthOrDareSessionRouter:s1'), findsOneWidget);
+      expect(find.textContaining('opened:truthOrDareGame'), findsNothing);
+      expect(find.textContaining('opened:gameLanding'), findsNothing);
+    });
+
+    testWidgets('Truth or Dare with no session opens its landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester);
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:gameLanding:truth_or_dare'), findsOneWidget);
+      expect(find.textContaining('opened:truthOrDareGame'), findsNothing);
+      expect(
+        find.textContaining('opened:truthOrDareSessionRouter'),
         findsNothing,
       );
     });

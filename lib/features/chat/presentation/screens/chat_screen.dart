@@ -5307,7 +5307,14 @@ Future<void> openGameRoute(
         );
       }
     case ChatGameDestination.truthOrDare:
-      await context.pushNamed('truthOrDareGame');
+      if (sessionId != null) {
+        await context.pushNamed('truthOrDareSessionRouter', extra: sessionId);
+      } else {
+        await context.pushNamed(
+          'gameLanding',
+          pathParameters: {'gameType': 'truth_or_dare'},
+        );
+      }
     case ChatGameDestination.snakesAndLadders:
       // Straight to the board, whatever state the game is in. It shows
       // the invitation, the wait, the turn or the result itself -- there
