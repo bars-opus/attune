@@ -6,6 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// Run after the screen is pumped and settled on [surface]. A scroll view
 /// hides vertical overflow from takeException, so the rects are asserted.
+///
+/// [pinned] may be empty: a screen with nothing pinned under it (a card to
+/// tap, a partner's turn to watch) still has to show its [lead], which is
+/// then held 24 px above the bottom of the screen.
 void expectFits(
   WidgetTester tester, {
   required Size surface,

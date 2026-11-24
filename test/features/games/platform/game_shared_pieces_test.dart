@@ -88,7 +88,7 @@ void main() {
   testWidgets('a message is white on the ground, with and without its line', (
     tester,
   ) async {
-    Future<void> judge(String? message) async {
+    Future<void> judge(String? message, {bool withMark = false}) async {
       await pumpPiece(
         tester,
         ColoredBox(
@@ -97,6 +97,7 @@ void main() {
             icon: Icons.send_rounded,
             title: 'Invitation sent',
             message: message,
+            below: withMark ? const GameWaitingMark() : null,
           ),
         ),
       );
@@ -121,13 +122,32 @@ void main() {
       }
       // The icon's disc is the raised dark, never the app's colour.
       final disc = tester.widget<Container>(
-        find.ancestor(of: find.byType(Icon), matching: find.byType(Container)),
+        find.ancestor(
+          of: find.byIcon(Icons.send_rounded),
+          matching: find.byType(Container),
+        ),
       );
       expect((disc.decoration! as BoxDecoration).color, GameTheme.raised);
+
+      // What goes below sits under the last line of words, 28 down.
+      final mark = find.descendant(
+        of: find.byType(GameMessage),
+        matching: find.byType(GameWaitingMark),
+      );
+      if (!withMark) {
+        expect(mark, findsNothing);
+        return;
+      }
+      expect(mark, findsOneWidget);
+      final lastLine = tester.getRect(find.text(message ?? 'Invitation sent'));
+      expect(tester.getRect(mark).top, moreOrLessEquals(lastLine.bottom + 28));
     }
 
     await judge('The game starts when they join.');
     await judge(null);
+    // With a waiting mark below, under a line and under the title alone.
+    await judge('The game starts when they join.', withMark: true);
+    await judge(null, withMark: true);
   });
 
   testWidgets('a failure is announced when it appears', (tester) async {
@@ -213,6 +233,23 @@ void main() {
       isNotNull,
     );
 
+    // The control for the still ring: with motion, it spins.
+    await pumpPiece(
+      tester,
+      const GameWriteStatus(working: true, failed: false),
+      reduceMotion: false,
+    );
+    await tester.pump();
+    expect(
+      tester
+          .widget<CircularProgressIndicator>(
+            find.byType(CircularProgressIndicator),
+          )
+          .value,
+      isNull,
+    );
+    expect(find.bySemanticsLabel(GameStrings.working), findsOneWidget);
+
     // The control: not working, nothing said and no ring.
     await pumpPiece(
       tester,
@@ -235,6 +272,7 @@ void main() {
         child: GameAnswerField(
           controller: controller,
           hint: hint,
+          maxLength: 200,
           onChanged: (_) {},
         ),
       ),
@@ -310,6 +348,111 @@ void main() {
     expect(find.text('0/400'), findsNothing);
   });
 
+  testWidgets('a caller\'s focus node rings the field, a new one takes over, '
+      'and only the field\'s own node is disposed with it', (tester) async {
+    final controller = TextEditingController();
+    final first = FocusNode();
+    final second = FocusNode();
+    addTearDown(controller.dispose);
+    addTearDown(first.dispose);
+    addTearDown(second.dispose);
+
+    /// The field on [node] (null: its own; no field when [field] is false),
+    /// and [elsewhere] on a focusable box beside it.
+    Future<void> pump({
+      FocusNode? node,
+      bool field = true,
+      FocusNode? elsewhere,
+    }) async {
+      await pumpPiece(
+        tester,
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (field)
+              GameAnswerField(
+                key: const ValueKey('field'),
+                controller: controller,
+                hint: 'Your answer',
+                maxLength: 200,
+                focusNode: node,
+                onChanged: (_) {},
+              ),
+            if (elsewhere != null)
+              Focus(
+                focusNode: elsewhere,
+                child: const SizedBox(width: 40, height: 40),
+              ),
+          ],
+        ),
+      );
+      await tester.pump();
+    }
+
+    Color ring() {
+      final panel = tester.widget<Container>(
+        find
+            .ancestor(
+              of: find.byType(TextField),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      return ((panel.decoration! as BoxDecoration).border! as Border).top.color;
+    }
+
+    /// A focus change lands in a microtask, and the field's answer to it
+    /// in the frame after.
+    Future<void> focusLands() async {
+      await tester.pump();
+      await tester.pump();
+    }
+
+    // The control: unfocused, the edge is the hairline.
+    await pump(node: first);
+    expect(ring(), GameTheme.hairline);
+    first.requestFocus();
+    await focusLands();
+    expect(first.hasFocus, isTrue);
+    expect(ring(), GameTheme.onGround);
+
+    // Rebuilt on a new node, the old one beside it: focusing the old one
+    // no longer rings the field; focusing the new one does.
+    first.unfocus();
+    await pump(node: second, elsewhere: first);
+    expect(ring(), GameTheme.hairline);
+    first.requestFocus();
+    await focusLands();
+    expect(first.hasFocus, isTrue);
+    expect(ring(), GameTheme.hairline);
+    second.requestFocus();
+    await focusLands();
+    expect(second.hasFocus, isTrue);
+    expect(ring(), GameTheme.onGround);
+
+    // Gone, with the old node still listened to it would be told of a
+    // focus change after it was disposed.
+    await pump(field: false, elsewhere: first);
+    first.requestFocus();
+    await focusLands();
+    expect(first.hasFocus, isTrue);
+    expect(tester.takeException(), isNull);
+
+    // The caller's nodes are the caller's: still alive.
+    void noop() {}
+    expect(() => second.addListener(noop), returnsNormally);
+    second.removeListener(noop);
+
+    // A field with no node of the caller's disposes its own when it goes.
+    await pump();
+    final own = tester.widget<TextField>(find.byType(TextField)).focusNode!;
+    expect(own, isNot(anyOf(first, second)));
+    expect(() => own.addListener(noop), returnsNormally);
+    own.removeListener(noop);
+    await pump(field: false);
+    expect(() => own.addListener(noop), throwsFlutterError);
+  });
+
   testWidgets('gameDarkTheme makes a dialog dark in a light app', (
     tester,
   ) async {
@@ -352,6 +495,10 @@ void main() {
     // The control: the same dialog left to the app's theme is light, and
     // the judge says so.
     await open(dark: false);
+    // Open, so the judge fails on the dialog's colour, not on a missing
+    // dialog.
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.text('Leave this game?'), findsOneWidget);
     expect(
       () => expectDialogReadable(tester, ['Leave this game?']),
       throwsA(isA<TestFailure>()),
@@ -427,7 +574,7 @@ void main() {
   testWidgets('expectFits fails a pinned button that is off the screen', (
     tester,
   ) async {
-    Future<void> pump({required double drop}) async {
+    Future<void> pump({double drop = 0, double shift = 0}) async {
       useSurface(tester, phone);
       await tester.pumpWidget(
         gameHost(
@@ -438,7 +585,7 @@ void main() {
                 const Text('The lead'),
                 const Spacer(),
                 Transform.translate(
-                  offset: Offset(0, drop),
+                  offset: Offset(shift, drop),
                   child: GamePrimaryButton(label: 'Pinned', onTap: () {}),
                 ),
                 const SizedBox(height: 20),
@@ -455,14 +602,26 @@ void main() {
     final pinned = [find.byType(GamePrimaryButton)];
     final lead = find.text('The lead');
 
+    // Below the bottom edge.
     await pump(drop: 400);
+    expect(tester.getRect(pinned.single).top, greaterThan(phone.height));
+    expect(
+      () => expectFits(tester, surface: phone, pinned: pinned, lead: lead),
+      throwsA(isA<TestFailure>()),
+    );
+
+    // Past the right edge, at its height on screen.
+    await pump(shift: 300);
+    final shifted = tester.getRect(pinned.single);
+    expect(shifted.bottom, lessThanOrEqualTo(phone.height));
+    expect(shifted.right, greaterThan(phone.width));
     expect(
       () => expectFits(tester, surface: phone, pinned: pinned, lead: lead),
       throwsA(isA<TestFailure>()),
     );
 
     // The control: on screen, it fits.
-    await pump(drop: 0);
+    await pump();
     expectFits(tester, surface: phone, pinned: pinned, lead: lead);
   });
 

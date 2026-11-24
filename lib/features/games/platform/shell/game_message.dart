@@ -1,10 +1,13 @@
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:flutter/material.dart';
 
-/// An icon on a dark disc, a heading and a line under it, centred in the
-/// body. White throughout: the upper body is on the game's colour, where
-/// the muted ink would not read. [below] goes under the words: a waiting
-/// mark, say.
+/// An icon on a dark disc, a heading and a line under it, centred on one
+/// another. White throughout: the upper body is on the game's colour,
+/// where the muted ink would not read. [below] goes under the words: a
+/// waiting mark, say.
+///
+/// It takes only the height it needs; the caller centres it in the body
+/// (Truth or Dare's scaffold does).
 class GameMessage extends StatelessWidget {
   const GameMessage({
     super.key,

@@ -9,6 +9,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// moves. A test hands [override] to the scope instead of an empty stream,
 /// so the screen listens to something real, and [fire]s a partner's move
 /// when it wants one. Close it in a tear-down.
+///
+/// Not what the real provider does: gameSessionLiveProvider emits once
+/// when its channel subscribes and again on every reconnect, so on a phone
+/// a session screen is told to read again just after it opens. This stand-in
+/// is silent until [fire], on purpose: a test of "the screen reads the game
+/// again when it opens" cannot then pass on the subscribe event instead of
+/// the screen's own re-read. A router test should also call [fire] straight
+/// after its first pump, to cover the live event that lands just after the
+/// opening read.
 class ControlledLive {
   final StreamController<void> _events = StreamController<void>.broadcast();
 

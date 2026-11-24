@@ -187,6 +187,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
             controller: _answerController,
             readOnly: quiet,
             hint: 'Say it how you would say it out loud...',
+            maxLength: 200,
             // Rebuilds on every keystroke so the action enables the moment
             // there is something to send, rather than after a blur.
             onChanged: (_) => setState(() {}),

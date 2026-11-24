@@ -6,16 +6,18 @@ import 'package:flutter/material.dart';
 ///
 /// The panel is a box of its own around the field rather than the field's
 /// fill, so what the words are read against is one thing a test can find.
-/// Its edge is the focus ring. [focusNode], when given, is the caller's;
-/// otherwise the field keeps its own.
+/// Its edge is the focus ring. [focusNode], when given, is the caller's
+/// and the caller disposes it; otherwise the field keeps its own and
+/// disposes that. [maxLength] has no default: each game sets its own limit,
+/// and the counter under the field counts to it.
 class GameAnswerField extends StatefulWidget {
   const GameAnswerField({
     super.key,
     required this.controller,
     required this.hint,
     required this.onChanged,
+    required this.maxLength,
     this.readOnly = false,
-    this.maxLength = 200,
     this.focusNode,
   });
 
