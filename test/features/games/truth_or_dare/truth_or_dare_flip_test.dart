@@ -213,8 +213,7 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       gameHost(
-        // The prompt screens are not on the shell yet and still size
-        // themselves with ScreenUtil, as the app sets it up.
+        // As the app sets it up: everything is under ScreenUtilInit.
         ScreenUtilInit(
           designSize: phone,
           builder:
@@ -702,9 +701,38 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a save that fails reads the rounds again, in case it landed', (
-    tester,
-  ) async {
+  /// The session router over round 3 of a game user-a started, so user-a
+  /// is up and the router shows the flip. Its rounds are read through
+  /// [repository], so a read that fails shows the router's own error.
+  Future<void> pumpRouter(WidgetTester tester) async {
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameHost(
+        // As the app sets it up: everything is under ScreenUtilInit.
+        ScreenUtilInit(
+          designSize: phone,
+          builder:
+              (_, __) => const TruthOrDareSessionRouterScreen(sessionId: 's1'),
+        ),
+        prefs: await testPrefs(seenCoach),
+        overrides: [
+          ...truthOrDareOverrides(repository: repository),
+          truthOrDareSessionProvider.overrideWith(
+            (_, __) async => truthOrDareSession(),
+          ),
+          gameSessionLiveProvider.overrideWith(
+            (_, __) => const Stream<void>.empty(),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CardFlipScreen), findsOneWidget);
+  }
+
+  /// The save throws; [rounds] answers every read of the rounds after the
+  /// first, which shows the flip.
+  void saveFailsThenRounds(Future<List<TruthOrDareRound>> Function() rounds) {
     when(
       () => repository.createRoundForTurn(
         sessionId: any(named: 'sessionId'),
@@ -713,26 +741,77 @@ void main() {
         questionData: any(named: 'questionData'),
       ),
     ).thenThrow(Exception('the answer was lost'));
-    when(
-      () => repository.getSessionRounds(any()),
-    ).thenAnswer((_) async => const []);
-    await pump(tester);
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(CardFlipScreen)),
-    );
-    await container.read(truthOrDareSessionRoundsProvider('s1').future);
-    verify(() => repository.getSessionRounds('s1')).called(1);
+    var reads = 0;
+    when(() => repository.getSessionRounds('s1')).thenAnswer((_) async {
+      if (reads++ == 0) return const <TruthOrDareRound>[];
+      return rounds();
+    });
+  }
+
+  const routerError = 'Something went wrong. Go back and try again.';
+
+  testWidgets('a save that fails offline leaves the card where it is, and '
+      'the next tap tries again', (tester) async {
+    // Offline: the save fails, and so does every read after it.
+    saveFailsThenRounds(() async => throw Exception('no connection'));
+    await pumpRouter(tester);
+    // The control for the error below: the router can show it, and is not.
+    expect(find.text(routerError), findsNothing);
 
     await tester.tap(card());
     await tester.pumpAndSettle();
-    await container.read(truthOrDareSessionRoundsProvider('s1').future);
 
-    // Read again: a round that did land would bring its prompt, not a
-    // second card for the same round. This one found nothing, so the
-    // player is told and can try again.
-    verify(() => repository.getSessionRounds('s1')).called(1);
+    expect(find.byType(CardFlipScreen), findsOneWidget);
     expect(find.text(failed), findsOneWidget);
+    expect(find.text(routerError), findsNothing);
     expect(find.text('?'), findsOneWidget);
+
+    await tester.tap(card());
+    await tester.pumpAndSettle();
+    verify(
+      () => repository.createRoundForTurn(
+        sessionId: any(named: 'sessionId'),
+        roundNumber: any(named: 'roundNumber'),
+        activePartnerId: any(named: 'activePartnerId'),
+        questionData: any(named: 'questionData'),
+      ),
+    ).called(2);
+    expect(draws(), 2);
+  });
+
+  testWidgets('a save whose answer was lost, but which landed, brings the '
+      'prompt', (tester) async {
+    saveFailsThenRounds(
+      () async => [truthOrDareRound(activePartnerId: 'user-a')],
+    );
+    await pumpRouter(tester);
+
+    await tester.tap(card());
+    await tester.pumpAndSettle();
+
+    // The round is there: its prompt, not a second card for it.
+    expect(find.byType(CardFlipScreen), findsNothing);
+    expect(find.byType(TruthRevealScreen), findsOneWidget);
+    expect(find.text(failed), findsNothing);
+  });
+
+  testWidgets('a save that fails and did not land says so, in place', (
+    tester,
+  ) async {
+    // Only another round's row: this one is not saved.
+    saveFailsThenRounds(
+      () async => [truthOrDareRound(id: 'r2', roundNumber: 2)],
+    );
+    await pumpRouter(tester);
+
+    await tester.tap(card());
+    await tester.pumpAndSettle();
+
+    // The rounds were asked after the failure, and found nothing for it.
+    verify(() => repository.getSessionRounds('s1')).called(2);
+    expect(find.byType(CardFlipScreen), findsOneWidget);
+    expect(find.text(failed), findsOneWidget);
+    expect(find.text(routerError), findsNothing);
   });
 
   testWidgets('a screen reader hears what the card landed on, and is not '

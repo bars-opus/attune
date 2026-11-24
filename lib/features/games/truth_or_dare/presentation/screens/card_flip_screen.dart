@@ -152,10 +152,26 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
       await ref.read(createTruthOrDareRoundProvider(round).future);
     } catch (_) {
       // The insert may have reached the server and only its answer been
-      // lost. Reading the rounds again lets a round that did land bring its
-      // prompt, rather than a retry saving the same round a second time.
-      if (mounted) {
+      // lost. If this round's row is there, the save did land: the router
+      // re-reads the rounds and shows its prompt, rather than a retry
+      // saving the same round a second time. Asked of the repository, not
+      // by invalidating the router's rounds: offline that read fails too,
+      // and the router would swap this card for its own error screen.
+      if (!mounted) return;
+      var landed = false;
+      try {
+        final rounds = await ref
+            .read(truthOrDareRepositoryProvider)
+            .getSessionRounds(widget.sessionId);
+        landed = rounds.any((row) => row.roundNumber == widget.roundNumber);
+      } catch (_) {
+        // Unknown: treat it as not saved. A retry the server refuses as a
+        // duplicate fails in place too.
+      }
+      if (!mounted) return;
+      if (landed) {
         ref.invalidate(truthOrDareSessionRoundsProvider(widget.sessionId));
+        return;
       }
       _fail();
       return;
