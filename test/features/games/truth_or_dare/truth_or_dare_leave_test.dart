@@ -345,6 +345,44 @@ void main() {
     expect(find.text('open the game'), findsOneWidget);
   });
 
+  testWidgets('the screen behind the sheet changes: Leave game still asks, '
+      'and asks again after Stay', (tester) async {
+    // Ama is up; the rounds are read from this list, which the test changes.
+    final liveRounds = <TruthOrDareRound>[];
+    await pumpGame(tester, session: amaUp, rounds: liveRounds);
+    expect(find.text('Ama is up'), findsOneWidget);
+    await openSupport(tester);
+
+    // While the sheet is open, Ama draws her card: read again, the screen
+    // behind the sheet is now watching her round.
+    liveRounds.add(truthOrDareRound(activePartnerId: 'user-b'));
+    containerOf(tester).invalidate(truthOrDareSessionRoundsProvider('s1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ama is up', skipOffstage: false), findsNothing);
+    expect(
+      find.byType(PartnerWatchingScreen, skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(find.text('How to play'), findsOneWidget);
+
+    await tester.tap(find.text(leave));
+    await tester.pumpAndSettle();
+    expect(find.text(asked), findsOneWidget);
+    expect(find.text('How to play'), findsNothing);
+
+    await tester.tap(find.text('Stay'));
+    await tester.pumpAndSettle();
+    expect(find.text(asked), findsNothing);
+    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+
+    // A second attempt works.
+    await askToLeave(tester);
+    await tester.tap(find.widgetWithText(TextButton, leave));
+    await tester.pumpAndSettle();
+    verifyLeftTimes(1);
+    expect(find.text('open the game'), findsOneWidget);
+  });
+
   testWidgets('the question names the partner, and reads in a light app', (
     tester,
   ) async {

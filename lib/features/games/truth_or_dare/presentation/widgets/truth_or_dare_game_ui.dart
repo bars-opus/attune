@@ -147,9 +147,10 @@ class TruthOrDareLeaveGame extends InheritedWidget {
     required super.child,
   });
 
-  /// Asks, and ends the game: given the context of the screen whose gear was
-  /// tapped, with the settings sheet still open over it.
-  final void Function(BuildContext screenContext) onLeave;
+  /// Asks, and ends the game, with the settings sheet still open. Asked
+  /// from the router's own context: the screen whose gear was tapped may
+  /// have been replaced behind the sheet by then (the partner moved).
+  final VoidCallback onLeave;
 
   /// The nearest one above [context], read without depending on it: it is
   /// only asked for when the gear is tapped.
@@ -227,7 +228,7 @@ class TruthOrDareScaffold extends StatelessWidget {
             onHowToPlay:
                 onHowToPlay ??
                 () => showGameHowToPlay(context, definition: truthOrDareGame),
-            onLeaveGame: leave == null ? null : () => leave.onLeave(context),
+            onLeaveGame: leave?.onLeave,
           );
         },
         bottom:

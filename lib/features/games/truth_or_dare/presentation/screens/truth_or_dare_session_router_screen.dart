@@ -67,50 +67,19 @@ class _TruthOrDareSessionRouterScreenState
   /// Leave game, from the gear of a screen of the game in play: the sheet
   /// closes, the player is asked, and the game ends for both. The partner's
   /// router shows the game has ended on its live update.
-  Future<void> _leaveGame(BuildContext screenContext, String partnerName) async {
-    if (_leaving || _asking) return;
+  ///
+  /// Asked from this router's own context, never the screen's: the partner
+  /// may have moved while the sheet was open, and the screen it was opened
+  /// from replaced by the next one.
+  Future<void> _leaveGame(String partnerName) async {
+    if (_leaving || _asking || !mounted) return;
     _asking = true;
-    // The sheet is still open over the screen: closed first, so the
-    // question is asked over the game, not under the sheet.
-    final route = ModalRoute.of(screenContext);
-    if (route != null && !route.isCurrent) {
-      Navigator.of(screenContext).popUntil((other) => other == route);
+    final bool? leave;
+    try {
+      leave = await _askToLeave(partnerName);
+    } finally {
+      _asking = false;
     }
-    // One answer: a second tap in the same frame would pop this screen.
-    var answered = false;
-    void answer(BuildContext dialogContext, bool leave) {
-      if (answered) return;
-      answered = true;
-      Navigator.pop(dialogContext, leave);
-    }
-
-    final leave = await showDialog<bool>(
-      context: screenContext,
-      // In the game's dark theme: this context is above the backdrop, so the
-      // dialog would otherwise be light in a light app.
-      builder:
-          (dialogContext) => truthOrDareDarkTheme(
-            dialogContext,
-            child: AlertDialog(
-              title: const Text('Leave this game?'),
-              content: Text(
-                'The game ends for you and '
-                '${GameStrings.partnerLabel(partnerName)}.',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => answer(dialogContext, false),
-                  child: const Text('Stay'),
-                ),
-                TextButton(
-                  onPressed: () => answer(dialogContext, true),
-                  child: const Text(GameStrings.leaveGame),
-                ),
-              ],
-            ),
-          ),
-    );
-    _asking = false;
     if (leave != true || _leaving || !mounted) return;
 
     _leaving = true;
@@ -140,6 +109,50 @@ class _TruthOrDareSessionRouterScreenState
       markTruthOrDareWriteLanded(container, sessionId);
       container.invalidate(truthOrDareSessionProvider(sessionId));
     }
+  }
+
+  /// The sheet closed, then the question, over the game: true to leave.
+  Future<bool?> _askToLeave(String partnerName) {
+    // The sheet is still open over the game: closed first, so the question
+    // is asked over the game, not under the sheet.
+    final route = ModalRoute.of(context);
+    if (route != null && !route.isCurrent) {
+      Navigator.of(context).popUntil((other) => other == route);
+    }
+    // One answer: a second tap in the same frame would pop this screen.
+    var answered = false;
+    void answer(BuildContext dialogContext, bool leave) {
+      if (answered) return;
+      answered = true;
+      Navigator.pop(dialogContext, leave);
+    }
+
+    return showDialog<bool>(
+      context: context,
+      // In the game's dark theme: this context is above the backdrop, so the
+      // dialog would otherwise be light in a light app.
+      builder:
+          (dialogContext) => truthOrDareDarkTheme(
+            dialogContext,
+            child: AlertDialog(
+              title: const Text('Leave this game?'),
+              content: Text(
+                'The game ends for you and '
+                '${GameStrings.partnerLabel(partnerName)}.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => answer(dialogContext, false),
+                  child: const Text('Stay'),
+                ),
+                TextButton(
+                  onPressed: () => answer(dialogContext, true),
+                  child: const Text(GameStrings.leaveGame),
+                ),
+              ],
+            ),
+          ),
+    );
   }
 
   @override
@@ -363,9 +376,7 @@ class _TruthOrDareSessionRouterScreenState
                         session.currentRound <= session.totalRounds;
                     if (!inPlay) return flow;
                     return TruthOrDareLeaveGame(
-                      onLeave:
-                          (screenContext) =>
-                              _leaveGame(screenContext, resolvedPartnerName),
+                      onLeave: () => _leaveGame(resolvedPartnerName),
                       child: flow,
                     );
                   },
