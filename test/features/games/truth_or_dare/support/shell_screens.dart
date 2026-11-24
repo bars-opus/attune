@@ -1,11 +1,15 @@
+import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/games/data/models/game_session.dart';
+import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
@@ -488,5 +492,96 @@ Map<String, TruthOrDareShellScreen> truthOrDareEndScreens({
     truthOrDareSession(status: 'completed', totalRounds: 5, currentRound: 5),
     partnerName: partnerName,
     rounds: finishedGameRounds(),
+  ),
+};
+
+/// A tutorial store that has seen every game's tutorial, so a screen pumped
+/// with fresh preferences opens without the coach over it.
+class _TutorialSeen extends GameCoachStore {
+  _TutorialSeen(super.prefs);
+
+  @override
+  bool seen(String gameType) => true;
+}
+
+/// The card flip for user-a on round 3 of 10, partner A, in Connecting.
+CardFlipScreen flipOnRound({String partnerName = 'Ama'}) => CardFlipScreen(
+  sessionId: 's1',
+  roundNumber: 3,
+  totalRounds: 10,
+  tone: 'connecting',
+  isPartnerA: true,
+  partnerName: partnerName,
+  activePartnerId: 'user-a',
+);
+
+/// The card flip, its tutorial already seen, settled under reduced motion:
+/// face down, and turned to land on a truth and on a dare.
+Map<String, TruthOrDareShellScreen> truthOrDareFlipScreens({
+  String partnerName = 'Ama',
+}) {
+  TruthOrDareShellScreen flip({String? landsOn}) => (
+    build: () => flipOnRound(partnerName: partnerName),
+    overrides: () {
+      final repository = MockTruthOrDareRepository();
+      flipAnswers(repository, types: [landsOn ?? 'truth']);
+      return [
+        ...truthOrDareOverrides(repository: repository),
+        gameCoachStoreProvider.overrideWith(
+          (ref) => _TutorialSeen(ref.watch(sharedPreferencesProvider)),
+        ),
+      ];
+    },
+    then:
+        landsOn == null
+            ? null
+            : (tester) async {
+              final card = find.descendant(
+                of: find.byType(CardFlipScreen),
+                matching: find.byType(GameTile),
+              );
+              expect(card, findsOneWidget);
+              await tester.tap(card);
+              await tester.pumpAndSettle();
+              expect(
+                find.text(landsOn == 'dare' ? 'DARE' : 'TRUTH'),
+                findsOneWidget,
+              );
+            },
+  );
+  return {
+    'flip_face_down': flip(),
+    'flip_truth': flip(landsOn: 'truth'),
+    'flip_dare': flip(landsOn: 'dare'),
+  };
+}
+
+/// Every Truth or Dare screen a player can reach, settled under reduced
+/// motion, by name: the flip in its three states, the truth (empty and
+/// with an answer typed), the dare (with its swap, and with it used),
+/// watching, the result (a truth, and a dare the player did), the end, the
+/// invitations, an expired game, a failed read with Try again, the partner
+/// being up, past games, the prompt list and the prompt form.
+///
+/// One list, so a check meant for every screen cannot miss one that a
+/// later task adds to only one of the maps above.
+Map<String, TruthOrDareShellScreen> truthOrDarePlayScreens() => {
+  ...truthOrDareFlipScreens(),
+  ...truthOrDareRoundScreens(),
+  // The truth as a player first sees it: the hint in the field.
+  'truth_empty': (
+    build: () => truthOnRound(),
+    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
+    then: null,
+  ),
+  ...truthOrDareEndScreens(),
+  ...truthOrDareShellScreens(),
+  'error': (
+    build: () => const TruthOrDareSessionRouterScreen(sessionId: 's1'),
+    overrides: () => routerOverrides(null, sessionError: Exception('offline')),
+    then: (tester) async {
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+    },
   ),
 };
