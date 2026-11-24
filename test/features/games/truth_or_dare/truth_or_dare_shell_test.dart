@@ -401,7 +401,15 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await expectPlain(tester);
+      expect(find.textContaining('Exception'), findsNothing);
+      expect(find.textContaining('offline'), findsNothing);
+      // The control: the game's own plain sentence is what is shown
+      // instead, with a way to read it again.
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(
+        find.widgetWithText(GamePrimaryButton, 'Try again'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('past games', (tester) async {

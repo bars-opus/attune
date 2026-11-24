@@ -748,7 +748,7 @@ void main() {
     });
   }
 
-  const routerError = 'Something went wrong. Go back and try again.';
+  const routerError = 'Something went wrong.';
 
   testWidgets('a save that fails offline leaves the card where it is, and '
       'the next tap tries again', (tester) async {
