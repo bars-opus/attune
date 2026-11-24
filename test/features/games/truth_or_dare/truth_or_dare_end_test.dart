@@ -1,0 +1,1107 @@
+import 'dart:async';
+
+import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/data/models/game_session.dart';
+import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
+import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
+import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
+import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../platform/support/game_test_support.dart';
+import '../platform/support/route_recorder.dart';
+import 'support/shell_screens.dart';
+import 'support/truth_or_dare_fakes.dart';
+
+/// Truth or Dare's round result and end, and where the session router's
+/// buttons lead.
+void main() {
+  setUpAll(loadGameTestFonts);
+
+  const failed = 'That did not go through. Try again.';
+  const pickTile = ValueKey('truth-or-dare-end-pick');
+
+  late MockTruthOrDareRepository repository;
+
+  setUp(() {
+    repository = MockTruthOrDareRepository();
+    createSessionAnswers(repository);
+    when(() => repository.abandonSession(any())).thenAnswer((_) async {});
+    when(
+      () => repository.advanceSession(
+        sessionId: any(named: 'sessionId'),
+        nextRound: any(named: 'nextRound'),
+        isCompleted: any(named: 'isCompleted'),
+      ),
+    ).thenAnswer((_) async {});
+  });
+
+  /// Every advance asked of the repository, as (nextRound, isCompleted).
+  List<(int, bool)> advances() {
+    final captured =
+        verify(
+          () => repository.advanceSession(
+            sessionId: 's1',
+            nextRound: captureAny(named: 'nextRound'),
+            isCompleted: captureAny(named: 'isCompleted'),
+          ),
+        ).captured;
+    return [
+      for (var i = 0; i < captured.length; i += 2)
+        (captured[i] as int, captured[i + 1] as bool),
+    ];
+  }
+
+  void verifyNoAdvance() => verifyNever(
+    () => repository.advanceSession(
+      sessionId: any(named: 'sessionId'),
+      nextRound: any(named: 'nextRound'),
+      isCompleted: any(named: 'isCompleted'),
+    ),
+  );
+
+  /// What the router reads: [session] and [rounds] are asked again on every
+  /// read, so a test can move the game on between reads.
+  List<Override> overrides({
+    required FutureOr<GameSession?> Function() session,
+    List<TruthOrDareRound> Function()? rounds,
+    String? partnerName = 'Ama',
+    String userId = 'user-a',
+    String? relationshipId = 'rel-1',
+  }) => [
+    truthOrDareRepositoryProvider.overrideWithValue(repository),
+    currentUserIdProvider.overrideWithValue(userId),
+    currentRelationshipIdProvider.overrideWith((_) async => relationshipId),
+    truthOrDareSessionProvider.overrideWith((_, __) async => session()),
+    truthOrDareSessionRoundsProvider.overrideWith(
+      (_, __) async => rounds?.call() ?? const [],
+    ),
+    partnerNameProvider.overrideWith((_) async => partnerName),
+    relationshipMembersProvider.overrideWith(
+      (_, __) async => (userA: 'user-a', userB: 'user-b'),
+    ),
+    gameSessionLiveProvider.overrideWith((_, __) => const Stream<void>.empty()),
+  ];
+
+  /// The router, pushed over a page that says where the player was, under
+  /// reduced motion.
+  Future<void> pumpRouter(
+    WidgetTester tester, {
+    required FutureOr<GameSession?> Function() session,
+    List<TruthOrDareRound> Function()? rounds,
+    String? partnerName = 'Ama',
+    String userId = 'user-a',
+    String? relationshipId = 'rel-1',
+  }) async {
+    useSurface(tester, phone);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(
+      gameRouterHost(
+        home: Builder(
+          builder:
+              (context) => Scaffold(
+                body: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('came from here'),
+                    TextButton(
+                      onPressed: () => context.pushNamed('routerUnderTest'),
+                      child: const Text('open the game'),
+                    ),
+                  ],
+                ),
+              ),
+        ),
+        prefs: await testPrefs(),
+        overrides: overrides(
+          session: session,
+          rounds: rounds,
+          partnerName: partnerName,
+          userId: userId,
+          relationshipId: relationshipId,
+        ),
+        routes: [
+          ...truthOrDareStandIns(),
+          GoRoute(
+            path: '/router-under-test',
+            name: 'routerUnderTest',
+            builder:
+                (context, state) => MediaQuery(
+                  // Still: the waiting marks would never settle.
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(disableAnimations: true),
+                  child: const TruthOrDareSessionRouterScreen(sessionId: 's1'),
+                ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open the game'));
+    await tester.pumpAndSettle();
+    // Control for every "came from here" below: it is out of sight now.
+    expect(find.text('came from here'), findsNothing);
+  }
+
+  GamePrimaryButton primary(WidgetTester tester, String label) => tester
+      .widget<GamePrimaryButton>(find.widgetWithText(GamePrimaryButton, label));
+
+  Finder ring() => find.descendant(
+    of: find.byType(GamePrimaryButton),
+    matching: find.byType(CircularProgressIndicator),
+  );
+
+  group('the result', () {
+    testWidgets('the result names whoever answered', (tester) async {
+      // Round 3 is user-a's: a truth they answered.
+      final truth = finishedRound(
+        activePartnerId: 'user-a',
+        answer: 'The way you laughed at breakfast.',
+      );
+      final dare = finishedRound(
+        questionType: 'dare',
+        activePartnerId: 'user-a',
+        answer: 'completed',
+      );
+      for (final (viewer, round, name, said) in [
+        ('user-a', truth, 'YOU', 'The way you laughed at breakfast.'),
+        ('user-b', truth, 'AMA', 'The way you laughed at breakfast.'),
+        ('user-a', dare, 'YOU', 'You did it.'),
+        ('user-b', dare, 'AMA', 'Ama did it.'),
+      ]) {
+        await pumpRouter(
+          tester,
+          session: () => truthOrDareSession(),
+          rounds: () => [round],
+          userId: viewer,
+        );
+        final reason = '$viewer, ${round.questionType}';
+        expect(
+          find.byType(TruthOrDareRoundResultScreen),
+          findsOneWidget,
+          reason: reason,
+        );
+        expect(find.text(name), findsOneWidget, reason: reason);
+        expect(find.text(said), findsOneWidget, reason: reason);
+        // The other name is not over the answer.
+        expect(
+          find.text(name == 'YOU' ? 'AMA' : 'YOU'),
+          findsNothing,
+          reason: reason,
+        );
+      }
+    });
+
+    testWidgets('a truth kept back reads right for both players', (
+      tester,
+    ) async {
+      final round = finishedRound(activePartnerId: 'user-a', answer: '   ');
+      for (final (viewer, said) in [
+        ('user-a', 'You kept this one to yourself.'),
+        ('user-b', 'Ama kept this one to themselves.'),
+      ]) {
+        await pumpRouter(
+          tester,
+          session: () => truthOrDareSession(),
+          rounds: () => [round],
+          userId: viewer,
+        );
+        expect(find.text(said), findsOneWidget, reason: viewer);
+      }
+    });
+
+    testWidgets('the answer is on a tile', (tester) async {
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(),
+        rounds: () => [finishedRound()],
+      );
+      final answer = find.text('The way you hum when you cook.');
+      expect(answer, findsOneWidget);
+      expect(
+        find.ancestor(of: answer, matching: find.byType(GameTile)),
+        findsOneWidget,
+      );
+      expect(
+        find.ancestor(of: find.text('AMA'), matching: find.byType(GameTile)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the answer arriving sounds once, as a reveal', (tester) async {
+      final sound = FakeSoundService();
+      final haptics = FakeHaptics();
+      Widget result(String type) => TruthOrDareRoundResultScreen(
+        questionType: type,
+        questionText: 'What made you smile today?',
+        partnerName: 'Ama',
+        answerText: 'Your note on the fridge.',
+        roundNumber: 3,
+        totalRounds: 10,
+        tone: 'connecting',
+        onNext: () {},
+      );
+      useSurface(tester, phone);
+      final prefs = await testPrefs();
+      Widget host(Widget child) => gameHost(
+        child,
+        prefs: prefs,
+        sound: sound,
+        haptics: haptics,
+        reduceMotion: true,
+      );
+      await tester.pumpWidget(host(result('truth')));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(sound.played, [AppSound.gameReveal]);
+      expect(haptics.lightCount, 1);
+
+      // A rebuild is not a second reveal.
+      await tester.pumpWidget(host(result('truth')));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Your note on the fridge.'), findsOneWidget);
+      expect(sound.played, [AppSound.gameReveal]);
+      expect(haptics.lightCount, 1);
+    });
+
+    testWidgets('Next round moves on, and a failure can be tried again', (
+      tester,
+    ) async {
+      var current = 3;
+      var calls = 0;
+      when(
+        () => repository.advanceSession(
+          sessionId: any(named: 'sessionId'),
+          nextRound: any(named: 'nextRound'),
+          isCompleted: any(named: 'isCompleted'),
+        ),
+      ).thenAnswer((invocation) async {
+        calls++;
+        if (calls == 1) throw Exception('offline');
+        current = invocation.namedArguments[#nextRound] as int;
+      });
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(currentRound: current),
+        rounds: () => [finishedRound()],
+      );
+      expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+      // The control: nothing has failed yet.
+      expect(find.text(failed), findsNothing);
+
+      await tester.tap(find.text('Next round'));
+      await tester.pumpAndSettle();
+
+      // The failure is said in place, on the result: not the router's error.
+      expect(find.text(failed), findsOneWidget);
+      expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+      expect(find.text('Something went wrong.'), findsNothing);
+      expect(primary(tester, 'Next round').busy, isFalse);
+
+      await tester.tap(find.text('Next round'));
+      await tester.pumpAndSettle();
+
+      expect(advances(), [(4, false), (4, false)]);
+      // Round 4 has no card yet, and it is user-b's turn.
+      expect(find.byType(TruthOrDareRoundResultScreen), findsNothing);
+      expect(find.text('Ama is up'), findsOneWidget);
+    });
+
+    testWidgets('two taps on Next round advance once', (tester) async {
+      final advancing = Completer<void>();
+      when(
+        () => repository.advanceSession(
+          sessionId: any(named: 'sessionId'),
+          nextRound: any(named: 'nextRound'),
+          isCompleted: any(named: 'isCompleted'),
+        ),
+      ).thenAnswer((_) => advancing.future);
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(),
+        rounds: () => [finishedRound()],
+      );
+      // The control: before the tap, nothing is running.
+      expect(primary(tester, 'Next round').busy, isFalse);
+      expect(ring(), findsNothing);
+
+      await tester.tap(find.text('Next round'));
+      await tester.pump();
+      await tester.tap(find.text('Next round'));
+      await tester.pump();
+
+      expect(primary(tester, 'Next round').busy, isTrue);
+      expect(ring(), findsOneWidget);
+      expect(advances(), [(4, false)]);
+
+      advancing.complete();
+      await tester.pumpAndSettle();
+      verifyNoAdvance();
+    });
+
+    testWidgets('the last round leads to the end', (tester) async {
+      var completed = false;
+      when(
+        () => repository.advanceSession(
+          sessionId: any(named: 'sessionId'),
+          nextRound: any(named: 'nextRound'),
+          isCompleted: any(named: 'isCompleted'),
+        ),
+      ).thenAnswer((_) async => completed = true);
+      await pumpRouter(
+        tester,
+        session:
+            () => truthOrDareSession(
+              totalRounds: 5,
+              currentRound: completed ? 6 : 5,
+              status: completed ? 'completed' : 'active',
+            ),
+        rounds:
+            () => [
+              ...finishedGameRounds().take(4),
+              finishedRound(
+                id: 'r5',
+                roundNumber: 5,
+                activePartnerId: 'user-a',
+                questionType: 'dare',
+                answer: 'completed',
+              ),
+            ],
+      );
+      expect(find.text('Next round'), findsNothing);
+
+      await tester.tap(find.text('See how it went'));
+      await tester.pumpAndSettle();
+
+      expect(advances(), [(6, true)]);
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(find.text('That was the game'), findsOneWidget);
+    });
+  });
+
+  group('the end', () {
+    TruthOrDareEndScreen end({
+      Key? key,
+      int userTruths = 3,
+      int userDares = 2,
+      int partnerTruths = 1,
+      int partnerDares = 4,
+      Map<String, dynamic>? pick,
+      VoidCallback? onPlayAgain,
+      VoidCallback? onTryAnotherGame,
+      String? partnerName = 'Ama',
+    }) => TruthOrDareEndScreen(
+      key: key,
+      userTruths: userTruths,
+      userDares: userDares,
+      partnerTruths: partnerTruths,
+      partnerDares: partnerDares,
+      mostInterestingPick:
+          pick ??
+          const {
+            'text': 'What is a habit of mine you secretly like?',
+            'answer': 'How you read the last page first.',
+          },
+      onPlayAgain: onPlayAgain ?? () {},
+      onTryAnotherGame: onTryAnotherGame ?? () {},
+      tone: 'connecting',
+      partnerName: partnerName,
+    );
+
+    Future<void> pumpEnd(
+      WidgetTester tester,
+      Widget screen, {
+      FakeSoundService? sound,
+      FakeHaptics? haptics,
+    }) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameHost(
+          screen,
+          prefs: await testPrefs(),
+          sound: sound,
+          haptics: haptics,
+          reduceMotion: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the end names the two players and says the tallies in '
+        'words', (tester) async {
+      await pumpEnd(tester, end());
+
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(find.text('That was the game'), findsOneWidget);
+      expect(find.text('You & Ama'), findsOneWidget);
+      expect(find.text('You: 3 truths, 2 dares.'), findsOneWidget);
+      expect(find.text('Ama: 1 truth, 4 dares.'), findsOneWidget);
+
+      final tiles = find.descendant(
+        of: find.byType(GameLetterTiles),
+        matching: find.byType(GameTile),
+      );
+      expect(tiles, findsNWidgets(8));
+      final letters = [
+        for (final element in tiles.evaluate())
+          tester
+              .widget<Text>(
+                find.descendant(
+                  of: find.byWidget(element.widget),
+                  matching: find.byType(Text),
+                ),
+              )
+              .data,
+      ];
+      expect(letters.join(), 'COMPLETE');
+
+      // The one that stayed with us, on a tile.
+      expect(tester.widget(find.byKey(pickTile)), isA<GameTile>());
+      for (final text in [
+        'THE ONE THAT STAYED WITH US',
+        'What is a habit of mine you secretly like?',
+        'How you read the last page first.',
+      ]) {
+        expect(
+          find.descendant(of: find.byKey(pickTile), matching: find.text(text)),
+          findsOneWidget,
+          reason: text,
+        );
+      }
+    });
+
+    testWidgets('one of each is said in the singular', (tester) async {
+      await pumpEnd(
+        tester,
+        end(userTruths: 1, userDares: 0, partnerTruths: 0, partnerDares: 1),
+      );
+      expect(find.text('You: 1 truth, 0 dares.'), findsOneWidget);
+      expect(find.text('Ama: 0 truths, 1 dare.'), findsOneWidget);
+    });
+
+    testWidgets('with no pick there is no tile for one', (tester) async {
+      // Control: the first test, where the same lookup finds it.
+      await pumpEnd(tester, end(pick: const {}));
+      expect(find.text('You: 3 truths, 2 dares.'), findsOneWidget);
+      expect(find.byKey(pickTile), findsNothing);
+    });
+
+    testWidgets('the end does not rank the players', (tester) async {
+      // One player far ahead of the other: where a ranking would show.
+      await pumpEnd(
+        tester,
+        end(userTruths: 5, userDares: 5, partnerTruths: 0, partnerDares: 0),
+      );
+      // Control: the tallies are found by the same kind of lookup.
+      expect(
+        find.textContaining(RegExp('5 truths', caseSensitive: false)),
+        findsOneWidget,
+      );
+      expect(find.text('Ama: 0 truths, 0 dares.'), findsOneWidget);
+      for (final word in ['won', 'lost', 'beat', 'more than', 'winner']) {
+        expect(
+          find.textContaining(RegExp(word, caseSensitive: false)),
+          findsNothing,
+          reason: '"$word" ranks one player against the other',
+        );
+      }
+    });
+
+    testWidgets('the win sound plays once', (tester) async {
+      final sound = FakeSoundService();
+      final haptics = FakeHaptics();
+      await pumpEnd(tester, end(), sound: sound, haptics: haptics);
+
+      expect(sound.played, [AppSound.gameComplete]);
+      expect(haptics.mediumCount, 1);
+
+      // A rebuild is not a second win.
+      await tester.pumpWidget(
+        gameHost(
+          end(userTruths: 4),
+          prefs: await testPrefs(),
+          sound: sound,
+          haptics: haptics,
+          reduceMotion: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('You: 4 truths, 2 dares.'), findsOneWidget);
+      expect(sound.played, [AppSound.gameComplete]);
+      expect(haptics.mediumCount, 1);
+    });
+
+    testWidgets('the buttons are the shell\'s pills and do what they say', (
+      tester,
+    ) async {
+      final taps = <String>[];
+      await pumpEnd(
+        tester,
+        end(
+          onPlayAgain: () => taps.add('again'),
+          onTryAnotherGame: () => taps.add('back'),
+        ),
+      );
+      expect(
+        find.widgetWithText(GamePrimaryButton, 'Play again'),
+        findsOneWidget,
+      );
+      expect(
+        find.widgetWithText(GameSecondaryButton, 'Back to games'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Play again'));
+      await tester.tap(find.text('Back to games'));
+      expect(taps, ['again', 'back']);
+    });
+  });
+
+  group('the router\'s end', () {
+    final finished = truthOrDareSession(
+      tone: 'spicy',
+      status: 'completed',
+      totalRounds: 5,
+      currentRound: 5,
+    );
+
+    Future<void> pumpFinished(
+      WidgetTester tester, {
+      String? relationshipId = 'rel-1',
+    }) => pumpRouter(
+      tester,
+      session: () => finished,
+      rounds: finishedGameRounds,
+      relationshipId: relationshipId,
+    );
+
+    testWidgets('a finished game ends on the completion screen, with the '
+        'tallies for whoever is looking', (tester) async {
+      await pumpFinished(tester);
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(find.text('You: 2 truths, 1 dare.'), findsOneWidget);
+      expect(find.text('Ama: 1 truth, 1 dare.'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(pickTile),
+          matching: find.text('What is a habit of mine you secretly like?'),
+        ),
+        findsOneWidget,
+      );
+
+      await pumpRouter(
+        tester,
+        session: () => finished,
+        rounds: finishedGameRounds,
+        userId: 'user-b',
+      );
+      expect(find.text('You: 1 truth, 1 dare.'), findsOneWidget);
+      expect(find.text('Ama: 2 truths, 1 dare.'), findsOneWidget);
+    });
+
+    testWidgets('Play again starts a new game in the same tone', (
+      tester,
+    ) async {
+      await pumpFinished(tester);
+
+      await tester.tap(find.text('Play again'));
+      await tester.pumpAndSettle();
+
+      expect(createdTones(repository), ['spicy']);
+      expect(
+        find.text('opened:truthOrDareSessionRouter:new-session'),
+        findsOneWidget,
+      );
+      // It replaced the finished game: Back leads to where the player was.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
+    });
+
+    group('while Play again is starting', () {
+      // Made in each test, inside its fake time: a completer made in setUp
+      // belongs to the real zone, and what awaits it would never run.
+      late Completer<GameSession> creating;
+
+      setUp(() {
+        when(
+          () => repository.createSession(
+            relationshipId: any(named: 'relationshipId'),
+            initiatorId: any(named: 'initiatorId'),
+            tone: any(named: 'tone'),
+            idempotencyKey: any(named: 'idempotencyKey'),
+          ),
+        ).thenAnswer((_) => creating.future);
+      });
+
+      testWidgets('Play again shows it is working, and a failure lets go', (
+        tester,
+      ) async {
+        creating = Completer<GameSession>();
+        await pumpFinished(tester);
+        // The control: before the tap, nothing is running.
+        expect(primary(tester, 'Play again').busy, isFalse);
+        expect(ring(), findsNothing);
+
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        // A second tap in the same moment is refused.
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+
+        expect(createdTones(repository), ['spicy']);
+        expect(primary(tester, 'Play again').busy, isTrue);
+        expect(ring(), findsOneWidget);
+        // Back to games waits.
+        await tester.tap(find.text('Back to games'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+        expect(find.text('came from here'), findsNothing);
+
+        creating.completeError(Exception('offline'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Could not start Truth or Dare right now.'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('opened:'), findsNothing);
+        expect(primary(tester, 'Play again').busy, isFalse);
+        expect(ring(), findsNothing);
+
+        // Play again answers a tap again...
+        creating = Completer<GameSession>();
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+        // One more start: a verify counts only the calls since the last.
+        expect(createdTones(repository), ['spicy']);
+        creating.complete(truthOrDareSession(id: 'new-session', tone: 'spicy'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('opened:truthOrDareSessionRouter:new-session'),
+          findsOneWidget,
+        );
+      });
+    });
+
+    testWidgets('Play again that cannot start stays on the end', (
+      tester,
+    ) async {
+      // Control: 'Play again starts a new game in the same tone'.
+      await pumpFinished(tester, relationshipId: null);
+
+      await tester.tap(find.text('Play again'));
+      await tester.pumpAndSettle();
+
+      verifyNoSessionCreated(repository);
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(find.textContaining('opened:'), findsNothing);
+      expect(primary(tester, 'Play again').busy, isFalse);
+    });
+
+    testWidgets('Back to games returns to where the player came from', (
+      tester,
+    ) async {
+      // From the end.
+      await pumpFinished(tester);
+      await tester.tap(find.text('Back to games'));
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
+      expect(find.textContaining('opened:'), findsNothing);
+
+      // From the expired screen.
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(status: 'abandoned'),
+      );
+      expect(find.text('Session expired'), findsOneWidget);
+      await tester.tap(find.text('Back to games'));
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
+      expect(find.textContaining('opened:'), findsNothing);
+
+      // After Cancel invitation: the invitation is ended first.
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(status: 'invited', currentRound: 1),
+      );
+      expect(find.text('Invitation sent to Ama'), findsOneWidget);
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pumpAndSettle();
+      verify(() => repository.abandonSession('s1')).called(1);
+      expect(find.text('came from here'), findsOneWidget);
+      expect(find.textContaining('opened:'), findsNothing);
+    });
+
+    testWidgets('a cancel that fails says so, and can be tried again', (
+      tester,
+    ) async {
+      var calls = 0;
+      when(() => repository.abandonSession(any())).thenAnswer((_) async {
+        if (calls++ == 0) throw Exception('offline');
+      });
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(status: 'invited', currentRound: 1),
+      );
+      // The control: nothing has failed yet.
+      expect(find.text(failed), findsNothing);
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pumpAndSettle();
+      expect(find.text(failed), findsOneWidget);
+      expect(find.text('Invitation sent to Ama'), findsOneWidget);
+      expect(find.text('Something went wrong.'), findsNothing);
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pumpAndSettle();
+      verify(() => repository.abandonSession('s1')).called(2);
+      expect(find.text('came from here'), findsOneWidget);
+    });
+  });
+
+  group('an invitation', () {
+    final invited = truthOrDareSession(
+      initiatorId: 'user-b',
+      status: 'invited',
+      currentRound: 1,
+    );
+    final invitedIntimate = truthOrDareSession(
+      initiatorId: 'user-b',
+      tone: 'intimate',
+      status: 'invited',
+      currentRound: 1,
+    );
+
+    void acceptAnswers({required void Function() onAccepted, int fail = 0}) {
+      var calls = 0;
+      when(
+        () => repository.acceptSession(
+          sessionId: any(named: 'sessionId'),
+          userId: any(named: 'userId'),
+          intimateConsent: any(named: 'intimateConsent'),
+          fallbackTone: any(named: 'fallbackTone'),
+        ),
+      ).thenAnswer((_) async {
+        if (calls++ < fail) throw Exception('offline');
+        onAccepted();
+        return truthOrDareSession(initiatorId: 'user-b', currentRound: 1);
+      });
+    }
+
+    testWidgets('accepting an invitation can be retried after a failure', (
+      tester,
+    ) async {
+      var accepted = false;
+      acceptAnswers(onAccepted: () => accepted = true, fail: 1);
+      await pumpRouter(
+        tester,
+        session:
+            () =>
+                accepted
+                    ? truthOrDareSession(initiatorId: 'user-b', currentRound: 1)
+                    : invited,
+      );
+      expect(find.text('Ama invited you to play'), findsOneWidget);
+      // The control: nothing has failed yet.
+      expect(find.text(failed), findsNothing);
+
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(failed), findsOneWidget);
+      expect(find.text('Ama invited you to play'), findsOneWidget);
+      expect(find.text('Something went wrong.'), findsNothing);
+      expect(primary(tester, 'Let’s play!').busy, isFalse);
+
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pumpAndSettle();
+
+      verify(
+        () => repository.acceptSession(
+          sessionId: 's1',
+          userId: 'user-a',
+          intimateConsent: false,
+          fallbackTone: null,
+        ),
+      ).called(2);
+      // The game began: the initiator, Ama, is up on round 1.
+      expect(find.text('Ama is up'), findsOneWidget);
+    });
+
+    testWidgets('accepting shows it is working', (tester) async {
+      final accepting = Completer<GameSession>();
+      when(
+        () => repository.acceptSession(
+          sessionId: any(named: 'sessionId'),
+          userId: any(named: 'userId'),
+          intimateConsent: any(named: 'intimateConsent'),
+          fallbackTone: any(named: 'fallbackTone'),
+        ),
+      ).thenAnswer((_) => accepting.future);
+      await pumpRouter(tester, session: () => invited);
+      // The control: before the tap, nothing is running.
+      expect(ring(), findsNothing);
+
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pump();
+      await tester.tap(find.text('Let’s play!'));
+      await tester.pump();
+
+      expect(primary(tester, 'Let’s play!').busy, isTrue);
+      expect(ring(), findsOneWidget);
+      verify(
+        () => repository.acceptSession(
+          sessionId: any(named: 'sessionId'),
+          userId: any(named: 'userId'),
+          intimateConsent: any(named: 'intimateConsent'),
+          fallbackTone: any(named: 'fallbackTone'),
+        ),
+      ).called(1);
+
+      accepting.complete(invited);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('declining Intimate still starts the game in Spicy', (
+      tester,
+    ) async {
+      var accepted = false;
+      acceptAnswers(onAccepted: () => accepted = true);
+      await pumpRouter(
+        tester,
+        session:
+            () =>
+                accepted
+                    ? truthOrDareSession(
+                      initiatorId: 'user-b',
+                      tone: 'spicy',
+                      currentRound: 1,
+                    )
+                    : invitedIntimate,
+      );
+      expect(find.text('Ama invited you to play'), findsOneWidget);
+
+      await tester.tap(find.text('Decline — play at Spicy instead'));
+      await tester.pumpAndSettle();
+
+      verify(
+        () => repository.acceptSession(
+          sessionId: 's1',
+          userId: 'user-a',
+          intimateConsent: false,
+          fallbackTone: 'spicy',
+        ),
+      ).called(1);
+      verifyNever(() => repository.abandonSession(any()));
+      expect(find.text('Ama is up'), findsOneWidget);
+    });
+
+    testWidgets('Maybe later still ends the invitation', (tester) async {
+      var ended = false;
+      when(() => repository.abandonSession(any())).thenAnswer((_) async {
+        ended = true;
+      });
+      await pumpRouter(
+        tester,
+        session:
+            () => ended ? truthOrDareSession(status: 'abandoned') : invited,
+      );
+
+      await tester.tap(find.text('Maybe later'));
+      await tester.pumpAndSettle();
+
+      verify(() => repository.abandonSession('s1')).called(1);
+      expect(find.text('Session expired'), findsOneWidget);
+    });
+  });
+
+  group('the router', () {
+    testWidgets('a read that failed can be tried again', (tester) async {
+      var reads = 0;
+      await pumpRouter(
+        tester,
+        session: () {
+          if (reads++ == 0) throw Exception('offline');
+          return truthOrDareSession(initiatorId: 'user-b');
+        },
+      );
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(find.textContaining('offline'), findsNothing);
+      // The control: the game is not shown yet.
+      expect(find.text('Ama is up'), findsNothing);
+
+      await tester.tap(find.widgetWithText(GamePrimaryButton, 'Try again'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Something went wrong.'), findsNothing);
+      expect(find.text('Ama is up'), findsOneWidget);
+    });
+
+    testWidgets('from a failed read, Back still leaves', (tester) async {
+      await pumpRouter(tester, session: () => throw Exception('offline'));
+      expect(find.text('Something went wrong.'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
+    });
+
+    testWidgets('a round left open by the old rule shows the turn player '
+        'the prompt, not the result', (tester) async {
+      // The turn player's answer is in, but the round is not closed.
+      final open = TruthOrDareRound(
+        id: 'r3',
+        sessionId: 's1',
+        roundNumber: 3,
+        questionId: 'q-r3',
+        questionType: 'truth',
+        questionText: 'What made you smile today?',
+        activePartnerId: 'user-a',
+        answerA: 'Your note on the fridge.',
+      );
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(),
+        rounds: () => [open],
+      );
+      expect(find.byType(TruthRevealScreen), findsOneWidget);
+      expect(find.byType(TruthOrDareRoundResultScreen), findsNothing);
+
+      // The control: the same round, closed, is the result.
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(),
+        rounds:
+            () => [
+              finishedRound(
+                activePartnerId: 'user-a',
+                answer: 'Your note on the fridge.',
+              ),
+            ],
+      );
+      expect(find.byType(TruthOrDareRoundResultScreen), findsOneWidget);
+      expect(find.byType(TruthRevealScreen), findsNothing);
+    });
+
+    testWidgets('a partner whose name is not known is never "Partner"', (
+      tester,
+    ) async {
+      final screens = <String, (GameSession, List<TruthOrDareRound>)>{
+        'the result': (truthOrDareSession(), [finishedRound()]),
+        'a dare result': (
+          truthOrDareSession(),
+          [finishedRound(questionType: 'dare', answer: 'completed')],
+        ),
+        'the end': (
+          truthOrDareSession(
+            status: 'completed',
+            totalRounds: 5,
+            currentRound: 5,
+          ),
+          finishedGameRounds(),
+        ),
+        'their turn': (truthOrDareSession(initiatorId: 'user-b'), const []),
+        'the invitation': (
+          truthOrDareSession(
+            initiatorId: 'user-b',
+            status: 'invited',
+            currentRound: 1,
+          ),
+          const [],
+        ),
+        'the invitation sent': (
+          truthOrDareSession(status: 'invited', currentRound: 1),
+          const [],
+        ),
+      };
+      expect(screens, isNotEmpty);
+      for (final MapEntry(key: label, value: (session, rounds))
+          in screens.entries) {
+        // The control: a known name is shown.
+        await pumpRouter(tester, session: () => session, rounds: () => rounds);
+        expect(
+          find.textContaining(RegExp('Ama|AMA')),
+          findsWidgets,
+          reason: label,
+        );
+
+        await pumpRouter(
+          tester,
+          session: () => session,
+          rounds: () => rounds,
+          partnerName: null,
+        );
+        expect(find.textContaining('Partner'), findsNothing, reason: label);
+        expect(find.textContaining('PARTNER '), findsNothing, reason: label);
+        expect(find.text('PARTNER'), findsNothing, reason: label);
+        expect(
+          find.textContaining(RegExp('your partner', caseSensitive: false)),
+          findsWidgets,
+          reason: label,
+        );
+      }
+    });
+  });
+
+  group('everything written can be read where it sits', () {
+    final lightApps = <String, ThemeData>{
+      'ThemeData.light()': ThemeData.light(),
+      'AppTheme.lightTheme': AppTheme.lightTheme,
+    };
+    final screens = truthOrDareEndScreens();
+    test('every screen is judged', () {
+      expect(
+        screens.keys,
+        containsAll(['result_truth', 'result_dare_self', 'end']),
+      );
+    });
+    for (final (themeName, theme, name, screen) in [
+      for (final themed in lightApps.entries)
+        for (final screen in screens.entries)
+          (themed.key, themed.value, screen.key, screen.value),
+    ]) {
+      testWidgets('$name, in a light app (under $themeName)', (tester) async {
+        await pumpTruthOrDareScreen(tester, screen, theme: theme);
+
+        final ink = truthOrDareInkWhereItSits(tester);
+        expect(ink, isNotEmpty);
+        // The control: the top of the body is on the red, where only white
+        // reads.
+        expect(
+          truthOrDareBackdropAt(0, phone.height).computeLuminance(),
+          greaterThan(GameTheme.ground.computeLuminance() * 10),
+        );
+        expect(
+          ink
+              .where((piece) => piece.contrast < piece.needed)
+              .map(
+                (piece) =>
+                    '${piece.text} (${piece.contrast.toStringAsFixed(2)})',
+              ),
+          isEmpty,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+}

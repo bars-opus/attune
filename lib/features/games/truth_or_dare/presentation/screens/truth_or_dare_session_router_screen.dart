@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
@@ -12,6 +13,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/partner
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_round_result_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_dare.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,9 +45,22 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
       );
     }
 
+    // A failed read is kept for the rest of the app run: none of these is
+    // dropped when the screen goes. Try again drops every read the screen
+    // stands on, and the relationship the partner's name is read through.
+    void retry() {
+      ref.invalidate(truthOrDareSessionProvider(sessionId));
+      ref.invalidate(truthOrDareSessionRoundsProvider(sessionId));
+      ref.invalidate(currentRelationshipIdProvider);
+      ref.invalidate(partnerNameProvider);
+      ref.invalidate(relationshipMembersProvider);
+    }
+
+    final error = _ErrorScreen(onRetry: retry);
+
     return sessionAsync.when(
       loading: () => const _LoadingScreen(),
-      error: (_, __) => const _ErrorScreen(),
+      error: (_, __) => error,
       data: (session) {
         if (session == null) {
           return const _StatusScreen(
@@ -61,30 +76,38 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
 
         return partnerNameAsync.when(
           loading: () => const _LoadingScreen(),
-          error: (_, __) => const _ErrorScreen(),
+          error: (_, __) => error,
           data: (partnerName) {
             return membersAsync.when(
               loading: () => const _LoadingScreen(),
-              error: (_, __) => const _ErrorScreen(),
+              error: (_, __) => error,
               data: (members) {
                 final isPartnerA = userId == members.userA;
                 final isInitiator = userId == session.initiatorId;
-                // The stand-in the embedded screens are still handed: they
-                // show it as it is until Tasks 5 and 6 move them onto
-                // GameStrings.partnerLabel, and the literal goes then. The
-                // router's own screens below already show "your partner".
-                final resolvedPartnerName = partnerName ?? 'Partner';
+                // The name as found, or nothing: every screen below says it
+                // through GameStrings.partnerLabel, which makes no name
+                // "your partner". The embedded screens take a String.
+                final resolvedPartnerName = partnerName ?? '';
 
                 if (session.status == 'invited') {
                   if (isInitiator) {
                     return _InviteSentScreen(
                       partnerName: resolvedPartnerName,
                       onCancel: () async {
-                        await ref.read(
-                          abandonTruthOrDareSessionProvider(session.id).future,
+                        final cancel = abandonTruthOrDareSessionProvider(
+                          session.id,
                         );
+                        // Cached for the app run: dropped first, so a cancel
+                        // that failed once is asked again, not replayed.
+                        ref.invalidate(cancel);
+                        await ref.read(cancel.future);
                         if (!context.mounted) return;
-                        context.pushReplacementNamed('truthOrDareGame');
+                        final left = await Navigator.of(context).maybePop();
+                        // Nowhere to go back to: the ended invitation shows
+                        // here instead.
+                        if (!left && context.mounted) {
+                          ref.invalidate(truthOrDareSessionProvider(session.id));
+                        }
                       },
                     );
                   }
@@ -93,29 +116,35 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                     partnerName: resolvedPartnerName,
                     tone: session.tone,
                     onAccept: () async {
-                      await ref.read(
-                        acceptTruthOrDareSessionProvider((
-                          sessionId: session.id,
-                          intimateConsent: session.tone == 'intimate',
-                          fallbackTone: null,
-                        )).future,
-                      );
+                      final accept = acceptTruthOrDareSessionProvider((
+                        sessionId: session.id,
+                        intimateConsent: session.tone == 'intimate',
+                        fallbackTone: null,
+                      ));
+                      ref.invalidate(accept);
+                      await ref.read(accept.future);
+                      // Only after a write that went through: a refresh that
+                      // failed would put the error screen in this one's place.
+                      if (!context.mounted) return;
                       ref.invalidate(truthOrDareSessionProvider(session.id));
                     },
                     onDecline: () async {
                       if (session.tone == 'intimate') {
-                        await ref.read(
-                          acceptTruthOrDareSessionProvider((
-                            sessionId: session.id,
-                            intimateConsent: false,
-                            fallbackTone: 'spicy',
-                          )).future,
-                        );
+                        final accept = acceptTruthOrDareSessionProvider((
+                          sessionId: session.id,
+                          intimateConsent: false,
+                          fallbackTone: 'spicy',
+                        ));
+                        ref.invalidate(accept);
+                        await ref.read(accept.future);
                       } else {
-                        await ref.read(
-                          abandonTruthOrDareSessionProvider(session.id).future,
+                        final decline = abandonTruthOrDareSessionProvider(
+                          session.id,
                         );
+                        ref.invalidate(decline);
+                        await ref.read(decline.future);
                       }
+                      if (!context.mounted) return;
                       ref.invalidate(truthOrDareSessionProvider(session.id));
                     },
                   );
@@ -128,9 +157,7 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                     message:
                         'This session is no longer active. Start a new game whenever you like.',
                     actionLabel: 'Back to games',
-                    onAction: () {
-                      context.pushReplacementNamed('truthOrDareGame');
-                    },
+                    onAction: () => Navigator.of(context).maybePop(),
                   );
                 }
 
@@ -139,7 +166,7 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                 );
                 return roundsAsync.when(
                   loading: () => const _LoadingScreen(),
-                  error: (_, __) => const _ErrorScreen(),
+                  error: (_, __) => error,
                   data:
                       (rounds) => _buildActiveFlow(
                         context: context,
@@ -213,20 +240,16 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
 
     if (session.status == 'completed' ||
         session.currentRound > session.totalRounds) {
-      return TruthOrDareEndScreen(
+      return _FinishedGame(
+        // A session always has a tone; an empty one starts in the game's
+        // default rather than in no tone at all.
+        tone: session.tone.isEmpty ? 'connecting' : session.tone,
         userTruths: isPartnerA ? truthsForA : truthsForB,
         userDares: isPartnerA ? daresForA : daresForB,
         partnerTruths: isPartnerA ? truthsForB : truthsForA,
         partnerDares: isPartnerA ? daresForB : daresForA,
         mostInterestingPick: _buildMostInterestingPick(rounds),
-        tone: session.tone,
         partnerName: partnerName,
-        onPlayAgain: () {
-          context.pushReplacementNamed('truthOrDareToneSelector');
-        },
-        onTryAnotherGame: () {
-          context.pushReplacementNamed('truthOrDareGame');
-        },
       );
     }
 
@@ -273,10 +296,14 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
                   ? currentRound.answerA
                   : currentRound.answerB);
 
+      // Named for whoever answered: the player looking, or their partner.
+      final byYou = currentRound.activePartnerId == currentUserId;
       return TruthOrDareRoundResultScreen(
+        key: ValueKey('truth-or-dare-result-${currentRound.id}'),
         questionType: currentRound.questionType,
         questionText: currentRound.questionText,
-        partnerName: partnerName,
+        partnerName: byYou ? 'You' : partnerName,
+        byYou: byYou,
         // Passed for both kinds now: a dare stores 'completed', which the
         // result screen renders as "They did it." Nulling it here meant a
         // finished dare read as "they kept this one to themselves".
@@ -286,16 +313,20 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
         tone: session.tone,
         onNext: () async {
           final nextRound = currentRound!.roundNumber + 1;
-          await ref.read(
-            advanceTruthOrDareSessionProvider((
-              sessionId: session.id,
-              nextRound:
-                  nextRound > session.totalRounds
-                      ? session.totalRounds + 1
-                      : nextRound,
-              isCompleted: currentRound.roundNumber >= session.totalRounds,
-            )).future,
-          );
+          final advance = advanceTruthOrDareSessionProvider((
+            sessionId: session.id,
+            nextRound:
+                nextRound > session.totalRounds
+                    ? session.totalRounds + 1
+                    : nextRound,
+            isCompleted: currentRound.roundNumber >= session.totalRounds,
+          ));
+          // Cached for the app run: dropped first, so an advance that failed
+          // once is asked again, not replayed. On success it refreshes the
+          // session and rounds itself; on a failure nothing here is
+          // refreshed, and the result says so in place.
+          ref.invalidate(advance);
+          await ref.read(advance.future);
         },
       );
     }
@@ -398,22 +429,153 @@ class _WaitingForRevealScreen extends StatelessWidget {
   }
 }
 
-class _InviteSentScreen extends StatelessWidget {
-  const _InviteSentScreen({required this.partnerName, required this.onCancel});
+/// The end of a finished game, and Play again: a new game in the same
+/// tone, in this screen's place.
+class _FinishedGame extends ConsumerStatefulWidget {
+  const _FinishedGame({
+    required this.tone,
+    required this.userTruths,
+    required this.userDares,
+    required this.partnerTruths,
+    required this.partnerDares,
+    required this.mostInterestingPick,
+    required this.partnerName,
+  });
 
+  final String tone;
+  final int userTruths;
+  final int userDares;
+  final int partnerTruths;
+  final int partnerDares;
+  final Map<String, dynamic> mostInterestingPick;
   final String partnerName;
-  final VoidCallback onCancel;
+
+  @override
+  ConsumerState<_FinishedGame> createState() => _FinishedGameState();
+}
+
+class _FinishedGameState extends ConsumerState<_FinishedGame> {
+  /// Held from the first tap until the start has finished, so a second
+  /// tap cannot open a second game. Drawn: Play again shows it is working
+  /// and Back to games waits.
+  bool _starting = false;
+
+  Future<void> _playAgain() async {
+    if (_starting) return;
+    // Set before the frame, so a second tap in this one is refused too.
+    _starting = true;
+    setState(() {});
+    var opened = false;
+    try {
+      final id = await startTruthOrDare(context, ref, tone: widget.tone);
+      if (id == null || !mounted) return;
+      opened = true;
+      context.pushReplacementNamed('truthOrDareSessionRouter', extra: id);
+    } finally {
+      // Kept once the new game is opening: this screen is on its way out.
+      if (!opened && mounted) setState(() => _starting = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    return TruthOrDareEndScreen(
+      userTruths: widget.userTruths,
+      userDares: widget.userDares,
+      partnerTruths: widget.partnerTruths,
+      partnerDares: widget.partnerDares,
+      mostInterestingPick: widget.mostInterestingPick,
+      tone: widget.tone,
+      partnerName: widget.partnerName,
+      onPlayAgain: _playAgain,
+      onTryAnotherGame: () => Navigator.of(context).maybePop(),
+      busy: _starting,
+    );
+  }
+}
+
+/// A write from one of the router's own screens failed: what happened, and
+/// that the button still works.
+const String _notThrough = 'That did not go through. Try again.';
+
+/// Above the buttons while a write runs or after one failed: a still ring
+/// for a quieter button's write (the primary shows its own), or the
+/// failure in plain words.
+class _WriteState extends StatelessWidget {
+  const _WriteState({required this.working, required this.failed});
+
+  final bool working;
+  final bool failed;
+
+  @override
+  Widget build(BuildContext context) {
+    if (failed) {
+      return const Padding(
+        padding: EdgeInsets.only(bottom: 12),
+        child: TruthOrDareRoundFailure(text: _notThrough),
+      );
+    }
+    if (!working) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Center(
+        child: SizedBox.square(
+          dimension: 22,
+          // Holds still under reduced motion, as the primary's ring does.
+          child: CircularProgressIndicator(
+            value: reduceMotionOf(context) ? 0.75 : null,
+            strokeWidth: 2.5,
+            color: TruthOrDarePalette.of(context).ink,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InviteSentScreen extends StatefulWidget {
+  const _InviteSentScreen({required this.partnerName, required this.onCancel});
+
+  final String partnerName;
+  final Future<void> Function() onCancel;
+
+  @override
+  State<_InviteSentScreen> createState() => _InviteSentScreenState();
+}
+
+class _InviteSentScreenState extends State<_InviteSentScreen> {
+  bool _busy = false;
+  bool _failed = false;
+
+  Future<void> _cancel() async {
+    if (_busy) return;
+    _busy = true;
+    setState(() => _failed = false);
+    try {
+      await widget.onCancel();
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      _busy = false;
+      if (mounted) setState(() {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final partnerName = widget.partnerName;
     return TruthOrDareScaffold(
       title: 'Invitation sent',
-      bottom: SizedBox(
-        width: double.infinity,
-        child: GameSecondaryButton(
-          label: 'Cancel invitation',
-          onTap: onCancel,
-        ),
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _WriteState(working: _busy, failed: _failed),
+          GameSecondaryButton(
+            label: 'Cancel invitation',
+            onTap: _busy ? null : _cancel,
+          ),
+        ],
       ),
       child: _Message(
         icon: Icons.send_rounded,
@@ -427,7 +589,9 @@ class _InviteSentScreen extends StatelessWidget {
   }
 }
 
-class _InvitationDecisionScreen extends StatelessWidget {
+enum _InvitationAction { accept, decline }
+
+class _InvitationDecisionScreen extends StatefulWidget {
   const _InvitationDecisionScreen({
     required this.partnerName,
     required this.tone,
@@ -441,9 +605,42 @@ class _InvitationDecisionScreen extends StatelessWidget {
   final Future<void> Function() onDecline;
 
   @override
+  State<_InvitationDecisionScreen> createState() =>
+      _InvitationDecisionScreenState();
+}
+
+class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
+  /// The answer being sent; one at a time.
+  _InvitationAction? _busy;
+  bool _failed = false;
+
+  Future<void> _run(
+    _InvitationAction action,
+    Future<void> Function() write,
+  ) async {
+    if (_busy != null) return;
+    // Set before the frame, so a second tap in this one is refused too.
+    _busy = action;
+    setState(() => _failed = false);
+    try {
+      await write();
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      _busy = null;
+      if (mounted) setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final tone = widget.tone;
     final isIntimate = tone == 'intimate';
-    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    final partner = GameStrings.partnerLabel(
+      widget.partnerName,
+      sentenceStart: true,
+    );
+    final idle = _busy == null;
     return TruthOrDareScaffold(
       title: 'Game invite',
       tone: tone,
@@ -451,16 +648,27 @@ class _InvitationDecisionScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _WriteState(
+            working: _busy == _InvitationAction.decline,
+            failed: _failed,
+          ),
           TruthOrDarePrimaryAction(
             label: isIntimate ? 'Yes, I’m in' : 'Let’s play!',
             icon: Icons.play_arrow_rounded,
-            onPressed: () async => onAccept(),
+            busy: _busy == _InvitationAction.accept,
+            onPressed:
+                idle
+                    ? () => _run(_InvitationAction.accept, widget.onAccept)
+                    : null,
           ),
           const SizedBox(height: 12),
           GameSecondaryButton(
             label:
                 isIntimate ? 'Decline — play at Spicy instead' : 'Maybe later',
-            onTap: () async => onDecline(),
+            onTap:
+                idle
+                    ? () => _run(_InvitationAction.decline, widget.onDecline)
+                    : null,
           ),
         ],
       ),
@@ -498,16 +706,25 @@ class _LoadingScreen extends StatelessWidget {
   }
 }
 
-/// A read that failed, in plain words: what the player can do, never the
-/// exception.
+/// A read that failed, in plain words, never the exception: Try again reads
+/// it once more, and Back still leaves.
 class _ErrorScreen extends StatelessWidget {
-  const _ErrorScreen();
+  const _ErrorScreen({required this.onRetry});
+
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
-    return const _StatusScreen(
-      icon: Icons.cloud_off_rounded,
-      title: 'Something went wrong. Go back and try again.',
+    return TruthOrDareScaffold(
+      bottom: TruthOrDarePrimaryAction(
+        label: 'Try again',
+        icon: Icons.refresh_rounded,
+        onPressed: onRetry,
+      ),
+      child: const _Message(
+        icon: Icons.cloud_off_rounded,
+        title: 'Something went wrong.',
+      ),
     );
   }
 }

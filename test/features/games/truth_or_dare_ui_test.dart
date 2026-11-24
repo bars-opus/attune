@@ -2,9 +2,12 @@ import 'dart:io';
 
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'platform/support/game_test_support.dart';
 
 void main() {
   group('tone', () {
@@ -164,16 +167,33 @@ void main() {
       expect(GameFeedback.sounds[GameEvent.dare], AppSound.gameDare);
     });
 
-    test('the end of a session is not silent', () {
-      final source =
-          File(
-            'lib/features/games/truth_or_dare/presentation/screens/'
-            'truth_or_dare_end_screen.dart',
-          ).readAsStringSync();
+    testWidgets('the end of a session is not silent', (tester) async {
+      // The completion screen sounds the win, once; the end screen no
+      // longer plays its own. truth_or_dare/truth_or_dare_end_test hears
+      // it through the router too.
+      final sound = FakeSoundService();
+      await tester.pumpWidget(
+        gameHost(
+          TruthOrDareEndScreen(
+            userTruths: 3,
+            userDares: 2,
+            partnerTruths: 1,
+            partnerDares: 4,
+            mostInterestingPick: const {},
+            onPlayAgain: () {},
+            onTryAnotherGame: () {},
+            partnerName: 'Ama',
+          ),
+          prefs: await testPrefs(),
+          sound: sound,
+          reduceMotion: true,
+        ),
+      );
+      await tester.pumpAndSettle();
 
       expect(
-        source.contains('AppSound.gameComplete'),
-        isTrue,
+        sound.played,
+        [AppSound.gameComplete],
         reason: 'a finished game must sound finished',
       );
     });

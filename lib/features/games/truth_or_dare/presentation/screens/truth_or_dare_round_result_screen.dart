@@ -1,16 +1,24 @@
-import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
-import 'package:attune/core/ui/motion/reduce_motion.dart';
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'dart:async';
+
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/platform/feel/game_motion.dart';
+import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The payoff: their prompt, and what they said to it.
+/// The payoff: the prompt, and what was said to it.
 ///
 /// The one screen in the game where you learn something, so the answer
-/// arrives rather than simply being present -- it rises and fades in a
-/// beat after the prompt, which is the difference between reading a
-/// record and being told something.
+/// arrives rather than simply being present: its tile rises and fades in a
+/// beat after the prompt, once, and the reveal sounds as it lands.
+///
+/// [partnerName] is whoever answered: "You" when it was the player looking
+/// ([byYou]), otherwise the partner's name (or nothing, for "your
+/// partner").
 class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
   const TruthOrDareRoundResultScreen({
     super.key,
@@ -22,6 +30,7 @@ class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
     required this.totalRounds,
     required this.onNext,
     this.tone,
+    this.byYou = false,
   });
 
   final String questionType;
@@ -30,8 +39,15 @@ class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
   final String? answerText;
   final int roundNumber;
   final int totalRounds;
-  final VoidCallback onNext;
+
+  /// Moves the game on. Awaited when it returns a future: the button shows
+  /// it is working meanwhile, and a failure is said here.
+  final FutureOr<void> Function() onNext;
   final String? tone;
+
+  /// The player looking answered: the sentences speak to them ("You kept
+  /// this one to yourself").
+  final bool byYou;
 
   @override
   ConsumerState<TruthOrDareRoundResultScreen> createState() =>
@@ -43,31 +59,32 @@ class _TruthOrDareRoundResultScreenState
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 620),
   );
+
+  bool _advancing = false;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // The answer landing is the beat worth marking. Once: a refresh of the
+    // round from above keeps this state, so it does not sound again.
+    ref.read(gameFeedbackProvider).fire(GameEvent.reveal);
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (reduceMotionOf(context)) {
+    // A beat longer than the prompt's own entrance, so the answer comes
+    // after it rather than with it.
+    final duration = GameMotion.of(context, GameMotion.enter * 2);
+    _controller.duration = duration;
+    if (duration == Duration.zero) {
       _controller.value = 1;
     } else if (!_controller.isAnimating && _controller.value == 0) {
       _controller.forward();
     }
-    if (!_announced) {
-      _announced = true;
-      // Their answer landing is the beat worth marking -- the one moment
-      // in the game where something is actually revealed. Delayed to meet
-      // the slide-in rather than firing against a still screen.
-      Future<void>.delayed(const Duration(milliseconds: 180), () {
-        if (!mounted) return;
-        ref.read(soundServiceProvider).play(AppSound.gameAnswer);
-        ref.read(hapticsProvider).light();
-      });
-    }
   }
-
-  bool _announced = false;
 
   @override
   void dispose() {
@@ -75,33 +92,48 @@ class _TruthOrDareRoundResultScreenState
     super.dispose();
   }
 
+  Future<void> _advance() async {
+    if (_advancing) return;
+    // Set before the frame, so a second tap in this one is refused too.
+    _advancing = true;
+    setState(() => _failed = false);
+    try {
+      await Future<void>.sync(widget.onNext);
+    } catch (_) {
+      // Never the exception: what happened, and that the button still works.
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      _advancing = false;
+      if (mounted) setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context, tone: widget.tone);
-    final textTheme = Theme.of(context).textTheme;
-    final isTruth = widget.questionType == 'truth';
-    final accent = palette.accentFor(widget.questionType);
-    final answer = widget.answerText?.trim();
-    final hasAnswer = answer != null && answer.isNotEmpty;
-
-    // A dare stores the literal string 'completed', which is bookkeeping
-    // rather than something anyone said. Showing it as their answer would
-    // be a lie about what happened.
-    final didDare = !isTruth && answer == 'completed';
+    final isLast = widget.roundNumber >= widget.totalRounds;
 
     return TruthOrDareScaffold(
       roundNumber: widget.roundNumber,
       totalRounds: widget.totalRounds,
       tone: widget.tone,
       scrollable: true,
-      bottom: TruthOrDarePrimaryAction(
-        label:
-            widget.roundNumber >= widget.totalRounds
-                ? 'See how it went'
-                : 'Next round',
-        kind: widget.questionType,
-        icon: Icons.arrow_forward_rounded,
-        onPressed: widget.onNext,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_failed) ...[
+            const TruthOrDareRoundFailure(
+              text: 'That did not go through. Try again.',
+            ),
+            const SizedBox(height: 10),
+          ],
+          TruthOrDarePrimaryAction(
+            label: isLast ? 'See how it went' : 'Next round',
+            icon: Icons.arrow_forward_rounded,
+            busy: _advancing,
+            onPressed: _advance,
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,11 +143,11 @@ class _TruthOrDareRoundResultScreenState
             prompt: widget.questionText,
             compact: true,
           ),
-          Gap(Spacing.lg.h),
+          const SizedBox(height: 20),
           FadeTransition(
             opacity: CurvedAnimation(
               parent: _controller,
-              curve: const Interval(0.25, 1, curve: Curves.easeOut),
+              curve: const Interval(0.4, 1, curve: Curves.easeOut),
             ),
             child: SlideTransition(
               position: Tween(
@@ -124,55 +156,88 @@ class _TruthOrDareRoundResultScreenState
               ).animate(
                 CurvedAnimation(
                   parent: _controller,
-                  curve: const Interval(0.25, 1, curve: Curves.easeOutCubic),
+                  curve: const Interval(0.4, 1, curve: GameMotion.enterCurve),
                 ),
               ),
-              child: Container(
-                width: double.infinity,
-                padding: EdgeInsets.all(Spacing.lg.w),
-                decoration: BoxDecoration(
-                  color: palette.panel,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: palette.line),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TruthOrDareStageLabel(
-                      text: widget.partnerName,
-                      icon:
-                          didDare
-                              ? Icons.check_circle_rounded
-                              : Icons.format_quote_rounded,
-                      color: accent,
-                    ),
-                    Gap(Spacing.md.h),
-                    Text(
-                      didDare
-                          ? '${widget.partnerName} did it.'
-                          : hasAnswer
-                          ? answer
-                          : '${widget.partnerName} kept this one to '
-                              'themselves.',
-                      style: textTheme.titleLarge?.copyWith(
-                        color:
-                            hasAnswer || didDare
-                                ? palette.ink
-                                : palette.mutedInk,
-                        fontWeight: FontWeight.w600,
-                        height: 1.35,
-                        fontStyle:
-                            hasAnswer || didDare
-                                ? FontStyle.normal
-                                : FontStyle.italic,
-                      ),
-                    ),
-                  ],
-                ),
+              child: _AnswerTile(
+                questionType: widget.questionType,
+                who: widget.byYou ? 'You' : widget.partnerName,
+                byYou: widget.byYou,
+                answerText: widget.answerText,
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Whoever answered, and what they said or did, on a white tile.
+class _AnswerTile extends StatelessWidget {
+  const _AnswerTile({
+    required this.questionType,
+    required this.who,
+    required this.byYou,
+    required this.answerText,
+  });
+
+  final String questionType;
+
+  /// "You", a name, or nothing for "your partner".
+  final String who;
+  final bool byYou;
+  final String? answerText;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final name = GameStrings.partnerLabel(who, sentenceStart: true);
+    final answer = answerText?.trim();
+    final hasAnswer = answer != null && answer.isNotEmpty;
+
+    // A dare stores the literal string 'completed', which is bookkeeping
+    // rather than something anyone said. Showing it as their answer would
+    // be a lie about what happened.
+    final didDare = questionType == 'dare' && answer == 'completed';
+
+    final said =
+        didDare
+            ? '$name did it.'
+            : hasAnswer
+            ? answer
+            : '$name kept this one to ${byYou ? 'yourself' : 'themselves'}.';
+
+    return GameTile(
+      radius: 22,
+      depth: 6,
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TruthOrDareStageLabel(
+              text: name,
+              icon:
+                  didDare
+                      ? Icons.check_circle_rounded
+                      : Icons.format_quote_rounded,
+              color: GameTheme.tileInk,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              said,
+              style: textTheme.titleLarge?.copyWith(
+                color: GameTheme.tileInk,
+                fontWeight: FontWeight.w600,
+                height: 1.35,
+                fontStyle:
+                    hasAnswer || didDare ? FontStyle.normal : FontStyle.italic,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

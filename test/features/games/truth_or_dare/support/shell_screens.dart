@@ -396,3 +396,97 @@ Map<String, TruthOrDareShellScreen> truthOrDareRoundScreens({
     then: null,
   ),
 };
+
+/// Round 3 of 10, closed: [questionType] played by [activePartnerId], who
+/// answered [answer] in their own column.
+TruthOrDareRound finishedRound({
+  String id = 'r3',
+  int roundNumber = 3,
+  String questionType = 'truth',
+  String? questionText,
+  String activePartnerId = 'user-b',
+  String answer = 'The way you hum when you cook.',
+}) {
+  final isA = activePartnerId == 'user-a';
+  return TruthOrDareRound(
+    id: id,
+    sessionId: 's1',
+    roundNumber: roundNumber,
+    questionId: 'q-$id',
+    questionType: questionType,
+    questionText:
+        questionText ??
+        (questionType == 'dare'
+            ? 'Do your best impression of me.'
+            : 'What made you smile today?'),
+    activePartnerId: activePartnerId,
+    answerA: isA ? answer : null,
+    answerB: isA ? null : answer,
+    bothAnswered: true,
+  );
+}
+
+/// A finished game of five rounds: user-a told 2 truths and did 1 dare,
+/// user-b told 1 truth and did 1 dare.
+List<TruthOrDareRound> finishedGameRounds() => [
+  finishedRound(
+    id: 'r1',
+    roundNumber: 1,
+    activePartnerId: 'user-a',
+    answer: 'Our first walk by the lagoon.',
+  ),
+  finishedRound(
+    id: 'r2',
+    roundNumber: 2,
+    questionType: 'dare',
+    answer: 'completed',
+  ),
+  finishedRound(
+    id: 'r3',
+    roundNumber: 3,
+    activePartnerId: 'user-a',
+    questionText: 'What is a habit of mine you secretly like?',
+    answer: 'How you read the last page of a book first, every time.',
+  ),
+  finishedRound(
+    id: 'r4',
+    roundNumber: 4,
+    answer: 'When you sang in the car.',
+  ),
+  finishedRound(
+    id: 'r5',
+    roundNumber: 5,
+    activePartnerId: 'user-a',
+    questionType: 'dare',
+    answer: 'completed',
+  ),
+];
+
+/// The result of a round and the end of the game, through the session
+/// router, settled under reduced motion: the partner's truth, the dare as
+/// the player who did it sees it, and a finished game.
+Map<String, TruthOrDareShellScreen> truthOrDareEndScreens({
+  String? partnerName = 'Ama',
+}) => {
+  'result_truth': routerScreen(
+    truthOrDareSession(),
+    partnerName: partnerName,
+    rounds: [finishedRound()],
+  ),
+  'result_dare_self': routerScreen(
+    truthOrDareSession(),
+    partnerName: partnerName,
+    rounds: [
+      finishedRound(
+        questionType: 'dare',
+        activePartnerId: 'user-a',
+        answer: 'completed',
+      ),
+    ],
+  ),
+  'end': routerScreen(
+    truthOrDareSession(status: 'completed', totalRounds: 5, currentRound: 5),
+    partnerName: partnerName,
+    rounds: finishedGameRounds(),
+  ),
+};
