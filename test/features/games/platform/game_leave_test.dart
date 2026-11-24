@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -200,6 +202,238 @@ void main() {
     GameLeaveScope.maybeOf(tester.element(find.byType(_ReaderLeaf)))!.onLeave();
     expect(left, 'second');
   });
+  testWidgets('asked from a context that has gone, nothing is shown', (
+    tester,
+  ) async {
+    useSurface(tester, phone);
+    late BuildContext gone;
+    await tester.pumpWidget(
+      gameHost(
+        Builder(
+          builder: (context) {
+            gone = context;
+            return const Text('the game');
+          },
+        ),
+        prefs: await testPrefs(),
+        reduceMotion: true,
+      ),
+    );
+    // The control: the context was there.
+    expect(find.text('the game'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    expect(gone.mounted, isFalse);
+
+    expect(
+      await askToLeaveGame(gone, theme: theme, title: title, message: message),
+      isFalse,
+    );
+    await tester.pump();
+    expect(find.text(title), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  group('GameLeaveGate', () {
+    late GameLeaveGate gate;
+    late int ends;
+    late List<GameLeaveResult> results;
+    // How the next end behaves.
+    late Future<void> Function() end;
+    late _Questions questions;
+
+    setUp(() {
+      questions = _Questions();
+      gate = GameLeaveGate();
+      ends = 0;
+      results = [];
+      end = () async {};
+    });
+
+    /// A game page whose button asks through [gate] from the page's own
+    /// context.
+    Future<void> pumpPage(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(fontFamily: 'Roboto'),
+          // Counts the questions shown: one asked over another would close
+          // the first and leave one on screen.
+          navigatorObservers: [questions],
+          home: Builder(
+            builder:
+                (page) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed: () async {
+                        results.add(
+                          await gate.run(
+                            page,
+                            theme: theme,
+                            title: title,
+                            message: message,
+                            end: () {
+                              ends++;
+                              return end();
+                            },
+                          ),
+                        );
+                      },
+                      child: const Text('Ask'),
+                    ),
+                  ),
+                ),
+          ),
+        ),
+      );
+    }
+
+    /// The page's button, pressed straight: two in one frame both reach it.
+    void askNow(WidgetTester tester) =>
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Ask'))
+            .onPressed!();
+
+    Future<void> leave(WidgetTester tester) async {
+      await tester.tap(find.widgetWithText(TextButton, GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('two asks in one frame show one question', (tester) async {
+      await pumpPage(tester);
+      askNow(tester);
+      askNow(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      // The second was refused without asking: one question was ever shown.
+      expect(questions.shown, 1);
+      expect(results, [GameLeaveResult.stayed]);
+
+      await leave(tester);
+      expect(results, [GameLeaveResult.stayed, GameLeaveResult.left]);
+      expect(ends, 1);
+    });
+
+    testWidgets('Stay is stayed, and nothing is ended', (tester) async {
+      await pumpPage(tester);
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(GameStrings.stay));
+      await tester.pumpAndSettle();
+      expect(results, [GameLeaveResult.stayed]);
+      expect(ends, 0);
+
+      // Asked again, the question is there.
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+    });
+
+    testWidgets('a question that throws can be asked again', (tester) async {
+      await pumpPage(tester);
+      // Above the app's Navigator: the question cannot be shown, and says
+      // so by throwing.
+      final noNavigator = tester.element(find.byType(MaterialApp));
+      await expectLater(
+        gate.run(
+          noNavigator,
+          theme: theme,
+          title: title,
+          message: message,
+          end: () async => ends++,
+        ),
+        throwsA(isA<FlutterError>()),
+      );
+
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      await leave(tester);
+      expect(results, [GameLeaveResult.left]);
+      expect(ends, 1);
+    });
+
+    testWidgets('a confirm while an end is running runs end once', (
+      tester,
+    ) async {
+      final held = Completer<void>();
+      end = () => held.future;
+      await pumpPage(tester);
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      await leave(tester);
+      expect(ends, 1);
+      expect(results, isEmpty);
+
+      // While it runs: not asked, not ended again.
+      askNow(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsNothing);
+      expect(results, [GameLeaveResult.stayed]);
+      expect(ends, 1);
+
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(results, [GameLeaveResult.stayed, GameLeaveResult.left]);
+      expect(ends, 1);
+    });
+
+    testWidgets('a failed end can be left again', (tester) async {
+      var failing = true;
+      end = () async {
+        if (failing) throw Exception('offline');
+      };
+      await pumpPage(tester);
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      await leave(tester);
+      expect(results, [GameLeaveResult.failed]);
+      expect(ends, 1);
+
+      failing = false;
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      await leave(tester);
+      expect(results, [GameLeaveResult.failed, GameLeaveResult.left]);
+      expect(ends, 2);
+    });
+
+    testWidgets('after an end that worked, another run does nothing', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      await leave(tester);
+      expect(results, [GameLeaveResult.left]);
+
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsNothing);
+      expect(results, [GameLeaveResult.left, GameLeaveResult.stayed]);
+      expect(ends, 1);
+    });
+
+    testWidgets('from a context that has gone, it asks nothing', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      final page = tester.element(find.text('Ask'));
+      await tester.pumpWidget(const SizedBox.shrink());
+      expect(
+        await gate.run(
+          page,
+          theme: theme,
+          title: title,
+          message: message,
+          end: () async => ends++,
+        ),
+        GameLeaveResult.stayed,
+      );
+      expect(ends, 0);
+      expect(tester.takeException(), isNull);
+    });
+  });
 }
 
 /// Reads the scope once, when built, as a game's scaffold would when its
@@ -237,5 +471,15 @@ class _ReaderLeaf extends StatelessWidget {
     onBuild();
     onRead(GameLeaveScope.maybeOf(context));
     return const SizedBox.shrink();
+  }
+}
+
+/// Counts the dialogs pushed.
+class _Questions extends NavigatorObserver {
+  int shown = 0;
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (route is DialogRoute) shown++;
   }
 }

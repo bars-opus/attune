@@ -111,9 +111,10 @@ final truthOrDareSkipsUsedProvider = Provider<
 /// this kind that fails shows its error with Try again, not this screen
 /// with its controls given back.
 void refreshTruthOrDareRound(ProviderContainer container, String sessionId) {
-  markTruthOrDareWriteLanded(container, sessionId);
-  container.invalidate(truthOrDareSessionRoundsProvider(sessionId));
-  container.invalidate(truthOrDareSessionProvider(sessionId));
+  gameWriteLanded(container, sessionId, [
+    truthOrDareSessionRoundsProvider(sessionId),
+    truthOrDareSessionProvider(sessionId),
+  ]);
 }
 
 /// Counts the writes in a game that worked, each followed by a re-read the

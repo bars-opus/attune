@@ -19,6 +19,22 @@ void markGameWriteLanded(ProviderContainer container, String sessionId) {
   container.read(gameWriteLandedProvider(sessionId).notifier).state++;
 }
 
+/// A write in [sessionId] worked: marks it, then drops [reads] so the game
+/// is read again, in one synchronous call -- the pair, in its order.
+///
+/// Through the container read before the write's first await, so the
+/// re-read is asked for even if the screen has gone by then.
+void gameWriteLanded(
+  ProviderContainer container,
+  String sessionId,
+  Iterable<ProviderOrFamily> reads,
+) {
+  markGameWriteLanded(container, sessionId);
+  for (final read in reads) {
+    container.invalidate(read);
+  }
+}
+
 /// Still being read again after a write: loading, or failed. Only data
 /// settles it.
 ///
@@ -41,6 +57,10 @@ bool gameRereading(AsyncValue<Object?> read) => read.isLoading || read.hasError;
 /// - After [markGameWriteLanded], a re-read that fails is [error] with Try
 ///   again, never the screen the write was made from with its controls
 ///   given back.
+///
+/// The gate does not notice a changed [sessionId] or [reads] under the same
+/// State: key it by the session (`ValueKey(sessionId)`) wherever one screen
+/// could be handed another session.
 class GameSessionGate extends ConsumerStatefulWidget {
   const GameSessionGate({
     super.key,
@@ -87,6 +107,11 @@ abstract class GameGate {
   /// gate opened. Its last data stays through a refresh the player did not
   /// cause, even one that fails. After markGameWriteLanded, a re-read that
   /// fails is the error screen.
+  ///
+  /// [read] is one of [GameSessionGate.reads], or a provider of a family
+  /// listed there (asserted in debug). Its flags are keyed by the
+  /// listenable itself: a `.select(...)`, or any object made new each
+  /// build, would never settle.
   Widget when<T>(
     ProviderListenable<AsyncValue<T>> read, {
     required Widget Function(T value) data,
@@ -97,7 +122,14 @@ abstract class GameGate {
 
   /// Watches [read] for the gate: a change builds the gate again. For what
   /// [plain] is handed, when it is read inside the builder -- the screen
-  /// above's own ref only rebuilds the screen above.
+  /// above's own ref would be subscribed outside the screen's own build.
+  ///
+  /// Where it sits matters. A watch made only inside a [when] data callback
+  /// is closed whenever the gate draws loading or the error, so an
+  /// auto-disposed read watched there starts over after an error screen
+  /// and Try again. Watch such a read in the screen's own build above
+  /// `GameSessionGate(`, or with [watch] at the top of the builder, before
+  /// [when].
   T watch<T>(ProviderListenable<T> read);
 
   /// Drops [GameSessionGate.reads] and [GameSessionGate.retryAlso].
@@ -154,6 +186,12 @@ class _GameSessionGateState extends ConsumerState<GameSessionGate>
     ProviderListenable<AsyncValue<T>> read, {
     required Widget Function(T value) data,
   }) {
+    assert(
+      _isARead(read),
+      'GameGate.when was handed $read, which is not among the gate\'s reads '
+      '(nor a provider of a family among them): it would not be read again '
+      'when the gate opens, on a live event, or by Try again.',
+    );
     final value = ref.watch(read);
     final flags = _flags.putIfAbsent(read, _ReadFlags.new);
     if (!value.isLoading) {
@@ -169,6 +207,13 @@ class _GameSessionGateState extends ConsumerState<GameSessionGate>
       error: (_, __) => _error(value),
       data: data,
     );
+  }
+
+  /// [read] is listed, or its family is. Anything else (a `.select`, a
+  /// listenable made in build) is not a read the gate drops.
+  bool _isARead(ProviderListenable<Object?> read) {
+    if (read is! ProviderBase<Object?>) return false;
+    return widget.reads.contains(read) || widget.reads.contains(read.from);
   }
 
   @override

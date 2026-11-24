@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 /// One write at a time from a session screen, and quiet afterwards until
 /// the game has been read again.
@@ -14,7 +14,19 @@ import 'package:flutter/foundation.dart';
 ///   drawn again from above, opens the gate only once [rereading] is false.
 ///
 /// Read the container before the first await and ask for the re-read
-/// through it, so it is asked for even if the screen has gone by then.
+/// through it (`gameWriteLanded`), so it is asked for even if the screen
+/// has gone by then.
+///
+/// Two ordering rules:
+/// - Ask for the re-read synchronously once [run] has returned true (or as
+///   the very last step of the write closure).
+/// - Never await after asking for it inside the write closure: the data
+///   could land before the gate knows the write worked, and the screen
+///   would open on the old game.
+///
+/// A screen makes its gates through [GameWriteGates], which redraws them
+/// through a guarded setState and settles them whenever the screen is
+/// rebuilt from above.
 class GameWriteGate {
   GameWriteGate({required this.rereading, required this.onChanged});
 
@@ -82,11 +94,48 @@ class GameWriteGate {
     return true;
   }
 
-  /// When the screen is drawn again from above (didUpdateWidget, or the
-  /// build of the screen that holds the gate): opens it once [rereading] is
-  /// false. Draws nothing itself: a build is already on its way.
+  /// When the screen is drawn again from above, or the re-read is heard
+  /// from anywhere else: opens the gate once [rereading] is false, and
+  /// then -- only then -- calls [onChanged], so a call from outside a build
+  /// draws the screen open too.
   void settle() {
-    if (_written && !rereading()) _written = false;
+    if (_written && !rereading()) {
+      _written = false;
+      onChanged();
+    }
+  }
+}
+
+/// Builds this screen's write gates and keeps them honest: each redraws
+/// through a guarded setState, and each is settled whenever the screen is
+/// rebuilt from above.
+///
+/// A screen that overrides didUpdateWidget calls super, as always.
+mixin GameWriteGates<T extends StatefulWidget> on State<T> {
+  final List<GameWriteGate> _gates = [];
+
+  /// A gate for one of this screen's writes. Make each once (a `late final`
+  /// field), never in build.
+  GameWriteGate writeGate({required bool Function() rereading}) {
+    final gate = GameWriteGate(
+      rereading: rereading,
+      onChanged: () {
+        // The screen may have gone before its write came back.
+        if (mounted) setState(() {});
+      },
+    );
+    _gates.add(gate);
+    return gate;
+  }
+
+  @override
+  void didUpdateWidget(covariant T oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Drawn again from above: the game may have been read again, and still
+    // be this screen.
+    for (final gate in _gates) {
+      gate.settle();
+    }
   }
 }
 

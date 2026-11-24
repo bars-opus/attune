@@ -67,20 +67,18 @@ class TruthOrDareRoundResultScreen extends ConsumerStatefulWidget {
 
 class _TruthOrDareRoundResultScreenState
     extends ConsumerState<TruthOrDareRoundResultScreen>
-    with SingleTickerProviderStateMixin {
+    with
+        SingleTickerProviderStateMixin,
+        GameWriteGates<TruthOrDareRoundResultScreen> {
   late final AnimationController _controller = AnimationController(
     vsync: this,
   );
 
   /// The advance. Once it went through, until the game has been read again
   /// and the router shows what is next, the button takes no tap: this round
-  /// is already behind.
-  late final GameWriteGate _advancing = GameWriteGate(
-    rereading: _rereading,
-    onChanged: () {
-      if (mounted) setState(() {});
-    },
-  );
+  /// is already behind. Drawn again from above once it has, and still this
+  /// round, it did not move on: the button is the player's again.
+  late final GameWriteGate _advancing = writeGate(rereading: _rereading);
 
   @override
   void initState() {
@@ -102,14 +100,6 @@ class _TruthOrDareRoundResultScreenState
     } else if (!_controller.isAnimating && _controller.value == 0) {
       _controller.forward();
     }
-  }
-
-  @override
-  void didUpdateWidget(TruthOrDareRoundResultScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Drawn again from above once the game has been read again, and still
-    // this round: it did not move on, so the button is the player's again.
-    _advancing.settle();
   }
 
   /// Whether the session or its rounds are still being read again. A

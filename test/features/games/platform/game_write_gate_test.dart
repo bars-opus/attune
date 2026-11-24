@@ -223,7 +223,143 @@ void main() {
     expect(await next, isTrue);
     expect(probe(tester).gate.busy, isNull);
   });
+  testWidgets('settle() called from outside a build redraws, and only when '
+      'it opens', (tester) async {
+    await pumpProbe(tester);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('quiet'), findsOneWidget);
+
+    // Still being read: settled from a listener, nothing changes and
+    // nothing is drawn again.
+    reread = const AsyncLoading<Object?>();
+    final buildsBefore = probeBuilds;
+    probe(tester).gate.settle();
+    await tester.pump();
+    expect(probeBuilds, buildsBefore);
+    expect(find.text('quiet'), findsOneWidget);
+
+    // Read back with data. The control: with nothing drawing it again,
+    // the screen is still quiet.
+    reread = const AsyncData<Object?>('the game');
+    await tester.pump();
+    expect(find.text('quiet'), findsOneWidget);
+    // Settled from outside a build, it draws itself open.
+    probe(tester).gate.settle();
+    await tester.pump();
+    expect(probeBuilds, buildsBefore + 1);
+    expect(find.text('open'), findsOneWidget);
+  });
+
+  group('GameWriteGates', () {
+    late ValueNotifier<bool> shown;
+    late int rereads;
+    late FutureProvider<int> read;
+    late List<bool> done;
+
+    setUp(() {
+      shown = ValueNotifier(true);
+      rereads = 0;
+      read = FutureProvider<int>((ref) async => ++rereads);
+      done = [];
+    });
+    tearDown(() => shown.dispose());
+
+    /// The probe with the mixin, drawn (again) from above by a second pump;
+    /// gone while [shown] is false, in the same ProviderScope.
+    Future<void> pumpScreen(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: ValueListenableBuilder<bool>(
+                valueListenable: shown,
+                builder:
+                    (context, open, _) =>
+                        open
+                            ? _ScreenProbe(
+                              write: () => write(),
+                              rereading: () => gameRereading(reread),
+                              read: read,
+                              onDone: done.add,
+                            )
+                            : const Text('away'),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    ProviderContainer containerOf(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+
+    testWidgets('the screen gone before the write returns: run is true, '
+        'nothing throws, and the re-read is still asked for', (tester) async {
+      final held = Completer<void>();
+      write = () async {
+        calls++;
+        await held.future;
+      };
+      await pumpScreen(tester);
+      final container = containerOf(tester);
+      expect(await container.read(read.future), 1);
+
+      await tester.tap(find.text('Write'));
+      await tester.pump();
+      expect(find.text('quiet'), findsOneWidget);
+
+      shown.value = false;
+      await tester.pumpAndSettle();
+      expect(find.text('away'), findsOneWidget);
+
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(calls, 1);
+      expect(done, [true]);
+      // Marked, and read again although the screen has gone.
+      expect(container.read(gameWriteLandedProvider('s1')), 1);
+      expect(await container.read(read.future), 2);
+    });
+
+    testWidgets('a rebuild from above while the re-read is loading keeps '
+        'the controls quiet, and one after it has data opens them', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await tester.tap(find.text('Write'));
+      await tester.tap(find.text('Write B'));
+      await tester.pumpAndSettle();
+      expect(calls, 2);
+      expect(find.text('quiet'), findsOneWidget);
+      expect(find.text('B quiet'), findsOneWidget);
+
+      reread = const AsyncLoading<Object?>();
+      await pumpScreen(tester);
+      await tester.pump();
+      expect(find.text('quiet'), findsOneWidget);
+      expect(find.text('B quiet'), findsOneWidget);
+
+      // The control: the data is in, but nothing has drawn the screen
+      // again from above.
+      reread = const AsyncData<Object?>('the game');
+      await tester.pump();
+      expect(find.text('quiet'), findsOneWidget);
+      expect(find.text('B quiet'), findsOneWidget);
+
+      // Drawn again from above: every gate the screen made opens.
+      await pumpScreen(tester);
+      await tester.pump();
+      expect(find.text('open'), findsOneWidget);
+      expect(find.text('B open'), findsOneWidget);
+    });
+  });
 }
+
+/// How often the probe has been built.
+var probeBuilds = 0;
 
 /// A screen with one write: its button, and what the gate says.
 class _Probe extends StatefulWidget {
@@ -252,6 +388,7 @@ class _ProbeState extends State<_Probe> {
 
   @override
   Widget build(BuildContext context) {
+    probeBuilds++;
     return Column(
       children: [
         // Always live: the gate itself refuses a write while it is quiet.
@@ -261,6 +398,58 @@ class _ProbeState extends State<_Probe> {
         ),
         Text(gate.quiet ? 'quiet' : 'open'),
         if (gate.failed) const Text('failed'),
+      ],
+    );
+  }
+}
+
+/// A screen as a game writes one: its gates from [GameWriteGates], the
+/// container read before the await, and the re-read asked for once the
+/// write has worked.
+class _ScreenProbe extends StatefulWidget {
+  const _ScreenProbe({
+    required this.write,
+    required this.rereading,
+    required this.read,
+    required this.onDone,
+  });
+
+  final Future<void> Function() write;
+  final bool Function() rereading;
+  final FutureProvider<int> read;
+  final ValueChanged<bool> onDone;
+
+  @override
+  State<_ScreenProbe> createState() => _ScreenProbeState();
+}
+
+class _ScreenProbeState extends State<_ScreenProbe>
+    with GameWriteGates<_ScreenProbe> {
+  late final GameWriteGate gate = writeGate(
+    rereading: () => widget.rereading(),
+  );
+  late final GameWriteGate second = writeGate(
+    rereading: () => widget.rereading(),
+  );
+
+  Future<void> _send(GameWriteGate on) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final worked = await on.run(widget.write);
+    if (worked) gameWriteLanded(container, 's1', [widget.read]);
+    widget.onDone(worked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TextButton(onPressed: () => _send(gate), child: const Text('Write')),
+        TextButton(
+          onPressed: () => _send(second),
+          child: const Text('Write B'),
+        ),
+        Text(gate.quiet ? 'quiet' : 'open'),
+        Text(second.quiet ? 'B quiet' : 'B open'),
       ],
     );
   }

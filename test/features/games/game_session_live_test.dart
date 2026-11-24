@@ -71,4 +71,54 @@ void main() {
       reason: '$truthOrDare does not subscribe to its own session',
     );
   });
+
+  test('in a file that builds a session gate, no ref.watch( comes after it', () {
+    // The gate's builder runs while the gate builds: a ref.watch( there is
+    // the screen's own ref, subscribed outside the screen's build. A read
+    // is watched in the screen's build above the gate, or with gate.watch.
+    final files =
+        Directory('lib/features/games')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where(
+              (file) =>
+                  file.path.endsWith('.dart') &&
+                  !file.path.endsWith('platform/shell/game_session_gate.dart') &&
+                  file.readAsStringSync().contains('GameSessionGate('),
+            )
+            .toList();
+    expect(files, isNotEmpty);
+    for (final file in files) {
+      expect(
+        watchesAfterGate(file.readAsStringSync()),
+        isFalse,
+        reason: '${file.path} calls ref.watch( after GameSessionGate(',
+      );
+    }
+  });
+
+  test('the scan finds a ref.watch( after the gate', () {
+    // The positive control: a file that would break the rule is caught.
+    expect(
+      watchesAfterGate(
+        'return GameSessionGate(builder: (_, gate) => '
+        'Text(ref.watch(partnerNameProvider)));',
+      ),
+      isTrue,
+    );
+    expect(
+      watchesAfterGate(
+        'final id = ref.watch(currentUserIdProvider);\n'
+        'return GameSessionGate(builder: (_, gate) => Text(id));',
+      ),
+      isFalse,
+    );
+  });
+}
+
+/// Whether `ref.watch(` appears anywhere after the first `GameSessionGate(`
+/// in [source].
+bool watchesAfterGate(String source) {
+  final gate = source.indexOf('GameSessionGate(');
+  return gate >= 0 && source.indexOf('ref.watch(', gate) >= 0;
 }

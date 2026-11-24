@@ -38,13 +38,9 @@ class _TruthOrDareSessionRouterScreenState
     extends ConsumerState<TruthOrDareSessionRouterScreen> {
   String get sessionId => widget.sessionId;
 
-  /// Held from the leave being confirmed until it has gone through or
-  /// failed: a second confirm cannot end the game twice.
-  bool _leaving = false;
-
-  /// The question is open: a second tap on the sheet's row asks nothing
-  /// more.
-  bool _asking = false;
+  /// Asks once and ends once: a second tap on the sheet's row asks
+  /// nothing more, and a second confirm cannot end the game twice.
+  final GameLeaveGate _leave = GameLeaveGate();
 
   /// Leave game, from the gear of a screen of the game in play: the sheet
   /// closes, the player is asked, and the game ends for both. The partner's
@@ -54,56 +50,45 @@ class _TruthOrDareSessionRouterScreenState
   /// may have moved while the sheet was open, and the screen it was opened
   /// from replaced by the next one.
   Future<void> _leaveGame(String partnerName) async {
-    if (_leaving || _asking || !mounted) return;
-    _asking = true;
-    final bool leave;
-    try {
-      leave = await _askToLeave(partnerName);
-    } finally {
-      _asking = false;
-    }
-    if (!leave || _leaving || !mounted) return;
-
-    _leaving = true;
-    final container = ProviderScope.containerOf(context, listen: false);
-    final end = abandonTruthOrDareSessionProvider(sessionId);
-    // Cached for the app run: dropped first, so a leave that failed once is
-    // asked again, not replayed.
-    container.invalidate(end);
-    try {
-      await container.read(end.future);
-    } catch (_) {
-      _leaving = false;
-      // Nothing here is read again: the game stays as it is on screen.
-      if (mounted) {
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          const SnackBar(content: Text(GameStrings.notThrough)),
-        );
-      }
-      return;
-    }
     if (!mounted) return;
-    // Back to where the player came from; the game is not read again on
-    // the way out. With nowhere to go back to, it is read again here, and
-    // shows that it has ended.
-    final left = await Navigator.of(context).maybePop();
-    if (!left) {
-      markTruthOrDareWriteLanded(container, sessionId);
-      container.invalidate(truthOrDareSessionProvider(sessionId));
-    }
-  }
-
-  /// The sheet closed, then the question, over the game, in the game's
-  /// dark theme: true to leave.
-  Future<bool> _askToLeave(String partnerName) {
-    return askToLeaveGame(
+    final container = ProviderScope.containerOf(context, listen: false);
+    final result = await _leave.run(
       context,
       theme: truthOrDareTheme,
       title: 'Leave this game?',
       message:
           'The game ends for you and '
           '${GameStrings.partnerLabel(partnerName)}.',
+      end: () async {
+        final end = abandonTruthOrDareSessionProvider(sessionId);
+        // Cached for the app run: dropped first, so a leave that failed
+        // once is asked again, not replayed.
+        container.invalidate(end);
+        await container.read(end.future);
+      },
     );
+    switch (result) {
+      case GameLeaveResult.stayed:
+        return;
+      case GameLeaveResult.failed:
+        // Nothing here is read again: the game stays as it is on screen.
+        if (mounted) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            const SnackBar(content: Text(GameStrings.notThrough)),
+          );
+        }
+      case GameLeaveResult.left:
+        if (!mounted) return;
+        // Back to where the player came from; the game is not read again
+        // on the way out. With nowhere to go back to, it is read again
+        // here, and shows that it has ended.
+        final left = await Navigator.of(context).maybePop();
+        if (!left) {
+          gameWriteLanded(container, sessionId, [
+            truthOrDareSessionProvider(sessionId),
+          ]);
+        }
+    }
   }
 
   @override
@@ -647,23 +632,15 @@ class _InviteSentScreen extends StatefulWidget {
   State<_InviteSentScreen> createState() => _InviteSentScreenState();
 }
 
-class _InviteSentScreenState extends State<_InviteSentScreen> {
+class _InviteSentScreenState extends State<_InviteSentScreen>
+    with GameWriteGates<_InviteSentScreen> {
   /// The cancel. Once one went through, until the game has been read again,
-  /// Cancel invitation takes no tap: the invitation is already ended.
-  late final GameWriteGate _cancel = GameWriteGate(
+  /// Cancel invitation takes no tap: the invitation is already ended. Drawn
+  /// again once it has, and still this screen, the cancel did not take, so
+  /// the button is the player's again.
+  late final GameWriteGate _cancel = writeGate(
     rereading: () => _sessionRereading(context, widget.sessionId),
-    onChanged: () {
-      if (mounted) setState(() {});
-    },
   );
-
-  @override
-  void didUpdateWidget(_InviteSentScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Drawn again once the game has been read again, and still this
-    // screen: the cancel did not take, so the button is the player's again.
-    _cancel.settle();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -716,25 +693,16 @@ class _InvitationDecisionScreen extends StatefulWidget {
       _InvitationDecisionScreenState();
 }
 
-class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
+class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen>
+    with GameWriteGates<_InvitationDecisionScreen> {
   /// The answer being sent, one at a time ([GameWriteGate.busy] is which).
   /// Once one went through, until the game has been read again, nothing
   /// here takes a tap: Maybe later would end the game just started, and a
-  /// second accept would start it over.
-  late final GameWriteGate _answer = GameWriteGate(
+  /// second accept would start it over. Drawn again once it has, and still
+  /// the invitation, the buttons are the player's again.
+  late final GameWriteGate _answer = writeGate(
     rereading: () => _sessionRereading(context, widget.sessionId),
-    onChanged: () {
-      if (mounted) setState(() {});
-    },
   );
-
-  @override
-  void didUpdateWidget(_InvitationDecisionScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Drawn again once the game has been read again, and still the
-    // invitation: the buttons are the player's again.
-    _answer.settle();
-  }
 
   void _run(_InvitationAction action, Future<void> Function() write) {
     _answer.run(write, control: action);

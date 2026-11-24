@@ -44,6 +44,8 @@ Future<bool> askToLeaveGame(
   String stayLabel = GameStrings.stay,
   String leaveLabel = GameStrings.leaveGame,
 }) async {
+  // Gone already (the game moved on under the sheet): nothing to ask over.
+  if (!context.mounted) return false;
   // The sheet is still open over the game: closed first, so the question
   // is asked over the game, not under the sheet.
   closeRoutesAbove(context);
@@ -80,4 +82,72 @@ Future<bool> askToLeaveGame(
         ),
   );
   return leave ?? false;
+}
+
+/// What [GameLeaveGate.run] came to.
+enum GameLeaveResult {
+  /// Nothing ended: the player said Stay, or nothing was asked.
+  stayed,
+
+  /// The player confirmed and the game ended.
+  left,
+
+  /// The player confirmed and the end did not go through: say so; Leave
+  /// game can be asked again.
+  failed,
+}
+
+/// Asks once, ends once. Hold one per screen that offers Leave game.
+///
+/// While a question is open, an end is running, or an end has worked, a
+/// run asks nothing and is [GameLeaveResult.stayed]. A question that
+/// throws can be asked again; an end that throws is
+/// [GameLeaveResult.failed] and can be tried again.
+class GameLeaveGate {
+  /// The question is open: a second tap on the sheet's row asks nothing
+  /// more.
+  bool _asking = false;
+
+  /// From the leave being confirmed until it has failed -- and for good
+  /// once it has worked: a second confirm cannot end the game twice.
+  bool _leaving = false;
+
+  /// Asks from [context] (the router's own, never the screen's under the
+  /// sheet), then runs [end] when the player confirms.
+  Future<GameLeaveResult> run(
+    BuildContext context, {
+    required GameTheme theme,
+    required String title,
+    required String message,
+    String stayLabel = GameStrings.stay,
+    String leaveLabel = GameStrings.leaveGame,
+    required Future<void> Function() end,
+  }) async {
+    if (_asking || _leaving || !context.mounted) return GameLeaveResult.stayed;
+    _asking = true;
+    final bool leave;
+    try {
+      leave = await askToLeaveGame(
+        context,
+        theme: theme,
+        title: title,
+        message: message,
+        stayLabel: stayLabel,
+        leaveLabel: leaveLabel,
+      );
+    } finally {
+      _asking = false;
+    }
+    // Gone while it was asked: nothing is ended from a screen not there.
+    if (!leave || _leaving || !context.mounted) return GameLeaveResult.stayed;
+
+    _leaving = true;
+    try {
+      await end();
+    } catch (_) {
+      _leaving = false;
+      return GameLeaveResult.failed;
+    }
+    return GameLeaveResult.left;
+  }
 }

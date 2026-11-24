@@ -49,21 +49,21 @@ class TruthRevealScreen extends ConsumerStatefulWidget {
   ConsumerState<TruthRevealScreen> createState() => _TruthRevealScreenState();
 }
 
-class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
+class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen>
+    with GameWriteGates<TruthRevealScreen> {
   final TextEditingController _answerController = TextEditingController();
 
   /// The send. Once the answer went in, until the router has read the round
   /// again and shown what is next, nothing here can be tapped: the screen
-  /// above is already out of date.
-  late final GameWriteGate _send = GameWriteGate(
+  /// above is already out of date. Drawn again from above once it has, and
+  /// still this screen, the round did not move on: it is the player's
+  /// again.
+  late final GameWriteGate _send = writeGate(
     rereading:
         () => truthOrDareRoundRereading(
           ProviderScope.containerOf(context, listen: false),
           widget.sessionId,
         ),
-    onChanged: () {
-      if (mounted) setState(() {});
-    },
   );
 
   @override
@@ -72,14 +72,6 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
     // The truth lands. Once per prompt: a refresh of the round from above
     // keeps this state, so it does not sound again.
     ref.read(gameFeedbackProvider).fire(GameEvent.reveal);
-  }
-
-  @override
-  void didUpdateWidget(TruthRevealScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Drawn again from above once the round has been read again, and still
-    // this screen: the round did not move on, so it is the player's again.
-    _send.settle();
   }
 
   @override

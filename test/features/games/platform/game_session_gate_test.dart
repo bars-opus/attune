@@ -77,6 +77,7 @@ void main() {
     WidgetTester tester, {
     bool signedIn = true,
     List<ProviderOrFamily> Function()? reads,
+    List<ProviderOrFamily> Function()? retryAlso,
     Widget Function(BuildContext context, GameGate gate)? builder,
   }) async {
     useSurface(tester, phone);
@@ -92,7 +93,7 @@ void main() {
                         ? GameSessionGate(
                           sessionId: sessionId,
                           reads: reads?.call() ?? [first],
-                          retryAlso: [extraFamily],
+                          retryAlso: retryAlso?.call() ?? [extraFamily],
                           signedIn: signedIn,
                           loading: (_) => const Text('loading'),
                           signIn: (_) => const Text('sign in'),
@@ -324,5 +325,126 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('one / inner two'), findsOneWidget);
     expect(find.text('loading'), findsNothing);
+  });
+
+  testWidgets('gameWriteLanded marks and drops the reads in one call', (
+    tester,
+  ) async {
+    await pumpGate(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('one'), findsOneWidget);
+    final container = containerOf(tester);
+    final landedBefore = container.read(gameWriteLandedProvider(sessionId));
+
+    fail = true;
+    gameWriteLanded(container, sessionId, [first]);
+    expect(
+      container.read(gameWriteLandedProvider(sessionId)),
+      landedBefore + 1,
+    );
+    await tester.pumpAndSettle();
+    expect(reads, 2);
+    // Marked before the re-read: its failure is the error, not the old
+    // screen.
+    expect(find.text('error'), findsOneWidget);
+    expect(find.text('one'), findsNothing);
+  });
+
+  testWidgets('plain: an error is the error screen, busy while it is read '
+      'again by Try again', (tester) async {
+    var nameReads = 0;
+    var nameFails = true;
+    Completer<void>? holdName;
+    final name = FutureProvider<String>((ref) async {
+      nameReads++;
+      final held = holdName;
+      if (held != null) await held.future;
+      if (nameFails) throw Exception('offline');
+      return 'Ama';
+    });
+    await pumpGate(
+      tester,
+      retryAlso: () => [name],
+      builder:
+          (context, gate) => gate.when(
+            first,
+            data:
+                (value) => gate.plain(
+                  gate.watch(name),
+                  data: (partner) => Text('$value with $partner'),
+                ),
+          ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('error'), findsOneWidget);
+    expect(find.text('busy'), findsNothing);
+    expect(nameReads, 1);
+
+    nameFails = false;
+    final held = Completer<void>();
+    holdName = held;
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(nameReads, 2);
+    expect(find.text('error'), findsOneWidget);
+    expect(find.text('busy'), findsOneWidget);
+
+    held.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('one with Ama'), findsOneWidget);
+    expect(find.text('error'), findsNothing);
+  });
+
+  testWidgets('watch: a watched change builds the builder again', (
+    tester,
+  ) async {
+    final count = StateProvider<int>((ref) => 0);
+    await pumpGate(
+      tester,
+      builder: (context, gate) {
+        builds++;
+        final seen = gate.watch(count);
+        return gate.when(first, data: (value) => Text('$value $seen'));
+      },
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('one 0'), findsOneWidget);
+    final buildsBefore = builds;
+
+    containerOf(tester).read(count.notifier).state = 1;
+    await tester.pump();
+    expect(builds, buildsBefore + 1);
+    expect(find.text('one 1'), findsOneWidget);
+    // Not a read of the game: nothing was read again.
+    expect(reads, 1);
+  });
+
+  testWidgets('when: a read that is not among the gate\'s reads is a '
+      'mistake, said in debug', (tester) async {
+    await pumpGate(
+      tester,
+      builder:
+          (context, gate) => gate.when(other, data: (value) => Text(value)),
+    );
+    final error = tester.takeException();
+    expect(error, isA<AssertionError>());
+    expect('$error', contains('reads'));
+
+    // The control: the same read listed, as a family's provider or as the
+    // family, is fine.
+    final family = FutureProvider.family<String, String>(
+      (ref, id) async => 'for $id',
+    );
+    await pumpGate(
+      tester,
+      reads: () => [family],
+      builder:
+          (context, gate) =>
+              gate.when(family(sessionId), data: (value) => Text(value)),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('for s1'), findsOneWidget);
   });
 }
