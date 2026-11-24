@@ -134,13 +134,40 @@ Widget truthOrDareDarkTheme(BuildContext context, {required Widget child}) {
   );
 }
 
+/// Leave game, for the screens of a game in play.
+///
+/// The session router puts it around the flip, the partner up, the truth,
+/// the dare, watching and the result -- and nowhere else -- so the screens
+/// offer it without a constructor of theirs changing: [TruthOrDareScaffold]
+/// reads it when its gear is tapped.
+class TruthOrDareLeaveGame extends InheritedWidget {
+  const TruthOrDareLeaveGame({
+    super.key,
+    required this.onLeave,
+    required super.child,
+  });
+
+  /// Asks, and ends the game: given the context of the screen whose gear was
+  /// tapped, with the settings sheet still open over it.
+  final void Function(BuildContext screenContext) onLeave;
+
+  /// The nearest one above [context], read without depending on it: it is
+  /// only asked for when the gear is tapped.
+  static TruthOrDareLeaveGame? maybeOf(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<TruthOrDareLeaveGame>();
+
+  @override
+  bool updateShouldNotify(TruthOrDareLeaveGame oldWidget) => false;
+}
+
 /// The frame every Truth or Dare screen sits in: the games shell, in the
 /// game's red.
 ///
 /// With a round, the header reads the round over the screen's [title];
 /// without, the [title] alone. The gear opens the games' settings, with How
-/// to play in Support. There is no Leave game there: a screen that needs to
-/// ask before leaving does it through [onBack].
+/// to play in Support, and Leave game there while a game is in play (a
+/// [TruthOrDareLeaveGame] above). A screen that needs to ask before leaving
+/// for now does it through [onBack].
 ///
 /// One scaffold rather than seven hand-built ones, so the round counter,
 /// the tone and the safe-area handling cannot drift apart between screens.
@@ -192,14 +219,17 @@ class TruthOrDareScaffold extends StatelessWidget {
                 : title,
         subtitle: hasProgress ? title : null,
         onBack: onBack,
-        onSettings:
-            () => showGameSettingsSheet(
-              context,
-              definition: truthOrDareGame,
-              onHowToPlay:
-                  onHowToPlay ??
-                  () => showGameHowToPlay(context, definition: truthOrDareGame),
-            ),
+        onSettings: () {
+          final leave = TruthOrDareLeaveGame.maybeOf(context);
+          showGameSettingsSheet(
+            context,
+            definition: truthOrDareGame,
+            onHowToPlay:
+                onHowToPlay ??
+                () => showGameHowToPlay(context, definition: truthOrDareGame),
+            onLeaveGame: leave == null ? null : () => leave.onLeave(context),
+          );
+        },
         bottom:
             bottom == null
                 ? null

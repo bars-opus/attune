@@ -297,6 +297,41 @@ List<({String text, double contrast, double needed})> truthOrDareInkWhereItSits(
   return found;
 }
 
+/// The open dialog's [texts], each judged against the dialog's own surface:
+/// each is in the dialog, and each reaches 4.5:1 on it.
+void expectDialogReadable(WidgetTester tester, List<String> texts) {
+  final dialog = find.byType(Dialog);
+  expect(dialog, findsOneWidget);
+  final surface =
+      tester
+          .widgetList<Material>(
+            find.descendant(of: dialog, matching: find.byType(Material)),
+          )
+          .firstWhere(
+            (material) =>
+                material.type != MaterialType.transparency &&
+                material.color != null &&
+                material.color!.a > 0,
+          )
+          .color!;
+  expect(texts, isNotEmpty);
+  for (final text in texts) {
+    final words = find.descendant(
+      of: find.descendant(of: dialog, matching: find.text(text)),
+      matching: find.byType(RichText),
+    );
+    expect(words, findsOneWidget, reason: text);
+    final ink =
+        tester.widget<RichText>(words).text.style?.color ??
+        const Color(0xFF000000);
+    expect(
+      contrast(Color.alphaBlend(ink, surface), surface),
+      greaterThanOrEqualTo(4.5),
+      reason: '"$text" on the dialog',
+    );
+  }
+}
+
 /// Round 3 of 10's truth for user-a, partner A, in Connecting.
 TruthRevealScreen truthOnRound({
   String partnerName = 'Ama',

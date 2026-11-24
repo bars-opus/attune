@@ -55,6 +55,89 @@ class _TruthOrDareSessionRouterScreenState
     container.invalidate(truthOrDareSessionRoundsProvider(sessionId));
   }
 
+  /// Held from the leave being confirmed until it has gone through or
+  /// failed: a second confirm cannot end the game twice.
+  bool _leaving = false;
+
+  /// The question is open: a second tap on the sheet's row asks nothing
+  /// more.
+  bool _asking = false;
+
+  /// Leave game, from the gear of a screen of the game in play: the sheet
+  /// closes, the player is asked, and the game ends for both. The partner's
+  /// router shows the game has ended on its live update.
+  Future<void> _leaveGame(BuildContext screenContext, String partnerName) async {
+    if (_leaving || _asking) return;
+    _asking = true;
+    // The sheet is still open over the screen: closed first, so the
+    // question is asked over the game, not under the sheet.
+    final route = ModalRoute.of(screenContext);
+    if (route != null && !route.isCurrent) {
+      Navigator.of(screenContext).popUntil((other) => other == route);
+    }
+    // One answer: a second tap in the same frame would pop this screen.
+    var answered = false;
+    void answer(BuildContext dialogContext, bool leave) {
+      if (answered) return;
+      answered = true;
+      Navigator.pop(dialogContext, leave);
+    }
+
+    final leave = await showDialog<bool>(
+      context: screenContext,
+      // In the game's dark theme: this context is above the backdrop, so the
+      // dialog would otherwise be light in a light app.
+      builder:
+          (dialogContext) => truthOrDareDarkTheme(
+            dialogContext,
+            child: AlertDialog(
+              title: const Text('Leave this game?'),
+              content: Text(
+                'The game ends for you and '
+                '${GameStrings.partnerLabel(partnerName)}.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => answer(dialogContext, false),
+                  child: const Text('Stay'),
+                ),
+                TextButton(
+                  onPressed: () => answer(dialogContext, true),
+                  child: const Text(GameStrings.leaveGame),
+                ),
+              ],
+            ),
+          ),
+    );
+    _asking = false;
+    if (leave != true || _leaving || !mounted) return;
+
+    _leaving = true;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final end = abandonTruthOrDareSessionProvider(sessionId);
+    // Cached for the app run: dropped first, so a leave that failed once is
+    // asked again, not replayed.
+    container.invalidate(end);
+    try {
+      await container.read(end.future);
+    } catch (_) {
+      _leaving = false;
+      // Nothing here is read again: the game stays as it is on screen.
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(
+          context,
+        )?.showSnackBar(const SnackBar(content: Text(_notThrough)));
+      }
+      return;
+    }
+    if (!mounted) return;
+    // Back to where the player came from; the game is not read again on
+    // the way out. With nowhere to go back to, it is read again here, and
+    // shows that it has ended.
+    final left = await Navigator.of(context).maybePop();
+    if (!left) container.invalidate(truthOrDareSessionProvider(sessionId));
+  }
+
   @override
   Widget build(BuildContext context) {
     // Refreshes what this screen reads whenever the partner acts. Without
@@ -242,17 +325,30 @@ class _TruthOrDareSessionRouterScreenState
                   skipError: _roundsShown,
                   loading: () => const _LoadingScreen(),
                   error: (_, __) => error(roundsAsync),
-                  data:
-                      (rounds) => _buildActiveFlow(
-                        context: context,
-                        ref: ref,
-                        session: session,
-                        rounds: rounds,
-                        members: members,
-                        currentUserId: userId,
-                        isPartnerA: isPartnerA,
-                        partnerName: resolvedPartnerName,
-                      ),
+                  data: (rounds) {
+                    final flow = _buildActiveFlow(
+                      context: context,
+                      ref: ref,
+                      session: session,
+                      rounds: rounds,
+                      members: members,
+                      currentUserId: userId,
+                      isPartnerA: isPartnerA,
+                      partnerName: resolvedPartnerName,
+                    );
+                    // Leave game, in the gear's settings, while the game is
+                    // in play: not at its end.
+                    final inPlay =
+                        session.status == 'active' &&
+                        session.currentRound <= session.totalRounds;
+                    if (!inPlay) return flow;
+                    return TruthOrDareLeaveGame(
+                      onLeave:
+                          (screenContext) =>
+                              _leaveGame(screenContext, resolvedPartnerName),
+                      child: flow,
+                    );
+                  },
                 );
               },
             );
