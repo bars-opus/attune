@@ -432,5 +432,5 @@ void roundAnswers(MockTruthOrDareRepository repository) {
   ).thenAnswer((_) async {});
   when(
     () => repository.useSkip(any(), any(), any()),
-  ).thenAnswer((_) async {});
+  ).thenAnswer((_) async => true);
 }

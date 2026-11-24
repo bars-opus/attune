@@ -919,7 +919,7 @@ void main() {
     });
 
     testWidgets('two taps on the swap make one request', (tester) async {
-      final skip = Completer<void>();
+      final skip = Completer<bool>();
       when(
         () => repository.useSkip(any(), any(), any()),
       ).thenAnswer((_) => skip.future);
@@ -931,7 +931,7 @@ void main() {
       await tester.pump();
       verify(() => repository.useSkip(any(), any(), any())).called(1);
 
-      skip.complete();
+      skip.complete(true);
       await tester.pumpAndSettle();
       expect(held.swaps, hasLength(1));
       held.swaps.single.complete();

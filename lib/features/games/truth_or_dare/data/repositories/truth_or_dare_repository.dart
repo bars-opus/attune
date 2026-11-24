@@ -557,17 +557,27 @@ class TruthOrDareRepository {
   // Skip Mechanic (private — atomic increment)
   // ============================================================
 
-  Future<void> useSkip(String sessionId, String userId, bool isPartnerA) async {
+  /// Spends the player's one swap in the game. True when the server took
+  /// it; false when it refused -- the swap already used, or the game not in
+  /// play -- which it says by raising 'skip_unavailable'. Any other failure
+  /// is thrown.
+  Future<bool> useSkip(String sessionId, String userId, bool isPartnerA) async {
     final field = isPartnerA ? 'skips_used_a' : 'skips_used_b';
 
-    await _supabase.rpc(
-      'increment_skip_count',
-      params: {
-        'p_session_id': sessionId,
-        'p_user_id': userId,
-        'p_field': field,
-      },
-    );
+    try {
+      final taken = await _supabase.rpc(
+        'increment_skip_count',
+        params: {
+          'p_session_id': sessionId,
+          'p_user_id': userId,
+          'p_field': field,
+        },
+      );
+      return taken != false;
+    } on PostgrestException catch (error) {
+      if (error.message.contains('skip_unavailable')) return false;
+      rethrow;
+    }
   }
 
   // ============================================================

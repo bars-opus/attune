@@ -130,11 +130,24 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
     try {
       // Use skip (atomic increment)
       final repository = container.read(truthOrDareRepositoryProvider);
-      await repository.useSkip(
+      final taken = await repository.useSkip(
         widget.sessionId,
         container.read(currentUserIdProvider)!,
         widget.isPartnerA,
       );
+      if (!taken) {
+        // Refused: the swap was used already (the read of it failed, so it
+        // was offered without knowing). Nothing is written; the dare stays,
+        // and the swap is said to be used rather than to have failed.
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+            _isSwapping = false;
+            _isSkipUsed = true;
+          });
+        }
+        return;
+      }
 
       // Get a new Truth question (same tone). The draw is cached by tone,
       // kind and session, so it is dropped first: a cached truth would be
