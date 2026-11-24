@@ -12,6 +12,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/card_fl
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -607,6 +608,164 @@ void main() {
     expect(find.text('Continue to Truth →'), findsNothing);
     final router = GoRouter.of(tester.element(find.byType(CardFlipScreen)));
     expect(router.routerDelegate.currentConfiguration.uri.toString(), '/');
+  });
+
+  testWidgets('turning the card counts as having seen the tutorial', (
+    tester,
+  ) async {
+    final round = ValueNotifier(3);
+    addTearDown(round.dispose);
+    await pump(
+      tester,
+      stored: const {},
+      screen: ValueListenableBuilder<int>(
+        valueListenable: round,
+        builder:
+            (context, number, _) =>
+                flip(key: ValueKey(number), roundNumber: number),
+      ),
+    );
+    // The control: a first-time player is shown the tutorial.
+    expect(find.text(firstStep), findsOneWidget);
+
+    // They do what it says, rather than Skip or Got it.
+    await tester.tap(card());
+    await tester.pumpAndSettle();
+    verifyRoundsSaved(1);
+
+    // Their next turn: a fresh screen, as the router builds one.
+    round.value = 5;
+    await tester.pumpAndSettle();
+    expect(find.text('?'), findsOneWidget);
+    expect(find.text(firstStep), findsNothing);
+    expect(find.byType(GameCoachBubble), findsNothing);
+  });
+
+  testWidgets('reduce motion switched on mid-turn lands the card and saves '
+      'the round once', (tester) async {
+    final reduce = ValueNotifier(false);
+    addTearDown(reduce.dispose);
+    await pump(
+      tester,
+      reduceMotion: false,
+      screen: ValueListenableBuilder<bool>(
+        valueListenable: reduce,
+        builder:
+            (context, on, _) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: on),
+              child: flip(),
+            ),
+      ),
+    );
+
+    await tester.tap(card());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    // The control: mid-turn, nothing saved yet.
+    expect(tester.binding.transientCallbackCount, greaterThan(0));
+    verifyNoRoundSaved();
+
+    reduce.value = true;
+    await tester.pumpAndSettle();
+
+    expect(find.text('TRUTH'), findsOneWidget);
+    verifyRoundsSaved(1);
+  });
+
+  testWidgets('leaving mid-turn saves nothing', (tester) async {
+    final leave = ValueNotifier(false);
+    addTearDown(leave.dispose);
+    await pump(
+      tester,
+      reduceMotion: false,
+      screen: ValueListenableBuilder<bool>(
+        valueListenable: leave,
+        builder:
+            (context, gone, _) =>
+                gone ? const Scaffold(body: Text('elsewhere')) : flip(),
+      ),
+    );
+
+    await tester.tap(card());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    // The control: the prompt was drawn before the player left.
+    expect(draws(), 1);
+
+    leave.value = true;
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.text('elsewhere'), findsOneWidget);
+    expect(find.byType(CardFlipScreen), findsNothing);
+    verifyNoRoundSaved();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a save that fails reads the rounds again, in case it landed', (
+    tester,
+  ) async {
+    when(
+      () => repository.createRoundForTurn(
+        sessionId: any(named: 'sessionId'),
+        roundNumber: any(named: 'roundNumber'),
+        activePartnerId: any(named: 'activePartnerId'),
+        questionData: any(named: 'questionData'),
+      ),
+    ).thenThrow(Exception('the answer was lost'));
+    when(
+      () => repository.getSessionRounds(any()),
+    ).thenAnswer((_) async => const []);
+    await pump(tester);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(CardFlipScreen)),
+    );
+    await container.read(truthOrDareSessionRoundsProvider('s1').future);
+    verify(() => repository.getSessionRounds('s1')).called(1);
+
+    await tester.tap(card());
+    await tester.pumpAndSettle();
+    await container.read(truthOrDareSessionRoundsProvider('s1').future);
+
+    // Read again: a round that did land would bring its prompt, not a
+    // second card for the same round. This one found nothing, so the
+    // player is told and can try again.
+    verify(() => repository.getSessionRounds('s1')).called(1);
+    expect(find.text(failed), findsOneWidget);
+    expect(find.text('?'), findsOneWidget);
+  });
+
+  testWidgets('a screen reader hears what the card landed on, and is not '
+      'offered a tap the card will not take', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester, reduceMotion: false);
+
+    // The control: face down and ready, the card can be tapped and says so.
+    final ready = tester.getSemantics(
+      find.bySemanticsLabel(RegExp('face down')),
+    );
+    expect(ready.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    expect(ready.label, contains('Tap to turn it'));
+
+    await tester.tap(card());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    // Turning, still face down: no tap, and no word of one.
+    final busy = tester.getSemantics(
+      find.bySemanticsLabel(RegExp('face down')),
+    );
+    expect(busy.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+    expect(busy.label, isNot(contains('Tap')));
+
+    await tester.pumpAndSettle();
+
+    final verdict = tester.getSemantics(find.bySemanticsLabel('A truth'));
+    expect(
+      verdict.getSemanticsData().hasFlag(SemanticsFlag.isLiveRegion),
+      isTrue,
+    );
+    semantics.dispose();
   });
 
   testWidgets('the card is 220 by 300 on a phone', (tester) async {

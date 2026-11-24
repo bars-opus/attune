@@ -1,5 +1,6 @@
 // lib/features/games/truth_or_dare/presentation/screens/card_flip_screen.dart
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:attune/core/ui/motion/reduce_motion.dart';
@@ -90,6 +91,11 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
       _busy = true;
       _failed = false;
     });
+    // Doing what the tutorial says counts as having seen it. Skip and Got
+    // it are not the only ways out: a player who taps the card is on the
+    // prompt half a second later, and would otherwise be shown the
+    // tutorial again on every turn.
+    unawaited(ref.read(gameCoachStoreProvider).markSeen('truth_or_dare'));
 
     // Decide: the kind, and a prompt of that kind. The prompt provider is
     // cached by tone, kind and session, so without the invalidate a second
@@ -120,7 +126,9 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
       try {
         await _turn.forward(from: 0).orCancel;
       } on TickerCanceled {
-        return;
+        // Stopped by leaving (unmounted: nothing more to do) or by reduce
+        // motion switched on mid-turn, which put the card face up at
+        // once: that turn has landed.
       }
     }
     if (!mounted) return;
@@ -131,7 +139,9 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
         .fire(kind == 'dare' ? GameEvent.dare : GameEvent.truth);
     try {
       // One key object for both calls: it holds a Map, which is equal only
-      // to itself. Invalidated first so a failed save can be tried again.
+      // to itself, so each turn's key is new and the member never cached.
+      // The invalidate guards against the key ever becoming stable -- a
+      // cached failure would then answer every retry without asking.
       final round = (
         sessionId: widget.sessionId,
         roundNumber: widget.roundNumber,
@@ -141,6 +151,12 @@ class _CardFlipScreenState extends ConsumerState<CardFlipScreen>
       ref.invalidate(createTruthOrDareRoundProvider(round));
       await ref.read(createTruthOrDareRoundProvider(round).future);
     } catch (_) {
+      // The insert may have reached the server and only its answer been
+      // lost. Reading the rounds again lets a round that did land bring its
+      // prompt, rather than a retry saving the same round a second time.
+      if (mounted) {
+        ref.invalidate(truthOrDareSessionRoundsProvider(widget.sessionId));
+      }
       _fail();
       return;
     }
@@ -314,7 +330,12 @@ class _CardBack extends StatelessWidget {
       onTap: onTap,
       radius: 22,
       depth: 8,
-      semanticLabel: 'The card, face down. Tap to turn it.',
+      // A card that cannot be tapped (while one is turning) does not offer
+      // to be.
+      semanticLabel:
+          onTap == null
+              ? 'The card, face down.'
+              : 'The card, face down. Tap to turn it.',
       padding: const EdgeInsets.all(12),
       child: _CardFrame(
         color: GameColors.truthOrDare,
@@ -345,39 +366,46 @@ class _CardFace extends StatelessWidget {
     final palette = TruthOrDarePalette.of(context);
     final accent = palette.accentFor(kind);
     final isDare = kind == 'dare';
-    return GameTile(
-      color: palette.surfaceFor(kind),
-      // The shadow in the kind's colour: a dark shadow under a dark face
-      // would not show on the ground.
-      shadowColor: accent,
-      radius: 22,
-      depth: 8,
-      semanticLabel: isDare ? 'A dare' : 'A truth',
-      padding: const EdgeInsets.all(12),
-      child: _CardFrame(
-        color: accent,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isDare
-                  ? Icons.local_fire_department_rounded
-                  : Icons.psychology_alt_rounded,
-              size: 64,
-              color: accent,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              isDare ? 'DARE' : 'TRUTH',
-              style: TextStyle(
+    // A live region, so a screen reader announces the verdict as the card
+    // lands; the tile's own semantics are replaced by it.
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: isDare ? 'A dare' : 'A truth',
+      excludeSemantics: true,
+      child: GameTile(
+        color: palette.surfaceFor(kind),
+        // The shadow in the kind's colour: a dark shadow under a dark face
+        // would not show on the ground.
+        shadowColor: accent,
+        radius: 22,
+        depth: 8,
+        padding: const EdgeInsets.all(12),
+        child: _CardFrame(
+          color: accent,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isDare
+                    ? Icons.local_fire_department_rounded
+                    : Icons.psychology_alt_rounded,
+                size: 64,
                 color: accent,
-                fontSize: 44,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2,
-                height: 1,
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                isDare ? 'DARE' : 'TRUTH',
+                style: TextStyle(
+                  color: accent,
+                  fontSize: 44,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 2,
+                  height: 1,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
