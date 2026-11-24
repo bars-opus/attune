@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/shell/game_content_width.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
@@ -60,8 +61,44 @@ List<Override> routerOverrides(
   gameSessionLiveProvider.overrideWith((_, __) => const Stream<void>.empty()),
 ];
 
-/// The prompt list's two decks: mine has a shared truth and a private
-/// dare unless [mine] reads it otherwise; the partner, named
+/// Short prompts for [promptsInEveryTone], one per tone.
+const Map<String, String> _promptFor = {
+  'connecting': 'What is a small thing I do that you love?',
+  'romantic': 'Tell me about the first time you missed me.',
+  'playful': 'Plan our next date in under a minute, out loud.',
+  'spicy': 'Whisper what you would like later tonight.',
+  'intimate': 'What do you want more of, just the two of us?',
+};
+
+/// One of my prompts in each tone, in the order the tones are offered:
+/// truths and dares in turn, the last two private. Each tone's chip is
+/// drawn, so each tone's colour is judged where it sits.
+List<CustomTruthOrDareQuestion> promptsInEveryTone() => [
+  for (final (index, tone) in truthOrDareTones.indexed)
+    customTruthOrDarePrompt(
+      id: 'c${index + 1}',
+      questionType: index.isEven ? 'truth' : 'dare',
+      content: _promptFor[tone.id]!,
+      tone: tone.id,
+      isPrivate: index >= truthOrDareTones.length - 2,
+      timesUsed: index,
+    ),
+];
+
+/// A finished game in each tone, newest first.
+List<Map<String, dynamic>> historyInEveryTone() => [
+  for (final (index, tone) in truthOrDareTones.indexed)
+    truthOrDareHistoryRow(
+      id: 'h${index + 1}',
+      tone: tone.id,
+      on: DateTime(2026, 11, 14 - index * 3, 20),
+      truths: 6 - index,
+      dares: 4 + index,
+    ),
+];
+
+/// The prompt list's two decks: mine has a prompt in each tone unless
+/// [mine] reads it otherwise; the partner, named
 /// [partnerName], has shared nothing. [repository] answers the writes.
 List<Override> promptListOverrides({
   String? partnerName = 'Ama',
@@ -73,20 +110,7 @@ List<Override> promptListOverrides({
   ),
   currentUserIdProvider.overrideWithValue('user-a'),
   myCustomTruthOrDareQuestionsProvider.overrideWith(
-    (_) async =>
-        mine != null
-            ? await mine()
-            : [
-              customTruthOrDarePrompt(),
-              customTruthOrDarePrompt(
-                id: 'c2',
-                questionType: 'dare',
-                content: 'Plan our next date in under a minute, out loud.',
-                tone: 'playful',
-                isPrivate: true,
-                timesUsed: 1,
-              ),
-            ],
+    (_) async => mine != null ? await mine() : promptsInEveryTone(),
   ),
   partnerCustomTruthOrDareQuestionsProvider.overrideWith((_) async => const []),
   partnerNameProvider.overrideWith((_) async => partnerName),
@@ -123,16 +147,7 @@ Map<String, TruthOrDareShellScreen> truthOrDareShellScreens() => {
         () => [
           currentUserIdProvider.overrideWithValue('user-a'),
           truthOrDareSessionHistoryProvider.overrideWith(
-            (_) async => [
-              truthOrDareHistoryRow(),
-              truthOrDareHistoryRow(
-                id: 'h2',
-                tone: 'romantic',
-                on: DateTime(2026, 11, 2, 21),
-                truths: 5,
-                dares: 5,
-              ),
-            ],
+            (_) async => historyInEveryTone(),
           ),
         ],
     then: null,

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
@@ -135,7 +138,21 @@ void main() {
       tester.getTopLeft(find.byType(LinearProgressIndicator)).dy,
       greaterThan(tester.getBottomLeft(find.text('Round 3 of 10')).dy),
     );
-    expect(find.byType(Opacity), findsNothing);
+    // The track is drawn without an Opacity widget. The control: the
+    // track itself is found inside the scaffold, so the search below runs
+    // over it.
+    final scaffold = find.byType(TruthOrDareScaffold);
+    expect(
+      find.descendant(
+        of: scaffold,
+        matching: find.byType(LinearProgressIndicator),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: scaffold, matching: find.byType(Opacity)),
+      findsNothing,
+    );
   });
 
   testWidgets('without a round, the header is the screen\'s title alone', (
@@ -242,6 +259,13 @@ void main() {
       ]),
     );
   });
+  test('the history and the prompts hold a game and a prompt in every '
+      'tone', () {
+    expect(truthOrDareTones, isNotEmpty);
+    final tones = {for (final tone in truthOrDareTones) tone.id};
+    expect({for (final row in historyInEveryTone()) row['tone']}, tones);
+    expect({for (final prompt in promptsInEveryTone()) prompt.tone}, tones);
+  });
   for (final (themeName, theme, name, screen) in [
     for (final themed in lightApps.entries)
       for (final screen in screens.entries)
@@ -253,6 +277,13 @@ void main() {
 
       final all = truthOrDareInkWhereItSits(tester);
       expect(all, isNotEmpty);
+      // A list taller than the phone is judged again at its end, where
+      // the rows the first look did not build are.
+      if (name == 'past_games' || name == 'prompt_list') {
+        await tester.drag(find.byType(ListView), const Offset(0, -2000));
+        await tester.pumpAndSettle();
+        all.addAll(truthOrDareInkWhereItSits(tester));
+      }
       // The chosen tab's label is drawn on the tab bar's white pill, which
       // the tab bar paints itself, out of the helper's sight: it is judged
       // against the pill instead.
@@ -274,6 +305,17 @@ void main() {
                 .style!
                 .color!;
         expect(contrast(mine, GameTheme.onGround), greaterThan(4.5));
+      }
+      // Every tone's chip is among the words judged: each tone's colour is
+      // a different contrast, and the faintest must be seen to be caught.
+      if (name == 'past_games' || name == 'prompt_list') {
+        for (final tone in truthOrDareTones) {
+          expect(
+            all.where((piece) => piece.text.endsWith(tone.label)),
+            isNotEmpty,
+            reason: '${tone.label} chip',
+          );
+        }
       }
       // The control: the top of the body is on the red, where the
       // ground's contrast would not hold.
@@ -529,5 +571,239 @@ void main() {
     verify(() => repository.updateCustomQuestionPrivacy('c1', true)).called(2);
     verify(() => repository.updateCustomQuestionPrivacy('c1', false)).called(1);
     expect(isPrivate, isTrue);
+  });
+
+  group('the prompt form\'s choices', () {
+    /// The form pushed over a host page, with a repository that saves.
+    Future<MockTruthOrDareRepository> pumpForm(
+      WidgetTester tester, {
+      ThemeData? theme,
+    }) async {
+      useSurface(tester, phone);
+      final repository = MockTruthOrDareRepository();
+      when(
+        () => repository.createCustomQuestion(
+          userId: any(named: 'userId'),
+          questionType: any(named: 'questionType'),
+          content: any(named: 'content'),
+          tone: any(named: 'tone'),
+          isPrivate: any(named: 'isPrivate'),
+        ),
+      ).thenAnswer((_) async => customTruthOrDarePrompt());
+      await tester.pumpWidget(
+        gameHost(
+          pushedOverHost(const CustomTruthOrDareCreateScreen()),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          theme: theme,
+          overrides: [
+            truthOrDareRepositoryProvider.overrideWithValue(repository),
+            currentUserIdProvider.overrideWithValue('user-a'),
+          ],
+        ),
+      );
+      await tester.tap(find.text('host'));
+      await tester.pumpAndSettle();
+      return repository;
+    }
+
+    testWidgets('the chosen type, tone and privacy are what is saved', (
+      tester,
+    ) async {
+      // The control is 'Save question enables as the player types', which
+      // saves the defaults: a truth, Connecting, private.
+      final repository = await pumpForm(tester);
+
+      await tester.tap(find.text('🎯 Dare'));
+      await tester.tap(find.text('🔥 Spicy'));
+      await tester.tap(find.byType(Switch));
+      await tester.pump();
+      expect(find.text('Shared with your partner'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Sing me one line.');
+      await tester.pump();
+      await tester.tap(find.text('Save question'));
+      await tester.pumpAndSettle();
+
+      verify(
+        () => repository.createCustomQuestion(
+          userId: 'user-a',
+          questionType: 'dare',
+          content: 'Sing me one line.',
+          tone: 'spicy',
+          isPrivate: false,
+        ),
+      ).called(1);
+    });
+
+    testWidgets('a choice can be made through the semantics tree', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpForm(tester);
+
+      final intimate = find.semantics.byLabel('🌙 Intimate');
+      final connecting = find.semantics.byLabel('💙 Connecting');
+      // The control: Connecting starts chosen, Intimate does not.
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('💙 Connecting')),
+        containsSemantics(isSelected: true, isButton: true),
+      );
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('🌙 Intimate')),
+        containsSemantics(isSelected: false, isButton: true),
+      );
+      expect(connecting, findsOne);
+
+      tester.semantics.tap(intimate);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('🌙 Intimate')),
+        containsSemantics(isSelected: true),
+      );
+      expect(
+        tester.getSemantics(find.bySemanticsLabel('💙 Connecting')),
+        containsSemantics(isSelected: false),
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('every choice is at least 48 tall', (tester) async {
+      await pumpForm(tester);
+      final labels = [
+        '🗣 Truth',
+        '🎯 Dare',
+        for (final tone in truthOrDareTones) '${tone.emoji} ${tone.label}',
+      ];
+      expect(labels, isNotEmpty);
+      for (final label in labels) {
+        final pill = find.ancestor(
+          of: find.text(label),
+          matching: find.byType(AnimatedContainer),
+        );
+        expect(pill, findsOneWidget, reason: label);
+        expect(
+          tester.getSize(pill).height,
+          greaterThanOrEqualTo(48),
+          reason: label,
+        );
+      }
+    });
+
+    testWidgets('the cursor and the selection are the game\'s white, in a '
+        'light app', (tester) async {
+      await pumpForm(tester, theme: AppTheme.lightTheme);
+      // Focused: a field shows its selection colour only then.
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      final field = tester.widget<EditableText>(find.byType(EditableText));
+      // The control: the app's own cursor is not white, so a field that
+      // followed it would fail here.
+      expect(
+        AppTheme.lightTheme.colorScheme.primary,
+        isNot(GameTheme.onGround),
+      );
+      expect(field.cursorColor, GameTheme.onGround);
+      expect(field.selectionColor?.withValues(alpha: 1), GameTheme.onGround);
+    });
+  });
+
+  group('the waiting mark is white, whatever the tone', () {
+    for (final name in ['invite_sent', 'partner_up']) {
+      testWidgets(name, (tester) async {
+        await pumpTruthOrDareScreen(tester, truthOrDareShellScreens()[name]!);
+        // Under reduced motion the mark is a still icon.
+        final mark = find.descendant(
+          of: find.byType(TruthOrDareWaitingMark),
+          matching: find.byType(Icon),
+        );
+        expect(mark, findsOneWidget);
+        expect(tester.widget<Icon>(mark).color, GameTheme.onGround);
+      });
+    }
+  });
+
+  group('a prompt\'s menu', () {
+    testWidgets('a write in flight shows a ring that holds still under '
+        'reduced motion', (tester) async {
+      final repository = MockTruthOrDareRepository();
+      final write = Completer<void>();
+      when(
+        () => repository.updateCustomQuestionPrivacy(any(), any()),
+      ).thenAnswer((_) => write.future);
+      await pumpTruthOrDareScreen(tester, (
+        build: () => const CustomTruthOrDareListScreen(),
+        overrides:
+            () => promptListOverrides(
+              repository: repository,
+              mine: () async => [customTruthOrDarePrompt()],
+            ),
+        then: null,
+      ));
+      // The control: no ring before the write.
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      await tester.tap(find.byTooltip('Question actions'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Make private'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final ring = tester.widget<CircularProgressIndicator>(
+        find.byType(CircularProgressIndicator),
+      );
+      expect(ring.value, isNotNull);
+
+      write.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('Delete is red, and readable on the dark menu', (tester) async {
+      await pumpTruthOrDareScreen(tester, (
+        build: () => const CustomTruthOrDareListScreen(),
+        overrides:
+            () => promptListOverrides(
+              mine: () async => [customTruthOrDarePrompt()],
+            ),
+        then: null,
+      ));
+      await tester.tap(find.byTooltip('Question actions'));
+      await tester.pumpAndSettle();
+
+      Color inkOf(String text) =>
+          tester
+              .widget<RichText>(
+                find.descendant(
+                  of: find.text(text),
+                  matching: find.byType(RichText),
+                ),
+              )
+              .text
+              .style!
+              .color!;
+      final menu = tester
+          .widgetList<Material>(
+            find.ancestor(
+              of: find.text('Delete'),
+              matching: find.byType(Material),
+            ),
+          )
+          .firstWhere(
+            (material) =>
+                material.type != MaterialType.transparency &&
+                material.color != null &&
+                material.color!.a > 0,
+          );
+      final surface = menu.color!;
+      expect(surface.computeLuminance(), lessThan(0.05));
+
+      final red = inkOf('Delete');
+      // The control: the other item is the menu's plain ink, not red.
+      expect(inkOf('Make private'), isNot(red));
+      expect(red.r, greaterThan(red.g + 0.2));
+      expect(red.r, greaterThan(red.b + 0.2));
+      expect(contrast(red, surface), greaterThan(4.5));
+    });
   });
 }

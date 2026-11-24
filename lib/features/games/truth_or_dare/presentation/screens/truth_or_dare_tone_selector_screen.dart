@@ -83,7 +83,7 @@ class _TruthOrDareToneSelectorScreenState
           Gap(Spacing.xs.h),
           Text(
             'You can pick a different tone next time.',
-            style: textTheme.bodySmall?.copyWith(color: palette.mutedInk),
+            style: textTheme.bodySmall?.copyWith(color: palette.ink),
           ),
           Gap(Spacing.lg.h),
           ...truthOrDareTones.map((tone) {

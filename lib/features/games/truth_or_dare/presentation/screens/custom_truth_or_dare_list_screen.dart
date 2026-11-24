@@ -184,9 +184,11 @@ class _PromptDeck extends StatelessWidget {
   Widget build(BuildContext context) {
     return questions.when(
       loading:
-          () => const Center(
+          () => Center(
             // Holds still under reduced motion, unlike a spinner.
-            child: TruthOrDareWaitingMark(),
+            child: TruthOrDareWaitingMark(
+              color: TruthOrDarePalette.of(context).ink,
+            ),
           ),
       error:
           (_, __) => const _DeckMessage(

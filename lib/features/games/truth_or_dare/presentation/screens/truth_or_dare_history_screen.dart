@@ -40,9 +40,9 @@ class _TruthOrDareHistoryScreenState
         },
         child: historyAsync.when(
           loading:
-              () => const Center(
+              () => Center(
                 // Holds still under reduced motion, unlike a spinner.
-                child: TruthOrDareWaitingMark(),
+                child: TruthOrDareWaitingMark(color: palette.ink),
               ),
           error:
               (_, __) => const _HistoryMessage(
@@ -146,7 +146,11 @@ class _TruthOrDareHistoryScreenState
   }
 }
 
-/// A small label in [color], on a faint fill of it.
+/// A small label on a faint fill of [color], with a dot of it.
+///
+/// The words are white, not [color]: on the dark panel the faintest tone,
+/// Intimate's violet, fell under 4.5:1 at this size. The colour is still
+/// what tells the chips apart.
 class _Chip extends StatelessWidget {
   const _Chip({required this.label, required this.color});
 
@@ -161,12 +165,23 @@ class _Chip extends StatelessWidget {
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: TruthOrDarePalette.of(context).ink,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -69,9 +69,10 @@ class TruthOrDareSessionRouterScreen extends ConsumerWidget {
               data: (members) {
                 final isPartnerA = userId == members.userA;
                 final isInitiator = userId == session.initiatorId;
-                // The stand-in the embedded screens are handed today; each
-                // shows it as "your partner" through
-                // GameStrings.partnerLabel, which knows it as no name.
+                // The stand-in the embedded screens are still handed: they
+                // show it as it is until Tasks 5 and 6 move them onto
+                // GameStrings.partnerLabel, and the literal goes then. The
+                // router's own screens below already show "your partner".
                 final resolvedPartnerName = partnerName ?? 'Partner';
 
                 if (session.status == 'invited') {
@@ -388,7 +389,10 @@ class _WaitingForRevealScreen extends StatelessWidget {
         message:
             '$partner is about to flip the card and see '
             'whether they got a truth or a dare.',
-        below: const TruthOrDareWaitingMark(),
+        // White: with no tone handed down, the mark would take Playful's.
+        below: TruthOrDareWaitingMark(
+          color: TruthOrDarePalette.of(context).ink,
+        ),
       ),
     );
   }
@@ -414,7 +418,10 @@ class _InviteSentScreen extends StatelessWidget {
       child: _Message(
         icon: Icons.send_rounded,
         title: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
-        below: const TruthOrDareWaitingMark(),
+        // White: with no tone handed down, the mark would take Playful's.
+        below: TruthOrDareWaitingMark(
+          color: TruthOrDarePalette.of(context).ink,
+        ),
       ),
     );
   }
@@ -480,8 +487,13 @@ class _LoadingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // The breathing mark, not a spinner: it holds still under reduced
     // motion, as everything else in the games does.
-    return const TruthOrDareScaffold(
-      child: Center(child: TruthOrDareWaitingMark()),
+    return TruthOrDareScaffold(
+      child: Center(
+        // White: with no tone handed down, the mark would take Playful's.
+        child: TruthOrDareWaitingMark(
+          color: TruthOrDarePalette.of(context).ink,
+        ),
+      ),
     );
   }
 }

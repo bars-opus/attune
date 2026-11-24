@@ -1,4 +1,5 @@
 // lib/features/games/truth_or_dare/presentation/widgets/custom_truth_or_dare_card.dart
+import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
@@ -40,6 +41,11 @@ class CustomTruthOrDareCard extends ConsumerStatefulWidget {
 
 enum _PromptAction { privacy, delete, report }
 
+/// Delete's red on the dark menu: Material's red A100. The app's error red,
+/// #C62828, is too dark to read on this ground; this one reaches well over
+/// 4.5:1 on it.
+const Color _deleteRed = Color(0xFFFF8A80);
+
 class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
   bool _busy = false;
 
@@ -64,9 +70,10 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
   ) async {
     if (_busy) return;
     setState(() => _busy = true);
+    var written = false;
     try {
       await write();
-      onSuccess?.call();
+      written = true;
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -77,6 +84,9 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+    // Outside the try: a throw from the parent's callback is the parent's,
+    // not a write that failed.
+    if (written) onSuccess?.call();
   }
 
   Future<void> _delete() async {
@@ -198,11 +208,17 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
                 ),
               ),
               if (_busy)
-                const Padding(
-                  padding: EdgeInsets.all(14),
+                Padding(
+                  padding: const EdgeInsets.all(14),
                   child: SizedBox.square(
                     dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                    // Under reduced motion it holds still, as a ring with a
+                    // gap, as the games' white button does.
+                    child: CircularProgressIndicator(
+                      value: reduceMotionOf(context) ? 0.75 : null,
+                      strokeWidth: 2,
+                      color: palette.ink,
+                    ),
                   ),
                 )
               else
@@ -241,7 +257,10 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
                                   ),
                                   const PopupMenuItem(
                                     value: _PromptAction.delete,
-                                    child: Text('Delete'),
+                                    child: Text(
+                                      'Delete',
+                                      style: TextStyle(color: _deleteRed),
+                                    ),
                                   ),
                                 ]
                                 : const [
@@ -286,7 +305,11 @@ class _CustomTruthOrDareCardState extends ConsumerState<CustomTruthOrDareCard> {
   }
 }
 
-/// A small label in [color], on a faint fill of it.
+/// A small label on a faint fill of [color], with a dot of it.
+///
+/// The words are white, not [color]: on the dark panel the faintest tone,
+/// Intimate's violet, fell under 4.5:1 at this size. The colour is still
+/// what tells the badges apart.
 class _Badge extends StatelessWidget {
   const _Badge({required this.text, required this.color});
 
@@ -301,12 +324,23 @@ class _Badge extends StatelessWidget {
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            text,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: TruthOrDarePalette.of(context).ink,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }

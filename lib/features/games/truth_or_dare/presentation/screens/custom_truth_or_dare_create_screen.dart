@@ -140,25 +140,39 @@ class _CustomTruthOrDareCreateScreenState
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                TextField(
-                  controller: _contentController,
-                  maxLines: 4,
-                  minLines: 2,
-                  maxLength: 200,
-                  textCapitalization: TextCapitalization.sentences,
-                  style: textTheme.titleMedium?.copyWith(
-                    color: palette.ink,
-                    fontWeight: FontWeight.w600,
-                    height: 1.3,
-                  ),
-                  decoration: InputDecoration(
-                    hintText:
-                        _selectedType == 'truth'
-                            ? 'e.g., What is something you have never told anyone?'
-                            : 'e.g., Send a voice note saying three things you love about your partner',
-                    hintMaxLines: 3,
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.only(top: 8),
+                // The cursor, selection and handles in the game's white:
+                // left alone they follow the app's theme, green in a light
+                // app.
+                DefaultSelectionStyle(
+                  cursorColor: palette.ink,
+                  selectionColor: palette.ink.withValues(alpha: 0.32),
+                  child: TextSelectionTheme(
+                    data: TextSelectionThemeData(
+                      cursorColor: palette.ink,
+                      selectionColor: palette.ink.withValues(alpha: 0.32),
+                      selectionHandleColor: palette.ink,
+                    ),
+                    child: TextField(
+                      controller: _contentController,
+                      maxLines: 4,
+                      minLines: 2,
+                      maxLength: 200,
+                      textCapitalization: TextCapitalization.sentences,
+                      style: textTheme.titleMedium?.copyWith(
+                        color: palette.ink,
+                        fontWeight: FontWeight.w600,
+                        height: 1.3,
+                      ),
+                      decoration: InputDecoration(
+                        hintText:
+                            _selectedType == 'truth'
+                                ? 'e.g., What is something you have never told anyone?'
+                                : 'e.g., Send a voice note saying three things you love about your partner',
+                        hintMaxLines: 3,
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.only(top: 8),
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -267,7 +281,7 @@ class _Choice extends StatelessWidget {
         onTap: onSelected,
         child: AnimatedContainer(
           duration: GameMotion.of(context, GameMotion.press),
-          constraints: const BoxConstraints(minHeight: 44),
+          constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: BoxDecoration(
             color: selected ? palette.ink : palette.panel,
