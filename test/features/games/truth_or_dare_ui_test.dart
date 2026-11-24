@@ -81,7 +81,24 @@ void main() {
       // hearing them.
       //
       // Answers now go through submit_truth_or_dare_answer, which derives
-      // the column from auth.uid() and cannot touch the other one.
+      // the column from auth.uid() and cannot touch the other one. The RPC
+      // is named in one place, the round's calls, and both reveal screens
+      // send through it.
+      const callsPath =
+          'lib/features/games/truth_or_dare/presentation/'
+          'truth_or_dare_round_calls.dart';
+      final calls = File(callsPath).readAsStringSync();
+      expect(
+        calls.contains('submit_truth_or_dare_answer'),
+        isTrue,
+        reason: '$callsPath does not submit through the server-side RPC',
+      );
+      // Its one write to a round row is the swap's, which sets no answer.
+      expect(
+        RegExp(r"'answer_[ab]'").hasMatch(calls),
+        isFalse,
+        reason: '$callsPath writes an answer column directly',
+      );
       for (final path in [
         'lib/features/games/truth_or_dare/presentation/screens/'
             'truth_reveal_screen.dart',
@@ -96,9 +113,20 @@ void main() {
           reason: '$path writes the reveal sentinel into an answer column',
         );
         expect(
-          source.contains('submit_truth_or_dare_answer'),
+          source.contains('truthOrDareSubmitAnswerProvider'),
           isTrue,
           reason: '$path does not submit through the server-side RPC',
+        );
+        // Nor does it write the round row's answers itself.
+        expect(
+          source.contains("'game_session_rounds'"),
+          isFalse,
+          reason: '$path writes game_session_rounds itself',
+        );
+        expect(
+          RegExp(r"'answer_[ab]'").hasMatch(source),
+          isFalse,
+          reason: '$path writes an answer column directly',
         );
       }
     });

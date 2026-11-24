@@ -8,8 +8,11 @@ import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.d
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/partner_watching_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_history_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -289,3 +292,107 @@ List<({String text, double contrast, double needed})> truthOrDareInkWhereItSits(
   }
   return found;
 }
+
+/// Round 3 of 10's truth for user-a, partner A, in Connecting.
+TruthRevealScreen truthOnRound({
+  String partnerName = 'Ama',
+  bool isCustom = false,
+}) => TruthRevealScreen(
+  sessionId: 's1',
+  roundId: 'r3',
+  roundNumber: 3,
+  totalRounds: 10,
+  tone: 'connecting',
+  isPartnerA: true,
+  partnerName: partnerName,
+  questionText: 'What made you smile today?',
+  isCustom: isCustom,
+  customQuestionId: isCustom ? 'c1' : null,
+);
+
+/// Round 3 of 10's dare for user-a, partner A, in Connecting.
+DareRevealScreen dareOnRound({
+  String partnerName = 'Ama',
+  bool isCustom = false,
+}) => DareRevealScreen(
+  sessionId: 's1',
+  roundId: 'r3',
+  roundNumber: 3,
+  totalRounds: 10,
+  tone: 'connecting',
+  isPartnerA: true,
+  partnerName: partnerName,
+  dareText: 'Do your best impression of me.',
+  isCustom: isCustom,
+  customQuestionId: isCustom ? 'c1' : null,
+);
+
+/// user-a watching the partner's round 3 of 10, a [questionType].
+PartnerWatchingScreen watchingRound({
+  String partnerName = 'Ama',
+  String questionType = 'truth',
+}) => PartnerWatchingScreen(
+  sessionId: 's1',
+  roundId: 'r3',
+  roundNumber: 3,
+  totalRounds: 10,
+  tone: 'connecting',
+  isPartnerA: true,
+  partnerName: partnerName,
+  questionType: questionType,
+  content:
+      questionType == 'dare'
+          ? 'Do your best impression of me.'
+          : 'What made you smile today?',
+  hasAnswered: false,
+);
+
+/// What a round's screens read, answered: Truth or Dare's providers over a
+/// repository that answers the round's writes, and [calls] standing in for
+/// the round's requests.
+List<Override> roundOverrides(
+  FakeTruthOrDareRoundCalls calls, {
+  MockTruthOrDareRepository? repository,
+}) {
+  final answering = repository ?? MockTruthOrDareRepository();
+  if (repository == null) roundAnswers(answering);
+  return [
+    ...truthOrDareOverrides(repository: answering),
+    ...calls.overrides(),
+  ];
+}
+
+/// The three screens of a round in play, settled under reduced motion: the
+/// truth (an answer typed), the dare (with the swap still to use, and
+/// used), and watching the partner's truth.
+Map<String, TruthOrDareShellScreen> truthOrDareRoundScreens({
+  String partnerName = 'Ama',
+}) => {
+  // With an answer typed, as a player sees it before sending: the hint is
+  // judged by the round test's own look at the field.
+  'truth': (
+    build: () => truthOnRound(partnerName: partnerName),
+    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
+    then: (tester) async {
+      final field = find.byType(TextField);
+      expect(field, findsOneWidget);
+      await tester.enterText(field, 'The way you laughed at breakfast.');
+      await tester.pumpAndSettle();
+    },
+  ),
+  'dare': (
+    build: () => dareOnRound(partnerName: partnerName),
+    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
+    then: null,
+  ),
+  'dare_swapped': (
+    build: () => dareOnRound(partnerName: partnerName),
+    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls(skipsUsed: 1)),
+    then: null,
+  ),
+  'watching': (
+    build: () => watchingRound(partnerName: partnerName),
+    overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
+    then: null,
+  ),
+};

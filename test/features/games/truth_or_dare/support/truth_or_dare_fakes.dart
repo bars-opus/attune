@@ -6,6 +6,7 @@ import 'package:attune/features/games/presentation/providers/games_hub_providers
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -304,4 +305,109 @@ void flipAnswers(
       activePartnerId: invocation.namedArguments[#activePartnerId] as String,
     ),
   );
+}
+
+/// The answer RPC's result for a send the server took. [existing] is a send
+/// of an answer already in: a round left open by the old rule, closed now.
+Map<String, dynamic> truthOrDareAnswerSent({bool existing = false}) => {
+  'ok': true,
+  'existing': existing,
+  'both_answered': true,
+};
+
+/// Stands in for the requests a round's screens make
+/// (`truth_or_dare_round_calls.dart`), and remembers what they were asked.
+class FakeTruthOrDareRoundCalls {
+  FakeTruthOrDareRoundCalls({this.skipsUsed = 0});
+
+  /// Every send, in order.
+  final List<({String roundId, String answer})> sent = [];
+
+  /// Every swap's update of a round row, in order.
+  final List<({String roundId, Map<String, dynamic> values})> swaps = [];
+
+  /// Every round whose question id was read back.
+  final List<String> questionIdReads = [];
+
+  /// What each send answers, the last one repeating.
+  List<Map<String, dynamic>> results = [truthOrDareAnswerSent()];
+
+  /// How many sends, and swap updates, fail before one goes through.
+  int failSends = 0;
+  int failSwaps = 0;
+
+  /// What the session says this player has used of their swap.
+  int skipsUsed;
+
+  /// Runs after a send the server took, before the screen hears back: a
+  /// test moves its rounds on here.
+  void Function()? onSent;
+
+  /// Runs after a swap's update went through: a test moves its rounds on
+  /// here.
+  void Function()? onSwapped;
+
+  final StreamController<Map<String, dynamic>> _round =
+      StreamController<Map<String, dynamic>>.broadcast();
+
+  /// The watched round's row changes to [row].
+  void roundChanged(Map<String, dynamic> row) => _round.add(row);
+
+  Future<void> close() => _round.close();
+
+  List<Override> overrides() => [
+    truthOrDareSubmitAnswerProvider.overrideWithValue(({
+      required String roundId,
+      required String answer,
+    }) async {
+      sent.add((roundId: roundId, answer: answer));
+      if (failSends > 0) {
+        failSends--;
+        throw Exception('network down');
+      }
+      final index = sent.length - 1;
+      final result =
+          results[index < results.length ? index : results.length - 1];
+      if (result['error'] != true) onSent?.call();
+      return result;
+    }),
+    truthOrDareSwapRoundProvider.overrideWithValue(({
+      required String roundId,
+      required Map<String, dynamic> values,
+    }) async {
+      swaps.add((roundId: roundId, values: values));
+      if (failSwaps > 0) {
+        failSwaps--;
+        throw Exception('update failed');
+      }
+      onSwapped?.call();
+    }),
+    truthOrDareRoundStreamProvider.overrideWith(
+      (ref, roundId) => _round.stream,
+    ),
+    truthOrDareSkipsUsedProvider.overrideWithValue(({
+      required String sessionId,
+      required bool isPartnerA,
+    }) async => skipsUsed),
+    truthOrDareRoundQuestionIdProvider.overrideWithValue((roundId) async {
+      questionIdReads.add(roundId);
+      return 'q-$roundId';
+    }),
+  ];
+}
+
+/// Answers what a round's screens ask the repository: marking a preset
+/// prompt seen, using the swap, and drawing the truth it swaps to.
+void roundAnswers(MockTruthOrDareRepository repository) {
+  flipAnswers(repository);
+  when(
+    () => repository.markQuestionSeen(
+      relationshipId: any(named: 'relationshipId'),
+      questionId: any(named: 'questionId'),
+      isCustom: any(named: 'isCustom'),
+    ),
+  ).thenAnswer((_) async {});
+  when(
+    () => repository.useSkip(any(), any(), any()),
+  ).thenAnswer((_) async {});
 }
