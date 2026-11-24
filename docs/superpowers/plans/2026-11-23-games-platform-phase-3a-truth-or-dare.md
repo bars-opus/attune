@@ -523,3 +523,155 @@ Match the This or That case directly above it for shape; change nothing else in 
   - `grep -rnE "'Partner'|both of you|you both" lib/features/games/truth_or_dare/presentation` — Expected: no output in a file this phase redrew (the old lobby is exempt).
 - [ ] **Step 4: Report** the matters of art and anything a device must settle. The controller writes the phase notes.
 - [ ] **Step 5: Commit.** `git commit -m "test(games): Truth or Dare pictures and fit; phase 3a complete (platform phase 3a, task 8)"`
+
+---
+
+## Phase notes (written 2026-11-24, after the final review)
+
+### Where the work stands
+
+- All 8 tasks are built, reviewed and committed on `feat/games-advance`, from `32cf2dcb` to `1159e09d` (41 commits after the plan). Nothing was pushed, merged or deployed.
+- Tests at `1159e09d`: Games and core UI 1743 passing, 4 skipped on purpose (1.3× text margin cases; game screens are held at 1.0). Chat, architecture and accessibility 1849 passing and 3 failing; the 3 are the healing journal's large-text pictures, which fail the same way before this work. The SQL contract test for the answer function passes on a throwaway database.
+- Outside Games, three files changed: one case of `openGameRoute` in `chat_screen.dart`, the migration `20261201100000_truth_or_dare_round_completes.sql`, and its SQL test.
+
+### What changed for a player
+
+1. A round finishes when the turn player answers (server). Before, the game stopped in round 1.
+2. Truth or Dare has a landing page: Play, the five tones, Your prompts, Past games, From the community.
+3. Every screen is on the games shell: dark ground, red at the top, tiles, the shared settings, a first-time tutorial on the card.
+4. The card decides, turns, then saves. It is never drawn mirrored, and it is not cut off mid-turn.
+5. A round is played on one screen stack; nothing swaps routes between steps. A step that fails says so in plain words and can be tried again.
+6. The result names whoever answered. **Next round belongs to the partner who is reading** (owner decision); the one who answered sees "{name} is reading it."
+7. The game ends on the shared completion screen. Play again starts a new game in the same tone.
+8. **Leave game** is in the settings of a game in play (owner decision). It ends the game for both, after a confirmation.
+9. Prompts are drawn at random and do not repeat in a game while others remain (owner decision). A partner's own shared prompt is played once a game — and can be played at all: before, it could never be saved.
+10. Opening a game reads it again, in Truth or Dare **and This or That**. Before, a game reopened in the same app run showed where it stood when the player left.
+11. A chat card for a Truth or Dare game opens that game.
+
+### Before this reaches users
+
+- **Deploy the migration before, or together with, the app.** With the new app on the old server, the turn player's "Send it" goes busy and comes back with no message, forever.
+- **Rounds stuck by the old rule are not repaired in bulk.** Each heals when its turn player sends again.
+- **Prompt content.** The migrations seed 5 truths and 5 dares per tone. A ten-round game runs out of unseen prompts of one kind about three times in four.
+- **The card's turn is silent on a device:** `assets/sounds/game_card_flip.wav` has never existed. `tool/generate_truth_or_dare_sounds.dart` writes the truth, dare and answer sounds only.
+
+### To look at on a phone
+
+- The truth, dare, watching and result screens are top-heavy: a third or more of the screen is empty above the pinned button. This or That centres its content.
+- Every open of a game shows the loading screen for two reads in a row. Watch for a flash.
+- The landed card has nothing under it until the prompt arrives.
+- Two shadow styles: black, and coloured on the landed card.
+- The invitation does not look like This or That's invitation.
+- The round screens do not show the tone.
+- The TRUTH / DARE / name label is the smallest type on the most important card.
+- "Invitation sent" is sparse.
+- The prompt form's Private switch is the only pink in the game.
+- The tutorial ring sits off-centre round the card and its shadow.
+- The answer's type size follows the app's theme, not the shell.
+- iPhone font wrapping, screen-reader announcements, emoji, and the flip's speed on a low-end Android cannot be tested here.
+
+### Known limits, recorded for the owner
+
+- Between rounds the landing page, the hub row and the chat card say "Your turn" to both players. For the player who answered that is untrue; opening the game shows "{name} is reading it." Phase 5's server-side "whose move" should name the reader.
+- A swap whose round update fails still uses up the swap (the counter is raised before the row is updated).
+- The swapped-away dare's id is kept in a JSON field because the round row has no column for it. A real column belongs in the phase 5 migration.
+- There is no unique index on open sessions: two phones pressing Play again together make two invitations, and Play then fails until one is cancelled. Phase 5 migration.
+- "Leave for now?" (Back on the watching screen) and "Leave this game?" (the gear) sit close together with opposite meanings.
+- Leave game is not offered on the error screen, so a game whose rounds cannot be read cannot be left.
+- The inviter is never told that Intimate was declined to Spicy.
+- The old lobby and tone screen, and the two reveal routes, stay registered and unreached. Phase 5 removes them.
+- The user manual's Truth or Dare topic is not updated. Phase 5.
+- At 1.3× text two things break (the Intimate invitation with an error line on the smallest phone; one label on the end screen). Fix them before game screens are ever released from the 1.0 text hold.
+- Outside Games: `scripts/local_pg_setup.sh` stops at its grants step on two Dating grants files on a clean build; about 14 AI SQL test files keep their data instead of rolling back; `chat_streak_retry_test` failed once in its tearDown and passes alone; a `flutter_tester` process has been idle in the main checkout for over a day.
+
+### Before a third game is ported
+
+The final review's list, for the phase 3b plan. Lift into `platform/`: a session gate widget (live listener, nested reads, loading, sign-in, error with Try again, re-read on open, last data kept on a refresh the player did not cause); a base controller for single-session toned games; one start function; a write-gate (busy, failed, written; released only when the re-read came back with data — five copies in this game); the tutorial replay, the message block, the failure line, the tone model; test support (the ink judge, the fit loop). Leave in each game: palettes, cards, sentences, round calls, scoring.
+
+### Appendix A: decisions made during the build
+
+Copied from the build ledger, in the order they were made. Each ends with what it costs if it is wrong.
+
+- Ruling: Task 5 adds three small providers (answer RPC, swap update, watcher stream) in a new file — the plan's "no existing provider is edited" stands; without a seam these screens cannot be widget-tested at all, which is why they have no tests today — cost if wrong: one extra file to fold back.
+- Ruling: the migration does not bulk-heal rounds stuck by the old rule; they heal when the turn player sends again — completing rounds in bulk on deploy would move chat cards and could notify for stale games — cost if wrong: a couple stuck in round 1 stays stuck until the turn player taps Send again or the 7-day sweep ends the game. FOR THE OWNER.
+- Ruling: "Your turn" shown to both players before each flip is left as it is (landing, hub row, chat card agree with each other); fixed at its source in phase 5 with the push's "whose move" — cost if wrong: a player opens the game to find it is their partner's flip.
+- Task 1: Ruling: reviewer's Minors 1–4 (the non-turn player's retry, the null-turn retry, user_b as turn player and revealed_at are not pinned by the contract test) are re-graded Important together and enter one fix round — the contract test is the only guard on a SECURITY DEFINER function, and losing the turn-player check in the heal would let the other player close a round — cost if wrong: four extra assertions.
+- Task 1: Ruling: the fix round is test-only SQL; the controller reads the diff and runs the test itself instead of dispatching a re-review — cost if wrong: one small test change not seen by a fresh reviewer.
+- Task 2: Ruling: the reviewer's Important (the controller and start function copy This or That's almost verbatim — the plan asked for a sibling) stands for this task; whether to lift the shared rules (loading vs kept state, the tap-time check, the page's context, start-then-open) into a platform helper is decided when phase 3b is planned: if 36 Questions' controller would copy those blocks a third time, the extraction is 3b's first task — cost if wrong: the same rules live in two files until then, and a fix to one must be made in the other.
+- Task 2: Ruling: reviewer's Minors 1 (first item: a tone row's start-then-open must use the PAGE's context — no test fails if it uses the row's), 2 (onPrimary must decide by status, not id — the test passes a null id, so it cannot tell), 8 (a failed read of the game's own relationship provider: no controller-level test, where This or That has two) are re-graded Important together and enter one test-only fix round, with the contract's hygiene items (3, 4, 5: unnamed controls, an unguarded loop, a two-tap test with no control) — these are the rules phase 2 paid for — cost if wrong: a handful of tests.
+- Task 2: Ruling: that fix round is test-only; the controller reads the diff and runs the files instead of dispatching a re-review — cost if wrong: one test-only change not seen by a fresh reviewer.
+- Task 3: Ruling: reviewer's Minor 2 (the hand-built type and tone pills have no test — a dead pill passes) is re-graded Important and enters the fix round with a semantics-tap check and a 48 px minimum height — a hand-built control with no test is what the spec's §7 forbids — cost if wrong: one test.
+- Task 3: Ruling: these Minors enter the same fix round because each is a line or two on screens nothing later redraws: the false comment about the 'Partner' literal (1), the waiting mark drawn in Playful's green whatever the tone (4), the card's spinner under reduce motion, Delete losing its red, and onSuccess inside the try (6), the unnamed absence control (9), the field's cursor following the app theme (10), and the tone selector's muted line on the red at about 3.4:1 — cost if wrong: a slightly larger fix commit.
+- Task 4: Ruling: the tutorial is marked seen when the player turns the card (the brief was silent) — following the tutorial is the same as finishing it — cost if wrong: a player who taps the card without reading step 2 never sees step 2; How to play replays it.
+- Task 4: Ruling: reviewer's Minors 1 (reduce motion switched on mid-turn strands the card face up and inert), 2 (leaving mid-turn has no test — the property this task exists for), 3 (a save whose response was lost can insert the same round again on retry: re-read the rounds on failure), 4 (the comment gives the wrong reason for the retry working) and 5 (a screen reader is not told what the card landed on) enter the fix round — cost if wrong: a slightly larger fix commit.
+- Task 4: Ruling: the create-round invalidate stays although no test can observe it (its key holds a fresh map each turn) — it guards a future key change; the comment says so — cost if wrong: one dead line.
+- Task 4: Ruling: fix round 2 follows the reviewer — in the failure branch read the rounds from the repository directly inside a try; invalidate the provider only when a row for this round came back; otherwise fail in place — cost if wrong: one extra read on a failed save.
+- Task 5: Ruling: fix round follows the reviewer — busy flags clear only on failure; controls return when the router re-reads and still shows this screen; Completer-held tests — cost if wrong: a screen that stays busy if the router never re-reads; the back button still works.
+- Task 5: Ruling: these Minors enter the same round: (1) refresh right after the answer is saved and run "mark question seen" best-effort, so a saved answer is never reported as not sent; (2) pin that a failed send does not re-read, with one router-level test; (3) the swap button is not drawn until the skip status is known (it looked live while dead); (4) a swap whose round update failed says what is true instead of "Try again" beside a button that is gone; (5) a picture of the empty truth screen; (7) the watcher stream forwards errors; (8) the own-route fallback after a swap is tested; (10) the answer field's focus ring comes back — cost if wrong: a larger fix commit.
+- Task 6: Ruling: fix round follows the reviewer and Task 5's pattern — controls stay quiet after success and are released only once the re-read has settled; router-level tests hold the re-read on a Completer — cost if wrong: a button that stays busy if the re-read never returns; Back still works.
+- Task 6: Ruling: these Minors enter the same round: (1) the decline/cancel ring is excluded from semantics or announced as working, not "75%"; (2) tests for the ring, the refused second tap and a failed decline; (3) two-tap tests tap twice with no pump between; (4) the "cannot start" test asserts its message so a missed tap fails it; (5) useSurface on the re-pointed ui test; (6) the unknown-partner sentences pinned with their capitals; (7) the session is re-read through a container captured before the await, so leaving mid-write does not leave a stale invitation cached; (8) Try again shows progress while the reads are loading — cost if wrong: a larger fix commit.
+- Task 7: Ruling: the controller (Fable) reviewed this nine-line diff itself instead of dispatching a reviewer — it is the planned edit verbatim, and the controller re-ran the architecture, chat-entry, community-entry and legacy-opener tests — cost if wrong: one small shared-file edit not seen by a fresh reviewer; the final whole-branch review still covers it.
+- Task 8: Ruling: Task 8 changed no production code, so it gets no task reviewer of its own; its tests are reviewed in the final whole-branch review, which is told to judge them — cost if wrong: a weak closing test is caught one step later.
+- Final: Ruling: both Criticals and Importants I1 (Next), I3 (past games and prompt lists cached for the app run) enter the one fix wave, with the owner's three decisions — cost if wrong: none; each is something a couple meets.
+- Final: Ruling: C1 is fixed in BOTH routers (Truth or Dare and This or That) — This or That is on main and has the same stale reopen — cost if wrong: one extra read each time a game is opened.
+- Final: Ruling: the plan's "repositories and models are not edited" is lifted for this fix wave only, for C2 (send no question_id for a custom prompt; the model's questionId becomes nullable), the owner's prompt-picking decision, and honouring the server's refusal of a second swap — the first is a bug that stops the game, the second the owner approved, the third closes a way round the one-swap rule — cost if wrong: three small repository changes to revert.
+- Final: Ruling: I4 (new client on the old server: the turn player's Send goes busy and comes back with no message, forever) gets no client code — the fix is deploy order: the migration ships before, or with, the client — FOR THE OWNER.
+- Final: Ruling: these Minors join the fix wave: a refresh that fails keeps the last data on screen (a typed truth is not lost to the error screen); the server's refusal of a swap is honoured; tests for the Delete and Report dialogs in a light app, the watcher reaching the result on a live event through the real router, and two taps on Truth or Dare's own Play — cost if wrong: a larger fix commit.
+- Final: Ruling (correction): Task 5's deferred note "one swap per game rests on the client's read" was wrong — increment_skip_count refuses a second swap on the server; the real gap is that the client ignored that refusal and rewrote the round anyway, which the fix wave closes. Task 6's note about the abandon provider and the hub's list is not a defect (the hub re-reads on resume and on session events).
+- Final: Ruling: (reviewer's "Declined to judge" and remaining Minors — each stands, recorded) accepting an abandoned session revives it (existing repository); the user id cached across sign-out/in (existing); the landing's Play again starts Connecting while the end screen's keeps the tone (plan); the inviter is not told Intimate was declined to Spicy; a cached null relationship says "Games unlock only for an active relationship" until restart; one realtime channel kept per opened session for the app run; the user manual's Truth or Dare topic not updated (phase 5); no unique index on open sessions, so two phones pressing Play again together make two invitations and Play then fails until one is cancelled (phase 5 migration); the heal path asks the player to type again and then shows the stored old answer; the win sound replays when an old finished card is opened; "Back to games" returns to chat when opened from chat; "prompt" and "question" both used; dead code (_roundAnswer, randomTypeProvider, partnerIdProvider, hasAnswered, customQuestionId, the end screen's tone, the two reveal routes); four overlapping readability loops; no 430-wide or tablet pictures for this game — cost if wrong: each is a known, listed limit.
+- Final: Ruling: F5 deviation accepted for now — the swapped-away dare's id is kept in custom_question_data.swapped_from_question_id because the round row has no column for it — cost if wrong: a workaround in a JSON field; a real column belongs in the phase 5 migration. FOR THE OWNER.
+- Final: Ruling (correction to my brief): F7's premise was wrong — the server refuses a second swap by RAISING skip_unavailable, so the round was never rewritten; what a player saw was "The swap did not work. Try again." over and over. The fix as built (useSkip turns the refusal into false; the screen shows the "used" notice) is right for that.
+- Final: Ruling: F1's "a failed refresh keeps the last data" is in Truth or Dare only; This or That gets the re-read on open and the loading screen, nothing more — its invitation has no quiet-after-write guard, so keeping stale data there would show a live "Let's play" after an accept that worked — cost if wrong: in This or That a refresh that fails still shows its error screen, as before.
+- Final: Ruling: the re-review's N1 (after a write that worked, a re-read that FAILS now hands live controls back on the stale screen — F1's keep-last-data meeting the write gates: "Maybe later" abandons a game just accepted; Done closes a swapped dare as a done dare), N2 (a partner's one shared prompt is now drawn every time its kind comes up — unreachable before F2, and my brief said "preferred exactly as now") and N3 (Leave game dies if the screen under the open sheet changes) get a second, narrow fix from the same implementer. This breaks "no second fix wave" for the second time in this programme; I break it because N1 can end or corrupt a couple's game and came from two of my own decisions meeting, and N2 from my brief. The controller reads the diff and runs the suites instead of a third review — cost if wrong: three small changes not seen by a fresh reviewer.
+- Final: Ruling: N1's fix is the reviewer's — the gates treat a failed re-read as not settled, and after a write that worked the router stops keeping the last data, so a failed re-read is the error screen with Try again (as before the fix wave); keep-last-data then covers only refreshes the player did not cause — cost if wrong: after a successful write on a bad connection the player sees the error screen and taps Try again.
+- Final: Ruling: N2 — a partner's shared prompt is preferred once per game: prompts already played in this game are skipped, then the catalogue takes over — cost if wrong: a partner with one shared prompt sees it once a game instead of every time; that is the intent of "no repeat within a game".
+
+### Appendix B: small findings left open
+
+Copied from the build ledger.
+
+- Task 1: minor (deferred): redundant COALESCE on both_answered in the heal condition (plan-mandated text; column is NOT NULL) (20261201100000_truth_or_dare_round_completes.sql:92)
+- Task 1: minor (deferred): the report undercounts the throwaway build's error lines (8 more from the privileges replay, identical before and after); task-1-green.log is empty — GREEN rests on the mutation log and the suite's PASS line
+- Task 2: minor (deferred): surviving mutants — failed read → loading instead of fresh (truth_or_dare_game.dart:64-68); dropping the recentGamesProvider invalidate (:106); the caption clamp's lower bound and total==0 fallback (:94-97); truthOrDareToneLabel untested until Task 3 uses it
+- Task 2: minor (deferred): no direct RED for the new hub test (games_hub_test.dart:295), only the before-log of the test it was split from
+- Task 2: minor (deferred): the old tone screen no longer catches a throw from its own pushReplacementNamed (truth_or_dare_tone_selector_screen.dart:25-52) — the screen is unreached from the shell
+- Task 2: minor (deferred): offline, the first open of Truth or Dare's landing page shows "Play" even with a game in progress until one tap fails and re-reads (the game's own relationship read stays cached; the page's retry drops only the hub's) — same as This or That
+- Task 2: minor (deferred): the "game not yet redrawn" tests will need moving again when Word Hunt is ported; a fixture game type that is never ported would end the churn — phase 4
+- Task 3: minor (deferred): the waiting mark keeps a raw 1800 ms loop (GameMotion has no loop name; never runs under reduce motion) (truth_or_dare_game_ui.dart:472)
+- Task 3: minor (deferred): three near-identical message widgets (router :537, history :178, list :216) and two identical chips (history :150, card :290) — lift one of each into the UI file
+- Task 3: minor (deferred): the non-Intimate invitation shows a fire icon for every tone (router :464) — matter of art
+- Task 3: minor (deferred): the ink helper does not see ColoredBox fills, a Material with no explicit colour, or typed text in a field (support/shell_screens.dart:230-241)
+- Task 3: minor (deferred): the tone selector's chosen row is a 12% accent over the backdrop, so it reads as see-through among dark panels (truth_or_dare_tone_selector_screen.dart:117) — the screen is unreached after Tasks 6 and 7
+- Task 3: minor (deferred): the semantics test disposes its handle at the end of the body, so a failed expect adds a second error — use addTearDown (truth_or_dare_shell_test.dart:638)
+- Task 3: minor (deferred): the menu's "Delete" is #FF8A80 while the confirm dialog's "Delete" button takes the theme's error colour — two reds for one action (custom_truth_or_dare_card.dart:47)
+- Task 3: minor (deferred): the "Private" badge and the "Rounds" chip carry a dot that means nothing; type badges show a dot beside an emoji — matter of art
+- Task 4: minor (deferred): _replayCoach is a verbatim copy of This or That's (card_flip_screen.dart:166-172; question_screen.dart:227-233) — lift into the platform when next touched
+- Task 4: minor (deferred): a retried flip redraws, so TRUTH can come back as DARE, and each draw bumps times_used on the partner's custom prompt (truth_or_dare_repository.dart:325-329) — a failed save burns one (plan-mandated "the next tap tries again")
+- Task 4: minor (deferred): RED evidence is one harness failure for all 26 flip tests, with break checks for five behaviours; in the mirror loop a frame where neither label is found asserts nothing (truth_or_dare_flip_test.dart:358-369)
+- Task 4: minor (deferred): "every event has a sound" passes although GameEvent.flip's clip has no file (game_feedback_test.dart:34); no test asserts every AppSound has a file — FOR THE OWNER with the missing game_card_flip.wav (tool/generate_truth_or_dare_sounds.dart writes only truth, dare and answer; adding the flip there is outside this phase's files)
+- Task 4: minor (deferred): "a round that cannot be saved says so, and the next tap tries again" now passes through an unstubbed mock read that throws and is swallowed — stub getSessionRounds explicitly (truth_or_dare_flip_test.dart:420)
+- Task 4: minor (deferred): the control named in the offline test is itself an absence; the real evidence is the assertions beside it — reword the comment (truth_or_dare_flip_test.dart:757-758)
+- Task 4: minor (deferred): on a failed save the flip treats any error in its own rounds read (a parse error included) as "not saved"; whether a retry is then refused as a duplicate depends on a unique (session_id, round_number) constraint on game_session_rounds, not verified (card_flip_screen.dart:167)
+- Task 5: minor (deferred): a swap whose round update fails leaves the swap spent with the dare still showing (the counter is incremented before the row is updated — existing order; retrying only the update would fix it) — FOR THE OWNER
+- Task 5: minor (deferred): one swap per game rests on the client's read: the repository's useSkip drops the server's answer (truth_or_dare_repository.dart:487-498), and a failed skip-status read leaves the swap offered — FOR THE OWNER (repository is outside this phase) — CORRECTED at the final review: the server does refuse a second swap; the fix wave made the app honour that refusal
+- Task 5: minor (deferred): the sentinel source check does not look at truth_or_dare_round_calls.dart, and the swap provider takes any values map (truth_or_dare_ui_test.dart:87-101)
+- Task 5: minor (deferred): TruthOrDareRoundFailure lives in the truth screen and is imported by the dare screen (truth_reveal_screen.dart:220) — belongs with the shared widgets
+- Task 5: minor (deferred): the report says 34 tests; the file has 29
+- Task 5: minor (deferred): a stated control that is always true (round_test.dart:1155) — the test still discriminates through the equality after the error
+- Task 5: minor (deferred): giving the controls back is pinned under a stand-in, not the session router (round_test.dart:977-1015) — one router-level test (send succeeds, rounds unchanged, Send it live again) would close it — carry to Task 8 — DONE in Task 8
+- Task 5: minor (deferred): truthOrDareRoundRereading can initialise a provider from didUpdateWidget (truth_or_dare_round_calls.dart:145-146) — harmless under the router
+- Task 5: minor (deferred): the best-effort "mark question seen" catch logs nothing (truth_or_dare_round_calls.dart:138-140)
+- Task 5: minor (deferred): after a swap whose re-read comes back stale, the dare returns with Done live while the server holds a truth — root is the client-side swap ordering in the repository — FOR THE OWNER
+- Task 6: minor (deferred): after a successful "Maybe later" the busy ring moves into "Let's play!" for the length of the re-read — reads as if a game is starting (router:750)
+- Task 6: minor (deferred): the two "a still ring" tests do not assert stillness (end_test:1027, 1055)
+- Task 6: minor (deferred): no test holds the re-read for a cancel with nothing to pop (router:126, 612-613), or holds the rounds read, the second half of the result's gate (result_screen:115-118) — both share code with tested paths
+- Task 6: minor (deferred): after a cancel that pops, the cached session stays "invited" for the app run; reopening that same session before a live event shows the old "Invitation sent" (its Cancel repeats an idempotent abandon and pops) — invalidate once the route has finished leaving — FIXED by the final fix wave (a game is read again when it is opened)
+- Task 8: minor (deferred): the two 1.3× margin breaks above — fix before games routes are ever released from the 1.0 text hold
+- Final: minor (deferred): the "every screen a player can reach" list is a floor, not derived from the router; missing sign-in, session not found, loading, the three failure lines, a result with no answer, empty lists (truth_or_dare_fit_test.dart:440-466)
+- Final: minor (deferred): the 3:1 inactive allowance matches by label text, not by widget (truth_or_dare_fit_test.dart:514-538); the pinned-rect assertions are near-tautological for a bottom slot; no keyboard-up case for the truth screen at 320×568
+- Final: minor (deferred): every open of either game now shows the loading screen for two reads in a row (session, then rounds) — watch for a flash on a device — LIST FOR THE GATE
+- Final: minor (deferred): Leave game is not offered on the error screen, so a game whose rounds cannot be read cannot be left
+- Final: minor (deferred): "Leave for now?" (Back on watching) and "Leave this game?" (gear) sit close together with opposite meanings — wording, FOR THE OWNER
+- Final: minor (deferred): a last-round advance still in flight when Leave lands can mark the abandoned game completed (the advance write has no status guard — existing repository)
+- Final: minor (deferred): skip_unavailable is also raised when the game is not in play; the notice then says the swap was used
+- Final: minor (deferred): the advance tells the router "a write landed" just after its re-read is triggered, not before (the invalidation lives in the providers file) — the re-read cannot land in the same microtask run; covered by a router test
