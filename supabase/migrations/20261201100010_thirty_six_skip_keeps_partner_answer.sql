@@ -30,9 +30,17 @@
 --      (FOR NO KEY UPDATE) does not conflict with that, so without this lock
 --      an answer whose INSERT was still uncommitted at the last check could
 --      commit after it, onto a question that had just been replaced. With it,
---      an in-flight answer makes the skip wait and then see it (refused), and
---      a later one waits for the skip to commit. Lock order is unchanged:
---      session row, then round row.
+--      an in-flight answer makes the skip wait and then see it (refused). An
+--      answer INSERT that starts after the skip has locked the round waits
+--      for the skip to commit and then lands on the NEW question; nothing in
+--      this function stops that (the skip came first), so the app has to
+--      notice the question changed. And an answer written over the partner's
+--      own existing (removed) row -- the app's upsert taking its ON CONFLICT
+--      DO UPDATE path -- changes no key, takes no lock on the round and is
+--      not held back by this lock at all; only the second check catches it,
+--      and only if it commits before that check runs. Lock order is
+--      unchanged: session row, then round row.
+--      (Pinned by supabase/tests/thirty_six_skip_concurrent_test.sh.)
 --
 -- Unchanged: signature, return shape, SECURITY DEFINER, search_path, the skip
 -- limit (two a chapter), how the replacement question is chosen, and every

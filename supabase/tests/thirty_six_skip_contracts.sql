@@ -16,11 +16,15 @@ BEGIN;
 INSERT INTO auth.users(id) VALUES
   ('00000000-0000-0000-0000-00000036a001'),
   ('00000000-0000-0000-0000-00000036a002'),
-  ('00000000-0000-0000-0000-00000036a003') ON CONFLICT DO NOTHING;
+  ('00000000-0000-0000-0000-00000036a003'),
+  ('00000000-0000-0000-0000-00000036a004'),
+  ('00000000-0000-0000-0000-00000036a005') ON CONFLICT DO NOTHING;
 INSERT INTO public.users(id, phone, display_name) VALUES
   ('00000000-0000-0000-0000-00000036a001', '+15553636001', 'TS1'),
   ('00000000-0000-0000-0000-00000036a002', '+15553636002', 'TS2'),
-  ('00000000-0000-0000-0000-00000036a003', '+15553636003', 'TS3')
+  ('00000000-0000-0000-0000-00000036a003', '+15553636003', 'TS3'),
+  ('00000000-0000-0000-0000-00000036a004', '+15553636004', 'TS4'),
+  ('00000000-0000-0000-0000-00000036a005', '+15553636005', 'TS5')
   ON CONFLICT (id) DO NOTHING;
 
 -- Calls the skip and hands back how it ended: (NULL, NULL) when it went
@@ -48,7 +52,9 @@ DO $$
 DECLARE
   a uuid := '00000000-0000-0000-0000-00000036a001';
   b uuid := '00000000-0000-0000-0000-00000036a002';
-  c uuid := '00000000-0000-0000-0000-00000036a003';
+  c uuid := '00000000-0000-0000-0000-00000036a003';  -- in no relationship
+  d uuid := '00000000-0000-0000-0000-00000036a004';  -- d and e: a different couple
+  e uuid := '00000000-0000-0000-0000-00000036a005';
   q uuid[];          -- Chapter 1 canonical ids, q[n] = intensity_order n
   qt text[];         -- their English text
   v_rel uuid;
@@ -83,6 +89,8 @@ BEGIN
 
   INSERT INTO public.relationships(user_a, user_b, status)
   VALUES (a, b, 'active') RETURNING id INTO v_rel;
+  INSERT INTO public.relationships(user_a, user_b, status)
+  VALUES (d, e, 'active');
   INSERT INTO public.thirty_six_question_journeys(relationship_id)
   VALUES (v_rel) RETURNING id INTO v_journey;
 
@@ -214,8 +222,9 @@ BEGIN
   END IF;
 
   -- Allowed while the session is 'invited' (the partner has not joined).
-  -- Before that, an outsider and a call with no user get the refusal a
-  -- missing session gets, and change nothing.
+  -- Before that, an outsider (in no relationship, or a member of a different
+  -- couple) and a call with no user get the refusal a missing session gets,
+  -- and change nothing.
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, status, journey_id, chapter,
     total_rounds, current_round
@@ -236,6 +245,14 @@ BEGIN
       v_out.code, v_out.msg;
   END IF;
 
+  PERFORM pg_temp.as_user(d);
+  SELECT * INTO v_out FROM pg_temp.skip_outcome(s_invited, r_inv);
+  IF v_out.msg IS DISTINCT FROM 'Active 36 Questions chapter not found' THEN
+    RAISE EXCEPTION
+      'CONTRACT VIOLATED: a member of a different couple''s skip was not refused as a missing chapter, got %/%',
+      v_out.code, v_out.msg;
+  END IF;
+
   PERFORM set_config('request.jwt.claims', '', true);
   SELECT * INTO v_out FROM pg_temp.skip_outcome(s_invited, r_inv);
   IF v_out.msg IS DISTINCT FROM 'Active 36 Questions chapter not found' THEN
@@ -251,7 +268,7 @@ BEGIN
   FROM public.thirty_six_question_answers WHERE round_id = r_inv AND user_id = a;
   IF v_question IS DISTINCT FROM q[1] OR v_skips IS DISTINCT FROM 0 OR v_count <> 1 THEN
     RAISE EXCEPTION
-      'CONTRACT VIOLATED: a refused outsider or no-user skip changed the chapter (question %, skips %, a''s answers %)',
+      'CONTRACT VIOLATED: a refused outsider, other-couple or no-user skip changed the chapter (question %, skips %, a''s answers %)',
       v_question, v_skips, v_count;
   END IF;
 
