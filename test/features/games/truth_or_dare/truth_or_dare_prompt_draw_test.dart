@@ -132,4 +132,91 @@ void main() {
       );
     });
   });
+
+  group('a partner\'s shared prompt, once a game', () {
+    // Ama's shared prompts of one kind and tone, least used first, as the
+    // repository reads them.
+    final amas = [
+      {'id': 'c1', 'content': 'First of Ama\'s', 'times_used': 0},
+      {'id': 'c2', 'content': 'Second of Ama\'s', 'times_used': 3},
+    ];
+
+    test('chosen in a new game: the least used', () {
+      expect(
+        chooseTruthOrDarePartnerPrompt(
+          shared: amas,
+          playedInSession: {},
+        )?['id'],
+        'c1',
+      );
+    });
+
+    test('not chosen again in the same game', () {
+      expect(
+        chooseTruthOrDarePartnerPrompt(
+          shared: amas,
+          playedInSession: {'c1'},
+        )?['id'],
+        'c2',
+      );
+    });
+
+    test('with two, both are played before the catalogue', () {
+      final played = <String>{};
+      final picks = <String>[];
+      for (var draw = 0; draw < 3; draw++) {
+        final pick = chooseTruthOrDarePartnerPrompt(
+          shared: amas,
+          playedInSession: played,
+        );
+        if (pick == null) break;
+        picks.add(pick['id'] as String);
+        played.add(pick['id'] as String);
+      }
+      expect(picks, ['c1', 'c2']);
+      // The third draw of the kind goes to the catalogue.
+      expect(
+        chooseTruthOrDarePartnerPrompt(shared: amas, playedInSession: played),
+        isNull,
+      );
+    });
+
+    test('with none shared, the catalogue', () {
+      expect(
+        chooseTruthOrDarePartnerPrompt(shared: const [], playedInSession: {}),
+        isNull,
+      );
+    });
+
+    test('what counts as played: the partner\'s prompts on this game\'s '
+        'rounds, as written and as read back', () {
+      final played = truthOrDareCustomPromptIdsPlayed([
+        // A catalogue round: not a partner's prompt.
+        {'question_id': 'q1', 'is_custom': false, 'custom_question_data': null},
+        {
+          'question_id': null,
+          'is_custom': true,
+          'custom_question_data': jsonEncode({'id': 'c1', 'content': 'x'}),
+        },
+        // A dare swapped for Ama's truth, as read back.
+        {
+          'question_id': null,
+          'is_custom': true,
+          'custom_question_data': {
+            'id': 'c2',
+            'content': 'y',
+            'swapped_from_question_id': 'd7',
+          },
+        },
+        // A catalogue truth swapped in: the dare's id is not a prompt of
+        // Ama's.
+        {
+          'question_id': 'q3',
+          'is_custom': false,
+          'custom_question_data': {'swapped_from_question_id': 'd8'},
+        },
+      ]);
+      expect(played, {'c1', 'c2'});
+    });
+  });
 }

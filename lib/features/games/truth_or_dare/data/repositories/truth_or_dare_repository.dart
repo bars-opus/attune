@@ -77,20 +77,54 @@ Set<String> truthOrDareQuestionIdsUsed(List<Map<String, dynamic>> rounds) {
   for (final row in rounds) {
     final id = row['question_id'];
     if (id is String) used.add(id);
-    var data = row['custom_question_data'];
-    if (data is String && data.isNotEmpty) {
-      try {
-        data = jsonDecode(data);
-      } on FormatException {
-        data = null;
-      }
-    }
-    if (data is Map) {
-      final swappedFrom = data[_swappedFromQuestionId];
-      if (swappedFrom is String) used.add(swappedFrom);
-    }
+    final swappedFrom = _roundCustomData(row)?[_swappedFromQuestionId];
+    if (swappedFrom is String) used.add(swappedFrom);
   }
   return used;
+}
+
+/// Chooses the partner's shared prompt for a round from [shared] (their
+/// shared prompts of the kind and tone, least used first): the first not
+/// played in this game ([playedInSession]). Each is played once a game;
+/// null once all have been, or when there are none, and the round goes to
+/// the catalogue ([chooseTruthOrDarePrompt]).
+Map<String, dynamic>? chooseTruthOrDarePartnerPrompt({
+  required List<Map<String, dynamic>> shared,
+  required Set<String> playedInSession,
+}) {
+  for (final prompt in shared) {
+    if (!playedInSession.contains(prompt['id'])) return prompt;
+  }
+  return null;
+}
+
+/// The partner's shared prompts played in a game, from its rounds' rows:
+/// the prompt's own id, kept in a custom round's `custom_question_data` (as
+/// written or as read back).
+Set<String> truthOrDareCustomPromptIdsPlayed(
+  List<Map<String, dynamic>> rounds,
+) {
+  final played = <String>{};
+  for (final row in rounds) {
+    if (row['is_custom'] != true) continue;
+    final id = _roundCustomData(row)?['id'];
+    if (id is String) played.add(id);
+  }
+  return played;
+}
+
+/// A round row's `custom_question_data` as a map, whether it was written as
+/// a JSON string or read back as an object; null when there is none.
+Map<dynamic, dynamic>? _roundCustomData(Map<String, dynamic> row) {
+  var data = row['custom_question_data'];
+  if (data is String && data.isNotEmpty) {
+    try {
+      data = jsonDecode(data);
+    } on FormatException {
+      return null;
+    }
+  }
+  return data is Map ? data : null;
 }
 
 /// Where a swapped round keeps the dare it replaced: there is no column for
@@ -416,7 +450,12 @@ class TruthOrDareRepository {
     required String questionType, // 'truth' or 'dare'
     required String sessionId,
   }) async {
-    // Step 1: Check custom questions (partner's shared pool)
+    // What this game has played already: its rounds, read once for both
+    // steps below.
+    final sessionRounds = await _getSessionRounds(sessionId);
+
+    // Step 1: the partner's shared prompts, least used first, each once a
+    // game (see chooseTruthOrDarePartnerPrompt).
     final partnerId = await getPartnerId(relationshipId, userId);
     final customResponse = await _supabase
         .from('custom_truth_or_dare_questions')
@@ -427,11 +466,13 @@ class TruthOrDareRepository {
         .eq('is_private', false)
         .eq('hidden_for_review', false)
         .order('times_used', ascending: true)
-        .order('last_used_at', ascending: true, nullsFirst: true)
-        .limit(1);
+        .order('last_used_at', ascending: true, nullsFirst: true);
 
-    if (customResponse.isNotEmpty) {
-      final custom = customResponse.first;
+    final custom = chooseTruthOrDarePartnerPrompt(
+      shared: customResponse,
+      playedInSession: truthOrDareCustomPromptIdsPlayed(sessionRounds),
+    );
+    if (custom != null) {
       // Increment usage count
       await _supabase.rpc(
         'increment_custom_question_usage',
@@ -450,7 +491,7 @@ class TruthOrDareRepository {
     // else one not yet played in this game, else any (see
     // chooseTruthOrDarePrompt).
     final seenIds = await _getSeenQuestionIds(relationshipId);
-    final usedInSession = await _getSessionQuestionIds(sessionId);
+    final usedInSession = truthOrDareQuestionIdsUsed(sessionRounds);
     final presetResponse = await _supabase
         .from('game_questions')
         .select('*')
@@ -535,14 +576,16 @@ class TruthOrDareRepository {
     return response.map((r) => r['question_id'] as String).toSet();
   }
 
-  /// The catalogue prompts already played in [sessionId], a swapped-away
-  /// dare among them.
-  Future<Set<String>> _getSessionQuestionIds(String sessionId) async {
-    final response = await _supabase
+  /// The rows of [sessionId]'s rounds, as far as the draw needs them: which
+  /// catalogue prompt each played (a swapped-away dare among them) and which
+  /// of the partner's own.
+  Future<List<Map<String, dynamic>>> _getSessionRounds(
+    String sessionId,
+  ) async {
+    return _supabase
         .from('game_session_rounds')
-        .select('question_id, custom_question_data')
+        .select('question_id, is_custom, custom_question_data')
         .eq('session_id', sessionId);
-    return truthOrDareQuestionIdsUsed(response);
   }
 
   // ============================================================
