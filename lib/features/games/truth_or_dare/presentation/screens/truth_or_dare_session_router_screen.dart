@@ -1,10 +1,11 @@
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
-import 'package:attune/features/games/platform/shell/game_route_resume.dart';
+import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
-import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/domain/services/truth_or_dare_scoring_service.dart';
 import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
@@ -18,6 +19,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_r
 import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_dare.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -35,28 +37,6 @@ class TruthOrDareSessionRouterScreen extends ConsumerStatefulWidget {
 class _TruthOrDareSessionRouterScreenState
     extends ConsumerState<TruthOrDareSessionRouterScreen> {
   String get sessionId => widget.sessionId;
-
-  /// The session, and the rounds, have been read since this screen opened:
-  /// until then a read in flight is the loading screen, not the last read.
-  bool _sessionSettled = false;
-  bool _roundsSettled = false;
-
-  /// A read since this screen opened has put the game on screen: a refresh
-  /// that fails after that keeps it there, with whatever was typed into it.
-  bool _sessionShown = false;
-  bool _roundsShown = false;
-
-  @override
-  void initState() {
-    super.initState();
-    // Both reads are kept for the app run, and the live update only reaches
-    // a screen that is there: opened again, the game is read again, or the
-    // player meets where it stood when they left. Through the container:
-    // the screen's own ref cannot be used before initState has finished.
-    final container = ProviderScope.containerOf(context, listen: false);
-    container.invalidate(truthOrDareSessionProvider(sessionId));
-    container.invalidate(truthOrDareSessionRoundsProvider(sessionId));
-  }
 
   /// Held from the leave being confirmed until it has gone through or
   /// failed: a second confirm cannot end the game twice.
@@ -76,13 +56,13 @@ class _TruthOrDareSessionRouterScreenState
   Future<void> _leaveGame(String partnerName) async {
     if (_leaving || _asking || !mounted) return;
     _asking = true;
-    final bool? leave;
+    final bool leave;
     try {
       leave = await _askToLeave(partnerName);
     } finally {
       _asking = false;
     }
-    if (leave != true || _leaving || !mounted) return;
+    if (!leave || _leaving || !mounted) return;
 
     _leaving = true;
     final container = ProviderScope.containerOf(context, listen: false);
@@ -113,106 +93,56 @@ class _TruthOrDareSessionRouterScreenState
     }
   }
 
-  /// The sheet closed, then the question, over the game: true to leave.
-  Future<bool?> _askToLeave(String partnerName) {
-    // The sheet is still open over the game: closed first, so the question
-    // is asked over the game, not under the sheet.
-    closeRoutesAbove(context);
-    // One answer: a second tap in the same frame would pop this screen.
-    var answered = false;
-    void answer(BuildContext dialogContext, bool leave) {
-      if (answered) return;
-      answered = true;
-      Navigator.pop(dialogContext, leave);
-    }
-
-    return showDialog<bool>(
-      context: context,
-      // In the game's dark theme: this context is above the backdrop, so the
-      // dialog would otherwise be light in a light app.
-      builder:
-          (dialogContext) => truthOrDareDarkTheme(
-            dialogContext,
-            child: AlertDialog(
-              title: const Text('Leave this game?'),
-              content: Text(
-                'The game ends for you and '
-                '${GameStrings.partnerLabel(partnerName)}.',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => answer(dialogContext, false),
-                  child: const Text('Stay'),
-                ),
-                TextButton(
-                  onPressed: () => answer(dialogContext, true),
-                  child: const Text(GameStrings.leaveGame),
-                ),
-              ],
-            ),
-          ),
+  /// The sheet closed, then the question, over the game, in the game's
+  /// dark theme: true to leave.
+  Future<bool> _askToLeave(String partnerName) {
+    return askToLeaveGame(
+      context,
+      theme: truthOrDareTheme,
+      title: 'Leave this game?',
+      message:
+          'The game ends for you and '
+          '${GameStrings.partnerLabel(partnerName)}.',
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    // Refreshes what this screen reads whenever the partner acts. Without
-    // it, a player waiting on their turn saw nothing until they tapped
-    // something — which in a turn-based game is most of the time.
-    ref.listen(gameSessionLiveProvider(sessionId), (_, _) {
-      ref.invalidate(truthOrDareSessionProvider(sessionId));
-      ref.invalidate(truthOrDareSessionRoundsProvider(sessionId));
-    });
-    ref.watch(gameSessionLiveProvider(sessionId));
-    // A write of the player's worked and the game is being read again
-    // because of it: until that read has landed, a failure of it is the
-    // error screen with Try again, not the screen the write was made from
-    // with its controls given back (they would act on a game that has moved
-    // on). The last screen is kept only over refreshes the player did not
-    // cause.
-    ref.listen(truthOrDareWriteLandedProvider(sessionId), (_, _) {
-      _sessionShown = false;
-      _roundsShown = false;
-    });
-
-    final sessionAsync = ref.watch(truthOrDareSessionProvider(sessionId));
-    if (!sessionAsync.isLoading) {
-      _sessionSettled = true;
-      if (!sessionAsync.hasError) _sessionShown = true;
-    }
     final userId = ref.watch(currentUserIdProvider);
 
-    if (userId == null) {
-      return const _StatusScreen(
-        icon: Icons.lock_outline_rounded,
-        title: GameStrings.signInToContinue,
-      );
-    }
+    // The gate holds the rules of the reads: read again when this screen
+    // opens, on every live update of the game, and by Try again; the last
+    // screen kept over a refresh the player did not cause; and after a
+    // write of the player's, a re-read that fails is the error screen.
+    return GameSessionGate(
+      sessionId: sessionId,
+      reads: [
+        truthOrDareSessionProvider(sessionId),
+        truthOrDareSessionRoundsProvider(sessionId),
+      ],
+      // A failed read is kept for the rest of the app run: none of these is
+      // dropped when the screen goes. Try again drops every read the screen
+      // stands on, and the relationship the partner's name is read through.
+      retryAlso: [
+        currentRelationshipIdProvider,
+        partnerNameProvider,
+        relationshipMembersProvider,
+      ],
+      signedIn: userId != null,
+      loading: (_) => const _LoadingScreen(),
+      signIn:
+          (_) => const _StatusScreen(
+            icon: Icons.lock_outline_rounded,
+            title: GameStrings.signInToContinue,
+          ),
+      error: (_, retry, busy) => _ErrorScreen(onRetry: retry, busy: busy),
+      builder: (_, gate) => _game(gate, userId!),
+    );
+  }
 
-    // A failed read is kept for the rest of the app run: none of these is
-    // dropped when the screen goes. Try again drops every read the screen
-    // stands on, and the relationship the partner's name is read through.
-    void retry() {
-      ref.invalidate(truthOrDareSessionProvider(sessionId));
-      ref.invalidate(truthOrDareSessionRoundsProvider(sessionId));
-      ref.invalidate(currentRelationshipIdProvider);
-      ref.invalidate(partnerNameProvider);
-      ref.invalidate(relationshipMembersProvider);
-    }
-
-    // Busy while the read that failed is being read again: `when` stays on
-    // the error until it settles, and a second failure would otherwise look
-    // like a button that did nothing.
-    Widget error(AsyncValue<Object?> read) =>
-        _ErrorScreen(onRetry: retry, busy: read.isLoading);
-
-    return sessionAsync.when(
-      // Riverpod keeps the last value while a read is redone: until this
-      // screen's first read is in, that is the last visit's game.
-      skipLoadingOnRefresh: _sessionSettled,
-      skipError: _sessionShown,
-      loading: () => const _LoadingScreen(),
-      error: (_, __) => error(sessionAsync),
+  Widget _game(GameGate gate, String userId) {
+    return gate.when(
+      truthOrDareSessionProvider(sessionId),
       data: (session) {
         if (session == null) {
           return const _StatusScreen(
@@ -221,18 +151,17 @@ class _TruthOrDareSessionRouterScreenState
           );
         }
 
-        final partnerNameAsync = ref.watch(partnerNameProvider);
-        final membersAsync = ref.watch(
+        // Watched by the gate, which builds this: a change builds it again.
+        final partnerNameAsync = gate.watch(partnerNameProvider);
+        final membersAsync = gate.watch(
           relationshipMembersProvider(session.relationshipId),
         );
 
-        return partnerNameAsync.when(
-          loading: () => const _LoadingScreen(),
-          error: (_, __) => error(partnerNameAsync),
+        return gate.plain(
+          partnerNameAsync,
           data: (partnerName) {
-            return membersAsync.when(
-              loading: () => const _LoadingScreen(),
-              error: (_, __) => error(membersAsync),
+            return gate.plain(
+              membersAsync,
               data: (members) {
                 final isPartnerA = userId == members.userA;
                 final isInitiator = userId == session.initiatorId;
@@ -264,7 +193,7 @@ class _TruthOrDareSessionRouterScreenState
                         final sessionRead = truthOrDareSessionProvider(
                           session.id,
                         );
-                        if (!context.mounted) {
+                        if (!mounted) {
                           container.invalidate(sessionRead);
                           return;
                         }
@@ -345,18 +274,8 @@ class _TruthOrDareSessionRouterScreenState
                   );
                 }
 
-                final roundsAsync = ref.watch(
+                return gate.when(
                   truthOrDareSessionRoundsProvider(session.id),
-                );
-                if (!roundsAsync.isLoading) {
-                  _roundsSettled = true;
-                  if (!roundsAsync.hasError) _roundsShown = true;
-                }
-                return roundsAsync.when(
-                  skipLoadingOnRefresh: _roundsSettled,
-                  skipError: _roundsShown,
-                  loading: () => const _LoadingScreen(),
-                  error: (_, __) => error(roundsAsync),
                   data: (rounds) {
                     final flow = _buildActiveFlow(
                       context: context,
@@ -705,11 +624,12 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
 /// own screens keep their controls quiet until it is not. A re-read that
 /// failed has not settled: only one that brought the game back opens them.
 bool _sessionRereading(BuildContext context, String sessionId) {
-  final read = ProviderScope.containerOf(
-    context,
-    listen: false,
-  ).read(truthOrDareSessionProvider(sessionId));
-  return read.isLoading || read.hasError;
+  return gameRereading(
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(truthOrDareSessionProvider(sessionId)),
+  );
 }
 
 class _InviteSentScreen extends StatefulWidget {
@@ -728,54 +648,37 @@ class _InviteSentScreen extends StatefulWidget {
 }
 
 class _InviteSentScreenState extends State<_InviteSentScreen> {
-  bool _busy = false;
-  bool _failed = false;
-
-  /// The cancel went through. Until the game has been read again, Cancel
-  /// invitation takes no tap: the invitation is already ended.
-  bool _written = false;
+  /// The cancel. Once one went through, until the game has been read again,
+  /// Cancel invitation takes no tap: the invitation is already ended.
+  late final GameWriteGate _cancel = GameWriteGate(
+    rereading: () => _sessionRereading(context, widget.sessionId),
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   @override
   void didUpdateWidget(_InviteSentScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Drawn again once the game has been read again, and still this
     // screen: the cancel did not take, so the button is the player's again.
-    if (_written && !_sessionRereading(context, widget.sessionId)) {
-      _written = false;
-    }
-  }
-
-  Future<void> _cancel() async {
-    if (_busy || _written) return;
-    // Set before the frame, so a second tap in this one is refused too.
-    _busy = true;
-    setState(() => _failed = false);
-    try {
-      await widget.onCancel();
-    } catch (_) {
-      _busy = false;
-      if (mounted) setState(() => _failed = true);
-      return;
-    }
-    _busy = false;
-    _written = true;
-    if (mounted) setState(() {});
+    _cancel.settle();
   }
 
   @override
   Widget build(BuildContext context) {
     final partnerName = widget.partnerName;
-    final quiet = _busy || _written;
+    final quiet = _cancel.quiet;
     return TruthOrDareScaffold(
       title: 'Invitation sent',
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          GameWriteStatus(working: quiet, failed: _failed),
+          GameWriteStatus(working: quiet, failed: _cancel.failed),
           GameSecondaryButton(
             label: 'Cancel invitation',
-            onTap: quiet ? null : _cancel,
+            onTap: quiet ? null : () => _cancel.run(widget.onCancel),
           ),
         ],
       ),
@@ -814,43 +717,27 @@ class _InvitationDecisionScreen extends StatefulWidget {
 }
 
 class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
-  /// The answer being sent; one at a time.
-  _InvitationAction? _busy;
-  bool _failed = false;
-
-  /// An answer went through. Until the game has been read again, nothing
+  /// The answer being sent, one at a time ([GameWriteGate.busy] is which).
+  /// Once one went through, until the game has been read again, nothing
   /// here takes a tap: Maybe later would end the game just started, and a
   /// second accept would start it over.
-  bool _written = false;
+  late final GameWriteGate _answer = GameWriteGate(
+    rereading: () => _sessionRereading(context, widget.sessionId),
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   @override
   void didUpdateWidget(_InvitationDecisionScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Drawn again once the game has been read again, and still the
     // invitation: the buttons are the player's again.
-    if (_written && !_sessionRereading(context, widget.sessionId)) {
-      _written = false;
-    }
+    _answer.settle();
   }
 
-  Future<void> _run(
-    _InvitationAction action,
-    Future<void> Function() write,
-  ) async {
-    if (_busy != null || _written) return;
-    // Set before the frame, so a second tap in this one is refused too.
-    _busy = action;
-    setState(() => _failed = false);
-    try {
-      await write();
-    } catch (_) {
-      _busy = null;
-      if (mounted) setState(() => _failed = true);
-      return;
-    }
-    _busy = null;
-    _written = true;
-    if (mounted) setState(() {});
+  void _run(_InvitationAction action, Future<void> Function() write) {
+    _answer.run(write, control: action);
   }
 
   @override
@@ -861,7 +748,7 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
       widget.partnerName,
       sentenceStart: true,
     );
-    final idle = _busy == null && !_written;
+    final idle = !_answer.quiet;
     return TruthOrDareScaffold(
       title: 'Game invite',
       tone: tone,
@@ -870,15 +757,15 @@ class _InvitationDecisionScreenState extends State<_InvitationDecisionScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           GameWriteStatus(
-            working: _busy == _InvitationAction.decline,
-            failed: _failed,
+            working: _answer.busy == _InvitationAction.decline,
+            failed: _answer.failed,
           ),
           TruthOrDarePrimaryAction(
             label: isIntimate ? 'Yes, I’m in' : 'Let’s play!',
             icon: Icons.play_arrow_rounded,
             // After an answer went through, whichever it was, the primary
             // shows the game is on its way.
-            busy: _busy == _InvitationAction.accept || _written,
+            busy: _answer.busy == _InvitationAction.accept || _answer.written,
             onPressed:
                 idle
                     ? () => _run(_InvitationAction.accept, widget.onAccept)

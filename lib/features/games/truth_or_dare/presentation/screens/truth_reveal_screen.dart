@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_answer_field.dart';
+import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
@@ -50,13 +51,20 @@ class TruthRevealScreen extends ConsumerStatefulWidget {
 
 class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
   final TextEditingController _answerController = TextEditingController();
-  bool _isSubmitting = false;
-  bool _failed = false;
 
-  /// The answer went in. Until the router has read the round again and
-  /// shown what is next, nothing here can be tapped: the screen above is
-  /// already out of date.
-  bool _sent = false;
+  /// The send. Once the answer went in, until the router has read the round
+  /// again and shown what is next, nothing here can be tapped: the screen
+  /// above is already out of date.
+  late final GameWriteGate _send = GameWriteGate(
+    rereading:
+        () => truthOrDareRoundRereading(
+          ProviderScope.containerOf(context, listen: false),
+          widget.sessionId,
+        ),
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   @override
   void initState() {
@@ -71,13 +79,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
     super.didUpdateWidget(oldWidget);
     // Drawn again from above once the round has been read again, and still
     // this screen: the round did not move on, so it is the player's again.
-    if (_sent &&
-        !truthOrDareRoundRereading(
-          ProviderScope.containerOf(context, listen: false),
-          widget.sessionId,
-        )) {
-      _sent = false;
-    }
+    _send.settle();
   }
 
   @override
@@ -88,7 +90,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
 
   Future<void> _submitAnswer() async {
     final answer = _answerController.text.trim();
-    if (answer.isEmpty || _isSubmitting || _sent) return;
+    if (answer.isEmpty || _send.quiet) return;
 
     // Read before the first await: once the answer is in, the router may
     // put the result in this screen's place, and what follows still runs.
@@ -97,12 +99,10 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
 
     // Sending something you have just said out loud deserves to be felt.
     ref.read(gameFeedbackProvider).fire(GameEvent.place);
-    setState(() {
-      _isSubmitting = true;
-      _failed = false;
-    });
 
-    try {
+    // A failure is said here, and the button still works; nothing is read
+    // again.
+    final sent = await _send.run(() async {
       // One RPC, and it writes only this player's column. A send of an
       // answer already in (a round the old rule left open) comes back
       // `existing` and closes the round: that is a success too.
@@ -113,24 +113,10 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
       if (data['error'] == true) {
         throw StateError(data['code']?.toString() ?? 'unknown');
       }
-    } catch (_) {
-      // Never the exception: what happened, and that the button still works.
-      if (mounted) {
-        setState(() {
-          _isSubmitting = false;
-          _failed = true;
-        });
-      }
-      return;
-    }
+    });
+    if (!sent) return;
 
     // In. The button shows busy until the router shows what is next.
-    if (mounted) {
-      setState(() {
-        _isSubmitting = false;
-        _sent = true;
-      });
-    }
     refreshTruthOrDareRound(container, widget.sessionId);
     if (mounted && ownRoute) {
       context.pushReplacementNamed(
@@ -148,7 +134,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final quiet = _isSubmitting || _sent;
+    final quiet = _send.quiet;
     final canSubmit = _answerController.text.trim().isNotEmpty && !quiet;
     final partner = GameStrings.partnerLabel(widget.partnerName);
     final partnerFirst = GameStrings.partnerLabel(
@@ -165,7 +151,7 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_failed) ...[
+          if (_send.failed) ...[
             const TruthOrDareRoundFailure(
               text: 'Your answer could not be sent. Try again.',
             ),

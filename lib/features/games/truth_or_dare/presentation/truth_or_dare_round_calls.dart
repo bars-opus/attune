@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -116,18 +117,17 @@ void refreshTruthOrDareRound(ProviderContainer container, String sessionId) {
 }
 
 /// Counts the writes in a game that worked, each followed by a re-read the
-/// player caused. The session router listens: until such a re-read has
-/// landed, a failure of it is its error screen, not the last screen kept.
-/// (A refresh the player did not cause -- a live event -- that fails still
-/// keeps the last screen and what was typed into it.)
-final truthOrDareWriteLandedProvider = StateProvider.family<int, String>(
-  (ref, sessionId) => 0,
-);
+/// player caused: the platform's count, which the session router's gate
+/// listens to. Until such a re-read has landed, a failure of it is its
+/// error screen, not the last screen kept. (A refresh the player did not
+/// cause -- a live event -- that fails still keeps the last screen and what
+/// was typed into it.)
+final truthOrDareWriteLandedProvider = gameWriteLandedProvider;
 
 /// Tells the router a write in [sessionId] worked: call it before the
 /// re-read is asked for.
 void markTruthOrDareWriteLanded(ProviderContainer container, String sessionId) {
-  container.read(truthOrDareWriteLandedProvider(sessionId).notifier).state++;
+  markGameWriteLanded(container, sessionId);
 }
 
 /// Marks a preset prompt seen once its round is answered, best-effort.
@@ -167,8 +167,9 @@ Future<void> markTruthOrDarePromptSeen(
 /// screen keeps its controls quiet until it is not. A re-read that failed
 /// has not settled: only one that brought the round back opens them.
 bool truthOrDareRoundRereading(ProviderContainer container, String sessionId) {
-  final read = container.read(truthOrDareSessionRoundsProvider(sessionId));
-  return read.isLoading || read.hasError;
+  return gameRereading(
+    container.read(truthOrDareSessionRoundsProvider(sessionId)),
+  );
 }
 
 /// Whether [context]'s screen was opened as its own route, by name, rather

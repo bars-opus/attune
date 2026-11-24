@@ -1,0 +1,98 @@
+import 'package:flutter/foundation.dart';
+
+/// One write at a time from a session screen, and quiet afterwards until
+/// the game has been read again.
+///
+/// The rules, each paid for in phase 3a:
+/// - A write is refused while one is running or one has worked: [busy] is
+///   set before the first await, so two taps in one frame write once.
+/// - A write that fails says so in place ([failed], [error]) and gives the
+///   control back. Nothing the session gate watches is invalidated by the
+///   gate: a screen asks for the re-read only once [run] has returned true.
+/// - A write that worked keeps every control of the screen quiet until the
+///   re-read has come back WITH DATA: [settle], called when the screen is
+///   drawn again from above, opens the gate only once [rereading] is false.
+///
+/// Read the container before the first await and ask for the re-read
+/// through it, so it is asked for even if the screen has gone by then.
+class GameWriteGate {
+  GameWriteGate({required this.rereading, required this.onChanged});
+
+  /// gameRereading of what the screen above re-reads. A screen that leaves
+  /// once its write has worked passes `() => true`: it never opens again.
+  final bool Function() rereading;
+
+  /// The State's guarded setState: `if (mounted) setState(() {})`.
+  final VoidCallback onChanged;
+
+  Object? _busy;
+  bool _failed = false;
+  Object? _error;
+  bool _written = false;
+
+  /// The control whose write is running, or null.
+  Object? get busy => _busy;
+
+  /// The last write failed.
+  bool get failed => _failed;
+
+  /// What the last failed write threw; never shown to a player.
+  Object? get error => _error;
+
+  /// A write worked; the re-read has not come back with data.
+  bool get written => _written;
+
+  /// No control of the screen takes a tap.
+  bool get quiet => _busy != null || _written;
+
+  /// Runs [write] for [control], unless the gate is [quiet].
+  ///
+  /// Refused while quiet. [busy] is set before the first await. A throw
+  /// sets [failed] and [error], opens the gate and returns false; success
+  /// sets [written]. A [GameWriteDeclined] opens the gate with nothing
+  /// failed.
+  Future<bool> run(
+    Future<void> Function() write, {
+    Object control = true,
+  }) async {
+    if (quiet) return false;
+    // Set before the frame, so a second tap in this one is refused too.
+    _busy = control;
+    _failed = false;
+    _error = null;
+    onChanged();
+    try {
+      await write();
+    } on GameWriteDeclined {
+      _busy = null;
+      onChanged();
+      return false;
+    } catch (error) {
+      // Never the exception on screen: what happened, and that the control
+      // still works.
+      _busy = null;
+      _failed = true;
+      _error = error;
+      onChanged();
+      return false;
+    }
+    _busy = null;
+    _written = true;
+    onChanged();
+    return true;
+  }
+
+  /// When the screen is drawn again from above (didUpdateWidget, or the
+  /// build of the screen that holds the gate): opens it once [rereading] is
+  /// false. Draws nothing itself: a build is already on its way.
+  void settle() {
+    if (_written && !rereading()) _written = false;
+  }
+}
+
+/// Thrown inside a write to say the player backed out (a dialog answered
+/// no) and nothing was written. The question is asked inside `run`, so two
+/// taps ask once.
+class GameWriteDeclined implements Exception {
+  const GameWriteDeclined();
+}

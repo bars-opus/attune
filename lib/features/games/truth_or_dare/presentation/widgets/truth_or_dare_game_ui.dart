@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
@@ -129,32 +130,13 @@ Widget truthOrDareDarkTheme(BuildContext context, {required Widget child}) {
   return gameDarkTheme(context, truthOrDareTheme, child: child);
 }
 
-/// Leave game, for the screens of a game in play.
+/// Leave game, for the screens of a game in play: the platform's scope.
 ///
 /// The session router puts it around the flip, the partner up, the truth,
 /// the dare, watching and the result -- and nowhere else -- so the screens
 /// offer it without a constructor of theirs changing: [TruthOrDareScaffold]
 /// reads it when its gear is tapped.
-class TruthOrDareLeaveGame extends InheritedWidget {
-  const TruthOrDareLeaveGame({
-    super.key,
-    required this.onLeave,
-    required super.child,
-  });
-
-  /// Asks, and ends the game, with the settings sheet still open. Asked
-  /// from the router's own context: the screen whose gear was tapped may
-  /// have been replaced behind the sheet by then (the partner moved).
-  final VoidCallback onLeave;
-
-  /// The nearest one above [context], read without depending on it: it is
-  /// only asked for when the gear is tapped.
-  static TruthOrDareLeaveGame? maybeOf(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<TruthOrDareLeaveGame>();
-
-  @override
-  bool updateShouldNotify(TruthOrDareLeaveGame oldWidget) => false;
-}
+typedef TruthOrDareLeaveGame = GameLeaveScope;
 
 /// The frame every Truth or Dare screen sits in: the games shell, in the
 /// game's red.

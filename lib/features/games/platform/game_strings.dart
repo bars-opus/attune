@@ -60,6 +60,7 @@ abstract final class GameStrings {
   static const String hapticsHint = 'A small tap you can feel';
   static const String reportProblem = 'Report a problem';
   static const String leaveGame = 'Leave game';
+  static const String stay = 'Stay';
 
   // Tutorial
   static const String next = 'Next';
