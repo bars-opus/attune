@@ -262,6 +262,29 @@ Map<String, dynamic> truthOrDarePrompt({
   'custom_question_data': null,
 };
 
+/// The partner's shared prompt as selectQuestionForRound hands one back: a
+/// [type] Ama (user-b) wrote, in Connecting.
+Map<String, dynamic> truthOrDarePartnerPrompt({
+  String type = 'truth',
+  String id = 'c-ama',
+  String text = 'What is one thing about me you would never change?',
+}) => {
+  'is_custom': true,
+  'question_id': id,
+  'question_text': text,
+  'question_type': type,
+  'custom_question_data': {
+    'id': id,
+    'user_id': 'user-b',
+    'question_type': type,
+    'content': text,
+    'tone': 'connecting',
+    'is_private': false,
+    'times_used': 1,
+    'created_at': '2026-11-01T00:00:00.000Z',
+  },
+};
+
 /// Answers what the card flip asks the repository: the card lands on each
 /// of [types] in turn (the last repeating), draws a prompt of that kind, and
 /// saves the round. A test changes one answer with its own `when`.

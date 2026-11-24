@@ -128,6 +128,8 @@ Future<void> markTruthOrDarePromptSeen(
     final questionId = await container.read(
       truthOrDareRoundQuestionIdProvider,
     )(roundId);
+    // No catalogue prompt on the round (a partner's own): nothing to mark.
+    if (questionId == null) return;
     await container
         .read(truthOrDareRepositoryProvider)
         .markQuestionSeen(
@@ -153,9 +155,10 @@ bool openedAsOwnTruthOrDareRoute(BuildContext context) {
   return name == 'truthReveal' || name == 'dareReveal';
 }
 
-/// The round's question id, read back for marking a preset prompt seen.
+/// The round's question id, read back for marking a preset prompt seen:
+/// null when the round plays a partner's own prompt.
 final truthOrDareRoundQuestionIdProvider =
-    Provider<Future<String> Function(String roundId)>((ref) {
+    Provider<Future<String?> Function(String roundId)>((ref) {
       return (roundId) async {
         final row =
             await ref
@@ -164,6 +167,6 @@ final truthOrDareRoundQuestionIdProvider =
                 .select('question_id')
                 .eq('id', roundId)
                 .single();
-        return row['question_id'] as String;
+        return row['question_id'] as String?;
       };
     });

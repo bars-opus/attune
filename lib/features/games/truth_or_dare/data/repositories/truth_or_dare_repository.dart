@@ -7,6 +7,46 @@ import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// The columns of a round row that say which prompt it plays, from a prompt
+/// as [TruthOrDareRepository.selectQuestionForRound] hands one back: what a
+/// new round is saved with, and what the dare's swap writes.
+///
+/// A partner's own prompt names no question: `question_id` is a foreign key
+/// to game_questions, where its id is not, and the row would be refused
+/// (23503). Its text and author travel in `custom_question_data`.
+Map<String, dynamic> truthOrDarePromptColumns(
+  Map<String, dynamic> questionData,
+) {
+  final isCustom = questionData['is_custom'] == true;
+  return {
+    'question_id': isCustom ? null : questionData['question_id'],
+    'is_custom': isCustom,
+    'custom_question_data':
+        questionData['custom_question_data'] != null
+            ? jsonEncode(questionData['custom_question_data'])
+            : null,
+  };
+}
+
+/// The row [TruthOrDareRepository.createRoundForTurn] inserts.
+Map<String, dynamic> truthOrDareRoundInsertValues({
+  required String sessionId,
+  required int roundNumber,
+  required String activePartnerId,
+  required Map<String, dynamic> questionData,
+}) {
+  final prompt = truthOrDarePromptColumns(questionData);
+  return {
+    'session_id': sessionId,
+    'round_number': roundNumber,
+    'question_id': prompt['question_id'],
+    'active_partner_id': activePartnerId,
+    'chosen_type': questionData['question_type'],
+    'is_custom': prompt['is_custom'],
+    'custom_question_data': prompt['custom_question_data'],
+  };
+}
+
 class TruthOrDareRepository {
   final SupabaseClient _supabase;
 
@@ -422,18 +462,14 @@ class TruthOrDareRepository {
     final response =
         await _supabase
             .from('game_session_rounds')
-            .insert({
-              'session_id': sessionId,
-              'round_number': roundNumber,
-              'question_id': questionData['question_id'],
-              'active_partner_id': activePartnerId,
-              'chosen_type': questionData['question_type'],
-              'is_custom': questionData['is_custom'] ?? false,
-              'custom_question_data':
-                  questionData['custom_question_data'] != null
-                      ? jsonEncode(questionData['custom_question_data'])
-                      : null,
-            })
+            .insert(
+              truthOrDareRoundInsertValues(
+                sessionId: sessionId,
+                roundNumber: roundNumber,
+                activePartnerId: activePartnerId,
+                questionData: questionData,
+              ),
+            )
             .select()
             .single();
 

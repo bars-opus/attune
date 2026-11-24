@@ -58,7 +58,10 @@ class TruthOrDareRound {
   final String id;
   final String sessionId;
   final int roundNumber;
-  final String questionId;
+
+  /// The catalogue prompt played; null for a partner's own prompt, which is
+  /// not in the catalogue (its text is in [customQuestionData]).
+  final String? questionId;
   final String questionType; // 'truth' or 'dare'
   final String questionText;
   final bool isCustom;

@@ -1,11 +1,10 @@
 // lib/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart
 
-import 'dart:convert';
-
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
@@ -155,16 +154,13 @@ class _DareRevealScreenState extends ConsumerState<DareRevealScreen> {
       // Update the round with the new question
       await container.read(truthOrDareSwapRoundProvider)(
         roundId: widget.roundId,
+        // The prompt's columns as a new round is saved with them: a
+        // partner's own prompt names no question id.
         values: {
-          'question_id': questionData['question_id'],
           'chosen_type': 'truth',
           'is_skip': true,
           'skip_replaced_type': 'dare',
-          'is_custom': questionData['is_custom'],
-          'custom_question_data':
-              questionData['custom_question_data'] != null
-                  ? jsonEncode(questionData['custom_question_data'])
-                  : null,
+          ...truthOrDarePromptColumns(questionData),
         },
       );
 
