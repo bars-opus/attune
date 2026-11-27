@@ -24,6 +24,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/fit.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
+import 'support/quietly.dart';
 import 'support/shell_screens.dart';
 import 'support/thirty_six_fakes.dart';
 
@@ -54,27 +55,6 @@ void main() {
   });
   tearDown(() => live.close());
 
-  /// Runs [body] with debugPrint kept off the test's output, and returns
-  /// what it said.
-  Future<List<String>> quietly(Future<void> Function() body) async {
-    final said = <String>[];
-    final was = debugPrint;
-    debugPrint = (String? message, {int? wrapWidth}) {
-      if (message != null) said.add(message);
-    };
-    try {
-      await body();
-    } finally {
-      debugPrint = was;
-    }
-    return said;
-  }
-
-  /// This visit is looking at round [roundId].
-  Override visitOn(String roundId) => thirtySixVisitProvider.overrideWith(
-    (ref, sessionId) => ThirtySixVisit(lookingAtRoundId: roundId),
-  );
-
   List<Override> overrides({
     String? partnerName = 'Ama',
     List<Override> extra = const [],
@@ -98,18 +78,12 @@ void main() {
     bool reduceMotion = true,
     ThemeData? theme,
     List<Override> extra = const [],
-  }) async => gameHost(
+  }) => thirtySixHost(
     child,
-    prefs: await testPrefs(),
     sound: sound,
     reduceMotion: reduceMotion,
     theme: theme,
     overrides: overrides(partnerName: partnerName, extra: extra),
-  );
-
-  Widget router() => ScreenUtilInit(
-    designSize: phone,
-    builder: (_, __) => const ThirtySixSessionRouterScreen(sessionId: 's1'),
   );
 
   /// The router alone, settled.
@@ -122,7 +96,7 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       await host(
-        router(),
+        thirtySixRouter(),
         partnerName: partnerName,
         sound: sound,
         extra: extra,
@@ -136,30 +110,9 @@ void main() {
   /// The router pushed over a page, so there is somewhere to go back to.
   Future<void> pumpOpener(WidgetTester tester, {ThemeData? theme}) async {
     useSurface(tester, phone);
-    await tester.pumpWidget(
-      await host(
-        Builder(
-          builder:
-              (context) => Scaffold(
-                body: Center(
-                  child: ElevatedButton(
-                    onPressed:
-                        () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => router()),
-                        ),
-                    child: const Text('open the chapter'),
-                  ),
-                ),
-              ),
-        ),
-        theme: theme,
-      ),
-    );
+    await tester.pumpWidget(await host(thirtySixOpener(), theme: theme));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('open the chapter'));
-    await tester.pump();
-    live.fire();
-    await tester.pumpAndSettle();
+    await openThirtySixChapter(tester, live: live);
   }
 
   ProviderContainer routerContainer(WidgetTester tester) =>
@@ -264,7 +217,7 @@ void main() {
         gameRouterHost(
           prefs: await testPrefs(),
           overrides: overrides(),
-          home: _still(router()),
+          home: _still(thirtySixRouter()),
           routes: [
             GoRoute(
               path: RouteNames.thirtySixChapterHistory,
@@ -754,7 +707,7 @@ void main() {
       tester,
     ) async {
       calls.snapshots['s1'] = thirtySixRevealSnapshot();
-      await pumpRouter(tester, extra: [visitOn('r5')]);
+      await pumpRouter(tester, extra: [thirtySixVisitOn('r5')]);
 
       expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
       expect(find.text('Chapter 1: Warm Up'), findsOneWidget);
@@ -788,7 +741,7 @@ void main() {
 
     testWidgets('a removed answer says so', (tester) async {
       calls.snapshots['s1'] = thirtySixRevealSnapshot(removed: true);
-      await pumpRouter(tester, extra: [visitOn('r5')]);
+      await pumpRouter(tester, extra: [thirtySixVisitOn('r5')]);
       expect(
         find.descendant(of: panelOf('Ama'), matching: find.text(removed)),
         findsOneWidget,
@@ -803,7 +756,7 @@ void main() {
       // None read at all: said, not left blank.
       await tester.pumpWidget(const SizedBox());
       calls.snapshots['s1'] = thirtySixRevealSnapshot(missing: true);
-      await pumpRouter(tester, extra: [visitOn('r5')]);
+      await pumpRouter(tester, extra: [thirtySixVisitOn('r5')]);
       expect(
         find.descendant(
           of: panelOf('Ama'),
@@ -817,7 +770,7 @@ void main() {
     testWidgets('the viewer\'s own removed answer says so; none read draws '
         'no empty panel', (tester) async {
       calls.snapshots['s1'] = thirtySixRevealSnapshot(mineRemoved: true);
-      await pumpRouter(tester, extra: [visitOn('r5')]);
+      await pumpRouter(tester, extra: [thirtySixVisitOn('r5')]);
       expect(
         find.descendant(of: panelOf('You'), matching: find.text(removed)),
         findsOneWidget,
@@ -835,7 +788,7 @@ void main() {
       // None of the viewer's read: no panel with nothing in it.
       await tester.pumpWidget(const SizedBox());
       calls.snapshots['s1'] = thirtySixRevealSnapshot(mineMissing: true);
-      await pumpRouter(tester, extra: [visitOn('r5')]);
+      await pumpRouter(tester, extra: [thirtySixVisitOn('r5')]);
       expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
       expect(find.text('You'), findsNothing);
       expect(find.byType(ThirtySixAnswerPanel), findsOneWidget);
@@ -848,7 +801,7 @@ void main() {
       // reads the last reveal.
       final sound = FakeSoundService();
       calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 12);
-      await pumpRouter(tester, sound: sound, extra: [visitOn('r12')]);
+      await pumpRouter(tester, sound: sound, extra: [thirtySixVisitOn('r12')]);
       expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
       // The control: in play, the router wraps it in Leave game.
       expect(find.byType(GameLeaveScope), findsOneWidget);
@@ -877,7 +830,7 @@ void main() {
     ) async {
       final sound = FakeSoundService();
       calls.snapshots['s1'] = thirtySixRevealSnapshot();
-      await pumpRouter(tester, sound: sound, extra: [visitOn('r5')]);
+      await pumpRouter(tester, sound: sound, extra: [thirtySixVisitOn('r5')]);
       expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
       expect(sound.played, [AppSound.gameReveal]);
       final before = calls.reads.length;
@@ -909,7 +862,7 @@ void main() {
             userAnswer: 'My answer 5',
           ),
           sound: sound,
-          extra: [visitOn('r5')],
+          extra: [thirtySixVisitOn('r5')],
         ),
       );
       await tester.pumpAndSettle();
@@ -940,7 +893,7 @@ void main() {
     testWidgets('Next leads to the wait when the viewer has no question left '
         'and the partner does', (tester) async {
       calls.snapshots['s1'] = thirtySixRevealSnapshot(answered: 12);
-      await pumpRouter(tester, extra: [visitOn('r5')]);
+      await pumpRouter(tester, extra: [thirtySixVisitOn('r5')]);
       expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
       final before = calls.reads.length;
 
@@ -962,7 +915,7 @@ void main() {
 
     testWidgets('there is no Previous', (tester) async {
       calls.snapshots['s1'] = thirtySixRevealSnapshot();
-      await pumpRouter(tester, extra: [visitOn('r5')]);
+      await pumpRouter(tester, extra: [thirtySixVisitOn('r5')]);
       // The control: the reveal's one button.
       expect(find.widgetWithText(GamePrimaryButton, 'Next'), findsOneWidget);
       expect(find.text('Previous'), findsNothing);
@@ -989,9 +942,9 @@ void main() {
         useSurface(tester, phone);
         await tester.pumpWidget(
           await host(
-            router(),
+            thirtySixRouter(),
             reduceMotion: reduceMotion,
-            extra: [visitOn('r5')],
+            extra: [thirtySixVisitOn('r5')],
           ),
         );
         for (
@@ -1167,7 +1120,7 @@ void main() {
 
         await tester.pumpWidget(const SizedBox());
         calls.snapshots['s1'] = thirtySixRevealSnapshot(missing: true);
-        await pumpRouter(tester, partnerName: name, extra: [visitOn('r5')]);
+        await pumpRouter(tester, partnerName: name, extra: [thirtySixVisitOn('r5')]);
         expect(panelOf('Your partner'), findsOneWidget, reason: '$name');
         expect(
           find.text('Your partner has not answered yet.'),

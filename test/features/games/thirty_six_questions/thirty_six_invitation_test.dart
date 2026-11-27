@@ -82,19 +82,11 @@ void main() {
     String? partnerName = 'Ama',
     FakeSoundService? sound,
     Map<String, Object> stored = const {},
-  }) async => gameHost(
+  }) => thirtySixHost(
     child,
-    prefs: await testPrefs(stored),
+    stored: stored,
     sound: sound,
-    reduceMotion: true,
     overrides: overrides(partnerName: partnerName),
-  );
-
-  /// Under ScreenUtilInit, as the app sets it up: the screens after these
-  /// two are not redrawn yet and size themselves through it.
-  Widget router() => ScreenUtilInit(
-    designSize: phone,
-    builder: (_, __) => const ThirtySixSessionRouterScreen(sessionId: 's1'),
   );
 
   /// The router alone, settled: nowhere to go back to.
@@ -103,7 +95,9 @@ void main() {
     String? partnerName = 'Ama',
   }) async {
     useSurface(tester, phone);
-    await tester.pumpWidget(await host(router(), partnerName: partnerName));
+    await tester.pumpWidget(
+      await host(thirtySixRouter(), partnerName: partnerName),
+    );
     // As on a phone: the live channel speaks just after the opening read.
     live.fire();
     await tester.pumpAndSettle();
@@ -112,31 +106,7 @@ void main() {
   /// The router pushed over a page, so there is somewhere to go back to.
   Future<void> pumpOpener(WidgetTester tester) async {
     useSurface(tester, phone);
-    await tester.pumpWidget(
-      await host(
-        Builder(
-          builder:
-              (context) => Scaffold(
-                body: Center(
-                  child: ElevatedButton(
-                    onPressed:
-                        () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => router()),
-                        ),
-                    child: const Text('open the chapter'),
-                  ),
-                ),
-              ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> open(WidgetTester tester) async {
-    await tester.tap(find.text('open the chapter'));
-    await tester.pump();
-    live.fire();
+    await tester.pumpWidget(await host(thirtySixOpener()));
     await tester.pumpAndSettle();
   }
 
@@ -388,7 +358,7 @@ void main() {
         calls.hold = reread;
       });
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
 
       await tester.tap(find.text('Join'));
       await tester.pump();
@@ -460,7 +430,7 @@ void main() {
       calls.snapshots['s1'] = thirtySixInvitedSnapshot();
       acceptAnswers(() => calls.snapshots['s1'] = thirtySixJoinedSnapshot());
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       await tester.tap(find.text('Join'));
       await tester.pumpAndSettle();
       expect(find.text('Begin'), findsOneWidget);
@@ -473,7 +443,7 @@ void main() {
       // Invited again, in the same app run: the answer kept from the first
       // Join is not the server's answer to this one.
       calls.snapshots['s1'] = thirtySixInvitedSnapshot();
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       expect(find.text(invitedTitle), findsOneWidget);
       await tester.tap(find.text('Join'));
       await tester.pumpAndSettle();
@@ -487,7 +457,7 @@ void main() {
       final accepting = Completer<void>();
       acceptAnswers(() => accepting.future);
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       final container = routerContainer(tester);
 
       await tester.tap(find.text('Join'));
@@ -507,7 +477,7 @@ void main() {
     testWidgets('Not now goes back and writes nothing', (tester) async {
       calls.snapshots['s1'] = thirtySixInvitedSnapshot();
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       expect(find.text(invitedTitle), findsOneWidget);
 
       await tester.tap(find.text('Not now'));
@@ -555,7 +525,7 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();
       calls.snapshots['s1'] = thirtySixInvitedSnapshot();
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       expect(find.text(invitedTitle), findsOneWidget);
       expect(find.text(failed), findsNothing);
     });
@@ -568,7 +538,7 @@ void main() {
       calls.snapshots['s1'] = thirtySixSentSnapshot();
       cancelAnswers();
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       expect(find.text(sentTitle), findsOneWidget);
       final before = calls.reads.length;
 
@@ -740,7 +710,7 @@ void main() {
       final cancelling = Completer<void>();
       cancelAnswers(() => cancelling.future);
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       final before = calls.reads.length;
 
       await tester.tap(find.text('Cancel invitation'));
@@ -793,7 +763,7 @@ void main() {
       final cancelling = Completer<void>();
       cancelAnswers(() => cancelling.future);
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester, live: live);
       final container = routerContainer(tester);
 
       await tester.tap(find.text('Cancel invitation'));

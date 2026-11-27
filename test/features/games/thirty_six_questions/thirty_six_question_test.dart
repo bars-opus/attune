@@ -1708,7 +1708,7 @@ void main() {
       'ThemeData.light()': ThemeData.light(),
       'app light theme': AppTheme.lightTheme,
     };
-    final screens = _withSignedInNow(thirtySixQuestionScreens());
+    final screens = thirtySixWithSignedInNow(thirtySixQuestionScreens());
     const inked = [
       'question_empty',
       'question_typed',
@@ -1774,7 +1774,7 @@ void main() {
     // An SE-class phone with its keyboard up.
     const small = Size(320, 568);
     const keyboard = 260.0;
-    final long = _withSignedInNow(
+    final long = thirtySixWithSignedInNow(
       thirtySixQuestionScreens(partnerName: 'Bartholomew-James', long: true),
     );
     const fitted = ['question_typed', 'question_swapped', 'question_failed'];
@@ -1889,15 +1889,3 @@ class _SwitchingAuth extends Fake implements GoTrueClient {
 final Override _signedInNow = thirtySixSignedInNowProvider.overrideWithValue(
   () => 'user-a',
 );
-
-/// [screens], each with user-a signed in now.
-Map<String, ThirtySixShellScreen> _withSignedInNow(
-  Map<String, ThirtySixShellScreen> screens,
-) => {
-  for (final entry in screens.entries)
-    entry.key: (
-      build: entry.value.build,
-      overrides: () => [...entry.value.overrides(), _signedInNow],
-      then: entry.value.then,
-    ),
-};

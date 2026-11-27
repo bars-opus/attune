@@ -21,7 +21,6 @@ import 'package:attune/features/games/thirty_six_questions/presentation/thirty_s
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
@@ -59,12 +58,7 @@ void main() {
   Future<Widget> host(
     Widget child, {
     List<Override> overrides = const [],
-  }) async => gameHost(
-    child,
-    prefs: await testPrefs(),
-    reduceMotion: true,
-    overrides: overrides,
-  );
+  }) => thirtySixHost(child, overrides: overrides);
 
   /// The app is in French here, so the language the repair passes is the
   /// app's and not a default.
@@ -78,43 +72,12 @@ void main() {
     ...extra,
   ];
 
-  /// This visit is looking at round [roundId].
-  Override visitOn(String roundId) => thirtySixVisitProvider.overrideWith(
-    (ref, sessionId) => ThirtySixVisit(lookingAtRoundId: roundId),
-  );
-
-  Widget router() => ScreenUtilInit(
-    designSize: phone,
-    builder: (_, __) => const ThirtySixSessionRouterScreen(sessionId: 's1'),
-  );
-
   /// The router pushed over a page, so Back to games has somewhere to go.
   Future<void> pumpOpener(WidgetTester tester) async {
     useSurface(tester, phone);
     await tester.pumpWidget(
-      await host(
-        Builder(
-          builder:
-              (context) => Scaffold(
-                body: Center(
-                  child: ElevatedButton(
-                    onPressed:
-                        () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => router()),
-                        ),
-                    child: const Text('open the chapter'),
-                  ),
-                ),
-              ),
-        ),
-        overrides: routerOverrides(),
-      ),
+      await host(thirtySixOpener(), overrides: routerOverrides()),
     );
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> open(WidgetTester tester) async {
-    await tester.tap(find.text('open the chapter'));
     await tester.pumpAndSettle();
   }
 
@@ -127,7 +90,7 @@ void main() {
     useSurface(tester, phone);
     await tester.pumpWidget(
       await host(
-        router(),
+        thirtySixRouter(),
         overrides: routerOverrides(userId: userId, extra: extra),
       ),
     );
@@ -299,7 +262,7 @@ void main() {
         abandonReason: 'user_initiated',
       );
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester);
 
       expect(find.text(chapterEnded), findsOneWidget);
       expect(
@@ -339,7 +302,7 @@ void main() {
 
     testWidgets('a session that is not there says so', (tester) async {
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester);
 
       expect(calls.reads, ['s1']);
       expect(find.text(notFound), findsOneWidget);
@@ -445,7 +408,7 @@ void main() {
         abandonReason: 'user_initiated',
       );
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester);
       expect(find.text(chapterEnded), findsOneWidget);
       expect(calls.reads, hasLength(1));
 
@@ -503,7 +466,7 @@ void main() {
       );
       useSurface(tester, phone);
       await tester.pumpWidget(
-        await host(router(), overrides: routerOverrides()),
+        await host(thirtySixRouter(), overrides: routerOverrides()),
       );
       // As the real provider does when its channel subscribes, just after
       // the screen's own read.
@@ -718,7 +681,10 @@ void main() {
       calls.snapshots['s1'] = chapter;
       useSurface(tester, phone);
       await tester.pumpWidget(
-        await host(router(), overrides: routerOverrides(extra: [visitOn('r1')])),
+        await host(
+          thirtySixRouter(),
+          overrides: routerOverrides(extra: [thirtySixVisitOn('r1')]),
+        ),
       );
       live.fire();
       await tester.pumpAndSettle();
@@ -788,7 +754,7 @@ void main() {
         () => repository.abandonJourney(journeyId: any(named: 'journeyId')),
       ).thenAnswer((_) async {});
       await pumpOpener(tester);
-      await open(tester);
+      await openThirtySixChapter(tester);
       expect(find.byType(ThirtySixChapterIntroductionScreen), findsOneWidget);
 
       final scope = tester.widget<GameLeaveScope>(find.byType(GameLeaveScope));

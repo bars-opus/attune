@@ -12,12 +12,14 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/partner
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/fit.dart';
 import '../platform/support/game_test_support.dart';
+import '../platform/support/ink_where_it_sits.dart';
 import 'support/shell_screens.dart';
 import 'support/truth_or_dare_fakes.dart';
 
@@ -433,15 +435,32 @@ void main() {
       testWidgets('$name, in a light app (under $themeName)', (tester) async {
         await pumpTruthOrDareScreen(tester, screen, theme: theme);
 
-        final all = truthOrDareInkWhereItSits(tester);
-        expect(all, isNotEmpty);
+        // A primary button that takes no tap yet (Send it before anything
+        // is typed) is dimmed on purpose: its label is held to 3:1, judged
+        // by the button it is drawn in (inkWhereItSits, inactiveAtThree).
+        // The control: that button is inactive only where it should be.
+        final inactive = inactivePrimaryLabels(tester);
+        if (name == 'truth_empty') expect(inactive, contains('Send it'));
+        if (name == 'truth') expect(inactive, isNot(contains('Send it')));
+
         final lists = name == 'past_games' || name == 'prompt_list';
-        // A list taller than the phone is judged again at its end, where
-        // the rows the first look did not build are.
+        // A list taller than the phone is judged again down to its end,
+        // where the rows the first look did not build are.
+        final all =
+            lists
+                ? await inkDownToTheEnd(
+                  tester,
+                  theme: truthOrDareTheme,
+                  lists: find.byType(ListView),
+                  inactiveAtThree: true,
+                )
+                : inkWhereItSits(
+                  tester,
+                  theme: truthOrDareTheme,
+                  inactiveAtThree: true,
+                );
+        expect(all, isNotEmpty);
         if (lists) {
-          await tester.drag(find.byType(ListView), const Offset(0, -2000));
-          await tester.pumpAndSettle();
-          all.addAll(truthOrDareInkWhereItSits(tester));
           // Every tone's chip is among the words judged: the faintest tone
           // must be seen to be caught.
           for (final tone in truthOrDareTones) {
@@ -476,38 +495,13 @@ void main() {
             if (!(name == 'prompt_list' && piece.text == 'Mine')) piece,
         ];
 
-        // A primary button that takes no tap yet (Send it before anything
-        // is typed) is dimmed on purpose. WCAG 1.4.3 does not hold an
-        // inactive control to 4.5:1; it is held to 3:1 here, so a dimmed
-        // label never fades out of reading.
-        final inactive = {
-          for (final button in tester.widgetList<GamePrimaryButton>(
-            find.byType(GamePrimaryButton),
-          ))
-            if (button.onTap == null || button.busy) button.label,
-        };
-        if (name == 'truth_empty') expect(inactive, contains('Send it'));
-        if (name == 'truth') expect(inactive, isNot(contains('Send it')));
-
         // The control: the top of the body is on the red, where only white
         // reads.
         expect(
           truthOrDareBackdropAt(0, phone.height).computeLuminance(),
           greaterThan(GameTheme.ground.computeLuminance() * 10),
         );
-        expect(
-          ink
-              .where(
-                (piece) =>
-                    piece.contrast <
-                    (inactive.contains(piece.text) ? 3.0 : piece.needed),
-              )
-              .map(
-                (piece) =>
-                    '${piece.text} (${piece.contrast.toStringAsFixed(2)})',
-              ),
-          isEmpty,
-        );
+        expect(inkBelowItsBar(ink), isEmpty);
         expect(tester.takeException(), isNull);
       });
     }

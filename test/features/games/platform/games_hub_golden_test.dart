@@ -151,9 +151,9 @@ void main() {
     ],
   );
 
-  /// 36 Questions with Chapter 1 completed and Chapter 2 in play, four
-  /// questions answered by each: the player's turn on Question 5.
-  List<Override> thirtySixOnQuestion5() {
+  /// 36 Questions with Chapter 1 completed and Chapter 2 in play: the
+  /// first [mine] answered by the player, the first [revealed] by each.
+  List<Override> thirtySixInChapter2({required int mine, int revealed = 4}) {
     final repository = MockThirtySixQuestionRepository();
     when(
       () => repository.getActiveJourney(any()),
@@ -172,18 +172,24 @@ void main() {
         FakeThirtySixSessionCalls()
           ..snapshots['s1'] = thirtySixSnapshot(
             chapter: 2,
-            mine: 4,
-            revealed: 4,
+            mine: mine,
+            revealed: revealed,
           );
+    final live = ControlledLive();
+    addTearDown(live.close);
     return [
       ...thirtySixOverrides(
         repository: repository,
         calls: calls,
         hubToo: false,
       ),
-      ControlledLive().override,
+      live.override,
     ];
   }
+
+  /// 36 Questions with Chapter 1 completed and Chapter 2 in play, four
+  /// questions answered by each: the player's turn on Question 5.
+  List<Override> thirtySixOnQuestion5() => thirtySixInChapter2(mine: 4);
 
   final shots = <
     String,
@@ -310,6 +316,25 @@ void main() {
         expect(find.text('CHAPTER 2 · QUESTION 5 OF 12'), findsOneWidget);
         expect(find.text('1. Chapter 1: Warm Up'), findsOneWidget);
         expect(find.text('Completed'), findsOneWidget);
+      },
+    ),
+    'landing_thirty_six_questions_waiting': (
+      home: () => const GameLandingPage(gameType: '36_questions'),
+      // Chapter 2 in play, every question answered by the player and five
+      // revealed: waiting on Ama, Open game first among the rows.
+      overrides:
+          () => [
+            ...overrides(),
+            ...thirtySixInChapter2(mine: 12, revealed: 5),
+          ],
+      check: (tester) {
+        final waiting = tester.widget<GamePrimaryButton>(
+          find.widgetWithText(GamePrimaryButton, 'Waiting for Ama'),
+        );
+        expect(waiting.onTap, isNull);
+        expect(find.text('CHAPTER 2 · ALL 12 ANSWERED'), findsOneWidget);
+        expect(find.text('1. Open game'), findsOneWidget);
+        expect(find.text('2. Chapter 1: Warm Up'), findsOneWidget);
       },
     ),
     'landing_coming_soon': (

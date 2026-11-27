@@ -1,11 +1,22 @@
 import 'dart:async';
 
+import 'package:attune/core/providers/locale_provider.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_landing_page.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    as hub;
 import 'package:attune/features/games/thirty_six_questions/data/repositories/thirty_six_question_repository.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_history_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_completion_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -14,7 +25,10 @@ import '../../platform/support/controlled_live.dart';
 import '../../platform/support/game_test_support.dart';
 import '../../platform/support/ink_where_it_sits.dart';
 import '../../platform/support/shell_screen.dart';
+import 'quietly.dart';
+import 'thirty_six_completion_support.dart';
 import 'thirty_six_fakes.dart';
+import 'thirty_six_journey_support.dart';
 
 /// One of 36 Questions' screens, as a test pumps it.
 typedef ThirtySixShellScreen = GameShellScreen;
@@ -42,12 +56,7 @@ ThirtySixShellScreen routerScreen(
   final reading = calls ?? (FakeThirtySixSessionCalls());
   if (calls == null) reading.snapshots[sessionId] = snapshot;
   return (
-    build:
-        () => ScreenUtilInit(
-          designSize: phone,
-          builder:
-              (_, __) => ThirtySixSessionRouterScreen(sessionId: sessionId),
-        ),
+    build: () => thirtySixRouter(sessionId: sessionId),
     overrides:
         () => [
           ...thirtySixOverrides(
@@ -56,11 +65,79 @@ ThirtySixShellScreen routerScreen(
             userId: userId,
             partnerName: partnerName,
           ),
-          (live ?? ControlledLive()).override,
+          (live ?? thirtySixSilentLive()).override,
           (poll ?? FakeThirtySixRoundPoll()).override,
         ],
     then: then,
   );
+}
+
+/// A live-event stream nobody fires, for one pump: closed when the test
+/// ends. Made inside the test that pumps it.
+ControlledLive thirtySixSilentLive() {
+  final live = ControlledLive();
+  addTearDown(live.close);
+  return live;
+}
+
+/// The session router for [sessionId], under ScreenUtilInit as the app
+/// sets it up.
+Widget thirtySixRouter({String sessionId = 's1'}) => ScreenUtilInit(
+  designSize: phone,
+  builder: (_, __) => ThirtySixSessionRouterScreen(sessionId: sessionId),
+);
+
+/// This visit is looking at round [roundId], as the router holds it once
+/// the player has answered that round.
+Override thirtySixVisitOn(String roundId) => thirtySixVisitProvider.overrideWith(
+  (ref, sessionId) => ThirtySixVisit(lookingAtRoundId: roundId),
+);
+
+/// [child] in [gameHost] over fresh preferences holding [stored], under
+/// reduced motion unless told otherwise, with a test's [overrides].
+Future<Widget> thirtySixHost(
+  Widget child, {
+  required List<Override> overrides,
+  Map<String, Object> stored = const {},
+  FakeSoundService? sound,
+  bool reduceMotion = true,
+  ThemeData? theme,
+}) async => gameHost(
+  child,
+  prefs: await testPrefs(stored),
+  sound: sound,
+  reduceMotion: reduceMotion,
+  theme: theme,
+  overrides: overrides,
+);
+
+/// A page with one button, 'open the chapter', that pushes the session
+/// router for s1 over it: so there is somewhere to go back to.
+Widget thirtySixOpener() => Builder(
+  builder:
+      (context) => Scaffold(
+        body: Center(
+          child: ElevatedButton(
+            onPressed:
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => thirtySixRouter()),
+                ),
+            child: const Text('open the chapter'),
+          ),
+        ),
+      ),
+);
+
+/// Taps [thirtySixOpener]'s button and settles. With [live], the live
+/// channel speaks just after the opening read, as on a phone.
+Future<void> openThirtySixChapter(
+  WidgetTester tester, {
+  ControlledLive? live,
+}) async {
+  await tester.tap(find.text('open the chapter'));
+  await tester.pump();
+  live?.fire();
+  await tester.pumpAndSettle();
 }
 
 /// The screens the session router draws itself, settled under reduced
@@ -89,14 +166,16 @@ Map<String, ThirtySixShellScreen> thirtySixRouterScreens() => {
   'signed_out': routerScreen(thirtySixSnapshot(), userId: null),
 };
 
-/// The router while its first read has not come back.
-ThirtySixShellScreen thirtySixLoadingRouter() => routerScreen(
-  thirtySixSnapshot(),
-  calls:
-      FakeThirtySixSessionCalls()
-        ..snapshots['s1'] = thirtySixSnapshot()
-        ..hold = Completer<void>(),
-);
+/// The router while its first read has not come back: every read waits on
+/// [hold], which the test makes and keeps.
+ThirtySixShellScreen thirtySixLoadingRouter(Completer<void> hold) =>
+    routerScreen(
+      thirtySixSnapshot(),
+      calls:
+          FakeThirtySixSessionCalls()
+            ..snapshots['s1'] = thirtySixSnapshot()
+            ..hold = hold,
+    );
 
 /// Pumps [screen] on [size], settled. [theme] is the app's theme, as
 /// [gameHost] takes it.
@@ -166,13 +245,7 @@ ThirtySixShellScreen thirtySixLookingAt(
   String roundId,
 ) => (
   build: screen.build,
-  overrides:
-      () => [
-        ...screen.overrides(),
-        thirtySixVisitProvider.overrideWith(
-          (ref, sessionId) => ThirtySixVisit(lookingAtRoundId: roundId),
-        ),
-      ],
+  overrides: () => [...screen.overrides(), thirtySixVisitOn(roundId)],
   then: screen.then,
 );
 
@@ -339,13 +412,16 @@ Map<String, ThirtySixShellScreen> thirtySixQuestionScreens({
   ).thenThrow(Exception('offline'));
 
   // Shared by every test that pumps it: each starts on the question as it
-  // was before the partner's skip.
+  // was before the partner's skip, with a live stream of its own.
   final swapping = reading();
-  final live = ControlledLive();
-  final swappedScreen = question(
-    calls: swapping,
-    live: live,
-    then: (tester) async {
+  late ControlledLive live;
+  final swappedScreen = (
+    build: question().build,
+    overrides: () {
+      live = thirtySixSilentLive();
+      return question(calls: swapping, live: live).overrides();
+    },
+    then: (WidgetTester tester) async {
       await type(tester);
       swapping.snapshots['s1'] = thirtySixChanged(
         thirtySixQuestionSnapshot(),
@@ -384,3 +460,469 @@ Map<String, ThirtySixShellScreen> thirtySixQuestionScreens({
     'question_coach': question(),
   };
 }
+
+/// [screens], each with user-a the account signed in now (the question's
+/// draft is kept only for a known account).
+Map<String, ThirtySixShellScreen> thirtySixWithSignedInNow(
+  Map<String, ThirtySixShellScreen> screens,
+) => {
+  for (final entry in screens.entries)
+    entry.key: (
+      build: entry.value.build,
+      overrides:
+          () => [
+            ...entry.value.overrides(),
+            thirtySixSignedInNowProvider.overrideWithValue(() => 'user-a'),
+          ],
+      then: entry.value.then,
+    ),
+};
+
+/// The invitation, its Join failing: the failure line over Join.
+ThirtySixShellScreen thirtySixInvitationFailed({String? partnerName = 'Ama'}) {
+  final failing = MockThirtySixQuestionRepository();
+  when(
+    () => failing.acceptChapterInvitation(sessionId: any(named: 'sessionId')),
+  ).thenThrow(Exception('offline'));
+  return routerScreen(
+    thirtySixInvitedSnapshot(),
+    partnerName: partnerName,
+    repository: failing,
+    then: (tester) async {
+      // The control: nothing has failed yet.
+      expect(find.text(GameStrings.notThrough), findsNothing);
+      await quietly(() async {
+        await tester.tap(find.text(GameStrings.join));
+        await tester.pumpAndSettle();
+      });
+      expect(find.text(GameStrings.notThrough), findsOneWidget);
+    },
+  );
+}
+
+/// [waiting] once the poll has seen its round answered by each while the
+/// chapter, read again, still says it is not (an older read): See the
+/// answers over See answers so far.
+ThirtySixShellScreen thirtySixSeenAnsweredByEach(
+  ThirtySixShellScreen waiting, {
+  String roundId = 'r6',
+}) => (
+  build: waiting.build,
+  overrides:
+      () => [
+        ...waiting.overrides(),
+        (FakeThirtySixRoundPoll()..answeredByEach(roundId)).override,
+      ],
+  then: (tester) async {
+    await waiting.then?.call(tester);
+    // The control: not yet seen.
+    expect(find.text('See the answers'), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('See the answers'), findsOneWidget);
+  },
+);
+
+/// The chapter's answers for s1, chapter 1, over [snapshot]: [stub] answers
+/// the writes on its repository.
+ThirtySixShellScreen thirtySixAnswersScreen(
+  ThirtySixChapterSnapshot snapshot, {
+  String? partnerName = 'Ama',
+  void Function(MockThirtySixQuestionRepository repository)? stub,
+  Future<void> Function(WidgetTester tester)? then,
+}) => (
+  build: () => const ThirtySixChapterHistoryScreen(sessionId: 's1', chapter: 1),
+  overrides: () {
+    final repository = MockThirtySixQuestionRepository();
+    stub?.call(repository);
+    return [
+      ...thirtySixOverrides(
+        repository: repository,
+        calls: FakeThirtySixSessionCalls()..snapshots['s1'] = snapshot,
+        partnerName: partnerName,
+      ),
+      thirtySixSilentLive().override,
+    ];
+  },
+  then: then,
+);
+
+/// The chapter's answers in each of their states: rows (one of the
+/// partner's removed), part of the way through, nothing answered yet, and a
+/// removal of the viewer's in flight (it never comes back).
+Map<String, ThirtySixShellScreen> thirtySixAnswersScreens({
+  String? partnerName = 'Ama',
+}) => {
+  'answers': thirtySixAnswersScreen(
+    thirtySixSnapshot(
+      status: 'completed',
+      rounds: [
+        thirtySixRoundView(number: 1, bothAnswered: true),
+        thirtySixRoundView(
+          number: 2,
+          bothAnswered: true,
+          partnerAnswerRemoved: true,
+        ),
+        thirtySixRoundView(number: 3, bothAnswered: true),
+      ],
+    ),
+    partnerName: partnerName,
+  ),
+  'answers_mid_chapter': thirtySixAnswersScreen(
+    thirtySixSnapshot(mine: 2, revealed: 1),
+    partnerName: partnerName,
+  ),
+  'answers_empty': thirtySixAnswersScreen(
+    thirtySixSnapshot(),
+    partnerName: partnerName,
+    then: (tester) async {
+      expect(find.text('No answers yet.'), findsOneWidget);
+    },
+  ),
+  'answers_removing': thirtySixAnswersScreen(
+    thirtySixSnapshot(mine: 2, revealed: 1),
+    partnerName: partnerName,
+    stub: (repository) {
+      // Never answered: the removal stays in flight.
+      final writing = Completer<void>();
+      when(
+        () => repository.removeAnswer(
+          answerId: any(named: 'answerId'),
+          userId: any(named: 'userId'),
+        ),
+      ).thenAnswer((_) => writing.future);
+    },
+    then: (tester) async {
+      await tester.tap(find.byTooltip('Remove your answer').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('thirty-six-answers-round-1')),
+          matching: find.byType(CircularProgressIndicator),
+        ),
+        findsOneWidget,
+      );
+    },
+  ),
+};
+
+/// Your journey for j1, its reads answered by [reads].
+ThirtySixShellScreen thirtySixJourneyScreen(
+  void Function(FakeThirtySixJourneyReads journey) reads, {
+  String? partnerName = 'Ama',
+}) => (
+  build: () => const ThirtySixJourneyOverviewScreen(journeyId: 'j1'),
+  overrides: () {
+    final journey = FakeThirtySixJourneyReads();
+    addTearDown(journey.close);
+    reads(journey);
+    return [
+      ...thirtySixOverrides(
+        repository: MockThirtySixQuestionRepository(),
+        calls: FakeThirtySixSessionCalls(),
+        partnerName: partnerName,
+      ),
+      thirtySixSilentLive().override,
+      ...journey.overrides(),
+    ];
+  },
+  then: null,
+);
+
+/// Your journey in progress (Chapter 2 in play), complete, and ended (by
+/// Leave game, after Chapter 1).
+Map<String, ThirtySixShellScreen> thirtySixJourneyScreens({
+  String? partnerName = 'Ama',
+}) => {
+  'journey': thirtySixJourneyScreen((journey) {
+    journey
+      ..journey = thirtySixJourneyWith(completed: 1)
+      ..chapters = [
+        thirtySixJourneySession('s1', 1, 'completed'),
+        thirtySixJourneySession('s2', 2, 'active'),
+      ]
+      ..completed = {1: 's1'};
+  }, partnerName: partnerName),
+  'journey_complete_list': thirtySixJourneyScreen((journey) {
+    journey
+      ..journey = thirtySixJourneyWith(completed: 3, status: 'completed')
+      ..chapters = [
+        thirtySixJourneySession('s1', 1, 'completed'),
+        thirtySixJourneySession('s2', 2, 'completed'),
+        thirtySixJourneySession('s3', 3, 'completed'),
+      ]
+      ..completed = {1: 's1', 2: 's2', 3: 's3'};
+  }, partnerName: partnerName),
+  'journey_ended': thirtySixJourneyScreen((journey) {
+    journey
+      ..journey = thirtySixJourneyWith(completed: 1, status: 'abandoned')
+      ..chapters = [
+        thirtySixJourneySession('s1', 1, 'completed'),
+        thirtySixJourneySession('s2', 2, 'abandoned'),
+      ]
+      ..completed = {1: 's1'};
+  }, partnerName: partnerName),
+};
+
+/// What Chapter 2's end says of the chapter's answers, when it has one.
+const String thirtySixChapterObservation =
+    'Home came up in each of your answers, in its own way.';
+
+/// What the journey's end says of the journey, when it has one.
+const String thirtySixJourneyObservation =
+    'You kept coming back to the small rituals that make a week feel '
+    'like yours.';
+
+/// What a completion's start says when it does not go through.
+const String thirtySixInviteFailed =
+    'The invitation could not be sent. Try again.';
+
+/// Chapter 2's end through the router, closed by it: with [reflection]
+/// when there is one; with [closeFails], every close fails (the chapter
+/// could not be closed); with [inviteFails], Start Chapter 3 has been
+/// asked for and failed.
+ThirtySixShellScreen thirtySixChapterEnd({
+  String? reflection,
+  String? partnerName = 'Ama',
+  bool closeFails = false,
+  bool inviteFails = false,
+}) => (
+  build: () => thirtySixRouter(),
+  overrides: () {
+    final repository = MockThirtySixQuestionRepository();
+    final calls =
+        FakeThirtySixSessionCalls()..snapshots['s1'] = thirtySixEndSnapshot();
+    stubThirtySixClose(
+      repository,
+      fail: closeFails ? 1000 : 0,
+      then: () {
+        calls.snapshots['s1'] = thirtySixEndSnapshot(status: 'completed');
+      },
+    );
+    stubThirtySixReflections(repository, chapter: reflection);
+    if (inviteFails) stubThirtySixInvite(repository, fail: 1000);
+    return [
+      ...routerScreen(
+        null,
+        calls: calls,
+        repository: repository,
+        partnerName: partnerName,
+      ).overrides(),
+      currentLocaleProvider.overrideWithValue(const Locale('en')),
+    ];
+  },
+  then: (tester) async {
+    if (closeFails) {
+      expect(find.text('This chapter could not be closed.'), findsOneWidget);
+    }
+    if (!inviteFails) return;
+    // The control: nothing has failed yet.
+    expect(find.text(thirtySixInviteFailed), findsNothing);
+    await quietly(() async {
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+    });
+    expect(find.text(thirtySixInviteFailed), findsOneWidget);
+  },
+);
+
+/// The journey's end for s1: with [reflection] when there is one; with
+/// [startFails], Play again has been asked for and failed.
+ThirtySixShellScreen thirtySixJourneyEnd({
+  String? reflection,
+  String? partnerName = 'Ama',
+  bool startFails = false,
+}) => (
+  build: () => const ThirtySixJourneyCompletionScreen(sessionId: 's1'),
+  overrides: () {
+    final repository = MockThirtySixQuestionRepository();
+    final calls =
+        FakeThirtySixSessionCalls()
+          ..snapshots['s1'] = thirtySixEndSnapshot(
+            chapter: 3,
+            status: 'completed',
+          );
+    stubThirtySixReflections(repository, journey: reflection);
+    if (startFails) {
+      when(
+        () => repository.getActiveJourney(any()),
+      ).thenAnswer((_) async => null);
+      when(
+        () => repository.createJourney(
+          relationshipId: any(named: 'relationshipId'),
+        ),
+      ).thenAnswer((_) async => thirtySixJourney(id: 'j2'));
+      stubThirtySixInvite(repository, fail: 1000);
+    }
+    return [
+      ...thirtySixOverrides(
+        repository: repository,
+        calls: calls,
+        partnerName: partnerName,
+      ),
+      currentLocaleProvider.overrideWithValue(const Locale('en')),
+    ];
+  },
+  then: (tester) async {
+    if (!startFails) return;
+    // The control: nothing has failed yet.
+    expect(find.text(thirtySixInviteFailed), findsNothing);
+    await quietly(() async {
+      await tester.tap(find.text(GameStrings.playAgain));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
+    });
+    expect(find.text(thirtySixInviteFailed), findsOneWidget);
+  },
+);
+
+/// Both ends, with and without a reflection, with a start that failed, and
+/// a chapter that could not be closed.
+Map<String, ThirtySixShellScreen> thirtySixCompletionScreens({
+  String? partnerName = 'Ama',
+}) => {
+  'chapter_complete': thirtySixChapterEnd(partnerName: partnerName),
+  'chapter_complete_reflection': thirtySixChapterEnd(
+    reflection: thirtySixChapterObservation,
+    partnerName: partnerName,
+  ),
+  'chapter_complete_failed': thirtySixChapterEnd(
+    partnerName: partnerName,
+    inviteFails: true,
+  ),
+  'chapter_not_closed': thirtySixChapterEnd(
+    partnerName: partnerName,
+    closeFails: true,
+  ),
+  'journey_complete': thirtySixJourneyEnd(
+    reflection: thirtySixJourneyObservation,
+    partnerName: partnerName,
+  ),
+  'journey_complete_plain': thirtySixJourneyEnd(partnerName: partnerName),
+  'journey_complete_failed': thirtySixJourneyEnd(
+    reflection: thirtySixJourneyObservation,
+    partnerName: partnerName,
+    startFails: true,
+  ),
+};
+
+/// 36 Questions' landing page with Chapter 1 done and Chapter 2 in play,
+/// every question answered by the player and five revealed: waiting on the
+/// partner, Open game first among the rows.
+ThirtySixShellScreen thirtySixLandingWaiting({String? partnerName = 'Ama'}) => (
+  build: () => const GameLandingPage(gameType: '36_questions'),
+  overrides: () {
+    final repository = MockThirtySixQuestionRepository();
+    when(
+      () => repository.getActiveJourney(any()),
+    ).thenAnswer((_) async => thirtySixJourney(completed: 1));
+    when(() => repository.getJourneyChapters(any())).thenAnswer(
+      (_) async => [
+        thirtySixChapter(
+          sessionId: 'done-1',
+          chapterNumber: 1,
+          status: 'completed',
+        ),
+        thirtySixChapter(chapterNumber: 2),
+      ],
+    );
+    final events = StreamController<void>.broadcast();
+    addTearDown(events.close);
+    return [
+      ...thirtySixOverrides(
+        repository: repository,
+        calls:
+            FakeThirtySixSessionCalls()
+              ..snapshots['s1'] = thirtySixSnapshot(
+                chapter: 2,
+                mine: 12,
+                revealed: 5,
+              ),
+        partnerName: partnerName,
+      ),
+      thirtySixSilentLive().override,
+      hub.gameSessionEventsProvider.overrideWith((ref) => events.stream),
+    ];
+  },
+  then: (tester) async {
+    expect(find.text('CHAPTER 2 · ALL 12 ANSWERED'), findsOneWidget);
+    expect(find.text('1. Open game'), findsOneWidget);
+  },
+);
+
+/// The play screen that shows each step of a chapter, by name in
+/// [thirtySixPlayScreens].
+const Map<ThirtySixStepKind, String> thirtySixStepScreens = {
+  ThirtySixStepKind.notFound: 'not_found',
+  ThirtySixStepKind.ended: 'ended',
+  ThirtySixStepKind.invitation: 'invitation',
+  ThirtySixStepKind.invitationSent: 'invitation_sent',
+  ThirtySixStepKind.introduction: 'introduction',
+  ThirtySixStepKind.question: 'question_empty',
+  ThirtySixStepKind.waiting: 'waiting',
+  ThirtySixStepKind.reveal: 'reveal',
+  ThirtySixStepKind.completion: 'chapter_complete',
+};
+
+/// The step the router on screen is on, as it works it out itself: from
+/// the chapter as last read and the visit.
+({ThirtySixStep step, ThirtySixChapterSnapshot? chapter}) thirtySixStepOn(
+  WidgetTester tester, {
+  String sessionId = 's1',
+}) {
+  final container = ProviderScope.containerOf(
+    tester.element(find.byType(ThirtySixSessionRouterScreen)),
+  );
+  final chapter =
+      container.read(thirtySixChapterSnapshotProvider(sessionId)).valueOrNull;
+  return (
+    step: thirtySixStepFor(
+      chapter,
+      container.read(thirtySixVisitProvider(sessionId)),
+    ),
+    chapter: chapter,
+  );
+}
+
+/// Every 36 Questions screen a player can reach, settled under reduced
+/// motion, by name, with the partner named [partnerName]: the router's
+/// own (ended, expired, not found, the gate's error, signed out, loading);
+/// the invitation's two faces, with Join failed, and the introduction; the
+/// question in each of its states (the tutorial among them); the wait, and
+/// once the round is seen; the reveal, and with the partner's answer
+/// removed; the chapter's answers; Your journey in progress, complete and
+/// ended; both completions, with and without a reflection and with a start
+/// that failed, and a chapter that could not be closed; the landing page
+/// waiting on the partner.
+///
+/// One list, so a check meant for every screen cannot miss one that a later
+/// task adds to only one of the maps above. Each screen's fakes are made
+/// when it is pumped, inside the test, and closed with it.
+Map<String, ThirtySixShellScreen> thirtySixPlayScreens({
+  String? partnerName = 'Ama',
+}) => {
+  ...thirtySixRouterScreens(),
+  'loading': (
+    build: () => thirtySixRouter(),
+    overrides: () => thirtySixLoadingRouter(Completer<void>()).overrides(),
+    then: null,
+  ),
+  ...thirtySixInvitationScreens(partnerName: partnerName),
+  'invitation_failed': thirtySixInvitationFailed(partnerName: partnerName),
+  ...thirtySixWithSignedInNow(
+    thirtySixQuestionScreens(partnerName: partnerName),
+  ),
+  ...thirtySixWaitRevealScreens(partnerName: partnerName),
+  'waiting_see_answers': thirtySixSeenAnsweredByEach(
+    thirtySixWaitRevealScreens(partnerName: partnerName)['waiting']!,
+  ),
+  ...thirtySixAnswersScreens(partnerName: partnerName),
+  ...thirtySixJourneyScreens(partnerName: partnerName),
+  ...thirtySixCompletionScreens(partnerName: partnerName),
+  'landing_waiting': thirtySixLandingWaiting(partnerName: partnerName),
+};

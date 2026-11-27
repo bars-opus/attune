@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,9 +37,16 @@ Color gameBackdropAt(GameTheme theme, double y, double height) {
 /// it is lowered to what white reaches at that spot: just under the header
 /// the game's colour can be light enough that nothing reaches 4.5:1, and
 /// there white, the most readable ink, is what a screen can do.
-List<({String text, double contrast, double needed})> inkWhereItSits(
+///
+/// With [inactiveAtThree], a word drawn inside a [GamePrimaryButton] that
+/// takes no tap (no onTap, or busy) is held to 3:1 at most: the pill is
+/// dimmed on purpose, and WCAG 1.4.3 does not hold an inactive control to
+/// 4.5:1, but a dimmed label must never fade out of reading. Judged by the
+/// widget the words are drawn in, never by what they say.
+List<InkPiece> inkWhereItSits(
   WidgetTester tester, {
   required GameTheme theme,
+  bool inactiveAtThree = false,
 }) {
   final height = tester.view.physicalSize.height / tester.view.devicePixelRatio;
   final found = <({String text, double contrast, double needed})>[];
@@ -88,11 +98,95 @@ List<({String text, double contrast, double needed})> inkWhereItSits(
     final large = size >= 24 || (size >= 18.66 && bold);
     final bar = large ? 3.0 : 4.5;
     final best = contrast(GameTheme.onGround, backdrop);
+    final needed = fills.isEmpty && best < bar ? best : bar;
     found.add((
       text: text,
       contrast: seen,
-      needed: fills.isEmpty && best < bar ? best : bar,
+      needed:
+          inactiveAtThree && inInactivePrimaryButton(element)
+              ? math.min(needed, 3.0)
+              : needed,
     ));
+  }
+  return found;
+}
+
+/// One word on a screen, as [inkWhereItSits] judges it.
+typedef InkPiece = ({String text, double contrast, double needed});
+
+/// Each of [ink] below its bar, with its contrast: what a readability test
+/// expects to be empty.
+List<String> inkBelowItsBar(Iterable<InkPiece> ink) => [
+  for (final piece in ink)
+    if (piece.contrast < piece.needed)
+      '${piece.text} (${piece.contrast.toStringAsFixed(2)})',
+];
+
+/// Whether [element] is drawn inside a [GamePrimaryButton] that takes no
+/// tap: one with no onTap, or one that is busy.
+bool inInactivePrimaryButton(Element element) {
+  var inactive = false;
+  element.visitAncestorElements((ancestor) {
+    final widget = ancestor.widget;
+    if (widget is! GamePrimaryButton) return true;
+    inactive = widget.onTap == null || widget.busy;
+    return false;
+  });
+  return inactive;
+}
+
+/// The labels of the [GamePrimaryButton]s on screen that take no tap: a
+/// test's control that the button it means to hold to 3:1 is inactive.
+Set<String> inactivePrimaryLabels(WidgetTester tester) => {
+  for (final button in tester.widgetList<GamePrimaryButton>(
+    find.byType(GamePrimaryButton),
+  ))
+    if (button.onTap == null || button.busy) button.label,
+};
+
+/// [inkWhereItSits] on the screen as it stands, then again at each stop
+/// down [lists] to the end of each, a little under a screenful at a time:
+/// a list taller than the phone builds only the rows in view, and the rows
+/// the first look did not build are judged where they come into view.
+///
+/// [lists] are the scrolling bodies to go down (each of them, or the one
+/// [Scrollable] under each); left out, every vertical [Scrollable] in the
+/// screen's body ([GameContentWidth]). One that does not scroll is judged
+/// once, as it stands. Each is left scrolled to its end.
+Future<List<InkPiece>> inkDownToTheEnd(
+  WidgetTester tester, {
+  required GameTheme theme,
+  Finder? lists,
+  bool inactiveAtThree = false,
+}) async {
+  List<InkPiece> look() =>
+      inkWhereItSits(tester, theme: theme, inactiveAtThree: inactiveAtThree);
+  final found = look();
+  final scrollables = find.descendant(
+    of: lists ?? find.byType(GameContentWidth),
+    matching: find.byType(Scrollable),
+    matchRoot: true,
+  );
+  final positions = [
+    for (final state in tester.stateList<ScrollableState>(scrollables))
+      if (state.position.axis == Axis.vertical) state.position,
+  ];
+  for (final position in positions) {
+    // A list can grow as it is built further down: its end is read again
+    // at each stop. A bound, so a list that keeps growing fails rather
+    // than hangs.
+    for (var stop = 0; stop < 100; stop++) {
+      if (position.pixels >= position.maxScrollExtent) break;
+      position.jumpTo(
+        math.min(
+          position.pixels + position.viewportDimension * 0.8,
+          position.maxScrollExtent,
+        ),
+      );
+      await tester.pumpAndSettle();
+      found.addAll(look());
+    }
+    expect(position.pixels, greaterThanOrEqualTo(position.maxScrollExtent));
   }
   return found;
 }

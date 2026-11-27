@@ -25,6 +25,7 @@ import 'package:mocktail/mocktail.dart';
 import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
+import 'support/quietly.dart';
 import 'support/thirty_six_completion_support.dart';
 import 'support/thirty_six_fakes.dart';
 import 'support/shell_screens.dart';
@@ -516,8 +517,9 @@ void main() {
     // The control: nothing has failed yet.
     expect(find.text(failed), findsNothing);
 
-    await tapPrimaryIntoRouter(tester);
+    final said = await quietly(() => tapPrimaryIntoRouter(tester));
 
+    expect(said.where((line) => line.contains('Join failed')), hasLength(1));
     expect(acceptCalls, 1);
     expect(find.text('Ama invited you to Chapter 2: Deeper'), findsOneWidget);
     expect(find.text(failed), findsOneWidget);
@@ -545,9 +547,15 @@ void main() {
     await pumpPage(tester);
     expect(standingReads, 1);
 
-    await tester.tap(find.byType(GamePrimaryButton));
-    await tester.pumpAndSettle();
+    final said = await quietly(() async {
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+    });
 
+    expect(
+      said.where((line) => line.contains('the start failed')),
+      hasLength(1),
+    );
     expect(tester.takeException(), isNull);
     expect(
       find.text('The invitation could not be sent. Try again.'),
@@ -593,9 +601,15 @@ void main() {
     await pumpPage(tester);
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
 
-    await tester.tap(find.byType(GamePrimaryButton));
-    await tester.pumpAndSettle();
+    final said = await quietly(() async {
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+    });
 
+    expect(
+      said.where((line) => line.contains('the start failed')),
+      hasLength(1),
+    );
     expect(
       find.text('Games unlock only for an active relationship.'),
       findsOneWidget,
@@ -738,9 +752,15 @@ void main() {
     await pumpPage(tester);
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
 
-    await tester.tap(find.byType(GamePrimaryButton));
-    await tester.pumpAndSettle();
+    final said = await quietly(() async {
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+    });
 
+    expect(
+      said.where((line) => line.contains('the start failed')),
+      hasLength(1),
+    );
     expect(tester.takeException(), isNull);
     expect(find.byType(Dialog), findsNothing);
     expect(

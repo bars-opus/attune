@@ -13,6 +13,7 @@ import 'package:http/testing.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'support/quietly.dart';
 import 'support/thirty_six_fakes.dart';
 
 void main() {
@@ -169,7 +170,15 @@ void main() {
     ).thenAnswer((_) async => [thirtySixChapter(status: 'invited')]);
     calls.failReads = 1;
 
-    final standing = await container().read(thirtySixStandingProvider.future);
+    late ThirtySixStanding standing;
+    final said = await quietly(() async {
+      standing = await container().read(thirtySixStandingProvider.future);
+    });
+    // The failure went to the log (the control that the read failed).
+    expect(
+      said.where((line) => line.contains('the chapter in play did not read')),
+      hasLength(1),
+    );
     expect(calls.reads, ['s1']);
     expect(standing.openSessionId, 's1');
     expect(standing.open, isNull);
@@ -382,11 +391,19 @@ void main() {
 
         // A failed call cannot tell.
         requests.clear();
-        expect(
-          await served().read(thirtySixPartnerAnsweredProvider)('s1'),
-          isNull,
-        );
+        bool? told = true;
+        final said = await quietly(() async {
+          told = await served().read(thirtySixPartnerAnsweredProvider)('s1');
+        });
+        expect(told, isNull);
         expect(requests, isNotEmpty);
+        // The failure went to the log (the control that the call failed).
+        expect(
+          said.where(
+            (line) => line.contains('session_game_round_state failed'),
+          ),
+          hasLength(1),
+        );
       },
     );
   });
