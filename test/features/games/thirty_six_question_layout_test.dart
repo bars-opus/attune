@@ -1,12 +1,19 @@
 // Stories Wave 3 final review I4 + M1: the 36 Questions answer screen is
 // answered with the keyboard up, so Skip and Submit must stay on screen above
 // it, with nothing overflowing, on a standard and an SE-class iPhone.
+import 'package:attune/core/providers/shared_prefs_provider.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'platform/support/game_test_support.dart';
+import 'platform/support/shell_screen.dart';
 
 // Three lines at 390 pt in the test font (its glyphs are square).
 const _question = 'aaaa aaaa aaaa aaaa aaaa aaaa aaaa';
@@ -20,8 +27,19 @@ Future<void> _pump(
   t.view.devicePixelRatio = 1;
   t.view.viewInsets = FakeViewPadding(bottom: keyboard);
   addTearDown(t.view.reset);
+  // Task 8 (platform phase 3b) re-pointed the host only: the screen is on
+  // the games shell now, and reads the preferences (its sound switches and
+  // tutorial), the sound and haptics, and the chapter. The chapter reads as
+  // none here: the open round comes from the loadOpenRound seam.
   final container = ProviderContainer(
-    overrides: [partnerNameProvider.overrideWith((ref) async => 'Sam')],
+    overrides: [
+      partnerNameProvider.overrideWith((ref) async => 'Sam'),
+      sharedPreferencesProvider.overrideWithValue(await testPrefs()),
+      tutorialsSeen(),
+      soundServiceProvider.overrideWithValue(FakeSoundService()),
+      hapticsProvider.overrideWithValue(FakeHaptics()),
+      thirtySixChapterSnapshotProvider.overrideWith((ref, id) async => null),
+    ],
   );
   addTearDown(container.dispose);
   await t.pumpWidget(
@@ -75,7 +93,7 @@ void main() {
       '(final review M1)', (t) async {
     await _pump(t, size: const Size(390, 844), keyboard: 0);
     expect(find.text('0/400'), findsOneWidget);
-    await t.enterText(find.byType(TextFormField), 'Yes');
+    await t.enterText(find.byType(TextField), 'Yes');
     await t.pump();
     expect(find.text('3/400'), findsOneWidget);
   });

@@ -287,3 +287,40 @@ class _PollRow extends Fake implements PostgrestTransformBuilder<PostgrestMap> {
     Function? onError,
   }) => _row.then(onValue, onError: onError);
 }
+
+/// [chapter] as it reads after a change: round [number]'s question now
+/// [question] (a skip, on either phone), [skipsUsed] skips used, [status]
+/// its status. Everything left out is as it was.
+ThirtySixChapterSnapshot thirtySixChanged(
+  ThirtySixChapterSnapshot chapter, {
+  int? number,
+  String? question,
+  int? skipsUsed,
+  String? status,
+}) {
+  return ThirtySixChapterSnapshot(
+    sessionId: chapter.sessionId,
+    journeyId: chapter.journeyId,
+    chapter: chapter.chapter,
+    status: status ?? chapter.status,
+    viewerStarted: chapter.viewerStarted,
+    abandonReason: chapter.abandonReason,
+    skipsUsed: skipsUsed ?? chapter.skipsUsed,
+    rounds: [
+      for (final round in chapter.rounds)
+        round.number == number && question != null
+            ? ThirtySixRoundView(
+              id: round.id,
+              number: round.number,
+              question: question,
+              bothAnswered: round.bothAnswered,
+              myAnswerId: round.myAnswerId,
+              myAnswer: round.myAnswer,
+              myAnswerRemoved: round.myAnswerRemoved,
+              partnerAnswer: round.partnerAnswer,
+              partnerAnswerRemoved: round.partnerAnswerRemoved,
+            )
+            : round,
+    ],
+  );
+}

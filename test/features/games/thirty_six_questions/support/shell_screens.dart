@@ -8,6 +8,7 @@ import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../../platform/support/controlled_live.dart';
 import '../../platform/support/game_test_support.dart';
@@ -265,3 +266,112 @@ Map<String, ThirtySixShellScreen> thirtySixWaitRevealScreens({
     'r5',
   ),
 };
+
+/// Chapter 1 with four answered by the viewer and none revealed: the
+/// question for round 5.
+ThirtySixChapterSnapshot thirtySixQuestionSnapshot() =>
+    thirtySixSnapshot(mine: 4);
+
+/// The question a partner's skip puts on round 5 of
+/// [thirtySixQuestionSnapshot].
+const String thirtySixSwappedQuestion =
+    'Would you like to be famous? In what way?';
+
+/// [screen] with every tutorial seen, as for a player who has played.
+ThirtySixShellScreen thirtySixTutorialsSeen(ThirtySixShellScreen screen) => (
+  build: screen.build,
+  overrides: () => [...screen.overrides(), tutorialsSeen()],
+  then: screen.then,
+);
+
+/// The question, through the router, in each of its states, with the
+/// partner named [partnerName]; [long] types a 400-character answer.
+///
+/// question_empty: nothing typed. question_typed: an answer typed.
+/// question_partner_answered: the partner is known to have answered.
+/// question_failed: the send did not go through. question_swapped: the
+/// partner's skip changed the question under the words. question_coach:
+/// a first-time player's tutorial, its first step.
+Map<String, ThirtySixShellScreen> thirtySixQuestionScreens({
+  String? partnerName = 'Ama',
+  bool long = false,
+}) {
+  final typed = long ? thirtySixLongAnswer('I') : 'I would, but only for a day.';
+  Future<void> type(WidgetTester tester) async {
+    await tester.enterText(find.byType(TextField), typed);
+    await tester.pumpAndSettle();
+  }
+
+  ThirtySixShellScreen question({
+    FakeThirtySixSessionCalls? calls,
+    ThirtySixQuestionRepository? repository,
+    ControlledLive? live,
+    Future<void> Function(WidgetTester tester)? then,
+  }) => routerScreen(
+    calls == null ? thirtySixQuestionSnapshot() : null,
+    partnerName: partnerName,
+    calls: calls,
+    repository: repository,
+    live: live,
+    then: then,
+  );
+
+  FakeThirtySixSessionCalls reading() =>
+      FakeThirtySixSessionCalls()
+        ..snapshots['s1'] = thirtySixQuestionSnapshot();
+
+  final failing = MockThirtySixQuestionRepository();
+  when(
+    () => failing.submitAnswer(
+      roundId: any(named: 'roundId'),
+      userId: any(named: 'userId'),
+      answerText: any(named: 'answerText'),
+    ),
+  ).thenThrow(Exception('offline'));
+
+  // Shared by every test that pumps it: each starts on the question as it
+  // was before the partner's skip.
+  final swapping = reading();
+  final live = ControlledLive();
+  final swappedScreen = question(
+    calls: swapping,
+    live: live,
+    then: (tester) async {
+      await type(tester);
+      swapping.snapshots['s1'] = thirtySixChanged(
+        thirtySixQuestionSnapshot(),
+        number: 5,
+        question: thirtySixSwappedQuestion,
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+    },
+  );
+
+  return {
+    'question_empty': thirtySixTutorialsSeen(question()),
+    'question_typed': thirtySixTutorialsSeen(question(then: type)),
+    'question_partner_answered': thirtySixTutorialsSeen(
+      question(calls: reading()..partnerAnswered = true),
+    ),
+    'question_failed': thirtySixTutorialsSeen(
+      question(
+        repository: failing,
+        then: (tester) async {
+          await type(tester);
+          await tester.tap(find.text('Submit answer'));
+          await tester.pumpAndSettle();
+        },
+      ),
+    ),
+    'question_swapped': thirtySixTutorialsSeen((
+      build: swappedScreen.build,
+      overrides: () {
+        swapping.snapshots['s1'] = thirtySixQuestionSnapshot();
+        return swappedScreen.overrides();
+      },
+      then: swappedScreen.then,
+    )),
+    'question_coach': question(),
+  };
+}
