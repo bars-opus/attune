@@ -1,0 +1,914 @@
+import 'dart:async';
+
+import 'package:attune/core/providers/locale_provider.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
+import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_invitation_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_completion_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../platform/support/controlled_live.dart';
+import '../platform/support/game_test_support.dart';
+import 'support/thirty_six_completion_support.dart';
+import 'support/thirty_six_fakes.dart';
+
+/// A chapter's end and the journey's, on the shell's completion screen:
+/// the chapter closed once through its write gate, the reflection, View
+/// answers, the next chapter or the journey's end, Play again, Back to
+/// games, and the rules of a write on each.
+void main() {
+  setUpAll(loadGameTestFonts);
+
+  const cannotClose = 'This chapter could not be closed.';
+  const inviteFailed = 'The invitation could not be sent. Try again.';
+  const summary = 'You and Ama showed up for Deeper.';
+  const thread = 'One thread in your answers';
+  const observation = 'Home came up in each of your answers, in its own way.';
+  const journeyObservation =
+      'You kept coming back to the small rituals that make a week feel '
+      'like yours.';
+  const inviteTitle = 'Invite Ama to Chapter 3?';
+  const inviteBody = 'Chapter 3: Vulnerable. 12 questions, about 20 minutes.';
+
+  late MockThirtySixQuestionRepository repository;
+  late FakeThirtySixSessionCalls calls;
+  late ControlledLive live;
+  late FakeThirtySixRoundPoll poll;
+  late FakeSoundService sound;
+
+  setUp(() {
+    repository = MockThirtySixQuestionRepository();
+    calls = FakeThirtySixSessionCalls();
+    live = ControlledLive();
+    poll = FakeThirtySixRoundPoll();
+    sound = FakeSoundService();
+    stubThirtySixReflections(repository);
+  });
+  tearDown(() => live.close());
+
+  /// The chapter's end of chapter [chapter], closed on the server by the
+  /// close: it reads completed from then on.
+  ValueNotifier<int> endOf({
+    int chapter = 2,
+    bool journeyCompleted = false,
+    int fail = 0,
+    FutureOr<void> Function()? before,
+    FutureOr<void> Function()? then,
+  }) {
+    calls.snapshots['s1'] = thirtySixEndSnapshot(chapter: chapter);
+    return stubThirtySixClose(
+      repository,
+      chapter: chapter,
+      journeyCompleted: journeyCompleted,
+      fail: fail,
+      before: before,
+      then: () async {
+        calls.snapshots['s1'] = thirtySixEndSnapshot(
+          chapter: chapter,
+          status: 'completed',
+        );
+        await then?.call();
+      },
+    );
+  }
+
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    String? partnerName = 'Ama',
+    List<Override> extra = const [],
+  }) async {
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      thirtySixCompletionApp(
+        prefs: await testPrefs(),
+        sound: sound,
+        overrides: [
+          ...thirtySixOverrides(
+            repository: repository,
+            calls: calls,
+            partnerName: partnerName,
+          ),
+          live.override,
+          poll.override,
+          currentLocaleProvider.overrideWithValue(const Locale('en')),
+          ...extra,
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// Opens [label] from the first page. As on a phone, the live channel
+  /// speaks just after the opening read.
+  Future<void> open(
+    WidgetTester tester, [
+    String label = openChapterLabel,
+  ]) async {
+    await tester.tap(find.text(label));
+    await tester.pump();
+    live.fire();
+    await tester.pumpAndSettle();
+  }
+
+  /// Keeps debugPrint off the test's output until [restoreLog], and
+  /// returns what it said. Restored inside the test: the binding checks it
+  /// before any tear-down runs.
+  DebugPrintCallback? savedLog;
+  List<String> quietLog() {
+    final said = <String>[];
+    savedLog = debugPrint;
+    debugPrint = (String? message, {int? wrapWidth}) => said.add('$message');
+    return said;
+  }
+
+  void restoreLog() => debugPrint = savedLog!;
+
+  ProviderContainer container(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+
+  int writesLanded(WidgetTester tester) =>
+      container(tester).read(gameWriteLandedProvider('s1'));
+
+  GameCompleteScreen complete(WidgetTester tester) =>
+      tester.widget<GameCompleteScreen>(find.byType(GameCompleteScreen));
+
+  GamePrimaryButton primary(WidgetTester tester) =>
+      tester.widget<GamePrimaryButton>(find.byType(GamePrimaryButton));
+
+  GameSecondaryButton secondary(WidgetTester tester, String label) =>
+      tester.widget<GameSecondaryButton>(
+        find.widgetWithText(GameSecondaryButton, label),
+      );
+
+  /// Every word on screen.
+  List<String> words(WidgetTester tester) => [
+    for (final text in tester.widgetList<Text>(find.byType(Text)))
+      text.data ?? text.textSpan?.toPlainText() ?? '',
+  ];
+
+  /// The invitation to chapter 3 as its sender reads it: s2.
+  void nextChapterReads() {
+    calls.snapshots['s2'] = thirtySixSnapshot(
+      sessionId: 's2',
+      chapter: 3,
+      status: 'invited',
+    );
+  }
+
+  group('the chapter\'s end', () {
+    testWidgets('after the last reveal, Next shows the chapter\'s end', (
+      tester,
+    ) async {
+      final closes = endOf();
+      await pumpApp(
+        tester,
+        extra: [
+          thirtySixVisitProvider.overrideWith(
+            (ref, sessionId) =>
+                const ThirtySixVisit(begun: true, lookingAtRoundId: 'r12'),
+          ),
+        ],
+      );
+      await open(tester);
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.text('Question 12 of 12'), findsOneWidget);
+      expect(closes.value, 0);
+
+      await tester.tap(
+        find.widgetWithText(GamePrimaryButton, GameStrings.next),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixRevealScreen), findsNothing);
+      expect(find.byType(ThirtySixChapterCompletionScreen), findsOneWidget);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(find.text('Chapter 2: Deeper'), findsOneWidget);
+      expect(find.text(summary), findsOneWidget);
+      expect(closes.value, 1);
+      verify(() => repository.completeChapter('s1')).called(1);
+      // The reveal, Next's tap, and the win, once each.
+      expect(sound.played, [
+        AppSound.gameReveal,
+        AppSound.gameTap,
+        AppSound.gameComplete,
+      ]);
+      expect(complete(tester).busy, isFalse);
+    });
+
+    testWidgets('the chapter is closed once, and named', (tester) async {
+      final closes = endOf();
+      await pumpApp(tester);
+      await open(tester);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      // The chapter's title, never the widget's own name.
+      expect(find.text('Chapter 2: Deeper'), findsOneWidget);
+      expect(find.textContaining('ThirtySix'), findsNothing);
+      expect(find.textContaining('Instance of'), findsNothing);
+      expect(find.textContaining('widget'), findsNothing);
+      expect(closes.value, 1);
+      final screen = tester.state(
+        find.byType(ThirtySixChapterCompletionScreen),
+      );
+
+      // The chapter read again (the partner's phone, a reconnect), and the
+      // router drawing it again from what it reads now: completed.
+      live.fire();
+      await tester.pumpAndSettle();
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(calls.snapshots['s1']!.status, 'completed');
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(
+        tester.state(find.byType(ThirtySixChapterCompletionScreen)),
+        same(screen),
+      );
+      expect(closes.value, 1);
+      expect(sound.played, [AppSound.gameComplete]);
+      expect(complete(tester).busy, isFalse);
+    });
+
+    testWidgets('a live event straight after it opens closes nothing twice '
+        'and opens no button early', (tester) async {
+      final close = Completer<void>();
+      final reread = Completer<void>();
+      final closes = endOf(
+        before: () => close.future,
+        then: () => calls.hold = reread,
+      );
+      await pumpApp(tester);
+      await tester.tap(find.text(openChapterLabel));
+      await tester.pump();
+      live.fire();
+      await tester.pump();
+      live.fire();
+      await tester.pumpAndSettle();
+      // Closing: the loading mark, and one close however often it is read.
+      expect(closes.value, 1);
+      expect(find.byType(ThirtySixLoadingScreen), findsOneWidget);
+      expect(find.byType(GameCompleteScreen), findsNothing);
+
+      close.complete();
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(complete(tester).busy, isTrue);
+      // A live event while the chapter is read again: still quiet.
+      live.fire();
+      await tester.pump();
+      await tester.pump();
+      expect(complete(tester).busy, isTrue);
+      expect(closes.value, 1);
+
+      calls.hold = null;
+      reread.complete();
+      await tester.pumpAndSettle();
+      expect(complete(tester).busy, isFalse);
+      expect(closes.value, 1);
+      expect(sound.played, [AppSound.gameComplete]);
+    });
+
+    testWidgets('opened by its older route, the door closes nothing and the '
+        'router closes it once', (tester) async {
+      final closes = endOf();
+      await pumpApp(tester);
+      await open(tester, openOldRouteLabel);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsOneWidget);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(closes.value, 1);
+      expect(sound.played, [AppSound.gameComplete]);
+      // In its place, not over it: back is the first page.
+      GoRouter.of(
+        tester.element(find.byType(ThirtySixSessionRouterScreen)),
+      ).pop();
+      await tester.pumpAndSettle();
+      expect(find.text(openChapterLabel), findsOneWidget);
+    });
+
+    testWidgets('a chapter that cannot be closed says so in place, re-reads '
+        'nothing, and Try again closes it', (tester) async {
+      final close = Completer<void>();
+      final closes = endOf(fail: 1, before: () => close.future);
+      await pumpApp(tester);
+      await open(tester);
+      expect(closes.value, 1);
+      final reads = calls.reads.length;
+
+      close.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(cannotClose), findsOneWidget);
+      expect(find.text(GameStrings.tryAgain), findsOneWidget);
+      expect(find.byType(GameCompleteScreen), findsNothing);
+      expect(find.textContaining('Exception'), findsNothing);
+      expect(find.textContaining('not complete'), findsNothing);
+      // Nothing read again, and nothing told the router a write landed.
+      expect(calls.reads, hasLength(reads));
+      expect(writesLanded(tester), 0);
+      expect(sound.played, isEmpty);
+
+      await tester.tap(find.text(GameStrings.tryAgain));
+      await tester.pumpAndSettle();
+      expect(closes.value, 2);
+      expect(find.text(cannotClose), findsNothing);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(find.text(summary), findsOneWidget);
+      expect(writesLanded(tester), 1);
+      expect(calls.reads.length, greaterThan(reads));
+      expect(sound.played, [AppSound.gameComplete]);
+    });
+
+    testWidgets('a chapter just closed keeps its buttons quiet until the '
+        'chapter is back', (tester) async {
+      final reread = Completer<void>();
+      final closes = endOf(then: () => calls.hold = reread);
+      await pumpApp(tester);
+      await tester.tap(find.text(openChapterLabel));
+      await tester.pump();
+      live.fire();
+      // Settles with the chapter's re-read still out.
+      await tester.pumpAndSettle();
+      expect(closes.value, 1);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(complete(tester).busy, isTrue);
+      expect(primary(tester).busy, isTrue);
+      expect(secondary(tester, GameStrings.backToGames).onTap, isNull);
+      expect(secondary(tester, 'View answers').onTap, isNull);
+
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.tap(find.text('View answers'));
+      await tester.tap(find.text(GameStrings.backToGames));
+      await tester.pump();
+      expect(find.byType(Dialog), findsNothing);
+      expect(find.textContaining('opened:'), findsNothing);
+      expect(find.text(openChapterLabel), findsNothing);
+
+      calls.hold = null;
+      reread.complete();
+      await tester.pumpAndSettle();
+      // Closed, read again and still this screen: its buttons take a tap.
+      expect(complete(tester).busy, isFalse);
+      expect(primary(tester).busy, isFalse);
+      await tester.tap(find.text('View answers'));
+      await tester.pumpAndSettle();
+      expect(find.text('opened:thirtySixChapterHistory:s1:2'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      expect(find.text(inviteTitle), findsOneWidget);
+      await tester.tap(find.text('Not now'));
+      await tester.pumpAndSettle();
+      expect(closes.value, 1);
+    });
+
+    testWidgets('a chapter just closed, read again and failing: the error '
+        'with Try again', (tester) async {
+      final closes = endOf(then: () => calls.failReads = 1);
+      await pumpApp(tester);
+      await open(tester);
+      expect(closes.value, 1);
+      expect(find.text(GameStrings.somethingWentWrong), findsOneWidget);
+      expect(find.text(GameStrings.tryAgain), findsOneWidget);
+      expect(find.byType(GameCompleteScreen), findsNothing);
+      expect(find.text('Start Chapter 3'), findsNothing);
+      expect(find.text('View answers'), findsNothing);
+
+      await tester.tap(find.text(GameStrings.tryAgain));
+      await tester.pumpAndSettle();
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(complete(tester).busy, isFalse);
+      expect(find.text('Start Chapter 3'), findsOneWidget);
+      // Closed already: drawn again, it is not closed a second time.
+      expect(closes.value, 1);
+    });
+
+    testWidgets('the reflection shows when there is one, and its absence '
+        'breaks nothing', (tester) async {
+      final said = quietLog();
+      endOf();
+      stubThirtySixReflections(repository, chapter: observation);
+      await pumpApp(tester);
+      await open(tester);
+      expect(find.text(thread), findsOneWidget);
+      expect(find.text(observation), findsOneWidget);
+
+      // None read: one is generated.
+      await tester.pumpWidget(const SizedBox());
+      endOf();
+      stubThirtySixReflections(repository, chapterGenerated: observation);
+      await pumpApp(tester);
+      await open(tester);
+      expect(find.text(observation), findsOneWidget);
+
+      // None at all, and a read that fails: the screen without it.
+      for (final fail in [false, true]) {
+        await tester.pumpWidget(const SizedBox());
+        endOf();
+        stubThirtySixReflections(repository, fail: fail);
+        await pumpApp(tester);
+        await open(tester);
+        expect(find.text(thread), findsNothing);
+        // The control: the rest of the screen is there.
+        expect(find.text(summary), findsOneWidget);
+        expect(find.text('Start Chapter 3'), findsOneWidget);
+        expect(find.textContaining('offline'), findsNothing);
+        expect(tester.takeException(), isNull);
+      }
+      // The failure went to the log (the control), never to the screen.
+      expect(said.where((line) => line.contains('did not load')), isNotEmpty);
+      restoreLog();
+    });
+
+    testWidgets('View answers opens the chapter\'s answers', (tester) async {
+      final closes = endOf();
+      await pumpApp(tester);
+      await open(tester);
+
+      await tester.tap(find.text('View answers'));
+      await tester.pumpAndSettle();
+      expect(find.text('opened:thirtySixChapterHistory:s1:2'), findsOneWidget);
+      // Over the chapter's end, not in its place.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(closes.value, 1);
+    });
+
+    testWidgets('Start Chapter 3 asks, invites and opens the new chapter', (
+      tester,
+    ) async {
+      endOf();
+      final invited = stubThirtySixInvite(repository);
+      nextChapterReads();
+      await pumpApp(tester);
+      await open(tester);
+      expect(
+        find.descendant(
+          of: find.byType(GamePrimaryButton),
+          matching: find.byIcon(Icons.arrow_forward_rounded),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      expect(find.text(inviteTitle), findsOneWidget);
+      expect(find.text(inviteBody), findsOneWidget);
+      expect(invited, isEmpty);
+
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+      expect(invited, [3]);
+      expect(find.byType(ThirtySixChapterCompletionScreen), findsNothing);
+      expect(find.byType(ThirtySixChapterInvitationScreen), findsOneWidget);
+      expect(find.text('Invitation sent'), findsOneWidget);
+      expect(calls.reads, contains('s2'));
+      // In the chapter's end's place: back is the first page.
+      GoRouter.of(
+        tester.element(find.byType(ThirtySixSessionRouterScreen)),
+      ).pop();
+      await tester.pumpAndSettle();
+      expect(find.text(openChapterLabel), findsOneWidget);
+    });
+
+    testWidgets('two taps on Start Chapter 3 ask once', (tester) async {
+      endOf();
+      final invited = stubThirtySixInvite(repository);
+      nextChapterReads();
+      await pumpApp(tester);
+      await open(tester);
+
+      // Two taps in one frame: the second lands before the dialog is drawn.
+      final start = complete(tester).onPlayAgain!;
+      start();
+      start();
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsOneWidget);
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+      expect(invited, [3]);
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
+    testWidgets('Not now leaves both buttons live, and nothing has failed', (
+      tester,
+    ) async {
+      endOf();
+      final invited = stubThirtySixInvite(repository);
+      await pumpApp(tester);
+      await open(tester);
+      final landed = writesLanded(tester);
+
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Not now'));
+      await tester.pumpAndSettle();
+      expect(invited, isEmpty);
+      expect(find.byType(GameFailureLine), findsNothing);
+      expect(find.text(inviteFailed), findsNothing);
+      expect(complete(tester).busy, isFalse);
+      expect(primary(tester).busy, isFalse);
+      expect(secondary(tester, GameStrings.backToGames).onTap, isNotNull);
+      expect(secondary(tester, 'View answers').onTap, isNotNull);
+      expect(writesLanded(tester), landed);
+
+      // The control: asked again, it is asked.
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      expect(find.text(inviteTitle), findsOneWidget);
+    });
+
+    testWidgets('an invitation that fails says so in place, re-reads nothing, '
+        'and can be sent again', (tester) async {
+      endOf();
+      final invited = stubThirtySixInvite(repository, fail: 1);
+      nextChapterReads();
+      await pumpApp(tester);
+      await open(tester);
+      final reads = calls.reads.length;
+      final landed = writesLanded(tester);
+
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+      expect(invited, [3]);
+      expect(find.text(inviteFailed), findsOneWidget);
+      expect(find.textContaining('offline'), findsNothing);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(calls.reads, hasLength(reads));
+      expect(writesLanded(tester), landed);
+      expect(primary(tester).busy, isFalse);
+
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+      expect(invited, [3, 3]);
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
+    testWidgets('an invitation that worked takes no second tap while the new '
+        'chapter opens', (tester) async {
+      endOf();
+      final invited = stubThirtySixInvite(repository);
+      nextChapterReads();
+      await pumpApp(tester);
+      await open(tester);
+
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send invitation'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(invited, [3]);
+      // Still on its way out, under the new chapter: quiet.
+      final leaving = find.byType(GameCompleteScreen, skipOffstage: false);
+      expect(leaving, findsOneWidget);
+      final screen = tester.widget<GameCompleteScreen>(leaving);
+      expect(screen.busy, isTrue);
+      screen.onPlayAgain!();
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+      expect(invited, [3]);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsOneWidget);
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
+    testWidgets('an invitation that worked, and the new chapter cannot be '
+        'read: its error with Try again', (tester) async {
+      endOf();
+      stubThirtySixInvite(repository, then: () => calls.failReads = 1);
+      nextChapterReads();
+      await pumpApp(tester);
+      await open(tester);
+
+      await tester.tap(find.text('Start Chapter 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GameCompleteScreen), findsNothing);
+      expect(find.text(GameStrings.somethingWentWrong), findsOneWidget);
+      expect(find.text('Start Chapter 3'), findsNothing);
+
+      await tester.tap(find.text(GameStrings.tryAgain));
+      await tester.pumpAndSettle();
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
+    testWidgets('the last chapter leads to the journey\'s end', (tester) async {
+      final closes = endOf(chapter: 3, journeyCompleted: true);
+      stubThirtySixReflections(repository, journey: journeyObservation);
+      await pumpApp(tester);
+      await open(tester);
+      expect(find.text('Chapter 3: Vulnerable'), findsOneWidget);
+      expect(find.text('Start Chapter 4'), findsNothing);
+      expect(find.text('See your journey'), findsOneWidget);
+
+      await tester.tap(find.text('See your journey'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixJourneyCompletionScreen), findsOneWidget);
+      expect(find.byType(ThirtySixChapterCompletionScreen), findsNothing);
+      expect(find.text('36 Questions'), findsOneWidget);
+      expect(find.text(journeyObservation), findsOneWidget);
+      verifyNever(
+        () => repository.sendContinuationInvite(
+          journeyId: any(named: 'journeyId'),
+          relationshipId: any(named: 'relationshipId'),
+          initiatorId: any(named: 'initiatorId'),
+          chapter: any(named: 'chapter'),
+          locale: any(named: 'locale'),
+        ),
+      );
+      expect(closes.value, 1);
+      // In the chapter's place: back is the first page.
+      await tester.tap(find.text(GameStrings.backToGames));
+      await tester.pumpAndSettle();
+      expect(find.text(openChapterLabel), findsOneWidget);
+
+      // The control: a journey not yet complete leads to the next chapter.
+      await tester.pumpWidget(const SizedBox());
+      endOf(chapter: 1);
+      await pumpApp(tester);
+      await open(tester);
+      expect(find.text('Start Chapter 2'), findsOneWidget);
+      expect(find.text('See your journey'), findsNothing);
+    });
+  });
+
+  group('the journey\'s end', () {
+    void journeyReads() {
+      calls.snapshots['s1'] = thirtySixEndSnapshot(
+        chapter: 3,
+        status: 'completed',
+      );
+    }
+
+    /// No journey in progress: Play again makes j2 and invites to its
+    /// Chapter 1, s2.
+    void freshStanding() {
+      when(
+        () => repository.getActiveJourney(any()),
+      ).thenAnswer((_) async => null);
+      when(
+        () => repository.createJourney(
+          relationshipId: any(named: 'relationshipId'),
+        ),
+      ).thenAnswer((_) async => thirtySixJourney(id: 'j2'));
+      calls.snapshots['s2'] = thirtySixSnapshot(
+        sessionId: 's2',
+        journeyId: 'j2',
+        status: 'invited',
+      );
+    }
+
+    testWidgets('Play again asks, then starts a journey and opens it', (
+      tester,
+    ) async {
+      journeyReads();
+      freshStanding();
+      final invited = stubThirtySixInvite(repository);
+      await pumpApp(tester);
+      await open(tester, openJourneyLabel);
+      expect(find.text('36 questions. 3 chapters.'), findsOneWidget);
+      expect(find.text('You and Ama showed up for all of it.'), findsOneWidget);
+
+      await tester.tap(find.text(GameStrings.playAgain));
+      await tester.pumpAndSettle();
+      expect(find.text('Start a new journey?'), findsOneWidget);
+      verifyNever(
+        () => repository.createJourney(
+          relationshipId: any(named: 'relationshipId'),
+        ),
+      );
+
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
+      verify(() => repository.createJourney(relationshipId: 'rel-1')).called(1);
+      expect(invited, [1]);
+      expect(find.byType(ThirtySixJourneyCompletionScreen), findsNothing);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsOneWidget);
+      expect(find.text('Invitation sent'), findsOneWidget);
+      GoRouter.of(
+        tester.element(find.byType(ThirtySixSessionRouterScreen)),
+      ).pop();
+      await tester.pumpAndSettle();
+      expect(find.text(openChapterLabel), findsOneWidget);
+    });
+
+    testWidgets('a Play again that fails says so in place and can be tried '
+        'again', (tester) async {
+      journeyReads();
+      freshStanding();
+      final invited = stubThirtySixInvite(repository, fail: 1);
+      await pumpApp(tester);
+      await open(tester, openJourneyLabel);
+
+      await tester.tap(find.text(GameStrings.playAgain));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
+      expect(invited, [1]);
+      expect(find.text(inviteFailed), findsOneWidget);
+      expect(find.textContaining('offline'), findsNothing);
+      expect(complete(tester).busy, isFalse);
+      expect(primary(tester).busy, isFalse);
+
+      await tester.tap(find.text(GameStrings.playAgain));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start'));
+      await tester.pumpAndSettle();
+      expect(invited, [1, 1]);
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
+    testWidgets('with no relationship, Play again says why', (tester) async {
+      journeyReads();
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        thirtySixCompletionApp(
+          prefs: await testPrefs(),
+          sound: sound,
+          overrides: [
+            ...thirtySixOverrides(
+              repository: repository,
+              calls: calls,
+              relationshipId: () => null,
+            ),
+            live.override,
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await open(tester, openJourneyLabel);
+
+      await tester.tap(find.text(GameStrings.playAgain));
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+      expect(
+        find.text('Games unlock only for an active relationship.'),
+        findsOneWidget,
+      );
+      expect(primary(tester).busy, isFalse);
+    });
+
+    testWidgets('the journey\'s reflection shows when there is one; a read '
+        'that fails shows the screen without it', (tester) async {
+      final said = quietLog();
+      journeyReads();
+      stubThirtySixReflections(repository, journey: journeyObservation);
+      await pumpApp(tester);
+      await open(tester, openJourneyLabel);
+      expect(find.text('Your journey reflection'), findsOneWidget);
+      expect(find.text(journeyObservation), findsOneWidget);
+
+      // None kept: one is generated.
+      await tester.pumpWidget(const SizedBox());
+      stubThirtySixReflections(
+        repository,
+        journeyGenerated: journeyObservation,
+      );
+      await pumpApp(tester);
+      await open(tester, openJourneyLabel);
+      expect(find.text(journeyObservation), findsOneWidget);
+
+      for (final fail in [false, true]) {
+        await tester.pumpWidget(const SizedBox());
+        stubThirtySixReflections(repository, fail: fail);
+        await pumpApp(tester);
+        await open(tester, openJourneyLabel);
+        expect(find.text('Your journey reflection'), findsNothing);
+        expect(find.text('36 questions. 3 chapters.'), findsOneWidget);
+        expect(find.text(GameStrings.playAgain), findsOneWidget);
+        expect(find.textContaining('offline'), findsNothing);
+      }
+
+      // The chapter cannot be read: the screen still opens.
+      await tester.pumpWidget(const SizedBox());
+      stubThirtySixReflections(repository, journey: journeyObservation);
+      calls.failReads = 1000;
+      await pumpApp(tester);
+      await open(tester, openJourneyLabel);
+      expect(find.text('Your journey reflection'), findsNothing);
+      expect(find.text('36 questions. 3 chapters.'), findsOneWidget);
+      expect(said.where((line) => line.contains('did not load')), isNotEmpty);
+      restoreLog();
+    });
+  });
+
+  testWidgets('Back to games goes back to where the player came from, from '
+      'both', (tester) async {
+    endOf();
+    await pumpApp(tester);
+    await open(tester);
+    expect(find.byType(GameCompleteScreen), findsOneWidget);
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.text(openChapterLabel), findsOneWidget);
+    expect(find.byType(GameCompleteScreen), findsNothing);
+
+    await open(tester, openJourneyLabel);
+    expect(find.byType(ThirtySixJourneyCompletionScreen), findsOneWidget);
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.text(openChapterLabel), findsOneWidget);
+    expect(find.byType(GameCompleteScreen), findsNothing);
+  });
+
+  testWidgets('the win sound plays once on each', (tester) async {
+    endOf();
+    stubThirtySixReflections(repository, chapter: observation);
+    await pumpApp(tester);
+    await open(tester);
+    // Closed, read again, the reflection in, and a live event since.
+    live.fire();
+    await tester.pumpAndSettle();
+    expect(find.text(observation), findsOneWidget);
+    expect(sound.played, [AppSound.gameComplete]);
+
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    sound.played.clear();
+    stubThirtySixReflections(repository, journey: journeyObservation);
+    await open(tester, openJourneyLabel);
+    expect(find.text(journeyObservation), findsOneWidget);
+    expect(sound.played, [AppSound.gameComplete]);
+  });
+
+  testWidgets('neither ranks the players', (tester) async {
+    endOf();
+    stubThirtySixReflections(
+      repository,
+      chapter: observation,
+      journey: journeyObservation,
+    );
+    await pumpApp(tester);
+    final ranking = RegExp(
+      r'\b(won|lost|beat|more than)\b',
+      caseSensitive: false,
+    );
+
+    await open(tester);
+    expect(find.text(summary), findsOneWidget);
+    final chapterWords = words(tester);
+    expect(chapterWords, isNotEmpty);
+    expect(chapterWords.where(ranking.hasMatch), isEmpty);
+
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    await open(tester, openJourneyLabel);
+    expect(find.text('You and Ama showed up for all of it.'), findsOneWidget);
+    final journeyWords = words(tester);
+    expect(journeyWords, isNotEmpty);
+    expect(journeyWords.where(ranking.hasMatch), isEmpty);
+  });
+
+  testWidgets('neither says "both"', (tester) async {
+    endOf();
+    stubThirtySixReflections(
+      repository,
+      chapter: observation,
+      journey: journeyObservation,
+    );
+    await pumpApp(tester);
+    final both = RegExp(r'\bboth\b', caseSensitive: false);
+
+    await open(tester);
+    expect(find.textContaining('You and Ama showed up'), findsOneWidget);
+    expect(words(tester), isNotEmpty);
+    expect(words(tester).where(both.hasMatch), isEmpty);
+
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    await open(tester, openJourneyLabel);
+    expect(find.textContaining('You and Ama showed up'), findsOneWidget);
+    expect(words(tester).where(both.hasMatch), isEmpty);
+
+    // An unknown partner is "your partner", on each.
+    await tester.pumpWidget(const SizedBox());
+    endOf();
+    await pumpApp(tester, partnerName: null);
+    await open(tester);
+    expect(
+      find.text('You and your partner showed up for Deeper.'),
+      findsOneWidget,
+    );
+    expect(find.text('You & your partner'), findsOneWidget);
+    expect(words(tester).where(both.hasMatch), isEmpty);
+    expect(find.textContaining('Partner'), findsNothing);
+  });
+}

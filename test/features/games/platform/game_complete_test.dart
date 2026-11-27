@@ -187,6 +187,57 @@ void main() {
     expect(taps, ['again', 'back']);
   });
 
+  testWidgets('the primary button can be named for what it does', (
+    tester,
+  ) async {
+    useSurface(tester, phone);
+    final taps = <String>[];
+    await tester.pumpWidget(
+      gameHost(
+        GameCompleteScreen(
+          theme: theme,
+          headline: 'Chapter 2: Deeper',
+          word: 'COMPLETE',
+          primaryLabel: 'Start Chapter 3',
+          primaryIcon: Icons.arrow_forward_rounded,
+          onPlayAgain: () => taps.add('next'),
+          onBackToGames: () {},
+        ),
+        prefs: await testPrefs(),
+        reduceMotion: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final primary = find.byType(GamePrimaryButton);
+    expect(
+      find.descendant(of: primary, matching: find.text('Start Chapter 3')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: primary,
+        matching: find.byIcon(Icons.arrow_forward_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Play again'), findsNothing);
+    await tester.tap(find.text('Start Chapter 3'));
+    expect(taps, ['next']);
+
+    // The control: left out, it is Play again, with its own icon.
+    await pump(tester, onPlayAgain: () {});
+    expect(
+      find.descendant(of: primary, matching: find.text('Play again')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: primary, matching: find.byIcon(Icons.replay_rounded)),
+      findsOneWidget,
+    );
+    expect(find.text('Start Chapter 3'), findsNothing);
+  });
+
   testWidgets('there is no Play again when the game cannot be replayed', (
     tester,
   ) async {

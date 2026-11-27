@@ -24,6 +24,8 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
     this.names = const [],
     this.summary,
     this.onPlayAgain,
+    this.primaryLabel = GameStrings.playAgain,
+    this.primaryIcon = Icons.replay_rounded,
     this.busy = false,
   });
 
@@ -43,6 +45,11 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
 
   /// Null hides Play again.
   final VoidCallback? onPlayAgain;
+
+  /// What the primary button says and shows: Play again, unless the game
+  /// leads somewhere else from here (the next chapter, say).
+  final String primaryLabel;
+  final IconData primaryIcon;
 
   final VoidCallback onBackToGames;
 
@@ -106,8 +113,8 @@ class _GameCompleteScreenState extends ConsumerState<GameCompleteScreen> {
                     children: [
                       if (widget.onPlayAgain != null) ...[
                         GamePrimaryButton(
-                          label: GameStrings.playAgain,
-                          icon: Icons.replay_rounded,
+                          label: widget.primaryLabel,
+                          icon: widget.primaryIcon,
                           onTap: widget.onPlayAgain,
                           busy: widget.busy,
                         ),
