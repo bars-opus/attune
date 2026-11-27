@@ -210,6 +210,8 @@ void main() {
   testWidgets('a second journey in the same app run is a new journey', (
     tester,
   ) async {
+    // No journey in progress either time: the first was finished (or
+    // ended) before the second start. Nothing of the first start is kept.
     stand();
     createJourneys();
     invites();
@@ -246,6 +248,83 @@ void main() {
     expect(outcomes, ['s2']);
     verifyNoJourneyMade();
     verifyNoInvite();
+  });
+
+  testWidgets('a chapter the list says is in play and its own read says has '
+      'ended is not returned: the next one is asked for', (tester) async {
+    stand(
+      journey: thirtySixJourney(completed: 2),
+      chapters: [
+        (sessionId: 's1', chapter: 1, status: 'completed'),
+        (sessionId: 's2', chapter: 2, status: 'active'),
+      ],
+    );
+    // Closed between the two reads.
+    calls.snapshots['s2'] = thirtySixSnapshot(
+      sessionId: 's2',
+      chapter: 2,
+      status: 'completed',
+      mine: 12,
+      revealed: 12,
+    );
+    invites();
+    await pump(tester);
+
+    await tap(tester, _Starter.startAsking);
+    expect(find.text('Invite Ama to Chapter 3?'), findsOneWidget);
+    await tap(tester, 'Not now');
+    expect(outcomes.single, isA<GameWriteDeclined>());
+    expect(outcomes, isNot(contains('s2')));
+    verifyNoInvite();
+  });
+
+  testWidgets('a journey in progress with every chapter done asks nothing and '
+      'sends nothing', (tester) async {
+    // Only old rows: the server closes a journey with its third chapter.
+    stand(journey: thirtySixJourney(completed: 3));
+    createJourneys();
+    invites();
+    await pump(tester);
+
+    await tap(tester, _Starter.startAsking);
+    expect(find.byType(Dialog), findsNothing);
+    expect(find.textContaining('Chapter 4'), findsNothing);
+    expect(outcomes, hasLength(1));
+    expect(outcomes.single, isNot(isA<GameWriteDeclined>()));
+    expect(outcomes.single, isNot(isA<String>()));
+    expect(
+      thirtySixStartFailureText(outcomes.single),
+      'The invitation could not be sent. Try again.',
+    );
+    verifyNoInvite();
+    verifyNoJourneyMade();
+  });
+
+  testWidgets('a journey made whose invitation failed leaves where the couple '
+      'stands to be read again', (tester) async {
+    stand();
+    when(
+      () => repository.createJourney(
+        relationshipId: any(named: 'relationshipId'),
+      ),
+    ).thenAnswer((_) async {
+      // Made: from now on the server reads it as in progress.
+      stand(journey: thirtySixJourney());
+      return thirtySixJourney();
+    });
+    invites(fail: 1);
+    await pump(tester);
+    final before = await container(
+      tester,
+    ).read(thirtySixStandingProvider.future);
+    expect(before.journey, isNull);
+
+    await tap(tester, _Starter.start);
+    expect(outcomes.single, isA<Exception>());
+    final after = await container(
+      tester,
+    ).read(thirtySixStandingProvider.future);
+    expect(after.journey?.id, 'j1');
   });
 
   testWidgets('between chapters it asks, then invites to the next one', (

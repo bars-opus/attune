@@ -610,11 +610,100 @@ void main() {
       expect(find.text('Invitation sent'), findsOneWidget);
     });
 
-    testWidgets('the last chapter leads to the journey\'s end', (tester) async {
-      final closes = endOf(chapter: 3, journeyCompleted: true);
-      stubThirtySixReflections(repository, journey: journeyObservation);
+    testWidgets('opened again on a new visit, it asks the server again', (
+      tester,
+    ) async {
+      final first = endOf();
       await pumpApp(tester);
       await open(tester);
+      expect(find.text('Start Chapter 3'), findsOneWidget);
+      await tester.tap(find.text(GameStrings.backToGames));
+      await tester.pumpAndSettle();
+      expect(find.text(openChapterLabel), findsOneWidget);
+
+      // Chapter 3 was closed since: asked now, the server says the journey
+      // is complete. What the first visit was told is not shown again.
+      final second = stubThirtySixClose(
+        repository,
+        chapter: 2,
+        journeyCompleted: true,
+      );
+      await open(tester);
+      expect(first.value, 1);
+      expect(second.value, 1);
+      expect(find.text('See your journey'), findsOneWidget);
+      expect(find.text('Start Chapter 3'), findsNothing);
+    });
+
+    testWidgets('the older route on an ended chapter with every round '
+        'revealed closes nothing', (tester) async {
+      calls.snapshots['s1'] = thirtySixEndSnapshot(status: 'abandoned');
+      final closes = stubThirtySixClose(repository);
+      await pumpApp(tester);
+      await open(tester, openOldRouteLabel);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsOneWidget);
+      expect(find.text('This chapter has ended'), findsOneWidget);
+      expect(closes.value, 0);
+    });
+
+    testWidgets('a close tried again and still out is waited for by the next '
+        'visit, not asked a third time', (tester) async {
+      final retried = Completer<void>();
+      late final ValueNotifier<int> closes;
+      closes = endOf(
+        fail: 1,
+        before: () => closes.value >= 2 ? retried.future : null,
+      );
+      await pumpApp(tester);
+      await open(tester);
+      expect(find.text(cannotClose), findsOneWidget);
+
+      await tester.tap(find.text(GameStrings.tryAgain));
+      await tester.pump();
+      await tester.pump();
+      expect(closes.value, 2);
+      // Gone while it is out, and opened again.
+      GoRouter.of(
+        tester.element(find.byType(ThirtySixSessionRouterScreen)),
+      ).pop();
+      await tester.pumpAndSettle();
+      await open(tester);
+      expect(closes.value, 2);
+
+      retried.complete();
+      await tester.pumpAndSettle();
+      expect(closes.value, 2);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(find.text('Start Chapter 3'), findsOneWidget);
+    });
+
+    testWidgets('the last chapter leads to the journey\'s end', (tester) async {
+      // Where the couple stands, as the landing page read it: the journey
+      // in progress. Closing the last chapter completes it.
+      var inProgress = true;
+      when(() => repository.getActiveJourney(any())).thenAnswer(
+        (_) async => inProgress ? thirtySixJourney(completed: 2) : null,
+      );
+      when(
+        () => repository.getJourneyChapters(any()),
+      ).thenAnswer((_) async => const []);
+      final closes = endOf(
+        chapter: 3,
+        journeyCompleted: true,
+        then: () => inProgress = false,
+      );
+      stubThirtySixReflections(repository, journey: journeyObservation);
+      await pumpApp(tester);
+      final before = await container(
+        tester,
+      ).read(thirtySixStandingProvider.future);
+      expect(before.journey, isNotNull);
+      await open(tester);
+      // Dropped once the chapter closed: read now, the journey is done.
+      final after = await container(
+        tester,
+      ).read(thirtySixStandingProvider.future);
+      expect(after.journey, isNull);
       expect(find.text('Chapter 3: Vulnerable'), findsOneWidget);
       expect(find.text('Start Chapter 4'), findsNothing);
       expect(find.text('See your journey'), findsOneWidget);
@@ -733,6 +822,43 @@ void main() {
       await tester.tap(find.text('Start'));
       await tester.pumpAndSettle();
       expect(invited, [1, 1]);
+      expect(find.text('Invitation sent'), findsOneWidget);
+    });
+
+    testWidgets('Play again: two taps ask once, Not now leaves it live, and '
+        'it is quiet while the new journey opens', (tester) async {
+      journeyReads();
+      freshStanding();
+      final invited = stubThirtySixInvite(repository);
+      await pumpApp(tester);
+      await open(tester, openJourneyLabel);
+
+      // Two taps in one frame: the second lands before the dialog is drawn.
+      final again = complete(tester).onPlayAgain!;
+      again();
+      again();
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsOneWidget);
+      await tester.tap(find.text('Not now'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GameFailureLine), findsNothing);
+      expect(complete(tester).busy, isFalse);
+      expect(secondary(tester, GameStrings.backToGames).onTap, isNotNull);
+
+      await tester.tap(find.text(GameStrings.playAgain));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 20));
+      // Still on its way out, under the new chapter: quiet.
+      final leaving = find.byType(GameCompleteScreen, skipOffstage: false);
+      expect(leaving, findsOneWidget);
+      final screen = tester.widget<GameCompleteScreen>(leaving);
+      expect(screen.busy, isTrue);
+      screen.onPlayAgain!();
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsNothing);
+      expect(invited, [1]);
       expect(find.text('Invitation sent'), findsOneWidget);
     });
 
@@ -905,6 +1031,17 @@ void main() {
     await open(tester);
     expect(
       find.text('You and your partner showed up for Deeper.'),
+      findsOneWidget,
+    );
+    expect(find.text('You & your partner'), findsOneWidget);
+    expect(words(tester).where(both.hasMatch), isEmpty);
+    expect(find.textContaining('Partner'), findsNothing);
+
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    await open(tester, openJourneyLabel);
+    expect(
+      find.text('You and your partner showed up for all of it.'),
       findsOneWidget,
     );
     expect(find.text('You & your partner'), findsOneWidget);

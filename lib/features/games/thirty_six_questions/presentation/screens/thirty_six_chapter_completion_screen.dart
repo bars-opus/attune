@@ -86,9 +86,10 @@ class _ThirtySixChapterCompletionScreenState
     final close = thirtySixChapterCloseProvider(widget.sessionId);
     final container = ProviderScope.containerOf(context, listen: false);
     final known = container.exists(close) ? container.read(close) : null;
-    if (known is AsyncData<ThirtySixChapterClosed>) {
-      // Closed already, by this screen before it was made again: the
-      // router has just read the chapter, and nothing is written again.
+    if (known is AsyncData<ThirtySixChapterClosed> && _closedThisVisit) {
+      // Closed already on this visit, by this screen before the router
+      // made it again: the router has just read the chapter, and nothing
+      // is written again.
       _closed = known.value;
       _askReflection(known.value.journeyId);
       return;
@@ -107,21 +108,45 @@ class _ThirtySixChapterCompletionScreenState
     final sessionId = widget.sessionId;
     final close = thirtySixChapterCloseProvider(sessionId);
     final closed = await _close.run(() async {
-      // A close that failed is kept for the app run: dropped, so it is
-      // asked of the server again. One still running is waited for.
-      if (container.exists(close) && container.read(close).hasError) {
+      // One still running is waited for. One that has come back -- a
+      // failure, or what an earlier visit was told -- is dropped, so the
+      // server is asked again: asked again, it answers as the journey is
+      // now (whether it is complete).
+      if (container.exists(close) && !container.read(close).isLoading) {
         container.invalidate(close);
       }
       _closed = await container.read(close.future);
     });
     // Failed: said in place, with Try again, and nothing is read again.
     if (!closed) return;
+    // This visit knows: the screen made again by the router (after its
+    // error screen and Try again) does not close the chapter again.
+    if (mounted) _markClosedThisVisit();
     refreshThirtySixChapter(container, sessionId);
     // Where the couple stands has moved on: the landing page reads it
     // again.
     container.invalidate(thirtySixStandingProvider);
     final journeyId = _closed?.journeyId;
     if (mounted && journeyId != null) _askReflection(journeyId);
+  }
+
+  /// Where this visit of the route keeps that the chapter was closed. The
+  /// route's own storage: it outlives this screen's State (the router makes
+  /// a new one after its error screen and Try again) and goes with the
+  /// route, so the next visit asks the server again.
+  String get _closedMark => 'thirty-six-chapter-closed-${widget.sessionId}';
+
+  bool get _closedThisVisit =>
+      PageStorage.maybeOf(context)?.readState(
+        context,
+        identifier: _closedMark,
+      ) ==
+      true;
+
+  void _markClosedThisVisit() {
+    PageStorage.maybeOf(
+      context,
+    )?.writeState(context, true, identifier: _closedMark);
   }
 
   /// Read, then generated when there is none. Best-effort: the screen never

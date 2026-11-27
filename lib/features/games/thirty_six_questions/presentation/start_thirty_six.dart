@@ -63,6 +63,12 @@ Future<String> startThirtySixJourney(
 
   final journey = standing.journey;
   if (journey != null) {
+    // Every chapter done and the journey still open: only old rows (the
+    // server closes a journey with its third chapter). There is no next
+    // chapter to ask about.
+    if (journey.nextChapter > thirtySixChapters.length) {
+      throw StateError('every chapter of the journey is done');
+    }
     // No screen left to ask from: nothing is sent.
     if (!context.mounted) throw const GameWriteDeclined();
     return _invite(
@@ -91,6 +97,10 @@ Future<String> startThirtySixJourney(
   final made = await container
       .read(thirtySixQuestionRepositoryProvider)
       .createJourney(relationshipId: relationshipId);
+  // Made: where the couple stands has moved on, whether or not the
+  // invitation goes out. Dropped now, so the landing page and the next
+  // start see the journey.
+  container.invalidate(thirtySixStandingProvider);
   // Confirmed already, or not to be asked: Chapter 1 follows without a
   // second question.
   return _send(container, journeyId: made.id, chapter: 1);
