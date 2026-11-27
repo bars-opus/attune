@@ -33,6 +33,7 @@ const _gamesRoutes = <String, String>{
   'dareReveal': '/dareReveal',
   'thirtySixQuestions': '/thirtySixQuestions',
   'thirtySixJourneyOverview': '/thirtySixJourneyOverview',
+  'thirtySixSession': '/thirtySixSession',
   'thisOrThatGamesHub': '/thisOrThatGamesHub',
   'thisOrThatToneSelector': '/thisOrThatToneSelector',
   'thisOrThatSessionRouter': '/thisOrThatSessionRouter',
@@ -96,6 +97,8 @@ const _gamesRouteSource = <String, String>{
       '0bcd25cccc75f624b9acc230df39382bd64498d41f6278d3f4562069ee9be59d',
   'thirtySixJourneyOverview':
       '76a741c345e498534b2c3f8f5eab5842d033c87538ef8666e7d180b4a6e7fc9d',
+  'thirtySixSession':
+      'ea4d9bb0265d572798dfeaf0372b54828aaf63fe2e1d5f46c9ef9f3d89ed6b20',
   'thisOrThatGamesHub':
       '3c6e15ee139f1e45b90389fe2fd69a810117518516acc1a24f6beee77c369096',
   'thisOrThatToneSelector':

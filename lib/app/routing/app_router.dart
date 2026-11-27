@@ -97,6 +97,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_o
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/custom_question_create_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/custom_question_list_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_detail_screen.dart';
@@ -335,6 +336,7 @@ class RouteNames {
   static const String dareReveal = '/dareReveal';
   static const String thirtySixEntry = '/thirtySixQuestions';
   static const String thirtySixJourneyOverview = '/thirtySixJourneyOverview';
+  static const String thirtySixSession = '/thirtySixSession';
   static const String communityFeed = '/communityFeed';
   static const String thisOrThatGamesHub = '/thisOrThatGamesHub';
   static const String thisOrThatToneSelector = '/thisOrThatToneSelector';
@@ -1334,6 +1336,19 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             );
           }
           return ThirtySixJourneyOverviewScreen(journeyId: journeyId);
+        },
+      ),
+      GoRoute(
+        path: RouteNames.thirtySixSession,
+        name: 'thirtySixSession',
+        builder: (context, state) {
+          final sessionId = routeExtra<String>(state);
+          if (sessionId == null) {
+            return const Scaffold(
+              body: Center(child: Text('Chapter unavailable.')),
+            );
+          }
+          return ThirtySixSessionRouterScreen(sessionId: sessionId);
         },
       ),
       GoRoute(

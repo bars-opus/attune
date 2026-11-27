@@ -62,14 +62,17 @@ void main() {
         reason: '$path does not subscribe to its own session',
       );
     }
-    // Truth or Dare's router subscribes through the gate.
-    const truthOrDare =
-        'lib/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-    expect(
-      File(truthOrDare).readAsStringSync(),
-      contains('GameSessionGate('),
-      reason: '$truthOrDare does not subscribe to its own session',
-    );
+    // Truth or Dare's and 36 Questions' routers subscribe through the gate.
+    for (final router in [
+      'lib/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart',
+      'lib/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart',
+    ]) {
+      expect(
+        File(router).readAsStringSync(),
+        contains('GameSessionGate('),
+        reason: '$router does not subscribe to its own session',
+      );
+    }
   });
 
   test('in a file that builds a session gate, no ref.watch( comes after it', () {

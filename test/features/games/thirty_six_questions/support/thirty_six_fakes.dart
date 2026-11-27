@@ -134,6 +134,9 @@ class FakeThirtySixSessionCalls {
   /// at that moment here.
   void Function(String sessionId)? onRead;
 
+  /// While set, a read waits for it before answering.
+  Completer<void>? hold;
+
   /// What session_game_round_state is taken to say.
   bool? partnerAnswered;
 
@@ -144,6 +147,8 @@ class FakeThirtySixSessionCalls {
     thirtySixChapterReaderProvider.overrideWithValue((sessionId) async {
       reads.add(sessionId);
       onRead?.call(sessionId);
+      final held = hold;
+      if (held != null) await held.future;
       if (failReads > 0) {
         failReads--;
         throw Exception('network down');
