@@ -52,10 +52,29 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
   @override
   String get legacySessionId => widget.sessionId;
 
-  /// The two answers rising in, once.
-  late final AnimationController _rise = AnimationController(vsync: this);
+  /// The two answers rising in, once: the second from a quarter of the way
+  /// through, so it follows the first.
+  late final AnimationController _rise;
+  late final CurvedAnimation _riseFirst;
+  late final CurvedAnimation _riseSecond;
   bool _opened = false;
   bool _left = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Made here, not on first use: a screen about to hand over never
+    // reaches the line that would start it, and still disposes it.
+    _rise = AnimationController(vsync: this);
+    _riseFirst = CurvedAnimation(
+      parent: _rise,
+      curve: const Interval(0, 1, curve: GameMotion.enterCurve),
+    );
+    _riseSecond = CurvedAnimation(
+      parent: _rise,
+      curve: const Interval(0.25, 1, curve: GameMotion.enterCurve),
+    );
+  }
 
   @override
   void didChangeDependencies() {
@@ -80,6 +99,8 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
 
   @override
   void dispose() {
+    _riseFirst.dispose();
+    _riseSecond.dispose();
     _rise.dispose();
     super.dispose();
   }
@@ -94,13 +115,8 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
     visit.state = visit.state.lookingAt(null);
   }
 
-  /// [child] rising in: from [start] of the way through, so the second
-  /// answer follows the first.
-  Widget _risen(Widget child, {required double start}) {
-    final curve = CurvedAnimation(
-      parent: _rise,
-      curve: Interval(start, 1, curve: GameMotion.enterCurve),
-    );
+  /// [child] rising in along [curve].
+  Widget _risen(Widget child, {required Animation<double> curve}) {
     return FadeTransition(
       opacity: curve,
       child: SlideTransition(
@@ -145,17 +161,21 @@ class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
         children: [
           ThirtySixQuestionCard(question: round.question, compact: true),
           const SizedBox(height: 20),
-          _risen(
-            start: 0,
-            ThirtySixAnswerPanel(
-              label: 'You',
-              text: round.myAnswerRemoved ? _removed : mine ?? '',
-              muted: round.myAnswerRemoved,
+          // None of the viewer's read (it can only be a read that missed
+          // it): no panel with nothing in it.
+          if (round.myAnswerRemoved || mine != null) ...[
+            _risen(
+              curve: _riseFirst,
+              ThirtySixAnswerPanel(
+                label: 'You',
+                text: round.myAnswerRemoved ? _removed : mine!,
+                muted: round.myAnswerRemoved,
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
+          ],
           _risen(
-            start: 0.25,
+            curve: _riseSecond,
             ThirtySixAnswerPanel(
               label: partner,
               text:

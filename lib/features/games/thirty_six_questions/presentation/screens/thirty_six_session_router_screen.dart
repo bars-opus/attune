@@ -147,6 +147,22 @@ class _ThirtySixSessionRouterScreenState
         ),
   );
 
+  /// The step screen drawn last: its type and key, and the key that keeps
+  /// its State while the Leave game wrapper comes or goes around it (a
+  /// chapter completing under an open reveal). A screen of another type or
+  /// key is a new screen, as it always was.
+  (Type, Key?)? _stepScreen;
+  GlobalKey _stepScreenKey = GlobalKey();
+
+  Widget _held(Widget screen) {
+    final identity = (screen.runtimeType, screen.key);
+    if (identity != _stepScreen) {
+      _stepScreen = identity;
+      _stepScreenKey = GlobalKey();
+    }
+    return KeyedSubtree(key: _stepScreenKey, child: screen);
+  }
+
   /// Asked for while the chapter was drawn; started on the next frame.
   bool _repairAsked = false;
   bool _repairStarted = false;
@@ -321,7 +337,7 @@ class _ThirtySixSessionRouterScreenState
         // Repaired and still no rounds, or the repair failed: not found.
 
         final step = thirtySixStepFor(chapter, visit);
-        final screen = thirtySixStepScreen(step, chapter, onBack: _back);
+        final screen = _held(thirtySixStepScreen(step, chapter, onBack: _back));
         // Only while the chapter is in play: a reveal still looked at after
         // the chapter completed is not one, and ending the journey then
         // would turn a completed journey into an ended one.

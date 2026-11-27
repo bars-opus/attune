@@ -9,11 +9,11 @@ import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_answers_so_far.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// The wait: the player has answered this round and their partner has
@@ -23,8 +23,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// the player's answer, and who is being waited for. It never navigates
 /// forward. The partner's answer is read nowhere here (it cannot be read
 /// before the round is answered by each): the poll and the watch only see
-/// the round answered by each, and the chapter is read again, once. The
-/// router then draws the reveal.
+/// the round answered by each, and the chapter is read again. The router
+/// then draws the reveal.
 class ThirtySixWaitingScreen extends ConsumerStatefulWidget {
   /// The values below the session are what the older callers pass. The
   /// screen draws from the chapter instead; [roundId] is the round waited
@@ -73,7 +73,8 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
   bool _opened = false;
 
   /// The poll or the watch has seen the round answered by each. From then
-  /// nothing more is polled, and See the answers reads the chapter again.
+  /// the round is not read again: each tick, and See the answers, ask for
+  /// the chapter instead, until the reveal replaces this.
   bool _answeredByEach = false;
 
   @override
@@ -126,8 +127,13 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
   }
 
   Future<void> _pollRound() async {
-    if (_answeredByEach) return;
     if (!ref.read(appContentVisibleProvider)) return;
+    // Seen already: a read that failed, or came back from before the round
+    // closed, is asked for again.
+    if (_answeredByEach) {
+      _readChapterAgain();
+      return;
+    }
     final Map<String, dynamic> round;
     try {
       round = await (widget.readRound ?? _readRoundOnSupabase)(widget.roundId);
@@ -144,26 +150,26 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
     }
   }
 
-  /// The first of the poll and the watch to see it: the poll stops and the
-  /// chapter is read again, once. The other one seeing it too asks nothing
-  /// more.
+  /// The first of the poll and the watch to see it has the chapter read
+  /// again. The other one seeing it too asks nothing more.
   void _seenAnsweredByEach() {
     if (_answeredByEach || !mounted) return;
-    _pollTimer?.cancel();
     setState(() => _answeredByEach = true);
     _readChapterAgain();
   }
 
-  /// The router draws the reveal from the chapter read again. A read
-  /// already on its way (the live update's, as the round closed) is not
-  /// asked for twice.
+  /// The router draws the reveal from the chapter read again.
+  ///
+  /// Not a write (no refreshThirtySixChapter): a read that fails keeps the
+  /// wait, as a live update's does, and the next tick asks again. One read
+  /// at a time: one already on its way (the live update's, as the round
+  /// closed) is not asked for twice.
   void _readChapterAgain() {
+    if (!mounted) return;
     final container = ProviderScope.containerOf(context, listen: false);
-    final read = container.read(
-      thirtySixChapterSnapshotProvider(widget.sessionId),
-    );
-    if (read.isLoading) return;
-    refreshThirtySixChapter(container, widget.sessionId);
+    final chapter = thirtySixChapterSnapshotProvider(widget.sessionId);
+    if (container.read(chapter).isLoading) return;
+    container.invalidate(chapter);
   }
 
   Future<Map<String, dynamic>> _readRoundOnSupabase(String roundId) {
@@ -180,36 +186,31 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
     VoidCallback onBothAnswered,
   ) {
     final client = ref.read(supabaseClientProvider);
-    final channel =
-        client
-            .channel('36q_round_$roundId')
-            .onPostgresChanges(
-              event: PostgresChangeEvent.update,
-              schema: 'public',
-              table: 'game_session_rounds',
-              filter: PostgresChangeFilter(
-                type: PostgresChangeFilterType.eq,
-                column: 'id',
-                value: roundId,
-              ),
-              callback: (payload) {
-                final data = payload.newRecord;
-                if (data['both_answered'] == true) onBothAnswered();
-              },
-            )
-            .subscribe();
+    final channel = client.channel('36q_round_$roundId');
+    try {
+      channel
+          .onPostgresChanges(
+            event: PostgresChangeEvent.update,
+            schema: 'public',
+            table: 'game_session_rounds',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'id',
+              value: roundId,
+            ),
+            callback: (payload) {
+              final data = payload.newRecord;
+              if (data['both_answered'] == true) onBothAnswered();
+            },
+          )
+          .subscribe();
+    } catch (_) {
+      // Made and not subscribed: closed again before the failure is said.
+      unawaited(client.removeChannel(channel));
+      rethrow;
+    }
     // The client it was opened on.
     return () => unawaited(client.removeChannel(channel));
-  }
-
-  /// Opens the chapter's answers: the rounds already answered by each.
-  void _seeAnswersSoFar(int chapter) {
-    unawaited(
-      context.pushNamed(
-        'thirtySixChapterHistory',
-        extra: (sessionId: widget.sessionId, chapter: chapter),
-      ),
-    );
   }
 
   /// Leaves a wait that may last hours.
@@ -218,6 +219,9 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
   /// mis-tap on Back should not drop them out of it. The answer is
   /// already saved, so leaving loses nothing.
   void _confirmExit() {
+    // Taken now: by the time Leave is tapped the partner may have answered,
+    // and this wait been replaced by the reveal behind the dialog.
+    final navigator = Navigator.of(context);
     showDialog<void>(
       context: context,
       // In the game's dark theme: this context is above the backdrop, so
@@ -240,7 +244,7 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
                 TextButton(
                   onPressed: () {
                     Navigator.pop(dialogContext);
-                    Navigator.of(context).maybePop();
+                    navigator.maybePop();
                   },
                   child: const Text('Leave'),
                 ),
@@ -297,7 +301,12 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
                   if (chapter.anyRevealed)
                     GameSecondaryButton(
                       label: 'See answers so far',
-                      onTap: () => _seeAnswersSoFar(chapter.chapter),
+                      onTap:
+                          () => openThirtySixAnswersSoFar(
+                            context,
+                            sessionId: widget.sessionId,
+                            chapter: chapter.chapter,
+                          ),
                     ),
                 ],
               ),

@@ -6,6 +6,8 @@ import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
+import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
@@ -51,6 +53,22 @@ void main() {
     poll = FakeThirtySixRoundPoll();
   });
   tearDown(() => live.close());
+
+  /// Runs [body] with debugPrint kept off the test's output, and returns
+  /// what it said.
+  Future<List<String>> quietly(Future<void> Function() body) async {
+    final said = <String>[];
+    final was = debugPrint;
+    debugPrint = (String? message, {int? wrapWidth}) {
+      if (message != null) said.add(message);
+    };
+    try {
+      await body();
+    } finally {
+      debugPrint = was;
+    }
+    return said;
+  }
 
   /// This visit is looking at round [roundId].
   Override visitOn(String roundId) => thirtySixVisitProvider.overrideWith(
@@ -340,20 +358,85 @@ void main() {
       expect(calls.reads, hasLength(before + 1));
     });
 
+    testWidgets('the poll\'s re-read failing keeps the wait, and the next '
+        'poll moves on', (tester) async {
+      // Review: the wait's own re-read is not a write. A failed one keeps
+      // the wait, as a live update's does.
+      final sound = FakeSoundService();
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      await pumpRouter(tester, sound: sound);
+      final before = calls.reads.length;
+
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 6);
+      poll.answeredByEach('r6');
+      calls.failReads = 1;
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      // The control: the re-read was asked for, and it failed.
+      expect(calls.reads, hasLength(before + 1));
+      expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+      expect(find.text(waitingForAma), findsOneWidget);
+      expect(find.text(amaSees), findsOneWidget);
+      expect(find.text(GameStrings.somethingWentWrong), findsNothing);
+      expect(find.text(GameStrings.tryAgain), findsNothing);
+
+      // The next tick asks again, and the reveal follows.
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(calls.reads, hasLength(before + 2));
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.text('Their answer 6'), findsOneWidget);
+      expect(sound.played.where((s) => s == AppSound.gameReveal), hasLength(1));
+    });
+
+    testWidgets('a stale read in flight when the poll sees it is asked again, '
+        'with no tap', (tester) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      await pumpRouter(tester);
+      final before = calls.reads.length;
+
+      // A live update (a reconnect) starts a read: slow, and from before the
+      // round closed.
+      final reading = Completer<void>();
+      calls.hold = reading;
+      live.fire();
+      for (var i = 0; i < 5 && calls.reads.length == before; i++) {
+        await tester.pump();
+      }
+      expect(calls.reads, hasLength(before + 1));
+      // The round closes, this phone's live update for it is missed, and
+      // the poll sees it while the old read is out.
+      poll.answeredByEach('r6');
+      await tester.pump(const Duration(seconds: 2));
+      expect(poll.reads.last, 'r6');
+      expect(calls.reads, hasLength(before + 1));
+      // The old read comes back as it was asked: not revealed.
+      calls.hold = null;
+      reading.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+
+      // The next tick asks for the chapter again, by itself.
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 6);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(calls.reads, hasLength(before + 2));
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+    });
+
     testWidgets('the watch and the poll both seeing it read the chapter '
-        'once; See the answers reads it again', (tester) async {
+        'once; the wait keeps asking, and See the answers asks at once', (
+      tester,
+    ) async {
       VoidCallback? answered;
-      var pollReads = 0;
-      var bothAnswered = false;
+      final polls = <Completer<Map<String, dynamic>>>[];
       await pumpWaitingAlone(
         tester,
         snapshot: thirtySixWaitSnapshot(),
-        readRound: (_) async {
-          pollReads++;
-          return {
-            'both_answered': bothAnswered,
-            'reveal_triggered_at': bothAnswered ? 'now' : null,
-          };
+        readRound: (_) {
+          final read = Completer<Map<String, dynamic>>();
+          polls.add(read);
+          return read.future;
         },
         watchRound: (_, onBothAnswered) {
           answered = onBothAnswered;
@@ -361,29 +444,80 @@ void main() {
         },
       );
       expect(answered, isNotNull);
+      // A poll read is out when the watch speaks.
+      await tester.pump(const Duration(seconds: 2));
+      expect(polls, hasLength(1));
       final before = calls.reads.length;
       // The control: not yet seen.
       expect(find.text('See the answers'), findsNothing);
 
-      bothAnswered = true;
       answered!();
       await tester.pumpAndSettle();
       expect(calls.reads, hasLength(before + 1));
-      final polled = pollReads;
-      // The poll has stopped: it reads nothing more, and asks nothing.
-      await tester.pump(const Duration(seconds: 6));
+      expect(find.text('See the answers'), findsOneWidget);
+      // The poll's read comes back answered by each too: nothing more.
+      polls.single.complete({
+        'both_answered': true,
+        'reveal_triggered_at': 'now',
+      });
+      await tester.pump();
       await tester.pumpAndSettle();
-      expect(pollReads, polled);
       answered!();
       await tester.pumpAndSettle();
       expect(calls.reads, hasLength(before + 1));
 
-      // The chapter came back unchanged (an older read): asked again from
-      // here. The screen itself goes nowhere.
+      // The chapter came back unchanged (an older read). The next tick reads
+      // no round, and asks for the chapter again.
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(polls, hasLength(1));
+      expect(calls.reads, hasLength(before + 2));
+      // See the answers asks at once. The screen itself goes nowhere.
       expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
       await tester.tap(find.text('See the answers'));
       await tester.pumpAndSettle();
+      expect(calls.reads, hasLength(before + 3));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('on the wait alone, the watch\'s re-read failing keeps the '
+        'wait, and the next tick asks again', (tester) async {
+      VoidCallback? answered;
+      await pumpWaitingAlone(
+        tester,
+        snapshot: thirtySixWaitSnapshot(),
+        readRound: (_) async => {
+          'both_answered': false,
+          'reveal_triggered_at': null,
+        },
+        watchRound: (_, onBothAnswered) {
+          answered = onBothAnswered;
+          return () {};
+        },
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(ThirtySixWaitingScreen)),
+      );
+      final before = calls.reads.length;
+
+      calls.failReads = 1;
+      answered!();
+      await tester.pumpAndSettle();
+      // The control: asked, and it failed.
+      expect(calls.reads, hasLength(before + 1));
+      expect(container.read(thirtySixChapterSnapshotProvider('s1')).hasError,
+          isTrue);
+      // Not a write: nothing marked for the gate.
+      expect(container.read(gameWriteLandedProvider('s1')), 0);
+      expect(find.text(waitingForAma), findsOneWidget);
+      expect(find.text('Question 6?'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
       expect(calls.reads, hasLength(before + 2));
+      expect(container.read(thirtySixChapterSnapshotProvider('s1')).hasValue,
+          isTrue);
+      expect(find.text(waitingForAma), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -391,27 +525,68 @@ void main() {
       tester,
     ) async {
       var pollReads = 0;
-      await pumpWaitingAlone(
-        tester,
-        snapshot: thirtySixWaitSnapshot(),
-        readRound: (_) async {
-          pollReads++;
-          if (pollReads == 1) throw Exception('network down');
-          return {'both_answered': true, 'reveal_triggered_at': 'now'};
-        },
-      );
-      final before = calls.reads.length;
+      final said = await quietly(() async {
+        await pumpWaitingAlone(
+          tester,
+          snapshot: thirtySixWaitSnapshot(),
+          readRound: (_) async {
+            pollReads++;
+            if (pollReads == 1) throw Exception('network down');
+            return {'both_answered': true, 'reveal_triggered_at': 'now'};
+          },
+        );
+        final before = calls.reads.length;
 
-      await tester.pump(const Duration(seconds: 2));
-      await tester.pumpAndSettle();
-      expect(pollReads, 1);
-      expect(calls.reads, hasLength(before));
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpAndSettle();
+        expect(pollReads, 1);
+        expect(calls.reads, hasLength(before));
+
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpAndSettle();
+        expect(pollReads, 2);
+        expect(calls.reads, hasLength(before + 1));
+      });
+      // The failure went to the log (the control), never to the screen.
+      expect(said.where((line) => line.contains('network down')), hasLength(1));
       expect(find.textContaining('network'), findsNothing);
+      expect(find.textContaining('Exception'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
 
-      await tester.pump(const Duration(seconds: 2));
+    testWidgets('the watch is opened on the game\'s client and closed on it', (
+      tester,
+    ) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      await pumpRouter(tester);
+      expect(poll.opened, ['36q_round_r6']);
+      // The control: open while the wait is.
+      expect(poll.removed, isEmpty);
+
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 6);
+      live.fire();
       await tester.pumpAndSettle();
-      expect(pollReads, 2);
-      expect(calls.reads, hasLength(before + 1));
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(poll.removed, ['36q_round_r6']);
+    });
+
+    testWidgets('a watch that cannot subscribe is closed again, and the poll '
+        'carries on', (tester) async {
+      poll.subscribeFails = true;
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      final said = await quietly(() async {
+        await pumpRouter(tester);
+        expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+        expect(poll.opened, ['36q_round_r6']);
+        expect(poll.removed, ['36q_round_r6']);
+
+        final before = poll.reads.length;
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpAndSettle();
+        expect(poll.reads.length, greaterThan(before));
+      });
+      expect(said.where((line) => line.contains('could not be watched')),
+          hasLength(1));
       expect(tester.takeException(), isNull);
     });
 
@@ -541,6 +716,39 @@ void main() {
     }
   });
 
+  group('the partner moving while Leave for now? is open', () {
+    testWidgets('the reveal arriving behind the dialog: Leave still leaves', (
+      tester,
+    ) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      await pumpOpener(tester);
+      await tester.tap(find.bySemanticsLabel(GameStrings.back));
+      await tester.pumpAndSettle();
+      expect(find.text(leaveTitle), findsOneWidget);
+
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 6);
+      live.fire();
+      await tester.pumpAndSettle();
+      // The wait has gone behind the dialog.
+      expect(
+        find.byType(ThirtySixRevealScreen, skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(
+        find.byType(ThirtySixWaitingScreen, skipOffstage: false),
+        findsNothing,
+      );
+      expect(find.text(leaveTitle), findsOneWidget);
+
+      await tester.tap(find.text('Leave'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text(leaveTitle), findsNothing);
+      expect(find.text('open the chapter'), findsOneWidget);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
+    });
+  });
+
   group('the reveal', () {
     testWidgets('the reveal shows each answer under its owner, stacked', (
       tester,
@@ -604,6 +812,64 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(removed), findsNothing);
+    });
+
+    testWidgets('the viewer\'s own removed answer says so; none read draws '
+        'no empty panel', (tester) async {
+      calls.snapshots['s1'] = thirtySixRevealSnapshot(mineRemoved: true);
+      await pumpRouter(tester, extra: [visitOn('r5')]);
+      expect(
+        find.descendant(of: panelOf('You'), matching: find.text(removed)),
+        findsOneWidget,
+      );
+      expect(find.text('My answer 5'), findsNothing);
+      // The control: the partner's answer is still there.
+      expect(
+        find.descendant(
+          of: panelOf('Ama'),
+          matching: find.text('Their answer 5'),
+        ),
+        findsOneWidget,
+      );
+
+      // None of the viewer's read: no panel with nothing in it.
+      await tester.pumpWidget(const SizedBox());
+      calls.snapshots['s1'] = thirtySixRevealSnapshot(mineMissing: true);
+      await pumpRouter(tester, extra: [visitOn('r5')]);
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.text('You'), findsNothing);
+      expect(find.byType(ThirtySixAnswerPanel), findsOneWidget);
+      expect(panelOf('Ama'), findsOneWidget);
+    });
+
+    testWidgets('the chapter completing under an open reveal: it sounds and '
+        'rises once', (tester) async {
+      // The partner's Next completes the chapter while this player still
+      // reads the last reveal.
+      final sound = FakeSoundService();
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 12);
+      await pumpRouter(tester, sound: sound, extra: [visitOn('r12')]);
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      // The control: in play, the router wraps it in Leave game.
+      expect(find.byType(GameLeaveScope), findsOneWidget);
+      final first = tester.state(find.byType(ThirtySixRevealScreen));
+      expect(sound.played, [AppSound.gameReveal]);
+
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        status: 'completed',
+        mine: 12,
+        revealed: 12,
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      // The wrapper has gone, and the reveal is the same one.
+      expect(find.byType(GameLeaveScope), findsNothing);
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(
+        identical(tester.state(find.byType(ThirtySixRevealScreen)), first),
+        isTrue,
+      );
+      expect(sound.played, [AppSound.gameReveal]);
     });
 
     testWidgets('the reveal sound plays once, and not again on a re-read', (

@@ -208,18 +208,23 @@ List<Override> thirtySixOverrides({
 }
 
 /// The game's own Supabase client, answering the waiting screen's poll and
-/// nothing else: `game_session_rounds` read by id, `.single()`.
+/// watch and nothing else: `game_session_rounds`, its `both_answered,
+/// reveal_triggered_at`, read by id, `.single()`.
 ///
 /// Each round reads as [rows] says; a round not there is not yet answered
-/// by each. [reads] are the rounds read, in order. Anything else is not
-/// answered: the realtime watch's channel fails, as a dropped link does,
-/// and the poll carries on alone.
+/// by each. [reads] are the rounds read, in order. The realtime watch's
+/// channel opens and stays silent: [opened] and [removed] are the channels'
+/// names, in order. With [subscribeFails], subscribing throws, as a link
+/// that cannot be made does. Any other read is not answered.
 ///
 /// Its [override] goes after [thirtySixOverrides], whose own client it
 /// replaces (the last override of a provider is the one kept).
 class FakeThirtySixRoundPoll {
   final Map<String, Map<String, dynamic>> rows = {};
   final List<String> reads = [];
+  final List<String> opened = [];
+  final List<String> removed = [];
+  bool subscribeFails = false;
 
   /// [roundId] now reads as answered by each.
   void answeredByEach(String roundId) => rows[roundId] = {
@@ -247,6 +252,47 @@ class _PollClient extends Fake implements SupabaseClient {
     if (table != 'game_session_rounds') throw UnsupportedError(table);
     return _PollQuery(_poll);
   }
+
+  @override
+  RealtimeChannel channel(
+    String name, {
+    RealtimeChannelConfig opts = const RealtimeChannelConfig(),
+  }) {
+    _poll.opened.add(name);
+    return _PollChannel(_poll, name);
+  }
+
+  @override
+  Future<String> removeChannel(RealtimeChannel channel) async {
+    _poll.removed.add((channel as _PollChannel).name);
+    return 'ok';
+  }
+}
+
+/// A channel that opens and never speaks.
+class _PollChannel extends Fake implements RealtimeChannel {
+  _PollChannel(this._poll, this.name);
+
+  final FakeThirtySixRoundPoll _poll;
+  final String name;
+
+  @override
+  RealtimeChannel onPostgresChanges({
+    required PostgresChangeEvent event,
+    String? schema,
+    String? table,
+    PostgresChangeFilter? filter,
+    required void Function(PostgresChangePayload payload) callback,
+  }) => this;
+
+  @override
+  RealtimeChannel subscribe([
+    void Function(RealtimeSubscribeStatus status, Object? error)? callback,
+    Duration? timeout,
+  ]) {
+    if (_poll.subscribeFails) throw StateError('no link');
+    return this;
+  }
 }
 
 class _PollQuery extends Fake implements SupabaseQueryBuilder {
@@ -255,8 +301,12 @@ class _PollQuery extends Fake implements SupabaseQueryBuilder {
   final FakeThirtySixRoundPoll _poll;
 
   @override
-  PostgrestFilterBuilder<PostgrestList> select([String columns = '*']) =>
-      _PollFilter(_poll);
+  PostgrestFilterBuilder<PostgrestList> select([String columns = '*']) {
+    if (columns != 'both_answered, reveal_triggered_at') {
+      throw UnsupportedError(columns);
+    }
+    return _PollFilter(_poll);
+  }
 }
 
 class _PollFilter extends Fake implements PostgrestFilterBuilder<PostgrestList> {

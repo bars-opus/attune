@@ -24,14 +24,17 @@ typedef ThirtySixShellScreen = GameShellScreen;
 ///
 /// [calls] answers the reads (made over [snapshot] when left out), [live]
 /// drives the live events (a silent one when left out), [repository]
-/// answers the writes. Under ScreenUtilInit, as the app sets it up: the
-/// screens not yet redrawn still size themselves through it.
+/// answers the writes, [poll] the waiting screen's poll and watch (one that
+/// never sees a round answered by each when left out). Under
+/// ScreenUtilInit, as the app sets it up: the screens not yet redrawn still
+/// size themselves through it.
 ThirtySixShellScreen routerScreen(
   ThirtySixChapterSnapshot? snapshot, {
   String? partnerName = 'Ama',
   ControlledLive? live,
   FakeThirtySixSessionCalls? calls,
   ThirtySixQuestionRepository? repository,
+  FakeThirtySixRoundPoll? poll,
   String? userId = 'user-a',
   String sessionId = 's1',
   Future<void> Function(WidgetTester tester)? then,
@@ -54,6 +57,7 @@ ThirtySixShellScreen routerScreen(
             partnerName: partnerName,
           ),
           (live ?? ControlledLive()).override,
+          (poll ?? FakeThirtySixRoundPoll()).override,
         ],
     then: then,
   );
@@ -206,12 +210,15 @@ ThirtySixChapterSnapshot thirtySixWaitSnapshot({String? answer}) {
 
 /// Chapter 1 with the first five revealed and Question 6 open: the reveal
 /// of Question 5 while it is looked at. [mine] and [theirs] replace its
-/// answers; [removed] is the partner's taken back, [missing] none read.
+/// answers; [removed] is the partner's taken back, [missing] none read;
+/// [mineRemoved] and [mineMissing] the same of the viewer's.
 ThirtySixChapterSnapshot thirtySixRevealSnapshot({
   String? mine,
   String? theirs,
   bool removed = false,
   bool missing = false,
+  bool mineRemoved = false,
+  bool mineMissing = false,
   int answered = 5,
 }) {
   final chapter = thirtySixSnapshot(mine: answered, revealed: 5);
@@ -224,8 +231,10 @@ ThirtySixChapterSnapshot thirtySixRevealSnapshot({
               number: round.number,
               question: round.question,
               bothAnswered: true,
-              myAnswerId: round.myAnswerId,
-              myAnswer: mine ?? round.myAnswer,
+              myAnswerId: mineMissing ? null : round.myAnswerId,
+              myAnswer:
+                  mineRemoved || mineMissing ? null : mine ?? round.myAnswer,
+              myAnswerRemoved: mineRemoved,
               partnerAnswer:
                   removed || missing ? null : theirs ?? round.partnerAnswer,
               partnerAnswerRemoved: removed,
