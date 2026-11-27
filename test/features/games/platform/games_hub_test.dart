@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../thirty_six_questions/support/thirty_six_landing_support.dart';
 import '../truth_or_dare/support/truth_or_dare_fakes.dart';
 import 'support/demo_game.dart';
 import 'support/game_test_support.dart';
@@ -312,6 +313,30 @@ void main() {
     await settleRoute(tester);
 
     expect(find.text('opened:truthOrDareSessionRouter:s1'), findsOneWidget);
+    expect(opened, isEmpty);
+  });
+
+  testWidgets('a 36 Questions chapter in progress opens its session router', (
+    tester,
+  ) async {
+    // Redrawn on the shell: its own controller opens the chapter, and the
+    // chat's routing is not asked. The control is 'a game in progress is
+    // listed and opens that session'.
+    activeRows = [_row('s1', '36_questions')];
+    cards['s1'] = _card(status: 'active', turn: 'me');
+    await pumpHub(tester, routes: thirtySixStandIns());
+
+    expect(
+      find.descendant(
+        of: sessionRow('s1'),
+        matching: find.text('36 Questions'),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(sessionRow('s1'));
+    await settleRoute(tester);
+
+    expect(find.text('opened:thirtySixSession:s1'), findsOneWidget);
     expect(opened, isEmpty);
   });
 

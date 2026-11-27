@@ -6,6 +6,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/legacy/legacy_game_controller.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
+import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/widgets.dart';
@@ -21,13 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final List<GameDefinition> gameCatalogue = [
   thisOrThatGame,
   truthOrDareGame,
-  _launch(
-    '36_questions',
-    colour: GameColors.thirtySixQuestions,
-    collectionLabel: 'Go deeper',
-    tagline: 'A slow, guided way to feel closer',
-    heroWord: '36',
-  ),
+  thirtySixGame,
   _launch(
     'word_hunt',
     colour: GameColors.wordHunt,

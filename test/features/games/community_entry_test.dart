@@ -26,7 +26,6 @@ void main() {
     for (final path in [
       'lib/features/games/this_or_that/presentation/screens/this_or_that_games_hub_screen.dart',
       'lib/features/games/truth_or_dare/presentation/screens/truth_or_dare_tone_selector_screen.dart',
-      'lib/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart',
     ]) {
       expect(
         File(path).readAsStringSync(),
@@ -34,6 +33,13 @@ void main() {
         reason: '$path has no community questions entry',
       );
     }
+    expect(
+      File(
+        'lib/features/games/thirty_six_questions/thirty_six_game.dart',
+      ).readAsStringSync(),
+      contains("'communityFeed'"),
+      reason: '36 Questions\' landing page has no community questions entry',
+    );
   });
 
   test('36 Questions is routed directly, not via the games hub', () {

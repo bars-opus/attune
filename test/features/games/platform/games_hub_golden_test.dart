@@ -16,10 +16,13 @@ import 'package:attune/features/games/this_or_that/presentation/providers/this_o
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
+import '../thirty_six_questions/support/thirty_six_fakes.dart';
 import '../this_or_that/support/shell_screens.dart';
 import '../this_or_that/support/this_or_that_fakes.dart';
 import '../truth_or_dare/support/truth_or_dare_fakes.dart';
+import 'support/controlled_live.dart';
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
 
@@ -148,6 +151,40 @@ void main() {
     ],
   );
 
+  /// 36 Questions with Chapter 1 completed and Chapter 2 in play, four
+  /// questions answered by each: the player's turn on Question 5.
+  List<Override> thirtySixOnQuestion5() {
+    final repository = MockThirtySixQuestionRepository();
+    when(
+      () => repository.getActiveJourney(any()),
+    ).thenAnswer((_) async => thirtySixJourney(completed: 1));
+    when(() => repository.getJourneyChapters(any())).thenAnswer(
+      (_) async => [
+        thirtySixChapter(
+          sessionId: 'done-1',
+          chapterNumber: 1,
+          status: 'completed',
+        ),
+        thirtySixChapter(chapterNumber: 2),
+      ],
+    );
+    final calls =
+        FakeThirtySixSessionCalls()
+          ..snapshots['s1'] = thirtySixSnapshot(
+            chapter: 2,
+            mine: 4,
+            revealed: 4,
+          );
+    return [
+      ...thirtySixOverrides(
+        repository: repository,
+        calls: calls,
+        hubToo: false,
+      ),
+      ControlledLive().override,
+    ];
+  }
+
   final shots = <
     String,
     ({
@@ -261,6 +298,18 @@ void main() {
         expect(find.text('DARE'), findsOneWidget);
         // The first tone's row is in view; the rest are below it.
         expect(find.text('1. Connecting'), findsOneWidget);
+      },
+    ),
+    'landing_thirty_six_questions': (
+      home: () => const GameLandingPage(gameType: '36_questions'),
+      // Chapter 2 in play, Question 5 the player's to answer.
+      overrides: () => [...overrides(), ...thirtySixOnQuestion5()],
+      check: (tester) {
+        expect(find.text('36 Questions'), findsOneWidget);
+        expect(find.text('Your turn'), findsOneWidget);
+        expect(find.text('CHAPTER 2 · QUESTION 5 OF 12'), findsOneWidget);
+        expect(find.text('1. Chapter 1: Warm Up'), findsOneWidget);
+        expect(find.text('Completed'), findsOneWidget);
       },
     ),
     'landing_coming_soon': (
