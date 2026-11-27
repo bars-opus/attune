@@ -1,12 +1,23 @@
-// lib/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart
-
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/platform/feel/game_motion.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
 
+/// The reveal: a round answered by each, both answers one above the other.
+///
+/// Drawn by the session router, from the chapter as read: it reads nothing
+/// itself. Next writes nothing and goes nowhere: this visit stops looking
+/// at the round, and the router draws what the chapter calls for next --
+/// the next question, the wait, or the chapter's end.
 class ThirtySixRevealScreen extends ConsumerStatefulWidget {
+  /// The values below the session are what the older callers pass. The
+  /// screen draws from the chapter instead; [roundId] is the round shown.
   final String sessionId;
   final String roundId;
   final int roundNumber;
@@ -31,251 +42,129 @@ class ThirtySixRevealScreen extends ConsumerStatefulWidget {
       _ThirtySixRevealScreenState();
 }
 
+/// Said in place of an answer that was taken back.
+const String _removed = 'This answer was removed.';
+
 class _ThirtySixRevealScreenState extends ConsumerState<ThirtySixRevealScreen>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _slideController;
-  String? _partnerAnswer;
-  String? _partnerName;
-  bool _isLoading = true;
+    with
+        SingleTickerProviderStateMixin,
+        ThirtySixLegacyRoute<ThirtySixRevealScreen> {
+  @override
+  String get legacySessionId => widget.sessionId;
+
+  /// The two answers rising in, once.
+  late final AnimationController _rise = AnimationController(vsync: this);
+  bool _opened = false;
+  bool _left = false;
 
   @override
-  void initState() {
-    super.initState();
-    _slideController = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
-    _loadPartnerAnswer();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_opened) {
+      _opened = true;
+      // About to be replaced: the screen that replaces it plays it.
+      if (openedByLegacyRoute) return;
+      // The answers landing is the beat worth marking. Once: a re-read of
+      // the chapter keeps this state, so it does not sound again.
+      ref.read(gameFeedbackProvider).fire(GameEvent.reveal);
+    }
+    final duration = GameMotion.of(context, GameMotion.enter);
+    _rise.duration = duration;
+    if (duration == Duration.zero) {
+      // At rest at once under reduced motion.
+      _rise.value = 1;
+    } else if (!_rise.isAnimating && _rise.value == 0) {
+      _rise.forward();
+    }
   }
 
   @override
   void dispose() {
-    _slideController.dispose();
+    _rise.dispose();
     super.dispose();
   }
 
-  Future<void> _loadPartnerAnswer() async {
-    final supabase = ref.read(supabaseClientProvider);
-    final userId = ref.read(currentUserIdProvider);
-    if (userId == null) return;
-
-    // Get partner ID
-    final session =
-        await supabase
-            .from('game_sessions')
-            .select('relationship_id')
-            .eq('id', widget.sessionId)
-            .single();
-
-    final relationship =
-        await supabase
-            .from('relationships')
-            .select('user_a, user_b')
-            .eq('id', session['relationship_id'])
-            .single();
-
-    final partnerId =
-        relationship['user_a'] == userId
-            ? relationship['user_b']
-            : relationship['user_a'];
-
-    // Get partner profile
-    final profile =
-        await supabase
-            .from('profiles')
-            .select('display_name')
-            .eq('id', partnerId)
-            .single();
-
-    if (mounted) {
-      setState(() {
-        _partnerName = profile['display_name'] as String? ?? 'Partner';
-      });
-    }
-
-    // Get partner answer
-    final answer =
-        await supabase
-            .from('thirty_six_question_answers')
-            .select('answer_text, is_removed')
-            .eq('round_id', widget.roundId)
-            .eq('user_id', partnerId)
-            .eq('is_removed', false)
-            .maybeSingle();
-
-    if (mounted) {
-      setState(() {
-        _partnerAnswer = answer?['answer_text'];
-        _isLoading = false;
-      });
-      _slideController.forward();
-    }
+  /// Writes nothing: this visit stops looking at the round, and the router
+  /// shows what the chapter says is next.
+  void _next() {
+    if (_left) return;
+    _left = true;
+    ref.read(gameFeedbackProvider).fire(GameEvent.tap);
+    final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
+    visit.state = visit.state.lookingAt(null);
   }
 
-  Future<void> _goToNext() async {
-    if (widget.roundNumber == widget.totalRounds) {
-      // All rounds complete — show chapter completion
-      context.pushReplacementNamed(
-        'thirtySixChapterCompletion',
-        extra: (sessionId: widget.sessionId, chapter: widget.chapter),
-      );
-    } else {
-      // Next round
-      context.pushReplacementNamed(
-        'thirtySixQuestion',
-        extra: (sessionId: widget.sessionId, chapter: widget.chapter),
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    if (_isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
-    final partnerDisplayName = _partnerName ?? 'Partner';
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Q${widget.roundNumber} of ${widget.totalRounds} · Chapter ${widget.chapter}',
-        ),
-        centerTitle: true,
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          children: [
-            // Question
-            Text(
-              widget.questionText,
-              style: textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.xl.h),
-            // Two columns
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // User's answer (left)
-                Expanded(
-                  child: AnimatedBuilder(
-                    animation: _slideController,
-                    builder: (context, child) {
-                      return SlideTransition(
-                        position: Tween<Offset>(
-                          begin: const Offset(-0.3, 0),
-                          end: Offset.zero,
-                        ).animate(_slideController),
-                        child: child,
-                      );
-                    },
-                    child: _buildAnswerCard(
-                      label: 'Your answer',
-                      answer: widget.userAnswer,
-                      color: colorScheme.primary,
-                      isUser: true,
-                    ),
-                  ),
-                ),
-                Gap(Spacing.md.w),
-                // Partner's answer (right)
-                Expanded(
-                  child: AnimatedBuilder(
-                    animation: _slideController,
-                    builder: (context, child) {
-                      return SlideTransition(
-                        position: Tween<Offset>(
-                          begin: const Offset(0.3, 0),
-                          end: Offset.zero,
-                        ).animate(_slideController),
-                        child: child,
-                      );
-                    },
-                    child: _buildAnswerCard(
-                      label: "$partnerDisplayName's answer",
-                      answer: _partnerAnswer ?? 'Not answered yet',
-                      color: colorScheme.secondary,
-                      isUser: false,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            Row(
-              children: [
-                if (widget.roundNumber > 1)
-                  Expanded(
-                    child: AppButton(
-                      label: 'Previous',
-                      onPressed: () {
-                        // Navigate to previous round reveal
-                        // Simplified: go back to question screen
-                        Navigator.pop(context);
-                      },
-                      size: ButtonSize.medium,
-                      customColor: colorScheme.surfaceContainerHighest,
-                      textColor: colorScheme.onSurface,
-                    ),
-                  ),
-                if (widget.roundNumber > 1) Gap(Spacing.md.w),
-                Expanded(
-                  child: AppButton(
-                    label:
-                        widget.roundNumber == widget.totalRounds
-                            ? 'Finish chapter →'
-                            : 'Next →',
-                    onPressed: _goToNext,
-                    size: ButtonSize.medium,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+  /// [child] rising in: from [start] of the way through, so the second
+  /// answer follows the first.
+  Widget _risen(Widget child, {required double start}) {
+    final curve = CurvedAnimation(
+      parent: _rise,
+      curve: Interval(start, 1, curve: GameMotion.enterCurve),
+    );
+    return FadeTransition(
+      opacity: curve,
+      child: SlideTransition(
+        position: Tween(
+          begin: const Offset(0, 0.12),
+          end: Offset.zero,
+        ).animate(curve),
+        child: child,
       ),
     );
   }
 
-  Widget _buildAnswerCard({
-    required String label,
-    required String answer,
-    required Color color,
-    required bool isUser,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+  @override
+  Widget build(BuildContext context) {
+    // Opened by its older route: about to hand over to the session router,
+    // which shows whatever the chapter calls for.
+    if (openedByLegacyRoute) return const ThirtySixLoadingScreen();
+    final chapter =
+        ref
+            .watch(thirtySixChapterSnapshotProvider(widget.sessionId))
+            .valueOrNull;
+    final round = chapter?.round(widget.roundId);
+    if (chapter == null || round == null) {
+      return const ThirtySixLoadingScreen();
+    }
+    // Never waited for: no name is "your partner".
+    final partnerName = ref.watch(partnerNameProvider).valueOrNull;
+    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
 
-    return Container(
-      padding: EdgeInsets.all(Spacing.md.w),
-      decoration: BoxDecoration(
-        color:
-            isUser
-                ? color.withOpacity(0.05)
-                : colorScheme.surfaceContainerHighest.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-        border: Border.all(
-          color: isUser ? color.withOpacity(0.3) : Colors.transparent,
-        ),
+    final mine = round.myAnswer;
+    final theirs = round.partnerAnswer;
+    return ThirtySixScaffold(
+      chapter: chapter.chapter,
+      question: round.number,
+      questions: thirtySixQuestionsPerChapter,
+      bottom: SizedBox(
+        width: double.infinity,
+        child: GamePrimaryButton(label: GameStrings.next, onTap: _next),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            label,
-            style: textTheme.bodySmall?.copyWith(
-              color: isUser ? color : colorScheme.onSurface.withOpacity(0.6),
+          ThirtySixQuestionCard(question: round.question, compact: true),
+          const SizedBox(height: 20),
+          _risen(
+            start: 0,
+            ThirtySixAnswerPanel(
+              label: 'You',
+              text: round.myAnswerRemoved ? _removed : mine ?? '',
+              muted: round.myAnswerRemoved,
             ),
           ),
-          Gap(Spacing.md.h),
-          Text(answer, style: textTheme.bodyMedium),
+          const SizedBox(height: 12),
+          _risen(
+            start: 0.25,
+            ThirtySixAnswerPanel(
+              label: partner,
+              text:
+                  round.partnerAnswerRemoved
+                      ? _removed
+                      : theirs ?? '$partner has not answered yet.',
+              muted: round.partnerAnswerRemoved || theirs == null,
+            ),
+          ),
         ],
       ),
     );

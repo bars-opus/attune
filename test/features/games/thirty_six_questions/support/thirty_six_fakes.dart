@@ -206,3 +206,84 @@ List<Override> thirtySixOverrides({
     ],
   ];
 }
+
+/// The game's own Supabase client, answering the waiting screen's poll and
+/// nothing else: `game_session_rounds` read by id, `.single()`.
+///
+/// Each round reads as [rows] says; a round not there is not yet answered
+/// by each. [reads] are the rounds read, in order. Anything else is not
+/// answered: the realtime watch's channel fails, as a dropped link does,
+/// and the poll carries on alone.
+///
+/// Its [override] goes after [thirtySixOverrides], whose own client it
+/// replaces (the last override of a provider is the one kept).
+class FakeThirtySixRoundPoll {
+  final Map<String, Map<String, dynamic>> rows = {};
+  final List<String> reads = [];
+
+  /// [roundId] now reads as answered by each.
+  void answeredByEach(String roundId) => rows[roundId] = {
+    'both_answered': true,
+    'reveal_triggered_at': '2026-11-27T10:00:00Z',
+  };
+
+  Map<String, dynamic> _read(String roundId) {
+    reads.add(roundId);
+    return rows[roundId] ??
+        {'both_answered': false, 'reveal_triggered_at': null};
+  }
+
+  Override get override =>
+      supabaseClientProvider.overrideWithValue(_PollClient(this));
+}
+
+class _PollClient extends Fake implements SupabaseClient {
+  _PollClient(this._poll);
+
+  final FakeThirtySixRoundPoll _poll;
+
+  @override
+  SupabaseQueryBuilder from(String table) {
+    if (table != 'game_session_rounds') throw UnsupportedError(table);
+    return _PollQuery(_poll);
+  }
+}
+
+class _PollQuery extends Fake implements SupabaseQueryBuilder {
+  _PollQuery(this._poll);
+
+  final FakeThirtySixRoundPoll _poll;
+
+  @override
+  PostgrestFilterBuilder<PostgrestList> select([String columns = '*']) =>
+      _PollFilter(_poll);
+}
+
+class _PollFilter extends Fake implements PostgrestFilterBuilder<PostgrestList> {
+  _PollFilter(this._poll, [this._id]);
+
+  final FakeThirtySixRoundPoll _poll;
+  final String? _id;
+
+  @override
+  PostgrestFilterBuilder<PostgrestList> eq(String column, Object value) {
+    if (column != 'id') throw UnsupportedError(column);
+    return _PollFilter(_poll, value as String);
+  }
+
+  @override
+  PostgrestTransformBuilder<PostgrestMap> single() =>
+      _PollRow(Future(() => _poll._read(_id!)));
+}
+
+class _PollRow extends Fake implements PostgrestTransformBuilder<PostgrestMap> {
+  _PollRow(this._row);
+
+  final Future<PostgrestMap> _row;
+
+  @override
+  Future<U> then<U>(
+    FutureOr<U> Function(PostgrestMap value) onValue, {
+    Function? onError,
+  }) => _row.then(onValue, onError: onError);
+}

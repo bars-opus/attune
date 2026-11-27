@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:attune/features/games/thirty_six_questions/data/repositories/thirty_six_question_repository.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -150,5 +151,117 @@ Map<String, ThirtySixShellScreen> thirtySixInvitationScreens({
   'introduction': routerScreen(
     thirtySixJoinedSnapshot(),
     partnerName: partnerName,
+  ),
+};
+
+/// [screen], with the visit looking at [roundId], as the router holds it
+/// once the player has answered that round.
+ThirtySixShellScreen thirtySixLookingAt(
+  ThirtySixShellScreen screen,
+  String roundId,
+) => (
+  build: screen.build,
+  overrides:
+      () => [
+        ...screen.overrides(),
+        thirtySixVisitProvider.overrideWith(
+          (ref, sessionId) => ThirtySixVisit(lookingAtRoundId: roundId),
+        ),
+      ],
+  then: screen.then,
+);
+
+/// [who]'s answer, [length] characters long: the most a card is asked to
+/// hold.
+String thirtySixLongAnswer(String who, [int length = 400]) {
+  final words = StringBuffer();
+  while (words.length < length) {
+    words.write('$who wrote this, and kept going. ');
+  }
+  return words.toString().substring(0, length);
+}
+
+/// Chapter 1, every question answered by the viewer and the first five
+/// revealed: the wait on Question 6. [answer] is the viewer's answer to it.
+ThirtySixChapterSnapshot thirtySixWaitSnapshot({String? answer}) {
+  final chapter = thirtySixSnapshot(mine: 12, revealed: 5);
+  if (answer == null) return chapter;
+  return thirtySixSnapshot(
+    rounds: [
+      for (final round in chapter.rounds)
+        round.number == 6
+            ? ThirtySixRoundView(
+              id: round.id,
+              number: round.number,
+              question: round.question,
+              bothAnswered: false,
+              myAnswerId: round.myAnswerId,
+              myAnswer: answer,
+            )
+            : round,
+    ],
+  );
+}
+
+/// Chapter 1 with the first five revealed and Question 6 open: the reveal
+/// of Question 5 while it is looked at. [mine] and [theirs] replace its
+/// answers; [removed] is the partner's taken back, [missing] none read.
+ThirtySixChapterSnapshot thirtySixRevealSnapshot({
+  String? mine,
+  String? theirs,
+  bool removed = false,
+  bool missing = false,
+  int answered = 5,
+}) {
+  final chapter = thirtySixSnapshot(mine: answered, revealed: 5);
+  return thirtySixSnapshot(
+    rounds: [
+      for (final round in chapter.rounds)
+        round.number == 5
+            ? ThirtySixRoundView(
+              id: round.id,
+              number: round.number,
+              question: round.question,
+              bothAnswered: true,
+              myAnswerId: round.myAnswerId,
+              myAnswer: mine ?? round.myAnswer,
+              partnerAnswer:
+                  removed || missing ? null : theirs ?? round.partnerAnswer,
+              partnerAnswerRemoved: removed,
+            )
+            : round,
+    ],
+  );
+}
+
+/// The wait and the reveal, through the router, with the partner named
+/// [partnerName]; [long] gives every answer on them 400 characters.
+Map<String, ThirtySixShellScreen> thirtySixWaitRevealScreens({
+  String? partnerName = 'Ama',
+  bool long = false,
+}) => {
+  'waiting': routerScreen(
+    thirtySixWaitSnapshot(answer: long ? thirtySixLongAnswer('I') : null),
+    partnerName: partnerName,
+  ),
+  'reveal': thirtySixLookingAt(
+    routerScreen(
+      thirtySixRevealSnapshot(
+        mine: long ? thirtySixLongAnswer('I') : null,
+        theirs: long ? thirtySixLongAnswer('They') : null,
+      ),
+      partnerName: partnerName,
+    ),
+    'r5',
+  ),
+  'reveal_removed': thirtySixLookingAt(
+    routerScreen(
+      thirtySixRevealSnapshot(
+        mine: long ? thirtySixLongAnswer('I') : null,
+        removed: true,
+      ),
+      partnerName: partnerName,
+    ),
+    'r5',
   ),
 };

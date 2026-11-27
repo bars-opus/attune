@@ -709,26 +709,20 @@ void main() {
 
   group('Leave game', () {
     /// The router over [chapter], this visit looking at its first round,
-    /// which is revealed. The reveal screen is not redrawn yet: on open it
-    /// reads its partner's answer from Supabase, which fails here, out of
-    /// the test's sight. What is judged is what the router wraps it in.
+    /// which is revealed, settled. The reveal draws from the chapter and
+    /// reads nothing of its own.
     Future<void> pumpOnReveal(
       WidgetTester tester,
       ThirtySixChapterSnapshot chapter,
     ) async {
       calls.snapshots['s1'] = chapter;
       useSurface(tester, phone);
-      await runZonedGuarded(() async {
-        await tester.pumpWidget(
-          await host(
-            router(),
-            overrides: routerOverrides(extra: [visitOn('r1')]),
-          ),
-        );
-        // Its spinner never settles: pumped, not settled.
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
-      }, (_, __) {});
+      await tester.pumpWidget(
+        await host(router(), overrides: routerOverrides(extra: [visitOn('r1')])),
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
     }
 
     testWidgets(
