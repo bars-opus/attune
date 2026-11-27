@@ -902,14 +902,16 @@ const Map<ThirtySixStepKind, String> thirtySixStepScreens = {
 ///
 /// One list, so a check meant for every screen cannot miss one that a later
 /// task adds to only one of the maps above. Each screen's fakes are made
-/// when it is pumped, inside the test, and closed with it.
+/// when it is pumped, inside the test, and closed with it. The loading
+/// router's read waits on [loadingHold], which the test makes and keeps.
 Map<String, ThirtySixShellScreen> thirtySixPlayScreens({
   String? partnerName = 'Ama',
+  required Completer<void> loadingHold,
 }) => {
   ...thirtySixRouterScreens(),
   'loading': (
     build: () => thirtySixRouter(),
-    overrides: () => thirtySixLoadingRouter(Completer<void>()).overrides(),
+    overrides: () => thirtySixLoadingRouter(loadingHold).overrides(),
     then: null,
   ),
   ...thirtySixInvitationScreens(partnerName: partnerName),

@@ -36,8 +36,8 @@ class ThirtySixAnswerDraft {
   int get hashCode => Object.hash(userId, roundId, question, text);
 }
 
-/// The answer being typed in a chapter session, kept outside the question
-/// screen.
+/// The answers being typed in a chapter session, by round id, kept outside
+/// the question screen. Null when nothing is kept.
 ///
 /// The session router draws a new question screen whenever the round's
 /// question changes (its key is the round and the question), so a skip by
@@ -49,11 +49,32 @@ class ThirtySixAnswerDraft {
 ///
 /// Kept for the app run: a player who leaves mid-answer finds the words
 /// again on the same round -- that player only, never another account
-/// signed in on the same phone.
+/// signed in on the same phone (each draft carries its account).
+///
+/// One per round: words typed on one question are not lost by typing on
+/// another of the same chapter (an answer removed reopens an earlier
+/// question). Set to null, everything kept for the session goes at once
+/// (End journey, the chapter read as ended).
 final thirtySixAnswerDraftProvider =
-    StateProvider.family<ThirtySixAnswerDraft?, String>(
+    StateProvider.family<Map<String, ThirtySixAnswerDraft>?, String>(
       (ref, sessionId) => null,
     );
+
+/// [drafts] with [roundId]'s words replaced by [draft], or dropped when it
+/// is null. Null when nothing is left.
+Map<String, ThirtySixAnswerDraft>? thirtySixDraftsWith(
+  Map<String, ThirtySixAnswerDraft>? drafts,
+  String roundId,
+  ThirtySixAnswerDraft? draft,
+) {
+  final next = {...?drafts};
+  if (draft == null) {
+    next.remove(roundId);
+  } else {
+    next[roundId] = draft;
+  }
+  return next.isEmpty ? null : next;
+}
 
 /// Who is signed in at the moment it is called: the client's account,
 /// asked each time.

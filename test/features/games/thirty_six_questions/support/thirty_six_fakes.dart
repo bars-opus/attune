@@ -8,6 +8,7 @@ import 'package:attune/features/games/thirty_six_questions/data/repositories/thi
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_round_mark.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
@@ -214,6 +215,9 @@ List<Override> thirtySixOverrides({
     currentRelationshipIdProvider.overrideWith(
       (ref) async => readRelationship(),
     ),
+    // The wait's mark of its round is answered, and does nothing: a test
+    // that looks at it hands FakeThirtySixRoundPoll.markOverride after.
+    thirtySixRoundMarkProvider.overrideWithValue((_) async {}),
     thirtySixJourneysProvider.overrideWith(
       (ref) async => journeys == null ? const [] : await journeys(),
     ),
@@ -248,6 +252,26 @@ class FakeThirtySixRoundPoll {
   final List<String> opened = [];
   final List<String> removed = [];
   bool subscribeFails = false;
+
+  /// The rounds the wait asked the server to mark, in order
+  /// (mark_thirty_six_round_complete, through [markOverride]).
+  final List<String> marks = [];
+
+  /// While true, a mark throws, as a call that cannot reach the server.
+  bool marksFail = false;
+
+  /// Runs as a mark goes through: the server finding the round answered by
+  /// each, say.
+  void Function(String roundId)? onMark;
+
+  /// The wait's mark of its round, recorded. Goes after
+  /// [thirtySixOverrides], whose quiet stand-in it replaces.
+  Override get markOverride =>
+      thirtySixRoundMarkProvider.overrideWithValue((roundId) async {
+        marks.add(roundId);
+        if (marksFail) throw Exception('offline');
+        onMark?.call(roundId);
+      });
 
   /// [roundId] now reads as answered by each.
   void answeredByEach(String roundId) => rows[roundId] = {

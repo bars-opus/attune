@@ -898,6 +898,57 @@ void main() {
       expect(inPanel(1, 'Ama', 'Their answer 1'), findsOneWidget);
     });
 
+    testWidgets('two taps on a row push one screen; back, it pushes again', (
+      tester,
+    ) async {
+      inPlayOnChapter2();
+      journey.completed = {1: 's1'};
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        status: 'completed',
+        mine: 12,
+        revealed: 12,
+      );
+      calls.snapshots['s2'] = thirtySixSnapshot(sessionId: 's2', chapter: 2);
+      await pumpJourney(tester);
+
+      VoidCallback tapOf(String title) =>
+          tester
+              .widget<GestureDetector>(
+                find.descendant(
+                  of: rowOf(title),
+                  matching: find.byType(GestureDetector),
+                ),
+              )
+              .onTap!;
+
+      for (final (title, screen) in [
+        ('Chapter 1: Warm Up', ThirtySixChapterHistoryScreen),
+        ('Chapter 2: Deeper', ThirtySixSessionRouterScreen),
+      ]) {
+        final tap = tapOf(title);
+        // Both in one frame, before the first push has drawn.
+        tap();
+        tap();
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: title);
+        expect(
+          find.byType(screen, skipOffstage: false),
+          findsOneWidget,
+          reason: title,
+        );
+        Navigator.of(tester.element(find.byType(screen))).pop();
+        await tester.pumpAndSettle();
+        expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
+
+        // The control: back on Your journey, the row opens it again.
+        await tester.tap(rowOf(title));
+        await tester.pumpAndSettle();
+        expect(find.byType(screen), findsOneWidget, reason: title);
+        Navigator.of(tester.element(find.byType(screen))).pop();
+        await tester.pumpAndSettle();
+      }
+    });
+
     testWidgets('the chapter in play opens the game; the next one asks '
         'before inviting', (tester) async {
       inPlayOnChapter2();

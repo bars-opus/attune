@@ -77,6 +77,10 @@ class _ThirtySixJourneyOverviewScreenState
   /// journey again. (A sheet or a dialog closing over it does not.)
   bool _away = false;
 
+  /// A row's screen is up over this one: a second tap pushes nothing until
+  /// it is closed.
+  bool _opening = false;
+
   @override
   void initState() {
     super.initState();
@@ -109,9 +113,8 @@ class _ThirtySixJourneyOverviewScreenState
   }
 
   void _openAnswers(String sessionId, int chapter) {
-    _away = true;
-    unawaited(
-      context.pushNamed(
+    _open(
+      () => context.pushNamed(
         'thirtySixChapterHistory',
         extra: (sessionId: sessionId, chapter: chapter),
       ),
@@ -119,8 +122,15 @@ class _ThirtySixJourneyOverviewScreenState
   }
 
   void _openChapter(String sessionId) {
+    _open(() => context.pushNamed('thirtySixSession', extra: sessionId));
+  }
+
+  /// Pushes a row's screen once: two quick taps push one.
+  void _open(Future<Object?> Function() push) {
+    if (_opening) return;
+    _opening = true;
     _away = true;
-    unawaited(context.pushNamed('thirtySixSession', extra: sessionId));
+    unawaited(push().whenComplete(() => _opening = false));
   }
 
   /// Asks, invites the partner to [chapter], and opens it in this screen's

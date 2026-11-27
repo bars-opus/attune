@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/providers/locale_provider.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
@@ -327,9 +328,10 @@ void main() {
     expect(outcomes, hasLength(1));
     expect(outcomes.single, isNot(isA<GameWriteDeclined>()));
     expect(outcomes.single, isNot(isA<String>()));
+    // Nothing to try again: said as it is (final review, F7).
     expect(
       thirtySixStartFailureText(outcomes.single),
-      'The invitation could not be sent. Try again.',
+      'This journey has no chapter left to start.',
     );
     verifyNoInvite();
     verifyNoJourneyMade();
@@ -511,16 +513,78 @@ void main() {
       thirtySixStartFailureText(const ThirtySixNeedsRelationship()),
       'Games unlock only for an active relationship.',
     );
+    expect(
+      thirtySixStartFailureText(const ThirtySixNoChapterLeft()),
+      'This journey has no chapter left to start.',
+    );
+    expect(
+      thirtySixStartFailureText(ThirtySixInvitationNotSent(Exception('x'))),
+      'The invitation could not be sent. Try again.',
+    );
+    // Anything else (a read that failed): nothing was sent.
     for (final error in [
       Exception('offline'),
       StateError('signed out'),
       'anything',
     ]) {
+      expect(thirtySixStartFailureText(error), GameStrings.notThrough);
+    }
+  });
+
+  group('what a failed start says, by what failed', () {
+    testWidgets('the invitation not sent: "could not be sent"', (
+      tester,
+    ) async {
+      stand(journey: thirtySixJourney(completed: 1));
+      invites(fail: 1);
+      await pump(tester);
+      await tap(tester, _Starter.start);
+      await tap(tester, 'Send invitation');
+      expect(outcomes, hasLength(1));
+      verifyInvite(chapter: 2).called(1);
       expect(
-        thirtySixStartFailureText(error),
+        thirtySixStartFailureText(outcomes.single),
         'The invitation could not be sent. Try again.',
       );
-    }
+    });
+
+    testWidgets('where the couple stands not read: nothing was sent', (
+      tester,
+    ) async {
+      when(
+        () => repository.getActiveJourney(any()),
+      ).thenThrow(Exception('offline'));
+      invites();
+      await pump(tester);
+      await tap(tester, _Starter.start);
+      expect(outcomes, hasLength(1));
+      verifyNoInvite();
+      expect(
+        thirtySixStartFailureText(outcomes.single),
+        GameStrings.notThrough,
+      );
+    });
+
+    testWidgets('the relationship not read: nothing was sent', (tester) async {
+      stand();
+      invites();
+      relationship = () => throw Exception('offline');
+      await pump(tester);
+      await tap(tester, _Starter.start);
+      expect(outcomes, hasLength(1));
+      verifyNoInvite();
+      expect(
+        thirtySixStartFailureText(outcomes.single),
+        GameStrings.notThrough,
+      );
+      // The control: no relationship at all keeps its own sentence.
+      relationship = () => null;
+      await tap(tester, _Starter.start);
+      expect(
+        thirtySixStartFailureText(outcomes.last),
+        'Games unlock only for an active relationship.',
+      );
+    });
   });
 
   testWidgets('both questions are readable in a light app, and name "your '

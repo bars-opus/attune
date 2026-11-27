@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -59,13 +60,14 @@ void main() {
   });
 
   group('the list of screens', () {
-    final screens = thirtySixPlayScreens();
+    // The loading router's read waits on this, made and kept here.
+    final screens = thirtySixPlayScreens(loadingHold: Completer<void>());
 
-    test('every screen the brief names is in it', () {
+    test('every screen the brief names is in it, and no other', () {
       expect(screens, isNotEmpty);
       expect(
-        screens.keys,
-        containsAll([
+        screens.keys.toSet(),
+        equals({
           // The gate: loading, sign-in and the error.
           'loading', 'signed_out', 'error',
           // The router's own.
@@ -94,7 +96,7 @@ void main() {
           'journey_complete_failed',
           // The landing page waiting on the partner.
           'landing_waiting',
-        ]),
+        }),
       );
     });
 
@@ -286,12 +288,10 @@ void main() {
       ),
       'waiting_see_answers': (
         screen: thirtySixSeenAnsweredByEach(waiting),
-        pinned: [
-          find.widgetWithText(GamePrimaryButton, 'See the answers'),
-          soFar,
-        ],
+        // See the answers alone once the round is seen (final review, F10).
+        pinned: [find.widgetWithText(GamePrimaryButton, 'See the answers')],
         lead: card,
-        last: find.text('$longName sees your answer once they have answered.'),
+        last: find.text('Your answers are ready.'),
       ),
       'reveal': (
         screen: reveal(),
@@ -506,6 +506,94 @@ void main() {
         expect(bottom, lessThanOrEqualTo(above));
       });
     }
+
+    // The same with a line above Submit: a send that failed, and no skips
+    // left. Typed on after it shows, the caret's line is still in what the
+    // body shows.
+    for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+      for (final above in ['failure line', 'no skips notice']) {
+        testWidgets('the question with the keyboard up and a $above over '
+            'Submit: the caret line is on screen'
+            '${fitThemeSuffix(themeName, theme)}', (tester) async {
+          const keyboard = 260.0;
+          tester.view.viewInsets = const FakeViewPadding(bottom: keyboard);
+          addTearDown(tester.view.resetViewInsets);
+          final failure = above == 'failure line';
+          await pumpGameScreen(
+            tester,
+            played(
+              routerScreen(
+                thirtySixChanged(
+                  thirtySixQuestionSnapshot(),
+                  number: 5,
+                  question: longQuestion,
+                  skipsUsed: failure ? 0 : 2,
+                ),
+                partnerName: longName,
+                repository: failure ? failingSubmit : null,
+              ),
+            ),
+            size: small,
+            theme: theme,
+          );
+          await type(tester);
+          final String line;
+          if (failure) {
+            await tester.tap(submit);
+            line = sendFailed;
+          } else {
+            await tester.tap(skip);
+            line = 'No skips left. You share two per chapter.';
+          }
+          await tester.pumpAndSettle();
+          expect(find.text(line), findsOneWidget);
+          if (failure) {
+            // Two lines at this width: the case the review measured.
+            final style = tester.widget<Text>(find.text(line)).style;
+            final lineHeight =
+                (style?.fontSize ?? 14) * (style?.height ?? 1.0);
+            expect(
+              tester.getRect(find.text(line)).height,
+              greaterThan(lineHeight * 1.5),
+            );
+          }
+          // Typed on: what is typed next must be seen.
+          await tester.enterText(
+            find.byType(TextField),
+            '${longAnswer.substring(0, 300)} more',
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+
+          final button = tester.getRect(submit);
+          expect(button.bottom, lessThanOrEqualTo(small.height - keyboard));
+          final body = tester.getRect(
+            find
+                .descendant(
+                  of: find.byType(GameContentWidth),
+                  matching: find.byType(SingleChildScrollView),
+                )
+                .first,
+          );
+          expect(body.height, greaterThan(0));
+          // The caret's line: the box of the last character typed, which
+          // the caret stands after.
+          final editable =
+              tester.allRenderObjects.whereType<RenderEditable>().single;
+          final extent = editable.selection!.extentOffset;
+          final boxes = editable.getBoxesForSelection(
+            TextSelection(baseOffset: extent - 1, extentOffset: extent),
+          );
+          expect(boxes, isNotEmpty);
+          final top = editable.localToGlobal(Offset(0, boxes.last.top)).dy;
+          final bottom =
+              editable.localToGlobal(Offset(0, boxes.last.bottom)).dy;
+          expect(top, greaterThanOrEqualTo(body.top - 0.5));
+          expect(bottom, lessThanOrEqualTo(body.bottom + 0.5));
+          expect(bottom, lessThanOrEqualTo(tester.getRect(find.text(line)).top));
+        });
+      }
+    }
   });
 
   group('everything written can be read where it sits, on every screen', () {
@@ -513,7 +601,8 @@ void main() {
       'ThemeData.light()': ThemeData.light(),
       'AppTheme.lightTheme': AppTheme.lightTheme,
     };
-    final screens = thirtySixPlayScreens();
+    // The loading router's read waits on this, made and kept here.
+    final screens = thirtySixPlayScreens(loadingHold: Completer<void>());
     test('every screen a player can reach is judged', () {
       expect(screens, isNotEmpty);
       expect(lightApps, isNotEmpty);

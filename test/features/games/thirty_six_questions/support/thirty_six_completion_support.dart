@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
+import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_completion_screen.dart';
@@ -30,10 +32,37 @@ ThirtySixChapterSnapshot thirtySixEndSnapshot({
   revealed: 12,
 );
 
+/// The journey j1 as the chapter's end reads it after the close
+/// (getJourney, then getJourneyChapters while it is in progress): [journey]
+/// and its newest sessions [chapters]. With [fail] every read throws.
+/// Returns the journeys read, in order.
+List<String> stubThirtySixJourneyNow(
+  MockThirtySixQuestionRepository repository, {
+  required ThirtySixQuestionJourney? journey,
+  List<ThirtySixQuestionChapter> chapters = const [],
+  bool fail = false,
+}) {
+  final read = <String>[];
+  when(() => repository.getJourney(any())).thenAnswer((invocation) async {
+    read.add(invocation.positionalArguments.first as String);
+    if (fail) throw Exception('offline');
+    return journey;
+  });
+  when(() => repository.getJourneyChapters(any())).thenAnswer((_) async {
+    if (fail) throw Exception('offline');
+    return chapters;
+  });
+  return read;
+}
+
 /// completeChapter answers for chapter [chapter] of j1, the journey
 /// complete or not. [before] runs as each is asked, before it answers or
 /// fails; [then] as one goes through. [fail] of them throw first. Returns
 /// how many were asked for.
+///
+/// The journey then reads as the close says (stubThirtySixJourneyNow):
+/// complete, or in progress with this chapter done, its next one next and
+/// nothing in play. A test that wants it otherwise stubs it after this.
 ValueNotifier<int> stubThirtySixClose(
   MockThirtySixQuestionRepository repository, {
   int chapter = 2,
@@ -42,6 +71,13 @@ ValueNotifier<int> stubThirtySixClose(
   FutureOr<void> Function()? before,
   FutureOr<void> Function()? then,
 }) {
+  stubThirtySixJourneyNow(
+    repository,
+    journey:
+        journeyCompleted
+            ? thirtySixJourney(status: 'completed')
+            : thirtySixJourney(completed: chapter),
+  );
   final asked = ValueNotifier<int>(0);
   var failing = fail;
   when(() => repository.completeChapter(any())).thenAnswer((_) async {

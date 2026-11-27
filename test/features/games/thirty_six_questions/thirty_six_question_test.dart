@@ -54,7 +54,7 @@ void main() {
   const amaAnswered = 'Ama has answered this one.';
   const amaAlready = 'Ama has already answered this one.';
   const swapped = 'This question was swapped. Your words are still here.';
-  const noSkips = 'No skips remaining (max 2 per chapter)';
+  const noSkips = 'No skips left. You share two per chapter.';
   const shortTitle = 'Short answer';
   const shortMessage =
       'Your answer is quite short. A sentence or two is enough.\n\n'
@@ -924,6 +924,45 @@ void main() {
       expect(submitCalls, 1);
     });
 
+    testWidgets('a skip the server refuses because none are left says no '
+        'skips are left, and is not called a failure', (tester) async {
+      // The partner used the last skip since this chapter was read.
+      skipAnswers(
+        () => throw const PostgrestException(message: 'No skips remaining'),
+      );
+      await pumpRouter(tester);
+      await type(tester);
+      final before = calls.reads.length;
+
+      await skipAndConfirm(tester);
+      await tester.pumpAndSettle();
+      expect(skipCalls, 1);
+      expect(find.text(noSkips), findsOneWidget);
+      expect(find.text(skipFailed), findsNothing);
+      expect(find.textContaining('remaining'), findsNothing);
+      // Skip stays as it is for no skips left; nothing was read again.
+      expect(find.text('Skip question'), findsOneWidget);
+      expect(calls.reads, hasLength(before));
+      expect(typed(tester), answer);
+    });
+
+    testWidgets('another refusal of the skip is still a failure', (
+      tester,
+    ) async {
+      skipAnswers(
+        () =>
+            throw const PostgrestException(
+              message: 'Active 36 Questions chapter not found',
+            ),
+      );
+      await pumpRouter(tester);
+      await skipAndConfirm(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(skipFailed), findsOneWidget);
+      expect(find.text(noSkips), findsNothing);
+      expect(find.textContaining('not found'), findsNothing);
+    });
+
     testWidgets('a skip works before the partner has joined', (tester) async {
       calls.snapshots['s1'] = thirtySixSnapshot(
         status: 'invited',
@@ -1348,6 +1387,41 @@ void main() {
       expect(find.text(swapped), findsNothing);
     });
 
+    testWidgets('words typed on one question are kept when another question '
+        'of the chapter is typed on', (tester) async {
+      // Five answered: Question 6 is open.
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 5);
+      await pumpRouter(tester);
+      expect(find.text('Question 6?'), findsOneWidget);
+      await type(tester, 'Words for Question 6, not yet sent');
+
+      // The answer to Question 4 removed (from See answers so far): the
+      // game reopens Question 4, and the player types there.
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        rounds: [
+          for (var number = 1; number <= 12; number++)
+            thirtySixRoundView(
+              number: number,
+              mine: number <= 5 && number != 4,
+              myAnswerRemoved: number == 4,
+            ),
+        ],
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.text('Question 4?'), findsOneWidget);
+      expect(typed(tester), isEmpty);
+      await type(tester, 'Words for Question 4');
+
+      // Question 4 answered again: back on Question 6, its words are there.
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 5);
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.text('Question 6?'), findsOneWidget);
+      expect(typed(tester), 'Words for Question 6, not yet sent');
+      expect(find.text(swapped), findsNothing);
+    });
+
     testWidgets('a chapter that has ended drops the words kept for it', (
       tester,
     ) async {
@@ -1355,7 +1429,10 @@ void main() {
       await type(tester);
       final container = routerContainer(tester);
       // The control: the words are kept while the chapter is in play.
-      expect(container.read(thirtySixAnswerDraftProvider('s1'))?.text, answer);
+      expect(
+        container.read(thirtySixAnswerDraftProvider('s1'))?['r5']?.text,
+        answer,
+      );
 
       calls.snapshots['s1'] = thirtySixChanged(
         thirtySixQuestionSnapshot(),
@@ -1411,6 +1488,52 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('opened:thirtySixChapterHistory:s1:1'), findsOneWidget);
       verifyNoWrite();
+    });
+
+    testWidgets('two taps on See answers so far push one screen; back, it '
+        'pushes again', (tester) async {
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 4, revealed: 3);
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameRouterHost(
+          prefs: await testPrefs(seenCoach),
+          overrides: overrides(),
+          home: _still(router()),
+          routes: [
+            GoRoute(
+              path: RouteNames.thirtySixChapterHistory,
+              name: 'thirtySixChapterHistory',
+              builder:
+                  (_, state) => Scaffold(
+                    appBar: AppBar(),
+                    body: const Text('opened:thirtySixChapterHistory'),
+                  ),
+            ),
+          ],
+        ),
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      final soFar = tester.widget<GameSecondaryButton>(
+        find.widgetWithText(GameSecondaryButton, 'See answers so far'),
+      );
+      // Both in one frame, before the first push has drawn.
+      soFar.onTap!();
+      soFar.onTap!();
+      await tester.pumpAndSettle();
+      expect(
+        find.text('opened:thirtySixChapterHistory', skipOffstage: false),
+        findsOneWidget,
+      );
+
+      // The control: back on the question, it opens them again.
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Question 5?'), findsOneWidget);
+      await tester.ensureVisible(find.text('See answers so far'));
+      await tester.tap(find.text('See answers so far'));
+      await tester.pumpAndSettle();
+      expect(find.text('opened:thirtySixChapterHistory'), findsOneWidget);
     });
   });
 

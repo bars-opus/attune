@@ -8,6 +8,7 @@ import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_round_mark.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_answers_so_far.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
@@ -85,10 +86,16 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
     // About to be replaced: the router that replaces it waits instead.
     if (openedByLegacyRoute) return;
     _subscribeToReveal();
+    // A round both have answered can be left unmarked (an answer went in
+    // and its mark did not): asked once as the wait opens, and once on each
+    // return, so the poll below can see it.
+    unawaited(_markRound());
     // Kept mounted behind the privacy cover (stories Wave 3): the poll
     // reads nothing while Attune is not on screen, then reads once on return.
     ref.listenManual<bool>(appContentVisibleProvider, (prev, next) {
-      if (next && prev == false) unawaited(_pollRound());
+      if (!next || prev != false) return;
+      unawaited(_markRound());
+      unawaited(_pollRound());
     });
     // This visit is waiting on this round: when it is answered by each, the
     // router shows its reveal, not the next round's wait. After the frame:
@@ -123,6 +130,17 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
       );
     } catch (error) {
       debugPrint('36 Questions: the round could not be watched: $error');
+    }
+  }
+
+  /// Asks the server to mark this round answered by each, if it is: the
+  /// function checks both answers itself. Best-effort and not a write of
+  /// the player's: one that fails is logged and changes nothing here.
+  Future<void> _markRound() async {
+    try {
+      await ref.read(thirtySixRoundMarkProvider)(widget.roundId);
+    } catch (error) {
+      debugPrint('36 Questions: the round could not be marked: $error');
     }
   }
 
@@ -289,16 +307,15 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // Seen answered by each, and the chapter read again still
-                  // says otherwise: asked again from here.
+                  // says otherwise: asked again from here. The one button
+                  // then: "See answers so far" beside it would read the same.
                   if (_answeredByEach)
                     GamePrimaryButton(
                       label: 'See the answers',
                       busy: read.isLoading,
                       onTap: _readChapterAgain,
-                    ),
-                  if (_answeredByEach && chapter.anyRevealed)
-                    const SizedBox(height: 12),
-                  if (chapter.anyRevealed)
+                    )
+                  else if (chapter.anyRevealed)
                     GameSecondaryButton(
                       label: 'See answers so far',
                       onTap:
@@ -322,9 +339,12 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
           const SizedBox(height: 32),
           const Center(child: GameWaitingMark()),
           const SizedBox(height: 14),
-          // White: the body sits on the game's colour.
+          // White: the body sits on the game's colour. Once the round is
+          // seen answered by each, nobody is waited for any more.
           Text(
-            GameStrings.waitingFor(partner),
+            _answeredByEach
+                ? '$partnerFirst has answered'
+                : GameStrings.waitingFor(partner),
             textAlign: TextAlign.center,
             style: textTheme.titleLarge?.copyWith(
               color: GameTheme.onGround,
@@ -333,7 +353,9 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
           ),
           const SizedBox(height: 6),
           Text(
-            '$partnerFirst sees your answer once they have answered.',
+            _answeredByEach
+                ? 'Your answers are ready.'
+                : '$partnerFirst sees your answer once they have answered.',
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium?.copyWith(
               color: GameTheme.onGround,

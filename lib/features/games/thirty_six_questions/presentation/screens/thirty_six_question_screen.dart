@@ -236,7 +236,8 @@ class _ThirtySixQuestionScreenState
   /// the partner is asked about.
   void _bind(_Round round) {
     _round = round;
-    final draft = ref.read(thirtySixAnswerDraftProvider(widget.sessionId));
+    final draft =
+        ref.read(thirtySixAnswerDraftProvider(widget.sessionId))?[round.id];
     // Only the words this account typed, on this round.
     if (draft != null &&
         draft.userId == _viewer() &&
@@ -311,15 +312,22 @@ class _ThirtySixQuestionScreenState
     final question = _questionOf(round, _chapter());
     _typedFor = question;
     final userId = _viewer();
-    ref.read(thirtySixAnswerDraftProvider(widget.sessionId).notifier).state =
-        text.isEmpty || userId == null
-            ? null
-            : ThirtySixAnswerDraft(
-              userId: userId,
-              roundId: round.id,
-              question: question,
-              text: text,
-            );
+    final drafts = ref.read(
+      thirtySixAnswerDraftProvider(widget.sessionId).notifier,
+    );
+    // This round's words only: what is kept for another round stays.
+    drafts.state = thirtySixDraftsWith(
+      drafts.state,
+      round.id,
+      text.isEmpty || userId == null
+          ? null
+          : ThirtySixAnswerDraft(
+            userId: userId,
+            roundId: round.id,
+            question: question,
+            text: text,
+          ),
+    );
     setState(() {
       if (text.isNotEmpty) _sawTutorial();
     });
@@ -462,8 +470,11 @@ class _ThirtySixQuestionScreenState
     // Failed: said in place, the words still there, and nothing read again.
     if (!sent) return;
     container.read(gameFeedbackProvider).fire(GameEvent.place);
-    container.read(thirtySixAnswerDraftProvider(sessionId).notifier).state =
-        null;
+    // Sent: this round keeps nothing; another round's words stay.
+    final drafts = container.read(
+      thirtySixAnswerDraftProvider(sessionId).notifier,
+    );
+    drafts.state = thirtySixDraftsWith(drafts.state, round.id, null);
     // The visit first: the router then shows this round's wait, or its
     // reveal, once the chapter is back.
     final visit = container.read(thirtySixVisitProvider(sessionId).notifier);
@@ -489,6 +500,7 @@ class _ThirtySixQuestionScreenState
       _last = _Write.skip;
     });
     var refused = false;
+    var noneLeft = false;
     final skipped = await _write.run(() async {
       final skip = await _askSkip(skipsUsed);
       // Gone while the dialog was up: the question it asked about has been
@@ -505,17 +517,27 @@ class _ThirtySixQuestionScreenState
               locale: container.read(currentLocaleProvider).languageCode,
             );
       } on PostgrestException catch (error) {
-        if (!error.message.contains('partner_answered')) rethrow;
-        // Not a failure: the partner has answered this one, so it stays.
-        refused = true;
-        throw const GameWriteDeclined();
+        if (error.message.contains('partner_answered')) {
+          // Not a failure: the partner has answered this one, so it stays.
+          refused = true;
+          throw const GameWriteDeclined();
+        }
+        if (error.message.contains('No skips remaining')) {
+          // Not a failure: the partner used the chapter's last skip since
+          // it was read. Trying again cannot work: said as no skips left.
+          noneLeft = true;
+          throw const GameWriteDeclined();
+        }
+        rethrow;
       } finally {
         _inFlight = false;
       }
       // The player's own skip: the words were for the question just
-      // skipped, so the new question opens empty.
-      container.read(thirtySixAnswerDraftProvider(sessionId).notifier).state =
-          null;
+      // skipped, so the new question opens empty. Another round's stay.
+      final drafts = container.read(
+        thirtySixAnswerDraftProvider(sessionId).notifier,
+      );
+      drafts.state = thirtySixDraftsWith(drafts.state, round.id, null);
     }, control: _Write.skip);
     if (refused) {
       // Nothing is read again: the round is as it was.
@@ -525,6 +547,11 @@ class _ThirtySixQuestionScreenState
           _notice = _Notice.partnerAlready;
         });
       }
+      return;
+    }
+    if (noneLeft) {
+      // Nothing is read again (rule 1); Skip stays, and says so if tapped.
+      if (mounted) setState(() => _notice = _Notice.noSkips);
       return;
     }
     // Failed: said in place, and nothing read again.
@@ -679,7 +706,7 @@ class _ThirtySixQuestionScreenState
             ? 'The question could not be skipped. Try again.'
             : 'Your answer could not be sent. Try again.';
     final String? notice = switch (_notice) {
-      _Notice.noSkips => 'No skips remaining (max 2 per chapter)',
+      _Notice.noSkips => 'No skips left. You share two per chapter.',
       _Notice.partnerAlready => '$partner has already answered this one.',
       null =>
         swapped

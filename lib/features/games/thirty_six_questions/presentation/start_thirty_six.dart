@@ -1,6 +1,7 @@
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
+import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
@@ -14,14 +15,41 @@ class ThirtySixNeedsRelationship implements Exception {
   const ThirtySixNeedsRelationship();
 }
 
+/// The journey in progress has every chapter done (only old rows: the
+/// server closes a journey with its third chapter): there is no chapter to
+/// start, and trying again cannot change that.
+class ThirtySixNoChapterLeft implements Exception {
+  const ThirtySixNoChapterLeft();
+}
+
+/// Sending the invitation to a chapter failed; [cause] is what it threw.
+class ThirtySixInvitationNotSent implements Exception {
+  const ThirtySixInvitationNotSent(this.cause);
+
+  final Object cause;
+
+  @override
+  String toString() => 'ThirtySixInvitationNotSent: $cause';
+}
+
 /// What a start that failed says, in plain words: 'Games unlock only for an
-/// active relationship.' for [ThirtySixNeedsRelationship]; otherwise 'The
-/// invitation could not be sent. Try again.'
+/// active relationship.' for [ThirtySixNeedsRelationship]; 'This journey
+/// has no chapter left to start.' for [ThirtySixNoChapterLeft] (nothing to
+/// retry); 'The invitation could not be sent. Try again.' only for
+/// [ThirtySixInvitationNotSent]; otherwise -- a read of where the couple
+/// stands or of the relationship that failed, a journey not made -- nothing
+/// was sent: GameStrings.notThrough.
 String thirtySixStartFailureText(Object error) {
   if (error is ThirtySixNeedsRelationship) {
     return 'Games unlock only for an active relationship.';
   }
-  return 'The invitation could not be sent. Try again.';
+  if (error is ThirtySixNoChapterLeft) {
+    return 'This journey has no chapter left to start.';
+  }
+  if (error is ThirtySixInvitationNotSent) {
+    return 'The invitation could not be sent. Try again.';
+  }
+  return GameStrings.notThrough;
 }
 
 /// Starts a journey and invites the partner to Chapter 1. Returns the
@@ -34,8 +62,10 @@ String thirtySixStartFailureText(Object error) {
 ///
 /// Shows no message of its own; the caller says a failure where its
 /// failures go. Throws GameWriteDeclined when the player said no,
-/// ThirtySixNeedsRelationship when no relationship is active, and whatever
-/// a read or a write threw.
+/// ThirtySixNeedsRelationship when no relationship is active,
+/// ThirtySixNoChapterLeft when the journey has no chapter left,
+/// ThirtySixInvitationNotSent when sending the invitation failed, and
+/// whatever a read or another write threw.
 ///
 /// Called inside a write gate's run, so the question is asked inside the
 /// write and two taps ask once.
@@ -67,7 +97,7 @@ Future<String> startThirtySixJourney(
     // server closes a journey with its third chapter). There is no next
     // chapter to ask about.
     if (journey.nextChapter > thirtySixChapters.length) {
-      throw StateError('every chapter of the journey is done');
+      throw const ThirtySixNoChapterLeft();
     }
     // No screen left to ask from: nothing is sent.
     if (!context.mounted) throw const GameWriteDeclined();
@@ -177,7 +207,14 @@ Future<String> _send(
 }) async {
   final request = (journeyId: journeyId, chapter: chapter);
   container.invalidate(inviteToChapterProvider(request));
-  final sent = await container.read(inviteToChapterProvider(request).future);
+  final ThirtySixQuestionChapter sent;
+  try {
+    sent = await container.read(inviteToChapterProvider(request).future);
+  } catch (error, stack) {
+    // Told apart from a read that failed: this one, and only this one,
+    // says the invitation could not be sent.
+    Error.throwWithStackTrace(ThirtySixInvitationNotSent(error), stack);
+  }
   container.invalidate(thirtySixStandingProvider);
   return sent.sessionId;
 }

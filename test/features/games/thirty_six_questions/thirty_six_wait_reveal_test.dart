@@ -8,6 +8,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
@@ -288,6 +289,116 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    Future<void> awayAndBack(WidgetTester tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+    }
+
+    testWidgets('opening the wait asks the server to mark its round, once', (
+      tester,
+    ) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      await pumpRouter(tester, extra: [poll.markOverride]);
+      expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+      expect(poll.marks, ['r6']);
+      // The poll ticking and a live event's re-read ask nothing more.
+      await tester.pump(const Duration(seconds: 6));
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(poll.reads, isNotEmpty);
+      expect(poll.marks, ['r6']);
+    });
+
+    testWidgets('coming back to the foreground asks again', (tester) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      await pumpRouter(tester, extra: [poll.markOverride]);
+      expect(poll.marks, ['r6']);
+      await awayAndBack(tester);
+      expect(poll.marks, ['r6', 'r6']);
+      await awayAndBack(tester);
+      expect(poll.marks, ['r6', 'r6', 'r6']);
+      // The poll read each return asks for comes back.
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('a round both have answered that was never marked: after the '
+        'mark and the next poll, the reveal shows', (tester) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      // The server finds both answers and marks the round.
+      poll.onMark = (roundId) {
+        poll.answeredByEach(roundId);
+        calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 6);
+      };
+      await pumpRouter(tester, extra: [poll.markOverride]);
+      expect(poll.marks, ['r6']);
+      expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.text('Their answer 6'), findsOneWidget);
+    });
+
+    testWidgets('a mark that fails shows nothing, and the poll carries on', (
+      tester,
+    ) async {
+      calls.snapshots['s1'] = thirtySixWaitSnapshot();
+      poll.marksFail = true;
+      late int polled;
+      final said = await quietly(() async {
+        await pumpRouter(tester, extra: [poll.markOverride]);
+        expect(poll.marks, ['r6']);
+        expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+        expect(find.byType(GameFailureLine), findsNothing);
+        expect(find.textContaining('offline'), findsNothing);
+        expect(find.text(waitingForAma), findsOneWidget);
+        polled = poll.reads.length;
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpAndSettle();
+      });
+      expect(poll.reads.length, greaterThan(polled));
+      // The failure went to the log (the control), never to the screen.
+      expect(said.where((line) => line.contains('mark')), isNotEmpty);
+
+      // And the poll still sees the round when it is answered by each.
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 6);
+      poll.answeredByEach('r6');
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+    });
+
+    for (final name in ['Ama', null]) {
+      testWidgets('seen answered by each, the wait says so, with See the '
+          'answers alone (${name ?? 'no name'})', (tester) async {
+        calls.snapshots['s1'] = thirtySixWaitSnapshot();
+        await pumpRouter(tester, partnerName: name);
+        final partner = name ?? 'Your partner';
+        // The control: waiting, with the answers so far.
+        expect(find.text('Waiting for ${name ?? 'your partner'}'), findsOneWidget);
+        expect(find.text('See answers so far'), findsOneWidget);
+        expect(find.text('$partner has answered'), findsNothing);
+
+        // Seen by the poll; the chapter read again is still the wait (an
+        // older read).
+        poll.answeredByEach('r6');
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpAndSettle();
+        expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+        expect(find.text('$partner has answered'), findsOneWidget);
+        expect(find.text('Your answers are ready.'), findsOneWidget);
+        expect(
+          find.widgetWithText(GamePrimaryButton, 'See the answers'),
+          findsOneWidget,
+        );
+        expect(find.text('See answers so far'), findsNothing);
+        expect(find.textContaining('Waiting for'), findsNothing);
+        expect(find.textContaining('sees your answer'), findsNothing);
+      });
+    }
+
     testWidgets('the poll alone is enough when the live event is missed', (
       tester,
     ) async {
@@ -328,8 +439,9 @@ void main() {
       // The control: the re-read was asked for, and it failed.
       expect(calls.reads, hasLength(before + 1));
       expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
-      expect(find.text(waitingForAma), findsOneWidget);
-      expect(find.text(amaSees), findsOneWidget);
+      // Seen answered by each: the wait says so (final review, F10).
+      expect(find.text('Ama has answered'), findsOneWidget);
+      expect(find.text('Your answers are ready.'), findsOneWidget);
       expect(find.text(GameStrings.somethingWentWrong), findsNothing);
       expect(find.text(GameStrings.tryAgain), findsNothing);
 
@@ -462,7 +574,8 @@ void main() {
           isTrue);
       // Not a write: nothing marked for the gate.
       expect(container.read(gameWriteLandedProvider('s1')), 0);
-      expect(find.text(waitingForAma), findsOneWidget);
+      // Seen answered by each: the wait says so (final review, F10).
+      expect(find.text('Ama has answered'), findsOneWidget);
       expect(find.text('Question 6?'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 2));
@@ -470,7 +583,7 @@ void main() {
       expect(calls.reads, hasLength(before + 2));
       expect(container.read(thirtySixChapterSnapshotProvider('s1')).hasValue,
           isTrue);
-      expect(find.text(waitingForAma), findsOneWidget);
+      expect(find.text('Ama has answered'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

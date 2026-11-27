@@ -23,10 +23,12 @@ import 'package:go_router/go_router.dart';
 /// A chapter's end, on the shell's completion screen.
 ///
 /// Drawn by the session router once every question of the chapter is
-/// revealed. Opened, it closes the chapter through its write gate (once
-/// per session for the app run: thirtySixChapterCloseProvider), and then
-/// says who showed up, the reflection when one arrives, View answers, and
-/// where the journey goes next: the next chapter, or the journey's end.
+/// revealed. A chapter still in play is closed through the write gate
+/// (thirtySixChapterCloseProvider); one that already reads completed (a
+/// finished chapter reopened from its chat card) is not closed again. Then
+/// it says who showed up, the reflection when one arrives, View answers,
+/// and where the journey goes next, decided from the journey as it is now:
+/// its end, the next chapter, the chapter already in play, or nothing.
 /// Nobody is scored. The win sound is the completion screen's, once, as it
 /// arrives.
 class ThirtySixChapterCompletionScreen extends ConsumerStatefulWidget {
@@ -66,15 +68,32 @@ class _ThirtySixChapterCompletionScreenState
   /// Inviting to the next chapter. The screen leaves once it worked.
   late final GameWriteGate _invite = writeGate(rereading: () => true);
 
-  /// What the close came to; null until it has worked.
-  ThirtySixChapterClosed? _closed;
+  /// The chapter's journey, once the chapter is closed: by this screen's
+  /// close, or found closed already. Null until then.
+  String? _journeyId;
+
+  /// What the journey, read after the close, says comes next. Null while it
+  /// is read, and when nothing does.
+  _Next? _next;
+
+  /// The journey has been read (or its read failed): until then no primary
+  /// is offered, so no button changes under a finger.
+  bool _journeyRead = false;
 
   /// One thread in the answers, once one has arrived.
   String? _reflection;
 
+  /// Which ask of the reflection is the latest: an older one coming back
+  /// late changes nothing.
+  int _reflectionAsk = 0;
+
   bool _opened = false;
   bool _reflectionAsked = false;
   bool _left = false;
+
+  /// The chapter's answers are open over this screen: a second tap on View
+  /// answers pushes nothing.
+  bool _viewing = false;
 
   @override
   void didChangeDependencies() {
@@ -83,19 +102,22 @@ class _ThirtySixChapterCompletionScreenState
     _opened = true;
     // About to be replaced: the router that replaces it closes the chapter.
     if (openedByLegacyRoute) return;
-    final close = thirtySixChapterCloseProvider(widget.sessionId);
     final container = ProviderScope.containerOf(context, listen: false);
-    final known = container.exists(close) ? container.read(close) : null;
-    if (known is AsyncData<ThirtySixChapterClosed> && _closedThisVisit) {
-      // Closed already on this visit, by this screen before the router
-      // made it again: the router has just read the chapter, and nothing
-      // is written again.
-      _closed = known.value;
-      _askReflection(known.value.journeyId);
+    final chapter =
+        container
+            .read(thirtySixChapterSnapshotProvider(widget.sessionId))
+            .valueOrNull;
+    if (chapter != null && chapter.status == 'completed') {
+      // Finished already: reopened from its chat card, or drawn again by
+      // the router after this visit's close (its error screen, Try again).
+      // Nothing is closed again; the journey says what comes next.
+      _journeyId = chapter.journeyId;
+      _askReflection(chapter.journeyId);
+      unawaited(_readJourney(chapter.journeyId));
       return;
     }
-    // Not from didChangeDependencies: the write redraws this screen as it
-    // starts.
+    // Still in play, every round revealed: closed. Not from
+    // didChangeDependencies: the write redraws this screen as it starts.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _closeChapter();
     });
@@ -115,38 +137,65 @@ class _ThirtySixChapterCompletionScreenState
       if (container.exists(close) && !container.read(close).isLoading) {
         container.invalidate(close);
       }
-      _closed = await container.read(close.future);
+      _journeyId = (await container.read(close.future)).journeyId;
     });
     // Failed: said in place, with Try again, and nothing is read again.
     if (!closed) return;
-    // This visit knows: the screen made again by the router (after its
-    // error screen and Try again) does not close the chapter again.
-    if (mounted) _markClosedThisVisit();
+    // The router reads the chapter again: completed from now on, so a
+    // screen it makes again (after its error screen and Try again) finds
+    // it closed and closes nothing.
     refreshThirtySixChapter(container, sessionId);
     // Where the couple stands has moved on: the landing page reads it
     // again.
     container.invalidate(thirtySixStandingProvider);
-    final journeyId = _closed?.journeyId;
-    if (mounted && journeyId != null) _askReflection(journeyId);
+    final journeyId = _journeyId;
+    if (mounted && journeyId != null) {
+      _askReflection(journeyId);
+      unawaited(_readJourney(journeyId));
+    }
   }
 
-  /// Where this visit of the route keeps that the chapter was closed. The
-  /// route's own storage: it outlives this screen's State (the router makes
-  /// a new one after its error screen and Try again) and goes with the
-  /// route, so the next visit asks the server again.
-  String get _closedMark => 'thirty-six-chapter-closed-${widget.sessionId}';
-
-  bool get _closedThisVisit =>
-      PageStorage.maybeOf(context)?.readState(
-        context,
-        identifier: _closedMark,
-      ) ==
-      true;
-
-  void _markClosedThisVisit() {
-    PageStorage.maybeOf(
-      context,
-    )?.writeState(context, true, identifier: _closedMark);
+  /// The journey as it is now, and what this end offers next from it:
+  /// completed, its end; in progress with a chapter in play (any number),
+  /// that chapter; in progress with none in play and this chapter's next
+  /// one next, that one; anything else (ended, a later chapter already
+  /// done), nothing. A read that fails offers nothing and says nothing:
+  /// the chapter itself is closed.
+  Future<void> _readJourney(String journeyId) async {
+    final repository = ref.read(thirtySixQuestionRepositoryProvider);
+    final following = widget.chapter + 1;
+    _Next? next;
+    try {
+      final journey = await repository.getJourney(journeyId);
+      if (journey == null || journey.isAbandoned) {
+        next = null;
+      } else if (journey.isCompleted || journey.isFullyCompleted) {
+        next = const _Next.journeyEnd();
+      } else if (journey.isInProgress) {
+        final inPlay = [
+          for (final chapter in await repository.getJourneyChapters(journeyId))
+            if (chapter.isInvited || chapter.isActive) chapter,
+        ];
+        if (inPlay.isNotEmpty) {
+          final playing = inPlay.firstWhere(
+            (chapter) => chapter.chapterNumber == journey.nextChapter,
+            orElse: () => inPlay.first,
+          );
+          next = _Next.inPlay(playing.chapterNumber, playing.sessionId);
+        } else if (journey.nextChapter == following &&
+            following <= thirtySixChapters.length) {
+          next = _Next.start(following);
+        }
+      }
+    } catch (error) {
+      next = null;
+      debugPrint('36 Questions: the journey did not read: $error');
+    }
+    if (!mounted) return;
+    setState(() {
+      _next = next;
+      _journeyRead = true;
+    });
   }
 
   /// Read, then generated when there is none. Best-effort: the screen never
@@ -154,6 +203,7 @@ class _ThirtySixChapterCompletionScreenState
   void _askReflection(String journeyId) {
     if (_reflectionAsked) return;
     _reflectionAsked = true;
+    final ask = ++_reflectionAsk;
     final repository = ref.read(thirtySixQuestionRepositoryProvider);
     final chapter = widget.chapter;
     unawaited(() async {
@@ -169,7 +219,9 @@ class _ThirtySixChapterCompletionScreenState
             );
         final observation = reflection['observation'];
         if (observation is! String || observation.trim().isEmpty) return;
-        if (mounted) setState(() => _reflection = observation.trim());
+        if (mounted && ask == _reflectionAsk) {
+          setState(() => _reflection = observation.trim());
+        }
       } catch (error) {
         debugPrint('36 Questions: the chapter reflection did not load: $error');
       }
@@ -203,13 +255,33 @@ class _ThirtySixChapterCompletionScreenState
     );
   }
 
-  void _viewAnswers() {
-    unawaited(
-      context.pushNamed(
+  /// The chapter in play, opened in this screen's place: nothing is sent
+  /// and nothing asked.
+  void _continueChapter(String sessionId) {
+    if (_left) return;
+    _left = true;
+    context.pushReplacementNamed('thirtySixSession', extra: sessionId);
+  }
+
+  /// The chapter's answers, over this screen. Back from them, the
+  /// reflection is asked for again (an answer removed there may have been
+  /// what it was drawn from): the old one is cleared first.
+  Future<void> _viewAnswers() async {
+    if (_viewing) return;
+    _viewing = true;
+    try {
+      await context.pushNamed(
         'thirtySixChapterHistory',
         extra: (sessionId: widget.sessionId, chapter: widget.chapter),
-      ),
-    );
+      );
+    } finally {
+      _viewing = false;
+    }
+    final journeyId = _journeyId;
+    if (!mounted || journeyId == null) return;
+    setState(() => _reflection = null);
+    _reflectionAsked = false;
+    _askReflection(journeyId);
   }
 
   @override
@@ -217,8 +289,8 @@ class _ThirtySixChapterCompletionScreenState
     // Opened by its older route: about to hand over to the session router,
     // which shows whatever the chapter calls for.
     if (openedByLegacyRoute) return const ThirtySixLoadingScreen();
-    final closed = _closed;
-    if (closed == null) {
+    final journeyId = _journeyId;
+    if (journeyId == null) {
       if (!_close.failed) return const ThirtySixLoadingScreen();
       return ThirtySixStatusScreen(
         icon: Icons.cloud_off_rounded,
@@ -232,18 +304,28 @@ class _ThirtySixChapterCompletionScreenState
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
     final partner = GameStrings.partnerLabel(partnerName);
     final quiet = _close.quiet || _invite.quiet || _left;
-    final next = widget.chapter + 1;
     final failure =
         _invite.failed ? thirtySixStartFailureText(_invite.error!) : null;
 
-    String? primaryLabel;
-    VoidCallback? onPrimary;
-    if (closed.journeyCompleted) {
-      primaryLabel = 'See your journey';
-      onPrimary = _seeJourney;
-    } else if (next <= thirtySixChapters.length) {
-      primaryLabel = 'Start Chapter $next';
-      onPrimary = () => _startChapter(closed.journeyId, next);
+    // Decided from the journey read after the close; none while it is out.
+    final next = _journeyRead ? _next : null;
+    final String? primaryLabel;
+    final VoidCallback? onPrimary;
+    switch (next?.kind) {
+      case _NextKind.journeyEnd:
+        primaryLabel = 'See your journey';
+        onPrimary = _seeJourney;
+      case _NextKind.start:
+        final chapter = next!.chapter!;
+        primaryLabel = 'Start Chapter $chapter';
+        onPrimary = () => _startChapter(journeyId, chapter);
+      case _NextKind.inPlay:
+        final sessionId = next!.sessionId!;
+        primaryLabel = 'Continue Chapter ${next.chapter}';
+        onPrimary = () => _continueChapter(sessionId);
+      case null:
+        primaryLabel = null;
+        onPrimary = null;
     }
 
     return GameCompleteScreen(
@@ -286,6 +368,29 @@ class _ThirtySixChapterCompletionScreenState
       ),
     );
   }
+}
+
+enum _NextKind { journeyEnd, start, inPlay }
+
+/// What a chapter's end offers next.
+class _Next {
+  const _Next.journeyEnd()
+    : kind = _NextKind.journeyEnd,
+      chapter = null,
+      sessionId = null;
+
+  /// The next chapter, to invite the partner to.
+  const _Next.start(int this.chapter)
+    : kind = _NextKind.start,
+      sessionId = null;
+
+  /// The chapter already in play: [sessionId], chapter [chapter].
+  const _Next.inPlay(int this.chapter, String this.sessionId)
+    : kind = _NextKind.inPlay;
+
+  final _NextKind kind;
+  final int? chapter;
+  final String? sessionId;
 }
 
 /// A completion's line about who showed up: white, on the backdrop, which
@@ -341,9 +446,11 @@ class ThirtySixReflectionTile extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             text,
+            // A paragraph, at a regular weight: the screen's own is heavy.
             style: const TextStyle(
               color: GameTheme.tileInk,
               fontSize: 16,
+              fontWeight: FontWeight.w400,
               height: 1.4,
             ),
           ),

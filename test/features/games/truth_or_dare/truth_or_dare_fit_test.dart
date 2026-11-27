@@ -399,11 +399,11 @@ void main() {
       'AppTheme.lightTheme': AppTheme.lightTheme,
     };
     final screens = truthOrDarePlayScreens();
-    test('every screen a player can reach is judged', () {
+    test('every screen a player can reach is judged, and no other', () {
       expect(screens, isNotEmpty);
       expect(
-        screens.keys,
-        containsAll([
+        screens.keys.toSet(),
+        equals({
           'flip_face_down',
           'flip_truth',
           'flip_dare',
@@ -424,7 +424,7 @@ void main() {
           'past_games',
           'prompt_list',
           'prompt_form',
-        ]),
+        }),
       );
     });
     for (final (themeName, theme, name, screen) in [

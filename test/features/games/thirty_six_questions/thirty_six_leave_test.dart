@@ -290,7 +290,7 @@ void main() {
     expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
     containerOf(tester, ThirtySixSessionRouterScreen)
         .read(thirtySixAnswerDraftProvider('s1').notifier)
-        .state = draft;
+        .state = {draft.roundId: draft};
     final reads = calls.reads.length;
 
     await leaveGame(tester);
@@ -308,7 +308,7 @@ void main() {
       containerOf(
         tester,
         ThirtySixSessionRouterScreen,
-      ).read(thirtySixAnswerDraftProvider('s1')),
+      ).read(thirtySixAnswerDraftProvider('s1'))?[draft.roundId],
       draft,
     );
   });
@@ -384,7 +384,9 @@ void main() {
     stubEnd();
     await pumpChapter(tester);
     final container = containerOf(tester, ThirtySixSessionRouterScreen);
-    container.read(thirtySixAnswerDraftProvider('s1').notifier).state = draft;
+    container.read(thirtySixAnswerDraftProvider('s1').notifier).state = {
+      draft.roundId: draft,
+    };
 
     await leaveGame(tester);
     await tester.tap(find.text('End journey'));
@@ -731,7 +733,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
       final container = containerOf(tester, ThirtySixJourneyOverviewScreen);
-      container.read(thirtySixAnswerDraftProvider('s2').notifier).state = draft;
+      container.read(thirtySixAnswerDraftProvider('s2').notifier).state = {
+        draft.roundId: draft,
+      };
       await container.read(thirtySixStandingProvider.future);
 
       await leaveGame(tester);

@@ -41,7 +41,8 @@ void main() {
     }, skip: !comparedHere);
   }
 
-  final play = thirtySixPlayScreens();
+  // The loading router's read waits on this, made and kept here.
+  final play = thirtySixPlayScreens(loadingHold: Completer<void>());
 
   // Under the app's own light theme, as it ships: the app's text styles
   // carry taller lines than the tests' own theme, so these are the screens
@@ -86,8 +87,8 @@ void main() {
     }, skip: !comparedHere);
   }
 
-  // The wait once the round is seen answered by each: See the answers
-  // over See answers so far.
+  // The wait once the round is seen answered by each: its headline says so,
+  // and See the answers is its one button.
   testWidgets('waiting_see_answers on a phone', (tester) async {
     final screen = play['waiting_see_answers'];
     expect(screen, isNotNull);

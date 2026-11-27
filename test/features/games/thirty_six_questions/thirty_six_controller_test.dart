@@ -566,9 +566,11 @@ void main() {
       hasLength(1),
     );
     expect(tester.takeException(), isNull);
+    // The journey was not made: no invitation was ever sent (F7).
+    expect(find.text(failed), findsOneWidget);
     expect(
       find.text('The invitation could not be sent. Try again.'),
-      findsOneWidget,
+      findsNothing,
     );
     expect(find.textContaining('offline'), findsNothing);
     expect(find.textContaining('opened:'), findsNothing);
@@ -772,9 +774,14 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.byType(Dialog), findsNothing);
+    // Nothing to try again: said as it is (final review, F7).
+    expect(
+      find.text('This journey has no chapter left to start.'),
+      findsOneWidget,
+    );
     expect(
       find.text('The invitation could not be sent. Try again.'),
-      findsOneWidget,
+      findsNothing,
     );
     expect(find.textContaining('opened:'), findsNothing);
     verifyNothingWritten();
