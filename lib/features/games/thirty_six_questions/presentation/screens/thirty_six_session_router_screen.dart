@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_introduction_screen.dart';
@@ -92,7 +93,9 @@ Widget thirtySixStepScreen(
     case ThirtySixStepKind.question:
       return ThirtySixQuestionScreen(
         // A new round, or the same round with another question (a skip):
-        // a new screen, with nothing typed carried over.
+        // a new screen. What was typed is kept outside it (the answer
+        // draft), so a partner's skip keeps the words under the new
+        // question; a new round starts empty.
         key: ValueKey('thirty-six-question-${round!.id}-${round.question}'),
         sessionId: chapter.sessionId,
         chapter: chapter.chapter,
@@ -273,6 +276,11 @@ class _ThirtySixSessionRouterScreenState
           );
         }
       case GameLeaveResult.left:
+        // The journey has ended: nothing typed for this chapter is kept,
+        // and the landing page reads where the couple stands again.
+        container.read(thirtySixAnswerDraftProvider(sessionId).notifier).state =
+            null;
+        container.invalidate(thirtySixStandingProvider);
         if (!mounted) return;
         // Back to where the player came from. With nowhere to go back to,
         // the chapter is read again here, and shows that it has ended.

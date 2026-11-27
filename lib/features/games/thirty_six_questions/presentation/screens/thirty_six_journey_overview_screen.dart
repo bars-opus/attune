@@ -1,396 +1,532 @@
 // lib/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart
 
-import 'package:attune/core/utils/exports/export_screens.dart';
-import 'package:attune/features/community/presentation/widgets/community_questions_entry.dart';
+import 'dart:async';
+
+import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
+import 'package:attune/features/games/platform/shell/game_route_resume.dart';
+import 'package:attune/features/games/platform/shell/game_write_gate.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    show gameSessionEventsProvider;
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapters.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/start_thirty_six.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
-import '../providers/thirty_six_question_providers.dart';
-import '../widgets/thirty_six_continuation_banner.dart';
+import 'package:go_router/go_router.dart';
 
-class ThirtySixJourneyOverviewScreen extends ConsumerWidget {
+/// Your journey: where each of the three chapters stands, and the way into
+/// each -- a finished chapter's answers, the chapter in play, or an
+/// invitation to the next one.
+///
+/// Read again when it opens, when the player comes back to it from a
+/// chapter, and when one of the couple's sessions changes. While the
+/// journey is in progress, Leave game in the gear's settings ends it.
+class ThirtySixJourneyOverviewScreen extends ConsumerStatefulWidget {
   final String journeyId;
 
   const ThirtySixJourneyOverviewScreen({super.key, required this.journeyId});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+  ConsumerState<ThirtySixJourneyOverviewScreen> createState() =>
+      _ThirtySixJourneyOverviewScreenState();
+}
 
-    final journeyAsync = ref.watch(thirtySixJourneyProvider(journeyId));
-    final chaptersAsync = ref.watch(journeyChaptersProvider(journeyId));
+/// What Your journey stands on, for [journeyId]: the journey, its newest
+/// session of each chapter, and each chapter's completed session.
+List<ProviderOrFamily> _readsOf(String journeyId) => [
+  thirtySixJourneyProvider(journeyId),
+  journeyChaptersProvider(journeyId),
+  thirtySixCompletedChaptersProvider(journeyId),
+];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('36 Questions Journey'),
-        actions: [
-          PopupMenuButton<String>(
-            onSelected: (value) async {
-              if (value == 'abandon') {
-                final confirm = await showDialog<bool>(
-                  context: context,
-                  builder:
-                      (context) => AlertDialog(
-                        title: const Text('End this journey?'),
-                        content: const Text(
-                          'Completed chapters will stay in your history, '
-                          'but you won\'t continue to the next chapter.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context, false),
-                            child: const Text('Cancel'),
-                          ),
-                          TextButton(
-                            onPressed: () => Navigator.pop(context, true),
-                            style: TextButton.styleFrom(
-                              foregroundColor: Colors.red,
-                            ),
-                            child: const Text('End journey'),
-                          ),
-                        ],
-                      ),
-                );
-                if (confirm == true) {
-                  final repository = ref.read(
-                    thirtySixQuestionRepositoryProvider,
-                  );
-                  await repository.abandonJourney(journeyId: journeyId);
-                  if (context.mounted) {
-                    Navigator.pop(context);
-                  }
-                }
-              }
-            },
-            itemBuilder:
-                (context) => const [
-                  PopupMenuItem(value: 'abandon', child: Text('End journey')),
-                ],
-          ),
-        ],
-      ),
-      body: journeyAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text('Error: $error')),
-        data: (journey) {
-          if (journey == null) {
-            return const Center(child: Text('Journey not found'));
-          }
+class _ThirtySixJourneyOverviewScreenState
+    extends ConsumerState<ThirtySixJourneyOverviewScreen>
+    with
+        GameWriteGates<ThirtySixJourneyOverviewScreen>,
+        GameRouteResume<ThirtySixJourneyOverviewScreen> {
+  /// Inviting to the next chapter. The screen leaves once it worked.
+  late final GameWriteGate _invite = writeGate(rereading: () => true);
 
-          return chaptersAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, stack) => Center(child: Text('Error: $error')),
-            data: (chapters) {
-              final nextChapter = journey.nextChapter;
+  /// Asks once and ends once.
+  final GameLeaveGate _leave = GameLeaveGate();
 
-              return CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(Spacing.lg.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Progress
-                          Container(
-                            padding: EdgeInsets.all(Spacing.md.w),
-                            decoration: BoxDecoration(
-                              color: colorScheme.surfaceContainerHighest
-                                  .withOpacity(0.3),
-                              borderRadius: BorderRadius.circular(
-                                BorderRadiusTokens.md.r,
-                              ),
-                            ),
-                            child: Column(
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    _buildChapterProgress(
-                                      number: 1,
-                                      label: 'Warm Up',
-                                      isCompleted:
-                                          journey.chapter1CompletedAt != null,
-                                      isActive: nextChapter == 1,
-                                      colorScheme: colorScheme,
-                                      textTheme: textTheme,
-                                    ),
-                                    Icon(
-                                      Icons.arrow_forward,
-                                      size: 16,
-                                      color: colorScheme.onSurface.withOpacity(
-                                        0.3,
-                                      ),
-                                    ),
-                                    _buildChapterProgress(
-                                      number: 2,
-                                      label: 'Deeper',
-                                      isCompleted:
-                                          journey.chapter2CompletedAt != null,
-                                      isActive: nextChapter == 2,
-                                      colorScheme: colorScheme,
-                                      textTheme: textTheme,
-                                    ),
-                                    Icon(
-                                      Icons.arrow_forward,
-                                      size: 16,
-                                      color: colorScheme.onSurface.withOpacity(
-                                        0.3,
-                                      ),
-                                    ),
-                                    _buildChapterProgress(
-                                      number: 3,
-                                      label: 'Vulnerable',
-                                      isCompleted:
-                                          journey.chapter3CompletedAt != null,
-                                      isActive: nextChapter == 3,
-                                      colorScheme: colorScheme,
-                                      textTheme: textTheme,
-                                    ),
-                                  ],
-                                ),
-                                Gap(Spacing.md.h),
-                                Text(
-                                  journey.isFullyCompleted
-                                      ? '✨ Journey complete!'
-                                      : 'Chapter ${journey.nextChapter} of 3',
-                                  style: textTheme.bodyMedium,
-                                ),
-                              ],
-                            ),
-                          ),
-                          Gap(Spacing.xl.h),
-                          // Chapter list
-                          Text(
-                            'Chapters',
-                            style: textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Gap(Spacing.md.h),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SliverList(
-                    delegate: SliverChildBuilderDelegate((context, index) {
-                      final chapterNumber = index + 1;
-                      final isCompleted = chapters.any(
-                        (c) =>
-                            c.chapterNumber == chapterNumber && c.isCompleted,
-                      );
-                      final isActive = chapterNumber == nextChapter;
+  /// Every read has come back since this screen opened: until then it is
+  /// loading, never the last visit's journey.
+  bool _settled = false;
 
-                      final chapter = _chapterForNumber(
-                        chapters,
-                        chapterNumber,
-                      );
-                      return _buildChapterTile(
-                        context: context,
-                        number: chapterNumber,
-                        name: _getChapterName(chapterNumber),
-                        isCompleted: isCompleted,
-                        isActive: isActive,
-                        journey: journey,
-                        chapter: chapter,
-                      );
-                    }, childCount: 3),
-                  ),
-                  // Continuation banner
-                  if (!journey.isFullyCompleted && nextChapter <= 3)
-                    SliverToBoxAdapter(
-                      child: ThirtySixContinuationBanner(
-                        journeyId: journeyId,
-                        nextChapter: nextChapter,
-                      ),
-                    ),
-                  // What other couples are asking. Moved off the games
-                  // hub, which is being removed — and it belongs beside
-                  // the questions rather than on a generic list of games.
-                  SliverPadding(
-                    padding: EdgeInsets.symmetric(horizontal: Spacing.lg.w),
-                    sliver: const SliverToBoxAdapter(
-                      child: CommunityQuestionsEntry(),
-                    ),
-                  ),
-                  SliverToBoxAdapter(child: SizedBox(height: Spacing.xl.h)),
-                ],
-              );
-            },
-          );
-        },
+  /// A read since this screen opened has brought data: a re-read the
+  /// player did not cause that fails keeps the journey on screen.
+  bool _shown = false;
+
+  /// The journey was ended from here with nowhere to go back to, and is
+  /// being read again: nothing takes a tap, and a re-read that fails is
+  /// the error with Try again.
+  bool _ending = false;
+
+  /// A chapter or its answers were opened from here: coming back reads the
+  /// journey again. (A sheet or a dialog closing over it does not.)
+  bool _away = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Every read is kept for the app run: opened again, the journey is read
+    // again. Through the container: the ref cannot be used before
+    // initState has finished.
+    final container = ProviderScope.containerOf(context, listen: false);
+    for (final read in _readsOf(widget.journeyId)) {
+      container.invalidate(read);
+    }
+  }
+
+  @override
+  void onRouteResumed() {
+    if (!_away) return;
+    _away = false;
+    _reread();
+  }
+
+  void _reread() {
+    for (final read in _readsOf(widget.journeyId)) {
+      ref.invalidate(read);
+    }
+  }
+
+  void _retry() {
+    _reread();
+    ref.invalidate(currentRelationshipIdProvider);
+    ref.invalidate(partnerNameProvider);
+  }
+
+  void _openAnswers(String sessionId, int chapter) {
+    _away = true;
+    unawaited(
+      context.pushNamed(
+        'thirtySixChapterHistory',
+        extra: (sessionId: sessionId, chapter: chapter),
       ),
     );
   }
 
-  Widget _buildChapterProgress({
-    required int number,
-    required String label,
-    required bool isCompleted,
-    required bool isActive,
-    required ColorScheme colorScheme,
-    required TextTheme textTheme,
-  }) {
+  void _openChapter(String sessionId) {
+    _away = true;
+    unawaited(context.pushNamed('thirtySixSession', extra: sessionId));
+  }
+
+  /// Asks, invites the partner to [chapter], and opens it in this screen's
+  /// place.
+  Future<void> _inviteTo(int chapter) async {
+    String? sessionId;
+    final sent = await _invite.run(() async {
+      sessionId = await inviteToThirtySixChapter(
+        context,
+        ref,
+        journeyId: widget.journeyId,
+        chapter: chapter,
+      );
+    });
+    // Failed: said under the rows, and nothing is read again. Declined: as
+    // it was.
+    if (!sent || !mounted) return;
+    context.pushReplacementNamed('thirtySixSession', extra: sessionId);
+  }
+
+  /// Leave game, from the gear: the sheet closes, the player is asked, and
+  /// the journey ends for both, with the chapter in play.
+  Future<void> _leaveGame(
+    List<ThirtySixQuestionChapter> chapters,
+    String? partnerName,
+  ) async {
+    if (!mounted) return;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final journeyId = widget.journeyId;
+    final result = await _leave.run(
+      context,
+      theme: thirtySixTheme,
+      title: 'End this journey?',
+      message:
+          'The journey ends for you and '
+          '${GameStrings.partnerLabel(partnerName)}, and the chapter in '
+          'play with it. A new journey starts again from Chapter 1.',
+      stayLabel: 'Keep going',
+      leaveLabel: 'End journey',
+      end:
+          () => container
+              .read(thirtySixQuestionRepositoryProvider)
+              .abandonJourney(journeyId: journeyId),
+    );
+    switch (result) {
+      case GameLeaveResult.stayed:
+        return;
+      case GameLeaveResult.failed:
+        // Nothing is read again: the journey stays as it is on screen.
+        if (mounted) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            const SnackBar(content: Text(GameStrings.notThrough)),
+          );
+        }
+      case GameLeaveResult.left:
+        // The chapter in play keeps nothing typed, and the landing page
+        // reads where the couple stands again.
+        for (final chapter in chapters) {
+          if (chapter.isInvited || chapter.isActive) {
+            container
+                .read(thirtySixAnswerDraftProvider(chapter.sessionId).notifier)
+                .state = null;
+          }
+        }
+        container.invalidate(thirtySixStandingProvider);
+        if (!mounted) return;
+        // Back to where the player came from. With nowhere to go back to,
+        // the journey is read again here, and shows that it has ended.
+        final left = await Navigator.of(context).maybePop();
+        if (left) return;
+        if (mounted) setState(() => _ending = true);
+        for (final read in _readsOf(journeyId)) {
+          container.invalidate(read);
+        }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final journeyId = widget.journeyId;
+    // One of the couple's sessions changed (the partner joined, invited,
+    // or ended the journey): read again, keeping the journey on screen.
+    ref.listen<AsyncValue<void>>(gameSessionEventsProvider, (_, next) {
+      if (next is AsyncData) _reread();
+    });
+    // Watched here, so the invitation's question names the partner. Never
+    // waited for: no name is "your partner".
+    final partnerName = ref.watch(partnerNameProvider).valueOrNull;
+    final journeyRead = ref.watch(thirtySixJourneyProvider(journeyId));
+    final chaptersRead = ref.watch(journeyChaptersProvider(journeyId));
+    final completedRead = ref.watch(
+      thirtySixCompletedChaptersProvider(journeyId),
+    );
+    final reads = <AsyncValue<Object?>>[
+      journeyRead,
+      chaptersRead,
+      completedRead,
+    ];
+    final loading = reads.any((read) => read.isLoading);
+    final failed = reads.any((read) => read.hasError);
+
+    if (!_settled) {
+      if (loading) return const ThirtySixLoadingScreen();
+      _settled = true;
+    }
+    if (failed && (!_shown || _ending)) {
+      return ThirtySixStatusScreen(
+        icon: Icons.cloud_off_rounded,
+        title: GameStrings.somethingWentWrong,
+        actionLabel: GameStrings.tryAgain,
+        onAction: _retry,
+        busy: loading,
+      );
+    }
+    if (!reads.every((read) => read.hasValue)) {
+      return const ThirtySixLoadingScreen();
+    }
+    if (!loading) {
+      _shown = true;
+      _ending = false;
+    }
+
+    final journey = journeyRead.value;
+    if (journey == null) {
+      return ThirtySixStatusScreen(
+        icon: Icons.search_off_rounded,
+        title: 'This journey could not be found.',
+        actionLabel: GameStrings.backToGames,
+        onAction: () => Navigator.of(context).maybePop(),
+      );
+    }
+    final chapters = chaptersRead.value!;
+    final completed = completedRead.value!;
+
+    final screen = ThirtySixScaffold(
+      title: 'Your journey',
+      child: _journey(journey, chapters, completed, partnerName),
+    );
+    final inProgress = journey.isInProgress && !journey.isFullyCompleted;
+    if (!inProgress) return screen;
+    return GameLeaveScope(
+      onLeave: () => _leaveGame(chapters, partnerName),
+      child: screen,
+    );
+  }
+
+  Widget _journey(
+    ThirtySixQuestionJourney journey,
+    List<ThirtySixQuestionChapter> chapters,
+    Map<int, String> completed,
+    String? partnerName,
+  ) {
+    final quiet = _invite.quiet || _ending;
+    final inProgress = journey.isInProgress && !journey.isFullyCompleted;
+    final inPlay =
+        inProgress
+            ? chapters.where((chapter) => chapter.isInvited || chapter.isActive)
+            : const <ThirtySixQuestionChapter>[];
+    final String line;
+    if (journey.isAbandoned) {
+      line = 'This journey has ended';
+    } else if (journey.isCompleted || journey.isFullyCompleted) {
+      line = 'Journey complete';
+    } else {
+      line = 'Chapter ${journey.nextChapter} of ${thirtySixChapters.length}';
+    }
+
+    _ChapterRow row(int number) {
+      final title = thirtySixChapterTitle(number);
+      final finishedAt = _completedAt(journey, number);
+      if (finishedAt != null) {
+        final sessionId = completed[number];
+        return _ChapterRow(
+          title: title,
+          subtitle: MyDateFormat.join([
+            'Completed',
+            MyDateFormat.toDate(finishedAt.toLocal()),
+          ]),
+          mark: _Mark.done,
+          action: sessionId == null ? null : 'View',
+          onTap:
+              sessionId == null || quiet
+                  ? null
+                  : () => _openAnswers(sessionId, number),
+        );
+      }
+      final playing = inPlay.where((chapter) => chapter.chapterNumber == number);
+      if (playing.isNotEmpty) {
+        final sessionId = playing.first.sessionId;
+        return _ChapterRow(
+          title: title,
+          subtitle: 'In progress',
+          mark: _Mark.current,
+          number: number,
+          onTap: quiet ? null : () => _openChapter(sessionId),
+        );
+      }
+      if (inProgress && inPlay.isEmpty && number == journey.nextChapter) {
+        return _ChapterRow(
+          title: title,
+          subtitle: 'Invite ${GameStrings.partnerLabel(partnerName)}',
+          mark: _Mark.current,
+          number: number,
+          onTap: quiet ? null : () => _inviteTo(number),
+        );
+      }
+      return _ChapterRow(
+        title: title,
+        subtitle:
+            !journey.isInProgress
+                ? 'Ended'
+                : number > 1
+                ? 'After Chapter ${number - 1}'
+                : 'Next',
+        mark: _Mark.later,
+        number: number,
+      );
+    }
+
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color:
-                isCompleted
-                    ? colorScheme.primary
-                    : isActive
-                    ? colorScheme.primary.withOpacity(0.2)
-                    : colorScheme.surfaceContainerHighest,
-            border: Border.all(
-              color:
-                  isActive
-                      ? colorScheme.primary
-                      : colorScheme.outline.withOpacity(0.2),
-              width: isActive ? 2 : 1,
-            ),
-          ),
-          child: Center(
-            child: Text(
-              isCompleted ? '✓' : '$number',
-              style: TextStyle(
-                color:
-                    isCompleted
-                        ? colorScheme.onPrimary
-                        : isActive
-                        ? colorScheme.primary
-                        : colorScheme.onSurface.withOpacity(0.5),
-                fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
+        Text(
+          line,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: GameTheme.onGround,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            height: 1.3,
           ),
         ),
-        Gap(Spacing.xs.h),
-        Text(
-          label,
-          style: textTheme.labelSmall?.copyWith(
-            color:
-                isCompleted
-                    ? colorScheme.primary
-                    : colorScheme.onSurface.withOpacity(0.6),
-          ),
+        const SizedBox(height: 20),
+        for (final info in thirtySixChapters) ...[
+          row(info.number),
+          const SizedBox(height: 12),
+        ],
+        const SizedBox(height: 8),
+        GameWriteStatus(
+          working: _invite.busy != null,
+          failed: _invite.failed,
+          failureText:
+              _invite.failed
+                  ? thirtySixStartFailureText(_invite.error!)
+                  : GameStrings.notThrough,
         ),
       ],
     );
   }
+}
 
-  Widget _buildChapterTile({
-    required BuildContext context,
-    required int number,
-    required String name,
-    required bool isCompleted,
-    required bool isActive,
-    required ThirtySixQuestionJourney journey,
-    required ThirtySixQuestionChapter? chapter,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+/// When the journey says chapter [number] was finished: the journey's own
+/// date, whatever the newest session of that chapter is.
+DateTime? _completedAt(ThirtySixQuestionJourney journey, int number) {
+  return switch (number) {
+    1 => journey.chapter1CompletedAt,
+    2 => journey.chapter2CompletedAt,
+    3 => journey.chapter3CompletedAt,
+    _ => null,
+  };
+}
 
-    return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: Spacing.lg.w,
-        vertical: Spacing.xs.h,
-      ),
-      padding: EdgeInsets.all(Spacing.md.w),
+enum _Mark { done, current, later }
+
+/// One chapter of the journey: a single control, its title over where it
+/// stands, the action at its end. With no [onTap] it takes no tap.
+class _ChapterRow extends StatelessWidget {
+  const _ChapterRow({
+    required this.title,
+    required this.subtitle,
+    required this.mark,
+    this.number,
+    this.action,
+    this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final _Mark mark;
+  final int? number;
+
+  /// Said at the row's end ("View"); a chevron when it opens something
+  /// else.
+  final String? action;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final current = mark == _Mark.current;
+    final primary = thirtySixTheme.primary;
+    final Widget badge = Container(
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-        border: Border.all(
-          color:
-              isCompleted
-                  ? colorScheme.primary.withOpacity(0.2)
-                  : isActive
-                  ? colorScheme.primary.withOpacity(0.3)
-                  : colorScheme.outline.withOpacity(0.1),
-        ),
+        shape: BoxShape.circle,
+        color: mark == _Mark.done ? primary : null,
+        border:
+            mark == _Mark.done
+                ? null
+                : Border.all(
+                  color: current ? primary : GameTheme.hairline,
+                  width: 2,
+                ),
       ),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor:
-              isCompleted
-                  ? colorScheme.primary
-                  : colorScheme.surfaceContainerHighest,
-          child: Text(
-            isCompleted ? '✓' : '$number',
-            style: TextStyle(color: isCompleted ? colorScheme.onPrimary : null),
+      child:
+          mark == _Mark.done
+              ? const Icon(
+                Icons.check_rounded,
+                size: 20,
+                color: GameTheme.onGround,
+              )
+              : Text(
+                '${number ?? ''}',
+                style: TextStyle(
+                  color:
+                      current ? GameTheme.onGround : GameTheme.mutedOnGround,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+    );
+    final Widget? end;
+    if (action != null) {
+      end = Text(
+        action!,
+        style: const TextStyle(
+          color: GameTheme.onGround,
+          fontSize: 15,
+          fontWeight: FontWeight.w800,
+        ),
+      );
+    } else if (onTap != null) {
+      end = const Icon(
+        Icons.chevron_right_rounded,
+        color: GameTheme.onGround,
+        size: 24,
+      );
+    } else if (mark == _Mark.later) {
+      end = const Icon(
+        Icons.lock_outline_rounded,
+        color: GameTheme.mutedOnGround,
+        size: 18,
+      );
+    } else {
+      end = null;
+    }
+
+    return Semantics(
+      key: ValueKey('thirty-six-journey-row-$title'),
+      container: true,
+      button: true,
+      enabled: onTap != null,
+      excludeSemantics: true,
+      label: '$title, $subtitle',
+      onTap: onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 72),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          decoration: BoxDecoration(
+            color: GameTheme.raised,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: current ? primary : GameTheme.hairline,
+              width: current ? 1.5 : 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              badge,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: GameTheme.onGround,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        height: 1.3,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        color: GameTheme.mutedOnGround,
+                        fontSize: 14,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (end != null) ...[const SizedBox(width: 12), end],
+            ],
           ),
         ),
-        title: Text(name, style: textTheme.titleMedium),
-        subtitle: Text(
-          isCompleted
-              ? 'Completed'
-              : isActive
-              ? 'Ready to start'
-              : 'Locked',
-          style: textTheme.bodySmall?.copyWith(
-            color:
-                isCompleted
-                    ? colorScheme.primary
-                    : isActive
-                    ? colorScheme.primary
-                    : colorScheme.onSurface.withOpacity(0.5),
-          ),
-        ),
-        trailing:
-            isCompleted
-                ? TextButton(
-                  onPressed: () {
-                    // Show chapter history
-                  },
-                  child: const Text('View'),
-                )
-                : isActive
-                ? TextButton(
-                  onPressed: () {
-                    // Start chapter
-                    if (chapter != null) {
-                      context.pushNamed(
-                        'thirtySixChapterIntroduction',
-                        extra: (
-                          sessionId: chapter.sessionId,
-                          chapter: chapter.chapterNumber,
-                        ),
-                      );
-                    }
-                  },
-                  child: const Text('Start'),
-                )
-                : const Icon(Icons.lock_outline, size: 16),
       ),
     );
-  }
-
-  String _getChapterName(int chapter) {
-    switch (chapter) {
-      case 1:
-        return 'Warm Up';
-      case 2:
-        return 'Deeper';
-      case 3:
-        return 'Vulnerable';
-      default:
-        return 'Chapter $chapter';
-    }
-  }
-
-  ThirtySixQuestionChapter? _chapterForNumber(
-    List<ThirtySixQuestionChapter> chapters,
-    int chapterNumber,
-  ) {
-    for (final chapter in chapters) {
-      if (chapter.chapterNumber == chapterNumber) return chapter;
-    }
-    return null;
   }
 }
