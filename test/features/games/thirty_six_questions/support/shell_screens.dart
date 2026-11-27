@@ -117,3 +117,38 @@ List<({String text, double contrast, double needed})> thirtySixInkWhereItSits(
 /// The backdrop's colour at [y] on a screen [height] tall.
 Color thirtySixBackdropAt(double y, double height) =>
     gameBackdropAt(thirtySixTheme, y, height);
+
+/// A chapter-2 invitation as the partner it was sent to reads it.
+ThirtySixChapterSnapshot thirtySixInvitedSnapshot() =>
+    thirtySixSnapshot(chapter: 2, status: 'invited', viewerStarted: false);
+
+/// The same invitation as its sender reads it.
+ThirtySixChapterSnapshot thirtySixSentSnapshot() =>
+    thirtySixSnapshot(chapter: 2, status: 'invited', viewerStarted: true);
+
+/// Chapter 2 joined, nothing answered: the introduction.
+ThirtySixChapterSnapshot thirtySixJoinedSnapshot({bool viewerStarted = false}) =>
+    thirtySixSnapshot(
+      chapter: 2,
+      status: 'active',
+      viewerStarted: viewerStarted,
+    );
+
+/// The invitation's two faces and the introduction, through the router,
+/// with the partner named [partnerName].
+Map<String, ThirtySixShellScreen> thirtySixInvitationScreens({
+  String? partnerName = 'Ama',
+}) => {
+  'invitation': routerScreen(
+    thirtySixInvitedSnapshot(),
+    partnerName: partnerName,
+  ),
+  'invitation_sent': routerScreen(
+    thirtySixSentSnapshot(),
+    partnerName: partnerName,
+  ),
+  'introduction': routerScreen(
+    thirtySixJoinedSnapshot(),
+    partnerName: partnerName,
+  ),
+};

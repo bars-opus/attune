@@ -1,89 +1,87 @@
-// lib/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_introduction_screen.dart
-
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_message.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
 
-class ThirtySixChapterIntroductionScreen extends ConsumerWidget {
-  final String sessionId;
-  final int chapter;
-
+/// A chapter's introduction, before its first question: its name, its
+/// line and its length, and Begin.
+///
+/// Drawn by the session router. Begin writes nothing and goes nowhere: it
+/// marks this visit begun, and the router draws the question.
+class ThirtySixChapterIntroductionScreen extends ConsumerStatefulWidget {
+  // Not const, as it never was: the route table builds it, and its source
+  // is pinned.
+  // ignore: prefer_const_constructors_in_immutables
   ThirtySixChapterIntroductionScreen({
     super.key,
     required this.sessionId,
     required this.chapter,
   });
 
-  final Map<int, String> _chapterNames = {
-    1: 'Warm Up',
-    2: 'Deeper',
-    3: 'Vulnerable',
-  };
+  final String sessionId;
 
-  final Map<int, String> _chapterDescriptions = {
-    1: 'The conversation starts here.\nLet\'s get comfortable together.',
-    2: 'You have warmed up together.\nLevel 2 goes deeper.',
-    3: 'You have gone deeper than most couples do.\nLevel 3 is the most vulnerable.',
-  };
+  /// 1, 2 or 3.
+  final int chapter;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+  ConsumerState<ThirtySixChapterIntroductionScreen> createState() =>
+      _ThirtySixChapterIntroductionScreenState();
+}
 
-    final chapterName = _chapterNames[chapter] ?? 'Chapter $chapter';
-    final description = _chapterDescriptions[chapter] ?? '';
+class _ThirtySixChapterIntroductionScreenState
+    extends ConsumerState<ThirtySixChapterIntroductionScreen>
+    with ThirtySixLegacyRoute<ThirtySixChapterIntroductionScreen> {
+  @override
+  String get legacySessionId => widget.sessionId;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('36 Questions Journey'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+  void _begin() {
+    ref.read(gameFeedbackProvider).fire(GameEvent.tap);
+    final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
+    visit.state = visit.state.began();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Opened by its older route: about to hand over to the session router,
+    // which shows whatever the chapter calls for.
+    if (openedByLegacyRoute) return const ThirtySixLoadingScreen();
+    final description = thirtySixChapterDescription(widget.chapter);
+    return ThirtySixScaffold(
+      chapter: widget.chapter,
+      bottom: SizedBox(
+        width: double.infinity,
+        child: GamePrimaryButton(label: 'Begin', onTap: _begin),
       ),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Chapter $chapter — $chapterName',
-              style: textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.xl.h),
-            const Icon(Icons.emoji_people, size: 80),
-            Gap(Spacing.xl.h),
-            Text(
-              description,
-              style: textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.md.h),
-            Text(
-              '12 questions · ~20 minutes',
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurface.withOpacity(0.6),
-              ),
-            ),
-            const Spacer(),
-            AppButton(
-              label: 'Begin →',
-              onPressed: () {
-                context.pushReplacementNamed(
-                  'thirtySixQuestion',
-                  extra: (sessionId: sessionId, chapter: chapter),
-                );
-              },
-              size: ButtonSize.large,
-              width: double.infinity,
-            ),
-          ],
-        ),
+      child: GameMessage(
+        icon: Icons.forum_rounded,
+        title: thirtySixChapterTitle(widget.chapter),
+        message: description.isEmpty ? null : description,
+        below: const ThirtySixChapterLength(),
+      ),
+    );
+  }
+}
+
+/// "12 questions · about 20 minutes", under a chapter's line.
+class ThirtySixChapterLength extends StatelessWidget {
+  const ThirtySixChapterLength({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      '$thirtySixQuestionsPerChapter questions · about 20 minutes',
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+        // White: this is still on the game's colour.
+        color: GameTheme.onGround,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.2,
       ),
     );
   }

@@ -15,13 +15,20 @@ void main() {
           'thirty_six_chapter_invitation_screen.dart',
         ).readAsStringSync();
 
-    // Not asserted by searching for the old stub comment: the fix's own
-    // doc comment quotes it, so that check can never fail. What matters
-    // is that the button calls the handler rather than popping inline.
+    // The cancel then wrote a reason the database's CHECK refuses (it
+    // allows 'inactivity', 'invite_expired' and 'user_initiated'), so every
+    // cancel failed. The cancel is driven end to end by
+    // thirty_six_questions/thirty_six_invitation_test.dart; here, the reason
+    // it writes is one the database takes, and the refused one is gone.
     expect(
-      source.contains('onPressed: _cancelling ? null : _cancelInvitation'),
+      source.contains("abandonReason: 'user_initiated'"),
       isTrue,
-      reason: 'the cancel button must invoke the cancel handler',
+      reason: 'the cancel must give a reason the database accepts',
+    );
+    expect(
+      source.contains("'cancelled_by_initiator'"),
+      isFalse,
+      reason: 'the database refuses this reason: the cancel would fail',
     );
 
     // Asserted on the whole call, not just the method name: popping the

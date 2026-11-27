@@ -1,16 +1,26 @@
-// lib/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_invitation_screen.dart
-
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_message.dart';
+import 'package:attune/features/games/platform/shell/game_write_gate.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_introduction_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
-import '../providers/thirty_six_question_providers.dart';
 
+/// A chapter's invitation, in either of its faces: to the partner it was
+/// sent to (Join, Not now), and to the player who sent it (Start
+/// answering, Cancel invitation).
+///
+/// Drawn by the session router, and never navigates forward: a write that
+/// worked has the chapter read again, and the router draws what the
+/// chapter now calls for.
 class ThirtySixChapterInvitationScreen extends ConsumerStatefulWidget {
-  final String sessionId;
-  final int chapter;
-  final bool isInitiator;
-
   const ThirtySixChapterInvitationScreen({
     super.key,
     required this.sessionId,
@@ -18,204 +28,202 @@ class ThirtySixChapterInvitationScreen extends ConsumerStatefulWidget {
     required this.isInitiator,
   });
 
+  final String sessionId;
+
+  /// 1, 2 or 3.
+  final int chapter;
+
+  /// Not trusted, and kept for the route table: it is what the older
+  /// callers pass, and three of them pass true whoever sent the chapter.
+  /// Which face is shown comes from the chapter as read (who sent it).
+  final bool isInitiator;
+
   @override
   ConsumerState<ThirtySixChapterInvitationScreen> createState() =>
       _ThirtySixChapterInvitationScreenState();
 }
 
+/// The control whose write is running.
+enum _Write { join, cancel }
+
 class _ThirtySixChapterInvitationScreenState
-    extends ConsumerState<ThirtySixChapterInvitationScreen> {
-  bool _isLoading = false;
+    extends ConsumerState<ThirtySixChapterInvitationScreen>
+    with
+        ThirtySixLegacyRoute<ThirtySixChapterInvitationScreen>,
+        GameWriteGates<ThirtySixChapterInvitationScreen> {
+  @override
+  String get legacySessionId => widget.sessionId;
 
-  final Map<int, String> _chapterNames = {
-    1: 'Warm Up',
-    2: 'Deeper',
-    3: 'Vulnerable',
-  };
+  /// Join and Cancel invitation, one at a time. Once one went through,
+  /// until the chapter has been read again with data, nothing here takes a
+  /// tap. Drawn again then, and still this screen, the buttons are the
+  /// player's again.
+  late final GameWriteGate _write = writeGate(
+    rereading:
+        () => thirtySixChapterRereading(
+          ProviderScope.containerOf(context, listen: false),
+          widget.sessionId,
+        ),
+  );
 
-  final Map<int, String> _chapterDescriptions = {
-    1: 'The conversation starts here. Let\'s get comfortable together.',
-    2: 'You have warmed up together. Level 2 goes deeper.',
-    3: 'You have gone deeper than most couples do. Level 3 is the most vulnerable.',
-  };
+  /// The landing page's Join failed just before this opened: its failure
+  /// line is shown from the first frame, until Join is tried again.
+  bool _joinFailedBefore = false;
+  bool _opened = false;
 
-  Future<void> _acceptInvitation() async {
-    setState(() => _isLoading = true);
-
-    try {
-      await ref.read(acceptChapterInvitationProvider(widget.sessionId).future);
-
-      if (mounted) {
-        // Navigate to chapter introduction screen
-        context.pushReplacementNamed(
-          'thirtySixChapterIntroduction',
-          extra: (sessionId: widget.sessionId, chapter: widget.chapter),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to accept invitation: $e')),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_opened) return;
+    _opened = true;
+    // About to be replaced: the screen that replaces it says it.
+    if (openedByLegacyRoute) return;
+    final joinFailed = thirtySixJoinFailedProvider(widget.sessionId);
+    if (!ref.read(joinFailed)) return;
+    _joinFailedBefore = true;
+    final container = ProviderScope.containerOf(context, listen: false);
+    // Said once: cleared after this frame (not while the tree is built).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      container.read(joinFailed.notifier).state = false;
+    });
   }
 
-  bool _cancelling = false;
+  Future<void> _join() async {
+    // Read before the first await: the re-read is asked for even if this
+    // screen has gone by then.
+    final container = ProviderScope.containerOf(context, listen: false);
+    final sessionId = widget.sessionId;
+    _joinFailedBefore = false;
+    final joined = await _write.run(() async {
+      final accept = acceptChapterInvitationProvider(sessionId);
+      // Kept for the app run: dropped first, so a Join that failed (or
+      // worked, on an earlier visit) asks the server again instead of
+      // replaying its answer.
+      container.invalidate(accept);
+      await container.read(accept.future);
+    }, control: _Write.join);
+    // Failed: said in place, and nothing is read again.
+    if (joined) refreshThirtySixChapter(container, sessionId);
+  }
 
-  /// Withdraws an invitation the partner has not accepted.
-  ///
-  /// This button used to pop the screen and nothing else -- the body was a
-  /// `// Cancel invitation logic` comment -- so a sent invite could never
-  /// be withdrawn. Worse, the session stayed 'invited', and the next
-  /// attempt to invite was refused because one was already outstanding:
-  /// the user was locked out of the game with no way back.
-  Future<void> _cancelInvitation() async {
-    setState(() => _cancelling = true);
-    try {
-      await ref
+  Future<void> _cancel() async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final sessionId = widget.sessionId;
+    final cancelled = await _write.run(
+      () => container
           .read(thirtySixQuestionRepositoryProvider)
           .updateChapterStatus(
-            sessionId: widget.sessionId,
+            sessionId: sessionId,
             status: 'abandoned',
-            abandonReason: 'cancelled_by_initiator',
-          );
-      if (!mounted) return;
-      Navigator.pop(context);
-    } catch (error) {
-      if (!mounted) return;
-      setState(() => _cancelling = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not cancel the invitation. Please try again.'),
-        ),
-      );
+            // One of the reasons the database's check allows ('inactivity',
+            // 'invite_expired', 'user_initiated'). The reason this button
+            // used to send was refused, so no cancel ever went through.
+            abandonReason: 'user_initiated',
+          ),
+      control: _Write.cancel,
+    );
+    // Failed: said in place, and nothing is read again.
+    if (!cancelled) return;
+    if (!mounted) {
+      refreshThirtySixChapter(container, sessionId);
+      return;
     }
+    // Back to where the player came from. With nowhere to go back to, the
+    // chapter is read again here, and the router shows it has ended.
+    final left = await Navigator.of(context).maybePop();
+    if (!left) refreshThirtySixChapter(container, sessionId);
+  }
+
+  /// Writes nothing: this visit has begun, and the router draws the first
+  /// question.
+  void _startAnswering() {
+    ref.read(gameFeedbackProvider).fire(GameEvent.tap);
+    final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
+    visit.state = visit.state.began();
   }
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final partnerName = ref.watch(partnerNameProvider).valueOrNull ?? 'Partner';
+    // Opened by its older route: about to hand over to the session router,
+    // which shows whatever the chapter calls for.
+    if (openedByLegacyRoute) return const ThirtySixLoadingScreen();
+    // Under the router the chapter has been read: it is what drew this.
+    final chapter =
+        ref
+            .watch(thirtySixChapterSnapshotProvider(widget.sessionId))
+            .valueOrNull;
+    if (chapter == null) return const ThirtySixLoadingScreen();
+    // Never waited for: no name is "your partner".
+    final partnerName = ref.watch(partnerNameProvider).valueOrNull;
+    return chapter.viewerStarted ? _sent(partnerName) : _invited(partnerName);
+  }
 
-    final chapterName =
-        _chapterNames[widget.chapter] ?? 'Chapter ${widget.chapter}';
-    final description = _chapterDescriptions[widget.chapter] ?? '';
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('36 Questions Journey'),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          onPressed: () => Navigator.pop(context),
-        ),
+  Widget _invited(String? partnerName) {
+    final quiet = _write.quiet;
+    final description = thirtySixChapterDescription(widget.chapter);
+    final partner = GameStrings.partnerLabel(partnerName, sentenceStart: true);
+    return ThirtySixScaffold(
+      title: 'Game invite',
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Join is the primary: it shows its own ring.
+          GameWriteStatus(
+            working: false,
+            failed: _write.failed || _joinFailedBefore,
+          ),
+          GamePrimaryButton(
+            label: GameStrings.join,
+            // In, and the chapter being read again: the game is on its way.
+            busy: _write.busy == _Write.join || _write.written,
+            onTap: quiet ? null : _join,
+          ),
+          const SizedBox(height: 12),
+          GameSecondaryButton(
+            label: 'Not now',
+            onTap: quiet ? null : () => Navigator.of(context).maybePop(),
+          ),
+        ],
       ),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment:
-              widget.isInitiator
-                  ? MainAxisAlignment.start
-                  : MainAxisAlignment.center,
-          children: [
-            if (widget.isInitiator) ...[
-              Text(
-                'Invitation sent to $partnerName',
-                style: textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
-              Gap(Spacing.md.h),
-              const Icon(Icons.emoji_people, size: 64),
-              Gap(Spacing.md.h),
-              Text(
-                'Waiting for $partnerName to accept\nChapter $widget.chapter: $chapterName',
-                textAlign: TextAlign.center,
-                style: textTheme.bodyMedium,
-              ),
-              Gap(Spacing.sm.h),
-              Text(
-                'This invitation expires in 48 hours.',
-                style: textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurface.withOpacity(0.5),
-                ),
-              ),
-              Gap(Spacing.xl.h),
-              AppButton(
-                label: _cancelling ? 'Cancelling…' : 'Cancel invitation',
-                onPressed: _cancelling ? null : _cancelInvitation,
-                size: ButtonSize.medium,
-                customColor: colorScheme.surfaceContainerHighest,
-                textColor: colorScheme.error,
-              ),
-            ] else ...[
-              Text(
-                '$partnerName invited you to continue\nthe 36 Questions Journey',
-                textAlign: TextAlign.center,
-                style: textTheme.headlineSmall,
-              ),
-              Gap(Spacing.md.h),
-              const Icon(Icons.emoji_people, size: 64),
-              Gap(Spacing.md.h),
-              Container(
-                padding: EdgeInsets.all(Spacing.md.w),
-                decoration: BoxDecoration(
-                  color: colorScheme.primary.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      'Chapter $widget.chapter: $chapterName',
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Gap(Spacing.sm.h),
-                    Text(
-                      description,
-                      style: textTheme.bodyMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    Gap(Spacing.sm.h),
-                    Text(
-                      '~20 minutes',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withOpacity(0.6),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Gap(Spacing.xl.h),
-              Row(
-                children: [
-                  Expanded(
-                    child: AppButton(
-                      label: 'Maybe later',
-                      onPressed: () => Navigator.pop(context),
-                      size: ButtonSize.medium,
-                      customColor: colorScheme.surfaceContainerHighest,
-                      textColor: colorScheme.onSurface,
-                    ),
-                  ),
-                  Gap(Spacing.md.w),
-                  Expanded(
-                    child: AppButton(
-                      label: 'Continue →',
-                      onPressed: _isLoading ? null : _acceptInvitation,
-                      size: ButtonSize.medium,
-                      isLoading: _isLoading,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ],
-        ),
+      child: GameMessage(
+        icon: Icons.mail_outline_rounded,
+        title:
+            '$partner invited you to ${thirtySixChapterTitle(widget.chapter)}',
+        message: description.isEmpty ? null : description,
+        below: const ThirtySixChapterLength(),
+      ),
+    );
+  }
+
+  Widget _sent(String? partnerName) {
+    final quiet = _write.quiet;
+    return ThirtySixScaffold(
+      title: 'Invitation sent',
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Cancel invitation is the quieter button: the ring is here.
+          GameWriteStatus(working: quiet, failed: _write.failed),
+          GamePrimaryButton(
+            label: 'Start answering',
+            onTap: quiet ? null : _startAnswering,
+          ),
+          const SizedBox(height: 12),
+          GameSecondaryButton(
+            label: 'Cancel invitation',
+            onTap: quiet ? null : _cancel,
+          ),
+        ],
+      ),
+      child: GameMessage(
+        icon: Icons.send_rounded,
+        title: 'Invitation sent to ${GameStrings.partnerLabel(partnerName)}',
+        message:
+            '${thirtySixChapterTitle(widget.chapter)}. This invitation '
+            'expires in 48 hours. You can start answering now.',
+        below: const GameWaitingMark(),
       ),
     );
   }
