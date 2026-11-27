@@ -11,7 +11,6 @@ import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
-import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_chapter_answers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
@@ -62,30 +61,14 @@ class _ThirtySixChapterHistoryScreenState
   /// read again with data, no bin takes a tap.
   late final GameWriteGate _remove = writeGate(
     rereading:
-        () => gameRereading(
-          ProviderScope.containerOf(
-            context,
-            listen: false,
-          ).read(thirtySixChapterAnswersProvider(widget.sessionId)),
+        () => thirtySixChapterRereading(
+          ProviderScope.containerOf(context, listen: false),
+          widget.sessionId,
         ),
   );
 
   /// The answer last asked to be removed: a failure is said under it.
   String? _asked;
-
-  bool _settleScheduled = false;
-
-  /// The removal's gate opens once the chapter is back with data. This
-  /// screen is its own route and is never drawn again from above, so it
-  /// settles the gate itself, after the frame that drew the data.
-  void _settleLater() {
-    if (_settleScheduled) return;
-    _settleScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _settleScheduled = false;
-      if (mounted) _remove.settle();
-    });
-  }
 
   Future<void> _removeAnswer(String answerId, String? partnerName) async {
     // Read before the first await: the re-read is asked for even if this
@@ -110,12 +93,9 @@ class _ThirtySixChapterHistoryScreenState
     // Failed: said under the answer, and nothing is read again. Declined:
     // as it was.
     if (!removed) return;
-    // Read again here, and in the game under this screen, if it is there:
-    // it shows the viewer's answer too.
-    gameWriteLanded(container, sessionId, [
-      thirtySixChapterAnswersProvider(sessionId),
-      thirtySixChapterSnapshotProvider(sessionId),
-    ]);
+    // Read again: the one read of the chapter, here and in the game under
+    // this screen, if it is there (it shows the viewer's answer too).
+    refreshThirtySixChapter(container, sessionId);
   }
 
   /// Remove your answer? True to remove. A second tap on either answer
@@ -170,19 +150,13 @@ class _ThirtySixChapterHistoryScreenState
     // after a removal, a re-read that fails is the error screen.
     return GameSessionGate(
       sessionId: sessionId,
-      // Its own read of the chapter, not the router's: see
-      // thirtySixChapterAnswersProvider.
-      reads: [thirtySixChapterAnswersProvider(sessionId)],
+      // The router's read of the chapter: the gate drops it after its
+      // first frame, so opening over the game under it is safe, and one
+      // read does for both.
+      reads: [thirtySixChapterSnapshotProvider(sessionId)],
       // A failed read is kept for the rest of the app run: Try again drops
       // the chapter, and the relationship and name read with it.
-      // The game under this screen, if it is there, read its own copy again
-      // after the removal: it is dropped too, so one Try again does for
-      // both.
-      retryAlso: [
-        currentRelationshipIdProvider,
-        partnerNameProvider,
-        thirtySixChapterSnapshotProvider(sessionId),
-      ],
+      retryAlso: [currentRelationshipIdProvider, partnerNameProvider],
       signedIn: userId != null,
       loading: (_) => const ThirtySixLoadingScreen(),
       signIn:
@@ -206,10 +180,12 @@ class _ThirtySixChapterHistoryScreenState
     // Never waited for: no name is "your partner".
     final partnerName = gate.watch(partnerNameProvider).valueOrNull;
     return gate.when(
-      thirtySixChapterAnswersProvider(widget.sessionId),
+      thirtySixChapterSnapshotProvider(widget.sessionId),
       data: (chapter) {
-        // Any data may be the removal's re-read.
-        if (_remove.written) _settleLater();
+        // Any data may be the removal's re-read. This screen is its own
+        // route and is never drawn again from above: the removal's gate is
+        // settled after the frame that drew the data.
+        if (_remove.written) settleGatesAfterFrame();
         if (chapter == null) {
           return ThirtySixStatusScreen(
             icon: Icons.search_off_rounded,

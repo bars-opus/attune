@@ -119,10 +119,32 @@ class GameWriteGate {
 /// otherwise look at the old session's read.
 ///
 /// A screen that is its own route and stays on screen is never rebuilt
-/// from above: it calls [GameWriteGate.settle] itself, from a listener of
+/// from above: it calls [settleGatesAfterFrame] from the build that drew
+/// the re-read's data, or [GameWriteGate.settle] itself from a listener of
 /// the read it stands on.
 mixin GameWriteGates<T extends StatefulWidget> on State<T> {
   final List<GameWriteGate> _gates = [];
+
+  bool _settleScheduled = false;
+
+  /// For a screen that is its own route and is never drawn again from
+  /// above: call from the build that drew the re-read's data. Every gate of
+  /// this screen is settled after that frame; called many times in a frame,
+  /// it settles once; gone by then, nothing happens.
+  ///
+  /// After the frame, not now: a gate that opens redraws the screen, and a
+  /// build cannot.
+  void settleGatesAfterFrame() {
+    if (_settleScheduled) return;
+    _settleScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _settleScheduled = false;
+      if (!mounted) return;
+      for (final gate in _gates) {
+        gate.settle();
+      }
+    });
+  }
 
   /// A gate for one of this screen's writes. Make each once (a `late final`
   /// field), never in build.

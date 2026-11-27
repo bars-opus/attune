@@ -170,7 +170,6 @@ class _ThirtySixSessionRouterScreenState
   /// Asked for while the chapter was drawn; started on the next frame.
   bool _repairAsked = false;
   bool _repairStarted = false;
-  bool _settleScheduled = false;
 
   /// Loading is drawn, whatever the chapter reads as: the repair is asked
   /// for, running, or has worked and its re-read is not yet back with data.
@@ -226,18 +225,6 @@ class _ThirtySixSessionRouterScreenState
     // could not be found. Nothing is read again.
     if (!repaired) return;
     refreshThirtySixChapter(container, sessionId);
-  }
-
-  /// The repair's gate opens once the chapter is back with data. This
-  /// screen is its own route and is never drawn again from above, so it
-  /// settles the gate itself, after the frame that drew the data.
-  void _settleRepairLater() {
-    if (_settleScheduled) return;
-    _settleScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _settleScheduled = false;
-      if (mounted) _repair.settle();
-    });
   }
 
   @override
@@ -335,8 +322,10 @@ class _ThirtySixSessionRouterScreenState
         if (inPlay && chapter.rounds.isEmpty && !_repairAsked) {
           _askRepair(chapter);
         }
-        // Any data may be the repair's re-read.
-        if (_repair.written) _settleRepairLater();
+        // Any data may be the repair's re-read. This screen is its own
+        // route and is never drawn again from above: the repair's gate is
+        // settled after the frame that drew the data.
+        if (_repair.written) settleGatesAfterFrame();
         if (_repairHolds) return const ThirtySixLoadingScreen();
         // Repaired and still no rounds, or the repair failed: not found.
 

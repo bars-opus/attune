@@ -7,6 +7,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
+import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
@@ -60,14 +61,6 @@ class _ThirtySixJourneyOverviewScreenState
   /// Asks once and ends once.
   final GameLeaveGate _leave = GameLeaveGate();
 
-  /// Every read has come back since this screen opened: until then it is
-  /// loading, never the last visit's journey.
-  bool _settled = false;
-
-  /// A read since this screen opened has brought data: a re-read the
-  /// player did not cause that fails keeps the journey on screen.
-  bool _shown = false;
-
   /// The journey was ended from here with nowhere to go back to, and is
   /// being read again: nothing takes a tap, and a re-read that fails is
   /// the error with Try again.
@@ -84,18 +77,6 @@ class _ThirtySixJourneyOverviewScreenState
   bool _opening = false;
 
   @override
-  void initState() {
-    super.initState();
-    // Every read is kept for the app run: opened again, the journey is read
-    // again. Through the container: the ref cannot be used before
-    // initState has finished.
-    final container = ProviderScope.containerOf(context, listen: false);
-    for (final read in _readsOf(widget.journeyId)) {
-      container.invalidate(read);
-    }
-  }
-
-  @override
   void onRouteResumed() {
     _opening = false;
     if (!_away) return;
@@ -107,12 +88,6 @@ class _ThirtySixJourneyOverviewScreenState
     for (final read in _readsOf(widget.journeyId)) {
       ref.invalidate(read);
     }
-  }
-
-  void _retry() {
-    _reread();
-    ref.invalidate(currentRelationshipIdProvider);
-    ref.invalidate(partnerNameProvider);
   }
 
   void _openAnswers(String sessionId, int chapter) {
@@ -181,14 +156,13 @@ class _ThirtySixJourneyOverviewScreenState
     // Back to where the player came from, by this screen's own route (a
     // sheet opened again while the end ran is closed, never taken for the
     // way back). With nowhere to go back to, the journey is read again
-    // here, and shows that it has ended.
+    // here, and shows that it has ended: marked, so a re-read that fails
+    // is the gate's error with Try again.
     leaveGameByItsRoute(
       context,
       reread: () {
         if (mounted) setState(() => _ending = true);
-        for (final read in _readsOf(journeyId)) {
-          container.invalidate(read);
-        }
+        gameWriteLanded(container, journeyId, _readsOf(journeyId));
       },
     );
   }
@@ -196,49 +170,83 @@ class _ThirtySixJourneyOverviewScreenState
   @override
   Widget build(BuildContext context) {
     final journeyId = widget.journeyId;
-    // One of the couple's sessions changed (the partner joined, invited,
-    // or ended the journey): read again, keeping the journey on screen.
-    ref.listen<AsyncValue<void>>(gameSessionEventsProvider, (_, next) {
-      if (next is AsyncData) _reread();
-    });
     // Watched here, so the invitation's question names the partner. Never
     // waited for: no name is "your partner".
     final partnerName = ref.watch(partnerNameProvider).valueOrNull;
-    final journeyRead = ref.watch(thirtySixJourneyProvider(journeyId));
-    final chaptersRead = ref.watch(journeyChaptersProvider(journeyId));
-    final completedRead = ref.watch(
-      thirtySixCompletedChaptersProvider(journeyId),
+
+    // The gate holds the rules of the reads: read again when this screen
+    // opens, whenever one of the couple's sessions changes (the partner
+    // joined, invited, or ended the journey), and by Try again; the last
+    // screen kept over a refresh the player did not cause; and after the
+    // journey was ended from here, a re-read that fails is the error.
+    return GameSessionGate(
+      key: ValueKey(journeyId),
+      sessionId: journeyId,
+      live: gameSessionEventsProvider,
+      reads: _readsOf(journeyId),
+      // A failed read is kept for the rest of the app run: Try again drops
+      // the journey, and the relationship and name read with it.
+      retryAlso: [currentRelationshipIdProvider, partnerNameProvider],
+      signedIn: true,
+      loading: (_) => const ThirtySixLoadingScreen(),
+      signIn:
+          (_) => const ThirtySixStatusScreen(
+            icon: Icons.lock_outline_rounded,
+            title: GameStrings.signInToContinue,
+          ),
+      error:
+          (_, retry, busy) => ThirtySixStatusScreen(
+            icon: Icons.cloud_off_rounded,
+            title: GameStrings.somethingWentWrong,
+            actionLabel: GameStrings.tryAgain,
+            onAction: retry,
+            busy: busy,
+          ),
+      builder: (_, gate) => _gated(gate, partnerName),
     );
-    final reads = <AsyncValue<Object?>>[
-      journeyRead,
-      chaptersRead,
-      completedRead,
-    ];
-    final loading = reads.any((read) => read.isLoading);
-    final failed = reads.any((read) => read.hasError);
+  }
 
-    if (!_settled) {
-      if (loading) return const ThirtySixLoadingScreen();
-      _settled = true;
-    }
-    if (failed && (!_shown || _ending)) {
-      return ThirtySixStatusScreen(
-        icon: Icons.cloud_off_rounded,
-        title: GameStrings.somethingWentWrong,
-        actionLabel: GameStrings.tryAgain,
-        onAction: _retry,
-        busy: loading,
-      );
-    }
-    if (!reads.every((read) => read.hasValue)) {
-      return const ThirtySixLoadingScreen();
-    }
-    if (!loading) {
-      _shown = true;
-      _ending = false;
+  Widget _gated(GameGate gate, String? partnerName) {
+    final journeyId = widget.journeyId;
+    return gate.when(
+      thirtySixJourneyProvider(journeyId),
+      data:
+          (journey) => gate.when(
+            journeyChaptersProvider(journeyId),
+            data:
+                (chapters) => gate.when(
+                  thirtySixCompletedChaptersProvider(journeyId),
+                  data:
+                      (completed) => _screen(
+                        gate,
+                        journey,
+                        chapters,
+                        completed,
+                        partnerName,
+                      ),
+                ),
+          ),
+    );
+  }
+
+  Widget _screen(
+    GameGate gate,
+    ThirtySixQuestionJourney? journey,
+    List<ThirtySixQuestionChapter> chapters,
+    Map<int, String> completed,
+    String? partnerName,
+  ) {
+    final journeyId = widget.journeyId;
+    // Ended from here: quiet until every read is back with data.
+    if (_ending) {
+      final rereading = [
+        gate.watch(thirtySixJourneyProvider(journeyId)),
+        gate.watch(journeyChaptersProvider(journeyId)),
+        gate.watch(thirtySixCompletedChaptersProvider(journeyId)),
+      ].any(gameRereading);
+      if (!rereading) _ending = false;
     }
 
-    final journey = journeyRead.value;
     if (journey == null) {
       return ThirtySixStatusScreen(
         icon: Icons.search_off_rounded,
@@ -247,8 +255,6 @@ class _ThirtySixJourneyOverviewScreenState
         onAction: () => Navigator.of(context).maybePop(),
       );
     }
-    final chapters = chaptersRead.value!;
-    final completed = completedRead.value!;
 
     final screen = ThirtySixScaffold(
       title: 'Your journey',

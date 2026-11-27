@@ -471,6 +471,8 @@ void main() {
       await tester.pumpWidget(
         await host(thirtySixRouter(), overrides: routerOverrides()),
       );
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       // As the real provider does when its channel subscribes, just after
       // the screen's own read.
       calls.snapshots['s1'] = thirtySixSnapshot(

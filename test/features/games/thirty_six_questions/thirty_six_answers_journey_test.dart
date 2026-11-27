@@ -117,6 +117,9 @@ void main() {
         overrides: overrides(partnerName: partnerName),
       ),
     );
+    // The gate asks for its read after its first frame: the live event
+    // lands just after that opening read.
+    await tester.pump();
     live.fire();
     await tester.pumpAndSettle();
   }
@@ -143,6 +146,8 @@ void main() {
       await tester.tap(find.text(openYourJourneyLabel));
       await tester.pump();
     }
+    // The gate asks for its reads after its first frame.
+    await tester.pump();
     // As on a phone: the couple's events speak just after Your journey's
     // opening read.
     journey.event();
@@ -1141,7 +1146,7 @@ void main() {
       expect(find.byType(ThirtySixChapterInvitationScreen), findsOneWidget);
     });
 
-    testWidgets('a removal over the chapter\'s end whose re-reads both fail: '
+    testWidgets('a removal over the chapter\'s end whose re-read fails: '
         'one Try again, and the end is there to go back to', (tester) async {
       journey.journey = thirtySixJourneyWith();
       journey.chapters = [thirtySixJourneySession('s1', 1, 'active')];
@@ -1158,8 +1163,8 @@ void main() {
                 ),
       );
       stubThirtySixReflections(repository);
-      // The answers' read and the game's under it.
-      stubRemove(then: () => calls.failReads = 2);
+      // The one read of the chapter, the answers' and the game's under it.
+      stubRemove(then: () => calls.failReads = 1);
       await pumpJourney(tester);
       await tester.tap(rowOf('Chapter 1: Warm Up'));
       await tester.pumpAndSettle();

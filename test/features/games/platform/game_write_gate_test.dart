@@ -355,6 +355,145 @@ void main() {
       expect(find.text('open'), findsOneWidget);
       expect(find.text('B open'), findsOneWidget);
     });
+
+    // A screen that is its own route: drawn again by what it reads, never
+    // from above.
+    late ValueNotifier<int> redraw;
+    late int settleCalls;
+    late int asked;
+    late int settles;
+    late List<String> drawn;
+
+    Future<void> pumpOwnRoute(WidgetTester tester, {int calls = 1}) async {
+      redraw = ValueNotifier(0);
+      addTearDown(redraw.dispose);
+      settleCalls = calls;
+      asked = 0;
+      settles = 0;
+      drawn = [];
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: ValueListenableBuilder<bool>(
+                valueListenable: shown,
+                builder:
+                    (context, open, _) =>
+                        open
+                            ? _OwnRouteProbe(
+                              write: () => write(),
+                              rereading: () {
+                                settles++;
+                                return gameRereading(reread);
+                              },
+                              redraw: redraw,
+                              settleCalls: () => settleCalls,
+                              onAsked: () => asked++,
+                              drawn: drawn,
+                            )
+                            : const Text('away'),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('settleGatesAfterFrame opens a written gate after the frame '
+        'that drew the data', (tester) async {
+      reread = const AsyncLoading<Object?>();
+      await pumpOwnRoute(tester);
+      await tester.tap(find.text('Write'));
+      await tester.pumpAndSettle();
+      expect(calls, 1);
+      expect(find.text('quiet'), findsOneWidget);
+
+      // The control: the data is in, and nothing has drawn the screen.
+      reread = const AsyncData<Object?>('the game');
+      await tester.pump();
+      expect(find.text('quiet'), findsOneWidget);
+
+      // What it reads draws it again, and that build asks: quiet inside
+      // the build, open after its frame.
+      final askedBefore = asked;
+      redraw.value++;
+      await tester.pump();
+      expect(asked, askedBefore + 1);
+      expect(drawn.last, 'quiet');
+      expect(tester.takeException(), isNull);
+      await tester.pump();
+      expect(find.text('open'), findsOneWidget);
+      expect(drawn.last, 'open');
+
+      await tester.tap(find.text('Write'));
+      await tester.pumpAndSettle();
+      expect(calls, 2);
+    });
+
+    testWidgets('called twice in one build it settles once', (tester) async {
+      // Still being read: each settle looks at the read, and stays shut.
+      reread = const AsyncLoading<Object?>();
+      await pumpOwnRoute(tester, calls: 2);
+      await tester.tap(find.text('Write'));
+      await tester.pumpAndSettle();
+      expect(find.text('quiet'), findsOneWidget);
+
+      final askedBefore = asked;
+      final settlesBefore = settles;
+      redraw.value++;
+      await tester.pump();
+      expect(asked, askedBefore + 2);
+      expect(settles, settlesBefore + 1);
+      expect(find.text('quiet'), findsOneWidget);
+
+      // With data, the next build's two calls open it once.
+      reread = const AsyncData<Object?>('the game');
+      redraw.value++;
+      await tester.pump();
+      expect(settles, settlesBefore + 2);
+      await tester.pump();
+      expect(find.text('open'), findsOneWidget);
+    });
+
+    testWidgets('the screen gone before the frame ends: nothing throws', (
+      tester,
+    ) async {
+      reread = const AsyncLoading<Object?>();
+      await pumpOwnRoute(tester);
+      await tester.tap(find.text('Write'));
+      await tester.pumpAndSettle();
+      expect(find.text('quiet'), findsOneWidget);
+
+      reread = const AsyncData<Object?>('the game');
+      final askedBefore = asked;
+      final settlesBefore = settles;
+      goneBeforeTheFrameEnds(tester, shown);
+      redraw.value++;
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      // The control: the build asked, in the frame it went.
+      expect(asked, askedBefore + 1);
+      expect(find.text('away'), findsOneWidget);
+      // Nothing was settled for a screen that has gone.
+      expect(settles, settlesBefore);
+
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+  });
+}
+
+/// Takes [shown] away inside the frame about to be drawn: from a post-frame
+/// callback added before that frame, so it runs ahead of every callback the
+/// frame itself adds, and with the tree rebuilt and finalized at once, so a
+/// widget the frame drew is gone before its own callbacks run.
+void goneBeforeTheFrameEnds(WidgetTester tester, ValueNotifier<bool> shown) {
+  tester.binding.addPostFrameCallback((_) {
+    shown.value = false;
+    final owner = tester.binding.buildOwner!;
+    owner.buildScope(tester.binding.rootElement!);
+    owner.finalizeTree();
   });
 }
 
@@ -450,6 +589,71 @@ class _ScreenProbeState extends State<_ScreenProbe>
         ),
         Text(gate.quiet ? 'quiet' : 'open'),
         Text(second.quiet ? 'B quiet' : 'B open'),
+      ],
+    );
+  }
+}
+
+/// A screen that is its own route, as a game's router is: never drawn again
+/// from above. A builder inside it -- where a session gate's data callback
+/// sits -- is drawn again by [redraw], and while the write is written asks
+/// [settleCalls] times for the gates to be settled after the frame.
+class _OwnRouteProbe extends StatefulWidget {
+  const _OwnRouteProbe({
+    required this.write,
+    required this.rereading,
+    required this.redraw,
+    required this.settleCalls,
+    required this.onAsked,
+    required this.drawn,
+  });
+
+  final Future<void> Function() write;
+  final bool Function() rereading;
+  final Listenable redraw;
+  final int Function() settleCalls;
+  final VoidCallback onAsked;
+
+  /// What each build of the inner builder drew.
+  final List<String> drawn;
+
+  @override
+  State<_OwnRouteProbe> createState() => _OwnRouteProbeState();
+}
+
+class _OwnRouteProbeState extends State<_OwnRouteProbe>
+    with GameWriteGates<_OwnRouteProbe> {
+  late final GameWriteGate gate = writeGate(
+    rereading: () {
+      // Through the screen's own context, as a game's screen reads its
+      // container: a screen that has gone cannot.
+      ProviderScope.containerOf(context, listen: false);
+      return widget.rereading();
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TextButton(
+          onPressed: () => gate.run(widget.write),
+          child: const Text('Write'),
+        ),
+        ListenableBuilder(
+          listenable: widget.redraw,
+          builder: (context, _) {
+            if (gate.written) {
+              for (var i = 0; i < widget.settleCalls(); i++) {
+                widget.onAsked();
+                settleGatesAfterFrame();
+              }
+            }
+            final text = gate.quiet ? 'quiet' : 'open';
+            widget.drawn.add(text);
+            return Text(text);
+          },
+        ),
       ],
     );
   }

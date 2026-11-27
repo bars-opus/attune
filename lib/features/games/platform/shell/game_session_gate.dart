@@ -53,7 +53,11 @@ bool gameRereading(AsyncValue<Object?> read) => read.isLoading || read.hasError;
 ///
 /// - Opened, it drops [reads], so a game opened again in the same app run
 ///   is read again; until that read is in, the screen is [loading], never
-///   the last visit's.
+///   the last visit's. It drops them after its first frame, never while
+///   the tree is building (another gate watching the same read would be
+///   marked to build in the middle of a build), and draws [loading] in
+///   that frame without calling [builder]: nothing is watched before it
+///   has been dropped.
 /// - On every live event of the session it drops [reads] again; while that
 ///   is read, the screen stays, and if it fails, the screen stays with
 ///   whatever was typed into it.
@@ -70,6 +74,7 @@ class GameSessionGate extends ConsumerStatefulWidget {
     required this.sessionId,
     required this.reads,
     this.retryAlso = const [],
+    this.live,
     required this.signedIn,
     required this.loading,
     required this.signIn,
@@ -77,7 +82,15 @@ class GameSessionGate extends ConsumerStatefulWidget {
     required this.builder,
   });
 
+  /// What a write is marked under (markGameWriteLanded) and, by default,
+  /// whose live events drop [reads]: a session's id -- or, for a screen
+  /// whose reads are keyed by something else (a journey), that id, with
+  /// [live] given.
   final String sessionId;
+
+  /// What tells the gate the game has moved: each change drops [reads].
+  /// Null: gameSessionLiveProvider(sessionId).
+  final ProviderListenable<AsyncValue<void>>? live;
 
   /// The cached reads the screen stands on: dropped when the gate opens, on
   /// every live event of the session, and by Try again.
@@ -152,17 +165,24 @@ class _GameSessionGateState extends ConsumerState<GameSessionGate>
   /// equal to itself however often it is made.
   final Map<ProviderListenable<Object?>, _ReadFlags> _flags = {};
 
+  /// The reads have been dropped since the gate opened. Until then the
+  /// builder is not called: no read is watched, so none is settled on the
+  /// last visit's value, and a cold open asks once.
+  bool _asked = false;
+
   @override
   void initState() {
     super.initState();
     // Every read is kept for the app run, and the live update only reaches
     // a screen that is there: opened again, the game is read again, or the
-    // player meets where it stood when they left. Through the container:
-    // the gate's own ref cannot be used before initState has finished.
-    final container = ProviderScope.containerOf(context, listen: false);
-    for (final read in widget.reads) {
-      container.invalidate(read);
-    }
+    // player meets where it stood when they left. After the first frame,
+    // never while the tree is building: another gate mounted over the same
+    // read would be marked to build in the middle of a build.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _dropReads();
+      setState(() => _asked = true);
+    });
   }
 
   void _dropReads() {
@@ -243,8 +263,14 @@ class _GameSessionGateState extends ConsumerState<GameSessionGate>
     // Reads the game again whenever the partner acts. Without it, a player
     // waiting on their turn saw nothing until they tapped something --
     // which in a turn-based game is most of the time.
-    ref.listen(gameSessionLiveProvider(sessionId), (_, _) => _dropReads());
-    ref.watch(gameSessionLiveProvider(sessionId));
+    final live = widget.live;
+    if (live == null) {
+      ref.listen(gameSessionLiveProvider(sessionId), (_, _) => _dropReads());
+      ref.watch(gameSessionLiveProvider(sessionId));
+    } else {
+      ref.listen(live, (_, _) => _dropReads());
+      ref.watch(live);
+    }
     // A write of the player's worked and the game is being read again
     // because of it: until that read has landed, a failure of it is the
     // error screen with Try again, not the screen the write was made from
@@ -258,6 +284,7 @@ class _GameSessionGateState extends ConsumerState<GameSessionGate>
     });
 
     if (!widget.signedIn) return widget.signIn(context);
+    if (!_asked) return widget.loading(context);
     return widget.builder(context, this);
   }
 }

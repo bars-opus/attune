@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +37,7 @@ void main() {
 
   // What the gate drew.
   late int builds;
+  late int loadings;
   late ValueNotifier<bool> shown;
 
   setUp(() {
@@ -49,6 +51,7 @@ void main() {
     holdSecond = null;
     extraReads = 0;
     builds = 0;
+    loadings = 0;
     shown = ValueNotifier(true);
 
     first = FutureProvider<String>((ref) async {
@@ -78,6 +81,7 @@ void main() {
     bool signedIn = true,
     List<ProviderOrFamily> Function()? reads,
     List<ProviderOrFamily> Function()? retryAlso,
+    ProviderListenable<AsyncValue<void>>? ownLive,
     Widget Function(BuildContext context, GameGate gate)? builder,
   }) async {
     useSurface(tester, phone);
@@ -94,8 +98,12 @@ void main() {
                           sessionId: sessionId,
                           reads: reads?.call() ?? [first],
                           retryAlso: retryAlso?.call() ?? [extraFamily],
+                          live: ownLive,
                           signedIn: signedIn,
-                          loading: (_) => const Text('loading'),
+                          loading: (_) {
+                            loadings++;
+                            return const Text('loading');
+                          },
                           signIn: (_) => const Text('sign in'),
                           error:
                               (_, retry, busy) => Column(
@@ -315,6 +323,8 @@ void main() {
     holdSecond = held;
     shown.value = true;
     await tester.pump();
+    // The gate's first frame asks for nothing: one frame more.
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(reads, 2);
     expect(secondReads, 2);
@@ -427,6 +437,8 @@ void main() {
       builder:
           (context, gate) => gate.when(other, data: (value) => Text(value)),
     );
+    // The builder is first called in the frame after the gate's first.
+    await tester.pump();
     final error = tester.takeException();
     expect(error, isA<AssertionError>());
     expect('$error', contains('reads'));
@@ -446,5 +458,175 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('for s1'), findsOneWidget);
+  });
+
+  testWidgets('a second gate opened over a read another mounted gate watches '
+      'builds with no exception', (tester) async {
+    // The probe that found it (phase 3b's final review, F4): a gate that
+    // dropped its reads while the tree was building marked the gate
+    // already watching them to build in the middle of a build.
+    final second = ValueNotifier<bool>(false);
+    addTearDown(second.dispose);
+    final loadingsOf = {'A': 0, 'B': 0};
+    Widget gate(String name) => GameSessionGate(
+      sessionId: sessionId,
+      reads: [first],
+      signedIn: true,
+      loading: (_) {
+        loadingsOf[name] = loadingsOf[name]! + 1;
+        return Text('$name loading');
+      },
+      signIn: (_) => Text('$name sign in'),
+      error: (_, __, ___) => Text('$name error'),
+      builder: (_, gate) => gate.when(first, data: (value) => Text('$name $value')),
+    );
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameHost(
+        Scaffold(
+          body: ValueListenableBuilder<bool>(
+            valueListenable: second,
+            builder:
+                (context, open, _) =>
+                    Column(children: [gate('A'), if (open) gate('B')]),
+          ),
+        ),
+        prefs: await testPrefs(),
+        reduceMotion: true,
+        overrides: [live.override],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('A one'), findsOneWidget);
+    expect(reads, 1);
+    final aLoadingsBefore = loadingsOf['A']!;
+
+    // Whatever the read answers next, A is not to show loading for it.
+    answer = 'two';
+    second.value = true;
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.text('B loading'), findsOneWidget);
+    expect(find.text('A one'), findsOneWidget);
+    expect(find.text('A loading'), findsNothing);
+
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('A two'), findsOneWidget);
+    expect(find.text('B two'), findsOneWidget);
+    // One read for the two gates.
+    expect(reads, 2);
+    // A kept its screen through the read B asked for.
+    expect(loadingsOf['A'], aLoadingsBefore);
+  });
+
+  testWidgets('the first frame asks for nothing: a cold open reads once', (
+    tester,
+  ) async {
+    await pumpGate(tester);
+    // The first frame: nothing has been read, and loading is drawn.
+    expect(reads, 0);
+    expect(builds, 0);
+    expect(find.text('loading'), findsOneWidget);
+
+    await tester.pumpAndSettle();
+    expect(find.text('one'), findsOneWidget);
+    expect(reads, 1);
+    expect(builds, greaterThan(0));
+  });
+
+  testWidgets('a read is not settled before it was asked: the last visit\'s '
+      'error is loading, not the error screen', (tester) async {
+    fail = true;
+    await pumpGate(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('error'), findsOneWidget);
+
+    shown.value = false;
+    await tester.pumpAndSettle();
+    expect(find.text('away'), findsOneWidget);
+
+    // Back, in the same container: the read still holds the last visit's
+    // error.
+    fail = false;
+    shown.value = true;
+    await tester.pump();
+    expect(find.text('loading'), findsOneWidget);
+    expect(find.text('error'), findsNothing);
+
+    await tester.pumpAndSettle();
+    expect(find.text('one'), findsOneWidget);
+    expect(find.text('error'), findsNothing);
+  });
+
+  testWidgets('gone before its first frame ended: nothing is dropped and '
+      'nothing throws', (tester) async {
+    shown.value = false;
+    await pumpGate(tester);
+    expect(find.text('away'), findsOneWidget);
+
+    // Put in the tree, and taken out again before its first frame ends.
+    goneBeforeTheFrameEnds(tester, shown);
+    shown.value = true;
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    // The control: the gate was there in that frame, and drew loading.
+    expect(loadings, 1);
+    expect(find.text('away'), findsOneWidget);
+    expect(reads, 0);
+
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(reads, 0);
+  });
+
+  testWidgets('with a live stream of its own, its events drop the reads and '
+      'the session\'s do not', (tester) async {
+    // What tells a screen keyed by something else (a journey) that the
+    // game has moved: driven by the test.
+    final events = StreamController<void>.broadcast();
+    addTearDown(events.close);
+    final own = StreamProvider<void>((ref) => events.stream);
+    await pumpGate(tester, ownLive: own);
+    await tester.pumpAndSettle();
+    expect(find.text('one'), findsOneWidget);
+    expect(reads, 1);
+
+    answer = 'two';
+    events.add(null);
+    await tester.pumpAndSettle();
+    expect(reads, 2);
+    expect(find.text('two'), findsOneWidget);
+    // Every event, not only the first.
+    events.add(null);
+    await tester.pumpAndSettle();
+    expect(reads, 3);
+
+    // The session's own event lands (counted here), and reads nothing.
+    var sessionEvents = 0;
+    final container = containerOf(tester);
+    final heard = container.listen(
+      gameSessionLiveProvider(sessionId),
+      (_, __) => sessionEvents++,
+    );
+    addTearDown(heard.close);
+    live.fire();
+    await tester.pumpAndSettle();
+    expect(sessionEvents, greaterThan(0));
+    expect(reads, 3);
+    expect(find.text('two'), findsOneWidget);
+  });
+}
+
+/// Takes [shown] away inside the frame about to be drawn: from a post-frame
+/// callback added before that frame, so it runs ahead of every callback the
+/// frame itself adds, and with the tree rebuilt and finalized at once, so a
+/// widget put in by that frame is gone before its own callbacks run.
+void goneBeforeTheFrameEnds(WidgetTester tester, ValueNotifier<bool> shown) {
+  tester.binding.addPostFrameCallback((_) {
+    shown.value = false;
+    final owner = tester.binding.buildOwner!;
+    owner.buildScope(tester.binding.rootElement!);
+    owner.finalizeTree();
   });
 }
