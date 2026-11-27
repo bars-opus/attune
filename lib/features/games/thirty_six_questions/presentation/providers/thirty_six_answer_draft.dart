@@ -1,3 +1,4 @@
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -53,3 +54,15 @@ final thirtySixAnswerDraftProvider =
     StateProvider.family<ThirtySixAnswerDraft?, String>(
       (ref, sessionId) => null,
     );
+
+/// Who is signed in at the moment it is called: the client's account,
+/// asked each time.
+///
+/// Not the game's currentUserIdProvider: that reads the account once and
+/// keeps it for the app run, so after a sign-out and a sign-in it still
+/// names the first account (the bug opinion_providers.dart documents for
+/// its own copy). A draft stamped or checked with it would reach the
+/// partner who signs in next on the same phone.
+final thirtySixSignedInNowProvider = Provider<String? Function()>((ref) {
+  return () => ref.read(supabaseClientProvider).auth.currentUser?.id;
+});

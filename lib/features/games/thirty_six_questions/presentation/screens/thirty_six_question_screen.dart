@@ -159,6 +159,17 @@ class _ThirtySixQuestionScreenState
   double _coachRoomHeight = _coachRoom;
   bool _coachFitScheduled = false;
   final GlobalKey _bodyKey = GlobalKey();
+
+  /// Keeps the tutorial, and the step it is on, when it moves between the
+  /// room and the whole body.
+  final GlobalKey _coachKey = GlobalKey();
+
+  /// The screen's size and text size the placement was made for: either
+  /// changing (the phone turns, the text size changes) places it again.
+  (Size, double)? _coachFitFor;
+
+  /// The room is in the body as last drawn.
+  bool _roomDrawn = false;
   bool _coachMarked = false;
   bool _opened = false;
   bool _bindScheduled = false;
@@ -314,12 +325,14 @@ class _ThirtySixQuestionScreenState
     });
   }
 
-  /// Who is signed in, or null when that cannot be told (no client to ask,
-  /// as in a host with no Supabase): words are kept only for a known
-  /// account, so with none nothing is kept, and typing goes on.
+  /// Who is signed in now, asked at the moment of the call (never the
+  /// game's cached id, which keeps the first account for the app run), or
+  /// null when that cannot be told (no client to ask, as in a host with no
+  /// Supabase): words are kept only for a known account, so with none
+  /// nothing is kept, and typing goes on.
   String? _viewer() {
     try {
-      return ref.read(currentUserIdProvider);
+      return ref.read(thirtySixSignedInNowProvider)();
     } catch (_) {
       return null;
     }
@@ -343,36 +356,56 @@ class _ThirtySixQuestionScreenState
     });
   }
 
-  /// After the frame that drew the body without the tutorial: how much
-  /// spare the body has decides where the tutorial goes ([_CoachFit]).
+  /// After a frame that drew the body: how much spare the body has, the
+  /// tutorial's own room left out, decides where the tutorial goes
+  /// ([_CoachFit]). Asked when the tutorial first shows, and again when the
+  /// screen or its text changes size; a placement that comes out the same
+  /// draws nothing new, so it cannot loop.
   void _fitCoachLater() {
     if (_coachFitScheduled) return;
     _coachFitScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _coachFitScheduled = false;
-      if (!mounted || !_coaching || _coachFit != null) return;
+      if (!mounted || !_coaching) return;
       final body = _bodyKey.currentContext?.findRenderObject();
       if (body is! RenderBox || !body.hasSize) {
         // Not laid out yet: asked again after the next frame.
         setState(() {});
         return;
       }
-      // The body is centred in the space the scaffold gives it: what that
-      // space has over the body is spare.
+      // The body is centred in a space at least as tall as the scroll view
+      // shows, less its padding; past that it scrolls. The scroll view gives
+      // the body no height to lay out against, so the height it shows is
+      // worked out: the view, less the padding (what the scroll content has
+      // over that space).
       RenderObject? space = body.parent;
       while (space != null && space is! RenderPositionedBox) {
         space = space.parent;
       }
-      final spare =
-          space is RenderBox ? space.size.height - body.size.height : 0.0;
+      final position = Scrollable.maybeOf(_bodyKey.currentContext!)?.position;
+      if (space is! RenderBox ||
+          position == null ||
+          !position.hasContentDimensions ||
+          !position.hasViewportDimension) {
+        // Not measurable: around the whole body, which needs no room.
+        if (_coachFit == null) setState(() => _coachFit = _CoachFit.body);
+        return;
+      }
+      final viewport = position.viewportDimension;
+      final scrolled = position.maxScrollExtent + viewport;
+      final shown = viewport - (scrolled - space.size.height);
+      final content =
+          body.size.height - (_roomDrawn ? 8 + _coachRoomHeight : 0);
+      final spare = shown - content;
       final room = math.min(_coachRoom, spare - 8 - _coachSlack);
+      final fit = room >= _coachRoomMin ? _CoachFit.room : _CoachFit.body;
+      if (fit == _coachFit &&
+          (fit == _CoachFit.body || (room - _coachRoomHeight).abs() < 0.5)) {
+        return;
+      }
       setState(() {
-        if (room >= _coachRoomMin) {
-          _coachFit = _CoachFit.room;
-          _coachRoomHeight = room;
-        } else {
-          _coachFit = _CoachFit.body;
-        }
+        _coachFit = fit;
+        if (fit == _CoachFit.room) _coachRoomHeight = room;
       });
     });
   }
@@ -584,9 +617,18 @@ class _ThirtySixQuestionScreenState
     // field: the tutorial waits until the keyboard is down again.
     final keyboardUp = MediaQuery.viewInsetsOf(context).bottom > 0;
     final showCoach = _coaching && !keyboardUp;
-    if (showCoach && _coachFit == null) _fitCoachLater();
+    final fitFor = (
+      MediaQuery.sizeOf(context),
+      MediaQuery.textScalerOf(context).scale(100),
+    );
+    if (showCoach && (_coachFit == null || fitFor != _coachFitFor)) {
+      _coachFitFor = fitFor;
+      _fitCoachLater();
+    }
     final coachIn = showCoach ? _coachFit : null;
+    _roomDrawn = coachIn == _CoachFit.room;
     Widget coach(Widget child) => GameCoach(
+      key: _coachKey,
       gameType: _coachGame,
       // Shown whenever this screen draws it: it is drawn only for a
       // first-time player and for How to play.

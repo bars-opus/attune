@@ -84,9 +84,12 @@ void main() {
   });
   tearDown(() => live.close());
 
+  /// [signedInNow]: user-a is the account signed in now (the clients
+  /// these tests use have no account of their own to ask).
   List<Override> overrides({
     String? partnerName = 'Ama',
     String locale = 'en',
+    bool signedInNow = true,
     List<Override> extra = const [],
   }) => [
     ...thirtySixOverrides(
@@ -98,6 +101,7 @@ void main() {
     // The wait's poll is answered: the client above fails every read.
     poll.override,
     currentLocaleProvider.overrideWithValue(Locale(locale)),
+    if (signedInNow) _signedInNow,
     ...extra,
   ];
 
@@ -1218,7 +1222,10 @@ void main() {
     testWidgets('words typed by one account are never shown to another on '
         'the same phone', (tester) async {
       useSurface(tester, phone);
-      final user = StateProvider<String?>((ref) => 'user-a');
+      // The client's account changes, as Supabase's does on a sign-out and
+      // a sign-in. The game's two id providers keep their production
+      // bodies: each reads the account once and keeps it for the app run.
+      final auth = _SwitchingAuth();
       final container = ProviderContainer(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(
@@ -1226,11 +1233,16 @@ void main() {
           ),
           soundServiceProvider.overrideWithValue(FakeSoundService()),
           hapticsProvider.overrideWithValue(FakeHaptics()),
-          ...overrides(),
-          // The last override of a provider is the one kept: who is signed
-          // in can change, as in the app's one scope.
-          currentUserIdProvider.overrideWith((ref) => ref.watch(user)),
-          hub.currentUserIdProvider.overrideWith((ref) => ref.watch(user)),
+          // Who is signed in now is asked of the client, as in production.
+          ...overrides(signedInNow: false),
+          // The last override of a provider is the one kept.
+          supabaseClientProvider.overrideWithValue(_SwitchingClient(auth)),
+          currentUserIdProvider.overrideWith(
+            (ref) => ref.read(supabaseClientProvider).auth.currentUser?.id,
+          ),
+          hub.currentUserIdProvider.overrideWith(
+            (ref) => ref.read(supabaseClientProvider).auth.currentUser?.id,
+          ),
         ],
       );
       addTearDown(container.dispose);
@@ -1268,9 +1280,11 @@ void main() {
       await leave();
 
       // user-a signs out and their partner signs in, in the same app run:
-      // the same session, the same round open.
-      container.read(user.notifier).state = 'user-b';
+      // the same session, the same round open. The game's cached id still
+      // says user-a; the client says user-b.
+      auth.userId = 'user-b';
       await open();
+      expect(container.read(currentUserIdProvider), 'user-a');
       expect(find.text('Question 5?'), findsOneWidget);
       expect(typed(tester), isEmpty);
       expect(find.text(swapped), findsNothing);
@@ -1551,6 +1565,31 @@ void main() {
       }
     }
 
+    testWidgets('placed on a tall phone, then the screen gets shorter: it is '
+        'placed again, and the field stays above Submit', (tester) async {
+      await pumpRouter(tester, stored: const {}, size: const Size(375, 812));
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(find.text(stepTwo), findsOneWidget);
+      // The control: on the tall phone the field is clear.
+      fieldClear(tester, 'before');
+
+      // The phone turns, or the window is split.
+      tester.view.physicalSize = const Size(375, 600);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      // Still the step it was on, pointing at the field.
+      expect(find.text(stepTwo), findsOneWidget);
+      expect(
+        tester.getRect(rings),
+        rectMoreOrLessEquals(
+          tester.getRect(find.byType(GameAnswerField)).inflate(5),
+        ),
+      );
+      fieldClear(tester, 'after');
+      expect(find.text('Next').hitTestable(), findsOneWidget);
+    });
+
     testWidgets('on 320x568 with the keyboard up nothing is stuck under it, '
         'and the tutorial is back with its Next when it goes down', (
       tester,
@@ -1669,7 +1708,7 @@ void main() {
       'ThemeData.light()': ThemeData.light(),
       'app light theme': AppTheme.lightTheme,
     };
-    final screens = thirtySixQuestionScreens();
+    final screens = _withSignedInNow(thirtySixQuestionScreens());
     const inked = [
       'question_empty',
       'question_typed',
@@ -1735,9 +1774,8 @@ void main() {
     // An SE-class phone with its keyboard up.
     const small = Size(320, 568);
     const keyboard = 260.0;
-    final long = thirtySixQuestionScreens(
-      partnerName: 'Bartholomew-James',
-      long: true,
+    final long = _withSignedInNow(
+      thirtySixQuestionScreens(partnerName: 'Bartholomew-James', long: true),
     );
     const fitted = ['question_typed', 'question_swapped', 'question_failed'];
     test('the long screens are there', () {
@@ -1819,3 +1857,47 @@ Widget _still(Widget child) => Builder(
         child: child,
       ),
 );
+
+/// A client whose signed-in account can change, as Supabase's does on a
+/// sign-out and a sign-in.
+class _SwitchingClient extends Fake implements SupabaseClient {
+  _SwitchingClient(this._auth);
+
+  final _SwitchingAuth _auth;
+
+  @override
+  GoTrueClient get auth => _auth;
+}
+
+class _SwitchingAuth extends Fake implements GoTrueClient {
+  String? userId = 'user-a';
+
+  @override
+  User? get currentUser =>
+      userId == null
+          ? null
+          : User(
+            id: userId!,
+            appMetadata: const {},
+            userMetadata: const {},
+            aud: 'authenticated',
+            createdAt: '2026-11-01T00:00:00Z',
+          );
+}
+
+/// user-a is the account signed in now.
+final Override _signedInNow = thirtySixSignedInNowProvider.overrideWithValue(
+  () => 'user-a',
+);
+
+/// [screens], each with user-a signed in now.
+Map<String, ThirtySixShellScreen> _withSignedInNow(
+  Map<String, ThirtySixShellScreen> screens,
+) => {
+  for (final entry in screens.entries)
+    entry.key: (
+      build: entry.value.build,
+      overrides: () => [...entry.value.overrides(), _signedInNow],
+      then: entry.value.then,
+    ),
+};
