@@ -128,10 +128,21 @@ class _ThirtySixChapterInvitationScreenState
       refreshThirtySixChapter(container, sessionId);
       return;
     }
-    // Back to where the player came from. With nowhere to go back to, the
-    // chapter is read again here, and the router shows it has ended.
-    final left = await Navigator.of(context).maybePop();
-    if (!left) refreshThirtySixChapter(container, sessionId);
+    // Decided now, from the game's own route, with nothing awaited: a
+    // sheet opened over the screen while the cancel ran is not "somewhere
+    // to go back to", and popping it must not stand in for the re-read.
+    final route = ModalRoute.of(context);
+    if (route == null || route.isFirst) {
+      // Nowhere to go back to: the chapter is read again here, and the
+      // router shows it has ended.
+      refreshThirtySixChapter(container, sessionId);
+      return;
+    }
+    // Back to where the player came from, closing whatever is over the
+    // game first. Nothing is read again.
+    final navigator = Navigator.of(context);
+    navigator.popUntil((above) => above == route);
+    navigator.pop();
   }
 
   /// Writes nothing: this visit has begun, and the router draws the first

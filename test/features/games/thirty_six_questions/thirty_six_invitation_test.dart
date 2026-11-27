@@ -733,6 +733,84 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(chapterEnded), findsOneWidget);
     });
+
+    testWidgets('a cancel that works while the settings sheet is open still '
+        'leaves the game, with somewhere to go back to', (tester) async {
+      calls.snapshots['s1'] = thirtySixSentSnapshot();
+      final cancelling = Completer<void>();
+      cancelAnswers(() => cancelling.future);
+      await pumpOpener(tester);
+      await open(tester);
+      final before = calls.reads.length;
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pump();
+      // While it runs, the player opens the gear's sheet over the screen.
+      await tester.tap(find.bySemanticsLabel('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+
+      cancelling.complete();
+      await tester.pumpAndSettle();
+      expect(cancelCalls, 1);
+      // The game's own route left, not just the sheet: back where the
+      // player came from, and nothing read again.
+      expect(find.text('open the chapter'), findsOneWidget);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(calls.reads, hasLength(before));
+    });
+
+    testWidgets('a cancel that works while the settings sheet is open, with '
+        'nowhere to go back to, shows the chapter has ended', (tester) async {
+      calls.snapshots['s1'] = thirtySixSentSnapshot();
+      final cancelling = Completer<void>();
+      cancelAnswers(() async {
+        await cancelling.future;
+        calls.snapshots['s1'] = ended;
+      });
+      await pumpRouter(tester);
+      final before = calls.reads.length;
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+
+      cancelling.complete();
+      await tester.pumpAndSettle();
+      expect(cancelCalls, 1);
+      // Read again, never "sheet closed, nothing read, buttons quiet".
+      expect(calls.reads, hasLength(before + 1));
+      expect(find.text(chapterEnded), findsOneWidget);
+      expect(find.text('Cancel invitation'), findsNothing);
+    });
+
+    testWidgets('a cancel that comes back after the player has gone throws '
+        'nothing', (tester) async {
+      calls.snapshots['s1'] = thirtySixSentSnapshot();
+      final cancelling = Completer<void>();
+      cancelAnswers(() => cancelling.future);
+      await pumpOpener(tester);
+      await open(tester);
+      final container = routerContainer(tester);
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pump();
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      expect(find.text('open the chapter'), findsOneWidget);
+
+      cancelling.complete();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(cancelCalls, 1);
+      // Nothing more was popped: the opener is still there.
+      expect(find.text('open the chapter'), findsOneWidget);
+      // The re-read is still asked for: the write is marked.
+      expect(container.read(gameWriteLandedProvider('s1')), 1);
+    });
   });
 
   group('Start answering and Begin', () {
@@ -810,6 +888,41 @@ void main() {
       final visit = container.listen(thirtySixVisitProvider('s1'), (_, __) {});
       addTearDown(visit.close);
       await tester.tap(find.text('Begin'));
+      await tester.pump();
+      // The tap ran, and was silent.
+      expect(visit.read().begun, isTrue);
+      expect(silent.played, isEmpty);
+    });
+
+    testWidgets('Start answering answers with the tap sound, and respects the '
+        'switch', (tester) async {
+      const screen = ThirtySixChapterInvitationScreen(
+        sessionId: 's1',
+        chapter: 2,
+        isInitiator: true,
+      );
+      calls.snapshots['s1'] = thirtySixSentSnapshot();
+      final sound = FakeSoundService();
+      await pumpScreen(tester, screen, sound: sound);
+      await tester.tap(find.text('Start answering'));
+      await tester.pump();
+      expect(sound.played, [AppSound.gameTap]);
+
+      // The control: with sound switched off, the same tap is silent.
+      await tester.pumpWidget(const SizedBox());
+      final silent = FakeSoundService();
+      await pumpScreen(
+        tester,
+        screen,
+        sound: silent,
+        stored: {GamePrefsNotifier.soundKey: false},
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(ThirtySixChapterInvitationScreen)),
+      );
+      final visit = container.listen(thirtySixVisitProvider('s1'), (_, __) {});
+      addTearDown(visit.close);
+      await tester.tap(find.text('Start answering'));
       await tester.pump();
       // The tap ran, and was silent.
       expect(visit.read().begun, isTrue);
@@ -1014,7 +1127,7 @@ void main() {
     });
 
     testWidgets('the introduction opened by its older route becomes the game '
-        'too, and plays nothing', (tester) async {
+        'too, and nothing begins', (tester) async {
       calls.snapshots['s1'] = thirtySixJoinedSnapshot();
       await pumpNotification(tester);
       await tester.tap(find.text('the old card'));
