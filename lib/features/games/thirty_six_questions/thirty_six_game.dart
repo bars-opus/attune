@@ -46,6 +46,9 @@ final GameDefinition thirtySixGame = GameDefinition(
     'There is no clock. A chapter can wait for days.',
   ],
   controller: const ThirtySixController(),
+  // Its rows name their own chapters ("Chapter 2: Deeper"): a number in
+  // front of them would only muddle which chapter is which.
+  numberedRows: false,
 );
 
 /// Reads where the couple stands in 36 Questions and gets a player into it.

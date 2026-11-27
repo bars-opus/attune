@@ -314,7 +314,8 @@ void main() {
         expect(find.text('36 Questions'), findsOneWidget);
         expect(find.text('Your turn'), findsOneWidget);
         expect(find.text('CHAPTER 2 · QUESTION 5 OF 12'), findsOneWidget);
-        expect(find.text('1. Chapter 1: Warm Up'), findsOneWidget);
+        // Unnumbered: the chapter's own number is the only one.
+        expect(find.text('Chapter 1: Warm Up'), findsOneWidget);
         expect(find.text('Completed'), findsOneWidget);
       },
     ),
@@ -333,8 +334,9 @@ void main() {
         );
         expect(waiting.onTap, isNull);
         expect(find.text('CHAPTER 2 · ALL 12 ANSWERED'), findsOneWidget);
-        expect(find.text('1. Open game'), findsOneWidget);
-        expect(find.text('2. Chapter 1: Warm Up'), findsOneWidget);
+        expect(find.text('Open game'), findsOneWidget);
+        expect(find.text('Chapter 1: Warm Up'), findsOneWidget);
+        expect(find.textContaining(RegExp(r'^\d+\. ')), findsNothing);
       },
     ),
     'landing_coming_soon': (

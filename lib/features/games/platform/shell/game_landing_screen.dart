@@ -146,7 +146,9 @@ class GameLandingScreen extends StatelessWidget {
                   const Divider(height: 1, color: GameTheme.hairline),
                   for (var i = 0; i < entries.length; i++)
                     _EntryRow(
-                      number: i + 1,
+                      // A game whose rows carry their own numbers leaves
+                      // them unnumbered.
+                      number: definition.numberedRows ? i + 1 : null,
                       entry: entries[i],
                       enabled: !busy,
                     ),
@@ -167,7 +169,8 @@ class _EntryRow extends StatelessWidget {
     required this.enabled,
   });
 
-  final int number;
+  /// Said before the title ("1. …"); null says the title alone.
+  final int? number;
   final GameEntry entry;
   final bool enabled;
 
@@ -215,7 +218,9 @@ class _EntryRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          GameStrings.entryNumber(number, entry.title),
+                          number == null
+                              ? entry.title
+                              : GameStrings.entryNumber(number!, entry.title),
                           style: TextStyle(
                             // A live row keeps the ground's own ink.
                             color: inert ? GameTheme.mutedOnGround : null,

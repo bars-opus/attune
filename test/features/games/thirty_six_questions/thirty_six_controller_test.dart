@@ -464,7 +464,7 @@ void main() {
     expect(primary(tester).onTap, isNull);
     expect(find.text('CHAPTER 2 · ALL 12 ANSWERED'), findsOneWidget);
 
-    await tester.tap(find.text('1. Open game'));
+    await tester.tap(find.text('Open game'));
     await tester.pumpAndSettle();
 
     expect(find.text('opened:thirtySixSession:s1'), findsOneWidget);
@@ -1096,11 +1096,11 @@ void main() {
     expect(standingReads, 0);
 
     await tester.scrollUntilVisible(
-      find.text('4. From the community'),
+      find.text('From the community'),
       100,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('4. From the community'));
+    await tester.tap(find.text('From the community'));
     await tester.pumpAndSettle();
     expect(find.text('opened:communityFeed:'), findsOneWidget);
     await back(tester);

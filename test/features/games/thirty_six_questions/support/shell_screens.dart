@@ -851,7 +851,7 @@ ThirtySixShellScreen thirtySixLandingWaiting({String? partnerName = 'Ama'}) => (
   },
   then: (tester) async {
     expect(find.text('CHAPTER 2 · ALL 12 ANSWERED'), findsOneWidget);
-    expect(find.text('1. Open game'), findsOneWidget);
+    expect(find.text('Open game'), findsOneWidget);
   },
 );
 

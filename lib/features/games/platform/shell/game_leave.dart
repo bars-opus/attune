@@ -84,6 +84,36 @@ Future<bool> askToLeaveGame(
   return leave ?? false;
 }
 
+/// Leaves the game after an end that worked: back by the game's OWN route.
+///
+/// Everything open over [context]'s route (a settings sheet opened again
+/// while the end ran, a dialog) is closed, then that route itself is
+/// popped. When it is the first route -- nowhere to go back to -- or has
+/// gone already, nothing is popped for it and [reread] is called instead,
+/// so the game reads itself again and shows that it has ended.
+///
+/// Decided from the route, with nothing awaited: a sheet popping is never
+/// taken for "went back" (as `maybePop()` would), which would skip the
+/// re-read and leave the ended game on screen with live buttons.
+void leaveGameByItsRoute(
+  BuildContext context, {
+  required VoidCallback reread,
+}) {
+  if (!context.mounted) {
+    reread();
+    return;
+  }
+  final route = ModalRoute.of(context);
+  if (route == null || route.isFirst) {
+    closeRoutesAbove(context);
+    reread();
+    return;
+  }
+  final navigator = Navigator.of(context);
+  navigator.popUntil((above) => above == route);
+  navigator.pop();
+}
+
 /// What [GameLeaveGate.run] came to.
 enum GameLeaveResult {
   /// Nothing ended: the player said Stay, or nothing was asked.
@@ -100,7 +130,9 @@ enum GameLeaveResult {
 /// Asks once, ends once. Hold one per screen that offers Leave game.
 ///
 /// While a question is open, an end is running, or an end has worked, a
-/// run asks nothing and is [GameLeaveResult.stayed]. A question that
+/// run asks nothing and is [GameLeaveResult.stayed]; while an end is
+/// running or once it has worked, it also closes what is open over the
+/// game (the sheet the second tap came from). A question that
 /// throws can be asked again; an end that throws is
 /// [GameLeaveResult.failed] and can be tried again.
 class GameLeaveGate {
@@ -123,7 +155,14 @@ class GameLeaveGate {
     String leaveLabel = GameStrings.leaveGame,
     required Future<void> Function() end,
   }) async {
-    if (_asking || _leaving || !context.mounted) return GameLeaveResult.stayed;
+    if (!context.mounted) return GameLeaveResult.stayed;
+    // An end is running, or has worked: nothing is asked, and the sheet the
+    // tap came from is closed, never left open over the game.
+    if (_leaving) {
+      closeRoutesAbove(context);
+      return GameLeaveResult.stayed;
+    }
+    if (_asking) return GameLeaveResult.stayed;
     _asking = true;
     final bool leave;
     try {

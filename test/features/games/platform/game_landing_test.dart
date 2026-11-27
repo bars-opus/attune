@@ -100,12 +100,13 @@ void main() {
       VoidCallback? onHowToPlay,
       double textScale = 1,
       List<GameEntry> entries = demoEntries,
+      bool numberedRows = true,
     }) async {
       useSurface(tester, phone);
       await tester.pumpWidget(
         gameHost(
           GameLandingScreen(
-            definition: demoGame(),
+            definition: demoGame(numberedRows: numberedRows),
             state: state,
             entries: entries,
             onPrimary: onPrimary,
@@ -131,6 +132,33 @@ void main() {
       expect(find.text('2. Themes'), findsOneWidget);
       expect(find.text('Pick a mood'), findsOneWidget);
       expect(find.text('3. Past games'), findsOneWidget);
+    });
+
+    testWidgets('a game may leave its rows unnumbered; by default they are '
+        'numbered, and what is announced follows', (tester) async {
+      final handle = tester.ensureSemantics();
+      // The control: numbered, as every game but one has them.
+      await pump(tester);
+      expect(find.text('2. Themes'), findsOneWidget);
+      expect(find.text('Themes'), findsNothing);
+      expect(
+        tester.getSemantics(find.text('2. Themes')).label,
+        contains('2. Themes'),
+      );
+
+      await pump(tester, numberedRows: false);
+      expect(demoEntries, isNotEmpty);
+      for (final entry in demoEntries) {
+        expect(find.text(entry.title), findsOneWidget, reason: entry.title);
+      }
+      expect(find.textContaining(RegExp(r'^\d+\. ')), findsNothing);
+      final themes = tester.getSemantics(find.text('Themes'));
+      expect(themes.label, contains('Themes'));
+      expect(themes.label, isNot(contains('2.')));
+      // Still a row that takes a tap.
+      expect(themes.hasFlag(SemanticsFlag.isButton), isTrue);
+      expect(themes.hasFlag(SemanticsFlag.isEnabled), isTrue);
+      handle.dispose();
     });
 
     testWidgets('everything written on the ground can be read there', (

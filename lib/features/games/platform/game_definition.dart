@@ -106,6 +106,7 @@ class GameDefinition {
     this.settingsBuilder,
     this.controller,
     this.availability = GameAvailability.launch,
+    this.numberedRows = true,
   });
 
   /// The `game_sessions.game_type` value.
@@ -136,4 +137,9 @@ class GameDefinition {
   final GameController? controller;
 
   final GameAvailability availability;
+
+  /// Whether the landing page numbers the rows under its button ("1. …").
+  /// False for a game whose row titles carry their own numbers
+  /// ("Chapter 2: Deeper"), which a second number would only muddle.
+  final bool numberedRows;
 }

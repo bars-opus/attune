@@ -434,6 +434,253 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('GameLeaveGate, asked from the settings sheet', () {
+    late GameLeaveGate gate;
+    late int ends;
+    late List<GameLeaveResult> results;
+    late Future<void> Function() end;
+
+    setUp(() {
+      gate = GameLeaveGate();
+      ends = 0;
+      results = [];
+      end = () async {};
+    });
+
+    /// A game page whose gear opens a sheet; the sheet's row asks through
+    /// [gate] from the page's own context, as a session router does.
+    Future<void> pumpPage(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(fontFamily: 'Roboto'),
+          home: Builder(
+            builder:
+                (page) => Scaffold(
+                  body: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('the game'),
+                        TextButton(
+                          onPressed:
+                              () => showModalBottomSheet<void>(
+                                context: page,
+                                builder:
+                                    (_) => Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Text('the sheet'),
+                                        TextButton(
+                                          onPressed: () async {
+                                            results.add(
+                                              await gate.run(
+                                                page,
+                                                theme: theme,
+                                                title: title,
+                                                message: message,
+                                                end: () {
+                                                  ends++;
+                                                  return end();
+                                                },
+                                              ),
+                                            );
+                                          },
+                                          child: const Text('Leave game row'),
+                                        ),
+                                      ],
+                                    ),
+                              ),
+                          child: const Text('Open the sheet'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+          ),
+        ),
+      );
+    }
+
+    Future<void> leaveFromSheet(WidgetTester tester) async {
+      await tester.tap(find.text('Open the sheet'));
+      await tester.pumpAndSettle();
+      expect(find.text('the sheet'), findsOneWidget);
+      await tester.tap(find.text('Leave game row'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a second Leave tap while the end runs closes the sheet and '
+        'ends nothing more', (tester) async {
+      final held = Completer<void>();
+      end = () => held.future;
+      await pumpPage(tester);
+      await leaveFromSheet(tester);
+      await tester.tap(find.widgetWithText(TextButton, GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+      expect(ends, 1);
+      expect(results, isEmpty);
+
+      // The end is still running: the sheet opened again, Leave tapped.
+      await leaveFromSheet(tester);
+      expect(results, [GameLeaveResult.stayed]);
+      expect(find.text(title), findsNothing);
+      // The sheet is closed, not left open over the game.
+      expect(find.text('the sheet'), findsNothing);
+      expect(find.text('the game'), findsOneWidget);
+      expect(ends, 1);
+
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(results, [GameLeaveResult.stayed, GameLeaveResult.left]);
+      expect(ends, 1);
+    });
+
+    testWidgets('after an end that worked, a Leave tap closes the sheet', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      await leaveFromSheet(tester);
+      await tester.tap(find.widgetWithText(TextButton, GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+      expect(results, [GameLeaveResult.left]);
+
+      await leaveFromSheet(tester);
+      expect(results, [GameLeaveResult.left, GameLeaveResult.stayed]);
+      expect(find.text(title), findsNothing);
+      expect(find.text('the sheet'), findsNothing);
+      expect(find.text('the game'), findsOneWidget);
+      expect(ends, 1);
+    });
+  });
+
+  group('leaveGameByItsRoute', () {
+    late int rereads;
+    late BuildContext game;
+
+    setUp(() => rereads = 0);
+
+    Widget gamePage() => Builder(
+      builder: (page) {
+        game = page;
+        return Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('the game'),
+                TextButton(
+                  onPressed:
+                      () => showModalBottomSheet<void>(
+                        context: page,
+                        builder: (_) => const Text('the sheet'),
+                      ),
+                  child: const Text('Open the sheet'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+
+    /// The game page, first or over an opener (itself over a first page),
+    /// with its settings sheet open.
+    Future<void> pumpGame(WidgetTester tester, {required bool opener}) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(fontFamily: 'Roboto'),
+          home:
+              opener
+                  ? Builder(
+                    builder:
+                        (first) => Scaffold(
+                          body: Center(
+                            child: TextButton(
+                              onPressed:
+                                  () => Navigator.of(first).push(
+                                    MaterialPageRoute<void>(
+                                      builder:
+                                          (opening) => Scaffold(
+                                            body: Center(
+                                              child: TextButton(
+                                                onPressed:
+                                                    () => Navigator.of(
+                                                      opening,
+                                                    ).push(
+                                                      MaterialPageRoute<void>(
+                                                        builder:
+                                                            (_) => gamePage(),
+                                                      ),
+                                                    ),
+                                                child: const Text(
+                                                  'open the game',
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                    ),
+                                  ),
+                              child: const Text('the first page'),
+                            ),
+                          ),
+                        ),
+                  )
+                  : gamePage(),
+        ),
+      );
+      if (opener) {
+        await tester.tap(find.text('the first page'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('open the game'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.text('Open the sheet'));
+      await tester.pumpAndSettle();
+      expect(find.text('the sheet'), findsOneWidget);
+    }
+
+    testWidgets('with nowhere to go back to, a sheet open over the game is '
+        'closed and the game is read again', (tester) async {
+      await pumpGame(tester, opener: false);
+      leaveGameByItsRoute(game, reread: () => rereads++);
+      await tester.pumpAndSettle();
+      // The sheet popping is not "went back": the re-read is asked for.
+      expect(rereads, 1);
+      expect(find.text('the sheet'), findsNothing);
+      expect(find.text('the game'), findsOneWidget);
+    });
+
+    testWidgets('with somewhere to go back to, the sheet and the game go and '
+        'the opener is back; nothing is read again', (tester) async {
+      await pumpGame(tester, opener: true);
+      leaveGameByItsRoute(game, reread: () => rereads++);
+      await tester.pumpAndSettle();
+      expect(rereads, 0);
+      expect(find.text('the sheet'), findsNothing);
+      expect(find.text('the game'), findsNothing);
+      // One page back: the opener, not the page under it.
+      expect(find.text('open the game'), findsOneWidget);
+      expect(find.text('the first page'), findsNothing);
+    });
+
+    testWidgets('from a game that has gone, it reads again and pops nothing', (
+      tester,
+    ) async {
+      await pumpGame(tester, opener: true);
+      final gone = game;
+      Navigator.of(gone).popUntil((route) => route.isFirst);
+      await tester.pumpAndSettle();
+      expect(gone.mounted, isFalse);
+      leaveGameByItsRoute(gone, reread: () => rereads++);
+      await tester.pumpAndSettle();
+      expect(rereads, 1);
+      expect(find.text('the first page'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
 }
 
 /// Reads the scope once, when built, as a game's scaffold would when its

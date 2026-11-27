@@ -260,10 +260,14 @@ class _ThirtySixSessionRouterScreenState
       inPlay: [sessionId],
     );
     if (result != GameLeaveResult.left || !mounted) return;
-    // Back to where the player came from. With nowhere to go back to, the
-    // chapter is read again here, and shows that it has ended.
-    final left = await Navigator.of(context).maybePop();
-    if (!left) refreshThirtySixChapter(container, sessionId);
+    // Back to where the player came from, by this router's own route (a
+    // sheet opened again while the end ran is closed, never taken for the
+    // way back). With nowhere to go back to, the chapter is read again
+    // here, and shows that it has ended.
+    leaveGameByItsRoute(
+      context,
+      reread: () => refreshThirtySixChapter(container, sessionId),
+    );
   }
 
   @override

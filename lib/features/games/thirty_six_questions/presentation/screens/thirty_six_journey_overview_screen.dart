@@ -165,14 +165,19 @@ class _ThirtySixJourneyOverviewScreenState
       ],
     );
     if (result != GameLeaveResult.left || !mounted) return;
-    // Back to where the player came from. With nowhere to go back to, the
-    // journey is read again here, and shows that it has ended.
-    final left = await Navigator.of(context).maybePop();
-    if (left) return;
-    if (mounted) setState(() => _ending = true);
-    for (final read in _readsOf(journeyId)) {
-      container.invalidate(read);
-    }
+    // Back to where the player came from, by this screen's own route (a
+    // sheet opened again while the end ran is closed, never taken for the
+    // way back). With nowhere to go back to, the journey is read again
+    // here, and shows that it has ended.
+    leaveGameByItsRoute(
+      context,
+      reread: () {
+        if (mounted) setState(() => _ending = true);
+        for (final read in _readsOf(journeyId)) {
+          container.invalidate(read);
+        }
+      },
+    );
   }
 
   @override

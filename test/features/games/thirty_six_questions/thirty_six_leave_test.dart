@@ -434,6 +434,79 @@ void main() {
     expect(find.byType(ThirtySixQuestionScreen), findsNothing);
   });
 
+  group('a second Leave tap, and the sheet opened again while the end runs',
+      () {
+    /// End journey asked and confirmed, held in flight: returns the hold.
+    Future<(Completer<void>, ValueNotifier<int>)> endHeld(
+      WidgetTester tester, {
+      required bool opener,
+    }) async {
+      calls.snapshots['s1'] = thirtySixQuestionSnapshot();
+      final held = Completer<void>();
+      final asked = stubEnd(
+        then: () async {
+          await held.future;
+          calls.snapshots['s1'] = thirtySixSnapshot(
+            status: 'abandoned',
+            abandonReason: 'user_initiated',
+            mine: 4,
+          );
+        },
+      );
+      await pumpChapter(tester, opener: opener);
+      await leaveGame(tester);
+      await tester.tap(find.text('End journey'));
+      await tester.pumpAndSettle();
+      expect(asked.value, 1);
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      return (held, asked);
+    }
+
+    testWidgets('while the end runs, a second Leave tap closes the sheet and '
+        'ends nothing more', (tester) async {
+      final (held, asked) = await endHeld(tester, opener: true);
+
+      await leaveGame(tester);
+      // Nothing asked, and the sheet is not left open over the game.
+      expect(find.text(endTitle), findsNothing);
+      expect(find.text(GameStrings.howToPlay), findsNothing);
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(asked.value, 1);
+
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(asked.value, 1);
+      expect(find.text(openLabel), findsOneWidget);
+    });
+
+    testWidgets('the sheet opened again, the end works with nowhere to go back '
+        'to: the chapter is read again and shows it has ended', (tester) async {
+      final (held, _) = await endHeld(tester, opener: false);
+      await openSupport(tester);
+      final reads = calls.reads.length;
+
+      held.complete();
+      await tester.pumpAndSettle();
+      // The sheet popping was not taken for the way back.
+      expect(calls.reads.length, reads + 1);
+      expect(find.text(GameStrings.howToPlay), findsNothing);
+      expect(find.text(chapterEnded), findsOneWidget);
+      expect(find.byType(ThirtySixQuestionScreen), findsNothing);
+    });
+
+    testWidgets('the sheet opened again, the end works with somewhere to go '
+        'back to: back on the opener', (tester) async {
+      final (held, _) = await endHeld(tester, opener: true);
+      await openSupport(tester);
+
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.howToPlay), findsNothing);
+      expect(find.text(openLabel), findsOneWidget);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
+    });
+  });
+
   testWidgets('an ending that fails says so, the game stays, nothing is '
       're-read, and it can be tried again', (tester) async {
     // Rule 1.
@@ -808,6 +881,48 @@ void main() {
       expect(find.text('In progress'), findsNothing);
       await openSupport(tester);
       expect(find.text(GameStrings.leaveGame), findsNothing);
+    });
+
+    testWidgets('ended from Your journey with the sheet opened again and '
+        'nowhere to go back to: the journey is read again and shown as ended', (
+      tester,
+    ) async {
+      inPlay();
+      final held = Completer<void>();
+      final asked = stubEnd(
+        then: () async {
+          await held.future;
+          journey.journey = thirtySixJourneyWith(
+            completed: 1,
+            status: 'abandoned',
+          );
+          journey.chapters = [
+            thirtySixJourneySession('s1', 1, 'completed'),
+            thirtySixJourneySession('s2', 2, 'abandoned'),
+          ];
+        },
+      );
+      await pumpJourney(tester, opener: false);
+
+      await leaveGame(tester);
+      await tester.tap(find.text('End journey'));
+      await tester.pumpAndSettle();
+      expect(asked.value, 1);
+      // While the end runs: a second Leave tap closes the sheet.
+      await leaveGame(tester);
+      expect(find.text(endTitle), findsNothing);
+      expect(find.text(GameStrings.howToPlay), findsNothing);
+      // And the sheet opened again when the end lands.
+      await openSupport(tester);
+      final reads = journey.journeyReads.length;
+
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(asked.value, 1);
+      expect(journey.journeyReads.length, reads + 1);
+      expect(find.text(GameStrings.howToPlay), findsNothing);
+      expect(find.text('This journey has ended'), findsOneWidget);
+      expect(find.text('Chapter 2 of 3'), findsNothing);
     });
 
     testWidgets('ended from Your journey with nowhere to go back to and the '

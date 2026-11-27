@@ -79,15 +79,16 @@ class _TruthOrDareSessionRouterScreenState
         }
       case GameLeaveResult.left:
         if (!mounted) return;
-        // Back to where the player came from; the game is not read again
-        // on the way out. With nowhere to go back to, it is read again
-        // here, and shows that it has ended.
-        final left = await Navigator.of(context).maybePop();
-        if (!left) {
-          gameWriteLanded(container, sessionId, [
-            truthOrDareSessionProvider(sessionId),
-          ]);
-        }
+        // Back to where the player came from, by this router's own route;
+        // the game is not read again on the way out. With nowhere to go
+        // back to, it is read again here, and shows that it has ended.
+        leaveGameByItsRoute(
+          context,
+          reread:
+              () => gameWriteLanded(container, sessionId, [
+                truthOrDareSessionProvider(sessionId),
+              ]),
+        );
     }
   }
 

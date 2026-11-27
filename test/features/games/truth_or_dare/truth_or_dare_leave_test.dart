@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/shell_screens.dart';
 import 'support/truth_or_dare_fakes.dart';
@@ -381,6 +382,120 @@ void main() {
     await tester.pumpAndSettle();
     verifyLeftTimes(1);
     expect(find.text('open the game'), findsOneWidget);
+  });
+
+  group('the sheet opened again while the leave runs', () {
+    late ControlledLive live;
+    setUp(() => live = ControlledLive());
+    tearDown(() => live.close());
+
+    /// The session router, first or over a page, the game read as ended
+    /// once the leave has gone through; the leave held in flight.
+    Future<Completer<void>> pumpLeaving(
+      WidgetTester tester, {
+      required bool opener,
+    }) async {
+      useSurface(tester, phone);
+      const router = TruthOrDareSessionRouterScreen(sessionId: 's1');
+      await tester.pumpWidget(
+        gameHost(
+          opener
+              ? Builder(
+                builder:
+                    (context) => Scaffold(
+                      body: Center(
+                        child: TextButton(
+                          onPressed:
+                              () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => router,
+                                ),
+                              ),
+                          child: const Text('open the game'),
+                        ),
+                      ),
+                    ),
+              )
+              : router,
+          prefs: await testPrefs({GameCoachStore.key('truth_or_dare'): true}),
+          reduceMotion: true,
+          overrides: [
+            ...roundOverrides(calls, repository: repository),
+            truthOrDareSessionProvider.overrideWith((_, __) async {
+              sessionReads++;
+              return abandoned
+                  ? truthOrDareSession(initiatorId: 'user-b', status: 'abandoned')
+                  : amaUp;
+            }),
+            truthOrDareSessionRoundsProvider.overrideWith(
+              (_, __) async => const <TruthOrDareRound>[],
+            ),
+            activeTruthOrDareSessionProvider.overrideWith(
+              (ref) async => abandoned ? null : amaUp,
+            ),
+            live.override,
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      if (opener) {
+        await tester.tap(find.text('open the game'));
+        await tester.pump();
+      }
+      // As on a phone: the channel speaks just after the opening read.
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.text('Ama is up'), findsOneWidget);
+
+      final held = Completer<void>();
+      when(() => repository.abandonSession(any())).thenAnswer((_) async {
+        await held.future;
+        abandoned = true;
+      });
+      await askToLeave(tester);
+      await tester.tap(find.widgetWithText(TextButton, leave));
+      await tester.pumpAndSettle();
+      expect(find.text('Ama is up'), findsOneWidget);
+      return held;
+    }
+
+    testWidgets('a second Leave tap while it runs closes the sheet and leaves '
+        'once; with nowhere to go back to the game is read again and shows it '
+        'has ended', (tester) async {
+      final held = await pumpLeaving(tester, opener: false);
+
+      await openSupport(tester);
+      await tester.tap(find.text(leave));
+      await tester.pumpAndSettle();
+      expect(find.text(asked), findsNothing);
+      expect(find.text('How to play'), findsNothing);
+
+      // The sheet open again as the leave lands.
+      await openSupport(tester);
+      final reads = sessionReads;
+      held.complete();
+      await tester.pumpAndSettle();
+      verifyLeftTimes(1);
+      expect(find.text('How to play'), findsNothing);
+      expect(sessionReads, reads + 1);
+      expect(find.text('Session expired'), findsOneWidget);
+      expect(find.text('Ama is up'), findsNothing);
+    });
+
+    testWidgets('with somewhere to go back to: back on the opener', (
+      tester,
+    ) async {
+      final held = await pumpLeaving(tester, opener: true);
+      await openSupport(tester);
+      final reads = sessionReads;
+      held.complete();
+      await tester.pumpAndSettle();
+      verifyLeftTimes(1);
+      expect(find.text('How to play'), findsNothing);
+      expect(find.text('open the game'), findsOneWidget);
+      expect(find.byType(TruthOrDareSessionRouterScreen), findsNothing);
+      expect(sessionReads, reads);
+    });
   });
 
   testWidgets('the question names the partner, and reads in a light app', (

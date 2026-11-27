@@ -22,6 +22,7 @@ GameDefinition demoGame({
   Color color = GameColors.wordHunt,
   IconData icon = Icons.extension_rounded,
   GameController? controller,
+  bool numberedRows = true,
 }) {
   return GameDefinition(
     gameType: gameType,
@@ -42,5 +43,6 @@ GameDefinition demoGame({
         withSettings ? (context) => const Text('Demo game settings') : null,
     controller: controller,
     availability: availability,
+    numberedRows: numberedRows,
   );
 }
