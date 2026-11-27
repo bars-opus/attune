@@ -18,13 +18,20 @@ final thirtySixCompletedChaptersProvider =
           .eq('game_type', '36_questions')
           .eq('status', 'completed')
           .order('created_at', ascending: false);
-      final byChapter = <int, String>{};
-      for (final row in rows) {
-        final chapter = row['chapter'];
-        final id = row['id'];
-        if (chapter is int && id is String) {
-          byChapter.putIfAbsent(chapter, () => id);
-        }
-      }
-      return byChapter;
+      return thirtySixFirstPerChapter(rows);
     });
+
+/// [rows] (`id`, `chapter`), newest first as the read orders them, reduced
+/// to chapter number -> the first id of each: the newest. A row without a
+/// whole chapter number or a text id is passed over.
+Map<int, String> thirtySixFirstPerChapter(List<Map<String, dynamic>> rows) {
+  final byChapter = <int, String>{};
+  for (final row in rows) {
+    final chapter = row['chapter'];
+    final id = row['id'];
+    if (chapter is int && id is String) {
+      byChapter.putIfAbsent(chapter, () => id);
+    }
+  }
+  return byChapter;
+}

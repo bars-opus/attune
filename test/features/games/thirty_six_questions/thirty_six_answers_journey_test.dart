@@ -6,6 +6,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_history_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_invitation_screen.dart';
@@ -135,12 +136,15 @@ void main() {
         theme: theme,
       ),
     );
+    if (opener) {
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(openYourJourneyLabel));
+      await tester.pump();
+    }
+    // As on a phone: the couple's events speak just after Your journey's
+    // opening read.
     journey.event();
     await tester.pumpAndSettle();
-    if (opener) {
-      await tester.tap(find.text(openYourJourneyLabel));
-      await tester.pumpAndSettle();
-    }
   }
 
   Finder panelOf(String label) => find.ancestor(
@@ -329,6 +333,86 @@ void main() {
       expect(calls.reads.length, greaterThanOrEqualTo(2));
     });
 
+    testWidgets('a chapter that is not there says so', (tester) async {
+      // No such session: s1 reads as none.
+      await pumpAnswers(tester);
+      expect(find.text('This chapter could not be found.'), findsOneWidget);
+      expect(find.text(GameStrings.backToGames), findsOneWidget);
+      // The control: one that is there is its answers.
+      await tester.pumpWidget(const SizedBox());
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 1);
+      await pumpAnswers(tester);
+      expect(find.text('This chapter could not be found.'), findsNothing);
+      expect(find.text('Question 1?'), findsOneWidget);
+    });
+
+    testWidgets('each bin says which answer it removes', (tester) async {
+      final semantics = tester.ensureSemantics();
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 3, revealed: 2);
+      await pumpAnswers(tester);
+      await scrollTo(tester, find.text('Question 3?'));
+      for (final number in [1, 2, 3]) {
+        final bin = find.bySemanticsLabel(
+          'Remove your answer to question $number',
+        );
+        expect(bin, findsOneWidget, reason: '$number');
+        expect(
+          tester
+              .getSemantics(bin)
+              .getSemanticsData()
+              .hasAction(SemanticsAction.tap),
+          isTrue,
+        );
+      }
+      // The tooltip stays short.
+      expect(find.byTooltip(binTooltip), findsNWidgets(3));
+      semantics.dispose();
+    });
+
+    testWidgets('a removal in flight shows it is working, until the chapter '
+        'is back', (tester) async {
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 2, revealed: 1);
+      final writing = Completer<void>();
+      final rereading = Completer<void>();
+      stubRemove(
+        then: () async {
+          await writing.future;
+          calls.hold = rereading;
+        },
+      );
+      await pumpAnswers(tester);
+      Finder working() => find.descendant(
+        of: find.byKey(const ValueKey('thirty-six-answers-round-1')),
+        matching: find.byType(CircularProgressIndicator),
+      );
+      // The control: nothing working before.
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      await tester.tap(find.byTooltip(binTooltip).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove'));
+      await tester.pumpAndSettle();
+      // The write is held: working, by the round it is about.
+      expect(working(), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('thirty-six-answers-round-2')),
+          matching: find.byType(CircularProgressIndicator),
+        ),
+        findsNothing,
+      );
+
+      writing.complete();
+      await tester.pumpAndSettle();
+      // Written; the chapter is being read again: still working.
+      expect(working(), findsOneWidget);
+
+      rereading.complete();
+      calls.hold = null;
+      await tester.pumpAndSettle();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
     testWidgets('with nothing answered yet, it says so', (tester) async {
       calls.snapshots['s1'] = thirtySixSnapshot();
       await pumpAnswers(tester);
@@ -437,8 +521,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(removeTitle), findsOneWidget);
       // Two taps on Remove in one frame: one removal, and the screen stays.
-      await tester.tap(find.text('Remove'));
-      await tester.tap(find.text('Remove'), warnIfMissed: false);
+      final remove = tester.widget<TextButton>(
+        find.widgetWithText(TextButton, 'Remove'),
+      );
+      remove.onPressed!();
+      remove.onPressed!();
       await tester.pumpAndSettle();
       verify(
         () => repository.removeAnswer(answerId: 'a-me-1', userId: 'user-a'),
@@ -862,6 +949,93 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('while an invitation is sent, Your journey is busy and its '
+        'rows take no tap', (tester) async {
+      betweenChapters();
+      final sending = Completer<void>();
+      final asked = stubThirtySixInvite(
+        repository,
+        sessionId: 's2',
+        then: () => sending.future,
+      );
+      calls.snapshots['s2'] = thirtySixSnapshot(
+        sessionId: 's2',
+        chapter: 2,
+        status: 'invited',
+      );
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        status: 'completed',
+        mine: 12,
+        revealed: 12,
+      );
+      await pumpJourney(tester);
+      // The control: nothing working before.
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      await tester.tap(rowOf('Chapter 2: Deeper'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send invitation'));
+      await tester.pumpAndSettle();
+      expect(asked, [2]);
+      // Being sent: the working ring, and View takes no tap.
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      await tester.tap(find.text('View'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixChapterHistoryScreen), findsNothing);
+      expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
+
+      sending.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixChapterInvitationScreen), findsOneWidget);
+    });
+
+    testWidgets('a removal over the chapter\'s end whose re-reads both fail: '
+        'one Try again, and the end is there to go back to', (tester) async {
+      journey.journey = thirtySixJourneyWith();
+      journey.chapters = [thirtySixJourneySession('s1', 1, 'active')];
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 12);
+      final closes = stubThirtySixClose(
+        repository,
+        chapter: 1,
+        then:
+            () =>
+                calls.snapshots['s1'] = thirtySixSnapshot(
+                  status: 'completed',
+                  mine: 12,
+                  revealed: 12,
+                ),
+      );
+      stubThirtySixReflections(repository);
+      // The answers' read and the game's under it.
+      stubRemove(then: () => calls.failReads = 2);
+      await pumpJourney(tester);
+      await tester.tap(rowOf('Chapter 1: Warm Up'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('View answers'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip(binTooltip).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove'));
+      await tester.pumpAndSettle();
+      expect(calls.failReads, 0);
+      expect(find.text(GameStrings.somethingWentWrong), findsOneWidget);
+      await tester.tap(find.text(GameStrings.tryAgain));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip(binTooltip), findsWidgets);
+
+      Navigator.of(
+        tester.element(find.byType(ThirtySixChapterHistoryScreen)),
+      ).pop();
+      await tester.pumpAndSettle();
+      // No second error screen: the game was read again by the same Try
+      // again.
+      expect(find.text(GameStrings.somethingWentWrong), findsNothing);
+      expect(find.byType(ThirtySixChapterCompletionScreen), findsOneWidget);
+      expect(closes.value, 1);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('two taps on Invite ask once', (tester) async {
       // Review Focus 6.
       betweenChapters();
@@ -1067,6 +1241,9 @@ void main() {
       journey.failReads = 1;
       journey.event();
       await tester.pumpAndSettle();
+      // It was read, and failed.
+      expect(journey.failReads, 0);
+      expect(journey.journeyReads.length, reads + 2);
       expect(find.text(GameStrings.somethingWentWrong), findsNothing);
       expect(find.text('Chapter 2 of 3'), findsOneWidget);
     });
@@ -1074,7 +1251,9 @@ void main() {
     testWidgets('a journey that cannot be read says so plainly, and Try '
         'again reads it; one that is not there says so', (tester) async {
       betweenChapters();
-      journey.failReads = 1;
+      // The opening read, and the one the couple's events ask for just
+      // after.
+      journey.failReads = 2;
       await pumpJourney(tester);
       expect(find.text(GameStrings.somethingWentWrong), findsOneWidget);
       expect(find.textContaining('network down'), findsNothing);
@@ -1089,6 +1268,23 @@ void main() {
       expect(find.text('Chapter 1 of 3'), findsNothing);
     });
   });
+
+  test(
+    'each chapter\'s completed session is the first of it, newest first',
+    () {
+      expect(thirtySixFirstPerChapter(const []), isEmpty);
+      expect(
+        thirtySixFirstPerChapter(const [
+          {'id': 's1-again', 'chapter': 1},
+          {'id': 's2', 'chapter': 2},
+          {'id': 's1', 'chapter': 1},
+          {'id': 'bad', 'chapter': '3'},
+          {'id': null, 'chapter': 3},
+        ]),
+        {1: 's1-again', 2: 's2'},
+      );
+    },
+  );
 
   group('everything on both can be read', () {
     final lightApps = <String, ThemeData>{

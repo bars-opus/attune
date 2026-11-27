@@ -172,7 +172,14 @@ class _ThirtySixChapterHistoryScreenState
       reads: [thirtySixChapterAnswersProvider(sessionId)],
       // A failed read is kept for the rest of the app run: Try again drops
       // the chapter, and the relationship and name read with it.
-      retryAlso: [currentRelationshipIdProvider, partnerNameProvider],
+      // The game under this screen, if it is there, read its own copy again
+      // after the removal: it is dropped too, so one Try again does for
+      // both.
+      retryAlso: [
+        currentRelationshipIdProvider,
+        partnerNameProvider,
+        thirtySixChapterSnapshotProvider(sessionId),
+      ],
       signedIn: userId != null,
       loading: (_) => const ThirtySixLoadingScreen(),
       signIn:
@@ -245,6 +252,12 @@ class _ThirtySixChapterHistoryScreenState
     final theirs = round.partnerAnswer;
     final canRemove = mine != null && myId != null && !round.myAnswerRemoved;
     final failedHere = _remove.failed && _asked == myId && myId != null;
+    // This round's removal is running, or has worked and the chapter is
+    // not back yet.
+    final workingHere =
+        myId != null &&
+        _asked == myId &&
+        (_remove.busy == myId || _remove.written);
 
     final String partnerText;
     if (round.partnerAnswerRemoved) {
@@ -281,7 +294,8 @@ class _ThirtySixChapterHistoryScreenState
                     excludeFromSemantics: true,
                     child: GameRoundButton(
                       icon: Icons.delete_outline_rounded,
-                      semanticLabel: _binLabel,
+                      semanticLabel:
+                          '$_binLabel to question ${round.number}',
                       // Every bin is quiet while a removal runs, and after
                       // one until the chapter is back.
                       onTap:
@@ -298,9 +312,13 @@ class _ThirtySixChapterHistoryScreenState
           text: partnerText,
           muted: partnerText != theirs,
         ),
-        if (failedHere) ...[
+        if (failedHere || workingHere) ...[
           const SizedBox(height: 12),
-          const GameFailureLine(text: _removeFailed),
+          GameWriteStatus(
+            working: workingHere,
+            failed: failedHere,
+            failureText: _removeFailed,
+          ),
         ],
       ],
     );

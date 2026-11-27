@@ -71,7 +71,9 @@ class FakeThirtySixJourneyReads {
 }
 
 /// When a chapter of the fixtures' journeys was finished.
-final DateTime thirtySixFinishedOn = DateTime.utc(2026, 11, 20, 18);
+///
+/// Midday UTC: the same day wherever the test runs.
+final DateTime thirtySixFinishedOn = DateTime.utc(2026, 11, 20, 12);
 
 /// Journey j1 with the first [completed] chapters finished on
 /// [thirtySixFinishedOn]; [status] as the server keeps it.
@@ -109,14 +111,22 @@ ThirtySixQuestionChapter thirtySixJourneySession(
 /// The label of the opener's button.
 const String openYourJourneyLabel = 'open your journey';
 
+/// The label of the page under the opener, with [thirtySixJourneyApp]'s
+/// `underOpener`.
+const String openOpenerLabel = 'open the opener';
+
 /// Your journey for j1 in a GoRouter, as the app routes it, under reduced
 /// motion: pushed over an opener with [opener], so there is somewhere to go
 /// back to, or the first page without. `thirtySixSession` is the real
 /// session router and `thirtySixChapterHistory` the real chapter's answers.
+///
+/// With [underOpener], the opener is itself pushed over a first page, so a
+/// screen that went back one page too many shows it.
 Widget thirtySixJourneyApp({
   required SharedPreferences prefs,
   required List<Override> overrides,
   bool opener = true,
+  bool underOpener = false,
   ThemeData? theme,
 }) {
   return gameRouterHost(
@@ -124,11 +134,18 @@ Widget thirtySixJourneyApp({
     overrides: overrides,
     theme: theme,
     home: thirtySixStill(
-      opener
+      underOpener
+          ? const _UnderOpener()
+          : opener
           ? const _Opener()
           : const ThirtySixJourneyOverviewScreen(journeyId: 'j1'),
     ),
     routes: [
+      GoRoute(
+        path: '/thirtySixJourneyOpener',
+        name: 'thirtySixJourneyOpener',
+        builder: (context, state) => thirtySixStill(const _Opener()),
+      ),
       GoRoute(
         path: '/thirtySixJourneyOverview',
         name: 'thirtySixJourneyOverview',
@@ -177,6 +194,22 @@ Widget thirtySixStill(Widget child) => Builder(
         child: child,
       ),
 );
+
+class _UnderOpener extends StatelessWidget {
+  const _UnderOpener();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () => context.pushNamed('thirtySixJourneyOpener'),
+          child: const Text(openOpenerLabel),
+        ),
+      ),
+    );
+  }
+}
 
 class _Opener extends StatelessWidget {
   const _Opener();

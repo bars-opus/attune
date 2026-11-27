@@ -14,11 +14,10 @@ import 'package:attune/features/games/presentation/providers/games_hub_providers
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
-import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/start_thirty_six.dart';
-import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_end_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
@@ -143,7 +142,7 @@ class _ThirtySixJourneyOverviewScreenState
   }
 
   /// Leave game, from the gear: the sheet closes, the player is asked, and
-  /// the journey ends for both, with the chapter in play.
+  /// the journey ends for both, with the chapter in play if there is one.
   Future<void> _leaveGame(
     List<ThirtySixQuestionChapter> chapters,
     String? partnerName,
@@ -151,51 +150,28 @@ class _ThirtySixJourneyOverviewScreenState
     if (!mounted) return;
     final container = ProviderScope.containerOf(context, listen: false);
     final journeyId = widget.journeyId;
-    final result = await _leave.run(
+    // Asked, ended, said if it failed; ended, the chapter in play keeps
+    // nothing typed and the landing page reads where the couple stands
+    // again.
+    final result = await endThirtySixJourney(
       context,
-      theme: thirtySixTheme,
-      title: 'End this journey?',
-      message:
-          'The journey ends for you and '
-          '${GameStrings.partnerLabel(partnerName)}, and the chapter in '
-          'play with it. A new journey starts again from Chapter 1.',
-      stayLabel: 'Keep going',
-      leaveLabel: 'End journey',
-      end:
-          () => container
-              .read(thirtySixQuestionRepositoryProvider)
-              .abandonJourney(journeyId: journeyId),
+      _leave,
+      container: container,
+      journeyId: journeyId,
+      partnerName: partnerName,
+      inPlay: [
+        for (final chapter in chapters)
+          if (chapter.isInvited || chapter.isActive) chapter.sessionId,
+      ],
     );
-    switch (result) {
-      case GameLeaveResult.stayed:
-        return;
-      case GameLeaveResult.failed:
-        // Nothing is read again: the journey stays as it is on screen.
-        if (mounted) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            const SnackBar(content: Text(GameStrings.notThrough)),
-          );
-        }
-      case GameLeaveResult.left:
-        // The chapter in play keeps nothing typed, and the landing page
-        // reads where the couple stands again.
-        for (final chapter in chapters) {
-          if (chapter.isInvited || chapter.isActive) {
-            container
-                .read(thirtySixAnswerDraftProvider(chapter.sessionId).notifier)
-                .state = null;
-          }
-        }
-        container.invalidate(thirtySixStandingProvider);
-        if (!mounted) return;
-        // Back to where the player came from. With nowhere to go back to,
-        // the journey is read again here, and shows that it has ended.
-        final left = await Navigator.of(context).maybePop();
-        if (left) return;
-        if (mounted) setState(() => _ending = true);
-        for (final read in _readsOf(journeyId)) {
-          container.invalidate(read);
-        }
+    if (result != GameLeaveResult.left || !mounted) return;
+    // Back to where the player came from. With nowhere to go back to, the
+    // journey is read again here, and shows that it has ended.
+    final left = await Navigator.of(context).maybePop();
+    if (left) return;
+    if (mounted) setState(() => _ending = true);
+    for (final read in _readsOf(journeyId)) {
+      container.invalidate(read);
     }
   }
 
@@ -261,7 +237,9 @@ class _ThirtySixJourneyOverviewScreenState
       child: _journey(journey, chapters, completed, partnerName),
     );
     final inProgress = journey.isInProgress && !journey.isFullyCompleted;
-    if (!inProgress) return screen;
+    // Ended from here and being read again: Leave game is not offered (it
+    // would be a row that asks nothing, under a sheet left open).
+    if (!inProgress || _ending) return screen;
     return GameLeaveScope(
       onLeave: () => _leaveGame(chapters, partnerName),
       child: screen,

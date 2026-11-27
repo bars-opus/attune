@@ -4,7 +4,6 @@ import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
-import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_introduction_screen.dart';
@@ -12,9 +11,9 @@ import 'package:attune/features/games/thirty_six_questions/presentation/screens/
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_end_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
-import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -250,43 +249,21 @@ class _ThirtySixSessionRouterScreenState
   Future<void> _leaveGame(String journeyId, String? partnerName) async {
     if (!mounted) return;
     final container = ProviderScope.containerOf(context, listen: false);
-    final result = await _leave.run(
+    // Asked, ended, said if it failed; ended, this chapter keeps nothing
+    // typed and the landing page reads where the couple stands again.
+    final result = await endThirtySixJourney(
       context,
-      theme: thirtySixTheme,
-      title: 'End this journey?',
-      message:
-          'The journey ends for you and '
-          '${GameStrings.partnerLabel(partnerName)}, and the chapter in '
-          'play with it. A new journey starts again from Chapter 1.',
-      stayLabel: 'Keep going',
-      leaveLabel: 'End journey',
-      end:
-          () => container
-              .read(thirtySixQuestionRepositoryProvider)
-              .abandonJourney(journeyId: journeyId),
+      _leave,
+      container: container,
+      journeyId: journeyId,
+      partnerName: partnerName,
+      inPlay: [sessionId],
     );
-    switch (result) {
-      case GameLeaveResult.stayed:
-        return;
-      case GameLeaveResult.failed:
-        // Nothing is read again: the chapter stays as it is on screen.
-        if (mounted) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            const SnackBar(content: Text(GameStrings.notThrough)),
-          );
-        }
-      case GameLeaveResult.left:
-        // The journey has ended: nothing typed for this chapter is kept,
-        // and the landing page reads where the couple stands again.
-        container.read(thirtySixAnswerDraftProvider(sessionId).notifier).state =
-            null;
-        container.invalidate(thirtySixStandingProvider);
-        if (!mounted) return;
-        // Back to where the player came from. With nowhere to go back to,
-        // the chapter is read again here, and shows that it has ended.
-        final left = await Navigator.of(context).maybePop();
-        if (!left) refreshThirtySixChapter(container, sessionId);
-    }
+    if (result != GameLeaveResult.left || !mounted) return;
+    // Back to where the player came from. With nowhere to go back to, the
+    // chapter is read again here, and shows that it has ended.
+    final left = await Navigator.of(context).maybePop();
+    if (!left) refreshThirtySixChapter(container, sessionId);
   }
 
   @override

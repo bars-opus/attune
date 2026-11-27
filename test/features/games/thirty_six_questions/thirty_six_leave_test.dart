@@ -10,6 +10,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/screens/
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_end_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -155,12 +156,24 @@ void main() {
         opener: opener,
       ),
     );
+    if (opener) {
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(openYourJourneyLabel));
+      await tester.pump();
+    }
+    // As on a phone: the couple's events speak just after Your journey's
+    // opening read.
     journey.event();
     await tester.pumpAndSettle();
-    if (opener) {
-      await tester.tap(find.text(openYourJourneyLabel));
-      await tester.pumpAndSettle();
-    }
+  }
+
+  /// Two taps on End journey in one frame.
+  void endTwice(WidgetTester tester) {
+    final end = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, 'End journey'),
+    );
+    end.onPressed!();
+    end.onPressed!();
   }
 
   /// Opens the gear's settings at Support, where Leave game is.
@@ -303,16 +316,62 @@ void main() {
   testWidgets('End journey ends it once and goes back', (tester) async {
     calls.snapshots['s1'] = thirtySixQuestionSnapshot();
     final asked = stubEnd();
-    await pumpChapter(tester);
+    // The opener is itself over a first page: going back one page too many
+    // would show it.
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameHost(
+        Builder(
+          builder:
+              (context) => Scaffold(
+                body: Center(
+                  child: ElevatedButton(
+                    onPressed:
+                        () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder:
+                                (context) => Scaffold(
+                                  body: Center(
+                                    child: ElevatedButton(
+                                      onPressed:
+                                          () => Navigator.of(context).push(
+                                            MaterialPageRoute<void>(
+                                              builder: (_) => router(),
+                                            ),
+                                          ),
+                                      child: const Text(openLabel),
+                                    ),
+                                  ),
+                                ),
+                          ),
+                        ),
+                    child: const Text(openOpenerLabel),
+                  ),
+                ),
+              ),
+        ),
+        prefs: await testPrefs(),
+        reduceMotion: true,
+        overrides: overrides(),
+      ),
+    );
+    await tester.tap(find.text(openOpenerLabel));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(openLabel));
+    await tester.pump();
+    live.fire();
+    await tester.pumpAndSettle();
+    expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
 
     await leaveGame(tester);
     // Two taps in one frame: one end, and one way back.
-    await tester.tap(find.text('End journey'));
-    await tester.tap(find.text('End journey'), warnIfMissed: false);
+    endTwice(tester);
     await tester.pumpAndSettle();
     expect(asked.value, 1);
     verify(() => repository.abandonJourney(journeyId: 'j1')).called(1);
+    // Back one page: the opener, not the page under it.
     expect(find.text(openLabel), findsOneWidget);
+    expect(find.text(openOpenerLabel), findsNothing);
     expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
   });
 
@@ -580,7 +639,24 @@ void main() {
         'back', (tester) async {
       inPlay();
       final asked = stubEnd();
-      await pumpJourney(tester);
+      // The opener is itself over a first page: going back one page too
+      // many would show it.
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        thirtySixJourneyApp(
+          prefs: await testPrefs(),
+          overrides: overrides(),
+          underOpener: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(openOpenerLabel));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(openYourJourneyLabel));
+      await tester.pump();
+      journey.event();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
       final container = containerOf(tester, ThirtySixJourneyOverviewScreen);
       container.read(thirtySixAnswerDraftProvider('s2').notifier).state = draft;
       await container.read(thirtySixStandingProvider.future);
@@ -588,12 +664,13 @@ void main() {
       await leaveGame(tester);
       expect(find.text(endTitle), findsOneWidget);
       expect(find.text(endMessage), findsOneWidget);
-      await tester.tap(find.text('End journey'));
-      await tester.tap(find.text('End journey'), warnIfMissed: false);
+      endTwice(tester);
       await tester.pumpAndSettle();
       expect(asked.value, 1);
       verify(() => repository.abandonJourney(journeyId: 'j1')).called(1);
+      // Back one page: the opener, not the page under it.
       expect(find.text(openYourJourneyLabel), findsOneWidget);
+      expect(find.text(openOpenerLabel), findsNothing);
       // The chapter in play keeps nothing typed, and the landing page reads
       // where the couple stands again.
       expect(container.read(thirtySixAnswerDraftProvider('s2')), isNull);
@@ -622,6 +699,67 @@ void main() {
       expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
       expect((journey.journeyReads.length, journey.chapterReads), reads);
       expect(standingReads, 0);
+
+      // Asked again, it ends.
+      await leaveGame(tester);
+      expect(find.text(endTitle), findsOneWidget);
+      await tester.tap(find.text('End journey'));
+      await tester.pumpAndSettle();
+      expect(asked.value, 2);
+      expect(find.text(openYourJourneyLabel), findsOneWidget);
+    });
+
+    for (final name in ['Ama', null]) {
+      testWidgets('between chapters, End journey names no chapter in play '
+          '(${name ?? 'no name'})', (tester) async {
+        journey.journey = thirtySixJourneyWith(completed: 1);
+        journey.chapters = [thirtySixJourneySession('s1', 1, 'completed')];
+        journey.completed = {1: 's1'};
+        useSurface(tester, phone);
+        await tester.pumpWidget(
+          thirtySixJourneyApp(
+            prefs: await testPrefs(),
+            overrides: overrides(partnerName: name),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(openYourJourneyLabel));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Invite'), findsOneWidget);
+
+        await leaveGame(tester);
+        expect(find.text(endTitle), findsOneWidget);
+        expect(
+          find.text(
+            'The journey ends for you and ${name ?? 'your partner'}. A new '
+            'journey starts again from Chapter 1.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.textContaining('chapter in play'), findsNothing);
+      });
+    }
+
+    test('End journey\'s words, with a chapter in play and without', () {
+      expect(
+        thirtySixEndJourneyMessage('Ama', chapterInPlay: true),
+        endMessage,
+      );
+      expect(
+        thirtySixEndJourneyMessage(null, chapterInPlay: true),
+        'The journey ends for you and your partner, and the chapter in play '
+        'with it. A new journey starts again from Chapter 1.',
+      );
+      expect(
+        thirtySixEndJourneyMessage('Ama', chapterInPlay: false),
+        'The journey ends for you and Ama. A new journey starts again from '
+        'Chapter 1.',
+      );
+      expect(
+        thirtySixEndJourneyMessage('', chapterInPlay: false),
+        'The journey ends for you and your partner. A new journey starts '
+        'again from Chapter 1.',
+      );
     });
 
     testWidgets('ended from Your journey with nowhere to go back to: the '
@@ -649,14 +787,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(asked.value, 1);
       expect(journey.journeyReads.length, reads + 1);
-      // Being read again: the old rows take no tap, and Leave game asks
-      // nothing more.
+      // Being read again: the old rows take no tap, and Leave game is not
+      // offered (no dead row, no sheet left open).
       await tester.tap(find.text('View'));
       await tester.pumpAndSettle();
       expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
-      await leaveGame(tester);
-      expect(find.text(endTitle), findsNothing);
-      // The sheet, still open over it, is closed.
+      expect(find.text('Chapter 2 of 3'), findsOneWidget);
+      expect(find.byType(GameLeaveScope), findsNothing);
+      await openSupport(tester);
+      expect(find.text(GameStrings.leaveGame), findsNothing);
       await tester.tapAt(const Offset(20, 20));
       await tester.pumpAndSettle();
       expect(find.text(GameStrings.howToPlay), findsNothing);
