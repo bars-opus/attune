@@ -5285,10 +5285,14 @@ Future<void> openGameRoute(
       // enum should break this switch, not silently route nowhere.
       break;
     case ChatGameDestination.thirtySixQuestions:
-      // Its own entry screen, which resumes an in-progress journey or
-      // starts one. Previously the games hub, the only game not routed
-      // to itself.
-      await context.pushNamed('thirtySixQuestions');
+      if (sessionId != null) {
+        await context.pushNamed('thirtySixSession', extra: sessionId);
+      } else {
+        await context.pushNamed(
+          'gameLanding',
+          pathParameters: {'gameType': '36_questions'},
+        );
+      }
     case ChatGameDestination.mirror:
       await context.pushNamed('mirrorGame');
     case ChatGameDestination.slidingScale:

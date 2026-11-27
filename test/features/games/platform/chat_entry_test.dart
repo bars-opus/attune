@@ -146,6 +146,80 @@ void main() {
     });
   });
 
+  group('openGameRoute, 36 Questions', () {
+    Future<void> pumpCard(WidgetTester tester, {String? sessionId}) async {
+      GoRoute standIn(String name, String path) => GoRoute(
+        path: path,
+        name: name,
+        builder:
+            (context, state) => Scaffold(
+              body: Center(
+                child: Text('opened:$name:${state.extra?.toString() ?? ''}'),
+              ),
+            ),
+      );
+
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: Builder(
+            builder:
+                (context) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed:
+                          () => unawaited(
+                            openGameRoute(
+                              context,
+                              ChatGameDestination.thirtySixQuestions,
+                              relationshipId: 'r1',
+                              sessionId: sessionId,
+                            ),
+                          ),
+                      child: const Text('card'),
+                    ),
+                  ),
+                ),
+          ),
+          prefs: await testPrefs(),
+          routes: [
+            standIn('thirtySixSession', '/stand-in/thirty-six-session'),
+            // The old entry screen, stood in so a push to it shows rather
+            // than throwing, and the tests below can say it never opens.
+            standIn('thirtySixQuestions', '/stand-in/thirty-six-entry'),
+          ],
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('a 36 Questions card opens its chapter, not the old entry', (
+      tester,
+    ) async {
+      await pumpCard(tester, sessionId: 's1');
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:thirtySixSession:s1'), findsOneWidget);
+      expect(find.textContaining('opened:thirtySixQuestions'), findsNothing);
+      expect(find.textContaining('opened:gameLanding'), findsNothing);
+    });
+
+    testWidgets('36 Questions with no session opens its landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester);
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:gameLanding:36_questions'), findsOneWidget);
+      expect(find.textContaining('opened:thirtySixQuestions'), findsNothing);
+      expect(find.textContaining('opened:thirtySixSession'), findsNothing);
+    });
+  });
+
   test('the games button opens the hub', () {
     // The chat screen cannot be pumped in a unit test; this pins the wiring
     // the same way games_untouched_test pins the rest of it.
