@@ -152,8 +152,10 @@ class _ThirtySixSessionRouterScreenState
   bool _repairStarted = false;
   bool _settleScheduled = false;
 
-  /// Loading is drawn: the repair is asked for, running, or has worked and
-  /// the chapter is not yet back with data.
+  /// Loading is drawn, whatever the chapter reads as: the repair is asked
+  /// for, running, or has worked and its re-read is not yet back with data.
+  /// Each of its inserts is a live event, so a read with some of the rounds
+  /// can land while it runs: that is not yet the chapter.
   bool get _repairHolds => _repairAsked && (!_repairStarted || _repair.quiet);
 
   void _askRepair(ThirtySixChapterSnapshot chapter) {
@@ -165,9 +167,12 @@ class _ThirtySixSessionRouterScreenState
   }
 
   /// The existing sendContinuationInvite, for the chapter's own journey and
-  /// number. For a chapter in play it builds the missing rounds and
-  /// returns that chapter; it sends no invitation (that is only for a
-  /// chapter it has to create). Then the chapter is read again.
+  /// number, then the chapter is read again. For a chapter still in play
+  /// it builds the missing rounds and returns that chapter; called again,
+  /// it only reads. But if the chapter ENDED between this router's read and
+  /// the method's own check, the method creates a new invited chapter and
+  /// notifies the partner, once. Accepted for now: the real close is a call
+  /// that ensures rounds for THIS session and never creates one.
   Future<void> _runRepair(ThirtySixChapterSnapshot chapter) async {
     // Read before the first await: the re-read is asked for even if this
     // screen has gone by then.
@@ -188,22 +193,17 @@ class _ThirtySixSessionRouterScreenState
             relationshipId: relationshipId,
             initiatorId: userId,
             chapter: chapter.chapter,
-            locale: _languageCode(container),
+            // The app's language, as inviteToChapterProvider passes it.
+            // A read that throws fails the repair, which then says the
+            // chapter could not be found, rather than picking questions
+            // in a language the player did not choose.
+            locale: container.read(currentLocaleProvider).languageCode,
           );
     });
     // Failed: the gate has redrawn this screen, which now says the chapter
     // could not be found. Nothing is read again.
     if (!repaired) return;
     refreshThirtySixChapter(container, sessionId);
-  }
-
-  /// The questions' language, as the chapter's other starts pick it.
-  static String _languageCode(ProviderContainer container) {
-    try {
-      return container.read(currentLocaleProvider).languageCode;
-    } catch (_) {
-      return 'en';
-    }
   }
 
   /// The repair's gate opens once the chapter is back with data. This
@@ -312,18 +312,20 @@ class _ThirtySixSessionRouterScreenState
         final inPlay =
             chapter != null &&
             (chapter.status == 'invited' || chapter.status == 'active');
-        if (inPlay && chapter.rounds.isEmpty) {
-          if (!_repairAsked) _askRepair(chapter);
-          if (_repair.written) _settleRepairLater();
-          if (_repairHolds) return const ThirtySixLoadingScreen();
-          // Repaired and still no rounds, or the repair failed: not found.
+        if (inPlay && chapter.rounds.isEmpty && !_repairAsked) {
+          _askRepair(chapter);
         }
+        // Any data may be the repair's re-read.
+        if (_repair.written) _settleRepairLater();
+        if (_repairHolds) return const ThirtySixLoadingScreen();
+        // Repaired and still no rounds, or the repair failed: not found.
 
         final step = thirtySixStepFor(chapter, visit);
         final screen = thirtySixStepScreen(step, chapter, onBack: _back);
-        if (chapter == null || !thirtySixOffersLeave(step.kind)) {
-          return screen;
-        }
+        // Only while the chapter is in play: a reveal still looked at after
+        // the chapter completed is not one, and ending the journey then
+        // would turn a completed journey into an ended one.
+        if (!inPlay || !thirtySixOffersLeave(step.kind)) return screen;
         return GameLeaveScope(
           onLeave: () => _leaveGame(chapter.journeyId, partnerName),
           child: screen,

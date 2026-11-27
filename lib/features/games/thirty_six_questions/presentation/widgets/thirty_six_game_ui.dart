@@ -18,10 +18,11 @@ import 'package:go_router/go_router.dart';
 /// The frame every 36 Questions screen sits in: the games shell, in the
 /// game's purple.
 ///
-/// With [question]: 'Question 5 of 12' over the chapter's title. With
-/// [chapter] alone: [title] over the chapter's title. The body always
-/// scrolls, centred when it fits; [bottom] is pinned. The gear opens the
-/// settings, with Leave game when a GameLeaveScope is above.
+/// The header: the chapter's title small above, and below it in bold
+/// 'Question 5 of 12' with [question], or [title] without (as This or That
+/// and Truth or Dare draw theirs). The body always scrolls, centred when it
+/// fits; [bottom] is pinned. The gear opens the settings, with Leave game
+/// when a GameLeaveScope is above.
 class ThirtySixScaffold extends StatelessWidget {
   const ThirtySixScaffold({
     super.key,

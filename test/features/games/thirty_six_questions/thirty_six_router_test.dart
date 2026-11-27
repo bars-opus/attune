@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/core/providers/locale_provider.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
@@ -65,10 +66,22 @@ void main() {
     overrides: overrides,
   );
 
-  List<Override> routerOverrides({String? userId = 'user-a'}) => [
+  /// The app is in French here, so the language the repair passes is the
+  /// app's and not a default.
+  List<Override> routerOverrides({
+    String? userId = 'user-a',
+    List<Override> extra = const [],
+  }) => [
     ...thirtySixOverrides(repository: repository, calls: calls, userId: userId),
     live.override,
+    currentLocaleProvider.overrideWithValue(const Locale('fr')),
+    ...extra,
   ];
+
+  /// This visit is looking at round [roundId].
+  Override visitOn(String roundId) => thirtySixVisitProvider.overrideWith(
+    (ref, sessionId) => ThirtySixVisit(lookingAtRoundId: roundId),
+  );
 
   Widget router() => ScreenUtilInit(
     designSize: phone,
@@ -109,10 +122,14 @@ void main() {
   Future<void> pumpRouter(
     WidgetTester tester, {
     String? userId = 'user-a',
+    List<Override> extra = const [],
   }) async {
     useSurface(tester, phone);
     await tester.pumpWidget(
-      await host(router(), overrides: routerOverrides(userId: userId)),
+      await host(
+        router(),
+        overrides: routerOverrides(userId: userId, extra: extra),
+      ),
     );
     await tester.pumpAndSettle();
   }
@@ -153,9 +170,8 @@ void main() {
   );
 
   group('the frame', () {
-    testWidgets('the header reads the question over the chapter', (
-      tester,
-    ) async {
+    testWidgets('the header: the chapter small above, the question bold '
+        'below', (tester) async {
       useSurface(tester, phone);
       await tester.pumpWidget(
         await host(
@@ -291,7 +307,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(invitationEnded), findsNothing);
-      // Nothing to leave: Leave game is not offered.
+      // Nothing to leave: Leave game is not offered. The control is the
+      // Leave game group below, where the introduction is wrapped in one.
       expect(find.byType(GameLeaveScope), findsNothing);
 
       await tester.tap(find.text('Back to games'));
@@ -389,7 +406,10 @@ void main() {
       await pumpRouter(tester, userId: null);
 
       expect(find.text('Please sign in to continue.'), findsOneWidget);
-      // Nothing is drawn from a chapter nobody may read.
+      // Nothing is drawn from a chapter nobody may read. The controls: the
+      // same finders find "not found" in 'a session that is not there says
+      // so', and the introduction in 'is repaired once through the existing
+      // call', over a chapter like this one.
       expect(find.text(notFound), findsNothing);
       expect(find.byType(ThirtySixChapterIntroductionScreen), findsNothing);
     });
@@ -522,7 +542,7 @@ void main() {
           relationshipId: 'rel-1',
           initiatorId: 'user-a',
           chapter: 1,
-          locale: any(named: 'locale'),
+          locale: 'fr',
         ),
       ).called(1);
 
@@ -605,9 +625,151 @@ void main() {
       expect(find.text(notFound), findsOneWidget);
       verifyNoRepair();
     });
+
+    testWidgets('after a repair that worked, its re-read still out: loading, '
+        'never "not found"', (tester) async {
+      calls.snapshots['s1'] = thirtySixSnapshot(rounds: const []);
+      final reread = Completer<void>();
+      stubRepair(() async {
+        calls.snapshots['s1'] = thirtySixSnapshot();
+        // The re-read the repair asks for waits on the test.
+        calls.hold = reread;
+      });
+      await pumpRouter(tester);
+
+      expect(calls.reads, hasLength(2));
+      expect(find.byType(ThirtySixLoadingScreen), findsOneWidget);
+      // The control: the same finder finds the sentence in 'a repair that
+      // fails', below.
+      expect(find.text(notFound), findsNothing);
+
+      reread.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixChapterIntroductionScreen), findsOneWidget);
+      expect(find.byType(ThirtySixLoadingScreen), findsNothing);
+      expect(find.text(notFound), findsNothing);
+      verifyRepair().called(1);
+    });
+
+    testWidgets('after a repair that worked, a re-read that fails: the error '
+        'with Try again, then the chapter, repaired once', (tester) async {
+      calls.snapshots['s1'] = thirtySixSnapshot(rounds: const []);
+      stubRepair(() async {
+        calls.snapshots['s1'] = thirtySixSnapshot();
+        calls.failReads = 1;
+      });
+      await pumpRouter(tester);
+
+      expect(calls.reads, hasLength(2));
+      expect(find.text('Something went wrong.'), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+      expect(find.byType(ThirtySixLoadingScreen), findsNothing);
+
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(calls.reads, hasLength(3));
+      expect(find.byType(ThirtySixChapterIntroductionScreen), findsOneWidget);
+      expect(find.text('Something went wrong.'), findsNothing);
+      verifyRepair().called(1);
+    });
+
+    testWidgets('rounds that arrive while the repair runs: loading until it '
+        'has returned and its re-read is in', (tester) async {
+      calls.snapshots['s1'] = thirtySixSnapshot(rounds: const []);
+      final repairing = Completer<void>();
+      stubRepair(() async {
+        await repairing.future;
+        calls.snapshots['s1'] = thirtySixSnapshot();
+      });
+      await pumpRouter(tester);
+      expect(find.byType(ThirtySixLoadingScreen), findsOneWidget);
+
+      // Each insert is a live event: one lands with five rounds made.
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        rounds: [
+          for (var number = 1; number <= 5; number++)
+            thirtySixRoundView(number: number),
+        ],
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(calls.reads, hasLength(2));
+      expect(find.byType(ThirtySixLoadingScreen), findsOneWidget);
+      expect(find.byType(ThirtySixChapterIntroductionScreen), findsNothing);
+
+      // The repair returns; its re-read has twelve.
+      repairing.complete();
+      await tester.pumpAndSettle();
+      expect(calls.reads, hasLength(3));
+      expect(find.byType(ThirtySixLoadingScreen), findsNothing);
+      expect(find.byType(ThirtySixChapterIntroductionScreen), findsOneWidget);
+      verifyRepair().called(1);
+    });
   });
 
   group('Leave game', () {
+    /// The router over [chapter], this visit looking at its first round,
+    /// which is revealed. The reveal screen is not redrawn yet: on open it
+    /// reads its partner's answer from Supabase, which fails here, out of
+    /// the test's sight. What is judged is what the router wraps it in.
+    Future<void> pumpOnReveal(
+      WidgetTester tester,
+      ThirtySixChapterSnapshot chapter,
+    ) async {
+      calls.snapshots['s1'] = chapter;
+      useSurface(tester, phone);
+      await runZonedGuarded(() async {
+        await tester.pumpWidget(
+          await host(
+            router(),
+            overrides: routerOverrides(extra: [visitOn('r1')]),
+          ),
+        );
+        // Its spinner never settles: pumped, not settled.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+      }, (_, __) {});
+    }
+
+    testWidgets(
+      'a chapter in play, on a revealed round: offered (the control)',
+      (tester) async {
+        await pumpOnReveal(tester, thirtySixSnapshot(mine: 1, revealed: 1));
+        expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+        expect(find.byType(GameLeaveScope), findsOneWidget);
+      },
+    );
+
+    testWidgets('a completed chapter, on a revealed round: not offered', (
+      tester,
+    ) async {
+      await pumpOnReveal(
+        tester,
+        thirtySixSnapshot(status: 'completed', mine: 12, revealed: 12),
+      );
+      // The same step as the control above.
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(find.byType(GameLeaveScope), findsNothing);
+    });
+
+    testWidgets(
+      'an ended chapter, looked at on a revealed round: not offered',
+      (tester) async {
+        await pumpOnReveal(
+          tester,
+          thirtySixSnapshot(
+            status: 'abandoned',
+            abandonReason: 'user_initiated',
+            mine: 1,
+            revealed: 1,
+          ),
+        );
+        // An ended chapter is said to have ended, whatever the visit holds.
+        expect(find.text(chapterEnded), findsOneWidget);
+        expect(find.byType(GameLeaveScope), findsNothing);
+      },
+    );
+
     test('is offered on the steps of a chapter in play, and on no other', () {
       expect(ThirtySixStepKind.values, isNotEmpty);
       expect(
