@@ -6,11 +6,14 @@ import 'package:attune/features/games/thirty_six_questions/data/models/thirty_si
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/data/repositories/thirty_six_question_repository.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'thirty_six_account.dart';
 
 class MockThirtySixQuestionRepository extends Mock
     implements ThirtySixQuestionRepository {}
@@ -175,6 +178,15 @@ class FakeThirtySixSessionCalls {
 /// [relationshipId] answers each relationship read; left out, 'rel-1'.
 /// [journeys] answers each read of the couple's journeys, newest first;
 /// left out, none.
+///
+/// Who is signed in now ([thirtySixSignedInNowProvider]) is [userId] too,
+/// unless [signedInNow] is false: the mock client has no account to ask.
+///
+/// With [account], the client is the account's and the game's two id
+/// providers, the partner's name and who is signed in now keep their
+/// production bodies ([userId], [partnerName] and [signedInNow] are not
+/// used): the account can then be switched under them. The hub's id is
+/// the account's at its first read, kept, as in production.
 List<Override> thirtySixOverrides({
   required ThirtySixQuestionRepository repository,
   required FakeThirtySixSessionCalls calls,
@@ -183,23 +195,34 @@ List<Override> thirtySixOverrides({
   FutureOr<List<ThirtySixQuestionJourney>> Function()? journeys,
   String? partnerName = 'Ama',
   bool hubToo = true,
+  bool signedInNow = true,
+  ThirtySixSwitchingAccount? account,
 }) {
   Future<String?> readRelationship() async =>
       relationshipId == null ? 'rel-1' : await relationshipId();
   return [
-    supabaseClientProvider.overrideWithValue(_MockSupabaseClient()),
+    supabaseClientProvider.overrideWithValue(
+      account?.client ?? _MockSupabaseClient(),
+    ),
     thirtySixQuestionRepositoryProvider.overrideWithValue(repository),
-    currentUserIdProvider.overrideWithValue(userId),
+    if (account == null) ...[
+      currentUserIdProvider.overrideWithValue(userId),
+      partnerNameProvider.overrideWith((ref) async => partnerName),
+      if (signedInNow)
+        thirtySixSignedInNowProvider.overrideWithValue(() => userId),
+    ],
     currentRelationshipIdProvider.overrideWith(
       (ref) async => readRelationship(),
     ),
-    partnerNameProvider.overrideWith((ref) async => partnerName),
     thirtySixJourneysProvider.overrideWith(
       (ref) async => journeys == null ? const [] : await journeys(),
     ),
     ...calls.overrides(),
     if (hubToo) ...[
-      hub.currentUserIdProvider.overrideWithValue(userId),
+      if (account == null)
+        hub.currentUserIdProvider.overrideWithValue(userId)
+      else
+        hub.currentUserIdProvider.overrideWith((ref) => account.userId),
       hub.currentRelationshipIdProvider.overrideWith(
         (ref) async => readRelationship(),
       ),

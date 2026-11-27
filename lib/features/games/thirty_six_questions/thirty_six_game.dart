@@ -16,6 +16,7 @@ import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_cha
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/start_thirty_six.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_account.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,11 +69,17 @@ class ThirtySixController extends GameController {
     // the watch below makes the first read.
     if (_opened[ref] == null) {
       _opened[ref] = true;
-      if (ref.exists(thirtySixStandingProvider)) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (ref.context.mounted) _readAgain(ref);
-        });
-      }
+      final cached = ref.exists(thirtySixStandingProvider);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!ref.context.mounted) return;
+        // Read again when something was kept; otherwise only another
+        // account signed in since the game's ids were read drops them.
+        if (cached) {
+          _readAgain(ref);
+        } else {
+          _followAccount(ref);
+        }
+      });
     }
     // A session event (the partner inviting, joining or cancelling) reads
     // where the couple stands again.
@@ -130,6 +137,7 @@ class ThirtySixController extends GameController {
   /// that failed to read is dropped first: both are kept for the app run,
   /// and kept with their error every read after would fail, or name nobody.
   static void _readAgain(WidgetRef ref) {
+    _followAccount(ref);
     for (final provider in [
       currentRelationshipIdProvider,
       partnerNameProvider,
@@ -139,6 +147,14 @@ class ThirtySixController extends GameController {
       }
     }
     ref.invalidate(thirtySixStandingProvider);
+  }
+
+  /// Another account signed in since the game's ids were read: the reads
+  /// kept for the first account are dropped (thirtySixFollowAccount).
+  static void _followAccount(WidgetRef ref) {
+    thirtySixFollowAccount(
+      ProviderScope.containerOf(ref.context, listen: false),
+    );
   }
 
   @override

@@ -9,6 +9,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_introduction_screen.dart';
@@ -343,6 +344,8 @@ void main() {
           overrides: [
             supabaseClientProvider.overrideWithValue(client),
             currentUserIdProvider.overrideWithValue('user-a'),
+            // The client has no account of its own: user-a is signed in now.
+            thirtySixSignedInNowProvider.overrideWithValue(() => 'user-a'),
           ],
         );
         try {

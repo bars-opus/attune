@@ -10,6 +10,7 @@ import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_chapter_answers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
@@ -98,7 +99,9 @@ class _ThirtySixChapterHistoryScreenState
       // Asked inside the write: two taps on the bin ask once.
       final yes = await _askToRemove(partnerName);
       if (!yes) throw const GameWriteDeclined();
-      final userId = container.read(currentUserIdProvider);
+      // Who is signed in now, never the game's cached id: after an account
+      // switch that names the first account, whose answer is not this one.
+      final userId = container.read(thirtySixSignedInNowProvider)();
       if (userId == null) throw StateError('nobody is signed in');
       await container
           .read(thirtySixQuestionRepositoryProvider)

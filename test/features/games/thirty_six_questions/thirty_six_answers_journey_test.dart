@@ -23,6 +23,7 @@ import 'package:mocktail/mocktail.dart';
 import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/shell_screens.dart';
+import 'support/thirty_six_account.dart';
 import 'support/thirty_six_completion_support.dart';
 import 'support/thirty_six_fakes.dart';
 import 'support/thirty_six_journey_support.dart';
@@ -538,6 +539,53 @@ void main() {
       );
       expect(find.byType(ThirtySixChapterHistoryScreen), findsOneWidget);
       expect(inPanel(1, 'You', removed), findsOneWidget);
+    });
+
+    testWidgets('after an account switch, Remove removes the answer of the '
+        'account signed in now', (tester) async {
+      // The game's id providers at their production bodies: read while
+      // user-a was signed in, then user-b signs in, in the same app run.
+      final account = ThirtySixSwitchingAccount();
+      when(
+        () => repository.getPartnerName(any(), any()),
+      ).thenAnswer((_) async => 'Ama');
+      calls.snapshots['s1'] = thirtySixSnapshot(mine: 2, revealed: 1);
+      stubRemove();
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameHost(
+          const ThirtySixChapterHistoryScreen(sessionId: 's1', chapter: 1),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          overrides: [
+            ...thirtySixOverrides(
+              repository: repository,
+              calls: calls,
+              account: account,
+            ),
+            live.override,
+            ...journey.overrides(),
+          ],
+        ),
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.byTooltip(binTooltip), findsWidgets);
+
+      account.userId = 'user-b';
+      await tester.tap(find.byTooltip(binTooltip).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove'));
+      await tester.pumpAndSettle();
+      verify(
+        () => repository.removeAnswer(answerId: 'a-me-1', userId: 'user-b'),
+      ).called(1);
+      verifyNever(
+        () => repository.removeAnswer(
+          answerId: any(named: 'answerId'),
+          userId: 'user-a',
+        ),
+      );
     });
 
     testWidgets('a removal that fails says so and re-reads nothing', (

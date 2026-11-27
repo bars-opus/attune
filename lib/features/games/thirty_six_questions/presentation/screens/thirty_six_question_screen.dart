@@ -338,6 +338,16 @@ class _ThirtySixQuestionScreenState
     }
   }
 
+  /// Who is signed in now, read through [container] (this screen may have
+  /// gone by the time a write asks), or null when that cannot be told.
+  static String? _signedInNow(ProviderContainer container) {
+    try {
+      return container.read(thirtySixSignedInNowProvider)();
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Doing what the tutorial says counts as having seen it, and puts it
   /// away: otherwise a player who follows it is shown it on every
   /// question. Called inside a setState.
@@ -436,7 +446,9 @@ class _ThirtySixQuestionScreenState
         // confirmed for it.
         if (send != true || !mounted) throw const GameWriteDeclined();
       }
-      final userId = container.read(currentUserIdProvider);
+      // Who is signed in now: the game's cached id may still name an
+      // account signed out since, whose answer the server refuses.
+      final userId = _signedInNow(container);
       if (userId == null) throw StateError('signed out');
       _setInFlight(true);
       try {

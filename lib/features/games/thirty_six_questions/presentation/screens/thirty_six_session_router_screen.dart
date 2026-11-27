@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_introduction_screen.dart';
@@ -11,6 +12,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/screens/
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_account.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_end_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
@@ -197,7 +199,9 @@ class _ThirtySixSessionRouterScreenState
     final container = ProviderScope.containerOf(context, listen: false);
     _repairStarted = true;
     final repaired = await _repair.run(() async {
-      final userId = container.read(currentUserIdProvider);
+      // Who is signed in now: the game's cached id may name an account
+      // signed out since.
+      final userId = container.read(thirtySixSignedInNowProvider)();
       final relationshipId = await container.read(
         currentRelationshipIdProvider.future,
       );
@@ -233,6 +237,17 @@ class _ThirtySixSessionRouterScreenState
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _settleScheduled = false;
       if (mounted) _repair.settle();
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // Another account signed in since the game's ids were read: those reads
+    // are dropped. After the frame: it invalidates what this screen watches.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      thirtySixFollowAccount(ProviderScope.containerOf(context, listen: false));
     });
   }
 

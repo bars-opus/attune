@@ -37,6 +37,7 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/shell_screens.dart';
+import 'support/thirty_six_account.dart';
 import 'support/thirty_six_fakes.dart';
 
 /// 36 Questions' question: what it says, Submit answer and Skip question
@@ -96,6 +97,7 @@ void main() {
       repository: repository,
       calls: calls,
       partnerName: partnerName,
+      signedInNow: signedInNow,
     ),
     live.override,
     // The wait's poll is answered: the client above fails every read.
@@ -1218,6 +1220,60 @@ void main() {
     });
   });
 
+  group('a second account on the same phone', () {
+    testWidgets('after an account switch, Submit sends as the account signed '
+        'in now', (tester) async {
+      // The game's id providers at their production bodies: the cached id
+      // is read while user-a is signed in; then user-b signs in, in the same
+      // app run, and opens the same chapter.
+      final account = ThirtySixSwitchingAccount();
+      when(
+        () => repository.getPartnerName(any(), any()),
+      ).thenAnswer((_) async => 'Ama');
+      submitAnswers();
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameHost(
+          router(),
+          prefs: await testPrefs(seenCoach),
+          reduceMotion: true,
+          overrides: [
+            ...thirtySixOverrides(
+              repository: repository,
+              calls: calls,
+              account: account,
+            ),
+            live.override,
+            currentLocaleProvider.overrideWithValue(const Locale('en')),
+          ],
+        ),
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(routerContainer(tester).read(currentUserIdProvider), 'user-a');
+
+      account.userId = 'user-b';
+      await type(tester);
+      await tester.tap(find.text('Submit answer'));
+      await tester.pumpAndSettle();
+      verify(
+        () => repository.submitAnswer(
+          roundId: 'r5',
+          userId: 'user-b',
+          answerText: answer,
+        ),
+      ).called(1);
+      verifyNever(
+        () => repository.submitAnswer(
+          roundId: any(named: 'roundId'),
+          userId: 'user-a',
+          answerText: any(named: 'answerText'),
+        ),
+      );
+    });
+  });
+
   group('the words kept while typing', () {
     testWidgets('words typed by one account are never shown to another on '
         'the same phone', (tester) async {
@@ -1283,8 +1339,10 @@ void main() {
       // the same session, the same round open. The game's cached id still
       // says user-a; the client says user-b.
       auth.userId = 'user-b';
-      await open();
       expect(container.read(currentUserIdProvider), 'user-a');
+      await open();
+      // The router, opening, follows the account signed in now.
+      expect(container.read(currentUserIdProvider), 'user-b');
       expect(find.text('Question 5?'), findsOneWidget);
       expect(typed(tester), isEmpty);
       expect(find.text(swapped), findsNothing);

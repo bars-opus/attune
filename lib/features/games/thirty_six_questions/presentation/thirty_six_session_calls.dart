@@ -1,6 +1,7 @@
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,8 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// a test can stand in for. The repository is left as it is: these are
 /// the reads it has no single call for.
 
-/// Reads one chapter session whole. Null when there is none, it is not a
-/// 36 Questions session, or nobody is signed in.
+/// Reads one chapter session whole, as the account signed in now sees it.
+/// Null when there is none, it is not a 36 Questions session, or nobody is
+/// signed in.
 ///
 /// Three reads: the game_sessions row by id, its game_session_rounds rows
 /// by round_number, and the thirty_six_question_answers rows of those
@@ -21,7 +23,10 @@ final thirtySixChapterReaderProvider =
       ref,
     ) {
       return (sessionId) async {
-        final viewerId = ref.read(currentUserIdProvider);
+        // Who is signed in now, never the game's cached id: after a
+        // sign-out and a sign-in on the same phone that still names the
+        // first account, and the second would read the chapter as them.
+        final viewerId = ref.read(thirtySixSignedInNowProvider)();
         if (viewerId == null) return null;
         final supabase = ref.read(supabaseClientProvider);
         final session =

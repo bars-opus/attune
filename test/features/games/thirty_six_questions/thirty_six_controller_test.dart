@@ -12,6 +12,8 @@ import 'package:attune/features/games/thirty_six_questions/data/models/thirty_si
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapters.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart'
+    show supabaseClientProvider;
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_entry_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
@@ -26,6 +28,7 @@ import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/quietly.dart';
+import 'support/thirty_six_account.dart';
 import 'support/thirty_six_completion_support.dart';
 import 'support/thirty_six_fakes.dart';
 import 'support/shell_screens.dart';
@@ -175,13 +178,16 @@ void main() {
     await events.close();
   });
 
-  List<Override> overrides() => [
+  /// With [account], the game's ids and the partner's name are read
+  /// through it, at their production bodies.
+  List<Override> overrides({ThirtySixSwitchingAccount? account}) => [
     ...thirtySixOverrides(
       repository: repository,
       calls: calls,
       partnerName: partnerName,
       relationshipId: () => relationship(),
       journeys: () => List.of(journeys),
+      account: account,
     ),
     live.override,
     FakeThirtySixRoundPoll().override,
@@ -191,6 +197,9 @@ void main() {
       completedAsked.add(journeyId);
       return const {1: 'done-1', 2: 'done-2', 3: 'done-3'};
     }),
+    // Last: the poll's client above would otherwise stand in for it.
+    if (account != null)
+      supabaseClientProvider.overrideWithValue(account.client),
   ];
 
   /// [snapshot] is the chapter in play, s1 unless it says otherwise; the
@@ -995,6 +1004,52 @@ void main() {
       find.widgetWithText(GamePrimaryButton, 'Waiting for Ama'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('after an account switch, coming back names the partner of the '
+      'account signed in now; with none, nothing more is read', (tester) async {
+    // The game's id providers and the partner's name at their production
+    // bodies: read while user-a was signed in.
+    final account = ThirtySixSwitchingAccount();
+    final namesAsked = <String>[];
+    when(() => repository.getPartnerName(any(), any())).thenAnswer((call) async {
+      final userId = call.positionalArguments[1] as String;
+      namesAsked.add(userId);
+      return userId == 'user-a' ? 'Ama' : 'Kofi';
+    });
+    standAt(partnerBehind());
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameRouterHost(
+        home: const GameLandingPage(gameType: '36_questions'),
+        prefs: await testPrefs(),
+        overrides: overrides(account: account),
+        routes: thirtySixStandIns(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.widgetWithText(GamePrimaryButton, 'Waiting for Ama'),
+      findsOneWidget,
+    );
+
+    // The control: the same account coming back asks nothing more of it.
+    await tester.tap(find.text('Open game'));
+    await tester.pumpAndSettle();
+    await back(tester);
+    expect(namesAsked, ['user-a']);
+    expect(standingReads, 2);
+
+    await tester.tap(find.text('Open game'));
+    await tester.pumpAndSettle();
+    account.userId = 'user-b';
+    await back(tester);
+    expect(namesAsked, ['user-a', 'user-b']);
+    expect(
+      find.widgetWithText(GamePrimaryButton, 'Waiting for Kofi'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Ama'), findsNothing);
   });
 
   testWidgets('a landing page opened again in the same app run reads again', (

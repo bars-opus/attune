@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart'
     as own;
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
@@ -14,6 +15,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/quietly.dart';
+import 'support/thirty_six_account.dart';
 import 'support/thirty_six_fakes.dart';
 
 void main() {
@@ -274,8 +276,11 @@ void main() {
   group('the reads, against the server', () {
     late List<http.Request> requests;
     late Map<String, Object?> session;
+    late List<Map<String, Object?>> rounds;
+    late List<Map<String, Object?>> answers;
 
-    ProviderContainer served({Object? roundState}) {
+    /// A real client over a mock server answering the reads below.
+    SupabaseClient server({Object? roundState}) {
       final client = SupabaseClient(
         'http://localhost:54321',
         'test-anon-key',
@@ -284,24 +289,8 @@ void main() {
           final path = request.url.path;
           final Object? body = switch (path) {
             '/rest/v1/game_sessions' => [session],
-            '/rest/v1/game_session_rounds' => [
-              {
-                'id': 'r1',
-                'session_id': 's1',
-                'round_number': 1,
-                'question_text_snapshot': 'Question 1?',
-                'both_answered': false,
-              },
-            ],
-            '/rest/v1/thirty_six_question_answers' => [
-              {
-                'id': 'a1',
-                'round_id': 'r1',
-                'user_id': 'user-a',
-                'answer_text': 'Mine',
-                'is_removed': false,
-              },
-            ],
+            '/rest/v1/game_session_rounds' => rounds,
+            '/rest/v1/thirty_six_question_answers' => answers,
             '/rest/v1/rpc/session_game_round_state' => roundState,
             _ => null,
           };
@@ -318,10 +307,18 @@ void main() {
         authOptions: const AuthClientOptions(autoRefreshToken: false),
       );
       addTearDown(client.dispose);
+      return client;
+    }
+
+    ProviderContainer served({Object? roundState}) {
       final made = ProviderContainer(
         overrides: [
-          own.supabaseClientProvider.overrideWithValue(client),
+          own.supabaseClientProvider.overrideWithValue(
+            server(roundState: roundState),
+          ),
           own.currentUserIdProvider.overrideWithValue('user-a'),
+          // The client has no account of its own: user-a is signed in now.
+          thirtySixSignedInNowProvider.overrideWithValue(() => 'user-a'),
         ],
       );
       addTearDown(made.dispose);
@@ -330,6 +327,24 @@ void main() {
 
     setUp(() {
       requests = [];
+      rounds = [
+        {
+          'id': 'r1',
+          'session_id': 's1',
+          'round_number': 1,
+          'question_text_snapshot': 'Question 1?',
+          'both_answered': false,
+        },
+      ];
+      answers = [
+        {
+          'id': 'a1',
+          'round_id': 'r1',
+          'user_id': 'user-a',
+          'answer_text': 'Mine',
+          'is_removed': false,
+        },
+      ];
       session = {
         'id': 's1',
         'game_type': '36_questions',
@@ -359,6 +374,73 @@ void main() {
         'round_number.asc.nullslast',
       );
       expect(requests[2].url.queryParameters['round_id'], 'in.("r1")');
+    });
+
+    group('after an account switch on the same phone', () {
+      late ThirtySixSwitchingAccount account;
+
+      /// The game's id providers at their production bodies over [account]:
+      /// the cached id is read while user-a is signed in, then user-b signs
+      /// in, in the same app run.
+      Future<ProviderContainer> switched() async {
+        account = ThirtySixSwitchingAccount(server: server());
+        final made = ProviderContainer(
+          overrides: [own.supabaseClientProvider.overrideWithValue(account.client)],
+        );
+        addTearDown(made.dispose);
+        expect(made.read(own.currentUserIdProvider), 'user-a');
+        account.userId = 'user-b';
+        // The control: the game's cached id still names the first account.
+        expect(made.read(own.currentUserIdProvider), 'user-a');
+        return made;
+      }
+
+      Map<String, Object?> answer(String id, String userId, String text) => {
+        'id': id,
+        'round_id': 'r1',
+        'user_id': userId,
+        'answer_text': text,
+        'is_removed': false,
+      };
+
+      test('the second account\'s own answer, not yet revealed, reads as '
+          'theirs: they are not asked again', () async {
+        // Only their own row comes back before the round is revealed.
+        answers = [answer('a2', 'user-b', 'Words user-b sent')];
+        final container = await switched();
+        final snapshot = await container.read(thirtySixChapterReaderProvider)(
+          's1',
+        );
+        final round = snapshot!.rounds.single;
+        expect(round.myAnswer, 'Words user-b sent');
+        expect(round.myAnswerId, 'a2');
+        expect(snapshot.openRound, isNull);
+      });
+
+      test('on a revealed round, "You" is the second account', () async {
+        rounds.single['both_answered'] = true;
+        answers = [
+          answer('a1', 'user-a', 'Words user-a sent'),
+          answer('a2', 'user-b', 'Words user-b sent'),
+        ];
+        final container = await switched();
+        final snapshot = await container.read(thirtySixChapterReaderProvider)(
+          's1',
+        );
+        final round = snapshot!.rounds.single;
+        expect(round.myAnswer, 'Words user-b sent');
+        expect(round.partnerAnswer, 'Words user-a sent');
+      });
+
+      test('signed out, the reader reads nothing', () async {
+        final container = await switched();
+        account.userId = null;
+        expect(
+          await container.read(thirtySixChapterReaderProvider)('s1'),
+          isNull,
+        );
+        expect(requests, isEmpty);
+      });
     });
 
     test('the reader reads another game\'s session as none', () async {
