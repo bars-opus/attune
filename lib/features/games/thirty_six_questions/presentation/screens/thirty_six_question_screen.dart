@@ -148,6 +148,11 @@ class _ThirtySixQuestionScreenState
   /// The server refused a skip because the partner has answered.
   bool _partnerRefusedSkip = false;
 
+  /// The server refused a skip because none are left (the partner used the
+  /// last since the chapter was read): a later Skip says so at once, without
+  /// asking or calling the server, though the count read still says one.
+  bool _noSkipsRefused = false;
+
   _Notice? _notice;
   _Write? _last;
 
@@ -489,7 +494,7 @@ class _ThirtySixQuestionScreenState
     if (round == null || _write.quiet) return;
     // The chapter's count, as last read; the server keeps the limit.
     final skipsUsed = _chapter()?.skipsUsed ?? 0;
-    if (skipsUsed >= 2) {
+    if (skipsUsed >= 2 || _noSkipsRefused) {
       setState(() => _notice = _Notice.noSkips);
       return;
     }
@@ -551,7 +556,12 @@ class _ThirtySixQuestionScreenState
     }
     if (noneLeft) {
       // Nothing is read again (rule 1); Skip stays, and says so if tapped.
-      if (mounted) setState(() => _notice = _Notice.noSkips);
+      if (mounted) {
+        setState(() {
+          _noSkipsRefused = true;
+          _notice = _Notice.noSkips;
+        });
+      }
       return;
     }
     // Failed: said in place, and nothing read again.

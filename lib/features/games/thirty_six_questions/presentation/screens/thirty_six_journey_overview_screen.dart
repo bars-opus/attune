@@ -78,7 +78,9 @@ class _ThirtySixJourneyOverviewScreenState
   bool _away = false;
 
   /// A row's screen is up over this one: a second tap pushes nothing until
-  /// it is closed.
+  /// this screen is in front again. Reset there, not only when the push
+  /// completes: a chapter that replaces its own route (Start Chapter,
+  /// Continue Chapter, See your journey, Play again) never completes it.
   bool _opening = false;
 
   @override
@@ -95,6 +97,7 @@ class _ThirtySixJourneyOverviewScreenState
 
   @override
   void onRouteResumed() {
+    _opening = false;
     if (!_away) return;
     _away = false;
     _reread();

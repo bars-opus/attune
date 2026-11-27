@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/controlled_live.dart';
@@ -947,6 +948,58 @@ void main() {
         Navigator.of(tester.element(find.byType(screen))).pop();
         await tester.pumpAndSettle();
       }
+    });
+
+    testWidgets('after a chapter opened from here replaces its own route, the '
+        'rows open again', (tester) async {
+      // What Start Chapter, Continue Chapter, See your journey and Play
+      // again do: the chapter's route replaced, whose push never completes.
+      inPlayOnChapter2();
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        status: 'completed',
+        mine: 12,
+        revealed: 12,
+      );
+      calls.snapshots['s2'] = thirtySixSnapshot(sessionId: 's2', chapter: 2);
+      calls.snapshots['s3'] = thirtySixSnapshot(sessionId: 's3', chapter: 3);
+      await pumpJourney(tester);
+
+      await tester.tap(rowOf('Chapter 2: Deeper'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixSessionRouterScreen), findsOneWidget);
+      GoRouter.of(
+        tester.element(find.byType(ThirtySixSessionRouterScreen)),
+      ).pushReplacementNamed('thirtySixSession', extra: 's3');
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ThirtySixSessionRouterScreen>(
+              find.byType(ThirtySixSessionRouterScreen),
+            )
+            .sessionId,
+        's3',
+      );
+      Navigator.of(
+        tester.element(find.byType(ThirtySixSessionRouterScreen)),
+      ).pop();
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
+      expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
+
+      // The chapter in play opens again.
+      await tester.tap(rowOf('Chapter 2: Deeper'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixSessionRouterScreen), findsOneWidget);
+      Navigator.of(
+        tester.element(find.byType(ThirtySixSessionRouterScreen)),
+      ).pop();
+      await tester.pumpAndSettle();
+
+      // And View opens the finished chapter's answers.
+      await tester.tap(find.text('View'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixChapterHistoryScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('the chapter in play opens the game; the next one asks '

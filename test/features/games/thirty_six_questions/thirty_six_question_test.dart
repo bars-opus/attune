@@ -946,6 +946,26 @@ void main() {
       expect(typed(tester), answer);
     });
 
+    testWidgets('after the server said no skips are left, a second Skip says '
+        'so without asking or calling it', (tester) async {
+      skipAnswers(
+        () => throw const PostgrestException(message: 'No skips remaining'),
+      );
+      await pumpRouter(tester);
+      // The control: before the refusal, Skip asks.
+      await skipAndConfirm(tester);
+      await tester.pumpAndSettle();
+      expect(skipCalls, 1);
+      expect(find.text(noSkips), findsOneWidget);
+
+      await tester.tap(find.text('Skip question'));
+      await tester.pumpAndSettle();
+      expect(find.text(skipTitle), findsNothing);
+      expect(find.byType(Dialog), findsNothing);
+      expect(skipCalls, 1);
+      expect(find.text(noSkips), findsOneWidget);
+    });
+
     testWidgets('another refusal of the skip is still a failure', (
       tester,
     ) async {
