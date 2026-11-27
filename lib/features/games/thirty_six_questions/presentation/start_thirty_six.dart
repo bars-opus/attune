@@ -80,7 +80,9 @@ Future<String> startThirtySixJourney(
     );
   }
 
-  if (confirmNewJourney) {
+  // Asked for by the caller, or the last journey was finished: a caller
+  // whose own read failed cannot have known, and this read does.
+  if (confirmNewJourney || standing.lastJourney?.isCompleted == true) {
     if (!context.mounted) throw const GameWriteDeclined();
     final partner = GameStrings.partnerLabel(partnerName);
     final yes = await _ask(

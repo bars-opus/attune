@@ -13,7 +13,7 @@ import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapters.dart';
-import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapter.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/start_thirty_six.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
@@ -59,11 +59,17 @@ class ThirtySixController extends GameController {
   @override
   GameLandingState watchLanding(WidgetRef ref) {
     // Kept for the app run: a page opening asks again rather than showing
-    // the last page's answer. Before the watch, so this build already has
-    // the read out (the last answer kept meanwhile).
+    // the last page's answer (kept meanwhile). After its first frame, never
+    // in build: another page watching the same read would be told to
+    // rebuild while this one is being built. Nothing cached, nothing to do:
+    // the watch below makes the first read.
     if (_opened[ref] == null) {
       _opened[ref] = true;
-      ref.invalidate(thirtySixStandingProvider);
+      if (ref.exists(thirtySixStandingProvider)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (ref.context.mounted) _readAgain(ref);
+        });
+      }
     }
     // A session event (the partner inviting, joining or cancelling) reads
     // where the couple stands again.
@@ -114,6 +120,21 @@ class ThirtySixController extends GameController {
   void onResume(WidgetRef ref) {
     // A chapter started, joined, played or cancelled from the screens this
     // page opened may not have sent an event: read where it stands again.
+    _readAgain(ref);
+  }
+
+  /// Where the couple stands, read again. A relationship or partner's name
+  /// that failed to read is dropped first: both are kept for the app run,
+  /// and kept with their error every read after would fail, or name nobody.
+  static void _readAgain(WidgetRef ref) {
+    for (final provider in [
+      currentRelationshipIdProvider,
+      partnerNameProvider,
+    ]) {
+      if (ref.exists(provider) && ref.read(provider).hasError) {
+        ref.invalidate(provider);
+      }
+    }
     ref.invalidate(thirtySixStandingProvider);
   }
 
@@ -307,8 +328,9 @@ class ThirtySixController extends GameController {
   }
 
   /// Opens the answers of completed chapter [number]: the session the
-  /// chapter list or the chapter's own read has, or else the one read for
-  /// it (a newer try of the chapter hides it in the list).
+  /// chapter list or the chapter's own read has, or else the journey's
+  /// completed chapters, read again (a newer try of the chapter hides it in
+  /// the list).
   Future<void> _openAnswers(
     BuildContext context,
     WidgetRef ref,
@@ -326,11 +348,14 @@ class ThirtySixController extends GameController {
     }
     if (sessionId == null) {
       final messenger = ScaffoldMessenger.maybeOf(context);
+      final container = ProviderScope.containerOf(context, listen: false);
       try {
-        sessionId = await ref.read(thirtySixCompletedChapterReaderProvider)(
-          journeyId: journey.id,
-          chapter: number,
+        // Refreshed, not read: kept for the app run, and a map from before
+        // this chapter closed would not have it.
+        final completed = await container.refresh(
+          thirtySixCompletedChaptersProvider(journey.id).future,
         );
+        sessionId = completed[number];
       } catch (error) {
         debugPrint('36 Questions: the chapter\'s answers did not read: $error');
       }

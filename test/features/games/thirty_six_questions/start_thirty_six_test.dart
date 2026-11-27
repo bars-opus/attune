@@ -134,6 +134,7 @@ void main() {
     WidgetTester tester, {
     String? partnerName = 'Ama',
     ThemeData? theme,
+    List<ThirtySixQuestionJourney> journeys = const [],
   }) async {
     useSurface(tester, phone);
     await tester.pumpWidget(
@@ -151,6 +152,7 @@ void main() {
               relationshipReads++;
               return relationship();
             },
+            journeys: () => journeys,
           ),
           currentLocaleProvider.overrideWithValue(const Locale('en')),
         ],
@@ -205,6 +207,39 @@ void main() {
     expect(find.byType(Dialog), findsNothing);
     expect(outcomes.last, 's-j1-1');
     verifyInvite(journeyId: 'j1', chapter: 1).called(1);
+  });
+
+  testWidgets('not asked to confirm, it still asks when the last journey was '
+      'completed', (tester) async {
+    // The caller's page may not have known (its read failed): the start's
+    // own read decides.
+    stand();
+    createJourneys();
+    invites();
+    await pump(
+      tester,
+      journeys: [thirtySixJourney(id: 'j-old', status: 'completed')],
+    );
+
+    await tap(tester, _Starter.start);
+    expect(find.text(newTitle), findsOneWidget);
+    await tap(tester, 'Not now');
+    expect(outcomes.single, isA<GameWriteDeclined>());
+    verifyNoJourneyMade();
+    verifyNoInvite();
+
+    // The control: with no journey ever made, nothing is asked ('with no
+    // journey it creates one and invites to Chapter 1, without asking'),
+    // nor after one that was ended rather than finished.
+    await tester.pumpWidget(const SizedBox());
+    outcomes.clear();
+    await pump(
+      tester,
+      journeys: [thirtySixJourney(id: 'j-old', status: 'abandoned')],
+    );
+    await tap(tester, _Starter.start);
+    expect(find.byType(Dialog), findsNothing);
+    expect(outcomes, ['s-j1-1']);
   });
 
   testWidgets('a second journey in the same app run is a new journey', (

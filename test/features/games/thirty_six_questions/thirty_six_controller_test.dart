@@ -11,7 +11,7 @@ import 'package:attune/features/games/presentation/providers/games_hub_providers
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_chapter.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_journey.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
-import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapter.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_completed_chapters.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_entry_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
@@ -107,6 +107,9 @@ void main() {
   /// While set, a read of where the couple stands waits on it.
   Completer<void>? holdStanding;
 
+  /// How many reads of where the couple stands fail before one answers.
+  late int standingFailures;
+
   late String? partnerName;
   late FutureOr<String?> Function() relationship;
 
@@ -114,7 +117,8 @@ void main() {
   late int journeyFailures;
   late List<int> invited;
   late int acceptCalls;
-  late List<({String journeyId, int chapter})> completedAsked;
+  /// The journeys whose completed chapters were read, in order.
+  late List<String> completedAsked;
 
   late GameLandingState seen;
   late BuildContext probeContext;
@@ -130,6 +134,7 @@ void main() {
     journeys = [];
     standingReads = 0;
     holdStanding = null;
+    standingFailures = 0;
     partnerName = 'Ama';
     relationship = () => 'rel-1';
     journeysMade = 0;
@@ -141,6 +146,10 @@ void main() {
       standingReads++;
       final hold = holdStanding;
       if (hold != null) await hold.future;
+      if (standingFailures > 0) {
+        standingFailures--;
+        throw Exception('offline');
+      }
       return journey;
     });
     when(
@@ -177,12 +186,9 @@ void main() {
     FakeThirtySixRoundPoll().override,
     hub.gameSessionEventsProvider.overrideWith((ref) => events.stream),
     currentLocaleProvider.overrideWithValue(const Locale('en')),
-    thirtySixCompletedChapterReaderProvider.overrideWithValue(({
-      required journeyId,
-      required chapter,
-    }) async {
-      completedAsked.add((journeyId: journeyId, chapter: chapter));
-      return 'done-$chapter';
+    thirtySixCompletedChaptersProvider.overrideWith((ref, journeyId) async {
+      completedAsked.add(journeyId);
+      return const {1: 'done-1', 2: 'done-2', 3: 'done-3'};
     }),
   ];
 
@@ -295,8 +301,13 @@ void main() {
         routes: thirtySixStandIns(realRouter: realRouter),
       ),
     );
-    // As on a phone: a live event lands just after the opening read.
-    if (fireAtOnce) live.fire();
+    if (fireAtOnce) {
+      // As on a phone: a live event lands just after the opening read. The
+      // page listens to the chapter once where the couple stands is known,
+      // a frame after the first.
+      await tester.pump();
+      live.fire();
+    }
     await tester.pumpAndSettle();
   }
 
@@ -661,6 +672,87 @@ void main() {
     expect(find.text('opened:thirtySixSession:new-session'), findsOneWidget);
   });
 
+  testWidgets('a read that failed and then works still asks before a second '
+      'journey', (tester) async {
+    // The page knows nothing, so it says Play; the start's own read finds
+    // the last journey completed, and a second one is asked for.
+    journeys = [thirtySixJourney(id: 'j-old', status: 'completed')];
+    standingFailures = 1;
+    await pumpPage(tester);
+    expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
+
+    await tester.tap(find.byType(GamePrimaryButton));
+    await dialogMoves(tester);
+    expect(find.text(newJourney), findsOneWidget);
+
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(journeysMade, 0);
+    expect(invited, isEmpty);
+    expect(find.textContaining('opened:', skipOffstage: false), findsNothing);
+    // The control is 'Play starts a journey and opens its first chapter',
+    // where no journey was ever finished and nothing is asked.
+  });
+
+  testWidgets('after a finished journey, Chapter 1\'s row asks before it starts '
+      'another', (tester) async {
+    journeys = [thirtySixJourney(id: 'j-old', status: 'completed')];
+    await pumpProbe(tester);
+    expect(seen.status, GameLandingStatus.finished);
+    expect(row('Chapter 1: Warm Up').subtitle, 'Start here');
+
+    final tapping = Future.sync(
+      () => row('Chapter 1: Warm Up').onTap!(probeContext),
+    );
+    await dialogMoves(tester);
+    expect(find.text(newJourney), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    await tapping;
+
+    expect(journeysMade, 0);
+    expect(find.textContaining('opened:'), findsNothing);
+    // The control is 'Chapter 1\'s row starts a journey as Play does', where
+    // no journey was finished and nothing is asked.
+  });
+
+  testWidgets('waiting opens the chapter and writes nothing', (tester) async {
+    // The page's button is inert while waiting; a direct call still opens
+    // the session by its status.
+    await pumpProbe(tester);
+
+    await thirtySixController.onPrimary(
+      probeContext,
+      probeRef,
+      const GameLandingState(status: GameLandingStatus.waiting, sessionId: 'w1'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('opened:thirtySixSession:w1'), findsOneWidget);
+    verifyNothingWritten();
+  });
+
+  testWidgets('a journey with every chapter stamped says the start failed and '
+      'writes nothing', (tester) async {
+    between(3);
+    await pumpPage(tester);
+    expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
+
+    await tester.tap(find.byType(GamePrimaryButton));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(Dialog), findsNothing);
+    expect(
+      find.text('The invitation could not be sent. Try again.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('opened:'), findsNothing);
+    verifyNothingWritten();
+    // Play is live again.
+    expect(primary(tester).onTap, isNotNull);
+  });
+
   testWidgets('a completed chapter\'s row opens its answers; the one in play '
       'opens the game', (tester) async {
     standAt(onQuestion5());
@@ -704,11 +796,17 @@ void main() {
     expect(row('Chapter 1: Warm Up').subtitle, 'Completed');
     await tapRow(tester, 'Chapter 1: Warm Up');
 
-    expect(completedAsked, [(journeyId: 'j1', chapter: 1)]);
+    expect(completedAsked, ['j1']);
     expect(
       find.text('opened:thirtySixChapterHistory:done-1:1'),
       findsOneWidget,
     );
+
+    // Asked again at the next tap, not the answer kept for the app run: a
+    // chapter completed since would be missing from it.
+    await back(tester);
+    await tapRow(tester, 'Chapter 1: Warm Up');
+    expect(completedAsked, ['j1', 'j1']);
   });
 
   testWidgets('between chapters, the next one\'s row asks, invites and opens '
@@ -920,6 +1018,79 @@ void main() {
     expect(find.text('CHAPTER 2 · ALL 12 ANSWERED'), findsOneWidget);
   });
 
+  testWidgets('a second landing page opened over a first builds cleanly and '
+      'reads again', (tester) async {
+    // Two pages watch where the couple stands: the one opening over the
+    // other asks for it again after its first frame, not while either is
+    // being built.
+    standAt(onQuestion5());
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameRouterHost(
+        home: const _Opener(),
+        prefs: await testPrefs(),
+        overrides: overrides(),
+        routes: [
+          ...thirtySixStandIns(),
+          GoRoute(
+            path: '/landing',
+            builder:
+                (context, state) =>
+                    const GameLandingPage(gameType: '36_questions'),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_Opener.label));
+    await tester.pumpAndSettle();
+    expect(standingReads, 1);
+
+    final first = tester.element(find.byType(GameLandingPage));
+    unawaited(GoRouter.of(first).push('/landing'));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    expect(
+      find.byType(GameLandingPage, skipOffstage: false),
+      findsNWidgets(2),
+    );
+    expect(standingReads, 2);
+    expect(find.text('CHAPTER 2 · QUESTION 5 OF 12'), findsOneWidget);
+  });
+
+  testWidgets('a relationship read that failed is read again on coming back, '
+      'and the chapter in play shows', (tester) async {
+    standAt(onQuestion5());
+    var asked = 0;
+    relationship = () {
+      asked++;
+      if (asked == 1) throw Exception('offline');
+      return 'rel-1';
+    };
+    await pumpPage(tester);
+    // The read failed: nothing is known, and Play stands in.
+    expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
+    expect(standingReads, 0);
+
+    await tester.scrollUntilVisible(
+      find.text('4. From the community'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('4. From the community'));
+    await tester.pumpAndSettle();
+    expect(find.text('opened:communityFeed:'), findsOneWidget);
+    await back(tester);
+
+    expect(standingReads, 1);
+    expect(find.widgetWithText(GamePrimaryButton, 'Your turn'), findsOneWidget);
+    expect(find.text('CHAPTER 2 · QUESTION 5 OF 12'), findsOneWidget);
+    verifyNothingWritten();
+  });
+
   testWidgets('a partner\'s answer that completes a round refreshes the page', (
     tester,
   ) async {
@@ -963,6 +1134,8 @@ void main() {
     standAt(onQuestion5());
     await pumpPage(tester, fireAtOnce: true);
 
+    // The event was heard: where the couple stands was read again.
+    expect(standingReads, 2);
     expect(find.widgetWithText(GamePrimaryButton, 'Your turn'), findsOneWidget);
     expect(primary(tester).onTap, isNotNull);
     verifyNothingWritten();

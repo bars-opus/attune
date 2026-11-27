@@ -2,7 +2,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/provider
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Each chapter's completed session in a journey: chapter number to the
-/// session's id, the most recently completed of each.
+/// session's id, the newest made of each (as the chapter list orders them).
 ///
 /// journeyChaptersProvider keeps only the newest session of each chapter,
 /// and a completed chapter can sit behind a newer one of the same number
@@ -17,7 +17,7 @@ final thirtySixCompletedChaptersProvider =
           .eq('journey_id', journeyId)
           .eq('game_type', '36_questions')
           .eq('status', 'completed')
-          .order('completed_at', ascending: false);
+          .order('created_at', ascending: false);
       final byChapter = <int, String>{};
       for (final row in rows) {
         final chapter = row['chapter'];
