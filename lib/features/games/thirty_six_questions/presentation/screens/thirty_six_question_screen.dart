@@ -1,6 +1,7 @@
 // lib/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:attune/core/providers/locale_provider.dart';
 import 'package:attune/core/services/app_content_visibility.dart';
@@ -21,6 +22,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/widgets/
 import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -84,8 +86,21 @@ const String _coachGame = '36_questions';
 
 /// The room the tutorial's bubble sits in, between the question and the
 /// field: around the whole body the bubble would sit on the far side from
-/// the question, which is the field.
+/// the question, which is the field. At most this tall, and only as tall
+/// as the body has spare, so the field is never pushed under the buttons.
 const double _coachRoom = 200;
+
+/// Less spare than this and there is no room: the tutorial goes around
+/// the whole body instead, its first bubble over the field and the rest
+/// clear of it (a small phone has no space that misses both).
+const double _coachRoomMin = 150;
+
+/// Kept spare under the room for a line that may come in later (the
+/// partner has answered).
+const double _coachSlack = 48;
+
+/// Where the tutorial is drawn, once the body has been measured.
+enum _CoachFit { room, body }
 
 /// Under this many characters, the player is asked first.
 const int _shortAnswer = 20;
@@ -140,6 +155,10 @@ class _ThirtySixQuestionScreenState
   bool _inFlight = false;
 
   bool _coaching = false;
+  _CoachFit? _coachFit;
+  double _coachRoomHeight = _coachRoom;
+  bool _coachFitScheduled = false;
+  final GlobalKey _bodyKey = GlobalKey();
   bool _coachMarked = false;
   bool _opened = false;
   bool _bindScheduled = false;
@@ -159,6 +178,18 @@ class _ThirtySixQuestionScreenState
     ref.listenManual<bool>(appContentVisibleProvider, (prev, next) {
       if (next && prev == false) unawaited(_checkPartner());
     });
+    // A chapter read as ended (left, or finished) keeps nothing typed for
+    // it. Heard here before the router draws what comes next.
+    ref.listenManual<AsyncValue<ThirtySixChapterSnapshot?>>(
+      thirtySixChapterSnapshotProvider(widget.sessionId),
+      (_, next) {
+        final status = next.valueOrNull?.status;
+        if (status != 'abandoned' && status != 'completed') return;
+        ref
+            .read(thirtySixAnswerDraftProvider(widget.sessionId).notifier)
+            .state = null;
+      },
+    );
     final load = widget.loadOpenRound;
     if (load != null) {
       load().then(
@@ -195,7 +226,11 @@ class _ThirtySixQuestionScreenState
   void _bind(_Round round) {
     _round = round;
     final draft = ref.read(thirtySixAnswerDraftProvider(widget.sessionId));
-    if (draft != null && draft.roundId == round.id && draft.text.isNotEmpty) {
+    // Only the words this account typed, on this round.
+    if (draft != null &&
+        draft.userId == _viewer() &&
+        draft.roundId == round.id &&
+        draft.text.isNotEmpty) {
       _answer.text = draft.text;
       _typedFor = draft.question;
     }
@@ -264,10 +299,12 @@ class _ThirtySixQuestionScreenState
     // Typed now, so typed for the question on screen now.
     final question = _questionOf(round, _chapter());
     _typedFor = question;
+    final userId = _viewer();
     ref.read(thirtySixAnswerDraftProvider(widget.sessionId).notifier).state =
-        text.isEmpty
+        text.isEmpty || userId == null
             ? null
             : ThirtySixAnswerDraft(
+              userId: userId,
               roundId: round.id,
               question: question,
               text: text,
@@ -275,6 +312,17 @@ class _ThirtySixQuestionScreenState
     setState(() {
       if (text.isNotEmpty) _sawTutorial();
     });
+  }
+
+  /// Who is signed in, or null when that cannot be told (no client to ask,
+  /// as in a host with no Supabase): words are kept only for a known
+  /// account, so with none nothing is kept, and typing goes on.
+  String? _viewer() {
+    try {
+      return ref.read(currentUserIdProvider);
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Doing what the tutorial says counts as having seen it, and puts it
@@ -289,7 +337,44 @@ class _ThirtySixQuestionScreenState
 
   void _howToPlay() {
     replayCoach();
-    setState(() => _coaching = true);
+    setState(() {
+      _coaching = true;
+      _coachFit = null;
+    });
+  }
+
+  /// After the frame that drew the body without the tutorial: how much
+  /// spare the body has decides where the tutorial goes ([_CoachFit]).
+  void _fitCoachLater() {
+    if (_coachFitScheduled) return;
+    _coachFitScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _coachFitScheduled = false;
+      if (!mounted || !_coaching || _coachFit != null) return;
+      final body = _bodyKey.currentContext?.findRenderObject();
+      if (body is! RenderBox || !body.hasSize) {
+        // Not laid out yet: asked again after the next frame.
+        setState(() {});
+        return;
+      }
+      // The body is centred in the space the scaffold gives it: what that
+      // space has over the body is spare.
+      RenderObject? space = body.parent;
+      while (space != null && space is! RenderPositionedBox) {
+        space = space.parent;
+      }
+      final spare =
+          space is RenderBox ? space.size.height - body.size.height : 0.0;
+      final room = math.min(_coachRoom, spare - 8 - _coachSlack);
+      setState(() {
+        if (room >= _coachRoomMin) {
+          _coachFit = _CoachFit.room;
+          _coachRoomHeight = room;
+        } else {
+          _coachFit = _CoachFit.body;
+        }
+      });
+    });
   }
 
   void _setInFlight(bool value) {
@@ -311,8 +396,12 @@ class _ThirtySixQuestionScreenState
       _sawTutorial();
     });
     final sent = await _write.run(() async {
-      if (text.length < _shortAnswer && await _askShortAnswer() != true) {
-        throw const GameWriteDeclined();
+      if (text.length < _shortAnswer) {
+        final send = await _askShortAnswer();
+        // Gone while the dialog was up: the partner's skip put a new
+        // question in this screen's place, and these words were never
+        // confirmed for it.
+        if (send != true || !mounted) throw const GameWriteDeclined();
       }
       final userId = container.read(currentUserIdProvider);
       if (userId == null) throw StateError('signed out');
@@ -356,7 +445,10 @@ class _ThirtySixQuestionScreenState
     });
     var refused = false;
     final skipped = await _write.run(() async {
-      if (await _askSkip(skipsUsed) != true) throw const GameWriteDeclined();
+      final skip = await _askSkip(skipsUsed);
+      // Gone while the dialog was up: the question it asked about has been
+      // replaced, and a skip now would skip one the player has not read.
+      if (skip != true || !mounted) throw const GameWriteDeclined();
       _setInFlight(true);
       try {
         await container
@@ -488,6 +580,39 @@ class _ThirtySixQuestionScreenState
     final partnerAnswered = _partnerAnswered == true || _partnerRefusedSkip;
     final textTheme = Theme.of(context).textTheme;
 
+    // With the keyboard up the body is too short for the bubble and the
+    // field: the tutorial waits until the keyboard is down again.
+    final keyboardUp = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final showCoach = _coaching && !keyboardUp;
+    if (showCoach && _coachFit == null) _fitCoachLater();
+    final coachIn = showCoach ? _coachFit : null;
+    Widget coach(Widget child) => GameCoach(
+      gameType: _coachGame,
+      // Shown whenever this screen draws it: it is drawn only for a
+      // first-time player and for How to play.
+      force: true,
+      replay: coachReplay,
+      onDone: () {
+        if (mounted) setState(() => _coaching = false);
+      },
+      steps: [
+        GameCoachStep(
+          text: 'Read the question. There is no clock.',
+          target: _cardKey,
+        ),
+        GameCoachStep(
+          text: 'Write your answer. A sentence or two is enough.',
+          target: _fieldKey,
+        ),
+        GameCoachStep(
+          text:
+              '$partner answers the same question. You see each '
+              'other\'s answers once you have each answered.',
+        ),
+      ],
+      child: child,
+    );
+
     final quiet = _write.quiet;
     final hasWords = _answer.text.trim().isNotEmpty;
     final sending = _last == _Write.submit && (_inFlight || _write.written);
@@ -508,6 +633,63 @@ class _ThirtySixQuestionScreenState
             : null,
     };
 
+    final body = Column(
+      key: _bodyKey,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ThirtySixQuestionCard(key: _cardKey, question: question),
+        if (coachIn == _CoachFit.room) ...[
+          const SizedBox(height: 8),
+          coach(SizedBox(height: _coachRoomHeight, width: double.infinity)),
+        ],
+        const SizedBox(height: 24),
+        // White: the body sits on the game's colour.
+        Text(
+          'Your answer',
+          style: textTheme.titleSmall?.copyWith(
+            color: GameTheme.onGround,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 8),
+        GameAnswerField(
+          key: _fieldKey,
+          controller: _answer,
+          focusNode: _focus,
+          readOnly: quiet,
+          hint: 'A sentence or two is enough...',
+          maxLength: 400,
+          onChanged: _onEdited,
+        ),
+        const SizedBox(height: 10),
+        _line(
+          Icons.lock_outline_rounded,
+          '$partner sees your answer once you have each answered.',
+          textTheme,
+        ),
+        if (partnerAnswered) ...[
+          const SizedBox(height: 8),
+          _line(
+            Icons.check_circle_rounded,
+            '$partner has answered this one.',
+            textTheme,
+          ),
+        ],
+        if (chapter?.anyRevealed ?? false) ...[
+          const SizedBox(height: 20),
+          GameSecondaryButton(
+            label: 'See answers so far',
+            onTap:
+                () => openThirtySixAnswersSoFar(
+                  context,
+                  sessionId: widget.sessionId,
+                  chapter: widget.chapter,
+                ),
+          ),
+        ],
+      ],
+    );
+
     return ThirtySixScaffold(
       chapter: widget.chapter,
       question: round.number,
@@ -518,7 +700,14 @@ class _ThirtySixQuestionScreenState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (failure != null)
+          // What the last tap found (no skips left, the partner has
+          // answered) is newer than any failure before it.
+          if (_notice != null && notice != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: GameFailureLine(text: notice),
+            )
+          else if (failure != null)
             GameWriteStatus(working: false, failed: true, failureText: failure)
           // Skip is the quieter button: its ring is here.
           else if (skipping)
@@ -542,86 +731,7 @@ class _ThirtySixQuestionScreenState
           ],
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ThirtySixQuestionCard(key: _cardKey, question: question),
-          if (_coaching) ...[
-            const SizedBox(height: 8),
-            GameCoach(
-              gameType: _coachGame,
-              // Shown whenever this screen draws it: it is drawn only for a
-              // first-time player and for How to play.
-              force: true,
-              replay: coachReplay,
-              onDone: () {
-                if (mounted) setState(() => _coaching = false);
-              },
-              steps: [
-                GameCoachStep(
-                  text: 'Read the question. There is no clock.',
-                  target: _cardKey,
-                ),
-                GameCoachStep(
-                  text: 'Write your answer. A sentence or two is enough.',
-                  target: _fieldKey,
-                ),
-                GameCoachStep(
-                  text:
-                      '$partner answers the same question. You see each '
-                      'other\'s answers once you have each answered.',
-                ),
-              ],
-              child: const SizedBox(height: _coachRoom, width: double.infinity),
-            ),
-          ],
-          const SizedBox(height: 24),
-          // White: the body sits on the game's colour.
-          Text(
-            'Your answer',
-            style: textTheme.titleSmall?.copyWith(
-              color: GameTheme.onGround,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          GameAnswerField(
-            key: _fieldKey,
-            controller: _answer,
-            focusNode: _focus,
-            readOnly: quiet,
-            hint: 'A sentence or two is enough...',
-            maxLength: 400,
-            onChanged: _onEdited,
-          ),
-          const SizedBox(height: 10),
-          _line(
-            Icons.lock_outline_rounded,
-            '$partner sees your answer once you have each answered.',
-            textTheme,
-          ),
-          if (partnerAnswered) ...[
-            const SizedBox(height: 8),
-            _line(
-              Icons.check_circle_rounded,
-              '$partner has answered this one.',
-              textTheme,
-            ),
-          ],
-          if (chapter?.anyRevealed ?? false) ...[
-            const SizedBox(height: 20),
-            GameSecondaryButton(
-              label: 'See answers so far',
-              onTap:
-                  () => openThirtySixAnswersSoFar(
-                    context,
-                    sessionId: widget.sessionId,
-                    chapter: widget.chapter,
-                  ),
-            ),
-          ],
-        ],
-      ),
+      child: coachIn == _CoachFit.body ? coach(body) : body,
     );
   }
 

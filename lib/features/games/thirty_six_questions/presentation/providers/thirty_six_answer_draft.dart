@@ -1,15 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// What the player has typed on a round and not yet sent, and the question
-/// it was typed for.
+/// What the player has typed on a round and not yet sent, who typed it,
+/// and the question it was typed for.
 @immutable
 class ThirtySixAnswerDraft {
   const ThirtySixAnswerDraft({
+    required this.userId,
     required this.roundId,
     required this.question,
     required this.text,
   });
+
+  /// The account signed in when it was typed: it is given back to that
+  /// account alone. Both partners play the same session and rounds, and
+  /// the app has one scope for every account signed in during a run.
+  final String userId;
 
   final String roundId;
 
@@ -20,12 +26,13 @@ class ThirtySixAnswerDraft {
   @override
   bool operator ==(Object other) =>
       other is ThirtySixAnswerDraft &&
+      other.userId == userId &&
       other.roundId == roundId &&
       other.question == question &&
       other.text == text;
 
   @override
-  int get hashCode => Object.hash(roundId, question, text);
+  int get hashCode => Object.hash(userId, roundId, question, text);
 }
 
 /// The answer being typed in a chapter session, kept outside the question
@@ -36,10 +43,12 @@ class ThirtySixAnswerDraft {
 /// the partner while this player is typing would otherwise throw the words
 /// away with the old screen. The new screen finds them here, still marked
 /// with the question they were typed for, and says the question was
-/// swapped. Cleared by the player's own skip and by a send that worked.
+/// swapped. Cleared by the player's own skip, by a send that worked, and
+/// when the chapter is read as ended while the question is on screen.
 ///
 /// Kept for the app run: a player who leaves mid-answer finds the words
-/// again on the same round.
+/// again on the same round -- that player only, never another account
+/// signed in on the same phone.
 final thirtySixAnswerDraftProvider =
     StateProvider.family<ThirtySixAnswerDraft?, String>(
       (ref, sessionId) => null,

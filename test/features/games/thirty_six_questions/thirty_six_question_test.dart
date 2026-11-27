@@ -4,6 +4,7 @@ import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/providers/locale_provider.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -14,7 +15,11 @@ import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/thirty_six_questions/data/models/thirty_six_question_answer.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    as hub;
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart';
@@ -373,6 +378,40 @@ void main() {
       expect(submitCalls, 1);
     });
 
+    testWidgets('a partner\'s skip while Short answer is up: Submit anyway '
+        'sends nothing', (tester) async {
+      submitAnswers();
+      await pumpRouter(tester);
+      await type(tester, 'Yes.');
+      await tester.tap(find.text('Submit answer'));
+      await tester.pumpAndSettle();
+      expect(find.text(shortTitle), findsOneWidget);
+
+      // The partner's skip lands while the dialog is up: the question
+      // behind it is a new one.
+      calls.snapshots['s1'] = skipped();
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.text(thirtySixSwappedQuestion), findsOneWidget);
+      expect(find.text(shortTitle), findsOneWidget);
+
+      await tester.tap(find.text('Submit anyway'));
+      await tester.pumpAndSettle();
+      verifyNoWrite();
+      // The player is on the new question, with their words and the notice.
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(typed(tester), 'Yes.');
+      expect(find.text(swapped), findsOneWidget);
+      expect(submit(tester).onTap, isNotNull);
+
+      // The control: the same tap with no swap sends once.
+      await tester.tap(find.text('Submit answer'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Submit anyway'));
+      await tester.pumpAndSettle();
+      expect(submitCalls, 1);
+    });
+
     testWidgets('an answer of twenty characters or more is sent without '
         'asking', (tester) async {
       submitAnswers();
@@ -625,7 +664,7 @@ void main() {
       expect(find.textContaining('has not answered'), findsNothing);
       // The control: Skip is offered.
       expect(find.text('Skip question'), findsOneWidget);
-      // No read went past the round state (the client fails every one).
+      // Nothing was thrown out of the screen.
       expect(tester.takeException(), isNull);
 
       // Away; the partner answers.
@@ -721,6 +760,26 @@ void main() {
       expect(tester.widget<TextField>(field()).focusNode!.hasFocus, isTrue);
       expect(find.text(swapped), findsNothing);
       verifyNoWrite();
+    });
+
+    testWidgets('a partner\'s move whose read fails keeps the question, the '
+        'words and both buttons', (tester) async {
+      await pumpRouter(tester);
+      await type(tester, 'Half typed');
+      final before = calls.reads.length;
+
+      calls.failReads = 1;
+      live.fire();
+      await tester.pumpAndSettle();
+      // The control: the chapter was asked for, and the read failed.
+      expect(calls.reads, hasLength(before + 1));
+      expect(calls.failReads, 0);
+      expect(find.text('Something went wrong.'), findsNothing);
+      expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      expect(find.text('Question 5?'), findsOneWidget);
+      expect(typed(tester), 'Half typed');
+      expect(submit(tester).onTap, isNotNull);
+      expect(skip(tester).onTap, isNotNull);
     });
 
     testWidgets('the partner skipping while an answer is typed keeps the '
@@ -938,6 +997,60 @@ void main() {
       expect(skipCalls, 1);
     });
 
+    testWidgets('a partner\'s skip while Skip this question? is up: '
+        'confirming skips nothing', (tester) async {
+      skipAnswers();
+      await pumpRouter(tester);
+      await tester.tap(find.text('Skip question'));
+      await tester.pumpAndSettle();
+      expect(find.text(skipTitle), findsOneWidget);
+
+      calls.snapshots['s1'] = skipped();
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.text(thirtySixSwappedQuestion), findsOneWidget);
+      expect(find.text(skipTitle), findsOneWidget);
+
+      await tester.tap(find.text('Skip'));
+      await tester.pumpAndSettle();
+      expect(skipCalls, 0);
+      verifyNoWrite();
+      expect(skip(tester).onTap, isNotNull);
+
+      // The control: asked again on the new question, Skip goes through.
+      await skipAndConfirm(tester);
+      await tester.pumpAndSettle();
+      expect(skipCalls, 1);
+    });
+
+    testWidgets('with no skips left after a failed send, it says so in place '
+        'of the old failure', (tester) async {
+      submitAnswers(() => throw Exception('offline'));
+      calls.snapshots['s1'] = thirtySixChanged(
+        thirtySixQuestionSnapshot(),
+        skipsUsed: 2,
+      );
+      await pumpRouter(tester);
+      await type(tester);
+      await tester.tap(find.text('Submit answer'));
+      await tester.pumpAndSettle();
+      // The control: the send's failure is said first.
+      expect(find.text(sendFailed), findsOneWidget);
+
+      await tester.tap(find.text('Skip question'));
+      await tester.pumpAndSettle();
+      expect(find.text(noSkips), findsOneWidget);
+      expect(find.text(sendFailed), findsNothing);
+      expect(find.text(skipTitle), findsNothing);
+      verifyNever(
+        () => repository.useSkip(
+          sessionId: any(named: 'sessionId'),
+          roundId: any(named: 'roundId'),
+          locale: any(named: 'locale'),
+        ),
+      );
+    });
+
     testWidgets('one skip left says so', (tester) async {
       calls.snapshots['s1'] = thirtySixChanged(
         thirtySixQuestionSnapshot(),
@@ -1098,6 +1211,88 @@ void main() {
       await skipAndConfirm(tester);
       await tester.pumpAndSettle();
       expect(skipCalls, 2);
+    });
+  });
+
+  group('the words kept while typing', () {
+    testWidgets('words typed by one account are never shown to another on '
+        'the same phone', (tester) async {
+      useSurface(tester, phone);
+      final user = StateProvider<String?>((ref) => 'user-a');
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(
+            await testPrefs(seenCoach),
+          ),
+          soundServiceProvider.overrideWithValue(FakeSoundService()),
+          hapticsProvider.overrideWithValue(FakeHaptics()),
+          ...overrides(),
+          // The last override of a provider is the one kept: who is signed
+          // in can change, as in the app's one scope.
+          currentUserIdProvider.overrideWith((ref) => ref.watch(user)),
+          hub.currentUserIdProvider.overrideWith((ref) => ref.watch(user)),
+        ],
+      );
+      addTearDown(container.dispose);
+      Widget host(Widget child) => UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: ThemeData(fontFamily: 'Roboto'),
+          builder:
+              (context, app) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(disableAnimations: true),
+                child: app!,
+              ),
+          home: child,
+        ),
+      );
+      Future<void> open() async {
+        await tester.pumpWidget(host(router()));
+        live.fire();
+        await tester.pumpAndSettle();
+        expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+      }
+
+      Future<void> leave() async {
+        await tester.pumpWidget(host(const SizedBox()));
+        await tester.pumpAndSettle();
+      }
+
+      await open();
+      await type(tester, 'Words only user-a typed, never sent');
+      await leave();
+
+      // The control: user-a coming back to the round finds their words.
+      await open();
+      expect(typed(tester), 'Words only user-a typed, never sent');
+      await leave();
+
+      // user-a signs out and their partner signs in, in the same app run:
+      // the same session, the same round open.
+      container.read(user.notifier).state = 'user-b';
+      await open();
+      expect(find.text('Question 5?'), findsOneWidget);
+      expect(typed(tester), isEmpty);
+      expect(find.text(swapped), findsNothing);
+    });
+
+    testWidgets('a chapter that has ended drops the words kept for it', (
+      tester,
+    ) async {
+      await pumpRouter(tester);
+      await type(tester);
+      final container = routerContainer(tester);
+      // The control: the words are kept while the chapter is in play.
+      expect(container.read(thirtySixAnswerDraftProvider('s1'))?.text, answer);
+
+      calls.snapshots['s1'] = thirtySixChanged(
+        thirtySixQuestionSnapshot(),
+        status: 'abandoned',
+      );
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(find.text('This chapter has ended'), findsOneWidget);
+      expect(container.read(thirtySixAnswerDraftProvider('s1')), isNull);
     });
   });
 
@@ -1274,6 +1469,116 @@ void main() {
     });
   });
 
+  group('the tutorial on a small phone', () {
+    final rings = find.byKey(const ValueKey('game-coach-ring'));
+    Finder submitButton() =>
+        find.widgetWithText(GamePrimaryButton, 'Submit answer');
+
+    /// The field whole on screen and above the pinned buttons; [tappable],
+    /// taking a tap too.
+    void fieldClear(WidgetTester tester, String step, {bool tappable = true}) {
+      final rect = tester.getRect(field());
+      expect(rect.top, greaterThanOrEqualTo(0), reason: step);
+      expect(
+        rect.bottom,
+        lessThanOrEqualTo(tester.getRect(submitButton()).top),
+        reason: '$step: the field is under Submit',
+      );
+      if (tappable) {
+        expect(field().hitTestable(), findsOneWidget, reason: step);
+      }
+    }
+
+    for (final size in const [Size(320, 568), Size(360, 640)]) {
+      for (final themed in fitThemes.entries) {
+        final name = '${size.width.toInt()}x${size.height.toInt()}';
+        testWidgets('on $name every step shows its target and the field, and '
+            'Next takes a tap${fitThemeSuffix(themed.key, themed.value)}', (
+          tester,
+        ) async {
+          await pumpRouter(
+            tester,
+            stored: const {},
+            size: size,
+            theme: themed.value,
+          );
+          expect(tester.takeException(), isNull);
+
+          // Step one: the question.
+          expect(find.text(stepOne), findsOneWidget);
+          final card = find.byType(ThirtySixQuestionCard);
+          expect(card.hitTestable(), findsOneWidget);
+          expect(tester.getRect(card).top, greaterThanOrEqualTo(0));
+          expect(
+            tester.getRect(rings),
+            rectMoreOrLessEquals(tester.getRect(card).inflate(5)),
+          );
+          // On a small phone no space misses both the question and the
+          // field: the first bubble is over the field, never the question.
+          fieldClear(tester, 'step one', tappable: false);
+          expect(
+            tester
+                .getRect(find.byType(GameCoachBubble))
+                .overlaps(tester.getRect(card)),
+            isFalse,
+          );
+          expect(find.text('Next').hitTestable(), findsOneWidget);
+          await tester.tap(find.text('Next'));
+          await tester.pumpAndSettle();
+
+          // Step two: the field, on screen and taking a tap.
+          expect(find.text(stepTwo), findsOneWidget);
+          expect(
+            tester.getRect(rings),
+            rectMoreOrLessEquals(
+              tester.getRect(find.byType(GameAnswerField)).inflate(5),
+            ),
+          );
+          fieldClear(tester, 'step two');
+          final bubble = tester.getRect(find.byType(GameCoachBubble));
+          expect(bubble.overlaps(tester.getRect(field())), isFalse);
+          await tester.tap(find.text('Next'));
+          await tester.pumpAndSettle();
+
+          // Step three, and out.
+          expect(find.text(stepThree), findsOneWidget);
+          fieldClear(tester, 'step three');
+          await tester.tap(find.text(GameStrings.gotIt));
+          await tester.pumpAndSettle();
+          expect(find.byType(GameCoachBubble), findsNothing);
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+
+    testWidgets('on 320x568 with the keyboard up nothing is stuck under it, '
+        'and the tutorial is back with its Next when it goes down', (
+      tester,
+    ) async {
+      const size = Size(320, 568);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 260);
+      await pumpRouter(tester, stored: const {}, size: size);
+      expect(tester.takeException(), isNull);
+      // The body has no room for a bubble: none is drawn over it.
+      expect(find.byType(GameCoachBubble), findsNothing);
+      for (final finder in [
+        submitButton(),
+        find.widgetWithText(GameSecondaryButton, 'Skip question'),
+      ]) {
+        expect(finder.hitTestable(), findsOneWidget);
+        expect(tester.getRect(finder).bottom, lessThanOrEqualTo(568 - 260));
+      }
+
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await tester.pumpAndSettle();
+      expect(find.text(stepOne), findsOneWidget);
+      expect(find.text('Next').hitTestable(), findsOneWidget);
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(find.text(stepTwo), findsOneWidget);
+    });
+  });
+
   group('the older route', () {
     testWidgets('opened by its older route, it becomes the game', (
       tester,
@@ -1429,7 +1734,7 @@ void main() {
 
     // An SE-class phone with its keyboard up.
     const small = Size(320, 568);
-    const keyboard = 253.0;
+    const keyboard = 260.0;
     final long = thirtySixQuestionScreens(
       partnerName: 'Bartholomew-James',
       long: true,
