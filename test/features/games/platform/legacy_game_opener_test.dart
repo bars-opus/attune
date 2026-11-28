@@ -8,9 +8,10 @@ import 'package:go_router/go_router.dart';
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
 
-/// A page that opens Word Hunt through the app's own opener, the way the
-/// hub and a landing page do, and keeps each attempt's future. Word Hunt
-/// stands for a game not yet redrawn on the shell.
+/// A page that opens Paint Ball through the app's own opener, the way the
+/// hub and a landing page do, and keeps each attempt's future. Paint Ball
+/// stands for a game the shell has not redrawn: this programme never ports
+/// it, and it keeps its LegacyGameController.
 class _OpenerPage extends ConsumerWidget {
   const _OpenerPage(this.attempts);
 
@@ -23,7 +24,7 @@ class _OpenerPage extends ConsumerWidget {
         child: TextButton(
           onPressed:
               () => attempts.add(
-                ref.read(legacyGameOpenerProvider)(context, 'word_hunt'),
+                ref.read(legacyGameOpenerProvider)(context, 'paint_ball'),
               ),
           child: const Text('open'),
         ),
@@ -65,16 +66,16 @@ void main() {
           }),
         ],
         routes: [
-          // Where the chat's routing sends Word Hunt with no session: its
-          // game, for the couple's relationship.
+          // Where the chat's routing sends Paint Ball: its lobby, for the
+          // couple's relationship.
           GoRoute(
-            path: '/stand-in/word-hunt/:relationshipId',
-            name: 'wordHuntGame',
+            path: '/stand-in/paint-ball/:relationshipId',
+            name: 'paintBallLobby',
             builder:
                 (context, state) => Scaffold(
                   appBar: AppBar(),
                   body: Text(
-                    'opened:wordHuntGame:'
+                    'opened:paintBallLobby:'
                     '${state.pathParameters['relationshipId']}',
                   ),
                 ),
@@ -101,7 +102,7 @@ void main() {
     await open(tester);
 
     await expectLater(attempts.last, completes);
-    expect(find.text('opened:wordHuntGame:rel-1'), findsOneWidget);
+    expect(find.text('opened:paintBallLobby:rel-1'), findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);
   });
 
@@ -133,7 +134,7 @@ void main() {
 
     await expectLater(attempts.last, completes);
     expect(relationshipReads, 2);
-    expect(find.text('opened:wordHuntGame:rel-1'), findsOneWidget);
+    expect(find.text('opened:paintBallLobby:rel-1'), findsOneWidget);
   });
 
   testWidgets('no active relationship says so, and opens nothing', (

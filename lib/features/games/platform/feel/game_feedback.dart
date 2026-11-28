@@ -79,6 +79,13 @@ class GameFeedback {
         haptics.medium();
     }
   }
+
+  /// One step of something continuous under a finger: a letter crossed, a
+  /// cell walked. Felt, never heard; follows the Vibration switch.
+  void tick() {
+    if (!_ref.read(gamePrefsProvider).haptics) return;
+    _ref.read(hapticsProvider).selection();
+  }
 }
 
 final gameFeedbackProvider = Provider<GameFeedback>(GameFeedback.new);

@@ -276,21 +276,22 @@ void main() {
     tester,
   ) async {
     // Stands in for the sheet's "an active game is listed and resumes on
-    // tap". Word Hunt: a game not yet redrawn, opened through the chat's
-    // routing.
-    activeRows = [_row('s1', 'word_hunt')];
+    // tap". Paint Ball: a game the shell has not redrawn (and never will in
+    // this programme), opened through the chat's routing. Coming soon, but a
+    // session already under way must still open.
+    activeRows = [_row('s1', 'paint_ball')];
     cards['s1'] = _card(status: 'active', turn: 'me');
     await pumpHub(tester);
 
     expect(find.text('In play'), findsOneWidget);
     expect(
-      find.descendant(of: sessionRow('s1'), matching: find.text('Word Hunt')),
+      find.descendant(of: sessionRow('s1'), matching: find.text('Paint Ball')),
       findsOneWidget,
     );
     await tester.tap(sessionRow('s1'));
     await tester.pump();
 
-    expect(opened, [('word_hunt', 's1')]);
+    expect(opened, [('paint_ball', 's1')]);
   });
 
   testWidgets('a Truth or Dare game in progress opens its session router', (
@@ -415,14 +416,15 @@ void main() {
   testWidgets('a game this build does not know opens through the chat\'s '
       'routing', (tester) async {
     // The control for the test above: with no definition but a place in
-    // the chat's routing, the legacy opener is asked. Word Hunt is taken
-    // out of the catalogue to stand for such a game.
+    // the chat's routing, the legacy opener is asked. Paint Ball (a game
+    // the shell has not redrawn, which the chat's routing still knows) is
+    // taken out of the catalogue to stand for such a game.
     final catalogue = [
       for (final definition in gameCatalogue)
-        if (definition.gameType != 'word_hunt') definition,
+        if (definition.gameType != 'paint_ball') definition,
     ];
     expect(catalogue, hasLength(gameCatalogue.length - 1));
-    activeRows = [_row('s3', 'word_hunt')];
+    activeRows = [_row('s3', 'paint_ball')];
     await pumpHub(
       tester,
       overrides: [
@@ -433,7 +435,7 @@ void main() {
     await tester.tap(sessionRow('s3'));
     await tester.pump();
 
-    expect(opened, [('word_hunt', 's3')]);
+    expect(opened, [('paint_ball', 's3')]);
   });
 
   testWidgets('says nothing under Games while the name is unknown', (
@@ -511,8 +513,9 @@ void main() {
     // way.
     final live = StreamController<GameCardState?>();
     addTearDown(() => unawaited(live.close()));
-    // Word Hunt: a game not yet redrawn, so the opener records the tap.
-    activeRows = [_row('s1', 'word_hunt')];
+    // Paint Ball: a game the shell has not redrawn, so the opener records
+    // the tap.
+    activeRows = [_row('s1', 'paint_ball')];
     cardStreams['s1'] = live.stream;
     await pumpHub(tester);
 
@@ -524,7 +527,7 @@ void main() {
     // opened while loading all along.
     await tester.tap(sessionRow('s1'));
     await tester.pump();
-    expect(opened, [('word_hunt', 's1')]);
+    expect(opened, [('paint_ball', 's1')]);
     live.add(_card(status: 'active', turn: 'me'));
     await pumpCard(tester);
     expect(
@@ -819,22 +822,23 @@ void main() {
     testWidgets('two taps on a game in play in the same frame open it once', (
       tester,
     ) async {
-      // Word Hunt: a game not yet redrawn, so the opener records the taps.
-      activeRows = [_row('s1', 'word_hunt')];
+      // Paint Ball: a game the shell has not redrawn, so the opener records
+      // the taps.
+      activeRows = [_row('s1', 'paint_ball')];
       cards['s1'] = _card(status: 'active', turn: 'me');
       await pumpHub(tester);
 
       await tester.tap(sessionRow('s1'));
       await tester.tap(sessionRow('s1'));
       await tester.pump();
-      expect(opened, [('word_hunt', 's1')]);
+      expect(opened, [('paint_ball', 's1')]);
 
       // The control: the recorder opens nothing, so the hub is still in
       // front a frame later and the same tap opens it again.
       await tester.pump();
       await tester.tap(sessionRow('s1'));
       await tester.pump();
-      expect(opened, [('word_hunt', 's1'), ('word_hunt', 's1')]);
+      expect(opened, [('paint_ball', 's1'), ('paint_ball', 's1')]);
     });
   });
 

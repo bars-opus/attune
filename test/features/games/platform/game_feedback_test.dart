@@ -121,4 +121,28 @@ void main() {
 
     expect(sound.played, hasLength(1));
   });
+
+  test('a tick is felt and not heard', () async {
+    // One step of a drag: a letter crossed, a cell walked. A clip for each
+    // would be a machine gun of sound under a finger.
+    final c = await container();
+
+    c.read(gameFeedbackProvider).tick();
+
+    expect(haptics.selectionCount, 1);
+    expect(hapticTotal(), 1);
+    expect(sound.played, isEmpty);
+  });
+
+  test('a tick follows the Vibration switch', () async {
+    final off = await container({GamePrefsNotifier.hapticsKey: false});
+    off.read(gameFeedbackProvider).tick();
+    expect(hapticTotal(), 0);
+    expect(sound.played, isEmpty);
+
+    // The control: the same tick with Vibration on is felt.
+    final on = await container();
+    on.read(gameFeedbackProvider).tick();
+    expect(haptics.selectionCount, 1);
+  });
 }
