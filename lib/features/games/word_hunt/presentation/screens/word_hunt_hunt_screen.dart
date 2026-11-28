@@ -18,7 +18,6 @@ import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_g
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_tile_board.dart';
 import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:attune/features/games/word_hunt/services/word_hunt_service.dart';
-import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -33,8 +32,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// their reply to the read, and the router draws what the hunt now is.
 ///
 /// Leaving a running hunt goes through Stop looking (decision 1): while the
-/// clock runs the route does not pop, and the back arrow, the system back
-/// button and the back swipe ask what Stop looking asks ([onStopLooking]).
+/// clock runs, or a stop is under way, the route does not pop. The back
+/// arrow and the system back (Android's button or gesture) then ask what
+/// Stop looking asks ([onStopLooking]); on iOS the back swipe is simply
+/// off, and asks nothing. At zero, back leaves.
 class WordHuntHuntScreen extends ConsumerStatefulWidget {
   const WordHuntHuntScreen({
     super.key,
@@ -99,14 +100,10 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
   bool _over = false;
   Timer? _overRetry;
 
-  /// Time since the last reply: no guess leaves sooner than guessSpacing
-  /// after it. Monotonic (`package:clock`, so a test's clock moves it).
-  final Stopwatch _sinceReply = clock.stopwatch();
-  bool _replied = false;
-
-  /// A miss whose gate stayed shut because the read it waits on failed:
-  /// asked again once, so the held guess is not kept for good.
-  bool _missNudged = false;
+  /// When the last reply landed, stamped as a read is (wordHuntStampProvider:
+  /// a monotonic stopwatch, never the wall clock): no guess leaves sooner
+  /// than guessSpacing after it, and none waits longer.
+  WordHuntReading? _lastReply;
 
   @override
   void initState() {
@@ -135,12 +132,6 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
         _overRetry = null;
       }
     }
-    if (_guess.written && !_missNudged && _waitsOnAFailedRead()) {
-      _missNudged = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) wordHuntReadAgain(_container, _sessionId);
-      });
-    }
     _sendHeld();
   }
 
@@ -159,12 +150,6 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
   }
 
   bool get _takesTouch => !_over && !_finding && !widget.stopping;
-
-  /// The read the gate waits on failed and is not being asked again.
-  bool _waitsOnAFailedRead() {
-    final read = _container.read(wordHuntReadingProvider(_sessionId));
-    return read.hasError && !read.isLoading;
-  }
 
   // ---- The deadline.
 
@@ -239,11 +224,13 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
     final feedback = ref.read(gameFeedbackProvider);
     final beat = GameMotion.of(context, WordHuntTiming.foundBeat);
     final direction = Directionality.of(context);
-    final spacing =
-        _replied
-            ? WordHuntTiming.guessSpacing - _sinceReply.elapsed
-            : Duration.zero;
-    _missNudged = false;
+    final since = _lastReply?.sinceArrival();
+    var spacing =
+        since == null ? Duration.zero : WordHuntTiming.guessSpacing - since;
+    // Never longer than the spacing itself, whatever the source says.
+    if (spacing > WordHuntTiming.guessSpacing) {
+      spacing = WordHuntTiming.guessSpacing;
+    }
     // Drawn selected in the frame it was released in.
     setState(() => _inFlight = cells);
 
@@ -254,10 +241,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
       try {
         answer = await _submit(gateway, stamp, sessionId, cells);
       } finally {
-        _replied = true;
-        _sinceReply
-          ..reset()
-          ..start();
+        _lastReply = stamp(null);
       }
       final reply = answer.reply;
       if (reply == null) {
@@ -296,32 +280,30 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
         wordHuntWriteLanded(container, sessionId, reply: reply);
         return;
       }
-      // A write that worked and changed nothing.
+      // A write that worked and changed nothing: nothing to read again, so
+      // the gate opens at once, whatever any read is doing -- the next
+      // guess's reply is the word on the hunt.
       outcome = _Outcome.miss;
+      throw const GameWriteDeclined();
     });
     if (!mounted) return;
 
     if (outcome == _Outcome.miss) {
-      // Nothing to read again: the gate opens now -- or, while a live
-      // refresh is in flight, when the screen is next drawn from above.
-      _guess.settle();
       setState(() {
-        _missed = cells;
-        _misses++;
+        // After zero a late miss is not marked, nor said over Time is up.
+        if (!_over) {
+          _missed = cells;
+          _misses++;
+        }
         _inFlight = null;
       });
-      if (_guess.written && _waitsOnAFailedRead()) {
-        _missNudged = true;
-        wordHuntReadAgain(container, sessionId);
-      }
       _sendHeld();
       return;
     }
-    if (!worked) {
-      // Failed: said in place, nothing read again, the board works again.
-      setState(() => _inFlight = null);
-      _sendHeld();
-    }
+    // Whatever came of it, these cells are no longer on their way.
+    if (identical(_inFlight, cells)) setState(() => _inFlight = null);
+    // Failed: said in place, nothing read again, the board works again.
+    if (!worked && outcome == null) _sendHeld();
   }
 
   /// One guess, answered: the reply and whether it is the find. Null reply:
@@ -424,7 +406,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
 
     return PopScope(
       // Leaving a running hunt is Stop looking's question (decision 1).
-      canPop: _over,
+      canPop: _over && !widget.stopping,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop || !_stopTakesTouch) return;
         widget.onStopLooking();
@@ -434,11 +416,19 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
         title: word,
         // The board must not sit in a scroll view: it would win every drag.
         scrolls: false,
-        bottom: SizedBox(
-          width: double.infinity,
-          child: GameSecondaryButton(
-            label: WordHuntStrings.stopLooking,
-            onTap: _stopTakesTouch ? widget.onStopLooking : null,
+        // At zero it takes no tap and is not drawn as if it did; its room
+        // is kept, so nothing moves.
+        bottom: Visibility(
+          visible: !_over,
+          maintainState: true,
+          maintainAnimation: true,
+          maintainSize: true,
+          child: SizedBox(
+            width: double.infinity,
+            child: GameSecondaryButton(
+              label: WordHuntStrings.stopLooking,
+              onTap: _stopTakesTouch ? widget.onStopLooking : null,
+            ),
           ),
         ),
         child: Column(

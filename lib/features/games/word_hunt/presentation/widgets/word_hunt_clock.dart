@@ -13,9 +13,11 @@ import 'package:flutter/material.dart';
 /// [reading] reseeds it. It keeps ticking under reduced motion: it is
 /// information, not movement.
 ///
-/// [onOver] is called from the tick that first reads over, outside a
-/// build: a reading that already reads over when it is handed in does not
-/// call it (whoever handed it in knows the reading too).
+/// [onOver] is called outside a build: from the tick that first reads
+/// over, or, for a reading that already reads over when it is handed in,
+/// after that frame -- so whoever holds the clock never draws 0:00 over a
+/// hunt it thinks is running. It may come for a reading the holder has
+/// already found over: make it idempotent.
 class WordHuntClock extends StatefulWidget {
   const WordHuntClock({super.key, required this.reading, this.onOver});
 
@@ -60,6 +62,12 @@ class _WordHuntClockState extends State<WordHuntClock> {
 
   void _seed() {
     _over = _face()?.over ?? false;
+    if (_over) {
+      final seeded = widget.reading;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && identical(widget.reading, seeded)) widget.onOver?.call();
+      });
+    }
     _arm();
   }
 

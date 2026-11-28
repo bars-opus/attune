@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:clock/clock.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -12,6 +13,7 @@ import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_hunt_screen.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_clock.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_tile_board.dart';
+import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -293,6 +295,8 @@ void main() {
       // miss on the phone).
       await drag(tester, line(0, 0, 0, 1, 2));
       expect(board(tester).misses, 1);
+      final stopRect = tester.getRect(stopButton());
+      expect(stopButton().hitTestable(), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
 
       // The server's ten minutes are up too; the read at zero is held.
@@ -306,7 +310,11 @@ void main() {
       expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
       expect(reads(), before + 1);
       expect(board(tester).onGuess, isNull);
+      // Stop looking takes no tap here, and is not drawn as if it did; its
+      // room is kept, so nothing moves.
       expect(stop(tester).onTap, isNull);
+      expect(stopButton().hitTestable(), findsNothing);
+      expect(tester.getRect(stopButton()), stopRect);
       await drag(tester, line(0, 0, 0, 1, 2));
       expect(board(tester).misses, 1);
       expect(submits(), 0);
@@ -387,6 +395,112 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
       await tester.pump();
       expect(reads(), before + 2);
+    });
+
+    testWidgets('a guess held at zero is dropped: not drawn, never sent', (
+      tester,
+    ) async {
+      await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 598));
+      final replying = Completer<void>();
+      gateway.holdNext('submit', replying);
+      guess(tester, missA);
+      guess(tester, missB);
+      await tester.pump();
+      expect(board(tester).sent, containsAll(missB));
+
+      gateway.holdNext('getState', Completer<void>());
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(board(tester).sent!.any(missB.contains), isFalse);
+      expect(board(tester).sent, missA);
+
+      replying.complete();
+      await turn(tester);
+      await tester.pump(const Duration(seconds: 1));
+      expect(submitted(), [missA]);
+    });
+
+    testWidgets('a miss whose reply lands after zero is not marked, and '
+        'nothing is said over Time is up', (tester) async {
+      final said = listenToAnnouncements(tester);
+      await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 598));
+      final replying = Completer<void>();
+      gateway.holdNext('submit', replying);
+      guess(tester, missA);
+      await tester.pump();
+      gateway.holdNext('getState', Completer<void>());
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+
+      replying.complete();
+      await turn(tester);
+      expect(board(tester).misses, 0);
+      expect(board(tester).sent, isNull);
+      expect(said, isNot(contains(WordHuntStrings.missAnnounced)));
+      // The control: before zero a miss is marked (the miss test).
+    });
+
+    testWidgets('a reading already over when it is handed in: Time is up and '
+        'a locked board from the first frame, read again after it, and the '
+        'board back on a reading that is not over', (tester) async {
+      await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 598));
+      setRouter(shown: false);
+      await tester.pump();
+      final before = reads();
+      // Past zero with the hunt not drawn; the server is a little behind.
+      gateway.hunt = hunting.copyWith(secondsSinceStart: 599);
+      await tester.pump(const Duration(seconds: 3));
+      expect(reads(), before);
+
+      final reread = Completer<void>();
+      gateway.holdNext('getState', reread);
+      setRouter(shown: true);
+      await tester.pump();
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(find.text('0:00'), findsOneWidget);
+      expect(board(tester).onGuess, isNull);
+      await tester.pump();
+      expect(reads(), before + 1);
+
+      reread.complete();
+      await turn(tester);
+      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      expect(find.text('0:01'), findsOneWidget);
+      expect(board(tester).onGuess, isNotNull);
+    });
+
+    testWidgets('the clock and the board agree on zero, even when the reading '
+        'crosses it between the two looking', (tester) async {
+      gateway.hunt = hunting;
+      var asked = 0;
+      await pumpWordHuntStep(
+        tester,
+        overrides: [
+          ...wordHuntOverrides(gateway: gateway),
+          wordHuntStampProvider.overrideWithValue(
+            (session) => WordHuntReading(
+              session: session,
+              // The deadline of a hunt read 30 s in is 570 s on: the first
+              // look (the screen's) is a hair before it, every later one
+              // (the clock's) past it.
+              sinceArrival: () {
+                asked++;
+                return asked == 1
+                    ? const Duration(seconds: 570) -
+                        const Duration(microseconds: 50)
+                    : const Duration(seconds: 570) +
+                        Duration(microseconds: asked);
+              },
+            ),
+          ),
+        ],
+        live: live,
+        step: step,
+      );
+      expect(find.text('0:00'), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      expect(board(tester).onGuess, isNull);
+      expect(reads(), 2);
     });
 
     testWidgets('a guess sent just after the deadline moves on, with no '
@@ -558,6 +672,70 @@ void main() {
       await tester.pump();
     });
 
+    testWidgets('guess spacing is not stretched by the phone\'s clock stepping '
+        'back', (tester) async {
+      // What package:clock reads (in the app, the wall clock) steps back two
+      // minutes after the first reply; the stamp's clock does not.
+      var step = Duration.zero;
+      final wall = Clock(() => tester.binding.clock.now().add(step));
+      await withClock(wall, () => pump(tester));
+      guess(tester, missA);
+      await turn(tester);
+      expect(board(tester).misses, 1);
+
+      step = const Duration(minutes: -2);
+      await tester.pump(const Duration(milliseconds: 100));
+      guess(tester, missB);
+      await tester.pump(WordHuntTiming.guessSpacing);
+      expect(submitted(), [missA, missB]);
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('a news refusal lands with no reply and no failure line: the '
+        'screen shows where the hunt now is', (tester) async {
+      await pump(tester);
+      gateway.failNext('submit', wordHuntRefusal('NOT_FOUND'));
+      gateway.hunt = null;
+      guess(tester, missA);
+      await tester.pumpAndSettle();
+      expect(find.text('step:notFound'), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      expect(marks(tester), 1);
+    });
+
+    testWidgets('a news refusal whose re-read fails is the gate\'s error', (
+      tester,
+    ) async {
+      await pump(tester);
+      final before = reads();
+      gateway.failNext('submit', wordHuntRefusal('FORBIDDEN'));
+      gateway.failNext('getState', Exception('offline'));
+      guess(tester, missA);
+      await tester.pumpAndSettle();
+      expect(reads(), before + 1);
+      expect(find.text(wordHuntHostError), findsOneWidget);
+      expect(find.text(wordHuntHostTryAgain), findsOneWidget);
+      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+    });
+
+    testWidgets('a news refusal whose re-read is still the hunt leaves no '
+        'guess drawn, and the next is sent', (tester) async {
+      await pump(tester);
+      gateway.failNext('submit', wordHuntRefusal('NOT_FOUND'));
+      guess(tester, missA);
+      await turn(tester);
+      await turn(tester);
+      expect(boardFinder(), findsOneWidget);
+      expect(board(tester).sent, isNull);
+      expect(board(tester).misses, 0);
+      expect(find.text(WordHuntStrings.guessFailed), findsNothing);
+      await tester.pump(const Duration(milliseconds: 400));
+      guess(tester, missB);
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(submitted(), [missA, missB]);
+      await turn(tester);
+    });
+
     testWidgets('the limiter\'s refusal is not a miss: the guess is sent '
         'again and can be the find', (tester) async {
       await pump(tester);
@@ -705,8 +883,8 @@ void main() {
       expect(reads(), before);
     });
 
-    testWidgets('after the beat the next step is drawn from the find\'s own '
-        'reply, with no second read', (tester) async {
+    testWidgets('a find hands its own reply on: the next step is drawn with '
+        'no second read', (tester) async {
       await pump(tester);
       guess(tester, wordHuntPlacement);
       await tester.pumpAndSettle();
@@ -829,8 +1007,8 @@ void main() {
       await tester.pump();
     });
 
-    testWidgets('a miss made while a live refresh is in flight sends the held '
-        'guess when the hunt is drawn again', (tester) async {
+    testWidgets('a miss never waits on a live refresh in flight: the next '
+        'guess is sent at once', (tester) async {
       await pump(tester);
       final refresh = Completer<void>();
       gateway.holdNext('getState', refresh);
@@ -839,43 +1017,73 @@ void main() {
       expect(reads(), 2);
 
       guess(tester, missA);
-      await tester.pump();
-      // A miss, and the gate waits on the refresh: the next is held.
+      await turn(tester);
       expect(board(tester).misses, 1);
       guess(tester, missB);
-      await tester.pump(const Duration(seconds: 1));
-      expect(submitted(), [missA]);
-      expect(board(tester).sent, missB);
+      await tester.pump(WordHuntTiming.guessSpacing);
+      expect(submitted(), [missA, missB]);
 
       refresh.complete();
       await turn(tester);
-      expect(submitted(), [missA, missB]);
-      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
     });
 
-    testWidgets('a miss whose gate waits on a refresh that failed asks once '
-        'more, and then sends the held guess', (tester) async {
+    testWidgets('a refresh in flight at a miss that then fails: the held '
+        'guess is sent without waiting, and nothing more is read', (
+      tester,
+    ) async {
       await pump(tester);
       final refresh = Completer<void>();
       gateway.holdNext('getState', refresh);
       gateway.failNext('getState', Exception('offline'));
       live.fire();
       await turn(tester);
+      final replying = Completer<void>();
+      gateway.holdNext('submit', replying);
       guess(tester, missA);
-      await tester.pump();
       guess(tester, missB);
       await tester.pump();
 
+      replying.complete();
+      await turn(tester);
       refresh.complete();
       await turn(tester);
-      await turn(tester);
-      // The refresh failed: the screen stays, asks once more, and the held
-      // guess goes when that is in.
-      expect(reads(), 3);
-      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pump(WordHuntTiming.guessSpacing);
       expect(submitted(), [missA, missB]);
-      await tester.pump(const Duration(seconds: 6));
-      expect(reads(), 3);
+      await turn(tester);
+      await tester.pump(const Duration(milliseconds: 400));
+      guess(tester, missC);
+      expect(submitted(), [missA, missB, missC]);
+      await turn(tester);
+      expect(reads(), 2);
+    });
+
+    testWidgets('the read failed, a miss, and the next read fails too: the '
+        'next guess is still sent', (tester) async {
+      await pump(tester);
+      gateway.failNext('getState', Exception('offline'));
+      live.fire();
+      await turn(tester);
+      await tester.pump(const Duration(seconds: 20));
+      expect(boardFinder(), findsOneWidget);
+
+      // Whatever reads follow fail too.
+      gateway.failNext('getState', Exception('offline'));
+      guess(tester, missA);
+      await turn(tester);
+      expect(board(tester).misses, 1);
+      await tester.pump(const Duration(milliseconds: 400));
+      guess(tester, missB);
+      expect(submitted(), [missA, missB]);
+      await turn(tester);
+      expect(board(tester).misses, 2);
+      // The failure set for a read nobody asks for is spent here.
+      live.fire();
+      await turn(tester);
+      await tester.pump(const Duration(milliseconds: 400));
+      guess(tester, missC);
+      expect(submitted(), [missA, missB, missC]);
+      await turn(tester);
     });
   });
 
@@ -937,6 +1145,16 @@ void main() {
       gateway.hunt = hunting.copyWith(secondsSinceStart: 600);
       await tester.pump(const Duration(minutes: 10));
       expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      // While a stop is under way nothing takes a touch, back included.
+      setRouter(stopping: true);
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel(GameStrings.back));
+      await tester.pumpAndSettle();
+      expect(stops, 2);
+      expect(find.text(wordHuntHostOpener), findsNothing);
+      expect(boardFinder(), findsOneWidget);
+      setRouter(stopping: false);
+      await tester.pump();
       await tester.tap(find.bySemanticsLabel(GameStrings.back));
       await tester.pumpAndSettle();
       expect(stops, 2);
