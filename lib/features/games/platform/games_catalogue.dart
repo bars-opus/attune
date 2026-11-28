@@ -9,6 +9,7 @@ import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
+import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,19 +18,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Titles come from gameTypeDisplayName and icons from gameGlyphFor, and
 /// each tagline is the chat sheet's subtitle for that game, so the hub and
 /// the chat name a game the same way until phase 5 makes this the source
-/// for all of them. The two prototypes are not games Attune offers and are
+/// for all of them -- except Word Hunt's, its own since phase 4a
+/// (decision 9). The two prototypes are not games Attune offers and are
 /// not listed.
 final List<GameDefinition> gameCatalogue = [
   thisOrThatGame,
   truthOrDareGame,
   thirtySixGame,
-  _launch(
-    'word_hunt',
-    colour: GameColors.wordHunt,
-    collectionLabel: 'Arcade',
-    tagline: 'One hidden word, who spots it first',
-    heroWord: 'WORD',
-  ),
+  wordHuntGame,
   _launch(
     'snakes_and_ladders',
     colour: GameColors.snakesAndLadders,

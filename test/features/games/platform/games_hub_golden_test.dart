@@ -13,6 +13,7 @@ import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/domain/this_or_that_tones.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
+import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,7 @@ import '../thirty_six_questions/support/thirty_six_fakes.dart';
 import '../this_or_that/support/shell_screens.dart';
 import '../this_or_that/support/this_or_that_fakes.dart';
 import '../truth_or_dare/support/truth_or_dare_fakes.dart';
+import '../word_hunt/support/word_hunt_fakes.dart';
 import 'support/controlled_live.dart';
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
@@ -336,6 +338,37 @@ void main() {
         expect(find.text('CHAPTER 2 · ALL 12 ANSWERED'), findsOneWidget);
         expect(find.text('Open game'), findsOneWidget);
         expect(find.text('Chapter 1: Warm Up'), findsOneWidget);
+        expect(find.textContaining(RegExp(r'^\d+\. ')), findsNothing);
+      },
+    ),
+    'landing_word_hunt': (
+      home: () => const GameLandingPage(gameType: 'word_hunt'),
+      // The couple's last hunt finished, found by each: Play again, and the
+      // two rows under it, unnumbered.
+      overrides:
+          () => [
+            ...overrides(),
+            ...wordHuntOverrides(
+              gateway: FakeWordHuntGateway(
+                hunt: const WordHuntFacts(
+                  status: 'completed',
+                  started: true,
+                  mine: WordHuntStatus.found,
+                  partnerStarted: true,
+                  partner: WordHuntStatus.found,
+                ),
+              ),
+            ),
+          ],
+      check: (tester) {
+        expect(find.text('Word Hunt'), findsOneWidget);
+        expect(
+          find.text('One hidden word. Find it your own way.'),
+          findsOneWidget,
+        );
+        expect(find.text('Play again'), findsOneWidget);
+        expect(find.text('See the last hunt'), findsOneWidget);
+        expect(find.text('Past games'), findsOneWidget);
         expect(find.textContaining(RegExp(r'^\d+\. ')), findsNothing);
       },
     ),
