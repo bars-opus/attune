@@ -339,10 +339,10 @@ class WordHuntController extends GameController {
       debugPrint('Word Hunt: Join failed: $error');
       failed = true;
     }
-    if (failed) {
-      container.read(wordHuntJoinFailedProvider(sessionId).notifier).state =
-          true;
-    }
+    // Set to what happened: a Join that works after one that failed clears
+    // the flag, so the hunt does not open on a failure that is over.
+    container.read(wordHuntJoinFailedProvider(sessionId).notifier).state =
+        failed;
     if (!context.mounted) return;
     await openSession(context, ref, sessionId: sessionId);
   }

@@ -417,6 +417,8 @@ void main() {
     expect(gateway.hunt, isNull);
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
     expect(primary(tester).onTap, isNotNull);
+    // A failed start reads nothing again.
+    expect(standingReads(), 1);
 
     // The control: the next tap creates and opens the hunt.
     await tapPrimary(tester);
@@ -433,6 +435,8 @@ void main() {
     expect(find.text(GameStrings.couldNotStart), findsOneWidget);
     expect(find.textContaining('offline'), findsNothing);
     expect(find.textContaining('opened:'), findsNothing);
+    // A failed start reads nothing again.
+    expect(standingReads(), 1);
 
     await tapPrimary(tester);
     expect(gateway.createKeys, hasLength(2));
@@ -452,6 +456,11 @@ void main() {
     expect(find.text(GameStrings.needsRelationship), findsOneWidget);
     expect(gateway.count('createSession'), 0);
     expect(find.textContaining('opened:'), findsNothing);
+    // With no couple the standing never asks for an open hunt, and the
+    // failed start reads nothing again: the page read its couple once, the
+    // start once.
+    expect(standingReads(), 0);
+    expect(gateway.coupleReads, [wordHuntMe, wordHuntMe]);
   });
 
   testWidgets('Join accepts and opens the hunt', (tester) async {
@@ -482,21 +491,49 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 
-  testWidgets('a Join the server refuses because the hunt moved opens it, '
-      'with nothing flagged', (tester) async {
-    // Decision 16. The control is the test above, where the failure is
-    // flagged.
+  testWidgets('a Join that works after one that failed clears the flag', (
+    tester,
+  ) async {
     gateway.hunt = _theirInvitation;
     await pumpPage(tester);
-    gateway.failNext('acceptSession', wordHuntRefusal('SESSION_EXPIRED'));
-
+    gateway.failNext('acceptSession', Exception('offline'));
     await quietly(() => tapPrimary(tester));
+    // The control: the failure was flagged.
+    expect(container(tester).read(wordHuntJoinFailedProvider('s1')), isTrue);
 
-    expect(gateway.count('acceptSession'), 1);
+    await back(tester);
+    expect(find.widgetWithText(GamePrimaryButton, 'Join'), findsOneWidget);
+    await tapPrimary(tester);
+
+    expect(gateway.count('acceptSession'), 2);
+    expect(gateway.hunt?.status, 'active');
     expect(find.text(wordHuntOpened('s1')), findsOneWidget);
     expect(container(tester).read(wordHuntJoinFailedProvider('s1')), isFalse);
-    expect(find.byType(SnackBar), findsNothing);
   });
+
+  // Decision 16: what accept can send that says the hunt has moved is
+  // news, not a failure; anything else is flagged. The control is
+  // UNAUTHORIZED, flagged and still opened.
+  for (final (code, flagged) in [
+    ('SESSION_EXPIRED', false),
+    ('FORBIDDEN', false),
+    ('NOT_FOUND', false),
+    ('UNAUTHORIZED', true),
+  ]) {
+    testWidgets('a Join the server refuses because the hunt moved opens it, '
+        'with nothing flagged ($code)', (tester) async {
+      gateway.hunt = _theirInvitation;
+      await pumpPage(tester);
+      gateway.failNext('acceptSession', wordHuntRefusal(code));
+
+      await quietly(() => tapPrimary(tester));
+
+      expect(gateway.count('acceptSession'), 1);
+      expect(find.text(wordHuntOpened('s1')), findsOneWidget);
+      expect(container(tester).read(wordHuntJoinFailedProvider('s1')), flagged);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+  }
 
   testWidgets('a start and an open complete once navigation has begun', (
     tester,
@@ -570,6 +607,47 @@ void main() {
     expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsNothing);
   });
 
+  testWidgets('a second landing page opened over a first builds cleanly and '
+      'reads again', (tester) async {
+    // Two pages watch where the couple stands: the one opening over the
+    // other drops it after its first frame, never while either is being
+    // built. Checked against invalidating inside watchLanding: it then
+    // throws on the second page's first frame.
+    gateway.hunt = _myInvitation;
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameRouterHost(
+        home: const GameLandingPage(gameType: 'word_hunt'),
+        prefs: await testPrefs(),
+        overrides: overrides(),
+        routes: [
+          ...wordHuntStandIns(),
+          GoRoute(
+            path: '/landing',
+            builder:
+                (context, state) =>
+                    const GameLandingPage(gameType: 'word_hunt'),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(standingReads(), 1);
+
+    final first = tester.element(find.byType(GameLandingPage));
+    unawaited(GoRouter.of(first).push('/landing'));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    expect(find.byType(GameLandingPage, skipOffstage: false), findsNWidgets(2));
+    expect(standingReads(), 2);
+    expect(find.text('INVITATION SENT'), findsOneWidget);
+  });
+
   testWidgets('coming back to the page reads again', (tester) async {
     // Start and the first finish fire no live event: only coming back shows
     // the wait.
@@ -614,6 +692,53 @@ void main() {
 
     expect(standingReads(), 1);
     expect(find.widgetWithText(GamePrimaryButton, 'Your turn'), findsOneWidget);
+  });
+
+  testWidgets('coming back reads a partner\'s name that failed again', (
+    tester,
+  ) async {
+    // The couple read is the test above; this is the name's. Checked
+    // against taking the name's drop out of onResume: the name stays
+    // "your partner".
+    gateway.hunt = _myInvitation;
+    var nameFails = true;
+    var nameReads = 0;
+    useSurface(tester, phone);
+    await quietly(() async {
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: const GameLandingPage(gameType: 'word_hunt'),
+          prefs: await testPrefs(),
+          overrides: [
+            ...overrides(),
+            wordHuntPartnerNameProvider.overrideWith((ref, partnerId) async {
+              nameReads++;
+              if (nameFails) throw Exception('offline');
+              return 'Ama';
+            }),
+          ],
+          routes: wordHuntStandIns(),
+        ),
+      );
+      await tester.pumpAndSettle();
+    });
+    expect(
+      find.widgetWithText(GamePrimaryButton, 'Waiting for your partner'),
+      findsOneWidget,
+    );
+    expect(nameReads, 1);
+
+    nameFails = false;
+    await tester.tap(find.byIcon(Icons.question_mark_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(GameStrings.gotIt));
+    await tester.pumpAndSettle();
+
+    expect(nameReads, 2);
+    expect(
+      find.widgetWithText(GamePrimaryButton, 'Waiting for Ama'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a session event that landed reads again', (tester) async {
