@@ -241,6 +241,11 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
 
   @override
   void dispose() {
+    // A finger still down keeps sending its moves and its lift to the
+    // listener it landed on: none is followed once the board has gone.
+    _pointer = null;
+    _pointerAt = null;
+    _panWon = false;
     _missTimer?.cancel();
     _missFade.dispose();
     _disposeLetters();
@@ -374,19 +379,19 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
   // follows whichever finger moved last, and a cancel arrives as its end.
 
   void _pointerDown(PointerDownEvent event) {
-    if (_pointer != null) return;
+    if (!mounted || _pointer != null) return;
     _pointer = event.pointer;
     _pointerAt = event.localPosition;
   }
 
   void _pointerMove(PointerMoveEvent event, WordHuntTileMetrics metrics) {
-    if (event.pointer != _pointer) return;
+    if (!mounted || event.pointer != _pointer) return;
     _pointerAt = event.localPosition;
     if (_panWon) _moveTo(metrics.cellAt(event.localPosition));
   }
 
   void _pointerUp(PointerUpEvent event) {
-    if (event.pointer != _pointer) return;
+    if (!mounted || event.pointer != _pointer) return;
     _pointer = null;
     _pointerAt = null;
     _panWon = false;
@@ -394,7 +399,7 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
   }
 
   void _pointerCancel(PointerCancelEvent event) {
-    if (event.pointer != _pointer) return;
+    if (!mounted || event.pointer != _pointer) return;
     _pointer = null;
     _pointerAt = null;
     _panWon = false;

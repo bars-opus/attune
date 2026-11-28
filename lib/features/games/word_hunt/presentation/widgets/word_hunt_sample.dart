@@ -72,16 +72,23 @@ class _WordHuntSampleState extends State<WordHuntSample> {
 
   @override
   Widget build(BuildContext context) {
-    final side = widget.side;
-    final letters = _lettersFor(side, DefaultTextStyle.of(context).style);
+    final family = DefaultTextStyle.of(context).style;
     return Semantics(
       container: true,
       excludeSemantics: true,
       label: WordHuntStrings.sampleLabel,
       child: SizedBox.square(
-        dimension: side,
-        child: RepaintBoundary(
-          child: CustomPaint(painter: _SamplePainter(side, letters)),
+        dimension: widget.side,
+        // The box a parent gives it may not be [side]: the tiles fit the
+        // box they are painted in, and the letters are laid out for it.
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final box = constraints.biggest.shortestSide;
+            final letters = _lettersFor(box.isFinite ? box : 0, family);
+            return RepaintBoundary(
+              child: CustomPaint(painter: _SamplePainter(letters)),
+            );
+          },
         ),
       ),
     );
@@ -89,16 +96,14 @@ class _WordHuntSampleState extends State<WordHuntSample> {
 }
 
 class _SamplePainter extends CustomPainter {
-  _SamplePainter(this.side, this.letters);
+  _SamplePainter(this.letters);
 
-  final double side;
-
-  /// Row by row, laid out.
+  /// Row by row, laid out for the box painted in.
   final List<TextPainter> letters;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final metrics = WordHuntTileMetrics(side / 4);
+    final metrics = WordHuntTileMetrics(size.shortestSide / 4);
     if (metrics.pitch <= 0 || letters.length < 16) return;
     for (var row = 0; row < 4; row++) {
       for (var col = 0; col < 4; col++) {
@@ -118,6 +123,5 @@ class _SamplePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SamplePainter old) =>
-      old.side != side || !identical(old.letters, letters);
+  bool shouldRepaint(_SamplePainter old) => !identical(old.letters, letters);
 }

@@ -106,8 +106,18 @@ Widget _wrap(
   Widget board, {
   ValueNotifier<TextStyle>? style,
   bool inVerticalScroll = false,
+  ValueNotifier<bool>? shown,
 }) {
   var child = board;
+  if (shown != null) {
+    final inner = child;
+    child = ValueListenableBuilder<bool>(
+      valueListenable: shown,
+      builder:
+          (context, value, _) =>
+              value ? inner : const SizedBox(width: _side, height: _side),
+    );
+  }
   if (style != null) {
     final inner = child;
     child = ValueListenableBuilder<TextStyle>(
@@ -142,6 +152,7 @@ Future<_Host> _pump(
   double width = _side,
   ValueNotifier<TextStyle>? style,
   bool inVerticalScroll = false,
+  ValueNotifier<bool>? shown,
 }) async {
   useSurface(tester, surface);
   final guesses = <List<WordHuntCell>>[];
@@ -171,6 +182,7 @@ Future<_Host> _pump(
             ),
             style: style,
             inVerticalScroll: inVerticalScroll,
+            shown: shown,
           ),
         ),
       ),
@@ -1200,6 +1212,98 @@ void main() {
       expect(shapes.paragraphs, hasLength(32));
       expect(WordHuntSample.debugLetterLayouts, 16);
       expect(after.shouldRepaint(before), isFalse);
+    });
+  });
+  group('fix round 2', () {
+    Future<void> takenAway(
+      WidgetTester tester, {
+      required bool dragging,
+    }) async {
+      final shown = ValueNotifier(true);
+      addTearDown(shown.dispose);
+      final host = await _pump(tester, shown: shown);
+
+      final gesture =
+          dragging
+              ? await _drag(tester, _line(2, 1, 0, 1, 3), release: false)
+              : await tester.startGesture(_centre(tester, 2, 1));
+      await tester.pump();
+      expect(_faceOf(tester, const WordHuntCell(2, 1)), isSameColorAs(_yellow));
+
+      // Where the finger goes next, read while the board is there.
+      final elsewhere = _centre(tester, 2, 5);
+      shown.value = false;
+      await tester.pump();
+      expect(find.byType(WordHuntTileBoard), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      await gesture.moveTo(elsewhere);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+
+      await gesture.up();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(host.guesses, isEmpty);
+    }
+
+    testWidgets('a board taken away mid-drag forgets the finger', (
+      tester,
+    ) async {
+      await takenAway(tester, dragging: true);
+    });
+
+    testWidgets('a board taken away under a resting finger forgets it', (
+      tester,
+    ) async {
+      await takenAway(tester, dragging: false);
+    });
+
+    testWidgets('the sample paints to its box', (tester) async {
+      useSurface(tester, phone);
+      for (final box in [120.0, 168.0]) {
+        await tester.pumpWidget(
+          gameHost(
+            Center(
+              child: SizedBox.square(
+                dimension: box,
+                child: const WordHuntSample(),
+              ),
+            ),
+            prefs: await testPrefs(),
+          ),
+        );
+        await tester.pump();
+        final finder = find.descendant(
+          of: find.byType(WordHuntSample),
+          matching: find.byWidgetPredicate(
+            (w) => w is CustomPaint && w.painter != null,
+          ),
+        );
+        final size = tester.getSize(finder);
+        expect(size, Size(box, box));
+        final shapes = _Shapes();
+        tester.widget<CustomPaint>(finder).painter!.paint(shapes, size);
+        expect(shapes.rrects, hasLength(32));
+        final inside = Offset.zero & size;
+        for (final shape in shapes.rrects) {
+          expect(
+            inside.intersect(shape.rrect.outerRect),
+            shape.rrect.outerRect,
+            reason: 'in a box of $box',
+          );
+        }
+        // The last tile is where a sample of this size puts it.
+        final metrics = WordHuntTileMetrics(box / 4);
+        expect(
+          shapes.rrects.last.rrect.outerRect,
+          rectMoreOrLessEquals(
+            metrics
+                .faceAt(3, 3)
+                .shift(Offset(metrics.depth * GameTile.lean, metrics.depth)),
+          ),
+        );
+      }
     });
   });
 }
