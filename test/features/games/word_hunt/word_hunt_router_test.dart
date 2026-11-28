@@ -434,6 +434,36 @@ void main() {
     expect(find.byType(WordHuntResultScreen), findsNothing);
   });
 
+  testWidgets('an ended card opened on a hunt that lapsed after I found it: '
+      'my result, with where it was', (tester) async {
+    await pump(
+      tester,
+      hunt: const WordHuntFacts(
+        status: 'abandoned',
+        started: true,
+        mine: WordHuntStatus.found,
+        myMs: 20000,
+      ),
+    );
+    expect(find.byType(WordHuntResultScreen), findsOneWidget);
+    expect(find.text(WordHuntStrings.headlineYou), findsOneWidget);
+    expect(find.text('20.0s'), findsOneWidget);
+    expect(find.text('Ama'), findsOneWidget);
+    expect(find.text(WordHuntStrings.didNotPlay), findsOneWidget);
+    expect(find.text(WordHuntStrings.whereItWas), findsOneWidget);
+    expect(find.text(WordHuntStrings.endedTitle), findsNothing);
+  });
+
+  testWidgets('an ended card opened on a cancelled invitation: it ended '
+      'before it was played', (tester) async {
+    await pump(tester, hunt: const WordHuntFacts(status: 'abandoned'));
+    expect(find.text(WordHuntStrings.endedTitle), findsOneWidget);
+    expect(find.text(WordHuntStrings.endedBody), findsOneWidget);
+    // Nothing to play or join on an ended invitation.
+    expect(primary(WordHuntStrings.join), findsNothing);
+    expect(find.byType(WordHuntResultScreen), findsNothing);
+  });
+
   testWidgets('the inviter cancelling while their invitation is open: the '
       'same', (tester) async {
     await pump(tester, hunt: theirInvitation);

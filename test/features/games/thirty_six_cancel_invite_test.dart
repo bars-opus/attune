@@ -56,8 +56,13 @@ void main() {
         ).readAsStringSync();
 
     expect(bubble.contains("case 'abandoned':"), isTrue);
+    // An ended card opens for Word Hunt alone (its router says the hunt
+    // ended before it was played); every other game's, a cancelled 36
+    // Questions invitation included, stays shut.
     expect(
-      bubble.contains("status == 'abandoned') return false;"),
+      bubble.contains(
+        "if (status == 'abandoned') return gameType == 'word_hunt';",
+      ),
       isTrue,
       reason: 'a cancelled invite must not remain openable from the chat',
     );

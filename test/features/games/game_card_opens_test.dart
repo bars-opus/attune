@@ -9,9 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'platform/support/game_test_support.dart';
 
-GameCardState _finished(String gameType) => GameCardState(
+GameCardState _finished(String gameType, {String? status}) => GameCardState(
   gameType: gameType,
-  status: 'completed',
+  status: status ?? 'completed',
   currentTurnUserId: null,
   winnerUserId: null,
   currentRound: null,
@@ -37,9 +37,11 @@ void main() {
         type == 'word_hunt',
         reason: '$type completed',
       );
+      // An ended Word Hunt opens (its result, or that it ended before it
+      // was played); every other ended game stays a record.
       expect(
         gameCardOpens(gameType: type, status: 'abandoned'),
-        isFalse,
+        type == 'word_hunt',
         reason: '$type abandoned',
       );
       expect(
@@ -53,14 +55,18 @@ void main() {
   group('a finished card', () {
     late List<(String, String, bool)> taps;
 
-    Future<void> pumpCard(WidgetTester tester, String gameType) async {
+    Future<void> pumpCard(
+      WidgetTester tester,
+      String gameType, {
+      String status = 'completed',
+    }) async {
       taps = [];
       useSurface(tester, phone);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
             gameCardProvider.overrideWith(
-              (ref, id) => Stream.value(_finished(gameType)),
+              (ref, id) => Stream.value(_finished(gameType, status: status)),
             ),
           ],
           child: ScreenUtilInit(
@@ -88,8 +94,11 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      // The session has landed: the card reads it as finished.
-      expect(find.text('Finished'), findsOneWidget);
+      // The session has landed: the card reads it as finished, or ended.
+      expect(
+        find.text(status == 'abandoned' ? 'Ended' : 'Finished'),
+        findsOneWidget,
+      );
     }
 
     testWidgets(
@@ -108,6 +117,26 @@ void main() {
       tester,
     ) async {
       await pumpCard(tester, 'this_or_that');
+
+      await tester.tap(find.byType(GameMessageBubble), warnIfMissed: false);
+      await tester.pump();
+
+      expect(taps, isEmpty);
+    });
+
+    testWidgets('an ended Word Hunt card opens, without accepting anything', (
+      tester,
+    ) async {
+      await pumpCard(tester, 'word_hunt', status: 'abandoned');
+
+      await tester.tap(find.byType(GameMessageBubble));
+      await tester.pump();
+
+      expect(taps, [('word_hunt', 's1', false)]);
+    });
+
+    testWidgets('an ended This or That card takes no tap', (tester) async {
+      await pumpCard(tester, 'this_or_that', status: 'abandoned');
 
       await tester.tap(find.byType(GameMessageBubble), warnIfMissed: false);
       await tester.pump();
