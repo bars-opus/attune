@@ -95,7 +95,8 @@ TextStyle wordHuntLetterStyle(double size, TextStyle family) => TextStyle(
 );
 
 /// One tile: [paintGameTile]'s two shapes, then its laid-out [letter]
-/// centred on the face, which moves with the face when [pressed].
+/// centred on the face by its capital, which moves with the face when
+/// [pressed].
 void paintWordHuntTile(
   Canvas canvas,
   WordHuntTileMetrics metrics,
@@ -119,9 +120,18 @@ void paintWordHuntTile(
       pressed
           ? rect.shift(Offset(metrics.depth * GameTile.lean, metrics.depth))
           : rect;
+  // Centred by the capital, not the text box: a capital is about 0.7 em
+  // tall above the baseline (0.71 in Roboto, 0.70 in the iOS system font),
+  // and the box's room for descenders would sit it high on the face.
+  final baseline = letter.computeDistanceToActualBaseline(
+    TextBaseline.alphabetic,
+  );
   letter.paint(
     canvas,
-    placed.center - Offset(letter.width / 2, letter.height / 2),
+    Offset(
+      placed.center.dx - letter.width / 2,
+      placed.center.dy - baseline + 0.35 * metrics.letterSize,
+    ),
   );
 }
 
@@ -149,7 +159,9 @@ class WordHuntTileBoard extends ConsumerStatefulWidget {
   /// A selection stops at this length.
   final int wordLength;
 
-  /// A released selection of two cells or more. Null: no touch, no cell nodes.
+  /// A released selection: from 2 to [wordLength] cells, first cell first.
+  /// One shorter than the word is a miss on the phone and must never be
+  /// sent to the server (it refuses it). Null: no touch, no cell nodes.
   final ValueChanged<List<WordHuntCell>>? onGuess;
 
   /// The last released guess not yet answered.
@@ -192,10 +204,21 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
   late final AnimationController _missFade = AnimationController(vsync: this)
     ..addStatusListener(_onMissFade);
 
-  /// One laid-out letter per distinct letter, for one pitch and font.
-  final Map<String, TextPainter> _letters = {};
+  /// One laid-out letter per distinct letter, for one pitch and font. A
+  /// new map when they are laid out again, so the painter sees the change.
+  Map<String, TextPainter> _letters = {};
   double? _lettersPitch;
-  TextStyle? _lettersFamily;
+  String? _lettersFamily;
+  List<String>? _lettersFallback;
+
+  /// The finger the selection follows: the first down. Every other is
+  /// ignored until it lifts.
+  int? _pointer;
+  Offset? _pointerAt;
+
+  /// The pan has won its touch: from here the first finger's moves extend
+  /// the selection, whichever finger the pan itself is following.
+  bool _panWon = false;
 
   bool get _takesTouch => widget.onGuess != null;
 
@@ -203,6 +226,12 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
   void didUpdateWidget(WordHuntTileBoard old) {
     super.didUpdateWidget(old);
     if (widget.misses > old.misses) _showMiss();
+    if (!_takesTouch) {
+      // The listener has gone with the touch: no finger is followed now.
+      _pointer = null;
+      _pointerAt = null;
+      _panWon = false;
+    }
     if (!_takesTouch && (_selection != null || _tapAnchor != null)) {
       _selection = null;
       _lockedDirection = null;
@@ -226,10 +255,16 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
   }
 
   Map<String, TextPainter> _lettersFor(double pitch, TextStyle family) {
-    if (_lettersPitch != pitch || _lettersFamily != family) {
+    // Keyed on what a letter is drawn with: the size and the font. The
+    // colour or weight around the board (a theme fading) changes nothing.
+    if (_lettersPitch != pitch ||
+        _lettersFamily != family.fontFamily ||
+        !listEquals(_lettersFallback, family.fontFamilyFallback)) {
       _disposeLetters();
+      _letters = {};
       _lettersPitch = pitch;
-      _lettersFamily = family;
+      _lettersFamily = family.fontFamily;
+      _lettersFallback = family.fontFamilyFallback;
     }
     // A letter already laid out at this size is looked up, not laid out:
     // only a new grid's new letters are.
@@ -335,6 +370,38 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
     widget.onGuess?.call(List<WordHuntCell>.unmodifiable(selection.cells));
   }
 
+  // ---- The first finger, read from the pointer events themselves: the pan
+  // follows whichever finger moved last, and a cancel arrives as its end.
+
+  void _pointerDown(PointerDownEvent event) {
+    if (_pointer != null) return;
+    _pointer = event.pointer;
+    _pointerAt = event.localPosition;
+  }
+
+  void _pointerMove(PointerMoveEvent event, WordHuntTileMetrics metrics) {
+    if (event.pointer != _pointer) return;
+    _pointerAt = event.localPosition;
+    if (_panWon) _moveTo(metrics.cellAt(event.localPosition));
+  }
+
+  void _pointerUp(PointerUpEvent event) {
+    if (event.pointer != _pointer) return;
+    _pointer = null;
+    _pointerAt = null;
+    _panWon = false;
+    _release();
+  }
+
+  void _pointerCancel(PointerCancelEvent event) {
+    if (event.pointer != _pointer) return;
+    _pointer = null;
+    _pointerAt = null;
+    _panWon = false;
+    // Taken by the system: dropped, before the pan reports it as an end.
+    _drop();
+  }
+
   void _drop() {
     if (_selection == null && _lockedDirection == null) return;
     setState(() {
@@ -404,53 +471,74 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
                 ).center;
         final burstSize = metrics.pitch * 4;
 
-        Widget board = Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-              child: RepaintBoundary(child: CustomPaint(painter: painter)),
-            ),
-            Positioned(
-              left: burstAt.dx - burstSize / 2,
-              top: burstAt.dy - burstSize / 2,
-              child: GameBurst(
-                count: widget.celebrate,
-                color: _selectedFace,
-                size: burstSize,
-              ),
-            ),
-          ],
+        final Widget tiles = RepaintBoundary(
+          child: CustomPaint(painter: painter),
         );
 
-        if (takesTouch) {
-          board = Semantics(
-            container: true,
-            label: WordHuntStrings.gridLabel,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              excludeFromSemantics: true,
-              // Begun on the finger going down, so the first cell is the one
-              // touched, not the one the finger is over once the pan's slop
-              // (about a cell) is crossed; a touch that never moves is
-              // cancelled and dropped.
-              onPanDown: (d) => _begin(metrics.cellAt(d.localPosition)),
-              onPanUpdate: (d) => _moveTo(metrics.cellAt(d.localPosition)),
-              onPanEnd: (_) => _release(),
-              onPanCancel: _drop,
-              child: board,
-            ),
-          );
-        } else {
-          board = Semantics(
-            container: true,
-            excludeSemantics: true,
-            label:
-                word != null && word.isNotEmpty && widget.wordText != null
-                    ? WordHuntStrings.placementLabel(widget.wordText!, word)
-                    : WordHuntStrings.gridLabel,
-            child: board,
-          );
-        }
+        // One Stack whether or not the board takes touch: only the tiles
+        // gain or lose the detector, so the burst keeps its State and plays
+        // when a find locks the board in the same build.
+        final board = Semantics(
+          container: true,
+          excludeSemantics: !takesTouch,
+          label:
+              !takesTouch &&
+                      word != null &&
+                      word.isNotEmpty &&
+                      widget.wordText != null
+                  ? WordHuntStrings.placementLabel(widget.wordText!, word)
+                  : WordHuntStrings.gridLabel,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned.fill(
+                child:
+                    takesTouch
+                        ? Listener(
+                          onPointerDown: _pointerDown,
+                          onPointerMove: (e) => _pointerMove(e, metrics),
+                          onPointerUp: _pointerUp,
+                          onPointerCancel: _pointerCancel,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            excludeFromSemantics: true,
+                            // Begun on the finger going down, so the first
+                            // cell is the one touched, not the one the finger
+                            // is over once the pan is sure (about a cell on).
+                            onPanDown:
+                                (d) => _begin(metrics.cellAt(d.localPosition)),
+                            // Won: the first finger's place, not the pan's,
+                            // so a second finger does not move the selection.
+                            onPanStart: (_) {
+                              _panWon = true;
+                              final at = _pointerAt;
+                              if (at != null) _moveTo(metrics.cellAt(at));
+                            },
+                            onPanEnd: (_) {
+                              _panWon = false;
+                              _release();
+                            },
+                            onPanCancel: () {
+                              _panWon = false;
+                              _drop();
+                            },
+                            child: tiles,
+                          ),
+                        )
+                        : tiles,
+              ),
+              Positioned(
+                left: burstAt.dx - burstSize / 2,
+                top: burstAt.dy - burstSize / 2,
+                child: GameBurst(
+                  count: widget.celebrate,
+                  color: _selectedFace,
+                  size: burstSize,
+                ),
+              ),
+            ],
+          ),
+        );
 
         return SizedBox.square(dimension: side, child: board);
       },
@@ -501,8 +589,8 @@ class _TilesPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (metrics.pitch <= 0) return;
     for (var row = 0; row < 10 && row < grid.length; row++) {
-      final letters = grid[row];
-      for (var col = 0; col < 10 && col < letters.length; col++) {
+      final line = grid[row];
+      for (var col = 0; col < 10 && col < line.length; col++) {
         final cell = WordHuntCell(row, col);
         final look = wordHuntTileLook(
           cell,
@@ -526,7 +614,7 @@ class _TilesPainter extends CustomPainter {
           col,
           face: face,
           pressed: look == WordHuntTileLook.selected,
-          letter: this.letters[letters[col]],
+          letter: letters[line[col]],
         );
       }
     }

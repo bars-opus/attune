@@ -100,6 +100,34 @@ class _Host {
   final List<List<WordHuntCell>> guesses;
 }
 
+/// [style] round the board when given; a page that scrolls up and down
+/// round it when [inVerticalScroll].
+Widget _wrap(
+  Widget board, {
+  ValueNotifier<TextStyle>? style,
+  bool inVerticalScroll = false,
+}) {
+  var child = board;
+  if (style != null) {
+    final inner = child;
+    child = ValueListenableBuilder<TextStyle>(
+      valueListenable: style,
+      builder:
+          (context, value, _) =>
+              DefaultTextStyle.merge(style: value, child: inner),
+    );
+  }
+  if (inVerticalScroll) {
+    child = SizedBox(
+      height: 600,
+      child: SingleChildScrollView(
+        child: Column(children: [child, const SizedBox(height: 900)]),
+      ),
+    );
+  }
+  return child;
+}
+
 Future<_Host> _pump(
   WidgetTester tester, {
   bool touch = true,
@@ -112,6 +140,8 @@ Future<_Host> _pump(
   Haptics? haptics,
   Size surface = phone,
   double width = _side,
+  ValueNotifier<TextStyle>? style,
+  bool inVerticalScroll = false,
 }) async {
   useSurface(tester, surface);
   final guesses = <List<WordHuntCell>>[];
@@ -131,12 +161,16 @@ Future<_Host> _pump(
         alignment: Alignment.topLeft,
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: SizedBox(
-            width: width,
-            child: ValueListenableBuilder<WordHuntTileBoard>(
-              valueListenable: notifier,
-              builder: (context, board, _) => board,
+          child: _wrap(
+            SizedBox(
+              width: width,
+              child: ValueListenableBuilder<WordHuntTileBoard>(
+                valueListenable: notifier,
+                builder: (context, board, _) => board,
+              ),
             ),
+            style: style,
+            inVerticalScroll: inVerticalScroll,
           ),
         ),
       ),
@@ -334,20 +368,20 @@ void main() {
   });
 
   test('the ink is readable on every face', () {
-    final faces = {
-      'plain': GameTheme.tile,
-      'selected': _yellow,
-      'missed': GameTheme.mutedOnGround,
-      'word': GameColors.wordHunt,
-    };
-    expect(faces, hasLength(WordHuntTileLook.values.length));
-    for (final MapEntry(key: look, value: face) in faces.entries) {
+    // The board's own faces, every look.
+    expect(WordHuntTileLook.values, hasLength(4));
+    for (final look in WordHuntTileLook.values) {
       expect(
-        contrast(GameTheme.tileInk, face),
+        contrast(GameTheme.tileInk, wordHuntTileFace(look)),
         greaterThanOrEqualTo(4.5),
-        reason: look,
+        reason: look.name,
       );
     }
+    // And they are the plan's colours.
+    expect(wordHuntTileFace(WordHuntTileLook.plain), GameTheme.tile);
+    expect(wordHuntTileFace(WordHuntTileLook.selected), _yellow);
+    expect(wordHuntTileFace(WordHuntTileLook.missed), GameTheme.mutedOnGround);
+    expect(wordHuntTileFace(WordHuntTileLook.word), GameColors.wordHunt);
   });
 
   testWidgets('a horizontal drag hands over the cells it crossed', (
@@ -747,8 +781,14 @@ void main() {
       expect(node.hasFlag(SemanticsFlag.isSelected), isFalse);
     }
     expect(find.semantics.byLabel(WordHuntStrings.gridLabel), findsOne);
-    // No widget per cell: the board draws them.
-    expect(find.byType(Semantics), isNot(findsNWidgets(100)));
+    // No widget per cell: the board draws them, under its one container.
+    expect(
+      find.descendant(
+        of: find.byType(WordHuntTileBoard),
+        matching: find.byType(Semantics),
+      ),
+      findsOneWidget,
+    );
 
     tester.semantics.tap(_cellNode(_heart.first));
     await tester.pump();
@@ -857,10 +897,7 @@ void main() {
     await tester.pump();
 
     expect(tester.getSize(find.byType(WordHuntSample)), const Size(168, 168));
-    expect(
-      find.semantics.byLabel('A sample grid with the word LOVE marked.'),
-      findsOne,
-    );
+    expect(find.semantics.byLabel(WordHuntStrings.sampleLabel), findsOne);
     expect(_cellNodes, findsNothing);
     expect(
       find.descendant(
@@ -895,5 +932,274 @@ void main() {
       }
     }
     semantics.dispose();
+  });
+  group('fix round 1', () {
+    Future<bool> playsWhen(
+      WidgetTester tester, {
+      required bool lockedBefore,
+      required bool lockedInTheSameBuild,
+    }) async {
+      final host = await _pump(tester, touch: !lockedBefore);
+      host.board.value = _copy(
+        host.board.value,
+        word: _heart,
+        onGuess: lockedBefore ? null : host.guesses.add,
+      );
+      await tester.pump();
+      expect(tester.hasRunningAnimations, isFalse);
+
+      host.board.value = _copy(
+        host.board.value,
+        celebrate: 1,
+        onGuess: lockedBefore || lockedInTheSameBuild ? null : host.guesses.add,
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 16));
+      return tester.hasRunningAnimations;
+    }
+
+    testWidgets('the burst plays when the board is locked in the same build', (
+      tester,
+    ) async {
+      expect(
+        await playsWhen(
+          tester,
+          lockedBefore: false,
+          lockedInTheSameBuild: true,
+        ),
+        isTrue,
+      );
+      // The find's tiles are green, and the board takes no more touch.
+      expect(_faceOf(tester, _heart.first), isSameColorAs(GameColors.wordHunt));
+      expect(_cellNodes, findsNothing);
+    });
+
+    testWidgets('the burst plays on a live board (control)', (tester) async {
+      expect(
+        await playsWhen(
+          tester,
+          lockedBefore: false,
+          lockedInTheSameBuild: false,
+        ),
+        isTrue,
+      );
+    });
+
+    testWidgets('the burst plays on a board already locked (control)', (
+      tester,
+    ) async {
+      expect(
+        await playsWhen(tester, lockedBefore: true, lockedInTheSameBuild: true),
+        isTrue,
+      );
+    });
+
+    testWidgets('a touch the system cancels is dropped, not handed over', (
+      tester,
+    ) async {
+      final host = await _pump(tester);
+      final four = _line(6, 1, 0, 1, 4);
+
+      final gesture = await _drag(tester, four, release: false);
+      for (final cell in four) {
+        expect(_faceOf(tester, cell), isSameColorAs(_yellow));
+      }
+      await gesture.cancel();
+      await tester.pump();
+
+      expect(host.guesses, isEmpty);
+      for (final cell in four) {
+        expect(_faceOf(tester, cell), isSameColorAs(GameTheme.tile));
+      }
+
+      // The control: the same drag lifted normally hands the four.
+      await _drag(tester, four);
+      expect(host.guesses, [four]);
+    });
+
+    testWidgets('a second finger does not take the selection over', (
+      tester,
+    ) async {
+      final host = await _pump(tester);
+      final three = _line(4, 2, 0, 1, 3);
+
+      final first = await _drag(tester, three, release: false);
+      // A second finger lands elsewhere and moves along a row.
+      final second = await tester.startGesture(
+        _centre(tester, 8, 8),
+        pointer: 7,
+      );
+      await tester.pump();
+      for (var col = 7; col >= 3; col--) {
+        await second.moveTo(_centre(tester, 8, col));
+        await tester.pump();
+      }
+      // The selection is still the first finger's.
+      for (final cell in three) {
+        expect(_faceOf(tester, cell), isSameColorAs(_yellow));
+      }
+      expect(
+        _faceOf(tester, const WordHuntCell(8, 8)),
+        isSameColorAs(GameTheme.tile),
+      );
+      expect(
+        _faceOf(tester, const WordHuntCell(4, 5)),
+        isSameColorAs(GameTheme.tile),
+      );
+
+      // The first finger moves on: the selection follows it, not the second.
+      await first.moveTo(_centre(tester, 4, 5));
+      await tester.pump();
+      await first.up();
+      await tester.pump();
+      expect(host.guesses, [_line(4, 2, 0, 1, 4)]);
+
+      // The second finger moving and lifting hands nothing more.
+      await second.moveTo(_centre(tester, 8, 1));
+      await tester.pump();
+      await second.up();
+      await tester.pump();
+      expect(host.guesses, [_line(4, 2, 0, 1, 4)]);
+    });
+
+    testWidgets('in a page that scrolls up and down, a drag along a row starts '
+        'on the cell touched', (tester) async {
+      final host = await _pump(tester, inVerticalScroll: true);
+
+      // Small steps east: the pan is sure only about a cell later.
+      await _drag(tester, _line(3, 1, 0, 1, 4), steps: 8);
+
+      expect(host.guesses, [_line(3, 1, 0, 1, 4)]);
+    });
+
+    testWidgets('the letters are centred by their capitals', (tester) async {
+      await _pump(tester);
+      final shapes = _paint(tester);
+      expect(shapes.paragraphs, hasLength(100));
+
+      final family =
+          DefaultTextStyle.of(
+            tester.element(find.byType(WordHuntTileBoard)),
+          ).style;
+      const metrics = WordHuntTileMetrics(_side / 10);
+      final style = wordHuntLetterStyle(metrics.letterSize, family);
+      for (final (row, col) in [(0, 0), (4, 7), (9, 9)]) {
+        final letter = TextPainter(
+          text: TextSpan(text: _grid[row][col], style: style),
+          textDirection: TextDirection.ltr,
+          textScaler: TextScaler.noScaling,
+        )..layout();
+        final baseline = letter.computeDistanceToActualBaseline(
+          TextBaseline.alphabetic,
+        );
+        final face = _place(row, col).raised;
+        // A capital is about 0.7 em tall: its middle sits on the face's.
+        final expected = Offset(
+          face.center.dx - letter.width / 2,
+          face.center.dy - baseline + 0.35 * metrics.letterSize,
+        );
+        expect(
+          shapes.paragraphs[row * 10 + col],
+          offsetMoreOrLessEquals(expected),
+          reason: '($row,$col)',
+        );
+        letter.dispose();
+      }
+    });
+
+    testWidgets('a style that keeps the font lays nothing out again', (
+      tester,
+    ) async {
+      final style = ValueNotifier(const TextStyle(color: Color(0xFFFFFFFF)));
+      addTearDown(style.dispose);
+      await _pump(tester, style: style);
+      final first = WordHuntTileBoard.debugLetterLayouts;
+      expect(first, greaterThan(0));
+
+      // The colour, the size, the weight: none is what a letter is drawn in.
+      style.value = const TextStyle(
+        color: Color(0xFF000000),
+        fontSize: 40,
+        fontWeight: FontWeight.w300,
+      );
+      await tester.pump();
+      expect(WordHuntTileBoard.debugLetterLayouts, first);
+    });
+
+    testWidgets('a change of font lays the letters out again and repaints', (
+      tester,
+    ) async {
+      final style = ValueNotifier(const TextStyle(fontFamily: 'Roboto'));
+      addTearDown(style.dispose);
+      await _pump(tester, style: style);
+      final first = WordHuntTileBoard.debugLetterLayouts;
+      final before = tester.widget<CustomPaint>(_tiles).painter!;
+
+      style.value = const TextStyle(fontFamily: 'Another');
+      await tester.pump();
+      final after = tester.widget<CustomPaint>(_tiles).painter!;
+
+      expect(WordHuntTileBoard.debugLetterLayouts, first * 2);
+      expect(after.shouldRepaint(before), isTrue);
+      // The control: a build with nothing changed does not repaint.
+      style.value = const TextStyle(fontFamily: 'Another');
+      await tester.pump();
+      final again = tester.widget<CustomPaint>(_tiles).painter!;
+      expect(again.shouldRepaint(after), isFalse);
+    });
+
+    testWidgets('the sample lays its letters out once and repaints alone', (
+      tester,
+    ) async {
+      useSurface(tester, phone);
+      WordHuntSample.debugLetterLayouts = 0;
+      final tick = ValueNotifier(0);
+      addTearDown(tick.dispose);
+      await tester.pumpWidget(
+        gameHost(
+          Center(
+            child: ValueListenableBuilder<int>(
+              valueListenable: tick,
+              builder:
+                  (context, value, _) => Padding(
+                    padding: EdgeInsets.only(top: value.toDouble()),
+                    // A new widget each build, as a parent's would be.
+                    // ignore: prefer_const_constructors
+                    child: WordHuntSample(),
+                  ),
+            ),
+          ),
+          prefs: await testPrefs(),
+        ),
+      );
+      await tester.pump();
+      expect(WordHuntSample.debugLetterLayouts, 16);
+
+      final paint = find.descendant(
+        of: find.byType(WordHuntSample),
+        matching: find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter != null,
+        ),
+      );
+      expect(
+        find.descendant(
+          of: find.byType(WordHuntSample),
+          matching: find.byType(RepaintBoundary),
+        ),
+        findsOneWidget,
+      );
+
+      // Moved, rebuilt and painted again: nothing laid out again.
+      final before = tester.widget<CustomPaint>(paint).painter!;
+      tick.value = 20;
+      await tester.pump();
+      final after = tester.widget<CustomPaint>(paint).painter!;
+      final shapes = _Shapes();
+      after.paint(shapes, const Size(168, 168));
+      after.paint(shapes, const Size(168, 168));
+      expect(shapes.paragraphs, hasLength(32));
+      expect(WordHuntSample.debugLetterLayouts, 16);
+      expect(after.shouldRepaint(before), isFalse);
+    });
   });
 }

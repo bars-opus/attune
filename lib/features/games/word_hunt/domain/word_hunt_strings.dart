@@ -120,6 +120,7 @@ abstract final class WordHuntStrings {
   static const String lastLetterHint = 'Double tap the last letter of the word';
   static const String missAnnounced = 'Not there.';
   static const String foundAnnounced = 'You found it.';
+  static const String sampleLabel = 'A sample grid with the word LOVE marked.';
 
   /// [cells] are the word's, in order, counted from 0; the first and the
   /// last are spoken, counted from 1. With none, [gridLabel].
