@@ -1,4 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
+
+import 'package:attune/features/games/platform/feel/game_motion.dart';
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -54,6 +57,10 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
   /// Play again. The screen leaves once it worked: it never opens again.
   late final GameWriteGate _again = writeGate(rereading: () => true);
 
+  /// The failure line, last in the summary: under the board, below the
+  /// fold on a small phone, so it is brought into view when it appears.
+  final GlobalKey _failureLine = GlobalKey();
+
   Future<void> _playAgain() async {
     // Read before the first await.
     final container = ProviderScope.containerOf(context, listen: false);
@@ -62,7 +69,11 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
       made = await createWordHunt(container);
     });
     // Failed: said in place, nothing read again, Play again works again.
-    if (!worked || !mounted) return;
+    if (!worked) {
+      if (mounted && _again.failed) _bringFailureIntoView();
+      return;
+    }
+    if (!mounted) return;
     final hunt = made!;
     // In this screen's place; nothing waits on it (a replaced route's
     // future completes only on a pop).
@@ -71,6 +82,23 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
       pathParameters: {'relationshipId': hunt.relationshipId},
       queryParameters: {'session': hunt.sessionId},
     );
+  }
+
+  /// After the frame that draws the failure line: scrolled to, at once
+  /// under reduce motion.
+  void _bringFailureIntoView() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final line = _failureLine.currentContext;
+      if (!mounted || line == null) return;
+      unawaited(
+        Scrollable.ensureVisible(
+          line,
+          duration: GameMotion.of(context, GameMotion.settle),
+          curve: GameMotion.enterCurve,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        ),
+      );
+    });
   }
 
   @override
@@ -90,6 +118,7 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
         session: session,
         partnerName: widget.partnerName,
         failure: failure,
+        failureKey: _failureLine,
       ),
     );
   }
@@ -102,14 +131,27 @@ class _Summary extends StatelessWidget {
     required this.session,
     required this.partnerName,
     required this.failure,
+    required this.failureKey,
   });
 
   final WordHuntSession session;
   final String? partnerName;
   final String? failure;
+  final Key failureKey;
 
   /// The board is no wider than this on a wide screen.
   static const double _boardMax = 360;
+
+  /// An attempt still in progress on a hunt that is over is one the server
+  /// should never send (only a generic abandon could leave it): it ended
+  /// with the hunt, so it reads as a timeout, never as an assertion.
+  static String _label(WordHuntStatus outcome, int? elapsedMs) =>
+      wordHuntOutcomeLabel(
+        outcome == WordHuntStatus.inProgress
+            ? WordHuntStatus.timedOut
+            : outcome,
+        elapsedMs,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +170,7 @@ class _Summary extends StatelessWidget {
               Expanded(
                 child: _Panel(
                   who: WordHuntStrings.you,
-                  outcome: wordHuntOutcomeLabel(
+                  outcome: _label(
                     wordHuntMyOutcome(session),
                     session.myElapsedMs,
                   ),
@@ -141,7 +183,7 @@ class _Summary extends StatelessWidget {
                     partnerName,
                     sentenceStart: true,
                   ),
-                  outcome: wordHuntOutcomeLabel(
+                  outcome: _label(
                     wordHuntPartnerOutcome(session),
                     session.partnerElapsedMs,
                   ),
@@ -197,7 +239,7 @@ class _Summary extends StatelessWidget {
         ],
         if (failure != null) ...[
           const SizedBox(height: 20),
-          GameFailureLine(text: failure),
+          GameFailureLine(key: failureKey, text: failure),
         ],
       ],
     );
@@ -221,8 +263,10 @@ class _Panel extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+          // Who at the top, the outcome at the bottom: with a name that
+          // wraps, the two outcomes still sit level.
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -234,15 +278,17 @@ class _Panel extends StatelessWidget {
                   height: 1.25,
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                outcome,
-                style: const TextStyle(
-                  color: GameTheme.onGround,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                  height: 1.2,
-                  fontFeatures: [FontFeature.tabularFigures()],
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  outcome,
+                  style: const TextStyle(
+                    color: GameTheme.onGround,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    height: 1.2,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
             ],

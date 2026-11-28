@@ -86,14 +86,14 @@ abstract final class WordHuntStrings {
       'Your hunt ends here. You will see where the word was when '
       '${_name(name)} has finished too. Nothing is scored either way.';
   static const String keepLooking = 'Keep looking';
-  static const String waitFound = 'You found it';
-  static const String waitNotFound = 'You did not find it this time';
+  static const String waitFound = 'You found\u00A0it';
+  static const String waitNotFound = 'You did not find it this\u00A0time';
   static String waitLine(String? name) =>
       'The result opens when ${_name(name)} has finished.';
   static const String whereItWas = 'Where it was';
   static const String withinASecond = 'Within a second of each other.';
   static const String you = 'You';
-  static const String didNotFindIt = 'Did not find it';
+  static const String didNotFindIt = 'Did not find\u00A0it';
   static const String didNotPlay = 'Did not play';
   static const String fallbackWord = 'HUNT';
   static const String notFoundTitle = 'This hunt could not be found.';
@@ -104,12 +104,15 @@ abstract final class WordHuntStrings {
   static const String notSetUpBody =
       'It clears by itself within a day. Then you can start a new one.';
 
-  // The headline (wordHuntHeadline): the four rows of its table
+  // The headline (wordHuntHeadline): the four rows of its table. A
+  // non-breaking space keeps each one's last words together on a line,
+  // as in the wait's two titles and didNotFindIt above.
   static String headlineTogether(String? name) =>
-      'You and ${_name(name)} found it';
-  static const String headlineYou = 'You found it';
-  static String headlinePartner(String? name) => '${_startName(name)} found it';
-  static const String headlineNobody = 'Nobody found it this time';
+      'You and ${_name(name)} found\u00A0it';
+  static const String headlineYou = 'You found\u00A0it';
+  static String headlinePartner(String? name) =>
+      '${_startName(name)} found\u00A0it';
+  static const String headlineNobody = 'Nobody found it this\u00A0time';
 
   // For a screen reader
   static const String gridLabel = 'Letter grid, 10 by 10';

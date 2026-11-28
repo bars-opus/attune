@@ -16,6 +16,7 @@ import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_i
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_result_screen.dart';
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_wait_screen.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_tile_board.dart';
+import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -197,6 +198,12 @@ void main() {
     return summary.sublist(you, you + 4);
   }
 
+  /// The raised panel [who] is named on.
+  Finder panelOf(String who) =>
+      find
+          .ancestor(of: find.text(who), matching: find.byType(DecoratedBox))
+          .first;
+
   final timePattern = RegExp(r'\d+\.\ds|\d+m \d\ds');
 
   group('the wait', () {
@@ -239,6 +246,38 @@ void main() {
       }
       // No time: there was no find.
       expect(texts.where(timePattern.hasMatch), isEmpty);
+    });
+
+    testWidgets('waiting after the clock ran out says what stopping says', (
+      tester,
+    ) async {
+      await pump(tester, hunt: waitingStopped);
+      final stopped = textsOf(tester, WordHuntWaitScreen);
+      expect(stopped, contains(WordHuntStrings.waitNotFound));
+
+      await tester.pumpWidget(const SizedBox());
+      live = ControlledLive();
+      await pump(
+        tester,
+        hunt: waitingStopped.copyWith(mine: WordHuntStatus.timedOut),
+      );
+      expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+      expect(textsOf(tester, WordHuntWaitScreen), stopped);
+      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+    });
+
+    testWidgets('Back to games over a page leaves the wait, and the asking '
+        'stops', (tester) async {
+      await pump(tester, fromAPage: true);
+      await tester.tap(backButton());
+      await tester.pumpAndSettle();
+      expect(find.text(wordHuntHostOpener), findsOneWidget);
+      expect(find.byType(WordHuntWaitScreen), findsNothing);
+      final asked = reads();
+      await tester.pump(WordHuntTiming.waitPoll * 3);
+      await turn(tester);
+      expect(reads(), asked);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('the wait names the partner, or says your partner', (
@@ -466,12 +505,12 @@ void main() {
         }
       }
       expect(seen, {
-        'You and Ama found it',
-        'You and your partner found it',
-        'You found it',
-        'Ama found it',
-        'Your partner found it',
-        'Nobody found it this time',
+        'You and Ama found\u00A0it',
+        'You and your partner found\u00A0it',
+        'You found\u00A0it',
+        'Ama found\u00A0it',
+        'Your partner found\u00A0it',
+        'Nobody found it this\u00A0time',
       });
     });
 
@@ -481,6 +520,9 @@ void main() {
         r'slower|first|level|both|ahead|behind)\b',
         caseSensitive: false,
       );
+      // The pattern's own control: it does catch a ranking word.
+      expect(banned.hasMatch('You won'), isTrue);
+      expect(banned.hasMatch('Ama was faster'), isTrue);
       for (final times in const [(12000, 40000), (40000, 12000)]) {
         await tester.pumpWidget(const SizedBox());
         live = ControlledLive();
@@ -499,10 +541,26 @@ void main() {
         );
         expect(find.semantics.byLabel(label), findsOne);
         expect(banned.hasMatch(label), isFalse);
-        // Each panel the same size and the same look, whichever is quicker.
-        final you = tester.getRect(find.text(WordHuntStrings.you));
-        final ama = tester.getRect(find.text('Ama'));
-        expect(you.height, closeTo(ama.height, 0.01));
+        // The two panels: the same size and the same look, whichever is
+        // quicker.
+        final mine = panelOf(WordHuntStrings.you);
+        final theirs = panelOf('Ama');
+        expect(mine, findsOneWidget);
+        expect(theirs, findsOneWidget);
+        final mineBox = tester.getRect(mine);
+        final theirsBox = tester.getRect(theirs);
+        expect(mineBox.size, theirsBox.size);
+        expect(mineBox.top, theirsBox.top);
+        expect(
+          tester.widget<DecoratedBox>(mine).decoration,
+          tester.widget<DecoratedBox>(theirs).decoration,
+        );
+        for (final time in [times.$1, times.$2]) {
+          expect(
+            tester.widget<Text>(find.text(wordHuntTimeLabel(time))).style,
+            tester.widget<Text>(find.text(wordHuntTimeLabel(times.$1))).style,
+          );
+        }
       }
     });
 
@@ -569,11 +627,15 @@ void main() {
         wordHuntPlacement,
       );
       for (final phone in [
-        (signedIn: wordHuntMe, partnerName: 'Ama', headline: 'You found it'),
+        (
+          signedIn: wordHuntMe,
+          partnerName: 'Ama',
+          headline: 'You found\u00A0it',
+        ),
         (
           signedIn: wordHuntPartner,
           partnerName: 'Sam',
-          headline: 'Sam found it',
+          headline: 'Sam found\u00A0it',
         ),
       ]) {
         await tester.pumpWidget(const SizedBox());
@@ -594,17 +656,17 @@ void main() {
         expect(board.word, wordHuntPlacement);
         expect(board.wordText, wordHuntWord);
         expect(find.semantics.byLabel(placementLabel), findsOne);
-        // The board takes no touch: a drag on it changes nothing.
-        final rect = tester.getRect(boardFinder());
-        final before = reads();
-        await tester.dragFrom(rect.center, const Offset(60, 0));
-        await tester.pumpAndSettle();
-        expect(reads(), before);
-        expect(gateway.count('submit'), 0);
+        // No touch: with onGuess null the board builds no detector (a drag
+        // begun on it scrolls the summary: tested below).
         expect(tester.takeException(), isNull);
       }
       // From my partner's phone: I am the one who found it.
-      expect(panelLines(tester), ['You', 'Did not find it', 'Sam', '12.0s']);
+      expect(panelLines(tester), [
+        'You',
+        WordHuntStrings.didNotFindIt,
+        'Sam',
+        '12.0s',
+      ]);
     });
 
     testWidgets('a viewer who never started sees HUNT in tiles, Did not play, '
@@ -647,6 +709,137 @@ void main() {
         expect(find.byType(WordHuntResultScreen), findsNothing);
       },
     );
+
+    testWidgets('a finished hunt with no puzzle draws HUNT and no board', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        hunt: const WordHuntFacts(
+          status: 'completed',
+          started: true,
+          mine: WordHuntStatus.timedOut,
+          partnerStarted: true,
+          partner: WordHuntStatus.timedOut,
+          puzzle: false,
+        ),
+      );
+      expect(find.byType(WordHuntResultScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.headlineNobody), findsOneWidget);
+      expect(
+        tester.widget<GameLetterTiles>(find.byType(GameLetterTiles)).word,
+        WordHuntStrings.fallbackWord,
+      );
+      expect(panelLines(tester), [
+        'You',
+        WordHuntStrings.didNotFindIt,
+        'Ama',
+        WordHuntStrings.didNotFindIt,
+      ]);
+      expect(boardFinder(), findsNothing);
+      expect(find.text(WordHuntStrings.whereItWas), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a drag begun on the board scrolls the summary', (
+      tester,
+    ) async {
+      await pump(tester, hunt: over(), size: const Size(320, 568));
+      final scrollable = find.descendant(
+        of: find.byType(GameCompleteScreen),
+        matching: find.byType(Scrollable),
+      );
+      final position = tester.state<ScrollableState>(scrollable).position;
+      expect(position.pixels, 0);
+      expect(position.maxScrollExtent, greaterThan(0));
+      final board = tester.getRect(boardFinder());
+      final view = tester.getRect(scrollable);
+      expect(board.top, lessThan(view.bottom - 24));
+      await tester.dragFrom(
+        Offset(board.center.dx, board.top + 12),
+        const Offset(0, -150),
+      );
+      await tester.pumpAndSettle();
+      expect(position.pixels, greaterThan(0));
+    });
+
+    for (final whose in ['the partner\'s', 'my own']) {
+      testWidgets('a hunt over with $whose attempt still in progress reads '
+          'as not found, and asserts nothing', (tester) async {
+        // Never sent by Word Hunt's own calls; the generic abandon could.
+        final raw = Map<String, dynamic>.from(
+          (whose == 'my own'
+                  ? const WordHuntFacts(
+                    status: 'abandoned',
+                    started: true,
+                    mine: WordHuntStatus.gaveUp,
+                    partnerStarted: true,
+                    partner: WordHuntStatus.found,
+                    partnerMs: 9000,
+                  )
+                  : const WordHuntFacts(
+                    status: 'abandoned',
+                    started: true,
+                    mine: WordHuntStatus.found,
+                    myMs: 9000,
+                    partnerStarted: true,
+                    partner: WordHuntStatus.gaveUp,
+                  ))
+              .payload,
+        );
+        if (whose == 'my own') {
+          raw['my_status'] = 'in_progress';
+          raw['my_elapsed_ms'] = null;
+        } else {
+          raw['partner_status'] = 'in_progress';
+          raw['partner_elapsed_ms'] = null;
+        }
+        final session = WordHuntSession.fromJson(raw);
+        expect(wordHuntStepFor(session), WordHuntStepKind.result);
+        final reading = WordHuntReading(
+          session: session,
+          sinceArrival: () => Duration.zero,
+        );
+        gateway.hunt = over();
+        await pumpWordHuntStep(
+          tester,
+          overrides: wordHuntOverrides(gateway: gateway),
+          live: live,
+          step:
+              (_) => WordHuntResultScreen(reading: reading, partnerName: 'Ama'),
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.byType(WordHuntResultScreen), findsOneWidget);
+        expect(
+          panelLines(tester),
+          whose == 'my own'
+              ? ['You', WordHuntStrings.didNotFindIt, 'Ama', '9.0s']
+              : ['You', '9.0s', 'Ama', WordHuntStrings.didNotFindIt],
+        );
+      });
+    }
+
+    testWidgets('with a name that wraps, the two outcomes sit level', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        hunt: over(),
+        partnerName: long,
+        size: const Size(320, 568),
+      );
+      final you = tester.getRect(find.text(WordHuntStrings.you));
+      final name = tester.getRect(find.text(long));
+      // The control: the name does wrap in its panel.
+      expect(name.height, greaterThan(you.height * 1.5));
+      final mine = tester.getRect(find.text('12.0s'));
+      final theirs = tester.getRect(find.text('40.0s'));
+      expect(mine.bottom, closeTo(theirs.bottom, 0.5));
+      expect(
+        tester.getRect(panelOf(WordHuntStrings.you)).bottom - mine.bottom,
+        closeTo(tester.getRect(panelOf(long)).bottom - theirs.bottom, 0.5),
+      );
+    });
 
     testWidgets('the result is readable in a light app', (tester) async {
       await pump(tester, hunt: over(), theme: AppTheme.lightTheme);
@@ -797,6 +990,171 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
       expect(creates(), 1);
+    });
+
+    testWidgets('Play again with no relationship says so and creates nothing', (
+      tester,
+    ) async {
+      await pump(tester, hunt: over());
+      gateway.couples[wordHuntMe] = null;
+      wordHuntHostContainer(
+        tester,
+      ).invalidate(wordHuntCoupleProvider(wordHuntMe));
+      await tester.tap(playAgainButton());
+      await tester.pumpAndSettle();
+      expect(creates(), 0);
+      expect(
+        find.widgetWithText(GameFailureLine, GameStrings.needsRelationship),
+        findsOneWidget,
+      );
+      expect(find.byType(WordHuntResultScreen), findsOneWidget);
+      expect(complete(tester).busy, isFalse);
+    });
+
+    testWidgets('worked, then drawn again from above before the route has '
+        'gone: the buttons stay quiet', (tester) async {
+      await pump(tester, hunt: over());
+      final creating = Completer<void>();
+      gateway.holdNext('createSession', creating);
+      await tester.tap(playAgainButton());
+      await tester.pump();
+      creating.complete();
+      // Microtasks only: the write has worked, the replace has been asked.
+      await tester.pump(Duration.zero);
+      final leaving = find.byType(GameCompleteScreen, skipOffstage: false);
+      expect(leaving, findsOneWidget);
+      final asked = reads();
+      live.fire();
+      await tester.pump(Duration.zero);
+      await tester.pump(Duration.zero);
+      await tester.pump(Duration.zero);
+      // The live event landed: the hunt was read again, and drew the
+      // result again from above.
+      expect(reads(), greaterThan(asked));
+      expect(leaving, findsOneWidget);
+      expect(tester.widget<GameCompleteScreen>(leaving).busy, isTrue);
+      await tester.pumpAndSettle();
+      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
+      expect(creates(), 1);
+    });
+
+    testWidgets('the result removed while Play again is in flight: nothing '
+        'throws and nothing is opened', (tester) async {
+      await pump(tester, hunt: over(), fromAPage: true);
+      final creating = Completer<void>();
+      gateway.holdNext('createSession', creating);
+      await tester.tap(playAgainButton());
+      await tester.pump();
+      expect(creates(), 1);
+      shown.value = false;
+      await tester.pump();
+      expect(find.text(gone), findsOneWidget);
+      creating.complete();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text(gone), findsOneWidget);
+      expect(
+        gateway.log.where(
+          (call) => call.name == 'getState' && call.sessionId == 's2',
+        ),
+        isEmpty,
+      );
+      expect(find.byType(WordHuntInvitationScreen), findsNothing);
+    });
+
+    const small = Size(320, 568);
+    Finder summaryScroll() => find.descendant(
+      of: find.byType(GameCompleteScreen),
+      matching: find.byType(Scrollable),
+    );
+    void expectInView(WidgetTester tester, Finder finder) {
+      expect(finder, findsOneWidget);
+      final view = tester.getRect(summaryScroll());
+      final rect = tester.getRect(finder);
+      expect(
+        view.contains(rect.topLeft) &&
+            view.contains(rect.bottomRight - const Offset(0.1, 0.1)),
+        isTrue,
+        reason: '$rect is not inside the visible $view',
+      );
+    }
+
+    final refusals = {
+      GameStrings.couldNotStart: 'INTERNAL',
+      WordHuntStrings.tooManyGames: 'RATE_LIMITED',
+    };
+    for (final refusal in refusals.entries) {
+      for (final from in ['the top', 'the end']) {
+        testWidgets('a refused Play again at 320 by 568, scrolled to $from, '
+            'is brought into view: ${refusal.value}', (tester) async {
+          await pump(tester, hunt: over(), size: small, fromAPage: true);
+          final position =
+              tester.state<ScrollableState>(summaryScroll()).position;
+          expect(position.maxScrollExtent, greaterThan(0));
+          if (from == 'the end') {
+            position.jumpTo(position.maxScrollExtent);
+            await tester.pumpAndSettle();
+          }
+          gateway.failNext('createSession', wordHuntRefusal(refusal.value));
+          await tester.tap(playAgainButton());
+          await tester.pumpAndSettle();
+          final line = find.widgetWithText(GameFailureLine, refusal.key);
+          expectInView(tester, line);
+          // Play again and Back to games are still on screen under it.
+          final buttons = tester.getRect(playAgainButton());
+          expect(tester.getRect(line).bottom, lessThanOrEqualTo(buttons.top));
+          expect(buttons.bottom, lessThanOrEqualTo(small.height));
+
+          // The next tap works: the new hunt opens at its own top.
+          await tester.tap(playAgainButton());
+          await tester.pumpAndSettle();
+          expect(creates(), 2);
+          final title = find.text(WordHuntStrings.sentTitle('Ama'));
+          expect(title, findsOneWidget);
+          final rect = tester.getRect(title);
+          expect(rect.top, greaterThanOrEqualTo(0));
+          expect(rect.bottom, lessThanOrEqualTo(small.height));
+          final scroll =
+              tester
+                  .state<ScrollableState>(
+                    find.descendant(
+                      of: find.byType(WordHuntInvitationScreen),
+                      matching: find.byType(Scrollable),
+                    ),
+                  )
+                  .position;
+          expect(scroll.pixels, 0);
+        });
+      }
+    }
+
+    testWidgets('with motion on, a refused Play again scrolls into view', (
+      tester,
+    ) async {
+      gateway.hunt = over();
+      await pumpWordHuntStep(
+        tester,
+        overrides: wordHuntOverrides(gateway: gateway),
+        live: live,
+        step: stepWith('Ama'),
+        size: small,
+        reduceMotion: false,
+      );
+      gateway.failNext('createSession', wordHuntRefusal('INTERNAL'));
+      await tester.tap(playAgainButton());
+      await tester.pump();
+      await tester.pump();
+      final position = tester.state<ScrollableState>(summaryScroll()).position;
+      // Moving, not jumped: part of the way after one frame.
+      await tester.pump(const Duration(milliseconds: 60));
+      final partWay = position.pixels;
+      expect(partWay, greaterThan(0));
+      await tester.pumpAndSettle();
+      expect(position.pixels, greaterThan(partWay));
+      expectInView(
+        tester,
+        find.widgetWithText(GameFailureLine, GameStrings.couldNotStart),
+      );
     });
 
     testWidgets('two taps on Play again create one hunt', (tester) async {
@@ -957,6 +1315,46 @@ void main() {
     });
   });
 
+  group('the words', () {
+    test('the last words of seven sentences stay together on a line', () {
+      const nbsp = ' ';
+      final sentences = <String, (String, String)>{
+        'waitFound': (WordHuntStrings.waitFound, 'You found it'),
+        'waitNotFound': (
+          WordHuntStrings.waitNotFound,
+          'You did not find it this time',
+        ),
+        'didNotFindIt': (WordHuntStrings.didNotFindIt, 'Did not find it'),
+        'headlineTogether': (
+          WordHuntStrings.headlineTogether('Ama'),
+          'You and Ama found it',
+        ),
+        'headlineYou': (WordHuntStrings.headlineYou, 'You found it'),
+        'headlinePartner': (
+          WordHuntStrings.headlinePartner('Ama'),
+          'Ama found it',
+        ),
+        'headlineNobody': (
+          WordHuntStrings.headlineNobody,
+          'Nobody found it this time',
+        ),
+      };
+      expect(sentences, hasLength(7));
+      for (final entry in sentences.entries) {
+        final (drawn, words) = entry.value;
+        // The plan's words, unchanged; one non-breaking space, before the
+        // last word.
+        expect(drawn.replaceAll(nbsp, ' '), words, reason: entry.key);
+        expect(nbsp.allMatches(drawn), hasLength(1), reason: entry.key);
+        expect(
+          drawn.substring(drawn.indexOf(nbsp) + 1),
+          words.split(' ').last,
+          reason: entry.key,
+        );
+      }
+    });
+  });
+
   group('pictures', () {
     Future<void> picture(
       WidgetTester tester,
@@ -1006,6 +1404,20 @@ void main() {
         await picture(tester, result.value, WordHuntResultScreen, result.key);
       }, skip: !Platform.isMacOS);
     }
+
+    testWidgets(
+      'nobody found it at 360 by 640: each panel\'s line whole',
+      (tester) async {
+        await picture(
+          tester,
+          over(mine: WordHuntStatus.timedOut, partner: WordHuntStatus.gaveUp),
+          WordHuntResultScreen,
+          'result_nobody.360',
+          size: const Size(360, 640),
+        );
+      },
+      skip: !Platform.isMacOS,
+    );
 
     testWidgets('the result at 320 by 568', (tester) async {
       await picture(

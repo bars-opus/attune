@@ -355,7 +355,7 @@ void main() {
     }
     // At a sentence's start it is capitalised.
     expect(WordHuntStrings.invitationTitle(null), startsWith('Your partner'));
-    expect(WordHuntStrings.headlinePartner(null), 'Your partner found it');
+    expect(WordHuntStrings.headlinePartner(null), 'Your partner found\u00A0it');
   });
 
   test('the headline never ranks and never says both', () {
@@ -370,22 +370,22 @@ void main() {
     final rows = <(WordHuntSession, String, String)>[
       (
         result(found, found),
-        'You and Ama found it',
-        'You and your partner found it',
+        'You and Ama found\u00A0it',
+        'You and your partner found\u00A0it',
       ),
-      (result(found, gaveUp), 'You found it', 'You found it'),
-      (result(found, null), 'You found it', 'You found it'),
-      (result(timedOut, found), 'Ama found it', 'Your partner found it'),
-      (result(null, found), 'Ama found it', 'Your partner found it'),
+      (result(found, gaveUp), 'You found\u00A0it', 'You found\u00A0it'),
+      (result(found, null), 'You found\u00A0it', 'You found\u00A0it'),
+      (result(timedOut, found), 'Ama found\u00A0it', 'Your partner found\u00A0it'),
+      (result(null, found), 'Ama found\u00A0it', 'Your partner found\u00A0it'),
       (
         result(gaveUp, timedOut),
-        'Nobody found it this time',
-        'Nobody found it this time',
+        'Nobody found it this\u00A0time',
+        'Nobody found it this\u00A0time',
       ),
       (
         result(null, gaveUp),
-        'Nobody found it this time',
-        'Nobody found it this time',
+        'Nobody found it this\u00A0time',
+        'Nobody found it this\u00A0time',
       ),
     ];
     for (final (session, named, unknown) in rows) {
@@ -446,7 +446,7 @@ void main() {
       wordHuntOutcomeLabel(gaveUp, null),
       wordHuntOutcomeLabel(timedOut, null),
     );
-    expect(wordHuntOutcomeLabel(gaveUp, null), 'Did not find it');
+    expect(wordHuntOutcomeLabel(gaveUp, null), WordHuntStrings.didNotFindIt);
     expect(
       wordHuntOutcomeLabel(WordHuntStatus.didNotPlay, null),
       'Did not play',
