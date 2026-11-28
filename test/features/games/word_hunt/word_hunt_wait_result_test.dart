@@ -792,8 +792,12 @@ void main() {
     });
 
     /// A finished hunt whose word lies in [row], from column 1.
-    WordHuntReading overWithWordIn(int row) {
-      final raw = Map<String, dynamic>.from(over().payload);
+    WordHuntReading overWithWordIn(int row, {required bool found}) {
+      final raw = Map<String, dynamic>.from(
+        over(
+          mine: found ? WordHuntStatus.found : WordHuntStatus.timedOut,
+        ).payload,
+      );
       raw['grid'] = [
         for (var r = 0; r < 10; r++)
           r == row ? 'Q${wordHuntWord}ZXCV' : 'QWZRTYUIOP',
@@ -804,18 +808,38 @@ void main() {
       ];
       final session = WordHuntSession.fromJson(raw);
       expect(session.placement!.first, WordHuntCell(row, 1));
+      expect(wordHuntMyOutcome(session).foundIt, found);
       return WordHuntReading(
         session: session,
         sinceArrival: () => Duration.zero,
       );
     }
 
-    for (final (where, row, scrolls) in [
-      ('in a lower row is brought into view', 8, true),
-      ('in a top row that already shows scrolls nothing', 1, false),
+    for (final (where, row, found, scrolls) in [
+      (
+        'for a viewer who did not find it, the word in a lower row is '
+            'brought into view',
+        8,
+        false,
+        true,
+      ),
+      (
+        'for a viewer who did not find it, the word in a top row that '
+            'already shows scrolls nothing',
+        1,
+        false,
+        false,
+      ),
+      (
+        'for a viewer who found it, nothing scrolls and the headline stays '
+            'in view, the word in a lower row',
+        8,
+        true,
+        false,
+      ),
     ]) {
-      testWidgets('at 320 by 568 the word $where', (tester) async {
-        final reading = overWithWordIn(row);
+      testWidgets('at 320 by 568 $where', (tester) async {
+        final reading = overWithWordIn(row, found: found);
         gateway.hunt = over();
         await pumpWordHuntStep(
           tester,
@@ -836,19 +860,31 @@ void main() {
         final view = tester.getRect(scrollable);
         final board = tester.getRect(boardFinder());
         final p = board.width / 10;
-        for (final cell in reading.session!.placement!) {
-          final rect = Rect.fromLTWH(
-            board.left + cell.col * p,
-            board.top + cell.row * p,
-            p,
-            p,
+        Rect cellRect(WordHuntCell cell) => Rect.fromLTWH(
+          board.left + cell.col * p,
+          board.top + cell.row * p,
+          p,
+          p,
+        );
+        bool inView(Rect rect) =>
+            view.contains(rect.topLeft) &&
+            view.contains(rect.bottomRight - const Offset(0.1, 0.1));
+        final placement = reading.session!.placement!;
+        expect(placement, isNotEmpty);
+        if (found) {
+          // A finder knows where it was: the headline stays, and the word
+          // in a lower row is left below the fold (the control: it is).
+          expect(position.pixels, 0);
+          final headline = find.text(
+            wordHuntHeadline(reading.session!, partnerName: 'Ama'),
           );
-          expect(view.contains(rect.topLeft), isTrue, reason: '$cell $rect');
-          expect(
-            view.contains(rect.bottomRight - const Offset(0.1, 0.1)),
-            isTrue,
-            reason: '$cell $rect',
-          );
+          expect(headline, findsOneWidget);
+          expect(inView(tester.getRect(headline)), isTrue);
+          expect(inView(cellRect(placement.last)), isFalse);
+          return;
+        }
+        for (final cell in placement) {
+          expect(inView(cellRect(cell)), isTrue, reason: '$cell');
         }
         if (scrolls) {
           expect(position.pixels, greaterThan(0));

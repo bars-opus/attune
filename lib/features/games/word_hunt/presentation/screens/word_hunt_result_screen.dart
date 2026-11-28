@@ -74,10 +74,13 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
 
   /// Scrolls only when the word's rows are not all in view, and only as far
   /// as they need; at once under reduce motion. A failure line shown later
-  /// scrolls after it, and wins.
+  /// scrolls after it, and wins. Not for a viewer who found it: they know
+  /// where it was, and the headline stays in view.
   void _bringWordIntoView() {
     final rows = _wordRows.currentContext;
     if (!mounted || rows == null || _again.failed) return;
+    final session = widget.reading.session;
+    if (session == null || wordHuntMyOutcome(session).foundIt) return;
     unawaited(
       Scrollable.ensureVisible(
         rows,

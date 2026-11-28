@@ -270,8 +270,13 @@ _Shapes _paint(WidgetTester tester) {
     }
   }
   expect(tiles, hasLength(100));
+  // Two fills on every tile, a third only on a word's: its green.
+  for (final (i, each) in tiles.indexed) {
+    final wordTile =
+        each.last.color.toARGB32() == GameColors.wordHunt.toARGB32();
+    expect(each, hasLength(wordTile ? 3 : 2), reason: 'tile $i');
+  }
   final tile = tiles[row * 10 + col];
-  expect(tile.length, inInclusiveRange(2, 3));
   return (
     shadow: tile[0].rrect,
     face: tile[1].rrect,
@@ -420,6 +425,10 @@ void main() {
     // lightest: the worst case for anything white on it.
     await _pump(tester, touch: false, word: _heart, wordText: 'HEART');
     final shapes = _paint(tester);
+    // Fills and letters only: no layer, clip or other call, a found tile
+    // included.
+    expect(shapes.paragraphs, isNotEmpty);
+    expect(shapes.other, isEmpty);
     final backdrop = wordHuntTheme.backdrop.colors.first;
     expect(backdrop, isSameColorAs(GameColors.wordHunt));
     const p = _side / 10;
