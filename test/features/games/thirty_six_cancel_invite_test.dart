@@ -57,7 +57,7 @@ void main() {
 
     expect(bubble.contains("case 'abandoned':"), isTrue);
     expect(
-      bubble.contains("state.status != 'abandoned'"),
+      bubble.contains("status == 'abandoned') return false;"),
       isTrue,
       reason: 'a cancelled invite must not remain openable from the chat',
     );

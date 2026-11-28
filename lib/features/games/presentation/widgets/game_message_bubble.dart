@@ -76,6 +76,16 @@ String gameCardLabel({
   }
 }
 
+/// Whether a card of [gameType] whose session reads [status] takes a tap.
+/// A game in play does. A finished game is a record -- except a finished
+/// Word Hunt, whose card opens its result: the partner who finished first
+/// has not seen it. An ended game never does; nor one not read yet.
+bool gameCardOpens({required String gameType, required String? status}) {
+  if (status == null || status == 'abandoned') return false;
+  if (status == 'completed') return gameType == 'word_hunt';
+  return true;
+}
+
 /// A game invite rendered inside the conversation.
 ///
 /// One of these exists per game for the game's whole life: it reads live
@@ -158,10 +168,7 @@ class GameMessageBubble extends ConsumerWidget {
 
     // A finished or abandoned game is a record, not a destination: tapping
     // it would resume or restart something the players are done with.
-    final isOpenable =
-        state != null &&
-        state.status != 'completed' &&
-        state.status != 'abandoned';
+    final isOpenable = gameCardOpens(gameType: gameType, status: state?.status);
 
     // Tapping an invitation SOMEBODY ELSE sent accepts it and drops you
     // into the game -- one tap from "they invited me" to playing.

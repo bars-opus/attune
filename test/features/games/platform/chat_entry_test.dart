@@ -220,6 +220,80 @@ void main() {
     });
   });
 
+  group('openGameRoute, Word Hunt', () {
+    Future<void> pumpCard(WidgetTester tester, {String? sessionId}) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: Builder(
+            builder:
+                (context) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed:
+                          () => unawaited(
+                            openGameRoute(
+                              context,
+                              ChatGameDestination.wordHunt,
+                              relationshipId: 'r1',
+                              sessionId: sessionId,
+                            ),
+                          ),
+                      child: const Text('card'),
+                    ),
+                  ),
+                ),
+          ),
+          prefs: await testPrefs(),
+          routes: [
+            // The session route as the app has it (path pinned in
+            // games_untouched_test), stood in so the test can read the
+            // relationship and the session it was handed.
+            GoRoute(
+              path: '/games/word-hunt/:relationshipId',
+              name: 'wordHuntGame',
+              builder:
+                  (context, state) => Scaffold(
+                    body: Center(
+                      child: Text(
+                        'opened:wordHuntGame:'
+                        '${state.pathParameters['relationshipId']}:'
+                        '${state.uri.queryParameters['session'] ?? ''}',
+                      ),
+                    ),
+                  ),
+            ),
+          ],
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('a Word Hunt card opens that hunt, not a landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester, sessionId: 's1');
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:wordHuntGame:r1:s1'), findsOneWidget);
+      expect(find.textContaining('opened:gameLanding'), findsNothing);
+    });
+
+    testWidgets('Word Hunt with no session opens its landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester);
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:gameLanding:word_hunt'), findsOneWidget);
+      expect(find.textContaining('opened:wordHuntGame'), findsNothing);
+    });
+  });
+
   test('the games button opens the hub', () {
     // The chat screen cannot be pumped in a unit test; this pins the wiring
     // the same way games_untouched_test pins the rest of it.

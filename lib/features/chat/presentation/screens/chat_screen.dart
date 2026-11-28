@@ -5330,13 +5330,18 @@ Future<void> openGameRoute(
         queryParameters: {if (sessionId != null) 'session': sessionId},
       );
     case ChatGameDestination.wordHunt:
-      // Straight to the hunt, like Snakes. It shows the invitation, the
-      // start gate, the grid or the reveal itself.
-      await context.pushNamed(
-        'wordHuntGame',
-        pathParameters: {'relationshipId': relationshipId},
-        queryParameters: {if (sessionId != null) 'session': sessionId},
-      );
+      if (sessionId != null) {
+        await context.pushNamed(
+          'wordHuntGame',
+          pathParameters: {'relationshipId': relationshipId},
+          queryParameters: {'session': sessionId},
+        );
+      } else {
+        await context.pushNamed(
+          'gameLanding',
+          pathParameters: {'gameType': 'word_hunt'},
+        );
+      }
     // Prototypes take no relationship: they are pass-and-play on one
     // device, with no session, no server and no partner.
     case ChatGameDestination.dotsAndBoxesPrototype:

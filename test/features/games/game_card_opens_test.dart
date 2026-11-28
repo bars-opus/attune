@@ -1,0 +1,118 @@
+import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/features/games/platform/games_catalogue.dart';
+import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
+import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'platform/support/game_test_support.dart';
+
+GameCardState _finished(String gameType) => GameCardState(
+  gameType: gameType,
+  status: 'completed',
+  currentTurnUserId: null,
+  winnerUserId: null,
+  currentRound: null,
+  totalRounds: null,
+);
+
+void main() {
+  test('which cards take a tap', () {
+    final types = gameCatalogue.map((game) => game.gameType).toList();
+    expect(types, isNotEmpty);
+    expect(types, contains('word_hunt'));
+
+    for (final type in types) {
+      for (final status in ['invited', 'active']) {
+        expect(
+          gameCardOpens(gameType: type, status: status),
+          isTrue,
+          reason: '$type $status',
+        );
+      }
+      expect(
+        gameCardOpens(gameType: type, status: 'completed'),
+        type == 'word_hunt',
+        reason: '$type completed',
+      );
+      expect(
+        gameCardOpens(gameType: type, status: 'abandoned'),
+        isFalse,
+        reason: '$type abandoned',
+      );
+      expect(
+        gameCardOpens(gameType: type, status: null),
+        isFalse,
+        reason: '$type not read yet',
+      );
+    }
+  });
+
+  group('a finished card', () {
+    late List<(String, String, bool)> taps;
+
+    Future<void> pumpCard(WidgetTester tester, String gameType) async {
+      taps = [];
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            gameCardProvider.overrideWith(
+              (ref, id) => Stream.value(_finished(gameType)),
+            ),
+          ],
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder:
+                (context, _) => MaterialApp(
+                  theme: AppTheme.lightTheme,
+                  home: Scaffold(
+                    body: Center(
+                      child: GameMessageBubble(
+                        sessionId: 's1',
+                        viewerId: 'me',
+                        // Not the sender: the one viewer for whom a tap on
+                        // an invitation would accept, so a stray accept
+                        // here would show.
+                        viewerIsSender: false,
+                        onTap:
+                            (type, sessionId, autoAccept) =>
+                                taps.add((type, sessionId, autoAccept)),
+                      ),
+                    ),
+                  ),
+                ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      // The session has landed: the card reads it as finished.
+      expect(find.text('Finished'), findsOneWidget);
+    }
+
+    testWidgets(
+      'a finished Word Hunt card opens its result, without accepting anything',
+      (tester) async {
+        await pumpCard(tester, 'word_hunt');
+
+        await tester.tap(find.byType(GameMessageBubble));
+        await tester.pump();
+
+        expect(taps, [('word_hunt', 's1', false)]);
+      },
+    );
+
+    testWidgets('a finished This or That card still takes no tap', (
+      tester,
+    ) async {
+      await pumpCard(tester, 'this_or_that');
+
+      await tester.tap(find.byType(GameMessageBubble), warnIfMissed: false);
+      await tester.pump();
+
+      expect(taps, isEmpty);
+    });
+  });
+}
