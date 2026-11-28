@@ -20,6 +20,8 @@ import 'package:go_router/go_router.dart';
 
 import '../thirty_six_questions/support/thirty_six_landing_support.dart';
 import '../truth_or_dare/support/truth_or_dare_fakes.dart';
+import '../word_hunt/support/word_hunt_fakes.dart';
+import '../word_hunt/support/word_hunt_landing_support.dart';
 import 'support/demo_game.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
@@ -338,6 +340,36 @@ void main() {
     await settleRoute(tester);
 
     expect(find.text('opened:thirtySixSession:s1'), findsOneWidget);
+    expect(opened, isEmpty);
+  });
+
+  testWidgets('a Word Hunt hunt in progress opens its session route', (
+    tester,
+  ) async {
+    // Redrawn on the shell: WordHuntController.openSession reads the
+    // couple and opens wordHuntGame with the relationship and the session;
+    // the chat's routing is not asked. The control is 'a game in progress
+    // is listed and opens that session'.
+    activeRows = [_row('s1', 'word_hunt')];
+    cards['s1'] = _card(status: 'active', turn: 'me');
+    final gateway = FakeWordHuntGateway(
+      hunt: const WordHuntFacts(started: true),
+    );
+    await pumpHub(
+      tester,
+      routes: wordHuntStandIns(),
+      overrides: wordHuntOverrides(gateway: gateway),
+    );
+
+    expect(
+      find.descendant(of: sessionRow('s1'), matching: find.text('Word Hunt')),
+      findsOneWidget,
+    );
+    await tester.tap(sessionRow('s1'));
+    await settleRoute(tester);
+
+    expect(find.text(wordHuntOpened('s1')), findsOneWidget);
+    expect(gateway.coupleReads, [wordHuntMe]);
     expect(opened, isEmpty);
   });
 
