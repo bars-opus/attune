@@ -77,7 +77,11 @@ class WordHuntFacts {
     this.partnerSecondsSinceStart = 30,
     this.puzzle = true,
     this.observedAt,
-  }) : assert(
+    String? userA,
+    String? userB,
+  }) : _userA = userA,
+       _userB = userB,
+       assert(
          mine != WordHuntStatus.didNotPlay &&
              partner != WordHuntStatus.didNotPlay,
          'didNotPlay is no attempt: leave started false',
@@ -126,6 +130,15 @@ class WordHuntFacts {
   /// Who the payload is for, and their partner.
   final String viewer;
   final String partnerId;
+
+  /// The relationship's own two members, sent to both partners alike
+  /// (`20260936130000_word_hunt_play.sql:65-66`): never "me" and "them".
+  /// Left out, the partner is `user_a` and the viewer `user_b`, so a screen
+  /// that takes `userA` for the viewer fails its tests.
+  final String? _userA;
+  final String? _userB;
+  String get userA => _userA ?? partnerId;
+  String get userB => _userB ?? viewer;
 
   /// The viewer sent the invitation (else the partner did).
   final bool viewerSent;
@@ -179,6 +192,8 @@ class WordHuntFacts {
     partnerSecondsSinceStart: secondsSinceStart,
     puzzle: puzzle,
     observedAt: observedAt,
+    userA: userA,
+    userB: userB,
   );
 
   WordHuntFacts copyWith({
@@ -213,6 +228,8 @@ class WordHuntFacts {
         partnerSecondsSinceStart ?? this.partnerSecondsSinceStart,
     puzzle: puzzle ?? this.puzzle,
     observedAt: observedAt ?? this.observedAt,
+    userA: _userA,
+    userB: _userB,
   );
 
   static String _wire(WordHuntStatus status) => switch (status) {
@@ -241,8 +258,8 @@ class WordHuntFacts {
       'relationship_id': relationshipId,
       'initiator_id': viewerSent ? viewer : partnerId,
       'status': status,
-      'user_a': viewer,
-      'user_b': partnerId,
+      'user_a': userA,
+      'user_b': userB,
       'partner_id': partnerId,
       'created_at':
           observed.subtract(const Duration(hours: 1)).toIso8601String(),
@@ -359,26 +376,32 @@ typedef WordHuntGatewayCall =
 
 /// The server, and the account the phone is signed in as.
 ///
-/// - [hunt] is the one hunt the server holds (null: none, so a read is
-///   `NOT_FOUND`). Each call answers it as the server does for the account
+/// - The server keeps every hunt ([hunts], by session id): one that has
+///   ended stays readable after the next is made, as `game_sessions` rows
+///   do. [hunt] is the newest -- the one a test usually means; setting it
+///   adds (or replaces) that hunt, setting it to null removes the newest.
+///   Each call answers a hunt as the server does for the account
 ///   [signedIn]: the viewer's payload, the partner's (the facts swapped),
-///   or `FORBIDDEN` for anyone else; `UNAUTHORIZED` with nobody signed in.
-///   The test may change [hunt] between calls.
-/// - The writes move [hunt] the server's way, with the server's refusals
+///   or `FORBIDDEN` for anyone else; `UNAUTHORIZED` with nobody signed in;
+///   `NOT_FOUND` for no such hunt. The test may change hunts between calls.
+/// - The writes move a hunt the server's way, with the server's refusals
 ///   (`20260936190000…`, `…200000…`, `…210000…`): Join makes an
 ///   invitation active (refused to its sender, `FORBIDDEN`; an active hunt
 ///   is success; anything else `SESSION_EXPIRED`); Not now / Cancel abandon
 ///   an invitation (`GAME_IN_PROGRESS` once joined; an ended hunt is
 ///   success); Start starts the caller's clock and answers the puzzle
 ///   (`NOT_STARTED` on an invitation; already started: the stored state);
-///   a guess on the placement (either way round) is a find, anything else
-///   of the right length a miss, any other length `INVALID_INPUT`, no
-///   puzzle `NO_PUZZLE`; Stop looking gives up (`NOT_STARTED` before
-///   Start). A guess or Stop looking ten minutes after Start times the
-///   attempt out instead, as does a read. When both attempts are over the
-///   hunt completes. Create makes an invitation from the caller, or returns
-///   the couple's open hunt, or replays a known key. The 300 ms limiter is
-///   not modelled: use [failNext] with `RATE_LIMITED`.
+///   a guess on an attempt already over answers the stored state; a guess
+///   of another length than the word, or not one straight line, is
+///   `INVALID_INPUT`; no puzzle `NO_PUZZLE`; the placement (either way
+///   round) is a find, any other straight line a miss; Stop looking gives
+///   up (`NOT_STARTED` before Start; over: the stored state). A guess or
+///   Stop looking ten minutes after Start times the attempt out instead, as
+///   does a read. When both attempts are over the hunt completes. Create
+///   replays a known key (whatever the hunt has become since); else returns
+///   the couple's open hunt without keeping the key; else makes an
+///   invitation from the caller. The 300 ms limiter and the hourly limit
+///   are not modelled: use [failNext] with `RATE_LIMITED`.
 /// - [log] records every call, in order; [calls] their names.
 /// - [holdNext]: the next call of a name is answered on a [Completer] the
 ///   test made. The server acts when the call is made; only its reply is
@@ -386,12 +409,16 @@ typedef WordHuntGatewayCall =
 /// - [failNext]: the next call of a name throws, by default without the
 ///   server doing anything (a refusal, or a call that never arrived); with
 ///   `applied: true`, after the server did it (a reply lost on the way).
-/// - The couple ([couples]), the partner's name ([partnerNames]) and past
-///   hunts ([pastHunts]) are the tables [wordHuntOverrides] answers from;
-///   each read of them is recorded.
+/// - A second [holdNext] or [failNext] for a name before the first is used
+///   throws. [verifyAllUsed] throws when one was never used: call it in a
+///   tearDown (`tearDown(() => gateway.verifyAllUsed())`).
+/// - The couple ([couples]; [coupleReadsFail]), the partner's name
+///   ([partnerNames]) and past hunts ([pastHunts]; [pastReadsFail]) are
+///   the tables [wordHuntOverrides] answers from; each read of them is
+///   recorded.
 class FakeWordHuntGateway implements WordHuntGateway {
   FakeWordHuntGateway({
-    this.hunt = const WordHuntFacts(),
+    WordHuntFacts? hunt = const WordHuntFacts(),
     Map<String, WordHuntCouple?>? couples,
   }) : couples =
            couples ??
@@ -404,7 +431,9 @@ class FakeWordHuntGateway implements WordHuntGateway {
                relationshipId: wordHuntRelationship,
                partnerId: wordHuntMe,
              ),
-           };
+           } {
+    this.hunt = hunt;
+  }
 
   static const Set<String> names = {
     'createSession',
@@ -417,12 +446,25 @@ class FakeWordHuntGateway implements WordHuntGateway {
     'getActiveSession',
   };
 
-  /// The hunt the server holds. Null: no such hunt.
-  WordHuntFacts? hunt;
+  /// Every hunt the server holds, oldest first, by session id.
+  final Map<String, WordHuntFacts> hunts = {};
+
+  /// The newest hunt. Null: none.
+  WordHuntFacts? get hunt => hunts.isEmpty ? null : hunts.values.last;
+  set hunt(WordHuntFacts? value) {
+    if (value == null) {
+      if (hunts.isNotEmpty) hunts.remove(hunts.keys.last);
+      return;
+    }
+    // Moved to the end: the one set last is the newest.
+    hunts
+      ..remove(value.sessionId)
+      ..[value.sessionId] = value;
+  }
 
   /// When set, `get_active_word_hunt_session` answers this hunt instead of
-  /// [hunt] -- the rare reply the server can give of a hunt it found open
-  /// that its own state read then swept over.
+  /// the couple's open one -- the rare reply the server can give of a hunt
+  /// it found open that its own state read then swept over.
   WordHuntFacts? openReadsAs;
 
   /// Who is signed in on the phone, which is who the server takes the
@@ -436,11 +478,16 @@ class FakeWordHuntGateway implements WordHuntGateway {
   /// Every account the couple was asked for, in order.
   final List<String> coupleReads = [];
 
+  /// While true, a couple read fails, as a query that cannot reach the
+  /// server.
+  bool coupleReadsFail = false;
+
   /// Every partner id a name was asked for, in order.
   final List<String> nameReads = [];
 
-  /// The couple's earlier completed hunts, newest first. A [hunt] that is
-  /// completed is listed before them, as the server's query would.
+  /// Completed hunts the server holds besides [hunts], newest first. The
+  /// completed ones in [hunts] are listed before them, newest first, as the
+  /// server's query would.
   final List<WordHuntPastHunt> pastHunts = [];
 
   /// Every past-hunts read: the relationship and the limit, in order.
@@ -450,7 +497,8 @@ class FakeWordHuntGateway implements WordHuntGateway {
   /// server.
   bool pastReadsFail = false;
 
-  /// The id of the next hunt create makes.
+  /// The id of the next hunt create makes; moved on by each one made
+  /// (s2, s3, …).
   String nextSessionId = 's2';
 
   /// Runs as each call is made, before it is answered.
@@ -475,12 +523,28 @@ class FakeWordHuntGateway implements WordHuntGateway {
 
   void holdNext(String name, Completer<void> completer) {
     _known(name);
+    if (_holds.containsKey(name)) {
+      throw StateError('A $name is already held and has not been called.');
+    }
     _holds[name] = completer;
   }
 
   void failNext(String name, Object error, {bool applied = false}) {
     _known(name);
+    if (_failures.containsKey(name)) {
+      throw StateError('A $name failure is already set and not yet used.');
+    }
     _failures[name] = (error: error, applied: applied);
+  }
+
+  /// Throws when a hold or a failure was set and never used: the call the
+  /// test meant to stand in for never happened.
+  void verifyAllUsed() {
+    if (_holds.isEmpty && _failures.isEmpty) return;
+    throw StateError(
+      'Never used: holds ${_holds.keys.toList()}, '
+      'failures ${_failures.keys.toList()}.',
+    );
   }
 
   void _known(String name) {
@@ -523,20 +587,18 @@ class FakeWordHuntGateway implements WordHuntGateway {
     return result as T;
   }
 
-  /// [hunt] from the caller's side, or the server's refusal.
+  /// The hunt [sessionId] from the caller's side, or the server's refusal.
   WordHuntFacts _seen(String sessionId) {
     final caller = signedIn;
     if (caller == null) throw wordHuntRefusal('UNAUTHORIZED');
-    final held = hunt;
-    if (held == null || held.sessionId != sessionId) {
-      throw wordHuntRefusal('NOT_FOUND');
-    }
+    final held = hunts[sessionId];
+    if (held == null) throw wordHuntRefusal('NOT_FOUND');
     if (caller == held.viewer) return held;
     if (caller == held.partnerId) return held.swapped;
     throw wordHuntRefusal('FORBIDDEN');
   }
 
-  /// Stores [seen] (the caller's side) back as the hunt, and completes it
+  /// Stores [seen] (the caller's side) back in its place, and completes it
   /// when both attempts are over (word_hunt_maybe_complete).
   WordHuntFacts _store(WordHuntFacts seen) {
     var next = seen;
@@ -547,11 +609,12 @@ class FakeWordHuntGateway implements WordHuntGateway {
         next.partner.isTerminal) {
       next = next.copyWith(status: 'completed');
     }
-    hunt = signedIn == hunt!.viewer ? next : next.swapped;
+    final stored = hunts[next.sessionId]!;
+    hunts[next.sessionId] = signedIn == stored.viewer ? next : next.swapped;
     return next;
   }
 
-  /// The caller's attempt timed out when ten minutes have passed.
+  /// Either attempt timed out when ten minutes have passed since its Start.
   WordHuntFacts _expired(WordHuntFacts seen) {
     var next = seen;
     if (next.started &&
@@ -569,6 +632,43 @@ class FakeWordHuntGateway implements WordHuntGateway {
 
   WordHuntSession _parse(WordHuntFacts seen) =>
       WordHuntSession.fromJson(seen.payload);
+
+  /// The couple's newest open hunt, if any.
+  WordHuntFacts? _openFor(String relationshipId) {
+    for (final held in hunts.values.toList().reversed) {
+      if (held.relationshipId == relationshipId && !held.isOver) return held;
+    }
+    return null;
+  }
+
+  /// The couple's completed hunts in [hunts], newest first, then
+  /// [pastHunts].
+  List<WordHuntPastHunt> completedOf(String relationshipId) => [
+    for (final held in hunts.values.toList().reversed)
+      if (held.relationshipId == relationshipId && held.status == 'completed')
+        WordHuntPastHunt(
+          sessionId: held.sessionId,
+          completedAt: held._observed,
+        ),
+    ...pastHunts,
+  ];
+
+  /// The word's cells, one straight step each (the server's shape check,
+  /// `20260936210000_word_hunt_play_hardening.sql:125-153`).
+  static bool _straight(List<WordHuntCell> cells) {
+    if (cells.any((cell) => !cell.inBounds)) return false;
+    if (cells.length < 2) return true;
+    final dr = cells[1].row - cells[0].row;
+    final dc = cells[1].col - cells[0].col;
+    if ((dr == 0 && dc == 0) || dr.abs() > 1 || dc.abs() > 1) return false;
+    for (var k = 2; k < cells.length; k++) {
+      if (cells[k].row - cells[k - 1].row != dr ||
+          cells[k].col - cells[k - 1].col != dc) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   @override
   Future<WordHuntSession> getState(String sessionId) => _call(
@@ -589,13 +689,9 @@ class FakeWordHuntGateway implements WordHuntGateway {
         if (forced != null) {
           return _parse(caller == forced.viewer ? forced : forced.swapped);
         }
-        final held = hunt;
-        if (held == null ||
-            held.relationshipId != relationshipId ||
-            held.isOver) {
-          return null;
-        }
-        return _parse(_store(_expired(_seen(held.sessionId))));
+        final open = _openFor(relationshipId);
+        if (open == null) return null;
+        return _parse(_store(_expired(_seen(open.sessionId))));
       });
 
   @override
@@ -615,22 +711,12 @@ class FakeWordHuntGateway implements WordHuntGateway {
       }
       final replay = _keys[idempotencyKey];
       if (replay != null) return replay;
-      final held = hunt;
-      if (held != null &&
-          held.relationshipId == relationshipId &&
-          !held.isOver) {
-        return _keys[idempotencyKey] = held.sessionId;
-      }
-      if (held != null && held.status == 'completed') {
-        pastHunts.insert(
-          0,
-          WordHuntPastHunt(
-            sessionId: held.sessionId,
-            completedAt: held._observed,
-          ),
-        );
-      }
+      // The open hunt answers without the key being kept
+      // (`20260936120000_word_hunt_rpcs.sql:301-312`).
+      final open = _openFor(relationshipId);
+      if (open != null) return open.sessionId;
       final made = nextSessionId;
+      nextSessionId = _nextAfter(made);
       hunt = WordHuntFacts(
         sessionId: made,
         relationshipId: relationshipId,
@@ -642,6 +728,11 @@ class FakeWordHuntGateway implements WordHuntGateway {
       return _keys[idempotencyKey] = made;
     },
   );
+
+  static String _nextAfter(String id) {
+    final number = int.tryParse(id.substring(1));
+    return number == null ? '$id+' : '${id[0]}${number + 1}';
+  }
 
   @override
   Future<void> acceptSession(String sessionId) =>
@@ -693,7 +784,7 @@ class FakeWordHuntGateway implements WordHuntGateway {
       return WordHuntSubmission(hit: false, session: _parse(_store(expired)));
     }
     if (!seen.puzzle) throw wordHuntRefusal('NO_PUZZLE');
-    if (cells.length != wordHuntWord.length) {
+    if (cells.length != wordHuntWord.length || !_straight(cells)) {
       throw wordHuntRefusal('INVALID_INPUT');
     }
     final hit =
@@ -728,15 +819,18 @@ class _NoClient extends Fake implements SupabaseClient {}
 /// Gives: the gateway; who is signed in now (a closure over
 /// [FakeWordHuntGateway.signedIn], which this sets to [signedIn] -- change
 /// it to switch account); the couple of an account
-/// ([FakeWordHuntGateway.couples]); the partner's name ([partnerNames] by
-/// partner id when given, else [partnerName] for anyone); the past hunts
-/// ([FakeWordHuntGateway.pastHunts], limited); the stamp, on [clock] when
-/// given (sinceArrival = clock now - clock when stamped), else the
-/// production stopwatch; and the live stream of every session, through
-/// [live] when given.
+/// ([FakeWordHuntGateway.couples], failing while
+/// [FakeWordHuntGateway.coupleReadsFail]); the partner's name
+/// ([partnerNames] by partner id when given, else [partnerName] for
+/// anyone); the past hunts ([FakeWordHuntGateway.completedOf], limited); the
+/// stamp, on [clock] when given (sinceArrival = clock now - clock when
+/// stamped), else the production stopwatch; and the live stream of every
+/// session, through [live] when given.
 ///
 /// Does NOT override wordHuntReadingProvider or wordHuntStandingProvider:
-/// their bodies stay under test.
+/// their bodies stay under test. Nor does it check the gateway's holds and
+/// failures were used: call [FakeWordHuntGateway.verifyAllUsed] in a
+/// tearDown.
 List<Override> wordHuntOverrides({
   required FakeWordHuntGateway gateway,
   String? signedIn = wordHuntMe,
@@ -752,6 +846,7 @@ List<Override> wordHuntOverrides({
     wordHuntSignedInNowProvider.overrideWithValue(() => gateway.signedIn),
     wordHuntCoupleProvider.overrideWith((ref, userId) async {
       gateway.coupleReads.add(userId);
+      if (gateway.coupleReadsFail) throw Exception('offline');
       return gateway.couples[userId];
     }),
     wordHuntPartnerNameProvider.overrideWith((ref, partnerId) async {
@@ -765,17 +860,7 @@ List<Override> wordHuntOverrides({
     }) async {
       gateway.pastReads.add((relationshipId: relationshipId, limit: limit));
       if (gateway.pastReadsFail) throw Exception('offline');
-      final held = gateway.hunt;
-      return [
-        if (held != null &&
-            held.relationshipId == relationshipId &&
-            held.status == 'completed')
-          WordHuntPastHunt(
-            sessionId: held.sessionId,
-            completedAt: held._observed,
-          ),
-        ...gateway.pastHunts,
-      ].take(limit).toList();
+      return gateway.completedOf(relationshipId).take(limit).toList();
     }),
     if (clock != null)
       wordHuntStampProvider.overrideWithValue((session) {

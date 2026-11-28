@@ -33,6 +33,8 @@ void main() {
     gateway = FakeWordHuntGateway();
     now = Duration.zero;
   });
+  // Every hold and failure a test set was used by a call.
+  tearDown(() => gateway.verifyAllUsed());
 
   /// The production providers over [gateway]; the stamp runs on [now].
   ProviderContainer container({String? signedIn = wordHuntMe}) {
@@ -280,19 +282,25 @@ void main() {
       wordHuntReadAgain(c, 's1');
       c.read(read);
       expect(gateway.count('getState'), 3);
-      // In flight: dropped again, the next read would ask a fourth time.
+      // In flight: not dropped (the next read would ask a fourth time).
+      wordHuntReadAgain(c, 's1');
       wordHuntReadAgain(c, 's1');
       c.read(read);
       expect(gateway.count('getState'), 3);
       held.complete();
-      await c.read(read.future);
-      expect(gateway.count('getState'), 3);
-      expect(c.read(landed), 0);
-
-      // Landed: it drops the read again.
-      wordHuntReadAgain(c, 's1');
+      await settle();
+      // Settled: the skipped calls ask once more, once.
       await c.read(read.future);
       expect(gateway.count('getState'), 4);
+      await settle();
+      await c.read(read.future);
+      expect(gateway.count('getState'), 4);
+      expect(c.read(landed), 0);
+
+      // Nothing in flight: it drops the read again.
+      wordHuntReadAgain(c, 's1');
+      await c.read(read.future);
+      expect(gateway.count('getState'), 5);
       expect(c.read(landed), 0);
     },
   );
@@ -349,19 +357,23 @@ void main() {
     expect(gateway.pastReads, hasLength(3));
 
     // The server's FORBIDDEN (the relationship has ended since the couple
-    // was read) is no couple, and the couple is asked for again next time.
+    // was read): the couple is read again once, finds none, and that is no
+    // couple.
     gateway.couples[wordHuntMe] = null;
     c.invalidate(wordHuntStandingProvider);
     final asked = gateway.coupleReads.length;
     final ended = await c.read(wordHuntStandingProvider(wordHuntMe).future);
-    expect(gateway.coupleReads, hasLength(asked));
+    expect(gateway.coupleReads, hasLength(asked + 1));
     expect(gateway.log.last.name, 'getActiveSession');
     expect(ended.relationshipId, isNull);
     expect(ended.open, isNull);
     expect(wordHuntLandingState(ended).status, GameLandingStatus.fresh);
+    // Found none, the couple is asked for again next time.
+    await settle();
+    final before = gateway.coupleReads.length;
     c.invalidate(wordHuntStandingProvider);
     await c.read(wordHuntStandingProvider(wordHuntMe).future);
-    expect(gateway.coupleReads, hasLength(asked + 1));
+    expect(gateway.coupleReads.length, greaterThan(before));
   });
 
   test(
@@ -673,4 +685,228 @@ void main() {
     expect(gateway.coupleReads, hasLength(asked + 1));
     expect(gateway.count('createSession'), 1);
   });
+
+  test('who is signed in is asked each time, never kept', () async {
+    // Only the client is stood in for: the provider's own body is under
+    // test. Its account changes between two calls of the same closure, as
+    // Supabase's does on a sign-out and a sign-in.
+    final auth = _SwitchingAuth()..userId = 'a';
+    final c = ProviderContainer(
+      overrides: [wordHuntClientProvider.overrideWithValue(_AuthClient(auth))],
+    );
+    addTearDown(c.dispose);
+    final signedInNow = c.read(wordHuntSignedInNowProvider);
+    expect(signedInNow(), 'a');
+    auth.userId = 'b';
+    expect(signedInNow(), 'b');
+    expect(c.read(wordHuntSignedInNowProvider)(), 'b');
+    auth.userId = null;
+    expect(signedInNow(), isNull);
+  });
+
+  test(
+    'a couple read that fails is asked again: the standing and a create recover',
+    () async {
+      gateway.hunt = null;
+      final c = container();
+      gateway.coupleReadsFail = true;
+      await expectLater(
+        c.read(wordHuntStandingProvider(wordHuntMe).future),
+        throwsA(isA<Exception>()),
+      );
+      await expectLater(createWordHunt(c), throwsA(isA<Exception>()));
+      expect(gateway.coupleReads, [wordHuntMe, wordHuntMe]);
+      expect(gateway.count('createSession'), 0);
+
+      // The connection is back, in the same app run.
+      gateway.coupleReadsFail = false;
+      c.invalidate(wordHuntStandingProvider);
+      final standing = await c.read(
+        wordHuntStandingProvider(wordHuntMe).future,
+      );
+      expect(standing.relationshipId, wordHuntRelationship);
+      final made = await createWordHunt(c);
+      expect(made, (relationshipId: wordHuntRelationship, sessionId: 's2'));
+      expect(gateway.coupleReads, hasLength(3));
+    },
+  );
+
+  test(
+    'a couple read that finds none is asked again: a couple made since is met',
+    () async {
+      gateway.hunt = const WordHuntFacts(status: 'invited');
+      final paired = gateway.couples[wordHuntMe];
+      gateway.couples[wordHuntMe] = null;
+      final c = container();
+      final alone = await c.read(wordHuntStandingProvider(wordHuntMe).future);
+      expect(alone.relationshipId, isNull);
+      await expectLater(
+        createWordHunt(c),
+        throwsA(isA<WordHuntNeedsRelationship>()),
+      );
+
+      // They pair, in the same app run.
+      gateway.couples[wordHuntMe] = paired;
+      c.invalidate(wordHuntStandingProvider);
+      final later = await c.read(wordHuntStandingProvider(wordHuntMe).future);
+      expect(later.relationshipId, wordHuntRelationship);
+      expect(
+        wordHuntLandingState(later, partnerName: 'Ama').status,
+        GameLandingStatus.invited,
+      );
+      expect(gateway.coupleReads, [wordHuntMe, wordHuntMe, wordHuntMe]);
+    },
+  );
+
+  group('a read-again skipped while a read is in flight asks once more', () {
+    Future<ProviderContainer> invitedAndHeld({required bool fails}) async {
+      gateway.hunt = const WordHuntFacts(status: 'invited', viewerSent: true);
+      final c = container();
+      c.listen(read, (_, __) {});
+      await c.read(read.future);
+      // A read in flight (a live event's), asked before the partner joined.
+      gateway.holdNext('getState', held = Completer<void>());
+      if (fails) gateway.failNext('getState', Exception('socket closed'));
+      c.invalidate(read);
+      c.read(read);
+      expect(gateway.count('getState'), 2);
+      gateway.hunt = gateway.hunt!.copyWith(status: 'active');
+      wordHuntReadAgain(c, 's1'); // skipped: one is in flight
+      expect(gateway.count('getState'), 2);
+      return c;
+    }
+
+    test('when the read in flight answers the old state', () async {
+      final c = await invitedAndHeld(fails: false);
+      held.complete();
+      await settle();
+      expect(gateway.count('getState'), 3);
+      final value = c.read(read);
+      expect(value.isLoading, isFalse);
+      expect(value.value!.session!.status, 'active');
+    });
+
+    test('when the read in flight fails', () async {
+      final c = await invitedAndHeld(fails: true);
+      held.complete();
+      await settle();
+      expect(gateway.count('getState'), 3);
+      final value = c.read(read);
+      expect(value.hasError, isFalse);
+      expect(value.value!.session!.status, 'active');
+    });
+  });
+
+  test(
+    'a relationship that ended and another begun: the first standing after has the new one',
+    () async {
+      gateway.hunt = const WordHuntFacts(status: 'invited');
+      final c = container();
+      final first = await c.read(wordHuntStandingProvider(wordHuntMe).future);
+      expect(first.relationshipId, wordHuntRelationship);
+
+      gateway.couples[wordHuntMe] = const WordHuntCouple(
+        relationshipId: 'rel-2',
+        partnerId: 'kofi',
+      );
+      gateway.hunt = const WordHuntFacts(
+        sessionId: 'n1',
+        relationshipId: 'rel-2',
+        status: 'invited',
+        partnerId: 'kofi',
+      );
+      c.invalidate(wordHuntStandingProvider);
+      final next = await c.read(wordHuntStandingProvider(wordHuntMe).future);
+      expect(next.relationshipId, 'rel-2');
+      expect(next.partnerId, 'kofi');
+      expect(next.open?.session?.sessionId, 'n1');
+      expect(wordHuntLandingState(next).status, GameLandingStatus.invited);
+      // FORBIDDEN for rel-1, then the open hunt of rel-2.
+      expect(
+        [
+          for (final call in gateway.log)
+            if (call.name == 'getActiveSession') call.relationshipId,
+        ],
+        [wordHuntRelationship, wordHuntRelationship, 'rel-2'],
+      );
+
+      // Past games asks through the couple as it is now, not the one kept.
+      gateway.couples[wordHuntMe] = const WordHuntCouple(
+        relationshipId: 'rel-3',
+        partnerId: 'esi',
+      );
+      c.listen(wordHuntPastHuntsProvider, (_, __) {});
+      await c.read(wordHuntPastHuntsProvider.future);
+      expect(gateway.pastReads.last.relationshipId, 'rel-3');
+    },
+  );
+
+  test(
+    'nobody signed in creates nothing; Past games with no couple asks nothing',
+    () async {
+      final nobody = container(signedIn: null);
+      Object? failure;
+      try {
+        await createWordHunt(nobody);
+      } catch (error) {
+        failure = error;
+      }
+      expect(failure, isA<StateError>());
+      expect(wordHuntStartFailureText(failure!), GameStrings.couldNotStart);
+      expect(gateway.calls, isEmpty);
+      expect(gateway.coupleReads, isEmpty);
+      nobody.listen(wordHuntPastHuntsProvider, (_, __) {});
+      expect(await nobody.read(wordHuntPastHuntsProvider.future), isEmpty);
+      expect(gateway.coupleReads, isEmpty);
+
+      gateway.couples[wordHuntMe] = null;
+      final alone = container();
+      alone.listen(wordHuntPastHuntsProvider, (_, __) {});
+      expect(await alone.read(wordHuntPastHuntsProvider.future), isEmpty);
+      expect(gateway.coupleReads, isNotEmpty);
+      expect(gateway.coupleReads.toSet(), {wordHuntMe});
+      expect(gateway.pastReads, isEmpty);
+      // Control: with a couple, the past hunts are asked for.
+      gateway.couples[wordHuntMe] = const WordHuntCouple(
+        relationshipId: wordHuntRelationship,
+        partnerId: wordHuntPartner,
+      );
+      final paired = container();
+      paired.listen(wordHuntPastHuntsProvider, (_, __) {});
+      await paired.read(wordHuntPastHuntsProvider.future);
+      expect(gateway.pastReads, hasLength(1));
+    },
+  );
+}
+
+/// The held read of the read-again group.
+late Completer<void> held;
+
+/// The client's account, which a test changes as a sign-out and a sign-in
+/// would.
+class _SwitchingAuth extends Fake implements GoTrueClient {
+  String? userId;
+
+  @override
+  User? get currentUser {
+    final id = userId;
+    return id == null
+        ? null
+        : User(
+          id: id,
+          appMetadata: const {},
+          userMetadata: const {},
+          aud: 'authenticated',
+          createdAt: '2026-11-01T00:00:00Z',
+        );
+  }
+}
+
+class _AuthClient extends Fake implements SupabaseClient {
+  _AuthClient(this._auth);
+
+  final _SwitchingAuth _auth;
+
+  @override
+  GoTrueClient get auth => _auth;
 }

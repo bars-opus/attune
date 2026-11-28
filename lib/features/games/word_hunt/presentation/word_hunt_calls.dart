@@ -105,6 +105,9 @@ class _WordHuntReplies {
   final Map<String, WordHuntReading> handed = {};
   final Map<String, Future<void>> inFlight = {};
 
+  /// Sessions with a read-again waiting on the read in flight.
+  final Set<String> followUps = {};
+
   void track(String sessionId, Future<WordHuntReading> asking) {
     final settled = asking.then<void>((_) {}, onError: (Object _) {});
     inFlight[sessionId] = settled;
@@ -214,10 +217,26 @@ bool wordHuntRereading(ProviderContainer container, String sessionId) {
 
 /// A refresh the player did not cause: drops the read, unless one is in
 /// flight. Marks nothing, so one that fails keeps the screen.
+///
+/// Skipped while a read is in flight, it is never the last word: the read
+/// is dropped once more when that one settles, however it settles (it may
+/// have been asked before what this call was made for). Several skipped
+/// calls ask once.
 void wordHuntReadAgain(ProviderContainer container, String sessionId) {
+  final read = wordHuntReadingProvider(sessionId);
   final replies = container.read(_wordHuntRepliesProvider);
-  if (replies.inFlight.containsKey(sessionId)) return;
-  container.invalidate(wordHuntReadingProvider(sessionId));
+  final pending = replies.inFlight[sessionId];
+  if (pending == null) {
+    container.invalidate(read);
+    return;
+  }
+  if (!replies.followUps.add(sessionId)) return;
+  unawaited(
+    pending.whenComplete(() {
+      replies.followUps.remove(sessionId);
+      container.invalidate(read);
+    }),
+  );
 }
 
 /// The couple's completed hunts, newest first.
@@ -264,11 +283,13 @@ Future<WordHuntCouple?> _coupleOf(
   return couple;
 }
 
-/// For the Past games sheet: read each time it opens.
+/// For the Past games sheet: read each time it opens, the couple with it
+/// (never through a couple kept from before a relationship changed).
 final wordHuntPastHuntsProvider =
     FutureProvider.autoDispose<List<WordHuntPastHunt>>((ref) async {
       final account = ref.read(wordHuntSignedInNowProvider)();
       if (account == null) return const [];
+      ref.invalidate(wordHuntCoupleProvider(account));
       final couple = await _coupleOf(
         () => ref.read(wordHuntCoupleProvider(account).future),
         () => ref.invalidate(wordHuntCoupleProvider(account)),
@@ -285,12 +306,15 @@ final wordHuntPastHuntsProvider =
 ///
 /// The couple, then the open hunt (get_active_word_hunt_session, which also
 /// expires stale hunts), then the newest completed hunt. The server's
-/// FORBIDDEN is no couple. A past-hunts read that fails leaves
+/// FORBIDDEN means the couple kept is stale: it is read again once, and a
+/// different couple is carried on with (a relationship ended and another
+/// begun in the same app run); otherwise no couple. A past-hunts read that
+/// fails leaves
 /// [WordHuntStanding.lastFinishedId] null: the open hunt is still shown.
 final wordHuntStandingProvider =
     FutureProvider.family<WordHuntStanding, String?>((ref, account) async {
       if (account == null) return const WordHuntStanding();
-      final couple = await _coupleOf(
+      var couple = await _coupleOf(
         () => ref.read(wordHuntCoupleProvider(account).future),
         () => ref.invalidate(wordHuntCoupleProvider(account)),
       );
@@ -299,14 +323,27 @@ final wordHuntStandingProvider =
       final stamp = ref.read(wordHuntStampProvider);
       final readPast = ref.read(wordHuntPastHuntsReaderProvider);
 
-      final WordHuntSession? open;
+      WordHuntSession? open;
       try {
         open = await gateway.getActiveSession(couple.relationshipId);
       } on WordHuntApiError catch (error) {
         if (error.code != 'FORBIDDEN') rethrow;
         // The relationship is no longer active: the couple read is stale.
+        // Read once more; another couple, if any, is the one that stands.
         ref.invalidate(wordHuntCoupleProvider(account));
-        return const WordHuntStanding();
+        final again = await _coupleOf(
+          () => ref.read(wordHuntCoupleProvider(account).future),
+          () => ref.invalidate(wordHuntCoupleProvider(account)),
+        );
+        if (again == null || again == couple) return const WordHuntStanding();
+        couple = again;
+        try {
+          open = await gateway.getActiveSession(couple.relationshipId);
+        } on WordHuntApiError catch (error) {
+          if (error.code != 'FORBIDDEN') rethrow;
+          ref.invalidate(wordHuntCoupleProvider(account));
+          return const WordHuntStanding();
+        }
       }
       final reading = open == null ? null : stamp(open);
 

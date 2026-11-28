@@ -139,7 +139,8 @@ WordHuntStatus wordHuntMyOutcome(WordHuntSession session) =>
     session.hasStarted ? session.myStatus : WordHuntStatus.didNotPlay;
 
 /// partnerStatus, or didNotPlay when it is withheld on a finished hunt.
-/// On a hunt not yet finished it is withheld by design: inProgress.
+/// On a hunt not yet finished it is withheld by design: inProgress. Label
+/// the partner (wordHuntOutcomeLabel) only once both attempts are over.
 WordHuntStatus wordHuntPartnerOutcome(WordHuntSession session) =>
     session.partnerStatus ??
     (session.bothTerminal
@@ -163,7 +164,8 @@ GameLandingState wordHuntLandingState(
   }
   final open = standing.open?.session;
   // An open hunt that reads over or both-terminal counts as no open hunt.
-  if (open != null && !open.isOver && !open.bothTerminal) {
+  // (Its step is then notFound, endedUnplayed or result, which fall through.)
+  if (open != null) {
     GameLandingState opened(GameLandingStatus status, String caption) =>
         GameLandingState(
           status: status,
@@ -232,16 +234,23 @@ String wordHuntHeadline(WordHuntSession session, {String? partnerName}) {
 /// play" for no attempt.
 ///
 /// The server never sends a find without its time
-/// (word_hunt_attempts_status_shape): one would read 0.0s. An attempt
-/// still in progress has not found it yet.
-String wordHuntOutcomeLabel(WordHuntStatus outcome, int? elapsedMs) =>
-    switch (outcome) {
-      WordHuntStatus.found => wordHuntTimeLabel(elapsedMs ?? 0),
-      WordHuntStatus.didNotPlay => WordHuntStrings.didNotPlay,
-      WordHuntStatus.gaveUp ||
-      WordHuntStatus.timedOut ||
-      WordHuntStatus.inProgress => WordHuntStrings.didNotFindIt,
-    };
+/// (word_hunt_attempts_status_shape): one would read 0.0s. Never for an
+/// attempt still in progress (asserted): label the partner only once both
+/// attempts are over -- before that their outcome is withheld, and
+/// "Did not find it" would print a result for someone still hunting.
+String wordHuntOutcomeLabel(WordHuntStatus outcome, int? elapsedMs) {
+  assert(
+    outcome != WordHuntStatus.inProgress,
+    'An attempt in progress has no outcome to label.',
+  );
+  return switch (outcome) {
+    WordHuntStatus.found => wordHuntTimeLabel(elapsedMs ?? 0),
+    WordHuntStatus.didNotPlay => WordHuntStrings.didNotPlay,
+    WordHuntStatus.gaveUp ||
+    WordHuntStatus.timedOut ||
+    WordHuntStatus.inProgress => WordHuntStrings.didNotFindIt,
+  };
+}
 
 /// Each found it, and their two times differ by less than a second.
 bool wordHuntWithinASecond(WordHuntSession session) {

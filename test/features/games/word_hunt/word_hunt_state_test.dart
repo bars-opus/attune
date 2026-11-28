@@ -452,6 +452,12 @@ void main() {
       'Did not play',
     );
     expect(wordHuntOutcomeLabel(found, 24349), '24.3s');
+    // A partner still hunting is never labelled: before both are over
+    // their outcome is withheld.
+    expect(
+      () => wordHuntOutcomeLabel(WordHuntStatus.inProgress, null),
+      throwsAssertionError,
+    );
     for (final theirs in [found, gaveUp, timedOut]) {
       String headline(WordHuntStatus mine) => wordHuntHeadline(
         wordHuntSession(
