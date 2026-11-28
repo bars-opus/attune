@@ -451,6 +451,14 @@ void main() {
         } else {
           expect(ink, isNotEmpty);
         }
+        // The control for the hunt: the clock's caption, on the green, is
+        // among what is judged.
+        if (name == 'hunt') {
+          expect(
+            ink.map((piece) => piece.text),
+            contains(WordHuntStrings.time),
+          );
+        }
         // The control: the top of the body is on the green, where the
         // ground's contrast would not hold.
         expect(

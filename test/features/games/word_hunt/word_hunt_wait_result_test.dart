@@ -20,6 +20,7 @@ import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dar
 import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -300,18 +301,67 @@ void main() {
       expect(find.textContaining('Partner'), findsNothing);
     });
 
-    testWidgets('the wait does not announce its title: the hunt said it', (
-      tester,
-    ) async {
+    List<String> listenToAnnouncements(WidgetTester tester) {
+      final said = <String>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockDecodedMessageHandler<dynamic>(
+        SystemChannels.accessibility,
+        (message) async {
+          final event = message as Map<Object?, Object?>;
+          if (event['type'] == 'announce') {
+            said.add(
+              (event['data'] as Map<Object?, Object?>)['message'] as String,
+            );
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => messenger.setMockDecodedMessageHandler<dynamic>(
+          SystemChannels.accessibility,
+          null,
+        ),
+      );
+      return said;
+    }
+
+    testWidgets('the wait announces its title only when not found: a find '
+        'the hunt has said already', (tester) async {
+      final said = listenToAnnouncements(tester);
       await pump(tester);
+      await tester.pump();
       final title =
           tester
               .getSemantics(find.text(WordHuntStrings.waitFound))
               .getSemanticsData();
-      // The control: it is the screen's heading, read when reached.
+      // It is the screen's heading, read when reached.
       expect(title.hasFlag(SemanticsFlag.isHeader), isTrue);
       expect(title.hasFlag(SemanticsFlag.isLiveRegion), isFalse);
+      expect(said, isEmpty);
+      await tester.pump(const Duration(seconds: 1));
+      expect(said, isEmpty);
     });
+
+    for (final (how, mine) in [
+      ('stopping', WordHuntStatus.gaveUp),
+      ('time up', WordHuntStatus.timedOut),
+    ]) {
+      testWidgets('arrived at after $how, the wait announces its title once', (
+        tester,
+      ) async {
+        final said = listenToAnnouncements(tester);
+        await pump(tester, hunt: waitingStopped.copyWith(mine: mine));
+        await tester.pump();
+        expect(find.text(WordHuntStrings.waitNotFound), findsOneWidget);
+        expect(said, [WordHuntStrings.waitNotFound]);
+        // Once: not again on a later build, a read or a frame.
+        live.fire();
+        await turn(tester);
+        await tester.pump(const Duration(seconds: 1));
+        expect(reads(), 2);
+        expect(said, [WordHuntStrings.waitNotFound]);
+      });
+    }
 
     testWidgets('the wait does not close itself', (tester) async {
       await pump(tester, fromAPage: true);
@@ -740,6 +790,73 @@ void main() {
       expect(find.text(WordHuntStrings.whereItWas), findsNothing);
       expect(tester.takeException(), isNull);
     });
+
+    /// A finished hunt whose word lies in [row], from column 1.
+    WordHuntReading overWithWordIn(int row) {
+      final raw = Map<String, dynamic>.from(over().payload);
+      raw['grid'] = [
+        for (var r = 0; r < 10; r++)
+          r == row ? 'Q${wordHuntWord}ZXCV' : 'QWZRTYUIOP',
+      ];
+      raw['placement'] = [
+        for (var c = 1; c <= wordHuntWord.length; c++)
+          WordHuntCell(row, c).toJson(),
+      ];
+      final session = WordHuntSession.fromJson(raw);
+      expect(session.placement!.first, WordHuntCell(row, 1));
+      return WordHuntReading(
+        session: session,
+        sinceArrival: () => Duration.zero,
+      );
+    }
+
+    for (final (where, row, scrolls) in [
+      ('in a lower row is brought into view', 8, true),
+      ('in a top row that already shows scrolls nothing', 1, false),
+    ]) {
+      testWidgets('at 320 by 568 the word $where', (tester) async {
+        final reading = overWithWordIn(row);
+        gateway.hunt = over();
+        await pumpWordHuntStep(
+          tester,
+          overrides: wordHuntOverrides(gateway: gateway),
+          live: live,
+          size: const Size(320, 568),
+          step:
+              (_) => WordHuntResultScreen(reading: reading, partnerName: 'Ama'),
+        );
+        await tester.pumpAndSettle();
+        final scrollable = find.descendant(
+          of: find.byType(GameCompleteScreen),
+          matching: find.byType(Scrollable),
+        );
+        final position = tester.state<ScrollableState>(scrollable).position;
+        // The control: the summary does scroll at this size.
+        expect(position.maxScrollExtent, greaterThan(0));
+        final view = tester.getRect(scrollable);
+        final board = tester.getRect(boardFinder());
+        final p = board.width / 10;
+        for (final cell in reading.session!.placement!) {
+          final rect = Rect.fromLTWH(
+            board.left + cell.col * p,
+            board.top + cell.row * p,
+            p,
+            p,
+          );
+          expect(view.contains(rect.topLeft), isTrue, reason: '$cell $rect');
+          expect(
+            view.contains(rect.bottomRight - const Offset(0.1, 0.1)),
+            isTrue,
+            reason: '$cell $rect',
+          );
+        }
+        if (scrolls) {
+          expect(position.pixels, greaterThan(0));
+        } else {
+          expect(position.pixels, 0);
+        }
+      });
+    }
 
     testWidgets('a drag begun on the board scrolls the summary', (
       tester,

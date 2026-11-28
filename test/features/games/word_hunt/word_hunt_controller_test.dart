@@ -22,7 +22,7 @@ import 'package:go_router/go_router.dart';
 import '../platform/support/controlled_live.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
-import '../thirty_six_questions/support/quietly.dart';
+import '../platform/support/quietly.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_landing_support.dart';
 

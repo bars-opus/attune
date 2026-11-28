@@ -15,7 +15,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../thirty_six_questions/support/quietly.dart';
+import '../platform/support/quietly.dart';
 import 'support/word_hunt_fakes.dart';
 
 /// Lets every pending microtask and timer-free future run.

@@ -12,6 +12,7 @@ import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_sample.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_tile_board.dart';
+import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -248,18 +249,35 @@ _Shapes _paint(WidgetTester tester) {
   return (raised: raised, pressed: raised.shift(Offset(dx, dy)));
 }
 
-/// The tile at [row], [col]: its shadow, then its face, row by row.
-({RRect shadow, RRect face, Color color}) _tile(
+/// The tile at [row], [col], row by row: its shadow, then its face; a
+/// word's tile then its green, inset on the white face. [color] is what
+/// shows at the face's centre (the green on a word's tile), [edge] the
+/// face's own colour, [inner] the inset green.
+({RRect shadow, RRect face, Color color, Color edge, RRect? inner}) _tile(
   _Shapes shapes,
   int row,
   int col,
 ) {
-  expect(shapes.rrects, hasLength(200));
-  final i = (row * 10 + col) * 2;
+  // Each tile begins with its shadow, the one fill in the shadow's colour
+  // (compared as 8-bit channels: a paint keeps its colour in floats).
+  final tiles = <List<({RRect rrect, Color color})>>[];
+  for (final shape in shapes.rrects) {
+    if (shape.color.toARGB32() == GameTheme.tileShadow.toARGB32()) {
+      tiles.add([shape]);
+    } else {
+      expect(tiles, isNotEmpty);
+      tiles.last.add(shape);
+    }
+  }
+  expect(tiles, hasLength(100));
+  final tile = tiles[row * 10 + col];
+  expect(tile.length, inInclusiveRange(2, 3));
   return (
-    shadow: shapes.rrects[i].rrect,
-    face: shapes.rrects[i + 1].rrect,
-    color: shapes.rrects[i + 1].color,
+    shadow: tile[0].rrect,
+    face: tile[1].rrect,
+    color: tile.last.color,
+    edge: tile[1].color,
+    inner: tile.length == 3 ? tile[2].rrect : null,
   );
 }
 
@@ -394,6 +412,44 @@ void main() {
     expect(wordHuntTileFace(WordHuntTileLook.selected), _yellow);
     expect(wordHuntTileFace(WordHuntTileLook.missed), GameTheme.mutedOnGround);
     expect(wordHuntTileFace(WordHuntTileLook.word), GameColors.wordHunt);
+  });
+
+  testWidgets('the word\'s tile against the backdrop at row 0 is at least '
+      '3:1', (tester) async {
+    // HEART lies in row 0, where the backdrop is the header's green at its
+    // lightest: the worst case for anything white on it.
+    await _pump(tester, touch: false, word: _heart, wordText: 'HEART');
+    final shapes = _paint(tester);
+    final backdrop = wordHuntTheme.backdrop.colors.first;
+    expect(backdrop, isSameColorAs(GameColors.wordHunt));
+    const p = _side / 10;
+    for (final cell in _heart) {
+      final tile = _tile(shapes, cell.row, cell.col);
+      // Its edge, which meets the backdrop, holds 3:1 against it.
+      expect(
+        contrast(tile.edge, backdrop),
+        greaterThanOrEqualTo(3),
+        reason: '$cell',
+      );
+      expect(tile.edge, isSameColorAs(GameTheme.tile));
+      // The green is kept, inset by pitch * 0.07 on each side.
+      expect(tile.color, isSameColorAs(GameColors.wordHunt));
+      expect(tile.inner, isNotNull);
+      expect(
+        tile.inner!.outerRect,
+        rectMoreOrLessEquals(
+          _place(cell.row, cell.col).raised.deflate(p * 0.07),
+        ),
+      );
+      // And the ink still sits on the green.
+      expect(
+        contrast(GameTheme.tileInk, tile.color),
+        greaterThanOrEqualTo(4.5),
+      );
+    }
+    // The control: a tile that is not the word has no inset.
+    expect(_tile(shapes, 0, 0).inner, isNull);
+    expect(_tile(shapes, 0, 0).color, isSameColorAs(GameTheme.tile));
   });
 
   testWidgets('a horizontal drag hands over the cells it crossed', (
@@ -822,6 +878,52 @@ void main() {
     );
     semantics.dispose();
   });
+
+  for (final (what, last) in [
+    ('off every line from the first', const WordHuntCell(1, 4)),
+    ('further than the word is long', const WordHuntCell(0, 8)),
+  ]) {
+    testWidgets('a last letter $what hands nothing over: the first stays '
+        'marked and the last-letter hint is said', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final said = _announcements(tester);
+      final host = await _pump(tester);
+      const first = WordHuntCell(0, 1);
+
+      tester.semantics.tap(_cellNode(first));
+      await tester.pump();
+      expect(
+        _cellNode(first).evaluate().single.hasFlag(SemanticsFlag.isSelected),
+        isTrue,
+      );
+
+      tester.semantics.tap(_cellNode(last));
+      await tester.pump();
+      expect(host.guesses, isEmpty);
+      expect(
+        _cellNode(first).evaluate().single.hasFlag(SemanticsFlag.isSelected),
+        isTrue,
+      );
+      expect(
+        _cellNode(last).evaluate().single.hint,
+        WordHuntStrings.lastLetterHint,
+      );
+      expect(_faceOf(tester, first), isSameColorAs(_yellow));
+      expect(_faceOf(tester, last), isSameColorAs(GameTheme.tile));
+      expect(said, [WordHuntStrings.lastLetterHint]);
+
+      // The control: a last letter on the line, within the word's length,
+      // hands its cells over.
+      tester.semantics.tap(_cellNode(_heart.last));
+      await tester.pump();
+      expect(host.guesses, [_heart]);
+      expect(
+        _cellNode(first).evaluate().single.hasFlag(SemanticsFlag.isSelected),
+        isFalse,
+      );
+      semantics.dispose();
+    });
+  }
 
   testWidgets('tapping the first letter again clears it', (tester) async {
     final semantics = tester.ensureSemantics();

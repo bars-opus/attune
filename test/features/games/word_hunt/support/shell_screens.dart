@@ -109,16 +109,17 @@ GameShellScreen wordHuntLandingScreen({
 }
 
 /// When the couple's hunts in [wordHuntPastGamesScreen] were completed: at
-/// noon UTC, so each is the same calendar day wherever the test runs.
+/// local noon, held in UTC, so a row (which prints the local time) reads the
+/// same day and 12:00 PM wherever the test runs.
 final List<DateTime> wordHuntPastDates = [
-  DateTime.utc(2026, 11, 27, 12),
-  DateTime.utc(2026, 11, 20, 12),
-  DateTime.utc(2026, 11, 12, 12),
+  DateTime(2026, 11, 27, 12).toUtc(),
+  DateTime(2026, 11, 20, 12).toUtc(),
+  DateTime(2026, 11, 12, 12).toUtc(),
 ];
 
 /// The landing page with the couple's last hunt finished, and Past games
 /// opened over it: [rows] finished hunts (at least one: the last hunt the
-/// page offers), every one at noon UTC; with [empty], the hunts gone by the
+/// page offers), every one at local noon; with [empty], the hunts gone by the
 /// time the sheet reads them; with [fails], the sheet's read failing.
 GameShellScreen wordHuntPastGamesScreen({
   int rows = 3,
@@ -145,7 +146,7 @@ GameShellScreen wordHuntPastGamesScreen({
             completedAt:
                 i < wordHuntPastDates.length
                     ? wordHuntPastDates[i]
-                    : DateTime.utc(2026, 10, 31 - i, 12),
+                    : DateTime(2026, 10, 31 - i, 12).toUtc(),
           ),
         );
       }

@@ -116,6 +116,46 @@ void paintWordHuntTile(
     pressed: pressed ? 1 : 0,
   );
   if (letter == null) return;
+  _paintLetter(canvas, metrics, rect, pressed: pressed, letter: letter);
+}
+
+/// How far a found word's green sits inside its white face: pitch * 0.07.
+const double _rimShare = 0.07;
+
+/// A found word's tile: the plain white tile, then the green face inset by
+/// pitch * [_rimShare] on each side, then its letter. The white rim
+/// keeps the tile's edge at 3:1 on the header's green, where a green face
+/// would all but vanish; one extra fill, no layer or clip.
+void _paintWordTile(
+  Canvas canvas,
+  WordHuntTileMetrics metrics,
+  int row,
+  int col, {
+  TextPainter? letter,
+}) {
+  paintWordHuntTile(canvas, metrics, row, col, face: GameTheme.tile);
+  final rect = metrics.faceAt(row, col);
+  final rim = metrics.pitch * _rimShare;
+  canvas.drawRRect(
+    RRect.fromRectAndRadius(
+      rect.deflate(rim),
+      Radius.circular(math.max(0, metrics.radius - rim)),
+    ),
+    Paint()..color = _wordFace,
+  );
+  if (letter == null) return;
+  _paintLetter(canvas, metrics, rect, pressed: false, letter: letter);
+}
+
+/// [letter] centred on the face [rect] by its capital, moved with the face
+/// when [pressed].
+void _paintLetter(
+  Canvas canvas,
+  WordHuntTileMetrics metrics,
+  Rect rect, {
+  required bool pressed,
+  required TextPainter letter,
+}) {
   final placed =
       pressed
           ? rect.shift(Offset(metrics.depth * GameTile.lean, metrics.depth))
@@ -435,6 +475,18 @@ class _WordHuntTileBoardState extends ConsumerState<WordHuntTileBoard>
       target: cell,
       maxLength: widget.wordLength,
     );
+    if (anchor != cell && selection.cells.last != cell) {
+      // Off every line from the first letter, or further than the word is
+      // long: not a guess the player made. Nothing is handed over, the
+      // first letter stays marked, and what to do is said again.
+      unawaited(
+        SemanticsService.announce(
+          WordHuntStrings.lastLetterHint,
+          Directionality.of(context),
+        ),
+      );
+      return;
+    }
     setState(() {
       _tapAnchor = null;
       _selection = null;
@@ -604,6 +656,10 @@ class _TilesPainter extends CustomPainter {
           missed: missed,
           word: word,
         );
+        if (look == WordHuntTileLook.word) {
+          _paintWordTile(canvas, metrics, row, col, letter: letters[line[col]]);
+          continue;
+        }
         final face =
             look == WordHuntTileLook.missed
                 ? Color.lerp(

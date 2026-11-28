@@ -265,14 +265,10 @@ class WordHuntController extends GameController {
     String account,
   ) async {
     final couple = wordHuntCoupleProvider(account);
-    final WordHuntCouple? found;
-    try {
-      found = await container.read(couple.future);
-    } catch (_) {
-      container.invalidate(couple);
-      rethrow;
-    }
-    if (found == null) container.invalidate(couple);
+    final found = await wordHuntCoupleOf(
+      () => container.read(couple.future),
+      () => container.invalidate(couple),
+    );
     return found?.relationshipId;
   }
 

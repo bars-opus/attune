@@ -63,6 +63,7 @@ abstract final class WordHuntStrings {
       'The invitation is in your chat. Nothing starts until ${_name(name)} '
       'joins. Your clock starts only when you tap Start.';
   static const String cancelInvitation = 'Cancel invitation';
+
   /// A non-breaking space before "grid.": it never stands alone on a line.
   static String startTitle(int n) =>
       'A $n-letter word is hidden in the\u00A0grid.';
@@ -97,7 +98,7 @@ abstract final class WordHuntStrings {
   static const String didNotPlay = 'Did not play';
   static const String fallbackWord = 'HUNT';
   static const String notFoundTitle = 'This hunt could not be found.';
-  static const String endedTitle = 'This hunt ended before it was played.';
+  static const String endedTitle = 'This hunt ended before it was\u00A0played.';
   static const String endedBody =
       'Start a new one from Word Hunt whenever you like.';
   static const String notSetUpTitle = 'This hunt could not be set up.';

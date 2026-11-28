@@ -265,10 +265,12 @@ final wordHuntPastHuntsReaderProvider = Provider<
   };
 });
 
-/// The couple of [account], read through [read]. A read that fails, or
-/// finds none, is dropped through [drop]: kept, every later read would
-/// meet it for the rest of the app run (a relationship made since included).
-Future<WordHuntCouple?> _coupleOf(
+/// The couple of whoever is signed in now, read through [read]. A read
+/// that fails, or finds none, is dropped through [drop]: kept, every later
+/// read would meet it for the rest of the app run (a relationship made
+/// since included). The one such helper: the screens and the controller
+/// both read the couple through it.
+Future<WordHuntCouple?> wordHuntCoupleOf(
   Future<WordHuntCouple?> Function() read,
   void Function() drop,
 ) async {
@@ -290,7 +292,7 @@ final wordHuntPastHuntsProvider =
       final account = ref.read(wordHuntSignedInNowProvider)();
       if (account == null) return const [];
       ref.invalidate(wordHuntCoupleProvider(account));
-      final couple = await _coupleOf(
+      final couple = await wordHuntCoupleOf(
         () => ref.read(wordHuntCoupleProvider(account).future),
         () => ref.invalidate(wordHuntCoupleProvider(account)),
       );
@@ -314,7 +316,7 @@ final wordHuntPastHuntsProvider =
 final wordHuntStandingProvider =
     FutureProvider.family<WordHuntStanding, String?>((ref, account) async {
       if (account == null) return const WordHuntStanding();
-      var couple = await _coupleOf(
+      var couple = await wordHuntCoupleOf(
         () => ref.read(wordHuntCoupleProvider(account).future),
         () => ref.invalidate(wordHuntCoupleProvider(account)),
       );
@@ -331,7 +333,7 @@ final wordHuntStandingProvider =
         // The relationship is no longer active: the couple read is stale.
         // Read once more; another couple, if any, is the one that stands.
         ref.invalidate(wordHuntCoupleProvider(account));
-        final again = await _coupleOf(
+        final again = await wordHuntCoupleOf(
           () => ref.read(wordHuntCoupleProvider(account).future),
           () => ref.invalidate(wordHuntCoupleProvider(account)),
         );
@@ -410,7 +412,7 @@ Future<({String relationshipId, String sessionId})> createWordHunt(
 ) async {
   final account = container.read(wordHuntSignedInNowProvider)();
   if (account == null) throw StateError('Nobody is signed in.');
-  final couple = await _coupleOf(
+  final couple = await wordHuntCoupleOf(
     () => container.read(wordHuntCoupleProvider(account).future),
     () => container.invalidate(wordHuntCoupleProvider(account)),
   );

@@ -61,6 +61,33 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
   /// fold on a small phone, so it is brought into view when it appears.
   final GlobalKey _failureLine = GlobalKey();
 
+  /// The rows the word lies in, on the board: on a small phone the board
+  /// runs below the fold, so they are brought into view after the first
+  /// frame.
+  final GlobalKey _wordRows = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _bringWordIntoView());
+  }
+
+  /// Scrolls only when the word's rows are not all in view, and only as far
+  /// as they need; at once under reduce motion. A failure line shown later
+  /// scrolls after it, and wins.
+  void _bringWordIntoView() {
+    final rows = _wordRows.currentContext;
+    if (!mounted || rows == null || _again.failed) return;
+    unawaited(
+      Scrollable.ensureVisible(
+        rows,
+        duration: GameMotion.of(context, GameMotion.settle),
+        curve: GameMotion.enterCurve,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      ),
+    );
+  }
+
   Future<void> _playAgain() async {
     // Read before the first await.
     final container = ProviderScope.containerOf(context, listen: false);
@@ -119,6 +146,7 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
         partnerName: widget.partnerName,
         failure: failure,
         failureKey: _failureLine,
+        wordRowsKey: _wordRows,
       ),
     );
   }
@@ -132,12 +160,16 @@ class _Summary extends StatelessWidget {
     required this.partnerName,
     required this.failure,
     required this.failureKey,
+    required this.wordRowsKey,
   });
 
   final WordHuntSession session;
   final String? partnerName;
   final String? failure;
   final Key failureKey;
+
+  /// On a box over the rows the word lies in.
+  final Key wordRowsKey;
 
   /// The board is no wider than this on a wide screen.
   static const double _boardMax = 360;
@@ -223,14 +255,33 @@ class _Summary extends StatelessWidget {
               // A bounded square: in the scrolling summary the height is
               // not.
               final side = math.min(box.maxWidth, _boardMax);
+              final pitch = side / 10;
+              final rows = [for (final cell in placement) cell.row];
+              final top = rows.reduce(math.min);
+              final bottom = rows.reduce(math.max);
               return Center(
                 child: SizedBox.square(
                   dimension: side,
-                  child: WordHuntTileBoard(
-                    grid: grid,
-                    wordLength: word?.length ?? placement.length,
-                    word: placement,
-                    wordText: word,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: WordHuntTileBoard(
+                          grid: grid,
+                          wordLength: word?.length ?? placement.length,
+                          word: placement,
+                          wordText: word,
+                        ),
+                      ),
+                      // Nothing drawn: where the word's rows are, for the
+                      // scroll that brings them into view.
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: top * pitch,
+                        height: (bottom - top + 1) * pitch,
+                        child: SizedBox(key: wordRowsKey),
+                      ),
+                    ],
                   ),
                 ),
               );

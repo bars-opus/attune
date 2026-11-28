@@ -358,6 +358,9 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
     // A stop the player has just asked for that failed outranks the clock,
     // which already reads 0:00.
     if (widget.stopFailed) return GameStrings.notThrough;
+    // Nothing under a find's celebration, Time is up included: the find
+    // landed after zero, and the hunt moves on with it.
+    if (_finding) return null;
     if (_over) return WordHuntStrings.timeUp;
     if (_guess.failed) return WordHuntStrings.guessFailed;
     return null;
@@ -478,7 +481,20 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
                         child: Align(
                           alignment: Alignment.topCenter,
                           child:
-                              line == null
+                              widget.stopping
+                                  // A stop under way outranks every line:
+                                  // the shell's still ring, said once as
+                                  // Working. Its padding below may pass the
+                                  // slot's foot; nothing is drawn there.
+                                  ? const OverflowBox(
+                                    alignment: Alignment.topCenter,
+                                    maxHeight: double.infinity,
+                                    child: GameWriteStatus(
+                                      working: true,
+                                      failed: false,
+                                    ),
+                                  )
+                                  : line == null
                                   ? const SizedBox.shrink()
                                   : GameFailureLine(text: line),
                         ),

@@ -358,6 +358,13 @@ void main() {
     expect(WordHuntStrings.headlinePartner(null), 'Your partner found\u00A0it');
   });
 
+  test('the ended title keeps its last word with the one before it', () {
+    expect(
+      WordHuntStrings.endedTitle,
+      'This hunt ended before it was\u00A0played.',
+    );
+  });
+
   test('the headline never ranks and never says both', () {
     WordHuntSession result(WordHuntStatus? mine, WordHuntStatus? theirs) =>
         wordHuntSession(

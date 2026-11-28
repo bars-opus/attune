@@ -9,6 +9,7 @@ import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_game_ui.dart';
 import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The wait: my attempt is over, my partner's is not.
@@ -24,7 +25,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// event). Through [wordHuntReadAgain]: one read at a time, and one that
 /// fails marks nothing, so the wait stays.
 ///
-/// Its title is not announced: the hunt has said "You found it." already.
+/// Its title is announced once, after its first frame, when the viewer did
+/// not find it (arrived at by Stop looking or time up); after a find it is
+/// not: the hunt has said "You found it." already.
 class WordHuntWaitScreen extends ConsumerStatefulWidget {
   const WordHuntWaitScreen({
     super.key,
@@ -53,6 +56,17 @@ class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
   void initState() {
     super.initState();
     _container = ProviderScope.containerOf(context, listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final session = widget.reading.session;
+      if (!mounted || session == null) return;
+      if (wordHuntMyOutcome(session).foundIt) return;
+      unawaited(
+        SemanticsService.announce(
+          WordHuntStrings.waitNotFound,
+          Directionality.of(context),
+        ),
+      );
+    });
     _poll = Timer.periodic(WordHuntTiming.waitPoll, (_) {
       if (!mounted) return;
       // The session as it is now: a reading handed in since may be newer.

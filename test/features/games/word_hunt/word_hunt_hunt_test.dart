@@ -440,6 +440,34 @@ void main() {
       // The control: before zero a miss is marked (the miss test).
     });
 
+    testWidgets('a find whose reply lands after zero: through the beat the '
+        'tiles are green and Time is up is not said', (tester) async {
+      await pump(
+        tester,
+        hunt: hunting.copyWith(secondsSinceStart: 598),
+        reduceMotion: false,
+      );
+      final replying = Completer<void>();
+      gateway.holdNext('submit', replying);
+      guess(tester, wordHuntPlacement);
+      await tester.pump();
+      gateway.holdNext('getState', Completer<void>());
+      await tester.pump(const Duration(seconds: 2));
+      // The control: at zero, before the reply, Time is up shows.
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+
+      replying.complete();
+      await turn(tester);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(board(tester).word, wordHuntPlacement);
+      expect(find.text(waitingStep), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text(waitingStep), findsOneWidget);
+    });
+
     testWidgets('a reading already over when it is handed in: Time is up and '
         'a locked board from the first frame, read again after it, and the '
         'board back on a reading that is not over', (tester) async {
@@ -1109,6 +1137,62 @@ void main() {
       await drag(tester, missA);
       expect(submits(), 1);
       await tester.pump();
+    });
+
+    testWidgets('while a stop is under way the line under the board is the '
+        'working ring, said as Working, over every sentence; it goes when '
+        'the stop ends', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pump(tester);
+      Finder ring() => find.byType(CircularProgressIndicator);
+      // The control: at rest there is no ring.
+      expect(ring(), findsNothing);
+
+      setRouter(stopping: true);
+      await tester.pump();
+      expect(ring(), findsOneWidget);
+      expect(find.bySemanticsLabel(GameStrings.working), findsOneWidget);
+      // In the slot under the board.
+      expect(
+        tester.getRect(ring()).top,
+        greaterThan(tester.getRect(boardFinder()).bottom),
+      );
+      // The board and the button still take no touch.
+      expect(board(tester).onGuess, isNull);
+      expect(stop(tester).onTap, isNull);
+      await drag(tester, missA);
+      expect(submits(), 0);
+
+      // A failed stop's line is not drawn while another stop runs.
+      setRouter(stopFailed: true);
+      await tester.pump();
+      expect(ring(), findsOneWidget);
+      expect(find.text(GameStrings.notThrough), findsNothing);
+
+      setRouter(stopping: false, stopFailed: false);
+      await tester.pump();
+      expect(ring(), findsNothing);
+      expect(board(tester).onGuess, isNotNull);
+      expect(stop(tester).onTap, isNotNull);
+      handle.dispose();
+    });
+
+    testWidgets('at zero a stop under way shows the ring, not Time is up', (
+      tester,
+    ) async {
+      await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 599));
+      gateway.holdNext('getState', Completer<void>());
+      await tester.pump(const Duration(seconds: 2));
+      // The control: at zero, Time is up.
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      setRouter(stopping: true);
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+      setRouter(stopping: false);
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
     });
 
     testWidgets('Stop looking calls the router, once per tap', (tester) async {
