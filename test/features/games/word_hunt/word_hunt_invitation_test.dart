@@ -383,6 +383,14 @@ void main() {
       ) async {
         await pump(tester, hunt: hunt, fromAPage: true);
         final before = reads();
+        // Where the couple stands, read once and kept, as the landing page
+        // under the hunt keeps it.
+        final container = wordHuntHostContainer(tester);
+        final standing = wordHuntStandingProvider(wordHuntMe);
+        await container.read(standing.future);
+        container.read(standing);
+        final standingReads = gateway.count('getActiveSession');
+        expect(standingReads, 1);
         final declining = Completer<void>();
         gateway.holdNext('declineSession', declining);
 
@@ -402,6 +410,9 @@ void main() {
         expect(find.byType(GameSessionGate), findsNothing);
         expect(reads(), before);
         expect(tester.takeException(), isNull);
+        // Dropped before leaving: read again, it asks the server.
+        await container.read(standing.future);
+        expect(gateway.count('getActiveSession'), standingReads + 1);
       });
 
       testWidgets('$label with nowhere to go back to reads the hunt again; '
@@ -505,7 +516,9 @@ void main() {
       // It did not leave.
       expect(find.text(wordHuntHostOpener), findsNothing);
     });
+  });
 
+  group('one write at a time', () {
     testWidgets('while one write runs the other button takes no tap', (
       tester,
     ) async {
@@ -536,6 +549,93 @@ void main() {
       declining.complete();
       await tester.pumpAndSettle();
       expect(find.text(endedStep), findsOneWidget);
+    });
+
+    for (final joinFirst in [true, false]) {
+      final order = joinFirst ? 'Join, then Not now' : 'Not now, then Join';
+      testWidgets('$order in one frame: one write', (tester) async {
+        await pump(tester, fromAPage: true);
+        final accepting = Completer<void>();
+        final declining = Completer<void>();
+        // Both held, so whichever is called is seen before it answers.
+        gateway.holdNext(
+          joinFirst ? 'acceptSession' : 'declineSession',
+          joinFirst ? accepting : declining,
+        );
+        final joinTap = join(tester).onTap!;
+        final notNowTap = secondary(tester, WordHuntStrings.notNow).onTap!;
+        if (joinFirst) {
+          joinTap();
+          notNowTap();
+        } else {
+          notNowTap();
+          joinTap();
+        }
+        await tester.pump();
+        expect(gateway.count('acceptSession'), joinFirst ? 1 : 0);
+        expect(gateway.count('declineSession'), joinFirst ? 0 : 1);
+
+        accepting.complete();
+        declining.complete();
+        await tester.pumpAndSettle();
+        expect(
+          gateway.count('acceptSession') + gateway.count('declineSession'),
+          1,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('a Join tried again clears the landing page\'s failure line '
+        'while it runs', (tester) async {
+      await pump(
+        tester,
+        also: [
+          wordHuntJoinFailedProvider.overrideWith((ref, id) => id == 's1'),
+        ],
+      );
+      // The control: the line is there.
+      expect(find.text(joinFailed), findsOneWidget);
+      final accepting = Completer<void>();
+      gateway.holdNext('acceptSession', accepting);
+
+      await tester.tap(joinButton());
+      await tester.pump();
+      // Still the invitation, Join in flight: the old line is gone.
+      expect(find.text(theirTitle), findsOneWidget);
+      expect(join(tester).busy, isTrue);
+      expect(find.text(joinFailed), findsNothing);
+
+      accepting.complete();
+      await tester.pumpAndSettle();
+    });
+  });
+
+  group('a settings sheet that outlived its screen', () {
+    testWidgets('the gear open on my invitation, the partner joins, How to '
+        'play: the rules open, nothing throws', (tester) async {
+      await pump(tester, hunt: mine);
+      await tester.tap(find.bySemanticsLabel(GameStrings.settings));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel(GameStrings.support));
+      await tester.pumpAndSettle();
+      final before = reads();
+      // The partner joins under the open sheet: Start replaces the invitation.
+      gateway.hunt = mine.copyWith(status: 'active');
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(reads(), before + 1);
+      expect(find.byType(WordHuntInvitationScreen), findsNothing);
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+
+      await tester.tap(find.text(GameStrings.howToPlay));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      // The rules sheet, over the settings sheet.
+      expect(
+        find.text('1. ${WordHuntStrings.howToPlay.first}'),
+        findsOneWidget,
+      );
     });
   });
 
@@ -634,6 +734,32 @@ void main() {
         }
       }
     }
+  });
+
+  group('the host', () {
+    testWidgets('a second live stream in the overrides fails the pump, by '
+        'name', (tester) async {
+      final other = ControlledLive();
+      addTearDown(other.close);
+      await expectLater(
+        pumpWordHuntStep(
+          tester,
+          overrides: wordHuntOverrides(gateway: gateway, live: other),
+          live: live,
+          step: wordHuntStepsSoFar,
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            contains('live:'),
+          ),
+        ),
+      );
+      // The control: the host's own stream alone pumps.
+      await pump(tester);
+      expect(find.text(theirTitle), findsOneWidget);
+    });
   });
 
   group('pictures', () {

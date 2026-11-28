@@ -95,10 +95,11 @@ class _WordHuntInvitationScreenState
     final container = ProviderScope.containerOf(context, listen: false);
     final sessionId = _sessionId;
     final gateway = container.read(wordHuntGatewayProvider);
-    if (!_quiet) {
-      _last = _Write.join;
-      _joinFailedBefore = false;
-    }
+    // Either gate quiet refuses this one too: Join and Not now tapped in one
+    // frame write once (the other button is disabled only at the next build).
+    if (_quiet) return;
+    _last = _Write.join;
+    _joinFailedBefore = false;
     await _join.run(() async {
       try {
         await gateway.acceptSession(sessionId);
@@ -118,10 +119,11 @@ class _WordHuntInvitationScreenState
     final container = ProviderScope.containerOf(context, listen: false);
     final sessionId = _sessionId;
     final gateway = container.read(wordHuntGatewayProvider);
-    if (!_quiet) {
-      _last = _Write.decline;
-      _joinFailedBefore = false;
-    }
+    // Either gate quiet refuses this one too: Join and Not now tapped in one
+    // frame write once (the other button is disabled only at the next build).
+    if (_quiet) return;
+    _last = _Write.decline;
+    _joinFailedBefore = false;
     var moved = false;
     final declined = await _decline.run(() async {
       try {

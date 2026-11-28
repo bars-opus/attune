@@ -60,9 +60,6 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
   final GlobalKey _sampleKey = GlobalKey();
   final GlobalKey _startKey = GlobalKey();
 
-  /// Keeps the tutorial, and its step, through a rebuild.
-  final GlobalKey _coachKey = GlobalKey();
-
   bool _coaching = false;
   bool _coachMarked = false;
 
@@ -83,6 +80,8 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
 
   /// How to play, on this screen, is the tutorial again.
   void _howToPlay() {
+    // The settings sheet can outlive this screen (the hunt began under it).
+    if (!mounted) return;
     replayCoach();
     setState(() => _coaching = true);
   }
@@ -216,7 +215,6 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
           !_coaching
               ? body
               : GameCoach(
-                key: _coachKey,
                 gameType: _coachGame,
                 // Drawn only for a first-time player and for How to play.
                 force: true,

@@ -63,7 +63,9 @@ abstract final class WordHuntStrings {
       'The invitation is in your chat. Nothing starts until ${_name(name)} '
       'joins. Your clock starts only when you tap Start.';
   static const String cancelInvitation = 'Cancel invitation';
-  static String startTitle(int n) => 'A $n-letter word is hidden in the grid.';
+  /// A non-breaking space before "grid.": it never stands alone on a line.
+  static String startTitle(int n) =>
+      'A $n-letter word is hidden in the\u00A0grid.';
   static const String startBody =
       'It can run in any direction, backwards and diagonally too. Drag '
       'across its letters when you see it.';

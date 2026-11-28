@@ -59,12 +59,28 @@ class WordHuntScaffold extends StatelessWidget {
         // Read when the gear is tapped: the router puts it above the
         // screens of a hunt in play, and nowhere else.
         final leave = GameLeaveScope.maybeOf(context);
+        // Kept from the tap: the sheet can outlive this screen (the partner
+        // moved, a write landed, under it). Then How to play opens the
+        // rules from the navigator -- during a hunt, the rules sheet only
+        // (decision 31) -- never this screen's handler on a gone context.
+        final navigator = Navigator.of(context);
         showGameSettingsSheet(
           context,
           definition: wordHuntGame,
-          onHowToPlay:
-              onHowToPlay ??
-              () => showGameHowToPlay(context, definition: wordHuntGame),
+          onHowToPlay: () {
+            if (!context.mounted) {
+              if (navigator.mounted) {
+                showGameHowToPlay(navigator.context, definition: wordHuntGame);
+              }
+              return;
+            }
+            final own = onHowToPlay;
+            if (own != null) {
+              own();
+            } else {
+              showGameHowToPlay(context, definition: wordHuntGame);
+            }
+          },
           onLeaveGame: leave?.onLeave,
         );
       },

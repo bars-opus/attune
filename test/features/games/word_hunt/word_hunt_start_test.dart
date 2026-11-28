@@ -106,7 +106,8 @@ void main() {
       await pump(tester);
 
       expect(find.text(title), findsOneWidget);
-      expect(title, 'A 5-letter word is hidden in the grid.');
+      // A non-breaking space keeps "grid." off a line of its own.
+      expect(title, 'A 5-letter word is hidden in the\u00A0grid.');
       // The positive control for the grid's absence: the sample is drawn.
       expect(find.byType(WordHuntSample), findsOneWidget);
       expect(find.byType(WordHuntTileBoard), findsNothing);
@@ -329,6 +330,57 @@ void main() {
       await tester.pumpAndSettle();
       expect(gateway.count('start'), 2);
       expect(find.text(huntStep), findsOneWidget);
+    });
+    testWidgets('Start refused as news keeps Start quiet until the hunt is '
+        'back with data, then shows where it is', (tester) async {
+      await pump(tester);
+      // The hunt lapsed: Start is refused SESSION_EXPIRED, and the read
+      // that follows is held.
+      gateway.hunt = const WordHuntFacts(status: 'abandoned');
+      final reread = Completer<void>();
+      gateway.holdNext('getState', reread);
+
+      await tester.tap(startButton());
+      await tester.pump();
+      await tester.pump();
+      expect(gateway.count('start'), 1);
+      expect(find.text(title), findsOneWidget);
+      expect(start(tester).onTap, isNull);
+      expect(start(tester).busy, isTrue);
+      expect(find.text(WordHuntStrings.startFailed), findsNothing);
+
+      reread.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('step:endedUnplayed'), findsOneWidget);
+      expect(gateway.count('start'), 1);
+    });
+
+    testWidgets('the gear opened while Start runs, the hunt begins under the '
+        'sheet, How to play: the rules open, nothing throws', (tester) async {
+      await pump(tester);
+      final starting = Completer<void>();
+      gateway.holdNext('start', starting);
+      await tester.tap(startButton());
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel(GameStrings.settings));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel(GameStrings.support));
+      await tester.pumpAndSettle();
+
+      starting.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(huntStep), findsOneWidget);
+      expect(find.byType(WordHuntStartScreen), findsNothing);
+
+      await tester.tap(find.text(GameStrings.howToPlay));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      // During a hunt, the rules sheet only (decision 31): no tutorial.
+      expect(
+        find.text('1. ${WordHuntStrings.howToPlay.first}'),
+        findsOneWidget,
+      );
+      expect(find.byType(GameCoachBubble), findsNothing);
     });
   });
 

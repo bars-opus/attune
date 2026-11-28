@@ -1,6 +1,7 @@
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_state.dart';
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_invitation_screen.dart';
@@ -36,8 +37,10 @@ const String wordHuntHostOpener = 'open the hunt';
 /// another gate for that hunt, drawn by the same [step].
 ///
 /// - [overrides]: the game's, from `wordHuntOverrides(gateway: …)`. Do NOT
-///   pass `live:` to it: the host puts [live] in itself, and a second
-///   override of the live stream fails the pump loudly.
+///   pass `live:` to it: the test's [ControlledLive] goes to the host's
+///   [live] only. A live-stream override already in [overrides] throws a
+///   [StateError] before anything is pumped (otherwise one of the two would
+///   be silently replaced, and its `fire()` would reach nothing).
 /// - [live]: the session's live events, for the test to [ControlledLive.fire].
 ///   The host fires nothing: on opening it reads once, after the gate's
 ///   first frame, so a test counting getState starts from one. A live-event
@@ -48,13 +51,26 @@ const String wordHuntHostOpener = 'open the hunt';
 /// - [fromAPage]: the hunt is pushed over a page ([wordHuntHostOpener]), so
 ///   there is somewhere to go back to; otherwise it is the first route and
 ///   there is not.
-/// - [stored]: the phone's preferences (a tutorial seen:
-///   `{GameCoachStore.key('word_hunt'): true}`); [sound]: to hear what
-///   plays.
+/// - [stored]: the phone's preferences. EMPTY by default, so a test that
+///   walks through Start meets the first-time tutorial over it; to walk
+///   past it, pass it as seen: `{GameCoachStore.key('word_hunt'): true}`.
+/// - [sound]: to hear what plays.
+/// - [reduceMotion]: true by default. With false, a screen that animates
+///   for ever (any `GameWaitingMark`: the sent invitation, the wait) never
+///   settles, and the pump's last `pumpAndSettle` times out: keep it true
+///   there, or check motion on a screen that comes to rest.
 ///
-/// Settled when it returns: the read has landed (or failed). Under reduce
-/// motion unless told otherwise. Reach the container through
-/// [wordHuntHostContainer].
+/// Returns after `pumpAndSettle`: the opening read has landed (or failed).
+/// Not when the test holds that read (`gateway.holdNext('getState', …)`
+/// before pumping): then it returns on loading ([wordHuntHostLoading]), and
+/// the test completes the hold and pumps on itself.
+///
+/// The partner's name is whatever [step] hands the screen. Under the real
+/// router (Task 9) it is read without waiting: a screen's first frames get
+/// null ("your partner") and the name arrives later. A screen must take it
+/// from its widget on every build, never keep it in its State.
+///
+/// Reach the container through [wordHuntHostContainer].
 Future<void> pumpWordHuntStep(
   WidgetTester tester, {
   required List<Override> overrides,
@@ -69,6 +85,14 @@ Future<void> pumpWordHuntStep(
   Map<String, Object> stored = const {},
   FakeSoundService? sound,
 }) async {
+  // A second live stream: one of the two would be replaced without a word.
+  if (overrides.any(_overridesLive)) {
+    throw StateError(
+      'pumpWordHuntStep: the overrides already override the live stream '
+      '(gameSessionLiveProvider). Pass the test\'s ControlledLive to the '
+      'host\'s live: only, not to wordHuntOverrides(live:).',
+    );
+  }
   useSurface(tester, size);
   addTearDown(live.close);
   final prefs = await testPrefs(stored);
@@ -197,5 +221,18 @@ class _StepHost extends ConsumerWidget {
           ),
       builder: (context, gate) => gate.when(read, data: step),
     );
+  }
+}
+
+/// [override] replaces the live stream of every session. The family's
+/// override type is not exported by Riverpod: it is asked for by name.
+bool _overridesLive(Override override) {
+  try {
+    return identical(
+      (override as dynamic).overriddenFamily,
+      gameSessionLiveProvider,
+    );
+  } on NoSuchMethodError {
+    return false;
   }
 }
