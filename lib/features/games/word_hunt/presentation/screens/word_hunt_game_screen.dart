@@ -183,12 +183,35 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     WidgetsBinding.instance.addObserver(this);
     if (widget.sessionId == null) {
       _resolving = true;
-      // After the first frame: the landing page may take this route's
-      // place, and a route cannot be replaced while it is being built.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_resolve());
-      });
+      _resolveAfterFrame();
     }
+  }
+
+  @override
+  void didUpdateWidget(WordHuntGameScreen old) {
+    super.didUpdateWidget(old);
+    if (old.sessionId == widget.sessionId) return;
+    // Another session under the same element: nothing of the last one's is
+    // kept -- its question, its stop, its failure line, its retry.
+    _leave = GameLeaveGate();
+    _stopping = false;
+    _stopFailed = false;
+    _stopLanded = false;
+    _landedOver = null;
+    _resumeRetry?.cancel();
+    _resumeRetry = null;
+    _found = null;
+    _resolveFailed = false;
+    _resolving = widget.sessionId == null;
+    if (_resolving) _resolveAfterFrame();
+  }
+
+  void _resolveAfterFrame() {
+    // After the frame: the landing page may take this route's place, and a
+    // route cannot be replaced while it is being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.sessionId == null) unawaited(_resolve());
+    });
   }
 
   @override
@@ -318,6 +341,10 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     final partnerName =
         container.read(wordHuntPartnerNameProvider(session.partnerId)).valueOrNull;
     final gate = _leave;
+    // Asked again: the line of the last attempt goes.
+    if (_stopFailed) setState(() => _stopFailed = false);
+    // The question answered after the hunt moved on stops nothing.
+    var stale = false;
 
     GameLeaveResult result;
     try {
@@ -329,6 +356,18 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
         stayLabel: WordHuntStrings.keepLooking,
         leaveLabel: WordHuntStrings.stopLooking,
         end: () async {
+          // Answered after the step moved on (zero passed, a find landed,
+          // under the question): what is shown is already true.
+          final now =
+              container.exists(read)
+                  ? container.read(read).valueOrNull?.session
+                  : null;
+          if (now == null ||
+              wordHuntStepFor(now) != WordHuntStepKind.hunt ||
+              !identical(gate, _leave)) {
+            stale = true;
+            return;
+          }
           if (mounted) {
             setState(() {
               _stopping = true;
@@ -359,18 +398,23 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     if (!mounted) return;
     switch (result) {
       case GameLeaveResult.left:
+        // Nothing was stopped: a gate that asks again, should the hunt ever
+        // be drawn again.
+        if (stale && identical(gate, _leave)) _leave = GameLeaveGate();
         // Drawn from what landed: the wait or the result, or the hunt read
         // again.
         setState(() {});
       case GameLeaveResult.failed:
         // Said on the hunt; nothing is read again; it can be asked again.
+        if (!identical(gate, _leave)) return;
         setState(() {
           _stopping = false;
           _stopFailed = true;
         });
       case GameLeaveResult.stayed:
-        // A stop never left running: back works again.
-        if (_stopping && !_stopLanded) setState(() => _stopping = false);
+        // Kept looking, or asked while a stop runs: nothing changes (a stop
+        // under way is still under way).
+        break;
     }
   }
 
@@ -412,6 +456,11 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     final sessionId = _sessionId;
     if (sessionId == null) {
       if (!signedIn) return _signIn();
+      if (!_resolving && !_resolveFailed) {
+        // Signed in since it was signed out: the open hunt is looked for.
+        _resolving = true;
+        _resolveAfterFrame();
+      }
       if (_resolveFailed) {
         return WordHuntStatusScreen(
           icon: Icons.cloud_off_rounded,

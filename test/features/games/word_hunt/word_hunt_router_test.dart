@@ -644,6 +644,9 @@ void main() {
     expect(reads(), 1);
     expect(find.text(WordHuntStrings.notFoundTitle), findsOneWidget);
     expect(primary(GameStrings.backToGames), findsOneWidget);
+    // The sentence above is the control: no id is drawn.
+    expect(find.textContaining('s1'), findsNothing);
+    expect(find.textContaining(wordHuntRelationship), findsNothing);
   });
 
   testWidgets('a hunt that cannot be read says so, and Try again reads', (
@@ -654,6 +657,9 @@ void main() {
     expect(find.text(GameStrings.somethingWentWrong), findsOneWidget);
     expect(find.textContaining('server sentence'), findsNothing);
     expect(find.textContaining('INTERNAL'), findsNothing);
+    // No id is drawn either.
+    expect(find.textContaining('s1'), findsNothing);
+    expect(find.textContaining(wordHuntRelationship), findsNothing);
     await tester.tap(primary(GameStrings.tryAgain));
     await tester.pumpAndSettle();
     expect(reads(), 2);
@@ -1007,14 +1013,243 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
+      // The beat ends under the question: the find moves the step on.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+      // Answered now, the stale question stops nothing.
       await confirmStop(tester);
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(tester.takeException(), isNull);
-      expect(gateway.count('giveUp'), lessThanOrEqualTo(1));
+      expect(gateway.count('giveUp'), 0);
       expect(find.byType(WordHuntWaitScreen), findsOneWidget);
       expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+    });
+
+    for (final through in ['the gear', 'the leave scope']) {
+      testWidgets('a second Leave game while a stop is under way keeps the '
+          'hunt quiet ($through)', (tester) async {
+        await pump(tester, hunt: hunting);
+        final held = Completer<void>();
+        gateway.holdNext('giveUp', held);
+        await askToStop(tester);
+        await confirmStop(tester);
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<WordHuntHuntScreen>(find.byType(WordHuntHuntScreen))
+              .stopping,
+          isTrue,
+        );
+        if (through == 'the gear') {
+          await openSupport(tester);
+          await tester.tap(find.text(GameStrings.leaveGame));
+        } else {
+          tester.widget<GameLeaveScope>(find.byType(GameLeaveScope)).onLeave();
+        }
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsNothing);
+        expect(find.text(GameStrings.howToPlay), findsNothing);
+        // Still stopping: nothing on the hunt takes a touch, no guess goes.
+        expect(
+          tester
+              .widget<WordHuntHuntScreen>(find.byType(WordHuntHuntScreen))
+              .stopping,
+          isTrue,
+        );
+        expect(stopButton(tester).onTap, isNull);
+        expect(
+          tester
+              .widget<WordHuntTileBoard>(find.byType(WordHuntTileBoard))
+              .onGuess,
+          isNull,
+        );
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+        expect(gateway.count('submit'), 0);
+        held.complete();
+        await tester.pumpAndSettle();
+        expect(gateway.count('giveUp'), 1);
+        expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+      });
+    }
+
+    testWidgets('the question answered after zero moved the step on stops '
+        'nothing', (tester) async {
+      await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 595));
+      await askToStop(tester);
+      // Zero passes with the question open; the hunt read again is the
+      // wait, drawn under it.
+      gateway.hunt = now().copyWith(secondsSinceStart: 601);
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+      expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
+      await confirmStop(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('giveUp'), 0);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.text(WordHuntStrings.waitNotFound), findsOneWidget);
+    });
+
+    testWidgets('a find landing under the question: its answer stops '
+        'nothing', (tester) async {
+      await pump(tester, hunt: hunting);
+      final held = Completer<void>();
+      gateway.holdNext('submit', held);
+      tester.widget<WordHuntTileBoard>(find.byType(WordHuntTileBoard)).onGuess!(
+        wordHuntPlacement,
+      );
+      await tester.pump();
+      await askToStop(tester);
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
+      await confirmStop(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('giveUp'), 0);
+      expect(find.text(WordHuntStrings.waitFound), findsOneWidget);
+    });
+
+    testWidgets('a failed stop\'s line goes when the question is asked '
+        'again', (tester) async {
+      await pump(tester, hunt: hunting);
+      gateway.failNext('giveUp', Exception('offline'));
+      await askToStop(tester);
+      await confirmStop(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.notThrough), findsOneWidget);
+      // Asked again and kept: the line of the last attempt is gone.
+      await askToStop(tester);
+      await tester.tap(inDialog(WordHuntStrings.keepLooking));
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.notThrough), findsNothing);
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      expect(gateway.count('giveUp'), 1);
+    });
+
+    testWidgets('at zero, a Leave game that fails says so; asked again it '
+        'works', (tester) async {
+      await pump(tester, hunt: hunting.copyWith(secondsSinceStart: 595));
+      final atZero = Completer<void>();
+      gateway.holdNext('getState', atZero);
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pump();
+      expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
+      gateway.failNext('giveUp', Exception('offline'));
+      await openSupport(tester);
+      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+      await confirmStop(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('giveUp'), 1);
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      // The player has just acted: the answer, not the clock again.
+      expect(find.text(GameStrings.notThrough), findsOneWidget);
+      expect(find.text(WordHuntStrings.timeUp), findsNothing);
+
+      await openSupport(tester);
+      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+      await confirmStop(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('giveUp'), 2);
+      expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.waitNotFound), findsOneWidget);
+      atZero.complete();
+      await tester.pumpAndSettle();
+    });
+  });
+
+  group('one router handed another session', () {
+    int readsOf(String session) =>
+        gateway.log
+            .where((call) => call.name == 'getState' && call.sessionId == session)
+            .length;
+
+    testWidgets('it reads the new one, and keeps nothing of the old', (
+      tester,
+    ) async {
+      gateway.hunts['s1'] = hunting;
+      gateway.hunts['s2'] = const WordHuntFacts(
+        sessionId: 's2',
+        status: 'invited',
+        viewerSent: true,
+      );
+      final handed = await pumpWordHuntRouterHandedOver(
+        tester,
+        overrides: overrides(tester),
+        first: 's2',
+      );
+      expect(find.byType(WordHuntInvitationScreen), findsOneWidget);
+      final router = tester.state(find.byType(WordHuntGameScreen));
+      handed.value = (sessionId: 's1', build: 1);
+      await tester.pump();
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      // On s1, a stop that fails: the router's own state.
+      gateway.failNext('giveUp', Exception('offline'));
+      await askToStop(tester);
+      await confirmStop(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.notThrough), findsOneWidget);
+
+      // s2 moved on while s1 was shown; handed s2 again.
+      gateway.hunts['s2'] = const WordHuntFacts(
+        sessionId: 's2',
+        started: true,
+        secondsSinceStart: 5,
+      );
+      handed.value = (sessionId: 's2', build: 2);
+      var stale = 0;
+      for (var frame = 0; frame < 6; frame++) {
+        await tester.pump();
+        stale += find.byType(WordHuntInvitationScreen).evaluate().length;
+      }
+      await tester.pumpAndSettle();
+      expect(
+        identical(router, tester.state(find.byType(WordHuntGameScreen))),
+        isTrue,
+        reason: 'the same router State',
+      );
+      expect(stale, 0, reason: 'a frame of s2 as it was cached');
+      expect(readsOf('s2'), 2);
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      expect(find.text(GameStrings.notThrough), findsNothing);
+      expect(stopButton(tester).onTap, isNotNull);
+      expect(tester.takeException(), isNull);
+
+      // Handed none: the open hunt is looked for.
+      handed.value = (sessionId: null, build: 3);
+      await tester.pump();
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(gateway.count('getActiveSession'), 1);
+    });
+
+    testWidgets('signed out with no session, then signed in: the open hunt '
+        'is looked for', (tester) async {
+      gateway.hunt = myInvitation;
+      final handed = await pumpWordHuntRouterHandedOver(
+        tester,
+        overrides: overrides(tester, signedIn: null),
+        first: null,
+      );
+      expect(find.text(GameStrings.signInToContinue), findsOneWidget);
+      expect(gateway.calls, isEmpty);
+      gateway.signedIn = wordHuntMe;
+      handed.value = (sessionId: null, build: 1);
+      await tester.pump();
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(gateway.count('getActiveSession'), 1);
+      expect(find.text(WordHuntStrings.sentTitle('Ama')), findsOneWidget);
     });
   });
 

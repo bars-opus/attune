@@ -151,3 +151,56 @@ Future<void> openWordHuntAgain(WidgetTester tester) async {
 /// The scope the router reads through: reachable after its route has gone.
 ProviderContainer wordHuntRouterContainer(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+
+/// What [pumpWordHuntRouterHandedOver] hands the router: a session (null:
+/// none), and a count that only builds it again.
+typedef WordHuntHandOver = ({String? sessionId, int build});
+
+/// The real router as ONE element handed one session after another: under
+/// a builder whose value the test changes, so the router's State and its
+/// element are kept and only its widget changes. No route opens it: the
+/// app never does this today (every opener pushes or replaces the route),
+/// and this is how a test sees the router reset with its session.
+///
+/// [overrides] as for [pumpWordHuntRouter]. Returns the value to change;
+/// `(sessionId: same, build: n + 1)` builds it again with nothing changed.
+Future<ValueNotifier<WordHuntHandOver>> pumpWordHuntRouterHandedOver(
+  WidgetTester tester, {
+  required List<Override> overrides,
+  required String? first,
+}) async {
+  useSurface(tester, phone);
+  final prefs = await testPrefs(wordHuntCoachSeen);
+  final handed = ValueNotifier<WordHuntHandOver>((sessionId: first, build: 0));
+  addTearDown(handed.dispose);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        soundServiceProvider.overrideWithValue(FakeSoundService()),
+        hapticsProvider.overrideWithValue(FakeHaptics()),
+        ...overrides,
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(fontFamily: 'Roboto'),
+        builder:
+            (context, app) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: true),
+              child: app!,
+            ),
+        home: ValueListenableBuilder<WordHuntHandOver>(
+          valueListenable: handed,
+          builder:
+              (context, value, _) => WordHuntGameScreen(
+                relationshipId: wordHuntRelationship,
+                sessionId: value.sessionId,
+              ),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pumpAndSettle();
+  return handed;
+}

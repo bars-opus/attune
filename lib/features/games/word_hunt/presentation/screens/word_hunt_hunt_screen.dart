@@ -355,8 +355,10 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
   bool get _stopTakesTouch => !widget.stopping && !_finding && !_over;
 
   String? get _line {
-    if (_over) return WordHuntStrings.timeUp;
+    // A stop the player has just asked for that failed outranks the clock,
+    // which already reads 0:00.
     if (widget.stopFailed) return GameStrings.notThrough;
+    if (_over) return WordHuntStrings.timeUp;
     if (_guess.failed) return WordHuntStrings.guessFailed;
     return null;
   }
