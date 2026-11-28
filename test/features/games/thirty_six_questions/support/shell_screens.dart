@@ -136,6 +136,8 @@ Future<void> openThirtySixChapter(
 }) async {
   await tester.tap(find.text('open the chapter'));
   await tester.pump();
+  // The gate asks for its read after its first frame.
+  await tester.pump();
   live?.fire();
   await tester.pumpAndSettle();
 }

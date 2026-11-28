@@ -691,6 +691,8 @@ void main() {
           overrides: routerOverrides(extra: [thirtySixVisitOn('r1')]),
         ),
       );
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       live.fire();
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

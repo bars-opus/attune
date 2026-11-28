@@ -484,19 +484,6 @@ void main() {
   });
 }
 
-/// Takes [shown] away inside the frame about to be drawn: from a post-frame
-/// callback added before that frame, so it runs ahead of every callback the
-/// frame itself adds, and with the tree rebuilt and finalized at once, so a
-/// widget the frame drew is gone before its own callbacks run.
-void goneBeforeTheFrameEnds(WidgetTester tester, ValueNotifier<bool> shown) {
-  tester.binding.addPostFrameCallback((_) {
-    shown.value = false;
-    final owner = tester.binding.buildOwner!;
-    owner.buildScope(tester.binding.rootElement!);
-    owner.finalizeTree();
-  });
-}
-
 /// How often the probe has been built.
 var probeBuilds = 0;
 

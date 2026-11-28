@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_answer_draft.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_history_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_reveal_screen.dart';
@@ -142,6 +143,8 @@ void main() {
       await tester.tap(find.text(openLabel));
       await tester.pump();
     }
+    // The gate asks for its read after its first frame.
+    await tester.pump();
     live.fire();
     await tester.pumpAndSettle();
   }
@@ -161,6 +164,8 @@ void main() {
       await tester.tap(find.text(openYourJourneyLabel));
       await tester.pump();
     }
+    // The gate asks for its read after its first frame.
+    await tester.pump();
     // As on a phone: the couple's events speak just after Your journey's
     // opening read.
     journey.event();
@@ -358,6 +363,8 @@ void main() {
     await tester.tap(find.text(openOpenerLabel));
     await tester.pumpAndSettle();
     await tester.tap(find.text(openLabel));
+    await tester.pump();
+    // The gate asks for its read after its first frame.
     await tester.pump();
     live.fire();
     await tester.pumpAndSettle();
@@ -729,6 +736,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(openYourJourneyLabel));
       await tester.pump();
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       journey.event();
       await tester.pumpAndSettle();
       expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
@@ -952,6 +961,69 @@ void main() {
       await tester.tap(find.text(GameStrings.tryAgain));
       await tester.pumpAndSettle();
       expect(find.text('This journey has ended'), findsOneWidget);
+    });
+
+    testWidgets('ended from Your journey with nowhere to go back to, and the '
+        'session event\'s re-read failing while the end\'s is still out: '
+        'the error with Try again, never quiet rows', (tester) async {
+      inPlay();
+      calls.snapshots['s1'] = thirtySixSnapshot(
+        status: 'completed',
+        mine: 12,
+        revealed: 12,
+      );
+      final heldCompleted = Completer<void>();
+      final asked = stubEnd(
+        then: () {
+          journey.journey = thirtySixJourneyWith(
+            completed: 1,
+            status: 'abandoned',
+          );
+          journey.chapters = [
+            thirtySixJourneySession('s1', 1, 'completed'),
+            thirtySixJourneySession('s2', 2, 'abandoned'),
+          ];
+          journey.holdCompleted = heldCompleted;
+        },
+      );
+      await pumpJourney(tester, opener: false);
+
+      await leaveGame(tester);
+      await tester.tap(find.text('End journey'));
+      await tester.pumpAndSettle();
+      expect(asked.value, 1);
+      // The journey and its chapters are back; the third read is out, and
+      // nothing takes a tap meanwhile.
+      expect(find.text('This journey has ended'), findsOneWidget);
+
+      // The end changes the couple's sessions: their event comes, and this
+      // time the journey and the chapters do not read.
+      journey.holdCompleted = null;
+      journey.failReads = 1;
+      journey.failChapters = 1;
+      final journeyReads = journey.journeyReads.length;
+      final chapterReads = journey.chapterReads;
+      journey.event();
+      await tester.pumpAndSettle();
+      heldCompleted.complete();
+      await tester.pumpAndSettle();
+      // The event landed: both were read again, and both failed.
+      expect(journey.journeyReads.length, journeyReads + 1);
+      expect(journey.chapterReads, chapterReads + 1);
+      expect(journey.failReads, 0);
+      expect(journey.failChapters, 0);
+      expect(find.text(GameStrings.somethingWentWrong), findsOneWidget);
+      expect(find.text(GameStrings.tryAgain), findsOneWidget);
+
+      await tester.tap(find.text(GameStrings.tryAgain));
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.somethingWentWrong), findsNothing);
+      expect(find.text('This journey has ended'), findsOneWidget);
+      // The rows take a tap again.
+      await tester.tap(find.text('View'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixChapterHistoryScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }

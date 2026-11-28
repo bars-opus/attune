@@ -121,6 +121,11 @@ void main() {
   ]) async {
     await tester.tap(find.text(label));
     await tester.pump();
+    // The older route's door hands over to the session router after its
+    // first frame.
+    if (label == openOldRouteLabel) await tester.pump();
+    // The gate asks for its read after its first frame.
+    await tester.pump();
     live.fire();
     await tester.pumpAndSettle();
   }
@@ -250,10 +255,18 @@ void main() {
         then: () => calls.hold = reread,
       );
       await pumpApp(tester);
+      final readsBefore = calls.reads.length;
       await tester.tap(find.text(openChapterLabel));
       await tester.pump();
+      // The gate asks for its read after its first frame: the first event
+      // lands while that opening read is out.
+      await tester.pump();
+      final readsAtOpen = calls.reads.length;
+      expect(readsAtOpen, readsBefore + 1);
       live.fire();
       await tester.pump();
+      // It landed: the chapter was read again.
+      expect(calls.reads.length, greaterThan(readsAtOpen));
       live.fire();
       await tester.pumpAndSettle();
       // Closing: the loading mark, and one close however often it is read.
@@ -336,6 +349,8 @@ void main() {
       final closes = endOf(then: () => calls.hold = reread);
       await pumpApp(tester);
       await tester.tap(find.text(openChapterLabel));
+      await tester.pump();
+      // The gate asks for its read after its first frame.
       await tester.pump();
       live.fire();
       // Settles with the chapter's re-read still out.

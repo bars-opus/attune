@@ -182,6 +182,8 @@ void main() {
     // A read held until the test lets it land; null: answered at once.
     Completer<void>? holdSession;
     late StreamController<void> live;
+    // The channel's subscription has been acknowledged.
+    late bool subscribed;
 
     setUp(() {
       round = 3;
@@ -192,6 +194,7 @@ void main() {
       readsFail = false;
       holdSession = null;
       live = StreamController<void>.broadcast();
+      subscribed = false;
     });
     tearDown(() => live.close());
 
@@ -226,6 +229,14 @@ void main() {
             ...roundOverrides(calls, repository: repository),
             truthOrDareSessionProvider.overrideWith((_, __) async {
               sessionReads++;
+              // The channel's subscription is a round trip: as on a phone,
+              // its acknowledgement arrives once the screen has asked for
+              // its read (the gate asks after its first frame), while that
+              // read is out.
+              if (!subscribed) {
+                subscribed = true;
+                live.add(null);
+              }
               final hold = holdSession;
               if (hold != null) await hold.future;
               if (readsFail) throw Exception('offline');
@@ -240,12 +251,10 @@ void main() {
               return rounds;
             }),
             // As production, and not dropped when the screen goes: one emit
-            // when the channel subscribes, then one per change, none of
-            // which reaches a screen that is not there.
-            gameSessionLiveProvider.overrideWith((_, __) async* {
-              yield null;
-              yield* live.stream;
-            }),
+            // when the channel subscribes (sent with the first read, above),
+            // then one per change, none of which reaches a screen that is
+            // not there.
+            gameSessionLiveProvider.overrideWith((_, __) => live.stream),
           ],
         ),
       );

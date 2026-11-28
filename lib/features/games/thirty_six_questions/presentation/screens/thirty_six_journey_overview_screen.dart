@@ -194,20 +194,27 @@ class _ThirtySixJourneyOverviewScreenState
             icon: Icons.lock_outline_rounded,
             title: GameStrings.signInToContinue,
           ),
-      error:
-          (_, retry, busy) => ThirtySixStatusScreen(
-            icon: Icons.cloud_off_rounded,
-            title: GameStrings.somethingWentWrong,
-            actionLabel: GameStrings.tryAgain,
-            onAction: retry,
-            busy: busy,
-          ),
+      error: (_, retry, busy) => _failed(retry, busy),
       builder: (_, gate) => _gated(gate, partnerName),
     );
   }
 
+  /// The error with Try again.
+  Widget _failed(VoidCallback retry, bool busy) => ThirtySixStatusScreen(
+    icon: Icons.cloud_off_rounded,
+    title: GameStrings.somethingWentWrong,
+    actionLabel: GameStrings.tryAgain,
+    onAction: retry,
+    busy: busy,
+  );
+
   Widget _gated(GameGate gate, String? partnerName) {
     final journeyId = widget.journeyId;
+    // Asked for together: each read below is first watched inside the
+    // data of the one above it, and a read nobody watches is not started,
+    // so the opening would otherwise wait for them one after another.
+    gate.watch(journeyChaptersProvider(journeyId));
+    gate.watch(thirtySixCompletedChaptersProvider(journeyId));
     return gate.when(
       thirtySixJourneyProvider(journeyId),
       data:
@@ -239,12 +246,19 @@ class _ThirtySixJourneyOverviewScreenState
     final journeyId = widget.journeyId;
     // Ended from here: quiet until every read is back with data.
     if (_ending) {
-      final rereading = [
+      final reads = [
         gate.watch(thirtySixJourneyProvider(journeyId)),
         gate.watch(journeyChaptersProvider(journeyId)),
         gate.watch(thirtySixCompletedChaptersProvider(journeyId)),
-      ].any(gameRereading);
-      if (!rereading) _ending = false;
+      ];
+      // A read that fails while the end's re-reads land (a session event
+      // dropped them again) is kept on screen by the gate, as a refresh
+      // the player did not cause: here it is the error with Try again, or
+      // the rows would stay quiet with nothing to bring them back.
+      if (reads.any((read) => read.hasError)) {
+        return _failed(gate.retry, reads.any((read) => read.isLoading));
+      }
+      if (!reads.any(gameRereading)) _ending = false;
     }
 
     if (journey == null) {

@@ -559,6 +559,50 @@ void main() {
     expect(find.text('error'), findsNothing);
   });
 
+  testWidgets('a live event while the opening read is out: read again, '
+      'loading until the later read, and only its answer drawn', (
+    tester,
+  ) async {
+    final drawn = <String>[];
+    final held = Completer<void>();
+    hold = held;
+    await pumpGate(
+      tester,
+      builder: (context, gate) {
+        return gate.when(
+          first,
+          data: (value) {
+            drawn.add(value);
+            return Text(value);
+          },
+        );
+      },
+    );
+    // The frame that asks for the read.
+    await tester.pump();
+    expect(reads, 1);
+    expect(find.text('loading'), findsOneWidget);
+
+    // The partner moves while that read is out.
+    answer = 'two';
+    hold = null;
+    live.fire();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    // It landed: read again.
+    expect(reads, 2);
+    await tester.pumpAndSettle();
+    expect(find.text('two'), findsOneWidget);
+
+    // The opening read lands late, and changes nothing.
+    held.complete();
+    await tester.pumpAndSettle();
+    expect(drawn, isNotEmpty);
+    expect(drawn.toSet(), {'two'});
+    expect(find.text('two'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('gone before its first frame ended: nothing is dropped and '
       'nothing throws', (tester) async {
     shown.value = false;
@@ -615,18 +659,5 @@ void main() {
     expect(sessionEvents, greaterThan(0));
     expect(reads, 3);
     expect(find.text('two'), findsOneWidget);
-  });
-}
-
-/// Takes [shown] away inside the frame about to be drawn: from a post-frame
-/// callback added before that frame, so it runs ahead of every callback the
-/// frame itself adds, and with the tree rebuilt and finalized at once, so a
-/// widget put in by that frame is gone before its own callbacks run.
-void goneBeforeTheFrameEnds(WidgetTester tester, ValueNotifier<bool> shown) {
-  tester.binding.addPostFrameCallback((_) {
-    shown.value = false;
-    final owner = tester.binding.buildOwner!;
-    owner.buildScope(tester.binding.rootElement!);
-    owner.finalizeTree();
   });
 }

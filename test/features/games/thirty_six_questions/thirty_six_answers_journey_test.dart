@@ -574,6 +574,8 @@ void main() {
           ],
         ),
       );
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       live.fire();
       await tester.pumpAndSettle();
       expect(find.byTooltip(binTooltip), findsWidgets);
@@ -1403,6 +1405,37 @@ void main() {
       expect(journey.journeyReads.length, reads + 2);
       expect(find.text(GameStrings.somethingWentWrong), findsNothing);
       expect(find.text('Chapter 2 of 3'), findsOneWidget);
+    });
+
+    testWidgets('opened, it asks for its three reads together, not one after '
+        'another', (tester) async {
+      betweenChapters();
+      final held = Completer<void>();
+      journey.hold = held;
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        thirtySixJourneyApp(
+          prefs: await testPrefs(),
+          overrides: overrides(),
+          opener: false,
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      // The journey read is out and held: the other two are out with it.
+      expect(journey.journeyReads, hasLength(1));
+      expect(find.byType(ThirtySixLoadingScreen), findsOneWidget);
+      expect(journey.chapterReads, 1);
+      expect(journey.completedReads, 1);
+
+      journey.hold = null;
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter 2 of 3'), findsOneWidget);
+      // Each asked once.
+      expect(journey.journeyReads, hasLength(1));
+      expect(journey.chapterReads, 1);
+      expect(journey.completedReads, 1);
     });
 
     testWidgets('a journey that cannot be read says so plainly, and Try '

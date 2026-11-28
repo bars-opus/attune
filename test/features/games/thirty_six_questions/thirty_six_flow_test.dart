@@ -77,6 +77,8 @@ void main() {
         ],
       ),
     );
+    // The gate asks for its read after its first frame.
+    await tester.pump();
     // As on a phone: the live channel speaks just after the opening read.
     live.fire();
     await tester.pumpAndSettle();

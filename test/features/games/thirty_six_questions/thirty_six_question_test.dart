@@ -134,6 +134,8 @@ void main() {
         overrides: overrides(partnerName: partnerName, locale: locale),
       ),
     );
+    // The gate asks for its read after its first frame.
+    await tester.pump();
     // As on a phone: the live channel speaks just after the opening read.
     live.fire();
     await tester.pumpAndSettle();
@@ -443,6 +445,8 @@ void main() {
           home: _still(router()),
         ),
       );
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       live.fire();
       await tester.pumpAndSettle();
       expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
@@ -1307,6 +1311,8 @@ void main() {
           ],
         ),
       );
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       live.fire();
       await tester.pumpAndSettle();
       expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
@@ -1375,6 +1381,8 @@ void main() {
       );
       Future<void> open() async {
         await tester.pumpWidget(host(router()));
+        // The gate asks for its read after its first frame.
+        await tester.pump();
         live.fire();
         await tester.pumpAndSettle();
         expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
@@ -1498,6 +1506,8 @@ void main() {
           ],
         ),
       );
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       live.fire();
       await tester.pumpAndSettle();
       expect(find.text('Question 5?'), findsOneWidget);
@@ -1532,6 +1542,8 @@ void main() {
           ],
         ),
       );
+      // The gate asks for its read after its first frame.
+      await tester.pump();
       live.fire();
       await tester.pumpAndSettle();
       final soFar = tester.widget<GameSecondaryButton>(

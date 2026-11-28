@@ -24,15 +24,18 @@ import '../../platform/support/route_recorder.dart';
 ///
 /// [journey] answers each read of the journey (none: not found); [chapters]
 /// and [completed] the other two. [failReads] journey reads fail before one
-/// goes through; while [hold] is set, a journey read waits for it. Close it
-/// in a tear-down.
+/// goes through, and [failChapters] chapters reads; while [hold] is set, a
+/// journey read waits for it, and while [holdCompleted] is set, a read of
+/// the completed sessions. Close it in a tear-down.
 class FakeThirtySixJourneyReads {
   ThirtySixQuestionJourney? journey = thirtySixJourneyWith();
   List<ThirtySixQuestionChapter> chapters = const [];
   Map<int, String> completed = const {};
 
   int failReads = 0;
+  int failChapters = 0;
   Completer<void>? hold;
+  Completer<void>? holdCompleted;
 
   /// Every journey read, in order; and how many of the other two.
   final List<String> journeyReads = [];
@@ -60,10 +63,16 @@ class FakeThirtySixJourneyReads {
     }),
     journeyChaptersProvider.overrideWith((ref, journeyId) async {
       chapterReads++;
+      if (failChapters > 0) {
+        failChapters--;
+        throw Exception('network down');
+      }
       return chapters;
     }),
     thirtySixCompletedChaptersProvider.overrideWith((ref, journeyId) async {
       completedReads++;
+      final held = holdCompleted;
+      if (held != null) await held.future;
       return completed;
     }),
     hub.gameSessionEventsProvider.overrideWith((ref) => _events.stream),

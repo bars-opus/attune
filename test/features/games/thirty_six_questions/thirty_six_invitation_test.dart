@@ -98,6 +98,8 @@ void main() {
     await tester.pumpWidget(
       await host(thirtySixRouter(), partnerName: partnerName),
     );
+    // The gate asks for its read after its first frame.
+    await tester.pump();
     // As on a phone: the live channel speaks just after the opening read.
     live.fire();
     await tester.pumpAndSettle();
@@ -498,6 +500,8 @@ void main() {
       container.read(thirtySixJoinFailedProvider('s1').notifier).state = true;
 
       await tester.tap(find.text('open the chapter'));
+      await tester.pump();
+      // The gate asks for its read after its first frame.
       await tester.pump();
       live.fire();
       // From the first frame the invitation is drawn in.

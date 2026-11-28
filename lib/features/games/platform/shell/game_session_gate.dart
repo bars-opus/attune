@@ -58,9 +58,10 @@ bool gameRereading(AsyncValue<Object?> read) => read.isLoading || read.hasError;
 ///   marked to build in the middle of a build), and draws [loading] in
 ///   that frame without calling [builder]: nothing is watched before it
 ///   has been dropped.
-/// - On every live event of the session it drops [reads] again; while that
-///   is read, the screen stays, and if it fails, the screen stays with
-///   whatever was typed into it.
+/// - On each change of the session's live events -- or of [live] when
+///   given -- it drops [reads] again; while that is read, the screen
+///   stays, and if it fails, the screen stays with whatever was typed into
+///   it.
 /// - After [markGameWriteLanded], a re-read that fails is [error] with Try
 ///   again, never the screen the write was made from with its controls
 ///   given back.
