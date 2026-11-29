@@ -7,8 +7,6 @@ import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
-import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_board.dart'
-    as old;
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_geometry.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_tile_board.dart';
 import 'package:flutter/foundation.dart';
@@ -358,10 +356,6 @@ void main() {
       ),
       offsetMoreOrLessEquals(const Offset(71.336, 29.46125)),
     );
-    // The old board still reaches the same functions through its export.
-    expect(old.snakesCellCentre(37, size), snakesCellCentre(37, size));
-    expect(old.kSnakesCells, 100);
-    expect(old.kSnakesPerRow, 10);
 
     // Each square's face is the one its centre falls in, by the face formula.
     for (final (square, row, col) in [
