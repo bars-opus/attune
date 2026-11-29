@@ -15,6 +15,7 @@ import 'package:attune/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:attune/features/games/invites/presentation/game_composer_bar.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
+import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
 import 'package:attune/features/games/presentation/widgets/game_trail_line.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -143,7 +144,12 @@ Future<Map<String, double>> _overflowsAt(
       ),
     );
     await settle(t, const Duration(milliseconds: 500));
+    // What is measured was built: the two game cards and the trail line at
+    // the top; the staged game, last in the list, once scrolled to.
+    expect(find.byType(GameMessageBubble), findsNWidgets(2));
+    expect(find.byType(GameTrailLine), findsOneWidget);
     await scrollToEnd(t);
+    expect(find.byType(GameComposerBar), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     await settle(t, const Duration(seconds: 1));
   }).then((list) {

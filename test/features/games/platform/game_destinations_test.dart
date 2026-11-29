@@ -10,58 +10,131 @@ import 'package:go_router/go_router.dart';
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
 
+/// What a pushed page received, channel by channel: the route's name, its
+/// path parameters, its query parameters and its `extra`.
+typedef _Opened =
+    ({
+      String name,
+      Map<String, String> path,
+      Map<String, String> query,
+      Object? extra,
+    });
+
 /// What each destination opens, with a session (`s1`) and without, as the
-/// chat's cards opened it before the routes moved into Games. Null: nothing
-/// opens (the page under is still in front).
-const Map<ChatGameDestination, ({String? withSession, String? without})>
+/// chat's cards opened it before the routes moved into Games (written from
+/// chat_screen.dart at 4656161e): the route, and which of the path, the query
+/// and `extra` carries the relationship (`r1`) and the session. Every channel
+/// is given whole, so a value in the wrong one fails. Null: nothing opens
+/// (the page under is still in front).
+const Map<ChatGameDestination, ({_Opened? withSession, _Opened? without})>
 _opens = {
   ChatGameDestination.thisOrThat: (
-    withSession: 'opened:thisOrThatSessionRouter:s1',
-    without: 'opened:gameLanding:this_or_that',
+    withSession: (
+      name: 'thisOrThatSessionRouter',
+      path: {},
+      query: {},
+      extra: 's1',
+    ),
+    without: (
+      name: 'gameLanding',
+      path: {'gameType': 'this_or_that'},
+      query: {},
+      extra: null,
+    ),
   ),
   ChatGameDestination.truthOrDare: (
-    withSession: 'opened:truthOrDareSessionRouter:s1',
-    without: 'opened:gameLanding:truth_or_dare',
+    withSession: (
+      name: 'truthOrDareSessionRouter',
+      path: {},
+      query: {},
+      extra: 's1',
+    ),
+    without: (
+      name: 'gameLanding',
+      path: {'gameType': 'truth_or_dare'},
+      query: {},
+      extra: null,
+    ),
   ),
   ChatGameDestination.thirtySixQuestions: (
-    withSession: 'opened:thirtySixSession:s1',
-    without: 'opened:gameLanding:36_questions',
+    withSession: (name: 'thirtySixSession', path: {}, query: {}, extra: 's1'),
+    without: (
+      name: 'gameLanding',
+      path: {'gameType': '36_questions'},
+      query: {},
+      extra: null,
+    ),
   ),
   ChatGameDestination.snakesAndLadders: (
-    withSession: 'opened:snakesGame:r1:s1',
-    without: 'opened:gameLanding:snakes_and_ladders',
+    withSession: (
+      name: 'snakesGame',
+      path: {'relationshipId': 'r1'},
+      query: {'session': 's1'},
+      extra: null,
+    ),
+    without: (
+      name: 'gameLanding',
+      path: {'gameType': 'snakes_and_ladders'},
+      query: {},
+      extra: null,
+    ),
   ),
   ChatGameDestination.wordHunt: (
-    withSession: 'opened:wordHuntGame:r1:s1',
-    without: 'opened:gameLanding:word_hunt',
+    withSession: (
+      name: 'wordHuntGame',
+      path: {'relationshipId': 'r1'},
+      query: {'session': 's1'},
+      extra: null,
+    ),
+    without: (
+      name: 'gameLanding',
+      path: {'gameType': 'word_hunt'},
+      query: {},
+      extra: null,
+    ),
   ),
   ChatGameDestination.mirror: (
-    withSession: 'opened:mirrorGame:',
-    without: 'opened:mirrorGame:',
+    withSession: (name: 'mirrorGame', path: {}, query: {}, extra: null),
+    without: (name: 'mirrorGame', path: {}, query: {}, extra: null),
   ),
   ChatGameDestination.slidingScale: (
-    withSession: 'opened:slidingScaleGame:',
-    without: 'opened:slidingScaleGame:',
+    withSession: (name: 'slidingScaleGame', path: {}, query: {}, extra: null),
+    without: (name: 'slidingScaleGame', path: {}, query: {}, extra: null),
   ),
   ChatGameDestination.scenario: (
-    withSession: 'opened:scenarioGame:',
-    without: 'opened:scenarioGame:',
+    withSession: (name: 'scenarioGame', path: {}, query: {}, extra: null),
+    without: (name: 'scenarioGame', path: {}, query: {}, extra: null),
   ),
   ChatGameDestination.loveMap: (
-    withSession: 'opened:loveMap:',
-    without: 'opened:loveMap:',
+    withSession: (name: 'loveMap', path: {}, query: {}, extra: null),
+    without: (name: 'loveMap', path: {}, query: {}, extra: null),
   ),
   ChatGameDestination.paintBall: (
-    withSession: 'opened:paintBallLobby:r1',
-    without: 'opened:paintBallLobby:r1',
+    withSession: (
+      name: 'paintBallLobby',
+      path: {'relationshipId': 'r1'},
+      query: {},
+      extra: null,
+    ),
+    without: (
+      name: 'paintBallLobby',
+      path: {'relationshipId': 'r1'},
+      query: {},
+      extra: null,
+    ),
   ),
   ChatGameDestination.dotsAndBoxesPrototype: (
-    withSession: 'opened:dotsBoxesPrototype:',
-    without: 'opened:dotsBoxesPrototype:',
+    withSession: (name: 'dotsBoxesPrototype', path: {}, query: {}, extra: null),
+    without: (name: 'dotsBoxesPrototype', path: {}, query: {}, extra: null),
   ),
   ChatGameDestination.constellationPrototype: (
-    withSession: 'opened:constellationPrototype:',
-    without: 'opened:constellationPrototype:',
+    withSession: (
+      name: 'constellationPrototype',
+      path: {},
+      query: {},
+      extra: null,
+    ),
+    without: (name: 'constellationPrototype', path: {}, query: {}, extra: null),
   ),
   ChatGameDestination.neverHaveIEver: (withSession: null, without: null),
 };
@@ -81,23 +154,47 @@ const Map<String, IconData> _iconByType = {
   'word_hunt': Icons.grid_on_outlined,
 };
 
-/// A stand-in for a route [openGameRoute] pushes: `opened:<name>:<detail>`,
-/// the detail being the relationship, the `session` query and the extra,
-/// those present, joined by `:`.
+/// [opened]'s channels, each named: how a stand-in shows what it received.
+String _channels(_Opened opened) =>
+    'path=${opened.path};query=${opened.query};extra=${opened.extra}';
+
+/// A stand-in for a route [openGameRoute] pushes: `opened:<name>:` and what
+/// it received, by channel (see [_channels]).
 GoRoute _standIn(String name, String path) => GoRoute(
   path: path,
   name: name,
   builder: (context, state) {
-    final detail = [
-      state.pathParameters['relationshipId'],
-      state.uri.queryParameters['session'],
-      state.extra?.toString(),
-    ].whereType<String>().where((part) => part.isNotEmpty).join(':');
-    return Scaffold(body: Center(child: Text('opened:$name:$detail')));
+    final received = _channels((
+      name: name,
+      path: state.pathParameters,
+      query: state.uri.queryParameters,
+      extra: state.extra,
+    ));
+    return Scaffold(body: Center(child: Text('opened:$name:$received')));
   },
 );
 
-/// Paint Ball's lobby, stood in: it closes with the exit it is told.
+/// The page in front, as the router holds it: its route's name and what it
+/// was pushed with, by channel. Read for every route, the shared stand-ins of
+/// route_recorder.dart (which merge their details into one string) included.
+_Opened? _front(BuildContext context) {
+  final top = GoRouter.of(context).routerDelegate.currentConfiguration.last;
+  if (top is! ImperativeRouteMatch) return null;
+  final pushed = top.matches;
+  return (
+    name: (top.route as GoRoute).name!,
+    path: pushed.pathParameters,
+    query: pushed.uri.queryParameters,
+    extra: pushed.extra,
+  );
+}
+
+/// What the Paint Ball lobby's stand-in shows, opened for `r1`.
+const String _lobbyForR1 =
+    'opened:paintBallLobby:path={relationshipId: r1};query={};extra=null';
+
+/// Paint Ball's lobby, stood in: it shows what it received, by channel, and
+/// closes with the exit it is told.
 GoRoute _paintBallLobby() => GoRoute(
   path: '/stand-in/paint-ball/lobby/:relationshipId',
   name: 'paintBallLobby',
@@ -107,7 +204,7 @@ GoRoute _paintBallLobby() => GoRoute(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'opened:paintBallLobby:${state.pathParameters['relationshipId']}',
+              'opened:paintBallLobby:${_channels((name: 'paintBallLobby', path: state.pathParameters, query: state.uri.queryParameters, extra: state.extra))}',
             ),
             TextButton(
               onPressed: () => context.pop(PaintBallExitAction.openGames),
@@ -202,11 +299,32 @@ void main() {
           final expected = sessionId == null ? row.without : row.withSession;
           if (expected == null) {
             expect(find.textContaining('opened:'), findsNothing, reason: why);
+            expect(_front(home), isNull, reason: why);
             // Positive control: the page under is still in front.
             expect(find.text('home'), findsOneWidget, reason: why);
           } else {
-            expect(find.text(expected), findsOneWidget, reason: why);
+            final front = _front(home);
+            expect(front?.name, expected.name, reason: why);
+            expect(front?.path, expected.path, reason: why);
+            expect(front?.query, expected.query, reason: why);
+            expect(front?.extra, expected.extra, reason: why);
+            // The page was built: one stand-in, the expected one.
+            expect(
+              find.textContaining('opened:${expected.name}:'),
+              findsOneWidget,
+              reason: why,
+            );
             expect(find.textContaining('opened:'), findsOneWidget, reason: why);
+            // A stand-in of this file shows what it received, by channel.
+            if (_routes.any(
+              (route) => route is GoRoute && route.name == expected.name,
+            )) {
+              expect(
+                find.text('opened:${expected.name}:${_channels(expected)}'),
+                findsOneWidget,
+                reason: why,
+              );
+            }
           }
           // A fresh router for the next row.
           await tester.pumpWidget(const SizedBox());
@@ -240,7 +358,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('opened:paintBallLobby:r1'), findsOneWidget);
+      expect(find.text(_lobbyForR1), findsOneWidget);
 
       await tester.tap(find.text('exit:games'));
       await tester.pumpAndSettle();
@@ -293,7 +411,7 @@ void main() {
 
       // The lobby closed and opened again: one lobby, over home.
       expect(tester.takeException(), isNull);
-      expect(find.text('opened:paintBallLobby:r1'), findsOneWidget);
+      expect(find.text(_lobbyForR1), findsOneWidget);
       expect(_pages(home), [null, 'paintBallLobby']);
 
       // Back to the chat from the second lobby: home, and nothing else opens.

@@ -22,18 +22,6 @@ enum ChatGameDestination {
   loveMap,
 }
 
-/// The destination that resumes an in-progress session of [gameType].
-///
-/// game_sessions rows carry a game_type; the sheet's active list has to
-/// turn that back into somewhere to navigate. Every destination here
-/// resumes rather than restarts: the session games' createSession returns
-/// the existing session and the flow opens at the first unanswered round,
-/// 36 Questions has its own resume-or-start entry, and Paint Ball's lobby
-/// picks up the open match.
-///
-/// Returns null for a type with nowhere to go, so an unknown or retired
-/// game_type renders as a non-tappable row instead of crashing on a route
-/// name that does not exist.
 /// The game_type behind a catalogue destination.
 ///
 /// The catalogue is keyed by destination and the art by game_type, so one
@@ -58,6 +46,18 @@ String? chatGameTypeForDestination(ChatGameDestination destination) {
   return null;
 }
 
+/// The destination that resumes an in-progress session of [gameType].
+///
+/// game_sessions rows carry a game_type; a chat card, an In play row
+/// and a notification have to turn that back into somewhere to navigate.
+/// Every destination here resumes rather than restarts: the session games' createSession returns
+/// the existing session and the flow opens at the first unanswered round,
+/// 36 Questions has its own resume-or-start entry, and Paint Ball's lobby
+/// picks up the open match.
+///
+/// Returns null for a type with nowhere to go, so an unknown or retired
+/// game_type renders as a non-tappable row instead of crashing on a route
+/// name that does not exist.
 ChatGameDestination? chatGameDestinationForType(String gameType) {
   const byType = {
     'this_or_that': ChatGameDestination.thisOrThat,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
@@ -17,7 +18,6 @@ import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_tap_guard.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
-import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

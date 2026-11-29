@@ -159,9 +159,10 @@ const _chatGamesImports = [
 
 /// Fix round 1 (review I#2): the Games use sites in the chat, as code
 /// (whitespace-insensitive, so a reflow alone doesn't trip it). Spec 1.5:
-/// chat_screen.dart's composer entry point (`showGames: true`, ~:2137) and
-/// sheet (~:5189), the staged game above the composer, the game card tap,
-/// ChatTextField's Games parameters, and message_bubble's game bubbles.
+/// chat_screen.dart's composer entry point (`showGames: true`, ~:2137),
+/// the staged game above the composer, the game card tap (routed through
+/// Games' game_destinations.dart), ChatTextField's Games parameters, and
+/// message_bubble's game bubbles.
 const _gamesUseSites = <String, List<String>>{
   'lib/features/chat/presentation/screens/chat_screen.dart': [
     'void _openGames() {',
