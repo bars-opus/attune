@@ -934,7 +934,16 @@ BEGIN
   IF (SELECT count(*) FROM pg_temp.turn_rows(sid)) <> n_before THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (14): an outsider or a NULL recipient added a row';
   END IF;
-  -- Control: the same call for a member queues (it replaces the older one).
+  -- Never the actor: b (auth.uid() = b) asking for a push to b queues nothing.
+  PERFORM public.game_queue_turn_push(sid, b, 'turn');
+  IF EXISTS (SELECT 1 FROM pg_temp.turn_rows(sid) WHERE user_id = b) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): a push was queued for the actor (b asked for a push to b)';
+  END IF;
+  IF (SELECT count(*) FROM pg_temp.turn_rows(sid)) <> n_before THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): a push to the actor added a row';
+  END IF;
+  -- Control for all three: the same call, as b, for a member who is not
+  -- the actor queues one (it replaces the older one).
   PERFORM public.game_queue_turn_push(sid, a, 'turn');
   IF (SELECT count(*) FROM pg_temp.turn_rows(sid)) <> n_before + 1 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (14 control): a member''s push was not queued';

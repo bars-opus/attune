@@ -77,6 +77,10 @@
 -- game_type_display_name are not restated, and no existing function is.
 -- Every function here is new and runs with search_path = '': every name is
 -- schema-qualified. None is callable by anon or authenticated.
+--
+-- LOCK ORDER, everywhere: the session's game_sessions row (FOR UPDATE), then
+-- the queue. The helper and the cancel each take that row lock first, so at
+-- most one push is pending per session whoever calls them.
 
 -- Finds a session's pending game pushes for the cancel below.
 CREATE INDEX IF NOT EXISTS idx_scheduled_notifications_pending_game_turn
@@ -91,6 +95,8 @@ LANGUAGE sql
 SECURITY DEFINER
 SET search_path = ''
 AS $$
+  -- The session's row first, then the queue (the lock order above).
+  SELECT 1 FROM public.game_sessions WHERE id = p_session_id FOR UPDATE;
   UPDATE public.scheduled_notifications
      SET status = 'cancelled', source_key = NULL, last_error = 'game_moved', updated_at = now()
    WHERE status = 'pending'
@@ -124,11 +130,12 @@ BEGIN
     RAISE EXCEPTION 'game_push: unknown kind %', p_kind;
   END IF;
 
-  -- 2
+  -- 2 (this read takes the session's row lock, before the queue is touched)
   SELECT s.game_type, s.status, s.relationship_id
     INTO v_game_type, v_status, v_relationship_id
     FROM public.game_sessions s
-   WHERE s.id = p_session_id;
+   WHERE s.id = p_session_id
+     FOR UPDATE;
   IF NOT FOUND THEN
     RETURN;
   END IF;
