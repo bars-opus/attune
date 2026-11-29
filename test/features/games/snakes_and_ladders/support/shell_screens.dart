@@ -398,7 +398,14 @@ GameShellScreen snakesPlayAgainFailed({String? partnerName = 'Ama'}) =>
 Map<String, GameShellScreen> snakesRouterScreens({
   String? partnerName = 'Ama',
 }) => {
-  'sign_in': snakesRouterScreen(snakesMyTurn, signedIn: null),
+  'sign_in': snakesRouterScreen(
+    snakesMyTurn,
+    signedIn: null,
+    then: (tester, gateway, live) async {
+      expect(find.text(GameStrings.signInToContinue), findsOneWidget);
+      expect(gateway.count('getState'), 0, reason: 'nothing is read');
+    },
+  ),
   'error': snakesRouterScreen(
     snakesMyTurn,
     arrange:
@@ -607,7 +614,13 @@ Map<String, GameShellScreen> snakesResultScreens({
 }) => {
   'result_mine': snakesRouterScreen(snakesIWon, partnerName: partnerName),
   'result_theirs': snakesRouterScreen(snakesTheyWon, partnerName: partnerName),
-  'result_over': snakesRouterScreen(snakesNobodyWon, partnerName: partnerName),
+  'result_over': snakesRouterScreen(
+    snakesNobodyWon,
+    partnerName: partnerName,
+    then: (tester, gateway, live) async {
+      expect(find.text(SnakesStrings.headlineOver), findsOneWidget);
+    },
+  ),
   'result_play_again_failed': snakesPlayAgainFailed(partnerName: partnerName),
 };
 

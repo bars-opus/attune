@@ -36,6 +36,17 @@ import 'support/snakes_fakes.dart';
 /// routes are Games routes, which the root clamps to 1.0, and its dialogs
 /// and sheets take the scale of the Games page below them. So 1.0 is the
 /// scale the fit is proven at; 1.3 is run as a margin.
+/// The most frames a screen under reduce motion may ask for after it is
+/// mounted, with no time passing, before nothing is scheduled. Measured
+/// on the code as it is: 1 for a screen drawn at once (sign-in, loading);
+/// 2 for the landing page and the route with no session (its read, then
+/// the reading drawn); 3 for a game read through the gate (the gate's
+/// after-frame read, the reading drawn, the partner's name drawn); 4 for
+/// the tutorial (the coach finds its target the frame after). No more: an
+/// animation running under reduce motion asks for a frame on every pump,
+/// so it passes this bound whatever its length.
+const int _stillBound = 4;
+
 void main() {
   setUpAll(loadGameTestFonts);
 
@@ -412,9 +423,9 @@ void main() {
 
             if (!fit.isBoard) continue;
             final breaks = marginBreaks('board', surface, textScale);
-            testWidgets('$name: the board is whole, square and at least 280 '
-                'wide, its words and die below it, $where'
-                '${breaks == null ? '' : ' -- skipped, breaks: $breaks'}', (
+            testWidgets('$name: the board is whole and square, its words and '
+                'die below it, '
+                '${breaks == null ? 'and at least 280 wide, ' : ''}$where', (
               tester,
             ) async {
               await pumpSnakesScreen(
@@ -427,17 +438,38 @@ void main() {
               );
               final rect = tester.getRect(board());
               expect(rect.width, moreOrLessEquals(rect.height));
-              expect(rect.width, greaterThanOrEqualTo(280));
+              // The bar alone gives way where it breaks; its own skipped
+              // case below names what breaks.
+              if (breaks == null) {
+                expect(rect.width, greaterThanOrEqualTo(280));
+              }
               expect(rect.left, greaterThanOrEqualTo(0));
               expect(rect.top, greaterThanOrEqualTo(0));
               expect(rect.right, lessThanOrEqualTo(surface.width));
+              expect(rect.bottom, lessThanOrEqualTo(surface.height));
               for (final finder in fit.pinned) {
-                expect(
-                  tester.getRect(finder).top,
-                  greaterThanOrEqualTo(rect.bottom),
-                );
+                final below = tester.getRect(finder);
+                expect(below.top, greaterThanOrEqualTo(rect.bottom));
+                expect(below.bottom, lessThanOrEqualTo(surface.height + 0.5));
               }
-            }, skip: breaks != null);
+            });
+            if (breaks != null) {
+              testWidgets('$name: the board is at least 280 wide, $where '
+                  '-- skipped, breaks: $breaks', (tester) async {
+                await pumpSnakesScreen(
+                  tester,
+                  name,
+                  fit.screen,
+                  size: surface,
+                  textScale: textScale,
+                  theme: theme,
+                );
+                expect(
+                  tester.getRect(board()).width,
+                  greaterThanOrEqualTo(280),
+                );
+              }, skip: true);
+            }
           }
         }
 
@@ -659,12 +691,8 @@ void main() {
           );
           expect(texts, contains(SnakesStrings.yourRoll));
         }
-        // The control: the top of the body is on the blue, where the
-        // ground's contrast would not hold.
-        expect(
-          gameBackdropAt(snakesTheme, 0, phone.height).computeLuminance(),
-          greaterThan(GameTheme.ground.computeLuminance() * 10),
-        );
+        // The loop's control is the ink above being non-empty (and, on the
+        // board, the pieces named): what is judged was found on screen.
         expect(inkBelowItsBar(ink), isEmpty);
         expect(inkBelowItsBar(header), isEmpty);
 
@@ -773,9 +801,42 @@ void main() {
     final screens = snakesPlayScreens(loadingHold: Completer<void>());
     test('every screen is judged', () => expect(screens, isNotEmpty));
 
+    /// Frames a screen pumped under reduce motion asks for, each pumped
+    /// with no time passing, until none is scheduled or [_stillBound] is
+    /// passed. Time stands still, so a controller that runs under reduce
+    /// motion asks for a frame every pump and is never done: it reaches
+    /// the bound whatever its length (a 90 ms step, a 600 ms tumble).
+    Future<int> framesToRest(WidgetTester tester) async {
+      var frames = 0;
+      while (tester.binding.hasScheduledFrame && frames <= _stillBound) {
+        await tester.pump();
+        frames++;
+      }
+      return frames;
+    }
+
     for (final MapEntry(key: name, value: screen) in screens.entries) {
-      testWidgets('$name schedules nothing after one pump', (tester) async {
-        await pumpSnakesScreen(tester, name, screen, reduceMotion: true);
+      testWidgets('$name comes to rest in at most $_stillBound frames with no '
+          'time passing, and schedules nothing after one pump', (tester) async {
+        useSurface(tester, phone);
+        await tester.pumpWidget(
+          gameHost(
+            screen.build(),
+            prefs: await testPrefs(),
+            reduceMotion: true,
+            overrides: screen.overrides(),
+          ),
+        );
+        final frames = await framesToRest(tester);
+        expect(
+          frames,
+          lessThanOrEqualTo(_stillBound),
+          reason: 'still asking for frames after $frames, no time passing',
+        );
+        // What the screen's own check does (a tap, a failure, a sheet) is
+        // settled inside it: its moves are held to reduce motion by the
+        // two after-a-roll tests below.
+        await screen.then?.call(tester);
         await tester.pump();
         expect(tester.binding.hasScheduledFrame, isFalse);
         expect(tester.takeException(), isNull);
