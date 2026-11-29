@@ -25,7 +25,10 @@
 --      is waited on: an answered card's reader (the member who is not its
 --      active_partner_id); a card not yet turned, its turn player (the
 --      inviter on odd rounds, the other on even, as the app decides it in
---      truth_or_dare_session_router_screen.dart).
+--      truth_or_dare_session_router_screen.dart). Only up to the last
+--      round: a game past total_rounds but still 'active' names nobody, as
+--      before (no such state is written today: the app completes the game
+--      in the same update that moves it past the last round).
 --   2. Word Hunt has no rounds, so the function answered no row. Now it
 --      answers (the viewer's attempt is over, false): the partner's side is
 --      always false, because the game does not tell a player whether the
@@ -43,21 +46,24 @@
 --      (This or That's own read already tells the partner that a pick
 --      exists: has_answer_a / has_answer_b). Kept by decision 43: the
 --      contract block this_or_that_one_picked failed before this file
---      ((false, false) to both, the picker included).
+--      ((false, false) to both, the picker included). The pick is read only
+--      when the session is a This or That game that is 'active': a session
+--      not in play answers what it answered before, and no other game's
+--      round is ever probed.
 --
 -- The source is the body's LAST definition, written under the name clients
 -- then called: 20260932210000_thirty_six_card_moves.sql:41-130 (the database
 -- holds that body byte for byte under the renamed name). Trap 2, the diff:
 --   diff <(sed -n '41,130p' supabase/migrations/20260932210000_thirty_six_card_moves.sql) \
---        <(sed -n '76,244p' supabase/migrations/20261201100060_whose_move_between_moves.sql)
+--        <(sed -n '81,256p' supabase/migrations/20261201100060_whose_move_between_moves.sql)
 --     1c1           the name line: session_game_round_state( becomes
 --                   session_game_round_state__ungated(
 --     14a15,25      ten declarations added (and one comment line)
 --     21a33,35      the first SELECT gains seven columns, on lines of their own
 --     22a37         its INTO gains the seven variables, on a line of its own
---     52a68,123     blocks 1 to 3 added after the open-turn block
---     69a141,144    the viewer's fourth shape (an OR EXISTS)
---     82a158,161    the partner's fourth shape (an OR EXISTS)
+--     52a68,126     blocks 1 to 3 added after the open-turn block
+--     69a144,149    the viewer's fourth shape (OR, for This or That in play, EXISTS)
+--     82a163,168    the partner's fourth shape (the same)
 -- Nothing is removed, changed or reordered: every other line is identical.
 -- The open-turn block (a turned Truth or Dare card), the last query's three
 -- existing shapes, the member check and the no-user return are as they were.
@@ -70,9 +76,8 @@
 -- primary key (session_id, user_id); a This or That session one EXISTS on
 -- game_session_rounds by (session_id, round_number) and, when it falls
 -- through to the last query, two EXISTS on this_or_that_round_answers by its
--- primary key (round_id, user_id). Every other game type pays the two
--- EXISTS of the fourth shape only, each a primary-key probe that finds
--- nothing.
+-- primary key (round_id, user_id). Every other game type, and a This or
+-- That session not in play, pays nothing more.
 CREATE OR REPLACE FUNCTION public.session_game_round_state__ungated(
   p_session_id uuid
 )
@@ -144,8 +149,11 @@ BEGIN
   -- of current_round names who is waited on: a card not yet turned is its
   -- turn player's (the inviter's on odd rounds, the other's on even, as the
   -- app decides it); a card answered is read by the other partner, who taps
-  -- Next.
-  IF v_type = 'truth_or_dare' AND v_status = 'active' THEN
+  -- Next. Only up to the last round: a game past it names nobody (a NULL
+  -- total_rounds counts as 0 and names nobody; the column is NOT NULL and a
+  -- real game always has one).
+  IF v_type = 'truth_or_dare' AND v_status = 'active'
+     AND v_round <= COALESCE(v_total, 0) THEN
     SELECT gsr.active_partner_id, gsr.both_answered
     INTO v_round_active, v_round_done
     FROM public.game_session_rounds gsr
@@ -213,10 +221,12 @@ BEGIN
       SELECT 1 FROM public.thirty_six_question_answers ta
       WHERE ta.round_id = gsr.id AND ta.user_id = v_user_id
         AND ta.is_removed IS NOT TRUE
-    -- File E, 4: a This or That pick (whether one exists, never which side).
-    ) OR EXISTS (
+    -- File E, 4: a This or That pick (whether one exists, never which side),
+    -- read only for a This or That game in play.
+    ) OR (v_type = 'this_or_that' AND v_status = 'active' AND EXISTS (
       SELECT 1 FROM public.this_or_that_round_answers pa
       WHERE pa.round_id = gsr.id AND pa.user_id = v_user_id
+      )
     ),
     CASE WHEN v_is_user_a
       THEN gsr.answer_b_submitted_at IS NOT NULL
@@ -230,10 +240,12 @@ BEGIN
       SELECT 1 FROM public.thirty_six_question_answers ta
       WHERE ta.round_id = gsr.id AND ta.user_id = v_partner
         AND ta.is_removed IS NOT TRUE
-    -- File E, 4: a This or That pick (whether one exists, never which side).
-    ) OR EXISTS (
+    -- File E, 4: a This or That pick (whether one exists, never which side),
+    -- read only for a This or That game in play.
+    ) OR (v_type = 'this_or_that' AND v_status = 'active' AND EXISTS (
       SELECT 1 FROM public.this_or_that_round_answers pa
       WHERE pa.round_id = gsr.id AND pa.user_id = v_partner
+      )
     )
   FROM public.game_session_rounds gsr
   WHERE gsr.session_id = p_session_id

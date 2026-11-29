@@ -556,6 +556,83 @@ BEGIN
   PERFORM pg_temp.both('not_active_as_before', sid, a, 'none', b, 'none');
 END $$;
 
+-- BLOCK tod_past_last_round
+-- A Truth or Dare past its last round (current_round = total_rounds + 1)
+-- whose status is still 'active', set by hand as the table owner (nothing
+-- writes this state today: the app completes the game in the same update).
+-- Every round is answered, so the old body answered no row; it still names
+-- nobody. With the inviter as user_a (P) and as user_b (Q).
+DO $$
+DECLARE
+  v_rel uuid;
+  v_inviter uuid;
+  v_other uuid;
+  sid uuid;
+BEGIN
+  FOREACH v_rel IN ARRAY ARRAY[pg_temp.p(), pg_temp.q()] LOOP
+    v_inviter := CASE WHEN v_rel = pg_temp.p() THEN pg_temp.ua(v_rel) ELSE pg_temp.ub(v_rel) END;
+    v_other := pg_temp.other(v_rel, v_inviter);
+    sid := pg_temp.tod_new(v_rel, v_inviter, 'active', 2);
+    PERFORM pg_temp.tod_answer(pg_temp.tod_draw(sid, 1, v_inviter), v_inviter);
+    PERFORM pg_temp.tod_next(sid, 2);
+    PERFORM pg_temp.tod_answer(pg_temp.tod_draw(sid, 2, v_other), v_other);
+    PERFORM pg_temp.act(NULL);
+    PERFORM pg_temp.tod_next(sid, 3);
+    IF (SELECT status FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 'active' THEN
+      RAISE EXCEPTION 'fixture [tod_past_last_round]: the game is not still active';
+    END IF;
+    INSERT INTO ctx VALUES ('tod_past_' || v_rel::text, sid);
+    PERFORM pg_temp.both('tod_past_last_round', sid, v_inviter, 'none', v_other, 'none');
+  END LOOP;
+END $$;
+
+-- BLOCK tot_not_active_picked
+-- A This or That with one pick in an unrevealed round, then no longer in
+-- play ('abandoned'; another game 'completed' by hand as the table owner).
+-- The old body read the round's empty answer slots: (false, false) to both.
+-- The pick is not read for a session that is not in play.
+DO $$
+DECLARE
+  a uuid := pg_temp.ua(pg_temp.p());
+  b uuid := pg_temp.ub(pg_temp.p());
+  sid uuid;
+  v_status text;
+BEGIN
+  FOREACH v_status IN ARRAY ARRAY['abandoned', 'completed'] LOOP
+    sid := pg_temp.tot_new(pg_temp.p(), a, 'whose-move-tot-gone-' || v_status);
+    PERFORM pg_temp.tot_pick(sid, 1, a, 'a');
+    PERFORM pg_temp.act(NULL);
+    UPDATE public.game_sessions SET status = v_status WHERE id = sid;
+    INSERT INTO ctx VALUES ('tot_' || v_status || '_picked', sid);
+    PERFORM pg_temp.both('tot_not_active_picked', sid, a, '(f,f)', b, '(f,f)');
+  END LOOP;
+END $$;
+
+-- BLOCK other_games_after_pick
+-- Both members of P now hold This or That picks (a game in play, round 1
+-- revealed). The 36 Questions, Mirror and Sliding Scale sessions of the
+-- blocks above answer exactly what they answered without them: a pick is
+-- read only for its own round of a This or That game.
+DO $$
+DECLARE
+  a uuid := pg_temp.ua(pg_temp.p());
+  b uuid := pg_temp.ub(pg_temp.p());
+  sid uuid;
+BEGIN
+  sid := pg_temp.tot_new(pg_temp.p(), a, 'whose-move-tot-alongside');
+  PERFORM pg_temp.tot_reveal(sid, 1);
+  IF (SELECT count(DISTINCT user_id) FROM public.this_or_that_round_answers x
+        JOIN public.game_session_rounds r ON r.id = x.round_id
+       WHERE r.session_id = sid) <> 2 THEN
+    RAISE EXCEPTION 'fixture [other_games_after_pick]: both members should hold a pick';
+  END IF;
+  -- As thirty_six_one_answered left it (a's answer removed), mirror_subject
+  -- and slots_one_answered.
+  PERFORM pg_temp.both('other_games_after_pick', (SELECT val FROM ctx WHERE key = 'thirty_six'), a, '(f,f)', b, '(f,f)');
+  PERFORM pg_temp.both('other_games_after_pick', (SELECT val FROM ctx WHERE key = 'mirror'), a, '(t,f)', b, '(f,t)');
+  PERFORM pg_temp.both('other_games_after_pick', (SELECT val FROM ctx WHERE key = 'slots'), a, '(t,f)', b, '(f,t)');
+END $$;
+
 -- BLOCK outsider_no_row
 -- The outsider, and no user at all: no row, for a session of every block
 -- above.
@@ -567,7 +644,7 @@ BEGIN
     PERFORM pg_temp.expect('outsider_no_row', v.val, pg_temp.outsider(), 'none');
     PERFORM pg_temp.expect('outsider_no_row', v.val, NULL, 'none');
   END LOOP;
-  IF n < 11 THEN
+  IF n < 15 THEN
     RAISE EXCEPTION 'fixture [outsider_no_row]: only % sessions to read', n;
   END IF;
 END $$;
@@ -836,10 +913,13 @@ BEGIN
   PERFORM pg_temp.both('closed_chapter_silent', s_wh, qa, 'none', qb, 'none');
   PERFORM pg_temp.both('closed_chapter_silent', s_tot, qa, 'none', qb, 'none');
 
-  -- The silence is the wrapper's: the real body, which no client can call,
-  -- still names who is waited on in the two games the lifecycle leaves as
-  -- they were. (Ending a relationship abandons its Word Hunt:
-  -- abandon_word_hunt_on_relationship_change.)
+  -- What the Word Hunt part proves, and what it does not: the PUBLIC name
+  -- is silent for the closed hunt. It does NOT show that the silence is the
+  -- wrapper's, because ending a relationship abandons its Word Hunt
+  -- (abandon_word_hunt_on_relationship_change), so the real body is silent
+  -- for it too. That the silence is the wrapper's is shown for the Truth or
+  -- Dare and This or That sessions, which the lifecycle leaves as they were:
+  -- the real body, which no client can call, still names who is waited on.
   IF pg_temp.rs_ungated(s_tod, qa) <> '(f,t)' OR pg_temp.rs_ungated(s_tot, qb) <> '(f,t)' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED [closed_chapter_silent]: the real body no longer answers the closed games (tod %, tot %): the block proves nothing about the wrapper',
       pg_temp.rs_ungated(s_tod, qa), pg_temp.rs_ungated(s_tot, qb);
