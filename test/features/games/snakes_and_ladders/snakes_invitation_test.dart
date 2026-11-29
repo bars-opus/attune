@@ -369,6 +369,33 @@ void main() {
       expect(find.text(playStep), findsOneWidget);
       expect(find.text(joinFailed), findsNothing);
     });
+
+    testWidgets('the sent face never says a Join failed: on one phone shared '
+        'by both accounts, the flag may be the other account\'s', (
+      tester,
+    ) async {
+      final flag = [
+        snakesJoinFailedProvider.overrideWith((ref, id) => id == 's1'),
+      ];
+      await pump(tester, game: mine, also: flag);
+      expect(find.text(myTitle), findsOneWidget);
+      expect(find.text(SnakesStrings.cancelInvitation), findsOneWidget);
+      expect(find.text(joinFailed), findsNothing);
+      await tester.pumpAndSettle();
+      expect(find.text(joinFailed), findsNothing);
+      // Neither said nor cleared here: the flag is left as it was.
+      expect(
+        snakesHostContainer(tester).read(snakesJoinFailedProvider('s1')),
+        isTrue,
+      );
+
+      // The control: the received face, under the same flag, says it.
+      await tester.pumpWidget(const SizedBox());
+      live = ControlledLive();
+      await pump(tester, also: flag);
+      expect(find.text(theirTitle), findsOneWidget);
+      expect(find.text(joinFailed), findsOneWidget);
+    });
   });
 
   // Not now (their invitation) and Cancel invitation (mine): one guarded

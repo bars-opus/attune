@@ -167,9 +167,11 @@ class _PastGameRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final local = game.completedAt.toLocal();
+    // The time's space non-breaking: "02:30 PM" never splits on a narrow
+    // phone. The label reads the same.
     final date = MyDateFormat.join([
       MyDateFormat.toDate(local),
-      MyDateFormat.toTime(local),
+      MyDateFormat.toTime(local).replaceAll(' ', '\u00A0'),
     ]);
 
     return Column(

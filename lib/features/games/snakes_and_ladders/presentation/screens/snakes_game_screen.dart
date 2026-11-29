@@ -517,6 +517,22 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
         ref.read(snakesSignedInNowProvider)() != account) {
       return _notThisAccount(sessionId, account);
     }
+    // Another account under the same session (one phone shared by both):
+    // nothing of the last account's is kept either -- its question, its
+    // end, its failure line, its open board. Set in the build without a
+    // setState, and only when the account (or session) has changed.
+    final slotFor = '$sessionId:$account';
+    if (_boardSlotFor != slotFor) {
+      if (_boardSlotFor != null) {
+        _leave = GameLeaveGate();
+        _leaving = false;
+        _leaveFailed = false;
+        _boardOpen = false;
+        _endingShown = false;
+      }
+      _boardSlotFor = slotFor;
+      _boardSlot = GlobalKey();
+    }
     final session = reading.session;
     // Never waited for, never kept: no name yet is "your partner".
     String? partnerName;
@@ -547,11 +563,6 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       onEndingShown: () => _endingWasShown(sessionId),
     );
     if (drawn != SnakesStepKind.play) return screen;
-    final slotFor = '$sessionId:$account';
-    if (_boardSlotFor != slotFor) {
-      _boardSlotFor = slotFor;
-      _boardSlot = GlobalKey();
-    }
     final board = KeyedSubtree(key: _boardSlot, child: screen);
     // Leave game only for a game in play, never while its ending shows.
     if (!snakesOffersLeave(step)) return board;

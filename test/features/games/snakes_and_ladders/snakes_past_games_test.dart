@@ -20,12 +20,13 @@ import 'support/snakes_fakes.dart';
 import 'support/snakes_landing_support.dart';
 
 /// The row's date line for a game completed at [utc]: the local date and
-/// time, as the sheet shows them.
+/// time, as the sheet shows them -- the time's space non-breaking, so
+/// "02:30 PM" never splits.
 String _dateLine(DateTime utc) {
   final local = utc.toLocal();
   return MyDateFormat.join([
     MyDateFormat.toDate(local),
-    MyDateFormat.toTime(local),
+    MyDateFormat.toTime(local).replaceAll(' ', '\u00A0'),
   ]);
 }
 
@@ -128,6 +129,14 @@ void main() {
     }
     expect(tops, orderedEquals([...tops]..sort()));
     expect(tops.toSet(), hasLength(3));
+    // The time keeps to one line: its space is non-breaking.
+    for (final date in [newest, middle, oldest]) {
+      final time = MyDateFormat.toTime(date.toLocal());
+      expect(time, contains(' '), reason: 'control: the plain time has one');
+      final shown = tester.widget<Text>(find.text(_dateLine(date))).data!;
+      expect(shown, endsWith(time.replaceAll(' ', '\u00A0')));
+      expect(shown, isNot(contains(time)));
+    }
     // Each row is at least 56 px high, with a chevron.
     for (final date in [newest, middle, oldest]) {
       expect(tester.getSize(row(date)).height, greaterThanOrEqualTo(56));

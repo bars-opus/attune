@@ -1248,6 +1248,58 @@ void main() {
     );
   });
 
+  testWidgets('a leave that failed for one account is not carried to the next '
+      'on the same phone: no line, the die takes a touch, Leave game asks '
+      'afresh', (tester) async {
+    await pump(
+      tester,
+      game: theirTurn,
+      partnerNames: {snakesPartner: 'Ama', snakesMe: 'Kofi'},
+    );
+    gateway.failNext('declineSession', Exception('offline'));
+    await askToLeave(tester);
+    await confirmEnd(tester);
+    await tester.pumpAndSettle();
+    // Control: the first account's failure is said.
+    expect(find.text(GameStrings.notThrough), findsOneWidget);
+    expect(gateway.count('declineSession'), 1);
+    final router = tester.state(find.byType(SnakesGameScreen));
+
+    // The first account signs out and the second signs in, on this phone,
+    // under the same router and the same game: the next read is the
+    // second account's.
+    gateway.signedIn = snakesPartner;
+    await fire(tester);
+    await tester.pumpAndSettle();
+    expect(tester.state(find.byType(SnakesGameScreen)), same(router));
+    expect(
+      tester.widget<GameSessionGate>(find.byType(GameSessionGate)).key,
+      const ValueKey('s1:$snakesPartner'),
+    );
+    expect(playScreen(tester).reading.viewerId, snakesPartner);
+    expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+    expect(find.text(GameStrings.notThrough), findsNothing);
+    expect(playScreen(tester).leaveFailed, isFalse);
+    expect(playScreen(tester).leaving, isFalse);
+
+    // The die takes a touch.
+    gateway.dice.add(4);
+    await tapDie(tester);
+    await tester.pumpAndSettle();
+    expect(gateway.count('rollDie'), 1);
+    expect(boardOf(tester).mine, 14, reason: 'up the ladder at 4');
+    expect(find.text(SnakesStrings.partnersRoll('Kofi')), findsOneWidget);
+
+    // Leave game asks afresh, naming the first account, and ends the game.
+    await askToLeave(tester);
+    expect(find.text(SnakesStrings.leaveBody('Kofi')), findsOneWidget);
+    await confirmEnd(tester);
+    await tester.pumpAndSettle();
+    expect(gateway.count('declineSession'), 2);
+    expect(now().status, 'abandoned');
+    expect(find.text(snakesRouterOpener), findsOneWidget);
+  });
+
   testWidgets('Leave game asks first, in a dialog readable in a light app, and '
       'names the partner', (tester) async {
     for (final name in ['Ama', null]) {

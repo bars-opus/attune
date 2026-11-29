@@ -71,14 +71,17 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
   _Write? _last;
 
   /// The landing page's Join failed just before this opened: its failure
-  /// line is shown from the first frame, until a write is tried here.
+  /// line is shown from the first frame, until a write is tried here. Only
+  /// on the received face: the sender has no Join (on one phone shared by
+  /// both accounts the flag may be the other account's), so the sent face
+  /// neither shows it nor clears it.
   bool _joinFailedBefore = false;
 
   @override
   void initState() {
     super.initState();
     final joinFailed = snakesJoinFailedProvider(_sessionId);
-    if (!ref.read(joinFailed)) return;
+    if (widget.sent || !ref.read(joinFailed)) return;
     _joinFailedBefore = true;
     _last = _Write.join;
     final container = ProviderScope.containerOf(context, listen: false);

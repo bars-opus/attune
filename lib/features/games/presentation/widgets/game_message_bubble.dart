@@ -183,7 +183,8 @@ class GameMessageBubble extends ConsumerWidget {
             );
 
     // A finished or abandoned game is a record, not a destination, except
-    // a Word Hunt's: gameCardOpens says which open.
+    // Word Hunt's and Snakes and Ladders' (`_cardsOpenWhenOver`):
+    // gameCardOpens says which open.
     final isOpenable = gameCardOpens(gameType: gameType, status: state?.status);
 
     // Tapping an invitation SOMEBODY ELSE sent accepts it and drops you
