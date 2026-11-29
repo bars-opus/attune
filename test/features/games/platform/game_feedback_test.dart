@@ -93,6 +93,79 @@ void main() {
     expect(hapticTotal(), 3);
   });
 
+  test('a roll, a step, a climb and a slide each have their own sound', () {
+    expect(GameFeedback.sounds[GameEvent.roll], AppSound.gameDice);
+    expect(GameFeedback.sounds[GameEvent.step], AppSound.gameStep);
+    expect(GameFeedback.sounds[GameEvent.climb], AppSound.gameLadder);
+    expect(GameFeedback.sounds[GameEvent.slide], AppSound.gameSnake);
+  });
+
+  test('a step ticks, a climb taps, a roll and a slide land harder', () async {
+    final c = await container();
+    final feedback = c.read(gameFeedbackProvider);
+
+    feedback.fire(GameEvent.step);
+    expect(haptics.selectionCount, 1);
+
+    feedback.fire(GameEvent.climb);
+    expect(haptics.lightCount, 1);
+
+    feedback.fire(GameEvent.roll);
+    feedback.fire(GameEvent.slide);
+    expect(haptics.mediumCount, 2);
+    expect(hapticTotal(), 4);
+    expect(sound.played, [
+      AppSound.gameStep,
+      AppSound.gameLadder,
+      AppSound.gameDice,
+      AppSound.gameSnake,
+    ]);
+  });
+
+  test('every event keeps the sound and the tap it had', () async {
+    // The whole map, pinned: four events were added for Snakes and Ladders,
+    // and no event that was there before them changed its clip or its tap.
+    final c = await container();
+    final feedback = c.read(gameFeedbackProvider);
+    const expected = <GameEvent, (AppSound, String)>{
+      GameEvent.tap: (AppSound.gameTap, 'selection'),
+      GameEvent.place: (AppSound.gameAnswer, 'light'),
+      GameEvent.match: (AppSound.gameMatch, 'medium'),
+      GameEvent.reveal: (AppSound.gameReveal, 'light'),
+      GameEvent.turn: (AppSound.gameAnswer, 'light'),
+      GameEvent.complete: (AppSound.gameComplete, 'medium'),
+      GameEvent.flip: (AppSound.gameCardFlip, 'selection'),
+      GameEvent.truth: (AppSound.gameTruth, 'light'),
+      GameEvent.dare: (AppSound.gameDare, 'medium'),
+      GameEvent.roll: (AppSound.gameDice, 'medium'),
+      GameEvent.step: (AppSound.gameStep, 'selection'),
+      GameEvent.climb: (AppSound.gameLadder, 'light'),
+      GameEvent.slide: (AppSound.gameSnake, 'medium'),
+    };
+    expect(expected.keys.toSet(), GameEvent.values.toSet());
+    expect(GameFeedback.sounds, {
+      for (final MapEntry(:key, :value) in expected.entries) key: value.$1,
+    });
+    for (final MapEntry(key: event, value: (_, tap)) in expected.entries) {
+      final before = (
+        haptics.selectionCount,
+        haptics.lightCount,
+        haptics.mediumCount,
+      );
+      feedback.fire(event);
+      final felt = (
+        haptics.selectionCount - before.$1,
+        haptics.lightCount - before.$2,
+        haptics.mediumCount - before.$3,
+      );
+      expect(felt, switch (tap) {
+        'selection' => (1, 0, 0),
+        'light' => (0, 1, 0),
+        _ => (0, 0, 1),
+      }, reason: '$event');
+    }
+  });
+
   test('sound off silences the clips but keeps the vibration', () async {
     final c = await container({GamePrefsNotifier.soundKey: false});
 

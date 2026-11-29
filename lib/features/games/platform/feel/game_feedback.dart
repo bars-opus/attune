@@ -35,6 +35,18 @@ enum GameEvent {
 
   /// The card landed on a dare.
   dare,
+
+  /// A die landed.
+  roll,
+
+  /// A token reached the next square.
+  step,
+
+  /// A token went up a ladder.
+  climb,
+
+  /// A token went down a snake.
+  slide,
 }
 
 class GameFeedback {
@@ -53,6 +65,10 @@ class GameFeedback {
     GameEvent.flip: AppSound.gameCardFlip,
     GameEvent.truth: AppSound.gameTruth,
     GameEvent.dare: AppSound.gameDare,
+    GameEvent.roll: AppSound.gameDice,
+    GameEvent.step: AppSound.gameStep,
+    GameEvent.climb: AppSound.gameLadder,
+    GameEvent.slide: AppSound.gameSnake,
   };
 
   void fire(GameEvent event) {
@@ -67,15 +83,19 @@ class GameFeedback {
     switch (event) {
       case GameEvent.tap:
       case GameEvent.flip:
+      case GameEvent.step:
         haptics.selection();
       case GameEvent.place:
       case GameEvent.reveal:
       case GameEvent.turn:
       case GameEvent.truth:
+      case GameEvent.climb:
         haptics.light();
       case GameEvent.match:
       case GameEvent.complete:
       case GameEvent.dare:
+      case GameEvent.roll:
+      case GameEvent.slide:
         haptics.medium();
     }
   }
