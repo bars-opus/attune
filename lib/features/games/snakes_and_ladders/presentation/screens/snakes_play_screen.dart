@@ -321,6 +321,9 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     if (!coach.seen(_coachGame)) unawaited(coach.markSeen(_coachGame));
     _tapRound = round;
     _sinceTap = ref.read(snakesClockProvider)();
+    // The board as it was at the tap: a move shown while the roll is out
+    // (its own live event) already makes a later failure stale.
+    final seenAtTap = _seen;
     final ok = await _roll.run(() async {
       final outcome = await rollSnakesDie(container, sessionId, round: round);
       if (!mounted) return;
@@ -331,8 +334,8 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
       _roll.settle();
     } else if (_roll.failed && mounted) {
       // Said until the next roll is sent -- or until a move begins showing
-      // (the roll may have been made: its live event shows it).
-      setState(() => _rollFailedAt = _seen);
+      // after the tap (the roll may have been made: its live event shows it).
+      setState(() => _rollFailedAt = seenAtTap);
     }
   }
 

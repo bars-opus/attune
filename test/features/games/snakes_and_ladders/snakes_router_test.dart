@@ -994,6 +994,49 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('a roll shown by its live event before its resend fails is '
+      'never said to have failed', (tester) async {
+    await pump(tester, game: myTurn);
+    // The server rolls and the reply is lost; the resend reaches the server
+    // (answered existing), is held, and its reply is lost too.
+    final resend = Completer<void>();
+    gateway
+      ..dice.add(2)
+      ..failNext('rollDie', Exception('reply lost'), applied: true);
+    gateway.onCall = (name) {
+      if (name == 'rollDie' && gateway.count('rollDie') == 1) {
+        gateway
+          ..failNext('rollDie', Exception('lost again'), applied: true)
+          ..holdNext('rollDie', resend);
+      }
+    };
+    await tapDie(tester);
+    await tester.pump();
+    expect(gateway.count('rollDie'), 2, reason: 'the resend is out');
+
+    // The roll's own live event lands while the resend is held: my move.
+    await fire(tester);
+    await tester.pumpAndSettle();
+    expect(boardOf(tester).mine, 5);
+    expect(find.text(sentence(2, 5)), findsOneWidget);
+
+    // The resend's reply is lost: the write fails -- over a roll shown.
+    resend.complete();
+    await tester.pumpAndSettle();
+    gateway.onCall = null;
+    expect(gateway.game!.rolls, hasLength(3), reason: 'rolled once');
+    expect(find.text(SnakesStrings.rollFailed), findsNothing);
+    expect(find.text(sentence(2, 5)), findsOneWidget);
+    expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+
+    // Ama's move: her sentence (the control that line A still moves on).
+    partnerRolls(4);
+    await fire(tester);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Ama rolled 4'), findsOneWidget);
+    expect(find.text(SnakesStrings.rollFailed), findsNothing);
+  });
+
   for (final fails in [false, true]) {
     testWidgets(
       fails
