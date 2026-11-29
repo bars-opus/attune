@@ -11,7 +11,9 @@ abstract class SnakesGateway {
   Future<void> acceptSession(String sessionId);
   Future<void> declineSession(String sessionId);
 
-  Future<SnakesTurn> rollDie({
+  /// The server's whole reply: the roll, both positions after it, whose
+  /// turn it now is and who reached 100.
+  Future<SnakesRollReply> rollDie({
     required String sessionId,
     required int roundNumber,
   });
@@ -80,11 +82,16 @@ class SnakesService implements SnakesGateway {
   /// There is deliberately no face-value parameter: the whole content of
   /// a turn is the number the server picks, and a client that could send
   /// one would not be playing a game.
+  ///
+  /// Who asked is read before the call: the server answers for whoever was
+  /// signed in when it was made. A reply with a field missing throws
+  /// (SnakesRollReply.fromJson) rather than being drawn as a roll of 1.
   @override
-  Future<SnakesTurn> rollDie({
+  Future<SnakesRollReply> rollDie({
     required String sessionId,
     required int roundNumber,
   }) async {
+    final playerId = _supabase.auth.currentUser?.id ?? '';
     final data = _unwrap(
       await _supabase
           .rpc(
@@ -93,17 +100,7 @@ class SnakesService implements SnakesGateway {
           )
           .timeout(_timeout),
     );
-
-    return SnakesTurn(
-      roundNumber: roundNumber,
-      playerId: _supabase.auth.currentUser?.id ?? '',
-      dieRoll: data['die_roll'] as int? ?? 1,
-      movedFrom: data['moved_from'] as int? ?? 0,
-      rolledTo: data['rolled_to'] as int? ?? 0,
-      movedTo: data['moved_to'] as int? ?? 0,
-      movement: SnakesMovement.fromWire(data['movement_kind'] as String?),
-      didBounce: data['did_bounce'] == true,
-    );
+    return SnakesRollReply.fromJson(data, playerId: playerId);
   }
 
   @override

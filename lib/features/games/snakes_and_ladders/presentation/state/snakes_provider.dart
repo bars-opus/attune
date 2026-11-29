@@ -138,9 +138,9 @@ class SnakesNotifier extends StateNotifier<SnakesUiState> {
     state = state.copyWith(isRolling: true, errorMessage: null);
 
     try {
-      final turn = await _ref
+      final turn = (await _ref
           .read(snakesGatewayProvider)
-          .rollDie(sessionId: sessionId, roundNumber: session.currentRound);
+          .rollDie(sessionId: sessionId, roundNumber: session.currentRound)).turn;
 
       _watchedThrough = turn.roundNumber;
 

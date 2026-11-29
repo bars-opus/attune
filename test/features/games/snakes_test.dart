@@ -826,12 +826,19 @@ class _FakeSnakesGateway implements SnakesGateway {
   SnakesTurn? rollResult;
 
   @override
-  Future<SnakesTurn> rollDie({
+  Future<SnakesRollReply> rollDie({
     required String sessionId,
     required int roundNumber,
   }) async {
     final turn = rollResult;
     if (turn == null) throw UnimplementedError();
-    return turn;
+    return SnakesRollReply(
+      turn: turn,
+      existing: false,
+      positionA: 0,
+      positionB: 0,
+      currentTurnUserId: null,
+      winnerUserId: null,
+    );
   }
 }
