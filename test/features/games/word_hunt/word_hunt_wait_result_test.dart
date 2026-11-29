@@ -280,6 +280,10 @@ void main() {
       await turn(tester);
       expect(reads(), asked);
       expect(tester.takeException(), isNull);
+      // Back from the hub: the page the hunt was opened from.
+      await tester.tap(find.text(aloneHubBack));
+      await tester.pumpAndSettle();
+      expect(find.text(wordHuntHostOpener), findsOneWidget);
     });
 
     testWidgets('the wait names the partner, or says your partner', (
@@ -758,6 +762,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(aloneHub), findsOneWidget);
         expect(find.byType(WordHuntResultScreen), findsNothing);
+        // Back from the hub: the page the hunt was opened from.
+        await tester.tap(find.text(aloneHubBack));
+        await tester.pumpAndSettle();
+        expect(find.text(wordHuntHostOpener), findsOneWidget);
       },
     );
 

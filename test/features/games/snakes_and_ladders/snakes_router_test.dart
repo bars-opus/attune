@@ -1169,6 +1169,10 @@ void main() {
     await tester.tap(primary(GameStrings.backToGames));
     await tester.pumpAndSettle();
     expect(find.text(aloneHub), findsOneWidget);
+    // Back from the hub: the page the game was opened from.
+    await tester.tap(find.text(aloneHubBack));
+    await tester.pumpAndSettle();
+    expect(find.text(snakesRouterOpener), findsOneWidget);
   });
 
   testWidgets('a game that cannot be read says so, and Try again reads', (

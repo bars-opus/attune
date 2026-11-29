@@ -173,6 +173,85 @@ void main() {
     expect(find.text('Next round'), findsOneWidget);
   });
 
+  testWidgets('the result arriving behind "Leave for now?": Leave still '
+      'leaves', (tester) async {
+    // Round 3 of user-a's game is Ama's truth: user-a watches.
+    var answered = false;
+    var roundsRead = 0;
+    final live = StreamController<void>.broadcast();
+    addTearDown(live.close);
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameHost(
+        Builder(
+          builder:
+              (context) => Scaffold(
+                body: Center(
+                  child: TextButton(
+                    onPressed:
+                        () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder:
+                                (_) => const TruthOrDareSessionRouterScreen(
+                                  sessionId: 's1',
+                                ),
+                          ),
+                        ),
+                    child: const Text('open the game'),
+                  ),
+                ),
+              ),
+        ),
+        prefs: await testPrefs(),
+        reduceMotion: true,
+        overrides: [
+          ...roundOverrides(calls, repository: repository),
+          truthOrDareSessionProvider.overrideWith(
+            (_, __) async => truthOrDareSession(),
+          ),
+          truthOrDareSessionRoundsProvider.overrideWith((_, __) async {
+            roundsRead++;
+            return [
+              answered
+                  ? finishedRound(answer: 'The way you hum when you cook.')
+                  : truthOrDareRound(activePartnerId: 'user-b'),
+            ];
+          }),
+          gameSessionLiveProvider.overrideWith((_, __) => live.stream),
+        ],
+      ),
+    );
+    await tester.tap(find.text('open the game'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PartnerWatchingScreen), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(GameStrings.back));
+    await tester.pumpAndSettle();
+    expect(find.text('Leave for now?'), findsOneWidget);
+
+    // Ama answers behind the dialog: the wait is replaced by the result.
+    final readsBefore = roundsRead;
+    answered = true;
+    live.add(null);
+    await tester.pumpAndSettle();
+    expect(roundsRead, greaterThan(readsBefore));
+    expect(
+      find.byType(PartnerWatchingScreen, skipOffstage: false),
+      findsNothing,
+    );
+    expect(
+      find.byType(TruthOrDareRoundResultScreen, skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(find.text('Leave for now?'), findsOneWidget);
+
+    await tester.tap(find.text('Leave'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Leave for now?'), findsNothing);
+    expect(find.byType(TruthOrDareSessionRouterScreen), findsNothing);
+    expect(find.text('open the game'), findsOneWidget);
+  });
+
   group('opening the game reads it again', () {
     // The server's game, which moves on while the player is away: round 3
     // of a game user-b started, so user-b ("Ama") is up, unless a test

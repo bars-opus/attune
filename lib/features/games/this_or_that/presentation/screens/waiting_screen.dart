@@ -95,13 +95,20 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
     _handoff = Timer(_graceWindow, _leaveToChat);
   }
 
-  /// Leaves for the chat, unless the player is mid-edit.
+  /// Leaves the game the way its back arrow does: back to the page it was
+  /// opened from (the chat, for a chat card), or the app's home when
+  /// nothing is behind it. Not while the player is mid-edit, and not while
+  /// anything is open over the wait (the settings sheet, How to play, the
+  /// "Leave for now?" question): the player opened it, and it is not
+  /// closed under them. That hand-off is then skipped, not tried again:
+  /// the player is looking at the game, and leaves it themselves.
   ///
   /// Changing your pick is the one thing this screen is FOR beyond
   /// waiting, and closing it under someone's fingers would discard the
   /// change they were making.
   void _leaveToChat() {
     if (!mounted || _isEditing || _isUpdatingChoice) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
     leaveGameScreen(context);
   }
 

@@ -35,10 +35,27 @@ void leaveGameScreen(BuildContext context) {
   Navigator.of(context).pop();
 }
 
+/// The name of the hub's route in the app's router (a test holds the two
+/// together).
+@visibleForTesting
+const String gamesHubRouteName = 'gamesHub';
+
 /// "Back to games": the hub. Closes what is open over [context]'s route; when
-/// the hub is the page directly under it, pops to it; otherwise the hub takes
-/// this route's place, so Back from there leads to where the game was opened
-/// from. With no GoRouter above: as [leaveGameScreen].
+/// a hub is anywhere under it, goes back to the nearest one (the same hub,
+/// with what was between closed); otherwise the hub takes this route's place,
+/// so Back from there leads to where the game was opened from. With no
+/// GoRouter above: as [leaveGameScreen].
+///
+/// A page between the game and that hub that holds its own pop (a
+/// `PopScope` that cannot pop, a `Form`'s included) is never popped through:
+/// `popUntil` would ignore its hold. The hub then takes the game's place
+/// instead, as when no hub is under it, and that page stays as it was --
+/// replacing touches the game's own route alone, where going back would
+/// leave a page that asked not to be left.
+///
+/// From a route that is not one of the router's pages (a page pushed with
+/// the Navigator over a game), the hub cannot take its place without
+/// replacing the page under it: it is left as [leaveGameScreen] leaves it.
 void backToGames(BuildContext context) {
   final router = context.mounted ? GoRouter.maybeOf(context) : null;
   if (router == null) {
@@ -50,24 +67,78 @@ void backToGames(BuildContext context) {
   // Closed first: a page pushed over the game is popped from the router's
   // pages at once, so the router's top page is the game's own.
   closeRoutesAbove(context);
+  final matches = router.routerDelegate.currentConfiguration.matches;
+  final page = route.settings;
+  if (page is! Page<Object?> ||
+      matches.isEmpty ||
+      matches.last.pageKey != page.key) {
+    leaveGameScreen(context);
+    return;
+  }
   if (_holdsItsPop(route)) return;
   _left[route] = true;
-  if (!route.isFirst && gamesHubIsUnder(router)) {
-    Navigator.of(context).pop();
-    return;
+  final hub = gamesHubBelow(router);
+  if (hub != null && !route.isFirst) {
+    final between = {
+      for (final match in matches.sublist(
+        matches.indexWhere((match) => match.pageKey == hub) + 1,
+        matches.length - 1,
+      ))
+        match.pageKey,
+    };
+    if (!_anyHoldsItsPop(Navigator.of(context), between)) {
+      Navigator.of(context).popUntil((other) {
+        final settings = other.settings;
+        return settings is Page<Object?> && settings.key == hub;
+      });
+      return;
+    }
   }
   // Not awaited, and nothing waits on it: a replaced route's future never
   // completes (go_router 10.2.0 completes a push only on a pop).
-  router.pushReplacementNamed('gamesHub');
+  router.pushReplacementNamed(gamesHubRouteName);
 }
 
-/// Whether the page directly under the router's top page is the hub.
+/// The page key of the nearest hub under the router's top page, or null
+/// when there is none.
 @visibleForTesting
-bool gamesHubIsUnder(GoRouter router) {
+LocalKey? gamesHubBelow(GoRouter router) {
   final matches = router.routerDelegate.currentConfiguration.matches;
-  if (matches.length < 2) return false;
-  final under = matches[matches.length - 2].route;
-  return under is GoRoute && under.name == 'gamesHub';
+  for (var i = matches.length - 2; i >= 0; i--) {
+    final route = matches[i].route;
+    if (route is GoRoute && route.name == gamesHubRouteName) {
+      return matches[i].pageKey;
+    }
+  }
+  return null;
+}
+
+/// Whether a page of [navigator] keyed in [pages] holds its own pop. Read
+/// from the widget that registers a hold with its route, `PopScope` (a
+/// `Form` that cannot pop builds one): it already depends on its route, so
+/// asking it for its route adds nothing. Pages kept off stage are still
+/// built, and are read.
+bool _anyHoldsItsPop(NavigatorState navigator, Set<LocalKey> pages) {
+  if (pages.isEmpty) return false;
+  var holds = false;
+  void visit(Element element) {
+    if (holds) return;
+    final widget = element.widget;
+    if (widget is PopScope) {
+      final route = ModalRoute.of(element);
+      final settings = route?.settings;
+      if (settings is Page<Object?> &&
+          pages.contains(settings.key) &&
+          route!.popDisposition == RoutePopDisposition.doNotPop) {
+        holds = true;
+        return;
+      }
+    }
+    element.visitChildElements(visit);
+  }
+
+  navigator.context.visitChildElements(visit);
+  return holds;
 }
 
 /// [context]'s route, while it is there to leave: null when the context

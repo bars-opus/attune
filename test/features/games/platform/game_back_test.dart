@@ -54,6 +54,20 @@ final GoRoute _gameRoute = GoRoute(
   builder: (context, state) => const _Game(),
 );
 
+const String _holder = 'a page that holds its pop';
+
+/// A page that cannot be popped: its PopScope holds, and counts each ask.
+int _holderAsked = 0;
+final GoRoute _holderRoute = GoRoute(
+  path: '/holder',
+  builder:
+      (context, state) => PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) => _holderAsked++,
+        child: const Scaffold(body: Center(child: Text(_holder))),
+      ),
+);
+
 void main() {
   BuildContext gameContext(WidgetTester tester) =>
       tester.element(find.byType(GameScaffold));
@@ -97,7 +111,7 @@ void main() {
               ),
         ),
         prefs: await testPrefs(),
-        routes: [_gameRoute],
+        routes: [_gameRoute, _holderRoute],
       ),
     );
     await tester.pumpAndSettle();
@@ -127,6 +141,18 @@ void main() {
 
   test('the home location is the router\'s', () {
     expect(gamesHomeLocation, RouteNames.home);
+  });
+
+  test('the hub\'s route name is the router\'s', () {
+    final router = File('lib/app/routing/app_router.dart').readAsStringSync();
+    // The control: the hub's route is where it is looked for.
+    expect(router, contains('path: RouteNames.gamesHub,'));
+    expect(
+      router,
+      contains(
+        "path: RouteNames.gamesHub,\n        name: '$gamesHubRouteName',",
+      ),
+    );
   });
 
   testWidgets('the header\'s back pops to what is under it', (tester) async {
@@ -197,7 +223,7 @@ void main() {
     final hubElement = tester.element(hub);
     await pushGameOver(tester, hubElement);
     final router = GoRouter.of(gameContext(tester));
-    expect(gamesHubIsUnder(router), isTrue);
+    expect(gamesHubBelow(router), isNotNull);
     expect(routerPages(router), 3);
 
     await tester.tap(backToGamesButton());
@@ -214,7 +240,7 @@ void main() {
     await tester.tap(find.text(_openGame));
     await tester.pumpAndSettle();
     final router = GoRouter.of(gameContext(tester));
-    expect(gamesHubIsUnder(router), isFalse);
+    expect(gamesHubBelow(router), isNull);
 
     await tester.tap(backToGamesButton());
     await tester.pumpAndSettle();
@@ -350,6 +376,161 @@ void main() {
     }
   });
 
+  group('Back to games with a hub further down', () {
+    /// under -> hub -> landing page -> the game: the hub's element.
+    Future<Element> throughALanding(WidgetTester tester) async {
+      await pumpUnder(tester);
+      await tester.tap(find.text(_openHub));
+      await tester.pumpAndSettle();
+      final hub = tester.element(find.text('opened:gamesHub:'));
+      unawaited(
+        hub.pushNamed('gameLanding', pathParameters: {'gameType': 'demo'}),
+      );
+      await tester.pumpAndSettle();
+      await pushGameOver(
+        tester,
+        tester.element(find.text('opened:gameLanding:demo')),
+      );
+      final router = GoRouter.of(gameContext(tester));
+      expect(routerPages(router), 4);
+      expect(gamesHubBelow(router), isNotNull);
+      return hub;
+    }
+
+    void expectBackOnThatHub(WidgetTester tester, Element hub) {
+      final router = GoRouter.of(hub);
+      expect(find.text(_gameTitle), findsNothing);
+      expect(
+        find.text('opened:gameLanding:demo', skipOffstage: false),
+        findsNothing,
+      );
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(tester.element(find.text('opened:gamesHub:')), same(hub));
+      // One hub among the pages: under, and the hub.
+      expect(routerPages(router), 2);
+    }
+
+    testWidgets('through a landing page it goes back to that same hub', (
+      tester,
+    ) async {
+      final hub = await throughALanding(tester);
+      await tester.tap(backToGamesButton());
+      await tester.pumpAndSettle();
+      expectBackOnThatHub(tester, hub);
+
+      // Back from the hub: the page it was opened from.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text(_under), findsOneWidget);
+    });
+
+    testWidgets('through a landing page, with a sheet open over the game: '
+        'the sheet closes, and the same hub', (tester) async {
+      final hub = await throughALanding(tester);
+      final context = gameContext(tester);
+      unawaited(showGameSettingsSheet(context, definition: demoGame()));
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.settings), findsOneWidget);
+
+      backToGames(context);
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.settings), findsNothing);
+      expectBackOnThatHub(tester, hub);
+    });
+
+    testWidgets('through a landing page, twice in one frame: one hub', (
+      tester,
+    ) async {
+      final hub = await throughALanding(tester);
+      final context = gameContext(tester);
+      backToGames(context);
+      backToGames(context);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expectBackOnThatHub(tester, hub);
+      expect(find.text(_under, skipOffstage: false), findsOneWidget);
+    });
+
+    testWidgets('a page between that holds its pop is not popped through: '
+        'the hub takes the game\'s place', (tester) async {
+      _holderAsked = 0;
+      await pumpUnder(tester);
+      await tester.tap(find.text(_openHub));
+      await tester.pumpAndSettle();
+      final hub = tester.element(find.text('opened:gamesHub:'));
+      unawaited(hub.push('/holder'));
+      await tester.pumpAndSettle();
+      await pushGameOver(tester, tester.element(find.text(_holder)));
+      final router = GoRouter.of(gameContext(tester));
+      expect(routerPages(router), 4);
+
+      await tester.tap(backToGamesButton());
+      await tester.pumpAndSettle();
+      expect(find.text(_gameTitle), findsNothing);
+      // The hub in the game's place, over the page that holds.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(tester.element(find.text('opened:gamesHub:')), isNot(same(hub)));
+      expect(routerPages(router), 4);
+      expect(find.text(_holder, skipOffstage: false), findsOneWidget);
+      // Nothing was asked of it, and nothing popped through it.
+      expect(_holderAsked, 0);
+    });
+
+    testWidgets('from a page pushed over a game, it goes back to the hub '
+        'under the game', (tester) async {
+      // 36 Questions' chapter history and journey overview are such pages.
+      await pumpUnder(tester);
+      await tester.tap(find.text(_openHub));
+      await tester.pumpAndSettle();
+      final hub = tester.element(find.text('opened:gamesHub:'));
+      await pushGameOver(tester, hub);
+      await pushGameOver(tester, gameContext(tester));
+      final router = GoRouter.of(gameContext(tester));
+      expect(routerPages(router), 4);
+
+      await tester.tap(backToGamesButton());
+      await tester.pumpAndSettle();
+      expect(find.text(_gameTitle, skipOffstage: false), findsNothing);
+      expect(tester.element(find.text('opened:gamesHub:')), same(hub));
+      expect(routerPages(router), 2);
+    });
+
+    testWidgets('from a pageless route over a game, the page under it is '
+        'not replaced: that route is left', (tester) async {
+      await pumpUnder(tester);
+      await tester.tap(find.text(_openGame));
+      await tester.pumpAndSettle();
+      final game = gameContext(tester);
+      final router = GoRouter.of(game);
+      unawaited(
+        Navigator.of(game).push(
+          MaterialPageRoute<void>(
+            builder:
+                (_) => Builder(
+                  builder:
+                      (context) => Scaffold(
+                        body: TextButton(
+                          onPressed: () => backToGames(context),
+                          child: const Text('pageless'),
+                        ),
+                      ),
+                ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('pageless'), findsOneWidget);
+
+      await tester.tap(find.text('pageless'));
+      await tester.pumpAndSettle();
+      expect(find.text('pageless'), findsNothing);
+      // The game under it is still there, and no hub replaced it.
+      expect(find.text(_gameTitle), findsOneWidget);
+      expect(find.text('opened:gamesHub:'), findsNothing);
+      expect(routerPages(router), 2);
+    });
+  });
+
   group('two taps in one frame act once', () {
     testWidgets('the header\'s back, twice, pops the game alone', (
       tester,
@@ -431,36 +612,17 @@ void main() {
 
   test('no shell or game screen pops with maybePop but a sheet\'s own '
       'Close', () {
-    const roots = [
-      'lib/features/games/platform',
-      'lib/features/games/snakes_and_ladders',
-      'lib/features/games/word_hunt',
-      'lib/features/games/thirty_six_questions',
-      'lib/features/games/truth_or_dare',
-      'lib/features/games/this_or_that',
-    ];
-    final files = [
-      for (final root in roots)
-        ...Directory(root)
-            .listSync(recursive: true)
-            .whereType<File>()
-            .where((file) => file.path.endsWith('.dart')),
-    ];
-    expect(files, isNotEmpty);
-
-    const allowed = {'game_how_to_play_sheet.dart', 'game_settings_sheet.dart'};
     final found = <String>[];
     var scaffoldLeaves = false;
-    for (final file in files) {
+    for (final (:file, :lines) in _gameSources()) {
       final name = file.uri.pathSegments.last;
-      final lines = file.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         final line = lines[i];
         if (name == 'game_scaffold.dart' && line.contains('leaveGameScreen(')) {
           scaffoldLeaves = true;
         }
         if (!line.contains('maybePop(')) continue;
-        if (allowed.contains(name)) continue;
+        if (_sheetsOwnClose.contains(name)) continue;
         // The doc comment that says why the route decides, not maybePop.
         if (name == 'game_leave.dart' && line.trimLeft().startsWith('///')) {
           continue;
@@ -472,4 +634,142 @@ void main() {
     expect(scaffoldLeaves, isTrue);
     expect(found, isEmpty);
   });
+
+  test('no shell or game screen pops its route by hand, but the pops '
+      'listed with their reasons', () {
+    final pop = RegExp(
+      r'Navigator\.pop\(context|Navigator\.of\(context\)\.pop\(|'
+      r'context\.pop\(|navigator\.pop\(',
+    );
+    final found = <String>[];
+    final used = <String>{};
+    var sawTheDecidingPop = false;
+    for (final (:file, :lines) in _gameSources()) {
+      final name = file.uri.pathSegments.last;
+      for (var i = 0; i < lines.length; i++) {
+        final line = lines[i].trim();
+        if (!pop.hasMatch(line)) continue;
+        if (name == 'game_back.dart') sawTheDecidingPop = true;
+        final allowed = _allowedPops.where(
+          (entry) => entry.file == name && line.contains(entry.line),
+        );
+        if (allowed.isEmpty) {
+          found.add('${file.path}:${i + 1}: $line');
+        } else {
+          used.addAll(allowed.map((entry) => '${entry.file}: ${entry.line}'));
+        }
+      }
+    }
+    // The control: the scan finds the one pop it must, the platform's own.
+    expect(sawTheDecidingPop, isTrue);
+    expect(found, isEmpty);
+    // Each allowance still stands for a line: none is kept for nothing.
+    expect(used, {
+      for (final entry in _allowedPops) '${entry.file}: ${entry.line}',
+    });
+  });
 }
+
+/// Every Dart file of the shell and the five launch games, read.
+List<({File file, List<String> lines})> _gameSources() {
+  const roots = [
+    'lib/features/games/platform',
+    'lib/features/games/snakes_and_ladders',
+    'lib/features/games/word_hunt',
+    'lib/features/games/thirty_six_questions',
+    'lib/features/games/truth_or_dare',
+    'lib/features/games/this_or_that',
+  ];
+  final files = [
+    for (final root in roots)
+      ...Directory(root)
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((file) => file.path.endsWith('.dart')),
+  ];
+  expect(files, isNotEmpty);
+  return [
+    for (final file in files) (file: file, lines: file.readAsLinesSync()),
+  ];
+}
+
+/// The sheets whose own Close is a maybePop of the sheet.
+const Set<String> _sheetsOwnClose = {
+  'game_how_to_play_sheet.dart',
+  'game_settings_sheet.dart',
+};
+
+/// The pops by hand that are not a screen leaving its game, each with why.
+/// A line is matched by its file and what it says, not its number.
+const List<({String file, String line, String reason})> _allowedPops = [
+  (
+    file: 'game_back.dart',
+    line: 'Navigator.of(context).pop();',
+    reason: 'leaveGameScreen\'s own pop, decided from the route',
+  ),
+  (
+    file: 'game_leave.dart',
+    line: 'navigator.pop();',
+    reason: 'leaveGameByItsRoute\'s own pop, decided from the route',
+  ),
+  (
+    file: 'thirty_six_chapter_invitation_screen.dart',
+    line: 'navigator.pop();',
+    reason: 'the Cancel\'s pop, decided from the route as leaveGameByItsRoute',
+  ),
+  (
+    file: 'snakes_past_games_sheet.dart',
+    line: 'Navigator.of(context).pop();',
+    reason: 'the sheet closes itself',
+  ),
+  (
+    file: 'word_hunt_past_games_sheet.dart',
+    line: 'Navigator.of(context).pop();',
+    reason: 'the sheet closes itself',
+  ),
+  (
+    file: 'waiting_screen.dart',
+    line: 'Navigator.pop(context, false)',
+    reason: 'This or That\'s "Leave for now?" answers: the dialog\'s context',
+  ),
+  (
+    file: 'waiting_screen.dart',
+    line: 'Navigator.pop(context, true)',
+    reason: 'This or That\'s "Leave for now?" answers: the dialog\'s context',
+  ),
+  (
+    file: 'custom_question_card.dart',
+    line: 'Navigator.pop(context,',
+    reason: 'a dialog\'s own answers',
+  ),
+  (
+    file: 'question_source_screen.dart',
+    line: 'Navigator.of(context).pop(',
+    reason: 'a pageless chooser over the game returns its answer',
+  ),
+  (
+    file: 'custom_question_create_screen.dart',
+    line: 'Navigator.pop(context',
+    reason: 'a form page (and its emoji sheet) returns to its opener',
+  ),
+  (
+    file: 'this_or_that_custom_create_screen.dart',
+    line: 'Navigator.pop(context, true)',
+    reason: 'a form page returns to its list',
+  ),
+  (
+    file: 'custom_truth_or_dare_create_screen.dart',
+    line: 'Navigator.pop(context, true)',
+    reason: 'a form page returns to its list',
+  ),
+  (
+    file: 'session_history_screen.dart',
+    line: 'Navigator.pop(context)',
+    reason: 'the history page, pushed from the landing page, goes back to it',
+  ),
+  (
+    file: 'thirty_six_journey_history_screen.dart',
+    line: 'Navigator.pop(context)',
+    reason: 'an old 36 Questions page no push opens (Task 19 removes it)',
+  ),
+];

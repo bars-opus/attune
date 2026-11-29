@@ -658,6 +658,10 @@ void main() {
     await tester.tap(primary(GameStrings.backToGames));
     await tester.pumpAndSettle();
     expect(find.text(aloneHub), findsOneWidget);
+    // Back from the hub: the page the hunt was opened from.
+    await tester.tap(find.text(aloneHubBack));
+    await tester.pumpAndSettle();
+    expect(find.text(wordHuntRouterOpener), findsOneWidget);
   });
 
   testWidgets('a started hunt with no grid says so, and offers no Try again', (

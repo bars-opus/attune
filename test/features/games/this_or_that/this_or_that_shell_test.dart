@@ -315,6 +315,67 @@ void main() {
     expect(find.text('host'), findsOneWidget);
   });
 
+  group('the wait\'s hand-off after 20 seconds', () {
+    Future<void> openTheWait(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        await host(pushedOverHost(waiting()), overrides: waitingOverrides()),
+      );
+      await tester.tap(find.text('host'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsOneWidget);
+    }
+
+    testWidgets('with nothing open over it, the wait is left', (tester) async {
+      await openTheWait(tester);
+      await tester.pump(const Duration(seconds: 21));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsNothing);
+      expect(find.text('host'), findsOneWidget);
+    });
+
+    testWidgets('with the settings sheet open, the sheet stays open and the '
+        'game stays', (tester) async {
+      await openTheWait(tester);
+      await tester.tap(find.bySemanticsLabel(GameStrings.settings));
+      await tester.pumpAndSettle();
+      final sheet = find.byType(BottomSheet);
+      expect(sheet, findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 21));
+      await tester.pumpAndSettle();
+      expect(sheet, findsOneWidget);
+      expect(find.byType(WaitingScreen), findsOneWidget);
+      expect(find.text('host'), findsNothing);
+
+      // Not tried again once the sheet is closed: the player leaves.
+      Navigator.of(tester.element(sheet)).pop();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsOneWidget);
+    });
+
+    testWidgets('with "Leave for now?" open, the question stays', (
+      tester,
+    ) async {
+      await openTheWait(tester);
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Leave for now?'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 21));
+      await tester.pumpAndSettle();
+      expect(find.text('Leave for now?'), findsOneWidget);
+      expect(find.byType(WaitingScreen), findsOneWidget);
+
+      // The question still answers: Keep waiting keeps the wait.
+      await tester.tap(find.text('Keep waiting'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsOneWidget);
+    });
+  });
+
   testWidgets('"Leave for now?" is dark in a light app', (tester) async {
     useSurface(tester, phone);
     await tester.pumpWidget(

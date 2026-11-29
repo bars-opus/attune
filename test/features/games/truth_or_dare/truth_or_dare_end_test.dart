@@ -884,9 +884,8 @@ void main() {
       expect(primary(tester, 'Play again').busy, isFalse);
     });
 
-    testWidgets('Back to games returns to where the player came from', (
-      tester,
-    ) async {
+    testWidgets('Back to games puts the hub in the game\'s place, over where '
+        'the player came from', (tester) async {
       // From the end.
       await pumpFinished(tester);
       await tester.tap(find.text('Back to games'));
@@ -894,6 +893,10 @@ void main() {
       // Decision 9: the hub in the game's place, the opener under it.
       expect(find.text('opened:gamesHub:'), findsOneWidget);
       expect(find.text('came from here'), findsNothing);
+      // Back from the hub: where the player came from.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
 
       // From the expired screen.
       await pumpRouter(
@@ -906,6 +909,10 @@ void main() {
       // Decision 9: the hub in the game's place, the opener under it.
       expect(find.text('opened:gamesHub:'), findsOneWidget);
       expect(find.text('came from here'), findsNothing);
+      // Back from the hub: where the player came from.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('came from here'), findsOneWidget);
 
       // After Cancel invitation: the invitation is ended first.
       await pumpRouter(

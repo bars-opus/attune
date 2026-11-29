@@ -638,6 +638,7 @@ void main() {
       // Back from the hub: where the game was opened from.
       await tester.tap(find.text(aloneHubBack));
       await tester.pumpAndSettle();
+      expect(find.text(openChapterLabel), findsOneWidget);
 
       // Chapter 3 was finished since: read now, the journey is complete.
       // What the first visit was told is not shown again, and the chapter,
@@ -742,10 +743,13 @@ void main() {
         ),
       );
       expect(closes.value, 1);
-      // In the chapter's place: back is the first page.
+      // The hub in the journey's place; back from it is the first page.
       await tester.tap(find.text(GameStrings.backToGames));
       await tester.pumpAndSettle();
       expect(find.text(aloneHub), findsOneWidget);
+      await tester.tap(find.text(aloneHubBack));
+      await tester.pumpAndSettle();
+      expect(find.text(openChapterLabel), findsOneWidget);
 
       // The control: a journey not yet complete leads to the next chapter.
       await tester.pumpWidget(const SizedBox());
@@ -1234,8 +1238,8 @@ void main() {
     });
   });
 
-  testWidgets('Back to games goes back to where the player came from, from '
-      'both', (tester) async {
+  testWidgets('Back to games puts the hub in the end\'s place, over where the '
+      'player came from, from both', (tester) async {
     endOf();
     await pumpApp(tester);
     await open(tester);
@@ -1254,6 +1258,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(aloneHub), findsOneWidget);
     expect(find.byType(GameCompleteScreen), findsNothing);
+    // Back from the hub: where the player came from.
+    await tester.tap(find.text(aloneHubBack));
+    await tester.pumpAndSettle();
+    expect(find.text(openChapterLabel), findsOneWidget);
   });
 
   testWidgets('the win sound plays once on each', (tester) async {

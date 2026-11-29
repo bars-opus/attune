@@ -574,13 +574,18 @@ void main() {
       expect(creates(), 1);
     });
 
-    testWidgets('Back to games pops the result', (tester) async {
+    testWidgets('Back to games puts the hub in the result\'s place, over the '
+        'page it was opened from', (tester) async {
       await pump(tester, fromAPage: true);
       await tester.tap(backButton());
       await tester.pumpAndSettle();
       expect(find.text(aloneHub), findsOneWidget);
       expect(find.byType(SnakesResultScreen), findsNothing);
       expect(creates(), 0);
+      // Back from the hub: the page the game was opened from.
+      await tester.tap(find.text(aloneHubBack));
+      await tester.pumpAndSettle();
+      expect(find.text(snakesHostOpener), findsOneWidget);
     });
 
     for (final at in [
