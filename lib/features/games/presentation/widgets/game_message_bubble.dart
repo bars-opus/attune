@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 
 /// The status line a game card shows, from the viewer's perspective.
 ///
@@ -38,6 +39,13 @@ String gameCardLabel({
       // Not every game names a winner -- 36 Questions and the session
       // games simply finish -- so a null winner is "done", not a loss.
       if (winner == null) return 'Finished';
+      if (state.gameType == 'snakes_and_ladders') {
+        return winner == viewerId
+            ? SnakesStrings.headlineMine
+            : SnakesStrings.headlineTheirs(
+              partnerName == 'your partner' ? null : partnerName,
+            );
+      }
       return winner == viewerId ? 'You won!' : 'You lost';
     case 'abandoned':
       return 'Ended';
@@ -76,17 +84,21 @@ String gameCardLabel({
   }
 }
 
+/// The games whose finished and ended cards open: each has a router that
+/// draws its result, or says how the game ended.
+const Set<String> _cardsOpenWhenOver = {'word_hunt', 'snakes_and_ladders'};
+
 /// Whether a card of [gameType] whose session reads [status] takes a tap.
 /// A game in play does. A finished or ended game is a record -- except a
-/// Word Hunt's: a finished one opens its result (the partner who finished
-/// first has not seen it), and an ended one opens what its router draws
-/// (the result when someone played, or that it ended before it was
-/// played). An opened ended card accepts nothing. One not read yet never
-/// opens.
+/// Word Hunt's or a Snakes and Ladders': a finished one opens its result
+/// (the partner who did not finish it has not seen it), and an ended one
+/// opens what its router draws (how far the game got, or that it ended
+/// before it was played). An opened ended card accepts nothing. One not
+/// read yet never opens.
 bool gameCardOpens({required String gameType, required String? status}) {
   if (status == null) return false;
-  if (status == 'abandoned') return gameType == 'word_hunt';
-  if (status == 'completed') return gameType == 'word_hunt';
+  if (status == 'abandoned') return _cardsOpenWhenOver.contains(gameType);
+  if (status == 'completed') return _cardsOpenWhenOver.contains(gameType);
   return true;
 }
 

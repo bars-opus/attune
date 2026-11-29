@@ -5320,15 +5320,18 @@ Future<void> openGameRoute(
         );
       }
     case ChatGameDestination.snakesAndLadders:
-      // Straight to the board, whatever state the game is in. It shows
-      // the invitation, the wait, the turn or the result itself -- there
-      // is no lobby left to route through, and autoAccept is not needed
-      // because the board asks before joining a game you did not start.
-      await context.pushNamed(
-        'snakesGame',
-        pathParameters: {'relationshipId': relationshipId},
-        queryParameters: {if (sessionId != null) 'session': sessionId},
-      );
+      if (sessionId != null) {
+        await context.pushNamed(
+          'snakesGame',
+          pathParameters: {'relationshipId': relationshipId},
+          queryParameters: {'session': sessionId},
+        );
+      } else {
+        await context.pushNamed(
+          'gameLanding',
+          pathParameters: {'gameType': 'snakes_and_ladders'},
+        );
+      }
     case ChatGameDestination.wordHunt:
       if (sessionId != null) {
         await context.pushNamed(

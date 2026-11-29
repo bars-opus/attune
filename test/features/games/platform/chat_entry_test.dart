@@ -294,6 +294,83 @@ void main() {
     });
   });
 
+  group('openGameRoute, Snakes and Ladders', () {
+    Future<void> pumpCard(WidgetTester tester, {String? sessionId}) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: Builder(
+            builder:
+                (context) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed:
+                          () => unawaited(
+                            openGameRoute(
+                              context,
+                              ChatGameDestination.snakesAndLadders,
+                              relationshipId: 'r1',
+                              sessionId: sessionId,
+                            ),
+                          ),
+                      child: const Text('card'),
+                    ),
+                  ),
+                ),
+          ),
+          prefs: await testPrefs(),
+          routes: [
+            // The session route as the app has it (path pinned in
+            // games_untouched_test), stood in so the test can read the
+            // relationship and the session it was handed.
+            GoRoute(
+              path: '/games/snakes/:relationshipId',
+              name: 'snakesGame',
+              builder:
+                  (context, state) => Scaffold(
+                    body: Center(
+                      child: Text(
+                        'opened:snakesGame:'
+                        '${state.pathParameters['relationshipId']}:'
+                        '${state.uri.queryParameters['session'] ?? ''}',
+                      ),
+                    ),
+                  ),
+            ),
+          ],
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('a Snakes and Ladders card opens that game, not a landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester, sessionId: 's1');
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('opened:snakesGame:r1:s1'), findsOneWidget);
+      expect(find.textContaining('opened:gameLanding'), findsNothing);
+    });
+
+    testWidgets('Snakes and Ladders with no session opens its landing page', (
+      tester,
+    ) async {
+      await pumpCard(tester);
+
+      await tester.tap(find.text('card'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('opened:gameLanding:snakes_and_ladders'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('opened:snakesGame'), findsNothing);
+    });
+  });
+
   test('the games button opens the hub', () {
     // The chat screen cannot be pumped in a unit test; this pins the wiring
     // the same way games_untouched_test pins the rest of it.

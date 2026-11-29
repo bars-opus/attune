@@ -1,5 +1,6 @@
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 GameCardState _state({
@@ -161,6 +162,75 @@ void main() {
           viewerIsSender: true,
         ),
         'Ended',
+      );
+    });
+  });
+
+  group('a finished game with a winner', () {
+    GameCardState finished(String gameType, String winner) => GameCardState(
+      gameType: gameType,
+      status: 'completed',
+      currentTurnUserId: null,
+      winnerUserId: winner,
+      currentRound: null,
+      totalRounds: null,
+    );
+
+    test(
+      'a finished Snakes and Ladders card says who reached 100, and never won or lost',
+      () {
+        final mine = gameCardLabel(
+          state: finished('snakes_and_ladders', me),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        );
+        final named = gameCardLabel(
+          state: finished('snakes_and_ladders', them),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        );
+        // The bubble's fallback when the name has not loaded.
+        final unnamed = gameCardLabel(
+          state: finished('snakes_and_ladders', them),
+          viewerId: me,
+          viewerIsSender: false,
+        );
+
+        expect(mine, 'You reached\u00A0100');
+        expect(named, 'Ama reached\u00A0100');
+        expect(unnamed, 'Your partner reached\u00A0100');
+        // Word for word what the result's headline says.
+        expect(mine, SnakesStrings.headlineMine);
+        expect(named, SnakesStrings.headlineTheirs('Ama'));
+        expect(unnamed, SnakesStrings.headlineTheirs(null));
+        for (final label in [mine, named, unnamed]) {
+          expect(label.toLowerCase(), isNot(contains('won')));
+          expect(label.toLowerCase(), isNot(contains('lost')));
+          expect(label.toLowerCase(), isNot(contains('beat')));
+        }
+      },
+    );
+
+    test('another game with a winner still reads as it did', () {
+      expect(
+        gameCardLabel(
+          state: finished('paint_ball', me),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        ),
+        'You won!',
+      );
+      expect(
+        gameCardLabel(
+          state: finished('paint_ball', them),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        ),
+        'You lost',
       );
     });
   });

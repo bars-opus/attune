@@ -23,6 +23,8 @@ void main() {
     final types = gameCatalogue.map((game) => game.gameType).toList();
     expect(types, isNotEmpty);
     expect(types, contains('word_hunt'));
+    expect(types, contains('snakes_and_ladders'));
+    const opensWhenOver = {'word_hunt', 'snakes_and_ladders'};
 
     for (final type in types) {
       for (final status in ['invited', 'active']) {
@@ -34,14 +36,15 @@ void main() {
       }
       expect(
         gameCardOpens(gameType: type, status: 'completed'),
-        type == 'word_hunt',
+        opensWhenOver.contains(type),
         reason: '$type completed',
       );
-      // An ended Word Hunt opens (its result, or that it ended before it
-      // was played); every other ended game stays a record.
+      // An ended Word Hunt or Snakes and Ladders opens (its result, or
+      // that it ended before it was played); every other ended game stays
+      // a record.
       expect(
         gameCardOpens(gameType: type, status: 'abandoned'),
-        type == 'word_hunt',
+        opensWhenOver.contains(type),
         reason: '$type abandoned',
       );
       expect(
@@ -134,6 +137,30 @@ void main() {
 
       expect(taps, [('word_hunt', 's1', false)]);
     });
+
+    testWidgets(
+      'a finished Snakes and Ladders card opens its result, without accepting anything',
+      (tester) async {
+        await pumpCard(tester, 'snakes_and_ladders');
+
+        await tester.tap(find.byType(GameMessageBubble));
+        await tester.pump();
+
+        expect(taps, [('snakes_and_ladders', 's1', false)]);
+      },
+    );
+
+    testWidgets(
+      'an ended Snakes and Ladders card opens, without accepting anything',
+      (tester) async {
+        await pumpCard(tester, 'snakes_and_ladders', status: 'abandoned');
+
+        await tester.tap(find.byType(GameMessageBubble));
+        await tester.pump();
+
+        expect(taps, [('snakes_and_ladders', 's1', false)]);
+      },
+    );
 
     testWidgets('an ended This or That card takes no tap', (tester) async {
       await pumpCard(tester, 'this_or_that', status: 'abandoned');
