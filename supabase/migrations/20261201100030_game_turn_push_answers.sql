@@ -18,9 +18,15 @@
 -- pending per recipient and session whoever calls them.
 --
 -- THE TRIGGERS. Each function is SECURITY DEFINER with search_path = '' and
--- lock_timeout = '250ms' (20261201100020's LOCK TIMEOUT: a wait inside push
--- code gives up, as a WARNING, before the deadlock detector could fail a
--- player's write), revoked from PUBLIC, anon and authenticated. Each acts only for a real
+-- lock_timeout = '250ms' (20261201100020's LOCK TIMEOUT). lock_timeout makes
+-- a wait inside push code give up after about 0.3-0.4 s (a 250 ms setting,
+-- as this server's timer fires), as a WARNING. In a lock cycle it protects
+-- the other transaction only when that transaction had been waiting less
+-- than about (deadlock_timeout - that give-up, summed over the push triggers
+-- that wait) before push code began waiting. It narrows unknown deadlocks
+-- into lost pushes; it is not a guarantee. The guarantee for the known paths
+-- is the lock order (LOCK ORDER below): the session first. Each function is
+-- revoked from PUBLIC, anon and authenticated. Each acts only for a real
 -- caller (auth.uid() not null: a sweep or a cron tells nobody and cancels
 -- nothing here), first cancels the caller's own pending push for the
 -- session -- a player who has just written a move is evidently in the game,
@@ -115,7 +121,7 @@
 -- overload is made. The diff against those lines is exactly one added line:
 --   94a95
 --   >   PERFORM public.game_queue_turn_push(p_session_id, v_recipient_id, 'reminder');
--- (diff <(sed -n '1060,1168p' 20260934100000_...) <(sed -n '432,541p' this
+-- (diff <(sed -n '1060,1168p' 20260934100000_...) <(sed -n '441,550p' this
 -- file)), right after its UPDATE ... SET remind_last_sent_at. Everything else is identical:
 -- its checks, its five refusals, the stamp, the read of
 -- profiles.onesignal_player_id and its reply (recipient_id, player_id,
@@ -123,7 +129,10 @@
 -- a turn ('Your move' / 'This or That is waiting for you.', decision 22),
 -- replacing the recipient's pending turn push; for a recipient in a quiet
 -- state or with pushes off it queues nothing and the reply is the same, so
--- the sender cannot tell.
+-- the sender cannot tell. Its helper call is deliberately NOT wrapped: on a
+-- lock timeout the reminder fails, the stamp rolls back, the app says "The
+-- reminder could not be sent yet." and a second tap works; wrapping it would
+-- answer "sent" for a reminder nobody got.
 
 -- ---------------------------------------------------------------------
 -- This or That: a pick.

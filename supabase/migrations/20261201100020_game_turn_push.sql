@@ -86,10 +86,15 @@
 --
 -- LOCK TIMEOUT. Every push function runs with SET lock_timeout = '250ms': a
 -- wait inside push code ends in lock_not_available, which the triggers turn
--- into a WARNING (the push or the cancel is lost, the move lands), long
--- before the deadlock detector (deadlock_timeout, 1 s) could choose the
--- other player's write as its victim. 250 ms is a quarter of that 1 s and
--- ten times the longest a game write was measured holding the row (28 ms).
+-- into a WARNING (the push or the cancel is lost, the move lands).
+-- lock_timeout makes a wait inside push code give up after about 0.3-0.4 s
+-- (a 250 ms setting, as this server's timer fires). In a lock cycle it
+-- protects the other transaction only when that transaction had been
+-- waiting less than about (deadlock_timeout - that give-up, summed over the
+-- push triggers that wait) before push code began waiting. It narrows
+-- unknown deadlocks into lost pushes; it is not a guarantee. The guarantee
+-- for the known paths is the lock order: the session first. 250 ms is ten
+-- times the longest a game write was measured holding the row (28 ms).
 
 -- Finds a session's pending game pushes for the cancel below.
 CREATE INDEX IF NOT EXISTS idx_scheduled_notifications_pending_game_turn

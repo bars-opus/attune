@@ -58,12 +58,14 @@
 # other connection waiting -- no fixed sleep decides those interleavings.
 # The other forced cases poll pg_stat_activity on application_name.
 #
-# Usage: ATTUNE_TEST_DB=<db> supabase/tests/game_turn_push_concurrent_test.sh
+# Usage: [VERBOSE=1] ATTUNE_TEST_DB=<db> supabase/tests/game_turn_push_concurrent_test.sh
 #   (default attune_test). Fixture rows are committed (another connection has
 #   to see them) and deleted again on exit, success or failure.
 set -euo pipefail
 export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 DB="${ATTUNE_TEST_DB:-attune_test}"
+# VERBOSE=1 also prints the warnings a case allows and case H's timings.
+VERBOSE="${VERBOSE:-0}"
 
 A="00000000-0000-0000-0000-0000005c0ca1"
 B="00000000-0000-0000-0000-0000005c0cb1"
@@ -90,6 +92,7 @@ SQL
 }
 restore_order_trigger() {
   psql -X -q -d "$DB" -v ON_ERROR_STOP=1 >/dev/null <<SQL
+SET client_min_messages = warning;
 DROP TRIGGER IF EXISTS game_push_lock_on_round_answer ON public.game_session_rounds;
 CREATE TRIGGER game_push_lock_on_round_answer
   BEFORE UPDATE OF answer_a, answer_b, both_answered ON public.game_session_rounds
@@ -362,7 +365,7 @@ tod_case() { # $1 label, $2 gate key, $3 ender (leave|sweep), $4 warnings (none|
   [ "$(q "SELECT both_answered FROM public.game_session_rounds WHERE id = '$rnd'")" = "t" ] || fail "$1: the answer did not land"
   [ "$(q "SELECT status FROM public.game_sessions WHERE id = '$ses'")" = "abandoned" ] || fail "$1: the $3 did not land"
   [ "$(( $(pending "$ses" "$A") + $(pending "$ses" "$B") ))" = "0" ] || fail "$1: a push is pending for an abandoned game"
-  grep -h "WARNING" "$OUT"/* 2>/dev/null | sed "s|^|  $1: |" || true
+  if [ "$VERBOSE" = 1 ]; then grep -h "WARNING" "$OUT"/* 2>/dev/null | sed "s|^|  $1: |" || true; fi
   clear_out
 }
 
@@ -481,7 +484,7 @@ END \$\$;
 COMMIT;
 SQL
 ) || fail "case H: $H_OUT"
-echo "$H_OUT" | grep "NOTICE:  H:" || true
+if [ "$VERBOSE" = 1 ]; then echo "$H_OUT" | grep "NOTICE:  H:" || true; fi
 still_asleep h_holder || fail "case H: push code waited for the holder"
 wait $HH || fail "case H: the holder errored"
 
