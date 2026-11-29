@@ -2425,6 +2425,12 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get flow_close;
 
+  /// Screen reader label for the sign-up progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String flow_progressSemantics(int step, int total);
+
   /// No description provided for @flow_back.
   ///
   /// In en, this message translates to:
@@ -2458,19 +2464,19 @@ abstract class AppLocalizations {
   /// No description provided for @flow_pathRelationshipTitle.
   ///
   /// In en, this message translates to:
-  /// **'In a relationship'**
+  /// **'With my partner'**
   String get flow_pathRelationshipTitle;
 
   /// No description provided for @flow_pathRelationshipLine.
   ///
   /// In en, this message translates to:
-  /// **'A private space for you and your partner.'**
+  /// **'A private space for the two of you.'**
   String get flow_pathRelationshipLine;
 
   /// No description provided for @flow_pathDatingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Single and open to dating'**
+  /// **'To meet someone'**
   String get flow_pathDatingTitle;
 
   /// No description provided for @flow_pathDatingLine.
@@ -2488,7 +2494,7 @@ abstract class AppLocalizations {
   /// No description provided for @flow_pathJustMeLine.
   ///
   /// In en, this message translates to:
-  /// **'Your journal, quizzes and Healing.'**
+  /// **'A private journal, quizzes and Healing, single or not.'**
   String get flow_pathJustMeLine;
 
   /// No description provided for @flow_welcomeCardSemantics.
@@ -2524,8 +2530,20 @@ abstract class AppLocalizations {
   /// No description provided for @flow_welcomeFooter.
   ///
   /// In en, this message translates to:
-  /// **'Attune is for adults (18+) and uses your phone number to sign in.'**
+  /// **'Your phone number is required to sign in.\nAttune is for adults 18+.'**
   String get flow_welcomeFooter;
+
+  /// No description provided for @flow_readMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get flow_readMore;
+
+  /// No description provided for @flow_welcomeChangeAnyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Settings.'**
+  String get flow_welcomeChangeAnyTime;
 
   /// No description provided for @flow_linkTerms.
   ///
@@ -2542,7 +2560,7 @@ abstract class AppLocalizations {
   /// No description provided for @flow_previewRelationshipTitle.
   ///
   /// In en, this message translates to:
-  /// **'A space for the two of you'**
+  /// **'With your partner'**
   String get flow_previewRelationshipTitle;
 
   /// No description provided for @flow_previewRelationshipLine1.
@@ -2566,7 +2584,7 @@ abstract class AppLocalizations {
   /// No description provided for @flow_previewDatingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Introductions, not swiping'**
+  /// **'Meeting someone'**
   String get flow_previewDatingTitle;
 
   /// No description provided for @flow_previewDatingLine1.
@@ -2596,7 +2614,7 @@ abstract class AppLocalizations {
   /// No description provided for @flow_previewJustMeTitle.
   ///
   /// In en, this message translates to:
-  /// **'A private space for you'**
+  /// **'Just for you'**
   String get flow_previewJustMeTitle;
 
   /// No description provided for @flow_previewJustMeLine1.
@@ -2734,14 +2752,50 @@ abstract class AppLocalizations {
   /// No description provided for @flow_nameTitle.
   ///
   /// In en, this message translates to:
-  /// **'What should we call you?'**
+  /// **'What would you like to be called?'**
   String get flow_nameTitle;
 
   /// No description provided for @flow_nameHint.
   ///
   /// In en, this message translates to:
-  /// **'This is the name your partner sees. Opinions never shows it.'**
+  /// **'It\'s how your partner, or someone you meet here, will see you.'**
   String get flow_nameHint;
+
+  /// A1 title when Welcome's path is With my partner (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'Glad you\'ll use Attune with your partner.'**
+  String get flow_nameTitleRelationship;
+
+  /// A1 title when Welcome's path is To meet someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s get you ready to meet someone.'**
+  String get flow_nameTitleDating;
+
+  /// A1 title when Welcome's path is Just for me.
+  ///
+  /// In en, this message translates to:
+  /// **'A journey just for you.'**
+  String get flow_nameTitleJustMe;
+
+  /// A1 subtitle on With my partner: the name question, then who sees it (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to be called?\nIt\'s how your partner will see you.'**
+  String get flow_nameHintRelationship;
+
+  /// A1 subtitle on To meet someone.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to be called?\nIt\'s how the people you meet here will see you.'**
+  String get flow_nameHintDating;
+
+  /// A1 subtitle on Just for me.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to be called?\nFor now it\'s just for you. If you meet someone or add your partner later, it\'s how they\'ll see you.'**
+  String get flow_nameHintJustMe;
 
   /// No description provided for @flow_nameLabel.
   ///
@@ -2767,17 +2821,65 @@ abstract class AppLocalizations {
   /// **'What\'s your date of birth?'**
   String get flow_dobTitle;
 
+  /// A2 title once a date is in: the name, then the age as flow_dobAgeShort gives it ("Harold, 30 yrs").
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {age}'**
+  String flow_dobTitleAge(String name, String age);
+
+  /// A2's title once A1's name is known; the name arrives first, in green (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, what\'s your date of birth?'**
+  String flow_dobTitleNamed(String name);
+
   /// No description provided for @flow_dobHint.
   ///
   /// In en, this message translates to:
   /// **'We only ever show your age, never your birthday.'**
   String get flow_dobHint;
 
+  /// A2 hint on With my partner (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'It helps make your time together with your partner personal. Attune is for adults 18+.'**
+  String get flow_dobHintRelationship;
+
+  /// A2 hint on To meet someone.
+  ///
+  /// In en, this message translates to:
+  /// **'We use your age to introduce you to people in the age range you\'re after, and only ever show your age. Attune is for adults 18+, and a false date breaks our terms.'**
+  String get flow_dobHintDating;
+
+  /// A2 hint on Just for me.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune is for adults 18+. Adding your date of birth confirms you\'re 18 or over, and a false date breaks our terms. We only ever show your age.'**
+  String get flow_dobHintJustMe;
+
   /// No description provided for @flow_dobExample.
   ///
   /// In en, this message translates to:
   /// **'For example, {example}'**
   String flow_dobExample(String example);
+
+  /// A2 day field hint: two digits.
+  ///
+  /// In en, this message translates to:
+  /// **'DD'**
+  String get flow_dobDayHint;
+
+  /// A2 month field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'MM'**
+  String get flow_dobMonthHint;
+
+  /// A2 year field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY'**
+  String get flow_dobYearHint;
 
   /// No description provided for @flow_dobDay.
   ///
@@ -2851,11 +2953,341 @@ abstract class AppLocalizations {
   /// **'Check the year.'**
   String get flow_dobCheckYear;
 
+  /// A2 wheel field: the age, shown big above the chosen date (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'{age, plural, =1{1 yr} other{{age} yrs}}'**
+  String flow_dobAgeShort(int age);
+
   /// No description provided for @flow_dobAge.
   ///
   /// In en, this message translates to:
   /// **'that makes you {age}.'**
   String flow_dobAge(int age);
+
+  /// No description provided for @flow_dobPickerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get flow_dobPickerLabel;
+
+  /// No description provided for @flow_dobPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your date'**
+  String get flow_dobPickerEmpty;
+
+  /// No description provided for @flow_dobTypeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it instead'**
+  String get flow_dobTypeInstead;
+
+  /// No description provided for @flow_dobUseWheel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose it on a wheel'**
+  String get flow_dobUseWheel;
+
+  /// A2b notifications screen title with no path (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'Stay close to what matters.'**
+  String get flow_notifyTitle;
+
+  /// A2b title on With my partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Know when your partner reaches out.'**
+  String get flow_notifyTitleRelationship;
+
+  /// A2b title on To meet someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t miss someone new.'**
+  String get flow_notifyTitleDating;
+
+  /// A2b title on Just for me.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge, only when you want one.'**
+  String get flow_notifyTitleJustMe;
+
+  /// A2b hint under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications so Attune can let you know. You can change this any time in Settings.'**
+  String get flow_notifyHint;
+
+  /// No description provided for @flow_notifyPartnerMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from your partner'**
+  String get flow_notifyPartnerMessages;
+
+  /// No description provided for @flow_notifyPartnerMessagesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'So you can reply while it matters.'**
+  String get flow_notifyPartnerMessagesLine;
+
+  /// No description provided for @flow_notifyPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans and reminders'**
+  String get flow_notifyPlans;
+
+  /// No description provided for @flow_notifyPlansLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates, plans and the days you don\'t want to forget.'**
+  String get flow_notifyPlansLine;
+
+  /// No description provided for @flow_notifyMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins and moments'**
+  String get flow_notifyMoments;
+
+  /// No description provided for @flow_notifyMomentsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner shares something with you.'**
+  String get flow_notifyMomentsLine;
+
+  /// No description provided for @flow_notifyIntroductions.
+  ///
+  /// In en, this message translates to:
+  /// **'New introductions'**
+  String get flow_notifyIntroductions;
+
+  /// No description provided for @flow_notifyIntroductionsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A few a day, when someone is introduced to you.'**
+  String get flow_notifyIntroductionsLine;
+
+  /// No description provided for @flow_notifyMutual.
+  ///
+  /// In en, this message translates to:
+  /// **'When it\'s mutual'**
+  String get flow_notifyMutual;
+
+  /// No description provided for @flow_notifyMutualLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The moment you both say yes.'**
+  String get flow_notifyMutualLine;
+
+  /// No description provided for @flow_notifyMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get flow_notifyMessages;
+
+  /// No description provided for @flow_notifyMessagesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone you\'ve matched with writes.'**
+  String get flow_notifyMessagesLine;
+
+  /// No description provided for @flow_notifyReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders you set'**
+  String get flow_notifyReminders;
+
+  /// No description provided for @flow_notifyRemindersLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you ask for one, like a journal reminder.'**
+  String get flow_notifyRemindersLine;
+
+  /// No description provided for @flow_notifyCheckIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle check-ins'**
+  String get flow_notifyCheckIns;
+
+  /// No description provided for @flow_notifyCheckInsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet moment to see how you\'re doing.'**
+  String get flow_notifyCheckInsLine;
+
+  /// No description provided for @flow_notifyNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'Important notices'**
+  String get flow_notifyNotices;
+
+  /// No description provided for @flow_notifyNoticesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'About your account and your safety.'**
+  String get flow_notifyNoticesLine;
+
+  /// The welcome after a new account agrees to the terms (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Attune.'**
+  String get youreIn_title;
+
+  /// The welcome with the person's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}.'**
+  String youreIn_titleNamed(String name);
+
+  /// No description provided for @youreIn_hintRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'d like to officially welcome you to Attune. We have all the tools you need to connect and build a stronger bond with your partner. Here\'s what\'s waiting for the two of you.'**
+  String get youreIn_hintRelationship;
+
+  /// No description provided for @youreIn_hintDating.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'d like to officially welcome you to Attune. We have all the tools you need to meet someone with care, at your own pace. Here\'s what\'s waiting for you.'**
+  String get youreIn_hintDating;
+
+  /// No description provided for @youreIn_hintJustMe.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'d like to officially welcome you to Attune. We have all the tools you need to understand yourself and grow, single or not. Here\'s what\'s waiting for you.'**
+  String get youreIn_hintJustMe;
+
+  /// No description provided for @youreIn_partnerChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private chat'**
+  String get youreIn_partnerChat;
+
+  /// No description provided for @youreIn_partnerChatLine.
+  ///
+  /// In en, this message translates to:
+  /// **'A space just for the two of you.'**
+  String get youreIn_partnerChatLine;
+
+  /// No description provided for @youreIn_partnerTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Together'**
+  String get youreIn_partnerTogether;
+
+  /// No description provided for @youreIn_partnerTogetherLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, dates and the days that matter.'**
+  String get youreIn_partnerTogetherLine;
+
+  /// No description provided for @youreIn_partnerCheckIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins and games'**
+  String get youreIn_partnerCheckIns;
+
+  /// No description provided for @youreIn_partnerCheckInsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Little ways to stay close.'**
+  String get youreIn_partnerCheckInsLine;
+
+  /// No description provided for @youreIn_datingIntros.
+  ///
+  /// In en, this message translates to:
+  /// **'A few introductions a day'**
+  String get youreIn_datingIntros;
+
+  /// No description provided for @youreIn_datingIntrosLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen with care, never an endless feed.'**
+  String get youreIn_datingIntrosLine;
+
+  /// No description provided for @youreIn_datingMutual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when it\'s mutual'**
+  String get youreIn_datingMutual;
+
+  /// No description provided for @youreIn_datingMutualLine.
+  ///
+  /// In en, this message translates to:
+  /// **'You chat only when you both say yes.'**
+  String get youreIn_datingMutualLine;
+
+  /// No description provided for @youreIn_datingSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety built in'**
+  String get youreIn_datingSafety;
+
+  /// No description provided for @youreIn_datingSafetyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification, pause and quick exit, whenever you need them.'**
+  String get youreIn_datingSafetyLine;
+
+  /// No description provided for @youreIn_meJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'A private journal'**
+  String get youreIn_meJournal;
+
+  /// No description provided for @youreIn_meJournalLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can read it.'**
+  String get youreIn_meJournalLine;
+
+  /// No description provided for @youreIn_meQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Quizzes'**
+  String get youreIn_meQuizzes;
+
+  /// No description provided for @youreIn_meQuizzesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn how you love and connect.'**
+  String get youreIn_meQuizzesLine;
+
+  /// No description provided for @youreIn_meHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing'**
+  String get youreIn_meHealing;
+
+  /// No description provided for @youreIn_meHealingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle support, at your own pace.'**
+  String get youreIn_meHealingLine;
+
+  /// No description provided for @youreIn_begin.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s begin'**
+  String get youreIn_begin;
+
+  /// No description provided for @youreIn_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner'**
+  String get youreIn_invite;
+
+  /// Welcome screen: straight home instead of the invite (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get youreIn_skip;
+
+  /// Screen reader hint on each welcome tool tile (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'Opens its guide'**
+  String get youreIn_openGuide;
 
   /// No description provided for @flow_phoneTitle.
   ///
@@ -2875,6 +3307,12 @@ abstract class AppLocalizations {
   /// **'Phone number'**
   String get flow_phoneLabel;
 
+  /// A3: the label above the country field (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get flow_phoneCountryLabel;
+
   /// No description provided for @flow_phoneCountrySemantics.
   ///
   /// In en, this message translates to:
@@ -2892,12 +3330,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text me a code'**
   String get flow_phoneSend;
-
-  /// No description provided for @flow_phoneTerms.
-  ///
-  /// In en, this message translates to:
-  /// **'By continuing you agree to the Terms and Privacy Policy.'**
-  String get flow_phoneTerms;
 
   /// No description provided for @flow_phoneTooShort.
   ///
@@ -3085,6 +3517,18 @@ abstract class AppLocalizations {
   /// **'More about AI in Attune'**
   String get flow_consentAiLink;
 
+  /// Terms screen: the line above the documents' links (owner 2026-11-28).
+  ///
+  /// In en, this message translates to:
+  /// **'For transparency, these are worth reading before you continue.'**
+  String get flow_consentReadFirst;
+
+  /// Terms screen: opens the user guides sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'User guides'**
+  String get flow_consentGuidesLink;
+
   /// No description provided for @flow_consentAgree.
   ///
   /// In en, this message translates to:
@@ -3166,7 +3610,7 @@ abstract class AppLocalizations {
   /// No description provided for @flow_phoneReadOpinions.
   ///
   /// In en, this message translates to:
-  /// **'Not ready to share your number? Read Opinions first.'**
+  /// **'Continue as guest'**
   String get flow_phoneReadOpinions;
 
   /// No description provided for @flow_whatsAppTitle.
@@ -3226,13 +3670,13 @@ abstract class AppLocalizations {
   /// No description provided for @flow_pathTitle.
   ///
   /// In en, this message translates to:
-  /// **'What brings you to Attune?'**
+  /// **'How would you like to use Attune?'**
   String get flow_pathTitle;
 
   /// No description provided for @flow_pathJustMeLineFull.
   ///
   /// In en, this message translates to:
-  /// **'Your journal, quizzes and Healing. Single, partnered or in between.'**
+  /// **'A private journal, quizzes and Healing, single or not.'**
   String get flow_pathJustMeLineFull;
 
   /// No description provided for @flow_pathNotOpen.
@@ -4062,6 +4506,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Installed it already? Tap the link again to join me.'**
   String get flow_inviteMsgTapAgain;
+
+  /// No description provided for @flow_inviteMsgYourCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code: {code}'**
+  String flow_inviteMsgYourCode(String code);
 
   /// No description provided for @flow_inviteMsgFoundMyself.
   ///

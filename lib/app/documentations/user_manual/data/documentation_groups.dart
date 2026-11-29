@@ -6,14 +6,17 @@
 // English only for now, like the guides list's other new labels.
 
 /// A section of the guides, in display order.
+// Headings name what the reader wants, in the same words as Welcome's paths
+// where they overlap (owner 2026-11-28, the intent wording): "Meeting
+// someone" and "Just for you" are the Read more titles.
 enum DocumentationGroup {
-  startHere('Start here'),
-  talking('Talking together'),
-  understanding('Understanding yourselves'),
+  startHere('Getting started with Attune'),
+  talking('Talking to each other as couples'),
+  understanding('Understanding each other as couples'),
   together('Doing things together'),
-  dating('Dating'),
-  healing('Healing and just you'),
-  relationship('Your relationship');
+  dating('Meeting someone'),
+  healing('Just for you (Healing)'),
+  relationship('Your relationship journey');
 
   const DocumentationGroup(this.title);
 

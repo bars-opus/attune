@@ -35,6 +35,9 @@ class _Sdk implements PushSdk {
   bool lagCache = false;
   int prompts = 0;
   int optIns = 0;
+
+  /// OneSignal opts a phone in by itself when the OS says yes.
+  bool optInOnGrant = false;
   bool opted = false;
   String? subscription = 'sub-1';
 
@@ -57,6 +60,7 @@ class _Sdk implements PushSdk {
       return answer;
     }
     granted = grantOnRequest;
+    if (granted && optInOnGrant) opted = true;
     return granted;
   }
 
@@ -131,6 +135,7 @@ _build({
   bool couplesV2 = false,
   String? link,
   FlowFlagsGateway? flags,
+  bool signedIn = true,
 }) async {
   SharedPreferences.setMockInitialValues({
     if (link != null)
@@ -153,8 +158,12 @@ _build({
       chatConnectivityProvider.overrideWith(
         (ref) => const Stream<bool>.empty(),
       ),
-      authStateProvider.overrideWith((ref) => Stream.value(_user('u1'))),
-      currentUserProvider.overrideWith((ref) => _user('u1')),
+      authStateProvider.overrideWith(
+        (ref) => Stream.value(signedIn ? _user('u1') : null),
+      ),
+      currentUserProvider.overrideWith(
+        (ref) => signedIn ? _user('u1') : null,
+      ),
       safetyLockProvider.overrideWith(_OpenLock.new),
       pushSubscriptionRegistryProvider.overrideWithValue(registry),
       oneSignalServiceProvider.overrideWith(
@@ -281,4 +290,43 @@ void main() {
       expect(t.sdk.prompts, 0);
     },
   );
+
+  group('sign-up, before any account (owner 2026-11-28)', () {
+    test('a phone the OS can ask: asked once; still opted out', () async {
+      final t = await _build(link: 'none', signedIn: false);
+      await t.service.attach();
+      t.sdk.optInOnGrant = true;
+      expect(await t.service.canAskBeforeSignIn(), isTrue);
+      expect(await t.service.askBeforeSignIn(), PushAskOutcome.granted);
+      expect(t.sdk.prompts, 1);
+      // Signed out, the phone stays opted out (the sign-out rule): the
+      // sign-in that follows opts it in.
+      expect(t.sdk.opted, isFalse);
+      expect(t.registry.registers, 0);
+      expect(
+        await t.service.canAskBeforeSignIn(),
+        isFalse,
+        reason: 'granted: nothing left to ask',
+      );
+    });
+
+    test('a refusal is a refusal, and nothing opens Settings', () async {
+      final t = await _build(link: 'none', signedIn: false);
+      await t.service.attach();
+      t.sdk.grantOnRequest = false;
+      expect(await t.service.askBeforeSignIn(), PushAskOutcome.declined);
+      t.sdk.canPrompt = false;
+      expect(await t.service.canAskBeforeSignIn(), isFalse);
+      expect(await t.service.askBeforeSignIn(), PushAskOutcome.unavailable);
+      expect(t.settings, isEmpty);
+    });
+
+    test('already signed in (no profile yet): opted in and registered', () async {
+      final t = await _build(link: 'none');
+      await t.service.attach();
+      expect(await t.service.askBeforeSignIn(), PushAskOutcome.granted);
+      expect(t.sdk.opted, isTrue);
+      expect(t.registry.registers, greaterThanOrEqualTo(1));
+    });
+  });
 }

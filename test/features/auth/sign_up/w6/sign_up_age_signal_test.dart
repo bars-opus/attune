@@ -20,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../../helpers/fake_account_gateway.dart';
 import '../../../../helpers/fake_sign_up.dart';
 import '../../../../helpers/flow_harness.dart';
+import '../dob_fields_helper.dart';
 
 final _now = DateTime.utc(2026, 11, 3, 12);
 
@@ -76,9 +77,10 @@ Future<FlowHarness> _toA2(WidgetTester tester, _Rig rig) async {
 }
 
 Future<void> _typeDate(WidgetTester tester, String year) async {
-  await tester.enterText(find.widgetWithText(TextField, 'Day'), '27');
-  await tester.enterText(find.widgetWithText(TextField, 'Month'), '3');
-  await tester.enterText(find.widgetWithText(TextField, 'Year'), year);
+  await useDobFields(tester);
+  await tester.enterText(dobField('Day'), '27');
+  await tester.enterText(dobField('Month'), '3');
+  await tester.enterText(dobField('Year'), year);
   await tester.pump();
   await tester.tap(find.text('Continue'));
   await tester.pumpAndSettle();
@@ -122,10 +124,11 @@ void main() {
       final slow = Completer<AgeSignal>();
       final rig = _Rig(answer: () => slow.future);
       final h = await _toA2(tester, rig);
-      expect(find.text("What's your date of birth?"), findsOneWidget);
-      await tester.enterText(find.widgetWithText(TextField, 'Day'), '27');
-      await tester.enterText(find.widgetWithText(TextField, 'Month'), '3');
-      await tester.enterText(find.widgetWithText(TextField, 'Year'), '1996');
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
+      await useDobFields(tester);
+      await tester.enterText(dobField('Day'), '27');
+      await tester.enterText(dobField('Month'), '3');
+      await tester.enterText(dobField('Year'), '1996');
       await tester.pump();
       await tester.tap(find.text('Continue'));
       await tester.pump();
@@ -151,7 +154,8 @@ void main() {
     expect(find.text("What's your phone number?"), findsOneWidget);
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    expect(find.text("What's your date of birth?"), findsOneWidget);
+    // Back on A2 with the date in: its title is the age (owner 2026-11-28).
+    expect(find.bySemanticsLabel(RegExp(r', \d+ yrs$')), findsOneWidget);
     expect(
       rig.asked,
       hasLength(1),

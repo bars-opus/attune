@@ -16,9 +16,10 @@ import 'dart:ui' as ui;
 import 'package:attune/app/documentations/user_manual/widgets/all_manual_widget.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
-import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/ui/glass/glass.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/welcome_screen.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart'
+    show flowButtonShuttle, flowStartHeroTag;
 import 'package:flutter/foundation.dart' show ValueListenable, compute;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
@@ -125,15 +126,54 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
     duration: const Duration(milliseconds: 700),
   );
 
+  /// The couple rises into place a beat after the screen starts coming in
+  /// (owner 2026-11-27): a move up from a little below, no fade.
+  late final AnimationController _imageIn = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 650),
+  );
+  Timer? _imageDelay;
+  static const _imageWait = Duration(milliseconds: 250);
+  static const _imageDrop = 120.0;
+
+  /// The couple starts this much larger and shrinks into place as it rises.
+  static const _imageGrow = 0.12;
+
+  double get _imageLeft => 1 - Curves.easeOutCubic.transform(_imageIn.value);
+
+  /// How far below its place the couple is now, in points.
+  double get _rise => _imageLeft * _imageDrop;
+
+  /// How much larger than its place the couple is now.
+  double get _imageScale => 1 + _imageLeft * _imageGrow;
+
+  /// Get started rises in from below the screen just after the couple
+  /// (owner 2026-11-27): a move, no fade, no scale.
+  late final AnimationController _buttonIn = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 600),
+  );
+  Timer? _buttonDelay;
+  static const _buttonWait = Duration(milliseconds: 400);
+
+  bool _cameIn = false;
+  Timer? _imageTimeoutTimer;
+  static const _imageTimeout = Duration(milliseconds: 1500);
+
+  /// How far the screen has come in, 0..1 (owner 2026-11-27: no dots
+  /// scene; the image, the green, the words and the buttons come in
+  /// together once the image is ready).
+  double get _reveal => Curves.easeOut.transform(_enter.value);
+
   @override
   void initState() {
     super.initState();
-    _enter.forward();
     _ticker = Timer.periodic(const Duration(milliseconds: 2800), (_) {
       if (mounted) {
         setState(() => _line = (_line % _lines.length + 1) % _lines.length);
       }
     });
+    _imageTimeoutTimer = Timer(_imageTimeout, _comeIn);
     _load();
   }
 
@@ -165,29 +205,35 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
       // No photo: the dots stay dots.
     }
     if (!mounted) return;
+    _comeIn();
+  }
+
+  /// The screen comes in once, when the image is ready, or after
+  /// [_imageTimeout] whatever happens, so the buttons never stay hidden.
+  void _comeIn() {
+    if (_cameIn || !mounted) return;
+    _cameIn = true;
+    _imageTimeoutTimer?.cancel();
+    // The scene starts finished: the image, never the dots before it.
+    _t.value = 1;
     if (MediaQuery.disableAnimationsOf(context)) {
-      _t.value = 1;
+      _enter.value = 1;
+      _imageIn.value = 1;
+      _buttonIn.value = 1;
     } else {
-      _t.forward();
+      _buttonDelay = Timer(_buttonWait, () {
+        if (mounted) _buttonIn.forward();
+      });
+      _enter.forward();
+      _imageDelay = Timer(_imageWait, () {
+        if (mounted) _imageIn.forward();
+      });
     }
   }
 
   /// The guides from Settings (signed out: the topics for always-on
   /// features only).
-  void _openGuides(BuildContext context) {
-    BottomSheetUtils.showDocumentationBottomSheet(
-      context: context,
-      showButtons: false,
-      // The app's neutral background (the search field is the lighter
-      // surface on it).
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      widget: const Padding(
-        padding: EdgeInsets.only(top: 16),
-        // Every section starts closed: the headings first.
-        child: DocumentationList(),
-      ),
-    );
-  }
+  void _openGuides(BuildContext context) => showUserGuidesSheet(context);
 
   /// The average colour of the image's top row.
   static Future<Color> _topRowColor(ui.Image image) async {
@@ -242,16 +288,6 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
       return Color.fromARGB(255, ar ~/ all, ag ~/ all, ab ~/ all);
     }
     return Color.fromARGB(255, r ~/ n, g ~/ n, b ~/ n);
-  }
-
-  void _skip() {
-    if (_t.value < 1) {
-      _t.animateTo(
-        1,
-        duration: const Duration(milliseconds: 700),
-        curve: Curves.easeOutCubic,
-      );
-    }
   }
 
   /// Cuts the couple out of the image's cream (off the main thread), then
@@ -348,6 +384,11 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
     _tiltTicker?.dispose();
     _tilt.dispose();
     _depthIn.dispose();
+    _imageDelay?.cancel();
+    _imageIn.dispose();
+    _buttonDelay?.cancel();
+    _buttonIn.dispose();
+    _imageTimeoutTimer?.cancel();
     _figures?.dispose();
     _ticker?.cancel();
     _t.dispose();
@@ -384,25 +425,48 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
             // The background: deep green, a lighter green glow at the foot.
             // Starts as the image's own foot colour right under it (a
             // seamless join), deepening to the bottom of the screen.
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [foot, foot, _deep],
-                  stops: const [0.0, _photoShare, 1.0],
-                ),
-              ),
+            // Cream under the dots; the green comes in with the image.
+            AnimatedBuilder(
+              animation: _enter,
+              builder: (context, _) {
+                final w = _reveal;
+                final top = Color.lerp(_backdrop, foot, w)!;
+                return DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      // The image's own cream at the very top: what shows
+                      // above the couple while it rises.
+                      colors: [_backdrop, top, Color.lerp(_backdrop, _deep, w)!],
+                      stops: const [0.0, _photoShare, 1.0],
+                    ),
+                  ),
+                );
+              },
             ),
-            // The photo (dots first), its foot melting into the green.
+            // The photo, fading in with the rest of the screen.
             Positioned(
               left: 0,
               right: 0,
               top: 0,
               height: photoHeight,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _skip,
+              child: AnimatedBuilder(
+                animation: _imageIn,
+                builder:
+                    (context, child) => Visibility(
+                      visible: _imageIn.value > 0,
+                      maintainState: true,
+                      child: Transform.translate(
+                        offset: Offset(0, _rise),
+                        // Shrinks into place, its foot held at the seam.
+                        child: Transform.scale(
+                          scale: _imageScale,
+                          alignment: Alignment.bottomCenter,
+                          child: child,
+                        ),
+                      ),
+                    ),
                 child: ExcludeSemantics(
                   child: AnimatedBuilder(
                     animation: _t,
@@ -459,44 +523,37 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
               bottom: 0,
               child: IgnorePointer(
                 child: AnimatedBuilder(
-                  animation: Listenable.merge([_t, _tilt, _depthIn]),
+                  animation: Listenable.merge([
+                    _t,
+                    _imageIn,
+                    _tilt,
+                    _depthIn,
+                  ]),
                   builder: (context, _) {
                     final photo = _photo;
                     // In once the faces are whole (the scene's 5.2–5.8 s).
-                    final whole = ((_t.value * 5.8 - 5.2) / 0.6).clamp(
-                      0.0,
-                      1.0,
-                    );
+                    // The image's own continuation: in and moving with it.
+                    final whole = _imageIn.value > 0 ? 1.0 : 0.0;
                     final depth = _figures != null && _t.isCompleted;
-                    // Before the faces are whole: the dots' cream melting
-                    // into the green (no hard edge under the dots); it
-                    // crossfades into the image's own continuation.
+                    // Before the faces are whole the dots sit on plain
+                    // cream (the background above); the image's own
+                    // continuation fades in with it.
                     return Stack(
                       fit: StackFit.expand,
                       children: [
-                        if (whole < 1)
-                          Opacity(
-                            opacity: 1 - whole,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    _backdrop.withValues(alpha: 0),
-                                    _backdrop,
-                                    Color.lerp(_backdrop, _deep, 0.55)!,
-                                    _deep,
-                                  ],
-                                  stops: const [0.0, 0.12, 0.45, 1.0],
-                                ),
-                              ),
-                            ),
-                          ),
                         if (whole > 0 && photo != null)
-                          Opacity(
-                            opacity: whole,
-                            child: CustomPaint(
+                          Transform.translate(
+                            offset: Offset(0, _rise),
+                            // As wide as the image above it, so the
+                            // columns still meet while it shrinks.
+                            child: Transform(
+                              alignment: Alignment.topCenter,
+                              transform: Matrix4.diagonal3Values(
+                                _imageScale,
+                                1,
+                                1,
+                              ),
+                              child: CustomPaint(
                               painter: _FootPainter(
                                 image: photo,
                                 area: Size(media.size.width, photoHeight),
@@ -504,6 +561,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                                     ? _tilt.value * Curves.easeOut.transform(_depthIn.value)
                                     : Offset.zero,
                               ),
+                            ),
                             ),
                           ),
                       ],
@@ -632,28 +690,42 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
               left: 24,
               right: 24,
               bottom: media.padding.bottom + 12,
-              child: FadeTransition(
-                opacity: CurvedAnimation(parent: _enter, curve: Curves.easeOut),
-                child: SlideTransition(
-                  position: Tween(
-                    begin: const Offset(0, 0.06),
-                    end: Offset.zero,
-                  ).animate(
-                    CurvedAnimation(parent: _enter, curve: Curves.easeOutCubic),
-                  ),
-                  child: Column(
+              child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _Button(
-                        label: 'Get started',
-                        background: _leaf,
-                        foreground: _deep,
-                        // Welcome on top, so its back button returns here.
-                        onTap: () => context.push(RouteNames.welcome),
+                      // Rises in from below the screen, after the couple.
+                      AnimatedBuilder(
+                        animation: _buttonIn,
+                        builder:
+                            (context, child) => Transform.translate(
+                              offset: Offset(
+                                0,
+                                (1 -
+                                        Curves.easeOutCubic.transform(
+                                          _buttonIn.value,
+                                        )) *
+                                    (media.padding.bottom + 160),
+                              ),
+                              child: child,
+                            ),
+                        child: _Button(
+                          label: 'Get started',
+                          background: _leaf,
+                          foreground: _deep,
+                          // Becomes Welcome's Continue (owner 2026-11-27).
+                          heroTag: flowStartHeroTag,
+                          // Welcome on top, so its back button returns here.
+                          onTap: () => context.push(RouteNames.welcome),
+                        ),
                       ),
                       const SizedBox(height: 10),
-                      _Button(
+                      FadeTransition(
+                        opacity: CurvedAnimation(
+                          parent: _enter,
+                          curve: Curves.easeOut,
+                        ),
+                        child: _Button(
                         label: 'I already have an account',
                         // Transparent: reads as text (owner 2026-11-26).
                         background: Colors.transparent,
@@ -670,11 +742,10 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                                 back: RouteNames.start,
                               ),
                             ),
+                        ),
                       ),
                     ],
                   ),
-                ),
-              ),
             ),
           ],
         ),
@@ -690,6 +761,7 @@ class _Button extends StatelessWidget {
     required this.background,
     required this.foreground,
     required this.onTap,
+    this.heroTag,
   });
 
   final String label;
@@ -697,8 +769,18 @@ class _Button extends StatelessWidget {
   final Color foreground;
   final VoidCallback onTap;
 
+  /// As [FlowPrimaryButton.heroTag].
+  final Object? heroTag;
+
   @override
   Widget build(BuildContext context) {
+    final tag = heroTag;
+    final button = _body(context);
+    if (tag == null) return button;
+    return Hero(tag: tag, flightShuttleBuilder: flowButtonShuttle, child: button);
+  }
+
+  Widget _body(BuildContext context) {
     return Semantics(
       button: true,
       label: label,

@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:ui' show SemanticsFlag;
 
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/platform/sim_country.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart'
@@ -187,6 +188,12 @@ Future<void> _answerD2(WidgetTester t) async {
 }
 
 void main() {
+  // Owner 2026-11-27: legal links open the website; these tests read the
+  // in-app sheet, which is what opens when the website cannot.
+  final realLegalOpener = legalPageOpener;
+  setUp(() => legalPageOpener = (_) async => false);
+  tearDown(() => legalPageOpener = realLegalOpener);
+
   group('D1', () {
     testWidgets('eight lines, the open list built and the first drop dated', (
       t,
@@ -1231,7 +1238,7 @@ void main() {
       await _open(t, screen, device: (sim: 'GH', region: null), theme: dark);
       expect(
         t.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
-        dark.colorScheme.surface,
+        dark.scaffoldBackgroundColor,
       );
       await expectFlowGuidelines(t);
     }

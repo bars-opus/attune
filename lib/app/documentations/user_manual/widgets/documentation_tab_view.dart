@@ -14,7 +14,12 @@ class DocumentationTabView extends ConsumerStatefulWidget {
     super.key,
     required this.module,
     this.showDocumentationFirst = true,
+    this.relatedDepth = 0,
   });
+
+  /// 0: opened by itself; 1: a related topic opened over it. Keeps the
+  /// stack to two sheets (owner 2026-11-28).
+  final int relatedDepth;
 
   @override
   ConsumerState<DocumentationTabView> createState() =>
@@ -22,28 +27,65 @@ class DocumentationTabView extends ConsumerStatefulWidget {
 }
 
 class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
-  late DocumentationModule _currentModule;
+  DocumentationModule get _currentModule => widget.module;
 
-  /// The topics opened on the way here, newest last. A stack: a related
-  /// topic (or a link in its text) can open another, and back retraces each
-  /// step.
-  final List<DocumentationModule> _parents = [];
+  /// How far past the top of a tab's list it has been pulled down, in
+  /// points, during the current drag.
+  double _pull = 0;
+  bool _closing = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _currentModule = widget.module;
+  /// A pull this far down past the top of any tab closes the sheet.
+  static const double _closePull = 72;
+
+  /// Pull-down to close (owner 2026-11-28). Each tab scrolls on its own, so
+  /// a pull at the top stops in that list and never reaches the sheet's own
+  /// drag; it is caught here instead: past the top by [_closePull], the
+  /// sheet closes. iOS lists bounce (they report pixels below 0), Android
+  /// lists stop at the edge (they report overscroll): both count. Only a
+  /// finger's drag counts, never a fling settling.
+  bool _onScroll(ScrollNotification n) {
+    if (_closing || n.metrics.axis != Axis.vertical) return false;
+    if (n is ScrollStartNotification) {
+      _pull = 0;
+    } else if (n is ScrollUpdateNotification && n.dragDetails != null) {
+      if (n.metrics.pixels < n.metrics.minScrollExtent) {
+        _pull = n.metrics.minScrollExtent - n.metrics.pixels;
+      }
+    } else if (n is OverscrollNotification &&
+        n.dragDetails != null &&
+        n.overscroll < 0) {
+      _pull += -n.overscroll;
+    } else if (n is ScrollEndNotification) {
+      _pull = 0;
+    }
+    if (_pull >= _closePull && ModalRoute.of(context) is PopupRoute) {
+      _closing = true;
+      Navigator.of(context).maybePop();
+    }
+    return false;
   }
 
+  /// A related topic (its card, or a link in the text) opens in a sheet of
+  /// its own, with its full Guide and FAQs, over this one, so swiping it
+  /// down comes back here (owner 2026-11-28). Two sheets at most: a related
+  /// topic opened from a related sheet takes that sheet's place, so
+  /// swiping down always returns to the topic you started from.
   void _openRelated(DocumentationModule related) {
-    setState(() {
-      _parents.add(_currentModule);
-      _currentModule = related;
-    });
-  }
-
-  void _backToParent() {
-    setState(() => _currentModule = _parents.removeLast());
+    final navigator = Navigator.of(context);
+    // The navigator outlives this sheet: the new one opens from there.
+    final host = navigator.context;
+    final replace =
+        widget.relatedDepth >= 1 && ModalRoute.of(context) is PopupRoute;
+    if (replace) navigator.pop();
+    BottomSheetUtils.showDocumentationBottomSheet<void>(
+      context: host,
+      showButtons: false,
+      widget: DocumentationTabView(
+        module: related,
+        showDocumentationFirst: widget.showDocumentationFirst,
+        relatedDepth: replace ? widget.relatedDepth : widget.relatedDepth + 1,
+      ),
+    );
   }
 
   @override
@@ -64,7 +106,9 @@ class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
 
     final tabs = [
       AppTabItem(
-        label: 'Documentation',
+        // "Guide", not "Documentation" (owner 2026-11-28): a plain word,
+        // the one the manual uses ("Search the guides").
+        label: 'Guide',
         icon: Icons.article,
         // Links in the text open the same related topics the tab lists.
         content: ManualWidget(
@@ -89,13 +133,10 @@ class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
         ),
     ];
 
-    return Column(
+    return NotificationListener<ScrollNotification>(
+      onNotification: _onScroll,
+      child: Column(
       children: [
-        if (_parents.isNotEmpty)
-          _BackToParentRow(
-            parentTitle: _parents.last.getTitle(context),
-            onTap: _backToParent,
-          ),
         Expanded(
           child: TabsWithContent(
             key: ValueKey(_currentModule.id),
@@ -104,9 +145,13 @@ class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
             initialIndex: 0,
             scrollable: false,
             showContent: true,
+            // A pill (owner 2026-11-28): matches the sheet's white search
+            // field, cards and back button.
+            style: const AppTabsStyle(pill: true),
           ),
         ),
       ],
+    ),
     );
   }
 }
@@ -141,51 +186,6 @@ class _RelatedModulesList extends StatelessWidget {
               ),
             );
           }).toList(),
-    );
-  }
-}
-
-class _BackToParentRow extends StatelessWidget {
-  const _BackToParentRow({required this.parentTitle, required this.onTap});
-
-  final String parentTitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Semantics(
-      button: true,
-      label: 'Back to $parentTitle',
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: 48.h),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: Spacing.lg.w,
-              vertical: Spacing.sm.h,
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.arrow_back_ios,
-                  size: IconSizes.sm.h,
-                  color: colorScheme.primary,
-                ),
-                Gap(Spacing.xs.w),
-                Text(
-                  parentTitle,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.primary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

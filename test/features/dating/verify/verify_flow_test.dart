@@ -892,7 +892,7 @@ void main() {
       final r = await _open(t, theme: theme);
       expect(
         t.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
-        theme.colorScheme.surface,
+        theme.scaffoldBackgroundColor,
       );
       await expectFlowGuidelines(t);
       r.gateway.answers['start'] = [DatingVerifyAnswer.failed];
@@ -1413,7 +1413,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       expect(r.done, ['<held>']);
     });
 
@@ -1443,7 +1443,7 @@ void main() {
         ],
       );
       await _consentAndStart(t);
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(find.text('H1 true'), findsOneWidget);
       expect(s.location, RouteNames.onboarding);
@@ -1653,15 +1653,15 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(EditableText), findsNothing);
       // Fix round 1 (M-3): Back retraces the flow's own stages first.
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(find.text('Check with my ID'), findsOneWidget);
       expect(r.done, isEmpty);
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(find.text('Start video check'), findsOneWidget);
       expect(r.done, isEmpty);
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(r.done, ['<back>']);
     });
@@ -1977,7 +1977,7 @@ void main() {
       await t.pumpAndSettle();
       await tapInReach(t, find.text('Ask a person to review it'));
       await t.pumpAndSettle();
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(find.text('Check with my ID'), findsOneWidget);
       expect(r.done, isEmpty);
@@ -2376,9 +2376,9 @@ void main() {
       expect(r.gateway.actionNames, ['human_start']);
       expect(find.text('Take two quick photos'), findsWidgets);
       // Back reaches the intro, which names no video to pick up.
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(find.text('Start video check'), findsOneWidget);
       expect(find.text("Let's pick up where you left off."), findsNothing);

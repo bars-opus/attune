@@ -73,7 +73,7 @@ void main() {
       partnerFirstName: 'Kofi',
     );
     h.gateway.failNext = FakeHomeStateGateway.refusal('path:relationship_open');
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pumpAndSettle();
     expect(find.text('CHAT linked'), findsOneWidget);
     expect(find.byType(MeHomeScreen), findsNothing);

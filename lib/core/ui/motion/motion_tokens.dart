@@ -25,6 +25,10 @@ const Curve kReorderCurve = Cubic(0.05, 0.7, 0.1, 1.0);
 /// which sending starts to feel delayed.
 const Duration kPayloadFlightDuration = Duration(milliseconds: 440);
 
+/// A sign-in step's words flying to the next step (A1's name, A3's
+/// number): long enough to ease in and out evenly (owner 2026-11-28).
+const Duration kFlowWordFlightDuration = Duration(milliseconds: 760);
+
 /// The brief impact after a reaction payload reaches its bubble: one compact
 /// expand-compress-settle beat with a fading ripple, not a second full motion.
 const Duration kReactionLandingDuration = Duration(milliseconds: 360);
@@ -52,6 +56,12 @@ const Duration kArrivalAnimationWindow = Duration(milliseconds: 1500);
 const Duration kStepForwardDuration = Durations.medium2; // 300 ms
 const Duration kStepBackDuration = Durations.medium1; // 250 ms
 
+/// The entry flow's choreographed steps (owner 2026-11-28, amending
+/// §2.2's 150–320 ms band for the sign-in flow): the chrome holds while the
+/// words leave and then cascade in, which needs a little longer to read.
+const Duration kFlowStepForwardDuration = Duration(milliseconds: 520);
+const Duration kFlowStepBackDuration = Duration(milliseconds: 420);
+
 /// The outgoing step has faded out by this point of either step.
 const Duration kStepFadeOutDuration = Duration(milliseconds: 90);
 
@@ -63,6 +73,10 @@ const Duration kSelectionDuration = Durations.short3; // 150 ms
 
 /// A correct code: the check fades in, holds, then the flow moves on.
 const Duration kCodeAcceptedHold = Duration(milliseconds: 400);
+
+/// A correct code with motion (owner 2026-11-28): the boxes gather in the
+/// middle, become one circle and a check draws in; then the flow moves on.
+const Duration kCodeAcceptedAnimation = Duration(milliseconds: 1600);
 
 /// The ceiling for the one calm celebration per path.
 const Duration kCelebrationMaxDuration = Durations.long4; // 600 ms

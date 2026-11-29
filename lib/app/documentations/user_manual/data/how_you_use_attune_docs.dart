@@ -19,7 +19,7 @@ class HowYouUseAttuneDocs implements DocumentationModule {
 
   @override
   String getSubtitle(BuildContext context) =>
-      'In a relationship, dating, or just for you, and how to change it';
+      'With your partner, meeting someone, or just for you, and how to change it';
 
   @override
   IconData get icon => Icons.alt_route_outlined;
@@ -44,9 +44,9 @@ class HowYouUseAttuneDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'In a relationship: a private space for you and your partner. Your second tab is Chat.',
-            'Single and open to dating: a few introductions a day, only when it\'s mutual. Your second tab is Me, with Dating at the top.',
-            'Just for me: your journal, quizzes and Healing. Your second tab is Me.',
+            'With my partner: a private space for the two of you. Your second tab is Chat.',
+            'To meet someone: a few introductions a day, only when it\'s mutual. Your second tab is Me, with Dating at the top.',
+            'Just for me: a private journal, quizzes and Healing, single or not. Your second tab is Me.',
           ],
         ),
         ManualContent(

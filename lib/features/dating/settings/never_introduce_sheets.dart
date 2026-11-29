@@ -12,6 +12,7 @@
 //   gives any other Dating sheet the same D8 shape (M-4).
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
+import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/dating/data/dating_providers.dart';
@@ -307,20 +308,15 @@ class _CountrySheetState extends State<_CountrySheet> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
-            // A Dating field never lets the keyboard learn (W3 M-12).
-            child: TextField(
+            // The app's search field (owner 2026-11-28). A Dating field
+            // never lets the keyboard learn (W3 M-12).
+            child: SearchFormField(
               key: const ValueKey('dating_never_country_search'),
               controller: _search,
-              enableSuggestions: false,
-              autocorrect: false,
-              enableIMEPersonalizedLearning: false,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                labelText: loc.dating_neverCountrySearch,
-                prefixIcon: const Icon(Icons.search),
-                border: const OutlineInputBorder(),
-              ),
+              hintText: loc.dating_neverCountrySearch,
+              privateKeyboard: true,
               onChanged: (_) => setState(() {}),
+              onClearPressed: () => setState(() {}),
             ),
           ),
           const SizedBox(height: Spacing.sm),

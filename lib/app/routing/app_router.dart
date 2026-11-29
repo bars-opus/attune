@@ -15,6 +15,7 @@ import 'package:attune/app/routing/sign_in_redirect.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/guest_age_gate_screen.dart';
 import 'package:attune/features/auth/sign_up/domain/sign_up_draft.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/invite_landing_screen.dart';
+import 'package:attune/features/auth/sign_up/presentation/screens/youre_in_screen.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/sign_up_flow.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/under_age_stop_screen.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/start_intro_screen.dart';
@@ -172,6 +173,10 @@ class RouteNames {
 
   /// Spec 1 W3a: R1 until W4b (InvitePartnerScreen).
   static const String invitePartner = '/invite-partner';
+
+  /// "You're in": once, after a new account agrees to the terms (owner
+  /// 2026-11-28).
+  static const String youreIn = '/youre-in';
 
   /// Spec 1 W4b: RI-2 (signed in), RI-3 and RI-4 (JoinInviteScreen).
   static const String joinInvite = '/join-invite';
@@ -494,17 +499,24 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         path: RouteNames.welcome,
         name: 'welcome',
         // `back`: the guest tab's own, passed on to sign-up (fix round I-2).
-        builder:
-            (context, state) =>
-                WelcomeScreen(backTo: state.uri.queryParameters['back']),
+        // A cross-fade from the green intro, not a slide (owner 2026-11-27).
+        pageBuilder:
+            (context, state) => CustomTransitionPage<void>(
+              key: state.pageKey,
+              transitionDuration: WelcomeScreen.transitionDuration,
+              reverseTransitionDuration: WelcomeScreen.transitionDuration,
+              transitionsBuilder: WelcomeScreen.transition,
+              child: WelcomeScreen(backTo: state.uri.queryParameters['back']),
+            ),
       ),
       GoRoute(
         path: RouteNames.signUp,
         name: 'signUp',
-        builder: (context, state) {
+        // Welcome to A1 moves like a step (owner 2026-11-28).
+        pageBuilder: (context, state) {
           final query = state.uri.queryParameters;
           final entry = SignUpEntry.fromWire(query['entry']);
-          return SignUpFlow(
+          final flow = SignUpFlow(
             entry: entry,
             backTo: query['back'],
             // Owner 2026-11-26: the path Welcome's card chose, for a new
@@ -513,6 +525,13 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
                 entry == SignUpEntry.newAccount
                     ? AppPath.values.asNameMap()[query['path']]
                     : null,
+          );
+          return CustomTransitionPage<void>(
+            key: state.pageKey,
+            transitionDuration: SignUpFlow.transitionDuration,
+            reverseTransitionDuration: SignUpFlow.transitionDuration,
+            transitionsBuilder: SignUpFlow.transition,
+            child: flow,
           );
         },
       ),
@@ -559,6 +578,27 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             (context, state) => OnboardingEntry(
               // W4b: RI-3's hold refusal (an extra, never from a link).
               held: state.extra is OnboardingHeld,
+            ),
+      ),
+      // "You're in" (owner 2026-11-28): after a new account's terms, on to
+      // where it was going. Signed in only.
+      GoRoute(
+        path: RouteNames.youreIn,
+        redirect:
+            (context, state) =>
+                routingNotifier.isSignedIn ? null : RouteNames.start,
+        pageBuilder:
+            (context, state) => CustomTransitionPage<void>(
+              key: state.pageKey,
+              transitionDuration: SignUpFlow.transitionDuration,
+              reverseTransitionDuration: SignUpFlow.transitionDuration,
+              transitionsBuilder: SignUpFlow.transition,
+              // Checked, never taken from the link as it is (checklist 2.1).
+              child: YoureInScreen(
+                next: YoureInScreen.safeNext(state.uri.queryParameters['next']),
+                path: AppPath.fromWire(state.uri.queryParameters['path']),
+                name: YoureInScreen.safeName(state.extra),
+              ),
             ),
       ),
       // Spec 1 W3a (§3.8 R1, §3.12): the invite screen from Me or Settings;

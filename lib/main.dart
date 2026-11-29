@@ -28,6 +28,7 @@ import 'package:attune/features/onboarding/data/onboarding_store.dart';
 import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart'
     show homeStateProvider;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:attune/features/safety/data/safety_pin_store.dart';
 import 'package:attune/features/safety/domain/services/quick_exit_service.dart';
 import 'package:attune/features/safety/presentation/safety_lock_controller.dart';
@@ -40,6 +41,14 @@ import 'package:attune/app/boot_timeline.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // A hot restart (or a crash relaunch) can leave the native keyboard up
+  // with no field behind it; start with it down (owner 2026-11-28).
+  // A channel error here must not become a start-up error (review M4).
+  unawaited(
+    SystemChannels.textInput
+        .invokeMethod<void>('TextInput.hide')
+        .catchError((Object _) {}),
+  );
   // Spec 1 W10b (§3.14): how long each step before the first frame takes.
   bootTimeline.start();
 

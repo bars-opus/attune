@@ -49,7 +49,7 @@ void main() {
     await _openMoreWays(tester);
     expect(find.text('Invite a partner'), findsOneWidget);
     expect(find.text('Just for me'), findsOneWidget);
-    expect(find.text('Single and open to dating'), findsNothing);
+    expect(find.text('To meet someone'), findsNothing);
   });
 
   testWidgets('J4 "Invite a partner" opens R1 as a switch', (tester) async {
@@ -73,7 +73,7 @@ void main() {
     );
     gateway.failNext = FakeHomeStateGateway.refusal('path:relationship_open');
     await _openMoreWays(tester);
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pumpAndSettle();
     expect(gateway.count('set_my_path'), 1);
     expect(find.text("You're in a shared space with Kofi"), findsOneWidget);
@@ -125,7 +125,7 @@ void main() {
     );
     await _openMoreWays(tester);
     expect(find.text('Invite a partner'), findsOneWidget);
-    expect(find.text('Single and open to dating'), findsNothing);
+    expect(find.text('To meet someone'), findsNothing);
     expect(
       find.textContaining(RegExp('dating', caseSensitive: false)),
       findsNothing,

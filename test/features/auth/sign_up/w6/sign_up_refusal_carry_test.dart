@@ -444,7 +444,7 @@ void main() {
 
       await away(tester, const Duration(minutes: 6));
       expect(find.text('One more code to finish'), findsNothing);
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.textContaining('send a new code to .'), findsNothing);
     });
 

@@ -135,10 +135,10 @@ void main() {
     await tapInReach(tester, find.text('More ways to use Attune'));
     await tester.pumpAndSettle();
     expect(find.text('Invite a partner'), findsOneWidget);
-    expect(find.text('Single and open to dating'), findsOneWidget);
+    expect(find.text('To meet someone'), findsOneWidget);
     expect(find.text('Just for me'), findsNothing);
     gateway.state = homeJson(path: 'dating');
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pumpAndSettle();
     expect(gateway.calls.firstWhere((c) => c.$1 == 'set_my_path').$2, {
       'p_path': 'dating',

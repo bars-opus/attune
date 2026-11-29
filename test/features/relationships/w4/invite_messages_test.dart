@@ -16,17 +16,19 @@ void main() {
         loc,
         register: register,
         link: _link,
+        code: 'K7P2QM',
         partnerFirstName: name,
         foundItMyself: found,
       );
 
-  test('Simple, named: the spec text, the link with the code, then tap again', () {
+  test('Simple, named: the spec text, the link, tap again, then the code', () {
     expect(
       message(InviteRegister.simple, name: 'Ama'),
       "Hi Ama, I'd like us to try Attune together. It's a private space just "
       'for the two of us.\n'
       'Get the app: $_link\n'
-      'Installed it already? Tap the link again to join me.',
+      'Installed it already? Tap the link again to join me.\n'
+      'Your code: K7P2QM',
     );
   });
 
@@ -36,13 +38,15 @@ void main() {
       'Hey Ama! I found an app for couples and thought of us. Private, just '
       'you and me.\n'
       'Get it here: $_link\n'
-      'Installed it already? Tap the link again to join me.',
+      'Installed it already? Tap the link again to join me.\n'
+      'Your code: K7P2QM',
     );
     expect(
       message(InviteRegister.pidgin, name: 'Ama'),
       'Ama, make we try Attune. Na private space for only you and me.\n'
       'Download am: $_link\n'
-      'Installed it already? Tap the link again to join me.',
+      'Installed it already? Tap the link again to join me.\n'
+      'Your code: K7P2QM',
     );
   });
 
@@ -69,7 +73,7 @@ void main() {
       name: 'Ama',
       found: true,
     ).split('\n');
-    expect(lines, hasLength(4));
+    expect(lines, hasLength(5));
     expect(lines[1], "I found this myself. I just thought it'd be nice.");
     expect(lines[2], 'Get the app: $_link');
   });
@@ -79,8 +83,9 @@ void main() {
       for (final name in [null, 'Ama']) {
         final text = message(register, name: name, found: true);
         expect(text, contains(_link));
-        // The code travels in the link (2026-11-26: no code line).
+        // In the link, and in plain sight as the fallback (2026-11-27).
         expect(text, contains('/i/K7P2QM'));
+        expect(text, endsWith('Your code: K7P2QM'));
         expect(
           text.toLowerCase(),
           isNot(

@@ -41,6 +41,7 @@ import '../../../helpers/fake_home_state.dart';
 import '../../../helpers/fake_invites.dart';
 import '../../../helpers/flow_harness.dart';
 import '../../../helpers/home_harness.dart';
+import '../../auth/sign_up/dob_fields_helper.dart';
 
 const _uid = 'u-gate';
 
@@ -329,7 +330,7 @@ void main() {
     );
     // The replay ran (complete_sign_up refused offline here, so it stays
     // queued) and the server still has no account: A6.
-    expect(find.text('What brings you to Attune?'), findsOneWidget);
+    expect(find.text('How would you like to use Attune?'), findsOneWidget);
     expect(g.store.pendingSignUp, isNotNull);
   });
 
@@ -347,7 +348,7 @@ void main() {
               gw.onSetPath =
                   (p) => gw.state = homeJson(path: p['p_path'] as String),
     );
-    expect(find.text('What brings you to Attune?'), findsNothing);
+    expect(find.text('How would you like to use Attune?'), findsNothing);
     expect(g.gateway.calls.firstWhere((c) => c.$1 == 'set_my_path').$2, {
       'p_path': 'just_me',
       'p_confirmed': false,
@@ -373,7 +374,7 @@ void main() {
       },
       accounts: FakeAccountGateway()..failWith = TimeoutException('offline'),
     );
-    expect(find.text('What brings you to Attune?'), findsNothing);
+    expect(find.text('How would you like to use Attune?'), findsNothing);
     expect(g.store.pendingSignUp, isNotNull);
     expect(g.store.pendingPath, AppPath.relationship);
     expect(g.gateway.count('set_my_path'), 0);
@@ -386,9 +387,10 @@ void main() {
     final g = await _pumpGate(tester, server: homeJson(needs: ['birth_date']));
     expect(find.text('Add your date of birth'), findsOneWidget);
     expect(find.byTooltip('Back'), findsNothing);
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '8');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '11');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '1991');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '8');
+    await tester.enterText(dobField('Month'), '11');
+    await tester.enterText(dobField('Year'), '1991');
     await tester.pump(const Duration(milliseconds: 300));
     g.gateway.state = homeJson();
     await tester.tap(find.text('Continue'));
@@ -411,9 +413,10 @@ void main() {
       },
     );
     g.gateway.birthDateStatus = 'not_eligible';
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '1');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '1');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '2012');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '1');
+    await tester.enterText(dobField('Month'), '1');
+    await tester.enterText(dobField('Year'), '2012');
     await tester.pump(const Duration(milliseconds: 300));
     g.gateway.state = homeJson(needs: ['birth_date'], hold: true);
     await tester.tap(find.text('Continue'));
@@ -458,9 +461,10 @@ void main() {
     tester,
   ) async {
     final g = await _pumpGate(tester, server: homeJson(needs: ['birth_date']));
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '8');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '11');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '1991');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '8');
+    await tester.enterText(dobField('Month'), '11');
+    await tester.enterText(dobField('Year'), '1991');
     await tester.pump(const Duration(milliseconds: 300));
     g.gateway.state = homeJson();
     await tester.tap(find.text('Continue'));
@@ -485,14 +489,15 @@ void main() {
     for (final field in tester.widgetList<TextField>(find.byType(TextField))) {
       expect(field.controller?.text ?? '', isEmpty);
     }
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '8');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '11');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '1991');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '8');
+    await tester.enterText(dobField('Month'), '11');
+    await tester.enterText(dobField('Year'), '1991');
     await tester.pump(const Duration(milliseconds: 300));
     g.gateway.state = homeJson(needs: ['name']);
     await tester.tap(find.text('Continue'));
     await _settle(tester);
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text("What would you like to be called?"), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
       isEmpty,
@@ -504,6 +509,8 @@ void main() {
     var g = await _pumpGate(tester, server: homeJson(needs: ['name']));
     g.gateway.failAlways = TimeoutException('offline');
     await tester.enterText(find.byType(TextField), 'Akosua');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
     expect(find.text("We couldn't save that. Try again."), findsOneWidget);
@@ -515,9 +522,10 @@ void main() {
 
     g = await _pumpGate(tester, server: homeJson(needs: ['birth_date']));
     g.gateway.failAlways = TimeoutException('offline');
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '8');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '11');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '1991');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '8');
+    await tester.enterText(dobField('Month'), '11');
+    await tester.enterText(dobField('Year'), '1991');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Continue'));
     await _settle(tester);
@@ -557,19 +565,22 @@ void main() {
     await tester.tap(find.text('Agree and continue'));
     await _settle(tester);
     expect(find.text('Add your date of birth'), findsOneWidget);
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '8');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '11');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '1991');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '8');
+    await tester.enterText(dobField('Month'), '11');
+    await tester.enterText(dobField('Year'), '1991');
     await tester.pump(const Duration(milliseconds: 300));
     g.gateway.state = homeJson(path: null, needs: ['name', 'path']);
     await tester.tap(find.text('Continue'));
     await _settle(tester);
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text("What would you like to be called?"), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Akosua');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     g.gateway.state = homeJson(path: null, needs: ['path']);
     await tester.tap(find.text('Continue'));
     await _settle(tester);
-    expect(find.text('What brings you to Attune?'), findsOneWidget);
+    expect(find.text('How would you like to use Attune?'), findsOneWidget);
     g.gateway.onSetPath =
         (p) => g.gateway.state = homeJson(path: p['p_path'] as String);
     await tester.tap(find.text('Just for me'));
@@ -615,13 +626,13 @@ void main() {
       },
       accounts: FakeAccountGateway()..failWith = TimeoutException('flaky'),
     );
-    expect(find.text('What brings you to Attune?'), findsOneWidget);
+    expect(find.text('How would you like to use Attune?'), findsOneWidget);
     // accept-invite waits for the date of birth on the server (§3.14).
     expect(g.invites.accepted, isEmpty);
     expect(g.store.pendingInviteCode, 'K7P2QM');
 
     // Dating is never queued (D20), and says why.
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Continue'));
     await _settle(tester);
@@ -658,7 +669,7 @@ void main() {
       },
       accounts: accounts,
     );
-    expect(find.text('What brings you to Attune?'), findsOneWidget);
+    expect(find.text('How would you like to use Attune?'), findsOneWidget);
     // The connection comes back: A5 lands on the next replay, and the
     // account then owes only the path.
     accounts.failWith = null;
@@ -687,7 +698,7 @@ void main() {
       server: homeJson(path: null, needs: ['path']),
     );
     g.gateway.failAlways = TimeoutException('offline');
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Continue'));
     await _settle(tester);
@@ -699,7 +710,7 @@ void main() {
     expect(
       tester
           .getSemantics(
-            find.bySemanticsLabel(RegExp(r'^Single and open to dating\.')),
+            find.bySemanticsLabel(RegExp(r'^To meet someone\.')),
           )
           .hasFlag(SemanticsFlag.isChecked),
       isTrue,
@@ -725,7 +736,7 @@ void main() {
                   (_) => throw FakeHomeStateGateway.refusal('path:invalid'),
     );
     expect(find.text("We couldn't check your account"), findsNothing);
-    expect(find.text('What brings you to Attune?'), findsOneWidget);
+    expect(find.text('How would you like to use Attune?'), findsOneWidget);
     expect(g.gateway.count('set_my_path'), 1);
   });
 
@@ -763,6 +774,8 @@ void main() {
     await tester.tap(find.text('My partner already invited me'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.enterText(find.byType(TextField), 'K7P2QM');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
     expect(g.invites.accepted, ['K7P2QM']);
@@ -829,9 +842,10 @@ void main() {
   testWidgets('a retried under-18 catch-up (already_set): H1 and the '
       'device block (N-2)', (tester) async {
     final g = await _pumpGate(tester, server: homeJson(needs: ['birth_date']));
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '1');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '1');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '2012');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '1');
+    await tester.enterText(dobField('Month'), '1');
+    await tester.enterText(dobField('Year'), '2012');
     await tester.pump(const Duration(milliseconds: 300));
     // The first answer was lost: the server already holds the date.
     g.gateway.failNext = FakeHomeStateGateway.refusal(
@@ -865,9 +879,10 @@ void main() {
       ageGateSecure: _HangingSecure(),
     );
     g.gateway.birthDateStatus = 'not_eligible';
-    await tester.enterText(find.bySemanticsLabel('Day of birth'), '1');
-    await tester.enterText(find.bySemanticsLabel('Month of birth'), '1');
-    await tester.enterText(find.bySemanticsLabel('Year of birth'), '2012');
+    await useDobFields(tester);
+    await tester.enterText(dobField('Day'), '1');
+    await tester.enterText(dobField('Month'), '1');
+    await tester.enterText(dobField('Year'), '2012');
     await tester.pump(const Duration(milliseconds: 300));
     g.gateway.state = homeJson(needs: ['birth_date'], hold: true);
     await tester.tap(find.text('Continue'));
@@ -959,6 +974,8 @@ void main() {
   testWidgets('needs [name]: the name, then home', (tester) async {
     final g = await _pumpGate(tester, server: homeJson(needs: ['name']));
     await tester.enterText(find.byType(TextField), '  Akosua  ');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     g.gateway.state = homeJson();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
@@ -993,10 +1010,11 @@ void main() {
         homeJson(needs: ['birth_date']),
         false,
         () async {
-          await tester.enterText(find.bySemanticsLabel('Day of birth'), '1');
-          await tester.enterText(find.bySemanticsLabel('Month of birth'), '1');
+          await useDobFields(tester);
+          await tester.enterText(dobField('Day'), '1');
+          await tester.enterText(dobField('Month'), '1');
           await tester.enterText(
-            find.bySemanticsLabel('Year of birth'),
+            dobField('Year'),
             '2012',
           );
           await tester.pump(const Duration(milliseconds: 300));
@@ -1054,7 +1072,7 @@ void main() {
     );
     g.gateway.onSetPath =
         (p) => g.gateway.state = homeJson(path: 'relationship');
-    await tester.tap(find.text('In a relationship'));
+    await tester.tap(find.text('With my partner'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Continue'));
     await _settle(tester);
@@ -1076,7 +1094,7 @@ void main() {
       server: homeJson(path: null, needs: ['path']),
     );
     g.gateway.failAlways = TimeoutException('offline');
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Continue'));
     await _settle(tester);
@@ -1112,7 +1130,7 @@ void main() {
                         link: 'linked',
                       ),
     );
-    expect(find.text('What brings you to Attune?'), findsNothing);
+    expect(find.text('How would you like to use Attune?'), findsNothing);
     expect(g.gateway.calls.firstWhere((c) => c.$1 == 'set_my_path').$2, {
       'p_path': 'relationship',
       'p_confirmed': true,
@@ -1137,6 +1155,8 @@ void main() {
           (p) =>
               g.gateway.state = homeJson(path: 'relationship', link: 'linked');
       await tester.enterText(find.byType(TextField), 'Akosua');
+      // Continue turns on once the name is there (owner 2026-11-28).
+      await tester.pump();
       await tester.tap(find.text('Continue'));
       await _settle(tester);
       expect(g.invites.accepted, ['K7P2QM']);
@@ -1157,6 +1177,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Enter your invite code'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'nope');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
     expect(
@@ -1168,6 +1190,8 @@ void main() {
     g.gateway.onSetPath =
         (p) => g.gateway.state = homeJson(path: 'relationship', link: 'linked');
     await tester.enterText(find.byType(TextField), 'k7p 2qm');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
     expect(g.invites.accepted, ['K7P2QM']);
@@ -1182,6 +1206,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await expectFlowGuidelines(tester);
     await tester.enterText(find.byType(TextField), 'nope');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
     expect(find.byIcon(Icons.error_outline), findsOneWidget);
@@ -1331,11 +1357,13 @@ void main() {
     );
     g.gateway.state = homeJson(path: null, needs: ['path']);
     await tester.enterText(find.byType(TextField), 'Akosua');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
     expect(invites.accepted, ['K7P2QM']);
     expect(find.text('We need to check your account'), findsOneWidget);
-    expect(find.text('What brings you to Attune?'), findsNothing);
+    expect(find.text('How would you like to use Attune?'), findsNothing);
     expect(find.textContaining('account:'), findsNothing);
     expect(g.store.pendingInviteCode, isNull);
     // Batch-3 review #3: H1's device block (ruling N-2) on this path too.
@@ -1369,11 +1397,13 @@ void main() {
     );
     g.gateway.state = homeJson(path: null, needs: ['path']);
     await tester.enterText(find.byType(TextField), 'Akosua');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _settle(tester);
     expect(invites.accepted, ['K7P2QM']);
     expect(find.text('We need to check your account'), findsOneWidget);
-    expect(find.text('What brings you to Attune?'), findsNothing);
+    expect(find.text('How would you like to use Attune?'), findsNothing);
     expect(g.store.pendingInviteCode, isNull);
     expect(g.routing.underAgeBlocked, isTrue);
   });

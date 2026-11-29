@@ -31,17 +31,17 @@ Future<void> _pump(WidgetTester tester) async {
 void main() {
   testWidgets('every section starts closed; one opens and closes on a tap', (tester) async {
     await _pump(tester);
-    expect(find.text('Start here'), findsOneWidget);
+    expect(find.text('Getting started with Attune'), findsOneWidget);
     expect(find.text('Your privacy and data'), findsNothing); // Start here, closed
     expect(find.text('Pausing, ending and your space'), findsNothing); // Your relationship, closed
 
-    await tester.scrollUntilVisible(find.text('Your relationship'), 400,
+    await tester.scrollUntilVisible(find.text('Your relationship journey'), 400,
         scrollable: find.byType(Scrollable).last);
-    await tester.tap(find.text('Your relationship'));
+    await tester.tap(find.text('Your relationship journey'));
     await tester.pumpAndSettle();
     expect(find.text('Pausing, ending and your space'), findsOneWidget);
 
-    await tester.tap(find.text('Your relationship'));
+    await tester.tap(find.text('Your relationship journey'));
     await tester.pumpAndSettle();
     expect(find.text('Pausing, ending and your space'), findsNothing);
   });
@@ -51,6 +51,6 @@ void main() {
     await tester.enterText(find.byType(TextField), 'pausing');
     await tester.pumpAndSettle();
     expect(find.text('Pausing, ending and your space'), findsOneWidget);
-    expect(find.text('Talking together'), findsNothing);
+    expect(find.text('Talking to each other as couples'), findsNothing);
   });
 }

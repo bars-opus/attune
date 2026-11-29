@@ -1261,6 +1261,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_close => 'Close';
 
   @override
+  String flow_progressSemantics(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
   String get flow_back => 'Back';
 
   @override
@@ -1278,13 +1283,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_welcomeTitle => 'Love, dating and you, in one calm place.';
 
   @override
-  String get flow_pathRelationshipTitle => 'In a relationship';
+  String get flow_pathRelationshipTitle => 'With my partner';
 
   @override
-  String get flow_pathRelationshipLine => 'A private space for you and your partner.';
+  String get flow_pathRelationshipLine => 'A private space for the two of you.';
 
   @override
-  String get flow_pathDatingTitle => 'Single and open to dating';
+  String get flow_pathDatingTitle => 'To meet someone';
 
   @override
   String get flow_pathDatingLine => 'A few introductions a day. Only when it\'s mutual.';
@@ -1293,7 +1298,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_pathJustMeTitle => 'Just for me';
 
   @override
-  String get flow_pathJustMeLine => 'Your journal, quizzes and Healing.';
+  String get flow_pathJustMeLine => 'A private journal, quizzes and Healing, single or not.';
 
   @override
   String flow_welcomeCardSemantics(String title, String line) {
@@ -1313,7 +1318,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_welcomeReadOpinions => 'Read Opinions first';
 
   @override
-  String get flow_welcomeFooter => 'Attune is for adults (18+) and uses your phone number to sign in.';
+  String get flow_welcomeFooter => 'Your phone number is required to sign in.\nAttune is for adults 18+.';
+
+  @override
+  String get flow_readMore => 'Read more';
+
+  @override
+  String get flow_welcomeChangeAnyTime => 'You can change this later in Settings.';
 
   @override
   String get flow_linkTerms => 'Terms';
@@ -1322,7 +1333,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_linkPrivacy => 'Privacy';
 
   @override
-  String get flow_previewRelationshipTitle => 'A space for the two of you';
+  String get flow_previewRelationshipTitle => 'With your partner';
 
   @override
   String get flow_previewRelationshipLine1 => 'Chat, plans and memories only you two can see.';
@@ -1334,7 +1345,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_previewRelationshipLine3 => 'Invite your partner with a link or a code.';
 
   @override
-  String get flow_previewDatingTitle => 'Introductions, not swiping';
+  String get flow_previewDatingTitle => 'Meeting someone';
 
   @override
   String get flow_previewDatingLine1 => 'Up to 3 introductions a day, chosen for what you both want.';
@@ -1351,7 +1362,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get flow_previewJustMeTitle => 'A private space for you';
+  String get flow_previewJustMeTitle => 'Just for you';
 
   @override
   String get flow_previewJustMeLine1 => 'A journal only you can read.';
@@ -1420,10 +1431,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_tryAgain => 'Try again';
 
   @override
-  String get flow_nameTitle => 'What should we call you?';
+  String get flow_nameTitle => 'What would you like to be called?';
 
   @override
-  String get flow_nameHint => 'This is the name your partner sees. Opinions never shows it.';
+  String get flow_nameHint => 'It\'s how your partner, or someone you meet here, will see you.';
+
+  @override
+  String get flow_nameTitleRelationship => 'Glad you\'ll use Attune with your partner.';
+
+  @override
+  String get flow_nameTitleDating => 'Let\'s get you ready to meet someone.';
+
+  @override
+  String get flow_nameTitleJustMe => 'A journey just for you.';
+
+  @override
+  String get flow_nameHintRelationship => 'What would you like to be called?\nIt\'s how your partner will see you.';
+
+  @override
+  String get flow_nameHintDating => 'What would you like to be called?\nIt\'s how the people you meet here will see you.';
+
+  @override
+  String get flow_nameHintJustMe => 'What would you like to be called?\nFor now it\'s just for you. If you meet someone or add your partner later, it\'s how they\'ll see you.';
 
   @override
   String get flow_nameLabel => 'Your name';
@@ -1438,12 +1467,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_dobTitle => 'What\'s your date of birth?';
 
   @override
+  String flow_dobTitleAge(String name, String age) {
+    return '$name, $age';
+  }
+
+  @override
+  String flow_dobTitleNamed(String name) {
+    return '$name, what\'s your date of birth?';
+  }
+
+  @override
   String get flow_dobHint => 'We only ever show your age, never your birthday.';
+
+  @override
+  String get flow_dobHintRelationship => 'It helps make your time together with your partner personal. Attune is for adults 18+.';
+
+  @override
+  String get flow_dobHintDating => 'We use your age to introduce you to people in the age range you\'re after, and only ever show your age. Attune is for adults 18+, and a false date breaks our terms.';
+
+  @override
+  String get flow_dobHintJustMe => 'Attune is for adults 18+. Adding your date of birth confirms you\'re 18 or over, and a false date breaks our terms. We only ever show your age.';
 
   @override
   String flow_dobExample(String example) {
     return 'For example, $example';
   }
+
+  @override
+  String get flow_dobDayHint => 'DD';
+
+  @override
+  String get flow_dobMonthHint => 'MM';
+
+  @override
+  String get flow_dobYearHint => 'YYYY';
 
   @override
   String get flow_dobDay => 'Day';
@@ -1482,9 +1539,184 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_dobCheckYear => 'Check the year.';
 
   @override
+  String flow_dobAgeShort(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age yrs',
+      one: '1 yr',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String flow_dobAge(int age) {
     return 'that makes you $age.';
   }
+
+  @override
+  String get flow_dobPickerLabel => 'Date of birth';
+
+  @override
+  String get flow_dobPickerEmpty => 'Choose your date';
+
+  @override
+  String get flow_dobTypeInstead => 'Type it instead';
+
+  @override
+  String get flow_dobUseWheel => 'Choose it on a wheel';
+
+  @override
+  String get flow_notifyTitle => 'Stay close to what matters.';
+
+  @override
+  String get flow_notifyTitleRelationship => 'Know when your partner reaches out.';
+
+  @override
+  String get flow_notifyTitleDating => 'Don\'t miss someone new.';
+
+  @override
+  String get flow_notifyTitleJustMe => 'A gentle nudge, only when you want one.';
+
+  @override
+  String get flow_notifyHint => 'Turn on notifications so Attune can let you know. You can change this any time in Settings.';
+
+  @override
+  String get flow_notifyPartnerMessages => 'Messages from your partner';
+
+  @override
+  String get flow_notifyPartnerMessagesLine => 'So you can reply while it matters.';
+
+  @override
+  String get flow_notifyPlans => 'Plans and reminders';
+
+  @override
+  String get flow_notifyPlansLine => 'Dates, plans and the days you don\'t want to forget.';
+
+  @override
+  String get flow_notifyMoments => 'Check-ins and moments';
+
+  @override
+  String get flow_notifyMomentsLine => 'When your partner shares something with you.';
+
+  @override
+  String get flow_notifyIntroductions => 'New introductions';
+
+  @override
+  String get flow_notifyIntroductionsLine => 'A few a day, when someone is introduced to you.';
+
+  @override
+  String get flow_notifyMutual => 'When it\'s mutual';
+
+  @override
+  String get flow_notifyMutualLine => 'The moment you both say yes.';
+
+  @override
+  String get flow_notifyMessages => 'Messages';
+
+  @override
+  String get flow_notifyMessagesLine => 'When someone you\'ve matched with writes.';
+
+  @override
+  String get flow_notifyReminders => 'Reminders you set';
+
+  @override
+  String get flow_notifyRemindersLine => 'Only if you ask for one, like a journal reminder.';
+
+  @override
+  String get flow_notifyCheckIns => 'Gentle check-ins';
+
+  @override
+  String get flow_notifyCheckInsLine => 'A quiet moment to see how you\'re doing.';
+
+  @override
+  String get flow_notifyNotices => 'Important notices';
+
+  @override
+  String get flow_notifyNoticesLine => 'About your account and your safety.';
+
+  @override
+  String get youreIn_title => 'Welcome to Attune.';
+
+  @override
+  String youreIn_titleNamed(String name) {
+    return 'Welcome, $name.';
+  }
+
+  @override
+  String get youreIn_hintRelationship => 'We\'d like to officially welcome you to Attune. We have all the tools you need to connect and build a stronger bond with your partner. Here\'s what\'s waiting for the two of you.';
+
+  @override
+  String get youreIn_hintDating => 'We\'d like to officially welcome you to Attune. We have all the tools you need to meet someone with care, at your own pace. Here\'s what\'s waiting for you.';
+
+  @override
+  String get youreIn_hintJustMe => 'We\'d like to officially welcome you to Attune. We have all the tools you need to understand yourself and grow, single or not. Here\'s what\'s waiting for you.';
+
+  @override
+  String get youreIn_partnerChat => 'Your private chat';
+
+  @override
+  String get youreIn_partnerChatLine => 'A space just for the two of you.';
+
+  @override
+  String get youreIn_partnerTogether => 'Together';
+
+  @override
+  String get youreIn_partnerTogetherLine => 'Plans, dates and the days that matter.';
+
+  @override
+  String get youreIn_partnerCheckIns => 'Check-ins and games';
+
+  @override
+  String get youreIn_partnerCheckInsLine => 'Little ways to stay close.';
+
+  @override
+  String get youreIn_datingIntros => 'A few introductions a day';
+
+  @override
+  String get youreIn_datingIntrosLine => 'Chosen with care, never an endless feed.';
+
+  @override
+  String get youreIn_datingMutual => 'Only when it\'s mutual';
+
+  @override
+  String get youreIn_datingMutualLine => 'You chat only when you both say yes.';
+
+  @override
+  String get youreIn_datingSafety => 'Safety built in';
+
+  @override
+  String get youreIn_datingSafetyLine => 'Verification, pause and quick exit, whenever you need them.';
+
+  @override
+  String get youreIn_meJournal => 'A private journal';
+
+  @override
+  String get youreIn_meJournalLine => 'Only you can read it.';
+
+  @override
+  String get youreIn_meQuizzes => 'Quizzes';
+
+  @override
+  String get youreIn_meQuizzesLine => 'Learn how you love and connect.';
+
+  @override
+  String get youreIn_meHealing => 'Healing';
+
+  @override
+  String get youreIn_meHealingLine => 'Gentle support, at your own pace.';
+
+  @override
+  String get youreIn_begin => 'Let\'s begin';
+
+  @override
+  String get youreIn_invite => 'Invite your partner';
+
+  @override
+  String get youreIn_skip => 'Skip for now';
+
+  @override
+  String get youreIn_openGuide => 'Opens its guide';
 
   @override
   String get flow_phoneTitle => 'What\'s your phone number?';
@@ -1496,6 +1728,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_phoneLabel => 'Phone number';
 
   @override
+  String get flow_phoneCountryLabel => 'Country';
+
+  @override
   String flow_phoneCountrySemantics(String country, String code) {
     return 'Country, $country, $code';
   }
@@ -1505,9 +1740,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flow_phoneSend => 'Text me a code';
-
-  @override
-  String get flow_phoneTerms => 'By continuing you agree to the Terms and Privacy Policy.';
 
   @override
   String get flow_phoneTooShort => 'Check the number. It looks too short.';
@@ -1617,6 +1849,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_consentAiLink => 'More about AI in Attune';
 
   @override
+  String get flow_consentReadFirst => 'For transparency, these are worth reading before you continue.';
+
+  @override
+  String get flow_consentGuidesLink => 'User guides';
+
+  @override
   String get flow_consentAgree => 'Agree and continue';
 
   @override
@@ -1658,7 +1896,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_phoneWhatsApp => 'Send by WhatsApp instead';
 
   @override
-  String get flow_phoneReadOpinions => 'Not ready to share your number? Read Opinions first.';
+  String get flow_phoneReadOpinions => 'Continue as guest';
 
   @override
   String flow_whatsAppTitle(String number) {
@@ -1692,10 +1930,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flow_tabSignIn => 'Sign in';
 
   @override
-  String get flow_pathTitle => 'What brings you to Attune?';
+  String get flow_pathTitle => 'How would you like to use Attune?';
 
   @override
-  String get flow_pathJustMeLineFull => 'Your journal, quizzes and Healing. Single, partnered or in between.';
+  String get flow_pathJustMeLineFull => 'A private journal, quizzes and Healing, single or not.';
 
   @override
   String flow_pathNotOpen(String country) {
@@ -2144,6 +2382,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flow_inviteMsgTapAgain => 'Installed it already? Tap the link again to join me.';
+
+  @override
+  String flow_inviteMsgYourCode(String code) {
+    return 'Your code: $code';
+  }
 
   @override
   String get flow_inviteMsgFoundMyself => 'I found this myself. I just thought it\'d be nice.';

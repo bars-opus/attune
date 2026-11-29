@@ -169,6 +169,12 @@ class AppTabsStyle {
   final bool showIndicator;
   final bool showDivider;
 
+  /// A pill (owner 2026-11-28): a rounded track in the page's neutral,
+  /// a shade deeper, only as wide as its labels and centred, with the
+  /// selected tab a white pill that slides between them. Labels only, no
+  /// icons. Off: the underline tabs.
+  final bool pill;
+
   /// Creates a tab bar style configuration.
   ///
   /// All parameters are optional with sensible defaults that follow Material
@@ -189,6 +195,7 @@ class AppTabsStyle {
     this.inactiveTextStyle,
     this.showIndicator = true,
     this.showDivider = true,
+    this.pill = false,
   });
 }
 
@@ -302,6 +309,7 @@ class SimpleTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (style.pill) return _buildPill(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
@@ -419,6 +427,89 @@ class SimpleTabs extends StatelessWidget {
   /// Creates a row with icon (if provided) and text label. Used when
   /// `AppTabItem.customChild` is not specified. Ensures consistent spacing
   /// and typography across all default-style tabs.
+  /// The pill: the selected tab is TabBar's own indicator, drawn as a
+  /// white rounded box, so it slides between tabs and follows a swipe.
+  Widget _buildPill(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    // The page's neutral, a shade deeper, so the track reads as one control
+    // (the inverted look was tried and dropped, owner 2026-11-28).
+    final track = Color.alphaBlend(
+      colors.onSurface.withValues(alpha: 0.06),
+      theme.scaffoldBackgroundColor,
+    );
+    final softShadow = [
+      BoxShadow(
+        color: theme.shadowColor.withValues(alpha: 0.06),
+        blurRadius: 12,
+        offset: const Offset(0, 2),
+      ),
+    ];
+    const inset = 4.0;
+    final height = (tabHeight ?? 44).toDouble();
+    final labelStyle = theme.textTheme.labelLarge?.copyWith(
+      fontWeight: FontWeight.w600,
+    );
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: Spacing.sm.h),
+      child: Center(
+        child: Container(
+          height: height,
+          padding: const EdgeInsets.all(inset),
+          decoration: BoxDecoration(
+            color: track,
+            borderRadius: BorderRadius.circular(BorderRadiusTokens.full),
+          ),
+          child: TabBar(
+            controller: controller,
+            isScrollable: true,
+            tabAlignment: TabAlignment.center,
+            padding: EdgeInsets.zero,
+            labelPadding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
+            dividerColor: Colors.transparent,
+            dividerHeight: 0,
+            indicatorSize: TabBarIndicatorSize.tab,
+            indicator: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(BorderRadiusTokens.full),
+              // The same soft shadow as the search field.
+              boxShadow: softShadow,
+            ),
+            splashFactory: NoSplash.splashFactory,
+            overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+            labelColor: style.activeColor ?? colors.onSurface,
+            unselectedLabelColor:
+                style.inactiveColor ?? colors.onSurfaceVariant,
+            labelStyle: style.activeTextStyle ?? labelStyle,
+            unselectedLabelStyle:
+                style.inactiveTextStyle ??
+                labelStyle?.copyWith(fontWeight: FontWeight.w500),
+            tabs: [
+              for (final (i, tab) in tabs.indexed)
+                Tab(
+                  height: height - inset * 2,
+                  // A gate, as the underline tabs have: the caller moves
+                  // the tab itself when it allows the change.
+                  child:
+                      onTabTap == null
+                          ? (tab.customChild ?? Text(tab.label, maxLines: 1))
+                          : GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () {
+                              if (onTabTap!(i)) controller.animateTo(i);
+                            },
+                            child:
+                                tab.customChild ??
+                                Text(tab.label, maxLines: 1),
+                          ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildTabLabel(AppTabItem tab) {
     return Row(
       // Minimal width to fit content

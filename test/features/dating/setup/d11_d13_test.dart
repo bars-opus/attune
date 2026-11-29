@@ -1187,7 +1187,7 @@ void main() {
       ]) {
         void surfaces() => expect(
           t.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
-          theme.colorScheme.surface,
+          theme.scaffoldBackgroundColor,
         );
         final icon = find.descendant(
           of: find.byType(FlowErrorLine),

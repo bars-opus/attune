@@ -431,7 +431,7 @@ void main() {
         expect(t.takeException(), isNull);
         expect(
           t.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
-          theme.colorScheme.surface,
+          theme.scaffoldBackgroundColor,
         );
         await expectFlowGuidelines(t);
       }
@@ -1547,7 +1547,7 @@ void main() {
         ],
       );
       expect(find.textContaining('Welcome back'), findsNothing);
-      await tapInReach(t, find.byType(BackButtonIcon));
+      await tapInReach(t, find.byTooltip('Back'));
       await t.pumpAndSettle();
       expect(find.text('ME me'), findsOneWidget);
       home.hold!.complete(_verifiedPhone);

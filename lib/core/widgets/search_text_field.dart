@@ -1,5 +1,6 @@
 // lib/core/widgets/search_form_field.dart
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 /// Universal search field with FormField benefits (validation, form integration)
 class SearchFormField extends FormField<String> {
@@ -11,9 +12,10 @@ class SearchFormField extends FormField<String> {
     bool showClearButton = true,
     bool showSearchIcon = true,
     bool isLoading = false,
+    // A touch under md top and bottom (owner 2026-11-28).
     EdgeInsetsGeometry padding = const EdgeInsets.symmetric(
       horizontal: Spacing.md,
-      vertical: Spacing.smMd,
+      vertical: 14,
     ),
     double borderRadius = BorderRadiusTokens.full,
     Color? backgroundColor,
@@ -32,6 +34,9 @@ class SearchFormField extends FormField<String> {
     int? maxLines = 1,
     // Localise via callsite: pass AppLocalizations.of(context).cancel
     String cancelLabel = 'Cancel',
+    // A keyboard that never learns or suggests (Dating's rule, W3 M-12).
+    bool privateKeyboard = false,
+    List<TextInputFormatter>? inputFormatters,
 
     // FORM FIELD SPECIFIC PARAMETERS
     super.onSaved,
@@ -75,6 +80,8 @@ class SearchFormField extends FormField<String> {
              errorText: field.errorText,
              decoration: decoration,
              cancelLabel: cancelLabel,
+             privateKeyboard: privateKeyboard,
+             inputFormatters: inputFormatters,
            );
          },
        );
@@ -109,6 +116,8 @@ class _SearchFormFieldContent extends StatefulWidget {
   final String? errorText;
   final InputDecoration? decoration;
   final String cancelLabel;
+  final bool privateKeyboard;
+  final List<TextInputFormatter>? inputFormatters;
 
   const _SearchFormFieldContent({
     this.externalController,
@@ -139,6 +148,8 @@ class _SearchFormFieldContent extends StatefulWidget {
     this.errorText,
     this.decoration,
     this.cancelLabel = 'Cancel',
+    this.privateKeyboard = false,
+    this.inputFormatters,
   });
 
   @override
@@ -222,18 +233,20 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
     final colorScheme = theme.colorScheme;
 
     final errorColor = colorScheme.error;
+    // The default look (owner 2026-11-28, after iOS's own search): a white
+    // pill on the neutral page, no outline, a soft shadow, a dark search
+    // glass and a grey hint.
+    final plain = widget.backgroundColor == null && !widget.hasError;
     final effectiveBackgroundColor =
         widget.hasError
             ? errorColor.withValues(alpha: 0.1)
-            : widget.backgroundColor ?? colorScheme.surfaceContainerHighest;
+            : widget.backgroundColor ?? colorScheme.surface;
     final effectiveIconColor =
-        widget.hasError
-            ? errorColor
-            : widget.iconColor ?? colorScheme.onSurface.withValues(alpha: 0.5);
+        widget.hasError ? errorColor : widget.iconColor ?? colorScheme.onSurface;
     final effectiveHintColor =
         widget.hasError
             ? errorColor.withValues(alpha: 0.7)
-            : widget.hintColor ?? colorScheme.onSurface.withValues(alpha: 0.5);
+            : widget.hintColor ?? colorScheme.onSurfaceVariant;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,10 +258,21 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
                 decoration: BoxDecoration(
                   color: effectiveBackgroundColor,
                   borderRadius: BorderRadius.circular(widget.borderRadius.r),
-                  border: Border.all(
-                    color: widget.hasError ? errorColor : colorScheme.outline,
-                    width: .3,
-                  ),
+                  // An outline only to show an error; otherwise none.
+                  border:
+                      widget.hasError
+                          ? Border.all(color: errorColor, width: 1)
+                          : null,
+                  boxShadow:
+                      plain
+                          ? [
+                            BoxShadow(
+                              color: theme.shadowColor.withValues(alpha: 0.06),
+                              blurRadius: 12,
+                              offset: const Offset(0, 2),
+                            ),
+                          ]
+                          : null,
                 ),
                 padding: widget.padding,
                 child: Row(
@@ -258,10 +282,10 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
                           ? const CircularLoadingIndicator()
                           : Icon(
                             Icons.search,
-                            size: IconSizes.sm.r,
+                            size: IconSizes.md.r,
                             color: effectiveIconColor,
                           ),
-                      SizedBox(width: Spacing.sm.w),
+                      SizedBox(width: Spacing.smMd.w),
                     ],
 
                     Expanded(
@@ -272,12 +296,16 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
                         maxLines: widget.maxLines,
                         textInputAction: widget.textInputAction,
                         autofillHints: widget.autofillHints,
+                        inputFormatters: widget.inputFormatters,
+                        enableSuggestions: !widget.privateKeyboard,
+                        autocorrect: !widget.privateKeyboard,
+                        enableIMEPersonalizedLearning: !widget.privateKeyboard,
                         decoration: (widget.decoration ??
                                 InputDecoration(
                                   hintText: widget.hintText,
                                   hintStyle:
                                       widget.hintStyle ??
-                                      theme.textTheme.bodyMedium?.copyWith(
+                                      theme.textTheme.bodyLarge?.copyWith(
                                         color: effectiveHintColor,
                                       ),
                                   border: InputBorder.none,
@@ -292,7 +320,7 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
                             .copyWith(errorText: null),
                         style:
                             widget.textStyle ??
-                            theme.textTheme.bodyMedium?.copyWith(
+                            theme.textTheme.bodyLarge?.copyWith(
                               color: widget.textColor ?? colorScheme.onSurface,
                             ),
                         onChanged: widget.onChanged,
@@ -305,10 +333,14 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
                         !widget.isLoading)
                       IconButton(
                         onPressed: _clearSearch,
+                        tooltip:
+                            MaterialLocalizations.of(
+                              context,
+                            ).deleteButtonTooltip,
                         icon: Icon(
-                          Icons.clear,
-                          size: IconSizes.sm.r,
-                          color: effectiveIconColor,
+                          Icons.cancel,
+                          size: IconSizes.md.r * 0.85,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                         constraints: const BoxConstraints(),
                         padding: EdgeInsets.zero,

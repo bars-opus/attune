@@ -37,6 +37,7 @@ class CodeStep extends StatefulWidget {
     this.noticeText,
     this.noticeCount = 0,
     this.accepted = false,
+    this.onAcceptedShown,
     this.busy = false,
     this.onRetry,
     this.autofillCode,
@@ -72,6 +73,9 @@ class CodeStep extends StatefulWidget {
   final String? noticeText;
   final int noticeCount;
   final bool accepted;
+
+  /// The accepted code's animation has finished: the flow moves on.
+  final VoidCallback? onAcceptedShown;
   final bool busy;
 
   /// Shown as "Try again" when the code was accepted but the account
@@ -253,16 +257,12 @@ class _CodeStepState extends State<CodeStep> with SubmitOnce {
     return FlowFrame(
       title: loc.flow_codeTitle,
       hint: loc.flow_codeSubtitle(formatPhoneForDisplay(widget.phoneE164)),
+      // The number in bold (owner 2026-11-28); it no longer flies in.
+      hintHighlight: formatPhoneForDisplay(widget.phoneE164),
       onBack: _changeNumber,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FlowTextLink(
-            label: loc.flow_codeChangeNumber,
-            alignment: AlignmentDirectional.centerStart,
-            onPressed: _changeNumber,
-          ),
-          const SizedBox(height: 8),
           OneTimeCodeField(
             controller: _code,
             semanticsLabel: loc.flow_codeSemantics,
@@ -271,6 +271,7 @@ class _CodeStepState extends State<CodeStep> with SubmitOnce {
             errorCount: widget.errorCount,
             shakeCount: widget.shakeCount,
             accepted: widget.accepted,
+            onAcceptedShown: widget.onAcceptedShown,
             onCompleted: _check,
           ),
           if (ResendLadder.saysUseNewest(widget.sendCount)) ...[
@@ -278,15 +279,25 @@ class _CodeStepState extends State<CodeStep> with SubmitOnce {
             Text(loc.flow_codeNewest, style: theme.textTheme.bodyMedium),
           ],
           const SizedBox(height: 16),
+          // Under the boxes, centred, just above the countdown (owner
+          // 2026-11-28).
+          FlowTextLink(
+            label: loc.flow_codeChangeNumber,
+            alignment: Alignment.center,
+            onPressed: _changeNumber,
+          ),
+          const SizedBox(height: 8),
           if (left > Duration.zero)
             _ResendCountdown(
               left: left,
               line: loc.flow_codeResendIn(ResendLadder.clock(left)),
             )
           else ...[
+            // Where the countdown was, once it reaches zero (owner
+            // 2026-11-28).
             FlowTextLink(
               label: loc.flow_codeResend,
-              alignment: AlignmentDirectional.centerStart,
+              alignment: Alignment.center,
               onPressed: _resend,
             ),
             if (ResendLadder.offersOtherChannels(widget.sendCount)) ...[
@@ -337,10 +348,10 @@ class _CodeStepState extends State<CodeStep> with SubmitOnce {
   }
 }
 
-/// "Send a new code in 0:45", its time rolling down like an odometer (the
-/// old login screen's countdown, owner 2026-11-26). The localised line is
-/// split around its time, so every language keeps its own wording; a screen
-/// reader hears the line as it is.
+/// The time until a new code can be sent, on its own, larger and centred,
+/// rolling down like an odometer (owner 2026-11-28: no "Send a new code
+/// in" words on screen). A screen reader still hears the whole line,
+/// "Send a new code in 0:45"; at zero "Send a new code" takes its place.
 class _ResendCountdown extends StatelessWidget {
   const _ResendCountdown({required this.left, required this.line});
 
@@ -350,32 +361,20 @@ class _ResendCountdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final clock = ResendLadder.clock(left);
-    final at = line.indexOf(clock);
-    final base = theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    if (at < 0) return Text(line, style: base);
     return Semantics(
       label: line,
       excludeSemantics: true,
-      child: Text.rich(
-        TextSpan(
-          style: base,
-          children: [
-            TextSpan(text: line.substring(0, at)),
-            WidgetSpan(
-              alignment: PlaceholderAlignment.baseline,
-              baseline: TextBaseline.alphabetic,
-              child: AnimatedRollingCounter(
-                count: left.inSeconds,
-                format: (s) => ResendLadder.clock(Duration(seconds: s)),
-                style: base?.copyWith(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            TextSpan(text: line.substring(at + clock.length)),
-          ],
+      child: Center(
+        child: AnimatedRollingCounter(
+          count: left.inSeconds,
+          format: (s) => ResendLadder.clock(Duration(seconds: s)),
+          // One line of text, the digits rolling in place: level.
+          settleAsText: true,
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: theme.colorScheme.primary,
+            fontWeight: FontWeight.w700,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
         ),
       ),
     );

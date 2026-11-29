@@ -129,6 +129,13 @@ class AppTheme {
 
     scaffoldBackgroundColor: LightColors.background,
 
+    // Every sheet on the app's neutral (owner 2026-11-28); a sheet that
+    // sets its own colour keeps it.
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: LightColors.neutral,
+      modalBackgroundColor: LightColors.neutral,
+    ),
+
     // Flat app bar — no scroll shadow (Apple never shows elevation on scroll)
     appBarTheme: AppBarTheme(
       backgroundColor: LightColors.surface,
@@ -277,6 +284,11 @@ class AppTheme {
     ),
 
     scaffoldBackgroundColor: DarkColors.background,
+
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: DarkColors.neutral,
+      modalBackgroundColor: DarkColors.neutral,
+    ),
 
     appBarTheme: AppBarTheme(
       backgroundColor: DarkColors.surface,

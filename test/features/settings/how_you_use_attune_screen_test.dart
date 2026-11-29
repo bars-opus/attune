@@ -98,8 +98,8 @@ void main() {
   ) async {
     await _pump(tester, homeJson(path: 'just_me'));
     expect(find.text('How you use Attune'), findsOneWidget);
-    expect(find.text('In a relationship'), findsOneWidget);
-    expect(find.text('Single and open to dating'), findsOneWidget);
+    expect(find.text('With my partner'), findsOneWidget);
+    expect(find.text('To meet someone'), findsOneWidget);
     expect(find.text('Just for me'), findsOneWidget);
     expect(
       find.text(
@@ -117,7 +117,7 @@ void main() {
     final (router, gateway) = await _pump(tester, homeJson(path: 'just_me'));
     gateway.onSetPath =
         (p) => gateway.state = homeJson(path: p['p_path'] as String);
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pumpAndSettle();
     expect(gateway.calls.lastWhere((c) => c.$1 == 'set_my_path').$2, {
       'p_path': 'dating',
@@ -130,7 +130,7 @@ void main() {
     tester,
   ) async {
     final (_, gateway) = await _pump(tester, homeJson(path: 'just_me'));
-    await tester.tap(find.text('In a relationship'));
+    await tester.tap(find.text('With my partner'));
     await tester.pumpAndSettle();
     expect(find.text('INVITE switch=1'), findsOneWidget);
     expect(gateway.count('set_my_path'), 0);
@@ -138,7 +138,7 @@ void main() {
 
   testWidgets('Back from R1 without an invite changes nothing', (tester) async {
     final (router, gateway) = await _pump(tester, homeJson(path: 'just_me'));
-    await tester.tap(find.text('In a relationship'));
+    await tester.tap(find.text('With my partner'));
     await tester.pumpAndSettle();
     router.pop();
     await tester.pumpAndSettle();
@@ -194,7 +194,7 @@ void main() {
       tester,
       homeJson(path: 'relationship', link: 'paused', relationshipId: 'r1'),
     );
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pumpAndSettle();
     expect(
       find.text("You're in a shared space with your partner"),
@@ -232,7 +232,7 @@ void main() {
       partnerFirstName: 'Kofi',
     );
     gateway.failNext = FakeHomeStateGateway.refusal('path:relationship_open');
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pumpAndSettle();
     expect(find.text("You're in a shared space with Kofi"), findsOneWidget);
     expect(find.text('Pause our shared space'), findsOneWidget);
@@ -277,7 +277,7 @@ void main() {
     gateway.failAlways = null;
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
-    expect(find.text('Single and open to dating'), findsOneWidget);
+    expect(find.text('To meet someone'), findsOneWidget);
     expect(find.byIcon(Icons.radio_button_checked), findsOneWidget);
   });
 
@@ -288,7 +288,7 @@ void main() {
     final (_, gateway) = await _pump(tester, homeJson(path: 'just_me'));
     final hold = Completer<void>();
     gateway.hold = hold;
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
@@ -324,7 +324,7 @@ void main() {
 
   // B7 review M-7: §3.12 rows from an ending's window.
   for (final (to, label, tab) in [
-    ('dating', 'Single and open to dating', 'me'),
+    ('dating', 'To meet someone', 'me'),
     ('just_me', 'Just for me', 'me'),
   ]) {
     testWidgets('Relationship (ended, window open) -> $to', (tester) async {

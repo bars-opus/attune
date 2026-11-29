@@ -5,8 +5,9 @@
 //   2. the backdrop, blurred, saturated and, on Impeller, bent at the rim
 //      by shaders/liquid_glass.frag (_GlassBackdrop);
 //   3. a tint, so text on the glass stays readable;
-//   4. the rim: a bright specular edge where the light falls (top left)
-//      fading round to a dim edge, plus a faint inner sheen;
+//   4. the rim: a thin bright edge where the light catches (top left and
+//      bottom right), dim on the other two corners, over a soft glow of
+//      the glass's thickness just inside it;
 //   5. the child.
 //
 // Without Impeller (tests, older Android GPUs) the bending is skipped and the
@@ -14,6 +15,7 @@
 // into a plain opaque surface: nothing shows through it.
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
@@ -25,7 +27,9 @@ enum GlassVariant {
   /// The default: frosted enough for text (bars, capsules).
   regular,
 
-  /// Dense: for menus and sheets that hold a lot of text.
+  /// For menus: see-through enough that what is under it shows, blurred,
+  /// with just enough tint for its rows (owner 2026-11-27, after Apple's
+  /// Liquid Glass: "blurs content behind the material").
   thick,
 }
 
@@ -48,6 +52,17 @@ class GlassLook {
   final Color rimShade;
   final Color shadow;
 
+  /// Between two looks: glass that thickens as it grows (Apple: glass that
+  /// morphs to a larger size reads as a thicker material).
+  static GlassLook lerp(GlassLook a, GlassLook b, double t) => GlassLook(
+    blur: a.blur + (b.blur - a.blur) * t,
+    saturation: a.saturation + (b.saturation - a.saturation) * t,
+    tint: Color.lerp(a.tint, b.tint, t)!,
+    rimLight: Color.lerp(a.rimLight, b.rimLight, t)!,
+    rimShade: Color.lerp(a.rimShade, b.rimShade, t)!,
+    shadow: Color.lerp(a.shadow, b.shadow, t)!,
+  );
+
   static GlassLook of(BuildContext context, GlassVariant variant) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     switch (variant) {
@@ -55,19 +70,21 @@ class GlassLook {
         return GlassLook(
           blur: 1.5,
           saturation: 1.4,
-          tint: dark ? const Color(0x2E1C1C1E) : const Color(0x33FFFFFF),
+          tint: dark ? const Color(0x141C1C1E) : const Color(0x1AFFFFFF),
           rimLight: dark ? const Color(0x59FFFFFF) : const Color(0xCCFFFFFF),
           rimShade: dark ? const Color(0x14FFFFFF) : const Color(0x1A000000),
-          shadow: dark ? const Color(0x40000000) : const Color(0x1F000000),
+          shadow: dark ? const Color(0x1F000000) : const Color(0x0A000000),
         );
       case GlassVariant.regular:
         return GlassLook(
           blur: 5,
           saturation: 1.6,
-          tint: dark ? const Color(0x661C1C1E) : const Color(0x73F8F8FA),
+          // Was 0x66/0x73 (owner 2026-11-27, after macOS Control Centre:
+          // the glass barely tints; the blur does the work).
+          tint: dark ? const Color(0x331C1C1E) : const Color(0x33FFFFFF),
           rimLight: dark ? const Color(0x4DFFFFFF) : const Color(0xE6FFFFFF),
           rimShade: dark ? const Color(0x14FFFFFF) : const Color(0x14000000),
-          shadow: dark ? const Color(0x4D000000) : const Color(0x24000000),
+          shadow: dark ? const Color(0x26000000) : const Color(0x0F000000),
         );
       case GlassVariant.thick:
         return GlassLook(
@@ -75,10 +92,12 @@ class GlassLook {
           // and its bent rim turns blocky (seen on the simulator).
           blur: 6,
           saturation: 1.8,
-          tint: dark ? const Color(0xC71C1C1E) : const Color(0xD1F7F7F9),
+          // Was 0xC7/0xD1, then 0x80/0x8C (owner 2026-11-27, after macOS
+          // Control Centre): a little more than regular, for rows of text.
+          tint: dark ? const Color(0x591C1C1E) : const Color(0x4DF7F7F9),
           rimLight: dark ? const Color(0x40FFFFFF) : const Color(0xF2FFFFFF),
           rimShade: dark ? const Color(0x14FFFFFF) : const Color(0x12000000),
-          shadow: dark ? const Color(0x66000000) : const Color(0x2E000000),
+          shadow: dark ? const Color(0x33000000) : const Color(0x14000000),
         );
     }
   }
@@ -122,10 +141,17 @@ class LiquidGlass extends StatefulWidget {
     this.shadow = true,
     this.padding,
     this.followRoute = true,
+    this.growFrom,
+    this.grow = 1,
   });
 
   final Widget child;
   final GlassVariant variant;
+
+  /// While glass morphs to a larger size: the look it starts as, and how
+  /// far ([grow], 0..1) it has become [variant]. Null: just [variant].
+  final GlassVariant? growFrom;
+  final double grow;
 
   /// The shape; null is a capsule (half the shorter side).
   final BorderRadius? borderRadius;
@@ -201,7 +227,14 @@ class _LiquidGlassState extends State<LiquidGlass> {
 
   @override
   Widget build(BuildContext context) {
-    final look = GlassLook.of(context, widget.variant);
+    final from = widget.growFrom;
+    final look = from == null
+        ? GlassLook.of(context, widget.variant)
+        : GlassLook.lerp(
+            GlassLook.of(context, from),
+            GlassLook.of(context, widget.variant),
+            widget.grow.clamp(0.0, 1.0),
+          );
     final highContrast = MediaQuery.highContrastOf(context);
     final scheme = Theme.of(context).colorScheme;
     // A null radius is a capsule: RRect clamps a very large radius.
@@ -243,11 +276,17 @@ class _LiquidGlassState extends State<LiquidGlass> {
     );
 
     if (!widget.shadow) return glass;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: [
-          BoxShadow(color: look.shadow, blurRadius: 24, spreadRadius: -4, offset: const Offset(0, 8)),
+    // The shadow is painted after the glass, outside its shape only
+    // (owner 2026-11-27: the edge looked doubled). Painted first, the glass
+    // saw its own shadow behind it, and the bend at the rim, which pulls in
+    // what is just outside, pressed that dark band into a second edge
+    // inside the first.
+    return CustomPaint(
+      foregroundPainter: _OutsideShadowPainter(
+        radius: radius,
+        shadows: [
+          // Barely there: Apple's glass floats without a heavy shadow.
+          BoxShadow(color: look.shadow, blurRadius: 16, spreadRadius: -2, offset: const Offset(0, 4)),
           BoxShadow(
             color: look.shadow.withValues(alpha: look.shadow.a * 0.5),
             blurRadius: 3,
@@ -260,6 +299,41 @@ class _LiquidGlassState extends State<LiquidGlass> {
   }
 }
 
+/// Box shadows drawn only outside the glass's shape, so nothing dark sits
+/// behind the glass for it to show (and bend) through itself.
+class _OutsideShadowPainter extends CustomPainter {
+  _OutsideShadowPainter({required this.radius, required this.shadows});
+
+  final BorderRadius radius;
+  final List<BoxShadow> shadows;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final rect = Offset.zero & size;
+    final shape = radius.toRRect(rect);
+    var reach = 0.0;
+    for (final s in shadows) {
+      reach = [reach, s.blurRadius * 2 + s.spreadRadius.abs() + s.offset.distance].reduce((a, b) => a > b ? a : b);
+    }
+    final outside = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(rect.inflate(reach)),
+      Path()..addRRect(shape),
+    );
+    canvas.save();
+    canvas.clipPath(outside);
+    for (final s in shadows) {
+      canvas.drawRRect(shape.shift(s.offset).inflate(s.spreadRadius), s.toPaint());
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_OutsideShadowPainter old) =>
+      old.radius != radius || !listEquals(old.shadows, shadows);
+}
+
 /// The specular rim: bright where the light falls, dim on the far side.
 class _RimPainter extends CustomPainter {
   _RimPainter({required this.radius, required this.light, required this.shade});
@@ -270,31 +344,44 @@ class _RimPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
     final rect = Offset.zero & size;
-    final rrect = radius.toRRect(rect).deflate(0.5);
-    final rim = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [light, shade, shade, light.withValues(alpha: light.a * 0.55)],
-        stops: const [0.0, 0.35, 0.7, 1.0],
-      ).createShader(rect);
-    canvas.drawRRect(rrect, rim);
+    final shape = radius.toRRect(rect);
+    // Light catches two opposite corners, top left and bottom right, and
+    // fades at the other two, as on Apple's Liquid Glass (owner
+    // 2026-11-27). Along the diagonal, the other two corners sit at 0.5.
+    Shader edge(double strength) => LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            light.withValues(alpha: light.a * strength),
+            shade.withValues(alpha: shade.a * strength),
+            light.withValues(alpha: light.a * 0.8 * strength),
+          ],
+          stops: const [0.0, 0.5, 1.0],
+        ).createShader(rect);
 
-    // A soft sheen along the top inside edge.
-    final sheenRect = Rect.fromLTWH(0, 0, size.width, size.height * 0.5);
-    final sheen = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [light.withValues(alpha: light.a * 0.22), light.withValues(alpha: 0)],
-      ).createShader(sheenRect);
+    // The glass's thickness: a soft glow just inside the rim.
     canvas.save();
-    canvas.clipRRect(radius.toRRect(rect));
-    canvas.drawRect(sheenRect, sheen);
+    canvas.clipRRect(shape);
+    canvas.drawRRect(
+      shape,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3)
+        ..shader = edge(0.35),
+    );
     canvas.restore();
+
+    // The rim itself: one thin bright line.
+    canvas.drawRRect(
+      shape.deflate(0.6),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..shader = edge(1),
+    );
   }
 
   @override

@@ -8,6 +8,7 @@
 // never animates.
 import 'dart:async';
 
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
 import 'package:attune/features/auth/log_in/presentation/widgets/phone_country_picker_sheet.dart';
@@ -26,6 +27,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/flow_harness.dart';
+import 'dob_fields_helper.dart';
 
 final _now = DateTime.utc(2026, 10, 25, 12);
 final _ghana = PhoneCountries.all.firstWhere((c) => c.isoCode == 'GH');
@@ -61,6 +63,12 @@ Future<void> _doubleTap(WidgetTester tester, String label) async {
 }
 
 void main() {
+  // Owner 2026-11-27: legal links open the website; these tests read the
+  // in-app sheet, which is what opens when the website cannot.
+  final realLegalOpener = legalPageOpener;
+  setUp(() => legalPageOpener = (_) async => false);
+  tearDown(() => legalPageOpener = realLegalOpener);
+
   group('the three accessibility guidelines', () {
     final screens = <String, Widget Function()>{
       'A1 name': () => NameStep(onSubmit: (_) {}, onBack: () {}),
@@ -124,6 +132,69 @@ void main() {
         semantics.dispose();
       });
     }
+  });
+
+  // Owner 2026-11-28: Continue stays off until there is a name to send.
+  testWidgets('A1 Continue is off until a name is typed', (tester) async {
+    await pumpFlowScreen(
+      tester,
+      () => NameStep(onSubmit: (_) {}, onBack: () {}),
+    );
+    FilledButton button() => tester.widget<FilledButton>(
+      find.ancestor(of: find.text('Continue'), matching: find.byType(FilledButton)),
+    );
+    expect(button().onPressed, isNull);
+    await tester.enterText(find.byType(TextField), '   ');
+    await tester.pump();
+    expect(button().onPressed, isNull, reason: 'spaces are not a name');
+    await tester.enterText(find.byType(TextField), 'Ama');
+    await tester.pump();
+    expect(button().onPressed, isNotNull);
+    await tester.enterText(find.byType(TextField), 'A' * 41);
+    await tester.pump();
+    expect(button().onPressed, isNull, reason: 'over 40');
+    expect(find.text('Use 40 characters or fewer.'), findsOneWidget);
+  });
+
+  // Owner 2026-11-28: A2 opens with A1's name, which arrives first, in the
+  // app's green, before the rest types in; read out whole at once.
+  testWidgets('A2 starts with the name, in green, then types the rest', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpFlowScreen(
+      tester,
+      () => BirthDateStep(
+        order: BirthDateOrder.dayMonthYear,
+        todayUtc: _now,
+        name: 'Harold',
+        onSubmit: (_) {},
+        onBack: () {},
+      ),
+    );
+    expect(
+      find.bySemanticsLabel("Harold, what's your date of birth?"),
+      findsOneWidget,
+    );
+    final lead = tester.widget<Text>(find.text('Harold'));
+    final theme = Theme.of(tester.element(find.text('Harold')));
+    expect(lead.style?.color, theme.colorScheme.primary);
+    semantics.dispose();
+  });
+
+  testWidgets('A2 without a name keeps the plain question', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpFlowScreen(
+      tester,
+      () => BirthDateStep(
+        order: BirthDateOrder.dayMonthYear,
+        todayUtc: _now,
+        onSubmit: (_) {},
+        onBack: () {},
+      ),
+    );
+    expect(find.bySemanticsLabel("What's your date of birth?"), findsOneWidget);
+    semantics.dispose();
   });
 
   group('every submit runs once, however fast it is pressed', () {
@@ -206,6 +277,9 @@ void main() {
           onSend: (e164, _) => sent.add(e164),
           onBack: () {},
         ),
+        // Busy keeps a ring turning; the title typing in (owner 2026-11-28)
+        // would run into it, so the screen is shown still.
+        reduceMotion: true,
       );
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump();
@@ -331,8 +405,11 @@ void main() {
         tester,
         () => NameStep(onSubmit: (_) {}, onBack: () {}),
       );
+      // Continue is off with no name (owner 2026-11-28): the keyboard's
+      // Done is the way to try anyway.
       for (var i = 0; i < 2; i++) {
-        await tester.tap(find.text('Continue'));
+        await tester.showKeyboard(find.byType(TextField));
+        await tester.testTextInput.receiveAction(TextInputAction.done);
         await tester.pumpAndSettle();
       }
       expect(
@@ -373,6 +450,7 @@ void main() {
           onBack: () {},
         ),
       );
+      await useDobFields(tester);
       await tester.enterText(find.byType(TextField).first, '32');
       for (var i = 0; i < 2; i++) {
         await tester.tap(find.text('Continue'));
@@ -401,6 +479,7 @@ void main() {
           onBack: () {},
         ),
       );
+      await useDobFields(tester);
       await tester.enterText(find.byType(TextField).first, '32');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
@@ -480,12 +559,14 @@ void main() {
         // the platform locale). The step itself never looks it up.
         tester.platformDispatcher.localeTestValue = const Locale('en', 'GH');
         await pumpFlowScreen(tester, () => step(BirthDateOrder.monthDayYear));
+        await useDobFields(tester);
         expect(
           tester.getTopLeft(find.text('Month')).dx,
           lessThan(tester.getTopLeft(find.text('Day')).dx),
         );
 
         await pumpFlowScreen(tester, () => step(BirthDateOrder.dayMonthYear));
+        await useDobFields(tester);
         expect(
           tester.getTopLeft(find.text('Day')).dx,
           lessThan(tester.getTopLeft(find.text('Month')).dx),
@@ -493,13 +574,18 @@ void main() {
       },
     );
 
-    testWidgets('says the date and the age, joined by MyDateFormat', (
-      tester,
-    ) async {
+    testWidgets('typed: no date line under the fields (owner 2026-11-28); '
+        'a new date is read out, joined by MyDateFormat', (tester) async {
+      final said = _announcements(tester);
       await pumpFlowScreen(tester, () => step(BirthDateOrder.dayMonthYear));
+      await useDobFields(tester);
+      expect(find.textContaining('that makes you'), findsNothing);
+      await tester.enterText(dobField('Year'), '1992');
+      await tester.pump();
+      expect(find.textContaining('that makes you'), findsNothing);
       expect(
-        find.text('Friday, November 8, 1991 - that makes you 34.'),
-        findsOneWidget,
+        said,
+        contains('Sunday, November 8, 1992 - that makes you 33.'),
       );
     });
 
@@ -512,6 +598,7 @@ void main() {
             () => step(BirthDateOrder.dayMonthYear),
             textScale: scale,
           );
+          await useDobFields(tester);
           // Day, month, year: the fields in reading order.
           final fields = find.byType(TextField);
           final day = tester.getTopLeft(fields.at(0));
@@ -521,8 +608,8 @@ void main() {
             expect(month.dy, greaterThan(day.dy));
             expect(year.dy, greaterThan(month.dy));
           } else {
-            expect(month.dy, day.dy);
-            expect(year.dy, day.dy);
+            expect(month.dy, moreOrLessEquals(day.dy));
+            expect(year.dy, moreOrLessEquals(day.dy));
           }
         },
       );
@@ -620,7 +707,9 @@ void main() {
           onBack: () {},
         ),
       );
-      final button = find.byType(OutlinedButton);
+      // The country field (owner 2026-11-28: the app's text field on the
+      // card) is still a button to a screen reader.
+      final button = find.bySemanticsLabel('Country, Ghana, +233');
       expect(
         tester.getSemantics(button),
         containsSemantics(
@@ -644,9 +733,10 @@ void main() {
           onSend: (_, __) {},
           onBack: () {},
         ),
+        reduceMotion: true,
       );
       expect(
-        tester.getSemantics(find.byType(OutlinedButton)),
+        tester.getSemantics(find.bySemanticsLabel('Country, Ghana, +233')),
         containsSemantics(
           label: 'Country, Ghana, +233',
           isButton: true,

@@ -1,5 +1,6 @@
 import 'package:attune/core/ui/motion/motion_tokens.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
+import 'package:attune/core/ui/motion/step_motion.dart';
 import 'package:flutter/material.dart';
 
 /// One step of a multi-step flow, entering with Material's shared-axis X
@@ -23,7 +24,15 @@ class SharedAxisStep extends StatefulWidget {
     required this.stepKey,
     required this.child,
     this.forward = true,
+    this.choreographed = false,
   });
+
+  /// The entry flow's way (owner 2026-11-28): the steps are not faded or
+  /// slid as a whole. Each gets a [StepMotion] and moves its own parts
+  /// (its frame's chrome holds, its words cascade), over
+  /// [kFlowStepForwardDuration]. The steps' backgrounds must be
+  /// transparent: this paints the screen's one background behind them.
+  final bool choreographed;
 
   final Object stepKey;
   final Widget child;
@@ -62,6 +71,8 @@ class _SharedAxisStepState extends State<SharedAxisStep>
     _controller.duration =
         reduceMotionOf(context)
             ? kReducedMotionFade
+            : widget.choreographed
+            ? (widget.forward ? kFlowStepForwardDuration : kFlowStepBackDuration)
             : widget.forward
             ? kStepForwardDuration
             : kStepBackDuration;
@@ -127,9 +138,42 @@ class _SharedAxisStepState extends State<SharedAxisStep>
       );
     }
 
+    // Choreographed, a step at rest follows its route: as the page comes
+    // up its words cascade in (Welcome to A1, owner 2026-11-28); once the
+    // route is in, the animation reads 1 and nothing moves. Always the
+    // route's own animation, never its status at build: a route's first
+    // frame is built offstage, with a finished animation, for its heroes.
+    final routeAnimation =
+        widget.choreographed ? ModalRoute.of(context)?.animation : null;
+    final withRoute = !moving && routeAnimation != null;
+
+    // Choreographed, the layers stay put and each step moves its own parts.
+    StepMotion? motionFor({required bool leaving}) =>
+        widget.choreographed
+            ? StepMotion(
+              phase:
+                  withRoute
+                      ? StepMotionPhase.arriving
+                      : !moving
+                      ? StepMotionPhase.settled
+                      : leaving
+                      ? StepMotionPhase.leaving
+                      : StepMotionPhase.arriving,
+              animation:
+                  withRoute
+                      ? routeAnimation
+                      : moving
+                      ? _controller
+                      : kAlwaysCompleteAnimation,
+              sign: sign,
+              reduce: reduce,
+              child: const SizedBox.shrink(),
+            )
+            : null;
+
     // Each step keeps one key and one wrapper chain whether it is arriving
     // or leaving, so moving from one to the other never remounts it.
-    return Stack(
+    final stack = Stack(
       fit: StackFit.passthrough,
       children: [
         if (moving)
@@ -139,6 +183,7 @@ class _SharedAxisStepState extends State<SharedAxisStep>
             takeFocus: false,
             opacity: outgoingOpacity,
             dx: outgoingDx,
+            motion: motionFor(leaving: true),
             child: _outgoing!,
           ),
         _StepLayer(
@@ -147,9 +192,15 @@ class _SharedAxisStepState extends State<SharedAxisStep>
           takeFocus: moving,
           opacity: incomingOpacity,
           dx: incomingDx,
+          motion: motionFor(leaving: false),
           child: widget.child,
         ),
       ],
+    );
+    if (!widget.choreographed) return stack;
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: stack,
     );
   }
 }
@@ -166,7 +217,12 @@ class _StepLayer extends StatefulWidget {
     required this.opacity,
     required this.dx,
     required this.child,
+    this.motion,
   });
+
+  /// Choreographed: the step's [StepMotion] (its child is ignored); the
+  /// layer itself then neither fades nor slides.
+  final StepMotion? motion;
 
   final bool leaving;
 
@@ -222,13 +278,35 @@ class _StepLayerState extends State<_StepLayer> {
           child: FocusScope(
             node: _scope,
             includeSemantics: false,
-            child: FadeTransition(
-              opacity: widget.opacity,
-              child: _SlideX(dx: widget.dx, child: widget.child),
+            // A leaving step's heroes never fly: a route change mid-step
+            // would otherwise find two with one tag.
+            child: HeroMode(
+              enabled: !leaving,
+              child: _moved(),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Choreographed: the step under its [StepMotion], unmoved.
+extension on _StepLayerState {
+  Widget _moved() {
+    final motion = widget.motion;
+    if (motion != null) {
+      return StepMotion(
+        phase: motion.phase,
+        animation: motion.animation,
+        sign: motion.sign,
+        reduce: motion.reduce,
+        child: widget.child,
+      );
+    }
+    return FadeTransition(
+      opacity: widget.opacity,
+      child: _SlideX(dx: widget.dx, child: widget.child),
     );
   }
 }

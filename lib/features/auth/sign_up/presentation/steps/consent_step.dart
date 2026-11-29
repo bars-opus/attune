@@ -2,7 +2,12 @@ import 'dart:async';
 
 import 'package:attune/app/documentations/user_manual/data/about_attune_docs.dart';
 import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
+import 'package:attune/app/documentations/user_manual/widgets/all_manual_widget.dart'
+    show showUserGuidesSheet;
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
+import 'package:attune/core/widgets/app_divider.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
@@ -63,23 +68,16 @@ class _ConsentStepState extends State<ConsentStep> with SubmitOnce {
     final errorText = widget.errorText;
     final onDelete = widget.onDeleteAccount;
     final onDownload = widget.onDownloadData;
+    // A size down, from the start (owner 2026-11-28); only the title is
+    // centred.
     Widget bullet(String text) => Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ExcludeSemantics(
-            child: Text('•  ', style: theme.textTheme.bodyLarge),
-          ),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurface,
-              ),
-            ),
-          ),
-        ],
+      child: Text(
+        text,
+        textAlign: TextAlign.start,
+        style: theme.textTheme.bodyMedium?.copyWith(
+          color: theme.colorScheme.onSurface,
+        ),
       ),
     );
     return FlowFrame(
@@ -87,25 +85,50 @@ class _ConsentStepState extends State<ConsentStep> with SubmitOnce {
           widget.updatedTerms
               ? loc.flow_consentUpdatedTitle
               : loc.flow_consentTitle,
+      // Centred side to side (owner 2026-11-28).
+      textCentered: true,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           bullet(loc.flow_consentAdults),
           bullet(loc.flow_consentAi),
           bullet(loc.flow_consentData),
-          Wrap(
-            children: [
-              FlowTextLink(
-                label: loc.flow_consentTermsLink,
-                onPressed: () => showTermsSheet(context),
+          // Why the links are here (owner 2026-11-28).
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 4),
+            child: Text(
+              loc.flow_consentReadFirst,
+              textAlign: TextAlign.start,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
-              FlowTextLink(
-                label: loc.flow_consentPrivacyLink,
-                onPressed: () => showPrivacySheet(context),
-              ),
-              FlowTextLink(
-                label: loc.flow_consentAiLink,
-                onPressed:
+            ),
+          ),
+          // The documents together on one card, a divider between each
+          // (owner 2026-11-28), with room above and below (2026-11-29).
+          const SizedBox(height: 8),
+          CardInkWell(
+            margin: EdgeInsets.zero,
+            elevation: 0.5,
+            borderRadius: BorderRadiusTokens.xlAll,
+            borderColor: Colors.transparent,
+            color: theme.colorScheme.surface,
+            enableFeedback: false,
+            padding: const EdgeInsets.symmetric(horizontal: Spacing.xs, vertical: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, link) in [
+                  (
+                    loc.flow_consentTermsLink,
+                    () => showTermsSheet(context),
+                  ),
+                  (
+                    loc.flow_consentPrivacyLink,
+                    () => showPrivacySheet(context),
+                  ),
+                  (
+                    loc.flow_consentAiLink,
                     () => BottomSheetUtils.showDocumentationBottomSheet(
                       context: context,
                       widget: DocumentationTabView(
@@ -113,9 +136,24 @@ class _ConsentStepState extends State<ConsentStep> with SubmitOnce {
                         showDocumentationFirst: true,
                       ),
                     ),
-              ),
-            ],
+                  ),
+                  (
+                    loc.flow_consentGuidesLink,
+                    () => showUserGuidesSheet(context),
+                  ),
+                ].indexed) ...[
+                  if (i > 0) const AppDivider(),
+                  FlowTextLink(
+                    label: link.$1,
+                    // Centred, as the buttons below (owner 2026-11-28).
+                    alignment: Alignment.center,
+                    onPressed: link.$2,
+                  ),
+                ],
+              ],
+            ),
           ),
+          const SizedBox(height: 8),
           if (errorText != null) ...[
             const SizedBox(height: 12),
             FlowErrorLine(

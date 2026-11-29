@@ -1540,7 +1540,7 @@ void main() {
           await _open(t, screen, profile: profile, theme: dark);
           expect(
             t.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
-            dark.colorScheme.surface,
+            dark.scaffoldBackgroundColor,
           );
           await expectFlowGuidelines(t);
         }
@@ -1629,7 +1629,7 @@ void main() {
         expect(t.takeException(), isNull);
         expect(
           t.widget<Scaffold>(find.byType(Scaffold).last).backgroundColor,
-          theme.colorScheme.surface,
+          theme.scaffoldBackgroundColor,
         );
         await expectFlowGuidelines(t);
         await _tap(t, find.text('Go back'));

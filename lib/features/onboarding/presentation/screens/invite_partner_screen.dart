@@ -167,6 +167,14 @@ class _InvitePartnerScreenState extends ConsumerState<InvitePartnerScreen> {
             label: loc.flow_invitePartnerLater,
             onPressed: widget.onDone,
           ),
+          // The invitee's fallback when their link didn't carry the invite
+          // (2026-11-27): always offered here, flag or not.
+          FlowTextLink(
+            label: loc.flow_pathAlreadyInvited,
+            onPressed:
+                widget.onAlreadyInvited ??
+                () => GoRouter.of(context).push(RouteNames.joinInvite),
+          ),
         ] else
           FlowPrimaryButton(
             label: loc.flow_invitePartnerDone,

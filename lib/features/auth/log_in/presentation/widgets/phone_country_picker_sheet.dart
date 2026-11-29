@@ -1,5 +1,6 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
 
 class PhoneCountryPickerSheet extends StatefulWidget {
@@ -46,7 +47,12 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    // A tap outside the search puts the keyboard away (owner 2026-11-28).
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      excludeFromSemantics: true,
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
@@ -54,18 +60,21 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BottomSheetHeader(title: ''),
-              AppTextFormField(
+              // Done as a pill, like the flow's round back button (owner
+              // 2026-11-28).
+              const BottomSheetHeader(title: '', pillAction: true),
+              // Room between Done and the search (owner 2026-11-28).
+              Gap(Spacing.sm.h),
+              // The app's search, as the guides' (owner 2026-11-28).
+              SearchFormField(
                 controller: _searchController,
-                label: 'Search',
                 hintText: 'Country or code',
-                prefixIcon: Icons.search,
-                textInputAction: TextInputAction.search,
               ),
             ],
           ),
         ),
-        Gap(Spacing.md.h),
+        // And between the search and the list.
+        Gap(Spacing.lg.h),
         Expanded(
           child:
               _countries.isEmpty
@@ -74,7 +83,24 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
                     title: 'No country found',
                     subtitle: 'Try searching by country name or dial code.',
                   )
-                  : ListView.separated(
+                  // The country and its code a little larger (owner
+                  // 2026-11-28): SelectionTile's own text, two points up.
+                  : Builder(
+                    builder: (context) {
+                      final theme = Theme.of(context);
+                      final text = theme.textTheme;
+                      return Theme(
+                        data: theme.copyWith(
+                          textTheme: text.copyWith(
+                            bodyMedium: text.bodyMedium?.copyWith(
+                              fontSize: (text.bodyMedium?.fontSize ?? 14) + 2,
+                            ),
+                            bodySmall: text.bodySmall?.copyWith(
+                              fontSize: (text.bodySmall?.fontSize ?? 12) + 2,
+                            ),
+                          ),
+                        ),
+                        child: ListView.separated(
                     padding: EdgeInsets.symmetric(horizontal: Spacing.lg.w),
                     itemCount: _countries.length,
                     separatorBuilder: (_, __) => Gap(Spacing.sm.h),
@@ -95,8 +121,12 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
                       );
                     },
                   ),
+                      );
+                    },
+                  ),
         ),
       ],
+      ),
     );
   }
 }

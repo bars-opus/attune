@@ -156,7 +156,7 @@ void main() {
     );
     g.gateway.onSetPath =
         (p) => g.gateway.state = homeJson(path: 'relationship');
-    await tester.tap(find.text('In a relationship'));
+    await tester.tap(find.text('With my partner'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Continue'));
     await _settle(tester);

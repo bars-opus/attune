@@ -21,6 +21,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../helpers/flow_harness.dart';
 import '../../../helpers/home_harness.dart' show FakeHomeAuth, testUser;
+import '../../auth/sign_up/dob_fields_helper.dart';
 
 class _Server {
   Map<String, dynamic> status = {
@@ -63,9 +64,10 @@ Future<void> _fix(WidgetTester tester, String year) async {
   await tester.tap(find.text('Fix a mistake'));
   await tester.pumpAndSettle();
   expect(find.text('Fix your date of birth'), findsOneWidget);
-  await tester.enterText(find.bySemanticsLabel('Day of birth'), '2');
-  await tester.enterText(find.bySemanticsLabel('Month of birth'), '6');
-  await tester.enterText(find.bySemanticsLabel('Year of birth'), year);
+  await useDobFields(tester);
+  await tester.enterText(dobField('Day'), '2');
+  await tester.enterText(dobField('Month'), '6');
+  await tester.enterText(dobField('Year'), year);
   await tester.pump();
   await tester.tap(find.text('Continue'));
   await tester.pumpAndSettle();
@@ -269,7 +271,9 @@ void main() {
     said.clear();
     closing.status = {'age': 30, 'can_correct': false, 'correct_until': null};
     await _fix(tester, '1995');
-    expect(said, ['To change this, contact support.']);
+    // After the typed date is read out (owner 2026-11-28), the bounce.
+    expect(said.last, 'To change this, contact support.');
+    expect(said.where((m) => m == 'To change this, contact support.'), hasLength(1));
   });
 
   // Batch 7 review M-3: the line and the button agree without a date.

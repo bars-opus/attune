@@ -1,6 +1,7 @@
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
 import 'package:attune/app/documentations/legal_documentation/models/documentation_item.dart';
 import 'package:attune/app/documentations/legal_documentation/widgets/legal_documentation_modal_sheet.dart';
+import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/circular_documentation_container.dart';
 import 'package:flutter/material.dart';
@@ -87,7 +88,11 @@ class BottomSheetUtils {
                 backgroundColor: Colors.transparent,
                 resizeToAvoidBottomInset: false,
                 body: CircularDocumentationContainer(
-                  color: backgroundColor,
+                  // The app's neutral unless the sheet sets its own (owner
+                  // 2026-11-28).
+                  color:
+                      backgroundColor ??
+                      Theme.of(sheetContext).colorScheme.neutral,
                   // Zero out container padding — we apply it manually below
                   // so the drag handle sits flush at the rounded top edge.
                   padding: 0,

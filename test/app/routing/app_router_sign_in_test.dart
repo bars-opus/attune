@@ -1,6 +1,7 @@
 // Spec 1 W2a (§5.4): createAppRouter wires appRedirect and the five v2
 // sign-in routes; main.dart's boot values and invite link (sign_in_boot.dart)
 // land where the spec says. The rule table itself is sign_in_redirect_test.
+import 'package:attune/core/ui/motion/motion_tokens.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/routing/sign_in_boot.dart';
@@ -34,6 +35,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_account_gateway.dart';
 import '../../helpers/fake_sign_up.dart';
+import '../../features/auth/sign_up/dob_fields_helper.dart';
 import '../../helpers/flow_harness.dart';
 
 Future<(GoRouter, SharedPreferences)> _pumpAppRouter(
@@ -359,7 +361,7 @@ void main() {
     await tester.pumpAndSettle();
     // A push leaves the reported location alone; Welcome is on screen,
     // asking the path (owner 2026-11-26).
-    expect(find.text('What brings you to Attune?'), findsOneWidget);
+    expect(find.text('How would you like to use Attune?'), findsOneWidget);
     // Fix round I-2: /welcome?back= reaches WelcomeScreen.
     expect(
       tester.widget<WelcomeScreen>(find.byType(WelcomeScreen)).backTo,
@@ -368,8 +370,96 @@ void main() {
     // Its back pops to the intro under it.
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    expect(find.text('What brings you to Attune?'), findsNothing);
+    expect(find.text('How would you like to use Attune?'), findsNothing);
     expect(find.text('Get started'), findsOneWidget);
+  });
+
+  testWidgets('Get started flies into Welcome\'s Continue (owner '
+      '2026-11-27)', (tester) async {
+    final notifier = RoutingNotifier(
+      isFirstLaunch: true,
+      flowV2: true,
+      currentUserId: () => null,
+    );
+    await _pumpAppRouter(tester, notifier);
+    // The intro waits for its image (it decodes off the fake clock), then
+    // Get started rises into place.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(seconds: 1)),
+    );
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await tester.tap(find.text('Get started'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    // Mid-flight: the shuttle holds both buttons, fading one into the other.
+    final shuttle = find.byWidgetPredicate(
+      (w) =>
+          w is Stack &&
+          w.fit == StackFit.expand &&
+          w.children.length == 2 &&
+          w.children.every((c) => c is Opacity),
+    );
+    expect(shuttle, findsOneWidget);
+    expect(
+      find.descendant(of: shuttle, matching: find.text('Get started')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: shuttle, matching: find.text('Continue')),
+      findsOneWidget,
+    );
+    await tester.pumpAndSettle();
+    expect(shuttle, findsNothing);
+    expect(find.text('Continue'), findsOneWidget);
+    // And back: it flies home again.
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(shuttle, findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Get started'), findsOneWidget);
+  });
+
+  testWidgets('Welcome\'s Continue flies into A1\'s (owner 2026-11-28)', (
+    tester,
+  ) async {
+    final notifier = RoutingNotifier(
+      isFirstLaunch: true,
+      flowV2: true,
+      currentUserId: () => null,
+    );
+    final (router, _) = await _pumpAppRouter(tester, notifier);
+    router.push(RouteNames.welcome);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('With my partner'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final shuttle = find.byWidgetPredicate(
+      (w) =>
+          w is Stack &&
+          w.fit == StackFit.expand &&
+          w.children.length == 2 &&
+          w.children.every((c) => c is Opacity),
+    );
+    // Continue and, since 2026-11-28, the back button: both fly on.
+    expect(shuttle, findsNWidgets(2), reason: 'the buttons are in flight');
+    expect(
+      find.descendant(of: shuttle, matching: find.text('Continue')),
+      findsWidgets,
+    );
+    expect(
+      find.descendant(of: shuttle, matching: find.byTooltip('Back')),
+      findsWidgets,
+    );
+    await tester.pumpAndSettle();
+    // With my partner: A1's title follows the path (owner 2026-11-28).
+    expect(find.text("Glad you'll use Attune with your partner."), findsOneWidget);
+    // The intro under it still has its image wait running.
+    await tester.pump(const Duration(seconds: 2));
   });
 
   // Entry gates fix 4 (2026-11-27): whatever flow_signin_v2 says, as the
@@ -484,7 +574,7 @@ void main() {
       tester.widget<SignUpFlow>(find.byType(SignUpFlow)).entry,
       SignUpEntry.newAccount,
     );
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text("What would you like to be called?"), findsOneWidget);
     expect(tester.widget<SignUpFlow>(find.byType(SignUpFlow)).path, isNull);
 
     router.go('${RouteNames.welcome}?back=%2Fhome%3Ftab%3Dchat');
@@ -590,11 +680,14 @@ void main() {
     }
 
     // Owner 2026-11-26: Welcome's path cards start sign-up.
-    testWidgets('a path card opens X1', (tester) async {
+    testWidgets('a path card then Continue opens X1', (tester) async {
       final (router, _) = await blockedApp(tester, hasAccount: false);
       router.push(RouteNames.welcome);
       await tester.pumpAndSettle();
+      // Owner 2026-11-27: a card selects; Continue goes on.
       await tester.tap(find.text('Just for me'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(_location(router), RouteNames.ageStop);
     });
@@ -613,7 +706,7 @@ void main() {
       expect(find.text("What's your phone number?"), findsOneWidget);
 
       await tester.enterText(
-        find.widgetWithText(TextField, 'Phone number'),
+        phoneField(),
         '244123456',
       );
       await tester.pump();
@@ -623,7 +716,9 @@ void main() {
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      await tester.pump(const Duration(milliseconds: 400));
+      // The boxes become the check (owner 2026-11-28), then Welcome back.
+      await tester.pump(kCodeAcceptedAnimation);
+      await tester.pump();
       expect(find.text('Welcome back, Kofi.'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();

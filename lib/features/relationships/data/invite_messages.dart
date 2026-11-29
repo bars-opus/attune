@@ -17,9 +17,9 @@ List<InviteRegister> offeredInviteRegisters() => [
 
 /// The message the invitee receives (§3.8 R1): the opening (with the
 /// partner's first name, or without it and its comma), the optional
-/// "I found this myself" line, the app link, then "Installed it already?
-/// Tap the link again to join me." The code travels in [link]
-/// (`…/i/CODE`), so it is in every message. No AI vocabulary.
+/// "I found this myself" line, the app link, "Installed it already? Tap the
+/// link again to join me.", then "Your code: CODE" (the fallback, typed on
+/// R1's "My partner already invited me"). No AI vocabulary.
 ///
 /// Pidgin's last line is English until the cultural reviewer gives its
 /// Pidgin copy (with [kPidginRegisterReviewed]).
@@ -27,6 +27,7 @@ String inviteMessage(
   AppLocalizations loc, {
   required InviteRegister register,
   required String link,
+  required String code,
   String? partnerFirstName,
   bool foundItMyself = false,
 }) {
@@ -58,5 +59,9 @@ String inviteMessage(
     // The link carries the code (app links, QR): no "I have an invite" step
     // any more (2026-11-26). After an install, the link opens the invite.
     loc.flow_inviteMsgTapAgain,
+    // The code in plain sight too (2026-11-27): if the link doesn't carry
+    // the invite, the invitee types it on R1's "My partner already invited
+    // me".
+    loc.flow_inviteMsgYourCode(code),
   ].join('\n');
 }

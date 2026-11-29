@@ -281,8 +281,16 @@ class AppTextFormField extends StatefulWidget {
   /// up with the text inside the box. None by default.
   final EdgeInsetsGeometry? labelPadding;
 
+  /// Shows [errorText] with an error icon before it, so an error is never
+  /// told by colour alone (Spec 1 §2.3; the sign-up steps). Off: text only.
+  final bool showErrorIcon;
+
   /// The label's colour. Defaults to the theme's onSurface.
   final Color? labelColor;
+
+  /// The border's width when not focused; null keeps
+  /// [FormTokens.defaultFieldBorderWidth]. Focused is unchanged.
+  final double? restingBorderWidth;
 
   /// Creates a comprehensive text form field with extensive customization.
   ///
@@ -313,6 +321,7 @@ class AppTextFormField extends StatefulWidget {
     this.inputFormatters,
     this.autofillHints,
     this.focusNode,
+    this.restingBorderWidth,
     this.contentPadding,
     this.fillColor,
     this.showBorder = true,
@@ -330,6 +339,7 @@ class AppTextFormField extends StatefulWidget {
     this.buildCounter,
     this.labelPadding,
     this.labelColor,
+    this.showErrorIcon = false,
   });
 
   @override
@@ -570,7 +580,32 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
               vertical: Spacing.sm.safeH,
             ),
         border: _buildBorder(colorScheme),
-        errorText: errorText,
+        // With the icon the message is drawn here instead of as errorText
+        // (InputDecoration takes one or the other).
+        errorText: widget.showErrorIcon ? null : errorText,
+        error:
+            widget.showErrorIcon && errorText != null
+                ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.error_outline,
+                      size: IconSizes.sm,
+                      color: colorScheme.error,
+                    ),
+                    Gap(Spacing.xs.safeW),
+                    Flexible(
+                      child: Text(
+                        errorText,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colorScheme.error,
+                          fontSize: 12.safeSp,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+                : null,
         enabledBorder: _buildBorder(colorScheme),
         focusedBorder: _buildBorder(colorScheme, isFocused: true),
         errorBorder: _buildBorder(colorScheme, isError: errorText != null),
@@ -627,7 +662,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
     final borderWidth =
         isFocused
             ? FormTokens.focusedFieldBorderWidth
-            : FormTokens.defaultFieldBorderWidth;
+            : widget.restingBorderWidth ?? FormTokens.defaultFieldBorderWidth;
 
     return OutlineInputBorder(
       borderRadius: widget.borderRadius ?? BorderRadius.circular(20.safeR),

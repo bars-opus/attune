@@ -28,6 +28,8 @@ Future<void> showPayloadFlight({
   Duration duration = kPayloadFlightDuration,
   int destinationWaitFrames = 10,
   bool trackDestination = false,
+  // How the payload travels; the default is the chat's quick snap.
+  Curve curve = Curves.easeInOutCubicEmphasized,
 }) {
   assert(destinationWaitFrames > 0);
   if (reduceMotionOf(context)) return Future<void>.value();
@@ -45,6 +47,7 @@ Future<void> showPayloadFlight({
           duration: duration,
           destinationWaitFrames: destinationWaitFrames,
           trackDestination: trackDestination,
+          curve: curve,
           builder: builder,
           onCompleted: () {
             entry.remove();
@@ -64,6 +67,7 @@ class _PayloadFlight extends StatefulWidget {
     required this.duration,
     required this.destinationWaitFrames,
     required this.trackDestination,
+    required this.curve,
     required this.builder,
     required this.onCompleted,
   });
@@ -72,6 +76,7 @@ class _PayloadFlight extends StatefulWidget {
   final Rect fallbackDestination;
   final Rect? Function() resolveDestination;
   final Duration duration;
+  final Curve curve;
   final int destinationWaitFrames;
   final bool trackDestination;
   final PayloadFlightBuilder builder;
@@ -152,7 +157,7 @@ class _PayloadFlightState extends State<_PayloadFlight>
               }
             }
             final raw = _started ? _controller.value : 0.0;
-            final progress = Curves.easeInOutCubicEmphasized.transform(raw);
+            final progress = widget.curve.transform(raw);
             final destination = _destination ?? widget.sourceRect;
             final rect = Rect.lerp(widget.sourceRect, destination, progress)!;
             final distance =

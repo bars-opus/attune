@@ -44,9 +44,11 @@ class AppConstants {
 
   // App URLs
   static const String websiteUrl = 'https://barsopus.com';
-  static const String privacyPolicyUrl = 'https://yourapp.com/privacy';
-  static const String dataSharingPolicyUrl = 'https://yourapp.com/privacy';
-  static const String termsOfServiceUrl = 'https://yourapp.com/terms';
+  // The full legal pages on the Attune website (owner 2026-11-27).
+  static const String privacyPolicyUrl = 'https://barsopus.com/attune/privacy';
+  static const String dataSharingPolicyUrl =
+      'https://barsopus.com/attune/privacy';
+  static const String termsOfServiceUrl = 'https://barsopus.com/attune/terms';
   static const String supportEmail = 'support@barsopus.com';
 
   /// Spec 1 W6c (D6, §8.1): the named child-safety contact's address, on

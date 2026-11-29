@@ -2,6 +2,7 @@ import 'package:attune/core/utils/location/models/parsed_address.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:debounce_throttle/debounce_throttle.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/core/utils/location/location_search_mode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -111,11 +112,11 @@ class _LocationSearchScreenState extends ConsumerState<LocationSearchScreen> {
   Widget build(BuildContext context) {
     final appBarTitle = _isAddressMode ? 'Search Address' : 'Search City';
     final label = _isAddressMode ? 'Street address' : 'City or area';
-    final hint = _isAddressMode
-        ? 'e.g., 123 Main St, New York'
-        : 'e.g., New York or Lagos';
 
+    // The white search pill on the app's neutral (owner 2026-11-28).
+    final neutral = Theme.of(context).colorScheme.neutral;
     return Scaffold(
+      backgroundColor: neutral,
       appBar: AppBar(
         title: Text(appBarTitle),
         backgroundColor: Colors.transparent,
@@ -124,23 +125,14 @@ class _LocationSearchScreenState extends ConsumerState<LocationSearchScreen> {
         children: [
           Padding(
             padding: EdgeInsets.all(Spacing.lg.h),
-            child: AppTextFormField(
+            // The app's search field (owner 2026-11-28).
+            child: SearchFormField(
               controller: _searchController,
-              label: label,
-              hintText: hint,
-              prefixIcon: Icons.search,
-              suffixIcon: _searchController.text.isNotEmpty
-                  ? IconButton(
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        _searchController.clear();
-                        setState(() {
-                          _suggestions = [];
-                          _hasActiveQuery = false;
-                        });
-                      },
-                    )
-                  : null,
+              hintText: label,
+              onClearPressed: () => setState(() {
+                _suggestions = [];
+                _hasActiveQuery = false;
+              }),
             ),
           ),
 

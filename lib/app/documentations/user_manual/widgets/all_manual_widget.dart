@@ -6,6 +6,9 @@ import 'dart:math' as math;
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/app/documentations/user_manual/data/documentation_groups.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
+import 'package:attune/app/documentations/user_manual/widgets/drawer_section.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -133,39 +136,18 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
       child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // The search field (owner 2026-11-26): the theme's lighter surface on
-        // the sheet's neutral background, no outline.
+        // The app's search field (owner 2026-11-28): the white pill on the
+        // sheet's neutral background, as iOS's own search.
+        // No side padding of its own (owner 2026-11-28): the pill spans the
+        // same width as the sections below, and its search icon lines up
+        // with their headings' text.
         Padding(
-          padding: EdgeInsets.fromLTRB(Spacing.md, 0, Spacing.md, Spacing.sm),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surface,
-              borderRadius: BorderRadiusTokens.floatingNavAll,
-            ),
-            child: TextField(
-              controller: _search,
-              onChanged: (v) => setState(() => _query = v),
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: 'Search the guides',
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _query.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
-                        icon: const Icon(Icons.close),
-                        onPressed: () => setState(() {
-                          _search.clear();
-                          _query = '';
-                        }),
-                      ),
-                filled: false,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-            ),
+          padding: EdgeInsets.only(bottom: Spacing.sm),
+          child: SearchFormField(
+            controller: _search,
+            hintText: 'Search the guides',
+            onChanged: (v) => setState(() => _query = v),
+            onClearPressed: () => setState(() => _query = ''),
           ),
         ),
         Expanded(
@@ -189,7 +171,9 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                   children: [
                     for (var gi = 0; gi < groups.length; gi++) ...[
                       // A hairline between sections (owner 2026-11-26).
-                      if (gi > 0)
+                      // None under an open section: its card already ends
+                      // it (owner 2026-11-28).
+                      if (gi > 0 && !(searching || _open.contains(groups[gi - 1])))
                         Padding(
                           // More room between sections (owner 2026-11-26).
                           padding: EdgeInsets.symmetric(vertical: Spacing.sm),
@@ -201,7 +185,7 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                             color: scheme.outlineVariant,
                           ),
                         ),
-                      _Section(
+                      DrawerSection(
                         key: ValueKey(groups[gi]),
                         open: searching || _open.contains(groups[gi]),
                         header: (progress) => _GroupHeader(
@@ -215,21 +199,42 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                                     _open.contains(g) ? _open.remove(g) : _open.add(g);
                                   }),
                         ),
+                        // The section's guides in one white card, round
+                        // corners of 30 (owner 2026-11-28); it unrolls
+                        // under the heading as one piece.
                         rows: [
-                          for (final (i, module) in byGroup[groups[gi]]!.indexed)
-                            Padding(
-                              padding: EdgeInsets.symmetric(vertical: Spacing.xs.h),
-                              child: InfoRowWidget(
-                                title: module.getTitle(context),
-                                subtitle: module.getSubtitle(context),
-                                icon: module.icon,
-                                avatarRadius: 25.h,
-                                onTap: () => _openModule(module),
-                                showTrailingArrow: true,
-                                // A line between guides, none after the last.
-                                showDivider: i < byGroup[groups[gi]]!.length - 1,
-                              ),
+                          CardInkWell(
+                            margin: EdgeInsets.zero,
+                            elevation: 0.5,
+                            borderRadius: BorderRadiusTokens.floatingNavAll,
+                            borderColor: Colors.transparent,
+                            color: scheme.surface,
+                            // Plain points, not screen-scaled, as the
+                            // section headings' own padding.
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: Spacing.md,
+                              vertical: Spacing.smMd,
                             ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final (i, module) in byGroup[groups[gi]]!.indexed)
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(vertical: Spacing.xs.h),
+                                    child: InfoRowWidget(
+                                      title: module.getTitle(context),
+                                      subtitle: module.getSubtitle(context),
+                                      icon: module.icon,
+                                      avatarRadius: 25.h,
+                                      onTap: () => _openModule(module),
+                                      showTrailingArrow: true,
+                                      // A line between guides, none after the last.
+                                      showDivider: i < byGroup[groups[gi]]!.length - 1,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -237,118 +242,6 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                 ),
         ),
       ],
-      ),
-    );
-  }
-}
-
-/// A section that opens like a drawer (owner 2026-11-26): the height
-/// unrolls from the heading, and the guides cascade in after it, each one
-/// a beat behind the one above, dropping a few points into place as it
-/// fades up. Closing runs it back, faster: the rows lift away first, then
-/// the drawer folds shut. The heading's chevron turns with a small spring
-/// and its count fills in. With reduce motion it simply opens and closes.
-class _Section extends StatefulWidget {
-  const _Section({
-    super.key,
-    required this.open,
-    required this.header,
-    required this.rows,
-  });
-
-  final bool open;
-
-  /// The heading, given how open the section is (0 closed .. 1 open).
-  final Widget Function(Animation<double> progress) header;
-  final List<Widget> rows;
-
-  @override
-  State<_Section> createState() => _SectionState();
-}
-
-class _SectionState extends State<_Section> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 520),
-    reverseDuration: const Duration(milliseconds: 320),
-    value: widget.open ? 1 : 0,
-  );
-
-  @override
-  void didUpdateWidget(_Section old) {
-    super.didUpdateWidget(old);
-    if (old.open == widget.open) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _c.value = widget.open ? 1 : 0;
-    } else if (widget.open) {
-      _c.forward();
-    } else {
-      _c.reverse();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final rows = widget.rows;
-    // Opening: the drawer unrolls over the first 70%; closing (reverse) it
-    // folds over the last 70% of the way back, after the rows have lifted.
-    final height = CurvedAnimation(
-      parent: _c,
-      curve: const Interval(0, 0.7, curve: Curves.easeOutCubic),
-      reverseCurve: const Interval(0, 0.75, curve: Curves.easeInCubic),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        widget.header(_c),
-        // Fully closed: no rows at all, so a screen reader never reads the
-        // guides of a closed section.
-        AnimatedBuilder(
-          animation: _c,
-          builder: (context, child) => _c.isDismissed ? const SizedBox.shrink() : child!,
-          child: ClipRect(
-            child: SizeTransition(
-              sizeFactor: height,
-              axisAlignment: -1,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < rows.length; i++)
-                    _cascade(i, rows.length, rows[i]),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Row [i] of [n]: in a beat after the one above (the whole cascade fits
-  /// in the animation however many rows), dropping 10 points as it fades.
-  Widget _cascade(int i, int n, Widget row) {
-    final step = n <= 1 ? 0.0 : math.min(0.07, 0.45 / (n - 1));
-    final start = 0.12 + step * i;
-    final anim = CurvedAnimation(
-      parent: _c,
-      curve: Interval(start, math.min(1, start + 0.5), curve: Curves.easeOutCubic),
-      reverseCurve: const Interval(0.35, 1, curve: Curves.easeIn),
-    );
-    return AnimatedBuilder(
-      animation: anim,
-      child: row,
-      builder: (context, child) => Opacity(
-        opacity: anim.value.clamp(0.0, 1.0),
-        child: Transform.translate(
-          offset: Offset(0, -10 * (1 - anim.value)),
-          child: child,
-        ),
       ),
     );
   }
@@ -423,7 +316,7 @@ class _GroupHeader extends StatelessWidget {
                     SizedBox.square(
                       dimension: 24,
                       child: CustomPaint(
-                        painter: _ChevronPainter(
+                        painter: DrawerChevronPainter(
                           angle: math.pi * turn.value,
                           color: scheme.onSurfaceVariant,
                         ),
@@ -440,34 +333,18 @@ class _GroupHeader extends StatelessWidget {
   }
 }
 
-/// A "v" chevron turned by [angle] about the centre of its box.
-class _ChevronPainter extends CustomPainter {
-  _ChevronPainter({required this.angle, required this.color});
-
-  final double angle;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final w = size.width * 0.25, h = size.height * 0.125;
-    final cosA = math.cos(angle), sinA = math.sin(angle);
-    Offset at(double x, double y) => c + Offset(x * cosA - y * sinA, x * sinA + y * cosA);
-    final path = Path()
-      ..moveTo(at(-w, -h).dx, at(-w, -h).dy)
-      ..lineTo(at(0, h).dx, at(0, h).dy)
-      ..lineTo(at(w, -h).dx, at(w, -h).dy);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_ChevronPainter old) => old.angle != angle || old.color != color;
+/// The guides in the app's sheet, every section closed (the intro's "Read
+/// more", the terms' "User guides", owner 2026-11-28).
+void showUserGuidesSheet(BuildContext context) {
+  BottomSheetUtils.showDocumentationBottomSheet(
+    context: context,
+    showButtons: false,
+    // The app's neutral background (the search field is the lighter
+    // surface on it).
+    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+    widget: const Padding(
+      padding: EdgeInsets.only(top: 16),
+      child: DocumentationList(),
+    ),
+  );
 }

@@ -24,7 +24,7 @@ import 'package:permission_handler/permission_handler.dart' show openAppSettings
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
-class OneSignalService implements PushAsker {
+class OneSignalService implements PushAsker, SignUpPushAsk {
   OneSignalService(
     this._ref, {
     PushSdk? sdk,
@@ -669,6 +669,57 @@ class OneSignalService implements PushAsker {
     return PushAskOutcome.granted;
   }
 
+  /// Owner 2026-11-28 (amending Spec 1 §2.4): sign-up's notifications
+  /// screen comes only when the OS can still show its dialog, and only
+  /// once this SDK has started.
+  @override
+  Future<bool> canAskBeforeSignIn() async {
+    if (!_sdkStarted || permissionGranted) return false;
+    try {
+      return await _sdk.canRequestPermission();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// The OS dialog from sign-up, before any account exists. A signed-out
+  /// phone stays opted out (the sign-out rule): the sign-in that follows
+  /// opts it in, since the permission is then granted. Already signed in
+  /// (an account with no profile yet), it is opted in and registered now.
+  @override
+  Future<PushAskOutcome> askBeforeSignIn() async {
+    if (!_sdkStarted) return PushAskOutcome.unavailable;
+    if (permissionGranted) return PushAskOutcome.granted;
+    bool osCanPrompt;
+    try {
+      osCanPrompt = await _sdk.canRequestPermission();
+    } catch (_) {
+      osCanPrompt = false;
+    }
+    if (!osCanPrompt) return PushAskOutcome.unavailable;
+    _askedThisRun = true;
+    bool accepted;
+    try {
+      accepted = await _sdk.requestPermission();
+    } catch (_) {
+      accepted = false;
+    }
+    if (_ref.read(currentUserProvider) == null) {
+      if (_sdk.optedIn) await _optOutBounded();
+    } else {
+      // Bounded, as the opt-out (review M2): a hung SDK never holds A2b.
+      try {
+        await _optInIfGranted().timeout(const Duration(seconds: 5));
+        await _syncSubscription().timeout(const Duration(seconds: 5));
+      } on TimeoutException {
+        // The next sign-in or app start syncs it.
+      }
+    }
+    return accepted || permissionGranted
+        ? PushAskOutcome.granted
+        : PushAskOutcome.declined;
+  }
+
   Future<void> _maybeAskForPermission() async {
     // Nothing to ask (shouldAskForPushPermission would say no too): no
     // wait on the flags before the sign-in's opt-in and register (B6 M-4).
@@ -827,3 +878,32 @@ abstract class PushAsker {
 final pushAskerProvider = Provider<PushAsker>(
   (ref) => ref.watch(oneSignalServiceProvider),
 );
+
+/// Sign-up's notifications screen (owner 2026-11-28): the OS dialog before
+/// any account exists.
+abstract class SignUpPushAsk {
+  /// The OS can still show its dialog (not granted, not refused for good).
+  Future<bool> canAskBeforeSignIn();
+
+  /// Shows the OS dialog; granted or not, the flow moves on.
+  Future<PushAskOutcome> askBeforeSignIn();
+}
+
+final signUpPushAskProvider = Provider<SignUpPushAsk>(
+  (ref) => ref.watch(oneSignalServiceProvider),
+);
+
+/// Whether sign-up shows its notifications screen: asked once per flow
+/// start; anything that fails or is slow means no.
+/// Kept for the run (review M3): Welcome reads it, so by A1 the count
+/// (6 or 7) is already known and never changes under the person.
+final signUpPushAskNeededProvider = FutureProvider<bool>((ref) async {
+  try {
+    return await ref
+        .watch(signUpPushAskProvider)
+        .canAskBeforeSignIn()
+        .timeout(const Duration(seconds: 2));
+  } catch (_) {
+    return false;
+  }
+});

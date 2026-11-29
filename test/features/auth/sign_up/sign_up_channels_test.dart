@@ -28,6 +28,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../helpers/fake_account_gateway.dart';
 import '../../../helpers/fake_sign_up.dart';
 import '../../../helpers/flow_harness.dart';
+import 'dob_fields_helper.dart';
 
 final _now = DateTime.utc(2026, 10, 25, 12);
 final _ghana = PhoneCountries.all.firstWhere((c) => c.isoCode == 'GH');
@@ -119,7 +120,8 @@ Future<void> _newAccountToA3(WidgetTester tester) async {
     ('Month', '5'),
     ('Year', '1990'),
   ]) {
-    await tester.enterText(find.widgetWithText(TextField, label), value);
+    await useDobFields(tester);
+    await tester.enterText(dobField(label), value);
     await tester.pump();
   }
   await tester.tap(find.text('Continue'));
@@ -365,7 +367,7 @@ void main() {
       );
       await _newAccountToA3(tester);
       await tester.enterText(
-        find.widgetWithText(TextField, 'Phone number'),
+        phoneField(),
         '244123456',
       );
       await tester.tap(find.text('Send by WhatsApp instead'));
@@ -423,13 +425,14 @@ void main() {
         ('Month', '5'),
         ('Year', '1990'),
       ]) {
-        await tester.enterText(find.widgetWithText(TextField, label), value);
+        await useDobFields(tester);
+        await tester.enterText(dobField(label), value);
         await tester.pump();
       }
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       await tester.enterText(
-        find.widgetWithText(TextField, 'Phone number'),
+        phoneField(),
         '244111111',
       );
       await tester.tap(find.text('Send by WhatsApp instead'));
@@ -439,7 +442,7 @@ void main() {
       await away(tester, const Duration(minutes: 6));
       expect(find.text('Is WhatsApp on +233 24 411 1111?'), findsNothing);
       expect(find.text('Yes, send it to WhatsApp'), findsNothing);
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(sender.sent, isEmpty);
     });
 
@@ -453,7 +456,7 @@ void main() {
       );
       await _newAccountToA3(tester);
       await tester.enterText(
-        find.widgetWithText(TextField, 'Phone number'),
+        phoneField(),
         '244111111',
       );
       await tester.tap(find.text('Send by WhatsApp instead'));
@@ -462,7 +465,7 @@ void main() {
       await tester.tapAt(const Offset(195, 40));
       await tester.pumpAndSettle();
       await tester.enterText(
-        find.widgetWithText(TextField, 'Phone number'),
+        phoneField(),
         '244222222',
       );
       await tester.tap(find.text('Send by WhatsApp instead'));
@@ -481,7 +484,7 @@ void main() {
     );
     await _newAccountToA3(tester);
     await tester.enterText(
-      find.widgetWithText(TextField, 'Phone number'),
+      phoneField(),
       '244123456',
     );
     await tester.tap(find.text('Send by WhatsApp instead'));
@@ -502,7 +505,7 @@ void main() {
     );
     await _newAccountToA3(tester);
     await tester.enterText(
-      find.widgetWithText(TextField, 'Phone number'),
+      phoneField(),
       '244123456',
     );
     await tester.tap(find.text('Send by WhatsApp instead'));
@@ -640,7 +643,7 @@ void main() {
     );
     expect(listener.listens, 0);
     await tester.enterText(
-      find.widgetWithText(TextField, 'Phone number'),
+      phoneField(),
       '244123456',
     );
     await tester.tap(find.text('Text me a code'));
@@ -660,7 +663,7 @@ void main() {
       overrides: _deps(sender, listener, auth: auth),
     );
     await tester.enterText(
-      find.widgetWithText(TextField, 'Phone number'),
+      phoneField(),
       '244123456',
     );
     await tester.tap(find.text('Text me a code'));
@@ -672,7 +675,7 @@ void main() {
     sender.hold!.complete();
     await tester.pump();
     await tester.pump();
-    await tester.pump(kCodeAcceptedHold);
+    await tester.pump(kCodeAcceptedAnimation);
     await tester.pumpAndSettle();
     expect(auth.verifyCalls, 1);
     expect(
@@ -693,7 +696,7 @@ void main() {
       overrides: _deps(sender, listener),
     );
     await tester.enterText(
-      find.widgetWithText(TextField, 'Phone number'),
+      phoneField(),
       '244123456',
     );
     await tester.tap(find.text('Text me a code'));
@@ -753,7 +756,7 @@ void main() {
       listener.arrive('123456');
       await tester.pump();
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       expect(find.text('Before you start'), findsOneWidget);
     },
@@ -777,7 +780,7 @@ void main() {
       expect(find.text('Text me a code'), findsOneWidget);
       expect(find.text('Send by WhatsApp instead'), findsNothing);
       await tester.enterText(
-        find.widgetWithText(TextField, 'Phone number'),
+        phoneField(),
         '244123456',
       );
       await tester.tap(find.text('Text me a code'));

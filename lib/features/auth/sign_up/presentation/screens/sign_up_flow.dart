@@ -8,6 +8,7 @@ import 'package:attune/core/providers/routing_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/ui/motion/motion_tokens.dart';
 import 'package:attune/core/ui/motion/shared_axis_step.dart';
+import 'package:attune/core/ui/motion/step_motion.dart' show kStepContentOffset;
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
 import 'package:attune/features/auth/sign_up/data/account_service.dart';
 import 'package:attune/features/auth/sign_up/data/age_gate_store.dart';
@@ -20,6 +21,11 @@ import 'package:attune/features/auth/sign_up/domain/birth_date_validator.dart';
 import 'package:attune/features/auth/sign_up/domain/default_phone_country.dart';
 import 'package:attune/features/auth/sign_up/domain/otp_failure.dart';
 import 'package:attune/features/auth/sign_up/domain/sign_up_draft.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_progress.dart';
+import 'package:attune/features/auth/sign_up/presentation/screens/youre_in_screen.dart';
+import 'package:attune/core/notifications/services/onesignal_service.dart'
+    show signUpPushAskNeededProvider, signUpPushAskProvider;
+import 'package:attune/features/auth/sign_up/presentation/steps/notifications_step.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/account_check_step.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/birth_date_step.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/code_step.dart';
@@ -89,6 +95,53 @@ class SignUpFlow extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<SignUpFlow> createState() => _SignUpFlowState();
+
+  /// Welcome to A1 moves like one step to the next (owner 2026-11-28).
+  static const transitionDuration = kFlowStepForwardDuration;
+
+  /// The route's way in: the screen comes up quickly behind the words,
+  /// which cascade in with the first step (SharedAxisStep follows the
+  /// route); the back button and Continue fly on from Welcome as heroes.
+  /// Covered by another page, its words step aside. With reduce motion it
+  /// simply appears.
+  static Widget transition(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    final leaving = CurvedAnimation(
+      parent: secondaryAnimation,
+      curve: const Interval(0, 0.3, curve: Easing.emphasizedAccelerate),
+    );
+    final sign =
+        Directionality.maybeOf(context) == TextDirection.rtl ? -1.0 : 1.0;
+    return FadeTransition(
+      opacity: CurvedAnimation(
+        parent: animation,
+        curve: const Interval(0, 0.35, curve: Curves.easeOut),
+      ),
+      // Covered, the words go but the background stays: `go` leaves
+      // nothing under this page, so fading it all would show black
+      // (review 2026-11-28).
+      child: ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: FadeTransition(
+          opacity: ReverseAnimation(leaving),
+          child: AnimatedBuilder(
+            animation: leaving,
+            child: child,
+            builder:
+                (context, child) => Transform.translate(
+                  offset: Offset(-sign * kStepContentOffset * leaving.value, 0),
+                  child: child,
+                ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _SignUpFlowState extends ConsumerState<SignUpFlow> {
@@ -119,6 +172,10 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
   /// own guard ("Wrong number? Change it").
   final _codeBack = ValueNotifier<int>(0);
   bool _accepted = false;
+
+  /// Completed when A4's accepted animation has finished (the boxes become
+  /// a check, owner 2026-11-28).
+  Completer<void>? _acceptedShown;
 
   /// The account check (review B5 fix round 2): the first read is running;
   /// how many reads failed.
@@ -233,6 +290,33 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
 
   AppLocalizations get _loc => AppLocalizations.of(context)!;
 
+  /// A2b was left this run (answered, or "Not now"): it isn't shown again;
+  /// Back from A3 goes to A2.
+  bool _pushAsked = false;
+
+  /// After A2: the notifications screen first when a new account's phone
+  /// can still be asked (owner 2026-11-28), then A3.
+  Future<void> _goAfterBirthDate() async {
+    final next = _c.afterBirthDate;
+    if (next == SignUpStepId.phone &&
+        !_pushAsked &&
+        _c.draft.entry != SignUpEntry.returning) {
+      bool asks;
+      try {
+        asks = await ref.read(signUpPushAskNeededProvider.future);
+      } catch (_) {
+        asks = false;
+      }
+      // Back pressed while this was asked (review B2): stay where they went.
+      if (!mounted || _step != SignUpStepId.birthDate) return;
+      if (asks) {
+        _go(SignUpStepId.notifications);
+        return;
+      }
+    }
+    if (mounted && _step == SignUpStepId.birthDate) _go(next);
+  }
+
   void _go(SignUpStepId step, {bool forward = true}) {
     setState(() {
       _forward = forward;
@@ -329,6 +413,8 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         _leave();
       case SignUpStepId.birthDate:
         _go(SignUpStepId.name, forward: false);
+      case SignUpStepId.notifications:
+        _go(SignUpStepId.birthDate, forward: false);
       case SignUpStepId.dormant:
         // W6a fix round 1 (ruling I-2): DM1 leaves neutrally, nothing kept
         // and nothing parked; it never says whether an account exists.
@@ -338,6 +424,8 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         _c.draft.entry == SignUpEntry.returning && _c.draft.name == null
             ? _leave()
             : _go(SignUpStepId.birthDate, forward: false);
+      case SignUpStepId.guestConsent:
+        _go(SignUpStepId.phone, forward: false);
       case SignUpStepId.code:
       case SignUpStepId.consent:
       case SignUpStepId.consentUpdate:
@@ -577,7 +665,9 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
       });
       return;
     }
-    // Accepted: the check fades in, holds, then the flow moves on.
+    // Accepted: the boxes gather into a check (owner 2026-11-28), then the
+    // flow moves on.
+    final shown = _acceptedShown = Completer<void>();
     setState(() {
       _busy = false;
       _accepted = true;
@@ -589,7 +679,13 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         _loc.flow_codeAccepted,
         Directionality.of(context),
       );
-      await Future<void>.delayed(kCodeAcceptedHold);
+      // When the check has drawn in; never longer than 3 s whatever happens
+      // to the screen.
+      try {
+        await shown.future.timeout(const Duration(seconds: 3));
+      } on TimeoutException {
+        // Moved on regardless.
+      }
       if (!mounted) return;
     }
     switch (outcome) {
@@ -706,6 +802,8 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
     }
     // Read before A5: completing drops the draft.
     final path = _c.draft.path;
+    final name = _c.draft.name;
+    final invited = _c.draft.entry == SignUpEntry.invite;
     final userId = _c.draft.verifiedUserId;
     CompleteOutcome outcome;
     try {
@@ -722,7 +820,22 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
           path: path,
           accountMade: outcome == CompleteOutcome.done,
         );
-        if (mounted) context.go(next);
+        // "You're in" first, then on to [next] (owner 2026-11-28). An
+        // invite joins a partner: the partner's tools. Only once the
+        // account exists: one only queued offline goes straight on (review
+        // M5), so the welcome never promises what a later refusal undoes.
+        if (mounted && outcome == CompleteOutcome.queued) {
+          context.go(next);
+        } else if (mounted) {
+          context.go(
+            YoureInScreen.location(
+              next: next,
+              path: path ?? (invited ? AppPath.relationship : null),
+            ),
+            // The name off the location (checklist 1.11).
+            extra: name,
+          );
+        }
       case CompleteOutcome.notEligible:
         ref.read(routingNotifierProvider).setUnderAgeBlocked(true);
         context.go('${RouteNames.ageStop}?from=server');
@@ -869,12 +982,27 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
     }
   }
 
+  /// A new account's place in the flow, Welcome being the first of six
+  /// (owner 2026-11-28); other ways in, and the other screens, show none.
+  Widget _withProgress(Widget step) {
+    if (_c.draft.entry != SignUpEntry.newAccount) return step;
+    final asks = ref.watch(signUpPushAskNeededProvider).valueOrNull ?? false;
+    final at = flowProgressStep(_step, asksNotifications: asks);
+    if (at == null) return step;
+    return FlowProgress(
+      step: at,
+      total: flowProgressTotal(asksNotifications: asks),
+      child: step,
+    );
+  }
+
   Widget _stepWidget() {
     final draft = _c.draft;
     switch (_step) {
       case SignUpStepId.name:
         return NameStep(
           initialName: draft.name,
+          path: draft.path,
           onBack: _back,
           onSubmit: (name) async {
             _busy = true;
@@ -896,6 +1024,9 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
           todayUtc: _c.todayUtc,
           initialDate: draft.birthDate,
           initialYear: _guestYear,
+          // A1's name opens A2's title (owner 2026-11-28).
+          name: draft.name,
+          path: draft.path,
           onBack: _back,
           onSubmit: (date) async {
             _busy = true;
@@ -914,7 +1045,25 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
               context.go(RouteNames.ageStop);
               return;
             }
-            _go(_c.afterBirthDate);
+            await _goAfterBirthDate();
+          },
+        );
+      case SignUpStepId.notifications:
+        return NotificationsStep(
+          path: draft.path,
+          onBack: _back,
+          onAsk: () async {
+            await ref.read(signUpPushAskProvider).askBeforeSignIn();
+            _pushAsked = true;
+            // Asked: a later sign-up in this run reads the phone afresh.
+            ref.invalidate(signUpPushAskNeededProvider);
+            if (mounted && _step == SignUpStepId.notifications) {
+              _go(SignUpStepId.phone);
+            }
+          },
+          onNotNow: () {
+            _pushAsked = true;
+            _go(SignUpStepId.phone);
           },
         );
       case SignUpStepId.phone:
@@ -943,9 +1092,10 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
                   : null,
           // A new account past A2's adult check only, before any account is
           // proven, on a phone without the guest pass (or the block).
+          // The terms first (owner 2026-11-28), then Opinions.
           onReadOpinions:
               _offersReadOpinions(draft) && birthDate != null
-                  ? () => _readOpinions(birthDate)
+                  ? () => _go(SignUpStepId.guestConsent)
                   : null,
         );
       case SignUpStepId.code:
@@ -957,6 +1107,10 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
           now: now,
           busy: _busy,
           accepted: _accepted,
+          onAcceptedShown: () {
+            final shown = _acceptedShown;
+            if (shown != null && !shown.isCompleted) shown.complete();
+          },
           errorText: _codeError,
           errorCount: _codeErrorCount,
           shakeCount: _shakeCount,
@@ -973,6 +1127,17 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
           // W2 never offers a call: voice is off on the server (batch 7
           // M-4), until it can tell an answering machine from a person.
           autofillCode: _autofill,
+        );
+      case SignUpStepId.guestConsent:
+        final guestYear = draft.birthDate;
+        return ConsentStep(
+          busy: _busy,
+          errorText: _error,
+          onAgree: () async {
+            if (guestYear != null) await _readOpinions(guestYear);
+          },
+          // Not yet: back to the number.
+          onNotNow: () => _go(SignUpStepId.phone, forward: false),
         );
       case SignUpStepId.consent:
       case SignUpStepId.consentUpdate:
@@ -1024,6 +1189,7 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
     // animated (§2.2): they replace the previous step at once.
     final still =
         _step == SignUpStepId.consent ||
+        _step == SignUpStepId.guestConsent ||
         _step == SignUpStepId.consentUpdate ||
         _step == SignUpStepId.dormant ||
         _step == SignUpStepId.freshStart ||
@@ -1037,11 +1203,17 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         key: ValueKey(_restarts),
         child:
             still
-                ? KeyedSubtree(key: ValueKey(_step), child: _stepWidget())
+                ? KeyedSubtree(
+                  key: ValueKey(_step),
+                  child: _withProgress(_stepWidget()),
+                )
                 : SharedAxisStep(
                   stepKey: _step,
                   forward: _forward,
-                  child: _stepWidget(),
+                  // The back button and Continue hold, the words move
+                  // (owner 2026-11-28).
+                  choreographed: true,
+                  child: _withProgress(_stepWidget()),
                 ),
       ),
     );

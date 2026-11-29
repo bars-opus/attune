@@ -1240,7 +1240,7 @@ void main() {
       );
       expect(
         t.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
-        theme.colorScheme.surface,
+        theme.scaffoldBackgroundColor,
       );
       final icon = find.descendant(
         of: find.byType(FlowErrorLine),
@@ -1259,7 +1259,7 @@ void main() {
       await _open10(t, setup, theme: theme);
       expect(
         t.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
-        theme.colorScheme.surface,
+        theme.scaffoldBackgroundColor,
       );
       await tapInReach(t, find.text('Continue'));
       await t.pumpAndSettle();

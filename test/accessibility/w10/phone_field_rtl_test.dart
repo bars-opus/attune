@@ -26,17 +26,25 @@ import '../../helpers/home_harness.dart';
 
 final _ghana = PhoneCountries.all.firstWhere((c) => c.isoCode == 'GH');
 
-/// The one text field on screen reads left to right, its hint too, while
-/// the screen around it follows [direction].
+/// The typed field (the last on screen: A3's country field comes first,
+/// owner 2026-11-28) reads left to right, its hint too, while the screen
+/// around it follows [direction].
 void _expectLeftToRight(WidgetTester t, TextDirection direction) {
-  final field = find.byType(EditableText);
-  expect(Directionality.of(t.element(field)), direction);
+  final field = find.byType(EditableText).last;
+  expect(
+    Directionality.of(t.element(find.byType(Scaffold).first)),
+    direction,
+  );
   expect(
     t.state<EditableTextState>(field).renderEditable.textDirection,
     TextDirection.ltr,
   );
   expect(
-    t.widget<TextField>(find.byType(TextField)).decoration?.hintTextDirection,
+    // Set on the hint, or (A3, owner 2026-11-28) the whole field is left
+    // to right, hint and all.
+    t.widget<TextField>(find.byType(TextField).last).decoration
+            ?.hintTextDirection ??
+        Directionality.of(t.element(find.byType(TextField).last)),
     TextDirection.ltr,
     reason: 'the hint, before anything is typed',
   );

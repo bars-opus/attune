@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
+import 'package:attune/core/widgets/app_text_form_field.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
 import 'package:attune/features/auth/log_in/presentation/widgets/phone_country_picker_sheet.dart';
@@ -14,6 +17,7 @@ import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// A3 · Phone (Spec 1 §3.3). The country defaults to the SIM's, else the
 /// device region's, else none and the picker opens. W2c also offers
@@ -62,8 +66,8 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
   late PhoneCountry? _country = widget.initialCountry;
   PhoneEntryError? _error;
 
-  /// One per failed submit, so the same message is read out again.
-  int _errorCount = 0;
+  /// What the country field shows: its flag and code.
+  final _countryShown = TextEditingController();
   Timer? _slow;
   bool _showSending = false;
 
@@ -110,6 +114,7 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
   void dispose() {
     _slow?.cancel();
     _number.dispose();
+    _countryShown.dispose();
     super.dispose();
   }
 
@@ -134,8 +139,15 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
     final result = parsePhoneEntry(_number.text, country.isoCode);
     setState(() {
       _error = result.error;
-      if (result.error != null) _errorCount++;
     });
+    // Every failed try is read out again (§2.3).
+    final error = result.error;
+    if (error != null) {
+      SemanticsService.announce(
+        _errorMessage(AppLocalizations.of(context)!, error, country),
+        Directionality.of(context),
+      );
+    }
     final e164 = result.e164;
     return e164 == null ? null : (e164, country.isoCode);
   }
@@ -144,7 +156,8 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
     // Done on the keyboard and the button together send one code.
     if (_busy) return;
     final number = _validNumber();
-    if (number != null) submitOnce(() => widget.onSend(number.$1, number.$2));
+    if (number == null) return;
+    submitOnce(() => widget.onSend(number.$1, number.$2));
   }
 
   /// "Is WhatsApp on {number}?": yes sends by WhatsApp, no by SMS. One
@@ -221,61 +234,102 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
     );
   }
 
+  String _errorMessage(
+    AppLocalizations loc,
+    PhoneEntryError error,
+    PhoneCountry? country,
+  ) => switch (error) {
+    PhoneEntryError.tooShort => loc.flow_phoneTooShort,
+    PhoneEntryError.tooLong => loc.flow_phoneTooLong,
+    PhoneEntryError.wrongCountry => loc.flow_phoneWrongCountry(
+      country?.name ?? '',
+    ),
+  };
+
+  /// A label above its field, as the date of birth's (owner 2026-11-28):
+  /// the field is read by its own name, so the label is not read twice.
+  Widget _labelled(String label, Widget field) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      ExcludeSemantics(
+        child: Builder(
+          builder: (context) {
+            final theme = Theme.of(context);
+            return FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: theme.colorScheme.onSurface,
+                  fontSize: 14.sp,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+      SizedBox(height: Spacing.xs.h),
+      field,
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final country = _country;
-    return FlowFrame(
-      title: loc.flow_phoneTitle,
-      hint: loc.flow_phoneHint,
-      onBack: widget.onBack,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          OutlinedButton(
-            onPressed: _busy ? null : _pickCountry,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: theme.colorScheme.onSurface,
-              minimumSize: const Size.fromHeight(48),
-              alignment: AlignmentDirectional.centerStart,
-            ),
-            // The button keeps its own role, state and tap action for a
-            // screen reader (review B4 I-1); only what it reads is replaced:
-            // "Country, Ghana, +233" instead of the flag and the arrow.
-            child: Semantics(
-              label:
-                  country == null
-                      ? loc.flow_phoneChooseCountry
-                      : loc.flow_phoneCountrySemantics(
-                        country.name,
-                        country.dialCode,
-                      ),
-              excludeSemantics: true,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      country == null
-                          ? loc.flow_phoneChooseCountry
-                          : '${country.flag}  ${country.name} (${country.dialCode})',
-                    ),
-                  ),
-                  const Icon(Icons.keyboard_arrow_down),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          FlowTextField(
+    final countryText =
+        country == null
+            ? loc.flow_phoneChooseCountry
+            : '${country.flag}  ${country.dialCode}';
+    if (_countryShown.text != countryText) _countryShown.text = countryText;
+    // The country: the app's text field, read-only, opening the list. A
+    // button to a screen reader: "Country, Ghana, +233".
+    final countryField = _labelled(
+      loc.flow_phoneCountryLabel,
+      Semantics(
+        button: true,
+        enabled: !_busy,
+        label:
+            country == null
+                ? loc.flow_phoneChooseCountry
+                : loc.flow_phoneCountrySemantics(
+                  country.name,
+                  country.dialCode,
+                ),
+        onTap: _busy ? null : _pickCountry,
+        excludeSemantics: true,
+        child: AppTextFormField(
+          key: const ValueKey('phone-country'),
+          controller: _countryShown,
+          label: '',
+          readOnly: true,
+          enabled: !_busy,
+          onTap: _busy ? null : _pickCountry,
+          restingBorderWidth: 1.5,
+          suffixIcon: const Icon(Icons.keyboard_arrow_down),
+        ),
+      ),
+    );
+    final numberField = _labelled(
+      loc.flow_phoneLabel,
+      MergeSemantics(
+        child: Semantics(
+          label: loc.flow_phoneLabel,
+          // Left to right in a right-to-left screen too (W10b, §2.3):
+          // digit groups split by spaces would otherwise show in reverse
+          // order. The label above still follows the screen.
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: AppTextFormField(
             controller: _number,
-            label: loc.flow_phoneLabel,
+            label: '',
             hintText: country?.example,
             keyboardType: TextInputType.phone,
-            // Left to right in a right-to-left screen too (W10b, §2.3):
-            // digit groups split by spaces would otherwise show in
-            // reverse order.
-            textDirection: TextDirection.ltr,
+            restingBorderWidth: 1.5,
             textInputAction: TextInputAction.done,
             autofillHints: const [AutofillHints.telephoneNumberNational],
             inputFormatters: [
@@ -283,23 +337,64 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
             ],
             autofocus: country != null,
             errorText: switch (_error) {
-              PhoneEntryError.tooShort => loc.flow_phoneTooShort,
-              PhoneEntryError.tooLong => loc.flow_phoneTooLong,
-              PhoneEntryError.wrongCountry => loc.flow_phoneWrongCountry(
-                country?.name ?? '',
-              ),
+              final e? => _errorMessage(loc, e, country),
               null => null,
             },
-            errorCount: _errorCount,
-            onSubmitted: (_) => _send(),
+            // §2.3: an error is never told by colour alone.
+            showErrorIcon: true,
+            onFieldSubmitted: (_) => _send(),
           ),
-          const SizedBox(height: 12),
-          Text(
-            loc.flow_phoneTerms,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    );
+    return FlowFrame(
+      title: loc.flow_phoneTitle,
+      // Types itself in, as A1 and A2 (owner 2026-11-28).
+      typeTitle: true,
+      hint: loc.flow_phoneHint,
+      onBack: widget.onBack,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Country and number side by side on one card, as the typed
+          // date of birth (owner 2026-11-28); at very large text they stack.
+          CardInkWell(
+            margin: EdgeInsets.zero,
+            elevation: 0.5,
+            borderRadius: BorderRadiusTokens.xlAll,
+            borderColor: Colors.transparent,
+            color: theme.colorScheme.surface,
+            enableFeedback: false,
+            padding: EdgeInsets.symmetric(
+              horizontal: Spacing.md.w,
+              vertical: Spacing.md.h,
+            ),
+            child: Builder(
+              builder:
+                  (context) =>
+                      MediaQuery.textScalerOf(context).scale(1) > 1.5
+                          ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              countryField,
+                              const SizedBox(height: 12),
+                              numberField,
+                            ],
+                          )
+                          : Row(
+                            // Tops level; an error under the number grows
+                            // its side only.
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(flex: 2, child: countryField),
+                              const SizedBox(width: 12),
+                              Expanded(flex: 3, child: numberField),
+                            ],
+                          ),
             ),
           ),
+          // No terms line here (owner 2026-11-28): A5 asks for them.
           if (widget.sendError != null) ...[
             const SizedBox(height: 12),
             FlowErrorLine(

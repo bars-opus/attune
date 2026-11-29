@@ -30,6 +30,7 @@ import '../../../helpers/fake_home_state.dart';
 import '../../../helpers/fake_invites.dart';
 import '../../../helpers/flow_harness.dart';
 import '../../../helpers/home_harness.dart';
+import '../../auth/sign_up/dob_fields_helper.dart';
 
 const _uid = 'u-loop';
 
@@ -167,9 +168,10 @@ void main() {
       expect(app.visits, ['/home', '/onboarding']);
       expect(find.text('Add your date of birth'), findsOneWidget);
 
-      await tester.enterText(find.bySemanticsLabel('Day of birth'), '8');
-      await tester.enterText(find.bySemanticsLabel('Month of birth'), '11');
-      await tester.enterText(find.bySemanticsLabel('Year of birth'), '1991');
+      await useDobFields(tester);
+      await tester.enterText(dobField('Day'), '8');
+      await tester.enterText(dobField('Month'), '11');
+      await tester.enterText(dobField('Year'), '1991');
       await tester.pump(const Duration(milliseconds: 300));
       app.gateway.state = homeJson();
       await tester.tap(find.text('Continue'));
@@ -194,7 +196,7 @@ void main() {
     (
       'needs [path]',
       homeJson(path: null, needs: ['path']),
-      'What brings you to Attune?',
+      'How would you like to use Attune?',
     ),
   ]) {
     testWidgets('$name: /onboarding once, and it stays there', (tester) async {
@@ -265,13 +267,15 @@ void main() {
     await _run(tester);
     expect(app.visits, ['/home', '/onboarding']);
     expect(app.invites.accepted, isEmpty, reason: 'not before the name');
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text("What would you like to be called?"), findsOneWidget);
 
     app.gateway.state = homeJson(path: null, needs: ['path']);
     app.gateway.onSetPath =
         (_) =>
             app.gateway.state = homeJson(path: 'relationship', link: 'linked');
     await tester.enterText(find.byType(TextField), 'Akosua');
+    // Continue turns on once the name is there (owner 2026-11-28).
+    await tester.pump();
     await tester.tap(find.text('Continue'));
     await _run(tester);
     expect(app.invites.accepted, ['K7P2QM']);

@@ -48,6 +48,15 @@ class FlowHarness {
 
   String get location =>
       router.routerDelegate.currentConfiguration.uri.toString();
+
+  /// Where a finished sign-up is headed: through "You're in" (owner
+  /// 2026-11-28) to its `next`; anywhere else, [location] itself.
+  String get landedAt {
+    final uri = router.routerDelegate.currentConfiguration.uri;
+    return uri.path == '/youre-in'
+        ? uri.queryParameters['next'] ?? location
+        : location;
+  }
 }
 
 /// Text sizes and directions every new screen's goldens cover (§2.3).

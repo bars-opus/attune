@@ -33,6 +33,12 @@ Color _labelColor(WidgetTester tester, String label) =>
     tester.renderObject<RenderParagraph>(find.text(label)).text.style!.color!;
 
 void main() {
+  // Owner 2026-11-27: legal links open the website; these tests read the
+  // in-app sheet, which is what opens when the website cannot.
+  final realLegalOpener = legalPageOpener;
+  setUp(() => legalPageOpener = (_) async => false);
+  tearDown(() => legalPageOpener = realLegalOpener);
+
   for (final (name, open, title) in [
     ('Terms', showTermsSheet, 'Terms of Service'),
     ('Privacy', showPrivacySheet, 'Privacy Policy'),

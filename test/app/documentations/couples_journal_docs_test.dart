@@ -6,6 +6,7 @@ import 'package:attune/app/documentations/user_manual/data/documentation_flags.d
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
+import 'package:attune/core/utils/exports/export_screens.dart' show BottomSheetUtils;
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
 import 'package:flutter/material.dart';
@@ -25,9 +26,6 @@ Widget _app(Set<String> flags) => ProviderScope(
         ),
   ),
 );
-
-// The back row's label is "Back to <topic>", merged with the title it shows.
-Finder _back(String title) => find.bySemanticsLabel(RegExp('^Back to $title'));
 
 Finder _link(String title) => find.widgetWithText(InfoRowWidget, title);
 
@@ -76,31 +74,60 @@ void main() {
     );
   });
 
-  testWidgets('a link opens its topic in place; back retraces every step', (
-    t,
-  ) async {
-    final semantics = t.ensureSemantics();
-    await t.pumpWidget(_app({ChatFeatureFlags.coupleMap}));
+  // Owner 2026-11-28: a link opens its topic in a sheet of its own, over
+  // this one; from there a related topic takes that sheet's place, so there
+  // are never more than two and swiping down returns to where you began.
+  testWidgets('related sheets stack two deep, never three', (t) async {
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          documentationFlagsProvider.overrideWith(
+            (ref) async => {ChatFeatureFlags.coupleMap},
+          ),
+        ],
+        child: ScreenUtilInit(
+          designSize: const Size(375, 812),
+          builder:
+              (_, __) => MaterialApp(
+                home: Scaffold(
+                  body: Builder(
+                    builder:
+                        (context) => TextButton(
+                          onPressed:
+                              () => BottomSheetUtils.showDocumentationBottomSheet<
+                                void
+                              >(
+                                context: context,
+                                showButtons: false,
+                                widget: DocumentationTabView(
+                                  module: CouplesJournalDocs(),
+                                ),
+                              ),
+                          child: const Text('Open'),
+                        ),
+                  ),
+                ),
+              ),
+        ),
+      ),
+    );
+    await t.tap(find.text('Open'));
     await t.pumpAndSettle();
+    List<DocumentationTabView> views() =>
+        t.widgetList<DocumentationTabView>(find.byType(DocumentationTabView)).toList();
+
     await _scrollTo(t, _link('Planning'));
     await t.tap(_link('Planning'));
     await t.pumpAndSettle();
-    expect(_back('Couples journal'), findsOneWidget);
+    expect(views().map((v) => v.module.id), ['couplesJournal', 'planning']);
 
-    // Two deep: Planning's own Related tab, then the calendar.
-    await t.tap(find.text('Related'));
+    // Planning's own Related tab, then the calendar: it replaces Planning.
+    await t.tap(find.text('Related').last);
     await t.pumpAndSettle();
-    await t.tap(find.text('Together calendar').first);
+    await t.tap(find.text('Together calendar').last);
     await t.pumpAndSettle();
-    expect(_back('Planning'), findsOneWidget);
-
-    await t.tap(_back('Planning'));
-    await t.pumpAndSettle();
-    expect(_back('Couples journal'), findsOneWidget);
-    await t.tap(_back('Couples journal'));
-    await t.pumpAndSettle();
-    expect(find.bySemanticsLabel(RegExp('^Back to')), findsNothing);
-    semantics.dispose();
+    expect(views().map((v) => v.module.id), ['couplesJournal', 'together']);
+    expect(find.textContaining('Back to'), findsNothing);
   });
 
   testWidgets('a link to a switched-off feature is left out', (t) async {

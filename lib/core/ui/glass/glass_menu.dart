@@ -1,8 +1,10 @@
-// The glass menu: it grows out of the button that opened it, the way iOS 26
-// menus do. The glass starts as the button's own shape, swells to the
-// menu's size (sideways a little ahead of downwards, so it pours rather
-// than scales), overshoots a touch and settles; the rows fade in once
-// there is room for them. Closing runs it back into the button, faster.
+// The glass menu: the button's own glass pops open into it, as Apple's
+// Liquid Glass menus do (WWDC25 "Meet Liquid Glass", owner 2026-11-27).
+// It grows both ways at once from the button's shape on a soft spring,
+// bulging a touch past its size and settling; it does not fade in but
+// materializes, its bend rising from nothing and the glass thickening as
+// it grows. The rows come in as it settles. Closing runs it back into the
+// button, faster.
 import 'dart:math' as math;
 
 import 'package:attune/core/ui/glass/liquid_glass.dart';
@@ -139,10 +141,10 @@ class _GlassMenuRoute<T> extends PopupRoute<T> {
   bool get barrierDismissible => true;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 460);
+  Duration get transitionDuration => const Duration(milliseconds: 560);
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 240);
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 220);
 
   @override
   Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) {
@@ -157,8 +159,16 @@ class _GlassMenuRoute<T> extends PopupRoute<T> {
   }
 }
 
-/// A gentle overshoot, like a drop settling.
-const Curve _pour = Cubic(0.22, 1.28, 0.36, 1);
+/// A damped spring: past the end by about 6%, then back, as liquid settles.
+class _LiquidSpring extends Curve {
+  const _LiquidSpring();
+
+  @override
+  double transformInternal(double t) =>
+      1 - math.exp(-7 * t) * math.cos(8 * t);
+}
+
+const Curve _pour = _LiquidSpring();
 
 class _GlassMenuBody<T> extends StatelessWidget {
   const _GlassMenuBody({
@@ -190,9 +200,15 @@ class _GlassMenuBody<T> extends StatelessWidget {
       screen.height - safe.top - safe.bottom - 32,
     );
 
-    // Hang the menu from the side of the button nearer the screen's edge.
+    // Hang the menu from the side of the button nearer the screen's edge;
+    // a button near the middle opens it centred on itself.
     final openRight = anchorRect.center.dx < screen.width / 2;
-    final left = (openRight ? anchorRect.left : anchorRect.right - menuWidth)
+    final centred = (anchorRect.center.dx - screen.width / 2).abs() < screen.width * 0.15;
+    final left = (centred
+            ? anchorRect.center.dx - menuWidth / 2
+            : openRight
+                ? anchorRect.left
+                : anchorRect.right - menuWidth)
         .clamp(16.0, screen.width - menuWidth - 16);
     final roomBelow = screen.height - safe.bottom - anchorRect.bottom - 8;
     final below = roomBelow >= menuHeight || roomBelow >= anchorRect.top - safe.top;
@@ -212,19 +228,21 @@ class _GlassMenuBody<T> extends StatelessWidget {
           return forward ? _pour.transform(t) : Curves.easeInCubic.transform(t);
         }
 
-        // Sideways a little ahead of downwards: it pours out of the button.
-        final tx = reduceMotion ? 1.0 : ease(0.0, 0.78);
-        final ty = reduceMotion ? 1.0 : ease(0.08, 1.0);
+        // Both ways at once, from the button's own shape; the spring takes
+        // it a touch past the menu's size and back.
+        final t = reduceMotion ? 1.0 : ease(0.0, 1.0);
         final rect = Rect.fromLTRB(
-          _lerp(anchorRect.left, target.left, tx),
-          _lerp(anchorRect.top, target.top, ty),
-          _lerp(anchorRect.right, target.right, tx),
-          _lerp(anchorRect.bottom, target.bottom, ty),
+          _lerp(anchorRect.left, target.left, t),
+          _lerp(anchorRect.top, target.top, t),
+          _lerp(anchorRect.right, target.right, t),
+          _lerp(anchorRect.bottom, target.bottom, t),
         );
-        final radius = _lerp(anchorRect.shortestSide / 2, _radius, math.min(tx, ty).clamp(0.0, 1.0));
+        // How far it has materialized: the bend and the thickness.
+        final m = t.clamp(0.0, 1.0);
+        final radius = _lerp(anchorRect.shortestSide / 2, _radius, m);
         final contentOpacity = reduceMotion
             ? raw
-            : ((raw - (forward ? 0.32 : 0.0)) / (forward ? 0.5 : 0.6)).clamp(0.0, 1.0);
+            : ((raw - (forward ? 0.38 : 0.0)) / (forward ? 0.45 : 0.6)).clamp(0.0, 1.0);
 
         return Stack(
           children: [
@@ -232,16 +250,19 @@ class _GlassMenuBody<T> extends StatelessWidget {
               rect: rect,
               child: LiquidGlass(
                 variant: GlassVariant.thick,
+                growFrom: GlassVariant.regular,
+                grow: m,
                 borderRadius: BorderRadius.circular(radius),
-                refraction: 16,
+                refraction: 16 * m,
                 // It repaints every frame of its own growth.
                 followRoute: false,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(radius),
                   child: OverflowBox(
-                    alignment: below
-                        ? (openRight ? Alignment.topLeft : Alignment.topRight)
-                        : (openRight ? Alignment.bottomLeft : Alignment.bottomRight),
+                    alignment: Alignment(
+                      centred ? 0 : (openRight ? -1 : 1),
+                      below ? -1 : 1,
+                    ),
                     minWidth: target.width,
                     maxWidth: target.width,
                     minHeight: target.height,

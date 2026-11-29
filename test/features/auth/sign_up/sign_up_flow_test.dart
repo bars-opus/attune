@@ -35,6 +35,7 @@ import '../../../helpers/fake_account_gateway.dart';
 import '../../../helpers/fake_home_state.dart';
 import '../../../helpers/fake_sign_up.dart';
 import '../../../helpers/flow_harness.dart';
+import 'dob_fields_helper.dart';
 
 final _now = DateTime.utc(2026, 10, 25, 12);
 
@@ -52,7 +53,17 @@ List<Override> _deps(
 ];
 
 Future<void> _type(WidgetTester tester, String label, String text) async {
-  await tester.enterText(find.widgetWithText(TextField, label), text);
+  if (const {'Day', 'Month', 'Year'}.contains(label)) {
+    await useDobFields(tester);
+  }
+  await tester.enterText(
+    const {'Day', 'Month', 'Year'}.contains(label)
+        ? dobField(label)
+        : label == 'Phone number'
+        ? phoneField()
+        : find.widgetWithText(TextField, label),
+    text,
+  );
   await tester.pump();
 }
 
@@ -157,23 +168,21 @@ void main() {
       overrides: _deps(sender, auth, gateway),
     );
 
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text("What would you like to be called?"), findsOneWidget);
     await _type(tester, 'Your name', 'Ɛsi');
     await _tapText(tester, 'Continue');
 
-    expect(find.text("What's your date of birth?"), findsOneWidget);
+    expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
     await _type(tester, 'Day', '27');
     await _type(tester, 'Month', '3');
     await _type(tester, 'Year', '1996');
-    expect(
-      find.text('Wednesday, March 27, 1996 - that makes you 30.'),
-      findsOneWidget,
-    );
+    // The title answers itself (owner 2026-11-28).
+    expect(find.bySemanticsLabel('Ɛsi, 30 yrs'), findsOneWidget);
     await _tapText(tester, 'Continue');
 
     expect(find.text("What's your phone number?"), findsOneWidget);
     expect(
-      find.textContaining('Ghana (+233)'),
+      find.bySemanticsLabel('Country, Ghana, +233'),
       findsOneWidget,
       reason: 'the SIM country',
     );
@@ -196,7 +205,9 @@ void main() {
     expect(find.text('Delete my account'), findsNothing);
     expect(find.text('Download my data'), findsNothing);
     await _tapText(tester, 'Agree and continue');
-    expect(h.location, '/home');
+    // "You're in" first (owner 2026-11-28), by name, then home.
+    expect(h.location, startsWith('/youre-in'));
+    expect(h.landedAt, '/home');
     expect(gateway.count('complete_sign_up'), 1);
     expect(SignUpDraftStore.readFrom(h.prefs, _now), isNull);
   });
@@ -216,7 +227,7 @@ void main() {
     await _type(tester, 'Year', '2012');
     await _tapText(tester, 'Continue');
 
-    expect(h.location, '/age-stop');
+    expect(h.landedAt, '/age-stop');
     expect(h.routing.underAgeBlocked, isTrue);
     expect(AgeGateStore.readBlocked(h.prefs, DateTime.now()), isTrue);
     expect(sender.sent, isEmpty);
@@ -242,11 +253,12 @@ void main() {
     await tester.enterText(find.byType(TextField), '123456');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(kCodeAcceptedAnimation);
+    await tester.pump();
     expect(find.text('Welcome back, Kofi.'), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
-    expect(h.location, '/home');
+    expect(h.landedAt, '/home');
   });
 
   testWidgets('a returning number with no account sees N1', (tester) async {
@@ -269,7 +281,7 @@ void main() {
       findsOneWidget,
     );
     await _tapText(tester, 'Create an account');
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text("What would you like to be called?"), findsOneWidget);
   });
 
   testWidgets('a wrong code says so and keeps the person on A4', (
@@ -328,7 +340,15 @@ void main() {
     expect(find.text('Enter the code'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '123456');
     await tester.pump();
-    await tester.pump(kCodeAcceptedHold);
+    // The check is accepted, then the boxes become the check (owner
+    // 2026-11-28), then the step.
+    for (
+      var waited = Duration.zero;
+      waited <= kCodeAcceptedAnimation + const Duration(milliseconds: 100);
+      waited += const Duration(milliseconds: 100)
+    ) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(find.text('Before you start'), findsOneWidget);
 
     // One frame after the step change: no A4 fading out beside it, and no
@@ -363,11 +383,27 @@ void main() {
     );
     await _tapText(tester, 'Not now');
     expect(auth.signOuts, 1);
-    expect(h.location, '/welcome');
+    expect(h.landedAt, '/welcome');
     expect(
       RoutingNotifier(prefs: h.prefs, currentUserId: () => null).signUpToResume,
       isFalse,
     );
+  });
+
+  testWidgets('A1 to A2 puts the keyboard away: the wheel needs none '
+      '(owner 2026-11-28)', (tester) async {
+    await pumpFlowScreen(
+      tester,
+      () => const SignUpFlow(entry: SignUpEntry.newAccount),
+      overrides: _deps(FakeCodeSender(), FakeSignUpAuth(), FakeAccountGateway()),
+    );
+    await _type(tester, 'Your name', 'Ama');
+    expect(tester.testTextInput.isVisible, isTrue);
+    await _tapText(tester, 'Continue');
+    expect(find.text('Choose your date'), findsOneWidget);
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(FocusManager.instance.primaryFocus?.context?.widget,
+        isNot(isA<EditableText>()));
   });
 
   group('batch 5 carries', () {
@@ -386,8 +422,9 @@ void main() {
       );
       await _type(tester, 'Your name', 'Ama');
       await _tapText(tester, 'Continue');
+      await useDobFields(tester);
       double x(String label) =>
-          tester.getCenter(find.widgetWithText(TextField, label)).dx;
+          tester.getCenter(dobField(label)).dx;
       expect(x('Day'), lessThan(x('Month')));
       expect(x('Month'), lessThan(x('Year')));
     });
@@ -407,8 +444,9 @@ void main() {
       );
       await _type(tester, 'Your name', 'Ama');
       await _tapText(tester, 'Continue');
+      await useDobFields(tester);
       double x(String label) =>
-          tester.getCenter(find.widgetWithText(TextField, label)).dx;
+          tester.getCenter(dobField(label)).dx;
       expect(x('Month'), lessThan(x('Day')));
       expect(x('Day'), lessThan(x('Year')));
     });
@@ -544,7 +582,7 @@ void main() {
 
       auth.holdVerify!.complete();
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       expect(find.text('Before you start'), findsOneWidget);
       expect(auth.verifyCalls, 1);
@@ -572,7 +610,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.text("What's your phone number?"), findsOneWidget);
-      expect(find.text("What's your date of birth?"), findsNothing);
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsNothing);
 
       sender.hold!.complete();
       await tester.pump();
@@ -619,7 +657,7 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       expect(find.text("We've updated our terms"), findsOneWidget);
 
@@ -627,7 +665,7 @@ void main() {
       expect(find.text('Welcome back, Kofi.'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(
         [
           for (final (fn, params) in gateway.calls)
@@ -657,7 +695,7 @@ void main() {
           gateway,
         ),
       );
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       await _type(tester, 'Your name', 'Ama');
       await _tapText(tester, 'Continue');
       await _type(tester, 'Day', '27');
@@ -666,7 +704,7 @@ void main() {
       await _tapText(tester, 'Continue');
       expect(find.text('Before you start'), findsOneWidget);
       await _tapText(tester, 'Agree and continue');
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sender.sent, isEmpty);
       expect(gateway.count('complete_sign_up'), 1);
     });
@@ -717,7 +755,7 @@ void main() {
       expect(find.text('Welcome back, Kofi.'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(gateway.count('complete_sign_up'), 0);
     });
 
@@ -763,7 +801,7 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       await _tapText(tester, 'Create an account');
       await _type(tester, 'Your name', 'Kid');
@@ -772,7 +810,7 @@ void main() {
       await _type(tester, 'Month', '1');
       await _type(tester, 'Year', '2012');
       await _tapText(tester, 'Continue');
-      expect(h.location, '/age-stop');
+      expect(h.landedAt, '/age-stop');
       expect(auth.signOuts, 1);
       expect(auth.currentUserId, isNull);
       expect(AgeGateStore.readBlocked(h.prefs, DateTime.now()), isTrue);
@@ -806,8 +844,8 @@ void main() {
       expect(find.text("What's your phone number?"), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text("What's your date of birth?"), findsNothing);
-      expect(h.location, '/welcome');
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsNothing);
+      expect(h.landedAt, '/welcome');
     });
 
     testWidgets('M-3: a rate-limited check says so without inventing '
@@ -854,7 +892,7 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       auth.failSignOut = true;
       await _tapText(tester, 'Use a different number');
@@ -920,11 +958,11 @@ void main() {
           gateway,
         ),
       );
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing);
       await _type(tester, 'Your name', 'B');
       await _tapText(tester, 'Continue');
-      expect(find.text("What's your date of birth?"), findsOneWidget);
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
       expect(find.text('1990'), findsNothing);
       expect(gateway.count('complete_sign_up'), 0);
     });
@@ -947,14 +985,14 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       expect(
         find.text("We couldn't find an Attune account for this number"),
         findsOneWidget,
       );
       await _tapText(tester, 'Create an account');
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing);
     });
 
@@ -979,7 +1017,7 @@ void main() {
       expect(find.text('Welcome back, Kofi.'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sender.sent, isEmpty);
     });
 
@@ -1003,7 +1041,7 @@ void main() {
       expect(find.textContaining('We sent a 6-digit code'), findsNothing);
       gateway.holdHomeState!.complete();
       await tester.pumpAndSettle();
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
     });
 
     testWidgets('hold: Try again offline again says so again', (tester) async {
@@ -1037,7 +1075,7 @@ void main() {
       _expectAccountHold();
       await _tapText(tester, 'Not now');
       expect(auth.signOuts, 1);
-      expect(h.location, '/welcome');
+      expect(h.landedAt, '/welcome');
       expect(
         RoutingNotifier(
           prefs: h.prefs,
@@ -1099,22 +1137,22 @@ void main() {
         expect(sender.sent.single.$1, '+233244222222');
         await tester.enterText(find.byType(TextField), '123456');
         await tester.pump();
-        await tester.pump(kCodeAcceptedHold);
+        await tester.pump(kCodeAcceptedAnimation);
         await tester.pumpAndSettle();
         expect(find.text('Before you start'), findsNothing);
-        expect(find.text('What should we call you?'), findsOneWidget);
+        expect(find.text("What would you like to be called?"), findsOneWidget);
         expect(find.text('Adult A'), findsNothing);
 
         await _type(tester, 'Your name', 'B');
         await _tapText(tester, 'Continue');
-        expect(find.text("What's your date of birth?"), findsOneWidget);
+        expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
         expect(find.text('1990'), findsNothing);
         await _type(tester, 'Day', '1');
         await _type(tester, 'Month', '8');
         await _type(tester, 'Year', '1995');
         await _tapText(tester, 'Continue');
         await _tapText(tester, 'Agree and continue');
-        expect(h.location, '/home');
+        expect(h.landedAt, '/home');
         expect(
           [
             for (final (fn, params) in gateway.calls)
@@ -1175,18 +1213,18 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
     }
 
     /// B's own A1 and A2, both shown empty, then A5 and home.
     Future<void> bOwnA1A2ThenA5(WidgetTester tester) async {
       expect(find.text('Before you start'), findsNothing);
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing);
       await _type(tester, 'Your name', 'B');
       await _tapText(tester, 'Continue');
-      expect(find.text("What's your date of birth?"), findsOneWidget);
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
       expect(find.text('1990'), findsNothing);
       await _type(tester, 'Day', '1');
       await _type(tester, 'Month', '8');
@@ -1229,7 +1267,7 @@ void main() {
 
         await bChangesTheNumber(tester);
         await bOwnA1A2ThenA5(tester);
-        expect(h.location, '/home');
+        expect(h.landedAt, '/home');
         expect(sent(gateway), [('B', '1995-08-01')]);
         expect(sender.sent.map((s) => s.$1), [
           '+233244111111',
@@ -1270,11 +1308,11 @@ void main() {
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text("What's your date of birth?"), findsOneWidget);
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
       expect(find.text('1990'), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing);
 
       await _type(tester, 'Your name', 'B');
@@ -1287,10 +1325,10 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       await _tapText(tester, 'Agree and continue');
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sent(gateway), [('B', '1995-08-01')]);
     });
 
@@ -1342,11 +1380,11 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
 
       expect(find.text('Before you start'), findsNothing);
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing);
       await _type(tester, 'Your name', 'Adult A');
       await _tapText(tester, 'Continue');
@@ -1356,7 +1394,7 @@ void main() {
       await _type(tester, 'Year', '1990');
       await _tapText(tester, 'Continue');
       await _tapText(tester, 'Agree and continue');
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sent(gateway), [('Adult A', '1990-05-05')]);
       expect(sender.sent.map((s) => s.$1), ['+233244111112', '+233244111111']);
     });
@@ -1384,11 +1422,11 @@ void main() {
       expect(find.text('244123456'), findsOneWidget, reason: 'A3 keeps it');
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text("What's your date of birth?"), findsOneWidget);
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
       expect(find.text('1990'), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Ama'), findsNothing);
       expect(sent(gateway), isEmpty);
     });
@@ -1408,10 +1446,10 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       await _tapText(tester, 'Agree and continue');
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sent(gateway), [('Ama', '1990-01-01')]);
     });
   });
@@ -1501,7 +1539,7 @@ void main() {
       expectNowhereOnThePhone(h.prefs, ['Adult A', '1990-05-05']);
 
       await away(tester, const Duration(minutes: 6));
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing, reason: 'not even fading');
       expect(find.text("What's your phone number?"), findsNothing);
       await tester.pumpAndSettle();
@@ -1518,10 +1556,10 @@ void main() {
       await _tapText(tester, 'Text me a code');
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       await _tapText(tester, 'Agree and continue');
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sent(gateway), [('B', '1995-08-01')]);
     });
 
@@ -1538,7 +1576,9 @@ void main() {
       expect(find.text("What's your phone number?"), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('1990'), findsOneWidget);
+      // A2 reopens on the wheel with A's date (the field and its line).
+      expect(find.textContaining('1990'), findsWidgets);
+      expect(find.textContaining('1995'), findsNothing);
     });
 
     testWidgets('path 6: closed at A3 before any code, then opened again: '
@@ -1560,7 +1600,7 @@ void main() {
         prefsValues: onThePhone,
         overrides: deps(FakeCodeSender(), FakeSignUpAuth(), noAccount()),
       );
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing);
     });
 
@@ -1585,7 +1625,7 @@ void main() {
       expect(find.text('Before you start'), findsOneWidget);
       expectNowhereOnThePhone(h.prefs, ['Ama', '1996-03-27']);
       await _tapText(tester, 'Not now');
-      expect(h.location, '/welcome');
+      expect(h.landedAt, '/welcome');
       expect(h.prefs.containsKey(SignUpDraftStore.key), isFalse);
       expectNowhereOnThePhone(h.prefs, ['Ama', '1996-03-27']);
       expect(sent(gateway), isEmpty);
@@ -1606,10 +1646,10 @@ void main() {
       expect(find.text('Enter the code'), findsOneWidget);
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       await _tapText(tester, 'Agree and continue');
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sent(gateway), [('Adult A', '1990-05-05')]);
     });
   });
@@ -1669,7 +1709,7 @@ void main() {
 
     /// B's adult date at A2, then on to A3.
     Future<void> bDate(WidgetTester tester) async {
-      expect(find.text("What's your date of birth?"), findsOneWidget);
+      expect(find.textContaining(RegExp(r"[Ww]hat's your date of birth\?")), findsOneWidget);
       await _type(tester, 'Day', '1');
       await _type(tester, 'Month', '8');
       await _type(tester, 'Year', '1995');
@@ -1695,10 +1735,10 @@ void main() {
       expect(find.text('Enter the code'), findsOneWidget);
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       expect(find.text('Before you start'), findsNothing);
-      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text("What would you like to be called?"), findsOneWidget);
       expect(find.text('Adult A'), findsNothing);
       expect(find.text('Bee'), findsNothing);
       await _type(tester, 'Your name', 'Adult A');
@@ -1709,7 +1749,7 @@ void main() {
       await _type(tester, 'Year', '1990');
       await _tapText(tester, 'Continue');
       await _tapText(tester, 'Agree and continue');
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(sent(gateway), [('Adult A', '1990-05-05')]);
       expect(auth.currentUserId, 'uA');
     }
@@ -1813,7 +1853,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
 
-    expect(h.location, '/age-stop');
+    expect(h.landedAt, '/age-stop');
     expect(
       find.text("We couldn't find an Attune account for this number"),
       findsNothing,
@@ -1864,7 +1904,7 @@ void main() {
       expect(find.text('Enter the code'), findsOneWidget);
       await tester.enterText(find.byType(TextField), '123456');
       await tester.pump();
-      await tester.pump(kCodeAcceptedHold);
+      await tester.pump(kCodeAcceptedAnimation);
       await tester.pumpAndSettle();
       expect(find.text('Before you start'), findsOneWidget);
       await _tapText(tester, 'Agree and continue');
@@ -1888,7 +1928,7 @@ void main() {
           'p_path': wire,
           'p_confirmed': false,
         });
-        expect(h.location, target);
+        expect(h.landedAt, target);
         expect(store(h).pendingPath, isNull);
       });
     }
@@ -1899,7 +1939,7 @@ void main() {
       final home = FakeHomeStateGateway();
       final h = await agree(tester, home: home);
       expect(home.calls, isEmpty);
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
     });
 
     for (final path in [AppPath.relationship, AppPath.justMe]) {
@@ -1910,7 +1950,7 @@ void main() {
         final h = await agree(tester, path: path, home: home);
         expect(home.count('set_my_path'), 1);
         expect(store(h).pendingPath, path);
-        expect(h.location, '/home', reason: 'R1 needs the account online');
+        expect(h.landedAt, '/home', reason: 'R1 needs the account online');
       });
     }
 
@@ -1921,7 +1961,7 @@ void main() {
         ..failAlways = TimeoutException('offline');
       final h = await agree(tester, path: AppPath.dating, home: home);
       expect(store(h).pendingPath, isNull);
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       expect(h.prefs.getKeys().any((k) => k.contains('dating')), isFalse);
     });
 
@@ -1943,7 +1983,7 @@ void main() {
         );
         expect(gateway.count('complete_sign_up'), 1);
         expect(store(h).pendingPath, isNull);
-        expect(h.location, '/home');
+        expect(h.landedAt, '/home');
       });
     }
 
@@ -1953,7 +1993,7 @@ void main() {
         ..failAlways = FakeHomeStateGateway.refusal('path:needs_signup');
       final h = await agree(tester, path: AppPath.relationship, home: home);
       expect(store(h).pendingPath, AppPath.relationship);
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
     });
 
     // Fix round M-7: the path is in the home state before home opens, so
@@ -1963,7 +2003,7 @@ void main() {
     ) async {
       final home = FakeHomeStateGateway(state: homeJson(path: 'just_me'));
       final h = await agree(tester, path: AppPath.justMe, home: home);
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
       final container = ProviderScope.containerOf(
         tester.element(find.byType(MaterialApp)),
       );
@@ -1993,7 +2033,7 @@ void main() {
           overrides: [flowCouplesV2Provider.overrideWithValue(couplesV2)],
         );
         expect(home.count('set_my_path'), 1);
-        expect(h.location, target);
+        expect(h.landedAt, target);
         expect(store(h).pendingInviteCode, 'K7P2QM', reason: 'kept for RI-3');
       });
     }
@@ -2022,14 +2062,17 @@ void main() {
         );
         await tester.enterText(find.byType(TextField), '123456');
         await tester.pump();
-        await tester.pump(kCodeAcceptedHold);
+        await tester.pump(kCodeAcceptedAnimation);
         await tester.pumpAndSettle();
         gateway.failWith = TimeoutException('offline');
         await _tapText(tester, 'Agree and continue');
         expect(store(h).pendingSignUp, isNotNull);
         expect(home.calls, isEmpty);
         expect(store(h).pendingPath, queued);
-        expect(h.location, '/home');
+        expect(h.landedAt, '/home');
+        // Only queued: no welcome that a later refusal could contradict
+        // (review M5).
+        expect(h.location, isNot(startsWith('/youre-in')));
       });
     }
   });
@@ -2050,7 +2093,7 @@ void main() {
     expect(find.text("What's your phone number?"), findsOneWidget);
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    expect(h.location, '/start');
+    expect(h.landedAt, '/start');
 
     final auth = FakeSignUpAuth();
     final h2 = await pumpFlowScreen(
@@ -2070,7 +2113,7 @@ void main() {
     );
     await tester.enterText(find.byType(TextField), '123456');
     await tester.pump();
-    await tester.pump(kCodeAcceptedHold);
+    await tester.pump(kCodeAcceptedAnimation);
     await tester.pumpAndSettle();
     await _tapText(tester, 'Not now');
     expect(auth.signOuts, 1);
@@ -2080,7 +2123,8 @@ void main() {
   // Owner 2026-11-26: A3's quiet "Read Opinions first", for a new account
   // past A2's adult check.
   group('A3 Read Opinions first', () {
-    const line = 'Not ready to share your number? Read Opinions first.';
+    // Owner 2026-11-28: said as "Continue as guest".
+    const line = 'Continue as guest';
 
     Future<FlowHarness> toPhone(
       WidgetTester tester,
@@ -2116,10 +2160,14 @@ void main() {
       expect(find.text(line), findsOneWidget);
       expect(AgeGateStore.readGuestOk(h.prefs), isFalse);
       await _tapText(tester, line);
+      // The terms first (owner 2026-11-28): nothing passed until agreed.
+      expect(find.text('Before you start'), findsOneWidget);
+      expect(AgeGateStore.readGuestOk(h.prefs), isFalse);
+      await _tapText(tester, 'Agree and continue');
       expect(AgeGateStore.readGuestOk(h.prefs), isTrue);
       expect(h.routing.guestAgeOk, isTrue);
       expect(await AgeGateStore(h.prefs).guestBirthYear(), 1996);
-      expect(h.location, '/home');
+      expect(h.landedAt, '/home');
     });
 
     // Fix round M-2.
@@ -2156,11 +2204,25 @@ void main() {
         ],
       );
       await _tapText(tester, line);
+      await _tapText(tester, 'Agree and continue');
       expect(tester.takeException(), isNull);
-      expect(find.text("What's your phone number?"), findsOneWidget);
+      // Still on the terms, saying so; Not now goes back to A3.
       expect(find.text("We couldn't save that. Try again."), findsOneWidget);
+      await _tapText(tester, 'Not now');
+      expect(find.text("What's your phone number?"), findsOneWidget);
       expect(h.routing.guestAgeOk, isFalse);
-      expect(h.location, isNot('/home'));
+      expect(h.landedAt, isNot('/home'));
+    });
+
+    testWidgets('the terms\' Not now goes back to A3, nothing passed', (
+      tester,
+    ) async {
+      final h = await toPhone(tester, SignUpEntry.newAccount);
+      await _tapText(tester, line);
+      await _tapText(tester, 'Not now');
+      expect(find.text("What's your phone number?"), findsOneWidget);
+      expect(AgeGateStore.readGuestOk(h.prefs), isFalse);
+      expect(h.landedAt, isNot('/home'));
     });
 
     testWidgets('an invite never offers it', (tester) async {

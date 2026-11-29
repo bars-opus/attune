@@ -50,6 +50,7 @@ class ManualWidget extends StatelessWidget {
           appColors,
           textTheme,
           effectiveLineColor,
+          isFirst: sectionIndex == 0,
           isLast: sectionIndex == shown.length - 1,
         );
       },
@@ -66,6 +67,7 @@ class ManualWidget extends StatelessWidget {
     AppColors appColors,
     TextTheme textTheme,
     Color lineColor, {
+    required bool isFirst,
     required bool isLast,
   }) {
     final contents = section.contents.where(_isShown).toList();
@@ -78,7 +80,9 @@ class ManualWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Gap(Spacing.xxl.h + Spacing.lg.h),
+              // Room between sections; the first sits close under the tabs
+              // (owner 2026-11-28: the gap above it was too big).
+              Gap(isFirst ? Spacing.sm.h : Spacing.xxl.h + Spacing.lg.h),
               Icon(
                 section.icon,
                 size: IconSizes.xxl.h,

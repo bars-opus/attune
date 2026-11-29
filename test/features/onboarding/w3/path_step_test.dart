@@ -15,7 +15,7 @@ void main() {
   ) async {
     final chosen = <AppPath>[];
     await pumpFlowScreen(tester, () => PathStep(onContinue: chosen.add));
-    expect(find.text('What brings you to Attune?'), findsOneWidget);
+    expect(find.text('How would you like to use Attune?'), findsOneWidget);
     final button = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Continue'),
     );
@@ -33,10 +33,10 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpFlowScreen(tester, () => PathStep(onContinue: (_) {}));
     expect(find.bySemanticsLabel('Choose one of three'), findsOneWidget);
-    await tester.tap(find.text('In a relationship'));
+    await tester.tap(find.text('With my partner'));
     await tester.pumpAndSettle();
     final node = tester.getSemantics(
-      find.bySemanticsLabel(RegExp(r'^In a relationship\. A private space')),
+      find.bySemanticsLabel(RegExp(r'^With my partner\. A private space')),
     );
     expect(node.hasFlag(SemanticsFlag.isChecked), isTrue);
     expect(node.hasFlag(SemanticsFlag.isInMutuallyExclusiveGroup), isTrue);
@@ -78,7 +78,7 @@ void main() {
     await pumpFlowScreen(tester, () => const PathStep(onContinue: _noop));
     expect(
       find.text(
-        'Your journal, quizzes and Healing. Single, partnered or in between.',
+        'A private journal, quizzes and Healing, single or not.',
       ),
       findsOneWidget,
     );
@@ -113,7 +113,7 @@ void main() {
       tester,
       () => PathStep(onContinue: (_) {}, onAlreadyInvited: () {}),
     );
-    await tester.tap(find.text('Single and open to dating'));
+    await tester.tap(find.text('To meet someone'));
     await tester.pumpAndSettle();
     await expectFlowGuidelines(tester);
     semantics.dispose();

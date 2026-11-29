@@ -73,6 +73,21 @@ void main() {
     expect(find.text('Create my invite'), findsOneWidget);
   });
 
+  // 2026-11-27: the invitee's fallback ("My partner already invited me") is
+  // offered on R1 whatever flow_couples_v2 says.
+  for (final couplesV2 in [false, true]) {
+    testWidgets('couples v2 ${couplesV2 ? 'on' : 'off'}: R1 offers "My '
+        'partner already invited me"', (tester) async {
+      final (_, _, _, _, done) = await _pump(tester, couplesV2: couplesV2);
+      final link = find.text('My partner already invited me');
+      expect(link, findsOneWidget);
+      await tester.ensureVisible(link);
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+      expect(done, ['already']);
+    });
+  }
+
   testWidgets('on: the invite is made on opening; Simple and Casual only', (
     tester,
   ) async {

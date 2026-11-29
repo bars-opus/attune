@@ -1,5 +1,5 @@
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
-import 'package:attune/core/widgets/app_text_form_field.dart';
+import 'package:attune/core/widgets/search_text_field.dart';
 import 'dart:async';
 import 'package:gap/gap.dart';
 
@@ -176,14 +176,14 @@ class _PlacePickerState extends ConsumerState<_PlacePicker> {
     return Padding(
       padding: EdgeInsets.fromLTRB(Spacing.md, 0, Spacing.md, MediaQuery.viewInsetsOf(context).bottom + Spacing.md),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        AppTextFormField(
+        // The app's search field (owner 2026-11-28).
+        SearchFormField(
           controller: _query,
           autofocus: true,
-          label: 'Search for a place',
-          prefixIcon: Icons.search_rounded,
-          textInputAction: TextInputAction.search,
+          hintText: 'Search for a place',
           inputFormatters: [CodePointLengthFormatter(120)],
           onChanged: _onChanged,
+          onClearPressed: () => _onChanged(''),
         ),
         if (_resolving) const LinearProgressIndicator(),
         if (_searchFailed)

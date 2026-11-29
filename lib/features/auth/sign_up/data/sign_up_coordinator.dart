@@ -21,9 +21,17 @@ import 'package:flutter/foundation.dart';
 enum SignUpStepId {
   name,
   birthDate,
+
+  /// A2b · Notifications (owner 2026-11-28): shown by the flow between A2
+  /// and A3 when the OS can still ask; nothing is saved for it.
+  notifications,
   phone,
   code,
   consent,
+
+  /// A3's "Continue as guest" (owner 2026-11-28): the terms first, as
+  /// at the end of the number's way; agreeing opens Opinions as a guest.
+  guestConsent,
   consentUpdate,
   noAccount,
   welcomeBack,
