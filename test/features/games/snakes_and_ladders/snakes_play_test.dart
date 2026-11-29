@@ -1268,6 +1268,27 @@ void main() {
       expect(gateway.count('rollDie'), 0);
     });
 
+    testWidgets('drawn anew over a leave that failed, the line is said until '
+        'a move begins', (tester) async {
+      leaveFailed = true;
+      await pumpGame(tester, game: theirTurn);
+      // Control: said from the first frame.
+      expect(find.text(GameStrings.notThrough), findsOneWidget);
+      expect(find.text(sentence(3, 3)), findsNothing);
+
+      // A rebuild with nothing new keeps it.
+      turnKnobs();
+      await tester.pump();
+      expect(find.text(GameStrings.notThrough), findsOneWidget);
+
+      partnerRolls(4);
+      await fireLanded(tester);
+      await tester.pumpAndSettle();
+      expect(boardOf(tester).theirs, 14);
+      expect(find.textContaining('Ama rolled 4'), findsOneWidget);
+      expect(find.text(GameStrings.notThrough), findsNothing);
+    });
+
     testWidgets('a game that cannot move: the line says so, and End this game '
         'calls the router', (tester) async {
       // A game with no board: every roll is refused NOT_FOUND.

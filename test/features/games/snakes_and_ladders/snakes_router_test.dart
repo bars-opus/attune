@@ -19,6 +19,7 @@ import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/sn
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_game_ui.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_tile_board.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -238,6 +239,25 @@ void main() {
       ),
     );
     return heard;
+  }
+
+  /// The labels of every live region on the board: what a screen reader
+  /// is told as each appears.
+  List<String> liveLabels(WidgetTester tester) {
+    final out = <String>[];
+    void walk(SemanticsNode node) {
+      final data = node.getSemanticsData();
+      if (data.hasFlag(SemanticsFlag.isLiveRegion) && data.label.isNotEmpty) {
+        out.add(data.label);
+      }
+      node.visitChildren((child) {
+        walk(child);
+        return true;
+      });
+    }
+
+    walk(tester.getSemantics(find.byType(SnakesPlayScreen)));
+    return out;
   }
 
   /// The gear's settings at Support, where Leave game is.
@@ -894,6 +914,86 @@ void main() {
     expect(dieTile(tester).look, SnakesDieLook.ready, reason: 'back with data');
   });
 
+  testWidgets('a roll the server made whose reply and resend were both lost: '
+      'its failure line gives way once the roll is shown, and the moves after '
+      'it are said', (tester) async {
+    await pump(tester, game: myTurn, reduceMotion: false, settle: false);
+    // Ama's roll, not yet watched on this phone, is replayed first.
+    await frames(tester, 30, () {}, every: const Duration(milliseconds: 50));
+    expect(moving(tester), isNull);
+    final handle = tester.ensureSemantics();
+    final amasFive = sentence(5, 5, who: 'Ama');
+    expect(find.text(amasFive), findsOneWidget, reason: 'line A before');
+
+    // The server rolls and the reply is lost; the resend is answered
+    // existing, and that reply is lost too.
+    gateway
+      ..dice.add(2)
+      ..failNext('rollDie', Exception('reply lost'), applied: true);
+    gateway.onCall = (name) {
+      if (name == 'rollDie' && gateway.count('rollDie') == 1) {
+        gateway.failNext('rollDie', Exception('lost again'), applied: true);
+      }
+    };
+    await tapDie(tester);
+    await frames(
+      tester,
+      10,
+      () {},
+      every: const Duration(milliseconds: 50),
+    );
+    gateway.onCall = null;
+    expect(gateway.count('rollDie'), 2);
+    expect(gateway.game!.rolls, hasLength(3), reason: 'rolled once');
+    expect(reads(), 1, reason: 'nothing read again');
+    // Control: as far as the app can know, the roll failed.
+    expect(find.text(SnakesStrings.rollFailed), findsOneWidget);
+
+    // The roll's own live event: read again, and my token walks.
+    var before = liveLabels(tester).toSet();
+    final heard = <String>[];
+    void record() {
+      final now = liveLabels(tester).toSet();
+      heard.addAll(now.difference(before));
+      before = now;
+    }
+
+    await fire(tester);
+    await tester.pump();
+    record();
+    expect(
+      dieTile(tester).look,
+      SnakesDieLook.rolling,
+      reason: 'my roll is being shown: its die still tumbles',
+    );
+    // The failure is stale: until my die lands, line A says what it said
+    // before the failure.
+    expect(find.text(SnakesStrings.rollFailed), findsNothing);
+    expect(find.text(amasFive), findsOneWidget);
+    await frames(tester, 40, record, every: const Duration(milliseconds: 50));
+    expect(moving(tester), isNull);
+    expect(boardOf(tester).mine, 5);
+    expect(find.text(sentence(2, 5)), findsOneWidget);
+    expect(find.text(SnakesStrings.rollFailed), findsNothing);
+    expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+    expect(heard.where((label) => label == sentence(2, 5)), hasLength(1));
+
+    // Ama rolls: her move, shown and said once.
+    partnerRolls(4);
+    await fire(tester);
+    record();
+    await frames(tester, 40, record, every: const Duration(milliseconds: 50));
+    expect(boardOf(tester).theirs, 31, reason: 'up the ladder at 9');
+    expect(find.textContaining('Ama rolled 4'), findsOneWidget);
+    expect(find.text(SnakesStrings.rollFailed), findsNothing);
+    expect(
+      heard.where((label) => label.startsWith('Ama rolled 4')),
+      hasLength(1),
+    );
+    expect(gateway.count('rollDie'), 2, reason: 'never rolled twice');
+    handle.dispose();
+  });
+
   for (final fails in [false, true]) {
     testWidgets(
       fails
@@ -1288,6 +1388,50 @@ void main() {
     await confirmEnd(tester);
     await tester.pumpAndSettle();
     expect(gateway.count('declineSession'), 2);
+    expect(find.text(snakesRouterOpener), findsOneWidget);
+  });
+
+  testWidgets('End game that fails: its line gives way once a move is shown, '
+      'and a second failure says so again', (tester) async {
+    await pump(tester, game: myTurn);
+    gateway.failNext('declineSession', Exception('offline'));
+    await askToLeave(tester);
+    await confirmEnd(tester);
+    await tester.pumpAndSettle();
+    // Control: the failure is said.
+    expect(find.text(GameStrings.notThrough), findsOneWidget);
+    expect(playScreen(tester).leaveFailed, isTrue);
+
+    // I keep playing: my roll is shown, and said.
+    gateway.dice.add(2);
+    await tapDie(tester);
+    await tester.pumpAndSettle();
+    expect(gateway.count('rollDie'), 1);
+    expect(boardOf(tester).mine, 5);
+    expect(find.text(sentence(2, 5)), findsOneWidget);
+    expect(find.text(GameStrings.notThrough), findsNothing);
+    expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+    expect(
+      playScreen(tester).leaveFailed,
+      isTrue,
+      reason: 'the router is not changed: the board no longer says it',
+    );
+
+    // Asked again, and failing again: said again.
+    gateway.failNext('declineSession', Exception('offline'));
+    await askToLeave(tester);
+    expect(playScreen(tester).leaveFailed, isFalse);
+    await confirmEnd(tester);
+    await tester.pumpAndSettle();
+    expect(gateway.count('declineSession'), 2);
+    expect(find.text(GameStrings.notThrough), findsOneWidget);
+    expect(find.text(sentence(2, 5)), findsNothing);
+
+    // And asked a third time, it ends the game.
+    await askToLeave(tester);
+    await confirmEnd(tester);
+    await tester.pumpAndSettle();
+    expect(gateway.count('declineSession'), 3);
     expect(find.text(snakesRouterOpener), findsOneWidget);
   });
 

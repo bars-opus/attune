@@ -298,8 +298,8 @@ SnakesReading? _heldReading(ProviderContainer container, String sessionId) {
 /// - A lost reply (anything thrown that is not a SnakesApiError, a
 ///   malformed reply included) is looked up by sending the same round once
 ///   more: the server answers its stored roll (existing) or makes it. Lost
-///   twice, it fails in place -- unless the second was a reply that could
-///   not be read (a FormatException): the server answered, so it may have
+///   twice, it fails in place -- unless either was a reply that could not
+///   be read (a FormatException): the server answered, so it may have
 ///   rolled. Then nothing is folded and the game is read again: rereading,
 ///   the roll shown from the server's state if it was made.
 /// - A news refusal counts towards "cannot move" a second time only when a
@@ -336,6 +336,9 @@ Future<SnakesRollOutcome> rollSnakesDie(
   SnakesApiError? refusal;
   var limited = 0;
   var lost = 0;
+  // A reply came back that could not be read: the server answered, so it
+  // may have rolled.
+  var answered = false;
   while (true) {
     try {
       reply = await gateway.rollDie(sessionId: sessionId, roundNumber: round);
@@ -350,6 +353,7 @@ Future<SnakesRollOutcome> rollSnakesDie(
       refusal = error;
       break;
     } on FormatException {
+      answered = true;
       if (lost < 1) {
         lost++;
         continue;
@@ -362,6 +366,11 @@ Future<SnakesRollOutcome> rollSnakesDie(
       if (lost < 1) {
         lost++;
         continue;
+      }
+      // The first reply was answered but unreadable: the same.
+      if (answered) {
+        snakesWriteLanded(container, sessionId);
+        return SnakesRollOutcome.rereading;
       }
       rethrow;
     }

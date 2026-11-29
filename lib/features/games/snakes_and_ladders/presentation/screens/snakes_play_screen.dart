@@ -106,6 +106,12 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   /// The reading the screen held when the roll came back.
   SnakesReading? _rolledOn;
 
+  /// [_seen] when the roll last failed, and when the leave last failed (as
+  /// handed in): each failure line stands only while no move has begun
+  /// showing since -- once one has, the game went on and the line is stale.
+  int? _rollFailedAt;
+  int? _leaveFailedAt;
+
   /// The round the die was last tapped for, and the time since that tap
   /// (snakesClockProvider: it cannot jump).
   int? _tapRound;
@@ -145,6 +151,8 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     if (_opened) return;
     _opened = true;
     _consider(widget.reading, opening: true);
+    // Drawn anew over a leave that failed: said, until a move begins.
+    if (widget.leaveFailed) _leaveFailedAt = _seen;
     _maybeEnd(afterMove: false);
   }
 
@@ -157,6 +165,8 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     }
     super.didUpdateWidget(old);
     _consider(widget.reading, opening: false);
+    // A leave that failed just now: said, until the next move begins.
+    if (widget.leaveFailed && !old.leaveFailed) _leaveFailedAt = _seen;
     _maybeEnd(afterMove: false);
   }
 
@@ -317,7 +327,13 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
       _awaitingData = outcome == SnakesRollOutcome.rereading;
       _rolledOn = widget.reading;
     });
-    if (ok) _roll.settle();
+    if (ok) {
+      _roll.settle();
+    } else if (_roll.failed && mounted) {
+      // Said until the next roll is sent -- or until a move begins showing
+      // (the roll may have been made: its live event shows it).
+      setState(() => _rollFailedAt = _seen);
+    }
   }
 
   // ---- Drawing.
@@ -405,13 +421,15 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
       _coachReplay++;
     }
 
-    // Line A: what happened.
+    // Line A: what happened. A failure line only while no move has begun
+    // showing since the failure; after one, the sentence (or what line A
+    // said before, until the move's die has landed).
     final Widget lineA;
-    if (widget.leaveFailed) {
+    if (widget.leaveFailed && _leaveFailedAt == _seen) {
       lineA = const GameFailureLine(text: GameStrings.notThrough);
     } else if (widget.leaving) {
       lineA = const GameWriteStatus(working: true, failed: false);
-    } else if (_roll.failed) {
+    } else if (_roll.failed && _rollFailedAt == _seen) {
       lineA = const GameFailureLine(text: SnakesStrings.rollFailed);
     } else if (notSetUp) {
       lineA = const GameFailureLine(text: SnakesStrings.notSetUp);

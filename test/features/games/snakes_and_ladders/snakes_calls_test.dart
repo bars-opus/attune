@@ -586,6 +586,43 @@ void main() {
           // the failure in place -- "lost twice, it fails in place".
         },
       );
+
+      test(
+        'unreadable, then the resend lost: no failure over a roll that was made -- read again, the roll shown',
+        () async {
+          final c = await readOnce();
+          gateway.dice.add(3);
+          gateway.failNext(
+            'rollDie',
+            const FormatException('no die_roll'),
+            applied: true,
+          );
+          gateway.onCall = (name) {
+            if (name == 'rollDie' && gateway.count('rollDie') == 1) {
+              gateway.failNext('rollDie', Exception('offline'));
+            }
+          };
+          final outcome = await rollSnakesDie(c, 's1', round: 1);
+          gateway.onCall = null;
+          expect(outcome, SnakesRollOutcome.rereading);
+          expect(
+            [
+              for (final call in gateway.log)
+                if (call.name == 'rollDie') call.round,
+            ],
+            [1, 1],
+          );
+          expect(gateway.game!.rolls, hasLength(1));
+          expect(c.read(landed), 1, reason: 'the write marked');
+          final value = await c.read(read.future);
+          expect(gateway.count('getState'), 2, reason: 'the read asked again');
+          expect(value.session!.turns.single.dieRoll, 3);
+          expect(snakesCanRoll(value), isFalse);
+          // Control: nothing answered, the same lost resend is the failure
+          // in place -- "lost twice, it fails in place and invalidates
+          // nothing", below.
+        },
+      );
     });
 
     test('lost twice, it fails in place and invalidates nothing', () async {
