@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -73,12 +74,16 @@ void main() {
   /// The partner's name the step hands the screen; [names] raised redraws.
   String? partnerName = 'Ama';
 
+  /// Whether the step tells the screen the name read is over.
+  var nameSettled = true;
+
   setUp(() {
     gateway = FakeSnakesGateway(game: iReached);
     live = ControlledLive();
     events = [];
     shown = ValueNotifier(true);
     partnerName = 'Ama';
+    nameSettled = true;
   });
   tearDown(() => gateway.verifyAllUsed());
 
@@ -91,7 +96,11 @@ void main() {
       // The second account sees the first as its partner.
       final name = reading.viewerId == snakesMe ? partnerName : 'Kofi';
       if (snakesStepFor(reading) == SnakesStepKind.result) {
-        return SnakesResultScreen(reading: reading, partnerName: name);
+        return SnakesResultScreen(
+          reading: reading,
+          partnerName: name,
+          partnerNameSettled: nameSettled,
+        );
       }
       return snakesStepsSoFar(reading, partnerName: name);
     },
@@ -235,7 +244,7 @@ void main() {
 
   /// Ranking words, whole, in any case.
   final ranks = RegExp(
-    r'\b(won|lost|beat|first|win|winner|loser)\b',
+    r'\b(won|lost|beat|first|win|winner|loser|both)\b',
     caseSensitive: false,
   );
 
@@ -257,6 +266,8 @@ void main() {
       final rolls = find.text('The game took 9 rolls.');
       expect(sentence, findsOneWidget);
       expect(rolls, findsOneWidget);
+      // Read on the blue of the fade: the ground's own ink, not muted.
+      expect(tester.widget<Text>(rolls).style?.color, GameTheme.onGround);
       expect(boardFinder(), findsOneWidget);
       final drawn = board(tester);
       expect(drawn.mine, 100);
@@ -401,6 +412,8 @@ void main() {
       shown.value = false;
       shown.value = true;
       await tester.pump();
+      // The new name reached the screen: the board's label carries it.
+      expect(board(tester).label, contains('Ama Serwaa'));
       expect(said, ['You reached 100']);
       // The failure line appearing.
       gateway.failNext('createSession', snakesRefusal('INTERNAL'));
@@ -408,6 +421,84 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(GameFailureLine), findsOneWidget);
       expect(said, ['You reached 100']);
+    });
+
+    /// Pumped while the name read is in flight, then drawn again with
+    /// [name] once it is over.
+    Future<void> settleNameLater(
+      WidgetTester tester,
+      List<String> said, {
+      required String? name,
+      required String headline,
+    }) async {
+      nameSettled = false;
+      await pump(tester, game: amaReached, name: null);
+      await tester.pump(const Duration(seconds: 1));
+      // Drawn at once, with no name; nothing said yet.
+      expect(find.text('Your partner reached 100'), findsOneWidget);
+      expect(said, isEmpty);
+      // The name read is over.
+      partnerName = name;
+      nameSettled = true;
+      shown.value = false;
+      shown.value = true;
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(headline), findsOneWidget);
+      expect(said, [headline]);
+      // A further rebuild, and a new reading: nothing more.
+      shown.value = false;
+      shown.value = true;
+      await tester.pump();
+      await fireLanded(tester);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(SnakesResultScreen), findsOneWidget);
+      expect(said, [headline]);
+    }
+
+    testWidgets('the headline is announced once the partner\'s name is '
+        'known', (tester) async {
+      final said = listenToAnnouncements(tester);
+      await settleNameLater(
+        tester,
+        said,
+        name: 'Ama',
+        headline: 'Ama reached 100',
+      );
+      // The name changing after that says nothing more.
+      partnerName = 'Ama Serwaa';
+      shown.value = false;
+      shown.value = true;
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Ama Serwaa reached 100'), findsOneWidget);
+      expect(said, ['Ama reached 100']);
+    });
+
+    testWidgets('a name that failed to load is announced as your partner, '
+        'once', (tester) async {
+      final said = listenToAnnouncements(tester);
+      await settleNameLater(
+        tester,
+        said,
+        name: null,
+        headline: 'Your partner reached 100',
+      );
+    });
+
+    testWidgets('removed before the name read is over: nothing is announced '
+        'and nothing throws', (tester) async {
+      final said = listenToAnnouncements(tester);
+      nameSettled = false;
+      await pump(tester, game: amaReached, name: null);
+      expect(find.text('Your partner reached 100'), findsOneWidget);
+      shown.value = false;
+      await tester.pump();
+      expect(find.text(gone), findsOneWidget);
+      nameSettled = true;
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull);
+      expect(said, isEmpty);
     });
 
     testWidgets('the final board takes no touch and says where each token '

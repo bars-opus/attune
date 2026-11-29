@@ -25,7 +25,8 @@ import 'package:go_router/go_router.dart';
 /// which takes no touch and says where each token ended. On a small phone
 /// the board is reached by scrolling; everything above it is in view.
 ///
-/// The headline is announced once, when the screen arrives.
+/// The headline is announced once, once the partner's name read is over:
+/// on arrival when it already is.
 ///
 /// Drawn by the session router on the reading it stands on. Play again
 /// creates a game (or is handed the one already open: the partner's new
@@ -35,6 +36,7 @@ class SnakesResultScreen extends ConsumerStatefulWidget {
     super.key,
     required this.reading,
     this.partnerName,
+    this.partnerNameSettled = true,
   });
 
   /// The game as last read, for the account that asked: its session is not
@@ -44,6 +46,11 @@ class SnakesResultScreen extends ConsumerStatefulWidget {
   /// Null: "your partner". Read from here on every build: it arrives after
   /// the first frames under the router.
   final String? partnerName;
+
+  /// Whether the partner's name read is over (a name, or none after a
+  /// failure). The headline is announced once, on the first build where
+  /// this is true.
+  final bool partnerNameSettled;
 
   @override
   ConsumerState<SnakesResultScreen> createState() => _SnakesResultScreenState();
@@ -59,11 +66,15 @@ class _SnakesResultScreenState extends ConsumerState<SnakesResultScreen>
   /// into view when it appears.
   final GlobalKey _failureLine = GlobalKey();
 
-  @override
-  void initState() {
-    super.initState();
-    // Once, when the screen arrives: not on a rebuild, nor when a new
-    // reading of the same game is handed in.
+  /// The headline's one announcement has been asked for.
+  bool _announced = false;
+
+  /// Once, after the first build where the partner's name read is over:
+  /// not on a later rebuild, a new reading of the same game, a name that
+  /// changes afterwards, or the failure line. Said as the headline is then.
+  void _announceOnce() {
+    if (_announced || !widget.partnerNameSettled) return;
+    _announced = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(
@@ -119,6 +130,7 @@ class _SnakesResultScreenState extends ConsumerState<SnakesResultScreen>
 
   @override
   Widget build(BuildContext context) {
+    _announceOnce();
     final reading = widget.reading;
     final failure =
         _again.failed ? snakesStartFailureText(_again.error!) : null;
@@ -189,7 +201,7 @@ class _Summary extends StatelessWidget {
             SnakesStrings.rollsLine(last.roundNumber),
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: GameTheme.mutedOnGround,
+              color: GameTheme.onGround,
               fontSize: 15,
               fontWeight: FontWeight.w600,
               height: 1.3,
