@@ -556,20 +556,26 @@ void main() {
     ('NOT_FOUND', false),
     ('UNAUTHORIZED', true),
   ]) {
-    testWidgets('a Join the server refuses because the game moved opens it, '
-        'with nothing flagged ($code)', (tester) async {
-      gateway.game = _theirInvitation;
-      await pumpPage(tester);
-      gateway.failNext('acceptSession', snakesRefusal(code));
+    testWidgets(
+      flagged
+          ? 'a Join refused for a reason that is not news opens it, with '
+              'the failure flagged ($code)'
+          : 'a Join the server refuses because the game moved opens it, '
+              'with nothing flagged ($code)',
+      (tester) async {
+        gateway.game = _theirInvitation;
+        await pumpPage(tester);
+        gateway.failNext('acceptSession', snakesRefusal(code));
 
-      await quietly(() => tapPrimary(tester));
+        await quietly(() => tapPrimary(tester));
 
-      expect(gateway.count('acceptSession'), 1);
-      expect(find.text(snakesOpened('s1')), findsOneWidget);
-      expect(container(tester).read(snakesJoinFailedProvider('s1')), flagged);
-      expect(find.byType(SnackBar), findsNothing);
-      expect(find.textContaining('server sentence'), findsNothing);
-    });
+        expect(gateway.count('acceptSession'), 1);
+        expect(find.text(snakesOpened('s1')), findsOneWidget);
+        expect(container(tester).read(snakesJoinFailedProvider('s1')), flagged);
+        expect(find.byType(SnackBar), findsNothing);
+        expect(find.textContaining('server sentence'), findsNothing);
+      },
+    );
   }
 
   testWidgets('a start and an open complete once navigation has begun', (
@@ -745,6 +751,8 @@ void main() {
     expect(standingReads(), 0);
 
     gateway.coupleReadsFail = false;
+    // The failed couple read was dropped as it failed (snakesCoupleOf):
+    // the standing read again on coming back asks for it anew.
     await tester.tap(find.byIcon(Icons.question_mark_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.text(GameStrings.gotIt));
@@ -752,6 +760,71 @@ void main() {
 
     expect(standingReads(), 1);
     expect(find.widgetWithText(GamePrimaryButton, 'Your turn'), findsOneWidget);
+  });
+
+  testWidgets('Play again creates a new game, never opens the finished one', (
+    tester,
+  ) async {
+    // The status decides, never the id: `finished` carries the last
+    // finished game's id, and Play again must not open it.
+    gateway.game = _completed;
+    await pumpPage(tester);
+    expect(screen(tester).state.status, GameLandingStatus.finished);
+    expect(screen(tester).state.sessionId, 's1');
+
+    await tapPrimary(tester);
+
+    expect(gateway.count('createSession'), 1);
+    expect(find.text(snakesOpened('s2')), findsOneWidget);
+    expect(find.text(snakesOpened('s1'), skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('a Play that fails after the page has gone throws nothing, and '
+      'is still said', (tester) async {
+    // The messenger is taken before the first await. The control for the
+    // line itself is the failed-Play test above, with the page still there.
+    useSurface(tester, phone);
+    await tester.pumpWidget(
+      gameRouterHost(
+        home: const _Opener(),
+        prefs: await testPrefs(),
+        overrides: overrides(),
+        routes: [
+          ...snakesStandIns(),
+          GoRoute(
+            path: '/landing',
+            builder:
+                (context, state) =>
+                    const GameLandingPage(gameType: 'snakes_and_ladders'),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_Opener.label));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(GamePrimaryButton, 'Play'), findsOneWidget);
+
+    final hold = Completer<void>();
+    gateway.holdNext('createSession', hold);
+    gateway.failNext('createSession', Exception('offline'));
+    await tester.tap(find.byType(GamePrimaryButton));
+    await tester.pump();
+    expect(gateway.count('createSession'), 1, reason: 'the create is out');
+
+    // The page goes while the create is held.
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(GameLandingPage), findsNothing);
+
+    await quietly(() async {
+      hold.complete();
+      await tester.pumpAndSettle();
+    });
+
+    expect(tester.takeException(), isNull);
+    expect(find.text(GameStrings.couldNotStart), findsOneWidget);
+    expect(find.textContaining('opened:'), findsNothing);
   });
 
   testWidgets('a roll\'s session event reads where the couple stands again', (

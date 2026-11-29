@@ -55,11 +55,11 @@ class _Opener extends StatelessWidget {
 void main() {
   setUpAll(loadGameTestFonts);
 
-  // Fixed at noon UTC, so each is the same calendar day wherever the test
-  // runs.
-  final newest = DateTime.utc(2026, 11, 20, 12);
-  final middle = DateTime.utc(2026, 11, 12, 12);
-  final oldest = DateTime.utc(2026, 10, 3, 12);
+  // Local noon, held as UTC as the server sends it: each is that calendar
+  // day wherever the test runs.
+  final newest = DateTime(2026, 11, 20, 12).toUtc();
+  final middle = DateTime(2026, 11, 12, 12).toUtc();
+  final oldest = DateTime(2026, 10, 3, 12).toUtc();
 
   late FakeSnakesGateway gateway;
   late ControlledLive live;
@@ -212,7 +212,7 @@ void main() {
     await pumpOpener(tester);
     await openSheet(tester);
     expect(gateway.pastReads, hasLength(1));
-    final later = DateTime.utc(2026, 11, 26, 12);
+    final later = DateTime(2026, 11, 26, 12).toUtc();
     expect(find.text(_dateLine(later)), findsNothing);
 
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();

@@ -116,11 +116,11 @@ class SnakesController extends GameController {
   void onResume(WidgetRef ref) {
     // A game started, joined, played or cancelled from the screens this
     // page opened may not have sent an event: read where it stands again.
-    // A couple or a name that failed to read is dropped first: kept with
-    // its error, every read after would fail, or name nobody.
+    // A name that failed to read is dropped first: kept with its error, it
+    // would name nobody. (A couple that failed needs no drop here:
+    // snakesCoupleOf drops it as it fails.)
     final account = ref.read(snakesSignedInNowProvider)();
     if (account != null) {
-      _dropFailed(ref, snakesCoupleProvider(account));
       final partnerId =
           ref.exists(snakesStandingProvider(account))
               ? ref.read(snakesStandingProvider(account)).valueOrNull?.partnerId
