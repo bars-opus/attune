@@ -65,9 +65,15 @@ class SnakesScaffold extends StatelessWidget {
           onHowToPlay: () {
             // Decision 31: the rules sheet on every screen; the tutorial is
             // not replayed.
-            final from = context.mounted ? context : navigator.context;
-            if (!from.mounted) return;
-            showGameHowToPlay(from, definition: snakesGame);
+            if (!context.mounted) {
+              // The navigator is checked before its context is read: gone,
+              // nothing is shown.
+              if (navigator.mounted) {
+                showGameHowToPlay(navigator.context, definition: snakesGame);
+              }
+              return;
+            }
+            showGameHowToPlay(context, definition: snakesGame);
           },
           onLeaveGame: leave?.onLeave,
         );

@@ -285,7 +285,9 @@ void main() {
       final accepting = Completer<void>();
       gateway.holdNext('acceptSession', accepting);
 
-      // The handler twice, in one frame: only the gate refuses the second.
+      // The handler twice, in one frame. The check at the handler's top
+      // refuses the second: it reads the gate's busy, set before the first
+      // await. Without the gate (Join's write called directly), two.
       final tap = join(tester).onTap!;
       tap();
       tap();
@@ -322,10 +324,10 @@ void main() {
       // The opening read held, so the invitation's first frame can be seen.
       final opening = Completer<void>();
       gateway.holdNext('getState', opening);
-      await pump(
-        tester,
-        also: [snakesJoinFailedProvider.overrideWith((ref, id) => id == 's1')],
-      );
+      final flag = [
+        snakesJoinFailedProvider.overrideWith((ref, id) => id == 's1'),
+      ];
+      await pump(tester, fromAPage: true, also: flag);
       expect(find.text(snakesHostLoading), findsOneWidget);
       opening.complete();
       // One frame at a time, up to the invitation's first.
@@ -334,23 +336,37 @@ void main() {
       }
       expect(find.text(theirTitle), findsOneWidget);
       expect(find.text(joinFailed), findsOneWidget);
-      // Cleared after that frame: the next opening does not say it.
-      expect(
-        snakesHostContainer(tester).read(snakesJoinFailedProvider('s1')),
-        isFalse,
-      );
+      // Cleared after that frame.
+      final container = snakesHostContainer(tester);
+      expect(container.read(snakesJoinFailedProvider('s1')), isFalse);
       await tester.pumpAndSettle();
       expect(find.text(joinFailed), findsOneWidget);
 
-      // Join tries again, and the line goes with it.
-      await tester.tap(joinButton());
+      // Once: back to the page under it, and opened again in the SAME
+      // scope, still the invitation: not said.
+      Navigator.of(tester.element(find.byType(SnakesInvitationScreen))).pop();
       await tester.pumpAndSettle();
-      expect(find.text(playStep), findsOneWidget);
+      expect(find.byType(SnakesInvitationScreen), findsNothing);
+      await tester.tap(find.text(snakesHostOpener));
+      await tester.pumpAndSettle();
+      expect(identical(snakesHostContainer(tester), container), isTrue);
+      expect(find.text(theirTitle), findsOneWidget);
       expect(find.text(joinFailed), findsNothing);
 
-      // Opened again with the flag false: not said.
-      await repump(tester);
-      expect(find.text(theirTitle), findsOneWidget);
+      // Join tried again clears the line while it runs.
+      await tester.pumpWidget(const SizedBox());
+      live = ControlledLive();
+      await pump(tester, also: flag);
+      expect(find.text(joinFailed), findsOneWidget);
+      final accepting = Completer<void>();
+      gateway.holdNext('acceptSession', accepting);
+      await tester.tap(joinButton());
+      await tester.pump();
+      expect(join(tester).busy, isTrue);
+      expect(find.text(joinFailed), findsNothing);
+      accepting.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(playStep), findsOneWidget);
       expect(find.text(joinFailed), findsNothing);
     });
   });
@@ -391,6 +407,33 @@ void main() {
         expect(gateway.count('declineSession'), 2);
         expect(find.text(snakesHostOpener), findsOneWidget);
         expect(find.byType(SnakesInvitationScreen), findsNothing);
+      });
+
+      testWidgets('$label whose check read fails says so, sends nothing, '
+          'and works again', (tester) async {
+        await pump(tester, game: game, fromAPage: true);
+        final opened = gateway.log.length;
+        // Offline: the check's read, the next getState, fails.
+        gateway.failNext('getState', Exception('offline'));
+
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        // The check only: nothing was declined.
+        expect(gateway.calls.sublist(opened), ['getState']);
+        expect(find.text(notThrough), findsOneWidget);
+        expect(find.textContaining('offline'), findsNothing);
+        expect(find.bySemanticsLabel(GameStrings.working), findsNothing);
+        // Stays: the route was not popped, nothing was marked.
+        expect(find.text(title), findsOneWidget);
+        expect(find.text(snakesHostOpener), findsNothing);
+        expect(marks(tester), 0);
+        expect(secondary(tester, label).onTap, isNotNull);
+
+        // The control: the next tap, the game still invited, declines.
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        expect(gateway.count('declineSession'), 1);
+        expect(find.text(snakesHostOpener), findsOneWidget);
       });
 
       testWidgets('$label shows it is working while it is sent', (
