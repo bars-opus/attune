@@ -1,9 +1,10 @@
--- Snakes and Ladders ends only the game it was asked about; a Word Hunt
--- nobody has started can be left; a generic invitation has its board or its
--- puzzle.
+-- Snakes and Ladders and Word Hunt end only the game they were asked about;
+-- a Word Hunt nobody has started can be ended; the old declines are as they
+-- were; a generic invitation has its board or its puzzle.
 --
--- These contracts pin 20261201100040_snakes_word_hunt_rules.sql. The blocks
--- are numbered as the plan's Task 3 cites them; each RAISE names the block.
+-- These contracts pin 20261201100040_snakes_word_hunt_rules.sql. Blocks 1-6:
+-- snakes_end_session; 7-10: word_hunt_end_session and the old Word Hunt
+-- decline; 11-16: game_invite_create. Each RAISE names its block.
 --
 -- Callers are set through request.jwt.claims (pg_temp.act), so each RPC sees
 -- the player through auth.uid(). Fixture writes that are not product paths
@@ -289,13 +290,15 @@ BEGIN
   END IF;
 END $$;
 
--- 4  Who may call it; one function per name; the restated two keep their grants.
+-- 4  Who may call the two ends; one function per name; the old declines and
+--    the restated invite keep their grants.
 DO $$
 DECLARE f text;
 BEGIN
   FOREACH f IN ARRAY ARRAY[
     'public.snakes_end_session(uuid, text)',
     'public.snakes_decline_session(uuid)',
+    'public.word_hunt_end_session(uuid, text)',
     'public.word_hunt_decline_session(uuid)',
     'public.game_invite_create(uuid, text, text, text)'] LOOP
     IF has_function_privilege('anon', f, 'EXECUTE') THEN
@@ -315,7 +318,8 @@ BEGIN
   IF (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
        WHERE n.nspname = 'public'
          AND p.proname IN ('snakes_end_session', 'snakes_decline_session',
-                           'word_hunt_decline_session', 'game_invite_create')) <> 4 THEN
+                           'word_hunt_end_session', 'word_hunt_decline_session',
+                           'game_invite_create')) <> 5 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (4): a second overload of a game function exists';
   END IF;
 END $$;
@@ -364,114 +368,241 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------
--- WORD HUNT: word_hunt_decline_session
+-- WORD HUNT: word_hunt_end_session; word_hunt_decline_session as it was
 -- ---------------------------------------------------------------------
 
--- 7  An accepted hunt nobody has started can be left, by either partner.
-DO $$
-DECLARE sid uuid; v jsonb; who uuid;
+-- A Word Hunt a made, in the state named: 'invited'; 'active_none' (b
+-- accepted, nobody started); 'active_started' (b started: an attempt in
+-- progress, b's); 'active_over' (a started and gave up: an attempt over,
+-- a's); 'completed' (FIXTURE: as the end of both attempts leaves it);
+-- 'abandoned' (FIXTURE: as a lapse leaves it, no reason written).
+CREATE FUNCTION pg_temp.hunt_in(p_key text, p_state text) RETURNS uuid
+LANGUAGE plpgsql AS $$
+DECLARE v jsonb; sid uuid;
 BEGIN
-  FOREACH who IN ARRAY ARRAY['00000000-0000-0000-0000-0000000c3a01',
-                             '00000000-0000-0000-0000-0000000c3a02']::uuid[] LOOP
-    sid := pg_temp.hunt('c3-hunt-leave-' || who, true);
-    IF EXISTS (SELECT 1 FROM public.word_hunt_attempts WHERE session_id = sid) THEN
-      RAISE EXCEPTION 'fixture (7): the accepted hunt already has an attempt';
-    END IF;
-    PERFORM pg_temp.act(who);
-    v := public.word_hunt_decline_session(sid);
+  sid := pg_temp.hunt(p_key, p_state <> 'invited');
+  IF p_state = 'active_started' THEN
+    PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a02');
+    v := public.word_hunt_start(sid);
+    IF v ? 'error' THEN RAISE EXCEPTION 'fixture: b could not start: %', v; END IF;
+  ELSIF p_state = 'active_over' THEN
+    PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
+    v := public.word_hunt_start(sid);
+    IF v ? 'error' THEN RAISE EXCEPTION 'fixture: a could not start: %', v; END IF;
+    v := public.word_hunt_give_up(sid);
+    IF v ? 'error' THEN RAISE EXCEPTION 'fixture: a could not give up: %', v; END IF;
+  END IF;
+  PERFORM pg_temp.act(NULL);
+  IF p_state = 'completed' THEN
+    UPDATE public.game_sessions SET status = 'completed', completed_at = now() WHERE id = sid;
+  ELSIF p_state = 'abandoned' THEN
+    UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now() WHERE id = sid;
+  END IF;
+  IF (SELECT status FROM public.game_sessions WHERE id = sid)
+     IS DISTINCT FROM split_part(p_state, '_', 1) THEN
+    RAISE EXCEPTION 'fixture: the Word Hunt is not %', p_state;
+  END IF;
+  IF (p_state IN ('active_started', 'active_over'))
+     <> EXISTS (SELECT 1 FROM public.word_hunt_attempts WHERE session_id = sid) THEN
+    RAISE EXCEPTION 'fixture: the Word Hunt in % has the wrong attempts', p_state;
+  END IF;
+  RETURN sid;
+END $$;
+
+-- A hunt's row and its attempts, as one comparable value.
+CREATE FUNCTION pg_temp.hunt_row(p_sid uuid) RETURNS jsonb LANGUAGE sql AS $$
+  SELECT jsonb_build_object(
+    'status', s.status, 'abandon_reason', s.abandon_reason,
+    'abandoned_at', s.abandoned_at, 'turn', s.current_turn_user_id,
+    'attempts', (SELECT coalesce(jsonb_agg(jsonb_build_object(
+                   'user', a.user_id, 'status', a.status) ORDER BY a.user_id), '[]'::jsonb)
+                   FROM public.word_hunt_attempts a WHERE a.session_id = s.id))
+  FROM public.game_sessions s WHERE s.id = p_sid;
+$$;
+
+CREATE TEMP TABLE hunt_cases(
+  real_state text, expected text, want text
+) ON COMMIT DROP;
+INSERT INTO hunt_cases VALUES
+  ('invited',        'invited', 'ended'),
+  ('invited',        'active',  'STATE_CHANGED'),
+  ('active_none',    'invited', 'STATE_CHANGED'),
+  ('active_none',    'active',  'ended'),
+  ('active_started', 'invited', 'STATE_CHANGED'),
+  ('active_started', 'active',  'GAME_IN_PROGRESS'),
+  ('active_over',    'invited', 'STATE_CHANGED'),
+  ('active_over',    'active',  'GAME_IN_PROGRESS'),
+  ('completed',      'invited', 'already'),
+  ('completed',      'active',  'already'),
+  ('abandoned',      'invited', 'already'),
+  ('abandoned',      'active',  'already');
+
+-- 7  The matrix: each expected status against each real state; the reply and
+--    the row left.
+DO $$
+DECLARE
+  c record;
+  sid uuid;
+  v jsonb;
+  n int := 0;
+  before jsonb;
+  after jsonb;
+BEGIN
+  IF (SELECT count(*) FROM hunt_cases) <> 12 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (7): the matrix has % cases, expected 12',
+      (SELECT count(*) FROM hunt_cases);
+  END IF;
+  FOR c IN SELECT * FROM hunt_cases LOOP
+    sid := pg_temp.hunt_in('c3-hunt-' || c.real_state || '-' || c.expected, c.real_state);
+    before := pg_temp.hunt_row(sid);
+    PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
+    v := public.word_hunt_end_session(sid, c.expected);
     PERFORM pg_temp.act(NULL);
-    IF v IS DISTINCT FROM jsonb_build_object('ok', true, 'existing', false) THEN
-      RAISE EXCEPTION 'CONTRACT VIOLATED (7): % leaving an unstarted hunt answered %', who, v;
+    after := pg_temp.hunt_row(sid);
+    IF c.want = 'ended' THEN
+      IF v IS DISTINCT FROM jsonb_build_object('ok', true, 'existing', false) THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED (7): real %, expected %: answered %',
+          c.real_state, c.expected, v;
+      END IF;
+      IF after->>'status' <> 'abandoned' OR after->>'abandon_reason' IS DISTINCT FROM 'user_initiated'
+         OR after->'abandoned_at' = 'null'::jsonb OR after->'turn' <> 'null'::jsonb THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED (7): real %, expected %: left %', c.real_state, c.expected, after;
+      END IF;
+    ELSIF c.want = 'already' THEN
+      IF v IS DISTINCT FROM jsonb_build_object('ok', true, 'existing', true) THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED (7): real %, expected %: answered %',
+          c.real_state, c.expected, v;
+      END IF;
+      IF after IS DISTINCT FROM before THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED (7): real %, expected %: a hunt that is over was written: % -> %',
+          c.real_state, c.expected, before, after;
+      END IF;
+    ELSE
+      IF v->>'code' IS DISTINCT FROM c.want OR NOT (v ? 'error') THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED (7): real %, expected %: answered %, expected %',
+          c.real_state, c.expected, v, c.want;
+      END IF;
+      IF after IS DISTINCT FROM before THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED (7): real %, expected %: the refused end changed the hunt: % -> %',
+          c.real_state, c.expected, before, after;
+      END IF;
     END IF;
-    IF (SELECT status FROM public.game_sessions WHERE id = sid) <> 'abandoned'
-       OR (SELECT abandon_reason FROM public.game_sessions WHERE id = sid)
-          IS DISTINCT FROM 'user_initiated' THEN
-      RAISE EXCEPTION 'CONTRACT VIOLATED (7): the left hunt is not abandoned by its user';
+    n := n + 1;
+  END LOOP;
+  IF n <> 12 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (7): % cases ran, expected 12', n;
+  END IF;
+END $$;
+
+-- 8  An expected status it does not take; no caller, the outsider, an unknown
+--    id, another game's id. Nothing changed in any.
+DO $$
+DECLARE wid uuid; sid uuid; v jsonb; e text; before jsonb;
+BEGIN
+  sid := pg_temp.snakes('c3-hunt-not-hunt', 'invited');
+  wid := pg_temp.hunt_in('c3-hunt-refusals', 'active_none');
+  -- pg_temp.hunt retired the Snakes game above; make it live again (FIXTURE).
+  UPDATE public.game_sessions SET status = 'invited', abandoned_at = NULL WHERE id = sid;
+  before := pg_temp.hunt_row(wid);
+  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
+  FOREACH e IN ARRAY ARRAY[NULL, 'completed', 'x'] LOOP
+    v := public.word_hunt_end_session(wid, e);
+    IF v->>'code' IS DISTINCT FROM 'INVALID_INPUT' THEN
+      RAISE EXCEPTION 'CONTRACT VIOLATED (8): expected status % answered %', e, v;
     END IF;
   END LOOP;
-END $$;
-
--- 8  Once the caller has an attempt row, in progress or over, it is refused.
-DO $$
-DECLARE sid uuid; v jsonb;
-BEGIN
-  -- The caller has started; the partner has not.
-  sid := pg_temp.hunt('c3-hunt-started', true);
-  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
-  v := public.word_hunt_start(sid);
-  IF v ? 'error' THEN RAISE EXCEPTION 'fixture (8): a could not start: %', v; END IF;
-  v := public.word_hunt_decline_session(sid);
+  v := public.word_hunt_end_session(gen_random_uuid(), 'active');
+  IF v->>'code' IS DISTINCT FROM 'NOT_FOUND' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): an unknown id answered %', v;
+  END IF;
+  v := public.word_hunt_end_session(sid, 'invited');
+  IF v->>'code' IS DISTINCT FROM 'NOT_FOUND' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): a Snakes id answered %', v;
+  END IF;
   PERFORM pg_temp.act(NULL);
-  IF v->>'code' IS DISTINCT FROM 'GAME_IN_PROGRESS' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): a started hunt was left: %', v;
+  v := public.word_hunt_end_session(wid, 'active');
+  IF v->>'code' IS DISTINCT FROM 'UNAUTHORIZED' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): no caller answered %', v;
   END IF;
-  IF (SELECT status FROM public.game_sessions WHERE id = sid) <> 'active' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the refused leave changed the hunt';
+  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a03');
+  v := public.word_hunt_end_session(wid, 'active');
+  IF v->>'code' IS DISTINCT FROM 'FORBIDDEN' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the outsider answered %', v;
   END IF;
-  IF (SELECT status FROM public.word_hunt_attempts
-       WHERE session_id = sid AND user_id = '00000000-0000-0000-0000-0000000c3a01')
-     IS DISTINCT FROM 'in_progress' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the refused leave changed the attempt';
-  END IF;
-
-  -- The caller's attempt is over (they gave up); the partner never started.
-  sid := pg_temp.hunt('c3-hunt-gave-up', true);
-  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
-  PERFORM public.word_hunt_start(sid);
-  v := public.word_hunt_give_up(sid);
-  IF v ? 'error' THEN RAISE EXCEPTION 'fixture (8): a could not give up: %', v; END IF;
-  IF (SELECT status FROM public.word_hunt_attempts
-       WHERE session_id = sid AND user_id = '00000000-0000-0000-0000-0000000c3a01')
-     IS DISTINCT FROM 'gave_up' THEN
-    RAISE EXCEPTION 'fixture (8): the attempt is not over';
-  END IF;
-  v := public.word_hunt_decline_session(sid);
-  IF v->>'code' IS DISTINCT FROM 'GAME_IN_PROGRESS' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): a hunt with an attempt over was left by its player: %', v;
-  END IF;
-  -- And by the partner, who never started: the other's attempt row is there.
-  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a02');
-  v := public.word_hunt_decline_session(sid);
   PERFORM pg_temp.act(NULL);
-  IF v->>'code' IS DISTINCT FROM 'GAME_IN_PROGRESS' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): a hunt with an attempt over was left by the partner: %', v;
+  IF pg_temp.hunt_row(wid) IS DISTINCT FROM before THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): a refused end changed the hunt';
   END IF;
-  IF (SELECT status FROM public.game_sessions WHERE id = sid) <> 'active' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the refused leave changed the hunt';
+  IF (SELECT status FROM public.game_sessions WHERE id = sid) <> 'invited' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (8): the Snakes game was changed through the Word Hunt end';
   END IF;
 END $$;
 
--- 9  An invitation as before; a finished or abandoned hunt is one decline.
+-- 9  THE OLD FUNCTION IS AS IT WAS: word_hunt_decline_session refuses an
+--    accepted hunt nobody has started (the old app's Cancel invitation
+--    crossing a Join), declines an invitation, and is one decline for a hunt
+--    that is over.
 DO $$
-DECLARE sid uuid; v jsonb;
+DECLARE sid uuid; v jsonb; before jsonb;
 BEGIN
-  sid := pg_temp.hunt('c3-hunt-invite', false);
+  sid := pg_temp.hunt_in('c3-old-decline-active', 'active_none');
+  before := pg_temp.hunt_row(sid);
+  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
+  v := public.word_hunt_decline_session(sid);
+  PERFORM pg_temp.act(NULL);
+  IF v->>'code' IS DISTINCT FROM 'GAME_IN_PROGRESS' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (9): the old decline ended an accepted hunt: %', v;
+  END IF;
+  IF pg_temp.hunt_row(sid) IS DISTINCT FROM before OR before->>'status' <> 'active' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (9): the old decline changed an accepted hunt';
+  END IF;
+
+  sid := pg_temp.hunt_in('c3-old-decline-invite', 'invited');
   PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a02');
   v := public.word_hunt_decline_session(sid);
   PERFORM pg_temp.act(NULL);
   IF v IS DISTINCT FROM jsonb_build_object('ok', true, 'existing', false)
-     OR (SELECT status FROM public.game_sessions WHERE id = sid) <> 'abandoned' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (9): declining an invitation answered %', v;
+     OR (SELECT status FROM public.game_sessions WHERE id = sid) <> 'abandoned'
+     OR (SELECT abandon_reason FROM public.game_sessions WHERE id = sid)
+        IS DISTINCT FROM 'user_initiated' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (9): the old decline of an invitation answered %', v;
   END IF;
 
-  -- FIXTURE: a hunt made completed by hand, as the end of both attempts leaves it.
-  sid := pg_temp.hunt('c3-hunt-completed', true);
-  UPDATE public.game_sessions SET status = 'completed', completed_at = now() WHERE id = sid;
+  sid := pg_temp.hunt_in('c3-old-decline-done', 'completed');
   PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
   v := public.word_hunt_decline_session(sid);
   PERFORM pg_temp.act(NULL);
   IF v IS DISTINCT FROM jsonb_build_object('ok', true, 'existing', true)
      OR (SELECT status FROM public.game_sessions WHERE id = sid) <> 'completed' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (9): declining a completed hunt answered %', v;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (9): the old decline of a completed hunt answered %', v;
   END IF;
+END $$;
 
-  sid := pg_temp.hunt('c3-hunt-abandoned', false);
-  UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now() WHERE id = sid;
-  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
-  v := public.word_hunt_decline_session(sid);
+-- 10 The Join's pending push (Task 1) is cancelled when the hunt is ended.
+DO $$
+DECLARE sid uuid; v jsonb; n int;
+BEGIN
+  sid := pg_temp.hunt_in('c3-hunt-end-push', 'active_none');
+  SELECT count(*) INTO n FROM public.scheduled_notifications
+   WHERE status = 'pending' AND metadata->>'type' = 'game_turn'
+     AND metadata->>'session_id' = sid::text
+     AND user_id = '00000000-0000-0000-0000-0000000c3a01';
+  IF n <> 1 THEN
+    RAISE EXCEPTION 'fixture (10): the Join left % pending game_turn rows for the inviter, expected 1', n;
+  END IF;
+  -- The joiner ends it: the inviter's push goes with the game, not with
+  -- the actor's own cancel.
+  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a02');
+  v := public.word_hunt_end_session(sid, 'active');
   PERFORM pg_temp.act(NULL);
-  IF v IS DISTINCT FROM jsonb_build_object('ok', true, 'existing', true) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (9): declining an abandoned hunt answered %', v;
+  IF v IS DISTINCT FROM jsonb_build_object('ok', true, 'existing', false) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (10): the end answered %', v;
+  END IF;
+  SELECT count(*) INTO n FROM public.scheduled_notifications
+   WHERE status = 'pending' AND metadata->>'type' = 'game_turn'
+     AND metadata->>'session_id' = sid::text;
+  IF n <> 0 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (10): % game_turn row(s) still pending after the end', n;
   END IF;
 END $$;
 
@@ -479,7 +610,7 @@ END $$;
 -- THE GENERIC INVITE: game_invite_create
 -- ---------------------------------------------------------------------
 
--- 10 Snakes and Ladders through the generic invite has its board, and plays.
+-- 11 Snakes and Ladders through the generic invite has its board, and plays.
 DO $$
 DECLARE sid uuid; v jsonb;
 BEGIN
@@ -489,40 +620,40 @@ BEGIN
                                  'snakes_and_ladders', 'c3-inv-snakes');
   PERFORM pg_temp.act(NULL);
   IF v ? 'error' OR (v->>'existing')::boolean IS DISTINCT FROM false OR NOT (v ? 'session_id') THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (10): the generic Snakes invite answered %', v;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Snakes invite answered %', v;
   END IF;
   sid := (v->>'session_id')::uuid;
   IF NOT EXISTS (SELECT 1 FROM public.game_sessions s
                    JOIN public.snakes_boards b ON b.version = s.board_version
                   WHERE s.id = sid AND s.game_type = 'snakes_and_ladders'
                     AND s.status = 'invited') THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (10): the generic Snakes invite has no board (board_version %)',
+    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Snakes invite has no board (board_version %)',
       (SELECT board_version FROM public.game_sessions WHERE id = sid);
   END IF;
   -- What the insert did on the side, as on the old path: the chat card and
   -- the invitation's push.
   IF NOT EXISTS (SELECT 1 FROM public.messages WHERE game_session_id = sid) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (10): the generic Snakes invite has no chat card';
+    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Snakes invite has no chat card';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.scheduled_notifications
                   WHERE metadata->>'type' = 'game_invite' AND metadata->>'session_id' = sid::text
                     AND user_id = '00000000-0000-0000-0000-0000000c3a02') THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (10): the generic Snakes invite queued no invitation push';
+    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Snakes invite queued no invitation push';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.session_idempotency_keys
                   WHERE key = 'c3-inv-snakes' AND session_id = sid) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (10): the generic Snakes invite kept no idempotency key';
+    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Snakes invite kept no idempotency key';
   END IF;
   PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a02');
   v := public.snakes_accept_session(sid);
   IF v ? 'error' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (10): the generic Snakes invite could not be joined: %', v;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Snakes invite could not be joined: %', v;
   END IF;
   -- pg_temp.roll raises unless the roll answers ok (never NOT_FOUND).
   PERFORM pg_temp.roll(sid, '00000000-0000-0000-0000-0000000c3a02');
 END $$;
 
--- 11 Word Hunt through the generic invite has its puzzle.
+-- 12 Word Hunt through the generic invite has its puzzle.
 DO $$
 DECLARE sid uuid; v jsonb;
 BEGIN
@@ -532,50 +663,143 @@ BEGIN
                                  'word_hunt', 'c3-inv-hunt');
   PERFORM pg_temp.act(NULL);
   IF v ? 'error' OR (v->>'existing')::boolean IS DISTINCT FROM false OR NOT (v ? 'session_id') THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Word Hunt invite answered %', v;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (12): the generic Word Hunt invite answered %', v;
   END IF;
   sid := (v->>'session_id')::uuid;
   IF NOT EXISTS (SELECT 1 FROM public.word_hunt_puzzles WHERE session_id = sid) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Word Hunt invite has no puzzle';
+    RAISE EXCEPTION 'CONTRACT VIOLATED (12): the generic Word Hunt invite has no puzzle';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.messages WHERE game_session_id = sid)
      OR NOT EXISTS (SELECT 1 FROM public.scheduled_notifications
                      WHERE metadata->>'type' = 'game_invite' AND metadata->>'session_id' = sid::text) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (11): the generic Word Hunt invite lost its chat card or its push';
+    RAISE EXCEPTION 'CONTRACT VIOLATED (12): the generic Word Hunt invite lost its chat card or its push';
   END IF;
 END $$;
 
--- 12 The same key again is the same game; the same key for another game is refused.
+-- 13 The same key again is the same game; the same key for another game is refused.
 DO $$
 DECLARE sid uuid; v jsonb; t text;
 BEGIN
   sid := (SELECT session_id FROM public.session_idempotency_keys WHERE key = 'c3-inv-hunt');
-  IF sid IS NULL THEN RAISE EXCEPTION 'fixture (12): block 11 kept no key'; END IF;
+  IF sid IS NULL THEN RAISE EXCEPTION 'fixture (13): block 12 kept no key'; END IF;
   PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
   v := public.game_invite_create('00000000-0000-0000-0000-0000000c3ae1',
                                  'word_hunt', 'c3-inv-hunt');
   IF v IS DISTINCT FROM jsonb_build_object('session_id', sid, 'existing', true) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (12): the same key again answered %', v;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (13): the same key again answered %', v;
+  END IF;
+  sid := (SELECT session_id FROM public.session_idempotency_keys WHERE key = 'c3-inv-snakes');
+  IF sid IS NULL THEN RAISE EXCEPTION 'fixture (13): block 11 kept no key'; END IF;
+  v := public.game_invite_create('00000000-0000-0000-0000-0000000c3ae1',
+                                 'snakes_and_ladders', 'c3-inv-snakes');
+  IF v IS DISTINCT FROM jsonb_build_object('session_id', sid, 'existing', true) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (13): the same Snakes key again answered %', v;
   END IF;
   FOREACH t IN ARRAY ARRAY['snakes_and_ladders', 'mirror'] LOOP
     v := public.game_invite_create('00000000-0000-0000-0000-0000000c3ae1', t, 'c3-inv-hunt');
     IF NOT (v ? 'error') THEN
-      RAISE EXCEPTION 'CONTRACT VIOLATED (12): the Word Hunt key made a % game: %', t, v;
+      RAISE EXCEPTION 'CONTRACT VIOLATED (13): the Word Hunt key made a % game: %', t, v;
     END IF;
   END LOOP;
   v := public.game_invite_create('00000000-0000-0000-0000-0000000c3ae1', 'word_hunt', 'c3-inv-snakes');
   PERFORM pg_temp.act(NULL);
   IF NOT (v ? 'error') THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (12): the Snakes key made a Word Hunt: %', v;
+    RAISE EXCEPTION 'CONTRACT VIOLATED (13): the Snakes key made a Word Hunt: %', v;
   END IF;
 END $$;
 
--- 13 Both games are still allowed through the generic invite.
+-- 14 Both games are still allowed through the generic invite.
 DO $$
 BEGIN
   IF NOT public.game_invite_type_allowed('snakes_and_ladders')
      OR NOT public.game_invite_type_allowed('word_hunt') THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (13): the allowlist changed';
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): the allowlist changed';
+  END IF;
+END $$;
+
+
+-- 15 The generic invite's own checks still come first for both games: a tone
+--    it does not take is INVALID_INPUT and makes nothing (the block that
+--    hands the two games to their own create sits after them).
+DO $$
+DECLARE v jsonb; t text; n_before int;
+BEGIN
+  PERFORM pg_temp.fresh();
+  n_before := (SELECT count(*) FROM public.game_sessions
+                WHERE relationship_id = '00000000-0000-0000-0000-0000000c3ae1');
+  PERFORM pg_temp.act('00000000-0000-0000-0000-0000000c3a01');
+  FOREACH t IN ARRAY ARRAY['snakes_and_ladders', 'word_hunt'] LOOP
+    v := public.game_invite_create('00000000-0000-0000-0000-0000000c3ae1', t,
+                                   'c3-inv-bad-tone-' || t, 'x');
+    IF v->>'code' IS DISTINCT FROM 'INVALID_INPUT' THEN
+      RAISE EXCEPTION 'CONTRACT VIOLATED (15): % with a tone it does not take answered %', t, v;
+    END IF;
+  END LOOP;
+  PERFORM pg_temp.act(NULL);
+  IF (SELECT count(*) FROM public.game_sessions
+       WHERE relationship_id = '00000000-0000-0000-0000-0000000c3ae1') <> n_before
+     OR EXISTS (SELECT 1 FROM public.session_idempotency_keys WHERE key LIKE 'c3-inv-bad-tone-%') THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (15): a refused invite made a game';
+  END IF;
+END $$;
+
+-- 16 Through the generic invite, neither game can be made by an outsider, in
+--    a paused couple or in an archived chat; nothing is created.
+INSERT INTO auth.users(id) VALUES
+  ('00000000-0000-0000-0000-0000000c3a04'),
+  ('00000000-0000-0000-0000-0000000c3a05'),
+  ('00000000-0000-0000-0000-0000000c3a06'),
+  ('00000000-0000-0000-0000-0000000c3a07') ON CONFLICT DO NOTHING;
+INSERT INTO public.users(id, phone, display_name) VALUES
+  ('00000000-0000-0000-0000-0000000c3a04', '+15554553004', 'RulesPausedA'),
+  ('00000000-0000-0000-0000-0000000c3a05', '+15554553005', 'RulesPausedB'),
+  ('00000000-0000-0000-0000-0000000c3a06', '+15554553006', 'RulesArchivedA'),
+  ('00000000-0000-0000-0000-0000000c3a07', '+15554553007', 'RulesArchivedB')
+  ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.relationships(id, user_a, user_b, status) VALUES
+  ('00000000-0000-0000-0000-0000000c3ae2',
+   '00000000-0000-0000-0000-0000000c3a04', '00000000-0000-0000-0000-0000000c3a05', 'paused')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.relationships(id, user_a, user_b, status, chat_archived_at) VALUES
+  ('00000000-0000-0000-0000-0000000c3ae3',
+   '00000000-0000-0000-0000-0000000c3a06', '00000000-0000-0000-0000-0000000c3a07', 'active', now())
+ON CONFLICT (id) DO NOTHING;
+
+DO $$
+DECLARE v jsonb; t text; c record; n_before int;
+BEGIN
+  IF (SELECT status FROM public.relationships WHERE id = '00000000-0000-0000-0000-0000000c3ae2') <> 'paused'
+     OR (SELECT chat_archived_at FROM public.relationships WHERE id = '00000000-0000-0000-0000-0000000c3ae3') IS NULL THEN
+    RAISE EXCEPTION 'fixture (16): the paused couple or the archived chat is not there';
+  END IF;
+  PERFORM pg_temp.fresh();
+  n_before := (SELECT count(*) FROM public.game_sessions
+                WHERE relationship_id IN ('00000000-0000-0000-0000-0000000c3ae1',
+                                          '00000000-0000-0000-0000-0000000c3ae2',
+                                          '00000000-0000-0000-0000-0000000c3ae3'));
+  FOR c IN SELECT * FROM (VALUES
+      ('outsider', '00000000-0000-0000-0000-0000000c3a03'::uuid, '00000000-0000-0000-0000-0000000c3ae1'::uuid),
+      ('paused',   '00000000-0000-0000-0000-0000000c3a04'::uuid, '00000000-0000-0000-0000-0000000c3ae2'::uuid),
+      ('archived', '00000000-0000-0000-0000-0000000c3a06'::uuid, '00000000-0000-0000-0000-0000000c3ae3'::uuid)
+    ) x(who, caller, rel) LOOP
+    FOREACH t IN ARRAY ARRAY['snakes_and_ladders', 'word_hunt'] LOOP
+      PERFORM pg_temp.act(c.caller);
+      v := public.game_invite_create(c.rel, t, 'c3-inv-' || c.who || '-' || t);
+      PERFORM pg_temp.act(NULL);
+      IF v->>'code' IS DISTINCT FROM 'FORBIDDEN' THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED (16): % made a % game: %', c.who, t, v;
+      END IF;
+    END LOOP;
+  END LOOP;
+  IF (SELECT count(*) FROM public.game_sessions
+       WHERE relationship_id IN ('00000000-0000-0000-0000-0000000c3ae1',
+                                 '00000000-0000-0000-0000-0000000c3ae2',
+                                 '00000000-0000-0000-0000-0000000c3ae3')) <> n_before
+     OR EXISTS (SELECT 1 FROM public.session_idempotency_keys
+                 WHERE key IN ('c3-inv-outsider-snakes_and_ladders', 'c3-inv-outsider-word_hunt',
+                               'c3-inv-paused-snakes_and_ladders', 'c3-inv-paused-word_hunt',
+                               'c3-inv-archived-snakes_and_ladders', 'c3-inv-archived-word_hunt')) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (16): a refused invite made a game';
   END IF;
 END $$;
 

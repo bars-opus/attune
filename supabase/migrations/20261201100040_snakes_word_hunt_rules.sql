@@ -1,6 +1,6 @@
--- Snakes and Ladders ends only the game it was asked about; a Word Hunt
--- nobody has started can be left; a generic invitation has its board or its
--- puzzle.
+-- Snakes and Ladders and Word Hunt end only the game they were asked about;
+-- a Word Hunt nobody has started can be ended; a generic invitation has its
+-- board or its puzzle.
 --
 -- WHAT WAS WRONG.
 --   1. snakes_decline_session (20260935110000:253-292) abandons a Snakes and
@@ -10,15 +10,22 @@
 --      joined.
 --   2. word_hunt_decline_session (20260936190000:30-89) refuses every
 --      session that is not an invitation, so an accepted Word Hunt nobody
---      has started cannot be left: it lapses a day later.
+--      has started cannot be ended: it lapses a day later.
 --   3. game_invite_create (20260937140000:80-212) inserts a bare session row
 --      for every allowed type: a Snakes and Ladders game with no board (its
 --      first roll answers NOT_FOUND) and a Word Hunt with no puzzle.
 --
+-- Both ends take the state the caller's screen was drawn for and end the
+-- game under the session's row lock only if it is still in that state. The
+-- old functions are NOT changed and stay for the old app (trap 3: a changed
+-- contract gets a new name, never a second overload). An earlier draft of
+-- this file restated word_hunt_decline_session to accept an active hunt
+-- with no attempt; that let the old app's Cancel invitation, crossing the
+-- partner's Join, end the hunt the partner had just joined. It is not
+-- restated: its definition is the one 20260936190000 left.
+--
 -- 1. public.snakes_end_session(p_session_id uuid, p_expected_status text) --
---    NEW. The caller names the state its screen was drawn for ('invited' for
---    Cancel invitation and Not now, 'active' for Leave game); under the
---    session's row lock the game is ended only if it is still in that state.
+--    NEW. 'invited' for Cancel invitation and Not now, 'active' for Leave game.
 --      {ok: true, existing: false}  ended: abandoned, abandon_reason
 --                                   'user_initiated', no turn
 --      {ok: true, existing: true}   it was already abandoned (one end is one end)
@@ -28,47 +35,49 @@
 --      INVALID_INPUT                p_expected_status is not 'invited' or 'active'
 --      UNAUTHORIZED, NOT_FOUND (no such Snakes and Ladders game), FORBIDDEN
 --    snakes_error(text) is not restated: STATE_CHANGED is not one of its
---    codes and answers its fallback sentence, which no app shows.
---    snakes_decline_session is NOT changed and stays for the old app (trap
---    3: a changed contract gets a new name, never a second overload).
+--    codes; it keeps the code and answers its fallback sentence, which no
+--    app shows. snakes_decline_session is NOT changed.
 --
--- 2. public.word_hunt_decline_session(uuid) -- RESTATED from its last (and
---    only later) definition, 20260936190000_word_hunt_review_fixes.sql lines
---    30-89. Grants: 20260936190000 lines 281-282, repeated below; no later
---    migration changed them (checked on the database: authenticated may
---    execute, anon and PUBLIC may not). It is not a wrapped read function (no
---    __ungated twin) and no second overload is made: the signature is the
---    same. The diff is one condition replaced:
---      diff <(sed -n '30,89p' 20260936190000_word_hunt_review_fixes.sql) \
---           <(sed -n '215,277p' this file)
---      41c41,44
---      <   IF v_session.status <> 'invited' THEN
---      ---
---      >   IF v_session.status <> 'invited'
---      >      AND (v_session.status <> 'active'
---      >           OR EXISTS (SELECT 1 FROM public.word_hunt_attempts a
---      >                       WHERE a.session_id = p_session_id)) THEN
---    Everything else is identical: the checks, the idempotent answer for an
---    abandoned or completed hunt, the defensive attempt sweep, the abandon
---    with COALESCE(abandon_reason, 'user_initiated'), the reply. The comment
---    above the condition is kept word for word; it still holds for a hunt
---    either partner has started.
---    Why it is safe: word_hunt_start takes the session's row lock before it
---    inserts an attempt (20260936210000:198-250), and the decline takes the
---    same lock first, so "active with no attempt row" is decided under the
---    lock. Once either partner has an attempt row -- in progress or over --
---    the decline is refused as before (the griefing case of 20260936190000:
---    9-27: nobody may end a hunt the other is in, and be handed the answer).
---    An abandoned hunt shows its placement to both: here nobody had looked.
+-- 2. public.word_hunt_end_session(p_session_id uuid, p_expected_status text) --
+--    NEW. 'invited' for Cancel invitation and Not now, 'active' for End hunt
+--    on the Start step. It makes the checks word_hunt_decline_session makes,
+--    in its order (the caller; the session, locked; the couple), then:
+--      {ok: true, existing: true}   the hunt is already abandoned or
+--                                   completed -- exactly what the old
+--                                   decline answers for a hunt that is over
+--      STATE_CHANGED                its status is not the one expected;
+--                                   nothing is written
+--      GAME_IN_PROGRESS             expected 'active', and either partner has
+--                                   an attempt row (in progress or over): the
+--                                   griefing case of 20260936190000:9-27
+--                                   stays closed -- nobody may end a hunt the
+--                                   other is in, and be handed the answer
+--      {ok: true, existing: false}  ended, with the old decline's writes: any
+--                                   in-progress attempt closed (none can
+--                                   exist here; kept as the decline keeps
+--                                   it), the session abandoned, abandoned_at,
+--                                   COALESCE(abandon_reason, 'user_initiated'),
+--                                   no turn
+--      INVALID_INPUT, UNAUTHORIZED, NOT_FOUND (no such Word Hunt), FORBIDDEN
+--    word_hunt_error(text) is not restated: for STATE_CHANGED, a code it does
+--    not know, it answers {"code": "STATE_CHANGED", "error": true, "message":
+--    "Something went wrong. Please try again."} -- the code survives.
+--    Why "no attempt row" is safe to decide here: word_hunt_start takes the
+--    session's row lock before it inserts an attempt (20260936210000:198-250,
+--    the only insert into word_hunt_attempts), and this function takes the
+--    same lock first, so the EXISTS (a new statement, after the lock) sees
+--    every committed attempt. An abandoned hunt shows its placement to both:
+--    here nobody had looked. word_hunt_decline_session is NOT changed.
 --
 -- 3. public.game_invite_create(uuid, text, text, text) -- RESTATED from its
 --    last definition, 20260937140000_game_invite_36q_rounds.sql lines
 --    80-212. Grants: 20260937140000 lines 214-217, repeated below; no later
---    migration changed them (checked on the database as above). Not a wrapped
---    function; same signature, no second overload. The diff is one block
---    added, after the INVALID_INPUT block and before the relationship check:
+--    migration changed them (checked on the database: authenticated may
+--    execute, anon and PUBLIC may not). Not a wrapped function (no __ungated
+--    twin); same signature, no second overload. The diff is one block added,
+--    after the INVALID_INPUT block and before the relationship check:
 --      diff <(sed -n '80,212p' 20260937140000_game_invite_36q_rounds.sql) \
---           <(sed -n '286,427p' this file)
+--           <(sed -n '307,448p' this file)
 --      37a38,46
 --      >   -- Snakes and Ladders and Word Hunt are made by their own create, with
 --      >   -- its board or its puzzle (20261201100040).
@@ -122,32 +131,37 @@
 --     same row FOR NO KEY UPDATE -- already held -- then cancels Q) and
 --     resurface_game_message (M): S -> Q -> M, as every session update.
 --     A refused end writes nothing and fires nothing.
---   word_hunt_decline_session: unchanged order -- the session row FOR UPDATE
---     first; the relationship and, new, word_hunt_attempts are plain reads
---     after it (the EXISTS takes no lock); the attempt sweep, then the
---     session UPDATE: S -> attempts -> Q -> M, as word_hunt_start (S, then
---     the attempt insert).
+--   word_hunt_end_session: the session row FOR UPDATE is its first lock; the
+--     relationship and word_hunt_attempts are plain reads after it (the
+--     EXISTS takes no lock); then the attempt sweep (no rows) and the session
+--     UPDATE with the same triggers: S -> attempts -> Q -> M, the order of
+--     word_hunt_start (S, then the attempt insert) and of the old decline.
 --   game_invite_create: nothing before the new block takes a lock; the
 --     delegated create takes the couple's advisory lock (and Snakes' key
 --     lock) before any row: its expiry sweep updates stale sessions (each S
 --     -> Q -> M), then the new session row is inserted (notify_game_invite
 --     inserts Q, post_game_message inserts M), then the key. Other types:
 --     unchanged.
--- No trigger is added by this file.
+-- No trigger is added by this file. In a couple that is not active, an end's
+-- UPDATE raises lifecycle:not_active from aa_game_write_guard, as the old
+-- declines' do.
 --
 -- OLD APP, NEW SERVER; NEW APP, OLD SERVER.
 --   snakes_end_session: the old app does not call it; snakes_decline_session
---     answers as before. The new app (Task 10) on an old server finds it
---     missing and sends the old decline after its read, as today.
---   word_hunt_decline_session: the old app sends it only for an invitation:
---     unchanged. The new app's End hunt on Start against an old server is
---     refused GAME_IN_PROGRESS: Task 11 says "This hunt could not be ended.
---     It may already have begun."
+--     is unchanged. The new app (Task 10) on an old server finds it missing
+--     and sends the old decline after its read, as today.
+--   word_hunt_end_session: the old app does not call it;
+--     word_hunt_decline_session is unchanged (the old app's Cancel invitation
+--     answers exactly as before, GAME_IN_PROGRESS across a Join included).
+--     The new app (Task 11) on an old server finds it missing and falls back
+--     to the old decline: End hunt on Start is then refused GAME_IN_PROGRESS
+--     and says "This hunt could not be ended. It may already have begun."
 --   game_invite_create: nothing in either app calls it for these two games
 --     (the chat composer is unreachable).
 --
 -- Pinned by supabase/tests/snakes_word_hunt_rules_contracts.sql and the race
--- script supabase/tests/snakes_end_concurrent_test.sh.
+-- scripts supabase/tests/snakes_end_concurrent_test.sh and
+-- supabase/tests/word_hunt_end_concurrent_test.sh.
 
 -- ---------------------------------------------------------------------
 -- 1. Snakes and Ladders: end the game it was asked about, or nothing.
@@ -209,10 +223,9 @@ REVOKE ALL ON FUNCTION public.snakes_end_session(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.snakes_end_session(uuid, text) TO authenticated;
 
 -- ---------------------------------------------------------------------
--- 2. Word Hunt: an accepted hunt nobody has started can be left.
---    Restated from 20260936190000:30-89; the diff is in the header.
+-- 2. Word Hunt: end the hunt it was asked about, or nothing.
 -- ---------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.word_hunt_decline_session(p_session_id uuid)
+CREATE FUNCTION public.word_hunt_end_session(p_session_id uuid, p_expected_status text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -227,10 +240,15 @@ BEGIN
   IF v_user IS NULL THEN
     RETURN public.word_hunt_error('UNAUTHORIZED');
   END IF;
+  IF p_expected_status IS NULL OR p_expected_status NOT IN ('invited', 'active') THEN
+    RETURN public.word_hunt_error('INVALID_INPUT');
+  END IF;
 
+  -- The session's row first: the lock word_hunt_start takes before it
+  -- inserts an attempt, so "no attempt row" below is decided under it.
   SELECT * INTO v_session FROM public.game_sessions
-  WHERE id = p_session_id AND game_type = 'word_hunt'
-  FOR UPDATE;
+   WHERE id = p_session_id AND game_type = 'word_hunt'
+   FOR UPDATE;
   IF NOT FOUND THEN
     RETURN public.word_hunt_error('NOT_FOUND');
   END IF;
@@ -238,29 +256,32 @@ BEGIN
   v_now := clock_timestamp();
 
   SELECT * INTO v_rel FROM public.relationships
-  WHERE id = v_session.relationship_id;
+   WHERE id = v_session.relationship_id;
   IF NOT FOUND OR (v_rel.user_a <> v_user AND v_rel.user_b <> v_user) THEN
     RETURN public.word_hunt_error('FORBIDDEN');
   END IF;
 
-  -- Idempotent: declining twice is one decline.
+  -- A hunt that is over: one end is one end (as word_hunt_decline_session).
   IF v_session.status IN ('abandoned', 'completed') THEN
     RETURN jsonb_build_object('ok', true, 'existing', true);
   END IF;
 
-  -- THE FIX. An active session is a game two people agreed to play.
-  -- Either partner may still walk away from their own attempt --
-  -- word_hunt_give_up exists for exactly that, and it ends only the
-  -- caller's attempt while leaving the partner's alone.
-  IF v_session.status <> 'invited'
-     AND (v_session.status <> 'active'
-          OR EXISTS (SELECT 1 FROM public.word_hunt_attempts a
-                      WHERE a.session_id = p_session_id)) THEN
+  -- The hunt moved on between the caller's read and this write: the
+  -- partner joined, or it was not joined yet.
+  IF v_session.status <> p_expected_status THEN
+    RETURN public.word_hunt_error('STATE_CHANGED');
+  END IF;
+
+  -- Once either partner has an attempt row, in progress or over, the hunt
+  -- is not one person's to end (20260936190000:9-27).
+  IF p_expected_status = 'active' AND EXISTS (
+       SELECT 1 FROM public.word_hunt_attempts a
+        WHERE a.session_id = p_session_id) THEN
     RETURN public.word_hunt_error('GAME_IN_PROGRESS');
   END IF;
 
-  -- An invitation has no attempts behind it, so there is nothing to
-  -- close. Left as a defensive sweep in case a future path creates one.
+  -- The old decline's writes, unchanged. No attempt can be in progress
+  -- here; the sweep is kept as the decline keeps it.
   UPDATE public.word_hunt_attempts
      SET status = 'timed_out',
          finished_at = GREATEST(v_now, started_at)
@@ -276,8 +297,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.word_hunt_decline_session(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.word_hunt_decline_session(uuid) TO authenticated;
+REVOKE ALL ON FUNCTION public.word_hunt_end_session(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.word_hunt_end_session(uuid, text) TO authenticated;
 
 -- ---------------------------------------------------------------------
 -- 3. The generic invite: Snakes and Ladders and Word Hunt by their own create.

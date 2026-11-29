@@ -13,6 +13,9 @@
 #          snakes_roll_die makes it) is in flight when
 #          snakes_end_session(.., 'active') runs: the end waits, then answers
 #          STATE_CHANGED; the game is completed with its winner.
+#  Case F: two ends at once on one active game (a's holds the row, b's
+#          waits on it): a's answers existing false, b's existing true; the
+#          game is abandoned once, at a's time, by its user.
 #
 # Every interleaving is decided by a lock, never by a sleep: the first
 # transaction, once it holds the session row, queues behind an advisory lock
@@ -28,7 +31,7 @@
 #   it: after its wait, the old decline's FOR UPDATE reads the committed row
 #   (completed) and its own guard answers {ok, existing: true}, so a finished
 #   game is never abandoned; case C then checks only the game, not the answer.
-# CASES picks the cases to run (default "A B C").
+# CASES picks the cases to run (default "A B C F").
 #
 # Usage: ATTUNE_TEST_DB=<db> supabase/tests/snakes_end_concurrent_test.sh
 #   (default attune_test). Fixture rows are committed (another connection has
@@ -38,7 +41,7 @@ set -euo pipefail
 export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 DB="${ATTUNE_TEST_DB:-attune_test}"
 FN="${SNAKES_END_FN:-public.snakes_end_session}"
-CASES="${CASES:-A B C}"
+CASES="${CASES:-A B C F}"
 
 A="00000000-0000-0000-0000-0000005e0da1"
 B="00000000-0000-0000-0000-0000005e0db1"
@@ -223,6 +226,30 @@ SELECT pg_advisory_xact_lock(703);" >"$OUT/c_win" 2>&1 & PW=$!
     [ "$(field "$SES" status)" = "completed" ] || fail "case C: the finished game is $(field "$SES" status), not completed"
     [ "$(field "$SES" winner_user_id)" = "$B" ] || fail "case C: the finished game lost its winner"
     echo "snakes_end_concurrent: case C PASS"
+    clear_out
+    ;;
+  F)
+    # ---- Case F: two ends at once; a's holds the row, b's waits on it.
+    SES=$(fresh active)
+    gate 704 "$(waiting end_b)" || fail "case F: the gate never closed"
+    player end_a "$A" "$(end_sql "$SES" active)
+SELECT 'at ' || now()::text;
+SELECT pg_advisory_xact_lock(704);" >"$OUT/f_end_a" 2>&1 & PA=$!
+    wait_blocked end_a || fail "case F: a's end never got under way"
+    player end_b "$B" "$(end_sql "$SES" active)" >"$OUT/f_end_b" 2>&1 & PB=$!
+    wait $GATE || fail "case F: the gate errored"
+    wait $PA || fail "case F: a's end errored"
+    wait $PB || fail "case F: b's end errored"
+    clean_out "case F"
+    grep -q '"existing": false' "$OUT/f_end_a" || fail "case F: the first end did not end the game"
+    grep -q '"existing": true' "$OUT/f_end_b" || fail "case F: the second end did not answer existing true"
+    [ "$(field "$SES" status)" = "abandoned" ] || fail "case F: the game is $(field "$SES" status), not abandoned"
+    [ "at $(field "$SES" abandoned_at)" = "$(grep '^at ' "$OUT/f_end_a")" ] \
+      || fail "case F: the game was abandoned again, not once at the first end's time"
+    if [ "$FN" = public.snakes_end_session ]; then
+      [ "$(field "$SES" abandon_reason)" = "user_initiated" ] || fail "case F: the end wrote no reason"
+    fi
+    echo "snakes_end_concurrent: case F PASS"
     clear_out
     ;;
   *) fail "unknown case $CASE" ;;
