@@ -521,11 +521,14 @@ class FakeSnakesGateway implements SnakesGateway {
     _failures[name] = (error: error, applied: applied);
   }
 
+  /// Throws when a hold or a failure was set and never used, or a die was
+  /// queued and never rolled: the call the test meant to stand in for, or
+  /// the roll it meant to happen, never did.
   void verifyAllUsed() {
-    if (_holds.isEmpty && _failures.isEmpty) return;
+    if (_holds.isEmpty && _failures.isEmpty && dice.isEmpty) return;
     throw StateError(
       'Never used: holds ${_holds.keys.toList()}, '
-      'failures ${_failures.keys.toList()}.',
+      'failures ${_failures.keys.toList()}, dice $dice.',
     );
   }
 
@@ -880,7 +883,8 @@ class _NoClient extends Fake implements SupabaseClient {}
 /// switch account); the couple ([FakeSnakesGateway.coupleOf], failing while
 /// [FakeSnakesGateway.coupleReadsFail]); the partner's name ([partnerName]
 /// for anyone); the past games ([FakeSnakesGateway.completedOf], limited);
-/// the wait (recorded in [FakeSnakesGateway.waits], instant); and the live
+/// the wait (recorded in [FakeSnakesGateway.waits], instant, and moving
+/// the server's clock by the time waited); and the live
 /// stream of every session, through [live] when given.
 ///
 /// Does NOT override snakesReadingProvider or snakesStandingProvider: their
@@ -915,7 +919,10 @@ List<Override> snakesOverrides({
       return gateway.completedOf(relationshipId).take(limit).toList();
     }),
     snakesWaitProvider.overrideWithValue((duration) async {
+      // The time waited passes on the server too: the limiter's second is
+      // over after the app's 1,100 ms, as it is for the real one.
       gateway.waits.add(duration);
+      gateway.now += duration;
     }),
     if (live != null) live.override,
   ];

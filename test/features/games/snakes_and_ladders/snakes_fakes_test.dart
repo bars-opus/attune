@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/snakes_fakes.dart';
@@ -641,6 +643,32 @@ void main() {
     },
   );
 
+  // final:414-421: one roll a second per player, counted on the server's
+  // clock; the app's wait moves that clock (snakesOverrides).
+  test('the limiter refuses within the second, and is waited out', () async {
+    final gateway = FakeSnakesGateway(
+      game: const SnakesFacts().after(
+        [3, 4],
+        startAt: const Duration(milliseconds: -500),
+        spacing: const Duration(milliseconds: 400),
+      ),
+    )..dice.add(2);
+    final c = ProviderContainer(overrides: snakesOverrides(gateway: gateway));
+    addTearDown(c.dispose);
+    expect(
+      await refusal(() => gateway.rollDie(sessionId: 's1', roundNumber: 3)),
+      'RATE_LIMITED',
+    );
+    expect(gateway.dice, [2]);
+    await c.read(snakesWaitProvider)(const Duration(milliseconds: 1100));
+    expect(gateway.now, const Duration(milliseconds: 1100));
+    expect(gateway.waits, [const Duration(milliseconds: 1100)]);
+    final reply = await gateway.rollDie(sessionId: 's1', roundNumber: 3);
+    expect(reply.turn.roundNumber, 3);
+    expect(reply.existing, isFalse);
+    gateway.verifyAllUsed();
+  });
+
   test('a hold or a failure set twice, or never used, is reported', () async {
     final gateway = FakeSnakesGateway();
     final held = Completer<void>();
@@ -682,6 +710,12 @@ void main() {
     await gateway.declineSession('s1');
     slow.complete();
     expect((await asked).status, 'active');
+    gateway.verifyAllUsed();
+
+    // A die queued and never rolled is reported too.
+    gateway.dice.add(5);
+    expect(gateway.verifyAllUsed, throwsStateError);
+    gateway.dice.clear();
     gateway.verifyAllUsed();
   });
 }

@@ -292,6 +292,19 @@ SnakesSession snakesFold(SnakesSession current, SnakesRollReply reply) {
   );
 }
 
+/// [reply] would walk the game backwards from [current]: a game over that
+/// it shows open, a game in play that it shows as an invitation, or an
+/// older newest roll than the read holds.
+bool snakesReplyIsBehind(SnakesSession current, SnakesSession reply) {
+  bool over(SnakesSession session) =>
+      session.status == 'completed' || session.status == 'abandoned';
+  if (over(current) && !over(reply)) return true;
+  if (current.status == 'active' && reply.status == 'invited') return true;
+  final held = snakesNewestRoll(current)?.roundNumber ?? 0;
+  final handed = snakesNewestRoll(reply)?.roundNumber ?? 0;
+  return handed < held;
+}
+
 const Set<String> _news = {
   'NOT_YOUR_TURN',
   'GAME_OVER',
@@ -397,6 +410,9 @@ String snakesHeadline(SnakesReading reading, {String? partnerName}) {
 
 /// What a move did, built from the server's fields alone: the first row of
 /// the plan's table that holds. [mine]: the viewer made it.
+///
+/// Screens call [snakesTurnSentence], which decides [mine] from the reading
+/// (`turn.playerId == reading.viewerId`), rather than each deciding it.
 String snakesMoveSentence(
   SnakesTurn turn, {
   required bool mine,
@@ -422,4 +438,23 @@ String snakesMoveSentence(
     SnakesMovement.snake => SnakesStrings.movedSlid(who, n, m),
     _ => SnakesStrings.movedTo(who, n, m),
   };
+}
+
+/// [snakesMoveSentence] for [turn] as [reading]'s viewer sees it: mine when
+/// the viewer made it. Only for a member of the game (asserted).
+String snakesTurnSentence(
+  SnakesReading reading,
+  SnakesTurn turn, {
+  String? partnerName,
+}) {
+  final session = reading.session;
+  assert(
+    session != null && snakesIsMember(session, reading.viewerId),
+    'Only a member of the game is told what a move did.',
+  );
+  return snakesMoveSentence(
+    turn,
+    mine: turn.playerId == reading.viewerId,
+    partnerName: partnerName,
+  );
 }

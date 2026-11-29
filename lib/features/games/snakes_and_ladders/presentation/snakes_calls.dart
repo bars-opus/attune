@@ -130,8 +130,10 @@ class _SnakesReplies {
   /// Sessions with a read-again waiting on the read in flight.
   final Set<String> followUps = {};
 
-  /// The round of each session the server last refused as news.
-  final Map<String, int> refusedRound = {};
+  /// The round of each session the server last refused as news, and the
+  /// reading the roll was asked from. A second refusal of that round counts
+  /// only from another reading: a read landed in between (decision 33).
+  final Map<String, ({int round, SnakesReading from})> refused = {};
 
   void track(String sessionId, Future<SnakesReading> asking) {
     final settled = asking.then<void>((_) {}, onError: (Object _) {});
@@ -195,9 +197,10 @@ Future<SnakesReading> _askForGame(
 }
 
 /// A write of the player's worked. The gate is told first. With [reply]: it
-/// becomes the read's value at once, with no call; and when a read was in
-/// flight, one more read follows it. Without: the game is read again. The
-/// standing is dropped either way.
+/// becomes the read's value at once, with no call -- unless the read already
+/// shows a later state (snakesReplyIsBehind), when the game is read again
+/// instead; and when a read was in flight, one more read follows the reply.
+/// Without: the game is read again. The standing is dropped either way.
 ///
 /// Through the container: by the time a write comes back the screen that
 /// made it may be gone.
@@ -207,7 +210,13 @@ void snakesWriteLanded(
   SnakesReading? reply,
 }) {
   final read = snakesReadingProvider(sessionId);
-  if (reply == null) {
+  final replySession = reply?.session;
+  final current = _heldReading(container, sessionId);
+  final currentSession = current?.session;
+  if (reply == null ||
+      (currentSession != null &&
+          replySession != null &&
+          snakesReplyIsBehind(currentSession, replySession))) {
     gameWriteLanded(container, sessionId, [read]);
     container.invalidate(snakesStandingProvider);
     return;
@@ -288,7 +297,14 @@ SnakesReading? _heldReading(ProviderContainer container, String sessionId) {
 ///
 /// - A lost reply (anything thrown that is not a SnakesApiError, a
 ///   malformed reply included) is looked up by sending the same round once
-///   more: the server answers its stored roll (existing) or makes it.
+///   more: the server answers its stored roll (existing) or makes it. Lost
+///   twice, it fails in place -- unless the second was a reply that could
+///   not be read (a FormatException): the server answered, so it may have
+///   rolled. Then nothing is folded and the game is read again: rereading,
+///   the roll shown from the server's state if it was made.
+/// - A news refusal counts towards "cannot move" a second time only when a
+///   read has landed since the first (another reading than the first was
+///   asked from).
 /// - RATE_LIMITED is waited out (SnakesTiming.limiterWait) and sent again,
 ///   SnakesTiming.limiterResends times at most.
 /// - A refusal that is news (snakesRefusalIsNews) is no failure: marked and
@@ -333,6 +349,15 @@ Future<SnakesRollOutcome> rollSnakesDie(
       }
       refusal = error;
       break;
+    } on FormatException {
+      if (lost < 1) {
+        lost++;
+        continue;
+      }
+      // The server answered twice in a shape that cannot be read: it may
+      // have rolled. Never a failure line over a roll that was made.
+      snakesWriteLanded(container, sessionId);
+      return SnakesRollOutcome.rereading;
     } catch (_) {
       if (lost < 1) {
         lost++;
@@ -344,8 +369,12 @@ Future<SnakesRollOutcome> rollSnakesDie(
 
   if (refusal != null) {
     if (!snakesRefusalIsNews(refusal.code)) throw refusal;
-    final again = replies.refusedRound[sessionId] == round;
-    replies.refusedRound[sessionId] = round;
+    final before = replies.refused[sessionId];
+    final again =
+        before != null &&
+        before.round == round &&
+        !identical(before.from, reading);
+    replies.refused[sessionId] = (round: round, from: reading);
     if (refusal.code == 'NOT_FOUND' || again) {
       container.read(snakesNotSetUpProvider(sessionId).notifier).state = true;
     }
@@ -493,7 +522,9 @@ final snakesPastGamesProvider =
 ///
 /// The couple, then the open game (get_active_snakes_session, which also
 /// expires stale games), then the newest completed game. The open game's
-/// reading carries who was signed in as it was asked for. The server's
+/// reading is stamped with [account], the one the standing is for: the
+/// payload is the same for either partner, so a standing kept for one
+/// account never names another's side (a non-member is FORBIDDEN). The server's
 /// FORBIDDEN means the couple kept is stale: it is read again once, and a
 /// different couple is carried on with; otherwise no couple. A past-games
 /// read that fails leaves [SnakesStanding.lastFinishedId] null.
@@ -508,11 +539,9 @@ final snakesStandingProvider = FutureProvider.family<SnakesStanding, String?>((
   );
   if (couple == null) return const SnakesStanding();
   final gateway = ref.read(snakesGatewayProvider);
-  final signedInNow = ref.read(snakesSignedInNowProvider);
   final readPast = ref.read(snakesPastGamesReaderProvider);
 
   SnakesSession? open;
-  var viewer = signedInNow() ?? '';
   try {
     open = await gateway.getActiveSession(couple.relationshipId);
   } on SnakesApiError catch (error) {
@@ -526,7 +555,6 @@ final snakesStandingProvider = FutureProvider.family<SnakesStanding, String?>((
     );
     if (again == null || again == couple) return const SnakesStanding();
     couple = again;
-    viewer = signedInNow() ?? '';
     try {
       open = await gateway.getActiveSession(couple.relationshipId);
     } on SnakesApiError catch (error) {
@@ -536,7 +564,7 @@ final snakesStandingProvider = FutureProvider.family<SnakesStanding, String?>((
     }
   }
   final reading =
-      open == null ? null : SnakesReading(session: open, viewerId: viewer);
+      open == null ? null : SnakesReading(session: open, viewerId: account);
 
   String? lastFinishedId;
   try {

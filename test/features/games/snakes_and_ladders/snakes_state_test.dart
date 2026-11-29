@@ -393,6 +393,38 @@ void main() {
       );
     });
 
+    test('a reply behind the read would walk the game backwards', () {
+      final two = snakesSession(const SnakesFacts().after([3, 4]));
+      final one = snakesSession(const SnakesFacts().after([3]));
+      final three = snakesSession(const SnakesFacts().after([3, 4, 5]));
+      final ended = snakesSession(
+        const SnakesFacts().after([3, 4]).copyWith(status: 'abandoned'),
+      );
+      // Behind: an older newest roll; an ended game shown open; a game in
+      // play shown as an invitation.
+      expect(snakesReplyIsBehind(two, one), isTrue);
+      expect(snakesReplyIsBehind(two, snakesSession()), isTrue);
+      expect(snakesReplyIsBehind(ended, two), isTrue);
+      expect(
+        snakesReplyIsBehind(
+          snakesSession(),
+          snakesSession(const SnakesFacts.invited()),
+        ),
+        isTrue,
+      );
+      // Not behind: the same, or later.
+      expect(snakesReplyIsBehind(two, two), isFalse);
+      expect(snakesReplyIsBehind(two, three), isFalse);
+      expect(snakesReplyIsBehind(two, ended), isFalse);
+      expect(
+        snakesReplyIsBehind(
+          snakesSession(const SnakesFacts.invited()),
+          snakesSession(),
+        ),
+        isFalse,
+      );
+    });
+
     test('a refusal that is news', () {
       // Every code snakes_error knows (rpcs:20-30), and one it does not.
       const answers = {
@@ -888,6 +920,36 @@ void main() {
           'Ama $rest',
         );
       }
+    });
+
+    test('what a move did, as the reading\'s viewer sees it', () {
+      // Round 1 mine (b), round 2 the partner's (a).
+      final facts = const SnakesFacts().after([3, 2]);
+      final session = snakesSession(facts);
+      final first = session.turns.first;
+      final second = session.turns.last;
+      final onMine = snakesReading(facts);
+      final onTheirs = snakesReading(facts, viewer: snakesPartner);
+      expect(
+        snakesTurnSentence(onMine, first, partnerName: 'Ama'),
+        'You rolled 3 and moved to\u00A03.',
+      );
+      expect(
+        snakesTurnSentence(onMine, second, partnerName: 'Ama'),
+        'Ama rolled 2 and climbed to\u00A038.',
+      );
+      expect(
+        snakesTurnSentence(onTheirs, first, partnerName: 'Kofi'),
+        'Kofi rolled 3 and moved to\u00A03.',
+      );
+      expect(
+        snakesTurnSentence(onTheirs, second, partnerName: 'Kofi'),
+        'You rolled 2 and climbed to\u00A038.',
+      );
+      expect(
+        () => snakesTurnSentence(snakesReading(facts, viewer: 'x'), first),
+        throwsAssertionError,
+      );
     });
 
     test('no sentence ranks, or says first or both', () {

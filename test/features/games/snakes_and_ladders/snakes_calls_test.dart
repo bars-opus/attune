@@ -170,6 +170,49 @@ void main() {
       expect(again, isNot(same(reply)));
     });
 
+    test(
+      'a reply behind the read is not installed: marked and read again; one ahead is',
+      () async {
+        gateway.game = const SnakesFacts().after([3, 4]);
+        final c = await readOnce();
+        final held = c.read(read).value;
+        // Behind: one roll fewer than the read holds.
+        final behind = snakesReading(const SnakesFacts().after([3]));
+        snakesWriteLanded(c, 's1', reply: behind);
+        expect(c.read(landed), 1);
+        expect(snakesRereading(c, 's1'), isTrue);
+        final again = await c.read(read.future);
+        expect(again, isNot(same(behind)));
+        expect(again.session!.turns, hasLength(2));
+        expect(gateway.count('getState'), 2);
+        // Behind: an ended game shown open; a game in play as an invitation.
+        gateway.game = const SnakesFacts()
+            .after([3, 4])
+            .copyWith(status: 'abandoned', currentTurn: null);
+        c.invalidate(read);
+        await c.read(read.future);
+        snakesWriteLanded(
+          c,
+          's1',
+          reply: snakesReading(const SnakesFacts().after([3, 4])),
+        );
+        expect(snakesRereading(c, 's1'), isTrue);
+        expect((await c.read(read.future)).session!.status, 'abandoned');
+        expect(held, isNotNull);
+
+        // Ahead: installed at once, no read.
+        gateway.game = const SnakesFacts().after([3, 4]);
+        c.invalidate(read);
+        await c.read(read.future);
+        final asked = gateway.count('getState');
+        final ahead = snakesReading(const SnakesFacts().after([3, 4, 5]));
+        snakesWriteLanded(c, 's1', reply: ahead);
+        expect(c.read(read).value, same(ahead));
+        await settle();
+        expect(gateway.count('getState'), asked);
+      },
+    );
+
     test('handing a reply tells the gate a write landed', () async {
       final c = await readOnce();
       await c.read(snakesStandingProvider(snakesMe).future);
@@ -457,7 +500,7 @@ void main() {
     });
 
     test(
-      'a roll whose request never arrived is rolled by the resend',
+      'a roll whose request never reached the server is rolled by the resend',
       () async {
         final c = await readOnce();
         gateway.dice.add(5);
@@ -476,20 +519,74 @@ void main() {
         expect(c.read(read).value!.session!.positionB, 5);
         await settle();
         expect(gateway.count('getState'), 1);
-
-        // A malformed reply is sent again the same way.
-        gateway.game = const SnakesFacts(sessionId: 's1');
-        final second = container();
-        second.listen(read, (_, __) {});
-        await second.read(read.future);
-        gateway.dice.add(2);
-        gateway.failNext('rollDie', const FormatException('no die_roll'));
-        expect(
-          await rollSnakesDie(second, 's1', round: 1),
-          SnakesRollOutcome.folded,
-        );
       },
     );
+
+    group('a reply the server sent but that cannot be read', () {
+      // The server rolled (applied: true): the roll is made, the reply is
+      // garbage (SnakesRollReply.fromJson threw).
+      test(
+        'sent again, the stored roll is answered: read again, one roll',
+        () async {
+          final c = await readOnce();
+          gateway.dice.add(3);
+          gateway.failNext(
+            'rollDie',
+            const FormatException('no die_roll'),
+            applied: true,
+          );
+          expect(
+            await rollSnakesDie(c, 's1', round: 1),
+            SnakesRollOutcome.rereading,
+          );
+          expect(gateway.rollReplies.last['existing'], isTrue);
+          expect(gateway.game!.rolls, hasLength(1));
+          final value = await c.read(read.future);
+          expect(value.session!.turns.single.dieRoll, 3);
+          expect(c.read(landed), 1);
+        },
+      );
+
+      test(
+        'unreadable twice: no failure over a roll that was made -- read again, the roll shown',
+        () async {
+          final c = await readOnce();
+          gateway.dice.add(3);
+          gateway.failNext(
+            'rollDie',
+            const FormatException('no die_roll'),
+            applied: true,
+          );
+          gateway.onCall = (name) {
+            if (name == 'rollDie' && gateway.count('rollDie') == 1) {
+              gateway.failNext(
+                'rollDie',
+                const FormatException('no die_roll'),
+                applied: true,
+              );
+            }
+          };
+          final outcome = await rollSnakesDie(c, 's1', round: 1);
+          gateway.onCall = null;
+          expect(outcome, SnakesRollOutcome.rereading);
+          // The same round twice, never a third: one roll on the server.
+          expect(
+            [
+              for (final call in gateway.log)
+                if (call.name == 'rollDie') call.round,
+            ],
+            [1, 1],
+          );
+          expect(gateway.game!.rolls, hasLength(1));
+          expect(c.read(landed), 1);
+          final value = await c.read(read.future);
+          expect(value.session!.turns.single.dieRoll, 3);
+          expect(snakesCanRoll(value), isFalse);
+          // Control: lost twice on the way (an Exception, not a reply) is
+          // the failure in place -- "lost twice, it fails in place".
+        },
+      );
+    });
 
     test('lost twice, it fails in place and invalidates nothing', () async {
       final c = await readOnce();
@@ -680,6 +777,109 @@ void main() {
       );
       expect(second.read(snakesNotSetUpProvider('s1')), isTrue);
     });
+
+    test(
+      'two refusals of a round with no read landed between do not mark a healthy game',
+      () async {
+        final c = await readOnce();
+        // The turn has passed on the server; my read is stale.
+        gateway.game = const SnakesFacts(currentTurn: snakesPartner);
+        expect(
+          await rollSnakesDie(c, 's1', round: 1),
+          SnakesRollOutcome.rereading,
+        );
+        // Still being read again: the old value is held.
+        expect(c.read(read).isLoading, isTrue);
+        expect(c.read(read).valueOrNull, isNotNull);
+        // A second roll from that same stale value, before any read landed.
+        expect(
+          await rollSnakesDie(c, 's1', round: 1),
+          SnakesRollOutcome.rereading,
+        );
+        expect(gateway.count('rollDie'), 2);
+        expect(c.read(snakesNotSetUpProvider('s1')), isFalse);
+        // And the game reads as it is.
+        final now = await c.read(read.future);
+        expect(now.session!.currentTurnUserId, snakesPartner);
+        expect(snakesCanRoll(now), isFalse);
+      },
+    );
+
+    test(
+      'refused, then a read shows the partner\'s turn: nothing marked, the game as it is',
+      () async {
+        final c = await readOnce();
+        gateway.game = const SnakesFacts(currentTurn: snakesPartner);
+        expect(
+          await rollSnakesDie(c, 's1', round: 1),
+          SnakesRollOutcome.rereading,
+        );
+        final now = await c.read(read.future);
+        expect(snakesCanRoll(now), isFalse);
+        await expectLater(
+          rollSnakesDie(c, 's1', round: 1),
+          throwsA(isA<GameWriteDeclined>()),
+        );
+        expect(gateway.count('rollDie'), 1);
+        expect(c.read(snakesNotSetUpProvider('s1')), isFalse);
+      },
+    );
+
+    test(
+      'the server\'s own limiter is waited out, and the roll is made',
+      () async {
+        // I rolled round 1 half a second ago; the partner round 2 just now.
+        gateway.game = const SnakesFacts().after(
+          [3, 4],
+          startAt: const Duration(milliseconds: -500),
+          spacing: const Duration(milliseconds: 400),
+        );
+        final c = await readOnce();
+        expect(c.read(read).value!.session!.currentRound, 3);
+        gateway.dice.add(2);
+        expect(
+          await rollSnakesDie(c, 's1', round: 3),
+          SnakesRollOutcome.folded,
+        );
+        expect(gateway.count('rollDie'), 2);
+        expect(gateway.waits, [const Duration(milliseconds: 1100)]);
+        expect(gateway.now, const Duration(milliseconds: 1100));
+        expect(c.read(read).value!.session!.turns.last.roundNumber, 3);
+      },
+    );
+
+    test(
+      'a read made for another account since the call is not folded into: it is read again',
+      () async {
+        final c = await readOnce();
+        expect(c.read(read).value!.viewerId, snakesMe);
+        // The partner signs in on this phone and the game is read for them;
+        // the server answers that read before my roll below.
+        gateway.signedIn = snakesPartner;
+        final theirRead = Completer<void>();
+        gateway.holdNext('getState', theirRead);
+        c.invalidate(read);
+        c.read(read);
+        // My roll, asked from the value still held (mine), as me.
+        gateway.signedIn = snakesMe;
+        gateway.dice.add(3);
+        final rollHeld = Completer<void>();
+        gateway.holdNext('rollDie', rollHeld);
+        final rolling = rollSnakesDie(c, 's1', round: 1);
+        await settle();
+        // Their read lands first: it holds no roll, and is the partner's.
+        theirRead.complete();
+        await settle();
+        expect(c.read(read).value!.viewerId, snakesPartner);
+        expect(c.read(read).value!.session!.turns, isEmpty);
+        rollHeld.complete();
+        expect(await rolling, SnakesRollOutcome.rereading);
+        expect(c.read(landed), 1);
+        final again = await c.read(read.future);
+        expect(again.viewerId, snakesMe);
+        expect(again.session!.turns.single.playerId, snakesMe);
+      },
+    );
 
     test('a roll asked for after the turn passed sends nothing', () async {
       // Never read: nothing to roll from, and nothing read for it.
@@ -949,6 +1149,26 @@ void main() {
         expect(gateway.log.last.relationshipId, 'rel-2');
         // The first account's is still its own.
         expect(c.read(snakesStandingProvider(snakesMe)).value, same(first));
+      },
+    );
+
+    test(
+      'a standing kept for one account, recomputed while another is signed in, names its own side',
+      () async {
+        gateway.game = const SnakesFacts.invited(from: snakesMe);
+        final c = container();
+        c.listen(snakesStandingProvider(snakesMe), (_, __) {});
+        await c.read(snakesStandingProvider(snakesMe).future);
+        // The partner signs in; a write drops every standing, and the one
+        // still listened to for 'me' is computed again.
+        gateway.signedIn = snakesPartner;
+        c.invalidate(snakesStandingProvider);
+        final mine = await c.read(snakesStandingProvider(snakesMe).future);
+        expect(mine.partnerId, snakesPartner);
+        expect(mine.open?.viewerId, snakesMe);
+        final landing = snakesLandingState(mine, partnerName: 'Ama');
+        expect(landing.status, GameLandingStatus.waiting);
+        expect(landing.caption, 'Invitation sent');
       },
     );
 
