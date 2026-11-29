@@ -14,10 +14,12 @@ import 'package:attune/features/games/snakes_and_ladders/presentation/screens/sn
 import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_invitation_screen.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_play_screen.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_result_screen.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_die_tile.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_game_ui.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_tile_board.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -94,6 +96,7 @@ void main() {
     String? signedIn = snakesMe,
     String? partnerName = 'Ama',
     Map<String, String?>? partnerNames,
+    Future<String?> Function()? nameRead,
   }) => [
     ...snakesOverrides(
       gateway: gateway,
@@ -103,6 +106,13 @@ void main() {
       live: live,
     ),
     gameFeedbackProvider.overrideWith((ref) => _RecordingFeedback(ref, said)),
+    // The partner's name, answered when the test says: in place of the
+    // fakes' immediate one (the later override of a family is the one used).
+    if (nameRead != null)
+      snakesPartnerNameProvider.overrideWith((ref, partnerId) {
+        gateway.nameReads.add(partnerId);
+        return nameRead();
+      }),
   ];
 
   Future<void> pump(
@@ -116,6 +126,7 @@ void main() {
     ThemeData? theme,
     bool reduceMotion = true,
     bool settle = true,
+    Future<String?> Function()? nameRead,
   }) async {
     if (game != null) gateway.game = game;
     await pumpSnakesRouter(
@@ -124,6 +135,7 @@ void main() {
         signedIn: signedIn,
         partnerName: partnerName,
         partnerNames: partnerNames,
+        nameRead: nameRead,
       ),
       sessionId: sessionId,
       fromAPage: fromAPage,
@@ -184,10 +196,6 @@ void main() {
     gateway.game = now().rolled(snakesPartner, die, gateway.now);
   }
 
-  /// The server's clock moved on, so the next roll of mine is not inside
-  /// the limiter's second.
-  void later() => gateway.now += const Duration(seconds: 5);
-
   Future<void> tapDie(WidgetTester tester) async {
     expect(dieTile(tester).look, SnakesDieLook.ready);
     await tester.tap(die());
@@ -205,6 +213,31 @@ void main() {
       await tester.pump(every);
       each();
     }
+  }
+
+  /// What was announced to a screen reader, in order.
+  List<String> listenToAnnouncements(WidgetTester tester) {
+    final heard = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockDecodedMessageHandler<dynamic>(
+      SystemChannels.accessibility,
+      (message) async {
+        final event = message as Map<Object?, Object?>;
+        if (event['type'] == 'announce') {
+          heard.add(
+            (event['data'] as Map<Object?, Object?>)['message'] as String,
+          );
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => messenger.setMockDecodedMessageHandler<dynamic>(
+        SystemChannels.accessibility,
+        null,
+      ),
+    );
+    return heard;
   }
 
   /// The gear's settings at Support, where Leave game is.
@@ -269,6 +302,7 @@ void main() {
           partnerName: 'Ama',
           onBack: () {},
           onLeave: () {},
+          partnerNameSettled: true,
         );
         expect(screen.runtimeType, screens[kind], reason: kind.name);
         expect(
@@ -289,6 +323,7 @@ void main() {
                     partnerName: 'Ama',
                     onBack: () {},
                     onLeave: () {},
+                    partnerNameSettled: true,
                   )
                   as SnakesStatusScreen)
               .title;
@@ -305,6 +340,7 @@ void main() {
                 partnerName: 'Ama',
                 onBack: () {},
                 onLeave: () {},
+                partnerNameSettled: true,
               )
               as SnakesStatusScreen;
       expect(ended.message, SnakesStrings.endedBody(3, 5, 'Ama'));
@@ -317,6 +353,7 @@ void main() {
           readings[SnakesStepKind.result]!,
           onBack: () {},
           onLeave: () {},
+          partnerNameSettled: true,
         ),
         isA<SnakesPlayScreen>(),
       );
@@ -327,7 +364,13 @@ void main() {
       for (final kind in SnakesStepKind.values) {
         for (final reading in [readings[SnakesStepKind.notFound]!, stranger]) {
           expect(
-            snakesStepScreen(kind, reading, onBack: () {}, onLeave: () {}),
+            snakesStepScreen(
+              kind,
+              reading,
+              onBack: () {},
+              onLeave: () {},
+              partnerNameSettled: true,
+            ),
             isA<SnakesStatusScreen>().having(
               (screen) => screen.title,
               'title',
@@ -371,8 +414,8 @@ void main() {
     expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
     expect(dieTile(tester).look, SnakesDieLook.ready);
 
-    // My roll: its reply held. The die is quiet meanwhile; the reply is
-    // folded into the read, with no read.
+    // My roll: its reply held. The die is quiet meanwhile. A folded roll
+    // has no re-read to hold: its reply is the read (decision 19).
     final rolled = Completer<void>();
     gateway
       ..dice.add(2)
@@ -395,19 +438,58 @@ void main() {
     expect(boardOf(tester).theirs, 14, reason: 'up the ladder at 4');
     expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
 
-    // The middle of the game, on the server: I am on 97.
-    gateway.game = now().copyWith(positionB: 97);
+    // The middle of the game, rolled by the server's own rules: me 44, 50,
+    // 51 up to 67, 71 up to 91, 97; Ama 15, 18, 20, 22, 25. Its last roll
+    // is Ama's, shown here by one live event.
+    gateway.game = now().after([
+      6,
+      1,
+      6,
+      3,
+      1,
+      2,
+      4,
+      2,
+      6,
+      3,
+    ], startAt: gateway.now + const Duration(seconds: 1));
+    gateway.now += const Duration(minutes: 1);
+    expect(now().positionB, 97);
+    expect(now().positionA, 25);
+    expect(now().currentTurn, snakesMe);
     await fire(tester);
     await tester.pumpAndSettle();
     expect(boardOf(tester).mine, 97);
+    expect(boardOf(tester).theirs, 25);
     expect(find.text(SnakesStrings.yourRollExact(3)), findsOneWidget);
 
-    // The winning roll: the walk to 100, then the result.
-    later();
-    gateway.dice.add(3);
+    // The winning roll, whose reply is lost: sent again, the server answers
+    // the roll it made (existing), and the game is read again -- that
+    // re-read held. The die is quiet and the result not drawn meanwhile.
+    gateway
+      ..dice.add(3)
+      ..failNext('rollDie', Exception('reply lost'), applied: true);
+    final winRead = Completer<void>();
+    gateway.holdNext('getState', winRead);
+    final before = reads();
+    final rollsBefore = count('roll');
     await tapDie(tester);
+    for (var frame = 0; frame < 6; frame++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(dieTile(tester).onTap, isNull, reason: 'frame $frame');
+      expect(dieTile(tester).look, isNot(SnakesDieLook.ready));
+      expect(find.byType(SnakesResultScreen), findsNothing);
+    }
+    expect(gateway.count('rollDie'), 3, reason: 'the roll, sent again');
+    expect(reads(), before + 1, reason: 'the re-read is held');
+    winRead.complete();
     await tester.pumpAndSettle();
-    expect(gateway.count('rollDie'), 2);
+    expect(count('roll'), rollsBefore + 1, reason: 'shown from the re-read');
+    // The beat after the last move: a timer, which a settle that has no
+    // frame left to draw does not wait for.
+    expect(find.byType(SnakesPlayScreen), findsOneWidget);
+    await tester.pump(SnakesTiming.endBeat);
+    await tester.pumpAndSettle();
     expect(find.byType(SnakesResultScreen), findsOneWidget);
     expect(find.text(SnakesStrings.headlineMine), findsOneWidget);
     expect(find.byType(SnakesPlayScreen), findsNothing);
@@ -765,6 +847,94 @@ void main() {
     expect(dieTile(tester).look, SnakesDieLook.ready);
   });
 
+  testWidgets('a roll whose re-read is still out keeps the die quiet through '
+      'the router\'s own rebuilds', (tester) async {
+    final name = Completer<String?>();
+    await pump(tester, game: myTurn, nameRead: () => name.future);
+    expect(dieTile(tester).look, SnakesDieLook.ready, reason: 'control');
+    expect(find.text(SnakesStrings.partnersRoll('Ama')), findsNothing);
+
+    // Refused as news: landed, and read again -- that read held.
+    final reread = Completer<void>();
+    gateway
+      ..failNext('rollDie', snakesRefusal('NOT_YOUR_TURN'))
+      ..holdNext('getState', reread);
+    await tester.tap(die());
+    void quiet(String when) {
+      expect(dieTile(tester).look, isNot(SnakesDieLook.ready), reason: when);
+      expect(dieTile(tester).onTap, isNull, reason: when);
+    }
+
+    for (var frame = 0; frame < 10; frame++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      quiet('frame $frame');
+    }
+    expect(gateway.count('rollDie'), 1);
+    expect(reads(), 2, reason: 'the re-read is out');
+
+    // The router builds again with no new read: the partner's name lands.
+    final board = tester.state(find.byType(SnakesPlayScreen));
+    name.complete('Ama');
+    await tester.pump();
+    await tester.pump();
+    expect(
+      playScreen(tester).partnerName,
+      'Ama',
+      reason: 'the rebuild reached the board',
+    );
+    expect(tester.state(find.byType(SnakesPlayScreen)), same(board));
+    for (var frame = 0; frame < 10; frame++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      quiet('after the name, frame $frame');
+    }
+    expect(reads(), 2, reason: 'still the one re-read');
+
+    reread.complete();
+    await tester.pumpAndSettle();
+    expect(dieTile(tester).look, SnakesDieLook.ready, reason: 'back with data');
+  });
+
+  for (final fails in [false, true]) {
+    testWidgets(
+      fails
+          ? 'the result opened before a partner\'s name read that fails is '
+              'announced once, as your partner'
+          : 'the result opened before the partner\'s name has loaded is '
+              'announced once, with the name',
+      (tester) async {
+        final heard = listenToAnnouncements(tester);
+        final name = Completer<String?>();
+        await pump(
+          tester,
+          game: theirNearHome.after([3]),
+          nameRead: () => name.future,
+        );
+        // Drawn at once, the name not waited for.
+        expect(find.byType(SnakesResultScreen), findsOneWidget);
+        expect(find.text(SnakesStrings.headlineTheirs(null)), findsOneWidget);
+        await tester.pump(const Duration(seconds: 1));
+        expect(heard, isEmpty, reason: 'nothing said before the name is in');
+
+        if (fails) {
+          name.completeError(Exception('offline'));
+        } else {
+          name.complete('Ama');
+        }
+        await tester.pump();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        final headline = SnakesStrings.headlineTheirs(fails ? null : 'Ama');
+        expect(find.text(headline), findsOneWidget);
+        expect(heard, [headline]);
+
+        // A later re-read of the same finished game says nothing more.
+        await fire(tester);
+        await tester.pumpAndSettle();
+        expect(heard, [headline]);
+      },
+    );
+  }
+
   testWidgets('closed mid-walk and reopened: the token at its end, the '
       'sentence, and no second walk', (tester) async {
     gateway.dice.add(6);
@@ -944,6 +1114,8 @@ void main() {
       for (final reading in readings) {
         checked++;
         expect(reading.viewerId, account);
+        // Nor one made for an account no longer signed in.
+        expect(reading.viewerId, gateway.signedIn);
       }
     }
 
@@ -951,14 +1123,20 @@ void main() {
     expect(checked, 1, reason: 'control: my invitation was checked');
 
     // Another account is signed in under the open screen: the next read is
-    // made for it.
+    // made for it -- and held, so for a few frames the gate (still keyed by
+    // the first account) holds only the first account's reading.
     gateway.signedIn = snakesPartner;
+    final held = Completer<void>();
+    gateway.holdNext('getState', held);
     await fire(tester);
     onlyMine();
     for (var frame = 0; frame < 10; frame++) {
       await tester.pump();
       onlyMine();
     }
+    await tester.pumpAndSettle();
+    onlyMine();
+    held.complete();
     await tester.pumpAndSettle();
     onlyMine();
     // Drawn, at last, for the account signed in now.
@@ -981,20 +1159,24 @@ void main() {
         theme: AppTheme.lightTheme,
       );
       await askToLeave(tester);
-      expect(gateway.count('declineSession'), 0);
+      expect(gateway.count('declineSession'), 0, reason: '$name');
       final message = SnakesStrings.leaveBody(name);
-      expect(find.text(message), findsOneWidget);
-      expect(message, contains(name ?? 'your partner'));
-      expect(find.textContaining('Partner'), findsNothing);
+      expect(find.text(message), findsOneWidget, reason: '$name');
+      expect(message, contains(name ?? 'your partner'), reason: '$name');
+      expect(find.textContaining('Partner'), findsNothing, reason: '$name');
       final dialog = find.descendant(
         of: find.byType(AlertDialog),
         matching: find.byType(Material),
       );
-      expect(dialog, findsWidgets);
+      expect(dialog, findsWidgets, reason: '$name');
       final surface = tester.widget<Material>(dialog.first).color!;
-      expect(surface.computeLuminance(), lessThan(0.05));
+      expect(surface.computeLuminance(), lessThan(0.05), reason: '$name');
       final title = find.text(SnakesStrings.leaveTitle);
-      expect(Theme.of(tester.element(title)).brightness, Brightness.dark);
+      expect(
+        Theme.of(tester.element(title)).brightness,
+        Brightness.dark,
+        reason: '$name',
+      );
       for (final words in [
         SnakesStrings.leaveTitle,
         message,
@@ -1015,7 +1197,7 @@ void main() {
         expect(
           contrast(ink, surface),
           greaterThanOrEqualTo(4.5),
-          reason: words,
+          reason: '$name: $words',
         );
       }
     }
@@ -1059,6 +1241,29 @@ void main() {
     expect(reads(), 3, reason: 'the check read, then the game read again');
     expect(find.text(SnakesStrings.endedTitle), findsOneWidget);
     expect(find.text(SnakesStrings.endedBody(3, 5, 'Ama')), findsOneWidget);
+    expect(find.byType(SnakesPlayScreen), findsNothing);
+  });
+
+  testWidgets('End game with nowhere to go back to whose re-read fails is the '
+      'error, and Try again shows that the game ended', (tester) async {
+    await pump(tester, game: myTurn, fromAPage: false);
+    // The re-read after the decline fails (set as the decline is made).
+    gateway.onCall = (name) {
+      if (name == 'declineSession') {
+        gateway.failNext('getState', Exception('offline'));
+      }
+    };
+    await askToLeave(tester);
+    await confirmEnd(tester);
+    await tester.pumpAndSettle();
+    expect(gateway.count('declineSession'), 1);
+    expect(reads(), 3, reason: 'the check read, then the failed re-read');
+    expect(find.text(GameStrings.somethingWentWrong), findsOneWidget);
+    expect(find.byType(SnakesPlayScreen), findsNothing);
+    await tester.tap(primary(GameStrings.tryAgain));
+    await tester.pumpAndSettle();
+    expect(reads(), 4);
+    expect(find.text(SnakesStrings.endedTitle), findsOneWidget);
     expect(find.byType(SnakesPlayScreen), findsNothing);
   });
 

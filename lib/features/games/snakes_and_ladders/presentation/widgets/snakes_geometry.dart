@@ -4,9 +4,9 @@ import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.da
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// The board's numbering and the curve a token follows, moved here from
-/// snakes_board.dart word for word so the tiled board and the old one share
-/// one geometry. Pure: no canvas, no widget.
+/// The board's numbering and the curve a token follows, moved here word for
+/// word from the first board (since retired), so the tiled board kept its
+/// geometry. Pure: no canvas, no widget.
 
 const int kSnakesCells = 100;
 const int kSnakesPerRow = 10;

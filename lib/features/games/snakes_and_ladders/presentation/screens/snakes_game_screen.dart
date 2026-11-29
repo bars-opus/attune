@@ -68,7 +68,7 @@ Widget snakesStepScreen(
   SnakesStepKind drawn,
   SnakesReading reading, {
   String? partnerName,
-  bool partnerNameSettled = true,
+  required bool partnerNameSettled,
   required VoidCallback onBack,
   required VoidCallback onLeave,
   bool leaving = false,
