@@ -82,8 +82,12 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   /// The newest round fully shown.
   int _shown = 0;
 
-  /// The roll line A tells of: the newest whose showing has begun.
+  /// The roll line A tells of: the newest whose die has landed (a jump's
+  /// at once).
   SnakesTurn? _sentence;
+
+  /// The roll of the move in play: line A's once its die lands.
+  SnakesTurn? _playingTurn;
 
   /// Plays one move at a time. Owned here, disposed here.
   late final SnakesMovePlayer _player;
@@ -169,7 +173,10 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     if (!mounted) return;
     // The die switches from rolling to resting as it lands: the player's
     // own `landed` is read in build.
-    if (event == GameEvent.roll) setState(() {});
+    // Line A names the roll only now, never while the die still tumbles.
+    if (event == GameEvent.roll) {
+      setState(() => _sentence = _playingTurn ?? _sentence);
+    }
     ref.read(gameFeedbackProvider).fire(event);
   }
 
@@ -211,7 +218,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     setState(() {
       _seen = round;
       _shown = round - 1;
-      _sentence = newest;
+      _playingTurn = newest;
       _playingMine = mine;
     });
     // Under reduce motion the move is at its end before this returns.
@@ -229,6 +236,8 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     if (!mounted) return;
     setState(() {
       _shown = _seen;
+      _sentence = _playingTurn ?? _sentence;
+      _playingTurn = null;
       if (path.landsOn == kSnakesCells) {
         _burstAt = kSnakesCells;
         _burstColor = SnakesColors.partner;
@@ -481,17 +490,31 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
       ),
     );
 
+    // [cut]: the words give way, one line, ellipsized; the node's label is
+    // still the whole of them.
     Widget readout({
       required bool mine,
       required String mark,
       required String words,
+      bool cut = false,
     }) => MergeSemantics(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Semantics(label: mark, child: SnakesTokenMark(mine: mine)),
           const SizedBox(width: 6),
-          Text(words, style: _positionsStyle),
+          if (cut)
+            Flexible(
+              child: Text(
+                words,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: _positionsStyle,
+              ),
+            )
+          else
+            Text(words, maxLines: 1, softWrap: false, style: _positionsStyle),
         ],
       ),
     );
@@ -565,23 +588,26 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const SizedBox(height: 10),
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 16,
-                          runSpacing: 4,
+                        // One line, always: centred when it fits; when it
+                        // does not, the partner's name is cut, never "you".
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             readout(
                               mine: true,
                               mark: SnakesStrings.tokenYou,
                               words: SnakesStrings.readoutYou(rests.mine),
                             ),
-                            readout(
-                              mine: false,
-                              mark: SnakesStrings.tokenPartner(name),
-                              words: SnakesStrings.readoutPartner(
-                                name,
-                                rests.theirs,
+                            const SizedBox(width: 16),
+                            Flexible(
+                              child: readout(
+                                mine: false,
+                                mark: SnakesStrings.tokenPartner(name),
+                                words: SnakesStrings.readoutPartner(
+                                  name,
+                                  rests.theirs,
+                                ),
+                                cut: true,
                               ),
                             ),
                           ],

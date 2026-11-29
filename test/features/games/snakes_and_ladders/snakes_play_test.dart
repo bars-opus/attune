@@ -387,6 +387,46 @@ void main() {
       expect(gateway.calls, ['getState', 'rollDie']);
     });
 
+    testWidgets('line A names my roll only once its die has landed', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      gateway.dice.add(3);
+      // Ama's last roll is replayed on opening and its sentence stands.
+      await pumpGame(tester, game: myTurn, reduceMotion: false);
+      said.clear();
+      final before = sentence(5, 5, who: 'Ama');
+      expect(find.text(before), findsOneWidget);
+      var labels = liveLabels(tester).toSet();
+      expect(labels, contains(before));
+
+      await tapDie(tester);
+      // The reply is in at once; the die still tumbles.
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(dieTile(tester).look, SnakesDieLook.rolling, reason: 'control');
+      expect(count('roll'), 0);
+      expect(find.text(before), findsOneWidget, reason: 'line A as it was');
+      expect(find.text(sentence(3, 6)), findsNothing);
+      final announced = <String>[];
+      void record() {
+        final now = liveLabels(tester).toSet();
+        announced.addAll(now.difference(labels));
+        labels = now;
+      }
+
+      record();
+      expect(announced, [SnakesStrings.rolling], reason: 'no sentence yet');
+      announced.clear();
+      // 600 ms from the tap, on the provider's clock: the die lands.
+      await tester.pump(const Duration(milliseconds: 450));
+      expect(count('roll'), 1);
+      expect(find.text(sentence(3, 6)), findsOneWidget);
+      record();
+      await frames(tester, 60, record);
+      expect(announced.where((l) => l == sentence(3, 6)), hasLength(1));
+      handle.dispose();
+    });
+
     testWidgets('the die tumbles for 600 ms even when the reply is in at '
         'once', (tester) async {
       final reply = Completer<void>();
@@ -743,6 +783,13 @@ void main() {
       reply.complete();
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
+      // The walk is over and no further reading has come: the gate is open
+      // at once from the known reply -- Ama's roll, the waiting mark.
+      expect(moving(tester), isNull);
+      expect(gateway.count('getState'), reads, reason: 'no further reading');
+      expect(find.text(SnakesStrings.partnersRoll('Ama')), findsOneWidget);
+      expect(find.byType(GameWaitingMark), findsOneWidget);
+      expect(die(), findsNothing);
       await tester.pump(const Duration(seconds: 1));
       expect(gateway.count('getState'), reads, reason: 'nothing read');
       expect(marks(tester), 0, reason: 'nothing marked');
@@ -1186,6 +1233,31 @@ void main() {
       expect(find.text(GameStrings.notThrough), findsOneWidget);
       expect(dieTile(tester).look, SnakesDieLook.ready);
       handle.dispose();
+
+      // A replay in play while leaving: a tap neither ends it nor rolls.
+      await tester.pumpWidget(const SizedBox());
+      live = ControlledLive();
+      leaving = true;
+      leaveFailed = false;
+      final open = Completer<void>();
+      await pumpGame(
+        tester,
+        game: myTurn,
+        reduceMotion: false,
+        holdOpening: open,
+      );
+      await openHeld(tester, open);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(moving(tester)?.mine, isFalse, reason: 'mid-replay');
+      await tester.tap(find.byType(SnakesTileBoard));
+      await tester.pump();
+      await tester.tap(die());
+      await tester.pump();
+      expect(moving(tester), isNotNull, reason: 'the replay plays on');
+      await tester.pump(const Duration(seconds: 1));
+      expect(moving(tester), isNull);
+      expect(count('step'), 5, reason: 'played to its end, not cut short');
+      expect(gateway.count('rollDie'), 0);
     });
 
     testWidgets('a game that cannot move: the line says so, and End this game '
@@ -1373,6 +1445,116 @@ void main() {
   });
 
   group('a small phone', () {
+    testWidgets('at 320 by 568 the positions stay on one line and the board '
+        'keeps its side, from the start to 100', (tester) async {
+      const small = Size(320, 568);
+      const name = 'Bartholomew-James';
+      // Each state: the game, and whether a roll is tried (and fails) there.
+      final states = <String, (SnakesFacts, bool)>{
+        'start/start': (fresh, true),
+        '34/50': (
+          const SnakesFacts(positionA: 50, positionB: 34, currentRound: 9),
+          true,
+        ),
+        '99/97, exactly 1': (
+          const SnakesFacts(positionA: 97, positionB: 99, currentRound: 9),
+          true,
+        ),
+        'their roll, 34/50': (
+          const SnakesFacts(
+            positionA: 50,
+            positionB: 34,
+            currentRound: 9,
+            currentTurn: snakesPartner,
+          ),
+          false,
+        ),
+        // 100 cannot rest mid-game: the game I finished, 100/99.
+        '100/99, over': (
+          const SnakesFacts(
+            positionA: 99,
+            positionB: 97,
+            currentRound: 9,
+          ).after([3]),
+          false,
+        ),
+      };
+      expect(fitThemes, isNotEmpty);
+      for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+        final sides = <String, double>{};
+        for (final MapEntry(key: state, value: (game, rolls))
+            in states.entries) {
+          await tester.pumpWidget(const SizedBox());
+          live = ControlledLive();
+          gateway = FakeSnakesGateway(game: game);
+          if (rolls) gateway.failNext('rollDie', snakesRefusal('SERVER_ERROR'));
+          await pumpGame(tester, name: name, size: small, theme: theme);
+          if (rolls) {
+            await tapDie(tester);
+            await tester.pumpAndSettle();
+          }
+          final why = '$state${fitThemeSuffix(themeName, theme)}';
+          expect(tester.takeException(), isNull, reason: why);
+          final screen = Offset.zero & small;
+
+          // One line: the two readouts side by side, each one line high.
+          final you = find.textContaining('You: ');
+          final theirs = find.textContaining('$name: ');
+          expect(you, findsOneWidget, reason: why);
+          expect(theirs, findsOneWidget, reason: why);
+          final youRect = tester.getRect(you);
+          final theirRect = tester.getRect(theirs);
+          expect(theirRect.top, moreOrLessEquals(youRect.top), reason: why);
+          expect(
+            theirRect.height,
+            moreOrLessEquals(youRect.height),
+            reason: why,
+          );
+          expect(theirRect.left, greaterThan(youRect.right), reason: why);
+          expect(theirRect.right, lessThanOrEqualTo(small.width), reason: why);
+          // "You" is never cut; the partner's name may be, and its node
+          // still says the whole of it.
+          expect(
+            tester.renderObject<RenderParagraph>(you).didExceedMaxLines,
+            isFalse,
+            reason: why,
+          );
+          final words = tester.widget<Text>(theirs).data!;
+          final semantics = tester.ensureSemantics();
+          expect(
+            tester.getSemantics(theirs).label,
+            '${SnakesStrings.tokenPartner(name)}\n$words',
+            reason: why,
+          );
+          semantics.dispose();
+
+          final board = tester.getRect(find.byType(SnakesTileBoard));
+          expect(board.width, greaterThanOrEqualTo(280), reason: why);
+          expect(board.top, greaterThanOrEqualTo(0), reason: why);
+          sides[state] = board.width;
+          if (rolls) {
+            for (final finder in [find.text(SnakesStrings.rollFailed), die()]) {
+              expect(finder, findsOneWidget, reason: why);
+              final rect = tester.getRect(finder);
+              expect(screen.contains(rect.topLeft), isTrue, reason: why);
+              expect(
+                screen.inflate(0.5).contains(rect.bottomRight),
+                isTrue,
+                reason: why,
+              );
+            }
+          }
+          gateway.verifyAllUsed();
+        }
+        expect(sides, hasLength(states.length));
+        expect(
+          sides.values.toSet(),
+          hasLength(1),
+          reason: 'the board keeps its side$sides',
+        );
+      }
+    });
+
     testWidgets('at 320 by 568 the board is whole and at least 280 wide, the '
         'die is on screen, and a failure line is too', (tester) async {
       const small = Size(320, 568);
