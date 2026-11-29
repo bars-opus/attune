@@ -95,14 +95,18 @@ void main() {
         ).readAsStringSync();
 
     // Sliced between two named functions rather than by line number.
-    // The end anchor used to be `_openGameRoute`, which was renamed to
-    // `openGameRoute` when it moved to a top-level function -- indexOf
-    // then returned -1 and substring threw a RangeError, so this test
-    // failed on a name change rather than on the thing it guards.
+    // The end anchor is `_onVoiceMessageRecorded`, the method directly
+    // after `_sharePlace`, so the slice is `_sharePlace`'s own body alone.
+    // (It used to be `openGameRoute`, which has moved out of the chat
+    // screen into Games.)
     final start = source.indexOf('Future<void> _sharePlace()');
-    final end = source.indexOf('Future<void> openGameRoute');
+    final end = source.indexOf('Future<void> _onVoiceMessageRecorded(');
     expect(start, isNonNegative, reason: '_sharePlace was renamed');
-    expect(end, greaterThan(start), reason: 'openGameRoute was renamed');
+    expect(
+      end,
+      greaterThan(start),
+      reason: '_onVoiceMessageRecorded was renamed or moved',
+    );
 
     final handler = source.substring(start, end);
 

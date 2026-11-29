@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:attune/features/chat/presentation/screens/chat_screen.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
-import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

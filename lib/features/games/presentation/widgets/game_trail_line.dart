@@ -1,4 +1,4 @@
-import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

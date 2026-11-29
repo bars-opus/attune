@@ -1,6 +1,6 @@
-// Spec 1 §8 W10a: the in-chat Games surfaces (the games sheet from the
-// composer, the game card and its trail in the thread, the staged game
-// above the composer) get the root cap, because they open over the chat,
+// Spec 1 §8 W10a: the in-chat Games surfaces (the game card and its trail
+// in the thread, the staged game above the composer) get the root cap,
+// because they open over the chat,
 // not on a Games route. No Games file is edited, so the cap may only be
 // one at which they show no overflow they don't already show at 1.0.
 //
@@ -11,12 +11,10 @@
 import 'package:attune/app/text_scale_policy.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
-import 'package:attune/features/chat/presentation/screens/chat_screen.dart';
 import 'package:attune/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:attune/features/games/invites/presentation/game_composer_bar.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
-import 'package:attune/features/games/presentation/widgets/game_grid_tile.dart';
 import 'package:attune/features/games/presentation/widgets/game_trail_line.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -117,15 +115,6 @@ Future<Map<String, double>> _overflowsAt(
                   (context) => Scaffold(
                     body: ListView(
                       children: [
-                        TextButton(
-                          onPressed:
-                              () => showChatGamesPicker(
-                                context,
-                                relationshipId: 'r1',
-                                onStageNewGame: (_) {},
-                              ),
-                          child: const Text('open games'),
-                        ),
                         MessageBubble(
                           message: _game('g1', mine: true),
                           currentUserId: 'me',
@@ -154,15 +143,7 @@ Future<Map<String, double>> _overflowsAt(
       ),
     );
     await settle(t, const Duration(milliseconds: 500));
-    await t.tap(find.text('open games'));
-    await settle(t, const Duration(milliseconds: 1200));
     await scrollToEnd(t);
-    // PF-C6: the games sheet really opened and its tiles were laid out (they
-    // are what is measured). After the scroll, once its bounce has settled:
-    // on 375 x 667 at 2.0 the sheet's header and "Continue playing" fill it
-    // before the first tile.
-    await settle(t, const Duration(seconds: 1));
-    expect(find.byType(GameGridTile), findsWidgets);
     await t.pumpWidget(const SizedBox());
     await settle(t, const Duration(seconds: 1));
   }).then((list) {

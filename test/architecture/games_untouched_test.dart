@@ -148,12 +148,11 @@ const _gamesRouteSource = <String, String>{
 
 /// The chat screen's Games entry points (§1.5: chat_screen.dart:69-78).
 const _chatGamesImports = [
-  "import 'package:attune/features/games/paint_ball/models/paint_ball_models.dart';",
   "import 'package:attune/features/games/invites/presentation/game_composer_bar.dart';",
   "import 'package:attune/features/games/invites/state/game_invite_provider.dart';",
   "import 'package:attune/features/games/presentation/providers/game_card_provider.dart';",
   "import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';",
-  "import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';",
+  "import 'package:attune/features/games/platform/game_destinations.dart';",
   "import 'package:attune/features/games/presentation/widgets/game_icon.dart';",
   "import 'package:attune/features/games/presentation/widgets/game_palette.dart';",
 ];
@@ -166,12 +165,12 @@ const _chatGamesImports = [
 const _gamesUseSites = <String, List<String>>{
   'lib/features/chat/presentation/screens/chat_screen.dart': [
     'void _openGames() {',
-    'showChatGamesPicker(',
     'onOpenGames: _openGames,',
     'showGames: true,',
-    'widget: ChatGamesSheet(',
     'if (conversation.canSend && stagedGame != null) GameComposerBar(',
     'onGameTap: (gameType, sessionId, autoAccept) {',
+    'final destination = chatGameDestinationForType( gameType, );',
+    'openGameRoute(',
   ],
   'lib/features/chat/presentation/widgets/chat_text_field.dart': [
     'this.onOpenGames,',
@@ -279,7 +278,7 @@ void main() {
     for (final line in _chatGamesImports) {
       expect(chat, contains(line));
     }
-    expect(chat, contains('ChatGamesSheet'));
+    expect(chat, isNot(contains('ChatGamesSheet')));
   });
 
   test("the chat's Games use sites are still wired (I#2)", () {

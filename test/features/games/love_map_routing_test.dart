@@ -11,16 +11,11 @@ void main() {
     // The session games shipped with routes nothing called, which is why
     // every one of them rendered "Question unavailable". This pins the
     // caller as well as the route.
-    final chat =
+    final destinations =
         File(
-          'lib/features/chat/presentation/screens/chat_screen.dart',
+          'lib/features/games/platform/game_destinations.dart',
         ).readAsStringSync();
-    expect(chat, contains("pushNamed('loveMap')"));
-
-    final sheet =
-        File(
-          'lib/features/games/presentation/widgets/chat_games_sheet.dart',
-        ).readAsStringSync();
-    expect(sheet, contains('ChatGameDestination.loveMap'));
+    expect(destinations, contains("pushNamed('loveMap')"));
+    expect(destinations, contains('ChatGameDestination.loveMap'));
   });
 }

@@ -1,83 +1,13 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/presentation/widgets/game_palette.dart';
 import 'package:attune/features/games/presentation/widgets/game_hub_theme.dart';
 import 'package:attune/features/games/presentation/widgets/game_grid_tile.dart';
-
-enum ChatGameDestination {
-  thisOrThat,
-  truthOrDare,
-  thirtySixQuestions,
-  paintBall,
-  snakesAndLadders,
-  wordHunt,
-  neverHaveIEver,
-  // Throwaway builds, reachable so they can actually be played and
-  // judged. Neither is a game Attune offers.
-  dotsAndBoxesPrototype,
-  constellationPrototype,
-  mirror,
-  slidingScale,
-  scenario,
-  loveMap,
-}
-
-/// The destination that resumes an in-progress session of [gameType].
-///
-/// game_sessions rows carry a game_type; the sheet's active list has to
-/// turn that back into somewhere to navigate. Every destination here
-/// resumes rather than restarts: the session games' createSession returns
-/// the existing session and the flow opens at the first unanswered round,
-/// 36 Questions has its own resume-or-start entry, and Paint Ball's lobby
-/// picks up the open match.
-///
-/// Returns null for a type with nowhere to go, so an unknown or retired
-/// game_type renders as a non-tappable row instead of crashing on a route
-/// name that does not exist.
-/// The game_type behind a catalogue destination.
-///
-/// The catalogue is keyed by destination and the art by game_type, so one
-/// of the two has to map to the other. Derived from
-/// chatGameDestinationForType rather than duplicated, so a game added to
-/// one is never missing from the other.
-String? chatGameTypeForDestination(ChatGameDestination destination) {
-  for (final gameType in const [
-    'this_or_that',
-    'truth_or_dare',
-    '36_questions',
-    'mirror',
-    'sliding_scale',
-    'scenario',
-    'love_map',
-    'paint_ball',
-    'snakes_and_ladders',
-    'word_hunt',
-  ]) {
-    if (chatGameDestinationForType(gameType) == destination) return gameType;
-  }
-  return null;
-}
-
-ChatGameDestination? chatGameDestinationForType(String gameType) {
-  const byType = {
-    'this_or_that': ChatGameDestination.thisOrThat,
-    'truth_or_dare': ChatGameDestination.truthOrDare,
-    '36_questions': ChatGameDestination.thirtySixQuestions,
-    'mirror': ChatGameDestination.mirror,
-    'sliding_scale': ChatGameDestination.slidingScale,
-    'scenario': ChatGameDestination.scenario,
-    'love_map': ChatGameDestination.loveMap,
-    'paint_ball': ChatGameDestination.paintBall,
-    'snakes_and_ladders': ChatGameDestination.snakesAndLadders,
-    'word_hunt': ChatGameDestination.wordHunt,
-  };
-
-  return byType[gameType];
-}
 
 class ChatGamesSheet extends ConsumerStatefulWidget {
   const ChatGamesSheet({
@@ -731,27 +661,4 @@ class _ChatGameSessionRow extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The catalogue's icon for a game_type.
-///
-/// PLACEHOLDER ART. The chat game card currently draws this icon on a
-/// tinted disc, standing in for the illustrated board each game will get
-/// -- the pool table, the dartboard, the archery range that iMessage's
-/// games show. When those assets exist, this is the seam to replace:
-/// swap the Icon for the artwork and leave the card's layout, states and
-/// tap behaviour untouched.
-///
-/// Sourced from the sheet's own catalogue rather than a second list, so a
-/// game cannot show one icon in the picker and another in the chat.
-IconData? chatGameIconForType(String gameType) {
-  final destination = chatGameDestinationForType(gameType);
-  if (destination == null) return null;
-
-  for (final category in _chatGameCategories) {
-    for (final option in category.options) {
-      if (option.destination == destination) return option.icon;
-    }
-  }
-  return null;
 }

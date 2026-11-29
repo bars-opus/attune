@@ -176,13 +176,13 @@ void main() {
       // whole path: the sheet offers it, the chat routes it, the router
       // resolves it -- and each is a shared file where a later edit
       // could quietly drop one link.
-      final sheet =
+      final destinations =
           File(
-            'lib/features/games/presentation/widgets/chat_games_sheet.dart',
+            'lib/features/games/platform/game_destinations.dart',
           ).readAsStringSync();
-      expect(sheet.contains('snakesAndLadders'), isTrue);
+      expect(destinations.contains('snakesAndLadders'), isTrue);
       expect(
-        sheet.contains("'snakes_and_ladders': ChatGameDestination"),
+        destinations.contains("'snakes_and_ladders': ChatGameDestination"),
         isTrue,
         reason: 'an in-progress game could not resume from the sheet',
       );
@@ -192,7 +192,7 @@ void main() {
             'lib/features/chat/presentation/screens/chat_screen.dart',
           ).readAsStringSync();
       expect(
-        chat.contains('snakesGame'),
+        destinations.contains('snakesGame'),
         isTrue,
         reason: 'tapping the game in the sheet goes nowhere',
       );

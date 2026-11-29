@@ -47,7 +47,7 @@ void main() {
     // the chat sheet and the journey.
     final src =
         File(
-          'lib/features/chat/presentation/screens/chat_screen.dart',
+          'lib/features/games/platform/game_destinations.dart',
         ).readAsStringSync();
 
     final block = src.substring(
