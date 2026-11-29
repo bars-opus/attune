@@ -354,57 +354,65 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------
--- 3  THE LAST ROUND'S SECOND PICK QUEUES NO TURN.
+-- 3  THE LAST ROUND'S SECOND PICK QUEUES NO TURN. Both orders: user_a
+--    picking last is the one a missing last-round check would show (the
+--    chooser of a round after the last would be user_b, not the actor).
 -- ---------------------------------------------------------------------
 DO $$
 DECLARE
   sid uuid;
   v_ua uuid;
   v_ub uuid;
+  v_first uuid;
+  v_last uuid;
   v_round uuid;
   n_turns int;
   n int;
 BEGIN
   SELECT user_a, user_b INTO v_ua, v_ub FROM public.relationships
    WHERE id = '00000000-0000-0000-0000-0000000a5ae1';
-  sid := pg_temp.tot_game('p5t2-tot-last', v_ua);
-  v_round := pg_temp.round_of(sid, 1);
-  PERFORM pg_temp.act(v_ua);
-  PERFORM public.submit_this_or_that_answer(v_round, 'a');
-  PERFORM pg_temp.act(v_ub);
-  PERFORM public.submit_this_or_that_answer(v_round, 'a');
-  IF NOT (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round) THEN
-    RAISE EXCEPTION 'fixture (3): round 1 is not complete';
-  END IF;
-  -- FIXTURE: a game of two rounds.
-  PERFORM pg_temp.act(NULL);
-  UPDATE public.game_sessions SET total_rounds = 2 WHERE id = sid;
+  FOREACH v_last IN ARRAY ARRAY[v_ua, v_ub] LOOP
+    v_first := CASE WHEN v_last = v_ua THEN v_ub ELSE v_ua END;
+    sid := pg_temp.tot_game('p5t2-tot-last-' || v_last::text, v_ua);
+    v_round := pg_temp.round_of(sid, 1);
+    PERFORM pg_temp.act(v_ua);
+    PERFORM public.submit_this_or_that_answer(v_round, 'a');
+    PERFORM pg_temp.act(v_ub);
+    PERFORM public.submit_this_or_that_answer(v_round, 'a');
+    IF NOT (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round) THEN
+      RAISE EXCEPTION 'fixture (3): round 1 is not complete';
+    END IF;
+    -- FIXTURE: a game of two rounds.
+    PERFORM pg_temp.act(NULL);
+    UPDATE public.game_sessions SET total_rounds = 2 WHERE id = sid;
 
-  PERFORM pg_temp.act(v_ua);
-  PERFORM public.choose_this_or_that_next_question(sid, 2, 'preset', NULL);
-  v_round := pg_temp.round_of(sid, 2);
-  IF v_round IS NULL OR (SELECT current_round FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 2 THEN
-    RAISE EXCEPTION 'fixture (3): round 2 was not chosen';
-  END IF;
-  PERFORM pg_temp.act(v_ua);
-  PERFORM public.submit_this_or_that_answer(v_round, 'a');
-  IF NOT EXISTS (SELECT 1 FROM pg_temp.pending(sid) WHERE user_id = v_ub) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (3): the last round''s first pick queued nothing for the partner (control)';
-  END IF;
+    PERFORM pg_temp.act(v_ua);
+    PERFORM public.choose_this_or_that_next_question(sid, 2, 'preset', NULL);
+    v_round := pg_temp.round_of(sid, 2);
+    IF v_round IS NULL OR (SELECT current_round FROM public.game_sessions WHERE id = sid) IS DISTINCT FROM 2 THEN
+      RAISE EXCEPTION 'fixture (3): round 2 was not chosen';
+    END IF;
+    PERFORM pg_temp.act(v_first);
+    PERFORM public.submit_this_or_that_answer(v_round, 'a');
+    IF NOT EXISTS (SELECT 1 FROM pg_temp.pending(sid) WHERE user_id = v_last) THEN
+      RAISE EXCEPTION 'CONTRACT VIOLATED (3): the last round''s first pick queued nothing for the partner (control)';
+    END IF;
 
-  SELECT count(*) INTO n_turns FROM pg_temp.turn_rows(sid) WHERE metadata->>'kind' = 'turn';
-  PERFORM pg_temp.act(v_ub);
-  PERFORM public.submit_this_or_that_answer(v_round, 'b');
-  IF NOT (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round) THEN
-    RAISE EXCEPTION 'fixture (3): the last round is not complete';
-  END IF;
-  IF (SELECT count(*) FROM pg_temp.turn_rows(sid) WHERE metadata->>'kind' = 'turn') <> n_turns THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (3): the last round''s second pick queued a turn push';
-  END IF;
-  SELECT count(*) INTO n FROM pg_temp.pending(sid);
-  IF n <> 0 THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED (3): after the last round''s second pick % push(es) are pending', n;
-  END IF;
+    SELECT count(*) INTO n_turns FROM pg_temp.turn_rows(sid) WHERE metadata->>'kind' = 'turn';
+    PERFORM pg_temp.act(v_last);
+    PERFORM public.submit_this_or_that_answer(v_round, 'b');
+    IF NOT (SELECT both_answered FROM public.game_session_rounds WHERE id = v_round) THEN
+      RAISE EXCEPTION 'fixture (3): the last round is not complete';
+    END IF;
+    IF (SELECT count(*) FROM pg_temp.turn_rows(sid) WHERE metadata->>'kind' = 'turn') <> n_turns THEN
+      RAISE EXCEPTION 'CONTRACT VIOLATED (3): the last round''s second pick (by %) queued a turn push',
+        CASE WHEN v_last = v_ua THEN 'user_a' ELSE 'user_b' END;
+    END IF;
+    SELECT count(*) INTO n FROM pg_temp.pending(sid);
+    IF n <> 0 THEN
+      RAISE EXCEPTION 'CONTRACT VIOLATED (3): after the last round''s second pick % push(es) are pending', n;
+    END IF;
+  END LOOP;
 END $$;
 
 -- ---------------------------------------------------------------------
@@ -694,7 +702,7 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------
--- 7  A MIRROR ROUND COMPLETE: NOTHING.
+-- 7  A MIRROR ROUND COMPLETE, A 36 QUESTIONS ROUND COMPLETE: NOTHING.
 -- ---------------------------------------------------------------------
 DO $$
 DECLARE
@@ -702,6 +710,7 @@ DECLARE
   rel uuid := '00000000-0000-0000-0000-0000000a5ae1';
   sid uuid;
   v_round uuid;
+  v_hand uuid;
   n int;
 BEGIN
   PERFORM pg_temp.act(NULL);
@@ -717,6 +726,29 @@ BEGIN
   SELECT count(*) INTO n FROM pg_temp.turn_rows(sid);
   IF n <> 0 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (7): a mirror round''s completion queued % push(es)', n;
+  END IF;
+
+  -- 36 Questions' round complete: the round trigger does nothing for it
+  -- (it must not take the session after mark_thirty_six_round_complete
+  -- has updated the round: the skip takes them the other way). A pending
+  -- row of the caller's own is left as it is, and nothing is queued; the
+  -- lock itself is pinned by race case F of game_turn_push_concurrent_test.sh.
+  sid := pg_temp.tsq_chapter('active', 2);
+  v_round := pg_temp.round_of(sid, 1);
+  PERFORM pg_temp.act(NULL);
+  INSERT INTO public.thirty_six_question_answers(round_id, user_id, answer_text)
+  VALUES (v_round, a, 'a'), (v_round, '00000000-0000-0000-0000-0000000a5a02', 'b');
+  v_hand := pg_temp.hand_row(a, sid);
+  SELECT count(*) INTO n FROM pg_temp.turn_rows(sid);
+  PERFORM pg_temp.act(a);
+  IF NOT public.mark_thirty_six_round_complete(v_round) THEN
+    RAISE EXCEPTION 'fixture (7): the 36 Questions round was not marked complete';
+  END IF;
+  IF pg_temp.status_of(v_hand) IS DISTINCT FROM 'pending/' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (7): the round trigger acted on a 36 Questions round (%)', pg_temp.status_of(v_hand);
+  END IF;
+  IF (SELECT count(*) FROM pg_temp.turn_rows(sid)) <> n THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (7): a 36 Questions round''s completion queued a push';
   END IF;
 END $$;
 
@@ -1014,7 +1046,8 @@ END $$;
 
 -- ---------------------------------------------------------------------
 -- 13 WHO MAY CALL: the new trigger functions by no client; the reminder
---    by a signed-in player only, as before.
+--    by a signed-in player only, as before. Every push function carries
+--    the lock_timeout valve.
 -- ---------------------------------------------------------------------
 DO $$
 DECLARE
@@ -1026,14 +1059,21 @@ BEGIN
     'public.game_push_on_round_complete()',
     'public.game_push_lock_on_thirty_six_answer()',
     'public.game_push_on_thirty_six_answer()',
+    'public.game_push_lock_on_round_answer()',
     'public.game_push_cancel_on_word_hunt_start()',
-    'public.game_push_cancel_on_round_drawn()'] LOOP
+    'public.game_push_cancel_on_round_drawn()',
+    -- task 1's three carry the same valve (20261201100020's LOCK TIMEOUT)
+    'public.game_cancel_turn_push(uuid,uuid)',
+    'public.game_queue_turn_push(uuid,uuid,text)',
+    'public.game_push_on_session_change()'] LOOP
     IF to_regprocedure(v_fn) IS NULL THEN
       RAISE EXCEPTION 'CONTRACT VIOLATED (13): % does not exist', v_fn;
     END IF;
-    IF (SELECT NOT prosecdef OR proconfig IS DISTINCT FROM ARRAY['search_path=""']
+    IF (SELECT NOT prosecdef
+               OR proconfig IS DISTINCT FROM ARRAY['search_path=""', 'lock_timeout=250ms']
           FROM pg_proc WHERE oid = to_regprocedure(v_fn)) THEN
-      RAISE EXCEPTION 'CONTRACT VIOLATED (13): % is not SECURITY DEFINER with search_path = ''''', v_fn;
+      RAISE EXCEPTION 'CONTRACT VIOLATED (13): % is not SECURITY DEFINER with search_path = '''' and lock_timeout = 250ms (%)',
+        v_fn, (SELECT proconfig FROM pg_proc WHERE oid = to_regprocedure(v_fn));
     END IF;
     FOREACH v_role IN ARRAY ARRAY['anon', 'authenticated'] LOOP
       IF has_function_privilege(v_role, v_fn, 'EXECUTE') THEN
@@ -1047,6 +1087,74 @@ BEGIN
   END IF;
   IF (SELECT count(*) FROM pg_proc WHERE proname = 'request_this_or_that_reminder') <> 1 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (13): request_this_or_that_reminder has a second overload';
+  END IF;
+END $$;
+
+-- ---------------------------------------------------------------------
+-- 14 THE VALVE IS PUSH CODE'S ONLY: the caller's own lock_timeout is what
+--    it was after every push path, also after an error caught inside one.
+-- ---------------------------------------------------------------------
+DO $$
+DECLARE
+  a uuid := '00000000-0000-0000-0000-0000000a5a01';
+  b uuid := '00000000-0000-0000-0000-0000000a5a02';
+  sid uuid;
+  v_round uuid;
+  v_def text;
+  v_seen text;
+BEGIN
+  PERFORM set_config('lock_timeout', '7s', true);
+
+  -- The trigger paths: a pick, a 36 Questions answer, a Truth or Dare submit.
+  sid := pg_temp.tot_game('p5t2-tot-valve', a);
+  PERFORM pg_temp.act(a);
+  PERFORM public.submit_this_or_that_answer(pg_temp.round_of(sid, 1), 'a');
+  v_seen := current_setting('lock_timeout');
+  IF v_seen IS DISTINCT FROM '7s' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): after a pick the caller''s lock_timeout is %, not 7s', v_seen;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_temp.pending(sid) WHERE user_id = b) THEN
+    RAISE EXCEPTION 'fixture (14): the pick queued nothing (the push path did not run)';
+  END IF;
+
+  sid := pg_temp.tsq_chapter('active', 3);
+  PERFORM pg_temp.tsq_answer(pg_temp.round_of(sid, 2), a, 'a, valve');
+  v_seen := current_setting('lock_timeout');
+  IF v_seen IS DISTINCT FROM '7s' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): after a 36 Questions answer the caller''s lock_timeout is %, not 7s', v_seen;
+  END IF;
+
+  sid := pg_temp.tod_game();
+  PERFORM pg_temp.act(NULL);
+  INSERT INTO public.game_session_rounds(session_id, round_number, active_partner_id)
+  VALUES (sid, 1, a) RETURNING id INTO v_round;
+  PERFORM pg_temp.act(a);
+  PERFORM public.submit_truth_or_dare_answer(v_round, 'Done.');
+  v_seen := current_setting('lock_timeout');
+  IF v_seen IS DISTINCT FROM '7s' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): after a Truth or Dare submit the caller''s lock_timeout is %, not 7s', v_seen;
+  END IF;
+
+  -- The two functions called directly.
+  PERFORM public.game_cancel_turn_push(sid, a);
+  PERFORM public.game_queue_turn_push(sid, b, 'turn');
+  v_seen := current_setting('lock_timeout');
+  IF v_seen IS DISTINCT FROM '7s' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): after the helper the caller''s lock_timeout is %, not 7s', v_seen;
+  END IF;
+
+  -- An error caught inside a push trigger (the helper raising).
+  v_def := pg_get_functiondef('public.game_queue_turn_push(uuid,uuid,text)'::regprocedure);
+  CREATE OR REPLACE FUNCTION public.game_queue_turn_push(p_session_id uuid, p_recipient uuid, p_kind text)
+    RETURNS void LANGUAGE plpgsql AS $f$
+  BEGIN
+    RAISE EXCEPTION 'the push is broken on purpose';
+  END $f$;
+  PERFORM pg_temp.tsq_answer(pg_temp.round_of(pg_temp.tsq_chapter('active', 1), 1), a, 'a, caught');
+  v_seen := current_setting('lock_timeout');
+  EXECUTE v_def;
+  IF v_seen IS DISTINCT FROM '7s' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED (14): after an error caught in push code the caller''s lock_timeout is %, not 7s', v_seen;
   END IF;
 END $$;
 

@@ -14,12 +14,13 @@
 -- public.game_cancel_turn_push and public.game_queue_turn_push. Nothing here
 -- inserts into or updates public.scheduled_notifications itself. This file
 -- relies on that: both functions lock the session's game_sessions row
--- (FOR UPDATE) before they touch the queue, so every path keeps one lock
--- order -- the session row, then the queue -- and at most one push is
+-- (FOR NO KEY UPDATE) before they touch the queue, so at most one push is
 -- pending per recipient and session whoever calls them.
 --
--- THE TRIGGERS. Each function is SECURITY DEFINER with search_path = '',
--- revoked from PUBLIC, anon and authenticated. Each acts only for a real
+-- THE TRIGGERS. Each function is SECURITY DEFINER with search_path = '' and
+-- lock_timeout = '250ms' (20261201100020's LOCK TIMEOUT: a wait inside push
+-- code gives up, as a WARNING, before the deadlock detector could fail a
+-- player's write), revoked from PUBLIC, anon and authenticated. Each acts only for a real
 -- caller (auth.uid() not null: a sweep or a cron tells nobody and cancels
 -- nothing here), first cancels the caller's own pending push for the
 -- session -- a player who has just written a move is evidently in the game,
@@ -50,6 +51,10 @@
 --     thirty_six_question_answers. Locks the session row and nothing else,
 --     and only for a fresh answer (no row yet for that round and player).
 --     See LOCK ORDER.
+--   game_push_lock_on_round_answer   BEFORE UPDATE OF answer_a, answer_b,
+--     both_answered on game_session_rounds, when one of them changes, for a
+--     Truth or Dare session only. Locks the session row and nothing else.
+--     See LOCK ORDER.
 --   game_push_cancel_on_word_hunt_start  AFTER INSERT on word_hunt_attempts:
 --     the attempt is inserted only by word_hunt_start; a guess
 --     (word_hunt_submit) and a give-up UPDATE that row, so this fires for
@@ -60,35 +65,48 @@
 --     caller (the phone draws the card by inserting the round) -> the
 --     caller's pending push is cancelled. Queues nothing.
 --
--- LOCK ORDER. The session row before the queue, on every path; and, where a
--- path also locks a round, the session row before the round where any other
--- path does so:
---   This or That pick: submit_this_or_that_answer locks the round and the
---     session (FOR UPDATE OF r, s) before it inserts the pick; the pick's
---     trigger, bump_this_or_that_answer_version, the round's both_answered
---     update, bump_this_or_that_session_version and the round trigger above
---     all find the session row already held. Two picks of one round
---     serialise on the round at the function's first statement.
---   36 Questions answer: replace_thirty_six_question (the skip) locks the
---     session, then the round FOR UPDATE. A fresh answer's foreign key check
---     takes KEY SHARE on the round, an AFTER trigger: had the session lock
---     been taken only in the AFTER trigger, an answer and a skip could each
---     hold what the other waits for. game_push_lock_on_thirty_six_answer
---     takes the session row in BEFORE INSERT, ahead of the key check, so the
---     answer goes session -> round -> queue -> the chat card, as the skip goes
---     session -> round. It is not taken for an upsert onto an existing row:
---     that is an update, takes no lock on the round, fires no push, and the
---     skip's second check relies on it committing at once.
---     mark_thirty_six_round_complete updates the round first and never takes
---     the session row: the round trigger above does nothing for 36 Questions.
---   Truth or Dare: submit_truth_or_dare_answer locks the round, then the
---     round trigger takes the session (no path takes them the other way). A
---     draw takes the session in BEFORE INSERT, before its foreign key's KEY
---     SHARE on that same row: an AFTER trigger would upgrade a KEY SHARE to
---     FOR UPDATE and could deadlock with the partner's own session update
---     (a Leave), whose trigger makes the same upgrade.
---   Word Hunt Start: word_hunt_start locks the session before it inserts the
---     attempt; the trigger finds it held.
+-- LOCK ORDER, for every game: the session row (S) before the chat game card
+-- (the card message M, which resurface_game_message, resurface_game_message_
+-- for_round and move_game_card update) and before the queue (Q). Once S is
+-- held, M and Q come in either order (a Leave: S -> Q -> M; a Truth or Dare
+-- submit: S -> M -> Q): two paths that both hold S cannot hold M or Q
+-- against each other. And where a path also locks an existing round (R) the
+-- way the skip does (S, then R), S comes first there too. Push code takes S
+-- FOR NO KEY UPDATE: it waits for another push or an update of the session,
+-- never for an insert that only references it. Who enforces it, path by path:
+--   A session update (Join, Next, Leave, abandon_session_game, the expiry
+--     sweep, every RPC that ends a game): the UPDATE itself holds S; its
+--     triggers then run game_push_on_session_change (Q) and
+--     resurface_game_message (M) -- S -> Q -> M; nothing there waits for a
+--     lock another path takes after S.
+--   This or That pick: submit_this_or_that_answer locks R and S (FOR UPDATE
+--     OF r, s) in its first statement; the pick's trigger, the round's
+--     both_answered update, its card move and the round trigger all find S
+--     held: R, S -> A -> Q -> M. Two picks of one round serialise on that
+--     first statement.
+--   36 Questions answer: the skip (replace_thirty_six_question) locks S, then
+--     R FOR UPDATE. A fresh answer's foreign key takes KEY SHARE on R in an
+--     AFTER trigger, so game_push_lock_on_thirty_six_answer takes S in BEFORE
+--     INSERT, ahead of it: S -> A -> R -> Q -> M (the card move runs after
+--     the push trigger, with S held). It is not taken for an upsert onto an
+--     existing row: that is an update, takes no lock on R, fires no push, and
+--     the skip's second check relies on it committing at once.
+--     mark_thirty_six_round_complete updates R and never takes S: the round
+--     trigger does nothing for 36 Questions.
+--   Truth or Dare answer: submit_truth_or_dare_answer locks R, then updates
+--     it twice (the answer, then both_answered); the first update's AFTER
+--     trigger moves the card (M). game_push_lock_on_round_answer takes S in
+--     BEFORE UPDATE of the first, so the submit goes R -> S -> M -> Q, the
+--     session before the card as a Leave takes them; without it the submit
+--     went R -> M -> S against the Leave's S -> Q -> M and one of the two
+--     could fail with "deadlock detected" outside push code. No path takes S
+--     and then an existing Truth or Dare round.
+--   Truth or Dare draw: game_push_cancel_on_round_drawn takes S in BEFORE
+--     INSERT: S -> R(new) -> Q -> M.
+--   Word Hunt Start: word_hunt_start locks S before it inserts the attempt;
+--     the trigger finds it held.
+--   This or That reminder: request_this_or_that_reminder holds S (FOR UPDATE
+--     OF session_row) when it calls the helper.
 --
 -- THE REMINDER. public.request_this_or_that_reminder(uuid) is restated from
 -- its one definition, 20260934100000_this_or_that_game_hardening.sql lines
@@ -97,9 +115,9 @@
 -- overload is made. The diff against those lines is exactly one added line:
 --   94a95
 --   >   PERFORM public.game_queue_turn_push(p_session_id, v_recipient_id, 'reminder');
--- (diff <(sed -n '1060,1168p' 20260934100000_...) <(sed -n '372,481p' this
+-- (diff <(sed -n '1060,1168p' 20260934100000_...) <(sed -n '432,541p' this
 -- file)), right after its UPDATE ... SET remind_last_sent_at. Everything else is identical:
--- its checks, its three refusals, the stamp, the read of
+-- its checks, its five refusals, the stamp, the read of
 -- profiles.onesignal_player_id and its reply (recipient_id, player_id,
 -- sender_name). The helper queues the reminder due at once, in the words of
 -- a turn ('Your move' / 'This or That is waiting for you.', decision 22),
@@ -115,6 +133,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 DECLARE
   v_actor uuid;
@@ -160,6 +179,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 DECLARE
   v_actor uuid;
@@ -215,6 +235,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 BEGIN
   BEGIN
@@ -226,7 +247,7 @@ BEGIN
         FROM public.game_sessions s
        WHERE s.id = (SELECT r.session_id FROM public.game_session_rounds r
                       WHERE r.id = NEW.round_id)
-         FOR UPDATE;
+         FOR NO KEY UPDATE;
     END IF;
   EXCEPTION WHEN OTHERS THEN
     RAISE WARNING 'game_push_lock_on_thirty_six_answer: %', SQLERRM;
@@ -240,6 +261,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 DECLARE
   v_actor uuid;
@@ -275,6 +297,33 @@ END;
 $$;
 
 -- ---------------------------------------------------------------------
+-- Truth or Dare: the session before the card (LOCK ORDER above). Locks the
+-- session row and nothing else; This or That and 36 Questions rounds take
+-- no lock here (the condition is inside the locking query).
+-- ---------------------------------------------------------------------
+CREATE FUNCTION public.game_push_lock_on_round_answer()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+SET lock_timeout = '250ms'
+AS $$
+BEGIN
+  BEGIN
+    IF auth.uid() IS NOT NULL AND NEW.session_id IS NOT NULL THEN
+      PERFORM 1
+        FROM public.game_sessions s
+       WHERE s.id = NEW.session_id AND s.game_type = 'truth_or_dare'
+         FOR NO KEY UPDATE;
+    END IF;
+  EXCEPTION WHEN OTHERS THEN
+    RAISE WARNING 'game_push_lock_on_round_answer: %', SQLERRM;
+  END;
+  RETURN NEW;
+END;
+$$;
+
+-- ---------------------------------------------------------------------
 -- Word Hunt: Start. Cancels only; queues nothing.
 -- ---------------------------------------------------------------------
 CREATE FUNCTION public.game_push_cancel_on_word_hunt_start()
@@ -282,6 +331,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 DECLARE
   v_actor uuid;
@@ -306,6 +356,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 DECLARE
   v_actor uuid;
@@ -332,6 +383,7 @@ REVOKE ALL ON FUNCTION public.game_push_on_this_or_that_pick() FROM PUBLIC, anon
 REVOKE ALL ON FUNCTION public.game_push_on_round_complete() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.game_push_lock_on_thirty_six_answer() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.game_push_on_thirty_six_answer() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.game_push_lock_on_round_answer() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.game_push_cancel_on_word_hunt_start() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.game_push_cancel_on_round_drawn() FROM PUBLIC, anon, authenticated;
 
@@ -355,6 +407,14 @@ DROP TRIGGER IF EXISTS game_push_on_thirty_six_answer ON public.thirty_six_quest
 CREATE TRIGGER game_push_on_thirty_six_answer
   AFTER INSERT ON public.thirty_six_question_answers
   FOR EACH ROW EXECUTE FUNCTION public.game_push_on_thirty_six_answer();
+
+DROP TRIGGER IF EXISTS game_push_lock_on_round_answer ON public.game_session_rounds;
+CREATE TRIGGER game_push_lock_on_round_answer
+  BEFORE UPDATE OF answer_a, answer_b, both_answered ON public.game_session_rounds
+  FOR EACH ROW WHEN (OLD.answer_a IS DISTINCT FROM NEW.answer_a
+     OR OLD.answer_b IS DISTINCT FROM NEW.answer_b
+     OR OLD.both_answered IS DISTINCT FROM NEW.both_answered)
+  EXECUTE FUNCTION public.game_push_lock_on_round_answer();
 
 DROP TRIGGER IF EXISTS game_push_cancel_on_word_hunt_start ON public.word_hunt_attempts;
 CREATE TRIGGER game_push_cancel_on_word_hunt_start

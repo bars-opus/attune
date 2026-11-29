@@ -78,9 +78,18 @@
 -- Every function here is new and runs with search_path = '': every name is
 -- schema-qualified. None is callable by anon or authenticated.
 --
--- LOCK ORDER, everywhere: the session's game_sessions row (FOR UPDATE), then
--- the queue. The helper and the cancel each take that row lock first, so at
--- most one push is pending per session whoever calls them.
+-- LOCK ORDER, everywhere: the session's game_sessions row, then the queue.
+-- The helper and the cancel each take that row lock first, so at most one
+-- push is pending per session whoever calls them. The lock is FOR NO KEY
+-- UPDATE: it excludes every other push and every update of the session, not
+-- an insert that merely references it (a round, an attempt, a card message).
+--
+-- LOCK TIMEOUT. Every push function runs with SET lock_timeout = '250ms': a
+-- wait inside push code ends in lock_not_available, which the triggers turn
+-- into a WARNING (the push or the cancel is lost, the move lands), long
+-- before the deadlock detector (deadlock_timeout, 1 s) could choose the
+-- other player's write as its victim. 250 ms is a quarter of that 1 s and
+-- ten times the longest a game write was measured holding the row (28 ms).
 
 -- Finds a session's pending game pushes for the cancel below.
 CREATE INDEX IF NOT EXISTS idx_scheduled_notifications_pending_game_turn
@@ -94,9 +103,10 @@ RETURNS void
 LANGUAGE sql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
   -- The session's row first, then the queue (the lock order above).
-  SELECT 1 FROM public.game_sessions WHERE id = p_session_id FOR UPDATE;
+  SELECT 1 FROM public.game_sessions WHERE id = p_session_id FOR NO KEY UPDATE;
   UPDATE public.scheduled_notifications
      SET status = 'cancelled', source_key = NULL, last_error = 'game_moved', updated_at = now()
    WHERE status = 'pending'
@@ -111,6 +121,7 @@ RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 DECLARE
   v_actor uuid := auth.uid();
@@ -135,7 +146,7 @@ BEGIN
     INTO v_game_type, v_status, v_relationship_id
     FROM public.game_sessions s
    WHERE s.id = p_session_id
-     FOR UPDATE;
+     FOR NO KEY UPDATE;
   IF NOT FOUND THEN
     RETURN;
   END IF;
@@ -218,6 +229,7 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
+SET lock_timeout = '250ms'
 AS $$
 DECLARE
   v_actor uuid;
