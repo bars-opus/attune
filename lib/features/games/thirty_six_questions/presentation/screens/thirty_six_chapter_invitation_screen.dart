@@ -1,6 +1,7 @@
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
@@ -193,7 +194,7 @@ class _ThirtySixChapterInvitationScreenState
           const SizedBox(height: 12),
           GameSecondaryButton(
             label: 'Not now',
-            onTap: quiet ? null : () => Navigator.of(context).maybePop(),
+            onTap: quiet ? null : () => leaveGameScreen(context),
           ),
         ],
       ),

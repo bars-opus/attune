@@ -5,6 +5,7 @@ import 'package:attune/features/games/platform/feel/game_motion.dart';
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
@@ -142,7 +143,7 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
       word: session.word ?? WordHuntStrings.fallbackWord,
       names: const [],
       onPlayAgain: _playAgain,
-      onBackToGames: () => Navigator.of(context).maybePop(),
+      onBackToGames: () => backToGames(context),
       busy: _again.quiet,
       summary: _Summary(
         session: session,

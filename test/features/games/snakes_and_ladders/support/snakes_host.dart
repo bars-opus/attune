@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../platform/support/controlled_live.dart';
+import '../../platform/support/game_alone_host.dart';
 import '../../platform/support/game_test_support.dart';
 import 'snakes_fakes.dart';
 
@@ -126,6 +127,7 @@ Future<void> pumpSnakesStep(
           );
         },
       ),
+      gamesHubStandIn(),
     ],
   );
 

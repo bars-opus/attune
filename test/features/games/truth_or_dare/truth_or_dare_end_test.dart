@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/shell_screens.dart';
@@ -890,8 +891,9 @@ void main() {
       await pumpFinished(tester);
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
-      expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
 
       // From the expired screen.
       await pumpRouter(
@@ -901,8 +903,9 @@ void main() {
       expect(find.text('Session expired'), findsOneWidget);
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
-      expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
 
       // After Cancel invitation: the invitation is ended first.
       await pumpRouter(
@@ -940,6 +943,78 @@ void main() {
       await tester.tap(find.text('Cancel invitation'));
       await tester.pumpAndSettle();
       verify(() => repository.abandonSession('s1')).called(2);
+      expect(find.text('came from here'), findsOneWidget);
+    });
+
+    testWidgets('a cancel with nowhere to go back to reads the game again '
+        'and shows the invitation has ended', (tester) async {
+      var cancelled = false;
+      when(() => repository.abandonSession(any())).thenAnswer((_) async {
+        cancelled = true;
+      });
+      useSurface(tester, phone);
+      final router = await pumpGameAlone(
+        tester,
+        // The router is the first route: nothing to go back to.
+        game: GoRoute(
+          path: '/router-under-test',
+          builder:
+              (context, state) =>
+                  const TruthOrDareSessionRouterScreen(sessionId: 's1'),
+        ),
+        location: '/router-under-test',
+        prefs: await testPrefs(),
+        overrides: overrides(
+          session:
+              () =>
+                  cancelled
+                      ? truthOrDareSession(status: 'abandoned')
+                      : truthOrDareSession(status: 'invited', currentRound: 1),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(routerPages(router), 1);
+      expect(find.text('Invitation sent to Ama'), findsOneWidget);
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pumpAndSettle();
+      verify(() => repository.abandonSession('s1')).called(1);
+      // Read again: the ended invitation, here, not the app's home.
+      expect(find.text('Session expired'), findsOneWidget);
+      expect(find.text('Invitation sent to Ama'), findsNothing);
+      expect(find.text(aloneHome), findsNothing);
+      expect(routerPages(router), 1);
+    });
+
+    testWidgets('a cancel that lands with a sheet open over the game, and a '
+        'page under it, goes back to that page, not just the sheet', (
+      tester,
+    ) async {
+      final held = Completer<void>();
+      when(
+        () => repository.abandonSession(any()),
+      ).thenAnswer((_) => held.future);
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(status: 'invited', currentRound: 1),
+      );
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pump();
+      // A sheet opened over the game while the cancel runs.
+      unawaited(
+        showModalBottomSheet<void>(
+          context: tester.element(find.byType(TruthOrDareSessionRouterScreen)),
+          builder: (_) => const SizedBox(height: 80, child: Text('a sheet')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('a sheet'), findsOneWidget);
+
+      held.complete();
+      await tester.pumpAndSettle();
+      // Popping the sheet alone (what maybePop did) would leave the game.
+      expect(find.text('a sheet'), findsNothing);
+      expect(find.byType(TruthOrDareSessionRouterScreen), findsNothing);
       expect(find.text('came from here'), findsOneWidget);
     });
   });

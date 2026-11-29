@@ -5,6 +5,7 @@ import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/providers/locale_provider.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
@@ -30,6 +31,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../platform/support/controlled_live.dart';
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/shell_screens.dart';
 import 'support/thirty_six_fakes.dart';
@@ -310,6 +312,47 @@ void main() {
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
       expect(find.text('open the chapter'), findsOneWidget);
+      verifyNoRepair();
+    });
+
+    testWidgets('opened with nothing behind it, the header\'s back opens '
+        'home and Back to games opens the hub', (tester) async {
+      // Not found (no snapshot for s1): the router's own screen, with the
+      // header and Back to games.
+      Future<GoRouter> openAlone() async {
+        useSurface(tester, phone);
+        final router = await pumpGameAlone(
+          tester,
+          // The app's route for the session router; the only route it has.
+          game: GoRoute(
+            path: RouteNames.thirtySixSession,
+            name: 'thirtySixSession',
+            builder: (context, state) => thirtySixRouter(),
+          ),
+          location: RouteNames.thirtySixSession,
+          prefs: await testPrefs(),
+          overrides: routerOverrides(),
+        );
+        await tester.pump();
+        await tester.pumpAndSettle();
+        expect(find.text(notFound), findsOneWidget);
+        expect(routerPages(router), 1);
+        return router;
+      }
+
+      await openAlone();
+      await tester.tap(find.bySemanticsLabel(GameStrings.back));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
+      expect(find.text(aloneHome), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      final router = await openAlone();
+      await tester.tap(find.text(GameStrings.backToGames));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixSessionRouterScreen), findsNothing);
+      expect(find.text(aloneHub), findsOneWidget);
+      expect(routerPages(router), 1);
       verifyNoRepair();
     });
 

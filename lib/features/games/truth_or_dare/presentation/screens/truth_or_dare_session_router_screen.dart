@@ -1,5 +1,6 @@
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
@@ -183,13 +184,15 @@ class _TruthOrDareSessionRouterScreenState
                           container.invalidate(sessionRead);
                           return;
                         }
-                        final left = await Navigator.of(context).maybePop();
-                        // Nowhere to go back to: the ended invitation shows
-                        // here instead.
-                        if (!left) {
-                          markTruthOrDareWriteLanded(container, session.id);
-                          container.invalidate(sessionRead);
-                        }
+                        // Back by the game's own route; nowhere to go back
+                        // to: the ended invitation shows here instead.
+                        leaveGameByItsRoute(
+                          context,
+                          reread: () {
+                            markTruthOrDareWriteLanded(container, session.id);
+                            container.invalidate(sessionRead);
+                          },
+                        );
                       },
                     );
                   }
@@ -256,7 +259,7 @@ class _TruthOrDareSessionRouterScreenState
                     message:
                         'This session is no longer active. Start a new game whenever you like.',
                     actionLabel: 'Back to games',
-                    onAction: () => Navigator.of(context).maybePop(),
+                    onAction: () => backToGames(context),
                   );
                 }
 
@@ -600,7 +603,7 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       tone: widget.tone,
       partnerName: widget.partnerName,
       onPlayAgain: _playAgain,
-      onTryAnotherGame: () => Navigator.of(context).maybePop(),
+      onTryAnotherGame: () => backToGames(context),
       busy: _starting,
     );
   }

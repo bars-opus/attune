@@ -4,6 +4,7 @@ import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
@@ -238,8 +239,10 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
   /// already saved, so leaving loses nothing.
   void _confirmExit() {
     // Taken now: by the time Leave is tapped the partner may have answered,
-    // and this wait been replaced by the reveal behind the dialog.
-    final navigator = Navigator.of(context);
+    // and this wait been replaced by the reveal behind the dialog. The
+    // route's own context outlives this screen; the screen's, while it is
+    // there.
+    final routeContext = ModalRoute.of(context)?.subtreeContext;
     showDialog<void>(
       context: context,
       // In the game's dark theme: this context is above the backdrop, so
@@ -262,7 +265,8 @@ class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
                 TextButton(
                   onPressed: () {
                     Navigator.pop(dialogContext);
-                    navigator.maybePop();
+                    final from = mounted ? context : routeContext;
+                    if (from != null) leaveGameScreen(from);
                   },
                   child: const Text('Leave'),
                 ),

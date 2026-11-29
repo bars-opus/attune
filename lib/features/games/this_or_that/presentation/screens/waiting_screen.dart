@@ -6,6 +6,7 @@ import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
@@ -101,7 +102,7 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
   /// change they were making.
   void _leaveToChat() {
     if (!mounted || _isEditing || _isUpdatingChoice) return;
-    Navigator.of(context).maybePop();
+    leaveGameScreen(context);
   }
 
   @override
@@ -384,6 +385,6 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
             ),
           ),
     );
-    if (exit == true && mounted) Navigator.of(context).maybePop();
+    if (exit == true && mounted) leaveGameScreen(context);
   }
 }

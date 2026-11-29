@@ -777,7 +777,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Back to games'));
         await tester.pumpAndSettle();
-        expect(find.text('came from here'), findsOneWidget);
+        expect(find.text('opened:gamesHub:'), findsOneWidget);
       });
     });
 
@@ -807,8 +807,9 @@ void main() {
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
 
-      expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
     });
 
     testWidgets('a game that is gone: Back to games returns there too', (
@@ -820,8 +821,9 @@ void main() {
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
 
-      expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
     });
 
     testWidgets('an ended round: Back to games returns there too', (
@@ -833,8 +835,9 @@ void main() {
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
 
-      expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
     });
 
     testWidgets('a cancelled invitation is ended, then returns there', (

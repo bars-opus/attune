@@ -26,6 +26,7 @@ import 'package:go_router/go_router.dart';
 
 import '../platform/support/controlled_live.dart';
 import '../platform/support/fit.dart';
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_where_it_sits.dart';
 import 'support/word_hunt_fakes.dart';
@@ -272,7 +273,7 @@ void main() {
       await pump(tester, fromAPage: true);
       await tester.tap(backButton());
       await tester.pumpAndSettle();
-      expect(find.text(wordHuntHostOpener), findsOneWidget);
+      expect(find.text(aloneHub), findsOneWidget);
       expect(find.byType(WordHuntWaitScreen), findsNothing);
       final asked = reads();
       await tester.pump(WordHuntTiming.waitPoll * 3);
@@ -755,7 +756,7 @@ void main() {
         expect(boardFinder(), findsOneWidget);
         await tester.tap(backButton());
         await tester.pumpAndSettle();
-        expect(find.text(wordHuntHostOpener), findsOneWidget);
+        expect(find.text(aloneHub), findsOneWidget);
         expect(find.byType(WordHuntResultScreen), findsNothing);
       },
     );

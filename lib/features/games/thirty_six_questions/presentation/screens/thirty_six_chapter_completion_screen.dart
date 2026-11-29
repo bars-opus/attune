@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
@@ -337,7 +338,7 @@ class _ThirtySixChapterCompletionScreenState
       primaryLabel: primaryLabel ?? GameStrings.playAgain,
       primaryIcon: Icons.arrow_forward_rounded,
       busy: quiet,
-      onBackToGames: () => Navigator.of(context).maybePop(),
+      onBackToGames: () => backToGames(context),
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

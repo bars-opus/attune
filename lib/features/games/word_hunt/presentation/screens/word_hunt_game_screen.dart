@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -312,7 +313,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
 
   // ---- Stop looking: Leave game.
 
-  void _back() => Navigator.of(context).maybePop();
+  void _toGames() => backToGames(context);
 
   /// Stop looking, from the hunt's button, its back, and the gear's Leave
   /// game. Asked from this router's own context: the sheet the tap came
@@ -440,7 +441,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       WordHuntStepKind.hunt,
       reading,
       partnerName: partnerName,
-      onBack: _back,
+      onBack: _toGames,
       onStopLooking: _stopLooking,
       stopping: _stopping,
       stopFailed: _stopFailed,
@@ -529,7 +530,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       kind,
       reading,
       partnerName: partnerName,
-      onBack: _back,
+      onBack: _toGames,
       onStopLooking: _stopLooking,
     );
   }

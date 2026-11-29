@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_coach.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
@@ -169,7 +170,7 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
         title: WordHuntStrings.notSetUpTitle,
         message: WordHuntStrings.notSetUpBody,
         actionLabel: GameStrings.backToGames,
-        onAction: () => Navigator.of(context).maybePop(),
+        onAction: () => backToGames(context),
       );
     }
 

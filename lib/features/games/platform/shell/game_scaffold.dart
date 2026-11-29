@@ -1,6 +1,7 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_backdrop.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
@@ -60,7 +61,7 @@ class GameScaffold extends StatelessWidget {
                     GameRoundButton(
                       icon: Icons.arrow_back_rounded,
                       semanticLabel: GameStrings.back,
-                      onTap: onBack ?? () => Navigator.of(context).maybePop(),
+                      onTap: onBack ?? () => leaveGameScreen(context),
                     ),
                     Expanded(
                       child: Padding(

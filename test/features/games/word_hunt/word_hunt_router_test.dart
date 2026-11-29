@@ -25,6 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../platform/support/controlled_live.dart';
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_landing_support.dart';
@@ -653,10 +654,10 @@ void main() {
     expect(find.byType(WordHuntStartScreen), findsNothing);
     expect(find.text(WordHuntStrings.start), findsNothing);
     expect(gateway.calls, isNot(contains('start')));
-    // Back to games goes back.
+    // Back to games opens the hub in the hunt's place.
     await tester.tap(primary(GameStrings.backToGames));
     await tester.pumpAndSettle();
-    expect(find.text(wordHuntRouterOpener), findsOneWidget);
+    expect(find.text(aloneHub), findsOneWidget);
   });
 
   testWidgets('a started hunt with no grid says so, and offers no Try again', (
@@ -1531,5 +1532,51 @@ void main() {
       expect(chat.contains('wordHuntLobby'), isFalse);
       expect(router.contains("name: 'wordHuntGame'"), isTrue);
     });
+  });
+
+  testWidgets('opened with nothing behind it, the header\'s back opens home '
+      'and Back to games opens the hub', (tester) async {
+    // Not found (the gateway holds no hunt): the router's own screen, with
+    // the header and Back to games.
+    Future<GoRouter> openAlone() async {
+      useSurface(tester, phone);
+      final router = await pumpGameAlone(
+        tester,
+        // As app_router.dart builds it; the only route the hunt has.
+        game: GoRoute(
+          path: '/games/word-hunt/:relationshipId',
+          name: 'wordHuntGame',
+          builder: (context, state) {
+            final relationshipId = state.pathParameters['relationshipId']!;
+            return WordHuntGameScreen(
+              relationshipId: relationshipId,
+              sessionId: state.uri.queryParameters['session'],
+            );
+          },
+        ),
+        location: wordHuntRouteLocation('s1'),
+        prefs: await testPrefs(wordHuntCoachSeen),
+        overrides: overrides(tester),
+      );
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.text(WordHuntStrings.notFoundTitle), findsOneWidget);
+      expect(routerPages(router), 1);
+      return router;
+    }
+
+    await openAlone();
+    await tester.tap(find.bySemanticsLabel(GameStrings.back));
+    await tester.pumpAndSettle();
+    expect(find.byType(WordHuntGameScreen), findsNothing);
+    expect(find.text(aloneHome), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    final router = await openAlone();
+    await tester.tap(primary(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.byType(WordHuntGameScreen), findsNothing);
+    expect(find.text(aloneHub), findsOneWidget);
+    expect(routerPages(router), 1);
   });
 }

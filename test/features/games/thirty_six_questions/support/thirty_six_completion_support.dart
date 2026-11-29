@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../platform/support/game_alone_host.dart';
 import 'thirty_six_fakes.dart';
 
 /// Chapter [chapter] with every question answered by each and revealed:
@@ -245,6 +246,7 @@ Widget thirtySixCompletionApp({
           );
         },
       ),
+      gamesHubStandIn(),
     ],
   );
 

@@ -2,6 +2,7 @@
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
@@ -191,7 +192,7 @@ class _ThirtySixChapterHistoryScreenState
             icon: Icons.search_off_rounded,
             title: 'This chapter could not be found.',
             actionLabel: GameStrings.backToGames,
-            onAction: () => Navigator.of(context).maybePop(),
+            onAction: () => backToGames(context),
           );
         }
         // What the viewer has done their part of, or what is revealed:

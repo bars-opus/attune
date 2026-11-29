@@ -21,6 +21,7 @@ import 'package:go_router/go_router.dart';
 
 import '../platform/support/controlled_live.dart';
 import '../platform/support/fit.dart';
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/snakes_fakes.dart';
 import 'support/snakes_host.dart';
@@ -577,7 +578,7 @@ void main() {
       await pump(tester, fromAPage: true);
       await tester.tap(backButton());
       await tester.pumpAndSettle();
-      expect(find.text(snakesHostOpener), findsOneWidget);
+      expect(find.text(aloneHub), findsOneWidget);
       expect(find.byType(SnakesResultScreen), findsNothing);
       expect(creates(), 0);
     });

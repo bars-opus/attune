@@ -1,5 +1,6 @@
 import 'package:attune/core/providers/locale_provider.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
@@ -238,7 +239,7 @@ class _ThirtySixSessionRouterScreenState
     });
   }
 
-  void _back() => Navigator.of(context).maybePop();
+  void _toGames() => backToGames(context);
 
   /// Leave game, from the gear of a screen of a chapter in play: the sheet
   /// closes, the player is asked, and the journey ends for both, with the
@@ -330,7 +331,9 @@ class _ThirtySixSessionRouterScreenState
         // Repaired and still no rounds, or the repair failed: not found.
 
         final step = thirtySixStepFor(chapter, visit);
-        final screen = _held(thirtySixStepScreen(step, chapter, onBack: _back));
+        final screen = _held(
+          thirtySixStepScreen(step, chapter, onBack: _toGames),
+        );
         // Only while the chapter is in play: a reveal still looked at after
         // the chapter completed is not one, and ending the journey then
         // would turn a completed journey into an ended one.

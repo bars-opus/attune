@@ -1,6 +1,7 @@
 // lib/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_completion_screen.dart
 
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
@@ -101,7 +102,7 @@ class _ThirtySixJourneyCompletionScreenState
       names: ['You', partner],
       onPlayAgain: _playAgain,
       busy: _again.quiet,
-      onBackToGames: () => Navigator.of(context).maybePop(),
+      onBackToGames: () => backToGames(context),
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

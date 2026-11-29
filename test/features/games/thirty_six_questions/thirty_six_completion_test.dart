@@ -23,6 +23,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/controlled_live.dart';
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/thirty_six_completion_support.dart';
 import 'support/thirty_six_fakes.dart';
@@ -633,7 +634,10 @@ void main() {
       expect(find.text('Start Chapter 3'), findsOneWidget);
       await tester.tap(find.text(GameStrings.backToGames));
       await tester.pumpAndSettle();
-      expect(find.text(openChapterLabel), findsOneWidget);
+      expect(find.text(aloneHub), findsOneWidget);
+      // Back from the hub: where the game was opened from.
+      await tester.tap(find.text(aloneHubBack));
+      await tester.pumpAndSettle();
 
       // Chapter 3 was finished since: read now, the journey is complete.
       // What the first visit was told is not shown again, and the chapter,
@@ -741,7 +745,7 @@ void main() {
       // In the chapter's place: back is the first page.
       await tester.tap(find.text(GameStrings.backToGames));
       await tester.pumpAndSettle();
-      expect(find.text(openChapterLabel), findsOneWidget);
+      expect(find.text(aloneHub), findsOneWidget);
 
       // The control: a journey not yet complete leads to the next chapter.
       await tester.pumpWidget(const SizedBox());
@@ -1238,14 +1242,17 @@ void main() {
     expect(find.byType(GameCompleteScreen), findsOneWidget);
     await tester.tap(find.text(GameStrings.backToGames));
     await tester.pumpAndSettle();
-    expect(find.text(openChapterLabel), findsOneWidget);
+    expect(find.text(aloneHub), findsOneWidget);
     expect(find.byType(GameCompleteScreen), findsNothing);
+    // Back from the hub: where the game was opened from.
+    await tester.tap(find.text(aloneHubBack));
+    await tester.pumpAndSettle();
 
     await open(tester, openJourneyLabel);
     expect(find.byType(ThirtySixJourneyCompletionScreen), findsOneWidget);
     await tester.tap(find.text(GameStrings.backToGames));
     await tester.pumpAndSettle();
-    expect(find.text(openChapterLabel), findsOneWidget);
+    expect(find.text(aloneHub), findsOneWidget);
     expect(find.byType(GameCompleteScreen), findsNothing);
   });
 
@@ -1261,6 +1268,10 @@ void main() {
     expect(sound.played, [AppSound.gameComplete]);
 
     await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.text(aloneHub), findsOneWidget);
+    // Back from the hub: where the game was opened from.
+    await tester.tap(find.text(aloneHubBack));
     await tester.pumpAndSettle();
     sound.played.clear();
     stubThirtySixReflections(repository, journey: journeyObservation);
@@ -1290,6 +1301,10 @@ void main() {
 
     await tester.tap(find.text(GameStrings.backToGames));
     await tester.pumpAndSettle();
+    expect(find.text(aloneHub), findsOneWidget);
+    // Back from the hub: where the game was opened from.
+    await tester.tap(find.text(aloneHubBack));
+    await tester.pumpAndSettle();
     await open(tester, openJourneyLabel);
     expect(find.text('You and Ama showed up for all of it.'), findsOneWidget);
     final journeyWords = words(tester);
@@ -1314,6 +1329,10 @@ void main() {
 
     await tester.tap(find.text(GameStrings.backToGames));
     await tester.pumpAndSettle();
+    expect(find.text(aloneHub), findsOneWidget);
+    // Back from the hub: where the game was opened from.
+    await tester.tap(find.text(aloneHubBack));
+    await tester.pumpAndSettle();
     await open(tester, openJourneyLabel);
     expect(find.textContaining('You and Ama showed up'), findsOneWidget);
     expect(words(tester).where(both.hasMatch), isEmpty);
@@ -1332,6 +1351,10 @@ void main() {
     expect(find.textContaining('Partner'), findsNothing);
 
     await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.text(aloneHub), findsOneWidget);
+    // Back from the hub: where the game was opened from.
+    await tester.tap(find.text(aloneHubBack));
     await tester.pumpAndSettle();
     await open(tester, openJourneyLabel);
     expect(

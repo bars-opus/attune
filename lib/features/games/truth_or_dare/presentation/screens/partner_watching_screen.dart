@@ -2,6 +2,7 @@
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
@@ -64,6 +65,10 @@ class _PartnerWatchingScreenState extends ConsumerState<PartnerWatchingScreen> {
   /// mis-tap on a close button should not drop them out of it. Mirrors
   /// This or That's waiting screen, which already did this correctly.
   void _confirmExit() {
+    // Taken now: the partner may answer while the dialog is open, and this
+    // wait be replaced behind it. The route's own context outlives this
+    // screen; the screen's, while it is there.
+    final routeContext = ModalRoute.of(context)?.subtreeContext;
     showDialog<void>(
       context: context,
       // In the game's dark theme: this context is above the backdrop, so
@@ -85,7 +90,8 @@ class _PartnerWatchingScreenState extends ConsumerState<PartnerWatchingScreen> {
                 TextButton(
                   onPressed: () {
                     Navigator.pop(dialogContext);
-                    Navigator.pop(context);
+                    final from = mounted ? context : routeContext;
+                    if (from != null) leaveGameScreen(from);
                   },
                   child: const Text('Leave'),
                 ),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_state.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
@@ -95,7 +96,7 @@ class _WordHuntWaitScreenState extends ConsumerState<WordHuntWaitScreen> {
         width: double.infinity,
         child: GameSecondaryButton(
           label: GameStrings.backToGames,
-          onTap: () => Navigator.of(context).maybePop(),
+          onTap: () => backToGames(context),
         ),
       ),
       child: Column(

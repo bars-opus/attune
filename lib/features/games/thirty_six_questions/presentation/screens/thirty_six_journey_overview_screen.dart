@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -266,7 +267,7 @@ class _ThirtySixJourneyOverviewScreenState
         icon: Icons.search_off_rounded,
         title: 'This journey could not be found.',
         actionLabel: GameStrings.backToGames,
-        onAction: () => Navigator.of(context).maybePop(),
+        onAction: () => backToGames(context),
       );
     }
 

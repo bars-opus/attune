@@ -1,4 +1,5 @@
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
@@ -91,8 +92,8 @@ class _ThisOrThatSessionRouterScreenState
             message: 'Start a fresh round whenever you are both ready.',
             icon: Icons.hourglass_disabled_rounded,
             actionLabel: 'Back to games',
-            // Back to the page the game was opened from.
-            onAction: () => Navigator.of(context).maybePop(),
+            // The hub: under the game, or in its place.
+            onAction: () => backToGames(context),
           );
         }
 
@@ -140,7 +141,7 @@ class _ThisOrThatSessionRouterScreenState
                           abandonSessionProvider(session.id).future,
                         );
                         if (!context.mounted) return;
-                        await Navigator.of(context).maybePop();
+                        leaveGameScreen(context);
                       },
                     );
                   }
@@ -191,7 +192,7 @@ class _ThisOrThatSessionRouterScreenState
                         'No score to settle. Start another whenever the mood is right.',
                     icon: Icons.hourglass_disabled_rounded,
                     actionLabel: 'Back to games',
-                    onAction: () => Navigator.of(context).maybePop(),
+                    onAction: () => backToGames(context),
                   );
                 }
 
@@ -608,7 +609,7 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       totalRounds: widget.totalRounds,
       mostInterestingPick: widget.mostInterestingPick,
       onPlayAgain: _playAgain,
-      onTryAnotherGame: () => Navigator.of(context).maybePop(),
+      onTryAnotherGame: () => backToGames(context),
       busy: _starting,
     );
   }

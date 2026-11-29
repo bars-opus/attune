@@ -1,17 +1,23 @@
+import 'package:attune/app/routing/app_router.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_history_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_create_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_list_screen.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_on_ground.dart';
 import 'support/shell_screens.dart';
@@ -510,4 +516,51 @@ void main() {
       );
     });
   }
+
+  testWidgets('opened with nothing behind it, the header\'s back opens home '
+      'and Back to games opens the hub', (tester) async {
+    // A game that is gone: the router's own screen, with the header and
+    // Back to games.
+    Future<GoRouter> openAlone() async {
+      useSurface(tester, phone);
+      final router = await pumpGameAlone(
+        tester,
+        // The app's route for the session router; the only route it has.
+        game: GoRoute(
+          path: RouteNames.thisOrThatSessionRouter,
+          name: 'thisOrThatSessionRouter',
+          builder:
+              (context, state) =>
+                  const ThisOrThatSessionRouterScreen(sessionId: 'session-1'),
+        ),
+        location: RouteNames.thisOrThatSessionRouter,
+        prefs: await testPrefs(),
+        overrides: [
+          ...waitingOverrides(),
+          sessionProvider.overrideWith((_, __) async => null),
+          gameSessionLiveProvider.overrideWith(
+            (_, __) => const Stream<void>.empty(),
+          ),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('This game has ended'), findsOneWidget);
+      expect(routerPages(router), 1);
+      return router;
+    }
+
+    await openAlone();
+    await tester.tap(find.bySemanticsLabel(GameStrings.back));
+    await tester.pumpAndSettle();
+    expect(find.byType(ThisOrThatSessionRouterScreen), findsNothing);
+    expect(find.text(aloneHome), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    final router = await openAlone();
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.byType(ThisOrThatSessionRouterScreen), findsNothing);
+    expect(find.text(aloneHub), findsOneWidget);
+    expect(routerPages(router), 1);
+  });
 }

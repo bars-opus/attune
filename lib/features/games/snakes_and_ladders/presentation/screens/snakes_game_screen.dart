@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -303,7 +304,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
 
   // ---- Leave game.
 
-  void _back() => Navigator.of(context).maybePop();
+  void _toGames() => backToGames(context);
 
   /// Leave game, from the gear's row and the board's End this game. Asked
   /// from this router's own context: the sheet the tap came from is closed
@@ -556,7 +557,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       reading,
       partnerName: partnerName,
       partnerNameSettled: nameSettled,
-      onBack: _back,
+      onBack: _toGames,
       onLeave: _leaveGame,
       leaving: _leaving,
       leaveFailed: _leaveFailed,

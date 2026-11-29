@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:attune/app/routing/app_router.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
@@ -12,8 +14,10 @@ import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_r
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import 'support/shell_screens.dart';
 import 'support/truth_or_dare_fakes.dart';
@@ -385,5 +389,54 @@ void main() {
       expect(find.text('Try again'), findsOneWidget);
       expect(find.text('Ama is up'), findsNothing);
     });
+  });
+
+  testWidgets('opened with nothing behind it, the header\'s back opens home '
+      'and Back to games opens the hub', (tester) async {
+    // An expired session: the router's own screen, with the header and
+    // Back to games.
+    Future<GoRouter> openAlone() async {
+      useSurface(tester, phone);
+      final router = await pumpGameAlone(
+        tester,
+        // The app's route for the session router; the only route it has.
+        game: GoRoute(
+          path: RouteNames.truthOrDareSessionRouter,
+          name: 'truthOrDareSessionRouter',
+          builder:
+              (context, state) =>
+                  const TruthOrDareSessionRouterScreen(sessionId: 's1'),
+        ),
+        location: RouteNames.truthOrDareSessionRouter,
+        prefs: await testPrefs(),
+        overrides: [
+          ...roundOverrides(calls, repository: repository),
+          truthOrDareSessionProvider.overrideWith(
+            (_, __) async => truthOrDareSession(status: 'abandoned'),
+          ),
+          gameSessionLiveProvider.overrideWith(
+            (_, __) => const Stream<void>.empty(),
+          ),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Session expired'), findsOneWidget);
+      expect(routerPages(router), 1);
+      return router;
+    }
+
+    await openAlone();
+    await tester.tap(find.bySemanticsLabel(GameStrings.back));
+    await tester.pumpAndSettle();
+    expect(find.byType(TruthOrDareSessionRouterScreen), findsNothing);
+    expect(find.text(aloneHome), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    final router = await openAlone();
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.byType(TruthOrDareSessionRouterScreen), findsNothing);
+    expect(find.text(aloneHub), findsOneWidget);
+    expect(routerPages(router), 1);
   });
 }
