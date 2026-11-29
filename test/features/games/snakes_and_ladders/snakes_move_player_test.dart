@@ -6,6 +6,7 @@ import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/sn
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_move_player.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_tile_board.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/game_test_support.dart';
@@ -71,6 +72,12 @@ class _HostState extends State<_Host> with SingleTickerProviderStateMixin {
       },
     );
   }
+
+  /// Moves the resting squares, as the play screen does in onDone.
+  void rest({int? mine, int? theirs}) => setState(() {
+    this.mine = mine ?? this.mine;
+    this.theirs = theirs ?? this.theirs;
+  });
 
   /// The times as the play screen would ask for them.
   SnakesMoveTimes timesHere() => SnakesMoveTimes.of(context);
@@ -443,6 +450,132 @@ void main() {
     expect(host.dones, 2);
     expect(host.theirs, 52);
     expect(_diamond(tester), _at(_centre(tester, 52)));
+  });
+
+  testWidgets('a move that ends on a tick moves the resting square in '
+      'onDone and starts the next move there: one frame, no jump back, each '
+      'event once', (tester) async {
+    // The play screen's every move (decision 22): the move ends inside the
+    // ticker's callback; onDone moves the resting square with one
+    // synchronous setState and asks again, which plays the partner's move.
+    final fired = <GameEvent>[];
+    final host = await _pump(tester, fired, mine: 26, theirs: 51);
+    final log = <String>[];
+    host.player.play(
+      snakesMovePath(from: 26, die: 2, board: _v1), // 27, 28 -> 84
+      mine: true,
+      times: _times,
+      onDone: () {
+        log.add(
+          'done value=${host.player.value} playing=${host.player.playing} '
+          'phase=${tester.binding.schedulerPhase}',
+        );
+        host.rest(mine: 84);
+        host.player.play(
+          snakesMovePath(from: 51, die: 1, board: _v1), // 52
+          mine: false,
+          times: _times,
+          onDone: () {
+            log.add('done2');
+            host.rest(theirs: 52);
+          },
+        );
+      },
+    );
+    await tester.pump();
+
+    final discs = <Offset>[];
+    final diamonds = <Offset>[];
+    for (var frame = 0; frame < 70; frame++) {
+      await tester.pump(_ms * 16);
+      discs.add(_disc(tester));
+      diamonds.add(_diamond(tester));
+    }
+    expect(log, [
+      'done value=null playing=false '
+          'phase=${SchedulerPhase.transientCallbacks}',
+      'done2',
+    ]);
+
+    // The disc: on 84 from the frame the first move ended, every frame
+    // after, and never back on 26.
+    final c26 = _centre(tester, 26);
+    final c84 = _centre(tester, 84);
+    expect(discs, isNotEmpty);
+    for (final (i, at) in discs.indexed) {
+      expect((at - c26).distance, greaterThan(1), reason: 'frame $i');
+    }
+    final firstAt84 = discs.indexWhere((at) => (at - c84).distance < 0.5);
+    expect(firstAt84, greaterThan(0));
+    for (final (i, at) in discs.indexed.skip(firstAt84)) {
+      expect(at, _at(c84), reason: 'frame $i');
+    }
+
+    // The diamond: at rest on 51 until the first move ended, then it sets
+    // off and is never back on 51; it ends on 52.
+    final c51 = _centre(tester, 51);
+    final c52 = _centre(tester, 52);
+    for (final (i, at) in diamonds.indexed.take(firstAt84)) {
+      expect(at, _at(c51), reason: 'frame $i');
+    }
+    final leftAt = diamonds.indexWhere((at) => (at - c51).distance > 0.5);
+    expect(leftAt, greaterThan(firstAt84));
+    for (final (i, at) in diamonds.indexed.skip(leftAt)) {
+      expect((at - c51).distance, greaterThan(0.5), reason: 'frame $i');
+    }
+    expect(diamonds.last, _at(c52));
+
+    expect(fired, [
+      GameEvent.roll,
+      GameEvent.step,
+      GameEvent.step,
+      GameEvent.climb,
+      GameEvent.roll,
+      GameEvent.step,
+    ]);
+    expect(host.mine, 84);
+    expect(host.theirs, 52);
+    expect(host.player.playing, isFalse);
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  testWidgets('while the die tumbles the token layer does not repaint; it '
+      'repaints once the walk begins', (tester) async {
+    final fired = <GameEvent>[];
+    final host = await _pump(tester, fired, mine: 30);
+    var notices = 0;
+    host.player.addListener(() => notices++);
+    const lead = SnakesMoveTimes(
+      lead: Duration(milliseconds: 300),
+      step: Duration(milliseconds: 90),
+      pause: Duration(milliseconds: 200),
+      climb: Duration(milliseconds: 420),
+    );
+    host.play(snakesMovePath(from: 30, die: 3, board: _v1), lead);
+    await tester.pump();
+    final paints = SnakesTileBoard.debugTokenPaints;
+    for (var frame = 0; frame < 18; frame++) {
+      await tester.pump(_ms * 16); // to 288 ms: still in the lead
+    }
+    expect(host.player.landed, isFalse);
+    // The control: it is playing, and its ticker is running.
+    expect(host.player.playing, isTrue);
+    expect(tester.hasRunningAnimations, isTrue);
+    expect(notices, 0);
+    expect(SnakesTileBoard.debugTokenPaints, paints);
+
+    await tester.pump(_ms * 16); // 304: the walk has begun
+    expect(host.player.landed, isTrue);
+    expect(notices, 1);
+    expect(SnakesTileBoard.debugTokenPaints, paints + 1);
+    await tester.pump(_ms * 16);
+    expect(notices, 2);
+    expect(SnakesTileBoard.debugTokenPaints, paints + 2);
+    expect(fired, [GameEvent.roll]);
+
+    await tester.pump(const Duration(seconds: 1));
+    expect(fired, [GameEvent.roll, for (var i = 0; i < 3; i++) GameEvent.step]);
+    expect(host.dones, 1);
   });
 
   testWidgets('a move begun from onDone plays', (tester) async {

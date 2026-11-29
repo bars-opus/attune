@@ -9,8 +9,10 @@ import 'package:flutter/scheduler.dart';
 /// when the State checks.
 ///
 /// Its value is the token in motion, or null: hand it to
-/// [SnakesTileBoard.moving]. It notifies on every tick, and only the board's
-/// token layer listens, so a tick rebuilds nothing.
+/// [SnakesTileBoard.moving]. It notifies whenever the token moves -- every
+/// tick of the walk and the feature, never while the die tumbles and the
+/// token waits at rest -- and only the board's token layer listens, so a
+/// tick rebuilds nothing.
 ///
 /// Where the move is comes from [snakesMoveFrame] at the ticker's elapsed
 /// time, never a wall clock. Each event fires once, as the frame first says
@@ -131,11 +133,14 @@ class SnakesMovePlayer extends ChangeNotifier
       _finish();
       return false;
     }
-    // While the die tumbles the token waits at rest.
-    _value =
+    // While the die tumbles the token waits at rest, and nothing changes:
+    // no notice, so the token layer does not repaint for nothing.
+    final next =
         frame.landed
             ? SnakesMovingToken(mine: _mine, motion: frame.motion)
             : null;
+    if (next == null && _value == null) return true;
+    _value = next;
     notifyListeners();
     return true;
   }
@@ -145,8 +150,12 @@ class SnakesMovePlayer extends ChangeNotifier
     _path = null;
     _onDone = null;
     if (_ticker.isActive) _ticker.stop();
-    _value = null;
-    notifyListeners();
+    // The value is cleared before onDone, so an owner that moves the resting
+    // square there (and may start the next move) draws one consistent frame.
+    if (_value != null) {
+      _value = null;
+      notifyListeners();
+    }
     done?.call();
   }
 

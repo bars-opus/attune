@@ -66,13 +66,18 @@ class SnakesDieTile extends StatefulWidget {
     required this.look,
     this.onTap,
     this.size = 64,
-  });
+  }) : assert(
+         look != SnakesDieLook.ready || onTap != null,
+         'a ready die always has an action: a live-looking key that does '
+         'nothing is never drawn',
+       );
 
   /// 1 to 6.
   final int face;
   final SnakesDieLook look;
 
-  /// Taken only when [look] is [SnakesDieLook.ready].
+  /// Taken only when [look] is [SnakesDieLook.ready], and never null then
+  /// (asserted): a white "Roll the die" key always does something.
   final VoidCallback? onTap;
 
   /// The die's side, its shadow included.

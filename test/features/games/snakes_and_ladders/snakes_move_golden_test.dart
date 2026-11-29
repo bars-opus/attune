@@ -131,11 +131,13 @@ void main() {
 
   const sizes = {'phone': phone, 'small': Size(320, 568)};
   // (name, from, die, elapsed): half-way from 7 to 8 on the bottom row,
-  // half-way up 28's ladder to 84, half-way down 95's snake to 75 -- each
-  // where nothing else crosses the token's way, so it reads as on its own.
+  // 12% up 28's ladder to 84 (below 47's snake head at about 30% and where
+  // 56's and 87's snakes cross it at half-way),
+  // half-way down 95's snake to 75 -- each where nothing else crosses the
+  // token's way, so it reads as on its own.
   const moves = [
     ('move_walk', 7, 1, 45),
-    ('move_climb', 26, 2, 2 * 90 + 200 + 210),
+    ('move_climb', 26, 2, 2 * 90 + 200 + 50),
     ('move_slide', 92, 3, 3 * 90 + 200 + 210),
   ];
 

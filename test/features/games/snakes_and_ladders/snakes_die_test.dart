@@ -171,7 +171,7 @@ void main() {
   testWidgets('the pips sit on the grid the plan gives', (tester) async {
     await _pump(
       tester,
-      const SnakesDieTile(face: 6, look: SnakesDieLook.ready),
+      SnakesDieTile(face: 6, look: SnakesDieLook.ready, onTap: () {}),
     );
     final paint = find.byWidgetPredicate(
       (w) => w is CustomPaint && w.painter is SnakesDieFacePainter,
@@ -317,10 +317,35 @@ void main() {
     handle.dispose();
   });
 
+  test('a ready die always has an action', () {
+    // A white, live-looking "Roll the die" key that does nothing is never
+    // drawn.
+    expect(
+      () => SnakesDieTile(face: 3, look: SnakesDieLook.ready),
+      throwsAssertionError,
+    );
+    // The control: with an action it is made; the other looks need none.
+    expect(
+      SnakesDieTile(face: 3, look: SnakesDieLook.ready, onTap: () {}).onTap,
+      isNotNull,
+    );
+    expect(
+      SnakesDieTile(face: 3, look: SnakesDieLook.rolling).look,
+      SnakesDieLook.rolling,
+    );
+    expect(
+      SnakesDieTile(face: 3, look: SnakesDieLook.resting).look,
+      SnakesDieLook.resting,
+    );
+  });
+
   testWidgets('it is the size it is given, in every look', (tester) async {
     for (final size in [64.0, 48.0]) {
       for (final look in SnakesDieLook.values) {
-        await _pump(tester, SnakesDieTile(face: 3, look: look, size: size));
+        await _pump(
+          tester,
+          SnakesDieTile(face: 3, look: look, size: size, onTap: () {}),
+        );
         expect(tester.getSize(find.byType(SnakesDieTile)), Size.square(size));
         expect(tester.takeException(), isNull);
       }
