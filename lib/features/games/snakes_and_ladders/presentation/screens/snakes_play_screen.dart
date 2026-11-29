@@ -490,33 +490,27 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
       ),
     );
 
-    // [cut]: the words give way, one line, ellipsized; the node's label is
-    // still the whole of them.
     Widget readout({
       required bool mine,
       required String mark,
-      required String words,
-      bool cut = false,
+      required Widget words,
     }) => MergeSemantics(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Semantics(label: mark, child: SnakesTokenMark(mine: mine)),
           const SizedBox(width: 6),
-          if (cut)
-            Flexible(
-              child: Text(
-                words,
-                maxLines: 1,
-                softWrap: false,
-                overflow: TextOverflow.ellipsis,
-                style: _positionsStyle,
-              ),
-            )
-          else
-            Text(words, maxLines: 1, softWrap: false, style: _positionsStyle),
+          Flexible(child: words),
         ],
       ),
+    );
+
+    Text oneLine(String text, {bool cut = false}) => Text(
+      text,
+      maxLines: 1,
+      softWrap: false,
+      overflow: cut ? TextOverflow.ellipsis : TextOverflow.clip,
+      style: _positionsStyle,
     );
 
     final steps =
@@ -596,18 +590,42 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
                             readout(
                               mine: true,
                               mark: SnakesStrings.tokenYou,
-                              words: SnakesStrings.readoutYou(rests.mine),
+                              words: oneLine(
+                                SnakesStrings.readoutYou(rests.mine),
+                              ),
                             ),
                             const SizedBox(width: 16),
                             Flexible(
                               child: readout(
                                 mine: false,
                                 mark: SnakesStrings.tokenPartner(name),
-                                words: SnakesStrings.readoutPartner(
-                                  name,
-                                  rests.theirs,
+                                // The name gives way, never the square:
+                                // two texts, said as one.
+                                words: Semantics(
+                                  label: SnakesStrings.readoutPartner(
+                                    name,
+                                    rests.theirs,
+                                  ),
+                                  excludeSemantics: true,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Flexible(
+                                        child: oneLine(
+                                          SnakesStrings.readoutPartnerName(
+                                            name,
+                                          ),
+                                          cut: true,
+                                        ),
+                                      ),
+                                      oneLine(
+                                        SnakesStrings.readoutPartnerSquare(
+                                          rests.theirs,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                cut: true,
                               ),
                             ),
                           ],

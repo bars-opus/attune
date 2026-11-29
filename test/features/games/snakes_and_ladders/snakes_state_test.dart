@@ -697,6 +697,24 @@ void main() {
       expect(SnakesStrings.tokenPartner('Ama'), 'Ama\'s token');
     });
 
+    test('the partner\'s readout in two parts joins to readoutPartner '
+        'exactly', () {
+      for (final name in ['Ama', 'Bartholomew-James', null, '', 'Partner']) {
+        for (final square in [0, 1, 34, 99, 100]) {
+          expect(
+            SnakesStrings.readoutPartnerName(name) +
+                SnakesStrings.readoutPartnerSquare(square),
+            SnakesStrings.readoutPartner(name, square),
+            reason: '$name, $square',
+          );
+        }
+      }
+      expect(SnakesStrings.readoutPartnerName('Ama'), 'Ama');
+      expect(SnakesStrings.readoutPartnerName(null), 'Your partner');
+      expect(SnakesStrings.readoutPartnerSquare(0), ': start');
+      expect(SnakesStrings.readoutPartnerSquare(51), ': 51');
+    });
+
     test(
       'the captions and sentences name the partner, or say your partner',
       () {

@@ -165,6 +165,14 @@ void main() {
   }
 
   Finder die() => find.byType(SnakesDieTile);
+
+  /// The partner's readout: its words are two texts (the name may give way,
+  /// the square never), found by the one node's whole label.
+  Finder partnerAt(String? name, int square) => find.byWidgetPredicate(
+    (widget) =>
+        widget is Semantics &&
+        widget.properties.label == SnakesStrings.readoutPartner(name, square),
+  );
   SnakesDieTile dieTile(WidgetTester tester) =>
       tester.widget<SnakesDieTile>(die());
   SnakesTileBoard boardOf(WidgetTester tester) =>
@@ -263,7 +271,7 @@ void main() {
         'Board of 100 squares. You are on square 3. Ama is on square 5.',
       );
       expect(find.text('You: 3'), findsOneWidget);
-      expect(find.text('Ama: 5'), findsOneWidget);
+      expect(partnerAt('Ama', 5), findsOneWidget);
       expect(find.text(sentence(5, 5, who: 'Ama')), findsOneWidget);
       expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
       expect(dieTile(tester).look, SnakesDieLook.ready);
@@ -303,7 +311,7 @@ void main() {
 
       expect(find.text(SnakesStrings.noRollsYet), findsOneWidget);
       expect(find.text('You: start'), findsOneWidget);
-      expect(find.text('Ama: start'), findsOneWidget);
+      expect(partnerAt('Ama', 0), findsOneWidget);
       expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
       expect(dieTile(tester).face, 1);
     });
@@ -332,7 +340,7 @@ void main() {
       gateway.dice.add(1);
       await pumpGame(tester, game: myTurn, name: null);
 
-      expect(find.text('Your partner: 5'), findsOneWidget);
+      expect(partnerAt(null, 5), findsOneWidget);
       expect(find.text(sentence(5, 5, who: 'Your partner')), findsOneWidget);
       expect(
         boardOf(tester).label,
@@ -340,7 +348,7 @@ void main() {
         'square 5.',
       );
       expect(
-        tester.getSemantics(find.text('Your partner: 5')).label,
+        tester.getSemantics(partnerAt(null, 5)).label,
         'Your partner\'s token\nYour partner: 5',
       );
 
@@ -1009,7 +1017,7 @@ void main() {
       // Played, not jumped: under reduce motion at its end at once.
       expect(said, ['roll', 'turn']);
       expect(find.text('You: start'), findsOneWidget);
-      expect(find.text('Kofi: 3'), findsOneWidget);
+      expect(partnerAt('Kofi', 3), findsOneWidget);
       expect(find.text(sentence(3, 3, who: 'Kofi')), findsOneWidget);
       expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
     });
@@ -1445,6 +1453,44 @@ void main() {
   });
 
   group('a small phone', () {
+    testWidgets('at 320 by 568 and 1.3 times the text, a long name gives way '
+        'and the square stays whole', (tester) async {
+      const small = Size(320, 568);
+      const name = 'Bartholomew-James';
+      expect(fitThemes, isNotEmpty);
+      for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+        for (final game in [
+          fresh,
+          const SnakesFacts(positionA: 50, positionB: 34, currentRound: 9),
+        ]) {
+          await tester.pumpWidget(const SizedBox());
+          live = ControlledLive();
+          gateway = FakeSnakesGateway(game: game);
+          await pumpGame(
+            tester,
+            name: name,
+            size: small,
+            theme: theme,
+            textScale: 1.3,
+          );
+          final square = boardOf(tester).theirs;
+          final why = 'square $square${fitThemeSuffix(themeName, theme)}';
+          expect(tester.takeException(), isNull, reason: why);
+          final text = find.text(SnakesStrings.readoutPartnerSquare(square));
+          expect(text, findsOneWidget, reason: why);
+          expect(
+            tester.renderObject<RenderParagraph>(text).didExceedMaxLines,
+            isFalse,
+            reason: why,
+          );
+          final rect = tester.getRect(text);
+          expect(rect.left, greaterThanOrEqualTo(0), reason: why);
+          expect(rect.right, lessThanOrEqualTo(small.width), reason: why);
+          gateway.verifyAllUsed();
+        }
+      }
+    });
+
     testWidgets('at 320 by 568 the positions stay on one line and the board '
         'keeps its side, from the start to 100', (tester) async {
       const small = Size(320, 568);
@@ -1498,32 +1544,44 @@ void main() {
           final screen = Offset.zero & small;
 
           // One line: the two readouts side by side, each one line high.
+          final square = boardOf(tester).theirs;
           final you = find.textContaining('You: ');
-          final theirs = find.textContaining('$name: ');
+          final theirName = find.text(SnakesStrings.readoutPartnerName(name));
+          final theirSquare = find.text(
+            SnakesStrings.readoutPartnerSquare(square),
+          );
           expect(you, findsOneWidget, reason: why);
-          expect(theirs, findsOneWidget, reason: why);
+          expect(theirName, findsOneWidget, reason: why);
+          expect(theirSquare, findsOneWidget, reason: why);
           final youRect = tester.getRect(you);
-          final theirRect = tester.getRect(theirs);
-          expect(theirRect.top, moreOrLessEquals(youRect.top), reason: why);
+          final nameRect = tester.getRect(theirName);
+          final squareRect = tester.getRect(theirSquare);
+          for (final rect in [nameRect, squareRect]) {
+            expect(rect.top, moreOrLessEquals(youRect.top), reason: why);
+            expect(rect.height, moreOrLessEquals(youRect.height), reason: why);
+          }
+          expect(nameRect.left, greaterThan(youRect.right), reason: why);
           expect(
-            theirRect.height,
-            moreOrLessEquals(youRect.height),
+            squareRect.left,
+            greaterThanOrEqualTo(nameRect.right - 0.5),
             reason: why,
           );
-          expect(theirRect.left, greaterThan(youRect.right), reason: why);
-          expect(theirRect.right, lessThanOrEqualTo(small.width), reason: why);
-          // "You" is never cut; the partner's name may be, and its node
-          // still says the whole of it.
-          expect(
-            tester.renderObject<RenderParagraph>(you).didExceedMaxLines,
-            isFalse,
-            reason: why,
-          );
-          final words = tester.widget<Text>(theirs).data!;
+          expect(squareRect.right, lessThanOrEqualTo(small.width), reason: why);
+          // What is painted: "You" and the square are never cut; the name
+          // is the one that gives way (at the start, it must).
+          bool cut(Finder text) =>
+              tester.renderObject<RenderParagraph>(text).didExceedMaxLines;
+          expect(cut(you), isFalse, reason: why);
+          expect(cut(theirSquare), isFalse, reason: why);
+          if (state == 'start/start') {
+            expect(cut(theirName), isTrue, reason: '$why: the name is cut');
+          }
+          // The node says the whole of it, once.
           final semantics = tester.ensureSemantics();
           expect(
-            tester.getSemantics(theirs).label,
-            '${SnakesStrings.tokenPartner(name)}\n$words',
+            tester.getSemantics(partnerAt(name, square)).label,
+            '${SnakesStrings.tokenPartner(name)}\n'
+            '${SnakesStrings.readoutPartner(name, square)}',
             reason: why,
           );
           semantics.dispose();
@@ -1584,7 +1642,7 @@ void main() {
         for (final finder in [
           find.text(SnakesStrings.rollFailed),
           die(),
-          find.text('Bartholomew-James: 5'),
+          find.text(SnakesStrings.readoutPartnerSquare(5)),
         ]) {
           expect(finder, findsOneWidget, reason: why);
           final rect = tester.getRect(finder);

@@ -73,6 +73,12 @@ abstract final class SnakesStrings {
   static String readoutYou(int square) => 'You: ${_square(square)}';
   static String readoutPartner(String? name, int square) =>
       '${_startName(name)}: ${_square(square)}';
+
+  /// [readoutPartner] in two parts, so a long name can give way on screen
+  /// and the square never does: the name, then the rest. Joined, they are
+  /// [readoutPartner] exactly.
+  static String readoutPartnerName(String? name) => _startName(name);
+  static String readoutPartnerSquare(int square) => ': ${_square(square)}';
   static const String noRollsYet = 'Nobody has rolled\u00A0yet.';
   static const String yourRoll = 'Your\u00A0roll';
   static String yourRollExact(int n) =>
