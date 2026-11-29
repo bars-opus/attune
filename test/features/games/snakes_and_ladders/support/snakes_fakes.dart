@@ -882,7 +882,8 @@ class _NoClient extends Fake implements SupabaseClient {}
 /// [FakeSnakesGateway.signedIn], set here to [signedIn] -- change it to
 /// switch account); the couple ([FakeSnakesGateway.coupleOf], failing while
 /// [FakeSnakesGateway.coupleReadsFail]); the partner's name ([partnerName]
-/// for anyone); the past games ([FakeSnakesGateway.completedOf], limited);
+/// for anyone, or, given [partnerNames], each id's own); the past games
+/// ([FakeSnakesGateway.completedOf], limited);
 /// the wait (recorded in [FakeSnakesGateway.waits], instant, and moving
 /// the server's clock by the time waited); and the live
 /// stream of every session, through [live] when given.
@@ -894,6 +895,7 @@ List<Override> snakesOverrides({
   required FakeSnakesGateway gateway,
   String? signedIn = snakesMe,
   String? partnerName = 'Ama',
+  Map<String, String?>? partnerNames,
   ControlledLive? live,
 }) {
   gateway.signedIn = signedIn;
@@ -908,7 +910,8 @@ List<Override> snakesOverrides({
     }),
     snakesPartnerNameProvider.overrideWith((ref, partnerId) async {
       gateway.nameReads.add(partnerId);
-      return partnerName;
+      final names = partnerNames;
+      return names == null ? partnerName : names[partnerId];
     }),
     snakesPastGamesReaderProvider.overrideWithValue((
       relationshipId, {
