@@ -110,15 +110,19 @@ Future<ValueNotifier<Widget>> _pump(
   addTearDown(host.dispose);
   await tester.pumpWidget(
     gameHost(
-      Align(
-        alignment: Alignment.topLeft,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: SizedBox(
-            width: width,
-            child: ValueListenableBuilder<Widget>(
-              valueListenable: host,
-              builder: (context, board, _) => board,
+      // A Material, as on a screen: the board's numerals take its font.
+      Material(
+        type: MaterialType.transparency,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: SizedBox(
+              width: width,
+              child: ValueListenableBuilder<Widget>(
+                valueListenable: host,
+                builder: (context, board, _) => board,
+              ),
             ),
           ),
         ),
@@ -213,7 +217,10 @@ Rect _face(int row, int col, {double side = _small}) {
 /// The tiles in paint order, each its two fills: the shadow, then the face.
 List<({RRect shadow, RRect face, Color color})> _tiles(_Calls calls) {
   final tiles = <List<({RRect rrect, Color color})>>[];
-  for (final shape in calls.rrects) {
+  // The tiles are the fills before anything else is drawn; the numerals'
+  // plates come later.
+  final leading = calls.order.takeWhile((k) => k == 'rrect').length;
+  for (final shape in calls.rrects.take(leading)) {
     if (_same(shape.color, GameTheme.tileShadow)) {
       tiles.add([shape]);
     } else {
@@ -258,7 +265,42 @@ List<({bool mine, Offset centre, Rect bounds})> _drawnTokens(_Calls calls) {
   return out;
 }
 
+/// Whether a disc (circles: shadow, rim) and a diamond (paths: shadow, rim)
+/// overlap: any point of the disc or its shadow inside the diamond's rim, or
+/// any point of the diamond's outline inside the disc.
+bool _overlaps(_Calls calls) {
+  final diamond = calls.paths[1].path;
+  for (final c in calls.circles.take(2)) {
+    for (var a = 0; a < 720; a++) {
+      final angle = a * math.pi / 360;
+      final point = c.c + Offset(math.cos(angle), math.sin(angle)) * c.radius;
+      if (diamond.contains(point)) return true;
+    }
+    if (diamond.contains(c.c)) return true;
+  }
+  final disc = calls.circles[1];
+  for (final metric in diamond.computeMetrics()) {
+    for (var d = 0.0; d <= metric.length; d += 0.1) {
+      final at = metric.getTangentForOffset(d)!.position;
+      if ((at - disc.c).distance < disc.radius) return true;
+    }
+  }
+  return false;
+}
+
+/// The token layer's disc (three circles) and diamond (three paths) do not
+/// overlap.
+void _expectApart(_Calls calls, {String? reason}) {
+  expect(calls.circles, hasLength(3));
+  expect(calls.paths, hasLength(3));
+  expect(_overlaps(calls), isFalse, reason: reason);
+}
+
 void main() {
+  // The real font: a numeral's plate is sized to its ink, and the test
+  // font's square glyphs are wider than any digit.
+  setUpAll(loadGameTestFonts);
+
   setUp(() {
     SnakesTileBoard.debugNumeralLayouts = 0;
     SnakesTileBoard.debugStillPaints = 0;
@@ -362,7 +404,11 @@ void main() {
     // The tiles come first, then the numerals, then the features.
     final firstNotTile = calls.order.indexWhere((k) => k != 'rrect');
     expect(firstNotTile, 200);
-    expect(calls.order.lastIndexOf('rrect'), 199);
+    // Every fill after the tiles is a numeral's plate, followed by its
+    // numeral.
+    for (var i = 200; i < calls.order.length; i++) {
+      if (calls.order[i] == 'rrect') expect(calls.order[i + 1], 'paragraph');
+    }
 
     // No square is a widget.
     expect(
@@ -892,37 +938,156 @@ void main() {
     }
   });
 
-  testWidgets('two tokens on one square are drawn side by side, mine over '
-      'theirs', (tester) async {
-    await _pump(tester, mine: 28, theirs: 28);
-    final calls = _tokens(tester);
-    // Theirs first, mine after: three paths, then three circles.
-    expect(calls.order, ['path', 'path', 'path', 'circle', 'circle', 'circle']);
-    final drawn = _drawnTokens(calls);
-    expect(drawn, hasLength(2));
-    final centre = snakesCellCentre(28, _boardSize(tester));
+  testWidgets('two tokens on one square are both seen whole: smaller, the '
+      'disc low left, the diamond high right', (tester) async {
+    const board = Rect.fromLTWH(0, 0, _small, _small);
     final r = _r(_small);
-    final mine = drawn.firstWhere((t) => t.mine);
-    final theirs = drawn.firstWhere((t) => !t.mine);
-    expect(mine.centre, offsetMoreOrLessEquals(centre - Offset(r * 0.55, 0)));
-    expect(
-      theirs.centre,
-      offsetMoreOrLessEquals(centre + Offset(r * 0.55, 0), epsilon: 1e-3),
-    );
-    // The diamond's right corner stands clear of the disc.
-    expect(theirs.bounds.right, greaterThan(mine.bounds.right + r * 0.5));
-    // Both inside the square's own cell.
-    const p = _small / 10;
-    final cell = Rect.fromCenter(center: centre, width: p, height: p);
-    expect(cell.contains(mine.bounds.centerLeft), isTrue);
-    expect(cell.contains(theirs.bounds.centerRight), isTrue);
+    for (final square in [28, 0, 100]) {
+      await _pump(tester, mine: square, theirs: square);
+      final calls = _tokens(tester);
+      expect(calls.other, isEmpty);
+      // Theirs first, mine after: three paths, then three circles.
+      expect(calls.order, [
+        'path',
+        'path',
+        'path',
+        'circle',
+        'circle',
+        'circle',
+      ]);
+      final drawn = _drawnTokens(calls);
+      final mine = drawn.firstWhere((t) => t.mine);
+      final theirs = drawn.firstWhere((t) => !t.mine);
+      // At 0.8 of their size.
+      expect(calls.circles[1].radius, closeTo(r * 0.8, 1e-3));
+      expect(
+        theirs.bounds.width / 2,
+        closeTo(r * 0.8 * 1.1, _small / 10 * 0.04),
+      );
+      // Placed diagonally, the pair moved together if an edge is near.
+      expect(
+        theirs.centre - mine.centre,
+        offsetMoreOrLessEquals(Offset(r * 1.15, -r), epsilon: 1e-3),
+        reason: 'on $square',
+      );
+      if (square == 28) {
+        final centre = snakesCellCentre(28, _boardSize(tester));
+        expect(
+          mine.centre,
+          offsetMoreOrLessEquals(centre + Offset(-r * 0.55, r * 0.5)),
+        );
+      }
+      _expectApart(calls, reason: 'on $square');
+      // Every fill, shadows included, inside the board.
+      for (final c in calls.circles) {
+        final box = Rect.fromCircle(center: c.c, radius: c.radius);
+        expect(board.intersect(box), rectMoreOrLessEquals(box));
+      }
+      for (final path in calls.paths) {
+        final box = path.path.getBounds();
+        expect(board.intersect(box), rectMoreOrLessEquals(box, epsilon: 1e-3));
+      }
+    }
 
-    // The control: on two squares, each sits on its centre.
+    // The control: on two squares, each is full size on its centre.
     await _pump(tester, mine: 28, theirs: 29);
-    final apart = _drawnTokens(_tokens(tester));
+    final calls = _tokens(tester);
+    final apart = _drawnTokens(calls);
     expect(
       apart.firstWhere((t) => t.mine).centre,
       offsetMoreOrLessEquals(snakesCellCentre(28, _boardSize(tester))),
+    );
+    expect(calls.circles[1].radius, closeTo(r, 1e-3));
+  });
+
+  test('the overlap check catches the side-by-side layout it replaced', () {
+    // The control for _expectApart: the old layout, both full size and
+    // 0.55 r either side of the centre, has the disc over the diamond.
+    const p = _small / 10;
+    final r = _r(_small);
+    const centre = Offset(5 * p, 5 * p);
+    final diamondCentre = centre + Offset(r * 0.55, 0);
+    final side = r * 1.1 * math.sqrt2;
+    final turn = Matrix4.translationValues(
+      diamondCentre.dx,
+      diamondCentre.dy,
+      0,
+    )..rotateZ(math.pi / 4);
+    final diamond = (Path()..addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(center: Offset.zero, width: side, height: side),
+            const Radius.circular(p * 0.04),
+          ),
+        ))
+        .transform(turn.storage);
+    final calls =
+        _Calls()
+          ..paths.addAll([
+            (path: diamond, paint: Paint()),
+            (path: diamond, paint: Paint()),
+          ])
+          ..circles.addAll([
+            (
+              c: centre - Offset(r * 0.55, 0),
+              radius: r,
+              color: GameTheme.tileShadow,
+            ),
+            (
+              c: centre - Offset(r * 0.55, 0),
+              radius: r,
+              color: SnakesColors.edge,
+            ),
+          ]);
+    expect(_overlaps(calls), isTrue);
+  });
+
+  testWidgets('a token leaving a shared square leaves the other where it was '
+      'until the move ends', (tester) async {
+    final moving = ValueNotifier<SnakesMovingToken?>(null);
+    addTearDown(moving.dispose);
+    final host = await _pump(tester, mine: 28, theirs: 28, moving: moving);
+    Offset theirsAt() =>
+        _drawnTokens(_tokens(tester)).firstWhere((t) => !t.mine).centre;
+    final before = theirsAt();
+
+    for (final progress in [0.0, 0.3, 1.0]) {
+      moving.value = SnakesMovingToken(
+        mine: true,
+        motion: SnakesFeatureMotion(
+          from: 28,
+          to: 31,
+          progress: progress,
+          movement: SnakesMovement.normal,
+        ),
+      );
+      await tester.pump();
+      expect(theirsAt(), offsetMoreOrLessEquals(before, epsilon: 1e-3));
+    }
+    // The move ends: the resting squares change, and the partner's token is
+    // alone, full size on its centre.
+    moving.value = null;
+    host.value = _copy(_board(tester), mine: 31);
+    await tester.pump();
+    expect(
+      theirsAt(),
+      offsetMoreOrLessEquals(
+        snakesCellCentre(28, _boardSize(tester)),
+        epsilon: 1e-3,
+      ),
+    );
+  });
+
+  testWidgets('the recorder names a layer, a save or a clip', (tester) async {
+    // The control for every "other is empty": a painter that reaches for
+    // one is caught by name.
+    final calls = _Calls();
+    calls.save();
+    calls.saveLayer(null, Paint());
+    calls.clipRect(Rect.zero);
+    calls.restore();
+    expect(
+      calls.other,
+      [#save, #saveLayer, #clipRect, #restore].map((s) => s.toString()),
     );
   });
 
@@ -952,17 +1117,19 @@ void main() {
         expect(board.intersect(box), rectMoreOrLessEquals(box));
       }
     }
-    // Both at the start: side by side as on any square, the disc to the
-    // left, moved in together so neither leaves the board.
+    // Both at the start: as on any shared square, the disc low left and the
+    // diamond high right, moved in together so neither leaves the board.
     await _pump(tester, mine: 0, theirs: 0);
     final both = _drawnTokens(_tokens(tester));
     final disc = both.firstWhere((t) => t.mine);
     final diamond = both.firstWhere((t) => !t.mine);
     expect(
       diamond.centre - disc.centre,
-      offsetMoreOrLessEquals(Offset(_r(_small) * 1.1, 0), epsilon: 1e-3),
+      offsetMoreOrLessEquals(
+        Offset(_r(_small) * 1.15, -_r(_small)),
+        epsilon: 1e-3,
+      ),
     );
-    expect(diamond.bounds.right, greaterThan(disc.bounds.right + p * 0.15));
   });
 
   testWidgets('a token on 100 sits on square 100', (tester) async {
@@ -983,7 +1150,7 @@ void main() {
       'and last', (tester) async {
     final moving = ValueNotifier<SnakesMovingToken?>(null);
     addTearDown(moving.dispose);
-    // Both resting on 28, so at rest they would be shifted.
+    // Both resting on 28, so the one at rest keeps its shared place.
     await _pump(tester, mine: 28, theirs: 28, moving: moving);
     final size = _boardSize(tester);
 
@@ -1014,11 +1181,13 @@ void main() {
             epsilon: 1e-3,
           ),
         );
-        // The other rests on its square's centre: alone at rest.
-        expect(
-          rester.centre,
-          offsetMoreOrLessEquals(snakesCellCentre(28, size), epsilon: 1e-3),
-        );
+        // The other keeps its place on the square they share until the
+        // resting squares change.
+        final r = _r(_small);
+        final shared =
+            snakesCellCentre(28, size) +
+            (mine ? Offset(r * 0.6, -r * 0.5) : Offset(-r * 0.55, r * 0.5));
+        expect(rester.centre, offsetMoreOrLessEquals(shared, epsilon: 1e-3));
         // Last: the mover's three fills end the list.
         expect(calls.order.skip(3).toSet(), {mine ? 'circle' : 'path'});
       }
@@ -1225,7 +1394,10 @@ void main() {
     // the strokes' round caps included.
     final calls = _still(tester);
     const board = Rect.fromLTWH(0, 0, _small, _small);
-    expect(calls.rrects, hasLength(200));
+    expect(
+      calls.rrects,
+      hasLength(200 + snakesNumberedSquares(_v1, _small).length),
+    );
     for (final shape in calls.rrects) {
       expect(board.intersect(shape.rrect.outerRect), shape.rrect.outerRect);
     }
@@ -1306,6 +1478,74 @@ void main() {
       one.offset.dy + baseline - 0.71 * size,
       closeTo(square1.top + face * 0.08, 1e-3),
     );
+  });
+
+  testWidgets('every numeral is drawn after the ladders and snakes, on its '
+      'own plate, inside its own tile', (tester) async {
+    for (final side in [_small, 351.0, 406.0]) {
+      await _pump(tester, width: side, surface: Size(side + 24, 900));
+      final calls = _still(tester);
+      expect(calls.other, isEmpty);
+      final numbered = snakesNumberedSquares(_v1, side);
+      expect(numbered, isNotEmpty);
+      expect(calls.paragraphs, hasLength(numbered.length));
+      final lastFeature = math.max(
+        calls.order.lastIndexOf('path'),
+        calls.order.lastIndexOf('line'),
+      );
+      expect(lastFeature, greaterThan(0));
+      final p = side / 10;
+      final inset = p * 0.04;
+      final face = p - 2 * inset - p * 0.08;
+      final size = face * 0.34;
+      // The plates are the fills after the tiles, in order with the numerals.
+      final plates = calls.rrects.skip(200).toList();
+      expect(plates, hasLength(numbered.length));
+      var n = 0;
+      for (var i = 0; i < calls.order.length; i++) {
+        if (calls.order[i] != 'paragraph') continue;
+        expect(i, greaterThan(lastFeature), reason: 'after every feature');
+        expect(calls.order[i - 1], 'rrect', reason: 'on its plate');
+        final plate = plates[n];
+        final drawn = calls.paragraphs[n];
+        n++;
+        expect(plate.color, isSameColorAs(GameTheme.tile));
+        expect(plate.rrect.tlRadiusX, closeTo(2, 1e-3));
+        // The ink: the box's width, from face * 0.08 down, 0.71 em tall.
+        final baseline = drawn.paragraph.alphabeticBaseline;
+        final ink = Rect.fromLTWH(
+          drawn.offset.dx,
+          drawn.offset.dy + baseline - 0.71 * size,
+          drawn.paragraph.maxIntrinsicWidth,
+          0.71 * size,
+        );
+        expect(
+          plate.rrect.outerRect,
+          rectMoreOrLessEquals(ink.inflate(1), epsilon: 1e-3),
+        );
+        // Inside its own tile's rounded face: the plate's corners included.
+        final tile = RRect.fromRectAndRadius(
+          Rect.fromLTWH(
+            (ink.left / p).floor() * p + inset,
+            (ink.top / p).floor() * p + inset,
+            face,
+            face,
+          ),
+          Radius.circular(p * 0.2),
+        );
+        final box = plate.rrect.outerRect;
+        final cut = 2 * (1 - math.sqrt1_2);
+        for (final corner in [
+          box.topLeft + Offset(cut, cut),
+          box.topRight + Offset(-cut, cut),
+          box.bottomLeft + Offset(cut, -cut),
+          box.bottomRight + Offset(-cut, -cut),
+        ]) {
+          expect(tile.contains(corner), isTrue, reason: '$corner at $side');
+        }
+      }
+      expect(n, numbered.length);
+    }
   });
 
   testWidgets('the numerals keep their size whatever the text size', (

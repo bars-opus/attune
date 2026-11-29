@@ -151,6 +151,9 @@ void _paintSnake(Canvas canvas, List<Offset> points, double pitch) {
 /// How many points a snake's curve is drawn through.
 const int _snakeSamples = 24;
 
+/// How large two tokens on one square are drawn, as a share of one alone.
+const double _sharedScale = 0.8;
+
 /// A token's radius on a board of [pitch].
 double _tokenRadius(double pitch) => pitch * 0.27;
 
@@ -477,22 +480,6 @@ class _StillPainter extends CustomPainter {
     final board = Size.square(pitch * kSnakesPerRow);
     _paintTiles(canvas, pitch, kSnakesPerRow);
 
-    for (final MapEntry(key: square, value: numeral) in numerals.entries) {
-      final face = _faceAround(snakesCellCentre(square, board), pitch);
-      final fontSize = face.width * 0.34;
-      final baseline = numeral.computeDistanceToActualBaseline(
-        TextBaseline.alphabetic,
-      );
-      // The digits' ink, not the text box, has its top left there.
-      numeral.paint(
-        canvas,
-        Offset(
-          face.left + face.width * 0.10,
-          face.top + face.width * 0.08 - (baseline - _digitHeight * fontSize),
-        ),
-      );
-    }
-
     bool onBoard(int square) => square >= 1 && square <= kSnakesCells;
     for (final MapEntry(key: foot, value: top) in this.board.ladders.entries) {
       if (!onBoard(foot) || !onBoard(top)) continue;
@@ -517,6 +504,36 @@ class _StillPainter extends CustomPainter {
             board,
           ),
       ], pitch);
+    }
+
+    // The numerals last, each on a plate of the tile's white the size of its
+    // ink and a pixel more: a ladder or snake passing its corner never cuts
+    // one down to another number.
+    for (final MapEntry(key: square, value: numeral) in numerals.entries) {
+      final face = _faceAround(snakesCellCentre(square, board), pitch);
+      final fontSize = face.width * 0.34;
+      final baseline = numeral.computeDistanceToActualBaseline(
+        TextBaseline.alphabetic,
+      );
+      // The digits' ink, not the text box, has its top left there.
+      final inkTop = face.top + face.width * 0.08;
+      final at = Offset(
+        face.left + face.width * 0.10,
+        inkTop - (baseline - _digitHeight * fontSize),
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(
+            at.dx,
+            inkTop,
+            numeral.width,
+            _digitHeight * fontSize,
+          ).inflate(1),
+          const Radius.circular(2),
+        ),
+        Paint()..color = GameTheme.tile,
+      );
+      numeral.paint(canvas, at);
     }
   }
 
@@ -548,39 +565,44 @@ class _TokensPainter extends CustomPainter {
     if (pitch <= 0) return;
     final board = Size.square(pitch * kSnakesPerRow);
     final inMotion = moving?.value;
-    // Side by side only when both rest on one square.
-    final shared = inMotion == null && mine == theirs;
-    final shift = Offset(_tokenRadius(pitch) * 0.55, 0);
+    // Shared is decided by where the tokens rest, so the one left behind
+    // stays put while the other sets off, until the resting squares change.
+    final shared = mine == theirs;
+    final r = _tokenRadius(pitch);
+    final small = pitch * _sharedScale;
 
-    Offset rest(int square, bool isMine) {
+    // On a shared square both are drawn smaller, the disc low left and the
+    // diamond high right, so neither covers the other; kept inside the
+    // board as a pair, so they keep their spacing.
+    ({Offset centre, double pitch}) rest(int square, bool isMine) {
+      final centre = snakesCellCentre(square, board);
       if (!shared) {
-        return _keepInside(
-          snakesCellCentre(square, board),
-          isMine,
-          pitch,
-          board,
+        return (
+          centre: _keepInside(centre, isMine, pitch, board),
+          pitch: pitch,
         );
       }
-      // Side by side, and kept inside as a pair: what one token must move
-      // to stay on the board, both move, so they keep their spacing.
-      final centre = snakesCellCentre(square, board);
-      final left = centre - shift;
-      final right = centre + shift;
-      final moveLeft = _keepInside(left, true, pitch, board) - left;
-      final moveRight = _keepInside(right, false, pitch, board) - right;
+      final disc = centre + Offset(-r * 0.55, r * 0.5);
+      final diamond = centre + Offset(r * 0.6, -r * 0.5);
+      final moveDisc = _keepInside(disc, true, small, board) - disc;
+      final moveDiamond = _keepInside(diamond, false, small, board) - diamond;
       Offset larger(Offset a, Offset b) => Offset(
         a.dx.abs() >= b.dx.abs() ? a.dx : b.dx,
         a.dy.abs() >= b.dy.abs() ? a.dy : b.dy,
       );
-      return (isMine ? left : right) + larger(moveLeft, moveRight);
+      return (
+        centre: (isMine ? disc : diamond) + larger(moveDisc, moveDiamond),
+        pitch: small,
+      );
     }
 
-    if (inMotion?.mine != false) {
-      _paintToken(canvas, rest(theirs, false), mine: false, pitch: pitch);
+    void paintAtRest(int square, bool isMine) {
+      final at = rest(square, isMine);
+      _paintToken(canvas, at.centre, mine: isMine, pitch: at.pitch);
     }
-    if (inMotion?.mine != true) {
-      _paintToken(canvas, rest(mine, true), mine: true, pitch: pitch);
-    }
+
+    if (inMotion?.mine != false) paintAtRest(theirs, false);
+    if (inMotion?.mine != true) paintAtRest(mine, true);
     if (inMotion != null) {
       _paintToken(
         canvas,

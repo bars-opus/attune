@@ -213,20 +213,90 @@ void main() {
           height: maxY - minY + 1,
         );
       });
-      // ignore: avoid_print
-      print(
-        'measured on $name: side $side, pitch ${p.toStringAsFixed(2)}, '
-        'face ${face.toStringAsFixed(2)}, numeral ${(face * 0.34).toStringAsFixed(2)} px, '
-        'token ${(p * 0.54).toStringAsFixed(2)} px across; the "1" ink '
-        'at +${ink!.left.toStringAsFixed(2)}, +${ink.top.toStringAsFixed(2)} '
-        '(asked: +${(face * 0.10).toStringAsFixed(2)}, '
-        '+${(face * 0.08).toStringAsFixed(2)}), ${ink.height} px tall',
-      );
       // Its ink's top within a pixel of face * 0.08 below the face's top.
-      expect(ink.top, closeTo(face * 0.08, 1.0));
+      expect(ink!.top, closeTo(face * 0.08, 1.0));
       // And about 0.71 of the font size tall.
       expect(ink.height, closeTo(face * 0.34 * 0.71, 1.5));
       expect(snakesCellCentre(1, Size.square(side)).dx, closeTo(p / 2, 1e-9));
+    }, skip: !comparedHere);
+  }
+
+  for (final MapEntry(key: name, value: size) in sizes.entries) {
+    testWidgets('no ladder or snake crosses a numeral, with the real font, on '
+        'a $name', (tester) async {
+      await _pump(
+        tester,
+        size,
+        _frame(const SnakesTileBoard(board: _v1, mine: 34, theirs: 51)),
+      );
+      final rect = tester.getRect(find.byType(SnakesTileBoard));
+      final side = rect.width;
+      final p = side / 10;
+      final inset = p * 0.04;
+      final face = p - 2 * inset - p * 0.08;
+      final fontSize = face * 0.34;
+      final family =
+          DefaultTextStyle.of(
+            tester.element(find.byType(SnakesTileBoard)),
+          ).style;
+
+      // The worst cases the review named: features entering the numeral's
+      // corner of their own end square, and their neighbours.
+      const worst = [91, 71, 21, 28, 11, 36, 6, 80, 51, 47, 42];
+      final inks = <int, Rect>{};
+      for (final square in worst) {
+        final centre = snakesCellCentre(square, Size.square(side));
+        final col = (centre.dx / p).floor();
+        final row = (centre.dy / p).floor();
+        final numeral = TextPainter(
+          text: TextSpan(
+            text: '$square',
+            style: TextStyle(
+              fontFamily: family.fontFamily,
+              fontFamilyFallback: family.fontFamilyFallback,
+              fontSize: fontSize,
+              fontWeight: FontWeight.w700,
+              height: 1.0,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+          textScaler: TextScaler.noScaling,
+        )..layout();
+        inks[square] = Rect.fromLTWH(
+          rect.left + col * p + inset + face * 0.10,
+          rect.top + row * p + inset + face * 0.08,
+          numeral.width,
+          fontSize * 0.71,
+        );
+        numeral.dispose();
+      }
+      final crossed = await tester.runAsync(() async {
+        final image = await captureImage(
+          tester.element(find.byType(MaterialApp)),
+        );
+        final bytes =
+            (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+        final width = image.width;
+        final out = <int>[];
+        for (final MapEntry(key: square, value: ink) in inks.entries) {
+          var hit = false;
+          for (var y = ink.top.ceil(); y < ink.bottom.floor(); y++) {
+            for (var x = ink.left.ceil(); x < ink.right.floor(); x++) {
+              final i = (y * width + x) * 4;
+              final r = bytes.getUint8(i);
+              final g = bytes.getUint8(i + 1);
+              final b = bytes.getUint8(i + 2);
+              final green = g > r + 40 && g > b + 20;
+              final red = r > 120 && r > g + 60;
+              if (green || red) hit = true;
+            }
+          }
+          if (hit) out.add(square);
+        }
+        image.dispose();
+        return out;
+      });
+      expect(crossed, isEmpty, reason: 'numerals crossed by a feature');
     });
   }
 }
