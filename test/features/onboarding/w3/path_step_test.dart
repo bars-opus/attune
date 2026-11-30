@@ -76,8 +76,10 @@ void main() {
 
   testWidgets('the Just for me card says it is for anyone', (tester) async {
     await pumpFlowScreen(tester, () => const PathStep(onContinue: _noop));
+    await tester.tap(find.text('Just for me'));
+    await tester.pumpAndSettle();
     expect(
-      find.text(
+      find.textContaining(
         'A private journal, quizzes and Healing, single or not.',
       ),
       findsOneWidget,

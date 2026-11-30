@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/chat/domain/services/chat_video_preparer.dart';
 import 'package:video_player/video_player.dart';
@@ -179,7 +180,7 @@ class _VideoTrimScreenState extends State<VideoTrimScreen> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Trim video')),
+      appBar: CircleAppBar(title: const Text('Trim video')),
       body: SafeArea(
         child: Column(
           children: [

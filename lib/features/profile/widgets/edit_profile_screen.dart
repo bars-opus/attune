@@ -1,5 +1,6 @@
 // lib/features/settings/screens/settings_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/providers/profile_providers/profile_edit_provider.dart';
 import 'package:attune/core/providers/profile_providers/profile_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -115,7 +116,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     return Scaffold(
       backgroundColor: colorScheme.neutral,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: true,
         title: Text(

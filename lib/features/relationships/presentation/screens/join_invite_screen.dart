@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_mark.dart';
+import 'package:attune/features/auth/sign_up/presentation/steps/invite_code_step.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/auth/sign_up/domain/invite_code.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
@@ -17,7 +19,6 @@ import 'package:attune/home/home_seams.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// RI-2 (signed in), RI-3 · Join {name}? and RI-4 · Expired (Spec 1 §3.8,
@@ -236,8 +237,7 @@ class _JoinInviteScreenState extends ConsumerState<JoinInviteScreen> {
       final joined = await _invites.acceptInvite(code);
       await store.clearPendingInviteCode();
       _relationshipId = joined.relationshipId;
-      // Seen here: R4 is this screen's last step, so the home's R4 doesn't
-      // show it again on this phone.
+      // R4 is this screen's last step: recorded as seen on this phone.
       await InviteDeviceStore(
         prefs,
         userId: userId,
@@ -338,27 +338,12 @@ class _JoinInviteScreenState extends ConsumerState<JoinInviteScreen> {
           ),
         );
       case _Join.enterCode:
-        return FlowFrame(
-          title: loc.flow_inviteCodeTitle,
+        return InviteCodeStep(
+          controller: _code,
           onBack: () => _leave(widget.onDone),
-          body: FlowTextField(
-            controller: _code,
-            label: loc.flow_inviteCodeLabel,
-            errorText: _error,
-            errorCount: _errorCount,
-            textCapitalization: TextCapitalization.characters,
-            textInputAction: TextInputAction.done,
-            inputFormatters: [LengthLimitingTextInputFormatter(12)],
-            // Left to right in a right-to-left screen too (W10b, B7 review
-            // M-2): letter and digit groups split by a space would otherwise
-            // show in reverse order.
-            textDirection: TextDirection.ltr,
-            autofocus: true,
-            onSubmitted: (_) => _submitCode(),
-          ),
-          actions: [
-            FlowPrimaryButton(label: loc.flow_continue, onPressed: _submitCode),
-          ],
+          errorText: _error,
+          errorCount: _errorCount,
+          onSubmit: (_) => _submitCode(),
         );
       case _Join.ready:
         return FlowFrame(
@@ -386,12 +371,14 @@ class _JoinInviteScreenState extends ConsumerState<JoinInviteScreen> {
       // Never animated (§2.2): the expired and refusal states are plain.
       case _Join.expired:
         return FlowFrame(
+          centered: true,
+          header: const FlowMark.icon(Icons.hourglass_empty_rounded),
           title: loc.flow_joinExpiredTitle,
-          body: words(
-            name == null
-                ? loc.flow_joinExpiredUnnamed
-                : loc.flow_joinExpired(name),
-          ),
+          hint:
+              name == null
+                  ? loc.flow_joinExpiredUnnamed
+                  : loc.flow_joinExpired(name),
+          body: const SizedBox.shrink(),
           actions: [
             FlowPrimaryButton(
               label:
@@ -409,6 +396,8 @@ class _JoinInviteScreenState extends ConsumerState<JoinInviteScreen> {
       case _Join.invalid:
       case _Join.own:
         return FlowFrame(
+          centered: true,
+          header: const FlowMark.icon(Icons.link_off_rounded),
           title: loc.flow_inviteCodeTitle,
           body: FlowErrorLine(
             text: _state == _Join.own ? loc.flow_joinOwn : loc.flow_joinInvalid,
@@ -431,6 +420,8 @@ class _JoinInviteScreenState extends ConsumerState<JoinInviteScreen> {
         );
       case _Join.failed:
         return FlowFrame(
+          centered: true,
+          header: const FlowMark.icon(Icons.cloud_off_outlined),
           title: loc.flow_inviteCodeTitle,
           body: FlowErrorLine(
             key: ValueKey(_errorCount),

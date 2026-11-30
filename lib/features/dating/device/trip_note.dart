@@ -12,6 +12,7 @@
 // every choice waits; busy and failures are calm lines; another account
 // on the phone sees nothing of the last one's trip; nothing is done once
 // quick exit or sign-out has run (W8a).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
@@ -267,7 +268,7 @@ class DatingAwayScreen extends ConsumerWidget {
     }
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           leading: datingRootBackButton(context),
           title: Text(loc.flow_slotDatingTitle),
         ),

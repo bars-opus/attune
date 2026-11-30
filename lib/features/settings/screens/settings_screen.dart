@@ -1,4 +1,5 @@
 // lib/features/settings/screens/settings_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
@@ -212,7 +213,7 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: colorScheme.neutral,
       // AppBar with back navigation and transparent background
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: true,
         title: Text(

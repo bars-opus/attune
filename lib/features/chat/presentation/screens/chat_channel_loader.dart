@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/core/widgets/feedback/empty_state.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
@@ -70,7 +71,7 @@ class _ConversationUnavailable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: CircleAppBar(),
       body: Center(
         child: EmptyStateWidget(
           type: EmptyStateType.custom,

@@ -1,4 +1,5 @@
 // lib/features/settings/screens/language_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/settings/utility/settings_exports.dart';
 
 /// Language selection screen for choosing the application's display language.
@@ -102,7 +103,7 @@ class LanguageScreen extends ConsumerWidget {
 
     return Scaffold(
       // AppBar with back navigation and transparent background
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: true,
         title: Text(

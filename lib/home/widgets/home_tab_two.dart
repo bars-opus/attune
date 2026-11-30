@@ -3,16 +3,16 @@ import 'package:attune/features/me/presentation/screens/me_home_screen.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
 import 'package:attune/features/relationships/presentation/screens/relationship_space_screen.dart';
-import 'package:attune/features/relationships/presentation/widgets/linked_moment_gate.dart';
+import 'package:attune/features/relationships/presentation/widgets/linked_name_cleanup.dart';
 import 'package:flutter/widgets.dart';
 
 /// Tab 2 under flow_paths_v2 (Spec 1 §3.11): a linked couple gets the chat
 /// (ChatHomeScreen, unchanged); the rest of the Relationship path gets its
 /// space (R3, never Dating); Dating and Just for me get Me.
 ///
-/// Spec 1 W4b (§3.8 R4): with [couplesV2], the chat waits behind "Welcome,
-/// {couple}" the first time this phone sees the relationship linked
-/// (LinkedMomentGate).
+/// The chat opens at once (owner 2026-11-30): R4 is RI-3's last step only,
+/// never before the chat. With [couplesV2], R1's kept name goes
+/// (LinkedNameCleanup).
 class HomeTabTwo extends StatelessWidget {
   const HomeTabTwo({
     super.key,
@@ -38,13 +38,7 @@ class HomeTabTwo extends StatelessWidget {
         isPendingCouples: false,
         onInviteSent: onInviteSent,
       );
-      final relationshipId = home.linkDetail.relationshipId;
-      if (!couplesV2 || relationshipId == null) return chat;
-      return LinkedMomentGate(
-        relationshipId: relationshipId,
-        partnerFirstName: home.linkDetail.partnerFirstName,
-        child: chat,
-      );
+      return couplesV2 ? LinkedNameCleanup(child: chat) : chat;
     }
     return RelationshipSpaceScreen(home: home);
   }

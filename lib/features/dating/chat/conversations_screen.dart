@@ -20,6 +20,7 @@
 // unless Try again asked for it; only a first load shows the refusal
 // (I-1). The list reads again on resume (M-2), and each of its own reads
 // pushes the next poll a full wait out (M-3).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -148,7 +149,7 @@ class _DatingConversationsScreenState
 
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           // Fix round 1 (I-3): the only page goes back to Me.
           leading: datingRootBackButton(context),
           title: Text(loc.dating_chatsTitle),

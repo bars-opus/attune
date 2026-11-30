@@ -10,6 +10,7 @@
 // keyboard up (M-12); the iPad column (M-14).
 import 'dart:async';
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/dating/chat/conversations_screen.dart';
 import 'package:attune/features/dating/chat/dating_chat.dart';
 import 'package:attune/features/dating/chat/dating_chat_screen.dart';
@@ -250,7 +251,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(DatingChatScreen), findsOneWidget);
       expect(rootBack, findsNothing);
-      expect(find.byType(BackButton), findsOneWidget);
+      expect(find.byType(CircleBackButton), findsOneWidget);
       s.router.pop();
       await t.pumpAndSettle();
       expect(find.byType(DatingConversationsScreen), findsOneWidget);

@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart'
@@ -119,16 +120,19 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
     final enabled = ref.watch(quietStatesEnabledProvider).valueOrNull;
     if (enabled == false) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Quiet for a while')),
-        body: Padding(
-          padding: EdgeInsets.all(Spacing.lg.w),
-          child: Text('Coming soon', style: text.titleMedium),
+        appBar: CircleAppBar(title: const Text('Quiet for a while')),
+        body: const Center(
+          child: EmptyStateWidget(
+            type: EmptyStateType.custom,
+            icon: Icons.hourglass_empty_rounded,
+            title: 'Coming soon',
+          ),
         ),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Quiet for a while')),
+      appBar: CircleAppBar(title: const Text('Quiet for a while')),
       body: ListView(
         padding: EdgeInsets.all(Spacing.lg.w),
         children: [

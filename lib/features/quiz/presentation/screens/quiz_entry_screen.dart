@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/quiz_entry_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -60,9 +61,8 @@ class QuizEntryScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+      appBar: CircleAppBar(
+        leading: CircleBackButton(
           onPressed: () => Navigator.pop(context),
         ),
       ),

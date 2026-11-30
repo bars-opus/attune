@@ -20,6 +20,8 @@
 // the task report for the full reasoning.
 library;
 
+import 'package:attune/core/widgets/feedback/error_state.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -37,37 +39,27 @@ class AiConsentScreen extends ConsumerWidget {
     final consentAsync = ref.watch(aiConsentStatusProvider(relationshipId));
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text('AI assistance', style: textTheme.titleMedium),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+        leading: CircleBackButton(
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
       body: consentAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const _AiConsentErrorState(),
+        error:
+            (_, __) => Center(
+              child: ErrorStateWidget(
+                title: "Couldn't load AI assistance settings right now.",
+                subtitle: '',
+                onPrimaryAction:
+                    () =>
+                        ref.invalidate(aiConsentStatusProvider(relationshipId)),
+              ),
+            ),
         data: (consent) => _AiConsentBody(
           relationshipId: relationshipId,
           consent: consent,
-        ),
-      ),
-    );
-  }
-}
-
-class _AiConsentErrorState extends StatelessWidget {
-  const _AiConsentErrorState();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(
-          "Couldn't load AI assistance settings right now.",
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
         ),
       ),
     );

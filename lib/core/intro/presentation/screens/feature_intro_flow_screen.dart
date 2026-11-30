@@ -1,5 +1,6 @@
 // lib/core/intro/presentation/screens/feature_intro_flow_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart';
 import 'package:attune/app/documentations/user_manual/widgets/faq_widget.dart';
 import 'package:attune/app/documentations/user_manual/widgets/manual_widget.dart';
@@ -61,7 +62,7 @@ class _FeatureIntroFlowScreenState extends State<FeatureIntroFlowScreen> {
     final textTheme = Theme.of(context).textTheme;
     return Scaffold(
       backgroundColor: colorScheme.neutral,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: colorScheme.neutral,
         automaticallyImplyLeading: true,
         // Blank on the brief page (index 0) — that page already carries the

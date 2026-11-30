@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/conflict_style_result_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/models/conflict_style_result.dart';
@@ -49,13 +50,12 @@ class _ConflictStyleResultScreenState
     final sortedData = widget.result.spectrumData;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Your conflict snapshot'),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close),
+        leading: CircleCloseButton(
           onPressed:
               () => Navigator.popUntil(context, (route) => route.isFirst),
         ),

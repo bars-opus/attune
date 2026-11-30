@@ -26,6 +26,7 @@
 // wiped the plan (a check-in read, Check on me) never writes it back (M-2:
 // the wipe moves a generation the kit holds); a remembered meet time that
 // has passed is dropped when the kit opens (M-4).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -473,7 +474,7 @@ class _DatingPlanMeetScreenState extends ConsumerState<DatingPlanMeetScreen> {
     ];
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           leading: datingRootBackButton(context),
           title: Text(loc.dating_planTitle),
         ),

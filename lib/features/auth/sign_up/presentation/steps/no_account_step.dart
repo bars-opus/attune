@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_mark.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
@@ -42,28 +43,18 @@ class _NoAccountStepState extends State<NoAccountStep> with SubmitOnce {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final errorText = widget.errorText;
-    final body = Text(
-      loc.flow_noAccountBody,
-      style: theme.textTheme.bodyLarge?.copyWith(
-        color: theme.colorScheme.onSurface,
-      ),
-    );
     return FlowFrame(
+      centered: true,
+      header: const FlowMark.icon(Icons.person_search_outlined),
       title: loc.flow_noAccountTitle,
+      hint: loc.flow_noAccountBody,
       body:
           errorText == null
-              ? body
-              : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  body,
-                  const SizedBox(height: 12),
-                  FlowErrorLine(
-                    text: errorText,
-                    style: theme.textTheme.bodyMedium,
-                    liveRegion: true,
-                  ),
-                ],
+              ? const SizedBox.shrink()
+              : FlowErrorLine(
+                text: errorText,
+                style: theme.textTheme.bodyMedium,
+                liveRegion: true,
               ),
       actions: [
         FlowPrimaryButton(

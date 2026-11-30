@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/safety/data/dating_lock_store.dart';
 import 'package:attune/features/safety/data/safety_pin_store.dart';
@@ -245,12 +246,12 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Safety PIN'),
         leading:
             _step == _Step.overview
                 ? null
-                : BackButton(onPressed: () => _go(_Step.overview)),
+                : CircleBackButton(onPressed: () => _go(_Step.overview)),
       ),
       body:
           _hasPin == null

@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/location/models/parsed_address.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:debounce_throttle/debounce_throttle.dart';
@@ -117,7 +118,7 @@ class _LocationSearchScreenState extends ConsumerState<LocationSearchScreen> {
     final neutral = Theme.of(context).colorScheme.neutral;
     return Scaffold(
       backgroundColor: neutral,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(appBarTitle),
         backgroundColor: Colors.transparent,
       ),

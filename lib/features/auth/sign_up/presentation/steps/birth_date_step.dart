@@ -36,6 +36,7 @@ class BirthDateStep extends StatefulWidget {
     this.initialDate,
     this.initialYear,
     this.title,
+    this.titleBecomesAge = false,
     this.name,
     this.errorText,
     this.path,
@@ -65,6 +66,11 @@ class BirthDateStep extends StatefulWidget {
 
   /// Spec 1 §3.15: the catch-up step says "Add your date of birth".
   final String? title;
+
+  /// With [title]: a date turns it into the age, "Harold, 30 yrs" (or
+  /// "30 yrs" with no [name]), as A2's own does (owner 2026-11-30). Off
+  /// in settings, whose title stays.
+  final bool titleBecomesAge;
 
   /// A failed save, shown with its icon under the fields (§2.3); raise
   /// [errorCount] on each failure so it is read out again.
@@ -404,24 +410,29 @@ class _BirthDateStepState extends State<BirthDateStep> with SubmitOnce {
     final valid = _valid;
     final typed = _typed ?? false;
 
-    final name = widget.title == null ? widget.name?.trim() : null;
+    final age =
+        valid == null ? null : loc.flow_dobAgeShort(ageOn(valid, widget.todayUtc));
+    final answered =
+        age != null && (widget.title == null || widget.titleBecomesAge);
+    // Under a fixed title the name shows only once the age has replaced it.
+    final name = widget.title == null || answered ? widget.name?.trim() : null;
     final named = name != null && name.isNotEmpty;
     return FlowFrame(
       title:
-          widget.title ??
-          (named
-              // A date in: the question becomes the answer, "Harold, 30
-              // yrs" (owner 2026-11-28).
-              ? (valid != null
-                  ? loc.flow_dobTitleAge(
-                    name,
-                    loc.flow_dobAgeShort(ageOn(valid, widget.todayUtc)),
-                  )
-                  : loc.flow_dobTitleNamed(name))
-              : loc.flow_dobTitle),
+          // A date in: the question becomes the answer, "Harold, 30 yrs"
+          // (owner 2026-11-28).
+          answered && named
+              ? loc.flow_dobTitleAge(name, age)
+              : answered && widget.titleBecomesAge
+              ? age
+              : widget.title ??
+                  (named
+                      ? loc.flow_dobTitleNamed(name)
+                      : loc.flow_dobTitle),
       titleLead: named ? name : null,
       // Flown in from A1's field when it was just typed (owner 2026-11-28).
-      titleLeadFlightTag: named ? flowNameFlightTag : null,
+      titleLeadFlightTag:
+          named && widget.title == null ? flowNameFlightTag : null,
       // Types itself in, as Welcome and A1 (owner 2026-11-28).
       typeTitle: true,
       hint: switch (widget.path) {

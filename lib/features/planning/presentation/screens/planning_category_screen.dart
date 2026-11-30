@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/notes/note_section.dart';
@@ -213,7 +214,7 @@ class _PlanningCategoryScreenState
   Widget build(BuildContext context) {
     final open = ref.watch(planningEntriesProvider(_open));
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         centerTitle: false,
         backgroundColor: Colors.transparent,
         title: PlanningCategoryTitle(
@@ -226,9 +227,7 @@ class _PlanningCategoryScreenState
         actions: [
           GlassMenuButton<_Menu>(
             tooltip: 'Category options',
-            icon: const Icon(
-              Icons.more_vert,
-            ), // vertical in app bars, on every platform
+            circleIcon: Icons.more_vert, // vertical in app bars, on every platform
             onSelected: _menu,
             itemBuilder:
                 (_) => [
@@ -370,7 +369,7 @@ class _ClosedEntriesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppBar(title: const Text('Done & archived')),
+    appBar: CircleAppBar(title: const Text('Done & archived')),
     body: ref
         .watch(planningEntriesProvider(args))
         .when(

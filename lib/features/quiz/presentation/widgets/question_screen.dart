@@ -1,4 +1,5 @@
 // lib/features/quiz/presentation/widgets/question_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/domain/models/question_data.dart';
 
@@ -51,10 +52,9 @@ class QuestionScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(title, style: textTheme.titleMedium),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+        leading: CircleBackButton(
           onPressed: onPrevious,
         ),
       ),

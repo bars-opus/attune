@@ -1,4 +1,5 @@
 // lib/features/settings/screens/settings_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/profile_more_data.dart';
 
@@ -121,8 +122,7 @@ class MoreScreen extends StatelessWidget {
         // Hide back button - this is typically a root screen or modal completion
         automaticallyImplyLeading: false,
         centerTitle: false,
-        title: AppIconButton(
-          icon: Icons.close,
+        title: CircleCloseButton(
           onPressed: () {
             Navigator.pop(context);
           },

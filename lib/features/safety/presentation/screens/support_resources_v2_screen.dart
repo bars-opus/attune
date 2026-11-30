@@ -1,6 +1,9 @@
+import 'package:attune/core/widgets/circle_icon_button.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
+import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
@@ -15,6 +18,7 @@ import 'package:attune/features/safety/presentation/screens/safety_pin_screen.da
 import 'package:attune/features/safety/self_check/safety_self_check_row.dart';
 import 'package:attune/features/settings/models/settings_config.dart';
 import 'package:attune/home/home_seams.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -111,11 +115,11 @@ class SupportResourcesV2Screen extends ConsumerWidget {
     final country = ref.watch(supportCountryProvider);
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           title: Text(title),
           actions: [
-            IconButton(
-              icon: const Icon(Icons.exit_to_app),
+            CircleIconButton(
+              icon: Icons.exit_to_app,
               tooltip: loc.support_quickExit,
               onPressed: () => ref.read(quickExitProvider).call(context),
             ),
@@ -154,6 +158,9 @@ class SupportResourcesV2Screen extends ConsumerWidget {
                 const SizedBox(height: Spacing.xl),
                 const _QuickExitCard(),
               ],
+              // A focused view has the bar's arrow (owner 2026-11-30): Back
+              // only where there is no arrow (reached by go()).
+              if (focus == null || !context.canPop()) ...[
               const SizedBox(height: Spacing.lg),
               Align(
                 alignment: AlignmentDirectional.centerStart,
@@ -178,6 +185,7 @@ class SupportResourcesV2Screen extends ConsumerWidget {
                   ),
                 ),
               ),
+              ],
             ],
           ),
         ),
@@ -344,7 +352,10 @@ class _Listing extends ConsumerWidget {
     section(loc.support_emergencyHeading, answer.emergency);
     // A checked list without an emergency number still says what to do in
     // an emergency (the unsupported card says it for the rest).
-    if (answer.emergency.isEmpty && answer.countrySupported) {
+    // Once: a focused view with no list of its own says it in its box.
+    if (answer.emergency.isEmpty &&
+        answer.countrySupported &&
+        (focused == null || answer.inCategory(focused.category).isNotEmpty)) {
       children.add(
         Padding(
           padding: const EdgeInsets.only(bottom: Spacing.sm),
@@ -718,34 +729,50 @@ class _Unsupported extends ConsumerWidget {
     final sentence =
         line ??
         (iso == null ? null : loc.support_unsupported(_countryName(loc, iso)));
-    return Card(
-      elevation: 0,
-      color: theme.colorScheme.surfaceContainerLow,
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (sentence != null) ...[
-              Text(sentence, style: theme.textTheme.bodyLarge),
-              const SizedBox(height: Spacing.sm),
-            ],
-            // Tonal: white on the theme's green is 3.3:1 (§2.3).
-            FilledButton.tonal(
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-              onPressed: () => _openLink(context, ref, directoryUrl),
-              child: Text(loc.support_findHelpline),
-            ),
-            const SizedBox(height: Spacing.sm),
-            Text(
-              loc.support_localEmergency,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface,
+    final scheme = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // The app's warning box (owner 2026-11-30). Its words are drawn
+        // here in onSurface: the warning orange is too faint to read (§2.3).
+        SemanticContainerWidget(
+          title: '',
+          content: '',
+          icon: Icons.warning_amber_rounded,
+          backgroundColor: scheme.warning.withValues(alpha: 0.1),
+          borderColor: scheme.warning,
+          iconColor: scheme.warning,
+          textTheme: theme.textTheme,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (sentence != null) ...[
+                Text(
+                  sentence,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: Spacing.xs),
+              ],
+              Text(
+                loc.support_localEmergency,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurface,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+        const SizedBox(height: Spacing.md),
+        // Tonal: white on the theme's green is 3.3:1 (§2.3).
+        FilledButton.tonal(
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () => _openLink(context, ref, directoryUrl),
+          child: Text(loc.support_findHelpline),
+        ),
+      ],
     );
   }
 }

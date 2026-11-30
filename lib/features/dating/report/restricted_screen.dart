@@ -25,6 +25,7 @@
 // and shows the support address, and an email app that doesn't open is
 // said in the app's own words with the address (M-3); the accepted screen
 // leads back to Me, where Resume is (M-6).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/core/utils/constants.dart';
@@ -139,7 +140,7 @@ class _DatingRestrictedScreenState
     void retry() => ref.invalidate(datingRestrictionProvider(account));
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           leading: datingRootBackButton(context),
           title: Text(loc.flow_slotDatingTitle),
         ),

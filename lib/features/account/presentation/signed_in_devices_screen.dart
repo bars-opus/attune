@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/account/data/account_sessions.dart';
@@ -52,14 +53,16 @@ class SignedInDevicesScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final devices = ref.watch(signedInDevicesProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text("Where you're signed in")),
+      appBar: CircleAppBar(title: const Text("Where you're signed in")),
       body: devices.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error:
-            (_, __) => const EmptyStateWidget(
-              icon: Icons.devices,
-              title: "Couldn't load your devices",
-              subtitle: 'Try again in a moment.',
+            (_, __) => Center(
+              child: ErrorStateWidget(
+                title: "Couldn't load your devices",
+                subtitle: 'Try again in a moment.',
+                onPrimaryAction: () => ref.invalidate(signedInDevicesProvider),
+              ),
             ),
         data:
             (list) => ListView(

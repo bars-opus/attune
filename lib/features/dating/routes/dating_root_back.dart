@@ -4,6 +4,7 @@
 // to Conversations; Conversations, Today and Dating settings to Me. Pushed
 // over another page, nothing changes (the AppBar's own back and the
 // system back pop as before). The lock's routing is untouched.
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart' show AppTab;
 import 'package:attune/home/home_location.dart';
 import 'package:flutter/material.dart';
@@ -147,7 +148,7 @@ class _DatingRootBackScope extends InheritedWidget {
 Widget? datingRootBackButton(BuildContext context) {
   final scope = context.getInheritedWidgetOfExactType<_DatingRootBackScope>();
   if (scope == null || !_onlyPage(context)) return null;
-  return BackButton(
+  return CircleBackButton(
     key: const ValueKey('dating_root_back'),
     onPressed: () => context.go(scope.to()),
   );

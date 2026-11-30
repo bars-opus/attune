@@ -1,5 +1,6 @@
 // lib/features/timeline/presentation/screens/log_moment_type_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
 class LogMomentTypeScreen extends StatelessWidget {
@@ -16,7 +17,7 @@ class LogMomentTypeScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: colorScheme.neutral,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: true,
       ),

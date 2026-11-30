@@ -46,6 +46,20 @@ class _Fixed extends NewDeviceWatcher {
   DeviceNotice? build() => initial;
 }
 
+/// The sign-in and catch-up screens, whose buttons sit where the banner does.
+const _entryRoutes = [
+  '/start',
+  '/welcome',
+  '/signup',
+  '/guest-age',
+  '/invite',
+  '/age-stop',
+  '/youre-in',
+  '/onboarding',
+  '/invite-partner',
+  '/join-invite',
+];
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -193,6 +207,8 @@ void main() {
       router = GoRouter(
         routes: [
           GoRoute(path: '/', builder: (_, __) => const Text('HOME')),
+          for (final path in ['/home', '/settings', ..._entryRoutes])
+            GoRoute(path: path, builder: (_, __) => Text('at $path')),
           GoRoute(
             path: '/neutralScreen',
             name: 'neutralScreen',
@@ -246,7 +262,45 @@ void main() {
 
     testWidgets('the one-time review notice (M9)', (t) async {
       await pump(t, const DeviceNotice());
+      router.go('/home?tab=chat');
+      await t.pumpAndSettle();
       expect(find.text("Review where you're signed in"), findsOneWidget);
+    });
+
+    // Owner 2026-11-30: it covered the notifications screen's buttons. It
+    // waits, unlost, for the home itself.
+    testWidgets('the review notice only on the home', (t) async {
+      await pump(t, const DeviceNotice());
+      for (final path in ['/settings', ..._entryRoutes]) {
+        router.go(path);
+        await t.pumpAndSettle();
+        expect(find.text('at $path'), findsOneWidget);
+        expect(find.text('Dismiss'), findsNothing, reason: path);
+      }
+      router.go('/home');
+      await t.pumpAndSettle();
+      expect(find.text('Dismiss'), findsOneWidget);
+      // A screen pushed over the home isn't the home.
+      router.push('/join-invite');
+      await t.pumpAndSettle();
+      expect(find.text('Dismiss'), findsNothing);
+      router.pop();
+      await t.pumpAndSettle();
+      expect(find.text('Dismiss'), findsOneWidget);
+    });
+
+    testWidgets('a new device: anywhere but the sign-in screens', (t) async {
+      await pump(t, DeviceNotice(device: _d('b')));
+      for (final path in _entryRoutes) {
+        router.go(path);
+        await t.pumpAndSettle();
+        expect(find.text('Dismiss'), findsNothing, reason: path);
+      }
+      for (final path in ['/settings', '/home']) {
+        router.go(path);
+        await t.pumpAndSettle();
+        expect(find.text('Dismiss'), findsOneWidget, reason: path);
+      }
     });
 
     testWidgets('never shows over the decoy screen', (t) async {

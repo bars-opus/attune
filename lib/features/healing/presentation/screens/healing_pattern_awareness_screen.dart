@@ -1,5 +1,6 @@
 // lib/features/healing/presentation/screens/healing_pattern_awareness_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
@@ -189,7 +190,7 @@ class _HealingPatternAwarenessScreenState
     final conflict = _profileData?['conflict_style'];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pattern awareness'), centerTitle: true),
+      appBar: CircleAppBar(title: const Text('Pattern awareness'), centerTitle: true),
       body: Padding(
         padding: EdgeInsets.all(Spacing.lg.w),
         child: Column(

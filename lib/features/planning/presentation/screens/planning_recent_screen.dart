@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/notes/note_date_sections.dart';
 import 'package:attune/core/notes/note_section.dart';
@@ -24,7 +25,7 @@ class PlanningRecentScreen extends ConsumerWidget {
     final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
       backgroundColor: colorScheme.neutral,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         centerTitle: false,
         title: Text(

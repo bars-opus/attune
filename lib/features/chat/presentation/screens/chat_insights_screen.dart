@@ -1,3 +1,7 @@
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/feedback/error_state.dart';
+import 'package:attune/core/widgets/feedback/empty_state.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
@@ -61,17 +65,18 @@ class _ChatInsightsScreenState extends ConsumerState<ChatInsightsScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.partnerName} insights')),
+      appBar: CircleAppBar(title: Text('${widget.partnerName} insights')),
       body: insightsAsync.when(
         data: (insights) {
           if (insights.isEmpty) {
             return const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'No shared-pattern insights are ready yet. As more relationship data settles, Attune will surface private reflections here.',
-                  textAlign: TextAlign.center,
-                ),
+              child: EmptyStateWidget(
+                type: EmptyStateType.custom,
+                icon: Icons.lightbulb_outline,
+                title: 'No shared-pattern insights are ready yet.',
+                subtitle:
+                    'As more relationship data settles, Attune will surface private reflections here.',
+                compact: false,
               ),
             );
           }
@@ -82,10 +87,11 @@ class _ChatInsightsScreenState extends ConsumerState<ChatInsightsScreen> {
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final insight = insights[index];
-              return Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
+              return CardInkWell(
+      margin: EdgeInsets.zero,
+      enableFeedback: false,
+      padding: const EdgeInsets.all(16),
+      child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
@@ -115,20 +121,20 @@ class _ChatInsightsScreenState extends ConsumerState<ChatInsightsScreen> {
                       ),
                     ],
                   ),
-                ),
-              );
+    );
             },
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error:
-            (_, __) => const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'Insights are unavailable right now. Please try again shortly.',
-                  textAlign: TextAlign.center,
-                ),
+            (_, __) => Center(
+              child: ErrorStateWidget(
+                title: 'Insights are unavailable right now.',
+                subtitle: 'Please try again shortly.',
+                onPrimaryAction:
+                    () => ref.invalidate(
+                      chatInsightsProvider(widget.relationshipId),
+                    ),
               ),
             ),
       ),

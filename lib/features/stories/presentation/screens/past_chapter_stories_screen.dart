@@ -6,6 +6,7 @@
 /// here names the other person.
 library;
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/core/utils/date_formatter.dart';
@@ -57,8 +58,10 @@ class PastChapterStoriesEntry extends ConsumerWidget {
     final total = chapters.fold<int>(0, (n, c) => n + c.storyCount);
     return Padding(
       padding: EdgeInsets.only(top: Spacing.lg.h),
-      child: Card(
+      child: CardInkWell(
         margin: EdgeInsets.zero,
+        padding: EdgeInsets.zero,
+        enableFeedback: false,
         child: ListTile(
           minVerticalPadding: Spacing.sm,
           leading: Icon(Icons.auto_stories_outlined, size: IconSizes.md),
@@ -135,7 +138,7 @@ class PastChapterStoriesScreen extends ConsumerWidget {
       },
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('Stories from past chapters')),
+      appBar: CircleAppBar(title: const Text('Stories from past chapters')),
       body: ListView(padding: EdgeInsets.all(Spacing.lg.w), children: children),
     );
   }
@@ -256,11 +259,11 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
                 '${MyDateFormat.toDateShort(c.lastOn)}';
     final items =
         _open ? ref.watch(pastStoryItemsProvider(c.relationshipId)) : null;
-    return Card(
+    return CardInkWell(
       margin: EdgeInsets.zero,
-      child: Padding(
-        padding: EdgeInsets.all(Spacing.md.w),
-        child: Column(
+      enableFeedback: false,
+      padding: EdgeInsets.all(Spacing.md.w),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(pastStoryChapterTitle(c), style: text.titleMedium),
@@ -378,7 +381,6 @@ class _ChapterCardState extends ConsumerState<_ChapterCard> {
             ],
           ],
         ),
-      ),
     );
   }
 }

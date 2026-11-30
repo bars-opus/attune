@@ -18,6 +18,7 @@
 // (any more) gets the same off-only path as an untrusted phone, never the
 // list, which would tell whoever holds the phone whether the profile is a
 // man-woman one (M-11).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
@@ -237,7 +238,7 @@ class _DatingAbroadScreenState extends ConsumerState<DatingAbroadScreen> {
     final fresh = !read.isLoading;
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           // Final client fix (C-5): the only page goes back to settings.
           leading: datingRootBackButton(context),
           title: Text(loc.dating_abroadTitle),

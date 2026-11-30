@@ -1410,6 +1410,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flow_ageStopYouthLink => 'Support for young people';
 
   @override
+  String get flow_ageStopYouthLine => 'Find someone to talk to.';
+
+  @override
   String get flow_inviteTitle => 'You\'ve been invited to Attune';
 
   @override

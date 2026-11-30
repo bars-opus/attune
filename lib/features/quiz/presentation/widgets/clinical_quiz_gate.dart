@@ -4,6 +4,7 @@
 // registered, but until clinical sign-off (quiz_clinical_signoff) their
 // screens say "Coming soon".
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,21 +31,15 @@ class _ComingSoon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Coming soon', style: textTheme.titleLarge),
-            Gap(Spacing.sm.h),
-            Text(
+      appBar: CircleAppBar(),
+      body: const Center(
+        child: EmptyStateWidget(
+          type: EmptyStateType.custom,
+          icon: Icons.hourglass_empty_rounded,
+          title: 'Coming soon',
+          subtitle:
               'This reflection is being checked by a clinician before it opens.',
-              style: textTheme.bodyMedium,
-            ),
-          ],
         ),
       ),
     );

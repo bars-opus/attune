@@ -1,5 +1,6 @@
 // lib/features/moderation/presentation/screens/blocked_accounts_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/moderation/presentation/providers/moderation_providers.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +61,7 @@ class _BlockedAccountsScreenState extends ConsumerState<BlockedAccountsScreen> {
     final blockedAsync = ref.watch(blockedUsersProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Blocked accounts'),
       ),
       body: RefreshIndicator(
@@ -73,22 +74,12 @@ class _BlockedAccountsScreenState extends ConsumerState<BlockedAccountsScreen> {
           error: (error, stack) => ErrorStateWidget.from(error),
           data: (blockedUsers) {
             if (blockedUsers.isEmpty) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.block_outlined, size: 64, color: Colors.grey),
-                    Gap(Spacing.lg.h),
-                    Text(
-                      'No blocked accounts',
-                      style: textTheme.titleMedium,
-                    ),
-                    Gap(Spacing.sm.h),
-                    Text(
-                      'When you block someone, they\'ll appear here.',
-                      style: textTheme.bodyMedium,
-                    ),
-                  ],
+              return const Center(
+                child: EmptyStateWidget(
+                  type: EmptyStateType.custom,
+                  icon: Icons.block_outlined,
+                  title: 'No blocked accounts',
+                  subtitle: "When you block someone, they'll appear here.",
                 ),
               );
             }

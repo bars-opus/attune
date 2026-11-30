@@ -27,6 +27,7 @@ class FlowFrame extends StatelessWidget {
     this.actions = const [],
     this.onBack,
     this.backgroundColor,
+    this.header,
     this.centered = false,
     this.textCentered = false,
     this.hintCentered = true,
@@ -71,6 +72,9 @@ class FlowFrame extends StatelessWidget {
   /// The screen's colour; null is the app's neutral background.
   final Color? backgroundColor;
 
+  /// Drawn above the title (X1's mark, owner 2026-11-30). Null: none.
+  final Widget? header;
+
   /// Title, hint and body in the middle of the screen, both ways (Welcome,
   /// owner 2026-11-27). Off, every step keeps its top-start layout.
   final bool centered;
@@ -86,14 +90,6 @@ class FlowFrame extends StatelessWidget {
   /// The title types itself in once (Welcome, owner 2026-11-27).
   final bool typeTitle;
 
-
-  /// The platform's back arrow, centred for a circle (iOS's chevron, the
-  /// arrow elsewhere); both turn round right to left.
-  static IconData _backIcon(BuildContext context) =>
-      switch (Theme.of(context).platform) {
-        TargetPlatform.iOS || TargetPlatform.macOS => Icons.arrow_back_ios_new,
-        _ => Icons.arrow_back,
-      };
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +152,7 @@ class FlowFrame extends StatelessWidget {
                               StepMotionChrome(
                                 child: _backHero(
                                   CircleIconButton(
-                                    icon: _backIcon(context),
+                                    icon: circleBackIcon(context),
                                     onPressed: onBack,
                                     tooltip: loc.flow_back,
                                   ),
@@ -206,6 +202,10 @@ class FlowFrame extends StatelessWidget {
                                       ? CrossAxisAlignment.stretch
                                       : CrossAxisAlignment.start,
                               children: [
+                                if (header != null) ...[
+                                  header!,
+                                  Gap(Spacing.lg.h),
+                                ],
                                 StepMotionContent(
                                   slot: 0,
                                   child: Semantics(

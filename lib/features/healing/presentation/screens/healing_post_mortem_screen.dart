@@ -1,5 +1,6 @@
 // lib/features/healing/presentation/screens/healing_post_mortem_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -292,7 +293,7 @@ class _HealingPostMortemScreenState
     );
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Relationship reflection'),
         centerTitle: true,
       ),

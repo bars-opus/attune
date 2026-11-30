@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiet_states/data/hidden_periods_service.dart';
@@ -75,7 +76,7 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
     final scheme = Theme.of(context).colorScheme;
     final periods = _periods;
     return Scaffold(
-      appBar: AppBar(title: const Text('Hide a period')),
+      appBar: CircleAppBar(title: const Text('Hide a period')),
       body: ListView(
         padding: EdgeInsets.all(Spacing.lg.w),
         children: [

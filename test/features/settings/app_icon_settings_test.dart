@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/data/safety_docs.dart';
@@ -238,7 +239,7 @@ void main() {
     await tapInReach(t, find.text(loc.appIcon_plain));
     await t.pumpAndSettle();
     expect(icon.chosen, [AppIconChoice.plain]);
-    await t.tap(find.byType(BackButton));
+    await t.tap(find.byType(CircleBackButton));
     await t.pumpAndSettle();
     expect(find.byType(AppIconScreen), findsNothing);
     expect(find.text(loc.appIcon_plain), findsOneWidget); // the row's value
@@ -292,7 +293,7 @@ void main() {
     icon.hold = Completer<void>();
     await tapInReach(t, find.text(loc.appIcon_plain));
     await t.pump();
-    await t.tap(find.byType(BackButton));
+    await t.tap(find.byType(CircleBackButton));
     await t.pumpAndSettle();
     expect(find.byType(AppIconScreen), findsNothing);
     expect(find.text(loc.appIcon_attune), findsOneWidget); // not yet

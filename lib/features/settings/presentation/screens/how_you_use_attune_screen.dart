@@ -8,7 +8,7 @@ import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:attune/features/onboarding/presentation/path_chooser.dart';
 import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart';
 import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
-import 'package:attune/features/onboarding/presentation/widgets/path_step.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/path_cards.dart';
 import 'package:attune/features/settings/models/settings_config.dart';
 import 'package:attune/home/home_location.dart';
 import 'package:attune/home/home_seams.dart';
@@ -47,6 +47,9 @@ class HowYouUseAttuneScreen extends ConsumerStatefulWidget {
 
 class _HowYouUseAttuneScreenState extends ConsumerState<HowYouUseAttuneScreen> {
   bool _busy = false;
+
+  /// Picked but not yet switched to; null: the current path.
+  AppPath? _picked;
 
   /// The live read failed and no path is known: say so, offer a retry
   /// (never a spinner forever offline).
@@ -123,18 +126,23 @@ class _HowYouUseAttuneScreenState extends ConsumerState<HowYouUseAttuneScreen> {
             ? HomeSnapshot.unknown
             : ref.watch(homeStateProvider(userId));
     final current = home.path;
-    final options = [
-      (
-        AppPath.relationship,
-        loc.flow_pathRelationshipTitle,
-        loc.flow_pathRelationshipLine,
-      ),
-      (AppPath.dating, loc.flow_pathDatingTitle, loc.flow_pathDatingLine),
-      (AppPath.justMe, loc.flow_pathJustMeTitle, loc.flow_pathJustMeLineFull),
-    ];
+    final picked = _picked ?? current;
     return FlowFrame(
       title: loc.flow_howTitle,
       onBack: _leave,
+      // Welcome's own cards and layout (owner 2026-11-30).
+      centered: current != null,
+      typeTitle: true,
+      actions: [
+        if (current != null)
+          FlowPrimaryButton(
+            label: loc.flow_continue,
+            onPressed:
+                picked == null || picked == current || _busy
+                    ? null
+                    : () => _choose(home, picked),
+          ),
+      ],
       body:
           current == null
               ? _unreachable
@@ -157,25 +165,13 @@ class _HowYouUseAttuneScreenState extends ConsumerState<HowYouUseAttuneScreen> {
               : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Semantics(
-                    container: true,
-                    label: loc.flow_pathGroupSemantics,
-                    explicitChildNodes: true,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final (path, title, line) in options) ...[
-                          PathChoiceCard(
-                            title: title,
-                            line: line,
-                            selected: current == path,
-                            onTap: () => _choose(home, path),
-                          ),
-                          const SizedBox(height: Spacing.smMd),
-                        ],
-                      ],
-                    ),
+                  PathCards(
+                    selected: picked,
+                    onPick: (path) {
+                      if (!_busy) setState(() => _picked = path);
+                    },
                   ),
+                  const SizedBox(height: Spacing.sm),
                   // B7 review M-4: a switch in flight shows (taps wait);
                   // not under its own confirmation sheet.
                   if (_busy && (ModalRoute.isCurrentOf(context) ?? true)) ...[
@@ -185,7 +181,8 @@ class _HowYouUseAttuneScreenState extends ConsumerState<HowYouUseAttuneScreen> {
                   const SizedBox(height: Spacing.sm),
                   Text(
                     loc.flow_howFooter,
-                    style: theme.textTheme.bodyMedium?.copyWith(
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),

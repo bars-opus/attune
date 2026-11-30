@@ -2,6 +2,7 @@
 //
 // Spec 5 (R5-5): what feels loving right now, grouped by how much. No type,
 // no primary; it can be changed, and shared only by the explicit share.
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/domain/models/love_language_result.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
@@ -21,10 +22,8 @@ class LoveLanguageResultScreen extends ConsumerWidget {
         ref.watch(userRelationshipModeProvider).valueOrNull == 'couples';
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: 'Close',
+      appBar: CircleAppBar(
+        leading: CircleCloseButton(
           // Back to wherever it was opened from (final review M-3).
           onPressed: () => Navigator.maybePop(context),
         ),

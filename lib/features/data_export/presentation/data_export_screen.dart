@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/core/utils/date_formatter.dart';
@@ -290,7 +291,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
     // be deleted from here. Draws nothing for most people.
     children.add(const PastChapterStoriesEntry());
     return Scaffold(
-      appBar: AppBar(title: const Text('Download my data')),
+      appBar: CircleAppBar(title: const Text('Download my data')),
       body: ListView(padding: EdgeInsets.all(Spacing.lg.w), children: children),
     );
   }

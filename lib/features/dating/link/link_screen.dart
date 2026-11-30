@@ -12,6 +12,7 @@
 // busy and failures are calm lines; another account on the phone sees
 // nothing of the last one's; nothing is done once quick exit or sign-out
 // has run (W8a).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -579,10 +580,10 @@ class _DatingLinkScreenState extends ConsumerState<DatingLinkScreen> {
         active: linked,
         onBack: () => unawaited(_done()),
         child: Scaffold(
-          appBar: AppBar(
+          appBar: CircleAppBar(
             leading:
                 linked
-                    ? BackButton(
+                    ? CircleBackButton(
                       key: const ValueKey('dating_link_back_home'),
                       onPressed: () => unawaited(_done()),
                     )

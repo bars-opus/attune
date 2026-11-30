@@ -12,9 +12,11 @@ class CircleIconButton extends StatelessWidget {
     required this.icon,
     required this.onPressed,
     required this.tooltip,
-    this.size = 48,
+    this.size = defaultSize,
     this.iconSize = IconSizes.md,
   });
+
+  static const double defaultSize = 48;
 
   final IconData icon;
   final VoidCallback? onPressed;
@@ -41,14 +43,14 @@ class CircleIconButton extends StatelessWidget {
         excludeSemantics: true,
         onTap: onPressed,
         child: DecoratedBox(
-          // The same soft shadow as the search field.
+          // Softer than the search field's (owner 2026-11-30).
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: theme.shadowColor.withValues(alpha: 0.06),
-                blurRadius: 12,
-                offset: const Offset(0, 2),
+                color: theme.shadowColor.withValues(alpha: 0.03),
+                blurRadius: 8,
+                offset: const Offset(0, 1),
               ),
             ],
           ),
@@ -76,3 +78,11 @@ class CircleIconButton extends StatelessWidget {
     );
   }
 }
+
+/// The platform's back arrow, centred for a circle (iOS's chevron, the
+/// arrow elsewhere); both turn round right to left.
+IconData circleBackIcon(BuildContext context) =>
+    switch (Theme.of(context).platform) {
+      TargetPlatform.iOS || TargetPlatform.macOS => Icons.arrow_back_ios_new,
+      _ => Icons.arrow_back,
+    };

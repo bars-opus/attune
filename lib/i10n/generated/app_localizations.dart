@@ -2707,6 +2707,12 @@ abstract class AppLocalizations {
   /// **'Support for young people'**
   String get flow_ageStopYouthLink;
 
+  /// X1: under Support for young people, on its card.
+  ///
+  /// In en, this message translates to:
+  /// **'Find someone to talk to.'**
+  String get flow_ageStopYouthLine;
+
   /// No description provided for @flow_inviteTitle.
   ///
   /// In en, this message translates to:

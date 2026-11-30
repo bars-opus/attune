@@ -2,6 +2,7 @@
 // or an invite code is still typed and shown left to right inside its box.
 // In a right-to-left field, groups separated by spaces would show in
 // reverse order ("024 412 3456" as "3456 412 024", "AB2 3CD" as "3CD AB2").
+import 'package:attune/features/auth/sign_up/presentation/steps/invite_code_step.dart';
 import 'package:attune/core/notifications/services/onesignal_service.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
@@ -9,7 +10,6 @@ import 'package:attune/features/auth/sign_up/presentation/screens/invite_landing
 import 'package:attune/features/auth/sign_up/presentation/steps/phone_step.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
 import 'package:attune/features/onboarding/presentation/screens/invite_partner_screen.dart';
-import 'package:attune/features/onboarding/presentation/screens/onboarding_gate_v2.dart';
 import 'package:attune/features/relationships/presentation/invite_share_actions.dart';
 import 'package:attune/features/relationships/presentation/screens/join_invite_screen.dart';
 import 'package:attune/home/home_seams.dart';

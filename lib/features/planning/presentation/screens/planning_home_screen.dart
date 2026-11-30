@@ -1,3 +1,5 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'dart:async';
 
@@ -203,7 +205,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
     final mapEnabled = ref.watch(coupleMapEnabledProvider).valueOrNull ?? false;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         centerTitle: false,
         backgroundColor: Colors.transparent,
         // The couple's journal, by their chosen name ("Couples journal"
@@ -219,7 +221,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
         ),
 
         actions: [
-          AppIconButton(
+          CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'About the couples journal',
             onPressed: () {

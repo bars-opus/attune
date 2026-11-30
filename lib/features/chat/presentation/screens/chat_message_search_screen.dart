@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
@@ -93,7 +94,7 @@ class _ChatMessageSearchScreenState
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         title: const Text('Search messages'),
       ),

@@ -1,3 +1,5 @@
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/presentation/providers/chat_ui_providers.dart';
@@ -20,7 +22,7 @@ class PreviousRelationshipsScreen extends ConsumerWidget {
     final previous = ref.watch(previousConversationsProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(
           'Previous relationships',
           style: textTheme.titleLarge?.copyWith(
@@ -69,8 +71,10 @@ class _PreviousConversationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return CardInkWell(
       margin: EdgeInsets.zero,
+      padding: EdgeInsets.zero,
+      enableFeedback: false,
       child: ListTile(
         leading: CircleAvatar(
           backgroundImage:

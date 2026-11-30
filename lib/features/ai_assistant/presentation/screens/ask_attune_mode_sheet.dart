@@ -17,6 +17,8 @@
 // long-pressed even if the row changes moments later.
 library;
 
+import 'package:attune/core/widgets/feedback/error_state.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,10 +58,9 @@ class AskAttuneModeSheet extends ConsumerWidget {
     final relationshipIdAsync = ref.watch(currentRelationshipIdProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text('Ask Attune', style: textTheme.titleMedium),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+        leading: CircleBackButton(
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -95,18 +96,8 @@ class _AskAttuneErrorState extends StatelessWidget {
   final String message;
 
   @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(
-          message,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      Center(child: ErrorStateWidget(title: message, subtitle: ''));
 }
 
 /// Watches [aiConsentStatusProvider] for [relationshipId] and renders

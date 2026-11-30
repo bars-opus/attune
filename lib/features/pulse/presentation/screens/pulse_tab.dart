@@ -1,5 +1,7 @@
 // lib/features/pulse/presentation/screens/pulse_tab.dart
 
+import 'package:attune/core/widgets/circle_icon_button.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
@@ -67,11 +69,11 @@ class _PulseTabState extends ConsumerState<PulseTab>
     final conversationAsync = ref.watch(primaryConversationProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         centerTitle: false,
         actions: [
-          AppIconButton(
+          CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'Docs',
             onPressed: () {},

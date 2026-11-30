@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/couple_profile/presentation/about_us_entry.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
@@ -23,12 +24,10 @@ class AboutUsCard extends ConsumerWidget {
     final name = partnerName;
     return Padding(
       padding: const EdgeInsets.only(top: Spacing.md),
-      child: Card(
-        margin: EdgeInsets.zero,
-        elevation: 0,
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
+      child: CardInkWell(
+      margin: EdgeInsets.zero,
+      enableFeedback: false,
+      padding: const EdgeInsets.symmetric(
             horizontal: Spacing.md,
             vertical: Spacing.sm,
           ),
@@ -36,7 +35,7 @@ class AboutUsCard extends ConsumerWidget {
           // (SpaceRow stops at 4 lines; this body says who sees what).
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
-            child: InfoRowWidget(
+      child: InfoRowWidget(
               title: loc.aboutUs_cardTitle,
               subtitle:
                   name == null
@@ -51,8 +50,7 @@ class AboutUsCard extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
             ),
           ),
-        ),
-      ),
+    ),
     );
   }
 }

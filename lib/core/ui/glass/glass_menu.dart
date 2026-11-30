@@ -8,6 +8,7 @@
 import 'dart:math' as math;
 
 import 'package:attune/core/ui/glass/liquid_glass.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -61,6 +62,7 @@ class GlassMenuButton<T> extends StatelessWidget {
     required this.itemBuilder,
     required this.onSelected,
     this.icon,
+    this.circleIcon,
     this.tooltip,
     this.child,
     this.enabled = true,
@@ -69,6 +71,10 @@ class GlassMenuButton<T> extends StatelessWidget {
   final List<GlassMenuItem<T>> Function(BuildContext context) itemBuilder;
   final ValueChanged<T> onSelected;
   final Widget? icon;
+
+  /// An app bar's menu: this icon in the app's white circle, instead of
+  /// [icon] (owner 2026-11-30).
+  final IconData? circleIcon;
   final String? tooltip;
 
   /// The anchor, instead of the default icon button.
@@ -102,6 +108,13 @@ class GlassMenuButton<T> extends StatelessWidget {
               onTap: enabled ? () => _open(context) : null,
               child: child,
             ),
+          );
+        }
+        if (circleIcon case final circleIcon?) {
+          return CircleIconButton(
+            icon: circleIcon,
+            tooltip: label,
+            onPressed: enabled ? () => _open(context) : null,
           );
         }
         // As PopupMenuButton: the platform's "more" icon, in the colour

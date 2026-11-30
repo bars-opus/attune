@@ -36,6 +36,10 @@ enum SignUpStepId {
   noAccount,
   welcomeBack,
 
+  /// The notifications screen on its own, after "Welcome back" (owner
+  /// 2026-11-30): only while notifications are off and can be asked for.
+  returningNotifications,
+
   /// The account of a proven number is read, or couldn't be (offline).
   accountCheck,
 
@@ -63,7 +67,23 @@ class VerifiedNew extends VerifyOutcome {
 
 /// An existing account: the typed name and date are discarded.
 class VerifiedExisting extends VerifyOutcome {
-  const VerifiedExisting({required this.firstName, required this.needsConsent});
+  const VerifiedExisting({
+    required this.firstName,
+    required this.needsConsent,
+    required this.userId,
+    required this.gateOwed,
+    required this.held,
+    this.path,
+  });
+
+  final String userId;
+
+  /// Something besides the new terms is still missing: the gate asks for it.
+  final bool gateOwed;
+  final bool held;
+
+  /// The account's own path; in memory only (D20).
+  final AppPath? path;
 
   final String? firstName;
 
@@ -650,6 +670,10 @@ class SignUpCoordinator {
     return VerifiedExisting(
       firstName: firstName,
       needsConsent: state.needs.contains(HomeNeed.consent),
+      userId: userId,
+      gateOwed: state.needs.any((need) => need != HomeNeed.consent),
+      held: state.hold,
+      path: state.path,
     );
   }
 
@@ -784,11 +808,5 @@ class SignUpCoordinator {
   }
 
   /// A first name, never a phone number stored as a name.
-  static String? _firstName(String? stored) {
-    final first = (stored ?? '').trim().split(RegExp(r'\s+')).first;
-    if (first.isEmpty || RegExp(r'^\+?[0-9 ()-]*$').hasMatch(first)) {
-      return null;
-    }
-    return first;
-  }
+  static String? _firstName(String? stored) => firstNameOf(stored);
 }

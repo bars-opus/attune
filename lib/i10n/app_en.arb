@@ -987,6 +987,8 @@
   "flow_ageStopBody": "You need to be 18 or older to use Attune. We haven't saved anything you entered.",
   "flow_ageStopServerLead": "We couldn't create your account.",
   "flow_ageStopYouthLink": "Support for young people",
+  "flow_ageStopYouthLine": "Find someone to talk to.",
+  "@flow_ageStopYouthLine": {"description": "X1: under Support for young people, on its card."},
   "flow_inviteTitle": "You've been invited to Attune",
   "flow_inviteBody": "Someone invited you to a private space on Attune. Create your account to see who it is and to join.",
   "flow_inviteCreate": "Create an account",

@@ -5,6 +5,7 @@
 // the card of the first messages as both saw them. Both are read by the
 // relationship's members only, and show nothing when there is nothing
 // (no Dating origin, no card, the flag off, a failed read).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/providers/locale_provider.dart'
     show currentLocaleProvider;
@@ -126,7 +127,7 @@ class DatingHowWeMetScreen extends StatelessWidget {
     final theme = Theme.of(context);
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(title: Text(loc.dating_howWeMetRow)),
+        appBar: CircleAppBar(title: Text(loc.dating_howWeMetRow)),
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(Spacing.md),

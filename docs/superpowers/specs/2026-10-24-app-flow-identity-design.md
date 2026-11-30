@@ -134,6 +134,7 @@ One app with three ways in, built on an identity that can't be rewritten from th
 - No contacts permission, ever. Photos through the system picker. Location only inside Map (unchanged).
 - **Notifications are asked only in context** (W3c): one line of reason plus one "Turn on" button, inside the feature; dismissing is carrying on. The automatic ask after sign-in (`onesignal_service.dart:587-631`) stops under `flow_paths_v2`. Contexts: R2 heads-up, R4 messages, J3 reminder (Spec 2 adds its own).
 - **Amendment (owner 2026-11-28): one sign-up ask, A2b.** After A2, before A3, a new account (entry `new` or `invite`, never `returning`) whose phone the OS can still ask sees a notifications screen: a typed title and the kinds of notification for the Welcome path (a list, not switches: per-kind settings don't exist on the server yet; real switches are a later piece of work), Continue (the system dialog; either answer moves on) and a quiet "Not now" (no dialog). It is shown once per run (Back from A3 goes to A2), never when permission is granted or refused for good, and never before OneSignal has started. A signed-out phone stays opted out after a Yes; the sign-in that follows opts it in. The contextual asks above stay as the second chance. The new account's count becomes 7 when A2b shows.
+- **Amendment (owner 2026-11-30): the same screen on its own after sign-in.** After "Welcome back", an existing account (not held) whose notifications are off and can still be asked for sees A2b's screen for its own path, with no way back; Continue asks, "Not now" doesn't, either goes home. An account that still owes the gate something is asked there, once nothing is missing. Not twice in one run (A2b already answered), never when refused for good, never on an ordinary launch.
 - **Amendment (owner 2026-11-28): "You're in" (`/youre-in`).** After a new account agrees at A5 (entry `new` or `invite`; never the returning way, A5c or a guest), one screen before wherever A5 led (R1 for a partner, `/join-invite`, or home): a soft green bloom behind the typed title "{name}, you're in.", the path's three tools dropping in as A2b's cards do (partner: private chat, Together, check-ins and games; dating: a few introductions a day, only when it's mutual, safety built in; just me and no path: journal, quizzes, Healing; an invite counts as a partner), and one button on ("Invite your partner" before R1, else "Let's begin"). No way back into sign-up from it; signed-in only.
 
 ### 2.5 Feature flags
@@ -289,7 +290,7 @@ The access-token hook refuses a fresh OTP sign-in to an account with no activity
 ### 3.6 The under-18 stop
 
 **X1 · Attune is for adults** (`/age-stop`)
-- Copy: title "Attune is for adults"; body "You need to be 18 or older to use Attune. We haven't saved anything you entered."; link "Support for young people" (W7: the `youth` category for the device country; before W7, the international directory `https://findahelpline.com`); button "Close".
+- Copy: title "Attune is for adults"; body "You need to be 18 or older to use Attune. We haven't saved anything you entered."; link "Support for young people" on a card with "Find someone to talk to." *(amended 2026-11-30: centred, a still "18+" mark above the title)* (W7: the `youth` category for the device country; before W7, the international directory `https://findahelpline.com`); button "Close".
 - Storage: `blocked_until = now + 30 days` in two places: a plain prefs file **included** in Android Auto Backup (`attune_age_block.xml`) and an iOS Keychain item. The block **usually** survives a reinstall: on iOS through the Keychain; on Android only when a backup has run before the uninstall (Auto Backup runs about daily, on Wi-Fi and while charging) (review F-5). The draft (name, DOB, phone) is deleted. Server variant: the client signs out.
 - While blocked: Welcome's actions and G1 open X1. The block clears itself after 30 days. No retry loop, no hint of the cut-off.
 - Motion: none.
@@ -337,7 +338,7 @@ The access-token hook refuses a fresh OTP sign-in to an account with no activity
 
 **R4 · Linked**
 - Copy: title "You're both here"; body "Your private space with {name} is open."; inline "Get notified when {name} messages you" + "Turn on"; then Chat opens.
-- Shown once on each phone (`attune.flow.<uid>.linked_moment.<relationshipId>`), on the next open if the phone wasn't open at link time.
+- Shown only as RI-3's last step *(amended 2026-11-30, owner: the Chat tab opens the chat at once; it no longer stands before it, so the inviter's phone never shows it)*.
 - Storage: `relationships` active; drafts adopted into `couple_profiles` (W5).
 - Motion: the Relationship celebration (§2.2); reduce motion → static avatars and text.
 
@@ -401,6 +402,8 @@ Spec 2 builds D0–D13. Spec 1 W3b provides the **Dating slot** at the top of Me
 - `/home?tab=me` and `/home?tab=chat` open Tab 2 (used by Spec 2's `me_update` push and by the journal reminder tap).
 
 ### 3.12 Switching paths — Settings → "How you use Attune" (W3c)
+
+- *(Amended 2026-11-30, owner)* Welcome, A6 and "How you use Attune" share one chooser (`PathCards`): a tap picks and opens the card (its line, Read more), Continue acts. In Settings nothing switches on the tap alone, and Continue stays off on the current way.
 
 Screen: three radio rows with the A6 lines; footer "Your journal, quizzes and Healing stay yours whichever you choose. Nobody is told when you change this." **Every switch is silent to everyone else.**
 

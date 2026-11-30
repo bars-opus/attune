@@ -77,7 +77,7 @@ const spec1Presentation = <String>[
   'lib/features/relationships/presentation/screens/join_invite_screen.dart',
   'lib/features/relationships/presentation/screens/relationship_space_screen.dart',
   'lib/features/relationships/presentation/widgets/linked_moment.dart',
-  'lib/features/relationships/presentation/widgets/linked_moment_gate.dart',
+  'lib/features/relationships/presentation/widgets/linked_name_cleanup.dart',
   'lib/features/safety/presentation/providers/support_resources_providers.dart',
   'lib/features/safety/presentation/screens/report_child_concern_screen.dart',
   'lib/features/safety/presentation/screens/support_resources_v2_screen.dart',

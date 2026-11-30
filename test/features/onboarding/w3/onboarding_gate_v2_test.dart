@@ -5,6 +5,7 @@
 // Relationship and Just for me, never Dating.
 import 'dart:async';
 
+import 'package:attune/features/auth/sign_up/presentation/steps/invite_code_step.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/routing/sign_in_redirect.dart';
@@ -13,6 +14,10 @@ import 'package:attune/core/flags/public_app_config.dart';
 import 'package:attune/core/providers/routing_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/screen_util_config.dart';
+import 'package:attune/core/notifications/services/onesignal_service.dart'
+    show signUpPushAskNeededProvider;
+import 'package:attune/features/auth/sign_up/presentation/returning_push_ask.dart';
+import 'package:attune/features/auth/sign_up/presentation/steps/notifications_step.dart';
 import 'package:attune/features/auth/sign_up/data/account_service.dart';
 import 'package:attune/features/auth/sign_up/data/age_gate_store.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/under_age_stop_screen.dart';
@@ -99,6 +104,7 @@ Future<_Gate> _pumpGate(
   void Function(FakeHomeStateGateway)? setUp,
   FlutterSecureStorage? ageGateSecure,
   int settleSteps = 12,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
@@ -184,6 +190,7 @@ Future<_Gate> _pumpGate(
           FakePublicConfigGateway(openCountries: const ['GB', 'GH']),
         ),
         routingNotifierProvider.overrideWith((ref) => routing),
+        ...overrides,
         if (ageGateSecure != null)
           ageGateStoreProvider.overrideWithValue(
             AgeGateStore(prefs, secure: ageGateSecure),
@@ -400,6 +407,74 @@ void main() {
     });
     expect(find.text('HOME'), findsOneWidget);
   });
+
+  for (final (stored, title) in <(String?, String)>[
+    ('Harold Mensah', r'^Harold, \d+ yrs$'),
+    // A phone number kept as a name, or no name, is never shown.
+    ('+233244123456', r'^\d+ yrs$'),
+    (null, r'^\d+ yrs$'),
+  ]) {
+    testWidgets('needs [birth_date]: a date turns the title into the age '
+        '(name: $stored)', (tester) async {
+      await _pumpGate(
+        tester,
+        server: homeJson(needs: ['birth_date']),
+        prefsValues: {
+          if (stored != null)
+            'attune.onboarding.user.$_uid.display_name': stored,
+        },
+      );
+      expect(find.text('Add your date of birth'), findsOneWidget);
+      await useDobFields(tester);
+      await tester.enterText(dobField('Day'), '8');
+      await tester.enterText(dobField('Month'), '11');
+      await tester.enterText(dobField('Year'), '1991');
+      await _settle(tester);
+      expect(find.bySemanticsLabel(RegExp(title)), findsOneWidget);
+      expect(find.text('Add your date of birth'), findsNothing);
+      // Cleared again: the question is back.
+      await tester.enterText(dobField('Year'), '19');
+      await _settle(tester);
+      expect(find.text('Add your date of birth'), findsOneWidget);
+    });
+  }
+
+  // Owner 2026-11-30: signed back in owing the gate something: the
+  // notifications screen once nothing is missing, then home. Never on an
+  // ordinary launch, nor for another account's sign-in.
+  for (final (signedInAs, can, shown) in [
+    (_uid, true, true),
+    (_uid, false, false),
+    (null, true, false),
+    ('someone-else', true, false),
+  ]) {
+    testWidgets('the gate done, signed in as $signedInAs, can ask $can: '
+        'notifications $shown', (tester) async {
+      final g = await _pumpGate(
+        tester,
+        server: homeJson(needs: ['birth_date']),
+        overrides: [
+          signUpPushAskNeededProvider.overrideWith((ref) async => can),
+          returningPushAskProvider.overrideWith((ref) => signedInAs),
+        ],
+      );
+      await useDobFields(tester);
+      await tester.enterText(dobField('Day'), '8');
+      await tester.enterText(dobField('Month'), '11');
+      await tester.enterText(dobField('Year'), '1991');
+      await tester.pump(const Duration(milliseconds: 300));
+      g.gateway.state = homeJson();
+      await tester.tap(find.text('Continue'));
+      await _settle(tester);
+      expect(find.byType(NotificationsStep), shown ? findsOne : findsNothing);
+      if (shown) {
+        await _settle(tester, steps: 30);
+        await tester.tap(find.text('Not now'));
+        await _settle(tester);
+      }
+      expect(find.text('HOME'), findsOneWidget);
+    });
+  }
 
   testWidgets('an under-18 date of birth: block, clear, sign out, then X1', (
     tester,

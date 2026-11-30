@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/features/chat/presentation/widgets/conversations_home_cards.dart';
 import 'package:attune/features/chat/presentation/widgets/reorderable_home_cards.dart';
@@ -5,7 +6,7 @@ import 'package:attune/core/ui/motion/settle_in.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
-import 'package:attune/core/widgets/buttons/app_icon_button.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/presentation/providers/chat_ui_providers.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
@@ -49,7 +50,7 @@ class ConversationsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colorScheme.neutral,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: colorScheme.neutral,
         automaticallyImplyLeading: false,
         centerTitle: false,
@@ -66,8 +67,11 @@ class ConversationsScreen extends ConsumerWidget {
           ],
         ),
         actions: [
-          AppIconButton(
+          // The white circle the back and close buttons have; its edge lines
+          // up with the cards below (owner 2026-11-30).
+          CircleIconButton(
             icon: Icons.menu,
+            tooltip: 'Settings',
             // TEMP preview hook: pushes FeatureIntroFlowScreen directly
             // instead of RouteNames.healingJourney (FeatureIntroFlowGate
             // + SeenFeatureIntroStore), so the intro shows every tap for

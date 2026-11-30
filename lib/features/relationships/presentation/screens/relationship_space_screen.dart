@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/metrics/metric_counter.dart';
@@ -435,13 +436,11 @@ class _InviteSection extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final current = invite;
-    return Card(
+    return CardInkWell(
       margin: EdgeInsets.zero,
-      elevation: 0,
-      color: theme.colorScheme.surfaceContainerLow,
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.md),
-        child: Column(
+      enableFeedback: false,
+      padding: const EdgeInsets.all(Spacing.md),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
@@ -498,7 +497,6 @@ class _InviteSection extends StatelessWidget {
             ],
           ],
         ),
-      ),
     );
   }
 }
@@ -507,16 +505,14 @@ class _WhileYouWait extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    return Card(
+    return CardInkWell(
       margin: EdgeInsets.zero,
-      elevation: 0,
-      color: Theme.of(context).colorScheme.surfaceContainerLow,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
+      enableFeedback: false,
+      padding: const EdgeInsets.symmetric(
           horizontal: Spacing.md,
           vertical: Spacing.sm,
         ),
-        child: Column(
+      child: Column(
           children: [
             SpaceRow(
               title: loc.flow_waitWriteNote,
@@ -532,7 +528,6 @@ class _WhileYouWait extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }
@@ -558,13 +553,11 @@ class _Day30Card extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final name = partnerName;
-    return Card(
+    return CardInkWell(
       margin: EdgeInsets.zero,
-      elevation: 0,
-      color: theme.colorScheme.surfaceContainerLow,
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.md),
-        child: Column(
+      enableFeedback: false,
+      padding: const EdgeInsets.all(Spacing.md),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
@@ -593,7 +586,6 @@ class _Day30Card extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

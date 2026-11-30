@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:attune/features/wins/domain/win_card.dart';
 import 'package:attune/features/wins/presentation/share_win_sheet.dart';
@@ -53,7 +54,7 @@ import 'together_memories_screen.dart';
 import '../widgets/memory_sheets.dart';
 import '../widgets/ritual_sheets.dart';
 import '../widgets/together_item_row.dart';
-import '../widgets/together_section.dart';
+import 'package:attune/core/notes/note_section.dart';
 import '../widgets/together_settings_sheet.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
@@ -567,7 +568,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     String relationshipId, {
     required bool appreciation,
     required bool wins,
-  }) => TogetherSection(
+  }) => NoteSection(
     title: 'Good things',
     children: [
       if (appreciation) ...[
@@ -805,7 +806,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                           ]
                           : [
                             if (needs.isNotEmpty)
-                              TogetherSection(
+                              NoteSection(
                                 title: 'Needs you',
                                 children: [
                                   for (
@@ -838,7 +839,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                     ),
                                 ],
                               ),
-                            TogetherSection(
+                            NoteSection(
                               title: 'Today',
                               children: [
                                 for (final w in winCards)
@@ -904,7 +905,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               ],
                             ),
                             if (agenda.week.isNotEmpty)
-                              TogetherSection(
+                              NoteSection(
                                 title: 'This week',
                                 children: [
                                   // One run of rows across the days, so dividers
@@ -919,7 +920,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                 ],
                               ),
                             if (laterWindows.isNotEmpty)
-                              TogetherSection(
+                              NoteSection(
                                 title: 'Free together',
                                 children: [
                                   for (final w in laterWindows)
@@ -930,7 +931,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                     ),
                                 ],
                               ),
-                            TogetherSection(
+                            NoteSection(
                               title: 'Rituals',
                               children: [
                                 for (final r in rituals)
@@ -959,7 +960,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               ],
                             ),
                             if (agenda.comingUp.isNotEmpty)
-                              TogetherSection(
+                              NoteSection(
                                 title: 'Coming up',
                                 children: _rows(
                                   agenda.comingUp,
@@ -973,7 +974,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               ),
                             if (agenda.recentMoments.isNotEmpty ||
                                 onThisDay.isNotEmpty)
-                              TogetherSection(
+                              NoteSection(
                                 title: 'Our story',
                                 children: [
                                   for (final i in onThisDay) _onThisDayRow(i),
@@ -1171,7 +1172,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
           widget.embedded
               ? null
               // Just the way back: the name and actions sit in the header.
-              : AppBar(),
+              : CircleAppBar(),
       floatingActionButton:
           relationshipId == null || _view == _View.month
               ? null
@@ -1303,7 +1304,7 @@ class _EmptyTogether extends StatelessWidget {
           subtitle: 'Add the dates that matter, then plan something.',
           compact: false,
         ),
-        TogetherSection(
+        NoteSection(
           title: 'Start with',
           children: [
             InfoRowWidget(

@@ -1,8 +1,8 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/notes/note_date_sections.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/app_colors.dart';
-import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
@@ -512,21 +512,17 @@ class PlanningUnavailableScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Planning')),
+    appBar: CircleAppBar(title: const Text('Planning')),
     body: Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('Planning unavailable.'),
-          const Gap(Spacing.sm),
-          TextButton(
-            onPressed: () async {
-              if (!await Navigator.of(context).maybePop() && context.mounted)
-                GoRouter.maybeOf(context)?.go('/home');
-            },
-            child: const Text('Go back'),
-          ),
-        ],
+      child: EmptyStateWidget(
+        type: EmptyStateType.custom,
+        icon: Icons.checklist_rounded,
+        title: 'Planning unavailable.',
+        actionLabel: 'Go back',
+        onAction: () async {
+          if (!await Navigator.of(context).maybePop() && context.mounted)
+            GoRouter.maybeOf(context)?.go('/home');
+        },
       ),
     ),
   );
@@ -652,11 +648,11 @@ class PlanningCategoryTitle extends StatelessWidget {
       children: [
         ExcludeSemantics(
           child: CircleAvatar(
-            radius: 14,
+            radius: 18,
             backgroundColor: planningCategoryFill(context, color!),
             child: Icon(
               planningIcon(icon!),
-              size: 16,
+              size: 20,
               color: theme.colorScheme.background, // ignore: deprecated_member_use
             ),
           ),

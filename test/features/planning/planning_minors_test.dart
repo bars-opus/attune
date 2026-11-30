@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/planning/data/planning_media.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/planning_outbox.dart';
@@ -118,7 +119,7 @@ void main() {
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
     expect(find.text('Planning unavailable.'), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byType(CircleBackButton));
     await tester.pumpAndSettle();
     expect(find.text('go'), findsOneWidget);
   });

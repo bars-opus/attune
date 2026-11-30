@@ -11,6 +11,7 @@
 // rows are spoken with a comma (M-3), a quiet wait while the list is read
 // and a removed row goes at once (M-4), Dating's own country sheet (M-5),
 // and the dial code and number always run left to right (M-6).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
@@ -225,7 +226,7 @@ class _DatingNeverIntroduceScreenState
         // Ruling 5: the title is long, so it wraps as the page's heading
         // (in the bar it would be cut to "Never introduce me to…").
         // Final client fix (C-5): the only page goes back to settings.
-        appBar: AppBar(leading: datingRootBackButton(context)),
+        appBar: CircleAppBar(leading: datingRootBackButton(context)),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(Spacing.md),

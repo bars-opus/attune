@@ -1,5 +1,6 @@
 // lib/features/healing/presentation/screens/healing_reflection_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -157,7 +158,7 @@ class _HealingReflectionScreenState
     return GestureDetector(
       onTap: FocusScope.of(context).unfocus,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           backgroundColor: Colors.transparent,
           title: Text(
             'Reflection',

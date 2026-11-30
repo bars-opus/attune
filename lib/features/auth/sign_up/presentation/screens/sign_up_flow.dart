@@ -22,6 +22,7 @@ import 'package:attune/features/auth/sign_up/domain/default_phone_country.dart';
 import 'package:attune/features/auth/sign_up/domain/otp_failure.dart';
 import 'package:attune/features/auth/sign_up/domain/sign_up_draft.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_progress.dart';
+import 'package:attune/features/auth/sign_up/presentation/returning_push_ask.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/youre_in_screen.dart';
 import 'package:attune/core/notifications/services/onesignal_service.dart'
     show signUpPushAskNeededProvider, signUpPushAskProvider;
@@ -294,6 +295,9 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
   /// Back from A3 goes to A2.
   bool _pushAsked = false;
 
+  /// The account behind the verified number, once it is known to exist.
+  VerifiedExisting? _returning;
+
   /// After A2: the notifications screen first when a new account's phone
   /// can still be asked (owner 2026-11-28), then A3.
   Future<void> _goAfterBirthDate() async {
@@ -431,6 +435,7 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
       case SignUpStepId.consentUpdate:
       case SignUpStepId.noAccount:
       case SignUpStepId.welcomeBack:
+      case SignUpStepId.returningNotifications:
       case SignUpStepId.accountCheck:
       // W6a: DM2 and H1 have no way back to the code that was refused;
       // only their own buttons leave.
@@ -693,6 +698,7 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         _go(next);
       case VerifiedExisting(:final firstName, :final needsConsent):
         _welcomeName = firstName;
+        _returning = outcome;
         needsConsent ? _go(SignUpStepId.consentUpdate) : await _welcomeBack();
       default:
         break;
@@ -776,8 +782,22 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
 
   Future<void> _welcomeBack() async {
     _go(SignUpStepId.welcomeBack);
+    final account = _returning;
+    // Not twice in one run: A2b was already answered (a number typed in
+    // sign-up that turned out to have an account). Never for a held account.
+    final mayAsk = account != null && !account.held && !_pushAsked;
+    if (mayAsk && account.gateOwed) {
+      // The gate asks once nothing is missing (an under-18 date stops first).
+      ref.read(returningPushAskProvider.notifier).state = account.userId;
+    }
+    final asking =
+        mayAsk && !account.gateOwed
+            ? readPushAskNeeded(ref)
+            : Future.value(false);
     await Future<void>.delayed(const Duration(seconds: 1));
-    if (mounted) context.go(RouteNames.home);
+    final asks = await asking;
+    if (!mounted) return;
+    asks ? _go(SignUpStepId.returningNotifications) : context.go(RouteNames.home);
   }
 
   Future<void> _agree() async {
@@ -1156,6 +1176,16 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         );
       case SignUpStepId.welcomeBack:
         return WelcomeBackStep(firstName: _welcomeName);
+      case SignUpStepId.returningNotifications:
+        return NotificationsStep(
+          path: _returning?.path,
+          onAsk: () async {
+            await ref.read(signUpPushAskProvider).askBeforeSignIn();
+            ref.invalidate(signUpPushAskNeededProvider);
+            if (mounted) context.go(RouteNames.home);
+          },
+          onNotNow: () => context.go(RouteNames.home),
+        );
       case SignUpStepId.dormant:
         return DormantStep(
           onNew: _startFresh,

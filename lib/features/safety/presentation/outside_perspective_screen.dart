@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/safety/self_check/safety_self_check_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,7 +35,7 @@ class OutsidePerspectiveScreen extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('A trained outside perspective')),
+      appBar: CircleAppBar(title: const Text('A trained outside perspective')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

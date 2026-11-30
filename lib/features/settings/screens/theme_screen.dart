@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/settings/utility/settings_exports.dart';
 
 class ThemeScreen extends ConsumerWidget {
@@ -13,7 +14,7 @@ class ThemeScreen extends ConsumerWidget {
     // Localization instance (may be null during language switch)
     final loc = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: true,
         title: Text(

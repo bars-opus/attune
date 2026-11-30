@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
@@ -45,39 +46,41 @@ class AppreciationJarScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     // Guards itself as well as its entry tile (sync audit 2026-10-18).
     if (ref.watch(appreciationEnabledProvider).valueOrNull == false) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Your appreciation jar')),
-        body: Padding(
-          padding: EdgeInsets.all(Spacing.lg.w),
-          child: Text('Coming soon', style: text.titleMedium),
+        appBar: CircleAppBar(title: const Text('Your appreciation jar')),
+        body: const Center(
+          child: EmptyStateWidget(
+            type: EmptyStateType.custom,
+            icon: Icons.hourglass_empty_rounded,
+            title: 'Coming soon',
+          ),
         ),
       );
     }
     final notes = ref.watch(appreciationJarProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Your appreciation jar')),
+      appBar: CircleAppBar(title: const Text('Your appreciation jar')),
       body: notes.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error:
-            (_, __) =>
-                Center(child: Text("Couldn't open it.", style: text.bodyLarge)),
+            (_, __) => Center(
+              child: ErrorStateWidget(
+                title: "Couldn't open it.",
+                subtitle: '',
+                onPrimaryAction: () => ref.invalidate(appreciationJarProvider),
+              ),
+            ),
         data:
             (list) =>
                 list.isEmpty
-                    ? Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(Spacing.lg.w),
-                        child: Text(
-                          'Notes you keep will be here.',
-                          textAlign: TextAlign.center,
-                          style: text.bodyLarge?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
+                    ? const Center(
+                      child: EmptyStateWidget(
+                        type: EmptyStateType.custom,
+                        icon: Icons.eco_outlined,
+                        title: 'Notes you keep will be here.',
                       ),
                     )
                     : ListView(

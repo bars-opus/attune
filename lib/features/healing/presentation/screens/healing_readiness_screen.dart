@@ -1,5 +1,6 @@
 // lib/features/healing/presentation/screens/healing_readiness_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
 import 'package:attune/features/healing/presentation/providers/healing_providers.dart';
@@ -177,7 +178,7 @@ class _HealingReadinessScreenState
     }
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Readiness check-in'),
         centerTitle: true,
       ),
@@ -287,7 +288,7 @@ class _HealingReadinessScreenState
     final message = _result?['message'] as String? ?? '';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Check-in complete'), centerTitle: true),
+      appBar: CircleAppBar(title: const Text('Check-in complete'), centerTitle: true),
       body: Padding(
         padding: EdgeInsets.all(Spacing.lg.w),
         child: Column(

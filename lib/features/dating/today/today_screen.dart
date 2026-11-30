@@ -15,6 +15,7 @@
 // memory only; the follow-up ruling on M-12): every card shows its photos
 // for the whole visit. They go with Today, a block, quick exit and
 // sign-out.
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -536,7 +537,7 @@ class _DatingTodayScreenState extends ConsumerState<DatingTodayScreen>
       child: ScaffoldMessenger(
         key: _messengerKey,
         child: Scaffold(
-          appBar: AppBar(
+          appBar: CircleAppBar(
             // Spec 2 W6a fix round 1 (I-3): the only page goes back to Me.
             leading: datingRootBackButton(context),
             title: Text(loc.dating_todayTitle),

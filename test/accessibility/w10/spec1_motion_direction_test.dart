@@ -3,6 +3,7 @@
 // widgets themselves (the file-level guard in
 // test/architecture/spec1_rtl_motion_test.dart cannot tell one read from
 // one per animation).
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/notifications/services/onesignal_service.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/ui/motion/motion_tokens.dart';
@@ -10,7 +11,7 @@ import 'package:attune/features/couple_profile/presentation/widgets/about_us_cho
 import 'package:attune/features/me/data/me_device_store.dart';
 import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/me/presentation/widgets/first_action_card.dart';
-import 'package:attune/features/onboarding/presentation/widgets/path_step.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/path_cards.dart';
 import 'package:attune/features/relationships/presentation/widgets/linked_moment.dart';
 import 'package:attune/home/home_seams.dart';
 import 'package:flutter/material.dart';
@@ -70,19 +71,24 @@ void main() {
 
   // M-4: the three Spec 1 selection animations stop under reduce motion.
   final selections = <String, (Widget Function(), Finder Function())>{
-    'PathChoiceCard': (
+    'PathCard': (
       () => Scaffold(
-        body: PathChoiceCard(
+        body: PathCard(
+          icon: Icons.person_outline,
           title: 'Just for me',
           line: 'A line',
           selected: true,
           onTap: () {},
+          onReadMore: () {},
         ),
       ),
-      () => find.descendant(
-        of: find.byType(PathChoiceCard),
-        matching: find.byType(AnimatedContainer),
-      ),
+      () =>
+          find
+              .descendant(
+                of: find.byType(PathCard),
+                matching: find.byType(AnimatedContainer),
+              )
+              .first,
     ),
     'AboutUsChoice': (
       () => Scaffold(
@@ -104,7 +110,7 @@ void main() {
   for (final MapEntry(key: name, value: (screen, animation))
       in selections.entries) {
     for (final reduce in [false, true]) {
-      testWidgets('$name animates ${reduce ? 'not at all' : 'in 150 ms'} '
+      testWidgets('$name animates ${reduce ? 'not at all' : 'briefly'} '
           'with reduce motion ${reduce ? 'on' : 'off'}', (t) async {
         await pumpFlowScreen(
           t,
@@ -127,7 +133,10 @@ void main() {
             TweenAnimationBuilder<double>(:final duration) => duration,
             _ => null,
           };
-          expect(duration, reduce ? Duration.zero : kSelectionDuration);
+          // Welcome's cards keep their own 200 ms (owner 2026-11-27).
+          final moving =
+              name == 'PathCard' ? AnimationDurations.fast : kSelectionDuration;
+          expect(duration, reduce ? Duration.zero : moving);
         }
       });
     }

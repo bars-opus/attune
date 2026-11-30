@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:gap/gap.dart';
@@ -410,7 +411,7 @@ class _EntryBody extends ConsumerWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           centerTitle: false,
           // Transparent, like the category's screen.
           backgroundColor: Colors.transparent,
@@ -420,7 +421,7 @@ class _EntryBody extends ConsumerWidget {
             if (async.valueOrNull case final d?)
               GlassMenuButton<_EntryMenu>(
                 tooltip: 'Plan options',
-                icon: const Icon(Icons.more_vert), // vertical in app bars, on every platform
+                circleIcon: Icons.more_vert, // vertical in app bars, on every platform
                 // PopupMenuButton did nothing with no rows; a template has none.
                 enabled: !d.entry.isTemplate,
                 onSelected: (m) => _menu(context, ref, d, m),

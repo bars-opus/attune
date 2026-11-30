@@ -6,6 +6,7 @@
 // couple's chosen name, else "Couples": preflight F-1).
 import 'package:attune/core/notifications/services/onesignal_service.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
+import 'package:attune/features/chat/presentation/widgets/authenticated_chat_workspace.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
 import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart';
 import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
@@ -14,7 +15,7 @@ import 'package:attune/features/onboarding/presentation/widgets/pending_invite_g
 import 'package:attune/features/relationships/data/relationship_invite_service.dart';
 import 'package:attune/features/relationships/presentation/relationship_lifecycle_providers.dart';
 import 'package:attune/features/relationships/presentation/screens/relationship_space_screen.dart';
-import 'package:attune/features/relationships/presentation/widgets/linked_moment_gate.dart';
+import 'package:attune/features/relationships/presentation/widgets/linked_name_cleanup.dart';
 import 'package:attune/home/home_seams.dart';
 import 'package:attune/home/widgets/home_tab_two.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart';
@@ -381,49 +382,31 @@ void main() {
     });
   }
 
-  testWidgets('Tab 2, linked, first time on this phone: R4, then the chat', (
+  // Owner 2026-11-30: signing back in opens the chat itself, never "Welcome,
+  // {couple}", on a phone that has never shown it too.
+  testWidgets('Tab 2, linked, first time on this phone: the chat at once', (
     tester,
   ) async {
-    final home = snapshotOf(
-      homeJson(
-        path: 'relationship',
-        link: 'linked',
-        relationshipId: 'r1',
-        partnerFirstName: 'Ama',
-      ),
-    );
     final h = await _pumpTabTwo(
       tester,
-      home: home,
+      home: snapshotOf(
+        homeJson(
+          path: 'relationship',
+          link: 'linked',
+          relationshipId: 'r1',
+          partnerFirstName: 'Ama',
+        ),
+      ),
       prefsValues: {'attune.flow.$_uid.partner_first_name': 'Ama'},
     );
-    expect(find.byType(LinkedMomentGate), findsOneWidget);
-    expect(find.text('Welcome, Couples'), findsOneWidget);
-    expect(find.text('Get notified when Ama messages you'), findsOneWidget);
-    await tester.tap(find.text('Continue'));
-    await tester.pump();
-    expect(h.prefs.getBool('attune.linked_moment:$_uid:r1'), isTrue);
+    expect(find.byType(AuthenticatedChatWorkspace), findsOneWidget);
+    expect(find.text('Welcome, Couples'), findsNothing);
+    expect(find.text('Continue'), findsNothing);
+    // §4.8: the name R1 kept goes once linked.
     expect(
       h.prefs.containsKey('attune.flow.$_uid.partner_first_name'),
       isFalse,
     );
-    expect(find.text('Welcome, Couples'), findsNothing);
-  });
-
-  testWidgets('Tab 2, linked, already seen on this phone: no R4', (
-    tester,
-  ) async {
-    final home = snapshotOf(
-      homeJson(path: 'relationship', link: 'linked', relationshipId: 'r1'),
-    );
-    await _pumpTabTwo(
-      tester,
-      home: home,
-      prefsValues: {'attune.linked_moment:$_uid:r1': true},
-    );
-    expect(find.byType(LinkedMomentGate), findsOneWidget);
-    expect(find.text('Welcome, Couples'), findsNothing);
-    expect(find.text('Continue'), findsNothing);
   });
 
   testWidgets('Tab 2, linked, flag off: no R4', (tester) async {
@@ -431,7 +414,7 @@ void main() {
       homeJson(path: 'relationship', link: 'linked', relationshipId: 'r1'),
     );
     await _pumpTabTwo(tester, home: home, couplesV2: false);
-    expect(find.byType(LinkedMomentGate), findsNothing);
+    expect(find.byType(LinkedNameCleanup), findsNothing);
     expect(find.text('Welcome, Couples'), findsNothing);
   });
 }

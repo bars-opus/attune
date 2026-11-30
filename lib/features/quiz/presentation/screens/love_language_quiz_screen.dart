@@ -4,6 +4,7 @@
 // ratings and optional moments; it can be changed at any time, so there is
 // no quiz progress to resume.
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/domain/models/love_language_result.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
@@ -78,7 +79,7 @@ class _LoveLanguageQuizScreenState
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('What feels loving')),
+      appBar: CircleAppBar(title: const Text('What feels loving')),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(Spacing.lg.w),

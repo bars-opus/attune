@@ -1,4 +1,6 @@
 // lib/features/reflection_journal/presentation/screens/reflection_journal_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/app/documentations/user_manual/data/reflection_journal_docs.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -56,19 +58,24 @@ class _ReflectionJournalScreenState
 
     return Scaffold(
       backgroundColor: colorScheme.neutral,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         centerTitle: false,
         automaticallyImplyLeading: true,
         backgroundColor: Colors.transparent,
-        title: Text(
-          'Personal reflection journal',
-          style: textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-            color: colorScheme.onSurface.withOpacity(0.8),
+        // One line whatever the phone: it shrinks a little between the two
+        // circles rather than lose its end.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            'Personal reflection journal',
+            style: textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: colorScheme.onSurface.withOpacity(0.8),
+            ),
           ),
         ),
         actions: [
-          AppIconButton(
+          CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'Tags',
             onPressed: () {

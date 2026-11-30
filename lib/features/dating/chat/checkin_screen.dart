@@ -17,6 +17,7 @@
 // person chose there (Show, Cancel), so there is more help and never
 // less; a text that can't open says so (I-5). M-7: the title is read once
 // (the heading; the app bar's copy is visual only).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
@@ -105,7 +106,7 @@ class _DatingCheckinScreenState extends ConsumerState<DatingCheckinScreen> {
     ref.watch(datingAccountProvider);
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           leading: datingRootBackButton(context),
           title: ExcludeSemantics(child: Text(loc.dating_checkinTitle)),
         ),

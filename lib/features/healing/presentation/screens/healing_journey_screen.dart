@@ -1,5 +1,7 @@
 // lib/features/healing/presentation/screens/healing_journey_screen.dart
 
+import 'package:attune/core/widgets/circle_icon_button.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/documentations/user_manual/data/healing_docs.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
@@ -20,7 +22,7 @@ class HealingJourneyScreen extends ConsumerWidget {
     final docs = HealingDocs();
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         title: Text(
           'Healing journey',
@@ -31,7 +33,7 @@ class HealingJourneyScreen extends ConsumerWidget {
         ),
         centerTitle: true,
         actions: [
-          AppIconButton(
+          CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'Docs',
             onPressed: () {

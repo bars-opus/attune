@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/conflict_style_loading_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_processing_view.dart';
 import '../../../../core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,9 +27,7 @@ class ConflictStyleLoadingScreen extends ConsumerStatefulWidget {
 }
 
 class _ConflictStyleLoadingScreenState
-    extends ConsumerState<ConflictStyleLoadingScreen>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _pulseController;
+    extends ConsumerState<ConflictStyleLoadingScreen> {
   late final String _idempotencyKey;
   bool _isSaving = false;
 
@@ -40,22 +39,11 @@ class _ConflictStyleLoadingScreenState
   @override
   void initState() {
     super.initState();
-    _pulseController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
-      vsync: this,
-    )..repeat(reverse: true);
-
     final userId = Supabase.instance.client.auth.currentUser?.id ?? 'anonymous';
     _idempotencyKey =
         'conflict_${DateTime.now().microsecondsSinceEpoch}_$userId';
 
     _saveResult();
-  }
-
-  @override
-  void dispose() {
-    _pulseController.dispose();
-    super.dispose();
   }
 
   Future<void> _saveResult() async {
@@ -112,63 +100,8 @@ class _ConflictStyleLoadingScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimatedBuilder(
-              animation: _pulseController,
-              builder: (context, child) {
-                final scale = 0.8 + (_pulseController.value * 0.4);
-                return Transform.scale(
-                  scale: scale,
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: colorScheme.primary.withValues(alpha: 0.2),
-                    ),
-                    child: Center(
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-            Gap(Spacing.xl.h),
-            Semantics(
-              label: 'Saving your conflict style result',
-              child: Text(
-                'Analysing your answers...',
-                style: textTheme.titleMedium?.copyWith(
-                  color: colorScheme.onSurface,
-                ),
-              ),
-            ),
-            Gap(Spacing.sm.h),
-            Text(
-              'Understanding how you respond to conflict',
-              style: textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const QuizProcessingView(
+    caption: 'Understanding how you respond to conflict',
+    semanticsLabel: 'Saving your conflict style result',
+  );
 }

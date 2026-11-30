@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_mark.dart';
 import 'package:attune/core/utils/constants.dart';
 import 'package:attune/core/utils/url_launcher_utils.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
@@ -35,36 +36,30 @@ class _AccountHoldStepState extends State<AccountHoldStep> with SubmitOnce {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final onDelete = widget.onDeleteAccount;
     final onDownload = widget.onDownloadData;
     return FlowFrame(
+      centered: true,
+      header: const FlowMark.icon(Icons.manage_accounts_outlined),
       title: loc.flow_holdTitle,
+      hint: loc.flow_holdBody,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            loc.flow_holdBody,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurface,
-            ),
-          ),
           // In the body, not the pinned actions: quiet, and never crowding
           // the buttons at large text.
           if (onDelete != null || onDownload != null) ...[
-            const SizedBox(height: 12),
             Wrap(
+              alignment: WrapAlignment.center,
               children: [
                 if (onDownload != null)
                   FlowTextLink(
                     label: loc.flow_downloadMyData,
-                    alignment: AlignmentDirectional.centerStart,
                     onPressed: submitting ? () {} : onDownload,
                   ),
                 if (onDelete != null)
                   FlowTextLink(
                     label: loc.flow_deleteMyAccount,
-                    alignment: AlignmentDirectional.centerStart,
                     onPressed: submitting ? () {} : onDelete,
                   ),
               ],
@@ -107,15 +102,12 @@ class _UpdateAppStepState extends State<UpdateAppStep> with SubmitOnce {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     return FlowFrame(
+      centered: true,
+      header: const FlowMark.icon(Icons.system_update_outlined),
       title: loc.flow_updateTitle,
-      body: Text(
-        loc.flow_updateBody,
-        style: theme.textTheme.bodyLarge?.copyWith(
-          color: theme.colorScheme.onSurface,
-        ),
-      ),
+      hint: loc.flow_updateBody,
+      body: const SizedBox.shrink(),
       actions: [
         FlowSecondaryButton(
           label: loc.flow_signOut,
@@ -147,15 +139,12 @@ class _CheckOfflineStepState extends State<CheckOfflineStep> with SubmitOnce {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     return FlowFrame(
+      centered: true,
+      header: const FlowMark.icon(Icons.cloud_off_outlined),
       title: loc.flow_checkOfflineTitle,
-      body: Text(
-        loc.flow_checkOfflineBody,
-        style: theme.textTheme.bodyLarge?.copyWith(
-          color: theme.colorScheme.onSurface,
-        ),
-      ),
+      hint: loc.flow_checkOfflineBody,
+      body: const SizedBox.shrink(),
       actions: [
         FlowPrimaryButton(
           label: loc.flow_tryAgain,

@@ -1,4 +1,5 @@
 // lib/features/community/presentation/screens/community_feed_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/auth/utility/auth_exports.dart';
 import 'package:attune/features/community/data/models/community_question.dart';
 import 'package:attune/features/community/presentation/providers/community_providers.dart';
@@ -130,10 +131,9 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Community questions'),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
+        leading: CircleCloseButton(
           onPressed: () => Navigator.pop(context),
         ),
       ),

@@ -18,6 +18,8 @@
 // for why nothing else about the draft is reachable from that path.
 library;
 
+import 'package:attune/features/ai_assistant/presentation/widgets/ai_error_notice.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/assistant_notice_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -243,13 +245,12 @@ class _AssistSheetState extends ConsumerState<AssistSheet> {
     final draftAsync = ref.watch(assistDraftProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(
           widget.kind == AssistKind.ideas ? 'Get ideas' : 'Nearby',
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+        leading: CircleBackButton(
           onPressed: _handleClose,
         ),
       ),
@@ -279,7 +280,7 @@ class _AssistSheetState extends ConsumerState<AssistSheet> {
                   (error, _) =>
                       error is AssistantNoticeError
                           ? AssistantNoticeCard(notice: error.notice)
-                          : _ErrorNotice(message: _errorMessageFor(error)),
+                          : AiErrorNotice(message: _errorMessageFor(error)),
               data: (draft) {
                 if (draft == null) return const SizedBox.shrink();
                 return _DraftPreview(
@@ -495,29 +496,6 @@ class _DraftPreview extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ErrorNotice extends StatelessWidget {
-  const _ErrorNotice({required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        message,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
       ),
     );
   }

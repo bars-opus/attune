@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,7 +38,7 @@ class _NotificationInboxScreenState
     final notifier = ref.read(notificationListProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(
           'Notifications',
           style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),

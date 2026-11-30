@@ -1,4 +1,5 @@
 // lib/features/quiz/presentation/screens/partner_quiz_result_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/domain/models/communication_style_result.dart';
 import 'package:attune/features/quiz/domain/models/conflict_style_result.dart';
@@ -35,7 +36,7 @@ class PartnerQuizResultScreen extends ConsumerWidget {
     // attachment share either).
     if (quizType == 'attachment') {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: CircleAppBar(),
         body: Padding(
           padding: EdgeInsets.all(Spacing.lg.w),
           child: Text(
@@ -52,7 +53,7 @@ class PartnerQuizResultScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(switch (quizType) {
           'love_language' => 'What feels loving to them',
           'communication' => 'Partner\'s communication style',
@@ -62,10 +63,25 @@ class PartnerQuizResultScreen extends ConsumerWidget {
       ),
       body: partnerResultAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text('Error: $error')),
+        error:
+            (error, _) => Center(
+              child: ErrorStateWidget.from(
+                error,
+                onRetry:
+                    () => ref.invalidate(
+                      partnerQuizResultProvider((quizType, partnerId)),
+                    ),
+              ),
+            ),
         data: (result) {
           if (result == null) {
-            return const Center(child: Text('Result not available'));
+            return const Center(
+              child: EmptyStateWidget(
+                type: EmptyStateType.custom,
+                icon: Icons.insights_outlined,
+                title: 'Result not available',
+              ),
+            );
           }
 
           return SingleChildScrollView(

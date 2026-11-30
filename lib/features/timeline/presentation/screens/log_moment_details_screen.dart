@@ -1,4 +1,5 @@
 // lib/features/timeline/presentation/screens/log_moment_details_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/providers/run_write.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -298,7 +299,7 @@ class _LogMomentDetailsScreenState
     // reminder sheet): the header with Save, fields, rows with dividers.
     return Scaffold(
       // On its own route (Pulse's way in) there's only the way back above.
-      appBar: widget.inSheet ? null : AppBar(),
+      appBar: widget.inSheet ? null : CircleAppBar(),
       body: ListView(
         children: [
           BottomSheetHeader(

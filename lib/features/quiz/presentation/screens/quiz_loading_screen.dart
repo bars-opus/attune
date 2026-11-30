@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/quiz_loading_screen.dart
 
+import 'package:attune/features/quiz/presentation/widgets/quiz_processing_view.dart';
 import 'dart:async';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
@@ -24,27 +25,14 @@ class QuizLoadingScreen extends ConsumerStatefulWidget {
   ConsumerState<QuizLoadingScreen> createState() => _QuizLoadingScreenState();
 }
 
-class _QuizLoadingScreenState extends ConsumerState<QuizLoadingScreen>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _pulseController;
+class _QuizLoadingScreenState extends ConsumerState<QuizLoadingScreen> {
   bool _isComplete = false;
   AttachmentResult? _result;
 
   @override
   void initState() {
     super.initState();
-    _pulseController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
-      vsync: this,
-    )..repeat(reverse: true);
-
     _processQuiz();
-  }
-
-  @override
-  void dispose() {
-    _pulseController.dispose();
-    super.dispose();
   }
 
   Future<void> _processQuiz() async {
@@ -85,61 +73,8 @@ class _QuizLoadingScreenState extends ConsumerState<QuizLoadingScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Scaffold(
-      backgroundColor: colorScheme.surface,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Pulsing green circle (gift sequence anticipation)
-            AnimatedBuilder(
-              animation: _pulseController,
-              builder: (context, child) {
-                final scale = 0.8 + (_pulseController.value * 0.4);
-                return Transform.scale(
-                  scale: scale,
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: colorScheme.primary.withOpacity(0.2),
-                    ),
-                    child: Center(
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-            Gap(Spacing.xl.h),
-            Text(
-              'Analysing your answers...',
-              style: textTheme.titleMedium?.copyWith(
-                color: colorScheme.onSurface,
-              ),
-            ),
-            Gap(Spacing.sm.h),
-            Text(
-              'Understanding how you show up in relationships',
-              style: textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurface.withOpacity(0.6),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const QuizProcessingView(
+    caption: 'Understanding how you show up in relationships',
+    semanticsLabel: 'Saving your result',
+  );
 }

@@ -34,6 +34,8 @@
 // (Task 5) rather than a modal bottom sheet.
 library;
 
+import 'package:attune/features/ai_assistant/presentation/widgets/ai_error_notice.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -152,14 +154,12 @@ class _UnderstandSheetState extends ConsumerState<UnderstandSheet> {
     final resultAsync = ref.watch(understandResultProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(
           'Possible ways to read this',
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        leading: IconButton(
-          tooltip: 'Back',
-          icon: const Icon(Icons.arrow_back),
+        leading: CircleBackButton(
           onPressed: _handleDismiss,
         ),
       ),
@@ -172,7 +172,7 @@ class _UnderstandSheetState extends ConsumerState<UnderstandSheet> {
             resultAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) =>
-                  _ErrorNotice(message: _errorMessageFor(error)),
+                  AiErrorNotice(message: _errorMessageFor(error)),
               data: (result) {
                 if (result == null) {
                   // Cleared when Attune left the screen; the sheet now stays
@@ -407,29 +407,6 @@ class _OutsidePerspectiveFooter extends ConsumerWidget {
             child: const Text('A trained outside perspective'),
           ),
       ],
-    );
-  }
-}
-
-class _ErrorNotice extends StatelessWidget {
-  const _ErrorNotice({required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        message,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
-      ),
     );
   }
 }

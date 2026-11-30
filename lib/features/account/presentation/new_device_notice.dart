@@ -151,6 +151,32 @@ class NewDeviceNotice extends ConsumerWidget {
   final GoRouter router;
   final Widget child;
 
+  /// The sign-in and catch-up screens: their buttons sit where the banner
+  /// does, so it waits (owner 2026-11-30).
+  static const _entryRoutes = {
+    RouteNames.start,
+    RouteNames.welcome,
+    RouteNames.signUp,
+    RouteNames.guestAge,
+    RouteNames.invite,
+    RouteNames.ageStop,
+    RouteNames.youreIn,
+    RouteNames.onboarding,
+    RouteNames.invitePartner,
+    RouteNames.joinInvite,
+  };
+
+  /// "Review where you're signed in" only on the home; a new device's
+  /// sign-in, a security alert, anywhere past the sign-in screens. The
+  /// screen on top counts, so one pushed over the home isn't the home.
+  static bool _showsOn(GoRouter router, DeviceNotice notice) {
+    final matches = router.routerDelegate.currentConfiguration;
+    final top = matches.isEmpty ? '' : matches.last.matchedLocation;
+    return notice.device == null
+        ? top == RouteNames.home
+        : !_entryRoutes.contains(top);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notice = ref.watch(newDeviceNoticeProvider);
@@ -169,7 +195,8 @@ class NewDeviceNotice extends ConsumerWidget {
               builder: (context, _) {
                 final path =
                     router.routerDelegate.currentConfiguration.uri.path;
-                if (path == RouteNames.neutralScreen) {
+                if (path == RouteNames.neutralScreen ||
+                    !_showsOn(router, notice)) {
                   return const SizedBox.shrink();
                 }
                 return _Banner(

@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'dart:async';
 import 'dart:typed_data';
@@ -233,13 +234,13 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
           behavior: HitTestBehavior.opaque,
           onTap: () => FocusScope.of(context).unfocus(), // hides the keyboard, which saves
           child: Scaffold(
-            appBar: AppBar(
+            appBar: CircleAppBar(
               centerTitle: false,
               actions: [
                 if (async.valueOrNull case final d?)
                   GlassMenuButton<_EntryMenu>(
                     tooltip: 'Entry options',
-                    icon: const Icon(Icons.more_vert),
+                    circleIcon: Icons.more_vert,
                     onSelected: (m) => switch (m) {
                       _EntryMenu.pin => _guard(() => _ctl.setPinned(true)),
                       _EntryMenu.unpin => _guard(() => _ctl.setPinned(false)),

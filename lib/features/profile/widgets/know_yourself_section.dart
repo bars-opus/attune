@@ -39,7 +39,7 @@ class KnowYourselfSection extends ConsumerWidget {
 
           quizStatusAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, stack) => Center(child: Text('Error: $error')),
+            error: (error, _) => Center(child: ErrorStateWidget.from(error)),
             data:
                 (quizStatus) => Column(
                   children: [
@@ -56,7 +56,7 @@ class KnowYourselfSection extends ConsumerWidget {
                             attachmentResult: quizStatus['attachment']?.result,
                           ),
                     ),
-                    Divider(
+                    AppDivider(
                       height: 32,
                       color: Theme.of(
                         context,
@@ -84,7 +84,7 @@ class KnowYourselfSection extends ConsumerWidget {
                         }
                       },
                     ),
-                    Divider(
+                    AppDivider(
                       height: 32,
                       color: Theme.of(
                         context,
@@ -107,7 +107,7 @@ class KnowYourselfSection extends ConsumerWidget {
                                     ?.communicationStyleResult,
                           ),
                     ),
-                    Divider(
+                    AppDivider(
                       height: 32,
                       color: Theme.of(
                         context,

@@ -3,6 +3,7 @@
 // asked for, and the gentle-wait reflection's clear in every state (carry
 // 5; exposure-reducing, never gated). Large text through AllowLargeText;
 // InfoRowWidget scales by itself.
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
@@ -300,7 +301,7 @@ class _DatingSettingsScreenState extends ConsumerState<DatingSettingsScreen> {
     );
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           // Spec 2 W6a fix round 1 (I-3): the only page goes back to Me.
           leading: datingRootBackButton(context),
           title: Text(loc.dating_settingsTitle),

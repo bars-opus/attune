@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
 class CheckinCompleteScreen extends StatelessWidget {
@@ -9,7 +10,7 @@ class CheckinCompleteScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Check-in complete')),
+      appBar: CircleAppBar(title: const Text('Check-in complete')),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(Spacing.lg.w),

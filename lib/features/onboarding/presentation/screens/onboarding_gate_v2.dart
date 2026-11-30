@@ -1,22 +1,25 @@
 import 'dart:async';
 
+import 'package:attune/features/auth/sign_up/presentation/steps/invite_code_step.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/routing/sign_in_redirect.dart'
     show returningSignUpLocation;
 import 'package:attune/core/flags/public_app_config.dart';
+import 'package:attune/core/notifications/services/onesignal_service.dart'
+    show signUpPushAskNeededProvider, signUpPushAskProvider;
 import 'package:attune/core/providers/routing_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/auth/sign_up/data/age_gate_store.dart';
 import 'package:attune/features/auth/sign_up/domain/birth_date_validator.dart';
+import 'package:attune/features/auth/sign_up/domain/display_name_validator.dart';
 import 'package:attune/features/auth/sign_up/domain/invite_code.dart';
 import 'package:attune/features/auth/sign_up/domain/phone_entry.dart';
+import 'package:attune/features/auth/sign_up/presentation/returning_push_ask.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/birth_date_step.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/consent_step.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/name_step.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
+import 'package:attune/features/auth/sign_up/presentation/steps/notifications_step.dart';
 import 'package:attune/features/onboarding/data/home_state_service.dart';
 import 'package:attune/features/onboarding/data/onboarding_store.dart';
 import 'package:attune/features/onboarding/data/onboarding_sync_service.dart';
@@ -37,7 +40,6 @@ import 'package:attune/home/home_seams.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -108,6 +110,7 @@ enum _Step {
   inviteCode,
   invitePartner,
   joined,
+  notifications,
 }
 
 /// [OnboardingGateV2.heldExtra]'s type.
@@ -274,6 +277,14 @@ class _OnboardingGateV2State extends ConsumerState<OnboardingGateV2> {
           !_accountPending(userId)) {
         await _go(RouteNames.joinInvite);
         return;
+      }
+      // Just signed back in, and nothing is missing now (owner 2026-11-30).
+      final ask = ref.read(returningPushAskProvider.notifier);
+      if (ask.state == userId) {
+        ask.state = null;
+        final asks = await readPushAskNeeded(ref);
+        if (!mounted) return;
+        if (asks) return _show(_Step.notifications);
       }
       await _go(RouteNames.home);
       return;
@@ -619,6 +630,10 @@ class _OnboardingGateV2State extends ConsumerState<OnboardingGateV2> {
         order: birthDateOrderFor(Localizations.localeOf(context)),
         todayUtc: _todayUtc(),
         title: AppLocalizations.of(context)!.flow_dobAddTitle,
+        titleBecomesAge: true,
+        // The name this phone kept at sign-in, if any.
+        name:
+            user == null ? null : firstNameOf(_store(user.id).displayName),
         errorText: _error,
         errorCount: _errorCount,
         onSubmit: _saveBirthDate,
@@ -645,6 +660,16 @@ class _OnboardingGateV2State extends ConsumerState<OnboardingGateV2> {
         onDone: () => unawaited(_go(RouteNames.home)),
         onAlreadyInvited: () => unawaited(_go(RouteNames.joinInvite)),
       ),
+      _Step.notifications => NotificationsStep(
+        path:
+            user == null ? null : ref.read(homeStateProvider(user.id)).path,
+        onAsk: () async {
+          await ref.read(signUpPushAskProvider).askBeforeSignIn();
+          ref.invalidate(signUpPushAskNeededProvider);
+          await _go(RouteNames.home);
+        },
+        onNotNow: () => unawaited(_go(RouteNames.home)),
+      ),
       // Today's "You are connected" card, in the deck it was built for.
       _Step.joined => Scaffold(
         body: SafeArea(
@@ -670,77 +695,5 @@ class _OnboardingGateV2State extends ConsumerState<OnboardingGateV2> {
   static String _e164(String? phone) {
     if (phone == null || phone.isEmpty) return '';
     return phone.startsWith('+') ? phone : '+$phone';
-  }
-}
-
-/// RI-2 for a signed-in person (A6's "My partner already invited me"):
-/// the code, then today's silent accept until W4b's RI-3.
-class InviteCodeStep extends StatefulWidget {
-  const InviteCodeStep({
-    super.key,
-    required this.onSubmit,
-    required this.onBack,
-    required this.errorCount,
-    this.errorText,
-  });
-
-  final Future<void> Function(String code) onSubmit;
-  final VoidCallback onBack;
-  final String? errorText;
-  final int errorCount;
-
-  @override
-  State<InviteCodeStep> createState() => _InviteCodeStepState();
-}
-
-class _InviteCodeStepState extends State<InviteCodeStep> {
-  final _code = TextEditingController();
-  bool _busy = false;
-
-  @override
-  void dispose() {
-    _code.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    try {
-      await widget.onSubmit(_code.text);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    return FlowFrame(
-      title: loc.flow_inviteCodeTitle,
-      onBack: widget.onBack,
-      body: FlowTextField(
-        controller: _code,
-        label: loc.flow_inviteCodeLabel,
-        errorText: widget.errorText,
-        errorCount: widget.errorCount,
-        textCapitalization: TextCapitalization.characters,
-        textInputAction: TextInputAction.done,
-        inputFormatters: [LengthLimitingTextInputFormatter(12)],
-        // Left to right in a right-to-left screen too (W10b, B7 review
-        // M-2): letter and digit groups split by a space would otherwise
-        // show in reverse order.
-        textDirection: TextDirection.ltr,
-        autofocus: true,
-        onSubmitted: (_) => _submit(),
-      ),
-      actions: [
-        FlowPrimaryButton(
-          label: loc.flow_continue,
-          busy: _busy,
-          onPressed: _submit,
-        ),
-      ],
-    );
   }
 }

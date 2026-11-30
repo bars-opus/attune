@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -154,7 +155,7 @@ class _TogetherMemoriesScreenState
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('All memories')),
+      appBar: CircleAppBar(title: const Text('All memories')),
       body: body,
     );
   }

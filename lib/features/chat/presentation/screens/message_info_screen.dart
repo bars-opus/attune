@@ -1,4 +1,5 @@
 // lib/features/chat/presentation/screens/message_info_screen.dart
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
@@ -29,10 +30,9 @@ class MessageInfoScreen extends StatelessWidget {
     final rows = _buildRows(context);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text('Message info', style: textTheme.titleMedium),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+        leading: CircleBackButton(
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),

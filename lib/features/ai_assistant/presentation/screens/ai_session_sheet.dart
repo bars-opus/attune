@@ -42,6 +42,7 @@
 // lands in the same state field and therefore the same widget.
 library;
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -441,7 +442,7 @@ class _AiSessionSheetState extends ConsumerState<AiSessionSheet> {
     final visibility = _clamp(_visibility, visibilities);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: Text(
           // The clamped kind, so the title names the session that would
           // actually be started.

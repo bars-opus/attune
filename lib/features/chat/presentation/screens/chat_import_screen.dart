@@ -1,3 +1,5 @@
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'dart:typed_data';
 
@@ -201,7 +203,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Import chat history')),
+      appBar: CircleAppBar(title: const Text('Import chat history')),
       body:
           _loading
               ? const Center(child: CircularProgressIndicator())
@@ -313,7 +315,9 @@ class _DisclosureCard extends StatelessWidget {
   const _DisclosureCard();
 
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context) => CardInkWell(
+    enableFeedback: false,
+    padding: EdgeInsets.zero,
     child: Padding(
       padding: const EdgeInsets.all(18),
       child: Column(
@@ -339,7 +343,11 @@ class _StatusCard extends StatelessWidget {
   final String body;
   @override
   Widget build(BuildContext context) =>
-      Card(child: ListTile(title: Text(title), subtitle: Text(body)));
+      CardInkWell(
+        padding: EdgeInsets.zero,
+        enableFeedback: false,
+        child: ListTile(title: Text(title), subtitle: Text(body)),
+      );
 }
 
 class _ProcessingStatusCard extends StatelessWidget {
@@ -355,7 +363,9 @@ class _ProcessingStatusCard extends StatelessWidget {
   final VoidCallback onRevoke;
 
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context) => CardInkWell(
+    enableFeedback: false,
+    padding: EdgeInsets.zero,
     child: Padding(
       padding: const EdgeInsets.all(18),
       child: Column(
@@ -396,7 +406,9 @@ class _DecisionCard extends StatelessWidget {
   final VoidCallback onApprove;
   final VoidCallback onDecline;
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context) => CardInkWell(
+    enableFeedback: false,
+    padding: EdgeInsets.zero,
     child: Padding(
       padding: const EdgeInsets.all(18),
       child: Column(

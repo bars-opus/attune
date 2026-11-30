@@ -25,6 +25,16 @@ String normalizeDisplayName(String raw) {
   return name.replaceAll(_blank, '').isEmpty ? '' : name;
 }
 
+/// The first word of a stored name, or null when there is none or it is a
+/// phone number stored as a name (never shown as one).
+String? firstNameOf(String? stored) {
+  final first = (stored ?? '').trim().split(RegExp(r'\s+')).first;
+  if (first.isEmpty || RegExp(r'^\+?[0-9 ()-]*$').hasMatch(first)) {
+    return null;
+  }
+  return first;
+}
+
 DisplayNameError? validateDisplayName(String raw) {
   final name = normalizeDisplayName(raw);
   if (!_letter.hasMatch(name)) return DisplayNameError.needsLetter;

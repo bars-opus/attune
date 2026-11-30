@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/verdict/data/models/services/verdict_service.dart';
 import 'package:attune/features/verdict/data/models/verdict.dart';
@@ -76,11 +77,10 @@ class _VerdictScreenState extends ConsumerState<VerdictScreen>
         MediaQuery.of(context).accessibleNavigation;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Your monthly summary'),
         centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.close),
+        leading: CircleCloseButton(
           onPressed: () => Navigator.pop(context),
         ),
       ),

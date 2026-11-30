@@ -7,6 +7,7 @@
 // sign-out. iOS asks the person to confirm with its own alert; Android may
 // close Attune while the launcher changes; both are said before the
 // choice. A phone that can't change the icon says so.
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/device/app_icon.dart';
@@ -94,7 +95,7 @@ class _AppIconScreenState extends ConsumerState<AppIconScreen> {
         );
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(leading: widget.leading, title: Text(loc.appIcon_title)),
+        appBar: CircleAppBar(leading: widget.leading, title: Text(loc.appIcon_title)),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(Spacing.md),

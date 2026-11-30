@@ -37,6 +37,8 @@
 // slow poll, only while it is the page shown and no read is on its way,
 // and never for another account; the connection's return does not read
 // again when a rejoin already has (N-1).
+import 'package:attune/core/widgets/circle_icon_button.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -1421,14 +1423,14 @@ class _DatingChatScreenState extends ConsumerState<DatingChatScreen>
         active: linkMoment,
         onBack: () => unawaited(_linkDone()),
         child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           // Fix round 1 (I-3): the only page goes back to Conversations.
           // Final client fix (M-3): as the only page, its back answers the
           // moment too (pushed, the AppBar's own back pops through
           // DatingOwnBack).
           leading:
               linkMoment && rootBack != null
-                  ? BackButton(
+                  ? CircleBackButton(
                     key: const ValueKey('dating_link_back_home'),
                     onPressed: () => unawaited(_linkDone()),
                   )
@@ -1441,9 +1443,9 @@ class _DatingChatScreenState extends ConsumerState<DatingChatScreen>
                 label: loc.dating_chatSafetyLabel,
                 excludeSemantics: true,
                 onTap: () => _safety(header),
-                child: IconButton(
+                child: CircleIconButton(
                   key: const ValueKey('dating_chat_safety'),
-                  icon: const Icon(Icons.shield_outlined),
+                  icon: Icons.shield_outlined,
                   tooltip: loc.dating_chatSafetyLabel,
                   onPressed: () => _safety(header),
                 ),

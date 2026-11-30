@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
@@ -19,7 +20,7 @@ class StarredMessagesScreen extends ConsumerWidget {
     final starredAsync = ref.watch(starredMessagesProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         title: Text(
           'Starred messages',

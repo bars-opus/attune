@@ -11,6 +11,7 @@
 // only where settings offers Pause (R-41), "paused" only for a paused
 // answer, and a restricted, held or unread home never reads "set it up
 // again" (I-1, I-2).
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
@@ -136,7 +137,7 @@ class _DatingLeaveScreenState extends ConsumerState<DatingLeaveScreen> {
     );
     return AllowLargeText(
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CircleAppBar(
           // Final client fix (C-5): the only page goes back to settings.
           leading: datingRootBackButton(context),
           title: Text(loc.dating_leaveTitle),

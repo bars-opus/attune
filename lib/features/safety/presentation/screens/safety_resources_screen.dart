@@ -1,5 +1,7 @@
 // lib/features/safety/presentation/screens/safety_resources_screen.dart
 
+import 'package:attune/core/widgets/circle_icon_button.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/safety/self_check/safety_self_check_row.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,11 +30,11 @@ class SafetyResourcesScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Support resources'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.exit_to_app),
+          CircleIconButton(
+            icon: Icons.exit_to_app,
             onPressed: () {
               // Quick exit
               ref.read(quickExitProvider).call(context);

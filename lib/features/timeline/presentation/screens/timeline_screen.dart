@@ -1,5 +1,7 @@
 // lib/features/timeline/presentation/screens/timeline_screen.dart
 
+import 'package:attune/core/widgets/circle_icon_button.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/reminders/presentation/screens/family_members_screen.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
@@ -162,10 +164,10 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
         return Scaffold(
           appBar:
               widget.showAppBar && widget.showOwnAppBar
-                  ? AppBar(
+                  ? CircleAppBar(
                     backgroundColor: Colors.transparent,
                     actions: [
-                      AppIconButton(
+                      CircleIconButton(
                         icon: Icons.people_outline,
                         tooltip: 'Family',
                         onPressed: () => showFamilySheet(context),
@@ -401,10 +403,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                     error:
                         (error, stack) => SliverToBoxAdapter(
                           child: Center(
-                            child: ErrorStateWidget(
-                              title: '',
-                              subtitle: 'Error loading moments: $error',
-                            ),
+                            child: ErrorStateWidget.from(error),
                           ),
                         ),
                   ),
@@ -421,7 +420,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
               const Scaffold(body: Center(child: CircularProgressIndicator())),
       error:
           (error, stack) =>
-              Scaffold(body: Center(child: Text('Error: $error'))),
+              Scaffold(body: Center(child: ErrorStateWidget.from(error))),
     );
   }
 }

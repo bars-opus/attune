@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/quiz_result_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/data/local/quiz_progress_store.dart';
@@ -70,11 +71,10 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
-      appBar: AppBar(
+      appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close),
+        leading: CircleCloseButton(
           onPressed:
               () => Navigator.popUntil(context, (route) => route.isFirst),
         ),

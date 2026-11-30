@@ -1,5 +1,6 @@
 // lib/features/pulse/presentation/screens/weekly_checkin_screen.dart
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/pulse/providers/pulse_providers.dart';
@@ -74,10 +75,9 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
         ref.watch(partnerNameProvider).valueOrNull ?? 'your partner';
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CircleAppBar(
         title: const Text('Weekly check-in'),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
+        leading: CircleCloseButton(
           onPressed: () => Navigator.pop(context),
         ),
       ),

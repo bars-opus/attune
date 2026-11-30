@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_mark.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_colors.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
@@ -116,6 +117,8 @@ class _AccountCheckStepState extends State<AccountCheckStep> with SubmitOnce {
       );
     }
     return FlowFrame(
+      centered: true,
+      header: const FlowMark.icon(Icons.cloud_off_outlined),
       title: loc.flow_accountCheckFailedTitle,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

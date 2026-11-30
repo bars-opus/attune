@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/utils/exports/export_screens.dart' show RouteNames;
@@ -53,16 +54,14 @@ class YourSpaceSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    return Card(
+    return CardInkWell(
       margin: EdgeInsets.zero,
-      elevation: 0,
-      color: Theme.of(context).colorScheme.surfaceContainerLow,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
+      enableFeedback: false,
+      padding: const EdgeInsets.symmetric(
           horizontal: Spacing.md,
           vertical: Spacing.sm,
         ),
-        child: Column(
+      child: Column(
           children: [
             SpaceRow(
               title: loc.flow_spaceJournal,
@@ -86,7 +85,6 @@ class YourSpaceSection extends ConsumerWidget {
             ...extraRows,
           ],
         ),
-      ),
     );
   }
 }

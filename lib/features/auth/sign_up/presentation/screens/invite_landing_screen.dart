@@ -1,3 +1,4 @@
+import 'package:attune/features/auth/sign_up/presentation/steps/invite_code_step.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/platform/install_referrer_prefill.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
@@ -5,11 +6,9 @@ import 'package:attune/features/auth/sign_up/domain/invite_code.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/welcome_screen.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
 import 'package:attune/features/onboarding/data/onboarding_store.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -86,27 +85,12 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
     void back() => context.go(RouteNames.welcome);
 
     if (!_hasCode) {
-      return FlowFrame(
-        title: loc.flow_inviteCodeTitle,
+      return InviteCodeStep(
+        controller: _code,
         onBack: back,
-        body: FlowTextField(
-          controller: _code,
-          label: loc.flow_inviteCodeLabel,
-          errorText: _invalid ? loc.flow_inviteCodeError : null,
-          errorCount: _errorCount,
-          textCapitalization: TextCapitalization.characters,
-          textInputAction: TextInputAction.done,
-          inputFormatters: [LengthLimitingTextInputFormatter(12)],
-          // Left to right in a right-to-left screen too (W10b, B7 review
-          // M-2): letter and digit groups split by a space would otherwise
-          // show in reverse order.
-          textDirection: TextDirection.ltr,
-          autofocus: true,
-          onSubmitted: (_) => _submitCode(),
-        ),
-        actions: [
-          FlowPrimaryButton(label: loc.flow_continue, onPressed: _submitCode),
-        ],
+        errorText: _invalid ? loc.flow_inviteCodeError : null,
+        errorCount: _errorCount,
+        onSubmit: (_) => _submitCode(),
       );
     }
 

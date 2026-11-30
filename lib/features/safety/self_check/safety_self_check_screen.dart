@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/safety/self_check/safety_self_check_service.dart';
@@ -68,7 +69,7 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
     final scheme = Theme.of(context).colorScheme;
     final card = _card;
     return Scaffold(
-      appBar: AppBar(title: const Text('A private check-in')),
+      appBar: CircleAppBar(title: const Text('A private check-in')),
       body: ListView(
         padding: EdgeInsets.all(Spacing.lg.w),
         children:

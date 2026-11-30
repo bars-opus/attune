@@ -5,6 +5,7 @@
 // realtime rejoin is one more "read again" (I-1).
 import 'dart:async';
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/device/device_wipe_registry.dart';
 import 'package:attune/features/dating/chat/dating_chat.dart';
 import 'package:attune/features/dating/chat/dating_chat_repository.dart';
@@ -111,7 +112,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text(loc.dating_leaveTitle), findsWidgets);
       expect(rootBack, findsNothing);
-      expect(find.byType(BackButton), findsOneWidget);
+      expect(find.byType(CircleBackButton), findsOneWidget);
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
       expect(s.location, DatingPaths.settings);

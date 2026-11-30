@@ -1,19 +1,16 @@
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
-import 'package:attune/core/ui/motion/motion_tokens.dart';
-import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/auth/sign_up/domain/country_names.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_colors.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/path_cards.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/submit_once.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-import 'package:flutter/services.dart';
 
 /// A6 · What brings you to Attune? (Spec 1 §3.7): three equal cards,
 /// nothing preselected, a radio group; Continue once one is chosen.
@@ -58,12 +55,6 @@ class _PathStepState extends State<PathStep> with SubmitOnce {
     }
   }
 
-  void _select(AppPath path) {
-    if (_selected == path) return;
-    HapticFeedback.selectionClick();
-    setState(() => _selected = path);
-  }
-
   void _continue() {
     final path = _selected;
     if (path == null || submitting) return;
@@ -79,59 +70,31 @@ class _PathStepState extends State<PathStep> with SubmitOnce {
         own != null &&
         widget.openCountries.isNotEmpty &&
         !widget.openCountries.contains(own);
-    final cards = [
-      (
-        AppPath.relationship,
-        loc.flow_pathRelationshipTitle,
-        loc.flow_pathRelationshipLine,
-        null,
-      ),
-      (
-        AppPath.dating,
-        loc.flow_pathDatingTitle,
-        loc.flow_pathDatingLine,
-        notOpenHere
-            ? loc.flow_pathNotOpen(
-              countryNameFor(
-                own,
-                special: {'GB': loc.flow_countryUk, 'US': loc.flow_countryUs},
-              ),
-            )
-            : null,
-      ),
-      (
-        AppPath.justMe,
-        loc.flow_pathJustMeTitle,
-        loc.flow_pathJustMeLineFull,
-        null,
-      ),
-    ];
     final error = widget.errorText;
 
     return FlowFrame(
       title: loc.flow_pathTitle,
+      // Welcome's own layout (owner 2026-11-30).
+      centered: true,
+      typeTitle: true,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            container: true,
-            label: loc.flow_pathGroupSemantics,
-            explicitChildNodes: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (path, title, line, note) in cards) ...[
-                  PathChoiceCard(
-                    title: title,
-                    line: line,
-                    note: note,
-                    selected: _selected == path,
-                    onTap: () => _select(path),
+          PathCards(
+            selected: _selected,
+            onPick: (path) => setState(() => _selected = path),
+            notes: {
+              if (notOpenHere)
+                AppPath.dating: loc.flow_pathNotOpen(
+                  countryNameFor(
+                    own,
+                    special: {
+                      'GB': loc.flow_countryUk,
+                      'US': loc.flow_countryUs,
+                    },
                   ),
-                  const SizedBox(height: Spacing.smMd),
-                ],
-              ],
-            ),
+                ),
+            },
           ),
           if (error != null) ...[
             const SizedBox(height: Spacing.sm),
@@ -145,7 +108,8 @@ class _PathStepState extends State<PathStep> with SubmitOnce {
           const SizedBox(height: Spacing.md),
           Text(
             loc.flow_pathFooter,
-            style: theme.textTheme.bodyMedium?.copyWith(
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
@@ -153,7 +117,6 @@ class _PathStepState extends State<PathStep> with SubmitOnce {
             const SizedBox(height: Spacing.sm),
             FlowTextLink(
               label: loc.flow_pathAlreadyInvited,
-              alignment: AlignmentDirectional.centerStart,
               onPressed: widget.onAlreadyInvited!,
             ),
           ],
@@ -166,105 +129,6 @@ class _PathStepState extends State<PathStep> with SubmitOnce {
           onPressed: _selected == null ? null : _continue,
         ),
       ],
-    );
-  }
-}
-
-/// One path as a radio card (A6, and Settings -> How you use Attune).
-class PathChoiceCard extends StatelessWidget {
-  const PathChoiceCard({
-    super.key,
-    required this.title,
-    required this.line,
-    required this.selected,
-    required this.onTap,
-    this.note,
-  });
-
-  final String title;
-  final String line;
-  final String? note;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final accent = flowAccent(context);
-    final duration =
-        reduceMotionOf(context) ? Duration.zero : kSelectionDuration;
-    return Semantics(
-      container: true,
-      button: true,
-      inMutuallyExclusiveGroup: true,
-      checked: selected,
-      label: [title, line, if (note != null) note!].join('. '),
-      child: ExcludeSemantics(
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadiusTokens.lgAll,
-            child: AnimatedContainer(
-              duration: duration,
-              constraints: const BoxConstraints(minHeight: 48),
-              padding: const EdgeInsets.all(Spacing.md),
-              decoration: BoxDecoration(
-                color: selected ? accent.withValues(alpha: 0.08) : null,
-                borderRadius: BorderRadiusTokens.lgAll,
-                border: Border.all(
-                  color: selected ? accent : scheme.outlineVariant,
-                  width: selected ? 2 : 1,
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            color: scheme.onSurface,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: Spacing.xs),
-                        Text(
-                          line,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                        if (note != null) ...[
-                          const SizedBox(height: Spacing.xs),
-                          Text(
-                            note!,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: scheme.onSurface,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: Spacing.sm),
-                  Icon(
-                    selected
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_unchecked,
-                    color: selected ? accent : scheme.onSurfaceVariant,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

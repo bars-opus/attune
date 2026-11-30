@@ -8,6 +8,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/platform/sim_country.dart';
 import 'package:attune/features/auth/log_in/presentation/widgets/phone_country_picker_sheet.dart';
@@ -18,6 +19,7 @@ import 'package:attune/features/safety/presentation/screens/support_resources_v2
 import 'package:attune/features/safety/self_check/safety_self_check_service.dart';
 import 'package:attune/features/safety/presentation/screens/safety_pin_screen.dart';
 import 'package:attune/home/home_seams.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -378,6 +380,62 @@ void main() {
     );
     expect(find.text('Find a helpline'), findsOneWidget);
   });
+
+  // Owner 2026-11-30: the app's warning box, the emergency line said once,
+  // and no Back under it when the bar has its arrow.
+  for (final withEmergency in [true, false]) {
+    testWidgets('youth with no list, pushed: one warning box, no Back '
+        '(emergency number: $withEmergency)', (tester) async {
+      await pumpFlowScreen(
+        tester,
+        () => Builder(
+          builder:
+              (context) => TextButton(
+                onPressed:
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder:
+                            (_) => const SafetyResourcesScreen(
+                              focus: SupportFocus.youth,
+                            ),
+                      ),
+                    ),
+                child: const Text('open'),
+              ),
+        ),
+        overrides: [
+          ..._overrides(_Launches()),
+          if (!withEmergency)
+            supportResourcesRepositoryProvider.overrideWithValue(
+              SupportResourcesRepository(
+                rpc: (_, __) async => throw StateError('offline'),
+                loadBundled:
+                    () async => jsonEncode({
+                      'catalogue_version': 'fixture-3',
+                      'resources': [_entry('21', 'GH', 'dv', 'Fixture line')],
+                    }),
+              ),
+            ),
+        ],
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SemanticContainerWidget), findsOneWidget);
+      expect(
+        find.text("We don't have a checked list for this in Ghana yet."),
+        findsOneWidget,
+      );
+      expect(
+        find.text('In an emergency, call your local emergency number.'),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(TextButton, 'Back'), findsNothing);
+      await expectFlowGuidelines(tester);
+      await tester.tap(find.byType(CircleBackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('open'), findsOneWidget);
+    });
+  }
 
   testWidgets('nothing moves and quick exit is in reach', (tester) async {
     await _pump(tester, _Launches());
