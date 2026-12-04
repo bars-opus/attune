@@ -1,3 +1,5 @@
+import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart'
+    show activeRelationshipIdProvider, activeOrPausedRelationshipIdProvider;
 import 'dart:async';
 
 import 'package:attune/features/relationships/presentation/open_relationship_notice.dart';
@@ -430,6 +432,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     try {
       await _inviteService.acceptInvite(code);
       await store.clearPendingInviteCode();
+      // Settings audit R3: linked now, so the cached ids are stale.
+      ref.invalidate(activeRelationshipIdProvider);
+      ref.invalidate(activeOrPausedRelationshipIdProvider);
     } on RelationshipInviteException catch (error) {
       // Deterministic rejections (expired/self/already-accepted/invalid)
       // can never succeed on retry — drop the stale code so it doesn't

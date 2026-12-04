@@ -204,6 +204,7 @@ class PlanningGalleryTemplate {
     required this.color,
     required this.description,
     required this.blockTypes,
+    this.suggested = false,
   });
 
   final String key;
@@ -213,6 +214,9 @@ class PlanningGalleryTemplate {
   final String description;
   final List<PlanningBlockType> blockTypes;
 
+  /// Fits the couple's About us; the server lists these first.
+  final bool suggested;
+
   factory PlanningGalleryTemplate.fromJson(Map<String, dynamic> j) => PlanningGalleryTemplate(
         key: j['key'] as String,
         name: j['name'] as String,
@@ -220,6 +224,7 @@ class PlanningGalleryTemplate {
         color: j['color'] as String,
         description: (j['description'] as String?) ?? '',
         blockTypes: [for (final t in (j['block_types'] as List? ?? const [])) planningBlockTypeFromWire(t as String)],
+        suggested: j['suggested'] == true,
       );
 }
 
@@ -258,7 +263,8 @@ class PlanningCategory {
     required this.templateEntryId,
     required this.entryCount,
     required this.hasNew,
-  });
+    bool? deletable,
+  }) : _deletable = deletable;
 
   final String id;
   final String? seedKey;
@@ -273,6 +279,12 @@ class PlanningCategory {
 
   bool get isStarter => seedKey != null;
 
+  /// From the home read (`deletable`): custom categories and the
+  /// conditional starters (Wedding, Baby, Family, Next visit) can be
+  /// deleted. An older server sends nothing: only non-starters.
+  final bool? _deletable;
+  bool get deletable => _deletable ?? !isStarter;
+
   /// Accepts both the home-read shape (`hidden`) and a raw row (`hidden_at`).
   factory PlanningCategory.fromJson(Map<String, dynamic> j) => PlanningCategory(
         id: j['id'] as String,
@@ -285,6 +297,7 @@ class PlanningCategory {
         templateEntryId: j['template_entry_id'] as String?,
         entryCount: (j['entry_count'] as num?)?.toInt() ?? 0,
         hasNew: (j['has_new'] as bool?) ?? false,
+        deletable: j['deletable'] as bool?,
       );
 
   PlanningCategory copyWith({String? name, String? icon, String? color, bool? hidden, bool? hasNew}) =>
@@ -292,6 +305,7 @@ class PlanningCategory {
         id: id, seedKey: seedKey, name: name ?? this.name, icon: icon ?? this.icon,
         color: color ?? this.color, sortKey: sortKey, hidden: hidden ?? this.hidden,
         templateEntryId: templateEntryId, entryCount: entryCount, hasNew: hasNew ?? this.hasNew,
+        deletable: _deletable,
       );
 }
 
@@ -806,4 +820,104 @@ class PlanningRecentPage {
       nextCursorId: cursor is Map ? cursor['id'] as String : null,
     );
   }
+}
+
+/// One open to-do across the couple's plans (`list_planning_todos`): a
+/// checklist item with an owner or a due date, any open checklist item in
+/// the To-dos category's plans ([inTodosCategory]), or a dated Home & bills
+/// Expenses line ([isBill]: reminded like a to-do, but never ticked from
+/// the list), with its plan and category.
+class PlanningTodo {
+  const PlanningTodo({
+    required this.id,
+    required this.text,
+    required this.assignedTo,
+    required this.dueDate,
+    required this.version,
+    required this.blockId,
+    required this.entryId,
+    required this.entryTitle,
+    required this.categoryId,
+    required this.categoryName,
+    required this.categoryIcon,
+    required this.categoryColor,
+    required this.categorySeedKey,
+    this.isBill = false,
+    this.inTodosCategory = false,
+  });
+
+  final String id;
+
+  /// A Home & bills Expenses line with a due date (server kind 'bill'): no
+  /// tick box; it opens its plan. An older server sends no kind: a to-do.
+  final bool isBill;
+
+  /// In a plan of the couple's To-dos starter category: listed even with no
+  /// owner and no date. An older server sends nothing: false.
+  final bool inTodosCategory;
+  final String text;
+  final String? assignedTo;
+  final DateTime? dueDate;
+  final int version;
+  final String blockId;
+  final String entryId;
+  final String entryTitle;
+  final String categoryId;
+  final String categoryName;
+  final String categoryIcon;
+  final String categoryColor;
+  final String? categorySeedKey;
+
+  factory PlanningTodo.fromJson(Map<String, dynamic> j) {
+    final c = Map<String, dynamic>.from(j['category'] as Map);
+    return PlanningTodo(
+      id: j['id'] as String,
+      text: (j['text'] as String?) ?? '',
+      assignedTo: j['assigned_to'] as String?,
+      dueDate: _date(j['due_date']),
+      version: (j['version'] as num?)?.toInt() ?? 1,
+      blockId: j['block_id'] as String,
+      entryId: j['entry_id'] as String,
+      entryTitle: (j['entry_title'] as String?) ?? '',
+      categoryId: c['id'] as String,
+      categoryName: (c['name'] as String?) ?? '',
+      categoryIcon: (c['icon'] as String?) ?? '',
+      categoryColor: (c['color'] as String?) ?? '',
+      categorySeedKey: c['seed_key'] as String?,
+      isBill: j['kind'] == 'bill',
+      inTodosCategory: j['in_todos_category'] == true,
+    );
+  }
+}
+
+/// The To-dos list: the couple's members (for "who"), the open to-dos in
+/// server order, and whether the server capped the list.
+class PlanningTodos {
+  const PlanningTodos({required this.members, required this.todos, required this.truncated});
+
+  final List<PlanningMember> members;
+  final List<PlanningTodo> todos;
+  final bool truncated;
+
+  factory PlanningTodos.fromJson(Map<String, dynamic> j) => PlanningTodos(
+        members: [
+          for (final m in (j['members'] as List? ?? const []))
+            PlanningMember.fromJson(Map<String, dynamic>.from(m as Map)),
+        ],
+        todos: [
+          for (final t in (j['todos'] as List? ?? const []))
+            PlanningTodo.fromJson(Map<String, dynamic>.from(t as Map)),
+        ],
+        truncated: j['truncated'] == true,
+      );
+
+  /// The list minus one item.
+  PlanningTodos without(String itemId) => PlanningTodos(
+      members: members, todos: [for (final t in todos) if (t.id != itemId) t], truncated: truncated);
+
+  /// Puts [t] back (at the end; server order is restored on refetch). A row
+  /// already in the list is never added twice.
+  PlanningTodos withTodo(PlanningTodo t) => todos.any((x) => x.id == t.id)
+      ? this
+      : PlanningTodos(members: members, todos: [...todos, t], truncated: truncated);
 }

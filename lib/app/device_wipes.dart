@@ -1,10 +1,16 @@
 import 'package:attune/core/device/device_wipe_registry.dart';
 import 'package:attune/core/platform/install_referrer_keys.dart';
+import 'package:attune/features/couple_profile/data/about_us_chat_card_store.dart';
 import 'package:attune/features/couple_profile/data/about_us_outbox.dart';
+import 'package:attune/features/couple_profile/presentation/widgets/about_us_chat_card.dart'
+    show AboutUsChatCardMemory;
 import 'package:attune/features/dating/dating_device_wipes.dart';
 import 'package:attune/features/healing/presentation/providers/healing_support_providers.dart'
     show HealingSupportMemory;
 import 'package:attune/features/onboarding/data/ask2_progress_store.dart';
+import 'package:attune/features/planning/data/planning_setup.dart'
+    show PlanningSetupSeenStore;
+import 'package:attune/features/reflection_journal/data/journal_purpose_store.dart';
 import 'package:attune/features/reflection_journal/presentation/providers/reflection_journal_providers.dart'
     show JournalSupportMemory;
 import 'package:attune/features/relationships/data/invite_device_store.dart';
@@ -102,6 +108,36 @@ List<DeviceWipeEntry> spec1DeviceWipes() => [
     moments: const {WipeMoment.signOut},
     keys: const {'attune.flow.<uid>.about_us_outbox'},
     run: () => removePrefsKeys(AboutUsOutbox.isOutboxKey),
+  ),
+  // Journal onboarding Spec 1: the empty chat's About us card "Not now",
+  // at sign-out, for every account on the phone (and its in-memory last
+  // answers).
+  DeviceWipeEntry(
+    id: 'journal_onboarding.about_us_chat_card',
+    moments: const {WipeMoment.signOut},
+    keys: const {'attune.flow.<uid>.about_us_chat_not_now'},
+    run: () async {
+      await AboutUsChatCardMemory.clear();
+      await removePrefsKeys(AboutUsChatCardStore.isKey);
+    },
+  ),
+  // Journal onboarding Spec 3: the personal journal's first-run answer
+  // (what it is for, or skipped), at sign-out, for every account on the
+  // phone.
+  DeviceWipeEntry(
+    id: 'journal_onboarding.journal_purpose',
+    moments: const {WipeMoment.signOut},
+    keys: const {'attune.flow.<uid>.journal_purpose'},
+    run: () => removePrefsKeys(JournalPurposeStore.isKey),
+  ),
+  // Journal onboarding Spec 2 (final review M-9): the couples journal's
+  // one-time "<Name> set up your journal" memory, at sign-out, for every
+  // account on the phone.
+  DeviceWipeEntry(
+    id: 'journal_onboarding.planning_setup_seen',
+    moments: const {WipeMoment.signOut},
+    keys: const {'attune.flow.<uid>.planning_setup_seen'},
+    run: () => removePrefsKeys(PlanningSetupSeenStore.isKey),
   ),
   // W9c (D8, batch-8 review I-1): the journal's support card state, held
   // in memory only (the offers, the hidden reflections, Patterns' "Not

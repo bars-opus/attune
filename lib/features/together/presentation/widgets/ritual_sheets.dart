@@ -1,3 +1,5 @@
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -84,24 +86,14 @@ Future<void> showSentRitualSheet(BuildContext context, TogetherRitual ritual) =>
 /// "Skip this week?" — one light check so a mis-tap doesn't drop a date
 /// (a skipped week can't be brought back). True when confirmed.
 Future<bool> confirmRitualSkip(BuildContext context) async {
-  final ok = await showDialog<bool>(
-    context: context,
-    builder:
-        (c) => AlertDialog(
-          title: const Text('Skip this week?'),
-          content: const Text('No problem — it’ll be back the week after.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(c).pop(false),
-              child: const Text('Keep it'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(c).pop(true),
-              child: const Text('Skip it'),
-            ),
-          ],
-        ),
-  );
+  final ok = await ConfirmationDialog.show(
+      context: context,
+      type: ConfirmationType.info,
+      title: 'Skip this week?',
+      message: 'No problem — it’ll be back the week after.',
+      confirmText: 'Skip it',
+      cancelText: 'Keep it',
+    );
   return ok == true;
 }
 
@@ -275,7 +267,7 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                     ChoiceChip(
                       label: Text(_short[d - 1]),
                       selected: _weekday == d,
-                      onSelected: (_) => setState(() => _weekday = d),
+                      onSelected: withSelectionHaptic((_) => setState(() => _weekday = d)),
                     ),
                 ],
               ),
@@ -312,7 +304,7 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
                     ChoiceChip(
                       label: Text(e.value),
                       selected: _length == e.key,
-                      onSelected: (_) => setState(() => _length = e.key),
+                      onSelected: withSelectionHaptic((_) => setState(() => _length = e.key)),
                     ),
                 ],
               ),
@@ -422,26 +414,14 @@ class _RitualSheet extends ConsumerWidget {
             showDivider: false,
             disableTrailing: true,
             onTap: () async {
-              final ok = await showDialog<bool>(
-                context: context,
-                builder:
-                    (c) => AlertDialog(
-                      title: const Text('End this ritual?'),
-                      content: const Text(
-                        'Its future weeks come off both calendars.',
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.of(c).pop(false),
-                          child: const Text('Keep it'),
-                        ),
-                        TextButton(
-                          onPressed: () => Navigator.of(c).pop(true),
-                          child: const Text('End it'),
-                        ),
-                      ],
-                    ),
-              );
+              final ok = await ConfirmationDialog.show(
+      context: context,
+      type: ConfirmationType.info,
+      title: 'End this ritual?',
+      message: 'Its future weeks come off both calendars.',
+      confirmText: 'End it',
+      cancelText: 'Keep it',
+    );
               if (ok == true && context.mounted) {
                 await _run(
                   context,

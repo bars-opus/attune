@@ -1,9 +1,7 @@
 // The glass menu: the button's own glass pops open into it, as Apple's
 // Liquid Glass menus do (WWDC25 "Meet Liquid Glass", owner 2026-11-27).
 // It grows both ways at once from the button's shape on a soft spring,
-// bulging a touch past its size and settling; it does not fade in but
-// materializes, its bend rising from nothing and the glass thickening as
-// it grows. The rows come in as it settles. Closing runs it back into the
+// bulging a touch past its size and settling. The rows come in as it settles. Closing runs it back into the
 // button, faster.
 import 'dart:math' as math;
 
@@ -250,7 +248,6 @@ class _GlassMenuBody<T> extends StatelessWidget {
           _lerp(anchorRect.right, target.right, t),
           _lerp(anchorRect.bottom, target.bottom, t),
         );
-        // How far it has materialized: the bend and the thickness.
         final m = t.clamp(0.0, 1.0);
         final radius = _lerp(anchorRect.shortestSide / 2, _radius, m);
         final contentOpacity = reduceMotion
@@ -263,12 +260,7 @@ class _GlassMenuBody<T> extends StatelessWidget {
               rect: rect,
               child: LiquidGlass(
                 variant: GlassVariant.thick,
-                growFrom: GlassVariant.regular,
-                grow: m,
                 borderRadius: BorderRadius.circular(radius),
-                refraction: 16 * m,
-                // It repaints every frame of its own growth.
-                followRoute: false,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(radius),
                   child: OverflowBox(

@@ -11,6 +11,7 @@
 // rows are spoken with a comma (M-3), a quiet wait while the list is read
 // and a removed row goes at once (M-4), Dating's own country sheet (M-5),
 // and the dial code and number always run left to right (M-6).
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
@@ -218,9 +219,6 @@ class _DatingNeverIntroduceScreenState
     final online = ref.watch(datingOnlineProvider).valueOrNull ?? true;
     final read = ref.watch(datingNeverIntroduceProvider(account));
     final list = read.valueOrNull;
-    // A Dating field never lets the keyboard learn or suggest (W3 M-12).
-    InputDecoration field(String label) =>
-        InputDecoration(labelText: label, border: const OutlineInputBorder());
     return AllowLargeText(
       child: Scaffold(
         // Ruling 5: the title is long, so it wraps as the page's heading
@@ -248,6 +246,16 @@ class _DatingNeverIntroduceScreenState
                 const SizedBox(height: Spacing.sm),
                 Text(loc.dating_neverCode, style: theme.textTheme.bodyMedium),
                 const SizedBox(height: Spacing.md),
+                // Over the row, so the code and the number line up.
+                ExcludeSemantics(
+                  child: Text(
+                    loc.dating_neverNumber,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: Spacing.xs),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -262,7 +270,8 @@ class _DatingNeverIntroduceScreenState
                       onTap: _adding ? null : _pickCountry,
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(72, 56),
+                          // The number field's height, side by side.
+                          minimumSize: const Size(72, 52),
                         ),
                         onPressed: _adding ? null : _pickCountry,
                         // Fix 1 (M-6): "+233", never "233+".
@@ -274,8 +283,18 @@ class _DatingNeverIntroduceScreenState
                     ),
                     const SizedBox(width: Spacing.sm),
                     Expanded(
-                      child: TextField(
+                      // A Dating field never lets the keyboard learn or
+                      // suggest (W3 M-12).
+                      child: AppTextFormField(
                         key: const ValueKey('dating_never_number'),
+                        label: '',
+                        semanticsLabel: loc.dating_neverNumber,
+                        fitContent: true,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: Spacing.md,
+                          vertical: Spacing.md,
+                        ),
+                        textInputAction: TextInputAction.done,
                         controller: _number,
                         keyboardType: TextInputType.phone,
                         textDirection: TextDirection.ltr,
@@ -283,7 +302,6 @@ class _DatingNeverIntroduceScreenState
                         enableSuggestions: false,
                         autocorrect: false,
                         enableIMEPersonalizedLearning: false,
-                        decoration: field(loc.dating_neverNumber),
                         // Fix 1 (I-1): "Added." never sits beside a new
                         // number.
                         onChanged: (_) => setState(() => _added = null),
@@ -292,15 +310,22 @@ class _DatingNeverIntroduceScreenState
                   ],
                 ),
                 const SizedBox(height: Spacing.sm),
-                TextField(
+                AppTextFormField(
                   key: const ValueKey('dating_never_label'),
+                  label: loc.dating_neverLabel,
+                  semanticsLabel: loc.dating_neverLabel,
+                  fitContent: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Spacing.md,
+                    vertical: Spacing.md,
+                  ),
+                  textInputAction: TextInputAction.done,
                   controller: _label,
                   maxLength: 20,
                   readOnly: _adding,
                   enableSuggestions: false,
                   autocorrect: false,
                   enableIMEPersonalizedLearning: false,
-                  decoration: field(loc.dating_neverLabel),
                   onChanged: (_) => setState(() => _added = null),
                 ),
                 FlowPrimaryButton(

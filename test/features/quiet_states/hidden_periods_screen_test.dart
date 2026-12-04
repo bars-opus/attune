@@ -12,9 +12,17 @@ class _Fake extends HiddenPeriodsService {
   _Fake(this.periods);
   List<HiddenPeriod> periods;
   final calls = <String>[];
+  // How many of the next reads fail (settings audit).
+  int failReads = 0;
 
   @override
-  Future<List<HiddenPeriod>> mine() async => periods;
+  Future<List<HiddenPeriod>> mine() async {
+    if (failReads > 0) {
+      failReads--;
+      throw StateError('offline');
+    }
+    return periods;
+  }
 
   @override
   Future<void> add(DateTime start, DateTime end) async {
@@ -101,6 +109,36 @@ void main() {
     await t.pumpAndSettle();
     expect(
       find.textContaining('never come back on On this day'),
+      findsOneWidget,
+    );
+  });
+
+  // Settings audit: a failed read is said, with Try again, never an empty
+  // list that reads as "nothing hidden".
+  testWidgets('unreadable: says so and offers Try again', (t) async {
+    final fake = _Fake([
+      HiddenPeriod(
+        id: 'p1',
+        startsOn: DateTime(2025, 3, 1),
+        endsOn: DateTime(2025, 4, 30),
+      ),
+    ])..failReads = 1;
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [hiddenPeriodsServiceProvider.overrideWithValue(fake)],
+        child: ScreenUtilInit(
+          designSize: const Size(390, 844),
+          builder: (_, __) => const MaterialApp(home: HiddenPeriodsScreen()),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.textContaining("Couldn't load your hidden periods"), findsOneWidget);
+    await t.tap(find.text('Try again'));
+    await t.pumpAndSettle();
+    expect(find.textContaining("Couldn't load your hidden periods"), findsNothing);
+    expect(
+      find.text(_range(DateTime(2025, 3, 1), DateTime(2025, 4, 30))),
       findsOneWidget,
     );
   });

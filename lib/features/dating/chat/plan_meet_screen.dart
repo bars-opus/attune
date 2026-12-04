@@ -26,6 +26,7 @@
 // wiped the plan (a check-in read, Check on me) never writes it back (M-2:
 // the wipe moves a generation the kit holds); a remembered meet time that
 // has passed is dropped when the kit opens (M-4).
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
@@ -556,8 +557,11 @@ class _DatingPlanMeetScreenState extends ConsumerState<DatingPlanMeetScreen> {
                 const SizedBox(height: Spacing.xs),
                 Semantics(
                   label: loc.dating_planWhere,
-                  child: TextField(
+                  child: AppTextFormField(
                     key: const ValueKey('dating_plan_place'),
+                    label: '',
+                    hintText: loc.dating_planWhereHint,
+                    fitContent: true,
                     controller: _place,
                     maxLength: 120,
                     buildCounter:
@@ -576,10 +580,6 @@ class _DatingPlanMeetScreenState extends ConsumerState<DatingPlanMeetScreen> {
                     autocorrect: false,
                     enableIMEPersonalizedLearning: false,
                     onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(
-                      hintText: loc.dating_planWhereHint,
-                      border: const OutlineInputBorder(),
-                    ),
                   ),
                 ),
                 const SizedBox(height: Spacing.md),

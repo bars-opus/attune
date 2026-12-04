@@ -1,4 +1,5 @@
 // lib/core/widgets/selection/selection_tile.dart
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
 /// 🎯 Universal selection tile for lists (language, settings, etc.)
@@ -132,7 +133,11 @@ class SelectionTile extends StatelessWidget {
     // Uses custom color if provided, otherwise falls back to theme primary
     final effectiveSelectedColor = selectedColor ?? colorScheme.primary;
 
-    return Card(
+    // Read as one of a group, with which one is chosen.
+    return Semantics(
+      inMutuallyExclusiveGroup: true,
+      checked: isSelected,
+      child: Card(
       // Remove default Card margins for seamless list integration
       margin: EdgeInsets.all(0),
       // Elevation disabled (0) for flat design - selection is indicated by color/border
@@ -152,7 +157,14 @@ class SelectionTile extends StatelessWidget {
       ),
       child: InkWell(
         // Disable tap when loading to prevent double-triggers
-        onTap: isLoading ? null : onTap,
+        // The app's one touch for choosing (owner 2026-12-02).
+        onTap:
+            isLoading
+                ? null
+                : () {
+                  selectionHaptic();
+                  onTap();
+                },
         // Match border radius to Card for consistent visual feedback
         borderRadius: borderRadius ?? BorderRadiusTokens.mdAll,
         child: Padding(
@@ -215,6 +227,7 @@ class SelectionTile extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

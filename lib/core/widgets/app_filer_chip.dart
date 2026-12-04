@@ -1,4 +1,5 @@
 // lib/core/widgets/app_filter_chip.dart
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_packages.dart';
 
@@ -21,6 +22,13 @@ class AppFilterChip extends StatelessWidget {
   final BorderRadius? borderRadius;
   final IconData? avatarIcon;
 
+  /// The chip's tap target. Defaults to shrinkWrap (rows of chips sit
+  /// close); [MaterialTapTargetSize.padded] keeps the same compact pill,
+  /// centred in a 48dp target that takes the tap all over (the chip
+  /// redirects taps above and below its pill). Material's own padded size
+  /// would be 40dp here, because of the compact density below.
+  final MaterialTapTargetSize materialTapTargetSize;
+
   const AppFilterChip({
     super.key,
     required this.label,
@@ -35,6 +43,7 @@ class AppFilterChip extends StatelessWidget {
     this.padding,
     this.borderRadius,
     this.avatarIcon,
+    this.materialTapTargetSize = MaterialTapTargetSize.shrinkWrap,
   });
 
   @override
@@ -45,7 +54,7 @@ class AppFilterChip extends StatelessWidget {
     final effectiveSelectedColor = selectedColor ?? colorScheme.primary;
     final effectiveBackgroundColor =
         backgroundColor ?? colorScheme.outline.withOpacity(.3);
-    return ChoiceChip(
+    final chip = ChoiceChip(
       avatar:
           avatarIcon == null
               ? null
@@ -71,7 +80,7 @@ class AppFilterChip extends StatelessWidget {
       selected: selected,
       showCheckmark: avatarIcon == null,
       checkmarkColor: selectedLabelColor ?? colorScheme.onPrimary,
-      onSelected: onSelected,
+      onSelected: withSelectionHaptic(onSelected),
       // ChoiceChip reserves Material's ~48dp minimum tap-target height by
       // default regardless of `padding` above — shrinkWrap removes that
       // floor so wrapped rows of chips (TagPickerRow) sit as close as the
@@ -103,6 +112,11 @@ class AppFilterChip extends StatelessWidget {
       ),
       elevation: 0,
       pressElevation: 0,
+    );
+    if (materialTapTargetSize == MaterialTapTargetSize.shrinkWrap) return chip;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+      child: chip,
     );
   }
 }

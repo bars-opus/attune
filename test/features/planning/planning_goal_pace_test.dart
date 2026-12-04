@@ -4,7 +4,9 @@ import 'package:attune/features/planning/domain/goal_pace.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _today = DateTime(2026, 10, 18);
-DateTime _d(int days) => _today.add(Duration(days: days));
+// Calendar days, not 24-hour steps: the fall-back change (2026-11-01 in
+// Toronto) must not land a date on the evening before.
+DateTime _d(int days) => DateTime(_today.year, _today.month, _today.day + days);
 
 PlanningPace? _pace({
   int done = 0,
@@ -91,5 +93,35 @@ void main() {
     final slow = _pace(done: 1, total: 14, dueIn: 120);
     expect(slow, isA<PaceBehind>());
     expect((slow! as PaceBehind).amount, 1);
+  });
+
+  test('whole days across a DST change', () {
+    // Spring forward in Toronto is 2026-03-08: a 23-hour local day.
+    // 1 done since 03-07 (2 days), 9 left need 18 days; due 03-20 (11 left).
+    final p = planningGoalPace(
+      done: 1,
+      total: 10,
+      startedOn: DateTime(2026, 3, 7),
+      targetDate: DateTime(2026, 3, 20),
+      today: DateTime(2026, 3, 9),
+    );
+    expect(p, isA<PaceBehind>());
+    // elapsed 2, daysLeft 11: needed ceil(9*2/1) = 18 > 11; ceil(9 / (11/7)) = 6 a week.
+    expect((p! as PaceBehind).amount, 6);
+  });
+
+  test('the finish date in whole days across fall-back', () {
+    // Fall back in Toronto is 2026-11-01: a 25-hour local day.
+    // 5 done since 10-25 (5 days); 5 left need 5 days; due in 60: ahead,
+    // done on 10-30 + 5 = 11-04 (not 11-03 at 23:00).
+    final p = planningGoalPace(
+      done: 5,
+      total: 10,
+      startedOn: DateTime(2026, 10, 25),
+      targetDate: DateTime(2026, 12, 29),
+      today: DateTime(2026, 10, 30),
+    );
+    expect(p, isA<PaceAhead>());
+    expect((p! as PaceAhead).finish, DateTime(2026, 11, 4));
   });
 }

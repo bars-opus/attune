@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
@@ -100,8 +101,8 @@ class DatePollBlockView extends ConsumerWidget {
                 FilterChip(
                   label: const Text('Works for me'),
                   selected: option.votes.contains(me),
-                  onSelected: (v) => _guard(
-                      context, () => ref.read(planningEntryProvider(args).notifier).vote(block.id, option, v)),
+                  onSelected: withSelectionHaptic((v) => _guard(
+                      context, () => ref.read(planningEntryProvider(args).notifier).vote(block.id, option, v))),
                 ),
                 if (members.isNotEmpty && members.every((m) => option.votes.contains(m.id)))
                   FilledButton.tonalIcon(

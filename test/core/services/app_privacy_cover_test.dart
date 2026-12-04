@@ -1,3 +1,4 @@
+import 'package:attune/core/device/app_icon.dart';
 import 'package:attune/core/services/app_privacy_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -260,4 +261,31 @@ void main() {
       expect(focused(tester), isFalse);
     });
   });
+
+  // Owner 2026-12-01: the launch screen's logo, never for the plain icon
+  // and never before the phone has said which icon it shows.
+  for (final (icon, logo) in [
+    (AppIconChoice.attune, true),
+    (AppIconChoice.plain, false),
+    (null, false),
+  ]) {
+    testWidgets('icon $icon: logo $logo', (tester) async {
+      knownAppIcon.value = icon;
+      addTearDown(() => knownAppIcon.value = null);
+      await tester.pumpWidget(
+        const MaterialApp(home: AppPrivacyCover(child: Text('secret content'))),
+      );
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      expect(find.byType(Image), logo ? findsOneWidget : findsNothing);
+      expect(find.byType(Icon), findsNothing);
+      expect(find.text('secret content'), findsNothing);
+      // The choice changing while covered changes the cover with it.
+      knownAppIcon.value = AppIconChoice.plain;
+      await tester.pump();
+      expect(find.byType(Image), findsNothing);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+    });
+  }
 }

@@ -22,9 +22,10 @@ import '../support/dating_private_keyboard.dart';
 import '../support/dating_setup_fakes.dart';
 import '../support/dating_shell.dart';
 
-/// The argument list of each `TextField(` in [src], parentheses balanced.
+/// The argument list of each text field in [src] (`TextField(` or the
+/// app's `AppTextFormField(`), parentheses balanced.
 Iterable<String> _textFields(String src) sync* {
-  for (final m in RegExp(r'\bTextField\(').allMatches(src)) {
+  for (final m in RegExp(r'\b(?:App)?Text(?:Form)?Field\(').allMatches(src)) {
     var depth = 0;
     for (var i = m.end - 1; i < src.length; i++) {
       final c = src[i];
@@ -56,9 +57,13 @@ void main() {
         }
       }
     }
-    // D5 own words and pronouns, prompts, caption, first name, the picker's
-    // search and the gentle-wait answers.
+    // D5 own words and pronouns, prompts, caption, first name and the
+    // gentle-wait answers (the picker's search is a SearchFormField, below).
     expect(seen, greaterThanOrEqualTo(7));
+    final picker =
+        File('lib/features/dating/setup/dating_picker_sheet.dart')
+            .readAsStringSync();
+    expect(picker, contains('privateKeyboard: true'));
   });
 
   testWidgets('D5 on-country: own words and pronouns', (t) async {

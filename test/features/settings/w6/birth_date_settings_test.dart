@@ -102,7 +102,7 @@ void main() {
   ) async {
     final server = _Server();
     await _pump(tester, server);
-    expect(find.text('Your age: 30'), findsOneWidget);
+    expect(find.text('30 yrs'), findsOneWidget);
     final until = MyDateFormat.toDate(
       DateTime.parse('2026-11-08T10:00:00Z').toLocal(),
     );
@@ -117,7 +117,7 @@ void main() {
       {'p_birth_date': '1995-06-02'},
     );
     expect(find.text('Saved.'), findsOneWidget);
-    expect(find.text('Your age: 31'), findsOneWidget);
+    expect(find.text('31 yrs'), findsOneWidget);
     expect(find.text('To change this, contact support.'), findsOneWidget);
     expect(find.text('Fix a mistake'), findsNothing);
     expect(

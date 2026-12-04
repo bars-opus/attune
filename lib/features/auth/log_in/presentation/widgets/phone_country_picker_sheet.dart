@@ -60,6 +60,9 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Room above Done, as the guides' sheet has (owner
+              // 2026-12-02).
+              Gap(Spacing.md.h),
               // Done as a pill, like the flow's round back button (owner
               // 2026-11-28).
               const BottomSheetHeader(title: '', pillAction: true),

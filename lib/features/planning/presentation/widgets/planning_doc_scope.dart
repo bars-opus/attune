@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:math' show min;
 
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
+import 'package:attune/core/dictation/quill_dictation_target.dart' show QuillDictationTarget;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/widgets.dart';
@@ -13,10 +16,14 @@ class PlanningActiveText {
     required this.controller,
     required this.version,
     required this.flush,
+    this.dictation,
   });
 
   final String blockId;
   final QuillController controller;
+
+  /// Dictation into this block (the ribbon's mic); null: none offered.
+  final QuillDictationTarget? dictation;
 
   /// The server version this block's text was last saved or loaded at.
   final int Function() version;
@@ -53,6 +60,7 @@ class PlanningDocController extends ChangeNotifier {
   bool get anyText => _hasText.values.any((v) => v);
 
   void activate(PlanningActiveText text) {
+    if (_active?.blockId != text.blockId) _keepDictatedWords();
     _active = text;
     _selectedBlockId = null;
     notifyListeners();
@@ -60,9 +68,18 @@ class PlanningDocController extends ChangeNotifier {
 
   void select(String blockId) {
     if (_selectedBlockId == blockId && _active == null) return;
+    _keepDictatedWords();
     _selectedBlockId = blockId;
     _active = null;
     notifyListeners();
+  }
+
+  /// Dictation follows the text it was started in: moving to another block
+  /// keeps the words heard so far and stops listening (the ribbon's mic,
+  /// the only stop, is about to follow the other block).
+  void _keepDictatedWords() {
+    final dictation = _active?.dictation;
+    if (dictation != null && dictation.isDictating) dictation.keepWordsNow(DictationStopReason.otherField);
   }
 
   /// A text block is going away (deleted, or the plan is closing). Called
@@ -90,6 +107,47 @@ class PlanningDocController extends ChangeNotifier {
         scroll.animateTo(scroll.position.maxScrollExtent,
             duration: const Duration(milliseconds: 300), curve: Curves.easeOutCubic);
       });
+
+  // ---- open at an item (a To-dos row or a reminder) -----------------------
+
+  final Map<String, GlobalKey> _itemKeys = {};
+  final Set<String> _revealed = {};
+  final Set<String> _tinted = {};
+
+  /// True the first time the item's row asks: its tint shows once per page.
+  bool tintOnce(String itemId) => _tinted.add(itemId);
+
+  /// The key the checklist row for [itemId] is built under; stable for the
+  /// life of this page.
+  GlobalKey keyForItem(String itemId) => _itemKeys.putIfAbsent(itemId, GlobalKey.new);
+
+  /// Scrolls the item into view, once per item for this page. The list is
+  /// lazy, so a far-off row isn't built yet: each frame either finds the
+  /// row and brings it into view, or jumps most of a screen further down.
+  /// Bounded to 8 frames; an unknown id just leaves the page where it is.
+  void revealItem(String itemId, {required bool reduceMotion}) {
+    if (!_revealed.add(itemId)) return;
+    var frames = 0;
+    void step(Duration _) {
+      if (_disposed || frames++ >= 8) return;
+      final ctx = keyForItem(itemId).currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(ctx,
+            alignment: 0.3,
+            duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
+            curve: Curves.easeOutCubic);
+        return;
+      }
+      if (!scroll.hasClients) return;
+      final p = scroll.position;
+      if (p.pixels >= p.maxScrollExtent) return;
+      scroll.jumpTo(min(p.pixels + p.viewportDimension * 0.8, p.maxScrollExtent));
+      SchedulerBinding.instance.addPostFrameCallback(step);
+      SchedulerBinding.instance.scheduleFrame();
+    }
+
+    SchedulerBinding.instance.addPostFrameCallback(step);
+  }
 
   bool _disposed = false;
 

@@ -2,6 +2,9 @@ import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/safety/self_check/safety_self_check_service.dart';
+import 'package:attune/core/widgets/app_choice_card.dart';
+import 'package:attune/core/widgets/question_flow.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The four items: HARK's published wording, "within the last year"
@@ -37,15 +40,73 @@ class SafetySelfCheckScreen extends ConsumerStatefulWidget {
 
 class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
   final _answers = <int, String>{};
+  final _pages = PageController();
   bool _sending = false;
+  bool _turning = false;
+  String? _error;
   String? _card;
 
+  /// 0-based: the question on screen.
+  int _page = 0;
+
+  static const _total = 4;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  Future<void> _turn(int to) async {
+    setState(() {
+      _turning = true;
+      _error = null;
+      _page = to;
+    });
+    SemanticsService.announce(
+      'Question ${to + 1} of $_total. ${safetySelfCheckItems[to]}',
+      Directionality.of(context),
+    );
+    await turnQuestionPage(context, _pages, to);
+    if (mounted) setState(() => _turning = false);
+  }
+
+  void _forward() {
+    if (_turning || _sending || _answers[_page] == null) return;
+    if (_page < _total - 1) {
+      _turn(_page + 1);
+    } else {
+      _done();
+    }
+  }
+
+  /// Back a question, or out: the answers were never kept, so nothing is
+  /// asked first.
+  void _back() {
+    if (_turning || _sending) return;
+    if (_page > 0) {
+      _turn(_page - 1);
+    } else {
+      _leave();
+    }
+  }
+
+  /// pop, never maybePop: the frame's PopScope sends a maybePop back to
+  /// [_back], which on the first question would call it again for ever.
+  void _leave() {
+    if (_sending) return;
+    Navigator.of(context).pop();
+  }
+
   Future<void> _done() async {
-    setState(() => _sending = true);
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
     try {
       final card = await ref.read(safetySelfCheckServiceProvider).submit(
         widget.relationshipId,
-        {for (var i = 0; i < 4; i++) 'q${i + 1}': _answers[i]!},
+        {for (var i = 0; i < _total; i++) 'q${i + 1}': _answers[i]!},
       );
       if (!mounted) return;
       // The answers leave memory with the questions.
@@ -54,64 +115,63 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
         _card = card;
       });
     } catch (_) {
-      if (mounted) {
-        setState(() => _sending = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't send it. Try again.")),
-        );
-      }
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _error = "Couldn't send it. Try again.";
+      });
+      SemanticsService.announce(_error!, Directionality.of(context));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
     final card = _card;
-    return Scaffold(
-      appBar: CircleAppBar(title: const Text('A private check-in')),
-      body: ListView(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        children:
-            card != null
-                ? _after(context, card)
-                : [
-                  Text(
-                    'Just for you. Your answers are never stored and never '
-                    'shown to anyone, including your partner.',
-                    style: text.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                  Gap(Spacing.lg.h),
-                  for (var i = 0; i < safetySelfCheckItems.length; i++) ...[
-                    Text(safetySelfCheckItems[i], style: text.bodyLarge),
-                    Gap(Spacing.sm.h),
-                    Wrap(
-                      spacing: Spacing.sm.w,
-                      children: [
-                        for (final (key, label) in _choices)
-                          ChoiceChip(
-                            key: ValueKey('safety-q${i + 1}-$key'),
-                            label: Text(label),
-                            selected: _answers[i] == key,
-                            onSelected:
-                                (_) => setState(() => _answers[i] = key),
-                          ),
-                      ],
-                    ),
-                    Gap(Spacing.lg.h),
-                  ],
-                  FilledButton(
-                    onPressed:
-                        _sending ||
-                                _answers.length < safetySelfCheckItems.length
-                            ? null
-                            : _done,
-                    child: const Text('Done'),
-                  ),
-                ],
-      ),
+    if (card != null) {
+      return Scaffold(
+        appBar: CircleAppBar(title: const Text('A private check-in')),
+        body: ListView(
+          padding: EdgeInsets.all(Spacing.lg.w),
+          children: _after(context, card),
+        ),
+      );
+    }
+    // One question to a page, as the survey asks (owner 2026-12-02).
+    final answerStyle = Theme.of(
+      context,
+    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400);
+    return QuestionFlowFrame(
+      step: _page + 1,
+      total: _total,
+      onBack: _back,
+      onClose: _leave,
+      closeTooltip: 'Leave the check-in',
+      controller: _pages,
+      pageCount: _total,
+      pageBuilder:
+          (context, i) => QuestionFlowPage(
+            key: ValueKey('safety-page-$i'),
+            title: safetySelfCheckItems[i],
+            hint:
+                i == 0
+                    ? 'Just for you. Your answers are never stored and never '
+                        'shown to anyone, including your partner.'
+                    : null,
+            children: [
+              for (final (key, label) in _choices)
+                AppChoiceCard(
+                  key: ValueKey('safety-q${i + 1}-$key'),
+                  label: label,
+                  labelStyle: answerStyle,
+                  selected: _answers[i] == key,
+                  onTap: () => setState(() => _answers[i] = key),
+                ),
+            ],
+          ),
+      error: _error,
+      buttonLabel: _page == _total - 1 ? 'Done' : 'Continue',
+      busy: _sending,
+      onButton: _answers[_page] == null ? null : _forward,
     );
   }
 

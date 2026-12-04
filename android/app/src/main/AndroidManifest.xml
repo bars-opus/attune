@@ -225,5 +225,11 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="whatsapp" />
         </intent>
+        <!-- Dictation (speech_to_text, plan 2026-12-03): Android 11+ package
+             visibility; without it SpeechRecognizer.isRecognitionAvailable
+             is false and the phone's speech service can't be bound. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
     </queries>
 </manifest>

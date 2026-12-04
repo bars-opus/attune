@@ -1,6 +1,9 @@
+import 'package:attune/core/widgets/feedback/placeholder_card.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart'
+    show FlowErrorLine;
 import 'package:attune/features/quiet_states/data/hidden_periods_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,6 +29,9 @@ class HiddenPeriodsScreen extends ConsumerStatefulWidget {
 
 class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
   List<HiddenPeriod>? _periods;
+  // Couldn't be read (settings audit): said, with Try again, never an
+  // empty list that reads as "nothing hidden".
+  bool _loadFailed = false;
   bool _busy = false;
 
   HiddenPeriodsService get _service => ref.read(hiddenPeriodsServiceProvider);
@@ -39,9 +45,19 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
   Future<void> _load() async {
     try {
       final periods = await _service.mine();
-      if (mounted) setState(() => _periods = periods);
+      if (mounted) {
+        setState(() {
+          _periods = periods;
+          _loadFailed = false;
+        });
+      }
     } catch (_) {
-      if (mounted) setState(() => _periods = const []);
+      if (mounted) {
+        setState(() {
+          _periods = null;
+          _loadFailed = true;
+        });
+      }
     }
   }
 
@@ -86,8 +102,42 @@ class _HiddenPeriodsScreenState extends ConsumerState<HiddenPeriodsScreen> {
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
           Gap(Spacing.lg.h),
-          if (periods == null)
-            const Center(child: CircularProgressIndicator())
+          // Still placeholders while the dates load, no spinner (owner
+          // 2026-12-02); read out once.
+          if (_loadFailed) ...[
+            FlowErrorLine(
+              text:
+                  "Couldn't load your hidden periods. Check your connection "
+                  'and try again.',
+              liveRegion: true,
+              style: text.bodyLarge?.copyWith(color: scheme.onSurface),
+            ),
+            Gap(Spacing.sm.h),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed:
+                    _busy
+                        ? null
+                        : () {
+                          setState(() => _loadFailed = false);
+                          _load();
+                        },
+                child: const Text('Try again'),
+              ),
+            ),
+          ] else if (periods == null)
+            Semantics(
+              liveRegion: true,
+              label: 'Loading your hidden periods',
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PlaceholderCard(lines: [0.6]),
+                  PlaceholderCard(lines: [0.5]),
+                ],
+              ),
+            )
           else
             for (final p in periods)
               ListTile(

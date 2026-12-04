@@ -31,28 +31,6 @@ String childrenChoiceText(AppLocalizations loc, Children children) =>
       Children.preferNotToSay => loc.aboutUs_childrenPreferNot,
     };
 
-String bandText(AppLocalizations loc, ChildAgeBand band) => switch (band) {
-  ChildAgeBand.under2 => loc.aboutUs_bandUnder2,
-  ChildAgeBand.twoToFive => loc.aboutUs_band2to5,
-  ChildAgeBand.sixToTwelve => loc.aboutUs_band6to12,
-  ChildAgeBand.thirteenToSeventeen => loc.aboutUs_band13to17,
-  ChildAgeBand.eighteenPlus => loc.aboutUs_band18plus,
-};
-
-/// "Yes (13-17, 18+)", "Yes", "No", "We're expecting", "Prefer not to say".
-String childrenText(
-  AppLocalizations loc,
-  Children children,
-  List<ChildAgeBand> bands,
-) {
-  if (children == Children.yes && bands.isNotEmpty) {
-    return loc.aboutUs_childrenYesBands(
-      [for (final band in bands) bandText(loc, band)].join(', '),
-    );
-  }
-  return childrenChoiceText(loc, children);
-}
-
 String ceremonyLabelText(AppLocalizations loc, CeremonyLabel label) =>
     switch (label) {
       CeremonyLabel.customary => loc.aboutUs_labelCustomary,
@@ -129,3 +107,86 @@ String refusalText(
   AboutUsRefusal.readOnly => loc.aboutUs_errorReadOnly,
   _ => loc.flow_saveFailed,
 };
+
+/// How long since [from] (a calendar date) on [today], in whole years,
+/// months and days: 2 March 2021 to 6 June 2024 is 3 years, 3 months and
+/// 4 days. Whole months are stepped from [from] (a 31st steps to a short
+/// month's last day), then the days left are counted.
+({int years, int months, int days}) timeTogether(DateTime from, DateTime today) {
+  // UTC dates, so a clock change never makes a day 23 or 25 hours.
+  final start = DateTime.utc(from.year, from.month, from.day);
+  final end = DateTime.utc(today.year, today.month, today.day);
+  if (!end.isAfter(start)) return (years: 0, months: 0, days: 0);
+  DateTime plusMonths(int n) {
+    final y = start.year + (start.month - 1 + n) ~/ 12;
+    final m = (start.month - 1 + n) % 12 + 1;
+    final last = DateTime.utc(y, m + 1, 0).day;
+    return DateTime.utc(y, m, start.day > last ? last : start.day);
+  }
+
+  var total = (end.year - start.year) * 12 + end.month - start.month;
+  var stepped = plusMonths(total);
+  if (stepped.isAfter(end)) {
+    total -= 1;
+    stepped = plusMonths(total);
+  }
+  return (
+    years: total ~/ 12,
+    months: total % 12,
+    days: end.difference(stepped).inDays,
+  );
+}
+
+/// "3 years, 3 months, 4 days" (owner 2026-12-02); the parts that are 0
+/// left out; "Starting today" on the day itself.
+String timeTogetherText(AppLocalizations loc, DateTime from, DateTime today) {
+  final t = timeTogether(from, today);
+  final parts = [
+    if (t.years > 0) loc.aboutUs_togetherYears(t.years),
+    if (t.months > 0) loc.aboutUs_togetherMonths(t.months),
+    if (t.days > 0) loc.aboutUs_togetherDays(t.days),
+  ];
+  return parts.isEmpty ? loc.aboutUs_togetherToday : parts.join(', ');
+}
+
+/// A warm line for how long, never a judgement (owner 2026-12-02): under a
+/// year, 1 to 4 years, 5 to 9, and 10 or more.
+String timeTogetherCheer(AppLocalizations loc, DateTime from, DateTime today) {
+  final years = timeTogether(from, today).years;
+  if (years >= 10) return loc.aboutUs_cheerDecade;
+  if (years >= 5) return loc.aboutUs_cheerFive;
+  if (years >= 1) return loc.aboutUs_cheerYears;
+  return loc.aboutUs_cheerNew;
+}
+
+/// The next anniversary of [from] on or after [today]: this year's, else
+/// next year's. A 29 February is kept on 28 February in other years.
+DateTime nextAnniversary(DateTime from, DateTime today) {
+  DateTime on(int year) {
+    final last = DateTime(year, from.month + 1, 0).day;
+    return DateTime(year, from.month, from.day > last ? last : from.day);
+  }
+
+  final day = DateTime(today.year, today.month, today.day);
+  final thisYear = on(today.year);
+  return thisYear.isBefore(day) ? on(today.year + 1) : thisYear;
+}
+
+/// "Your next anniversary is in 4 months, 12 days", or "Your anniversary is
+/// today" (owner 2026-12-02).
+String anniversaryCountdownText(
+  AppLocalizations loc,
+  DateTime from,
+  DateTime today,
+) {
+  final day = DateTime(today.year, today.month, today.day);
+  final next = nextAnniversary(from, day);
+  if (next == day) return loc.aboutUs_anniversaryIsToday;
+  final t = timeTogether(day, next);
+  final parts = [
+    if (t.years > 0) loc.aboutUs_togetherYears(t.years),
+    if (t.months > 0) loc.aboutUs_togetherMonths(t.months),
+    if (t.days > 0) loc.aboutUs_togetherDays(t.days),
+  ];
+  return loc.aboutUs_anniversaryIn(parts.join(', '));
+}

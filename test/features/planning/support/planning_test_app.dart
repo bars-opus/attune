@@ -1,4 +1,5 @@
 import 'package:attune/core/providers/couple_name_provider.dart';
+import 'package:attune/core/flags/journal_onboarding_flag.dart';
 import 'package:attune/features/location/domain/partner_distance.dart';
 import 'package:attune/features/location/presentation/providers/presence_providers.dart';
 import 'package:attune/app/app.dart' show appLocalizationsDelegates;
@@ -31,8 +32,14 @@ List<Override> planningOverrides(
   String? deviceTimezone,
   String? coupleName,
   bool mapEnabled = false,
+  bool? journalOnboarding = false,
 }) =>
     [
+      // Journal onboarding (Spec 2's setup before the first home read): off
+      // unless a test asks, so the journal opens as it always has. Null:
+      // the real flag provider (the test overrides its reader).
+      if (journalOnboarding != null)
+        journalOnboardingEnabledProvider.overrideWith((ref) => journalOnboarding),
       // The couple's chosen name (null: none chosen yet).
       coupleNameProvider.overrideWith((ref, relationshipId) async => coupleName),
       planningRepositoryProvider.overrideWithValue(PlanningRepository(gateway)),
@@ -68,11 +75,13 @@ Widget planningTestApp(
   ThemeMode themeMode = ThemeMode.light,
   String? coupleName,
   bool mapEnabled = false,
+  bool? journalOnboarding = false,
   List<Override> overrides = const [],
 }) =>
     ProviderScope(
       overrides: [
-        ...planningOverrides(gateway, store: store, coupleName: coupleName, mapEnabled: mapEnabled),
+        ...planningOverrides(gateway, store: store, coupleName: coupleName, mapEnabled: mapEnabled,
+            journalOnboarding: journalOnboarding),
         ...overrides,
       ],
       // The app's shared widgets (ErrorStateWidget, CardInkWell, AppButton...)

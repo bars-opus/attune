@@ -18,6 +18,7 @@ import 'package:attune/features/ai_assistant/presentation/providers/ai_assistant
 import 'package:attune/features/ai_assistant/presentation/screens/ai_consent_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/tap_in_reach.dart';
 
@@ -98,8 +99,12 @@ Future<ProviderContainer> _pumpScreen(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(
-        home: AiConsentScreen(relationshipId: relationshipId),
+      child: ScreenUtilInit(
+        designSize: const Size(390, 844),
+        builder:
+            (_, __) => MaterialApp(
+              home: AiConsentScreen(relationshipId: relationshipId),
+            ),
       ),
     ),
   );

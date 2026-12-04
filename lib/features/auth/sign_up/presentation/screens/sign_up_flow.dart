@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'dart:async';
 
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
@@ -434,7 +435,6 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
       case SignUpStepId.consent:
       case SignUpStepId.consentUpdate:
       case SignUpStepId.noAccount:
-      case SignUpStepId.welcomeBack:
       case SignUpStepId.returningNotifications:
       case SignUpStepId.accountCheck:
       // W6a: DM2 and H1 have no way back to the code that was refused;
@@ -780,8 +780,9 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
     _go(SignUpStepId.code);
   }
 
+  /// Signed back in: straight on, no in-between screen; "Welcome back" is a
+  /// snackbar on the home (owner 2026-12-02).
   Future<void> _welcomeBack() async {
-    _go(SignUpStepId.welcomeBack);
     final account = _returning;
     // Not twice in one run: A2b was already answered (a number typed in
     // sign-up that turned out to have an account). Never for a held account.
@@ -794,10 +795,21 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
         mayAsk && !account.gateOwed
             ? readPushAskNeeded(ref)
             : Future.value(false);
-    await Future<void>.delayed(const Duration(seconds: 1));
     final asks = await asking;
     if (!mounted) return;
-    asks ? _go(SignUpStepId.returningNotifications) : context.go(RouteNames.home);
+    asks ? _go(SignUpStepId.returningNotifications) : _homeWelcomed();
+  }
+
+  /// Home, with "Welcome back" as the app's success snackbar. The app's
+  /// messenger carries it over to the home's own screen.
+  void _homeWelcomed() {
+    final name = _welcomeName;
+    final words =
+        name == null || name.isEmpty
+            ? _loc.flow_welcomeBackNoName
+            : _loc.flow_welcomeBack(name);
+    context.go(RouteNames.home);
+    context.showSuccessSnackbar(words);
   }
 
   Future<void> _agree() async {
@@ -1174,17 +1186,15 @@ class _SignUpFlowState extends ConsumerState<SignUpFlow> {
           onCreate: () => _go(SignUpStepId.name),
           onOtherNumber: _useDifferentNumber,
         );
-      case SignUpStepId.welcomeBack:
-        return WelcomeBackStep(firstName: _welcomeName);
       case SignUpStepId.returningNotifications:
         return NotificationsStep(
           path: _returning?.path,
           onAsk: () async {
             await ref.read(signUpPushAskProvider).askBeforeSignIn();
             ref.invalidate(signUpPushAskNeededProvider);
-            if (mounted) context.go(RouteNames.home);
+            if (mounted) _homeWelcomed();
           },
-          onNotNow: () => context.go(RouteNames.home),
+          onNotNow: _homeWelcomed,
         );
       case SignUpStepId.dormant:
         return DormantStep(

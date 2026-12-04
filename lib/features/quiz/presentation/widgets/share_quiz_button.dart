@@ -1,4 +1,5 @@
 // lib/features/quiz/presentation/widgets/share_quiz_button.dart
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -90,7 +91,7 @@ class _ShareQuizButtonState extends ConsumerState<ShareQuizButton> {
     }
   }
 
-  void _showShareConfirmation() {
+  Future<void> _showShareConfirmation() async {
     final partnerName =
         ref.read(partnerNameProvider).valueOrNull ?? 'your partner';
     final visibleData = switch (widget.quizType) {
@@ -99,32 +100,15 @@ class _ShareQuizButtonState extends ConsumerState<ShareQuizButton> {
       _ => 'your current quiz result and summary',
     };
 
-    showDialog(
+    final share = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: Text('Share with $partnerName?'),
-            content: Text(
-              'They will see $visibleData. They will not see your individual answers or previous results. You can stop sharing at any time.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _shareWithPartner();
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.primary,
-                ),
-                child: const Text('Yes, share it'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.info,
+      title: 'Share with $partnerName?',
+      message:
+          'They will see $visibleData. They will not see your individual answers or previous results. You can stop sharing at any time.',
+      confirmText: 'Yes, share it',
     );
+    if (share && mounted) _shareWithPartner();
   }
 
   @override

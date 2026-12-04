@@ -8,7 +8,10 @@ library;
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
+import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart'
+    show chatConnectivityProvider;
 import 'package:attune/features/stories/data/story_outbox_record.dart';
 import 'package:attune/features/stories/domain/captured_media.dart';
 import 'package:attune/features/stories/domain/story_post_copy.dart';
@@ -80,25 +83,101 @@ class _NoticeAction extends StatelessWidget {
   );
 }
 
-/// Under the rings when their read failed (03 M3): says whether the rings
-/// above are the last known ones, and offers Retry.
-class StoryRingsLoadErrorNotice extends StatelessWidget {
+/// Under the rings when their read failed (03 M3): a card like the ones
+/// below it (owner 2026-12-01). It says whether the phone is offline and
+/// whether the rings above are the last known ones, offers Retry, and
+/// retries by itself when the phone comes back online.
+class StoryRingsLoadErrorNotice extends ConsumerWidget {
   const StoryRingsLoadErrorNotice({
     super.key,
     required this.showingLastKnown,
     required this.onRetry,
+    this.retrying = false,
   });
 
   final bool showingLastKnown;
   final VoidCallback onRetry;
+  final bool retrying;
 
   @override
-  Widget build(BuildContext context) => _NoticeRow(
-    icon: Icons.cloud_off_rounded,
-    color: Theme.of(context).colorScheme.onSurfaceVariant,
-    text: storyRingsLoadErrorCopy(showingLastKnown: showingLastKnown),
-    actions: [_NoticeAction(label: 'Retry', onPressed: onRetry)],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    // Unknown counts as online: "offline" is only said when it is so.
+    final online = ref.watch(chatConnectivityProvider).valueOrNull ?? true;
+    ref.listen<AsyncValue<bool>>(chatConnectivityProvider, (previous, next) {
+      if (previous?.valueOrNull == false && next.valueOrNull == true) {
+        onRetry();
+      }
+    });
+    final copy = storyRingsLoadErrorCopy(
+      showingLastKnown: showingLastKnown,
+      online: online,
+    );
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: CardInkWell(
+        margin: const EdgeInsets.only(bottom: Spacing.md),
+        enableFeedback: false,
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          Spacing.md,
+          Spacing.smMd,
+          Spacing.sm,
+          Spacing.smMd,
+        ),
+        child: Row(
+          children: [
+            ExcludeSemantics(
+              child: Icon(
+                online ? Icons.cloud_off_rounded : Icons.wifi_off_rounded,
+                size: IconSizes.md,
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(width: Spacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    copy.title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: scheme.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    copy.line,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: Spacing.sm),
+            if (retrying)
+              SizedBox.square(
+                dimension: 48,
+                child: Center(
+                  child: SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      semanticsLabel: 'Loading your stories',
+                    ),
+                  ),
+                ),
+              )
+            else
+              _NoticeAction(label: 'Retry', onPressed: onRetry),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Icon, message and actions on one line; on a narrow screen or with large

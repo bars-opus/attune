@@ -5,12 +5,11 @@
 // Welcome and consent link to.
 import 'dart:math' as math;
 
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/app_theme.dart';
-import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/buttons/app_text_button.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/guest_age_gate_screen.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_colors.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -81,16 +80,16 @@ void main() {
         ),
       ),
     );
-    final theme = Theme.of(tester.element(find.byType(FlowErrorLine)));
-    expect(find.byType(FlowErrorLine), findsOneWidget);
+    // The app's own field (owner 2026-12-02): its error line, icon first.
+    final theme = Theme.of(tester.element(find.byType(AppTextFormField)));
     expect(
       tester.widget<Icon>(find.byIcon(Icons.error_outline)).color,
       theme.colorScheme.error,
     );
-    expect(
-      tester.widget<Text>(find.text('Check the year.')).style?.color,
-      theme.colorScheme.onSurface,
-    );
+    final color =
+        tester.widget<Text>(find.text('Check the year.')).style!.color!;
+    expect(color, theme.colorScheme.error);
+    expect(_contrast(color, theme.colorScheme.surface), greaterThanOrEqualTo(4.5));
   });
 
   testWidgets('a live error line is read out; a given style is kept', (
@@ -128,8 +127,9 @@ void main() {
       final context = tester.element(find.byType(FlowTextField));
       final colorScheme = Theme.of(context).colorScheme;
 
-      // G1 opens with the field focused.
-      expect(_labelColor(tester, 'Year'), flowAccent(context));
+      // G1 opens with the field focused. The label is a line above the
+      // field (the app's own field), on-surface in every state.
+      expect(_labelColor(tester, 'Year'), colorScheme.onSurface);
       expect(
         _contrast(_labelColor(tester, 'Year'), colorScheme.surface),
         greaterThanOrEqualTo(4.5),
@@ -181,14 +181,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final context = tester.element(find.byType(Column));
+      final context = tester.element(find.byType(Column).first);
       final colorScheme = Theme.of(context).colorScheme;
 
       for (final (label, expected) in [
-        ('Focused', flowAccent(context)),
+        ('Focused', colorScheme.onSurface),
         ('In error', colorScheme.onSurface),
-        ('Resting', colorScheme.onSurfaceVariant),
-        ('Empty', colorScheme.onSurfaceVariant),
+        ('Resting', colorScheme.onSurface),
+        ('Empty', colorScheme.onSurface),
       ]) {
         final color = _labelColor(tester, label);
         expect(color, expected, reason: '$mode $label');
@@ -201,20 +201,11 @@ void main() {
     });
   }
 
-  testWidgets('the field keeps the theme\'s 12 dp corners when focused', (
-    tester,
-  ) async {
+  testWidgets('it is the app\'s own text field', (tester) async {
     await tester.pumpWidget(
       _host(FlowTextField(controller: TextEditingController(), label: 'Year')),
     );
-    final decoration =
-        tester.widget<InputDecorator>(find.byType(InputDecorator)).decoration;
-    for (final border in [decoration.border, decoration.focusedBorder]) {
-      expect(
-        (border! as OutlineInputBorder).borderRadius,
-        BorderRadiusTokens.mdAll,
-      );
-    }
+    expect(find.byType(AppTextFormField), findsOneWidget);
   });
 
   testWidgets(

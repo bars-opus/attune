@@ -86,23 +86,27 @@ class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             Gap(Spacing.md.h),
-            TextField(
+            AppTextFormField(
               key: const ValueKey('win-title'),
+              label: 'What happened?',
+              semanticsLabel: 'What happened?',
+              fitContent: true,
+              textInputAction: TextInputAction.done,
               controller: _title,
               autofocus: true,
               maxLength: 80,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(hintText: 'What happened?'),
             ),
-            TextField(
+            AppTextFormField(
               key: const ValueKey('win-note'),
+              label: 'Anything to add? (optional)',
+              semanticsLabel: 'Anything to add? (optional)',
+              keyboardType: TextInputType.multiline,
+              textInputAction: TextInputAction.newline,
               controller: _note,
               maxLength: 300,
               maxLines: 3,
               minLines: 1,
-              decoration: const InputDecoration(
-                hintText: 'Anything to add? (optional)',
-              ),
             ),
             Gap(Spacing.md.h),
             FilledButton(

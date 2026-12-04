@@ -1,11 +1,10 @@
-// The liquid selection lens: a small glass drop behind the selected item of
+// The liquid selection lens: a small drop behind the selected item of
 // a bar. When the selection moves, its leading edge runs ahead and its
 // trailing edge follows, so the drop stretches across, thins a little in
 // the middle of the move and gathers itself back at the new item, with a
 // slight overshoot. With reduce motion it simply moves.
 import 'dart:math' as math;
 
-import 'package:attune/core/ui/glass/liquid_glass.dart';
 import 'package:flutter/material.dart';
 
 class LiquidLensRow extends StatefulWidget {
@@ -33,6 +32,10 @@ class LiquidLensRow extends StatefulWidget {
   @override
   State<LiquidLensRow> createState() => _LiquidLensRowState();
 }
+
+/// The lens itself, for tests.
+@visibleForTesting
+const Key lensKey = ValueKey('liquid-lens');
 
 class _LiquidLensRowState extends State<LiquidLensRow> with SingleTickerProviderStateMixin {
   late final AnimationController _move = AnimationController(
@@ -136,11 +139,18 @@ class _LiquidLensRowState extends State<LiquidLensRow> with SingleTickerProvider
             return Positioned.fromRect(
               rect: rect,
               child: IgnorePointer(
-                child: LiquidGlass(
-                  variant: GlassVariant.clear,
-                  tint: widget.tint ?? scheme.primary.withValues(alpha: 0.13),
-                  refraction: rect.height * 0.28,
-                  shadow: false,
+                // A plain tinted capsule (owner 2026-12-01).
+                child: DecoratedBox(
+                  key: lensKey,
+                  decoration: BoxDecoration(
+                    color:
+                        widget.tint ?? scheme.primary.withValues(alpha: 0.13),
+                    borderRadius: const BorderRadius.all(Radius.circular(999)),
+                    border:
+                        MediaQuery.highContrastOf(context)
+                            ? Border.all(color: scheme.outline)
+                            : null,
+                  ),
                   child: const SizedBox.expand(),
                 ),
               ),

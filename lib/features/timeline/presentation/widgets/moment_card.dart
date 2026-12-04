@@ -1,5 +1,6 @@
 // lib/features/timeline/presentation/widgets/moment_card.dart
 
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/providers/run_write.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -55,22 +56,16 @@ class _MomentCardState extends ConsumerState<MomentCard> {
     }
   }
 
-  void _showDeleteConfirmation() {
-    showDialog(
+  Future<void> _showDeleteConfirmation() async {
+    final delete = await ConfirmationDialog.show(
       context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Delete this moment?'),
-          content: const Text('This cannot be undone.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () async {
-                Navigator.pop(context);
-                setState(() => _isDeleting = true);
+      type: ConfirmationType.destructive,
+      title: 'Delete this moment?',
+      message: 'This cannot be undone.',
+      confirmText: 'Delete',
+    );
+    if (!delete || !mounted) return;
+    setState(() => _isDeleting = true);
 
                 try {
                   await runWrite(
@@ -96,14 +91,6 @@ class _MomentCardState extends ConsumerState<MomentCard> {
                 } finally {
                   if (mounted) setState(() => _isDeleting = false);
                 }
-              },
-              style: TextButton.styleFrom(foregroundColor: Colors.red),
-              child: const Text('Delete'),
-            ),
-          ],
-        );
-      },
-    );
   }
 
   @override

@@ -29,6 +29,8 @@
 // read once (the group's name). M-4/M-5 the emergency number is a call
 // (S1's confirm first), on the thanks and under every refusal or offline,
 // with the danger line. M-7 the thanks is one live region.
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -385,7 +387,7 @@ class _DatingReportSheetState extends ConsumerState<DatingReportSheet> {
                 key: ValueKey('dating_report_${c.wire}'),
                 value: c,
                 groupValue: _category,
-                onChanged: _busy ? null : _choose,
+                onChanged: withSelectionHaptic(_busy ? null : _choose),
                 contentPadding: EdgeInsets.zero,
                 title: Text(datingReportLabel(loc, c)),
               ),
@@ -404,8 +406,11 @@ class _DatingReportSheetState extends ConsumerState<DatingReportSheet> {
           children: [
             Text(loc.dating_reportMore, style: theme.textTheme.titleSmall),
             const SizedBox(height: Spacing.xs),
-            TextField(
+            AppTextFormField(
               key: const ValueKey('dating_report_details'),
+              label: '',
+              keyboardType: TextInputType.multiline,
+              textInputAction: TextInputAction.newline,
               controller: _details,
               enabled: !_busy,
               // I-4: code points, as the server counts (never graphemes).
@@ -417,7 +422,6 @@ class _DatingReportSheetState extends ConsumerState<DatingReportSheet> {
               autocorrect: false,
               enableIMEPersonalizedLearning: false,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(border: OutlineInputBorder()),
             ),
           ],
         ),

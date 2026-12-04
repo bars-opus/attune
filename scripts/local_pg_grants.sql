@@ -532,3 +532,12 @@ DROP TABLE pg_temp.harness_stubs;
 
 -- Spec 2 W10: the launch guards (twin of 20261124100000)
 \i supabase/migrations/20261124100010_dating_v2_launch_guards_grants.sql
+
+-- Planning personalised starters: the offers ledger is server-only (twin of 20261203400000)
+\i supabase/migrations/20261203400010_planning_personalised_starters_grants.sql
+
+-- Journal onboarding Spec 2: planning_setups is server-only (twin of 20261203500100)
+\i supabase/migrations/20261203500110_planning_setup_grants.sql
+
+-- Planning partner ticks: planning_tick_seen is server-only (twin of 20261204100000)
+\i supabase/migrations/20261204100010_planning_partner_ticks_grants.sql

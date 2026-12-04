@@ -18,6 +18,7 @@
 // shows its real outcome. A far-below-18 result leads to Spec 1's hold
 // screen (the gate's one H1 path, R-8); a date of birth that differs
 // leads to Spec 1's correction (W6b, R-12), then Check again.
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'dart:io';
 
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
@@ -901,7 +902,7 @@ class _DatingVerifyFlowState extends ConsumerState<DatingVerifyFlow> {
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               title: Text(loc.dating_verifyConsent),
-              onChanged: (v) => setState(() => _consent = v ?? false),
+              onChanged: withSelectionHaptic((v) => setState(() => _consent = v ?? false)),
             ),
           if (refusal != null) refusal,
         ],

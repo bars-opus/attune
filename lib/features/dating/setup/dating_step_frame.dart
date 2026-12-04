@@ -6,6 +6,7 @@
 // saved answers seeded once per account, and nothing of one account shown
 // to the next (D8). A failed read or write is generic copy, never the
 // error's text (server text can echo what was typed).
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
@@ -205,16 +206,15 @@ class DatingChoiceGroup<T> extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(text),
             onChanged:
-                onChanged == null
+                withSelectionHaptic(onChanged == null
                     ? null
                     : (_) {
-                      HapticFeedback.selectionClick();
                       if (onCleared != null && option == value) {
                         onCleared!();
                       } else {
                         onChanged!(option);
                       }
-                    },
+                    }),
           ),
       ],
     ),

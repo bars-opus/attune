@@ -1,3 +1,9 @@
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
+import 'package:attune/core/dictation/dictation_providers.dart'
+    show dictationMicPendingProvider;
+import 'package:attune/core/dictation/dictation_session.dart'
+    show dictationMicShownProvider;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
@@ -490,7 +496,14 @@ class _RowEditorState extends State<_RowEditor> {
       if (c.type == PlanningColumnType.text ||
           c.type == PlanningColumnType.number ||
           c.type == PlanningColumnType.money)
-        c.key: TextEditingController(text: _initial(c)),
+        // A mic in text cells only (dictation, plan 2026-12-03).
+        c.key:
+            c.type == PlanningColumnType.text
+                ? DictationTextEditingController(
+                  text: _initial(c),
+                  maxCodePoints: 200,
+                )
+                : TextEditingController(text: _initial(c)),
   };
 
   String _initial(PlanningTableColumn c) {
@@ -581,6 +594,11 @@ class _RowEditorState extends State<_RowEditor> {
             actionLabel: 'Save',
             title: widget.title,
             onPressed: () {
+              // Any Save (a screen reader's too, with no touch): the words
+              // heard land first.
+              for (final c in _text.values) {
+                if (c is DictationTextEditingController) c.keepDictatedWords(DictationStopReason.submitted);
+              }
               final collected = _collect();
               if (collected != null) popPlanningSheet(context, collected);
             },
@@ -607,6 +625,7 @@ class _RowEditorState extends State<_RowEditor> {
                     switch (c.type) {
                       PlanningColumnType.text => AppTextFormField(
                         controller: _text[c.key],
+                        dictation: true,
                         label: c.label,
                         hintText: c.hint,
                         labelPadding: const EdgeInsets.only(left: Spacing.lg),
@@ -617,8 +636,11 @@ class _RowEditorState extends State<_RowEditor> {
                         inputFormatters: [CodePointLengthFormatter(200)],
                         onChanged: (_) => setState(() {}),
                       ),
+                      // Lined up with the text cells, which grow to 48dp
+                      // to hold the mic (dictation, plan 2026-12-03).
                       PlanningColumnType.number ||
-                      PlanningColumnType.money => AppTextFormField(
+                      PlanningColumnType.money => Consumer(
+                        builder: (context, ref, _) => AppTextFormField(
                         controller: _text[c.key],
                         keyboardType: const TextInputType.numberWithOptions(
                           decimal: true,
@@ -642,7 +664,10 @@ class _RowEditorState extends State<_RowEditor> {
                         // Room for an error line only while there is one.
                         height:
                             _error(c) == null
-                                ? FormTokens.compactFieldHeight
+                                ? (ref.watch(dictationMicShownProvider) ||
+                                        ref.watch(dictationMicPendingProvider)
+                                    ? kMinInteractiveDimension
+                                    : FormTokens.compactFieldHeight)
                                 : null,
                         errorText: _error(c),
                         suffixText:
@@ -650,6 +675,7 @@ class _RowEditorState extends State<_RowEditor> {
                                 ? widget.currency
                                 : null,
                         onChanged: (_) => setState(() {}),
+                        ),
                       ),
                       PlanningColumnType.check => SwitchListTile(
                         contentPadding: EdgeInsets.zero,

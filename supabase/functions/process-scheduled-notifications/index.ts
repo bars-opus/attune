@@ -113,6 +113,8 @@ function privacySafeData(metadata: Record<string, unknown>) {
     "match_id",
     // Planning deep link (poll and countdown pushes open the plan).
     "entry_id",
+    // Planning to-do reminder: the item to scroll to (an id, never its text).
+    "item_id",
     // Together event alarm deep link (Together spec §6.1).
     "event_id",
     // Spec 2 W3a (§3.13): the neutral Dating push's only data, {"route": "me"}.

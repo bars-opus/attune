@@ -312,9 +312,7 @@ void main() {
     await t.pump();
     final text =
         t
-            .widget<TextField>(
-              find.descendant(of: field, matching: find.byType(TextField)),
-            )
+            .widget<TextField>(find.descendant(of: find.descendant(of: field, matching: find.byType(TextField)), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text;
     expect(text.runes.length, 500);
@@ -324,9 +322,7 @@ void main() {
     await t.pump();
     expect(
       t
-          .widget<TextField>(
-            find.descendant(of: field, matching: find.byType(TextField)),
-          )
+          .widget<TextField>(find.descendant(of: find.descendant(of: field, matching: find.byType(TextField)), matching: find.byType(TextField), matchRoot: true))
           .controller!
           .text
           .runes

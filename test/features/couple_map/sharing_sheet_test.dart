@@ -1,6 +1,7 @@
 import 'dart:async';
 
 // test/features/couple_map/sharing_sheet_test.dart
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/features/couple_map/data/couple_map_local_store.dart';
 import 'package:attune/features/couple_map/presentation/providers/story_places_providers.dart';
 import 'package:attune/features/couple_map/presentation/widgets/sharing_sheet.dart';
@@ -339,7 +340,7 @@ void main() {
       await t.tap(find.text('Remove all my places'));
       await t.tap(find.text('Remove all my places'), warnIfMissed: false);
       await t.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(ConfirmationDialog), findsOneWidget);
       expect(find.text('Remove all your places?'), findsOneWidget);
       expect(find.text('Your stories stay.'), findsOneWidget);
     },

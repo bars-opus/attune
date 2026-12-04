@@ -1,3 +1,10 @@
+import 'dart:async';
+
+import 'package:attune/core/dictation/dictation_machine.dart'
+    show DictationStopReason;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
+import 'package:attune/core/dictation/widgets/dictation_field_mic.dart';
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -16,6 +23,7 @@ import '../../data/planning_models.dart';
 import '../../domain/code_point_limit.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
+import 'planning_doc_scope.dart';
 
 class ChecklistBlockView extends ConsumerStatefulWidget {
   const ChecklistBlockView({
@@ -24,10 +32,15 @@ class ChecklistBlockView extends ConsumerStatefulWidget {
     required this.block,
     required this.members,
     this.menu,
+    this.highlightItemId,
   });
   final PlanningEntryArgs args;
   final PlanningBlock block;
   final List<PlanningMember> members;
+
+  /// The item the plan was opened at: keyed so the page can scroll to it,
+  /// and tinted for a moment.
+  final String? highlightItemId;
 
   /// The block's options menu, shown at the end of the heading row so the
   /// items below get the full width.
@@ -38,9 +51,22 @@ class ChecklistBlockView extends ConsumerStatefulWidget {
 }
 
 class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
-  final _add = TextEditingController();
+  // A mic at the end of "Add item" (dictation, plan 2026-12-03).
+  final _add = DictationTextEditingController(maxCodePoints: 500);
   final _addFocus = FocusNode();
+  final _addScroll = ScrollController();
   bool _showDone = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _add.dictationFocusNode = _addFocus;
+    // Leaving the field keeps the words heard so far.
+    _addFocus.addListener(() {
+      if (!_addFocus.hasFocus) _add.keepDictatedWords();
+    });
+    _add.addListener(() => followDictatedWords(context, _add, _addScroll));
+  }
 
   PlanningEntryController get _ctl =>
       ref.read(planningEntryProvider(widget.args).notifier);
@@ -49,6 +75,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
   void dispose() {
     _add.dispose();
     _addFocus.dispose();
+    _addScroll.dispose();
     super.dispose();
   }
 
@@ -137,7 +164,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         await _delete(item);
         return false;
       },
-      child: Row(
+      child: _highlighted(item, Row(
         children: [
           Semantics(
             container: true,
@@ -148,9 +175,9 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
               value: item.isChecked,
               materialTapTargetSize: MaterialTapTargetSize.padded,
               onChanged:
-                  (v) => _guard(
+                  withSelectionHaptic((v) => _guard(
                     () => _ctl.setChecked(widget.block.id, item, v ?? false),
-                  ),
+                  )),
             ),
           ),
           Expanded(
@@ -200,12 +227,30 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
               ),
             ),
         ],
-      ),
+      )),
+    );
+  }
+
+  /// The item the plan was opened at: keyed for the page's reveal and
+  /// tinted for a moment. Every other row as it is.
+  ///
+  /// Only the open (unticked) row: while a tick or an untick animates, the
+  /// leaving copy and the new copy are both in the tree, and one GlobalKey
+  /// can't be in two places.
+  Widget _highlighted(PlanningItem item, Widget row) {
+    if (item.id != widget.highlightItemId || item.isChecked) return row;
+    final doc = PlanningDocScope.read(context);
+    if (doc == null) return _PlanningItemHighlight(tinted: true, child: row);
+    return KeyedSubtree(
+      key: doc.keyForItem(item.id),
+      // Tinted the first time it is shown, not again when the lazy list rebuilds it.
+      child: _PlanningItemHighlight(tinted: doc.tintOnce(item.id), child: row),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final mic = dictationFieldSuffix(ref, _add);
     final open = [
       for (final i in widget.block.items)
         if (!i.isChecked) i,
@@ -264,18 +309,34 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         // Items grow in, fold away when ticked or deleted, and glide back on Undo.
         AnimatedKeyedColumn(children: rows),
         const Gap(Spacing.md),
-        TextField(
-          controller: _add,
-          focusNode: _addFocus,
-          inputFormatters: [CodePointLengthFormatter(500)],
-          textInputAction: TextInputAction.done,
-          decoration: const InputDecoration(
-            hintText: 'Add item',
-            prefixIcon: Icon(Icons.add_rounded),
-            counterText: '',
-            border: InputBorder.none,
-          ),
-          onSubmitted: (_) => _submit(),
+        ListenableBuilder(
+          listenable: _add,
+          builder: (context, _) {
+            return TextField(
+              controller: _add,
+              focusNode: _addFocus,
+              scrollController: _addScroll,
+              inputFormatters: [CodePointLengthFormatter(500)],
+              textInputAction: TextInputAction.done,
+              // Dictation: a touch elsewhere or inside keeps the words; the
+              // caret waits until they land.
+              onTap: mic == null ? null : _add.onTapInsideWhileDictating,
+              onTapOutside:
+                  _add.isDictating ? _add.onTapOutsideWhileDictating : null,
+              showCursor: _add.dictationPreview.isNotEmpty ? false : null,
+              decoration: InputDecoration(
+                hintText: _add.hintWhileDictating('Add item'),
+                prefixIcon: const Icon(Icons.add_rounded),
+                suffixIcon: mic,
+                counterText: '',
+                border: InputBorder.none,
+              ),
+              onSubmitted: (_) {
+                _add.keepDictatedWords(DictationStopReason.submitted);
+                _submit();
+              },
+            );
+          },
         ),
         if (done.isNotEmpty)
           Align(
@@ -307,7 +368,11 @@ class _ItemEditor extends StatefulWidget {
 }
 
 class _ItemEditorState extends State<_ItemEditor> {
-  late final _text = TextEditingController(text: widget.item.text);
+  // A mic in the item (dictation, plan 2026-12-03); none in Section.
+  late final _text = DictationTextEditingController(
+    text: widget.item.text,
+    maxCodePoints: 500,
+  );
   late final _section = TextEditingController(text: widget.item.section ?? '');
   late String? _assignee = widget.item.assignedTo;
   late DateTime? _due = widget.item.dueDate;
@@ -323,6 +388,9 @@ class _ItemEditorState extends State<_ItemEditor> {
   }
 
   void _done() {
+    // Any Save (a screen reader's too, with no touch): the words heard land
+    // first.
+    _text.keepDictatedWords(DictationStopReason.submitted);
     final text = _text.text.trim();
     if (text.isEmpty) {
       setState(() => _tried = true);
@@ -370,6 +438,7 @@ class _ItemEditorState extends State<_ItemEditor> {
                   children: [
                     AppTextFormField(
                       controller: _text,
+                      dictation: true,
                       label: 'Item',
                       hintText: 'Milk',
                       labelColor: labelColor,
@@ -449,6 +518,56 @@ class _ItemEditorState extends State<_ItemEditor> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A row's primary-container tint (alpha 0.35) that fades to nothing 2 s
+/// after it appears; with reduce motion it goes at once, without fading.
+class _PlanningItemHighlight extends StatefulWidget {
+  const _PlanningItemHighlight({required this.tinted, required this.child});
+
+  /// False: shown plain (already tinted once on this page).
+  final bool tinted;
+  final Widget child;
+
+  @override
+  State<_PlanningItemHighlight> createState() => _PlanningItemHighlightState();
+}
+
+class _PlanningItemHighlightState extends State<_PlanningItemHighlight> {
+  late bool _on = widget.tinted;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_on) return;
+    _timer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _on = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AnimatedContainer(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 600),
+      decoration: BoxDecoration(
+        color: _on
+            ? scheme.primaryContainer.withValues(alpha: 0.35)
+            : scheme.primaryContainer.withValues(alpha: 0),
+        borderRadius: BorderRadius.circular(BorderRadiusTokens.sm),
+      ),
+      child: widget.child,
     );
   }
 }

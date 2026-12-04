@@ -192,7 +192,7 @@ void main() {
           ),
         );
     Rect lens() => tester.getRect(
-          find.descendant(of: find.byType(LiquidLensRow), matching: find.byType(LiquidGlass)),
+          find.byKey(lensKey),
         );
 
     await tester.pumpWidget(bar(0));

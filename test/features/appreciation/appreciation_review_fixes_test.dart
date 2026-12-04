@@ -1,4 +1,5 @@
 // Spec 7 final review M-8, M-9, M-11.
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
 import 'package:attune/features/appreciation/presentation/appreciation_jar_screen.dart';
 import 'package:attune/features/appreciation/presentation/appreciation_sheet.dart';
@@ -45,7 +46,8 @@ void main() {
 
   testWidgets('the field says what it is for (M-8)', (t) async {
     await t.pumpWidget(_app(const Scaffold(body: AppreciationSheet(relationshipId: 'r1', offerThankful: false)), _Fake([])));
-    expect(t.widget<TextField>(find.byType(TextField)).decoration?.labelText, 'What you noticed');
+    expect(t.widget<AppTextFormField>(find.byType(AppTextFormField)).semanticsLabel, 'What you noticed');
+    expect(find.text('What you noticed'), findsOneWidget);
   });
 
   testWidgets('removing offers an undo that keeps it again (M-9, M-11)', (t) async {

@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/search_text_field.dart';
 // Spec 2 W3b (§3.2 D3, §3.15 D3): a searchable, labelled picker sheet.
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
@@ -68,13 +69,11 @@ class _PickerState<T> extends State<_Picker<T>> {
             if (widget.items.length > 6)
               Padding(
                 padding: const EdgeInsets.all(Spacing.md),
-                child: TextField(
+                child: SearchFormField(
                   // Final fix (M-12): a faith or a place searched for is not
                   // learnt by the keyboard either.
-                  enableSuggestions: false,
-                  autocorrect: false,
-                  enableIMEPersonalizedLearning: false,
-                  decoration: InputDecoration(labelText: loc.dating_search),
+                  privateKeyboard: true,
+                  hintText: loc.dating_search,
                   onChanged: (q) => setState(() => _query = q),
                 ),
               ),

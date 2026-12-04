@@ -11,6 +11,7 @@
 // only where settings offers Pause (R-41), "paused" only for a paused
 // answer, and a restricted, held or unread home never reads "set it up
 // again" (I-1, I-2).
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
@@ -172,9 +173,9 @@ class _DatingLeaveScreenState extends ConsumerState<DatingLeaveScreen> {
                     title: Text(loc.dating_leaveKeepList),
                     value: _keepList,
                     onChanged:
-                        _busy
+                        withSelectionHaptic(_busy
                             ? null
-                            : (v) => setState(() => _keepList = v ?? false),
+                            : (v) => setState(() => _keepList = v ?? false)),
                   ),
                   // Offline, the line above already says why it failed.
                   if (error != null &&

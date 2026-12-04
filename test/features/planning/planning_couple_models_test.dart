@@ -73,11 +73,12 @@ void main() {
     await repo.votePoll('o1', vote: true);
     final locked = await repo.lockPoll('p', 'o1');
     await repo.setTimezone('r1', 'Africa/Accra');
-    final gallery = await repo.listGallery();
+    final gallery = await repo.listGallery('r1');
     await repo.createCategoryFromGallery(id: 'c9', relationshipId: 'r1', key: 'next_visit');
     expect(await repo.timezoneOffsetMinutes('Asia/Makassar'), 480);
     expect(locked.type, PlanningBlockType.date);
     expect(gallery.single.name, 'Next visit');
+    expect(g.callsTo('list_planning_gallery').single, {'p_relationship_id': 'r1'});
     expect(g.callsTo('vote_planning_poll').single, {'p_item_id': 'o1', 'p_vote': true});
     expect(g.callsTo('lock_planning_poll').single, {'p_block_id': 'p', 'p_item_id': 'o1'});
     expect(g.callsTo('set_planning_timezone').single, {'p_relationship_id': 'r1', 'p_timezone': 'Africa/Accra'});

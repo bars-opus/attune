@@ -94,6 +94,8 @@ class DocumentationRegistry {
     'supportResourcesV2': ['support_resources_v2'],
     // Spec 1 W9b: the content filter, the support link, the at-risk reason.
     'opinionsSafety': ['opinions_safety_v1'],
+    // Dictation (plan 2026-12-03).
+    'dictation': ['dictation'],
   };
 
   static bool passageVisible(String passageId, Set<String> enabledFlags) =>

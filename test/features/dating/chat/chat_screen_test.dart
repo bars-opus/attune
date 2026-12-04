@@ -297,9 +297,7 @@ void main() {
       expect(find.text('Yaw, 31'), findsOneWidget);
       expect(
         t
-            .widget<TextField>(
-              find.byKey(const ValueKey('dating_chat_composer')),
-            )
+            .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('dating_chat_composer')), matching: find.byType(TextField), matchRoot: true))
             .controller!
             .text,
         isEmpty,

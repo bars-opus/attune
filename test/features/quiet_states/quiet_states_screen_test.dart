@@ -15,6 +15,8 @@ class _Fake extends QuietStateService {
   _Fake(this.state);
   QuietState? state;
   final calls = <String>[];
+  // Settings audit: End now can fail.
+  bool failEnd = false;
 
   @override
   Future<QuietState?> mine() async => state;
@@ -32,6 +34,7 @@ class _Fake extends QuietStateService {
   @override
   Future<void> end() async {
     calls.add('end');
+    if (failEnd) throw StateError('offline');
     state = null;
   }
 
@@ -126,6 +129,25 @@ void main() {
     await t.pumpAndSettle();
     expect(fake.calls, ['end']);
     expect(find.text('End now'), findsNothing);
+  });
+
+  // Settings audit: a failed End now is said calmly, never an uncaught
+  // error.
+  testWidgets('End now fails: a calm line, and it stays on', (t) async {
+    final (fake, _) = await _pump(
+      t,
+      QuietState(
+        kind: QuietKind.loss,
+        until: DateTime.utc(2026, 10, 30),
+        lineOffered: true,
+      ),
+    );
+    fake.failEnd = true;
+    await tapInReach(t, find.text('End now'));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    expect(find.text("Couldn't change it. Try again."), findsOneWidget);
+    expect(find.text('End now'), findsOneWidget);
   });
 
   test('loading and a failed read both count as quiet (plan review M2)', () async {

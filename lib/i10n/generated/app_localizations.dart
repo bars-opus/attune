@@ -211,71 +211,59 @@ abstract class AppLocalizations {
   /// **'Version'**
   String get appInfoVersion;
 
-  /// No description provided for @appInfoReleased.
-  ///
-  /// In en, this message translates to:
-  /// **'Released'**
-  String get appInfoReleased;
-
-  /// No description provided for @appInfoPackageName.
-  ///
-  /// In en, this message translates to:
-  /// **'Package Name'**
-  String get appInfoPackageName;
-
-  /// No description provided for @appInfoDeveloper.
-  ///
-  /// In en, this message translates to:
-  /// **'Developer Name'**
-  String get appInfoDeveloper;
-
   /// No description provided for @appInfoSupportEmail.
   ///
   /// In en, this message translates to:
-  /// **'Support Email'**
+  /// **'Support email'**
   String get appInfoSupportEmail;
 
-  /// No description provided for @appInfoTechnicalDetails.
+  /// About Attune: one line on what the app is, under its name.
   ///
   /// In en, this message translates to:
-  /// **'Technical Details'**
-  String get appInfoTechnicalDetails;
+  /// **'Love, dating and you, in one calm place.'**
+  String get appInfoAbout;
 
-  /// No description provided for @appInfoBundleID.
+  /// No description provided for @appInfoVersionCopied.
   ///
   /// In en, this message translates to:
-  /// **'Bundle ID'**
-  String get appInfoBundleID;
+  /// **'Version copied'**
+  String get appInfoVersionCopied;
 
-  /// No description provided for @appInfoBuildVersion.
+  /// No description provided for @appInfoCopyVersionHint.
   ///
   /// In en, this message translates to:
-  /// **'Build Version'**
-  String get appInfoBuildVersion;
+  /// **'Copies it, for a message to support'**
+  String get appInfoCopyVersionHint;
 
-  /// No description provided for @appInfoBuildNumber.
+  /// No description provided for @appInfoWhy.
   ///
   /// In en, this message translates to:
-  /// **'Build Number'**
-  String get appInfoBuildNumber;
+  /// **'Why Attune'**
+  String get appInfoWhy;
 
-  /// No description provided for @appInfoReleaseDate.
+  /// No description provided for @appInfoWhySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Release Date'**
-  String get appInfoReleaseDate;
+  /// **'What we are building, and why'**
+  String get appInfoWhySubtitle;
 
-  /// No description provided for @appInfoAppSize.
+  /// No description provided for @appInfoWebsite.
   ///
   /// In en, this message translates to:
-  /// **'App Size'**
-  String get appInfoAppSize;
+  /// **'Website'**
+  String get appInfoWebsite;
 
-  /// App overview description with dynamic app name
+  /// No description provided for @appInfoLicences.
   ///
   /// In en, this message translates to:
-  /// **'{appName} is a modern mobile application built with robust security and functionality, designed to provide an exceptional user experience with clean architecture and performance optimization.'**
-  String appInfoOverview(String appName);
+  /// **'Open-source licences'**
+  String get appInfoLicences;
+
+  /// No description provided for @appInfoLicencesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The software Attune is built with'**
+  String get appInfoLicencesSubtitle;
 
   /// Intro screen title with app name placeholder
   ///
@@ -1084,20 +1072,8 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsItemSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Manage push and email notifications'**
+  /// **'Chat, to-dos and goal nudges'**
   String get notificationsItemSubtitle;
-
-  /// No description provided for @blockedItemTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Blocked Accounts'**
-  String get blockedItemTitle;
-
-  /// No description provided for @blockedItemSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Accounts you have blocked'**
-  String get blockedItemSubtitle;
 
   /// No description provided for @mutedItemTitle.
   ///
@@ -1210,13 +1186,13 @@ abstract class AppLocalizations {
   /// No description provided for @helpItemTitle.
   ///
   /// In en, this message translates to:
-  /// **'Contact Support'**
+  /// **'Help'**
   String get helpItemTitle;
 
   /// No description provided for @helpItemSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Get help with the app'**
+  /// **'Answers, and how to reach us'**
   String get helpItemSubtitle;
 
   /// No description provided for @feedbackItemTitle.
@@ -1252,7 +1228,7 @@ abstract class AppLocalizations {
   /// No description provided for @appInfoItemSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Technical information'**
+  /// **'Version, links and licences'**
   String get appInfoItemSubtitle;
 
   /// No description provided for @legalSectionTitle.
@@ -1338,6 +1314,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out of your account'**
   String get logoutItemSubtitle;
+
+  /// No description provided for @logoutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign you out. Check your connection and try again.'**
+  String get logoutFailed;
 
   /// No description provided for @loadingDefaultMessage.
   ///
@@ -1531,24 +1513,6 @@ abstract class AppLocalizations {
   /// **'Contact support'**
   String get errorContactSupport;
 
-  /// No description provided for @eulaTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'End User License Agreement'**
-  String get eulaTitle;
-
-  /// EULA content with app name and support email placeholders
-  ///
-  /// In en, this message translates to:
-  /// **'This End User License Agreement (\"EULA\") is a legal agreement between you and Bars Opus, Ltd. for {appName}.\n\nBy installing, accessing, or using {appName}, you agree to be bound by the terms of this EULA. {appName} is licensed, not sold, to you for use only under the terms of this license. Bars Opus, Ltd. reserves all rights not expressly granted to you in this EULA.\n\nYou may not modify, reverse engineer, decompile, or disassemble {appName}. This license is valid until terminated by you or Bars Opus, Ltd. Your rights under this license will terminate automatically without notice if you fail to comply with any term(s).\n\nAll intellectual property rights in and to {appName} are owned by Bars Opus, Ltd. This EULA is governed by the laws of England and Wales.\n\nFor questions about this EULA, please contact: {supportEmail}.'**
-  String eulaContent(String appName, String supportEmail);
-
-  /// No description provided for @eulaFooter.
-  ///
-  /// In en, this message translates to:
-  /// **'By agreeing, you acknowledge that you have read and understood this End User License Agreement.'**
-  String get eulaFooter;
-
   /// No description provided for @privacyPolicyTitle.
   ///
   /// In en, this message translates to:
@@ -1573,29 +1537,17 @@ abstract class AppLocalizations {
   /// **'Terms of Service'**
   String get termsTitle;
 
+  /// Settings legal list: the child safety standards page on the Attune website.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Safety Standards'**
+  String get childSafetyTitle;
+
   /// Terms of service content with app name and support email
   ///
   /// In en, this message translates to:
   /// **'These Terms of Service (\"Terms\") govern your access to and use of {appName}. By accessing or using {appName}, you agree to be bound by these Terms.\n\nYou must be at least 13 years old to use {appName}. You are responsible for safeguarding your account credentials and for all activities under your account. You may not use {appName} for any illegal or unauthorized purpose.\n\nWe reserve the right to modify, suspend, or discontinue {appName} at any time. All content included in {appName} is the property of Bars Opus, Ltd. or its licensors.\n\nWe may terminate or suspend your access to {appName} immediately if you violate these Terms. These Terms shall be governed by and construed in accordance with the laws of England and Wales.\n\nFor any questions about these Terms, please contact us at {supportEmail}.'**
   String termsContent(String appName, String supportEmail);
-
-  /// No description provided for @dataSharingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Data Sharing Agreement'**
-  String get dataSharingTitle;
-
-  /// Data sharing content with app name placeholder
-  ///
-  /// In en, this message translates to:
-  /// **'This Data Sharing Agreement outlines how your information may be shared when you use {appName} social features.\n\nWhen you connect with friends on {appName}, certain activity data may be visible to them. Shared activity data may include workout duration, calories burned, exercise minutes, and achievement badges. Your profile information (display name and profile picture) is visible to friends you connect with.\n\nYour email address and contact information remain private and are never shared with other users. You control what data is shared through your {appName} privacy settings. You can revoke sharing permissions at any time in the app settings.\n\nData shared with friends is encrypted during transmission and storage. We retain shared data only as long as necessary to provide the sharing functionality. Third-party integrations may have their own data sharing practices, which we recommend reviewing.'**
-  String dataSharingContent(String appName);
-
-  /// Data sharing footer with app name placeholder
-  ///
-  /// In en, this message translates to:
-  /// **'Data sharing in {appName} helps create a supportive community while respecting your privacy choices.'**
-  String dataSharingFooter(String appName);
 
   /// No description provided for @dashboardTitle.
   ///
@@ -4291,6 +4243,48 @@ abstract class AppLocalizations {
   /// **'When should we remind you?'**
   String get flow_reminderSheetTitle;
 
+  /// No description provided for @flow_reminderSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get flow_reminderSwitch;
+
+  /// No description provided for @flow_reminderDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get flow_reminderDays;
+
+  /// No description provided for @flow_reminderEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get flow_reminderEveryDay;
+
+  /// No description provided for @flow_reminderWeekdaysAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get flow_reminderWeekdaysAll;
+
+  /// No description provided for @flow_reminderWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends'**
+  String get flow_reminderWeekends;
+
+  /// No description provided for @flow_reminderPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get flow_reminderPickDay;
+
+  /// No description provided for @flow_reminderTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} - {end}'**
+  String flow_reminderTimeHint(String start, String end);
+
   /// No description provided for @flow_reminderDay.
   ///
   /// In en, this message translates to:
@@ -4921,11 +4915,17 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get aboutUs_save;
 
-  /// No description provided for @aboutUs_moreAbout.
+  /// A single About us question saving the answer just given (no Save button).
   ///
   /// In en, this message translates to:
-  /// **'More about this'**
-  String get aboutUs_moreAbout;
+  /// **'Saving…'**
+  String get aboutUs_saving;
+
+  /// A single About us question's answer has been saved; shown briefly with a check and announced once.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get aboutUs_saved;
 
   /// No description provided for @aboutUs_moreAboutBody.
   ///
@@ -4948,7 +4948,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUs_stageQuestion.
   ///
   /// In en, this message translates to:
-  /// **'How would you describe where you two are?'**
+  /// **'What best describes you two right now?'**
   String get aboutUs_stageQuestion;
 
   /// No description provided for @aboutUs_stageDating.
@@ -4993,28 +4993,16 @@ abstract class AppLocalizations {
   /// **'In your own words'**
   String get aboutUs_stageWordsLabel;
 
-  /// No description provided for @aboutUs_stageWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'So what Attune suggests fits you two. Either of you can change this. It\'s never used to score or type you.'**
-  String get aboutUs_stageWhy;
-
   /// No description provided for @aboutUs_sinceQuestion.
   ///
   /// In en, this message translates to:
   /// **'When did you two get together?'**
   String get aboutUs_sinceQuestion;
 
-  /// No description provided for @aboutUs_sinceHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Use whichever date feels right to {couple}.'**
-  String aboutUs_sinceHelper(String couple);
-
   /// No description provided for @aboutUs_sinceWhy.
   ///
   /// In en, this message translates to:
-  /// **'So we can remember your anniversary with you, if you\'d like.'**
+  /// **'So we can remember your anniversary. If you\'re not sure of the exact date, pick one close to something memorable from that time.'**
   String get aboutUs_sinceWhy;
 
   /// No description provided for @aboutUs_monthLabel.
@@ -5053,17 +5041,113 @@ abstract class AppLocalizations {
   /// **'Not sure'**
   String get aboutUs_notSure;
 
-  /// No description provided for @aboutUs_sinceAddDay.
+  /// No description provided for @aboutUs_sinceChoose.
   ///
   /// In en, this message translates to:
-  /// **'Add the day'**
-  String get aboutUs_sinceAddDay;
+  /// **'Choose a date'**
+  String get aboutUs_sinceChoose;
 
-  /// No description provided for @aboutUs_sinceNoMonth.
+  /// No description provided for @aboutUs_togetherYears.
   ///
   /// In en, this message translates to:
-  /// **'Not sure of the month'**
-  String get aboutUs_sinceNoMonth;
+  /// **'{n, plural, =1{1 year} other{{n} years}}'**
+  String aboutUs_togetherYears(int n);
+
+  /// No description provided for @aboutUs_togetherMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 month} other{{n} months}}'**
+  String aboutUs_togetherMonths(int n);
+
+  /// No description provided for @aboutUs_togetherDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String aboutUs_togetherDays(int n);
+
+  /// No description provided for @aboutUs_togetherToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting today'**
+  String get aboutUs_togetherToday;
+
+  /// No description provided for @aboutUs_anniversaryIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next anniversary is in {span}'**
+  String aboutUs_anniversaryIn(String span);
+
+  /// No description provided for @aboutUs_anniversaryIsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Your anniversary is today'**
+  String get aboutUs_anniversaryIsToday;
+
+  /// No description provided for @aboutUs_stageCheerDating.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting to know each other is its own adventure.'**
+  String get aboutUs_stageCheerDating;
+
+  /// No description provided for @aboutUs_stageCheerEngaged.
+  ///
+  /// In en, this message translates to:
+  /// **'A promise made. Here\'s to the road ahead.'**
+  String get aboutUs_stageCheerEngaged;
+
+  /// No description provided for @aboutUs_stageCheerMarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Two lives, one story. Here\'s to every chapter.'**
+  String get aboutUs_stageCheerMarried;
+
+  /// No description provided for @aboutUs_stageCheerOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Every relationship is its own story. Yours is too.'**
+  String get aboutUs_stageCheerOther;
+
+  /// No description provided for @aboutUs_livingCheerTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing a home, and all the everyday moments in it.'**
+  String get aboutUs_livingCheerTogether;
+
+  /// No description provided for @aboutUs_livingCheerNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Close by, with a little space of your own.'**
+  String get aboutUs_livingCheerNearby;
+
+  /// No description provided for @aboutUs_livingCheerFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles apart, and still close.'**
+  String get aboutUs_livingCheerFar;
+
+  /// No description provided for @aboutUs_cheerNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Every story starts somewhere. Here\'s to yours.'**
+  String get aboutUs_cheerNew;
+
+  /// No description provided for @aboutUs_cheerYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Look how far you\'ve come together.'**
+  String get aboutUs_cheerYears;
+
+  /// No description provided for @aboutUs_cheerFive.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of choosing each other.'**
+  String get aboutUs_cheerFive;
+
+  /// No description provided for @aboutUs_cheerDecade.
+  ///
+  /// In en, this message translates to:
+  /// **'A decade and more. That\'s something to celebrate.'**
+  String get aboutUs_cheerDecade;
 
   /// No description provided for @aboutUs_sinceSuggestions.
   ///
@@ -5152,7 +5236,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUs_livingQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Where do you two live?'**
+  /// **'How do you two live?'**
   String get aboutUs_livingQuestion;
 
   /// No description provided for @aboutUs_livingTogether.
@@ -5209,42 +5293,6 @@ abstract class AppLocalizations {
   /// **'Prefer not to say'**
   String get aboutUs_childrenPreferNot;
 
-  /// No description provided for @aboutUs_childrenAges.
-  ///
-  /// In en, this message translates to:
-  /// **'Their ages (optional)'**
-  String get aboutUs_childrenAges;
-
-  /// No description provided for @aboutUs_bandUnder2.
-  ///
-  /// In en, this message translates to:
-  /// **'Under 2'**
-  String get aboutUs_bandUnder2;
-
-  /// No description provided for @aboutUs_band2to5.
-  ///
-  /// In en, this message translates to:
-  /// **'2–5'**
-  String get aboutUs_band2to5;
-
-  /// No description provided for @aboutUs_band6to12.
-  ///
-  /// In en, this message translates to:
-  /// **'6–12'**
-  String get aboutUs_band6to12;
-
-  /// No description provided for @aboutUs_band13to17.
-  ///
-  /// In en, this message translates to:
-  /// **'13–17'**
-  String get aboutUs_band13to17;
-
-  /// No description provided for @aboutUs_band18plus.
-  ///
-  /// In en, this message translates to:
-  /// **'18+'**
-  String get aboutUs_band18plus;
-
   /// No description provided for @aboutUs_childrenWhy.
   ///
   /// In en, this message translates to:
@@ -5254,14 +5302,14 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUs_anniversaryQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Remember your anniversary?'**
+  /// **'Should we remind you of your anniversary?'**
   String get aboutUs_anniversaryQuestion;
 
-  /// No description provided for @aboutUs_anniversaryNo.
+  /// No description provided for @aboutUs_anniversarySwitch.
   ///
   /// In en, this message translates to:
-  /// **'No, thanks'**
-  String get aboutUs_anniversaryNo;
+  /// **'Remind us'**
+  String get aboutUs_anniversarySwitch;
 
   /// No description provided for @aboutUs_anniversaryTogether.
   ///
@@ -5296,19 +5344,19 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUs_rowStage.
   ///
   /// In en, this message translates to:
-  /// **'Where you are'**
+  /// **'Your relationship'**
   String get aboutUs_rowStage;
 
   /// No description provided for @aboutUs_rowCeremonies.
   ///
   /// In en, this message translates to:
-  /// **'Ceremonies'**
+  /// **'Your ceremonies'**
   String get aboutUs_rowCeremonies;
 
   /// No description provided for @aboutUs_rowLiving.
   ///
   /// In en, this message translates to:
-  /// **'Where you live'**
+  /// **'How you live'**
   String get aboutUs_rowLiving;
 
   /// No description provided for @aboutUs_rowChildren.
@@ -5320,7 +5368,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUs_rowAnniversary.
   ///
   /// In en, this message translates to:
-  /// **'Anniversary'**
+  /// **'Anniversary reminder'**
   String get aboutUs_rowAnniversary;
 
   /// No description provided for @aboutUs_notAnswered.
@@ -5328,12 +5376,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not answered yet'**
   String get aboutUs_notAnswered;
-
-  /// No description provided for @aboutUs_childrenYesBands.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes ({bands})'**
-  String aboutUs_childrenYesBands(String bands);
 
   /// No description provided for @aboutUs_anniversaryOff.
   ///
@@ -5404,7 +5446,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutUs_errorAnniversaryNeedsDay.
   ///
   /// In en, this message translates to:
-  /// **'Your anniversary reminder needs the full date. Add the day, or turn the reminder off first.'**
+  /// **'Your anniversary reminder needs the full date. Choose the day, or turn the reminder off first.'**
   String get aboutUs_errorAnniversaryNeedsDay;
 
   /// No description provided for @aboutUs_errorReadOnly.
@@ -5436,6 +5478,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A few easy questions about you two. Skip any of them. Your partner sees your answers after joining.'**
   String get aboutUs_cardBodyUnnamed;
+
+  /// Journal onboarding: the empty couple chat's About us card, once the couple has chosen a name. {couple} is that name (coupleNameProvider); without one, aboutUs_chatCardBodyUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'A few quick answers so plans, reminders and ideas fit {couple}.'**
+  String aboutUs_chatCardBody(String couple);
+
+  /// No description provided for @aboutUs_chatCardBodyUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'A few quick answers so plans, reminders and ideas fit your relationship.'**
+  String get aboutUs_chatCardBodyUnnamed;
+
+  /// No description provided for @aboutUs_chatCardHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. About us stays in Settings, under Your relationship.'**
+  String get aboutUs_chatCardHidden;
 
   /// No description provided for @aboutUs_settingsSubtitle.
   ///
@@ -5472,12 +5532,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn it off'**
   String get aboutUs_reminderStopOff;
-
-  /// No description provided for @aboutUs_sinceHelperUnnamed.
-  ///
-  /// In en, this message translates to:
-  /// **'Use whichever date feels right.'**
-  String get aboutUs_sinceHelperUnnamed;
 
   /// No description provided for @aboutUs_reminderOffline.
   ///
@@ -5683,6 +5737,12 @@ abstract class AppLocalizations {
   /// **'What did you see?'**
   String get support_childReportDetails;
 
+  /// Child safety report: copying the material is itself illegal; the team finds it from where it was (owner 2026-12-02).
+  ///
+  /// In en, this message translates to:
+  /// **'Please don\'t screenshot, save or forward anything you saw. Tell us where it is, and we\'ll find it.'**
+  String get support_childReportNoScreenshot;
+
   /// No description provided for @support_childReportCount.
   ///
   /// In en, this message translates to:
@@ -5754,6 +5814,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quick exit'**
   String get support_quickExit;
+
+  /// No description provided for @support_quickExitHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How exit now works'**
+  String get support_quickExitHowTitle;
+
+  /// Under the Exit now card on Find support: what quick exit does (owner 2026-12-02).
+  ///
+  /// In en, this message translates to:
+  /// **'Attune is covered at once. Behind the cover it clears what it keeps on this phone: the home-screen widget and lock-screen plan, saved map tiles and pins, and story pictures. The next time Attune opens, it asks for your Safety PIN if you have set one. On Android, Attune also closes. On an iPhone, swipe up to leave.'**
+  String get support_quickExitHow;
 
   /// No description provided for @support_quickExitBody.
   ///
@@ -6180,6 +6252,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your entries are saved and stay private to you.'**
   String get journal_supportPatternsAwayBody;
+
+  /// Journal onboarding Spec 3 (plan 2026-12-03-journal-onboarding): the personal journal's first open asks this once per account. Read with each answer as one sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like this journal for?'**
+  String get journalPurpose_title;
+
+  /// Journal onboarding Spec 3: under journalPurpose_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first entry will start with a question that fits. Nothing here is shared.'**
+  String get journalPurpose_hint;
+
+  /// Journal onboarding Spec 3: an answer to journalPurpose_title.
+  ///
+  /// In en, this message translates to:
+  /// **'To understand myself'**
+  String get journalPurpose_understand;
+
+  /// Journal onboarding Spec 3: an answer to journalPurpose_title.
+  ///
+  /// In en, this message translates to:
+  /// **'To work through something'**
+  String get journalPurpose_workThrough;
+
+  /// Journal onboarding Spec 3: an answer to journalPurpose_title.
+  ///
+  /// In en, this message translates to:
+  /// **'To notice my patterns'**
+  String get journalPurpose_patterns;
+
+  /// Journal onboarding Spec 3: skips journalPurpose_title; it is not asked again.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get journalPurpose_skip;
+
+  /// Journal onboarding Spec 3: the personal journal's Patterns tab card, while there aren't enough entries for patterns. Private to the writer.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you\'re starting'**
+  String get journalStart_title;
+
+  /// Journal onboarding Spec 3: under journalStart_title when no quiz is finished yet.
+  ///
+  /// In en, this message translates to:
+  /// **'A short quiz can give your patterns a place to start. It\'s up to you.'**
+  String get journalStart_bodyNone;
+
+  /// Journal onboarding Spec 3: under journalStart_title when a quiz is finished. No privacy claim: a What feels loving result may have been shared with a partner.
+  ///
+  /// In en, this message translates to:
+  /// **'From your quizzes.'**
+  String get journalStart_bodySome;
+
+  /// Journal onboarding Spec 3: opens the What feels loving quiz (the quiz's own name).
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving'**
+  String get journalStart_lovingOffer;
+
+  /// Journal onboarding Spec 3: under journalStart_lovingOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Five ratings, under a minute'**
+  String get journalStart_lovingOfferHint;
+
+  /// Journal onboarding Spec 3: opens the attachment quiz (the quiz's own name).
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment style'**
+  String get journalStart_attachmentOffer;
+
+  /// Journal onboarding Spec 3: under journalStart_attachmentOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'25 questions, about 5 minutes'**
+  String get journalStart_attachmentOfferHint;
+
+  /// Journal onboarding Spec 3: the writer's own What feels loving, as a private insight. {ways} is the ways that help a lot, e.g. 'words and time together'. Never mentions a partner.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving to you: {ways}.'**
+  String journalStart_lovingLine(String ways);
+
+  /// Journal onboarding Spec 3: as journalStart_lovingLine when nothing helps a lot; {ways} is what helps a little.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving to you, a little: {ways}.'**
+  String journalStart_lovingLineLittle(String ways);
+
+  /// Journal onboarding Spec 3: the writer's own attachment result, as a private insight. {sentence} is the first sentence of the result's own words, starting lower case, e.g. 'you approach relationships from a place of groundedness.'. Never a type label, never a partner.
+  ///
+  /// In en, this message translates to:
+  /// **'How you tend to connect: {sentence}'**
+  String journalStart_attachmentLine(String sentence);
+
+  /// Journal onboarding Spec 3: opens the finished quiz's existing result screen.
+  ///
+  /// In en, this message translates to:
+  /// **'See more'**
+  String get journalStart_seeMore;
+
+  /// Journal onboarding Spec 3: read out in place of journalStart_title's lines while the quizzes load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading where you\'re starting'**
+  String get journalStart_loading;
 
   /// Spec 2 D0 (the gentle wait): the title. Clinician-reviewed copy (W2 gate).
   ///
@@ -10884,6 +11064,540 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your partner'**
   String get dating_howWeMetThem;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): the To-dos card's and screen's title.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get todos_title;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): opens the full To-dos screen from the card.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get todos_seeAll;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): filter: your to-dos plus unassigned dated ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get todos_filterMine;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): filter: every to-do (owner-approved label).
+  ///
+  /// In en, this message translates to:
+  /// **'Both of us'**
+  String get todos_filterCouple;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): filter: to-dos due before today.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get todos_filterOverdue;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): who a to-do is for, when it is yours.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get todos_assigneeYou;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): who a to-do is for, when the partner's name is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get todos_assigneePartner;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): after a past due date on a row (never red).
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get todos_overdue;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): empty state, Mine.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your list'**
+  String get todos_emptyMine;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): empty state, Both of us.
+  ///
+  /// In en, this message translates to:
+  /// **'No to-dos yet'**
+  String get todos_emptyCouple;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): empty state, Overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing overdue'**
+  String get todos_emptyOverdue;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): line under every empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it in the To-dos category, or give any checklist item an owner or a due date, and it shows here.'**
+  String get todos_emptyDetail;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): screen reader label for the loading placeholders.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading to-dos'**
+  String get todos_loading;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): snackbar after a tick.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked off'**
+  String get todos_ticked;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): snackbar action that unticks.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get todos_undo;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): under a list the server capped.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the first 200.'**
+  String get todos_truncated;
+
+  /// Planning to-dos (plan 2026-12-03 Task 8): the tick box's screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'{text}, not done'**
+  String todos_notDone(String text);
+
+  /// Planning to-dos (final review I-1): on a Home & bills Expenses line in the To-dos list, after its date (it can't be ticked there).
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get todos_bill;
+
+  /// Planning to-dos (final review I-1): screen reader label for a bill row; opens its plan.
+  ///
+  /// In en, this message translates to:
+  /// **'{text}, bill due {date}, in {plan}'**
+  String todos_billSemantics(String text, String date, String plan);
+
+  /// Planning to-dos (final review I-1): screen reader label for a bill row whose due date has passed; opens its plan.
+  ///
+  /// In en, this message translates to:
+  /// **'{text}, bill overdue since {date}, in {plan}'**
+  String todos_billOverdueSemantics(String text, String date, String plan);
+
+  /// Settings > Notifications (plan 2026-12-03 Task 10): the Planning section's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get notif_planningSection;
+
+  /// Settings > Notifications (plan 2026-12-03 Task 10): the to-do reminders switch.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do reminders'**
+  String get notif_todoReminders;
+
+  /// Settings > Notifications (plan 2026-12-03 Task 10): under the to-do reminders switch.
+  ///
+  /// In en, this message translates to:
+  /// **'One morning reminder on the day a to-do is due.'**
+  String get notif_todoRemindersSub;
+
+  /// Settings > Notifications (plan 2026-12-03 Task 10): the goal nudges switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal nudges'**
+  String get notif_goalNudges;
+
+  /// Settings > Notifications (plan 2026-12-03 Task 10): under the goal nudges switch.
+  ///
+  /// In en, this message translates to:
+  /// **'At most once a week, when a goal falls behind its pace.'**
+  String get notif_goalNudgesSub;
+
+  /// Dictation (plan 2026-12-03): the mic's name and tooltip while it isn't listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictation_dictate;
+
+  /// Dictation (plan 2026-12-03): the mic's name and tooltip while it listens.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop dictating'**
+  String get dictation_stop;
+
+  /// Dictation (plan 2026-12-03): announced to a screen reader when dictation starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get dictation_listening;
+
+  /// Dictation (plan 2026-12-03): announced to a screen reader when dictation stops.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped dictating'**
+  String get dictation_stopped;
+
+  /// Dictation (plan 2026-12-03): the first-use explanation's title, before the microphone is asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk instead of typing'**
+  String get dictation_permissionTitle;
+
+  /// Dictation (plan 2026-12-03): the first-use explanation's body (discloses the phone's own recogniser).
+  ///
+  /// In en, this message translates to:
+  /// **'Attune turns what you say into text, right where you\'re writing. It listens only while the mic is on and doesn\'t record or keep anything you say. Your phone\'s own speech recognition does the listening, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.'**
+  String get dictation_permissionBody;
+
+  /// Dictation (plan 2026-12-03): the first-use explanation's button that goes on to the system permission prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get dictation_permissionContinue;
+
+  /// Dictation (plan 2026-12-03): the first-use explanation's button that asks nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get dictation_permissionNotNow;
+
+  /// Dictation (plan 2026-12-03): calm message after the microphone wasn't allowed this time.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation needs the microphone. Tap the mic again when you\'re ready.'**
+  String get dictation_needsPermission;
+
+  /// Dictation (plan 2026-12-03): calm message when permission can only be given in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation needs the microphone and speech recognition. You can turn them on in Settings.'**
+  String get dictation_needsPermissionInSettings;
+
+  /// Dictation (plan 2026-12-03): button under the Settings message; opens the app's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get dictation_openSettings;
+
+  /// Dictation (plan 2026-12-03): calm message when the phone has no speech recogniser.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation isn\'t available on this phone.'**
+  String get dictation_unavailable;
+
+  /// Dictation (plan 2026-12-03): calm message when no words were heard.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t catch that. Try again when you\'re ready.'**
+  String get dictation_noSpeech;
+
+  /// Dictation (plan 2026-12-03): calm message after a network error; the field is unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation isn\'t available right now. Your text is as you left it.'**
+  String get dictation_network;
+
+  /// Dictation (plan 2026-12-03): calm message when the recogniser is busy or failed to start.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s speech service is busy. Try again in a moment.'**
+  String get dictation_busy;
+
+  /// Dictation (plan 2026-12-03): calm message when a chat voice message holds the microphone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your voice message first.'**
+  String get dictation_voiceMessageRecording;
+
+  /// Dictation (plan 2026-12-03): calm message when dictated words were cut to fit the field.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s as much as fits here.'**
+  String get dictation_full;
+
+  /// Dictation (plan 2026-12-03): calm message when the recogniser lacks the language.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation isn\'t available in this language on this phone.'**
+  String get dictation_languageUnavailable;
+
+  /// Dictation (plan 2026-12-03): calm message when on-device recognition isn't available and the fallback is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation needs your phone\'s offline speech for this language.'**
+  String get dictation_offlineUnavailable;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: the title while it loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your journal'**
+  String get planningSetup_title;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: leaves the setup on every screen; the journal opens as it always has.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip setup'**
+  String get planningSetup_skip;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 for an engaged couple.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the wedding?'**
+  String get planningSetup_weddingQuestion;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 (engaged) hint.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes in your wedding plan, with a countdown.'**
+  String get planningSetup_weddingHint;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: the wedding date row.
+  ///
+  /// In en, this message translates to:
+  /// **'The day'**
+  String get planningSetup_weddingRow;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 for a long-distance couple.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s your next visit?'**
+  String get planningSetup_visitQuestion;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 (long distance) hint.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes in a plan for the visit, with a countdown.'**
+  String get planningSetup_visitHint;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: the next visit date row.
+  ///
+  /// In en, this message translates to:
+  /// **'Next visit'**
+  String get planningSetup_visitRow;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date row with nothing chosen yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get planningSetup_chooseDate;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 without a date; the plan is still made.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure yet'**
+  String get planningSetup_notSure;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 for a couple living together (choose any).
+  ///
+  /// In en, this message translates to:
+  /// **'Which bills do you share?'**
+  String get planningSetup_billsQuestion;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 (bills) hint.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s bills plan starts with these.'**
+  String get planningSetup_billsHint;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get planningSetup_billRent;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get planningSetup_billElectricity;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get planningSetup_billWater;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get planningSetup_billInternet;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'TV'**
+  String get planningSetup_billTv;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a bill not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get planningSetup_billOther;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 for a dating couple (choose any).
+  ///
+  /// In en, this message translates to:
+  /// **'What do you like doing on a date?'**
+  String get planningSetup_ideasQuestion;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 (date ideas) hint.
+  ///
+  /// In en, this message translates to:
+  /// **'They go on a list of date ideas.'**
+  String get planningSetup_ideasHint;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner out'**
+  String get planningSetup_ideaDinnerOut;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Movies'**
+  String get planningSetup_ideaMovies;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking together'**
+  String get planningSetup_ideaCooking;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Walks'**
+  String get planningSetup_ideaWalks;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Live music'**
+  String get planningSetup_ideaLiveMusic;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Games night'**
+  String get planningSetup_ideaGamesNight;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: a date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying new food'**
+  String get planningSetup_ideaNewFood;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 (choose any, or none).
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on your minds right now?'**
+  String get planningSetup_picksQuestion;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose any. Each one starts a plan.'**
+  String get planningSetup_picksHint;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 answer.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip'**
+  String get planningSetup_pickTrip;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving for something'**
+  String get planningSetup_pickSaving;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving house'**
+  String get planningSetup_pickMoving;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Our wedding'**
+  String get planningSetup_pickWedding;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 answer.
+  ///
+  /// In en, this message translates to:
+  /// **'A baby on the way'**
+  String get planningSetup_pickBaby;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3 answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday to-dos'**
+  String get planningSetup_pickTodos;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 3's button; makes the plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get planningSetup_finish;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: the setup call failed (nothing was made).
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal couldn\'t be set up just now. Check your connection and try again.'**
+  String get planningSetup_failed;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: said once on the journal after finishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal is ready.'**
+  String get planningSetup_ready;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: said once when the partner (name unknown) got there first.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal is already set up.'**
+  String get planningSetup_alreadySetUp;
+
+  /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: said once to the partner who didn't set it up, or when the partner got there first. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} set up your journal.'**
+  String planningSetup_setUpBy(String name);
+
+  /// Planning partner ticks (plan 2026-12-04-planning-partner-ticks): snackbar on Planning home when the partner ticked off one to-do since this person last looked. {name} is the partner's first name; {task} the to-do (shortened at 40 characters).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ticked off \"{task}\".'**
+  String partnerTicks_one(String name, String task);
+
+  /// Planning partner ticks (plan 2026-12-04-planning-partner-ticks): snackbar when the partner ticked off several to-dos (count is always 2 or more). {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ticked off {count} to-dos.'**
+  String partnerTicks_many(String name, int count);
+
+  /// Planning partner ticks (plan 2026-12-04-planning-partner-ticks): partnerTicks_one when the partner's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner ticked off \"{task}\".'**
+  String partnerTicks_oneUnnamed(String task);
+
+  /// Planning partner ticks (plan 2026-12-04-planning-partner-ticks): partnerTicks_many when the partner's name is unknown (count is always 2 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner ticked off {count} to-dos.'**
+  String partnerTicks_manyUnnamed(int count);
+
+  /// Planning partner ticks (plan 2026-12-04-planning-partner-ticks): snackbar action that opens the plan the ticked to-dos are in (only when they are all in one plan).
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get partnerTicks_see;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

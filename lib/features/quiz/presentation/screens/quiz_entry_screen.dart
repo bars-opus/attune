@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/quiz_entry_screen.dart
 
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -88,31 +89,21 @@ class QuizEntryScreen extends ConsumerWidget {
             Gap(Spacing.xl.h),
             Text(_description, style: textTheme.bodyLarge),
             Gap(Spacing.lg.h),
-            Container(
-              padding: EdgeInsets.all(Spacing.md.w),
-              decoration: BoxDecoration(
-                color: colorScheme.primary.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.lock_outline,
-                    size: 20,
-                    color: colorScheme.primary,
-                  ),
-                  Gap(Spacing.sm.w),
-                  Expanded(
-                    child: Text(
+            SemanticContainerWidget(
+ title: '',
+ content: '',
+ icon: Icons.lock_outline,
+ backgroundColor: colorScheme.primary.withValues(alpha: 0.05),
+ borderColor: Colors.transparent,
+ iconColor: colorScheme.primary,
+ textTheme: textTheme,
+ child: Text(
                       'Your result is private. You choose whether to share it.',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
+),
             Gap(Spacing.lg.h),
             Container(
               padding: EdgeInsets.all(Spacing.md.w),

@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationPhase, DictationStopReason;
+import 'package:attune/core/dictation/dictation_session.dart' show dictationSessionProvider;
+import 'package:attune/core/dictation/quill_dictation_target.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -102,6 +105,11 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
   bool _dirty = false;
   Future<bool>? _saving;
 
+  /// Dictation into this block (the ribbon's mic). Its provisional words
+  /// are silent changes: they never mark the block dirty and every save
+  /// strips them.
+  late QuillDictationTarget _dictation;
+
   @visibleForTesting
   QuillController get controller => _controller;
 
@@ -111,7 +119,10 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
       document: Document.fromJson(sanitizeDelta(ops).ops),
       selection: const TextSelection.collapsed(offset: 0),
     );
-    _changes = c.document.changes.listen((_) => _onTyped());
+    _changes = c.document.changes.listen((change) {
+      if (change.source != ChangeSource.silent) _onTyped();
+    });
+    _dictation = QuillDictationTarget(controller: c, focusNode: _focus, maxPlainChars: () => _saver.maxPlainChars);
     return c;
   }
 
@@ -143,8 +154,9 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
   @override
   void didUpdateWidget(NoteTextBlock old) {
     super.didUpdateWidget(old);
-    if (widget.version != _baseVersion && !_dirty && _saving == null) {
+    if (widget.version != _baseVersion && !_dirty && _saving == null && !_dictation.isDictating) {
       final previous = _controller;
+      _dictation.detach();
       _controller = _load(widget.delta);
       _baseVersion = widget.version;
       _register();
@@ -154,6 +166,9 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
 
   @override
   void dispose() {
+    // Leaving mid-dictation keeps the words heard so far.
+    if (_dictation.isDictating && _dictation.keepWordsNow(DictationStopReason.routeLeft)) _dirty = true;
+    _dictation.detach();
     _debounce?.cancel();
     if (_dirty) _saveOnLeave(); // closing the page saves what was typed
     _doc?.forget(widget.blockId);
@@ -170,7 +185,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         _doc?.activate(PlanningActiveText(
-            blockId: widget.blockId, controller: _controller, version: () => _baseVersion, flush: flush));
+            blockId: widget.blockId, controller: _controller, version: () => _baseVersion, flush: flush, dictation: _dictation));
       });
     }
   }
@@ -180,8 +195,12 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
     return deltaPlainText(clean.ops).runes.length > _saver.maxPlainChars || bytes > _saver.maxPayloadBytes;
   }
 
+  /// What a save sends: the document without dictation's provisional words
+  /// (and with any selection they replaced put back), sanitised.
+  SanitizedDelta _cleanDelta() => sanitizeDelta(stripDictationProvisional(_dictation.committedOps()));
+
   void _saveOnLeave() {
-    final clean = sanitizeDelta(_controller.document.toDelta().toJson());
+    final clean = _cleanDelta();
     if (_tooBig(clean)) return;
     _saver.saveOnLeave(widget.blockId, _baseVersion, clean.ops);
   }
@@ -189,8 +208,27 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
   void _onFocus() {
     if (_focus.hasFocus) {
       _doc?.activate(PlanningActiveText(
-          blockId: widget.blockId, controller: _controller, version: () => _baseVersion, flush: flush));
-    } else if (_dirty) {
+          blockId: widget.blockId, controller: _controller, version: () => _baseVersion, flush: flush, dictation: _dictation));
+      return;
+    }
+    // Leaving the text (the page's outside tap puts the keyboard away)
+    // keeps the words heard so far; the mic never listens on unseen. Checked
+    // after the frame: focus moving to another block is handled by
+    // activate, and nothing stops while getting ready (the explanation is
+    // up). The commit's change arrives a moment later: the pause save (or
+    // leaving the page) sends it once.
+    if (_dictation.isDictating) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _focus.hasFocus || !_dictation.isDictating) return;
+        // Getting ready (the explanation took focus): the session goes on.
+        final machine = ref.read(dictationSessionProvider).machine;
+        if (machine.targetId != _dictation.dictationId || machine.phase == DictationPhase.preparing) return;
+        if (_dictation.keepWordsNow(DictationStopReason.focusLost)) _onTyped();
+      });
+      WidgetsBinding.instance.ensureVisualUpdate();
+      return;
+    }
+    if (_dirty) {
       _debounce?.cancel();
       unawaited(_save());
     }
@@ -204,10 +242,20 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
   }
 
   /// Saves now if anything is waiting. True when the text on screen is saved.
+  /// Dictated words showing are kept first: what reads the document after a
+  /// flush (insert at the cursor splits it) must see only real text.
   Future<bool> flush() async {
-    _debounce?.cancel();
-    if (_saving != null) await _saving;
-    return _dirty ? _save() : true;
+    for (var round = 0; round < 3; round++) {
+      if (_dictation.isDictating) {
+        _dictation.keepWordsNow(DictationStopReason.otherField);
+        await Future<void>.delayed(Duration.zero); // the commit's change marks the block dirty
+      }
+      _debounce?.cancel();
+      if (_saving != null) await _saving;
+      if (_dirty && !await _save()) return false;
+      if (!_dictation.isDictating) return true; // (a session can start while a save runs)
+    }
+    return false;
   }
 
   void _snack(String message) {
@@ -223,7 +271,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
   }
 
   Future<bool> _saveOnce({required bool quiet}) async {
-    final clean = sanitizeDelta(_controller.document.toDelta().toJson());
+    final clean = _cleanDelta();
     // Two server limits apply: characters of text AND payload bytes. Non-Latin
     // text and emoji reach the byte cap first.
     if (_tooBig(clean)) {
@@ -275,6 +323,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
 
   void _useTheirs(NoteConflict theirs) {
     final old = _controller;
+    _dictation.detach();
     setState(() {
       _controller = _load(theirs.ops);
       _baseVersion = theirs.version;
@@ -291,11 +340,16 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
       context,
       Padding(
         padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-        child: QuillEditor(
-          controller: _controller,
-          focusNode: _focus,
-          scrollController: _scroll,
-          config: planningQuillEditorConfig(context, placeholder: widget.placeholder, editable: true),
+        // Undo/Redo shortcuts keep dictated words first (they'd otherwise
+        // run under words history doesn't know about).
+        child: Actions(
+          actions: _dictation.editorActions,
+          child: QuillEditor(
+            controller: _controller,
+            focusNode: _focus,
+            scrollController: _scroll,
+            config: planningQuillEditorConfig(context, placeholder: widget.placeholder, editable: true),
+          ),
         ),
       ),
     );

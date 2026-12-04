@@ -24,6 +24,13 @@ import '../data/planning_error.dart';
 import '../data/planning_models.dart';
 import '../domain/code_point_limit.dart';
 
+/// A new plan's currency: the phone's, else USD (the server wants three
+/// capital letters).
+String planningDeviceCurrency() {
+  final code = NumberFormat.simpleCurrency().currencyName ?? '';
+  return RegExp(r'^[A-Z]{3}$').hasMatch(code) ? code : 'USD';
+}
+
 /// Must equal `planning_v2_icons()` / `planning_v2_colors()` in migration
 /// 20261012200100 (a test parses the SQL and compares).
 const List<String> planningIconKeys = [
@@ -44,6 +51,8 @@ const List<String> planningIconKeys = [
   'music',
   'paw',
   'note',
+  'check',
+  'family',
 ];
 const List<String> planningColorKeys = [
   'rose',
@@ -74,6 +83,8 @@ const Map<String, IconData> _icons = {
   'music': Icons.music_note_rounded,
   'paw': Icons.pets_rounded,
   'note': Icons.sticky_note_2_rounded,
+  'check': Icons.checklist_rounded,
+  'family': Icons.family_restroom_rounded,
 };
 
 IconData planningIcon(String key) => _icons[key] ?? Icons.folder_rounded;
@@ -199,22 +210,14 @@ Future<bool> planningConfirm(
   required String confirmText,
   bool destructive = false,
 }) async {
-  var confirmed = false;
-  await showDialog<void>(
+  return ConfirmationDialog.show(
     context: context,
-    builder:
-        (_) => ConfirmationDialog(
-          type:
-              destructive
-                  ? ConfirmationType.destructive
-                  : ConfirmationType.info,
-          title: title,
-          message: message,
-          confirmText: confirmText,
-          onConfirm: () => confirmed = true,
-        ),
+    type:
+        destructive ? ConfirmationType.destructive : ConfirmationType.info,
+    title: title,
+    message: message,
+    confirmText: confirmText,
   );
-  return confirmed;
 }
 
 /// A "used/max" counter in code points, for fields limited by

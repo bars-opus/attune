@@ -1,6 +1,11 @@
 // lib/features/settings/widgets/delete_account_action.dart
 import 'package:attune/features/couple_map/data/couple_map_device_data.dart';
 import 'package:attune/features/together/data/together_device_surfaces.dart';
+import 'package:attune/features/together/presentation/together_providers.dart'
+    show
+        togetherWidgetEnabledProvider,
+        togetherLiveEnabledProvider,
+        togetherMirrorEnabledProvider;
 import 'package:attune/core/providers/routing_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -18,7 +23,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// `delete-account` edge function); this handles confirmation and the
 /// local teardown that must follow it.
 class DeleteAccountAction {
-  static void confirmAndDelete(BuildContext context) {
+  static bool _running = false;
+
+  /// [deleteAccount] and [clearSurfaces] replace the edge-function call
+  /// and the device surfaces' clear in tests.
+  static void confirmAndDelete(
+    BuildContext context, {
+    Future<void> Function()? deleteAccount,
+    Future<void> Function()? clearSurfaces,
+  }) {
+    if (_running) return;
+    var deleted = false;
+    String? failure;
     BottomSheetUtils.showDocumentationBottomSheet(
       maxHeight: 400.h,
       context: context,
@@ -41,38 +57,77 @@ class DeleteAccountAction {
             'game answers are removed from it. Shared history such as Pulse stays with the '
             'space until it is deleted, 12 months after it closes. Safety '
             'records are kept in anonymised form only, as the law requires.',
-        onConfirm: () async {
+        // Settings audit R1: busy while it runs (up to a minute), and only
+        // once; a second tap can't start a second deletion.
+        onConfirmAsync: () async {
+          if (_running) return;
+          _running = true;
           final ref = ProviderScope.containerOf(context, listen: false);
           try {
-            await AccountDeletionService().deleteAccount();
-
-            // The auth user no longer exists, so the retained session now
-            // points at a deleted identity. The same teardown LogoutAction
-            // performs is required here — skipping it would leave the app
-            // holding an encrypted chat cache and user-scoped preferences
-            // for an account that is gone.
-            await ref.read(authOperationsProvider).signOut();
-            // Together's card, lock-screen plan and calendar copy go too —
-            // before clearUserData(), which wipes the copy's calendar id.
-            await clearTogetherDeviceSurfaces();
-            // The map's home area, pin choice, tile cache and pin faces too, so
-            // the next account on this phone inherits none of them.
-            await clearCoupleMapDeviceData().catchError((Object _) {});
-            await ref.read(preferencesServiceProvider).clearUserData();
-            ref.read(routingNotifierProvider).clearUser();
-
-            if (!context.mounted) return;
+            try {
+              await (deleteAccount ?? AccountDeletionService().deleteAccount)();
+              deleted = true;
+            } catch (error) {
+              failure =
+                  error is AccountDeletionException
+                      ? error.message
+                      : 'Could not delete your account. Please try again.';
+              return;
+            }
+            // Settings audit R2: the account is gone from here on, so the
+            // teardown always runs in full, and a failed step (sign-out's
+            // network call, say) never reads as a failed deletion.
+            await _teardown(ref, clearSurfaces ?? clearTogetherDeviceSurfaces);
+          } finally {
+            _running = false;
+          }
+        },
+        onConfirm: () {
+          if (!context.mounted) return;
+          if (deleted) {
             context.showSuccessSnackbar('Your account has been deleted.');
             context.go(RouteNames.intro);
-          } catch (error) {
-            if (!context.mounted) return;
-            final message = error is AccountDeletionException
-                ? error.message
-                : 'Could not delete your account. Please try again.';
-            context.showErrorSnackbar(message);
+          } else if (failure != null) {
+            context.showErrorSnackbar(failure!);
           }
         },
       ),
     );
+  }
+
+  /// The auth user no longer exists, so the retained session now points at
+  /// a deleted identity. The same teardown LogoutAction performs is
+  /// required here: skipping it would leave the app holding an encrypted
+  /// chat cache and user-scoped preferences for an account that is gone.
+  /// Each step is on its own, so one failing never skips the rest.
+  static Future<void> _teardown(
+    ProviderContainer ref,
+    Future<void> Function() clearSurfaces,
+  ) async {
+    try {
+      await ref.read(authOperationsProvider).signOut();
+    } catch (_) {
+      // gotrue drops the local session before its network call; the
+      // router is told below either way.
+    }
+    try {
+      // Together's card, lock-screen plan and calendar copy go too —
+      // before clearUserData(), which wipes the copy's calendar id.
+      await clearSurfaces();
+    } catch (_) {}
+    // The map's home area, pin choice, tile cache and pin faces too, so
+    // the next account on this phone inherits none of them.
+    await clearCoupleMapDeviceData().catchError((Object _) {});
+    try {
+      await ref.read(preferencesServiceProvider).clearUserData();
+    } catch (_) {}
+    // …and forget this session's opt-ins, as LogoutAction does.
+    ref.invalidate(togetherWidgetEnabledProvider);
+    ref.invalidate(togetherLiveEnabledProvider);
+    ref.invalidate(togetherMirrorEnabledProvider);
+    try {
+      // Bypass the debounce so the router sees no user at once.
+      ref.read(routingNotifierProvider).clearUser();
+    } catch (_) {}
   }
 }

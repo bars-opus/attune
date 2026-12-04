@@ -35,6 +35,8 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  # About Attune's version line, read from the installed app (2026-12-02).
+  package_info_plus: ^9.0.1
 
   flutter_riverpod: ^2.4.9
   riverpod_annotation: ^2.3.2
@@ -89,6 +91,9 @@ dependencies:
   flutter_animate: ^4.5.0
   audioplayers: ^6.1.0
   record: ^6.0.0
+  # Dictation in Planning and the journal (lib/core/dictation). Pinned: 7.5+
+  # needs Flutter 3.44 / Dart 3.12 (plan 2026-12-03).
+  speech_to_text: 7.4.0
   video_player: ^2.9.0
   video_thumbnail: ^0.5.3
   video_compress: ^3.1.2
@@ -156,13 +161,14 @@ flutter_launcher_icons:
     generate: false
 
 flutter_native_splash:
-  image: assets/images/attune_logo_white.png
+  # 110 points wide (the images are 4x); Android 12 wants its own square.
+  image: assets/images/attune_splash.png
   color: "#4F9F3A"
   android: true
   ios: true
   web: false
   android_12:
-    image: assets/images/attune_logo_white.png
+    image: assets/images/attune_splash_android12.png
     color: "#4F9F3A"
 
 
@@ -197,6 +203,8 @@ dev_dependencies:
   # depend_on_referenced_packages.
   permission_handler_platform_interface: ^4.3.0
   record_platform_interface: ^1.6.0
+  # Dictation tests fake SpeechToTextPlatform.instance (same reason as above).
+  speech_to_text_platform_interface: ^2.4.0
   flutter_native_splash: ^2.3.6
   path_provider_platform_interface: ^2.1.2
   plugin_platform_interface: ^2.1.8
@@ -235,10 +243,6 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-
-  # Liquid glass refraction (lib/core/ui/glass; Impeller only, blur elsewhere).
-  shaders:
-    - shaders/liquid_glass.frag
 
   assets:
     # Noto animated emoji, bundled for offline chat (CC BY 4.0; app licenses).

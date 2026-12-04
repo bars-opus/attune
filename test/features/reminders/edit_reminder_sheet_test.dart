@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/data/repositories/reminders_repository.dart';
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
@@ -148,7 +149,7 @@ void main() {
     );
     await tapInReach(tester, find.text('Delete reminder'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+    await tester.tap(find.widgetWithText(AppButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(repo.deleted, ['rem-1']);
     expect(find.byType(AddEditReminderScreen), findsNothing);
@@ -588,7 +589,7 @@ void main() {
       await tester.pumpAndSettle();
       await tapInReach(tester, find.text('Delete reminder'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.tap(find.widgetWithText(AppButton, 'Delete'));
       await tester.pumpAndSettle();
       expect(repo.deleted, ['rem-1']);
       expect(

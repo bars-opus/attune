@@ -34,9 +34,8 @@ enum SignUpStepId {
   guestConsent,
   consentUpdate,
   noAccount,
-  welcomeBack,
 
-  /// The notifications screen on its own, after "Welcome back" (owner
+  /// The notifications screen on its own, after signing back in (owner
   /// 2026-11-30): only while notifications are off and can be asked for.
   returningNotifications,
 

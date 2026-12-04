@@ -1,5 +1,6 @@
 // lib/features/pulse/presentation/screens/weekly_checkin_screen.dart
 
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -328,7 +329,7 @@ Widget _buildQuestionCard({
             children: [
               Checkbox(
                 value: isNA,
-                onChanged: onNAToggled,
+                onChanged: withSelectionHaptic(onNAToggled),
                 activeColor: colorScheme.primary,
               ),
               Text(

@@ -1,3 +1,5 @@
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz_providers;
@@ -168,25 +170,13 @@ class _TogetherSettingsSheetState
   }
 
   Future<void> _turnOff() async {
-    final ok = await showDialog<bool>(
+    final ok = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (c) => AlertDialog(
-            title: const Text('Turn off your calendar link?'),
-            content: const Text(
-              'Your calendar app stops getting Together. The link stops working.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(c).pop(false),
-                child: const Text('Keep it'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(c).pop(true),
-                child: const Text('Turn off'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.info,
+      title: 'Turn off your calendar link?',
+      message: 'Your calendar app stops getting Together. The link stops working.',
+      confirmText: 'Turn off',
+      cancelText: 'Keep it',
     );
     if (ok != true || !mounted) return;
     try {
@@ -298,21 +288,22 @@ class _TogetherSettingsSheetState
                       (OverlayLevel.freeWindows, "Show when we're both free"),
                       (OverlayLevel.strips, 'Also show $partner my busy times'),
                     ])
-                      RadioListTile<OverlayLevel>(
-                        value: value,
-                        groupValue: level,
-                        // The same type as the sheet's other rows
-                        // (InfoRowWidget's title), not ListTile's larger one.
-                        title: Text(
-                          title,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w500,
-                            color: Theme.of(context).colorScheme.onSurface,
-                          ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Spacing.md.w,
                         ),
-                        onChanged:
-                            _overlayBusy ? null : (v) => _setOverlay(v!, level),
+                        child: AppChoiceCard(
+                          label: title,
+ labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+ fontSize: 14.sp,
+ fontWeight: FontWeight.w500,
+ ),
+                          selected: value == level,
+                          enabled: !_overlayBusy,
+                          onTap: () {
+                            if (value != level) _setOverlay(value, level);
+                          },
+                        ),
                       ),
                   ],
                 ),

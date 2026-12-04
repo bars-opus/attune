@@ -26,6 +26,7 @@
 // and again on reconnecting and on coming back to the app (M-1); an add
 // whose answer was lost is settled by the next list (M-2); offline, every
 // photo action is off (M-3); a failed write is said on its photo (M-4).
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -849,8 +850,12 @@ class _CaptionSheetState extends State<_CaptionSheet> {
             ListenableBuilder(
               listenable: _controller,
               builder:
-                  (context, _) => TextField(
+                  (context, _) => AppTextFormField(
                     controller: _controller,
+                    label: loc.dating_photoCaptionLabel,
+                    semanticsLabel: loc.dating_photoCaptionLabel,
+                    fitContent: true,
+                    textInputAction: TextInputAction.done,
                     // Final fix (M-12): the keyboard learns nothing typed here.
                     enableSuggestions: false,
                     autocorrect: false,
@@ -859,12 +864,9 @@ class _CaptionSheetState extends State<_CaptionSheet> {
                     onChanged: (_) {
                       if (_invisible) setState(() => _invisible = false);
                     },
-                    decoration: InputDecoration(
-                      labelText: loc.dating_photoCaptionLabel,
-                      counterText: loc.dating_gentleWaitAnswerCount(
-                        _controller.text.runes.length,
-                        100,
-                      ),
+                    counterText: loc.dating_gentleWaitAnswerCount(
+                      _controller.text.runes.length,
+                      100,
                     ),
                   ),
             ),

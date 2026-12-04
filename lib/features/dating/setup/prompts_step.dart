@@ -16,6 +16,8 @@
 // character, too short after the trim, no letter or number); the length is
 // counted as the server counts it, code points (M-5); a refusal stays with
 // the prompt it was about, whatever is ticked after (M-6).
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart'
@@ -175,11 +177,11 @@ class _DatingPromptsStepState extends ConsumerState<DatingPromptsStep>
               title: Text(datingPromptText(loc, id)),
               value: _chosen.contains(id),
               onChanged:
-                  _chosen.contains(id) || _chosen.length < 3
+                  withSelectionHaptic(_chosen.contains(id) || _chosen.length < 3
                       ? (v) => answer([
                         'pick_$id',
                       ], () => v == true ? _chosen.add(id) : _chosen.remove(id))
-                      : null,
+                      : null),
             ),
             if (_chosen.contains(id))
               Column(
@@ -189,8 +191,12 @@ class _DatingPromptsStepState extends ConsumerState<DatingPromptsStep>
                   ListenableBuilder(
                     listenable: _controller(id),
                     builder:
-                        (context, _) => TextField(
+                        (context, _) => AppTextFormField(
                           key: ValueKey('dating_prompt_$id'),
+                          label: datingPromptText(loc, id),
+                          semanticsLabel: datingPromptText(loc, id),
+                          keyboardType: TextInputType.multiline,
+                          textInputAction: TextInputAction.newline,
                           controller: _controller(id),
                           // Final fix (M-12): the keyboard learns nothing typed here.
                           enableSuggestions: false,
@@ -201,12 +207,9 @@ class _DatingPromptsStepState extends ConsumerState<DatingPromptsStep>
                           inputFormatters: const [DatingRuneLimit(200)],
                           minLines: 2,
                           maxLines: 5,
-                          decoration: InputDecoration(
-                            labelText: datingPromptText(loc, id),
-                            counterText: loc.dating_gentleWaitAnswerCount(
-                              _controller(id).text.runes.length,
-                              200,
-                            ),
+                          counterText: loc.dating_gentleWaitAnswerCount(
+                            _controller(id).text.runes.length,
+                            200,
                           ),
                         ),
                   ),

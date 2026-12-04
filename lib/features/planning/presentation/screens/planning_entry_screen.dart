@@ -1,3 +1,8 @@
+import 'dart:async';
+
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
+import 'package:attune/core/dictation/widgets/dictation_field_mic.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -63,10 +68,15 @@ class PlanningEntryScreen extends ConsumerStatefulWidget {
     this.openEditor = false,
     this.categoryId,
     this.categoryName,
+    this.highlightItemId,
   });
   final String relationshipId;
   final String entryId;
   final bool openEditor;
+
+  /// Opened at a checklist item (a To-dos row, a reminder): the page
+  /// scrolls to it and tints it for a moment.
+  final String? highlightItemId;
 
   /// When opened from its category's list: the app-bar title is shown at
   /// once and flies in from the list. Otherwise it appears once loaded.
@@ -135,10 +145,27 @@ class _PlanningEntryScreenState extends ConsumerState<PlanningEntryScreen> {
         ); // keep the empty note rather than show an error for a non-action
   }
 
+  /// Leaving the plan: the To-dos card and list drop what was ticked here
+  /// (saved, or queued while offline) at once, then refetch, so what was
+  /// added or dated here shows.
+  void _reapplyTodos() {
+    final todos = planningTodosProvider(widget.relationshipId);
+    if (!ref.exists(todos)) return;
+    final args = (relationshipId: widget.relationshipId, entryId: widget.entryId);
+    final detail = ref.read(planningEntryProvider(args)).valueOrNull;
+    final ticked = {
+      for (final b in detail?.blocks ?? const <PlanningBlock>[])
+        for (final i in b.items)
+          if (i.isChecked) i.id,
+    };
+    unawaited(ref.read(todos.notifier).afterPlan(alsoChecked: ticked));
+  }
+
   @override
   Widget build(BuildContext context) => PopScope(
     onPopInvokedWithResult: (didPop, _) {
       if (didPop && widget.openEditor) _discardIfUntouched();
+      if (didPop) _reapplyTodos();
     },
     child: PlanningDocScope(
       controller: _doc,
@@ -149,6 +176,7 @@ class _PlanningEntryScreenState extends ConsumerState<PlanningEntryScreen> {
         focusFirstText: widget.openEditor,
         categoryId: widget.categoryId,
         categoryName: widget.categoryName,
+        highlightItemId: widget.highlightItemId,
       ),
     ),
   );
@@ -162,6 +190,7 @@ class _EntryBody extends ConsumerWidget {
     required this.focusFirstText,
     this.categoryId,
     this.categoryName,
+    this.highlightItemId,
   });
   final String relationshipId;
   final String entryId;
@@ -169,6 +198,7 @@ class _EntryBody extends ConsumerWidget {
   final bool focusFirstText;
   final String? categoryId;
   final String? categoryName;
+  final String? highlightItemId;
 
   PlanningEntryArgs get _args => (relationshipId: relationshipId, entryId: entryId);
 
@@ -378,7 +408,8 @@ class _EntryBody extends ConsumerWidget {
       block: b,
       autofocus: focusFirstText && b.id == d.blocks.firstWhere((x) => x.type == PlanningBlockType.text).id,
     ),
-    PlanningBlockType.checklist => ChecklistBlockView(args: _args, block: b, members: d.members, menu: menu),
+    PlanningBlockType.checklist =>
+      ChecklistBlockView(args: _args, block: b, members: d.members, menu: menu, highlightItemId: highlightItemId),
     PlanningBlockType.date => DateBlockView(args: _args, block: b),
     PlanningBlockType.table => TableBlockView(args: _args, block: b, currency: d.entry.currency, menu: menu),
     PlanningBlockType.photo => PhotoBlockView(args: _args, block: b, menu: menu),
@@ -454,6 +485,16 @@ class _EntryBody extends ConsumerWidget {
                     (e, _) => PlanningErrorState(error: e, onRetry: () => ref.invalidate(planningEntryProvider(_args))),
                 data: (d) {
                   doc.seed(d.blocks.map((b) => b.id)); // these appear without animating
+                  // Opened at an item: scroll to it once, on the first frame it's in the plan.
+                  final item = highlightItemId;
+                  // Only an open item: a ticked one sits in the folded Done list.
+                  // Only a checklist row is keyed for the reveal: an Expenses line
+                  // (a bill) opens the plan at its top (final review I-1).
+                  if (item != null &&
+                      d.blocks.any((b) =>
+                          b.type == PlanningBlockType.checklist && b.items.any((i) => i.id == item && !i.isChecked))) {
+                    doc.revealItem(item, reduceMotion: MediaQuery.disableAnimationsOf(context));
+                  }
                   return RefreshIndicator(
                     onRefresh: () => ref.refresh(planningEntryProvider(_args).future),
                     child: ReorderableListView.builder(
@@ -790,26 +831,61 @@ class _TitleField extends ConsumerStatefulWidget {
 }
 
 class _TitleFieldState extends ConsumerState<_TitleField> {
-  late final _c = TextEditingController(text: widget.entry.title);
+  // A mic at the end of the title (dictation, plan 2026-12-03).
+  late final _c = DictationTextEditingController(text: widget.entry.title, maxCodePoints: 120);
   final _focus = FocusNode();
+
+  /// The title shown when a partner's rename was held back by a dictation
+  /// session (final review I1); null when nothing is held.
+  String? _heldFrom;
 
   @override
   void initState() {
     super.initState();
+    _c.dictationFocusNode = _focus;
+    _c.addListener(_onDictation);
     _focus.addListener(() {
-      if (!_focus.hasFocus) _save();
+      if (!_focus.hasFocus) {
+        // The words heard so far land before the save reads the title.
+        _c.keepDictatedWords();
+        if (_applyHeldRename()) return;
+        _save();
+      }
     });
   }
 
   @override
   void didUpdateWidget(_TitleField old) {
     super.didUpdateWidget(old);
-    // A partner's rename, or a new note titled from its first line.
-    if (!_focus.hasFocus && widget.entry.title != _c.text) _c.text = widget.entry.title;
+    // A partner's rename, or a new note titled from its first line; never
+    // under a dictation session (held, and shown when it ends).
+    if (widget.entry.title == _c.text) return;
+    if (_c.isDictating) {
+      // Focused or not: the mic focuses the title, but nothing is typed yet.
+      _heldFrom ??= _c.text;
+    } else if (!_focus.hasFocus) {
+      _c.text = widget.entry.title;
+    }
+  }
+
+  /// The session ended: a rename held back is shown, unless words landed.
+  void _onDictation() {
+    if (_heldFrom != null && !_c.isDictating && !_focus.hasFocus) _applyHeldRename();
+  }
+
+  /// True when the held rename was shown (the title wasn't changed here).
+  bool _applyHeldRename() {
+    final from = _heldFrom;
+    if (from == null || _c.isDictating) return false;
+    _heldFrom = null;
+    if (_c.text != from) return false; // words landed: the person's title
+    _c.text = widget.entry.title;
+    return true;
   }
 
   @override
   void dispose() {
+    _c.removeListener(_onDictation);
     _c.dispose();
     _focus.dispose();
     super.dispose();
@@ -833,34 +909,49 @@ class _TitleFieldState extends ConsumerState<_TitleField> {
   }
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(minHeight: 48), // tap target (spec §5)
-    child: TextField(
-      controller: _c,
-      focusNode: _focus,
-      style: Theme.of(context).textTheme.headlineSmall,
-      textCapitalization: TextCapitalization.sentences,
-      textInputAction: TextInputAction.done,
-      inputFormatters: [CodePointLengthFormatter(120)],
-      maxLines: null,
-      decoration: const InputDecoration(
-        hintText: 'Title',
-        // Plain document title: no fill and no outline in any state (the
-        // app's input theme adds both to text fields).
-        filled: false,
-        fillColor: Colors.transparent,
-        border: InputBorder.none,
-        enabledBorder: InputBorder.none,
-        focusedBorder: InputBorder.none,
-        disabledBorder: InputBorder.none,
-        errorBorder: InputBorder.none,
-        focusedErrorBorder: InputBorder.none,
-        isDense: true,
-        contentPadding: EdgeInsets.zero,
+  Widget build(BuildContext context) {
+    final mic = dictationFieldSuffix(ref, _c);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48), // tap target (spec §5)
+      child: ListenableBuilder(
+        listenable: _c,
+        builder: (context, _) => TextField(
+          controller: _c,
+          focusNode: _focus,
+          style: Theme.of(context).textTheme.headlineSmall,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
+          inputFormatters: [CodePointLengthFormatter(120)],
+          maxLines: null,
+          // Dictation: a touch elsewhere or inside keeps the words; the caret
+          // waits until they land.
+          onTap: mic == null ? null : _c.onTapInsideWhileDictating,
+          onTapOutside: _c.isDictating ? _c.onTapOutsideWhileDictating : null,
+          showCursor: _c.dictationPreview.isNotEmpty ? false : null,
+          decoration: InputDecoration(
+            hintText: _c.hintWhileDictating('Title'),
+            suffixIcon: mic,
+            // Plain document title: no fill and no outline in any state (the
+            // app's input theme adds both to text fields).
+            filled: false,
+            fillColor: Colors.transparent,
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            disabledBorder: InputBorder.none,
+            errorBorder: InputBorder.none,
+            focusedErrorBorder: InputBorder.none,
+            isDense: true,
+            contentPadding: EdgeInsets.zero,
+          ),
+          onSubmitted: (_) {
+            _c.keepDictatedWords(DictationStopReason.submitted);
+            _focus.unfocus();
+          },
+        ),
       ),
-      onSubmitted: (_) => _focus.unfocus(),
-    ),
-  );
+    );
+  }
 }
 
 /// Long-press drag-to-reorder for a block, offered only while the block fits

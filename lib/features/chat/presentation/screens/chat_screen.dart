@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -32,6 +33,10 @@ import 'package:attune/features/conflict_toolkit/presentation/repair_tray.dart';
 import 'package:attune/features/conflict_toolkit/presentation/start_conversation_sheet.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_date_chip.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_empty_state.dart';
+import 'package:attune/features/couple_profile/presentation/widgets/about_us_chat_card.dart'
+    show AboutUsChatCard, aboutUsChatCardQuestionsProvider;
+import 'package:attune/features/couple_profile/presentation/screens/about_us_question_flow.dart'
+    show AboutUsQuestion;
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/core/ui/motion/settle_in.dart';
 import 'package:attune/core/ui/motion/shimmer.dart';
@@ -4072,14 +4077,36 @@ class _MessageListState extends ConsumerState<_MessageList>
       // Cards wait for the feature flags, so they appear together rather
       // than the always-on ones first and the rest a moment later.
       final flags = ref.watch(documentationFlagsProvider).valueOrNull;
+      // Journal onboarding Spec 1: About us first while a core question is
+      // unanswered, for a linked couple only; never a gate. While that
+      // isn't known yet (null, bounded) the row waits too, so the topic
+      // cards never shift when it arrives.
+      final aboutUs =
+          state.conversation.canSend
+              ? ref.watch(
+                aboutUsChatCardQuestionsProvider(
+                  state.conversation.relationshipId,
+                ),
+              )
+              : const <AboutUsQuestion>[];
       return ChatEmptyState(
         // The partner's profile name (the same source "Replying to" uses),
         // then the conversation's; never the "Partner" placeholder.
         partnerName:
             realPartnerName(ref.watch(gamePartnerNameProvider).valueOrNull) ??
             realPartnerName(state.conversation.partnerName),
-        modules: flags == null ? const [] : chatEmptyStateModules(flags),
+        modules:
+            flags == null || aboutUs == null
+                ? const []
+                : chatEmptyStateModules(flags),
         bottomInset: _bottomReserve,
+        leading:
+            flags != null && aboutUs != null && aboutUs.isNotEmpty
+                ? AboutUsChatCard(
+                  relationshipId: state.conversation.relationshipId,
+                  size: ChatEmptyState.cardSize,
+                )
+                : null,
       );
     }
 
@@ -4834,29 +4861,14 @@ Future<void> _confirmAndDelete(
   Conversation conversation,
   Message message,
 ) async {
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder:
-        (dialogContext) => AlertDialog(
-          title: const Text('Delete message?'),
-          content: const Text('This cannot be undone.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(
-                'Delete',
-                style: TextStyle(
-                  color: Theme.of(dialogContext).colorScheme.error,
-                ),
-              ),
-            ),
-          ],
-        ),
-  );
+  final confirmed = await ConfirmationDialog.show(
+      context: context,
+      type: ConfirmationType.destructive,
+      title: 'Delete message?',
+      message: 'This cannot be undone.',
+      confirmText: 'Delete',
+      cancelText: 'Cancel',
+    );
   if (confirmed != true) return;
 
   try {
@@ -4886,10 +4898,16 @@ Future<void> _showEditDialog(
     builder:
         (dialogContext) => AlertDialog(
           title: const Text('Edit message'),
-          content: TextField(
+          content: AppTextFormField(
             controller: controller,
-            maxLines: null,
+            label: '',
+            semanticsLabel: 'Edit message',
+            // Grows to a few lines, then scrolls, so a long paste fits.
+            minLines: 1,
+            maxLines: 8,
             autofocus: true,
+            keyboardType: TextInputType.multiline,
+            textInputAction: TextInputAction.newline,
             inputFormatters: [
               RuneLengthLimitingTextInputFormatter(
                 Message.maxContentRunes,

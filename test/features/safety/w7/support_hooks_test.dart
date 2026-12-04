@@ -157,48 +157,40 @@ void main() {
     );
   });
 
-  testWidgets('Settings -> Support: Find support first, only when given', (
+  // Owner 2026-12-02: Find support and the child report are in Safety only
+  // (they were in Support too).
+  testWidgets('Settings -> Support: no Find support, no child report', (
     tester,
   ) async {
-    late List<String> on;
-    late List<String> off;
+    late List<String> support;
+    late List<String> safety;
     await pumpFlowScreen(
       tester,
       () => Builder(
         builder: (context) {
-          List<String> support(List sections) => [
-            for (final s in sections)
-              if (s.id == 'support')
-                for (final i in s.items) i.id as String,
-          ];
-          final report = childReportSetting(
+          final sections = SettingsDataSource.getSettingsSections(
             context,
-            id: 'child_report_support',
-            order: 0,
-          );
-          on = support(
-            SettingsDataSource.getSettingsSections(
+            'me',
+            childReport: childReportSetting(
               context,
-              'me',
-              childReportSupport: report,
-              supportResources: supportResourcesSetting(context),
+              id: 'child_report',
+              order: 3,
             ),
           );
-          off = support(
-            SettingsDataSource.getSettingsSections(
-              context,
-              'me',
-              childReportSupport: report,
-            ),
-          );
+          List<String> ids(String id) => [
+            for (final s in sections)
+              if (s.id == id)
+                for (final i in s.items) i.id,
+          ];
+          support = ids('support');
+          safety = ids('safety');
           return const SizedBox();
         },
       ),
     );
-    expect(on.first, 'support_resources');
-    expect(on[1], 'child_report_support');
-    expect(on.skip(1), off);
-    expect(off, isNot(contains('support_resources')));
+    expect(support, isNot(contains('support_resources')));
+    expect(support, isNot(contains('child_report_support')));
+    expect(safety, containsAll(['safety_resources', 'child_report']));
   });
 
   testWidgets('the manual says "Help for where you are" only with the flag', (

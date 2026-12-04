@@ -199,14 +199,14 @@ void main() {
     await t.enterText(_label, 'Kofi');
     await add(t, '0241234567');
     expect(fake.adds, hasLength(1));
-    expect(t.widget<TextField>(_number).readOnly, isTrue);
-    expect(t.widget<TextField>(_label).readOnly, isTrue);
+    expect(t.widget<TextField>(find.descendant(of: _number, matching: find.byType(TextField), matchRoot: true)).readOnly, isTrue);
+    expect(t.widget<TextField>(find.descendant(of: _label, matching: find.byType(TextField), matchRoot: true)).readOnly, isTrue);
     expect(find.text(loc.dating_neverAdded), findsNothing);
     fake.addHold!.complete();
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
-    expect(t.widget<TextField>(_number).readOnly, isFalse);
-    expect(t.widget<TextField>(_label).readOnly, isFalse);
+    expect(t.widget<TextField>(find.descendant(of: _number, matching: find.byType(TextField), matchRoot: true)).readOnly, isFalse);
+    expect(t.widget<TextField>(find.descendant(of: _label, matching: find.byType(TextField), matchRoot: true)).readOnly, isFalse);
     expect(find.text(loc.dating_neverAdded), findsOneWidget);
     await t.enterText(_number, '0201234567');
     await t.pump();
@@ -344,7 +344,7 @@ void main() {
 
   testWidgets('M-6: the dial code and the number run left to right', (t) async {
     await open(t);
-    expect(t.widget<TextField>(_number).textDirection, TextDirection.ltr);
+    expect(t.widget<TextField>(find.descendant(of: _number, matching: find.byType(TextField), matchRoot: true)).textDirection, TextDirection.ltr);
     final dial = t.widget<Text>(
       find.descendant(
         of: find.byType(OutlinedButton),

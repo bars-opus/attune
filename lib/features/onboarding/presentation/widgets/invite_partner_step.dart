@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -306,8 +307,6 @@ class _InvitePartnerStepState extends ConsumerState<InvitePartnerStep> {
           FlowTextField(
             controller: _name,
             label: loc.flow_r1NameLabel,
-            // Long at large text sizes: above the field, never over it.
-            labelAbove: true,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
             inputFormatters: [
@@ -346,10 +345,9 @@ class _InvitePartnerStepState extends ConsumerState<InvitePartnerStep> {
                       label: Text(_registerLabel(loc, register)),
                       selected: _register == register,
                       materialTapTargetSize: MaterialTapTargetSize.padded,
-                      onSelected: (_) {
-                        HapticFeedback.selectionClick();
+                      onSelected: withSelectionHaptic((_) {
                         setState(() => _register = register);
-                      },
+                      }),
                     ),
                   ),
               ],

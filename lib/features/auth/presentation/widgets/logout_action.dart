@@ -25,7 +25,7 @@ class LogoutAction {
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.info,
-        title: 'Are you sure you want to logout',
+        title: 'Are you sure you want to log out?',
         confirmText: 'Log out',
         message:
             'You would have to log in again to access your account and data',
@@ -60,9 +60,12 @@ class LogoutAction {
               context.showSuccessSnackbar('Signed out successfully');
               context.go(RouteNames.intro);
             }
-          } catch (e) {
+          } catch (_) {
+            // Settings audit R9: a calm line, never the raw error.
             if (context.mounted) {
-              context.showErrorSnackbar('Sign out failed: $e');
+              context.showErrorSnackbar(
+                AppLocalizations.of(context)!.logoutFailed,
+              );
             }
           }
         },

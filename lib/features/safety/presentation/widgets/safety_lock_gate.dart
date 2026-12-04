@@ -1,6 +1,7 @@
 import 'package:attune/core/notifications/services/onesignal_service.dart';
 import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/core/widgets/keep_mounted_cover.dart';
+import 'package:attune/core/widgets/splash_cover.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/safety/presentation/safety_lock_controller.dart';
 import 'package:attune/features/safety/presentation/widgets/pin_lock_screen.dart';
@@ -106,16 +107,13 @@ class _SafetyLockGateState extends ConsumerState<SafetyLockGate> {
     }
     if (state == SafetyLockState.checking && !_shown) {
       // Cold start: the Router is not built until the check ends (I5).
-      return ColoredBox(color: Theme.of(context).scaffoldBackgroundColor);
+      return const SplashCover();
     }
     final open = state == SafetyLockState.open;
     if (open) _shown = true;
     return KeepMountedCover(
       obscured: !open,
-      cover: ColoredBox(
-        key: const Key('safety_lock_checking_cover'),
-        color: Theme.of(context).scaffoldBackgroundColor,
-      ),
+      cover: const SplashCover(key: Key('safety_lock_checking_cover')),
       child: widget.child,
     );
   }

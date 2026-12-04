@@ -22,26 +22,7 @@
   "actionsCopy": "Copiar link",
   
   "appInfoVersion": "Versão",
-  "appInfoReleased": "Lançado",
-  "appInfoPackageName": "Nome do Pacote",
-  "appInfoDeveloper": "Nome do Desenvolvedor",
   "appInfoSupportEmail": "Email de Suporte",
-  "appInfoTechnicalDetails": "Detalhes Técnicos",
-  "appInfoBundleID": "ID do Pacote",
-  "appInfoBuildVersion": "Versão da Compilação",
-  "appInfoBuildNumber": "Número da Compilação",
-  "appInfoReleaseDate": "Data de Lançamento",
-  "appInfoAppSize": "Tamanho do App",
-  "appInfoOverview": "{appName} é um aplicativo móvel moderno construído com segurança robusta e funcionalidade, projetado para fornecer uma experiência de usuário excepcional com arquitetura limpa e otimização de desempenho.",
-  "@appInfoOverview": {
-    "description": "Descrição geral do aplicativo com nome dinâmico do app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeuApp"
-      }
-    }
-  },
 
   "introTitle": "Bem-vindo ao {appName}",
   "@introTitle": {
@@ -317,10 +298,8 @@
   "saveItemSubtitle": "Conteúdos que você salvou",
   
   "notificationsItemTitle": "Notificações",
-  "notificationsItemSubtitle": "Gerencie notificações push e email",
+  "notificationsItemSubtitle": "Notificações do chat e pré-visualizações",
   
-  "blockedItemTitle": "Contas Bloqueadas",
-  "blockedItemSubtitle": "Contas que você bloqueou",
 
   "mutedItemTitle": "Contas Silenciadas",
   "mutedItemSubtitle": "Contas anônimas do Opinions que você silenciou",
@@ -349,8 +328,8 @@
   "guideItemTitle": "Guia do Usuário",
   "guideItemSubtitle": "Documentação e tutoriais",
   
-  "helpItemTitle": "Contatar Suporte",
-  "helpItemSubtitle": "Obtenha ajuda com o app",
+  "helpItemTitle": "Ajuda",
+  "helpItemSubtitle": "Respostas e contato",
   
   "feedbackItemTitle": "Enviar Feedback",
   "feedbackItemSubtitle": "Compartilhe seus pensamentos",
@@ -368,7 +347,6 @@
       }
     }
   },
-  "appInfoItemSubtitle": "Informações técnicas",
   
   "legalSectionTitle": "Legal",
   "legalSectionSubtitle": "",
@@ -475,9 +453,6 @@
 
 
 
-  "eulaTitle": "Contrato de Licença de Usuário Final",
-  "eulaContent": "Este Contrato de Licença de Usuário Final (\"EULA\") é um acordo legal entre você e a Bars Opus, Ltd. para {appName}.\n\nAo instalar, acessar ou usar {appName}, você concorda em ficar vinculado aos termos deste EULA. {appName} é licenciado, não vendido, para seu uso apenas sob os termos desta licença. A Bars Opus, Ltd. reserva-se todos os direitos não expressamente concedidos a você neste EULA.\n\nVocê não pode modificar, fazer engenharia reversa, descompilar ou desmontar {appName}. Esta licença é válida até ser rescindida por você ou pela Bars Opus, Ltd. Seus direitos sob esta licença terminarão automaticamente sem aviso se você não cumprir qualquer termo.\n\nTodos os direitos de propriedade intelectual sobre {appName} pertencem à Bars Opus, Ltd. Este EULA é regido pelas leis da Inglaterra e do País de Gales.\n\nPara perguntas sobre este EULA, entre em contato: {supportEmail}.",
-  "eulaFooter": "Ao concordar, você reconhece que leu e entendeu este Contrato de Licença de Usuário Final.",
   
   "privacyPolicyTitle": "Política de Privacidade",
   "privacyPolicyContent": "Esta Política de Privacidade explica como a Bars Opus, Ltd. (\"nós\", \"nosso\") coleta, usa e protege suas informações quando você usa {appName}.\n\nColetamos informações que você fornece diretamente, como quando cria uma conta, completa seu perfil ou entra em contato com o suporte. Coletamos automaticamente certas informações sobre seu dispositivo e como você usa {appName}. Usamos cookies e tecnologias de rastreamento semelhantes para rastrear a atividade e armazenar determinadas informações.\n\nUsamos as informações que coletamos para fornecer, manter e melhorar {appName}. Podemos compartilhar suas informações com provedores de serviços terceirizados que realizam serviços em nosso nome. Podemos divulgar suas informações se exigido por lei ou para proteger nossos direitos e segurança.\n\nVocê tem o direito de acessar, corrigir ou excluir suas informações pessoais. Implementamos medidas técnicas e organizacionais adequadas para proteger suas informações. Podemos atualizar esta Política de Privacidade periodicamente. Iremos notificá-lo sobre quaisquer alterações.",
@@ -486,9 +461,6 @@
   "termsTitle": "Termos de Serviço",
   "termsContent": "Estes Termos de Serviço (\"Termos\") regem seu acesso e uso de {appName}. Ao acessar ou usar {appName}, você concorda em ficar vinculado a estes Termos.\n\nVocê deve ter pelo menos 13 anos para usar {appName}. Você é responsável por proteger suas credenciais de conta e por todas as atividades sob sua conta. Você não pode usar {appName} para qualquer finalidade ilegal ou não autorizada.\n\nReservamo-nos o direito de modificar, suspender ou descontinuar {appName} a qualquer momento. Todo o conteúdo incluído em {appName} é propriedade da Bars Opus, Ltd. ou de seus licenciadores.\n\nPodemos encerrar ou suspender seu acesso a {appName} imediatamente se você violar estes Termos. Estes Termos serão regidos e interpretados de acordo com as leis da Inglaterra e do País de Gales.\n\nPara quaisquer perguntas sobre estes Termos, entre em contato conosco em {supportEmail}.",
   
-  "dataSharingTitle": "Acordo de Compartilhamento de Dados",
-  "dataSharingContent": "Este Acordo de Compartilhamento de Dados descreve como suas informações podem ser compartilhadas quando você usa os recursos sociais do {appName}.\n\nQuando você se conecta com amigos no {appName}, certos dados de atividade podem ser visíveis para eles. Os dados de atividade compartilhados podem incluir duração do treino, calorias queimadas, minutos de exercício e emblemas de conquistas. Suas informações de perfil (nome de exibição e foto do perfil) são visíveis para amigos com quem você se conecta.\n\nSeu endereço de e-mail e informações de contato permanecem privados e nunca são compartilhados com outros usuários. Você controla quais dados são compartilhados através das suas configurações de privacidade do {appName}. Você pode revogar as permissões de compartilhamento a qualquer momento nas configurações do aplicativo.\n\nOs dados compartilhados com amigos são criptografados durante a transmissão e armazenamento. Mantemos os dados compartilhados apenas pelo tempo necessário para fornecer a funcionalidade de compartilhamento. As integrações de terceiros podem ter suas próprias práticas de compartilhamento de dados, que recomendamos revisar.",
-  "dataSharingFooter": "O compartilhamento de dados no {appName} ajuda a criar uma comunidade de apoio, respeitando suas escolhas de privacidade.",
   
   "dashboardTitle": "Painel de Controle",
   "dashboardSubtitle": "Gerencie as atividades da sua loja de forma eficiente",
@@ -509,19 +481,6 @@
   "faqDashboard2Question": "Onde posso solicitar meu pagamento?",
   "faqDashboard2Answer": "Navegue até seu painel de controle e clique na seção 'Ganhos'. De lá, você verá seu saldo atual e um botão 'Solicitar Pagamento'. Siga as instruções para completar sua solicitação.",
   
-  "@eulaContent": {
-    "description": "Conteúdo EULA com marcadores de nome do app e email de suporte",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeuApp"
-      },
-      "supportEmail": {
-        "type": "String",
-        "example": "suporte@exemplo.com"
-      }
-    }
-  },
   "@privacyPolicyContent": {
     "description": "Conteúdo da política de privacidade com marcador de nome do app",
     "placeholders": {
@@ -555,24 +514,6 @@
       "supportEmail": {
         "type": "String",
         "example": "suporte@exemplo.com"
-      }
-    }
-  },
-  "@dataSharingContent": {
-    "description": "Conteúdo do acordo de compartilhamento de dados com marcador de nome do app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeuApp"
-      }
-    }
-  },
-  "@dataSharingFooter": {
-    "description": "Rodapé do acordo de compartilhamento de dados com marcador de nome do app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeuApp"
       }
     }
   },

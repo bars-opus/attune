@@ -1,8 +1,11 @@
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart'
+    show FlowErrorLine;
 import 'package:attune/features/data_export/data/data_export_service.dart';
 import 'package:attune/features/safety/presentation/widgets/confirm_safety_pin.dart';
 import 'package:attune/features/stories/presentation/screens/past_chapter_stories_screen.dart';
@@ -44,6 +47,9 @@ class DataExportScreen extends ConsumerStatefulWidget {
 class _DataExportScreenState extends ConsumerState<DataExportScreen> {
   DataExportStatus? _status;
   bool _loaded = false;
+  // The status couldn't be read (settings audit): said, with Try again,
+  // never the "Prepare" state over a download that may be running.
+  bool _loadFailed = false;
   bool _busy = false;
   String? _error;
   Timer? _poll;
@@ -76,14 +82,35 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
       setState(() {
         _status = s;
         _loaded = true;
+        _loadFailed = false;
       });
       _poll?.cancel();
       if (s?.inProgress ?? false) {
         _poll = Timer(widget.pollEvery, _refresh);
       }
     } catch (_) {
-      if (mounted) setState(() => _loaded = true);
+      if (!mounted) return;
+      _poll?.cancel();
+      if (_status?.inProgress ?? false) {
+        // A missed poll while it is being prepared: keep the last answer
+        // and ask again at the usual interval.
+        setState(() => _loaded = true);
+        _poll = Timer(widget.pollEvery, _refresh);
+      } else {
+        setState(() {
+          _loaded = true;
+          _loadFailed = true;
+        });
+      }
     }
+  }
+
+  Future<void> _retryLoad() async {
+    setState(() {
+      _loaded = false;
+      _loadFailed = false;
+    });
+    await _refresh();
   }
 
   Future<bool> _confirmOnce() async {
@@ -218,7 +245,23 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
             ];
 
     if (!_loaded) {
-      children.add(const Center(child: CircularProgressIndicator()));
+      // The app's skeleton (owner 2026-12-02).
+      children.add(
+        const SchimmerSkeletonLines(semanticsLabel: 'Loading your data'),
+      );
+    } else if (_loadFailed) {
+      children.addAll([
+        FlowErrorLine(
+          text: "Couldn't check your download. Check your connection and try again.",
+          liveRegion: true,
+          style: text.bodyLarge?.copyWith(color: scheme.onSurface),
+        ),
+        Gap(Spacing.md.h),
+        OutlinedButton(
+          onPressed: _busy ? null : _retryLoad,
+          child: const Text('Try again'),
+        ),
+      ]);
     } else if (s != null && s.inProgress) {
       children.add(
         Text(

@@ -1,3 +1,6 @@
+import 'package:attune/features/help/presentation/feedback_screen.dart';
+import 'package:attune/features/help/presentation/help_center_screen.dart';
+import 'package:attune/core/notifications/presentation/screens/notification_settings_screen.dart';
 import 'package:attune/app/app_info/app_info_screen.dart';
 import 'package:attune/app/documentations/legal_documentation/widgets/all_legal_documentations_screen.dart';
 import 'package:attune/app/documentations/user_manual/data/healing_docs.dart';
@@ -9,7 +12,6 @@ import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/features/safety/presentation/outside_perspective_screen.dart';
 import 'package:attune/features/appreciation/presentation/appreciation_jar_screen.dart';
 import 'package:attune/features/onboarding/presentation/screens/ask2_flow.dart';
-import 'package:attune/core/moderation/presentation/screens/blocked_accounts_screen.dart';
 import 'package:attune/features/opinions/presentation/screen/muted_authors_screen.dart';
 import 'package:attune/app/routing/sign_in_redirect.dart';
 import 'package:attune/features/auth/sign_up/presentation/screens/guest_age_gate_screen.dart';
@@ -80,6 +82,7 @@ import 'package:attune/features/together/presentation/screens/together_screen.da
 import 'package:attune/features/planning/presentation/planning_ui.dart' show PlanningUnavailableScreen, planningRouteName;
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/screens/planning_home_screen.dart';
+import 'package:attune/features/planning/presentation/screens/planning_todos_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_entry_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_history_screen.dart';
@@ -242,7 +245,6 @@ class RouteNames {
   static const String shopDetailsScreen = '/shopDetailsScreen';
   static const String calendar = '/calendar';
   static const String editBasics = '/editBasics';
-  static const String editLocation = '/editLocation';
   static const String freelancerLocation = '/freelancerLocation';
   static const String setHours = '/setHours';
   static const String manageServices = '/manageServices';
@@ -285,7 +287,6 @@ class RouteNames {
   static const String shopOrderDetail = '/shopOrderDetail';
   static const String shopProducts = '/shopProducts';
   static const String productForm = '/productForm';
-  static const String blockedAccountsScreen = '/blockedAccountsScreen';
   static const String mutedAuthorsScreen = '/mutedAuthorsScreen';
   static const String ask2Flow = '/ask2/:relationshipId';
   static const String anonymousProfile = '/anonymousProfile';
@@ -302,6 +303,8 @@ class RouteNames {
   static const String together = '/together';
   static const String planning = '/planning';
   static const String planningEntry = '/planning/entry';
+  // A grouped to-do reminder opens the To-dos list (plan 2026-12-03 Task 11).
+  static const String planningTodos = '/planning/todos';
   static const String opinionLoader = '/opinionLoader';
   static const String addEditReminder = '/couples-calendar/add';
   static const String familyMembers = '/couples-calendar/family';
@@ -359,6 +362,9 @@ class RouteNames {
   static const String thisOrThatCustomCreate = '/thisOrThatCustomCreate';
   static const String neutralScreen = '/neutralScreen';
   static const String notificationInbox = '/notificationInbox';
+  static const String notificationSettings = '/settings/notifications';
+  static const String help = HelpCenterScreen.routeName;
+  static const String feedback = FeedbackScreen.routeName;
   static const String mirrorGame = '/mirrorGame';
   static const String slidingScaleGame = '/slidingScaleGame';
   static const String scenarioGame = '/scenarioGame';
@@ -811,7 +817,25 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
           if (target == null) {
             return const PlanningUnavailableScreen();
           }
-          return PlanningEntryScreen(relationshipId: target.relationshipId, entryId: target.entryId);
+          return PlanningEntryScreen(
+            relationshipId: target.relationshipId,
+            entryId: target.entryId,
+            // A to-do reminder opens the plan at its item (?item=).
+            highlightItemId: state.uri.queryParameters['item'],
+          );
+        },
+      ),
+      GoRoute(
+        // A to-do reminder for several things opens the To-dos list (plan
+        // 2026-12-03 Task 11). extra: the relationship id.
+        path: RouteNames.planningTodos,
+        name: 'planning_todos',
+        builder: (context, state) {
+          final relationshipId = routeExtra<String>(state);
+          if (relationshipId == null) {
+            return const PlanningUnavailableScreen();
+          }
+          return PlanningTodosScreen(relationshipId: relationshipId);
         },
       ),
       GoRoute(
@@ -1504,6 +1528,21 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         builder: (context, state) => const NeutralScreen(),
       ),
       GoRoute(
+        path: RouteNames.help,
+        name: 'help',
+        builder: (context, state) => const HelpCenterScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.feedback,
+        name: 'feedback',
+        builder: (context, state) => const FeedbackScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.notificationSettings,
+        name: 'notificationSettings',
+        builder: (context, state) => const NotificationSettingsScreen(),
+      ),
+      GoRoute(
         path: RouteNames.notificationInbox,
         name: 'notificationInbox',
         builder: (context, state) => const NotificationInboxScreen(),
@@ -1798,6 +1837,8 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: OutsidePerspectiveScreen.routeName,
         name: 'outsidePerspective',
+        // Spec 8 (B10): closed while its flag is off (settings audit).
+        redirect: (context, state) => outsidePerspectiveRedirect(context),
         builder: (context, state) => const OutsidePerspectiveScreen(),
       ),
       GoRoute(
@@ -1826,11 +1867,6 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         builder: (context, state) => const AppInfoScreen(),
       ),
 
-      GoRoute(
-        path: RouteNames.blockedAccountsScreen,
-        name: 'blockedAccountsScreen',
-        builder: (context, state) => const BlockedAccountsScreen(),
-      ),
       GoRoute(
         path: RouteNames.mutedAuthorsScreen,
         name: 'mutedAuthorsScreen',
@@ -1952,6 +1988,23 @@ bool _coupleProfile(BuildContext context) {
         container.read(coupleProfileEnabledProvider);
   } catch (_) {
     return false;
+  }
+}
+
+/// Spec 8 (B10; plan review P1, M10): the outside perspective carries
+/// clinician placeholders, so a typed or deep link stays closed (back to
+/// Settings) while private_safety_check is off, unread, or can't be read,
+/// as the Settings row does.
+@visibleForTesting
+String? outsidePerspectiveRedirect(BuildContext context) {
+  try {
+    final on = ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(outsidePerspectiveEnabledProvider);
+    return on ? null : RouteNames.settings;
+  } catch (_) {
+    return RouteNames.settings;
   }
 }
 

@@ -3,6 +3,8 @@
 // calls nothing) and Support for you; nothing more can be sent. On-country:
 // the full set, a more specific term (own words: letters, spaces, hyphens,
 // 30), non-binary pools, pronouns (20), visibility off by default.
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart'
@@ -243,8 +245,12 @@ class _DatingYouStepState extends ConsumerState<DatingYouStep>
                     }),
               ),
             if (_more && _specific == 'own')
-              TextField(
+              AppTextFormField(
                 key: const ValueKey('dating_ownWords'),
+                label: loc.dating_specificOwnWords,
+                semanticsLabel: loc.dating_specificOwnWords,
+                fitContent: true,
+                textInputAction: TextInputAction.done,
                 controller: _own,
                 // Final fix (M-12): a shared phone: the keyboard learns and
                 // suggests nothing typed here.
@@ -252,9 +258,6 @@ class _DatingYouStepState extends ConsumerState<DatingYouStep>
                 autocorrect: false,
                 enableIMEPersonalizedLearning: false,
                 maxLength: 30,
-                decoration: InputDecoration(
-                  labelText: loc.dating_specificOwnWords,
-                ),
                 onChanged:
                     (_) => answer(['specific'], () => _ownInvalid = false),
               ),
@@ -273,17 +276,21 @@ class _DatingYouStepState extends ConsumerState<DatingYouStep>
                   title: Text(label),
                   value: _pools.contains(pool),
                   onChanged:
-                      (v) => answer(
+                      withSelectionHaptic((v) => answer(
                         ['pools'],
                         () =>
                             v == true ? _pools.add(pool) : _pools.remove(pool),
-                      ),
+                      )),
                 ),
               Text(loc.dating_nbPoolsHelper, style: theme.textTheme.bodySmall),
             ],
             const SizedBox(height: Spacing.md),
-            TextField(
+            AppTextFormField(
               key: const ValueKey('dating_pronouns'),
+              label: loc.dating_pronouns,
+              semanticsLabel: loc.dating_pronouns,
+              fitContent: true,
+              textInputAction: TextInputAction.done,
               controller: _pronouns,
               // Final fix (M-12): a shared phone: the keyboard learns and
               // suggests nothing typed here.
@@ -296,7 +303,6 @@ class _DatingYouStepState extends ConsumerState<DatingYouStep>
                   RegExp(r"[\p{L}/ \-]", unicode: true),
                 ),
               ],
-              decoration: InputDecoration(labelText: loc.dating_pronouns),
               onChanged: (_) => answer(['pronouns'], () {}),
             ),
             Wrap(

@@ -4,6 +4,7 @@
 // Never animated; large text let through (FlowFrame's AllowLargeText);
 // the dates read in full words; the three answers are typed into memory
 // only and saved on the server when the person asks.
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -503,8 +504,10 @@ class _ReflectionField extends StatelessWidget {
         const SizedBox(height: Spacing.xs),
         Semantics(
           label: label,
-          child: TextField(
+          child: AppTextFormField(
             controller: controller,
+            label: '',
+            textInputAction: TextInputAction.newline,
             // Spec 2 W3 final fix (M-12): a shared phone: the keyboard
             // learns and suggests nothing from these answers.
             enableSuggestions: false,
@@ -515,15 +518,6 @@ class _ReflectionField extends StatelessWidget {
             keyboardType: TextInputType.multiline,
             textCapitalization: TextCapitalization.sentences,
             inputFormatters: [_CodePointLimit()],
-            decoration: InputDecoration(
-              border: const OutlineInputBorder(
-                borderRadius: BorderRadiusTokens.mdAll,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadiusTokens.mdAll,
-                borderSide: BorderSide(color: colorScheme.primary, width: 2),
-              ),
-            ),
           ),
         ),
         const SizedBox(height: Spacing.xs),

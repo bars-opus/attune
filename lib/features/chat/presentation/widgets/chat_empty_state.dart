@@ -49,6 +49,7 @@ class ChatEmptyState extends StatelessWidget {
     required this.partnerName,
     required this.modules,
     this.bottomInset = 0,
+    this.leading,
   });
 
   /// The partner's own name, never the couple's chat name: the greeting
@@ -57,6 +58,11 @@ class ChatEmptyState extends StatelessWidget {
   final String? partnerName;
 
   final List<DocumentationModule> modules;
+
+  /// A card shown first in the row, before the manual topics (journal
+  /// onboarding: About us while a core question is unanswered), the same
+  /// [cardSize]. Null for none.
+  final Widget? leading;
 
   /// Clearance for the message bar and anything stacked above it, so the
   /// cards are never covered.
@@ -141,7 +147,7 @@ class ChatEmptyState extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (modules.isNotEmpty) ...[
+                if (modules.isNotEmpty || leading != null) ...[
                   Gap(Spacing.lg.h),
                   SizedBox(
                     height: cardSize.h,
@@ -149,12 +155,18 @@ class ChatEmptyState extends StatelessWidget {
                       key: const ValueKey('chat_empty_state_cards'),
                       scrollDirection: Axis.horizontal,
                       padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-                      itemCount: modules.length,
-                      itemBuilder:
-                          (context, index) => IntroGuideWidget(
-                            module: modules[index],
-                            size: cardSize,
-                          ),
+                      itemCount: modules.length + (leading == null ? 0 : 1),
+                      itemBuilder: (context, index) {
+                        final first = leading;
+                        if (first != null) {
+                          if (index == 0) return first;
+                          index--;
+                        }
+                        return IntroGuideWidget(
+                          module: modules[index],
+                          size: cardSize,
+                        );
+                      },
                     ),
                   ),
                 ],

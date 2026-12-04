@@ -287,13 +287,13 @@ void main() {
     );
     await tester.tap(find.text('With my partner'));
     await tester.pumpAndSettle();
-    expect(haptics.selectionCount, 1);
+    expect(haptics.lightCount, 1);
     await tester.tap(find.text('With my partner'));
     await tester.pumpAndSettle();
-    expect(haptics.selectionCount, 1, reason: 'already picked');
+    expect(haptics.lightCount, 1, reason: 'already picked');
     await tester.tap(find.text('Just for me'));
     await tester.pumpAndSettle();
-    expect(haptics.selectionCount, 2);
+    expect(haptics.lightCount, 2);
   });
 
   testWidgets('Read more opens the path in detail, and stays on Welcome', (

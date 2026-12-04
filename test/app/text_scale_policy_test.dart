@@ -177,7 +177,6 @@ void main() {
         '/licenses',
         '/allLegalDocumentation',
         '/appInfoScreen',
-        '/blockedAccountsScreen',
         '/mutedAuthorsScreen',
         '/neutralScreen',
         '/starred-messages',

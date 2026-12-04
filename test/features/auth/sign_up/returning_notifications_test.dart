@@ -90,10 +90,15 @@ Future<FlowHarness> _signIn(
   return h;
 }
 
+/// No in-between "Welcome back" screen (owner 2026-12-02): straight on.
 Future<void> _afterWelcome(WidgetTester tester) async {
-  expect(find.text('Welcome back, Kofi.'), findsOneWidget);
-  await tester.pump(const Duration(seconds: 1));
   await tester.pumpAndSettle();
+}
+
+/// Home, with "Welcome back" as the app's success snackbar.
+void _welcomedHome(FlowHarness h) {
+  expect(h.landedAt, '/home');
+  expect(find.text('Welcome back, Kofi.'), findsOneWidget);
 }
 
 void main() {
@@ -112,7 +117,7 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(ask.asked, 1);
-    expect(h.landedAt, '/home');
+    _welcomedHome(h);
   });
 
   testWidgets('Not now: home, no system dialog', (tester) async {
@@ -123,13 +128,13 @@ void main() {
     await tester.tap(find.text('Not now'));
     await tester.pumpAndSettle();
     expect(ask.asked, 0);
-    expect(h.landedAt, '/home');
+    _welcomedHome(h);
   });
 
   testWidgets('on already, or refused for good: straight home', (tester) async {
     final h = await _signIn(tester, _Ask(can: false));
     await _afterWelcome(tester);
-    expect(h.landedAt, '/home');
+    _welcomedHome(h);
   });
 
   testWidgets('turned on since the run began: read afresh, straight home', (

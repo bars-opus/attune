@@ -22,26 +22,7 @@
   "actionsCopy": "Copier le lien",
   
   "appInfoVersion": "Version",
-  "appInfoReleased": "Publié",
-  "appInfoPackageName": "Nom du Paquet",
-  "appInfoDeveloper": "Nom du Développeur",
   "appInfoSupportEmail": "Email de Support",
-  "appInfoTechnicalDetails": "Détails Techniques",
-  "appInfoBundleID": "ID du Paquet",
-  "appInfoBuildVersion": "Version de Compilation",
-  "appInfoBuildNumber": "Numéro de Compilation",
-  "appInfoReleaseDate": "Date de Publication",
-  "appInfoAppSize": "Taille de l'Application",
-  "appInfoOverview": "{appName} est une application mobile moderne construite avec une sécurité robuste et une fonctionnalité, conçue pour fournir une expérience utilisateur exceptionnelle avec une architecture propre et une optimisation des performances.",
-  "@appInfoOverview": {
-    "description": "Description générale de l'application avec nom dynamique de l'app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MonApp"
-      }
-    }
-  },
 
   "introTitle": "Bienvenue sur {appName}",
   "@introTitle": {
@@ -317,10 +298,8 @@
   "saveItemSubtitle": "Contenus que vous avez sauvegardés",
   
   "notificationsItemTitle": "Notifications",
-  "notificationsItemSubtitle": "Gérez les notifications push et email",
+  "notificationsItemSubtitle": "Notifications de chat et aperçus",
   
-  "blockedItemTitle": "Comptes bloqués",
-  "blockedItemSubtitle": "Comptes que vous avez bloqués",
 
   "mutedItemTitle": "Comptes en sourdine",
   "mutedItemSubtitle": "Comptes anonymes d'Opinions que vous avez mis en sourdine",
@@ -349,8 +328,8 @@
   "guideItemTitle": "Guide d'utilisation",
   "guideItemSubtitle": "Documentation et tutoriels",
   
-  "helpItemTitle": "Contacter le support",
-  "helpItemSubtitle": "Obtenez de l'aide avec l'application",
+  "helpItemTitle": "Aide",
+  "helpItemSubtitle": "Réponses et contact",
   
   "feedbackItemTitle": "Envoyer des commentaires",
   "feedbackItemSubtitle": "Partagez vos réflexions",
@@ -368,7 +347,6 @@
       }
     }
   },
-  "appInfoItemSubtitle": "Informations techniques",
   
   "legalSectionTitle": "Juridique",
   "legalSectionSubtitle": "",
@@ -475,9 +453,6 @@
 
 
 
-  "eulaTitle": "Contrat de Licence Utilisateur Final",
-  "eulaContent": "Ce Contrat de Licence Utilisateur Final (\"CLUF\") est un accord juridique entre vous et Bars Opus, Ltd. pour {appName}.\n\nEn installant, accédant ou utilisant {appName}, vous acceptez d'être lié par les termes de ce CLUF. {appName} est licencié, non vendu, à vous pour une utilisation uniquement sous les termes de cette licence. Bars Opus, Ltd. se réserve tous les droits non expressément accordés à vous dans ce CLUF.\n\nVous ne pouvez pas modifier, rétro-concevoir, décompiler ou désassembler {appName}. Cette licence est valable jusqu'à ce qu'elle soit résiliée par vous ou Bars Opus, Ltd. Vos droits en vertu de cette licence cesseront automatiquement sans préavis si vous ne respectez aucun terme.\n\nTous les droits de propriété intellectuelle sur {appName} appartiennent à Bars Opus, Ltd. Ce CLUF est régi par les lois de l'Angleterre et du Pays de Galles.\n\nPour toute question concernant ce CLUF, veuillez contacter : {supportEmail}.",
-  "eulaFooter": "En acceptant, vous reconnaissez avoir lu et compris ce Contrat de Licence Utilisateur Final.",
   
   "privacyPolicyTitle": "Politique de Confidentialité",
   "privacyPolicyContent": "Cette Politique de Confidentialité explique comment Bars Opus, Ltd. (\"nous\", \"notre\") collecte, utilise et protège vos informations lorsque vous utilisez {appName}.\n\nNous collectons les informations que vous fournissez directement, comme lorsque vous créez un compte, complétez votre profil ou contactez le support. Nous collectons automatiquement certaines informations sur votre appareil et la façon dont vous utilisez {appName}. Nous utilisons des cookies et des technologies de suivi similaires pour suivre l'activité et conserver certaines informations.\n\nNous utilisons les informations que nous collectons pour fournir, maintenir et améliorer {appName}. Nous pouvons partager vos informations avec des prestataires de services tiers qui effectuent des services en notre nom. Nous pouvons divulguer vos informations si la loi l'exige ou pour protéger nos droits et notre sécurité.\n\nVous avez le droit d'accéder, de corriger ou de supprimer vos informations personnelles. Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos informations. Nous pouvons mettre à jour cette Politique de Confidentialité de temps à autre. Nous vous informerons de tout changement.",
@@ -486,9 +461,6 @@
   "termsTitle": "Conditions d'Utilisation",
   "termsContent": "Ces Conditions d'Utilisation (\"Conditions\") régissent votre accès et votre utilisation de {appName}. En accédant ou en utilisant {appName}, vous acceptez d'être lié par ces Conditions.\n\nVous devez avoir au moins 13 ans pour utiliser {appName}. Vous êtes responsable de la sécurité de vos identifiants de compte et de toutes les activités sous votre compte. Vous ne pouvez pas utiliser {appName} à des fins illégales ou non autorisées.\n\nNous nous réservons le droit de modifier, suspendre ou interrompre {appName} à tout moment. Tout le contenu inclus dans {appName} est la propriété de Bars Opus, Ltd. ou de ses concédants de licence.\n\nNous pouvons résilier ou suspendre votre accès à {appName} immédiatement si vous violez ces Conditions. Ces Conditions seront régies et interprétées conformément aux lois de l'Angleterre et du Pays de Galles.\n\nPour toute question concernant ces Conditions, veuillez nous contacter à {supportEmail}.",
   
-  "dataSharingTitle": "Accord de Partage des Données",
-  "dataSharingContent": "Cet Accord de Partage des Données décrit comment vos informations peuvent être partagées lorsque vous utilisez les fonctionnalités sociales de {appName}.\n\nLorsque vous vous connectez avec des amis sur {appName}, certaines données d'activité peuvent leur être visibles. Les données d'activité partagées peuvent inclure la durée de l'entraînement, les calories brûlées, les minutes d'exercice et les badges de réussite. Vos informations de profil (nom d'affichage et photo de profil) sont visibles pour les amis avec lesquels vous vous connectez.\n\nVotre adresse e-mail et vos informations de contact restent privées et ne sont jamais partagées avec d'autres utilisateurs. Vous contrôlez quelles données sont partagées via vos paramètres de confidentialité de {appName}. Vous pouvez révoquer les autorisations de partage à tout moment dans les paramètres de l'application.\n\nLes données partagées avec des amis sont chiffrées pendant la transmission et le stockage. Nous conservons les données partagées uniquement aussi longtemps que nécessaire pour fournir la fonctionnalité de partage. Les intégrations tierces peuvent avoir leurs propres pratiques de partage de données, que nous recommandons de consulter.",
-  "dataSharingFooter": "Le partage de données dans {appName} aide à créer une communauté de soutien tout en respectant vos choix de confidentialité.",
   
   "dashboardTitle": "Tableau de Bord",
   "dashboardSubtitle": "Gérez les activités de votre boutique efficacement",
@@ -509,19 +481,6 @@
   "faqDashboard2Question": "Où puis-je demander mon paiement?",
   "faqDashboard2Answer": "Naviguez vers votre tableau de bord et cliquez sur la section 'Gains'. De là, vous verrez votre solde actuel et un bouton 'Demander Paiement'. Suivez les invites pour compléter votre demande.",
   
-  "@eulaContent": {
-    "description": "Contenu du CLUF avec marqueurs de nom d'app et d'email de support",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MonApp"
-      },
-      "supportEmail": {
-        "type": "String",
-        "example": "support@exemple.com"
-      }
-    }
-  },
   "@privacyPolicyContent": {
     "description": "Contenu de politique de confidentialité avec marqueur de nom d'app",
     "placeholders": {
@@ -555,24 +514,6 @@
       "supportEmail": {
         "type": "String",
         "example": "support@exemple.com"
-      }
-    }
-  },
-  "@dataSharingContent": {
-    "description": "Contenu d'accord de partage des données avec marqueur de nom d'app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MonApp"
-      }
-    }
-  },
-  "@dataSharingFooter": {
-    "description": "Pied d'accord de partage des données avec marqueur de nom d'app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MonApp"
       }
     }
   },

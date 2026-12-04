@@ -1,12 +1,16 @@
-// Spec 1 W3c (§3.10 J3, §2.4): the weekly reminder: its summary, its sheet,
-// 08:00-21:59 only, turning it off keeps day and time, and the contextual
+// Spec 1 W3c (§3.10 J3, §2.4): the reminder: its summary, its sheet
+// (owner 2026-12-02: a switch, any days, a time wheel, Save), 08:00-21:59
+// only, switching it off keeps days and time, and the contextual
 // notification ask inside the sheet while notifications are off.
 import 'package:attune/core/notifications/presentation/widgets/push_ask_row.dart';
 import 'package:attune/core/notifications/services/onesignal_service.dart';
 import 'package:attune/core/notifications/services/push_permission_policy.dart';
 import 'package:attune/features/me/data/journal_reminder_service.dart';
 import 'package:attune/features/me/presentation/widgets/journal_reminder_row.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -69,56 +73,150 @@ void main() {
     expect(find.text('Mondays at 08:00 PM'), findsOneWidget);
   });
 
-  testWidgets('turning it on: the chosen day at 20:00 by default', (
+  Future<void> open(WidgetTester tester) async {
+    await tester.tap(find.text('Remind me to write'));
+    await tester.pumpAndSettle();
+  }
+
+  List<Map<String, dynamic>?> sets(FakeReminderRpc rpc) => [
+    for (final c in rpc.calls)
+      if (c.$1 == 'set_my_journal_reminder') c.$2,
+  ];
+
+  // Owner 2026-12-02: no Save button; the switch, a day or the time saves
+  // as it changes.
+  testWidgets('switching it on saves at once; each day saves too', (
     tester,
   ) async {
     final (_, rpc, _) = await _pump(tester);
-    await tester.tap(find.text('Remind me to write'));
+    await open(tester);
+    expect(find.text('Save'), findsNothing);
+    await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
-    expect(find.text('When should we remind you?'), findsOneWidget);
-    expect(find.text('Turn off'), findsNothing);
-    await tester.tap(find.text('Wed'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Turn on'));
-    await tester.pumpAndSettle();
-    final set = rpc.calls.firstWhere((c) => c.$1 == 'set_my_journal_reminder');
-    expect(set.$2, {
+    expect(sets(rpc).single, {
       'p_enabled': true,
-      'p_iso_weekday': 3,
+      'p_iso_weekday': 1,
+      'p_iso_weekdays': [1],
       'p_local_time': '20:00',
     });
-    expect(find.text('Wednesdays at 08:00 PM'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('reminder-day-3')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('reminder-day-5')));
+    await tester.pumpAndSettle();
+    expect(sets(rpc).last!['p_iso_weekdays'], [1, 3, 5]);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(find.text('Mon, Wed, Fri at 08:00 PM'), findsOneWidget);
   });
 
-  testWidgets('turning it off keeps the day and time', (tester) async {
+  testWidgets('two quick taps: both land, in order', (tester) async {
     final (_, rpc, _) = await _pump(
       tester,
-      stored: {'enabled': true, 'iso_weekday': 5, 'local_time': '09:30'},
+      stored: {
+        'enabled': true,
+        'iso_weekday': 1,
+        'iso_weekdays': [1],
+        'local_time': '20:00',
+      },
     );
-    await tester.tap(find.text('Remind me to write'));
+    await open(tester);
+    await tester.tap(find.byKey(const ValueKey('reminder-day-2')));
+    await tester.tap(find.byKey(const ValueKey('reminder-day-4')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Turn off'));
+    expect(sets(rpc).last!['p_iso_weekdays'], [1, 2, 4]);
+  });
+
+  testWidgets('on with no day: says so, and nothing is saved', (tester) async {
+    final (_, rpc, _) = await _pump(
+      tester,
+      stored: {
+        'enabled': true,
+        'iso_weekday': 1,
+        'iso_weekdays': [1],
+        'local_time': '20:00',
+      },
+    );
+    await open(tester);
+    await tester.tap(find.byKey(const ValueKey('reminder-day-1')));
     await tester.pumpAndSettle();
-    final set = rpc.calls.lastWhere((c) => c.$1 == 'set_my_journal_reminder');
-    expect(set.$2, {
+    expect(find.text('Choose at least one day.'), findsOneWidget);
+    expect(sets(rpc), isEmpty);
+  });
+
+  // Settings audit: switched off with no day picked, the server keeps the
+  // saved days (p_iso_weekdays null), so the app shows those, not Monday.
+  test('off with no day: the app keeps the saved days, as the server does', () async {
+    final rpc = FakeReminderRpc()
+      ..stored = {
+        'enabled': true,
+        'iso_weekdays': [3, 5],
+        'iso_weekday': 3,
+        'local_time': '20:00',
+      };
+    final container = ProviderContainer(
+      overrides: [journalReminderRpcProvider.overrideWithValue(rpc.call)],
+    );
+    addTearDown(container.dispose);
+    final sub = container.listen(journalReminderProvider, (_, __) {});
+    addTearDown(sub.close);
+    await container.read(journalReminderProvider.future);
+    await container
+        .read(journalReminderProvider.notifier)
+        .save(
+          const JournalReminder(
+            enabled: false,
+            time: TimeOfDay(hour: 20, minute: 0),
+          ),
+        );
+    final shown = container.read(journalReminderProvider).value!;
+    expect(shown.enabled, isFalse);
+    expect(shown.isoWeekdays, [3, 5]);
+    expect(rpc.stored['iso_weekdays'], [3, 5]);
+  });
+
+  test('the days in words', () async {
+    final loc = await AppLocalizations.delegate.load(const Locale('en'));
+    expect(reminderDays(loc, [1]), 'Mondays');
+    expect(reminderDays(loc, [1, 2, 3, 4, 5, 6, 7]), 'Every day');
+    expect(reminderDays(loc, [5, 4, 3, 2, 1]), 'Weekdays');
+    expect(reminderDays(loc, [7, 6]), 'Weekends');
+    expect(reminderDays(loc, [1, 3, 5]), 'Mon, Wed, Fri');
+  });
+
+  testWidgets('switching it off saves at once and keeps the days and time', (
+    tester,
+  ) async {
+    final (_, rpc, _) = await _pump(
+      tester,
+      stored: {
+        'enabled': true,
+        'iso_weekday': 2,
+        'iso_weekdays': [2, 5],
+        'local_time': '09:30',
+      },
+    );
+    await open(tester);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(sets(rpc).single, {
       'p_enabled': false,
-      'p_iso_weekday': 5,
+      'p_iso_weekday': 2,
+      'p_iso_weekdays': [2, 5],
       'p_local_time': '09:30',
     });
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
     expect(find.text('Off'), findsOneWidget);
   });
 
-  testWidgets('a refused quiet-hours time is explained, not saved', (
-    tester,
-  ) async {
+  testWidgets('a refused quiet-hours time is explained', (tester) async {
     final (_, rpc, _) = await _pump(tester);
     rpc.failWith = const PostgrestException(
       message: 'journal_reminder:quiet_hours',
       code: 'P0001',
     );
-    await tester.tap(find.text('Remind me to write'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Turn on'));
+    await open(tester);
+    await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     expect(
       find.text('Reminders can be set from 08:00 AM to 09:59 PM.'),
@@ -126,71 +224,31 @@ void main() {
     );
   });
 
-  // Owner ruling P-20: the picker never takes a time outside 08:00-21:59
-  // (the server's CHECK); it keeps the last good time and says why.
-  Future<void> pickTime(
-    WidgetTester tester,
-    String h,
-    String m,
-    String ampm,
-  ) async {
-    await tester.tap(find.text('Change time'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Switch to text input mode'));
-    await tester.pumpAndSettle();
-    final fields = find.descendant(
-      of: find.byType(Dialog),
-      matching: find.byType(TextField),
-    );
-    await tester.enterText(fields.at(0), h);
-    await tester.enterText(fields.at(1), m);
-    await tester.tap(find.text(ampm));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
-  }
-
-  testWidgets('the picker refuses 10:30 PM and keeps 08:00 PM (P-20)', (
+  // Owner ruling P-20 (and 2026-12-02): the time opens its own sheet with a
+  // wheel that only offers 08:00 to 21:59; Done takes and saves it.
+  testWidgets('the time opens a wheel sheet; only 08:00 to 21:59; Done saves', (
     tester,
   ) async {
     final (_, rpc, _) = await _pump(tester);
-    await tester.tap(find.text('Remind me to write'));
+    await open(tester);
+    expect(find.text('Time - 08:00 PM'), findsOneWidget);
+    expect(find.text('08:00 AM - 09:59 PM'), findsOneWidget);
+    await tapInReach(tester, find.text('Time - 08:00 PM'));
     await tester.pumpAndSettle();
-    await pickTime(tester, '10', '30', 'PM');
-    expect(
-      find.text('Reminders can be set from 08:00 AM to 09:59 PM.'),
-      findsOneWidget,
+    final wheel = tester.widget<CupertinoDatePicker>(
+      find.byType(CupertinoDatePicker),
     );
-    expect(find.text('08:00 PM'), findsOneWidget);
-    expect(find.text('10:30 PM'), findsNothing);
-    await tapInReach(tester, find.text('Turn on'));
+    expect(wheel.mode, CupertinoDatePickerMode.time);
+    expect(wheel.minimumDate!.hour, 8);
+    expect(wheel.maximumDate!.hour, 21);
+    expect(wheel.maximumDate!.minute, 59);
+    expect(wheel.initialDateTime!.hour, 20);
+    wheel.onDateTimeChanged(DateTime(2000, 1, 1, 9, 45));
+    await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    final set = rpc.calls.lastWhere((c) => c.$1 == 'set_my_journal_reminder');
-    expect(set.$2!['p_local_time'], '20:00');
-  });
-
-  testWidgets('the picker refuses 07:59 AM and takes 09:45 PM (P-20)', (
-    tester,
-  ) async {
-    final (_, rpc, _) = await _pump(tester);
-    await tester.tap(find.text('Remind me to write'));
-    await tester.pumpAndSettle();
-    await pickTime(tester, '7', '59', 'AM');
-    expect(find.text('08:00 PM'), findsOneWidget);
-    expect(
-      find.text('Reminders can be set from 08:00 AM to 09:59 PM.'),
-      findsOneWidget,
-    );
-    await pickTime(tester, '9', '45', 'PM');
-    expect(find.text('09:45 PM'), findsOneWidget);
-    expect(
-      find.text('Reminders can be set from 08:00 AM to 09:59 PM.'),
-      findsNothing,
-    );
-    await tester.tap(find.text('Turn on'));
-    await tester.pumpAndSettle();
-    final set = rpc.calls.lastWhere((c) => c.$1 == 'set_my_journal_reminder');
-    expect(set.$2!['p_local_time'], '21:45');
+    expect(find.byType(CupertinoDatePicker), findsNothing);
+    expect(find.text('Time - 09:45 AM'), findsOneWidget);
+    expect(sets(rpc).last!['p_local_time'], '09:45');
   });
 
   // B7 review I-1: an unreadable reminder is unknown, never "Off", and is
@@ -204,7 +262,7 @@ void main() {
     expect(find.text('Off'), findsNothing);
     await tester.tap(find.text('Remind me to write'));
     await tester.pumpAndSettle();
-    expect(find.text('Turn off'), findsOneWidget);
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
     expect(find.text('Fridays at 09:30 AM'), findsOneWidget);
   });
 
@@ -218,11 +276,11 @@ void main() {
       find.text("We couldn't load your reminder. Try again."),
       findsOneWidget,
     );
-    expect(find.text('Turn on'), findsNothing);
-    expect(find.text('Turn off'), findsNothing);
+    expect(find.byType(Switch), findsNothing);
+    expect(find.text('Save'), findsNothing);
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
-    expect(find.text('Turn off'), findsOneWidget);
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
     expect(rpc.calls.where((c) => c.$1 == 'set_my_journal_reminder'), isEmpty);
   });
 

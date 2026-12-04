@@ -1,3 +1,5 @@
+import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart'
+    show activeRelationshipIdProvider, activeOrPausedRelationshipIdProvider;
 import 'dart:async';
 
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_mark.dart';
@@ -236,6 +238,9 @@ class _JoinInviteScreenState extends ConsumerState<JoinInviteScreen> {
       if (!ready) return widget.onNeedsAccount();
       final joined = await _invites.acceptInvite(code);
       await store.clearPendingInviteCode();
+      // Settings audit R3: linked now, so the cached ids are stale.
+      ref.invalidate(activeRelationshipIdProvider);
+      ref.invalidate(activeOrPausedRelationshipIdProvider);
       _relationshipId = joined.relationshipId;
       // R4 is this screen's last step: recorded as seen on this phone.
       await InviteDeviceStore(

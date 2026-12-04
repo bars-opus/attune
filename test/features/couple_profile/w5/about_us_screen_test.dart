@@ -28,7 +28,6 @@ import '../../../helpers/home_harness.dart';
 import '../../../helpers/tap_in_reach.dart';
 
 const _rel = 'rel-screen';
-final _enDash = String.fromCharCode(0x2013);
 final _middleDot = String.fromCharCode(0xB7);
 final _now = DateTime(2026, 11, 20, 10);
 
@@ -92,7 +91,9 @@ void main() {
     expect(find.text('Married'), findsOneWidget);
     expect(find.text('Customary, 1999\n2004'), findsOneWidget);
     expect(find.text('Apart, nearby'), findsOneWidget);
-    expect(find.text('Yes (13${_enDash}17, 18+)'), findsOneWidget);
+    // Ages saved before aren't shown (owner 2026-12-02).
+    expect(find.text('Yes'), findsOneWidget);
+    expect(find.textContaining('18+'), findsNothing);
     expect(find.text('The day you got together'), findsOneWidget);
     // D2: a spaced dash, the short date this year, the full one before.
     expect(find.text('Changed by Yaw - Thu, 12 Nov'), findsOneWidget);
@@ -151,7 +152,7 @@ void main() {
     );
     await tapInReach(tester, find.text('Apart, nearby'));
     await tester.pumpAndSettle();
-    expect(find.text('Where do you two live?'), findsNothing);
+    expect(find.text('How do you two live?'), findsNothing);
     // Batch 5: nothing is opened at all (not even the flow's read-only
     // frame), and no row is offered as a button.
     expect(find.byType(AboutUsQuestionFlow), findsNothing);
@@ -172,7 +173,7 @@ void main() {
       ),
       size: const Size(390, 1400),
     );
-    final row = find.bySemanticsLabel(RegExp('^Where you live'));
+    final row = find.bySemanticsLabel(RegExp('^How you live'));
     expect(row, findsOneWidget);
     expect(
       tester
@@ -181,9 +182,9 @@ void main() {
           .hasAction(SemanticsAction.tap),
       isTrue,
     );
-    tester.semantics.tap(find.semantics.byLabel(RegExp('^Where you live')));
+    tester.semantics.tap(find.semantics.byLabel(RegExp('^How you live')));
     await tester.pumpAndSettle();
-    expect(find.text('Where do you two live?'), findsOneWidget);
+    expect(find.text('How do you two live?'), findsOneWidget);
     handle.dispose();
   });
 
@@ -199,7 +200,7 @@ void main() {
       ),
       size: const Size(390, 1400),
     );
-    final row = find.bySemanticsLabel(RegExp('^Where you live'));
+    final row = find.bySemanticsLabel(RegExp('^How you live'));
     expect(row, findsOneWidget);
     expect(
       tester
@@ -223,10 +224,11 @@ void main() {
     );
     await tester.tap(find.text('Apart, nearby'));
     await tester.pumpAndSettle();
-    expect(find.text('Where do you two live?'), findsOneWidget);
+    expect(find.text('How do you two live?'), findsOneWidget);
+    // Saved as it is given (owner 2026-12-03); Back comes back.
     await tester.tap(find.text('Long distance'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.text('Long distance'), findsOneWidget);
     expect(find.textContaining('Changed by you'), findsWidgets);

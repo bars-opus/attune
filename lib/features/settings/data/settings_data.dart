@@ -3,6 +3,7 @@ import 'package:attune/features/auth/presentation/widgets/logout_action.dart';
 import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart';
 import 'package:attune/features/relationships/presentation/widgets/end_relationship_action.dart';
 import 'package:attune/features/relationships/presentation/widgets/pause_relationship_action.dart';
+import 'package:attune/features/relationships/presentation/widgets/resume_relationship_action.dart';
 import 'package:attune/features/settings/utility/settings_exports.dart';
 import 'package:attune/features/settings/widgets/delete_account_action.dart';
 
@@ -19,9 +20,17 @@ class SettingsDataSource {
     SettingsConfig? aboutUs,
     SettingsConfig? birthDate,
     SettingsConfig? childReport,
-    SettingsConfig? childReportSupport,
-    SettingsConfig? supportResources,
     SettingsConfig? appIcon,
+    // Personal (owner 2026-12-02): a row shows when it means something to
+    // this person; the screen decides from what the app knows, and shows
+    // everything while it doesn't know yet. Safety, privacy and the account
+    // always show.
+    bool showRelationship = true,
+    // Paused: Resume takes Pause's place (settings audit R4).
+    bool relationshipPaused = false,
+    // Refreshes what Settings knows after a pause or resume.
+    VoidCallback? onRelationshipChanged,
+    bool showMuted = true,
   }) {
     // Access localization for language prefence
     final loc = AppLocalizations.of(context)!;
@@ -48,25 +57,6 @@ SettingsConfig(
               iconColor: theme.colorScheme.primary,
               order: 1,
             ),
-SettingsConfig(
-              id: 'qr_code',
-              title: loc.qrCodeItemTitle,
-              subtitle: loc.qrCodeItemSubtitle,
-              icon: Icons.qr_code_2_rounded,
-              type: SettingsItemType.navigation,
-              iconColor: Colors.purple,
-              order: 2,
-            ),
-SettingsConfig(
-              id: 'share_profile',
-              title: loc.shareProfileItemTitle,
-              subtitle: loc.shareProfileItemSubtitle,
-              icon: Icons.share,
-              url: 'https://yourapp.com/privacy',
-              type: SettingsItemType.link,
-              iconColor: Colors.blue,
-              order: 3,
-            ),
 // Spec 1 W3c (§3.12): how you use Attune (built by the screen).
 if (howYouUse != null) howYouUse,
 // Spec 1 W6b (§3.15): your age, and the one correction.
@@ -79,7 +69,7 @@ if (birthDate != null) birthDate,
       if (isAuthenticated)
       SettingsSection(
         id: 'notifications_location',
-        title: 'Notifications & location',
+        title: 'Notifications & reminders',
         items: [
 SettingsConfig(
               id: 'notifications',
@@ -87,26 +77,15 @@ SettingsConfig(
               subtitle: loc.notificationsItemSubtitle,
               icon: Icons.notifications,
               type: SettingsItemType.navigation,
-              routeName: '/notifications',
+              routeName: '/settings/notifications',
               iconColor: Colors.orange,
               order: 1,
-            ),
-SettingsConfig(
-              id: 'location',
-              title: loc.locationItemTitle,
-              subtitle: loc.locationItemSubtitle,
-              icon: Icons.location_on,
-              type: SettingsItemType.navigation,
-              routeName: '/editLocation',
-              onTap: () => context.push('/editLocation'),
-              iconColor: Colors.green,
-              order: 2,
             ),
 // Spec 1 W3c (§3.10 J3): the journal reminder, from anywhere.
 if (journalReminder != null) journalReminder,
         ],
       ),
-      if (isAuthenticated)
+      // Signed in or not: signed out, Find support only.
       SettingsSection(
         id: 'safety',
         title: 'Safety',
@@ -121,6 +100,7 @@ SettingsConfig(
             iconColor: Colors.red,
             order: 1,
           ),
+if (isAuthenticated)
 SettingsConfig(
             id: 'safety_pin',
             title: 'Safety PIN',
@@ -136,22 +116,11 @@ SettingsConfig(
 if (datingLock != null) datingLock,
 // Spec 1 W6c (§3.15): Report a concern about a child.
 if (childReport != null) childReport,
-SettingsConfig(
-              id: 'blocked',
-              title: loc.blockedItemTitle,
-              subtitle: loc.blockedItemSubtitle,
-              icon: Icons.block,
-              type: SettingsItemType.navigation,
-              routeName: '/blockedAccountsScreen',
-              iconColor: Colors.red,
-              order: 3,
-            ),
-// Distinct from "blocked" above: block operates on real chat/
-// relationship identities, mute operates on the anonymous
-// forum's opaque author_handle and can never know who the muted
-// account actually is (FORUM.md §3) — the two cannot be merged,
-// so mute gets its own settings entry alongside block rather
-// than replacing it.
+// Who you've muted, only once there is someone to list: muting happens
+// from a post, not from here.
+// Mute operates on the anonymous forum's opaque author_handle and
+// can never know who the muted account actually is (FORUM.md §3).
+if (isAuthenticated && showMuted)
 SettingsConfig(
               id: 'muted',
               title: loc.mutedItemTitle,
@@ -275,10 +244,8 @@ if (appIcon != null) appIcon,
         id: 'support',
         title: loc.supportSectionTitle,
         items: [
-// Spec 1 W7a (§5.2): Find support, signed in or not (support_resources_v2).
-if (supportResources != null) supportResources,
-// Spec 1 W6c (§3.15): the same report, from Support too (signed in).
-if (childReportSupport != null) childReportSupport,
+// Find support and the child report live in Safety only (owner
+// 2026-12-02: they were here twice).
 SettingsConfig(
             id: 'guide',
             title: loc.guideItemTitle,
@@ -294,31 +261,23 @@ SettingsConfig(
             id: 'help',
             title: loc.helpItemTitle,
             subtitle: loc.helpItemSubtitle,
-            icon: Icons.support_agent,
-            type: SettingsItemType.link,
-            url: AppConstants.whatAppCustomerSupportLink,
+            icon: Icons.help_outline_rounded,
+            type: SettingsItemType.navigation,
+            routeName: '/settings/help',
             iconColor: Colors.grey,
             order: 2,
           ),
+// Feedback goes with the account.
+if (isAuthenticated)
 SettingsConfig(
             id: 'feedback',
             title: loc.feedbackItemTitle,
             subtitle: loc.feedbackItemSubtitle,
             icon: Icons.feedback,
             type: SettingsItemType.navigation,
-            onTap: () {},
+            routeName: '/settings/feedback',
             iconColor: Colors.grey,
             order: 3,
-          ),
-SettingsConfig(
-            id: 'rate',
-            title: loc.rateItemTitle,
-            subtitle: loc.rateItemSubtitle,
-            icon: Icons.star,
-            type: SettingsItemType.link,
-            url: 'https://yourapp.com/privacy',
-            iconColor: Colors.grey,
-            order: 4,
           ),
 SettingsConfig(
             id: 'appInfoScreen',
@@ -361,7 +320,10 @@ SettingsConfig(
       ),
       // Pausing or ending the shared space: its own place, apart from the
       // account actions.
-      if (isAuthenticated)
+      // About us shows on its own whenever it applies (an invite's draft,
+      // the ending window; settings audit B2); Pause and End only while
+      // there is something to pause or end.
+      if (isAuthenticated && (showRelationship || aboutUs != null))
       SettingsSection(
         id: 'relationship',
         title: 'Your relationship',
@@ -370,6 +332,7 @@ SettingsConfig(
 if (aboutUs != null) aboutUs,
 // Spec 3a (F1 (3)): read-only for both, nothing new shared, no
 // notification; either resumes or ends within 30 days.
+if (showRelationship && !relationshipPaused)
 SettingsConfig(
               id: 'pause_relationship',
               title: 'Pause our shared space',
@@ -394,12 +357,47 @@ SettingsConfig(
                   PauseRelationshipAction.confirmAndPause(
                     context,
                     relationshipId: relationshipId,
+                    onPaused: onRelationshipChanged,
                   );
                 }
               },
               iconColor: theme.colorScheme.error,
               order: 1,
             ),
+// Settings audit R4: while paused, Resume (the lifecycle card's call).
+if (showRelationship && relationshipPaused)
+SettingsConfig(
+              id: 'resume_relationship',
+              title: 'Resume our shared space',
+              subtitle: 'Chat opens again for both of you',
+              icon: Icons.play_circle_outline,
+              type: SettingsItemType.navigation,
+              onTap: () async {
+                final container = ProviderScope.containerOf(
+                  context,
+                  listen: false,
+                );
+                final relationshipId = await container.read(
+                  activeOrPausedRelationshipIdProvider.future,
+                );
+                if (relationshipId == null) {
+                  if (context.mounted) {
+                    context.showErrorSnackbar('No paused shared space to resume.');
+                  }
+                  return;
+                }
+                if (context.mounted) {
+                  ResumeRelationshipAction.confirmAndResume(
+                    context,
+                    relationshipId: relationshipId,
+                    onResumed: onRelationshipChanged,
+                  );
+                }
+              },
+              iconColor: theme.colorScheme.primary,
+              order: 1,
+            ),
+if (showRelationship)
 SettingsConfig(
               id: 'endRelationship',
               title: 'End relationship',
@@ -411,8 +409,10 @@ SettingsConfig(
                   context,
                   listen: false,
                 );
+                // Settings audit B1: active or paused, as end_relationship
+                // accepts both.
                 final relationshipId = await container.read(
-                  activeRelationshipIdProvider.future,
+                  activeOrPausedRelationshipIdProvider.future,
                 );
                 if (relationshipId == null) {
                   if (context.mounted) {
@@ -426,6 +426,7 @@ SettingsConfig(
                   EndRelationshipAction.confirmAndEnd(
                     context,
                     relationshipId: relationshipId,
+                    onEnded: onRelationshipChanged,
                   );
                 }
               },
@@ -450,16 +451,6 @@ SettingsConfig(
               onTap: () => LogoutAction.confirmAndSignOut(context),
               iconColor: theme.colorScheme.primary,
               order: 1,
-            ),
-SettingsConfig(
-              id: 'deactivate',
-              title: loc.deactivateItemTitle,
-              subtitle: loc.deactivateItemSubtitle,
-              icon: Icons.person_off_outlined,
-              type: SettingsItemType.action,
-              onTap: () {},
-              iconColor: Colors.blueGrey,
-              order: 2,
             ),
 // GDPR erasure (ATTUNE_MASTER_SPEC.md §10: "User can delete
 // account and all data at any time"). Ordered last — below

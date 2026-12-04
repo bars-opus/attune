@@ -3,6 +3,7 @@
 // importance and the faith consent are required; visibility off by
 // default. Skip (bottom-left) stores nothing: it is the never-gated clear
 // (R-21).
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart'
@@ -186,10 +187,10 @@ class _DatingFaithStepState extends ConsumerState<DatingFaithStep>
               title: Text(loc.dating_faithConsent),
               value: _consent,
               onChanged:
-                  (v) => setState(() {
+                  withSelectionHaptic((v) => setState(() {
                     _consent = v ?? false;
                     if (_consent) _consentError = false;
-                  }),
+                  })),
             ),
             if (_consentError)
               FlowErrorLine(

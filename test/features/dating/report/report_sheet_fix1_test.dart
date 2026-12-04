@@ -99,9 +99,7 @@ void main() {
       );
       expect(
         t
-            .widget<TextField>(
-              find.byKey(const ValueKey('dating_report_details')),
-            )
+            .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('dating_report_details')), matching: find.byType(TextField), matchRoot: true))
             .enabled,
         isFalse,
       );
@@ -245,7 +243,7 @@ void main() {
     final field = find.byKey(const ValueKey('dating_report_details'));
     await t.enterText(field, '${'a' * 499}👍🏽👍🏽');
     await t.pump();
-    final text = t.widget<TextField>(field).controller!.text;
+    final text = t.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!.text;
     expect(text.runes.length, 500);
     expect(
       find.text(loc.dating_gentleWaitAnswerCount(500, 500)),

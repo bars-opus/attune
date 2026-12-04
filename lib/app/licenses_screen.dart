@@ -1,20 +1,24 @@
 // lib/features/licenses/oss_licenses_screen.dart
 
+import 'package:attune/app/app_info/app_info_widget.dart'
+    show appVersionLabelProvider;
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart'
     show LicenseEntryWithLineBreaks, LicenseRegistry;
 
-class LicensesScreen extends StatelessWidget {
+class LicensesScreen extends ConsumerWidget {
   const LicensesScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     // Spec 2 W8 final client fix (Task 9 M-8): notices the package scan
     // can't find, added before the page reads the registry.
     AppLicenses.register();
-    return const LicensePage(
+    return LicensePage(
       applicationName: AppConstants.appName,
-      applicationVersion: AppConstants.appVersion,
+      // The installed version, as About Attune reads it (settings audit R9).
+      applicationVersion: ref.watch(appVersionLabelProvider).valueOrNull ?? '',
       applicationLegalese: AppConstants.appCopyright,
     );
   }

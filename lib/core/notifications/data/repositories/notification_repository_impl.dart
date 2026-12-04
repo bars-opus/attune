@@ -226,6 +226,8 @@ Future<List<AppNotification>> getUserNotifications(String userId) async {
           'booking_reminders_enabled': true,
           'new_shops_nearby_enabled': true,
           'chat_message_preview_enabled': false,
+          'planning_todo_reminders': true,
+          'planning_goal_nudges': false,
           'updated_at': DateTime.now().toIso8601String(),
         };
 
@@ -252,6 +254,8 @@ Future<List<AppNotification>> getUserNotifications(String userId) async {
     bool? bookingRemindersEnabled,
     bool? newShopsNearbyEnabled,
     bool? chatMessagePreviewEnabled,
+    bool? planningTodoRemindersEnabled,
+    bool? planningGoalNudgesEnabled,
   }) async {
     try {
       final updates = <String, dynamic>{
@@ -275,6 +279,12 @@ Future<List<AppNotification>> getUserNotifications(String userId) async {
       }
       if (chatMessagePreviewEnabled != null) {
         updates['chat_message_preview_enabled'] = chatMessagePreviewEnabled;
+      }
+      if (planningTodoRemindersEnabled != null) {
+        updates['planning_todo_reminders'] = planningTodoRemindersEnabled;
+      }
+      if (planningGoalNudgesEnabled != null) {
+        updates['planning_goal_nudges'] = planningGoalNudgesEnabled;
       }
 
       await _supabase

@@ -1,4 +1,6 @@
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
+import 'package:attune/core/dictation/dictation_providers.dart';
+import 'package:attune/core/flags/journal_onboarding_flag.dart';
 import 'package:attune/core/flags/public_app_config.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
@@ -30,6 +32,10 @@ final List<ProviderOrFamily> refreshedFlagProviders = [
   flowFlagsProvider,
   // Spec 1 W9b.
   opinionsSafetyReadProvider,
+  // Dictation (plan 2026-12-03).
+  dictationEnabledProvider,
+  // Journal onboarding (plan 2026-12-03).
+  journalOnboardingEnabledProvider,
 ];
 
 class FeatureFlagRefresher extends ConsumerStatefulWidget {
@@ -69,6 +75,12 @@ class _FeatureFlagRefresherState extends ConsumerState<FeatureFlagRefresher> {
     // Spec 1 W9b: read from the start, so the first post or comment menu
     // (which reads it once, when it opens) already knows.
     ref.listen(opinionsSafetyReadProvider, (_, __) {});
+    // Dictation: warm, so the first field already knows (no mic popping in).
+    ref.listen(dictationEnabledProvider, (_, __) {});
+    // Journal onboarding (final review I-1): warm, so the first surface
+    // (the chat card, a journal) already knows, and a failed first read is
+    // tried again on resume rather than first met by the couples journal.
+    ref.listen(journalOnboardingEnabledProvider, (_, __) {});
     ref.listen(currentUserProvider.select((u) => u?.id), (previous, next) {
       if (previous != next) _refresh();
     });

@@ -21,9 +21,17 @@ class FakeReminderRpc {
       return stored;
     }
     if (failWith != null) throw failWith!;
+    final days = params!['p_iso_weekdays'] as List?;
     stored = {
-      'enabled': params!['p_enabled'],
-      'iso_weekday': params['p_iso_weekday'] ?? stored['iso_weekday'],
+      'enabled': params['p_enabled'],
+      'iso_weekday':
+          days?.first ?? params['p_iso_weekday'] ?? stored['iso_weekday'],
+      // Several days since owner 2026-12-02.
+      'iso_weekdays':
+          days ??
+          (params['p_iso_weekday'] != null
+              ? [params['p_iso_weekday']]
+              : stored['iso_weekdays']),
       'local_time': params['p_local_time'] ?? stored['local_time'],
     };
     return null;

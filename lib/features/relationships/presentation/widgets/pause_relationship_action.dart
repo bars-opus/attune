@@ -1,17 +1,22 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart';
 import 'package:attune/features/together/data/together_device_surfaces.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// "Pause our shared space" (Spec 3a; research 06 §3 F1 (3)): chat becomes
 /// read-only for both, nothing new is shared, and nobody is notified.
 class PauseRelationshipAction {
+  static bool _running = false;
+
   static void confirmAndPause(
     BuildContext context, {
     required String relationshipId,
     RelationshipLifecycleService? service,
     Future<void> Function()? clearSurfaces,
+    VoidCallback? onPaused,
   }) {
+    if (_running) return;
+    var paused = false;
+    String? failure;
     BottomSheetUtils.showDocumentationBottomSheet(
       maxHeight: 460.h,
       context: context,
@@ -30,29 +35,33 @@ class PauseRelationshipAction {
             'wait. '
             "Your partner won't get a notification.",
         confirmText: 'Pause',
-        onConfirm: () async {
+        // Settings audit R1: busy while it runs, and only once.
+        onConfirmAsync: () async {
+          if (_running) return;
+          _running = true;
           try {
             await (service ?? RelationshipLifecycleService()).pause(
               relationshipId,
             );
             await (clearSurfaces ?? clearTogetherDeviceSurfaces)();
-            if (context.mounted) {
-              try {
-                ProviderScope.containerOf(
-                  context,
-                  listen: false,
-                ).invalidate(activeRelationshipIdProvider);
-              } catch (_) {}
-            }
+            paused = true;
+          } catch (error) {
+            failure =
+                error is RelationshipLifecycleException
+                    ? error.message
+                    : "Couldn't pause. Please try again.";
+          } finally {
+            _running = false;
+          }
+        },
+        onConfirm: () {
+          if (paused) {
+            if (context.mounted) invalidateRelationshipIds(context);
+            onPaused?.call();
             relationshipModeResyncSignal.value++;
             if (context.mounted) context.showSuccessSnackbar('Paused.');
-          } catch (error) {
-            if (!context.mounted) return;
-            context.showErrorSnackbar(
-              error is RelationshipLifecycleException
-                  ? error.message
-                  : "Couldn't pause. Please try again.",
-            );
+          } else if (failure != null && context.mounted) {
+            context.showErrorSnackbar(failure!);
           }
         },
       ),

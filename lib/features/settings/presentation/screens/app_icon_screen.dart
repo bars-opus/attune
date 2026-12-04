@@ -7,6 +7,7 @@
 // sign-out. iOS asks the person to confirm with its own alert; Android may
 // close Attune while the launcher changes; both are said before the
 // choice. A phone that can't change the icon says so.
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
@@ -89,7 +90,7 @@ class _AppIconScreenState extends ConsumerState<AppIconScreen> {
           value: choice,
           groupValue: current,
           onChanged:
-              _busy || current == null ? null : (c) => _choose(c ?? choice),
+              withSelectionHaptic(_busy || current == null ? null : (c) => _choose(c ?? choice)),
           title: Text(label),
           secondary: ExcludeSemantics(child: preview),
         );

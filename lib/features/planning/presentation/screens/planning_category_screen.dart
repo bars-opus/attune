@@ -1,3 +1,5 @@
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -17,7 +19,6 @@ import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../data/planning_error.dart';
@@ -29,12 +30,6 @@ import '../widgets/category_editor_sheet.dart';
 import '../widgets/planning_skeletons.dart';
 import 'planning_entry_screen.dart';
 import 'package:attune/core/ui/text/large_text.dart';
-
-/// ISO 4217 code for the device locale; USD when the locale has none.
-String _deviceCurrency() {
-  final code = NumberFormat.simpleCurrency().currencyName ?? '';
-  return RegExp(r'^[A-Z]{3}$').hasMatch(code) ? code : 'USD';
-}
 
 enum _Menu { closed, editTemplate, edit, hide, reset, delete }
 
@@ -101,7 +96,7 @@ class _PlanningCategoryScreenState
             categoryId: _category.id,
             title: planningNewNoteTitle,
             useTemplate: true,
-            currency: _deviceCurrency(),
+            currency: planningDeviceCurrency(),
           );
       ref.invalidate(planningEntriesProvider(_open));
       if (mounted) _openEntry(detail.entry.id, openEditor: true);
@@ -129,7 +124,7 @@ class _PlanningCategoryScreenState
             categoryId: _category.id,
             title: draft.title,
             useTemplate: draft.useTemplate,
-            currency: _deviceCurrency(),
+            currency: planningDeviceCurrency(),
           );
       ref.invalidate(planningEntriesProvider(_open));
       if (mounted) _openEntry(detail.entry.id);
@@ -253,7 +248,7 @@ class _PlanningCategoryScreenState
                       value: _Menu.reset,
                       label: 'Reset template',
                     ),
-                  if (!_category.isStarter)
+                  if (_category.deletable)
                     const GlassMenuItem(
                       value: _Menu.delete,
                       label: 'Delete category',
@@ -623,7 +618,8 @@ class _NewEntrySheet extends StatefulWidget {
 }
 
 class _NewEntrySheetState extends State<_NewEntrySheet> {
-  final _title = TextEditingController();
+  // A mic in the title (dictation, plan 2026-12-03).
+  final _title = DictationTextEditingController(maxCodePoints: 120);
   bool _useTemplate = true;
 
   /// Set once Save is tapped with no title, so the field says so.
@@ -637,6 +633,9 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
 
   /// Save creates the plan; with no title the sheet stays open and says so.
   void _save() {
+    // Any Save (a screen reader's too, with no touch): the words heard land
+    // first.
+    _title.keepDictatedWords(DictationStopReason.submitted);
     final title = _title.text.trim();
     if (title.isEmpty) {
       setState(() => _tried = true);
@@ -652,6 +651,7 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
       BottomSheetHeader(title: 'New plan', actionLabel: 'Save', onPressed: _save),
       AppTextFormField(
         controller: _title,
+        dictation: true,
         autofocus: true,
         label: 'Title',
         hintText: 'Lisbon in May',

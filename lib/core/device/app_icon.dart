@@ -6,6 +6,7 @@
 // it (protective, C-2). Never throws: a phone without the channel answers
 // null and changes nothing. One control behind both pages: Settings ->
 // App icon and Dating settings' (R-80).
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +21,11 @@ abstract class AppIconControl {
   Future<bool> choose(AppIconChoice choice);
 }
 
+/// The last icon the phone reported or took this run; null until it has.
+/// The splash cover reads it without waiting: a person who chose the plain
+/// icon must not see Attune's logo in the app switcher.
+final ValueNotifier<AppIconChoice?> knownAppIcon = ValueNotifier(null);
+
 class PlatformAppIcon implements AppIconControl {
   const PlatformAppIcon();
 
@@ -28,11 +34,13 @@ class PlatformAppIcon implements AppIconControl {
   @override
   Future<AppIconChoice?> current() async {
     try {
-      return switch (await channel.invokeMethod<String>('appIcon')) {
+      final icon = switch (await channel.invokeMethod<String>('appIcon')) {
         'plain' => AppIconChoice.plain,
         'default' => AppIconChoice.attune,
         _ => null,
       };
+      knownAppIcon.value = icon ?? knownAppIcon.value;
+      return icon;
     } catch (_) {
       return null;
     }
@@ -41,11 +49,14 @@ class PlatformAppIcon implements AppIconControl {
   @override
   Future<bool> choose(AppIconChoice choice) async {
     try {
-      return await channel.invokeMethod<bool>(
+      final taken =
+          await channel.invokeMethod<bool>(
             'setAppIcon',
             choice == AppIconChoice.plain ? 'plain' : 'default',
           ) ==
           true;
+      if (taken) knownAppIcon.value = choice;
+      return taken;
     } catch (_) {
       return false;
     }

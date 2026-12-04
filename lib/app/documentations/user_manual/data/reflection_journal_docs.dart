@@ -36,6 +36,13 @@ class ReflectionJournalDocs implements DocumentationModule {
         documentationFlagsOf(context),
       );
 
+  /// Dictation (plan 2026-12-03): the mic exists only under its flag.
+  static bool _dictation(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'dictation',
+        documentationFlagsOf(context),
+      );
+
   @override
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
@@ -135,6 +142,23 @@ class ReflectionJournalDocs implements DocumentationModule {
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
+        if (_dictation(context)) ...[
+          const ManualContent(
+            id: 'journal_dictation',
+            title: 'Talk instead of typing',
+            numberPrefix: '3',
+            content:
+                'Tap the mic in your entry\'s title, or in the bar above the keyboard while you write, and say it instead. Your words appear as you speak and settle where the cursor is. They stay private, like everything you write here.',
+            type: ManualContentType.text,
+          ),
+          const ManualContent(
+            id: 'journal_dictation_privacy',
+            title: '',
+            type: ManualContentType.tip,
+            content:
+                'Attune doesn\'t record or keep anything you say. Your phone\'s own speech recognition turns it into text, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.',
+          ),
+        ],
       ],
     ),
     ManualSection(

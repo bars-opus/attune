@@ -45,10 +45,10 @@ class AboutUsDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'Where you are: dating, engaged, married, or in your own words.',
+            'Your relationship: dating, engaged, married, or in your own words.',
             'When you got together, as a month and year, a full date, or just the year.',
             'If you are married, the year of your ceremony (up to two).',
-            'Where you live, and whether there are children in your life together.',
+            'How you live, and whether there are children in your life together.',
             'Whether to remember your anniversary.',
           ],
         ),

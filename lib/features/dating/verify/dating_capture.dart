@@ -7,6 +7,7 @@
 // vendor answers `unavailable` until its native capture view lands with
 // the vendor contract (R-10, owner checklist). Nothing here records,
 // stores or uploads an image.
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'dart:async';
 
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -222,7 +223,7 @@ class _DatingPracticeCaptureScreenState
               groupValue: _scenario,
               contentPadding: EdgeInsets.zero,
               title: Text(s),
-              onChanged: (v) => setState(() => _scenario = v ?? _scenario),
+              onChanged: withSelectionHaptic((v) => setState(() => _scenario = v ?? _scenario)),
             ),
         ],
       ),

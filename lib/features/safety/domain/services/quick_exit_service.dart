@@ -6,6 +6,7 @@ import 'package:attune/core/device/device_wipe_registry.dart';
 import 'package:attune/features/couple_map/data/couple_map_device_data.dart';
 import 'package:attune/features/stories/data/story_device_wipe.dart';
 import 'package:attune/features/together/data/together_device_surfaces.dart';
+import 'package:attune/core/widgets/splash_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter/services.dart';
@@ -113,46 +114,14 @@ class QuickExitService {
   }
 }
 
-/// Neutral screen shown during quick exit
+/// What quick exit leaves on screen (owner 2026-12-02): the app's own
+/// cover, as when Attune leaves the screen. The green launch screen with the
+/// logo only when the phone shows Attune's own icon (so it says no more
+/// than the icon does); with the plain icon, a plain page.
 class NeutralScreen extends StatelessWidget {
   const NeutralScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F1E8),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.today_outlined,
-                size: 72,
-                color: Color(0xFF6D7D8B),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'Daily overview',
-                style: textTheme.headlineSmall?.copyWith(
-                  color: const Color(0xFF31404D),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'Preparing your schedule...',
-                style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF5E6A73),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      const Scaffold(body: SizedBox.expand(child: SplashCover()));
 }

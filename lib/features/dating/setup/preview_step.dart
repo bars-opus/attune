@@ -11,6 +11,7 @@
 // and Save waits for the saved answers (carry C). Every write settles its
 // key (carry A, through the frame's write). Another account sees nothing of
 // the last one's card, photos or typed name (D8).
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'dart:typed_data';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -319,8 +320,14 @@ class _DatingPreviewStepState extends ConsumerState<DatingPreviewStep>
               onPressed: () => setState(() => _editingName = true),
             )
           else ...[
-            TextField(
+            AppTextFormField(
               key: const ValueKey('dating_name_field'),
+              label: loc.dating_nameLabel,
+              semanticsLabel: loc.dating_nameLabel,
+              helperText: loc.dating_nameHelper,
+              helperMaxLines: 3,
+              fitContent: true,
+              textInputAction: TextInputAction.done,
               controller: _name,
               // Final fix (M-12): a shared phone: the keyboard learns and
               // suggests nothing typed here.
@@ -329,11 +336,6 @@ class _DatingPreviewStepState extends ConsumerState<DatingPreviewStep>
               enableIMEPersonalizedLearning: false,
               maxLength: 30,
               onChanged: (_) => answer(['name'], () {}),
-              decoration: InputDecoration(
-                labelText: loc.dating_nameLabel,
-                helperText: loc.dating_nameHelper,
-                helperMaxLines: 3,
-              ),
             ),
             if (_nameInvalid)
               FlowErrorLine(text: loc.dating_nameInvalid, liveRegion: true),

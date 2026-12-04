@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz;
 import 'package:attune/features/together/data/together_repository.dart';
@@ -134,7 +135,7 @@ void main() {
     expect(find.textContaining('On since'), findsOneWidget);
     await t.tap(find.text('Turn off'));
     await t.pumpAndSettle();
-    await t.tap(find.widgetWithText(TextButton, 'Turn off'));
+    await t.tap(find.widgetWithText(AppButton, 'Turn off'));
     await t.pumpAndSettle();
     expect(g.calls.any((c) => c.$1 == 'revoke_calendar_feed'), isTrue);
     expect(find.text('Show Together in my calendar app'), findsOneWidget);

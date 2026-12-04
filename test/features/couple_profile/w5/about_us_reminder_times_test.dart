@@ -283,7 +283,7 @@ void main() {
         overrides: _overrides(server, _Repo(listed)),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Remember your anniversary?'), findsOneWidget);
+      expect(find.text('Should we remind you of your anniversary?'), findsOneWidget);
     }
 
     testWidgets('a hand-made anniversary reminder: said', (tester) async {

@@ -17,6 +17,7 @@ import 'package:attune/features/couple_profile/data/couple_profile_service.dart'
 import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart';
 import 'package:attune/home/home_seams.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/core/widgets/app_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -389,10 +390,13 @@ void main() {
     expect(find.text('About us'), findsOneWidget);
     await tapInReach(t, find.text('Add your anniversary'));
     await t.pumpAndSettle();
-    expect(find.text('Remember your anniversary?'), findsOneWidget);
+    expect(find.text('Should we remind you of your anniversary?'), findsOneWidget);
     // Preflight F-3: an empty About us never dead-ends here. "The day you
     // got together" is always offered; it asks the whole date and saves it
     // with the anniversary in one write.
+    // The dates show once the switch is on (owner 2026-12-02).
+    await t.tap(find.byType(AppToggleSwitch));
+    await t.pumpAndSettle();
     await t.tap(find.text('The day you got together'));
     await t.pumpAndSettle();
     expect(find.text('What day was it?'), findsOneWidget);
@@ -412,9 +416,9 @@ void main() {
 
     await choose('about-us-anniversary-year', '2019');
     await choose('about-us-anniversary-month', 'October');
+    // Saved as it is given (owner 2026-12-03: no Save button); Back leaves.
     await choose('about-us-anniversary-day', '14');
-    await t.ensureVisible(find.text('Save'));
-    await t.tap(find.text('Save'));
+    await t.tap(find.byTooltip('Back'));
     await t.pumpAndSettle();
     final updates = server.calls.where((c) => c.$1 == 'update_couple_profile');
     expect(updates.length, 1, reason: 'one write');
@@ -426,7 +430,7 @@ void main() {
         'anniversary_source': 'together_since',
       },
     });
-    expect(find.text('Remember your anniversary?'), findsNothing);
+    expect(find.text('Should we remind you of your anniversary?'), findsNothing);
   });
 
   testWidgets('About us off: Start with is as it was', (t) async {

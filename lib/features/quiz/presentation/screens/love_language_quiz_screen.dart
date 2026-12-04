@@ -4,6 +4,7 @@
 // ratings and optional moments; it can be changed at any time, so there is
 // no quiz progress to resume.
 
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/domain/models/love_language_result.dart';
@@ -144,9 +145,9 @@ class _LoveLanguageQuizScreenState
                     label: Text(m.label),
                     selected: _moments.contains(m),
                     onSelected:
-                        (on) => setState(
+                        withSelectionHaptic((on) => setState(
                           () => on ? _moments.add(m) : _moments.remove(m),
-                        ),
+                        )),
                   ),
               ],
             ),

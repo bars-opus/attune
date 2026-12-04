@@ -59,6 +59,8 @@ abstract class NotificationRepositoryInterface {
     bool? bookingRemindersEnabled,
     bool? newShopsNearbyEnabled,
     bool? chatMessagePreviewEnabled,
+    bool? planningTodoRemindersEnabled,
+    bool? planningGoalNudgesEnabled,
   });
 
   /// Save or update user location for geo-notifications

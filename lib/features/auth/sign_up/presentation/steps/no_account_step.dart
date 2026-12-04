@@ -7,7 +7,6 @@ import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_fiel
 import 'package:attune/features/auth/sign_up/presentation/widgets/submit_once.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 
 /// N1 · No account (Spec 1 §3.4): said only after the code proved the
 /// number (10 F-10).
@@ -72,44 +71,5 @@ class _NoAccountStepState extends State<NoAccountStep> with SubmitOnce {
         ),
       ],
     );
-  }
-}
-
-/// "Welcome back, {name}." for a second, then home (spec §3.3 A4). Up
-/// too briefly for a screen reader to reach the title, so it is read out
-/// once it appears (review B4 M-5).
-class WelcomeBackStep extends StatefulWidget {
-  const WelcomeBackStep({super.key, required this.firstName});
-
-  final String? firstName;
-
-  @override
-  State<WelcomeBackStep> createState() => _WelcomeBackStepState();
-}
-
-class _WelcomeBackStepState extends State<WelcomeBackStep> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      SemanticsService.announce(
-        _title(AppLocalizations.of(context)!),
-        Directionality.of(context),
-      );
-    });
-  }
-
-  String _title(AppLocalizations loc) {
-    final name = widget.firstName;
-    return name == null || name.isEmpty
-        ? loc.flow_welcomeBackNoName
-        : loc.flow_welcomeBack(name);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    return FlowFrame(title: _title(loc), body: const SizedBox.shrink());
   }
 }

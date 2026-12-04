@@ -2,6 +2,7 @@
 // the consent with its full sentence, the Dating terms and privacy links
 // (Spec 1's sheets, R-31). "Agree and continue": three consent events
 // (dating-2.0) and the enrolment. Disabled offline.
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 import 'package:attune/features/dating/gentle_wait/gentle_wait_providers.dart'
@@ -69,7 +70,7 @@ class _DatingPrivacyStepState extends ConsumerState<DatingPrivacyStep>
             controlAffinity: ListTileControlAffinity.leading,
             title: Text(loc.dating_privacyConsent),
             value: _agreed,
-            onChanged: (v) => setState(() => _agreed = v ?? false),
+            onChanged: withSelectionHaptic((v) => setState(() => _agreed = v ?? false)),
           ),
           FlowTextLink(
             label: loc.dating_datingTerms,

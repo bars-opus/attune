@@ -41,6 +41,10 @@ class NotificationSettingsState {
   final bool bookingRemindersEnabled;
   final bool newShopsNearbyEnabled;
   final bool chatMessagePreviewEnabled;
+  /// Planning to-do reminders (column `planning_todo_reminders`, default on).
+  final bool planningTodoRemindersEnabled;
+  /// Planning goal nudges (column `planning_goal_nudges`, default off).
+  final bool planningGoalNudgesEnabled;
   final bool isLoading;
   final String? error;
   final bool isSaving;
@@ -52,6 +56,8 @@ class NotificationSettingsState {
     this.bookingRemindersEnabled = true,
     this.newShopsNearbyEnabled = true,
     this.chatMessagePreviewEnabled = false,
+    this.planningTodoRemindersEnabled = true,
+    this.planningGoalNudgesEnabled = false,
     this.isLoading = false,
     this.error,
     this.isSaving = false,
@@ -64,6 +70,8 @@ class NotificationSettingsState {
     bool? bookingRemindersEnabled,
     bool? newShopsNearbyEnabled,
     bool? chatMessagePreviewEnabled,
+    bool? planningTodoRemindersEnabled,
+    bool? planningGoalNudgesEnabled,
     bool? isLoading,
     String? error,
     bool? isSaving,
@@ -78,8 +86,13 @@ class NotificationSettingsState {
           newShopsNearbyEnabled ?? this.newShopsNearbyEnabled,
       chatMessagePreviewEnabled:
           chatMessagePreviewEnabled ?? this.chatMessagePreviewEnabled,
+      planningTodoRemindersEnabled:
+          planningTodoRemindersEnabled ?? this.planningTodoRemindersEnabled,
+      planningGoalNudgesEnabled:
+          planningGoalNudgesEnabled ?? this.planningGoalNudgesEnabled,
       isLoading: isLoading ?? this.isLoading,
-      error: error ?? this.error,
+      // Not carried over: the next load or save clears it.
+      error: error,
       isSaving: isSaving ?? this.isSaving,
     );
   }

@@ -1,3 +1,5 @@
+import 'package:attune/core/flags/journal_onboarding_flag.dart'
+    show kJournalOnboardingFlagCacheKey;
 import 'package:attune/core/flags/public_app_config.dart';
 import 'package:attune/core/flags/signed_in_flow_flags.dart';
 import 'package:attune/core/platform/install_referrer_keys.dart';
@@ -52,6 +54,10 @@ class PreferencesService {
     // Spec 1 W4b: the Install Referrer is read once per install, so a
     // sign-out never stores its invite code again.
     kInstallReferrerReadKey,
+    // Journal onboarding (final review I-1): the flag's last known value
+    // is app config; kept, so a sign-in on a poor connection never meets
+    // the couples journal with the flag unknown.
+    kJournalOnboardingFlagCacheKey,
     // Add any other app settings you want to preserve
   };
 

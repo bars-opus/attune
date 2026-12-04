@@ -114,6 +114,10 @@ abstract final class TextScalePolicy {
     '/settings/signed-in-devices',
     '/settings/quiet',
     '/settings/hidden-periods',
+    // 2026-12-01: checked to 2.0 in their own tests.
+    '/settings/notifications',
+    '/settings/help',
+    '/settings/feedback',
     // Spec 2 W8b (R-80): App icon.
     '/settings/app-icon',
   ];

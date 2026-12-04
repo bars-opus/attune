@@ -93,7 +93,7 @@ void main() {
     await tester.enterText(field, 'x' * (Message.maxContentRunes + 1));
     await tester.pump(const Duration(milliseconds: 300));
 
-    final controller = tester.widget<TextField>(field).controller!;
+    final controller = tester.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!;
     expect(controller.text.runes.length, Message.maxContentRunes);
     expect(
       find.textContaining('10,000-character'),
@@ -112,7 +112,7 @@ void main() {
     final field = find.byType(TextField).first;
     await tester.tap(field);
     await tester.pump();
-    final controller = tester.widget<TextField>(field).controller!;
+    final controller = tester.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!;
     // Draft 100 under the limit with a recognisable tail; paste 500 at 50.
     final base =
         '${'a' * (Message.maxContentRunes - 210)}${'T' * 10}${'b' * 100}';
@@ -155,7 +155,7 @@ void main() {
       await tester.enterText(field, '${full}g');
       await tester.pump(const Duration(milliseconds: 50));
     }
-    final controller = tester.widget<TextField>(field).controller!;
+    final controller = tester.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!;
     expect(controller.text, full);
     expect(find.textContaining('10,000-character'), findsOneWidget);
     for (var i = 0; i < 10; i++) {
@@ -191,7 +191,7 @@ void main() {
     await tester.enterText(field, '${'z' * (Message.maxContentRunes - 1)}😀😀');
     await tester.pump(const Duration(milliseconds: 300));
 
-    final controller = tester.widget<TextField>(field).controller!;
+    final controller = tester.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!;
     expect(controller.text.runes.length, Message.maxContentRunes);
     expect(controller.text.endsWith('😀'), isTrue);
     expect(controller.text.runes.last, 0x1F600);
@@ -208,7 +208,7 @@ void main() {
     // _appendToComposer / the translator set controller.value directly,
     // bypassing input formatters — the send path must still refuse safely.
     final field = find.byType(TextField).first;
-    final controller = tester.widget<TextField>(field).controller!;
+    final controller = tester.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!;
     final tooLong = 'y' * (Message.maxContentRunes + 1);
     controller.value = TextEditingValue(
       text: tooLong,
@@ -241,7 +241,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     final field = find.byType(TextField).first;
-    final controller = tester.widget<TextField>(field).controller!;
+    final controller = tester.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!;
     final tooLong = 'n' * (Message.maxContentRunes + 1);
     controller.value = TextEditingValue(
       text: tooLong,
@@ -286,7 +286,7 @@ void main() {
     final dialogField = find.byType(TextField).last;
     await tester.enterText(dialogField, 'e' * (Message.maxContentRunes + 5));
     await tester.pump(const Duration(milliseconds: 100));
-    final controller = tester.widget<TextField>(dialogField).controller!;
+    final controller = tester.widget<TextField>(find.descendant(of: dialogField, matching: find.byType(TextField), matchRoot: true)).controller!;
     expect(controller.text.runes.length, Message.maxContentRunes);
 
     // Programmatic over-limit text bypasses the formatter.

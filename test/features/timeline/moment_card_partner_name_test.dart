@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart';
@@ -73,7 +74,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delete').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.tap(find.widgetWithText(AppButton, 'Delete'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text(fails ? "Couldn't delete that moment. Please try again." : 'Moment deleted'), findsOneWidget);

@@ -4,7 +4,7 @@
 -- 08:00-21:59 local only; one neutral push per local day at the chosen
 -- minute in the person's own zone (never guessed); a change cancels what
 -- was queued; no client runs the enqueue. One BEGIN ... ROLLBACK.
--- Run only on attune_spec3a:
+-- Run only on attune_spec3a (with 20261202140000, the days, applied):
 --   psql -X -q -v ON_ERROR_STOP=1 -d attune_spec3a -f supabase/tests/journal_reminder_contracts.sql
 -- Fixture ids 3e3c0000-0000-0000-0000-0000000000NN; phones +15558800NN, set
 -- on auth.users and public.users. Every refusal is checked by its message.
@@ -57,7 +57,7 @@ $$;
 DO $$
 BEGIN
   IF to_regclass('public.journal_reminder_settings') IS NULL
-     OR to_regprocedure('public.set_my_journal_reminder(boolean,smallint,time)') IS NULL
+     OR to_regprocedure('public.set_my_journal_reminder(boolean,smallint,time,smallint[])') IS NULL
      OR to_regprocedure('public.get_my_journal_reminder()') IS NULL
      OR to_regprocedure('public.enqueue_journal_reminders(timestamptz)') IS NULL THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: W3c objects are missing (journal_reminder_settings, set/get_my_journal_reminder, enqueue_journal_reminders)';
@@ -80,9 +80,9 @@ BEGIN
   IF NOT has_function_privilege('service_role', 'public.enqueue_journal_reminders(timestamptz)', 'EXECUTE') THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: service_role cannot run enqueue_journal_reminders';
   END IF;
-  IF NOT has_function_privilege('authenticated', 'public.set_my_journal_reminder(boolean,smallint,time)', 'EXECUTE')
+  IF NOT has_function_privilege('authenticated', 'public.set_my_journal_reminder(boolean,smallint,time,smallint[])', 'EXECUTE')
      OR NOT has_function_privilege('authenticated', 'public.get_my_journal_reminder()', 'EXECUTE')
-     OR has_function_privilege('anon', 'public.set_my_journal_reminder(boolean,smallint,time)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.set_my_journal_reminder(boolean,smallint,time,smallint[])', 'EXECUTE')
      OR has_function_privilege('anon', 'public.get_my_journal_reminder()', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.enqueue_journal_reminders(timestamptz)', 'EXECUTE')
      OR has_function_privilege('anon', 'public.enqueue_journal_reminders(timestamptz)', 'EXECUTE') THEN
@@ -110,7 +110,7 @@ BEGIN
   PERFORM public.set_my_journal_reminder(true, 1::smallint, time '20:00');
   v := public.get_my_journal_reminder();
   RESET ROLE;
-  IF v <> '{"enabled": true, "iso_weekday": 1, "local_time": "20:00"}'::jsonb THEN
+  IF v <> '{"enabled": true, "iso_weekday": 1, "iso_weekdays": [1], "local_time": "20:00"}'::jsonb THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: get_my_journal_reminder read back %', v;
   END IF;
 
@@ -122,7 +122,7 @@ BEGIN
   IF v_n <> 0 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: another person can read % reminder rows', v_n;
   END IF;
-  IF v <> '{"enabled": false, "iso_weekday": null, "local_time": null}'::jsonb THEN
+  IF v <> '{"enabled": false, "iso_weekday": null, "iso_weekdays": null, "local_time": null}'::jsonb THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: no row did not read as off: %', v;
   END IF;
 
@@ -171,7 +171,7 @@ BEGIN
   PERFORM public.set_my_journal_reminder(false, NULL, NULL);
   v := public.get_my_journal_reminder();
   RESET ROLE;
-  IF v <> '{"enabled": false, "iso_weekday": 1, "local_time": "20:00"}'::jsonb THEN
+  IF v <> '{"enabled": false, "iso_weekday": 1, "iso_weekdays": [1], "local_time": "20:00"}'::jsonb THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: turning off forgot the day and time: %', v;
   END IF;
 END $$;

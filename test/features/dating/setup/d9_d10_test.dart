@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/device/device_wipe_registry.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
@@ -838,14 +839,14 @@ void main() {
       await t.pumpAndSettle();
       expect(
         find.ancestor(
-          of: find.widgetWithText(TextField, 'Caption'),
+          of: find.widgetWithText(AppTextFormField, 'Caption'),
           matching: find.byType(AllowLargeText),
         ),
         findsOneWidget,
       );
       // Final fix (M-12): the keyboard learns nothing from a caption.
-      expectPrivateKeyboard(t, find.widgetWithText(TextField, 'Caption'));
-      await t.enterText(find.widgetWithText(TextField, 'Caption'), ' Beach ');
+      expectPrivateKeyboard(t, find.widgetWithText(AppTextFormField, 'Caption'));
+      await t.enterText(find.widgetWithText(AppTextFormField, 'Caption'), ' Beach ');
       await tapInReach(t, find.text('Save'));
       await t.pumpAndSettle();
       expect(gateway.calls.where((c) => c.$1 == 'caption').single.$2, (
@@ -1647,7 +1648,7 @@ void main() {
       await _open9(t, gateway: gateway);
       await tapInReach(t, find.byTooltip('Add a caption (only you see it)'));
       await t.pumpAndSettle();
-      final field = find.widgetWithText(TextField, 'Caption');
+      final field = find.widgetWithText(AppTextFormField, 'Caption');
       await t.enterText(field, 'Cooking 👩🏾‍🍳');
       await tapInReach(t, find.text('Save'));
       await t.pumpAndSettle();
@@ -1884,7 +1885,7 @@ void main() {
       await tapInReach(t, find.byTooltip('Add a caption (only you see it)'));
       await t.pumpAndSettle();
       expect(find.text('0 of 100 characters'), findsOneWidget);
-      await t.enterText(find.widgetWithText(TextField, 'Caption'), 'Beach');
+      await t.enterText(find.widgetWithText(AppTextFormField, 'Caption'), 'Beach');
       await t.pump();
       expect(find.text('5 of 100 characters'), findsOneWidget);
     });
@@ -1919,13 +1920,13 @@ void main() {
       await tapInReach(t, find.byTooltip('Add a caption (only you see it)'));
       await t.pumpAndSettle();
       const typed = "At my sister's wedding";
-      await t.enterText(find.widgetWithText(TextField, 'Caption'), typed);
+      await t.enterText(find.widgetWithText(AppTextFormField, 'Caption'), typed);
       await t.pump();
       expect(find.text(typed), findsOneWidget);
       await DatingSurface.hide();
       await t.pump();
       expect(find.text(typed, skipOffstage: false), findsNothing);
-      expect(find.widgetWithText(TextField, 'Caption'), findsNothing);
+      expect(find.widgetWithText(AppTextFormField, 'Caption'), findsNothing);
     });
 
     testWidgets('the Remove dialog', (t) async {
@@ -2005,7 +2006,7 @@ bool _enabled(WidgetTester t, Finder button) =>
 
 String _typed(WidgetTester t, String id) =>
     t
-        .widget<TextField>(find.byKey(ValueKey('dating_prompt_$id')))
+        .widget<TextField>(find.descendant(of: find.byKey(ValueKey('dating_prompt_$id')), matching: find.byType(TextField), matchRoot: true))
         .controller!
         .text;
 

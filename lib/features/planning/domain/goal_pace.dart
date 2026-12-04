@@ -47,7 +47,13 @@ class PaceBehind extends PlanningPace {
 }
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
-int _days(DateTime from, DateTime to) => _day(to).difference(_day(from)).inDays;
+// Calendar days between two dates, counted on UTC dates so a 23-hour
+// (spring-forward) local day still counts as one; matches SQL's date
+// subtraction (planning_goal_behind_pace).
+int _days(DateTime from, DateTime to) =>
+    DateTime.utc(to.year, to.month, to.day)
+        .difference(DateTime.utc(from.year, from.month, from.day))
+        .inDays;
 
 /// Null when there's no pace to tell: nothing to do ([total] 0) or no date.
 PlanningPace? planningGoalPace({
@@ -69,7 +75,8 @@ PlanningPace? planningGoalPace({
   final elapsed =
       startedOn == null ? 1 : _days(startedOn, today).clamp(1, 1 << 30);
   final needed = (left * elapsed / done).ceil();
-  final finish = _day(today).add(Duration(days: needed));
+  // Calendar days, not 24-hour steps (a DST change must not move the date).
+  final finish = DateTime(today.year, today.month, today.day + needed);
   if (needed <= daysLeft) {
     // Well ahead: a fifth of the time left early, and at least three days.
     final margin = (daysLeft / 5).ceil() < 3 ? 3 : (daysLeft / 5).ceil();

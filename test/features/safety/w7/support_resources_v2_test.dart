@@ -1,3 +1,4 @@
+import 'dart:async';
 // Spec 1 W7a (§8 W7a, §2.3): Support resources v2. Today's screen while
 // support_resources_v2 is off; with it on: the country line, emergency
 // first, every number and link only after a confirmation that says what it
@@ -217,7 +218,7 @@ void main() {
     expect(launches.urls, isEmpty);
     await tester.tap(find.text('Call 999'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Call'));
+    await tester.tap(find.text('Call'));
     await tester.pumpAndSettle();
     expect(launches.urls, ['tel:999']);
   });
@@ -231,7 +232,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Open dv.example.org?'), findsOneWidget);
     expect(find.text('It may show in your browser history.'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Open'));
+    await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(launches.urls, ['https://dv.example.org/help']);
   });
@@ -251,7 +252,7 @@ void main() {
     expect(find.text('Fixture DV line'), findsNothing);
     await tapInReach(tester, find.text('Find a helpline'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Open'));
+    await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(launches.urls, ['https://findahelpline.com']);
   });
@@ -334,6 +335,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Write about it in your journal'),
       200,
+      scrollable: find.byType(Scrollable).first,
     );
     await tapInReach(tester, find.text('Write about it in your journal'));
     await tester.pumpAndSettle();
@@ -420,7 +422,15 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
-      expect(find.byType(SemanticContainerWidget), findsOneWidget);
+      // One warning box (the country line is the info box).
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is SemanticContainerWidget &&
+              w.icon == Icons.warning_amber_rounded,
+        ),
+        findsOneWidget,
+      );
       expect(
         find.text("We don't have a checked list for this in Ghana yet."),
         findsOneWidget,
@@ -437,11 +447,48 @@ void main() {
     });
   }
 
+  // Owner 2026-12-02: no bar while the list loads; still placeholders in
+  // the cards' shape after 400 ms, read out once, and nothing moving.
+  testWidgets('while the list loads: still placeholders, no bar', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final never = Completer<String>();
+    await pumpFlowScreen(
+      tester,
+      () => const SafetyResourcesScreen(),
+      prefsValues: _noPinOffer,
+      overrides: [
+        ..._overrides(_Launches()),
+        supportResourcesRepositoryProvider.overrideWithValue(
+          SupportResourcesRepository(
+            rpc: (_, __) async => throw StateError('offline'),
+            loadBundled: () => never.future,
+          ),
+        ),
+      ],
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.bySemanticsLabel(RegExp('Looking for help near you')), findsNothing);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.bySemanticsLabel(RegExp('Looking for help near you')), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(tester.binding.transientCallbackCount, 0, reason: 'nothing moves');
+    never.complete(_fixture);
+    await tester.pumpAndSettle();
+    semantics.dispose();
+  });
+
   testWidgets('nothing moves and quick exit is in reach', (tester) async {
     await _pump(tester, _Launches());
     expect(find.byTooltip('Quick exit'), findsOneWidget);
     expect(find.byType(AnimatedSwitcher), findsNothing);
-    await tester.scrollUntilVisible(find.text('Exit now'), 200);
+    await tester.scrollUntilVisible(
+      find.text('Exit now'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Exit now'), findsOneWidget);
   });
 
@@ -491,7 +538,7 @@ void main() {
     expect(launches.urls, isEmpty);
     await tester.tap(find.text('Text 116 123'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Open'));
+    await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(launches.urls, ['sms:116123']);
   });
@@ -520,7 +567,7 @@ void main() {
     expect(launches.urls, isEmpty);
     await tester.tap(find.text('WhatsApp'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Open'));
+    await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(launches.urls, ['https://wa.me/233200000000']);
   });
@@ -576,13 +623,13 @@ void main() {
     );
   });
 
-  // "Exit now" stays a red danger button, at 4.5:1 in both themes (§2.3;
-  // B2 fix round 2): the app's error/onError pair is 3.7:1 in light.
+  // "Exit now" is the app's row now (owner 2026-12-02), still marked out
+  // in red: a red icon at 3:1 or more on its card in both themes (§2.3).
   for (final (name, theme) in [
     ('light', AppTheme.lightTheme),
     ('dark', AppTheme.darkTheme),
   ]) {
-    testWidgets('"Exit now" is red and at least 4.5:1 ($name)', (tester) async {
+    testWidgets('"Exit now" is red and at least 3:1 ($name)', (tester) async {
       await pumpFlowScreen(
         tester,
         () => Theme(data: theme, child: const SafetyResourcesScreen()),
@@ -590,24 +637,16 @@ void main() {
         overrides: _overrides(_Launches()),
         size: const Size(390, 2400),
       );
-      final style =
-          tester
-              .widget<FilledButton>(
-                find.ancestor(
-                  of: find.text('Exit now'),
-                  matching: find.byType(FilledButton),
-                ),
-              )
-              .style!;
-      final background = style.backgroundColor!.resolve({})!;
-      final foreground = style.foregroundColor!.resolve({})!;
+      final icon = tester.widget<Icon>(find.byIcon(Icons.exit_to_app_rounded));
+      final red = icon.color!;
       // Red: the red channel well above green and blue.
-      expect(background.r, greaterThan(background.g + 0.3));
-      expect(background.r, greaterThan(background.b + 0.3));
-      final l1 = background.computeLuminance();
-      final l2 = foreground.computeLuminance();
+      expect(red.r, greaterThan(red.g + 0.3));
+      expect(red.r, greaterThan(red.b + 0.3));
+      final card = theme.colorScheme.surface;
+      final l1 = red.computeLuminance();
+      final l2 = card.computeLuminance();
       final ratio = (math.max(l1, l2) + 0.05) / (math.min(l1, l2) + 0.05);
-      expect(ratio, greaterThanOrEqualTo(4.5), reason: 'ratio $ratio');
+      expect(ratio, greaterThanOrEqualTo(3), reason: 'ratio $ratio');
     });
   }
 

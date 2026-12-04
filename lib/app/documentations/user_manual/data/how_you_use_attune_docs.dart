@@ -109,7 +109,7 @@ class HowYouUseAttuneDocs implements DocumentationModule {
           title: 'Setting it',
           numberPrefix: '1',
           content:
-              'In Your space, or Settings → Notifications, tap "Remind me to write", choose a day and a time from 8:00 AM to 9:59 PM, and tap Turn on. The notification just says "A few quiet minutes for you, if you\'d like."',
+              'In Your space, or Settings → Notifications, tap "Remind me to write", switch on "Remind me", and choose one or more days and a time from 8:00 AM to 9:59 PM. Each change is saved as you make it. The notification just says "A few quiet minutes for you, if you\'d like."',
         ),
       ],
     ),

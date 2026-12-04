@@ -138,24 +138,26 @@ class _SharePlaceSheetState extends ConsumerState<SharePlaceSheet> {
             if (_loading)
               const Center(child: CircularProgressIndicator())
             else ...[
-              TextField(
+              AppTextFormField(
                 controller: _labelController,
                 autofocus: true,
+                fitContent: true,
+                textInputAction: TextInputAction.done,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  labelText: 'Where are you?',
-                  hintText: 'At the coffee shop',
-                ),
+                label: 'Where are you?',
+                semanticsLabel: 'Where are you?',
+                hintText: 'At the coffee shop',
                 maxLength: 120,
               ),
               Gap(Spacing.sm.h),
-              TextField(
+              AppTextFormField(
                 controller: _noteController,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  labelText: 'Add a note (optional)',
-                  hintText: 'Thinking of you',
-                ),
+                label: 'Add a note (optional)',
+                semanticsLabel: 'Add a note (optional)',
+                hintText: 'Thinking of you',
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
                 maxLength: 500,
                 maxLines: 2,
               ),

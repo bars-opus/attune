@@ -4,22 +4,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// J3's weekly reminder (Spec 1 §3.10, §4.2): a weekday (ISO, Monday 1)
-/// and a local time, both kept while it's off.
+/// J3's reminder (Spec 1 §3.10, §4.2): the days (ISO, Monday 1; several
+/// since owner 2026-12-02) and a local time, all kept while it's off.
 @immutable
 class JournalReminder {
-  const JournalReminder({required this.enabled, this.isoWeekday, this.time});
+  const JournalReminder({
+    required this.enabled,
+    this.isoWeekdays = const [],
+    this.time,
+  });
 
   static const off = JournalReminder(enabled: false);
 
   final bool enabled;
-  final int? isoWeekday;
+
+  /// Sorted, no repeats; empty when none was ever chosen.
+  final List<int> isoWeekdays;
   final TimeOfDay? time;
 
-  /// get_my_journal_reminder()'s `{enabled, iso_weekday, local_time}`.
+  /// The first day, as an older app reads it.
+  int? get isoWeekday => isoWeekdays.isEmpty ? null : isoWeekdays.first;
+
+  /// get_my_journal_reminder()'s `{enabled, iso_weekdays, iso_weekday,
+  /// local_time}`; a server without the list answers one day.
   factory JournalReminder.fromJson(Object? json) {
     if (json is! Map) return off;
-    final day = json['iso_weekday'];
     final raw = json['local_time'];
     TimeOfDay? time;
     if (raw is String) {
@@ -30,9 +39,17 @@ class JournalReminder {
         time = TimeOfDay(hour: hour, minute: minute);
       }
     }
+    final list = json['iso_weekdays'];
+    final one = json['iso_weekday'];
+    final days = <int>{
+      if (list is List)
+        for (final d in list)
+          if (d is int && d >= 1 && d <= 7) d,
+      if (list is! List && one is int && one >= 1 && one <= 7) one,
+    }.toList()..sort();
     return JournalReminder(
       enabled: json['enabled'] == true,
-      isoWeekday: day is int && day >= 1 && day <= 7 ? day : null,
+      isoWeekdays: days,
       time: time,
     );
   }
@@ -76,6 +93,9 @@ class JournalReminderService {
       await _rpc('set_my_journal_reminder', {
         'p_enabled': reminder.enabled,
         'p_iso_weekday': reminder.isoWeekday,
+        // Every chosen day (owner 2026-12-02); null keeps the saved ones.
+        'p_iso_weekdays':
+            reminder.isoWeekdays.isEmpty ? null : reminder.isoWeekdays,
         'p_local_time':
             reminder.time == null ? null : reminderWireTime(reminder.time!),
       }).timeout(timeout);
@@ -118,7 +138,19 @@ class JournalReminderNotifier
   /// Saves it; throws ReminderRefused or a transient error to the caller.
   Future<void> save(JournalReminder reminder) async {
     await ref.read(journalReminderServiceProvider).save(reminder);
-    state = AsyncData(reminder);
+    // What the server keeps (settings audit): no day or no time sent keeps
+    // the saved ones, so the app shows those too, never Monday.
+    final before = state.valueOrNull;
+    state = AsyncData(
+      JournalReminder(
+        enabled: reminder.enabled,
+        isoWeekdays:
+            reminder.isoWeekdays.isEmpty
+                ? (before?.isoWeekdays ?? const [])
+                : reminder.isoWeekdays,
+        time: reminder.time ?? before?.time,
+      ),
+    );
   }
 }
 

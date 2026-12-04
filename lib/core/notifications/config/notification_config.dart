@@ -211,7 +211,28 @@ NotificationConfig buildNanoEmbryoNotificationConfig() {
         case 'planning_entry':
           final target = planningEntryTarget(notification.data);
           if (target != null) {
-            GoRouter.of(context).push(RouteNames.planningEntry, extra: target);
+            // A to-do reminder carries its item: open the plan at it (plan
+            // 2026-12-03 Task 11). Without one, exactly as before.
+            final itemId = notification.data?['item_id'];
+            GoRouter.of(context).push(
+              itemId is String && itemId.isNotEmpty
+                  ? Uri(
+                    path: RouteNames.planningEntry,
+                    queryParameters: {'item': itemId},
+                  ).toString()
+                  : RouteNames.planningEntry,
+              extra: target,
+            );
+          } else {
+            GoRouter.of(context).go(RouteNames.home);
+          }
+          return;
+
+        // A to-do reminder for several things: the To-dos list (Mine).
+        case 'planning_todos':
+          final rel = notification.data?['relationship_id'];
+          if (rel is String && rel.isNotEmpty) {
+            GoRouter.of(context).push(RouteNames.planningTodos, extra: rel);
           } else {
             GoRouter.of(context).go(RouteNames.home);
           }

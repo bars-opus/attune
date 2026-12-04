@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/conflict_toolkit/data/toolkit_texts.dart';
 import 'package:attune/features/conflict_toolkit/presentation/toolkit_overflow.dart';
@@ -52,11 +53,15 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
     String prefix,
   ) => Padding(
     padding: EdgeInsets.only(top: Spacing.sm.h),
-    child: TextField(
+    child: AppTextFormField(
       key: Key(key),
       controller: c,
       onChanged: (_) => setState(() {}),
-      decoration: InputDecoration(labelText: label, prefixText: prefix),
+      label: label,
+      semanticsLabel: label,
+      prefixText: prefix,
+      fitContent: true,
+      textInputAction: TextInputAction.done,
     ),
   );
 
@@ -89,7 +94,7 @@ class _StartConversationSheetState extends State<StartConversationSheet> {
                     label: Text(entry.value),
                     selected: _need == entry.key,
                     onSelected:
-                        (on) => setState(() => _need = on ? entry.key : null),
+                        withSelectionHaptic((on) => setState(() => _need = on ? entry.key : null)),
                   ),
               ],
             ),

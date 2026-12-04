@@ -1,3 +1,4 @@
+import 'package:attune/core/services/system_prompt.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -655,7 +656,8 @@ class OneSignalService implements PushAsker, SignUpPushAsk {
     // permission (updated by a separate observer message, maybe later).
     bool accepted;
     try {
-      accepted = await _sdk.requestPermission();
+      // Over the screen that asked, not a blank cover (owner 2026-12-02).
+      accepted = await SystemPrompt.during(_sdk.requestPermission);
     } catch (_) {
       accepted = false;
     }
@@ -700,7 +702,8 @@ class OneSignalService implements PushAsker, SignUpPushAsk {
     _askedThisRun = true;
     bool accepted;
     try {
-      accepted = await _sdk.requestPermission();
+      // Over the notifications screen, not a blank cover (owner 2026-12-02).
+      accepted = await SystemPrompt.during(_sdk.requestPermission);
     } catch (_) {
       accepted = false;
     }

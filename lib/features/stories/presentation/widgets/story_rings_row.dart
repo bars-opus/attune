@@ -226,17 +226,14 @@ class StoryRingsRow extends ConsumerWidget {
     // below the ring (room for the `+` target), which is the gap the design
     // wants under the rings. Each notice brings its own Spacing.sm below.
     return Padding(
-      padding: const EdgeInsets.only(
-        left: Spacing.md,
-        right: Spacing.md,
-        top: Spacing.sm,
-      ),
+      padding: const EdgeInsets.only(top: Spacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
+          Container(
             height: kStoryRingMineExtent,
+            padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -257,8 +254,10 @@ class StoryRingsRow extends ConsumerWidget {
               ],
             ),
           ),
+          // As wide as the cards below it.
           if (loadFailed)
             StoryRingsLoadErrorNotice(
+              retrying: summariesAsync.isLoading,
               showingLastKnown: lastKnown?.isNotEmpty ?? false,
               onRetry: () {
                 ref
@@ -276,18 +275,27 @@ class StoryRingsRow extends ConsumerWidget {
                 );
               },
             ),
-          // Sits BELOW the fixed-height ring row rather than inside it:
-          // the row's height is derived from the ring geometry, so a
-          // child of it would be clipped.
-          if (myPending != null)
-            StoryPendingNotice(
-              key: ValueKey('pending-${myPending.clientStoryId}'),
-              record: myPending,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Sits BELOW the fixed-height ring row rather than inside it:
+                // the row's height is derived from the ring geometry, so a
+                // child of it would be clipped.
+                if (myPending != null)
+                  StoryPendingNotice(
+                    key: ValueKey('pending-${myPending.clientStoryId}'),
+                    record: myPending,
+                  ),
+                for (final failed in myFailed)
+                  StoryFailedNotice(key: ValueKey(failed.clientStoryId), record: failed),
+                StoryOrphanedPostsNotice(activeRelationshipId: relationshipId),
+                const StoryPrepareFailedNotice(),
+              ],
             ),
-          for (final failed in myFailed)
-            StoryFailedNotice(key: ValueKey(failed.clientStoryId), record: failed),
-          StoryOrphanedPostsNotice(activeRelationshipId: relationshipId),
-          const StoryPrepareFailedNotice(),
+          ),
         ],
       ),
     );

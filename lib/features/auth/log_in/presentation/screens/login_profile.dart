@@ -118,7 +118,7 @@ class _LoginProfileState extends ConsumerState<LoginProfile> {
                       child: GestureDetector(
                         onTap: () {
                           BottomSheetUtils.showDocumentationBottomSheet(
-                            maxHeight: MediaQuery.of(context).size.height * 0.7,
+                            maxHeight: AllLegalDocumentationsScreen.sheetHeight,
                             context: context,
                             widget: AllLegalDocumentationsScreen(),
                           );

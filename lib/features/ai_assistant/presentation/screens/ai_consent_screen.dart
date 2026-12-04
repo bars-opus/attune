@@ -20,6 +20,7 @@
 // the task report for the full reasoning.
 library;
 
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/widgets/feedback/error_state.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -111,28 +112,14 @@ class _AiConsentBodyState extends ConsumerState<_AiConsentBody> {
 
   Future<void> _confirmWithdraw() async {
     final colorScheme = Theme.of(context).colorScheme;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await ConfirmationDialog.show(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Withdraw AI assistance consent?'),
-        content: const Text(
-          'Neither you nor your partner will be able to use Ask Attune '
+      type: ConfirmationType.destructive,
+      title: 'Withdraw AI assistance consent?',
+      message: 'Neither you nor your partner will be able to use Ask Attune '
           'until consent is granted again.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              'Withdraw',
-              style: TextStyle(color: colorScheme.error),
-            ),
-          ),
-        ],
-      ),
+      confirmText: 'Withdraw',
+      cancelText: 'Cancel',
     );
     if (confirmed == true) {
       await _recordConsent('withdrawn');

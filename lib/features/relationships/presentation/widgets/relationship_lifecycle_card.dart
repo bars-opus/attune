@@ -42,6 +42,7 @@ class _RelationshipLifecycleCardState
       await act(ref.read(relationshipLifecycleServiceProvider));
       ref.invalidate(relationshipLifecycleProvider);
       ref.invalidate(activeRelationshipIdProvider);
+      ref.invalidate(activeOrPausedRelationshipIdProvider);
       relationshipModeResyncSignal.value++;
     } catch (error) {
       if (mounted) {

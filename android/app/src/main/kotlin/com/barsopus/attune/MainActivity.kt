@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import android.provider.Settings
 import android.telephony.TelephonyManager
 import android.view.WindowManager
 import com.google.android.play.agesignals.AgeSignalsManagerFactory
@@ -131,6 +132,26 @@ class MainActivity : FlutterActivity() {
                         )
                     }
                     else -> result.notImplemented()
+                }
+            }
+
+        // Settings -> Notifications (owner 2026-12-02): straight to Attune's
+        // notifications page in the phone's settings; false if it couldn't,
+        // and the app opens Attune's App info instead.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "attune/notification_settings")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "open") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                try {
+                    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                    result.success(true)
+                } catch (e: Exception) {
+                    result.success(false)
                 }
             }
 

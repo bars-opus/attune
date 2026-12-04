@@ -69,6 +69,8 @@ post_install do |installer|
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] += [
         # record: voice messages in chat (VoiceRecorderService).
         'PERMISSION_MICROPHONE=1',
+        # speech_to_text: dictation (lib/core/dictation).
+        'PERMISSION_SPEECH_RECOGNIZER=1',
         # camera: ephemeral capture + image_picker's fromCamera path.
         'PERMISSION_CAMERA=1',
         # image_picker / image_cropper gallery reads, plus the add-only

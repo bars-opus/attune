@@ -12,6 +12,7 @@
 // busy and failures are calm lines; another account on the phone sees
 // nothing of the last one's; nothing is done once quick exit or sign-out
 // has run (W8a).
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
 
@@ -370,9 +371,9 @@ class _DatingLinkScreenState extends ConsumerState<DatingLinkScreen> {
             controlAffinity: ListTileControlAffinity.leading,
             value: _keep,
             onChanged:
-                _busy == null
+                withSelectionHaptic(_busy == null
                     ? (v) => setState(() => _keep = v ?? false)
-                    : null,
+                    : null),
             title: Text(loc.dating_linkKeep(name)),
           ),
         ),

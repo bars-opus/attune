@@ -1,223 +1,185 @@
-
+import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/widgets/splash_cover.dart';
+import 'package:attune/features/help/presentation/help_center_screen.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
-class AppInfoWidget extends StatelessWidget {
-  final bool showLogo;
-  final bool showVersion;
-  final bool showDeveloper;
-  final bool showSocialLinks;
-  final bool showTechnicalDetails;
-  final bool showLegalLinks;
-  final VoidCallback? onCheckForUpdates;
-  final VoidCallback? onViewChangelog;
-  final VoidCallback? onContactSupport;
+/// "2.0.0 (130)", read from the installed app, so it is never stale.
+final appVersionLabelProvider = FutureProvider<String>((ref) async {
+  final info = await PackageInfo.fromPlatform();
+  return info.buildNumber.isEmpty
+      ? info.version
+      : '${info.version} (${info.buildNumber})';
+});
 
-  const AppInfoWidget({
-    super.key,
-    this.showLogo = true,
-    this.showVersion = true,
-    this.showDeveloper = true,
-    this.showSocialLinks = true,
-    this.showTechnicalDetails = false,
-    this.showLegalLinks = true,
-    this.onCheckForUpdates,
-    this.onViewChangelog,
-    this.onContactSupport,
-  });
+/// Settings -> About Attune (owner 2026-12-02): the name, the real version
+/// (a tap copies it for support), one line on what Attune is, the links
+/// worth having, and the copyright. Nothing a debug screen would show.
+class AppInfoWidget extends ConsumerWidget {
+  const AppInfoWidget({super.key});
+
+  Future<void> _copyVersion(BuildContext context, String version) async {
+    await Clipboard.setData(ClipboardData(text: 'Attune $version'));
+    if (!context.mounted) return;
+    HapticFeedback.selectionClick();
+    context.showInfoSnackbar(AppLocalizations.of(context)!.appInfoVersionCopied);
+  }
+
+  void _open(BuildContext context, String url) =>
+      UrlLauncherUtils.launchUrlWithFeedback(
+        context: context,
+        url: url,
+        mode: LaunchMode.inAppBrowserView,
+      );
 
   @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    // Access localization for language prefence
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final loc = AppLocalizations.of(context)!;
+    final version = ref.watch(appVersionLabelProvider).valueOrNull;
+    final rows = [
+      (
+        Icons.favorite_outline_rounded,
+        loc.appInfoWhy,
+        loc.appInfoWhySubtitle,
+        () => _open(context, AppConstants.whyAttuneUrl),
+      ),
+      (
+        Icons.public_rounded,
+        loc.appInfoWebsite,
+        'barsopus.com/attune',
+        () => _open(context, AppConstants.attuneUrl),
+      ),
+      (
+        Icons.mail_outline_rounded,
+        loc.appInfoSupportEmail,
+        AppConstants.supportEmail,
+        () => contactSupport(context),
+      ),
+      (
+        Icons.description_outlined,
+        loc.appInfoLicences,
+        loc.appInfoLicencesSubtitle,
+        () => context.push(RouteNames.licenses),
+      ),
+    ];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Gap(Spacing.xl.h),
-        // App Logo/Icon
-        if (showLogo) ...[
-          Container(
-            width: 80.w,
-            height: 80.h,
-            decoration: BoxDecoration(
-              color: colorScheme.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(20.r),
-              boxShadow: [
-                BoxShadow(
-                  color:
-                      colorScheme.shadow?.withOpacity(0.1) ??
-                      Colors.black.withOpacity(0.1),
-                  blurRadius: 10.r,
-                  offset: Offset(0, 4.h),
+        const SizedBox(height: Spacing.lg),
+        Center(
+          child: ExcludeSemantics(
+            child: Container(
+              width: 88,
+              height: 88,
+              decoration: BoxDecoration(
+                color: LightColors.primary,
+                borderRadius: BorderRadius.circular(BorderRadiusTokens.xl),
+              ),
+              padding: const EdgeInsets.all(Spacing.md),
+              child: const Image(image: SplashCover.logo),
+            ),
+          ),
+        ),
+        const SizedBox(height: Spacing.md),
+        Semantics(
+          header: true,
+          child: Text(
+            AppConstants.appName,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: scheme.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        const SizedBox(height: Spacing.xs),
+        // Shown once read; a tap copies it, for a message to support.
+        if (version != null)
+          Center(
+            child: Semantics(
+              button: true,
+              label: '${loc.appInfoVersion} $version',
+              hint: loc.appInfoCopyVersionHint,
+              excludeSemantics: true,
+              onTap: () => _copyVersion(context, version),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(BorderRadiusTokens.full),
+                onTap: () => _copyVersion(context, version),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Spacing.md,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${loc.appInfoVersion} $version',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(width: Spacing.xs),
+                        Icon(
+                          Icons.copy_rounded,
+                          size: 16,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ],
+              ),
             ),
-            child: Center(
-              child: Icon(Icons.apps, size: 40.h, color: colorScheme.primary),
-            ),
-          ),
-          Gap(Spacing.lg.h),
-        ],
-
-        // App Name
+          )
+        else
+          const SizedBox(height: 48),
+        const SizedBox(height: Spacing.sm),
         Text(
-          AppConstants.appName,
-          style: textTheme.headlineLarge?.copyWith(
-            color: colorScheme.onBackground,
-            fontSize: 28.sp,
-            fontWeight: FontWeight.w700,
+          loc.appInfoAbout,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurface),
+        ),
+        const SizedBox(height: Spacing.xl),
+        CardInkWell(
+          margin: EdgeInsets.zero,
+          enableFeedback: false,
+          // Settings' groups' height (owner 2026-12-02).
+          padding: const EdgeInsets.symmetric(
+            horizontal: Spacing.md,
+            vertical: Spacing.lg,
+          ),
+          child: Column(
+            children: [
+              for (final (i, (icon, title, line, onTap)) in rows.indexed)
+                InfoRowWidget(
+                  title: title,
+                  subtitle: line,
+                  icon: icon,
+                  showAvatar: false,
+                  showTrailingArrow: true,
+                  showDivider: i < rows.length - 1,
+                  onTap: onTap,
+                ),
+            ],
           ),
         ),
-        Gap(Spacing.xs.h),
-
-        // App Version
-        if (showVersion) ...[
-          Text(
-            '${loc.appInfoVersion} ${AppConstants.appVersion}',
-            style: textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onBackground.withOpacity(OpacityTokens.medium),
-              fontSize: 14.sp,
-            ),
-          ),
-          Gap(Spacing.xs.h),
-        ],
-
-        // Release Date
-        Text(
-          '${loc.appInfoReleased} ${AppConstants.appReleaseDate}',
-          style: textTheme.bodySmall?.copyWith(
-            color: colorScheme.onBackground.withOpacity(0.5),
-            fontSize: 12.sp,
-          ),
-        ),
-        Gap(Spacing.xl.h),
-
-        // Technical Details (expandable)
-        if (showTechnicalDetails) _buildTechnicalDetailsCard(context),
-
-        // Information Cards
-        _buildInfoSection(context),
-
-        Gap(Spacing.xxl.h),
-
-        // Copyright
+        const SizedBox(height: Spacing.xl),
         Text(
           AppConstants.appCopyright,
-          style: textTheme.bodySmall?.copyWith(
-            color: colorScheme.onBackground.withOpacity(0.4),
-            fontSize: 11.sp,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
           ),
         ),
-        Gap(Spacing.xxl.h),
+        const SizedBox(height: Spacing.xl),
       ],
-    );
-  }
-
-  Widget _buildInfoSection(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    // Access localization for language prefence
-    final loc = AppLocalizations.of(context)!;
-    return CardInkWell(
-      onTap: () {},
-      child: Padding(
-        padding: Spacing.allLg,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              loc.appInfoOverview(AppConstants.appName),
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onBackground.withOpacity(
-                  OpacityTokens.medium,
-                ),
-                fontSize: 12.sp,
-                height: 1.5,
-              ),
-            ),
-            Gap(Spacing.md.h),
-
-            // Info Grid
-            Column(
-              children: [
-                InfoRowWidget(
-                  subtitle: loc.appInfoPackageName,
-                  title: AppConstants.appPackageName,
-                  icon: Icons.memory,
-                  avatarRadius: 25.h,
-                  onTap: () {},
-                  disableTrailing: true,
-                  showAvatar: false,
-                  showTrailingArrow: false,
-                ),
-                InfoRowWidget(
-                  subtitle: loc.appInfoDeveloper,
-                  title: AppConstants.appDeveloper,
-                  icon: Icons.business,
-                  avatarRadius: 25.h,
-                  onTap: () {},
-                  showAvatar: false,
-                  showTrailingArrow: false,
-                ),
-
-                InfoRowWidget(
-                  subtitle: loc.appInfoSupportEmail,
-                  title: AppConstants.supportEmail,
-                  icon: Icons.email_outlined,
-                  avatarRadius: 25.h,
-                  onTap: () {},
-
-                  showAvatar: false,
-                  showTrailingArrow: false,
-                ),
-              ],
-            ),
-            Gap(Spacing.sm.h),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTechnicalDetailsCard(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    // Access localization for language prefence
-    final loc = AppLocalizations.of(context)!;
-    return CardInkWell(
-      onTap: () {},
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Text(
-                loc.appInfoTechnicalDetails,
-                style: textTheme.titleSmall?.copyWith(
-                  color: colorScheme.onBackground,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            Gap(Spacing.sm.h),
-            Text(
-              '• ${loc.appInfoBundleID}: ${AppConstants.appBundleId}\n'
-              '• ${loc.appInfoBuildVersion}: ${AppConstants.appVersion}\n'
-              '• ${loc.appInfoBuildNumber}: ${AppConstants.appBuildNumber}\n'
-              '• ${loc.appInfoReleaseDate}: ${AppConstants.appReleaseDate}\n'
-              '• ${loc.appInfoAppSize}: ${AppConstants.appSize}\n',
-              style: textTheme.bodySmall?.copyWith(
-                color: colorScheme.onBackground.withOpacity(0.7),
-                fontSize: 12.sp,
-                height: 1.6,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

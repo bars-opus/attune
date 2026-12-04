@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart';
@@ -157,7 +158,7 @@ void main() {
   testWidgets('one sheet: pick the kind of moment right there, then save', (t) async {
     final (created, results) = await openSheet(t);
     for (final type in ['milestone', 'highlight', 'conflict', 'first', 'anniversary']) {
-      expect(find.widgetWithText(RadioListTile<String>, calendarEventTypeLabel(type)), findsOneWidget);
+      expect(find.widgetWithText(AppChoiceCard, calendarEventTypeLabel(type)), findsOneWidget);
     }
     await t.enterText(find.byType(TextFormField).first, 'Date night');
     await t.pump();
@@ -167,11 +168,11 @@ void main() {
     expect(created, isEmpty);
     // Typing scrolled the field into view; back up to the kinds.
     await t.scrollUntilVisible(
-      find.widgetWithText(RadioListTile<String>, 'Highlight'),
+      find.widgetWithText(AppChoiceCard, 'Highlight'),
       -100,
       scrollable: find.descendant(of: find.byType(LogMomentDetailsScreen), matching: find.byType(Scrollable)).first,
     );
-    await t.tap(find.widgetWithText(RadioListTile<String>, 'Highlight'));
+    await t.tap(find.widgetWithText(AppChoiceCard, 'Highlight'));
     await t.pumpAndSettle();
     await t.tap(find.text('Save'));
     await t.pumpAndSettle();
@@ -238,16 +239,16 @@ void main() {
 
     testWidgets('the kind is a plain radio list: one chosen at a time', (t) async {
       await openSheet(t);
-      RadioListTile<String> radio(String label) =>
-          t.widget<RadioListTile<String>>(find.widgetWithText(RadioListTile<String>, label));
-      expect(radio('Milestone').groupValue, isNull);
+      AppChoiceCard radio(String label) =>
+          t.widget<AppChoiceCard>(find.widgetWithText(AppChoiceCard, label));
+      expect(radio('Milestone').selected, isFalse);
       await t.tap(find.text('First'));
       await t.pumpAndSettle();
-      expect(radio('First').groupValue, 'first');
+      expect(radio('First').selected, isTrue);
       await t.tap(find.text('Conflict'));
       await t.pumpAndSettle();
-      expect(radio('First').groupValue, 'conflict');
-      expect(radio('Conflict').value, 'conflict');
+      expect(radio('First').selected, isFalse);
+      expect(radio('Conflict').selected, isTrue);
     });
   });
 }

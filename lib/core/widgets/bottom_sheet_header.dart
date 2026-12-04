@@ -1,5 +1,6 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/buttons/app_text_button.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -53,7 +54,7 @@ class BottomSheetHeader extends StatelessWidget {
             ),
           ),
           if (pillAction)
-            _PillAction(
+            PillTextButton(
               label: actionLabel,
               onPressed: onPressed ?? () => Navigator.pop(context),
             )
@@ -64,59 +65,6 @@ class BottomSheetHeader extends StatelessWidget {
               minimumSize: const Size(_minTap, _minTap),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _PillAction extends StatelessWidget {
-  const _PillAction({required this.label, required this.onPressed});
-
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return DecoratedBox(
-      // The round back button's soft shadow.
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(BorderRadiusTokens.full),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: 0.06),
-            blurRadius: 12,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Material(
-        color: scheme.surface,
-        shape: const StadiumBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onPressed,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: _minTap,
-              minWidth: _minTap,
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-              child: Center(
-                widthFactor: 1,
-                child: Text(
-                  label,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: scheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

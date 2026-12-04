@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
@@ -11,34 +12,14 @@ class AppInfoScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: ElevationTokens.none,
       ),
-      body: SingleChildScrollView(
-        padding: Spacing.allLg,
-        child: AppInfoWidget(
-          showLogo: true,
-          showVersion: true,
-          showDeveloper: true,
-          showSocialLinks: true,
-          showTechnicalDetails: true,
-          showLegalLinks: true,
-          onCheckForUpdates: () {},
-          onViewChangelog: () {
-            // Navigate to changelog screen
-            // Navigator.push(context, MaterialPageRoute(
-            //   builder: (context) => const ChangelogScreen(),
-            // ));
-          },
-          onContactSupport: () {
-            _launchEmail(AppConstants.supportEmail);
-          },
+      body: SafeArea(
+        child: AppContentWidth(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
+            child: const AppInfoWidget(),
+          ),
         ),
       ),
     );
-  }
-
-  Future<void> _launchEmail(String email) async {
-    final uri = Uri.parse('mailto:$email');
-    // if (await canLaunchUrl(uri)) {
-    //   await launchUrl(uri);
-    // }
   }
 }

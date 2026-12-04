@@ -569,7 +569,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text(loc.dating_guidedWaitingNoName), findsOneWidget);
     expect(
-      t.widget<TextField>(answerField).decoration?.hintText,
+      t.widget<TextField>(find.descendant(of: answerField, matching: find.byType(TextField), matchRoot: true)).decoration?.hintText,
       loc.dating_guidedAnswerHint,
     );
   });
@@ -723,7 +723,7 @@ void main() {
     await tap(t, answerButton);
     await t.pumpAndSettle();
     expect(
-      t.widget<TextField>(answerField).controller!.text,
+      t.widget<TextField>(find.descendant(of: answerField, matching: find.byType(TextField), matchRoot: true)).controller!.text,
       'Market on Saturdays',
     );
   });
@@ -750,7 +750,7 @@ void main() {
     expect(answerField, findsNothing);
     await tap(t, answerButton);
     await t.pumpAndSettle();
-    expect(t.widget<TextField>(answerField).controller!.text, isEmpty);
+    expect(t.widget<TextField>(find.descendant(of: answerField, matching: find.byType(TextField), matchRoot: true)).controller!.text, isEmpty);
   });
 
   testWidgets('M-9, D8: what was typed never reaches the next account', (
@@ -769,7 +769,7 @@ void main() {
     expect(find.text('Kofi, 31'), findsOneWidget);
     await tap(t, answerButton);
     await t.pumpAndSettle();
-    expect(t.widget<TextField>(answerField).controller!.text, isEmpty);
+    expect(t.widget<TextField>(find.descendant(of: answerField, matching: find.byType(TextField), matchRoot: true)).controller!.text, isEmpty);
   });
 
   group('goldens (I-2, M-10)', () {

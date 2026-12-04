@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/quiz_result_screen.dart
 
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -76,7 +77,7 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
         elevation: 0,
         leading: CircleCloseButton(
           onPressed:
-              () => Navigator.popUntil(context, (route) => route.isFirst),
+              () => _leave(),
         ),
       ),
       body: SafeArea(
@@ -207,32 +208,19 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
                         Gap(Spacing.xl.h),
 
                         // Snapshot disclaimer
-                        Container(
-                          padding: EdgeInsets.all(Spacing.md.w),
-                          decoration: BoxDecoration(
-                            color: colorScheme.surfaceContainerHighest
-                                .withOpacity(0.3),
-                            borderRadius: BorderRadius.circular(
-                              BorderRadiusTokens.md.r,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.info_outline,
-                                size: 20,
-                                color: colorScheme.primary,
-                              ),
-                              Gap(Spacing.sm.w),
-                              Expanded(
-                                child: Text(
+                        SemanticContainerWidget(
+ title: '',
+ content: '',
+ icon: Icons.info_outline,
+ backgroundColor: colorScheme.primary.withValues(alpha: 0.05),
+ borderColor: Colors.transparent,
+ iconColor: colorScheme.primary,
+ textTheme: textTheme,
+ child: Text(
                                   'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.',
                                   style: textTheme.bodySmall,
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
+),
 
                         Gap(Spacing.md.h),
 
@@ -290,9 +278,10 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
             Gap(Spacing.md.w),
             Expanded(
               child: AppButton(
-                label: 'Back to profile',
-                onPressed:
-                    () => Navigator.popUntil(context, (route) => route.isFirst),
+                // Back to wherever the quiz or this result was opened
+                // from (journal onboarding Spec 3, fix round 1, I-3).
+                label: 'Done',
+                onPressed: () => _leave(),
                 size: ButtonSize.medium,
               ),
             ),
@@ -302,6 +291,21 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
     );
   }
 
+  /// The quiz flow's routes, by name (app_router.dart).
+  static const _quizFlow = {
+    'quizEntry',
+    'attachmentQuiz',
+    'attachmentQuizLoading',
+    'attachmentQuizResult',
+  };
+
+  /// Leaves the quiz flow only, landing where it was opened from; opened
+  /// from the first route (Me, Profile), that is the first route, as before.
+  void _leave() => Navigator.popUntil(
+    context,
+    (route) => route.isFirst || !_quizFlow.contains(route.settings.name),
+  );
+
   void _retakeQuiz() async {
     // Clear any saved progress for this quiz
     final prefs = await SharedPreferences.getInstance();
@@ -309,9 +313,12 @@ class _QuizResultScreenState extends ConsumerState<QuizResultScreen>
     await progressStore.clearProgress(widget.quizType);
 
     if (!mounted) return;
-    // Clears the whole stack and lands fresh on quiz entry — the GoRouter
-    // equivalent of the old popUntil(isFirst) + push pair.
-    context.goNamed('quizEntry', extra: 'attachment');
+    // Leaves the quiz flow and starts it again on top of wherever it was
+    // opened from (the journal, the relationship space, Me), rather than
+    // replacing the whole stack (fix round 1, I-3).
+    final router = GoRouter.of(context);
+    _leave();
+    router.pushNamed('quizEntry', extra: 'attachment');
   }
 
   Color _getSpectrumColor(String type) {

@@ -173,7 +173,7 @@ void main() {
     await openSheet(t);
     await t.enterText(field, '${'a' * 499}\u{1F44D}\u{1F3FD}\u{1F44D}');
     await t.pump();
-    final text = t.widget<TextField>(field).controller!.text;
+    final text = t.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).controller!.text;
     expect(text.runes.length, 500);
     expect(find.text(loc.dating_appealCount(500, 500)), findsOne);
     await tapInReach(t, send);
@@ -194,7 +194,7 @@ void main() {
     await tapInReach(t, send);
     await t.pump(const Duration(milliseconds: 200));
     expect(fake.appeals, hasLength(1));
-    expect(t.widget<TextField>(field).enabled, isFalse);
+    expect(t.widget<TextField>(find.descendant(of: field, matching: find.byType(TextField), matchRoot: true)).enabled, isFalse);
     await t.binding.handlePopRoute();
     await t.pump(const Duration(milliseconds: 400));
     expect(send, findsOneWidget, reason: 'back');

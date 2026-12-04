@@ -226,11 +226,11 @@ class SettingsItem extends StatelessWidget {
           context: context,
           // Info items are typically view-only (no agree/decline)
           showButtons: false,
-          // Dynamic sizing: full guide gets 90% height, others get 70%
+          // The guide gets 90%; the legal list, three rows, its own height.
           maxHeight:
               config.id == 'guide'
                   ? null // Use default (90%)
-                  : MediaQuery.of(context).size.height * 0.7, // 70% for others
+                  : AllLegalDocumentationsScreen.sheetHeight,
           // The guides on the app's neutral background (2026-11-26).
           backgroundColor:
               config.id == 'guide'

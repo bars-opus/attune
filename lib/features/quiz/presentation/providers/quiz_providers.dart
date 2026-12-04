@@ -1,5 +1,7 @@
 // lib/features/quiz/providers/quiz_providers.dart
 
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show currentUserProvider;
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
 import 'package:attune/features/quiz/data/repositories/quiz_repository.dart';
@@ -50,6 +52,9 @@ final saveQuizResultProvider = FutureProvider.family<
     result: params.result,
     quizType: params.quizType,
   );
+  // Read again, as the other quizzes' saves do: Me's "Know yourself" and
+  // the journal's card show the new result (journal onboarding final M-8).
+  ref.invalidate(userQuizzesStatusProvider);
 });
 
 // Current user's relationship mode
@@ -322,6 +327,9 @@ class QuizCompletionStatus {
 final userQuizzesStatusProvider = FutureProvider<
   Map<String, QuizCompletionStatus>
 >((ref) async {
+  // Read again when the signed-in account changes (journal onboarding
+  // Spec 3, shared phones): never the last account's results.
+  ref.watch(currentUserProvider.select((user) => user?.id));
   final supabase = ref.read(supabaseClientProvider);
   final userId = supabase.auth.currentUser?.id;
   if (userId == null) return {};

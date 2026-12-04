@@ -41,6 +41,10 @@ INSERT INTO public.personal_insights (user_id, relationship_id, insight_type, in
 VALUES (pg_temp.u(1), pg_temp.r(1), 'pattern', 'mine to keep');
 INSERT INTO public.weekly_checkins (user_id, relationship_id, week_ending) VALUES (pg_temp.u(1), pg_temp.r(1), CURRENT_DATE - 400);
 INSERT INTO public.pulse_private_scores (user_id, relationship_id, week_ending, emotional_safety) VALUES (pg_temp.u(1), pg_temp.r(1), CURRENT_DATE - 400, 50);
+-- Planning personalised starters: the per-couple offers ledger goes with the
+-- relationship (FK cascade), so it is never a deletion leak.
+INSERT INTO public.planning_starter_offers (relationship_id, seed_key)
+VALUES (pg_temp.r(1), 'wedding'), (pg_temp.r(2), 'wedding');
 INSERT INTO public.message_media_upload_intents (relationship_id, requester_id, storage_key, media_type, mime_type, expires_at)
 VALUES (pg_temp.r(1), pg_temp.u(1), 'chat-media/9e-intent.jpg', 'image', 'image/jpeg', now());
 INSERT INTO storage.objects (bucket_id, name) VALUES
@@ -79,6 +83,10 @@ BEGIN
   END LOOP;
   IF EXISTS (SELECT 1 FROM public.media_deletion_queue WHERE object_name = pg_temp.r(2) || '/entry/kept.jpg') THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: a kept relationship''s photo was queued';
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.planning_starter_offers WHERE relationship_id = pg_temp.r(1))
+     OR NOT EXISTS (SELECT 1 FROM public.planning_starter_offers WHERE relationship_id = pg_temp.r(2)) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the planning offers ledger outlived its relationship (or a kept one lost it)';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.personal_insights
                  WHERE user_id = pg_temp.u(1) AND insight_body = 'mine to keep' AND relationship_id IS NULL) THEN

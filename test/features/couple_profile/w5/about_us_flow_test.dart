@@ -5,21 +5,29 @@
 // goldens at 1.0, 1.3, 2.0 and right to left; the three guidelines.
 import 'dart:async';
 
+import 'package:attune/features/quiet_states/data/quiet_state_service.dart';
+import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
+import 'package:attune/features/settings/data/chat_feel_preference.dart';
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/features/couple_profile/data/about_us_outbox.dart';
 import 'package:attune/features/couple_profile/data/couple_profile_service.dart';
 import 'package:attune/features/couple_profile/domain/couple_profile.dart';
 import 'package:attune/features/couple_profile/presentation/about_us_copy.dart';
 import 'package:attune/features/couple_profile/presentation/screens/about_us_question_flow.dart';
-import 'package:attune/features/couple_profile/presentation/widgets/about_us_choice.dart';
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart'
     show coupleProfileEnabledProvider;
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart'
     show togetherChangeSignalProvider;
 import 'package:attune/home/home_seams.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:attune/core/widgets/app_radio.dart';
+import 'package:attune/core/widgets/app_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -64,6 +72,31 @@ Future<void> _choose(WidgetTester tester, String fieldKey, String item) async {
   await tester.pumpAndSettle();
 }
 
+/// Together since on the live wheel (owner 2026-12-02): open it, turn the
+/// wheel to [date] (the row follows at once), put the sheet away.
+Future<void> _pickSince(WidgetTester tester, DateTime date) async {
+  await tapInReach(tester, find.byKey(const ValueKey('about-us-since-pick')));
+  await tester.pumpAndSettle();
+  tester
+      .widget<CupertinoDatePicker>(find.byType(CupertinoDatePicker))
+      .onDateTimeChanged(date);
+  await tester.pump();
+  await tester.tapAt(const Offset(20, 20));
+  await tester.pumpAndSettle();
+}
+
+/// The live wheel's settings; the sheet is put away again.
+Future<CupertinoDatePicker> _sinceWheel(WidgetTester tester) async {
+  await tapInReach(tester, find.byKey(const ValueKey('about-us-since-pick')));
+  await tester.pumpAndSettle();
+  final wheel = tester.widget<CupertinoDatePicker>(
+    find.byType(CupertinoDatePicker),
+  );
+  await tester.tapAt(const Offset(20, 20));
+  await tester.pumpAndSettle();
+  return wheel;
+}
+
 /// As [_choose], for an item further down an open menu than it shows.
 Future<void> _chooseFar(
   WidgetTester tester,
@@ -85,11 +118,37 @@ Future<void> _chooseFar(
 
 const _stopTitle = 'Your anniversary reminder will stop';
 
+/// AU6's dates show once the switch is on (owner 2026-12-02); turns it on
+/// when they're hidden.
+Future<void> _remindOn(WidgetTester tester) async {
+  if (find.text('The day you got together').evaluate().isNotEmpty) return;
+  final toggle = find.byType(AppToggleSwitch);
+  if (toggle.evaluate().isEmpty) return;
+  await tester.ensureVisible(toggle);
+  await tester.tap(toggle);
+  await tester.pumpAndSettle();
+}
+
 Future<void> _continue(WidgetTester tester, [String label = 'Continue']) async {
   await tester.ensureVisible(find.text(label));
   await tapInReach(tester, find.text(label));
   await tester.pumpAndSettle();
 }
+
+/// One question: Back leaves (what is still being typed goes with it).
+Future<void> _leave(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Back'));
+  await tester.pumpAndSettle();
+}
+
+/// Past "In your own words"' wait after typing stops.
+Future<void> _typingSettles(WidgetTester tester) async {
+  await tester.pump(const Duration(milliseconds: 800));
+  await tester.pumpAndSettle();
+}
+
+int _updates(FakeCoupleProfileServer server) =>
+    server.calls.where((c) => c.$1.startsWith('update_')).length;
 
 Map<String, dynamic>? _lastPatch(FakeCoupleProfileServer server) {
   final updates = server.calls.where((c) => c.$1.startsWith('update_'));
@@ -109,7 +168,7 @@ void main() {
       overrides: _overrides(server),
     );
     expect(
-      find.text('How would you describe where you two are?'),
+      find.text('What best describes you two right now?'),
       findsOneWidget,
     );
     expect(find.text('1 of 5'), findsOneWidget);
@@ -127,12 +186,13 @@ void main() {
     // AU2, now "2 of 6": Married adds AU3.
     expect(find.text('When did you two get together?'), findsOneWidget);
     expect(find.text('2 of 6'), findsOneWidget);
-    await _choose(tester, 'about-us-since-month', 'October');
-    await _choose(tester, 'about-us-since-year', '2019');
+    await _pickSince(tester, DateTime(2019, 10, 14));
+    // The row follows the wheel.
+    expect(find.textContaining('2019'), findsWidgets);
     await _continue(tester);
     expect(_lastPatch(server), {
-      'together_since': '2019-10-01',
-      'together_since_precision': 'month',
+      'together_since': '2019-10-14',
+      'together_since_precision': 'day',
     });
 
     // AU3, skipped: nothing saved.
@@ -143,36 +203,32 @@ void main() {
     expect(server.calls.length, before, reason: 'Skip writes nothing');
 
     // AU4.
-    expect(find.text('Where do you two live?'), findsOneWidget);
+    expect(find.text('How do you two live?'), findsOneWidget);
     await tester.tap(find.text('Apart, nearby'));
     await tester.pumpAndSettle();
     await _continue(tester);
     expect(_lastPatch(server), {'living': 'apart_nearby'});
 
-    // AU5 with an age band.
+    // AU5: Yes asks no ages (owner 2026-12-02).
     await tapInReach(tester, find.text('Yes'));
     await tester.pumpAndSettle();
-    expect(find.text('Their ages (optional)'), findsOneWidget);
-    await tapInReach(tester, find.text('18+'));
-    await tester.pumpAndSettle();
+    expect(find.text('Their ages (optional)'), findsNothing);
+    expect(find.byType(FilterChip), findsNothing);
     await _continue(tester);
     expect(_lastPatch(server), {
       'children': 'yes',
-      'child_age_bands': ['18plus'],
+      'child_age_bands': <String>[],
     });
 
-    // AU6: the month is known, so only the day is asked for, in the same write.
+    // AU6: the full date is known (AU2 always asks for the day since owner
+    // 2026-12-02), so nothing more is asked.
     expect(find.text('6 of 6'), findsOneWidget);
+    await _remindOn(tester);
     await tapInReach(tester, find.text('The day you got together'));
     await tester.pumpAndSettle();
-    expect(find.text('What day was it?'), findsOneWidget);
-    await _choose(tester, 'about-us-anniversary-day', '14');
+    expect(find.text('What day was it?'), findsNothing);
     await _continue(tester, 'Done');
-    expect(_lastPatch(server), {
-      'together_since': '2019-10-14',
-      'together_since_precision': 'day',
-      'anniversary_source': 'together_since',
-    });
+    expect(_lastPatch(server), {'anniversary_source': 'together_since'});
     expect(done, isTrue);
   });
 
@@ -185,16 +241,22 @@ void main() {
       () => _flow(const AboutUsTarget.draft(), only: AboutUsQuestion.together),
       overrides: _overrides(server),
     );
-    expect(find.text('Skip'), findsNothing, reason: 'one question: Save');
+    expect(find.text('Skip'), findsNothing, reason: 'one question');
+    expect(find.text('Save'), findsNothing, reason: 'saved as given');
     expect(
       find.textContaining(RegExp(r'^\d+ of \d+$')),
       findsNothing,
       reason: 'no step dots',
     );
-    await _choose(tester, 'about-us-since-month', 'December');
-    await _choose(tester, 'about-us-since-year', '2026');
-    await _continue(tester, 'Save');
-    expect(find.text('That date is in the future.'), findsOneWidget);
+    // The wheel offers nothing past today, so no future date can be picked.
+    final wheel = await _sinceWheel(tester);
+    final now = DateTime.now();
+    expect(
+      wheel.maximumDate!.isAfter(DateTime(now.year, now.month, now.day + 2)),
+      isFalse,
+    );
+    // Always the full date (owner 2026-12-02).
+    expect(wheel.mode, CupertinoDatePickerMode.date);
     expect(server.count('update_my_couple_profile_draft'), 0);
   });
 
@@ -214,17 +276,108 @@ void main() {
     );
     await tester.tap(find.text('Together'));
     await tester.pumpAndSettle();
-    await _continue(tester, 'Save');
     expect(
       find.text(
-        'Your anniversary reminder needs the full date. Add the day, or turn the reminder off first.',
+        'Your anniversary reminder needs the full date. Choose the day, or turn the reminder off first.',
       ),
       findsOneWidget,
     );
-    expect(find.text('Where do you two live?'), findsOneWidget);
+    expect(find.text('How do you two live?'), findsOneWidget);
+    // Auto-save (owner 2026-12-03): a refusal puts the saved answer back
+    // (none) and offers Try again, which resends the answer.
+    expect(
+      tester.widgetList<AppRadio>(find.byType(AppRadio)).any((r) => r.selected),
+      isFalse,
+      reason: 'rolled back',
+    );
+    expect(find.text('Try again'), findsOneWidget);
+    server.failUpdates = null;
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(_updates(server), 2);
+    expect(_lastPatch(server), {'living': 'together'});
+    expect(find.text('Try again'), findsNothing);
+    expect(
+      tester.widgetList<AppRadio>(find.byType(AppRadio)).where((r) => r.selected),
+      hasLength(1),
+      reason: 'the saved answer shows again',
+    );
   });
 
-  testWidgets('offline: kept on this phone for this account, and it moves on', (
+  testWidgets('AU6: the switch shows the dates, the day you got together '
+      'first; off again saves no reminder', (tester) async {
+    final server = FakeCoupleProfileServer(
+      profiles: {
+        _rel: aboutUsJson(togetherSince: '2019-03-14', precision: 'day'),
+      },
+    );
+    await pumpFlowScreen(
+      tester,
+      () => _flow(
+        const AboutUsTarget.shared(_rel),
+        only: AboutUsQuestion.anniversary,
+      ),
+      overrides: _overrides(server),
+    );
+    expect(find.text('Remind us'), findsOneWidget);
+    expect(find.text('The day you got together'), findsNothing);
+    await tester.tap(find.byType(AppToggleSwitch));
+    await tester.pumpAndSettle();
+    expect(find.text('The day you got together'), findsOneWidget);
+    await tester.tap(find.byType(AppToggleSwitch));
+    await tester.pumpAndSettle();
+    expect(find.text('The day you got together'), findsNothing);
+    expect(_lastPatch(server), {'anniversary_source': 'off'});
+  });
+
+  testWidgets('AU6: on, the day you got together is already chosen', (
+    tester,
+  ) async {
+    final server = FakeCoupleProfileServer(
+      profiles: {
+        _rel: aboutUsJson(togetherSince: '2019-03-14', precision: 'day'),
+      },
+    );
+    await pumpFlowScreen(
+      tester,
+      () => _flow(
+        const AboutUsTarget.shared(_rel),
+        only: AboutUsQuestion.anniversary,
+      ),
+      overrides: _overrides(server),
+    );
+    await tester.tap(find.byType(AppToggleSwitch));
+    await tester.pumpAndSettle();
+    expect(_lastPatch(server), {'anniversary_source': 'together_since'});
+  });
+
+  testWidgets('AU5: ages kept from before are cleared by the next save', (
+    tester,
+  ) async {
+    final server = FakeCoupleProfileServer(
+      profiles: {
+        _rel: aboutUsJson(children: 'yes', bands: ['2to5', '18plus']),
+      },
+    );
+    await pumpFlowScreen(
+      tester,
+      () => _flow(
+        const AboutUsTarget.shared(_rel),
+        only: AboutUsQuestion.children,
+      ),
+      overrides: _overrides(server),
+    );
+    expect(find.text('Their ages (optional)'), findsNothing);
+    // Choosing the answer again saves it (and clears the ages).
+    await tapInReach(tester, find.text('Yes'));
+    await tester.pumpAndSettle();
+    expect(_lastPatch(server), {
+      'children': 'yes',
+      'child_age_bands': <String>[],
+    });
+  });
+
+  testWidgets('offline: kept on this phone for this account, and said', (
     tester,
   ) async {
     final server =
@@ -241,7 +394,16 @@ void main() {
     );
     await tester.tap(find.text('Long distance'));
     await tester.pumpAndSettle();
-    await _continue(tester, 'Save');
+    // Kept on this phone: said, not an error, and the answer stays.
+    expect(
+      find.text(
+        "Saved on this phone. It will be shared when you're back online.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Try again'), findsNothing);
+    expect(done, isFalse, reason: 'Back leaves');
+    await _leave(tester);
     expect(done, isTrue);
     final outbox = AboutUsOutbox(harness.prefs, userId: _uid);
     expect(outbox.pending(const AboutUsTarget.shared(_rel))!.values, {
@@ -249,7 +411,9 @@ void main() {
     });
   });
 
-  testWidgets('"More about this" says the draft is yours until they join', (
+  // Owner 2026-12-02: no "More about this"; its words are in the info box
+  // on every question.
+  testWidgets('the info box says the draft is yours until they join', (
     tester,
   ) async {
     await pumpFlowScreen(
@@ -257,9 +421,7 @@ void main() {
       () => _flow(const AboutUsTarget.draft(), partnerName: 'Ama'),
       overrides: _overrides(FakeCoupleProfileServer()),
     );
-    await tester.ensureVisible(find.text('More about this'));
-    await tester.tap(find.text('More about this'));
-    await tester.pumpAndSettle();
+    expect(find.text('More about this'), findsNothing);
     expect(
       find.text(
         "Either of you can change these. It's never used to score or type you.",
@@ -275,7 +437,7 @@ void main() {
   });
 
   // Batch 5 (batch-4 re-review N-2): the "your partner" fallback, exactly.
-  testWidgets('"More about this" without a name says "your partner"', (
+  testWidgets('the info box without a name says "your partner"', (
     tester,
   ) async {
     await pumpFlowScreen(
@@ -283,9 +445,6 @@ void main() {
       () => _flow(const AboutUsTarget.draft()),
       overrides: _overrides(FakeCoupleProfileServer()),
     );
-    await tester.ensureVisible(find.text('More about this'));
-    await tester.tap(find.text('More about this'));
-    await tester.pumpAndSettle();
     expect(
       find.text(
         'Before your partner joins, your answers are a draft only you can see. When your partner joins, your answers become your shared About us.',
@@ -294,12 +453,9 @@ void main() {
     );
   });
 
-  // Batch 5 (ruling): AU2's helper names the couple by their chat name
-  // (coupleNameProvider); without one (a draft, or no name chosen yet) it
-  // says "Use whichever date feels right." (ruling M-1); never "you both".
-  testWidgets('AU2\'s helper names the couple, never "you both"', (
-    tester,
-  ) async {
+  // Owner 2026-12-02: AU2 says one simple line at the top, with no couple
+  // noun at all (never "you both").
+  testWidgets('AU2\'s one line at the top, never "you both"', (tester) async {
     await pumpFlowScreen(
       tester,
       () => _flow(
@@ -312,22 +468,16 @@ void main() {
       ),
     );
     expect(
-      find.text('Use whichever date feels right to The Mensahs.'),
+      find.text(
+        "So we can remember your anniversary. If you're not sure of the exact date, pick one close to something memorable from that time.",
+      ),
       findsOneWidget,
     );
-    await pumpFlowScreen(
-      tester,
-      () => _flow(const AboutUsTarget.draft(), only: AboutUsQuestion.together),
-      overrides: _overrides(FakeCoupleProfileServer()),
-    );
-    // Ruling M-1: no couple name, no couple noun.
-    expect(find.text('Use whichever date feels right.'), findsOne);
-    expect(find.textContaining('couples'), findsNothing);
     expect(find.textContaining('you both'), findsNothing);
   });
 
   // Fix round 1 (review I-1): an answer is one node a screen reader can
-  // activate (B4's AboutUsChoice).
+  // activate (B4's AppChoiceCard).
   testWidgets('screen readers: an AU1 answer has a tap action and selects', (
     tester,
   ) async {
@@ -459,8 +609,10 @@ void main() {
         ),
         overrides: _overrides(server),
       );
-      expect(find.text('No, thanks'), findsOneWidget);
+      expect(find.text('Remind us'), findsOneWidget);
+      await _remindOn(tester);
       expect(find.text('The day you got together'), findsOneWidget);
+      await _remindOn(tester);
       await tester.tap(find.text('The day you got together'));
       await tester.pumpAndSettle();
       expect(find.text('What day was it?'), findsOneWidget);
@@ -469,24 +621,23 @@ void main() {
         find.byKey(const ValueKey('about-us-anniversary-month')),
         findsOne,
       );
-      // A future date is refused here too, before anything is sent.
+      // A future date is refused here too, before anything is sent, and
+      // only once the date is whole (no error while it is being picked).
       await _choose(tester, 'about-us-anniversary-year', '2026');
       await _choose(tester, 'about-us-anniversary-month', 'December');
+      expect(find.text('That date is in the future.'), findsNothing);
       await _choose(tester, 'about-us-anniversary-day', '1');
-      await _continue(tester, 'Save');
       expect(find.text('That date is in the future.'), findsOneWidget);
       expect(server.count('update_couple_profile'), 0);
       await _choose(tester, 'about-us-anniversary-year', '2019');
-      await _choose(tester, 'about-us-anniversary-month', 'October');
-      await _choose(tester, 'about-us-anniversary-day', '14');
-      await _continue(tester, 'Save');
+      expect(find.text('That date is in the future.'), findsNothing);
       expect(server.count('update_couple_profile'), 1, reason: 'one write');
       expect(_lastPatch(server), {
-        'together_since': '2019-10-14',
+        'together_since': '2019-12-01',
         'together_since_precision': 'day',
         'anniversary_source': 'together_since',
       });
-      expect(done, isTrue);
+      expect(done, isFalse, reason: 'Back leaves');
     },
   );
 
@@ -506,6 +657,7 @@ void main() {
       ),
       overrides: _overrides(server),
     );
+    await _remindOn(tester);
     await tester.tap(find.text('The day you got together'));
     await tester.pumpAndSettle();
     expect(
@@ -513,8 +665,8 @@ void main() {
       findsNothing,
     );
     await _choose(tester, 'about-us-anniversary-month', 'March');
+    expect(_updates(server), 0, reason: 'the day still to come');
     await _choose(tester, 'about-us-anniversary-day', '4');
-    await _continue(tester, 'Save');
     expect(_lastPatch(server), {
       'together_since': '2019-03-04',
       'together_since_precision': 'day',
@@ -534,12 +686,12 @@ void main() {
       ),
       overrides: _overrides(server),
     );
+    await _remindOn(tester);
     await tester.tap(find.text('The day you got together'));
     await tester.pumpAndSettle();
     await _choose(tester, 'about-us-anniversary-year', '2020');
     await _choose(tester, 'about-us-anniversary-month', 'February');
     await _chooseFar(tester, 'about-us-anniversary-day', '30');
-    await _continue(tester, 'Save');
     expect(find.text('Check the day and month.'), findsOneWidget);
     expect(server.count('update_couple_profile'), 0, reason: 'not 1 March');
   });
@@ -556,13 +708,9 @@ void main() {
       ),
       overrides: _overrides(server),
     );
-    await _choose(tester, 'about-us-since-month', 'February');
-    await _choose(tester, 'about-us-since-year', '2021');
-    await tester.tap(find.text('Add the day'));
-    await tester.pumpAndSettle();
-    await _chooseFar(tester, 'about-us-since-day', '29');
-    await _continue(tester, 'Save');
-    expect(find.text('Check the day and month.'), findsOneWidget);
+    // The full-date wheel only offers real dates (no 29 February 2021).
+    final wheel = await _sinceWheel(tester);
+    expect(wheel.mode, CupertinoDatePickerMode.date);
     expect(server.count('update_couple_profile'), 0);
   });
 
@@ -595,7 +743,6 @@ void main() {
         'Not sure',
         delta: -100,
       );
-      await _continue(tester, 'Save');
       expect(find.text(_stopTitle), findsOneWidget);
       expect(server.count('update_couple_profile'), 0);
       await tapInReach(tester, find.text('Cancel'));
@@ -603,9 +750,16 @@ void main() {
       expect(find.text(_stopTitle), findsNothing);
       expect(server.count('update_couple_profile'), 0, reason: 'Cancel');
       expect(find.text('What year did you marry?'), findsOneWidget);
-      // With the day back, the label change saves, no sheet.
+      // Cancel puts the saved day back.
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('about-us-ceremony-0-day')),
+          matching: find.text('14'),
+        ),
+        findsOneWidget,
+      );
+      // With a day, the change saves, no sheet.
       await _chooseFar(tester, 'about-us-ceremony-0-day', '15');
-      await _continue(tester, 'Save');
       expect(_lastPatch(server), {
         'ceremonies': [
           {'year': 2004, 'month': 8, 'day': 15, 'label': 'church'},
@@ -615,14 +769,15 @@ void main() {
   );
 
   testWidgets(
-    'AU2 losing its day while the anniversary follows it asks for the day',
+    'AU2: an older month-only date, saved untouched, asks for the day while '
+    'the anniversary follows it',
     (tester) async {
       final server = FakeCoupleProfileServer(
         profiles: {
           _rel: aboutUsJson(
-            togetherSince: '2019-10-14',
-            precision: 'day',
-            anniversary: 'together_since',
+            togetherSince: '2019-10-01',
+            precision: 'month',
+            anniversary: 'off',
           ),
         },
       );
@@ -634,16 +789,12 @@ void main() {
         ),
         overrides: _overrides(server),
       );
-      await tapInReach(tester, find.text('Not sure of the month'));
-      await tester.pumpAndSettle();
-      await _continue(tester, 'Save');
-      expect(
-        find.text(
-          'Your anniversary reminder needs the full date. Add the day, or turn the reminder off first.',
-        ),
-        findsOneWidget,
-      );
-      expect(server.count('update_couple_profile'), 0);
+      // Opening the wheel makes it the full date: the 1st, then the day turned.
+      await _pickSince(tester, DateTime(2019, 10, 20));
+      expect(_lastPatch(server), {
+        'together_since': '2019-10-20',
+        'together_since_precision': 'day',
+      });
     },
   );
 
@@ -663,8 +814,7 @@ void main() {
         0x1F468, 0x200D, 0x1F469, 0x200D, 0x1F467, //
       ]);
       await tester.enterText(find.byType(TextField), 'a' * 39 + family);
-      await tester.pumpAndSettle();
-      await _continue(tester, 'Save');
+      await _typingSettles(tester);
       final words = _lastPatch(server)!['stage_words'] as String;
       expect(words.runes.length, lessThanOrEqualTo(stageWordsMax));
       expect(stageWordsFit(words), isTrue);
@@ -684,7 +834,9 @@ void main() {
       () => _flow(const AboutUsTarget.draft(), only: AboutUsQuestion.stage),
       overrides: _overrides(server),
     );
-    await _continue(tester, 'Save');
+    // Choosing it (again) checks the words before anything is sent.
+    await tapInReach(tester, find.text('Something else'));
+    await tester.pumpAndSettle();
     expect(find.text('Use 40 characters or fewer.'), findsOneWidget);
     expect(server.count('update_my_couple_profile_draft'), 0);
   });
@@ -708,10 +860,11 @@ void main() {
     server.failAlways = null;
     await tester.tap(find.text('Try again'));
     await tester.pump();
-    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    // The app's skeleton while it loads (owner 2026-12-02).
+    expect(find.byType(SchimmerSkeletonLines), findsOneWidget);
     await tester.pumpAndSettle();
     expect(
-      find.text('How would you describe where you two are?'),
+      find.text('What best describes you two right now?'),
       findsOneWidget,
     );
   });
@@ -834,6 +987,7 @@ void main() {
           _flow(const AboutUsTarget.draft(), only: AboutUsQuestion.anniversary),
       overrides: _overrides(FakeCoupleProfileServer()),
     );
+    await _remindOn(tester);
     await tester.tap(find.text('The day you got together'));
     await tester.pumpAndSettle();
     await expectFlowGuidelines(tester);
@@ -865,6 +1019,7 @@ void main() {
           _flow(const AboutUsTarget.draft(), only: AboutUsQuestion.anniversary),
       overrides: _overrides(FakeCoupleProfileServer()),
       before: (tester) async {
+        await _remindOn(tester);
         await tester.tap(find.text('The day you got together'));
         await tester.pumpAndSettle();
       },
@@ -888,7 +1043,7 @@ void main() {
           overrides: _overrides(server, enabled: false),
         );
         expect(server.calls, isEmpty, reason: '$question: nothing fetched');
-        expect(find.byType(AboutUsChoice), findsNothing);
+        expect(find.byType(AppChoiceCard), findsNothing);
         expect(find.byType(DropdownButtonFormField<int>), findsNothing);
         expect(find.text('About us'), findsNothing);
         expect(done, 1, reason: '$question: closed once');
@@ -951,7 +1106,6 @@ void main() {
     await tester.ensureVisible(find.text('Remove this ceremony'));
     await tester.tap(find.text('Remove this ceremony'));
     await tester.pumpAndSettle();
-    await _continue(tester, 'Save');
     expect(find.text(_stopTitle), findsOneWidget);
     expect(server.count('update_couple_profile'), 0);
     expect(find.text('The day you got together'), findsOneWidget);
@@ -964,6 +1118,8 @@ void main() {
       ],
       'anniversary_source': 'off',
     });
+    expect(done, isFalse, reason: 'Back leaves');
+    await _leave(tester);
     expect(done, isTrue);
   });
 
@@ -986,7 +1142,7 @@ void main() {
       await tester.ensureVisible(find.text('Remove this ceremony'));
       await tester.tap(find.text('Remove this ceremony'));
       await tester.pumpAndSettle();
-      await _continue(tester, 'Save');
+      await _remindOn(tester);
       await tapInReach(tester, find.text('The day you got together'));
       await tester.pumpAndSettle();
       expect(server.count('update_couple_profile'), 1);
@@ -1018,8 +1174,8 @@ void main() {
         'Not sure',
         delta: -100,
       );
-      await _continue(tester, 'Save');
       expect(find.text(_stopTitle), findsOneWidget);
+      await _remindOn(tester);
       await tapInReach(tester, find.text('The day you got together'));
       await tester.pumpAndSettle();
       expect(server.count('update_couple_profile'), 0, reason: 'no date yet');
@@ -1058,16 +1214,21 @@ void main() {
       );
       await tester.tap(find.text('Dating'));
       await tester.pumpAndSettle();
-      await _continue(tester, 'Save');
       expect(find.text(_stopTitle), findsOneWidget);
       await tapInReach(tester, find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(server.count('update_couple_profile'), 0);
       expect(
-        find.text('How would you describe where you two are?'),
+        find.text('What best describes you two right now?'),
         findsOneWidget,
       );
-      await _continue(tester, 'Save');
+      // Cancel puts Married back.
+      expect(
+        tester.widgetList<AppRadio>(find.byType(AppRadio)).elementAt(2).selected,
+        isTrue,
+      );
+      await tester.tap(find.text('Dating'));
+      await tester.pumpAndSettle();
       await tapInReach(tester, find.text('Turn it off'));
       await tester.pumpAndSettle();
       expect(server.count('update_couple_profile'), 1);
@@ -1093,7 +1254,6 @@ void main() {
     );
     await tester.tap(find.text('Dating'));
     await tester.pumpAndSettle();
-    await _continue(tester, 'Save');
     expect(find.text(_stopTitle), findsNothing);
     expect(_lastPatch(server), {'stage': 'dating', 'stage_words': null});
   });
@@ -1130,8 +1290,8 @@ void main() {
           overrides: _overrides(server),
         );
         expect(tester.takeException(), isNull, reason: '$question');
-        expect(find.text('2027'), findsOneWidget, reason: '$question');
-        await _continue(tester, 'Save');
+        expect(find.textContaining('2027'), findsWidgets, reason: '$question');
+        await _leave(tester);
         expect(find.text('That date is in the future.'), findsNothing);
         expect(done, isTrue, reason: '$question');
       }
@@ -1162,7 +1322,7 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      expect(find.text('2028'), findsOneWidget);
+      expect(find.textContaining('2028'), findsOneWidget);
     },
   );
 
@@ -1179,12 +1339,142 @@ void main() {
       ),
       overrides: _overrides(FakeCoupleProfileServer()),
     );
-    await tester.tap(find.byKey(const ValueKey('about-us-since-year')));
-    await tester.pumpAndSettle();
-    expect(find.text('2027').hitTestable(), findsOneWidget);
+    // A date already today somewhere (UTC) is offered.
+    final wheel = await _sinceWheel(tester);
+    expect(wheel.maximumDate!.year, 2027);
   });
 
-  testWidgets('M-3: AU2\'s day can be taken away again', (tester) async {
+  // Owner 2026-12-02: a soft bloom once a new date is chosen, never during
+  // Quiet for a while; calm chat feel doesn't stop it.
+  for (final (name, expressive, quiet, blooms) in [
+    ('expressive', true, false, true),
+    ('calm chat feel', false, false, true),
+    ('Quiet for a while', true, true, false),
+  ]) {
+    testWidgets('a new date blooms once: $name', (tester) async {
+      await pumpFlowScreen(
+        tester,
+        () => _flow(
+          const AboutUsTarget.shared(_rel),
+          only: AboutUsQuestion.together,
+        ),
+        overrides: [
+          ..._overrides(FakeCoupleProfileServer()),
+          chatExpressivenessProvider.overrideWith(
+            (ref) => ChatFeelPreferenceNotifier.forTesting(
+              expressive ? ChatExpressiveness.expressive : ChatExpressiveness.calm,
+            ),
+          ),
+          isQuietProvider.overrideWith((ref) => quiet),
+        ],
+      );
+      await tapInReach(tester, find.byKey(const ValueKey('about-us-since-pick')));
+      await tester.pumpAndSettle();
+      tester
+          .widget<CupertinoDatePicker>(find.byType(CupertinoDatePicker))
+          // Six years before today: "Years of choosing each other."
+          .onDateTimeChanged(DateTime(_today.year - 6, 1, 1));
+      await tester.pump();
+      await tester.tapAt(const Offset(20, 20));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(
+        find.byKey(const ValueKey('petal-bloom')),
+        blooms ? findsOneWidget : findsNothing,
+      );
+      // The warm words, except while celebrations are paused.
+      expect(
+        find.text('Years of choosing each other.'),
+        quiet ? findsNothing : findsOneWidget,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('petal-bloom')), findsNothing);
+    });
+  }
+
+  // Owner 2026-12-02: dating, engaged or married blooms; "Something else"
+  // doesn't; nothing during Quiet for a while.
+  for (final (answer, quiet, blooms) in [
+    ('Married', false, true),
+    ('Engaged', false, true),
+    // Owner 2026-12-02: no petals for dating.
+    ('Dating', false, false),
+    ('Something else', false, false),
+    ('Married', true, false),
+  ]) {
+    testWidgets('AU1: $answer blooms: $blooms (quiet: $quiet)', (tester) async {
+      await pumpFlowScreen(
+        tester,
+        () => _flow(
+          const AboutUsTarget.shared(_rel),
+          only: AboutUsQuestion.stage,
+        ),
+        overrides: [
+          ..._overrides(FakeCoupleProfileServer()),
+          // The real chain: Quiet for a while is read from its state, which
+          // loads after the question opens (owner 2026-12-02 found no
+          // petals on a phone when it was only read at the tap).
+          quietStateProvider.overrideWith(
+            (ref) async =>
+                quiet
+                    ? QuietState(
+                      kind: QuietKind.loss,
+                      until: DateTime.now().add(const Duration(days: 3)),
+                      lineOffered: false,
+                    )
+                    : null,
+          ),
+        ],
+      );
+      await tester.pumpAndSettle();
+      await tapInReach(tester, find.text(answer));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(
+        find.byKey(const ValueKey('petal-bloom')),
+        blooms ? findsOneWidget : findsNothing,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('petal-bloom')), findsNothing);
+      // The warm line for the answer, above them; none while quiet.
+      final line = switch (answer) {
+        'Married' => "Two lives, one story. Here's to every chapter.",
+        'Engaged' => "A promise made. Here's to the road ahead.",
+        'Dating' => 'Getting to know each other is its own adventure.',
+        _ => 'Every relationship is its own story. Yours is too.',
+      };
+      expect(find.text(line), quiet ? findsNothing : findsOneWidget);
+    });
+  }
+
+  // Owner 2026-12-02: "How you live" as "Your relationship": a line for the
+  // answer above one card of answers.
+  testWidgets('AU4: each answer has its line above the card', (tester) async {
+    await pumpFlowScreen(
+      tester,
+      () => _flow(const AboutUsTarget.shared(_rel), only: AboutUsQuestion.living),
+      overrides: _overrides(FakeCoupleProfileServer()),
+    );
+    await tester.pumpAndSettle();
+    // Before an answer: why it's asked.
+    expect(
+      find.text('So plans, maps and reminders fit how you live.'),
+      findsOneWidget,
+    );
+    for (final (answer, line) in [
+      ('Together', 'Sharing a home, and all the everyday moments in it.'),
+      ('Apart, nearby', 'Close by, with a little space of your own.'),
+      ('Long distance', 'Miles apart, and still close.'),
+    ]) {
+      await tapInReach(tester, find.text(answer));
+      await tester.pumpAndSettle();
+      expect(find.text(line), findsOneWidget, reason: answer);
+    }
+    expect(find.byType(AppChoiceCard), findsNothing);
+  });
+
+  testWidgets('a saved full date opens on its day, and the wheel says so live', (
+    tester,
+  ) async {
     final server = FakeCoupleProfileServer(
       profiles: {
         _rel: aboutUsJson(togetherSince: '2019-10-14', precision: 'day'),
@@ -1198,11 +1488,22 @@ void main() {
       ),
       overrides: _overrides(server),
     );
-    await _chooseFar(tester, 'about-us-since-day', 'Not sure', delta: -100);
-    await _continue(tester, 'Save');
+    final wheel = await _sinceWheel(tester);
+    expect(wheel.initialDateTime, DateTime(2019, 10, 14));
+    // No Done and no title on the live sheet.
+    await tapInReach(tester, find.byKey(const ValueKey('about-us-since-pick')));
+    await tester.pumpAndSettle();
+    expect(find.text('Done'), findsNothing);
+    tester
+        .widget<CupertinoDatePicker>(find.byType(CupertinoDatePicker))
+        .onDateTimeChanged(DateTime(2018, 5, 2));
+    await tester.pump();
+    expect(find.textContaining('2018'), findsWidgets);
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
     expect(_lastPatch(server), {
-      'together_since': '2019-10-01',
-      'together_since_precision': 'month',
+      'together_since': '2018-05-02',
+      'together_since_precision': 'day',
     });
   });
 
@@ -1250,11 +1551,226 @@ void main() {
     await tester.ensureVisible(find.text('Remove this ceremony'));
     await tester.tap(find.text('Remove this ceremony'));
     await tester.pumpAndSettle();
-    await _continue(tester, 'Save');
     await expectFlowGuidelines(tester);
+    await _remindOn(tester);
     await tapInReach(tester, find.text('The day you got together'));
     await tester.pumpAndSettle();
     await expectFlowGuidelines(tester);
     handle.dispose();
+  });
+
+  // ---- Auto-save for one question (owner 2026-12-03): no Save button;
+  // choices save at once, words a moment after typing stops.
+
+  List<String> listenToAnnouncements(WidgetTester tester) {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final said = <String>[];
+    messenger.setMockDecodedMessageHandler<dynamic>(
+      SystemChannels.accessibility,
+      (message) async {
+        final event = message as Map<Object?, Object?>;
+        if (event['type'] == 'announce') {
+          said.add(
+            (event['data'] as Map<Object?, Object?>)['message'] as String,
+          );
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => messenger.setMockDecodedMessageHandler<dynamic>(
+        SystemChannels.accessibility,
+        null,
+      ),
+    );
+    return said;
+  }
+
+  testWidgets('auto-save: a choice saves at once, with no button; "Saved" '
+      'shows, is said once and fades', (tester) async {
+    final said = listenToAnnouncements(tester);
+    final server = FakeCoupleProfileServer();
+    await pumpFlowScreen(
+      tester,
+      () =>
+          _flow(const AboutUsTarget.shared(_rel), only: AboutUsQuestion.living),
+      overrides: _overrides(server),
+    );
+    expect(find.text('Save'), findsNothing);
+    expect(find.text('Continue'), findsNothing);
+    await tester.tap(find.text('Long distance'));
+    await tester.pumpAndSettle();
+    expect(_updates(server), 1);
+    expect(_lastPatch(server), {'living': 'long_distance'});
+    expect(find.text('Saved'), findsOneWidget);
+    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(said.where((m) => m == 'Saved'), hasLength(1));
+    double opacity() =>
+        tester
+            .widget<AnimatedOpacity>(
+              find.byKey(const ValueKey('about-us-save-status')),
+            )
+            .opacity;
+    expect(opacity(), 1);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(opacity(), 0, reason: 'fades after a moment');
+    // The same answer again sends nothing.
+    await tester.tap(find.text('Long distance'));
+    await tester.pumpAndSettle();
+    expect(_updates(server), 1);
+  });
+
+  testWidgets('auto-save: quick changes send the one on its way, then only '
+      'the last', (tester) async {
+    final server = FakeCoupleProfileServer();
+    await pumpFlowScreen(
+      tester,
+      () =>
+          _flow(const AboutUsTarget.shared(_rel), only: AboutUsQuestion.living),
+      overrides: _overrides(server),
+    );
+    final hold = Completer<void>();
+    server.hold = hold;
+    await tester.tap(find.text('Together'));
+    await tester.pump();
+    expect(find.text('Saving…'), findsOneWidget);
+    await tester.tap(find.text('Apart, nearby'));
+    await tester.pump();
+    await tester.tap(find.text('Long distance'));
+    await tester.pump();
+    expect(_updates(server), 1, reason: 'one write at a time');
+    server.hold = null;
+    hold.complete();
+    await tester.pumpAndSettle();
+    final patches = [
+      for (final c in server.calls)
+        if (c.$1.startsWith('update_')) c.$2!['p_patch'],
+    ];
+    expect(patches, [
+      {'living': 'together'},
+      {'living': 'long_distance'},
+    ]);
+    expect(find.text('Saved'), findsOneWidget);
+  });
+
+  testWidgets('auto-save: words save a moment after typing stops, when the '
+      'field is left, and when the page is left', (tester) async {
+    final server = FakeCoupleProfileServer();
+    var done = false;
+    await pumpFlowScreen(
+      tester,
+      () => _flow(
+        const AboutUsTarget.shared(_rel),
+        only: AboutUsQuestion.stage,
+        onDone: () => done = true,
+      ),
+      overrides: _overrides(server),
+    );
+    await tapInReach(tester, find.text('Something else'));
+    await tester.pumpAndSettle();
+    expect(_updates(server), 0, reason: 'no words yet: nothing to save');
+    await tester.enterText(find.byType(TextField), 'Courting');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(_updates(server), 0, reason: 'still typing');
+    await _typingSettles(tester);
+    expect(_lastPatch(server), {'stage': 'other', 'stage_words': 'Courting'});
+    // Leaving the field sends at once.
+    await tester.enterText(find.byType(TextField), 'Courting again');
+    await tester.pump();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(_updates(server), 2);
+    expect(_lastPatch(server)!['stage_words'], 'Courting again');
+    // Leaving the page sends what is still being typed.
+    await tester.enterText(find.byType(TextField), 'Courting for years');
+    await tester.pump();
+    await _leave(tester);
+    expect(done, isTrue);
+    expect(_updates(server), 3);
+    expect(_lastPatch(server)!['stage_words'], 'Courting for years');
+  });
+
+  testWidgets('auto-save: an anniversary date still missing its day saves '
+      'nothing and says nothing', (tester) async {
+    final server = FakeCoupleProfileServer();
+    await pumpFlowScreen(
+      tester,
+      () => _flow(
+        const AboutUsTarget.shared(_rel),
+        only: AboutUsQuestion.anniversary,
+      ),
+      overrides: _overrides(server),
+    );
+    await _remindOn(tester);
+    await _choose(tester, 'about-us-anniversary-year', '2019');
+    await _choose(tester, 'about-us-anniversary-month', 'October');
+    expect(_updates(server), 0);
+    expect(find.text('Check the day and month.'), findsNothing);
+    expect(find.text('Try again'), findsNothing);
+    expect(find.text('Saved'), findsNothing);
+  });
+
+  testWidgets('auto-save: the together date saves after the wheel settles, '
+      'and as the page goes', (tester) async {
+    final server = FakeCoupleProfileServer();
+    var done = false;
+    await pumpFlowScreen(
+      tester,
+      () => _flow(
+        const AboutUsTarget.shared(_rel),
+        only: AboutUsQuestion.together,
+        onDone: () => done = true,
+      ),
+      overrides: _overrides(server),
+    );
+    await tapInReach(tester, find.byKey(const ValueKey('about-us-since-pick')));
+    await tester.pumpAndSettle();
+    final wheel = tester.widget<CupertinoDatePicker>(
+      find.byType(CupertinoDatePicker),
+    );
+    wheel.onDateTimeChanged(DateTime(2019, 10, 1));
+    await tester.pump(const Duration(milliseconds: 300));
+    wheel.onDateTimeChanged(DateTime(2019, 10, 14));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(_updates(server), 0, reason: 'still turning');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
+    expect(_updates(server), 1);
+    expect(_lastPatch(server), {
+      'together_since': '2019-10-14',
+      'together_since_precision': 'day',
+    });
+    // A turn not yet settled goes as the page goes.
+    wheel.onDateTimeChanged(DateTime(2018, 5, 2));
+    await tester.pump();
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    await _leave(tester);
+    expect(done, isTrue);
+    expect(_lastPatch(server)!['together_since'], '2018-05-02');
+    expect(_updates(server), 2);
+  });
+
+  testWidgets('the first-time flow still saves only on Continue', (
+    tester,
+  ) async {
+    final server = FakeCoupleProfileServer();
+    await pumpFlowScreen(
+      tester,
+      () => _flow(const AboutUsTarget.draft()),
+      overrides: _overrides(server),
+    );
+    expect(find.text('Continue'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    await tester.tap(find.text('Dating'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Engaged'));
+    await tester.pumpAndSettle();
+    expect(_updates(server), 0);
+    expect(find.text('Saved'), findsNothing);
+    await _continue(tester);
+    expect(_updates(server), 1);
+    expect(_lastPatch(server), {'stage': 'engaged', 'stage_words': null});
   });
 }

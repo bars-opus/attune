@@ -8,6 +8,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
 import 'package:attune/features/auth/log_in/domain/phone_country.dart';
+import 'package:attune/features/auth/sign_up/presentation/widgets/flow_colors.dart';
 import 'package:attune/features/auth/log_in/presentation/widgets/phone_country_picker_sheet.dart';
 import 'package:attune/features/auth/sign_up/domain/country_names.dart';
 import 'package:attune/features/safety/data/support_resources_repository.dart';
@@ -19,6 +20,10 @@ import 'package:attune/features/safety/self_check/safety_self_check_row.dart';
 import 'package:attune/features/settings/models/settings_config.dart';
 import 'package:attune/home/home_seams.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
+import 'package:attune/core/widgets/feedback/placeholder_card.dart';
+import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -131,18 +136,61 @@ class SupportResourcesV2Screen extends ConsumerWidget {
             children: [
               if (focus == null) ...[
                 const SafetyPinPromptCard(),
-                const SafetySelfCheckRow(),
-                const ReportChildConcernLink(),
-                Text(
-                  loc.support_resourcesIntro,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: Spacing.xs),
-                Text(
-                  loc.support_resourcesNoEmergencyService,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                // One card (owner 2026-12-02). Signed in, the report row
+                // is always there, so the card is never empty; signed out,
+                // neither row shows.
+                if (ref.watch(homeAuthProvider).currentUser != null)
+                  CardInkWell(
+                    margin: EdgeInsets.zero,
+                    enableFeedback: false,
+                    // Settings' groups' height (owner 2026-12-02).
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Spacing.md,
+                      vertical: Spacing.lg,
+                    ),
+                    child: const Column(
+                      children: [
+                        SafetySelfCheckRow(),
+                        ReportChildConcernLink(showDivider: false),
+                      ],
+                    ),
                   ),
+                // Room above the warning box (owner 2026-12-02).
+                const SizedBox(height: Spacing.md),
+                // The app's warning box (owner 2026-12-02), its words in
+                // onSurface: the warning orange is too faint to read (§2.3).
+                Builder(
+                  builder: (context) {
+                    final theme = Theme.of(context);
+                    final scheme = theme.colorScheme;
+                    return SemanticContainerWidget(
+                      title: '',
+                      content: '',
+                      icon: Icons.warning_amber_rounded,
+                      backgroundColor: scheme.warning.withValues(alpha: 0.1),
+                      borderColor: scheme.warning,
+                      iconColor: scheme.warning,
+                      textTheme: theme.textTheme,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            loc.support_resourcesIntro,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: scheme.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: Spacing.xs),
+                          Text(
+                            loc.support_resourcesNoEmergencyService,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurface,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: Spacing.md),
               ],
@@ -157,6 +205,8 @@ class SupportResourcesV2Screen extends ConsumerWidget {
               if (focus == null) ...[
                 const SizedBox(height: Spacing.xl),
                 const _QuickExitCard(),
+                const SizedBox(height: Spacing.sm),
+                const _QuickExitHow(),
               ],
               // A focused view has the bar's arrow (owner 2026-11-30): Back
               // only where there is no arrow (reached by go()).
@@ -284,47 +334,74 @@ class _CountryLine extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final iso = country;
-    // At 2.0 "Choose a country" is wider than the line's half: the button
-    // wraps within half the width instead of overflowing (I-1). Its natural
-    // width is used whenever it fits, so nothing moves at 1.0.
-    return LayoutBuilder(
-      builder:
-          (context, constraints) => Row(
-            children: [
-              Expanded(
-                child: Text(
-                  iso == null
-                      ? loc.support_chooseCountry
-                      : loc.support_helpFor(_countryName(loc, iso)),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
+    final scheme = theme.colorScheme;
+    final flag =
+        iso == null
+            ? null
+            : PhoneCountries.all
+                .where((c) => c.isoCode == iso)
+                .map((c) => c.flag)
+                .firstOrNull;
+    // The app's info box (owner 2026-12-02): the country's flag, the line,
+    // and Change in the app's green (its 4.5:1 shade, §2.3). At 2.0
+    // "Choose a country" is wider than the line's half: the button wraps
+    // within half the width instead of overflowing (I-1).
+    return SemanticContainerWidget(
+      title: '',
+      content: '',
+      icon: Icons.public_rounded,
+      leading:
+          flag == null
+              ? null
+              : ExcludeSemantics(
+                child: Text(flag, style: const TextStyle(fontSize: 24)),
               ),
-              ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: constraints.maxWidth / 2),
-                child: TextButton(
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(48, 48),
-                    foregroundColor: theme.colorScheme.onSurface,
-                  ),
-                  onPressed: () => _choose(context, ref),
+      backgroundColor: scheme.info.withValues(alpha: 0.1),
+      borderColor: scheme.info,
+      iconColor: scheme.info,
+      textTheme: theme.textTheme,
+      child: LayoutBuilder(
+        builder:
+            (context, constraints) => Row(
+              children: [
+                Expanded(
                   child: Text(
                     iso == null
-                        ? loc.support_chooseCountryButton
-                        : loc.support_changeCountry,
-                    textAlign: TextAlign.center,
-                    semanticsLabel:
-                        iso == null
-                            ? loc.support_chooseCountryButton
-                            : loc.support_changeCountryLabel(
-                              _countryName(loc, iso),
-                            ),
+                        ? loc.support_chooseCountry
+                        : loc.support_helpFor(_countryName(loc, iso)),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: scheme.onSurface,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth / 2,
+                  ),
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      foregroundColor: flowAccent(context),
+                      textStyle: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    onPressed: () => _choose(context, ref),
+                    child: Text(
+                      iso == null
+                          ? loc.support_chooseCountryButton
+                          : loc.support_changeCountry,
+                      textAlign: TextAlign.center,
+                      semanticsLabel:
+                          iso == null
+                              ? loc.support_chooseCountryButton
+                              : loc.support_changeCountryLabel(
+                                _countryName(loc, iso),
+                              ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+      ),
     );
   }
 }
@@ -361,7 +438,8 @@ class _Listing extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: Spacing.sm),
           child: Text(
             loc.support_localEmergency,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            // A size down (owner 2026-12-02).
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
@@ -439,46 +517,23 @@ class _Heading extends StatelessWidget {
   }
 }
 
-/// Asks before anything leaves the app, and says what it may leave behind.
+/// Asks before anything leaves the app, and says what it may leave behind:
+/// the app's confirmation (owner 2026-12-02), at the phone's large text,
+/// since it carries the privacy note (I-1).
 Future<bool> _confirm(
   BuildContext context, {
   required String title,
   required String body,
   required String action,
-}) async {
-  final loc = AppLocalizations.of(context)!;
-  final ok = await showDialog<bool>(
-    context: context,
-    // The shell clamps every route, dialogs too, to 1.0: this one carries
-    // the privacy warning, so it takes the phone's large text (I-1).
-    builder:
-        (dialogContext) => AllowLargeText(
-          child: AlertDialog(
-            title: Text(title),
-            content: Text(body),
-            actions: [
-              // 4.5:1 (§2.3): onSurface and the tonal pair, not the theme's
-              // green.
-              TextButton(
-                style: TextButton.styleFrom(
-                  minimumSize: const Size(48, 48),
-                  foregroundColor:
-                      Theme.of(dialogContext).colorScheme.onSurface,
-                ),
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(loc.support_cancel),
-              ),
-              FilledButton.tonal(
-                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(action),
-              ),
-            ],
-          ),
-        ),
-  );
-  return ok ?? false;
-}
+}) => ConfirmationDialog.show(
+  context: context,
+  type: ConfirmationType.info,
+  title: title,
+  message: body,
+  confirmText: action,
+  cancelText: AppLocalizations.of(context)!.support_cancel,
+  allowLargeText: true,
+);
 
 Future<void> _openLink(
   BuildContext context,
@@ -569,7 +624,7 @@ class _ResourceCard extends ConsumerWidget {
       }
     }
 
-    final actions = <Widget>[
+    final actions = <_Action>[
       if (r.phone case final phone?)
         _Action(
           icon: Icons.call_outlined,
@@ -618,18 +673,44 @@ class _ResourceCard extends ConsumerWidget {
                 : BorderSide.none,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(Spacing.md),
+        // Settings' groups' height (owner 2026-12-02).
+        padding: const EdgeInsets.symmetric(
+          horizontal: Spacing.md,
+          vertical: Spacing.lg,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              r.name,
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: scheme.onSurface,
-              ),
+            // The name, and the police tag at the far end of its line
+            // (owner 2026-12-02). The tag takes what it needs, up to 45% of
+            // the line, and wraps at large text rather than pushing past
+            // the card.
+            LayoutBuilder(
+              builder:
+                  (context, box) => Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          r.name,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: scheme.onSurface,
+                          ),
+                        ),
+                      ),
+                      if (tag != null) ...[
+                        const SizedBox(width: Spacing.sm),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: box.maxWidth * 0.45,
+                          ),
+                          child: _Tag(tag),
+                        ),
+                      ],
+                    ],
+                  ),
             ),
-            if (tag != null) ...[const SizedBox(height: Spacing.xs), _Tag(tag)],
             if (r.description case final description?) ...[
               const SizedBox(height: Spacing.xs),
               Text(description, style: theme.textTheme.bodyMedium),
@@ -643,12 +724,15 @@ class _ResourceCard extends ConsumerWidget {
                 ),
               ),
             ],
-            const SizedBox(height: Spacing.sm),
-            Wrap(
-              spacing: Spacing.sm,
-              runSpacing: Spacing.xs,
-              children: actions,
-            ),
+            const SizedBox(height: Spacing.md),
+            // Each way to reach it, one app row each (owner 2026-12-02).
+            for (final (i, action) in actions.indexed)
+              _Action(
+                icon: action.icon,
+                label: action.label,
+                onPressed: action.onPressed,
+                last: i == actions.length - 1,
+              ),
           ],
         ),
       ),
@@ -690,21 +774,28 @@ class _Action extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onPressed,
+    this.last = true,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onPressed;
 
+  /// The card's last: no line under it.
+  final bool last;
+
+  // The app's row (owner 2026-12-02), at least 48 dp with no subtitle.
   @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size(48, 48),
-      foregroundColor: Theme.of(context).colorScheme.onSurface,
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 48),
+    child: InfoRowWidget(
+      title: label,
+      subtitle: '',
+      icon: icon,
+      showDivider: !last,
+      showTrailingArrow: true,
+      onTap: onPressed,
     ),
-    onPressed: onPressed,
-    icon: Icon(icon, size: 18),
-    label: Text(label),
   );
 }
 
@@ -758,7 +849,8 @@ class _Unsupported extends ConsumerWidget {
               ],
               Text(
                 loc.support_localEmergency,
-                style: theme.textTheme.bodyMedium?.copyWith(
+                // A size down (owner 2026-12-02).
+                style: theme.textTheme.bodySmall?.copyWith(
                   color: scheme.onSurface,
                 ),
               ),
@@ -766,18 +858,35 @@ class _Unsupported extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Spacing.md),
-        // Tonal: white on the theme's green is 3.3:1 (§2.3).
-        FilledButton.tonal(
-          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-          onPressed: () => _openLink(context, ref, directoryUrl),
-          child: Text(loc.support_findHelpline),
+        // The app's row (owner 2026-12-02).
+        CardInkWell(
+          margin: EdgeInsets.zero,
+          enableFeedback: false,
+          padding: const EdgeInsets.symmetric(
+            horizontal: Spacing.md,
+            vertical: Spacing.sm,
+          ),
+          // A 48 dp target with no subtitle under it.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: InfoRowWidget(
+              title: loc.support_findHelpline,
+              subtitle: '',
+              icon: Icons.travel_explore_rounded,
+              showDivider: false,
+              showTrailingArrow: true,
+              onTap: () => _openLink(context, ref, directoryUrl),
+            ),
+          ),
         ),
       ],
     );
   }
 }
 
-/// Nothing for the first 400 ms; then a bar with words (§2.2).
+/// Nothing for the first 400 ms; then still placeholders in the shape of
+/// the cards to come, no bar (owner 2026-12-02). Never moving (§2.2); a
+/// screen reader hears "Loading" once.
 class _Waiting extends StatefulWidget {
   const _Waiting();
 
@@ -807,13 +916,13 @@ class _WaitingState extends State<_Waiting> {
   Widget build(BuildContext context) {
     if (!_show) return const SizedBox(height: 48);
     final loc = AppLocalizations.of(context)!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const LinearProgressIndicator(),
-        const SizedBox(height: Spacing.sm),
-        Text(loc.support_loading),
-      ],
+    return Semantics(
+      liveRegion: true,
+      label: loc.support_loading,
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [PlaceholderCard(), PlaceholderCard()],
+      ),
     );
   }
 }
@@ -822,54 +931,80 @@ class _QuickExitCard extends ConsumerWidget {
   const _QuickExitCard();
 
   static const _exitRed = Color(0xFFB3261E);
+  static const _exitRedDark = Color(0xFFEF5350);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Card(
-      elevation: 0,
-      color: scheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(BorderRadiusTokens.md),
-        side: BorderSide(color: scheme.error, width: 2),
+    // The app's card and row (owner 2026-12-02). Marked out by red words
+    // and a red icon, 4.5:1 or more on the card in both themes (M3's error
+    // red in light, 6.5:1; a lighter red in dark).
+    final exitRed =
+        theme.brightness == Brightness.dark ? _exitRedDark : _exitRed;
+    return CardInkWell(
+      margin: EdgeInsets.zero,
+      enableFeedback: false,
+      // No outline, as the resource cards above it (owner 2026-12-02).
+      borderColor: Colors.transparent,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Spacing.md,
+        vertical: Spacing.sm,
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.md),
-        child: Column(
-          children: [
-            Text(
-              loc.support_quickExit,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: scheme.onSurface,
-              ),
+      child: InfoRowWidget(
+        title: loc.support_exitNow,
+        subtitle: loc.support_quickExitBody,
+        icon: Icons.exit_to_app_rounded,
+        titleFontColor: exitRed,
+        iconColor: exitRed,
+        // The icon in the middle of the card, not at its top.
+        pinAvatar: false,
+        backgroundColor: exitRed.withValues(alpha: 0.12),
+        showDivider: false,
+        showTrailingArrow: true,
+        onTap: () => ref.read(quickExitProvider).call(context),
+      ),
+    );
+  }
+}
+
+/// Under Exit now (owner 2026-12-02): what it does, read before it is
+/// needed. Pressing it never asks first: a second tap would leave Attune on
+/// screen. The app's info box, its words in onSurface (§2.3).
+class _QuickExitHow extends StatelessWidget {
+  const _QuickExitHow();
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return SemanticContainerWidget(
+      title: '',
+      content: '',
+      icon: Icons.info_outline_rounded,
+      backgroundColor: scheme.info.withValues(alpha: 0.1),
+      borderColor: scheme.info,
+      iconColor: scheme.info,
+      textTheme: theme.textTheme,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            loc.support_quickExitHowTitle,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: scheme.onSurface,
+              fontWeight: FontWeight.w600,
             ),
-            const SizedBox(height: Spacing.xs),
-            Text(
-              loc.support_quickExitBody,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: scheme.onSurface,
-              ),
+          ),
+          const SizedBox(height: Spacing.xs),
+          Text(
+            loc.support_quickExitHow,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurface,
             ),
-            const SizedBox(height: Spacing.sm),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(48, 48),
-                // A red danger button at 4.5:1 (§2.3) in both themes: the
-                // app's error/onError pair is 3.7:1 in light (white on
-                // #F44336), so this button alone uses M3's error red,
-                // white on #B3261E at 6.5:1 (B2 fix round 2).
-                backgroundColor: _exitRed,
-                foregroundColor: Colors.white,
-              ),
-              onPressed: () => ref.read(quickExitProvider).call(context),
-              child: Text(loc.support_exitNow),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

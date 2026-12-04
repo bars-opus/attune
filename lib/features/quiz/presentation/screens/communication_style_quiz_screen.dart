@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/communication_style_quiz_screen.dart
 
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'dart:convert';
 import 'package:attune/features/quiz/domain/models/communication_style_result.dart';
 import 'package:attune/features/quiz/domain/models/question_data.dart';
@@ -194,36 +195,22 @@ class _CommunicationStyleQuizScreenState
     }
   }
 
-  void _showExitConfirmation() {
+  Future<void> _showExitConfirmation() async {
     if (_answers.isEmpty) {
       Navigator.pop(context);
       return;
     }
 
-    showDialog(
+    final exit = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Exit quiz?'),
-            content: const Text(
-              'Your progress will be saved. You can continue later.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () {
-                  _saveProgress();
-                  Navigator.pop(context);
-                  Navigator.pop(context);
-                },
-                child: const Text('Exit'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.info,
+      title: 'Exit quiz?',
+      message: 'Your progress will be saved. You can continue later.',
+      confirmText: 'Exit',
     );
+    if (!exit || !mounted) return;
+    _saveProgress();
+    Navigator.pop(context);
   }
 
   Future<void> _submitQuiz() async {

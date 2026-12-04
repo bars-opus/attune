@@ -1,9 +1,14 @@
 import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
 import 'package:gap/gap.dart';
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/dictation/dictation_session.dart' show dictationMicShownProvider, dictationSessionProvider;
+import 'package:attune/core/dictation/widgets/dictation_mic_button.dart' show DictationMicButton;
+import 'package:attune/core/ui/motion/motion_tokens.dart' show kDictationMorphDuration, kSelectionDuration;
+import 'package:attune/core/ui/motion/reduce_motion.dart' show reduceMotionOf;
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Consumer;
 
 import '../../data/planning_models.dart';
 import '../planning_ui.dart';
@@ -253,7 +258,29 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
         top: false,
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Divider(height: 1),
+          // Dictation: the mic sits at the end of the tabs; while it listens
+          // into this block, Home and Insert rest (a format or an insert
+          // would land in the words still being heard).
+          Consumer(builder: (context, ref, _) {
+          final target = doc?.active?.dictation;
+          final shown = target != null && ref.watch(dictationMicShownProvider);
+          final dictating = shown &&
+              ref.watch(dictationSessionProvider.select((s) => s.machine.targetId == target.dictationId));
+          Widget paused(Widget child) => AbsorbPointer(
+                absorbing: dictating,
+                child: AnimatedOpacity(
+                  opacity: dictating ? 0.38 : 1,
+                  duration: reduceMotionOf(context) ? Duration.zero : kSelectionDuration,
+                  child: child,
+                ),
+              );
+          return Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
+            // At large text the tabs scroll rather than push the mic off
+            // the screen.
+            Expanded(child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: paused(Row(mainAxisSize: MainAxisSize.min, children: [
             for (final (insert, label) in [(false, 'Home'), (true, 'Insert')])
               Padding(
                 padding: const EdgeInsets.only(left: Spacing.sm),
@@ -270,8 +297,26 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
                   ),
                 ),
               ),
+            ])),
+            )),
+            // Fades in and out with the active text, as the field mic does
+            // (instant with reduce motion); named from its first frame.
+            AnimatedSwitcher(
+              duration: reduceMotionOf(context) ? Duration.zero : kDictationMorphDuration,
+              transitionBuilder: (child, animation) =>
+                  FadeTransition(opacity: animation, alwaysIncludeSemantics: true, child: child),
+              child: shown
+                  ? Padding(
+                      key: ValueKey(target.dictationId),
+                      padding: const EdgeInsetsDirectional.only(end: Spacing.sm),
+                      child: DictationMicButton(target: target),
+                    )
+                  : const SizedBox.shrink(),
+            ),
           ]),
-          SizedBox(height: 56, child: _insert ? _inserts(context) : _home(context, doc?.active)),
+          SizedBox(height: 56, child: paused(_insert ? _inserts(context) : _home(context, doc?.active))),
+          ]);
+          }),
         ]),
       ),
     );

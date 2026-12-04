@@ -7,7 +7,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/notifications/services/onesignal_service.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/ui/motion/motion_tokens.dart';
-import 'package:attune/features/couple_profile/presentation/widgets/about_us_choice.dart';
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/features/me/data/me_device_store.dart';
 import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/me/presentation/widgets/first_action_card.dart';
@@ -90,12 +90,12 @@ void main() {
               )
               .first,
     ),
-    'AboutUsChoice': (
+    'AppChoiceCard': (
       () => Scaffold(
-        body: AboutUsChoice(label: 'Yes', selected: true, onTap: () {}),
+        body: AppChoiceCard(label: 'Yes', selected: true, onTap: () {}),
       ),
       () => find.descendant(
-        of: find.byType(AboutUsChoice),
+        of: find.byType(AppChoiceCard),
         matching: find.byType(AnimatedContainer),
       ),
     ),

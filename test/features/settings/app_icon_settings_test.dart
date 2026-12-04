@@ -230,6 +230,9 @@ void main() {
       scrollable: find.byType(Scrollable).first,
       maxScrolls: 60,
     );
+    // Clear of the top bar, however far the last step went.
+    await t.drag(find.byType(Scrollable).first, const Offset(0, 250));
+    await t.pumpAndSettle();
     await tapInReach(t, row);
     await t.pumpAndSettle();
     expect(find.byType(AppIconScreen), findsOneWidget);
@@ -288,6 +291,9 @@ void main() {
       scrollable: find.byType(Scrollable).first,
       maxScrolls: 60,
     );
+    // Clear of the top bar, however far the last step went.
+    await t.drag(find.byType(Scrollable).first, const Offset(0, 250));
+    await t.pumpAndSettle();
     await tapInReach(t, row);
     await t.pumpAndSettle();
     icon.hold = Completer<void>();

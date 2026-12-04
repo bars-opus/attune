@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -112,36 +113,36 @@ class _AppreciationSheetState extends ConsumerState<AppreciationSheet> {
                   ChoiceChip(
                     label: const Text('I noticed you…'),
                     selected: !_thankful,
-                    onSelected: (_) => setState(() => _thankful = false),
+                    onSelected: withSelectionHaptic((_) => setState(() => _thankful = false)),
                   ),
                   ChoiceChip(
                     label: const Text('Thankful for you because…'),
                     selected: _thankful,
-                    onSelected: (_) => setState(() => _thankful = true),
+                    onSelected: withSelectionHaptic((_) => setState(() => _thankful = true)),
                   ),
                 ],
               ),
             ],
             Gap(Spacing.md.h),
-            TextField(
+            AppTextFormField(
               controller: _controller,
               autofocus: true,
-              textCapitalization: TextCapitalization.none,
+              fitContent: true,
+              textInputAction: TextInputAction.done,
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                // Read out with the fixed frame (final review M-8).
-                labelText: 'What you noticed',
-                prefixText:
-                    _thankful ? 'Thankful for you because ' : 'I noticed you ',
-                hintText:
-                    _thankful
-                        ? 'you made the morning easy'
-                        : "remembered Mum's appointment",
-                helperText:
-                    _controller.text.trim().isNotEmpty && preview == null
-                        ? 'A little shorter, please.'
-                        : null,
-              ),
+              // Read out with the fixed frame (final review M-8).
+              label: 'What you noticed',
+              semanticsLabel: 'What you noticed',
+              prefixText:
+                  _thankful ? 'Thankful for you because ' : 'I noticed you ',
+              hintText:
+                  _thankful
+                      ? 'you made the morning easy'
+                      : "remembered Mum's appointment",
+              helperText:
+                  _controller.text.trim().isNotEmpty && preview == null
+                      ? 'A little shorter, please.'
+                      : null,
             ),
             if (preview != null) ...[
               Gap(Spacing.sm.h),

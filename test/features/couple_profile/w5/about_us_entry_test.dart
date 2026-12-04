@@ -215,7 +215,7 @@ void main() {
       expect(find.text('This reminder follows About us'), findsOneWidget);
       await tester.tap(find.text('Change in About us'));
       await tester.pumpAndSettle();
-      expect(find.text('Remember your anniversary?'), findsOneWidget);
+      expect(find.text('Should we remind you of your anniversary?'), findsOneWidget);
 
       await pumpFlowScreen(
         tester,
@@ -279,7 +279,7 @@ void main() {
       expect(find.text('This reminder follows About us'), findsOneWidget);
       await tester.tap(find.text('Change in About us'));
       await tester.pumpAndSettle();
-      expect(find.text('Remember your anniversary?'), findsOneWidget);
+      expect(find.text('Should we remind you of your anniversary?'), findsOneWidget);
     },
   );
 

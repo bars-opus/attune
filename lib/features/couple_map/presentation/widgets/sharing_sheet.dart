@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'dart:async';
 
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -64,25 +65,13 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
   Future<void> _setHome() async {
     // It records where you are NOW: ask first, so tapping it at work or a
     // friend's never quietly misplaces the one safety warning.
-    final confirmed = await showDialog<bool>(
+    final confirmed = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (dialogContext) => AlertDialog(
-            title: const Text('Use where you are right now as your home area?'),
-            content: const Text(
-              'It stays on this phone. Pins near it start off.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: const Text('Use here'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.info,
+      title: 'Use where you are right now as your home area?',
+      message: 'It stays on this phone. Pins near it start off.',
+      confirmText: 'Use here',
+      cancelText: 'Cancel',
     );
     if (confirmed != true || !mounted) return;
     final sample = await ref.read(presenceSamplerProvider).sample();
@@ -112,23 +101,13 @@ class _SharingSheetState extends ConsumerState<SharingSheet> {
   }
 
   Future<void> _confirmAndRemoveAll() async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (dialogContext) => AlertDialog(
-            title: const Text('Remove all your places?'),
-            content: const Text('Your stories stay.'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: const Text('Remove all'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.destructive,
+      title: 'Remove all your places?',
+      message: 'Your stories stay.',
+      confirmText: 'Remove all',
+      cancelText: 'Cancel',
     );
     if (confirmed != true || !mounted) return;
     final container = ProviderScope.containerOf(context);

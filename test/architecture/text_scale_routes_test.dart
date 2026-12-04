@@ -52,7 +52,6 @@ const _notYetAudited = {
   'licenses',
   'allLegalDocumentation',
   'appInfoScreen',
-  'blockedAccountsScreen',
   'mutedAuthorsScreen',
   'neutralScreen',
   'starredMessages',
@@ -124,6 +123,9 @@ const _audited = {
   'outsidePerspective',
   'planning',
   'planning_flow',
+  // The To-dos list a grouped to-do reminder opens (plan 2026-12-03 Task
+  // 11): classified with the Planning routes above.
+  'planning_todos',
   'quietStates',
   'quoteCompose',
   'reflectionJournal',
@@ -131,6 +133,9 @@ const _audited = {
   'safetyPin',
   'safetyResources',
   'settings',
+  'notificationSettings',
+  'help',
+  'feedback',
   'signUp',
   'signedInDevices',
   'streakCamera',

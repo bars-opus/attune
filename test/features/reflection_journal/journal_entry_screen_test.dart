@@ -124,7 +124,7 @@ void main() {
     expect(_ribbon('Checklist'), findsNothing);
     await t.tap(_ribbon('Photo'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Photo library'));
+    await t.tap(find.text('Choose from library'));
     await t.pumpAndSettle();
     expect(media.uploads.single, startsWith('$fakeJournalUser/${e.id}/'));
     expect(find.byType(JournalPhotoBlock), findsOneWidget);
@@ -140,7 +140,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(_ribbon('Photo'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Photo library'));
+    await t.tap(find.text('Choose from library'));
     await t.pumpAndSettle();
     expect(find.byType(JournalPhotoBlock), findsNothing);
     expect(repo.blocks[e.id]!.where((b) => b.isPhoto), isEmpty);

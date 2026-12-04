@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/theme/app_theme.dart';
@@ -211,7 +212,7 @@ void main() {
     await _settle(tester);
     expect(_at(router), '/about-us/r1', reason: 'unknown is not off');
     expect(find.byType(AboutUsScreen), findsNothing);
-    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.byType(SchimmerSkeletonLines), findsOneWidget);
     flags.next.complete(_allOn);
     await _settle(tester);
     expect(_at(router), '/about-us/r1');

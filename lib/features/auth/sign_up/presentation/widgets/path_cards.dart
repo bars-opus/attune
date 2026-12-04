@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_radio.dart';
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart'
     show DocumentationModule;
@@ -83,7 +84,8 @@ class _PathCardsState extends ConsumerState<PathCards>
 
   void _pick(AppPath path) {
     if (widget.selected == path) return;
-    ref.read(hapticsProvider).selection();
+    // The app's one touch for choosing (owner 2026-12-02).
+    ref.read(hapticsProvider).light();
     widget.onPick(path);
   }
 
@@ -260,7 +262,7 @@ class PathCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
             trailing: ExcludeSemantics(
-              child: _Radio(selected: selected, duration: duration),
+              child: AppRadio(selected: selected, duration: duration),
             ),
             // Opens as the manual's sections and FAQs do (owner
             // 2026-11-28): the line unrolls under the title and drops
@@ -295,43 +297,6 @@ class PathCard extends StatelessWidget {
             ),
               ],
             ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A small, thin radio (owner 2026-11-27): the ring 1.5 wide, the dot in
-/// the app's green when picked.
-class _Radio extends StatelessWidget {
-  const _Radio({required this.selected, required this.duration});
-
-  final bool selected;
-  final Duration duration;
-
-  static const double _size = 18;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final ring = selected ? colorScheme.primary : colorScheme.outline;
-    return AnimatedContainer(
-      duration: duration,
-      width: _size,
-      height: _size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: ring, width: 1.5),
-      ),
-      child: AnimatedContainer(
-        duration: duration,
-        curve: Curves.easeOut,
-        width: selected ? _size / 2 : 0,
-        height: selected ? _size / 2 : 0,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: colorScheme.primary,
         ),
       ),
     );

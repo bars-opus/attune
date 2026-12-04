@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_assistant_repository.dart';
 import 'package:attune/features/ai_assistant/data/models/ai_session_model.dart';
 import 'package:attune/features/ai_assistant/data/repositories/ai_session_repository.dart';
@@ -497,21 +498,33 @@ void main() {
     final container = await pumpChat(tester, repo);
 
     await tester.longPress(find.text('oops'));
+    // A sheet now: two pumps, as it slides.
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('Delete'));
+    // A sheet now: two pumps, as it slides.
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Delete message?'), findsOneWidget);
     // Cancelling must not delete.
     await tester.tap(find.text('Cancel'));
+    // A sheet now: two pumps, as it slides.
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
     expect(repo.deleteMessageCalls, isEmpty);
 
     await tester.longPress(find.text('oops'));
+    // A sheet now: two pumps, as it slides.
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('Delete'));
+    // A sheet now: two pumps, as it slides.
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.widgetWithText(AppButton, 'Delete'));
+    // A sheet now: two pumps, as it slides.
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(repo.deleteMessageCalls, contains('m1'));

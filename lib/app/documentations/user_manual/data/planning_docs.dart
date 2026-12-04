@@ -4,6 +4,8 @@
 // Always listed; the Map tab is described in couple_map_docs.dart.
 
 import 'package:flutter/material.dart';
+import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
+import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart'
     show DocumentationModule;
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
@@ -26,6 +28,13 @@ class PlanningDocs implements DocumentationModule {
 
   @override
   int get order => 4;
+
+  /// Dictation (plan 2026-12-03): the mic exists only under its flag.
+  static bool _dictation(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'dictation',
+        documentationFlagsOf(context),
+      );
 
   @override
   List<ManualSection> getSections(BuildContext context) => [
@@ -51,9 +60,9 @@ class PlanningDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Planning:** your categories and plans, with what you worked on recently at the top.',
+            '**Planning:** your to-dos, then your categories and plans, with what you worked on recently.',
             '**Calendar:** your Together calendar — dates, rituals, plans and memories.',
-            '**Map:** where you both roughly are, and the stories you pinned (when available).',
+            '**Map:** where each of you roughly is, and the stories you pinned (when available).',
           ],
         ),
       ],
@@ -128,7 +137,7 @@ class PlanningDocs implements DocumentationModule {
           title: 'To-dos nobody has taken',
           numberPrefix: '2',
           content:
-              'A checklist item with no owner, due within a week, shows for both of you under "Needs you" in Calendar until someone takes it on.',
+              'A checklist item with no owner, due within a week, shows for each of you under "Needs you" in Calendar until someone takes it on.',
         ),
         ManualContent(
           id: 'planning_polls',
@@ -171,6 +180,104 @@ class PlanningDocs implements DocumentationModule {
           content:
               'A table with a money column shows its total in a row underneath. With two or more money columns, a total of all of them follows.',
           type: ManualContentType.tip,
+        ),
+        if (_dictation(context)) ...[
+          const ManualContent(
+            id: 'planning_dictation',
+            title: 'Talk instead of typing',
+            numberPrefix: '7',
+            content:
+                'Tap the mic in a plan\'s title, a checklist item, a table cell, an expense or a note, or in the bar above the keyboard while you write, and say what you want to write. Your words appear lighter as you speak, then settle where the cursor is. Tap the mic again, tap Done, or pause, and it stops. Nothing is saved until the plan saves it, just as with typing.',
+            type: ManualContentType.text,
+          ),
+          const ManualContent(
+            id: 'planning_dictation_privacy',
+            title: '',
+            type: ManualContentType.tip,
+            content:
+                'Attune doesn\'t record or keep anything you say. Your phone\'s own speech recognition turns it into text, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.',
+          ),
+        ],
+      ],
+    ),
+    // Planning to-dos plan 2026-12-03, Task 12. No flag: To-dos ships
+    // without a client flag (the server's planning_reminders flag only
+    // stops the pushes).
+    ManualSection(
+      id: 'planning_todos_reminders',
+      title: 'To-dos and reminders',
+      subtitle: 'What\'s yours, and a nudge on the day',
+      icon: Icons.checklist_rounded,
+      category: 'Planning',
+      order: 4,
+      contents: [
+        ManualContent(
+          id: 'planning_todos_view',
+          title: 'To-dos',
+          numberPrefix: '1',
+          content:
+              'Every checklist item with an owner or a due date, from every plan, in one list at the top of Planning. Show yours, everything in your journal, or what\'s overdue, and tick things off right there. Bills with a due date in Home & bills are listed too; tap one to open its plan.',
+        ),
+        ManualContent(
+          id: 'planning_todo_reminders',
+          title: 'A reminder on the day',
+          numberPrefix: '2',
+          content:
+              'On the morning a to-do is due, its owner gets one reminder; with no owner, each of you does. In Home & bills it comes the day before. Several on one day arrive as one, and an overdue to-do is never reminded again.',
+        ),
+        ManualContent(
+          id: 'planning_goal_nudges',
+          title: 'Goal nudges',
+          numberPrefix: '3',
+          content:
+              'Turn on Goal nudges in Settings → Notifications to hear, at most once a week, about a goal that\'s behind its pace.',
+        ),
+        ManualContent(
+          id: 'planning_reminders_quiet',
+          title: '',
+          type: ManualContentType.tip,
+          content:
+              'Reminders come in your own morning, and stop while you\'re in a quiet patch. Turn them off any time in Settings → Notifications.',
+        ),
+      ],
+    ),
+    // Personalised starters plan 2026-12-03: the starter categories fit
+    // About us. Copy shares About us's cultural review before production.
+    ManualSection(
+      id: 'planning_starters',
+      title: 'Starter categories',
+      subtitle: 'Fitted to what you shared in About us',
+      icon: Icons.auto_awesome_outlined,
+      category: 'Planning',
+      order: 5,
+      contents: [
+        ManualContent(
+          id: 'planning_starters_fit',
+          title: 'Fitted to About us',
+          numberPrefix: '1',
+          content:
+              'Planning adds categories when it fits what you shared in About us: your relationship, how you live, and whether there are children in your life together. Engaged couples get Wedding, expecting couples get Baby, long-distance couples get Next visit, and couples with children get Family. Home & bills, Groceries and Diet are added unless you\'ve said you live apart, and journals that have them keep them. A category isn\'t added if your journal already has one like it.',
+        ),
+        ManualContent(
+          id: 'planning_starters_todos',
+          title: 'To-dos',
+          numberPrefix: '2',
+          content:
+              'Your journal gets a To-dos category. Its template, This week, starts with three to five to-dos picked for where you are, like a wedding budget, the next visit, or the kids\' check-ups. Anything open in a To-dos plan shows in the To-dos list at the top of Planning, even without an owner or a date.',
+        ),
+        ManualContent(
+          id: 'planning_starters_changes',
+          title: 'When your answers change',
+          numberPrefix: '3',
+          content:
+              'A category that newly fits appears the next time you open Planning. Nothing is ever removed, hidden or moved for you. If life changes, Wedding, Baby, Family and Next visit can be deleted, and they won\'t come back. A template nobody has edited updates to fit; one you\'ve edited stays as you left it.',
+        ),
+        ManualContent(
+          id: 'planning_starters_ideas',
+          title: '',
+          type: ManualContentType.tip,
+          content:
+              'Under New category, ideas that fit you are listed first, under Suggested for you. Ideas already in your journal aren\'t shown again.',
         ),
       ],
     ),

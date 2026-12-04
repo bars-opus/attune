@@ -83,3 +83,16 @@ const Duration kCelebrationMaxDuration = Durations.long4; // 600 ms
 
 /// The shared-axis slide distance in logical pixels, negated right to left.
 const double kSharedAxisOffset = 30;
+
+/// Dictation (plan 2026-12-03): how quickly the mic's level ring follows the
+/// voice (one sound-level reading to the next).
+const Duration kDictationLevelResponse = Duration(milliseconds: 90);
+
+/// Dictation: committed words fading from provisional to full (plain
+/// fields; text blocks settle at once).
+const Duration kDictationSettleDuration = Duration(milliseconds: 240);
+const Curve kDictationSettleCurve = Curves.easeOutCubic;
+
+/// Dictation: the mic morphing to its stop state and back (the glyph's
+/// IconCrossfade, the stop disc, the level ring fading out).
+const Duration kDictationMorphDuration = Duration(milliseconds: 200);

@@ -209,7 +209,6 @@ const _todayPaths = <String>[
   '/appreciation-jar',
   '/allLegalDocumentation',
   '/appInfoScreen',
-  '/blockedAccountsScreen',
   '/mutedAuthorsScreen',
   '/games/paint-ball/lobby/x',
   '/games/paint-ball/battle/x',

@@ -61,16 +61,17 @@ class _ApologySheetState extends State<ApologySheet> {
     String? helper,
   }) => Padding(
     padding: EdgeInsets.only(top: Spacing.sm.h),
-    child: TextField(
+    child: AppTextFormField(
       key: Key(key),
       controller: c,
       onChanged: (_) => setState(() {}),
-      decoration: InputDecoration(
-        labelText: label,
-        prefixText: prefix,
-        helperText: helper,
-        helperMaxLines: 2,
-      ),
+      label: label,
+      semanticsLabel: label,
+      prefixText: prefix,
+      helperText: helper,
+      helperMaxLines: 2,
+      fitContent: true,
+      textInputAction: TextInputAction.done,
     ),
   );
 

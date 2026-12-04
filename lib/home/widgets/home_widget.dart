@@ -204,13 +204,12 @@ class _HomeWidgetState extends ConsumerState<HomeWidget> {
           Spacing.xxl.w + Spacing.xxl,
           0,
         ),
-        // Liquid glass (lib/core/ui/glass): the shadow, blur, rim and, on
-        // Impeller, the bent edge; the lens behind the selected tab.
+        // The floating surface (lib/core/ui/glass) and the lens that moves
+        // behind the selected tab.
         child: LiquidGlass(
           variant: GlassVariant.regular,
           borderRadius: BorderRadius.circular(100.r),
           tint: widget.navigationBarColor,
-          refraction: 16,
           child: SizedBox(
             height: navBarHeight,
             child: LiquidLensRow(

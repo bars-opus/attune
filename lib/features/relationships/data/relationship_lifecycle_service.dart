@@ -1,4 +1,7 @@
 // lib/features/relationships/data/relationship_lifecycle_service.dart
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show authStateProvider;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -77,21 +80,74 @@ class RelationshipLifecycleService {
   }
 }
 
-/// The caller's current active (status = 'active') relationship id, or
-/// null if none. Read on-demand inside EndRelationshipAction's onTap
-/// closure (not at SettingsConfig build time) so the Settings entry can
-/// gate itself without threading a new parameter through
-/// getSettingsSections's existing signature/call sites.
-final activeRelationshipIdProvider = FutureProvider<String?>((ref) async {
-  final supabase = Supabase.instance.client;
-  final userId = supabase.auth.currentUser?.id;
-  if (userId == null) return null;
+/// Looks up the caller's relationship id among [statuses]; a seam so the
+/// providers below can be tested without Supabase.
+typedef RelationshipIdLookup =
+    Future<String?> Function({
+      required String userId,
+      required List<String> statuses,
+    });
 
-  final row = await supabase
-      .from('relationships')
-      .select('id')
-      .eq('status', 'active')
-      .or('user_a.eq.$userId,user_b.eq.$userId')
-      .maybeSingle();
-  return row?['id'] as String?;
+final relationshipIdLookupProvider = Provider<RelationshipIdLookup>(
+  (ref) => ({required userId, required statuses}) async {
+    final row =
+        await Supabase.instance.client
+            .from('relationships')
+            .select('id')
+            .inFilter('status', statuses)
+            .or('user_a.eq.$userId,user_b.eq.$userId')
+            .limit(1)
+            .maybeSingle();
+    return row?['id'] as String?;
+  },
+);
+
+/// The signed-in person's id as the relationship lookups see it: follows
+/// the auth state, so a sign-out or a different account reads afresh
+/// (settings audit R3). Before the first auth event, the restored session.
+final relationshipLookupUserIdProvider = Provider<String?>((ref) {
+  final auth = ref.watch(authStateProvider);
+  if (auth.hasValue) return auth.value?.id;
+  try {
+    return Supabase.instance.client.auth.currentUser?.id;
+  } catch (_) {
+    return null;
+  }
 });
+
+/// The caller's current active (status = 'active') relationship id, or
+/// null if none. Read on-demand inside onTap closures (not at
+/// SettingsConfig build time). Re-read on any change of account; also
+/// invalidated after link, pause, resume and end
+/// ([invalidateRelationshipIds]).
+final activeRelationshipIdProvider = FutureProvider<String?>((ref) async {
+  final userId = ref.watch(relationshipLookupUserIdProvider);
+  if (userId == null) return null;
+  return ref.watch(relationshipIdLookupProvider)(
+    userId: userId,
+    statuses: const ['active'],
+  );
+});
+
+/// The caller's relationship that can still be ended or resumed: active or
+/// paused (end_relationship accepts both; settings audit B1). Pause keeps
+/// [activeRelationshipIdProvider], so it never acts on a paused space.
+final activeOrPausedRelationshipIdProvider = FutureProvider<String?>((
+  ref,
+) async {
+  final userId = ref.watch(relationshipLookupUserIdProvider);
+  if (userId == null) return null;
+  return ref.watch(relationshipIdLookupProvider)(
+    userId: userId,
+    statuses: const ['active', 'paused'],
+  );
+});
+
+/// Forgets both cached relationship ids, after a link, pause, resume or end.
+void invalidateRelationshipIds(BuildContext context) {
+  try {
+    final container = ProviderScope.containerOf(context, listen: false);
+    container.invalidate(activeRelationshipIdProvider);
+    container.invalidate(activeOrPausedRelationshipIdProvider);
+  } catch (_) {}
+}

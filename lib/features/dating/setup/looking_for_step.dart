@@ -3,6 +3,7 @@
 // separated-but-not-divorced, married before (optional). §3.15: the
 // timeline expands over 200 ms (none with reduce motion); the attestation's
 // error is a live region.
+import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
@@ -216,10 +217,10 @@ class _DatingLookingForStepState extends ConsumerState<DatingLookingForStep>
             title: Text(loc.dating_attestation),
             value: _attested,
             onChanged:
-                (v) => answer(['attested'], () {
+                withSelectionHaptic((v) => answer(['attested'], () {
                   _attested = v ?? false;
                   if (_attested) _attestError = false;
-                }),
+                })),
           ),
           Text(
             loc.dating_attestationHelper,

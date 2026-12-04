@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app_links/app_links.dart';
+import 'package:attune/core/device/app_icon.dart';
 import 'package:attune/app/app.dart';
 import 'package:attune/app/device_wipes.dart';
 import 'package:attune/app/routing/app_router.dart';
@@ -61,6 +62,8 @@ Future<void> main() async {
   await _initializeSupabase();
   bootTimeline.mark('supabase');
   _initializeDeepLinks();
+  // Which icon the phone shows, for the splash cover's first frame.
+  unawaited(const PlatformAppIcon().current());
   // Spec 1 §5.8: every feature's sign-out and quick-exit wipes, once.
   registerDeviceWipes();
   // Spec 1 W4b (§3.8 RI): an invite code in the Play Install Referrer, read

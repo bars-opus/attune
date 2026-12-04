@@ -1,3 +1,4 @@
+import 'package:attune/app/theme/app_colors.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/animations/animated_scale_fade.dart';
 import 'package:attune/core/widgets/feedback/circular_loading_indicator.dart';
@@ -50,7 +51,7 @@ class AppButton extends StatelessWidget {
     this.outlineColor,
     this.textColor,
     this.center = true,
-    this.animateButton = true,
+    this.animateButton = false,
     this.prefixIcon,
     this.elevation,
     this.prefixIconColor,
@@ -171,7 +172,6 @@ class AppButton extends StatelessWidget {
           child: Text(
             label,
             style: textStyle,
-            textScaler: TextScaler.noScaling,
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -224,11 +224,11 @@ class AppButton extends StatelessWidget {
         backgroundColor: backgroundColor,
         foregroundColor: foregroundColor,
         side: side,
-        disabledBackgroundColor: colorScheme.surface.withValues(alpha: 0.12),
+        disabledBackgroundColor: colorScheme.onSurface.withValues(alpha: 0.12),
         disabledForegroundColor: colorScheme.onSurface.withValues(alpha: 0.38),
         padding: padding ?? _getPadding(size),
         shape: RoundedRectangleBorder(
-          borderRadius: borderRadius ?? BorderRadiusTokens.mdAll,
+          borderRadius: borderRadius ?? BorderRadiusTokens.xlAll,
         ),
         elevation: elevation ?? _getElevation(),
         shadowColor: colorScheme.shadow,
@@ -240,11 +240,11 @@ class AppButton extends StatelessWidget {
       _ => ElevatedButton.styleFrom(
         backgroundColor: backgroundColor,
         foregroundColor: foregroundColor,
-        disabledBackgroundColor: colorScheme.surface.withValues(alpha: 0.12),
+        disabledBackgroundColor: colorScheme.onSurface.withValues(alpha: 0.12),
         disabledForegroundColor: colorScheme.onSurface.withValues(alpha: 0.38),
         padding: padding ?? _getPadding(size),
         shape: RoundedRectangleBorder(
-          borderRadius: borderRadius ?? BorderRadiusTokens.mdAll,
+          borderRadius: borderRadius ?? BorderRadiusTokens.xlAll,
           side: side,
         ),
         elevation: elevation ?? _getElevation(),
@@ -269,7 +269,7 @@ class AppButton extends StatelessWidget {
 
   double _getHeight(ButtonSize size) {
     return switch (size) {
-      ButtonSize.small => 36,
+      ButtonSize.small => 48,
       ButtonSize.medium => 48,
       ButtonSize.large => 54,
       ButtonSize.xlarge => 60,
@@ -299,8 +299,8 @@ class AppButton extends StatelessWidget {
 
   double _getFontSize() {
     return switch (size) {
-      ButtonSize.small => 11,
-      ButtonSize.medium => 13,
+      ButtonSize.small => 13,
+      ButtonSize.medium => 14,
       ButtonSize.large => 14,
       ButtonSize.xlarge => 15,
     };
@@ -317,28 +317,41 @@ class AppButton extends StatelessWidget {
 
   double? _getElevation() {
     return switch (variant) {
-      ButtonVariant.primary => ElevationTokens.sm,
-      ButtonVariant.secondary => ElevationTokens.xs,
+      ButtonVariant.primary => ElevationTokens.none,
+      ButtonVariant.secondary => ElevationTokens.none,
       ButtonVariant.outline => ElevationTokens.none,
       ButtonVariant.text => ElevationTokens.none,
-      ButtonVariant.custom => ElevationTokens.sm,
+      ButtonVariant.custom => ElevationTokens.none,
     };
   }
 
+  /// The app's button green: its darker one on light, whose white label
+  /// reads (4.5:1); the plain primary is 3.3:1 (owner 2026-11-30, as the
+  /// sign-up buttons). A screen with a palette of its own keeps it.
+  static Color _accent(ColorScheme colorScheme) =>
+      colorScheme.primary == LightColors.primary
+          ? LightColors.primaryDark
+          : colorScheme.primary;
+
   Color _getBackgroundColor(ColorScheme colorScheme) {
-    if (customColor != null) return customColor!;
+    if (customColor != null) {
+      return customColor == colorScheme.primary
+          ? _accent(colorScheme)
+          : customColor!;
+    }
 
     return switch (variant) {
-      ButtonVariant.primary => colorScheme.primary,
+      ButtonVariant.primary => _accent(colorScheme),
       ButtonVariant.secondary => colorScheme.secondary,
       ButtonVariant.outline => Colors.transparent,
       ButtonVariant.text => Colors.transparent,
-      ButtonVariant.custom => colorScheme.primary,
+      ButtonVariant.custom => _accent(colorScheme),
     };
   }
 
   Color _getForegroundColor(ColorScheme colorScheme) {
     if (customColor != null) {
+      if (customColor == colorScheme.primary) return colorScheme.onPrimary;
       final brightness = ThemeData.estimateBrightnessForColor(customColor!);
       return brightness == Brightness.dark ? Colors.white : Colors.black;
     }
@@ -346,8 +359,8 @@ class AppButton extends StatelessWidget {
     return switch (variant) {
       ButtonVariant.primary => colorScheme.onPrimary,
       ButtonVariant.secondary => colorScheme.onSecondary,
-      ButtonVariant.outline => colorScheme.primary,
-      ButtonVariant.text => colorScheme.primary,
+      ButtonVariant.outline => _accent(colorScheme),
+      ButtonVariant.text => _accent(colorScheme),
       ButtonVariant.custom => colorScheme.onPrimary,
     };
   }
@@ -365,8 +378,8 @@ class AppButton extends StatelessWidget {
     return switch (variant) {
       ButtonVariant.primary => colorScheme.onPrimary,
       ButtonVariant.secondary => colorScheme.onSecondary,
-      ButtonVariant.outline => colorScheme.primary,
-      ButtonVariant.text => colorScheme.primary,
+      ButtonVariant.outline => _accent(colorScheme),
+      ButtonVariant.text => _accent(colorScheme),
       ButtonVariant.custom => colorScheme.onPrimary,
     };
   }
@@ -380,7 +393,7 @@ class AppButton extends StatelessWidget {
       ButtonVariant.primary => BorderSide.none,
       ButtonVariant.secondary => BorderSide.none,
       ButtonVariant.outline => BorderSide(
-        color: outlineColor ?? colorScheme.primary,
+        color: outlineColor ?? _accent(colorScheme),
         width: BorderWidthTokens.thin,
       ),
       ButtonVariant.text => BorderSide.none,

@@ -42,6 +42,8 @@
 // lands in the same state field and therefore the same widget.
 library;
 
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -658,7 +660,7 @@ class _Preparation extends StatelessWidget {
                         : kAiSessionNearbyLabel,
                   ),
                   selected: kind == candidate,
-                  onSelected: (_) => onKind(candidate),
+                  onSelected: withSelectionHaptic((_) => onKind(candidate)),
                 ),
             ],
           ),
@@ -676,7 +678,7 @@ class _Preparation extends StatelessWidget {
                         : kAiSessionSharedLabel,
                   ),
                   selected: visibility == candidate,
-                  onSelected: (_) => onVisibility(candidate),
+                  onSelected: withSelectionHaptic((_) => onVisibility(candidate)),
                 ),
             ],
           ),
@@ -1326,13 +1328,13 @@ class _InstructionField extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: TextField(
+            child: AppTextFormField(
               controller: controller,
               enabled: !busy,
-              decoration: const InputDecoration(
-                hintText: 'Ask for something',
-                border: OutlineInputBorder(),
-              ),
+              label: '',
+              hintText: 'Ask for something',
+              fitContent: true,
+              textInputAction: TextInputAction.done,
             ),
           ),
           const SizedBox(width: 8),

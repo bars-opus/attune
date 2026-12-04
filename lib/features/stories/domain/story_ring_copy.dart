@@ -38,10 +38,23 @@ String storyDayRingLabel({
 }
 
 /// Under the rings when a read failed (03 M3).
-String storyRingsLoadErrorCopy({required bool showingLastKnown}) =>
-    showingLastKnown
-        ? "Showing your last stories. Couldn't refresh."
-        : "Couldn't load stories.";
+({String title, String line}) storyRingsLoadErrorCopy({
+  required bool showingLastKnown,
+  required bool online,
+}) => (
+  title:
+      !online
+          ? "You're offline"
+          : showingLastKnown
+          ? "Couldn't refresh your stories"
+          : "Couldn't load your stories",
+  line:
+      showingLastKnown
+          ? 'Showing the last ones this phone saw.'
+          : online
+          ? 'Try again in a moment.'
+          : "They'll load when you're back online.",
+);
 
 /// A ring whose only story is still posting (03 L1).
 const String storyRingStillPostingCopy =

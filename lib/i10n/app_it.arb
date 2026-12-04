@@ -22,26 +22,7 @@
   "actionsCopy": "Copia link",
   
   "appInfoVersion": "Versione",
-  "appInfoReleased": "Pubblicato",
-  "appInfoPackageName": "Nome del Pacchetto",
-  "appInfoDeveloper": "Nome dello Sviluppatore",
   "appInfoSupportEmail": "Email di Supporto",
-  "appInfoTechnicalDetails": "Dettagli Tecnici",
-  "appInfoBundleID": "ID del Pacchetto",
-  "appInfoBuildVersion": "Versione di Compilazione",
-  "appInfoBuildNumber": "Numero di Compilazione",
-  "appInfoReleaseDate": "Data di Rilascio",
-  "appInfoAppSize": "Dimensione dell'App",
-  "appInfoOverview": "{appName} è un'applicazione mobile moderna costruita con sicurezza robusta e funzionalità, progettata per fornire un'esperienza utente eccezionale con un'architettura pulita e ottimizzazione delle prestazioni.",
-  "@appInfoOverview": {
-    "description": "Descrizione generale dell'applicazione con nome dinamico dell'app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "LaMiaApp"
-      }
-    }
-  },
 
   "introTitle": "Benvenuto su {appName}",
   "@introTitle": {
@@ -317,10 +298,8 @@
   "saveItemSubtitle": "Contenuti che hai salvato",
   
   "notificationsItemTitle": "Notifiche",
-  "notificationsItemSubtitle": "Gestisci notifiche push e email",
+  "notificationsItemSubtitle": "Notifiche della chat e anteprime",
   
-  "blockedItemTitle": "Account Bloccati",
-  "blockedItemSubtitle": "Account che hai bloccato",
 
   "mutedItemTitle": "Account Silenziati",
   "mutedItemSubtitle": "Account anonimi di Opinions che hai silenziato",
@@ -349,8 +328,8 @@
   "guideItemTitle": "Guida Utente",
   "guideItemSubtitle": "Documentazione e tutorial",
   
-  "helpItemTitle": "Contatta Supporto",
-  "helpItemSubtitle": "Ottieni aiuto con l'app",
+  "helpItemTitle": "Aiuto",
+  "helpItemSubtitle": "Risposte e contatti",
   
   "feedbackItemTitle": "Invia Feedback",
   "feedbackItemSubtitle": "Condividi i tuoi pensieri",
@@ -368,7 +347,6 @@
       }
     }
   },
-  "appInfoItemSubtitle": "Informazioni tecniche",
   
   "legalSectionTitle": "Legale",
   "legalSectionSubtitle": "",
@@ -476,9 +454,6 @@
 
 
   
-  "eulaTitle": "Contratto di Licenza per l'Utente Finale",
-  "eulaContent": "Questo Contratto di Licenza per l'Utente Finale (\"EULA\") è un accordo legale tra te e Bars Opus, Ltd. per {appName}.\n\nInstallando, accedendo o utilizzando {appName}, accetti di essere vincolato dai termini di questo EULA. {appName} è concesso in licenza, non venduto, per il tuo uso solo sotto i termini di questa licenza. Bars Opus, Ltd. si riserva tutti i diritti non espressamente concessi a te in questo EULA.\n\nNon puoi modificare, eseguire ingegneria inversa, decompilare o smontare {appName}. Questa licenza è valida fino alla risoluzione da parte tua o di Bars Opus, Ltd. I tuoi diritti ai sensi di questa licenza termineranno automaticamente senza preavviso se non rispetti qualsiasi termine.\n\nTutti i diritti di proprietà intellettuale su {appName} sono di proprietà di Bars Opus, Ltd. Questo EULA è regolato dalle leggi dell'Inghilterra e del Galles.\n\nPer domande su questo EULA, si prega di contattare: {supportEmail}.",
-  "eulaFooter": "Accettando, riconosci di aver letto e compreso questo Contratto di Licenza per l'Utente Finale.",
   
   "privacyPolicyTitle": "Informativa sulla Privacy",
   "privacyPolicyContent": "Questa Informativa sulla Privacy spiega come Bars Opus, Ltd. (\"noi\", \"nostro\") raccoglie, utilizza e protegge le tue informazioni quando utilizzi {appName}.\n\nRaccogliamo le informazioni che fornisci direttamente, come quando crei un account, completi il tuo profilo o contatti il supporto. Raccogliamo automaticamente alcune informazioni sul tuo dispositivo e su come utilizzi {appName}. Utilizziamo cookie e tecnologie di tracciamento simili per tracciare l'attività e conservare determinate informazioni.\n\nUtilizziamo le informazioni che raccogliamo per fornire, mantenere e migliorare {appName}. Possiamo condividere le tue informazioni con fornitori di servizi di terze parti che svolgono servizi per nostro conto. Possiamo divulgare le tue informazioni se richiesto dalla legge o per proteggere i nostri diritti e la nostra sicurezza.\n\nHai il diritto di accedere, correggere o cancellare le tue informazioni personali. Implementiamo misure tecniche e organizzative appropriate per proteggere le tue informazioni. Possiamo aggiornare questa Informativa sulla Privacy di volta in volta. Ti informeremo di eventuali modifiche.",
@@ -487,9 +462,6 @@
   "termsTitle": "Termini di Servizio",
   "termsContent": "Questi Termini di Servizio (\"Termini\") disciplinano il tuo accesso e utilizzo di {appName}. Accedendo o utilizzando {appName}, accetti di essere vincolato da questi Termini.\n\nDevi avere almeno 13 anni per utilizzare {appName}. Sei responsabile della protezione delle tue credenziali dell'account e di tutte le attività sotto il tuo account. Non puoi utilizzare {appName} per scopi illegali o non autorizzati.\n\nCi riserviamo il diritto di modificare, sospendere o interrompere {appName} in qualsiasi momento. Tutti i contenuti inclusi in {appName} sono di proprietà di Bars Opus, Ltd. o dei suoi licenzianti.\n\nPossiamo terminare o sospendere il tuo accesso a {appName} immediatamente se violi questi Termini. Questi Termini saranno regolati e interpretati in conformità con le leggi dell'Inghilterra e del Galles.\n\nPer qualsiasi domanda su questi Termini, contattaci a {supportEmail}.",
   
-  "dataSharingTitle": "Accordo di Condivisione Dati",
-  "dataSharingContent": "Questo Accordo di Condivisione Dati descrive come le tue informazioni possono essere condivise quando utilizzi le funzionalità social di {appName}.\n\nQuando ti connetti con amici su {appName}, alcuni dati di attività possono essere visibili a loro. I dati di attività condivisi possono includere durata dell'allenamento, calorie bruciate, minuti di esercizio e badge di risultati. Le informazioni del tuo profilo (nome visualizzato e immagine del profilo) sono visibili agli amici con cui ti connetti.\n\nIl tuo indirizzo email e le informazioni di contatto rimangono private e non sono mai condivise con altri utenti. Controlli quali dati sono condivisi attraverso le impostazioni sulla privacy di {appName}. Puoi revocare le autorizzazioni di condivisione in qualsiasi momento nelle impostazioni dell'app.\n\nI dati condivisi con gli amici sono crittografati durante la trasmissione e lo storage. Conserviamo i dati condivisi solo per il tempo necessario per fornire la funzionalità di condivisione. Le integrazioni di terze parti possono avere le proprie pratiche di condivisione dei dati, che consigliamo di rivedere.",
-  "dataSharingFooter": "La condivisione dei dati in {appName} aiuta a creare una comunità di supporto rispettando le tue scelte sulla privacy.",
   
   "dashboardTitle": "Dashboard",
   "dashboardSubtitle": "Gestisci le attività del tuo negozio in modo efficiente",
@@ -510,19 +482,6 @@
   "faqDashboard2Question": "Dove posso richiedere il mio pagamento?",
   "faqDashboard2Answer": "Naviga nella tua dashboard e fai clic sulla sezione 'Guadagni'. Da lì vedrai il tuo saldo attuale e un pulsante 'Richiedi Pagamento'. Segui le istruzioni per completare la tua richiesta.",
   
-  "@eulaContent": {
-    "description": "Contenuto EULA con segnaposto nome app e email supporto",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "LaMiaApp"
-      },
-      "supportEmail": {
-        "type": "String",
-        "example": "supporto@esempio.com"
-      }
-    }
-  },
   "@privacyPolicyContent": {
     "description": "Contenuto informativa privacy con segnaposto nome app",
     "placeholders": {
@@ -556,24 +515,6 @@
       "supportEmail": {
         "type": "String",
         "example": "supporto@esempio.com"
-      }
-    }
-  },
-  "@dataSharingContent": {
-    "description": "Contenuto accordo condivisione dati con segnaposto nome app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "LaMiaApp"
-      }
-    }
-  },
-  "@dataSharingFooter": {
-    "description": "Pie accordo condivisione dati con segnaposto nome app",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "LaMiaApp"
       }
     }
   },

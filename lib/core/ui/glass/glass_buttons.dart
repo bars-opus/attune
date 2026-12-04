@@ -15,7 +15,6 @@ class GlassIconButton extends StatelessWidget {
     this.iconSize = 20,
     this.variant = GlassVariant.regular,
     this.color,
-    this.refract = true,
   });
 
   final IconData icon;
@@ -27,7 +26,6 @@ class GlassIconButton extends StatelessWidget {
   final double iconSize;
   final GlassVariant variant;
   final Color? color;
-  final bool refract;
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +46,6 @@ class GlassIconButton extends StatelessWidget {
             dimension: size,
             child: LiquidGlass(
               variant: variant,
-              refract: refract,
-              refraction: size * 0.22,
               child: Center(
                 child: Icon(
                   icon,
@@ -74,7 +70,6 @@ class GlassCapsuleButton extends StatelessWidget {
     this.icon,
     this.variant = GlassVariant.regular,
     this.height = 44,
-    this.refract = true,
   });
 
   final String label;
@@ -82,7 +77,6 @@ class GlassCapsuleButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final GlassVariant variant;
   final double height;
-  final bool refract;
 
   @override
   Widget build(BuildContext context) {
@@ -98,8 +92,6 @@ class GlassCapsuleButton extends StatelessWidget {
           constraints: BoxConstraints(minHeight: height, minWidth: height),
           child: LiquidGlass(
             variant: variant,
-            refract: refract,
-            refraction: height * 0.22,
             padding: EdgeInsets.symmetric(horizontal: height * 0.42),
             child: Row(
               mainAxisSize: MainAxisSize.min,

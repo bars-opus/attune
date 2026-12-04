@@ -22,26 +22,7 @@
   "actionsCopy": "Link kopieren",
   
   "appInfoVersion": "Version",
-  "appInfoReleased": "Veröffentlicht",
-  "appInfoPackageName": "Paketname",
-  "appInfoDeveloper": "Entwicklername",
   "appInfoSupportEmail": "Support-E-Mail",
-  "appInfoTechnicalDetails": "Technische Details",
-  "appInfoBundleID": "Bundle-ID",
-  "appInfoBuildVersion": "Build-Version",
-  "appInfoBuildNumber": "Build-Nummer",
-  "appInfoReleaseDate": "Veröffentlichungsdatum",
-  "appInfoAppSize": "App-Größe",
-  "appInfoOverview": "{appName} ist eine moderne mobile Anwendung, die mit robuster Sicherheit und Funktionalität entwickelt wurde und darauf ausgelegt ist, eine außergewöhnliche Benutzererfahrung mit sauberer Architektur und Leistungsoptimierung zu bieten.",
-  "@appInfoOverview": {
-    "description": "Allgemeine App-Beschreibung mit dynamischem App-Namen",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeineApp"
-      }
-    }
-  },
 
   "introTitle": "Willkommen bei {appName}",
   "@introTitle": {
@@ -317,10 +298,8 @@
   "saveItemSubtitle": "Inhalte, die Sie gespeichert haben",
   
   "notificationsItemTitle": "Benachrichtigungen",
-  "notificationsItemSubtitle": "Push- und E-Mail-Benachrichtigungen verwalten",
+  "notificationsItemSubtitle": "Chat-Benachrichtigungen und Vorschau",
   
-  "blockedItemTitle": "Blockierte Konten",
-  "blockedItemSubtitle": "Konten, die Sie blockiert haben",
 
   "mutedItemTitle": "Stummgeschaltete Konten",
   "mutedItemSubtitle": "Anonyme Opinions-Konten, die Sie stummgeschaltet haben",
@@ -349,8 +328,8 @@
   "guideItemTitle": "Benutzerhandbuch",
   "guideItemSubtitle": "Dokumentation und Tutorials",
   
-  "helpItemTitle": "Support kontaktieren",
-  "helpItemSubtitle": "Hilfe zur App erhalten",
+  "helpItemTitle": "Hilfe",
+  "helpItemSubtitle": "Antworten und Kontakt",
   
   "feedbackItemTitle": "Feedback senden",
   "feedbackItemSubtitle": "Teilen Sie Ihre Gedanken mit",
@@ -368,7 +347,6 @@
       }
     }
   },
-  "appInfoItemSubtitle": "Technische Informationen",
   
   "legalSectionTitle": "Rechtliches",
   "legalSectionSubtitle": "",
@@ -476,9 +454,6 @@
 
 
 
-  "eulaTitle": "Endbenutzer-Lizenzvereinbarung",
-  "eulaContent": "Diese Endbenutzer-Lizenzvereinbarung (\"EULA\") ist eine rechtliche Vereinbarung zwischen Ihnen und der Bars Opus, Ltd. für {appName}.\n\nDurch die Installation, den Zugriff oder die Verwendung von {appName} erklären Sie sich mit den Bedingungen dieser EULA einverstanden. {appName} wird Ihnen lizenziert, nicht verkauft, und darf nur unter den Bedingungen dieser Lizenz verwendet werden. Die Bars Opus, Ltd. behält sich alle nicht ausdrücklich in dieser EULA gewährten Rechte vor.\n\nSie dürfen {appName} nicht modifizieren, reverse-engineern, dekompilieren oder disassemblieren. Diese Lizenz ist gültig, bis sie von Ihnen oder der Bars Opus, Ltd. gekündigt wird. Ihre Rechte unter dieser Lizenz erlöschen automatisch ohne Vorankündigung, wenn Sie gegen eine(n) der Bedingungen verstoßen.\n\nAlle geistigen Eigentumsrechte an {appName} gehören der Bars Opus, Ltd. Diese EULA unterliegt den Gesetzen von England und Wales.\n\nBei Fragen zu dieser EULA wenden Sie sich bitte an: {supportEmail}.",
-  "eulaFooter": "Durch Ihre Zustimmung bestätigen Sie, dass Sie diese Endbenutzer-Lizenzvereinbarung gelesen und verstanden haben.",
   
   "privacyPolicyTitle": "Datenschutzerklärung",
   "privacyPolicyContent": "Diese Datenschutzerklärung erläutert, wie die Bars Opus, Ltd. (\"wir\", \"unser\") Ihre Informationen erhebt, verwendet und schützt, wenn Sie {appName} verwenden.\n\nWir erheben Informationen, die Sie direkt bereitstellen, z.B. wenn Sie ein Konto erstellen, Ihr Profil vervollständigen oder den Support kontaktieren. Wir erheben automatisch bestimmte Informationen über Ihr Gerät und wie Sie {appName} verwenden. Wir verwenden Cookies und ähnliche Tracking-Technologien, um Aktivitäten zu verfolgen und bestimmte Informationen zu speichern.\n\nWir verwenden die erhobenen Informationen, um {appName} bereitzustellen, zu warten und zu verbessern. Wir können Ihre Informationen mit Drittanbieter-Dienstleistern teilen, die Dienstleistungen in unserem Namen erbringen. Wir können Ihre Informationen offenlegen, wenn dies gesetzlich vorgeschrieben ist oder um unsere Rechte und Sicherheit zu schützen.\n\nSie haben das Recht, auf Ihre persönlichen Informationen zuzugreifen, sie zu korrigieren oder zu löschen. Wir implementieren geeignete technische und organisatorische Maßnahmen, um Ihre Informationen zu schützen. Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Wir werden Sie über Änderungen informieren.",
@@ -487,9 +462,6 @@
   "termsTitle": "Nutzungsbedingungen",
   "termsContent": "Diese Nutzungsbedingungen (\"Bedingungen\") regeln Ihren Zugriff auf und die Nutzung von {appName}. Durch den Zugriff auf oder die Nutzung von {appName} erklären Sie sich mit diesen Bedingungen einverstanden.\n\nSie müssen mindestens 13 Jahre alt sein, um {appName} zu verwenden. Sie sind für die Sicherung Ihrer Kontozugangsdaten und für alle Aktivitäten unter Ihrem Konto verantwortlich. Sie dürfen {appName} nicht für illegale oder unbefugte Zwecke verwenden.\n\nWir behalten uns das Recht vor, {appName} jederzeit zu ändern, auszusetzen oder einzustellen. Alle in {appName} enthaltenen Inhalte sind Eigentum der Bars Opus, Ltd. oder ihrer Lizenzgeber.\n\nWir können Ihren Zugriff auf {appName} sofort beenden oder aussetzen, wenn Sie gegen diese Bedingungen verstoßen. Diese Bedingungen unterliegen den Gesetzen von England und Wales.\n\nBei Fragen zu diesen Bedingungen wenden Sie sich bitte an {supportEmail}.",
   
-  "dataSharingTitle": "Datenfreigabe-Vereinbarung",
-  "dataSharingContent": "Diese Datenfreigabe-Vereinbarung beschreibt, wie Ihre Informationen geteilt werden können, wenn Sie die sozialen Funktionen von {appName} verwenden.\n\nWenn Sie sich mit Freunden auf {appName} verbinden, können bestimmte Aktivitätsdaten für sie sichtbar sein. Gemeinsam genutzte Aktivitätsdaten können Trainingsdauer, verbrannte Kalorien, Übungsminuten und Erfolgsabzeichen umfassen. Ihre Profilinformationen (Anzeigename und Profilbild) sind für Freunde sichtbar, mit denen Sie sich verbinden.\n\nIhre E-Mail-Adresse und Kontaktinformationen bleiben privat und werden niemals mit anderen Nutzern geteilt. Sie kontrollieren, welche Daten über Ihre {appName}-Datenschutzeinstellungen geteilt werden. Sie können Freigabeberechtigungen jederzeit in den App-Einstellungen widerrufen.\n\nMit Freunden geteilte Daten werden während der Übertragung und Speicherung verschlüsselt. Wir behalten gemeinsam genutzte Daten nur so lange, wie es zur Bereitstellung der Freigabefunktionalität erforderlich ist. Drittanbieter-Integrationen können eigene Datenfreigabe-Praktiken haben, die wir Ihnen zu überprüfen empfehlen.",
-  "dataSharingFooter": "Die Datenfreigabe in {appName} hilft dabei, eine unterstützende Community aufzubauen, während Ihre Privatsphäreneinstellungen respektiert werden.",
   
   "dashboardTitle": "Dashboard",
   "dashboardSubtitle": "Verwalten Sie Ihre Shop-Aktivitäten effizient",
@@ -510,19 +482,6 @@
   "faqDashboard2Question": "Wo kann ich meine Auszahlung anfordern?",
   "faqDashboard2Answer": "Navigieren Sie zu Ihrem Dashboard und klicken Sie auf den Abschnitt 'Einnahmen'. Dort sehen Sie Ihr aktuelles Guthaben und eine Schaltfläche 'Auszahlung anfordern'. Folgen Sie den Anweisungen, um Ihre Anfrage abzuschließen.",
   
-  "@eulaContent": {
-    "description": "EULA-Inhalt mit Platzhaltern für App-Name und Support-E-Mail",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeineApp"
-      },
-      "supportEmail": {
-        "type": "String",
-        "example": "support@beispiel.de"
-      }
-    }
-  },
   "@privacyPolicyContent": {
     "description": "Datenschutzerklärung-Inhalt mit Platzhalter für App-Name",
     "placeholders": {
@@ -556,24 +515,6 @@
       "supportEmail": {
         "type": "String",
         "example": "support@beispiel.de"
-      }
-    }
-  },
-  "@dataSharingContent": {
-    "description": "Datenfreigabe-Vereinbarung-Inhalt mit Platzhalter für App-Name",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeineApp"
-      }
-    }
-  },
-  "@dataSharingFooter": {
-    "description": "Datenfreigabe-Vereinbarung-Fußzeile mit Platzhalter für App-Name",
-    "placeholders": {
-      "appName": {
-        "type": "String",
-        "example": "MeineApp"
       }
     }
   },

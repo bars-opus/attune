@@ -2,6 +2,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'planning_error.dart';
 import 'planning_models.dart';
+import 'planning_partner_ticks.dart';
+import 'planning_setup.dart';
 
 /// The seam the repository calls through, so tests fake it instead of the
 /// heavily generic SupabaseClient RPC builder.
@@ -41,7 +43,11 @@ class PlanningRepository {
     'settle_planning_split', 'add_planning_photo', 'remove_planning_photo',
     'vote_planning_poll', 'lock_planning_poll', 'set_planning_timezone', 'list_planning_gallery',
     'create_planning_category_from_gallery', 'planning_timezone_offset_minutes',
-    'list_planning_recent', 'put_planning_entry_away',
+    'list_planning_recent', 'put_planning_entry_away', 'list_planning_todos',
+    // Journal onboarding Spec 2: the couples journal setup.
+    'get_planning_setup', 'complete_planning_setup', 'skip_planning_setup',
+    // Partner ticks (plan 2026-12-04-planning-partner-ticks).
+    'list_planning_partner_ticks', 'mark_planning_partner_ticks_seen',
   };
 
   Future<Map<String, dynamic>> _call(String fn, Map<String, dynamic> params) async {
@@ -166,6 +172,10 @@ class PlanningRepository {
         'p_cursor_id': cursorId,
         'p_limit': limit,
       }));
+
+  /// Every open to-do across the couple's plans (the To-dos card and screen).
+  Future<PlanningTodos> listTodos(String relationshipId) async =>
+      PlanningTodos.fromJson(await _call('list_planning_todos', {'p_relationship_id': relationshipId}));
 
   Future<PlanningEntryDetail> createEntry({
     required String id,
@@ -366,8 +376,12 @@ class PlanningRepository {
   Future<int?> timezoneOffsetMinutes(String timezone) async =>
       ((await _callValue('planning_timezone_offset_minutes', {'p_timezone': timezone})) as num?)?.toInt();
 
-  Future<List<PlanningGalleryTemplate>> listGallery() async => [
-        for (final g in ((await _callValue('list_planning_gallery', const {})) as List? ?? const []))
+  /// The couple's gallery: ideas they already have are left out, fitting
+  /// ones come first with `suggested` (the server's order is kept).
+  Future<List<PlanningGalleryTemplate>> listGallery(String relationshipId) async => [
+        for (final g in ((await _callValue('list_planning_gallery', {'p_relationship_id': relationshipId}))
+                as List? ??
+            const []))
           PlanningGalleryTemplate.fromJson(Map<String, dynamic>.from(g as Map))
       ];
 
@@ -378,4 +392,60 @@ class PlanningRepository {
   }) async =>
       PlanningCategory.fromJson(await _call('create_planning_category_from_gallery',
           {'p_id': id, 'p_relationship_id': relationshipId, 'p_gallery_key': key}));
+
+  // ---- setup (journal onboarding Spec 2) ----
+
+  /// Whether the couple's journal still needs its setup. Never seeds, so it
+  /// is asked before the first [getHome].
+  Future<PlanningSetupStatus> getSetup(String relationshipId) async =>
+      PlanningSetupStatus.fromJson(await _call('get_planning_setup', {'p_relationship_id': relationshipId}));
+
+  /// Seeds the starters that fit About us, then makes a plan for the
+  /// screen-2 [answer] and each pick; `already` when the partner (or a
+  /// skip) got there first, and nothing was made.
+  Future<PlanningSetupStatus> completeSetup({
+    required String relationshipId,
+    required Map<String, Object?> answer,
+    required List<PlanningSetupPick> picks,
+    required String currency,
+  }) async =>
+      PlanningSetupStatus.fromJson(await _call('complete_planning_setup', {
+        'p_relationship_id': relationshipId,
+        'p_answer': answer,
+        'p_picks': [for (final p in picks) p.name],
+        'p_currency': currency,
+      }));
+
+  /// Records the setup as skipped (if nothing is recorded yet).
+  Future<PlanningSetupStatus> skipSetup(String relationshipId) async =>
+      PlanningSetupStatus.fromJson(await _call('skip_planning_setup', {'p_relationship_id': relationshipId}));
+
+  // ---- partner ticks (plan 2026-12-04-planning-partner-ticks) ----
+
+  /// The to-dos the partner ticked off since this account last saw them. A
+  /// server without the RPC (an app newer than its server) answers
+  /// nothing; any other failure throws [PlanningError].
+  Future<PlanningPartnerTicks> listPartnerTicks(String relationshipId) async {
+    try {
+      return PlanningPartnerTicks.fromJson(
+          await _call('list_planning_partner_ticks', {'p_relationship_id': relationshipId}));
+    } on PlanningError catch (e) {
+      if (planningSetupMissingOnServer(e)) return PlanningPartnerTicks.none;
+      rethrow;
+    }
+  }
+
+  /// Moves this account's "last seen" to [until] (the server never moves it
+  /// back, nor past now). A server without the RPC: nothing to do.
+  Future<void> markPartnerTicksSeen(String relationshipId, DateTime until) async {
+    try {
+      await _callValue('mark_planning_partner_ticks_seen', {
+        'p_relationship_id': relationshipId,
+        'p_until': until.toUtc().toIso8601String(),
+      });
+    } on PlanningError catch (e) {
+      if (planningSetupMissingOnServer(e)) return;
+      rethrow;
+    }
+  }
 }

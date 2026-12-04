@@ -158,7 +158,9 @@ void main() {
     });
   });
 
-  testWidgets('About us "More about this" sheet', (t) async {
+  // Owner 2026-12-02: no "More about this" sheet; its words are in the
+  // page's info box, captured here.
+  testWidgets('About us info box (was "More about this")', (t) async {
     await _variants(t, 'about_us_more_about', (scale, direction) async {
       await t.pumpWidget(const SizedBox());
       await pumpFlowScreen(
@@ -168,7 +170,6 @@ void main() {
         direction: direction,
         overrides: _aboutUs(FakeCoupleProfileServer()),
       );
-      await tapInReach(t, find.text('More about this'));
       await t.pumpAndSettle();
     });
   });
@@ -200,9 +201,8 @@ void main() {
         direction: direction,
         overrides: _aboutUs(server),
       );
+      // One question saves as it is given: removing asks at once.
       await tapInReach(t, find.text('Remove this ceremony'));
-      await t.pumpAndSettle();
-      await tapInReach(t, find.text('Save'));
       await t.pumpAndSettle();
       expect(find.text('Your anniversary reminder will stop'), findsOneWidget);
     });

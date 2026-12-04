@@ -35,10 +35,12 @@ class UrlLauncherUtils {
         Uri(
           scheme: 'mailto',
           path: email,
-          queryParameters: {
-            if (subject != null) 'subject': subject,
-            if (body != null) 'body': body,
-          },
+          // Percent-encoded by hand: queryParameters writes a space as "+",
+          // which mail apps show as it is.
+          query: subject == null && body == null ? null : [
+            if (subject != null) 'subject=${Uri.encodeComponent(subject)}',
+            if (body != null) 'body=${Uri.encodeComponent(body)}',
+          ].join('&'),
         ).toString();
 
     await launchUrlWithFeedback(
@@ -110,30 +112,6 @@ class UrlLauncherUtils {
       url: url,
 
       errorMessage: 'Cannot open maps app',
-      showSnackbar: showSnackbar,
-    );
-  }
-
-  static Future<void> launchAppStore({
-    required BuildContext context,
-    String? appId,
-    bool showSnackbar = true,
-  }) async {
-    // iOS App Store
-    final iosUrl = AppConstants.appStoreLink;
-
-    // Android Play Store
-    final androidUrl = AppConstants.playStoreLink;
-
-    // Detect platform
-    final url =
-        Theme.of(context).platform == TargetPlatform.iOS ? iosUrl : androidUrl;
-
-    await launchUrlWithFeedback(
-      context: context,
-      url: url,
-
-      errorMessage: 'Cannot open app store',
       showSnackbar: showSnackbar,
     );
   }

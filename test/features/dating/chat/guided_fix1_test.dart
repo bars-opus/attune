@@ -253,7 +253,7 @@ void main() {
         expect(find.text(loc.dating_errorGeneric), findsNothing);
         expect(fake.guidedReads, greaterThan(reads));
         expect(
-          t.widget<TextField>(composer).controller!.text,
+          t.widget<TextField>(find.descendant(of: composer, matching: find.byType(TextField), matchRoot: true)).controller!.text,
           'Market, then football',
         );
       });
@@ -269,7 +269,7 @@ void main() {
       await tap(t, answerButton);
       await t.pumpAndSettle();
       await write(t, 'Market');
-      expect(t.widget<TextField>(composer).controller!.text, 'Also\nMarket');
+      expect(t.widget<TextField>(find.descendant(of: composer, matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Also\nMarket');
     });
   });
 
@@ -420,7 +420,7 @@ void main() {
     await t.pumpAndSettle();
     expect(
       t
-          .widget<TextField>(find.byKey(const ValueKey('dating_guided_answer')))
+          .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('dating_guided_answer')), matching: find.byType(TextField), matchRoot: true))
           .controller!
           .text,
       isEmpty,

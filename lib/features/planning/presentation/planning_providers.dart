@@ -130,8 +130,10 @@ final planningTimezoneOffsetProvider = FutureProvider.autoDispose.family<int?, S
   return offset;
 });
 
-final planningGalleryProvider = FutureProvider.autoDispose<List<PlanningGalleryTemplate>>(
-    (ref) => ref.watch(planningRepositoryProvider).listGallery());
+/// The couple's gallery ideas (per relationship: ideas they have are hidden,
+/// fitting ones are suggested first).
+final planningGalleryProvider = FutureProvider.autoDispose.family<List<PlanningGalleryTemplate>, String>(
+    (ref, relationshipId) => ref.watch(planningRepositoryProvider).listGallery(relationshipId));
 
 final planningCurrentUserIdProvider =
     Provider<String?>((ref) => Supabase.instance.client.auth.currentUser?.id);
@@ -266,6 +268,188 @@ class PlanningRecentController
 
 final planningRecentListProvider = AsyncNotifierProvider.autoDispose
     .family<PlanningRecentController, PlanningRecentState, String>(PlanningRecentController.new);
+
+// ---- to-dos ----------------------------------------------------------------
+
+/// The device clock (tests set their own).
+final planningClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// The device's today (a calendar date) for "Overdue". Read again when
+/// the app comes back to the foreground and at the next midnight, so a
+/// list left open overnight never keeps yesterday's view.
+final planningTodayProvider = Provider.autoDispose<DateTime>((ref) {
+  final now = ref.watch(planningClockProvider)();
+  final today = DateTime(now.year, now.month, now.day);
+  final midnight = Timer(
+    DateTime(now.year, now.month, now.day + 1).difference(now) + const Duration(seconds: 1),
+    ref.invalidateSelf,
+  );
+  final lifecycle = AppLifecycleListener(onResume: ref.invalidateSelf);
+  ref.onDispose(() {
+    midnight.cancel();
+    lifecycle.dispose();
+  });
+  return today;
+});
+
+/// The couple's open to-dos (the Planning home's card and the To-dos
+/// screen). Ticks are optimistic and offline-safe through the Planning
+/// outbox, exactly as a tick inside the plan (PlanningEntryController
+/// .setChecked); a queued tick keeps its row hidden across refetches.
+class PlanningTodosController extends AutoDisposeFamilyAsyncNotifier<PlanningTodos, String> {
+  PlanningRepository get _repo => ref.read(planningRepositoryProvider);
+  PlanningOutbox get _outbox => ref.read(planningOutboxProvider);
+
+  bool _alive = true;
+
+  @override
+  Future<PlanningTodos> build(String arg) async {
+    _alive = true;
+    ref.onDispose(() => _alive = false);
+    _refetchOnSignal(ref, arg, replayOutbox: true);
+    final todos = await _repo.listTodos(arg);
+    // The last queued tick per item wins: ticked → hidden, unticked → shown.
+    final ticked = <String, bool>{
+      for (final op in await _outbox.pending())
+        if (op is CheckItemOp) op.itemId: op.checked,
+    };
+    return PlanningTodos(
+      members: todos.members,
+      todos: [for (final t in todos.todos) if (ticked[t.id] != true) t],
+      truncated: todos.truncated,
+    );
+  }
+
+  void _remove(String itemId) {
+    final s = state.valueOrNull;
+    if (s != null) state = AsyncData(s.without(itemId));
+  }
+
+  void _putBack(PlanningTodo t) {
+    final s = state.valueOrNull;
+    if (s != null) state = AsyncData(s.withTodo(t));
+  }
+
+  /// Queues [op] behind this plan's older queued ops and starts a replay.
+  Future<TickOutcome> _queue(CheckItemOp op, void Function() revert) async {
+    try {
+      await _outbox.enqueue(op);
+    } on OutboxFullException {
+      revert();
+      rethrow;
+    }
+    unawaited(_outbox.replay().then((r) {
+      if (_alive && (r.sent > 0 || r.dropped.isNotEmpty)) ref.invalidateSelf();
+    }));
+    return TickOutcome.queued;
+  }
+
+  /// Sends [checked] for [t] now, or queues it when offline or when the plan
+  /// already has queued ops (order). Not found and refusals rethrow.
+  Future<TickOutcome> _send(PlanningTodo t, bool checked, void Function() revert) async {
+    final op = CheckItemOp(
+        opId: _uuid.v4(), relationshipId: arg, entryId: t.entryId, itemId: t.id, checked: checked);
+    if (await _outbox.hasPendingFor(t.entryId)) return _queue(op, revert);
+    try {
+      await _repo.setItemChecked(id: t.id, checked: checked, opId: op.opId);
+      return TickOutcome.synced;
+    } on PlanningNetwork {
+      try {
+        await _outbox.enqueue(op);
+        return TickOutcome.queued;
+      } on OutboxFullException {
+        revert();
+        rethrow;
+      }
+    }
+  }
+
+  /// Ticks [t] off: the row goes at once. A deleted item stays gone
+  /// (PlanningNotFound rethrown, never retried); any other refusal puts
+  /// the row back and rethrows.
+  Future<TickOutcome> tick(PlanningTodo t) async {
+    _remove(t.id);
+    try {
+      return await _send(t, true, () => _putBack(t));
+    } on PlanningNotFound {
+      rethrow;
+    } on PlanningError {
+      _putBack(t);
+      rethrow;
+    }
+  }
+
+  /// Hides rows ticked elsewhere without a fetch: queued ticks in the
+  /// outbox (a tick inside the plan while offline) and [alsoChecked] (items
+  /// the plan already shows ticked). Called when a plan closes, so the card
+  /// and list never show an item the user just ticked there.
+  Future<void> reapplyPending({Set<String> alsoChecked = const {}}) async {
+    final ticked = <String, bool>{
+      for (final op in await _outbox.pending())
+        if (op is CheckItemOp) op.itemId: op.checked,
+    };
+    final s = state.valueOrNull;
+    if (s == null || !_alive) return;
+    final hide = {
+      for (final t in s.todos)
+        if (ticked[t.id] == true || alsoChecked.contains(t.id)) t.id,
+    };
+    if (hide.isEmpty) return;
+    state = AsyncData(PlanningTodos(
+      members: s.members,
+      todos: [for (final t in s.todos) if (!hide.contains(t.id)) t],
+      truncated: s.truncated,
+    ));
+  }
+
+
+  /// Leaving a plan: hide what was ticked there at once, then fetch in
+  /// place (no loading flash), so a to-do made there, or one given a date
+  /// or an owner, shows on the card (owner 2026-12-03: it vanished). The
+  /// fetch still hides queued ticks and [alsoChecked], whose ticks may not
+  /// have landed yet. A failed fetch keeps the list as it is.
+  Future<void> afterPlan({Set<String> alsoChecked = const {}}) async {
+    await reapplyPending(alsoChecked: alsoChecked);
+    final PlanningTodos fresh;
+    try {
+      fresh = await _repo.listTodos(arg);
+    } catch (_) {
+      return;
+    }
+    final ticked = <String, bool>{
+      for (final op in await _outbox.pending())
+        if (op is CheckItemOp) op.itemId: op.checked,
+    };
+    if (!_alive) return;
+    state = AsyncData(PlanningTodos(
+      members: fresh.members,
+      todos: [
+        for (final t in fresh.todos)
+          if (ticked[t.id] != true && !alsoChecked.contains(t.id)) t,
+      ],
+      truncated: fresh.truncated,
+    ));
+  }
+
+  /// Unticks [t] (the snackbar's Undo) with a new op id. Once the server has
+  /// it, a refetch puts the row back in server order; a queued undo keeps
+  /// the row as it is (the replay refetches when it lands), so an offline
+  /// Undo never swaps the list for an error.
+  Future<void> undo(PlanningTodo t) async {
+    _putBack(t);
+    final TickOutcome outcome;
+    try {
+      outcome = await _send(t, false, () => _remove(t.id));
+    } on PlanningError {
+      _remove(t.id);
+      rethrow;
+    }
+    if (_alive && outcome == TickOutcome.synced) ref.invalidateSelf();
+  }
+}
+
+final planningTodosProvider = AsyncNotifierProvider.autoDispose
+    .family<PlanningTodosController, PlanningTodos, String>(PlanningTodosController.new);
 
 // ---- entries list --------------------------------------------------------
 

@@ -80,7 +80,9 @@
 		     abstract — App Review rejects generic wording, and a vague
 		     reason is also the most common cause of a user declining. -->
 		<key>NSMicrophoneUsageDescription</key>
-		<string>Attune uses your microphone so you can record and send voice messages in chat.</string>
+		<string>Attune uses your microphone so you can record voice messages in chat, and to turn what you say into text when you dictate.</string>
+		<key>NSSpeechRecognitionUsageDescription</key>
+		<string>Attune turns what you say into text when you tap the mic while writing a plan or a journal entry. Attune doesn't record or keep anything you say.</string>
 		<key>NSCameraUsageDescription</key>
 		<string>Attune uses your camera so you can take photos and videos to share with your partner in chat.</string>
 		<key>NSPhotoLibraryUsageDescription</key>

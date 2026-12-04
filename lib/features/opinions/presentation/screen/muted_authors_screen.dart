@@ -1,5 +1,6 @@
 // lib/features/opinions/presentation/screen/muted_authors_screen.dart
 
+import 'package:flutter/foundation.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/opinions/data/models/muted_author_model.dart';
 import 'package:attune/features/opinions/presentation/providers/opinion_providers.dart';
@@ -39,7 +40,12 @@ class MutedAuthorsScreen extends ConsumerWidget {
         onRefresh: () async => ref.invalidate(mutedAuthorsProvider),
         child: mutedAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stack) => ErrorStateWidget.from(error),
+          error: (error, stack) {
+            // The real reason, in debug builds only (owner 2026-12-02, OK'd
+            // for Opinions).
+            if (kDebugMode) debugPrint('[settings] muted load failed: $error');
+            return ErrorStateWidget.from(error);
+          },
           data: (muted) => _buildList(context, ref, muted),
         ),
       ),

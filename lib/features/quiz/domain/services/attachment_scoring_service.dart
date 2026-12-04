@@ -180,6 +180,29 @@ class AttachmentScoringService {
     }
   }
 
+  /// A saved result rebuilt for its result screen (journal onboarding
+  /// Spec 3): psych_profiles keeps the type and the two scores; the words
+  /// and the spectrum come from them, as when the quiz was taken.
+  static AttachmentResult fromSaved({
+    required String type,
+    required int anxietyScore,
+    required int avoidanceScore,
+  }) {
+    final percentages = _calculatePercentages(anxietyScore, avoidanceScore);
+    return AttachmentResult(
+      anxietyScore: anxietyScore,
+      avoidanceScore: avoidanceScore,
+      resultType: type,
+      displayName: _getDisplayName(type),
+      poeticDescription: _getPoeticDescription(type),
+      practiceBullets: _getPracticeBullets(type),
+      securePercentage: percentages['secure'] ?? 0,
+      anxiousPercentage: percentages['anxious'] ?? 0,
+      avoidantPercentage: percentages['avoidant'] ?? 0,
+      fearfulPercentage: percentages['fearful'] ?? 0,
+    );
+  }
+
   static String getDisplayNameFromType(String type) => _getDisplayName(type);
 
   static String getPoeticDescriptionFromType(String type) =>

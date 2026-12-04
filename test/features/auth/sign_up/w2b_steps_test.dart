@@ -122,7 +122,6 @@ void main() {
               ConsentStep(updatedTerms: true, onAgree: () {}, onNotNow: () {}),
       'N1 no account':
           () => NoAccountStep(onCreate: () {}, onOtherNumber: () {}),
-      'Welcome back': () => const WelcomeBackStep(firstName: 'Esi'),
     };
     for (final MapEntry(key: name, value: screen) in screens.entries) {
       testWidgets(name, (tester) async {
@@ -851,14 +850,6 @@ void main() {
       expect(calls, 2, reason: 'free again after the failure');
     },
   );
-
-  testWidgets('Welcome back reads its greeting out (review B4 M-5)', (
-    tester,
-  ) async {
-    final said = _announcements(tester);
-    await pumpFlowScreen(tester, () => const WelcomeBackStep(firstName: 'Esi'));
-    expect(said, ['Welcome back, Esi.']);
-  });
 
   testWidgets('A5 starts no animation on its first frame (spec §2.2)', (
     tester,

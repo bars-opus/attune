@@ -9,7 +9,6 @@ import 'package:attune/features/auth/log_in/domain/phone_country.dart';
 import 'package:attune/features/auth/log_in/presentation/widgets/phone_country_picker_sheet.dart';
 import 'package:attune/features/auth/sign_up/domain/phone_entry.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_colors.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/submit_once.dart';
@@ -404,10 +403,10 @@ class _PhoneStepState extends State<PhoneStep> with SubmitOnce {
               ),
             ),
           ],
+          // No bar (owner 2026-12-02): the button shows its own ring; the
+          // words stay for a slow send, read out once.
           if (_showSending) ...[
             const SizedBox(height: 16),
-            LinearProgressIndicator(color: flowAccent(context)),
-            const SizedBox(height: 8),
             Semantics(
               liveRegion: true,
               child: Text(loc.flow_sending, style: theme.textTheme.bodyMedium),

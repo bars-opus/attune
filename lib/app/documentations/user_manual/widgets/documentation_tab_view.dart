@@ -145,9 +145,6 @@ class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
             initialIndex: 0,
             scrollable: false,
             showContent: true,
-            // A pill (owner 2026-11-28): matches the sheet's white search
-            // field, cards and back button.
-            style: const AppTabsStyle(pill: true),
           ),
         ),
       ],

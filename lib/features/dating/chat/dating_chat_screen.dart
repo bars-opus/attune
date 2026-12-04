@@ -37,6 +37,7 @@
 // slow poll, only while it is the page shown and no read is on its way,
 // and never for another account; the connection's return does not read
 // again when a rejoin already has (N-1).
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:async';
@@ -2189,8 +2190,12 @@ class _DatingChatScreenState extends ConsumerState<DatingChatScreen>
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Expanded(
-                    child: TextField(
+                    child: AppTextFormField(
                       key: const ValueKey('dating_chat_composer'),
+                      label: '',
+                      hintText: loc.dating_chatComposerHint,
+                      keyboardType: TextInputType.multiline,
+                      textInputAction: TextInputAction.newline,
                       controller: _composer,
                       minLines: 1,
                       maxLines: large ? 3 : 5,
@@ -2203,17 +2208,10 @@ class _DatingChatScreenState extends ConsumerState<DatingChatScreen>
                       enableSuggestions: false,
                       autocorrect: false,
                       enableIMEPersonalizedLearning: false,
-                      decoration: InputDecoration(
-                        hintText: loc.dating_chatComposerHint,
-                        counterText:
-                            count >= kDatingMessageCounterFrom
-                                ? loc.dating_chatCounter(
-                                  count,
-                                  kDatingMessageMax,
-                                )
-                                : null,
-                        border: const OutlineInputBorder(),
-                      ),
+                      counterText:
+                          count >= kDatingMessageCounterFrom
+                              ? loc.dating_chatCounter(count, kDatingMessageMax)
+                              : null,
                     ),
                   ),
                   const SizedBox(width: Spacing.xs),

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Planning v2 concurrency (P1 Task 5). Review Focus 1 + spec acceptance 3.
 #  Case 1: both partners open Planning for the first time simultaneously
-#          -> exactly 7 categories and 7 templates.
+#          -> exactly 10 categories and 10 templates (no About us answers).
 #  Case 2: both partners tick DIFFERENT items of one checklist at the same
 #          moment -> both ticks persist.
 #  Case 3: both partners save the SAME text block from version 1
@@ -13,10 +13,20 @@
 #          refused (not_found) rather than created in a deleted category.
 #  Case 6: both partners take the 20th pin of a category at the same moment
 #          -> exactly one succeeds, the other gets planning:limit_reached.
-# Uses fixed UUIDs: run `bash scripts/local_pg_setup.sh --no-tests` first.
+# Uses fixed UUIDs and COMMITS its fixtures. With ATTUNE_TEST_DB set it runs
+# there (a database you own and can dirty). Without it, it runs in a
+# throwaway clone of $ATTUNE_SRC_DB (default attune_spec3a) and drops the
+# clone on exit, so the shared dev database stays clean (never attune_test).
+# createdb -T needs no other sessions on the source database.
 set -euo pipefail
 export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
-DB="${ATTUNE_TEST_DB:-attune_test}"
+if [ -n "${ATTUNE_TEST_DB:-}" ]; then
+  DB="$ATTUNE_TEST_DB"
+else
+  DB="pv2_conc_$$"
+  createdb -T "${ATTUNE_SRC_DB:-attune_spec3a}" "$DB"
+  trap 'dropdb --if-exists "$DB"' EXIT
+fi
 
 REL="2f000000-0000-0000-0000-000000000001"
 A="2f000000-0000-0000-0000-0000000000a1"
@@ -53,7 +63,7 @@ wait $P1 || { echo "FAIL case 1: partner A's first open errored"; exit 1; }
 wait $P2 || { echo "FAIL case 1: partner B's first open errored"; exit 1; }
 CATS=$(psql -q -d "$DB" -t -A -c "SELECT count(*) FROM public.planning_categories WHERE relationship_id='$REL'")
 TPLS=$(psql -q -d "$DB" -t -A -c "SELECT count(*) FROM public.planning_entries WHERE relationship_id='$REL' AND is_template")
-[ "$CATS" = "9" ] && [ "$TPLS" = "9" ] || { echo "FAIL case 1: $CATS categories, $TPLS templates"; exit 1; }
+[ "$CATS" = "10" ] && [ "$TPLS" = "10" ] || { echo "FAIL case 1: $CATS categories, $TPLS templates"; exit 1; }
 
 # Setup for cases 2 and 3
 as_user "$A" "

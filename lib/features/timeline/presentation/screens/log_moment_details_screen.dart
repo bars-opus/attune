@@ -1,4 +1,6 @@
 // lib/features/timeline/presentation/screens/log_moment_details_screen.dart
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/providers/run_write.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -217,25 +219,13 @@ class _LogMomentDetailsScreenState
   }
 
   Future<void> _offerYearlyReminder(TimelineEventModel createdEvent) async {
-    final shouldAdd = await showDialog<bool>(
+    final shouldAdd = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Remind us to revisit this next year?'),
-            content: const Text(
-              "We'll nudge you both around this date each year.",
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Not now'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Add it'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.info,
+      title: 'Remind us to revisit this next year?',
+      message: "We'll nudge you both around this date each year.",
+      confirmText: 'Add it',
+      cancelText: 'Not now',
     );
     if (shouldAdd != true || !mounted) return;
 
@@ -326,18 +316,17 @@ class _LogMomentDetailsScreenState
               child: Text('What kind of moment?', style: label),
             ),
             for (final type in _types)
-              RadioListTile<String>(
-                value: type,
-                groupValue: _type,
-                title: Text(
-                  calendarEventTypeLabel(type),
-                  style: textTheme.titleSmall?.copyWith(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                    color: colorScheme.onSurface,
-                  ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
+                child: AppChoiceCard(
+                  label: calendarEventTypeLabel(type),
+ labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+ fontSize: 14.sp,
+ fontWeight: FontWeight.w500,
+ ),
+                  selected: _type == type,
+                  onTap: () => setState(() => _type = type),
                 ),
-                onChanged: (v) => setState(() => _type = v),
               ),
             AppDivider(),
           ],

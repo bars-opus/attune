@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz;
 import 'package:attune/features/together/data/together_repository.dart';
@@ -113,7 +114,7 @@ void main() {
     await t.tap(find.textContaining('Skip'));
     await t.pumpAndSettle();
     expect(_writes(g), isEmpty);
-    await t.tap(find.widgetWithText(TextButton, 'Skip it'));
+    await t.tap(find.widgetWithText(AppButton, 'Skip it'));
     await t.pumpAndSettle();
     expect(_writes(g).single.$2, {'p_event_id': 'e9'});
     expect(find.text('Skipped this week.'), findsOneWidget);
@@ -128,7 +129,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('End this ritual'));
     await t.pumpAndSettle();
-    await t.tap(find.widgetWithText(TextButton, 'End it'));
+    await t.tap(find.widgetWithText(AppButton, 'End it'));
     await t.pumpAndSettle();
     expect(_writes(g).last.$2, {'p_ritual_id': 'rit-1', 'p_status': 'ended'});
   });

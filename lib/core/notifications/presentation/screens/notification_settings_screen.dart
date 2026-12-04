@@ -1,15 +1,41 @@
-import 'package:attune/core/widgets/circle_app_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:attune/app/theme/design_tokens.dart';
-import 'package:attune/core/notifications/config/feature/notification_config.dart';
+import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart' show openAppSettings;
+import 'package:flutter/foundation.dart';
+import 'package:attune/core/notes/note_section.dart';
 import 'package:attune/core/notifications/presentation/providers/notification_provider.dart';
-import 'package:attune/core/notifications/presentation/providers/notification_settings_notifier.dart';
 import 'package:attune/core/notifications/presentation/providers/notification_state.dart';
-import 'package:attune/core/widgets/feedback/circular_loading_indicator.dart';
+import 'package:attune/core/notifications/services/onesignal_service.dart';
+import 'package:attune/core/notifications/services/push_permission_policy.dart';
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Opens Attune's notifications page in the phone's settings (owner
+/// 2026-12-02): straight there on iOS 16+ and Android; elsewhere, or if that
+/// fails, Attune's own settings page, one tap away. Replaceable in tests.
+final phoneSettingsOpenerProvider = Provider<Future<void> Function()>(
+  (ref) => () async {
+    try {
+      final opened = await const MethodChannel(
+        'attune/notification_settings',
+      ).invokeMethod<bool>('open');
+      if (opened ?? false) return;
+    } catch (_) {
+      // No such call on this platform: the general page below.
+    }
+    await openAppSettings();
+  },
+);
+
+/// Settings -> Notifications (owner 2026-12-01). Only what works: this
+/// phone's permission, the chat's pushes (process-chat-notification-outbox
+/// and the chat safety notice read push_enabled) and their previews, and
+/// Planning's to-do reminders and goal nudges (planning_enqueue_reminders
+/// reads planning_todo_reminders and planning_goal_nudges; plan 2026-12-03
+/// Task 10). The table's email, marketing and booking columns are read by
+/// nothing, so they have no switch. Every switch saves at once and goes
+/// back, with a calm message, if the save fails.
 class NotificationSettingsScreen extends ConsumerStatefulWidget {
   const NotificationSettingsScreen({super.key});
 
@@ -19,193 +45,220 @@ class NotificationSettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _NotificationSettingsScreenState
-    extends ConsumerState<NotificationSettingsScreen> {
+    extends ConsumerState<NotificationSettingsScreen>
+    with WidgetsBindingObserver {
+  /// The account's settings have been read once: from then a failure is a
+  /// message, never the whole page.
+  bool _loaded = false;
+  bool _asking = false;
+  late bool _allowed;
+
   @override
   void initState() {
     super.initState();
-    Future.microtask(
-      () => ref.read(notificationSettingsProvider.notifier).loadSettings(),
-    );
+    WidgetsBinding.instance.addObserver(this);
+    _allowed = ref.read(pushAskerProvider).permissionGranted;
+    Future.microtask(_load);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Back from the phone's Settings: the permission may have changed.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !mounted) return;
+    final allowed = ref.read(pushAskerProvider).permissionGranted;
+    if (allowed != _allowed) setState(() => _allowed = allowed);
+  }
+
+  Future<void> _load() async {
+    if (!mounted) return;
+    await ref.read(notificationSettingsProvider.notifier).loadSettings();
+    if (!mounted) return;
+    if (ref.read(notificationSettingsProvider).error == null) {
+      setState(() => _loaded = true);
+    }
+  }
+
+  Future<void> _turnOn() async {
+    if (_asking) return;
+    setState(() => _asking = true);
+    await ref.read(pushAskerProvider).askInContext(PushAskContext.r4);
+    if (!mounted) return;
+    setState(() {
+      _asking = false;
+      _allowed = ref.read(pushAskerProvider).permissionGranted;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final state = ref.watch(notificationSettingsProvider);
-    final notifier = ref.read(notificationSettingsProvider.notifier);
-
+    ref.listen<NotificationSettingsState>(notificationSettingsProvider, (
+      previous,
+      next,
+    ) {
+      // A switch that couldn't be saved has gone back to where it was.
+      if (_loaded && next.error != null && next.error != previous?.error) {
+        context.showErrorSnackbar("Couldn't save that. Please try again.");
+      }
+    });
     return Scaffold(
-      appBar: CircleAppBar(
-        title: Text(
-          'Notification Settings',
-          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-        ),
-      ),
-      body: _buildBody(state, notifier),
+      appBar: const CircleAppBar(title: Text('Notifications')),
+      body:
+          _loaded
+              ? _settings(state)
+              : Center(
+                child:
+                    state.error == null
+                        ? const CircularLoadingIndicator()
+                        : ErrorStateWidget(
+                          title: "Couldn't load your notification settings",
+                          // Debug builds show the real reason (owner
+                          // 2026-12-02); release keeps the plain words.
+                          subtitle:
+                              kDebugMode
+                                  ? '${state.error}'
+                                  : 'Check your connection and try again.',
+                          onPrimaryAction: _load,
+                        ),
+              ),
     );
   }
 
-  Widget _buildBody(
-    NotificationSettingsState state,
-    NotificationSettingsNotifier notifier,
-  ) {
-    if (state.isLoading) {
-      return const Center(child: CircularLoadingIndicator());
-    }
-
-    if (state.error != null) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+  Widget _settings(NotificationSettingsState state) {
+    final notifier = ref.read(notificationSettingsProvider.notifier);
+    final l = AppLocalizations.of(context)!;
+    return ListView(
+      children: [
+        NoteSection(
+          title: 'This phone',
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 48.w,
-              color: Theme.of(context).colorScheme.error,
-            ),
-            Gap(Spacing.md.h),
-            Text(
-              state.error!,
-              style: Theme.of(context).textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.md.h),
-            ElevatedButton(
-              onPressed: () => notifier.loadSettings(),
-              child: const Text('Retry'),
+            InfoRowWidget(
+              // Icons in the middle of their rows (owner 2026-12-02).
+              pinAvatar: false,
+              title:
+                  _allowed
+                      ? 'Notifications are on'
+                      : 'Notifications are off',
+              subtitle:
+                  _allowed
+                      ? "Tap to change this in your phone's settings."
+                      : 'Attune can\'t tell you anything on this phone.',
+              icon:
+                  _allowed
+                      ? Icons.notifications_active_outlined
+                      : Icons.notifications_off_outlined,
+              showAvatar: false,
+              // On: a tap opens Attune's page in the phone's settings, where
+              // notifications are (owner 2026-12-02). Coming back re-reads
+              // it (didChangeAppLifecycleState).
+              // A link icon, not an arrow: it leaves the app (owner
+              // 2026-12-02).
+              showTrailingArrow: false,
+              showDivider: false,
+              onTap:
+                  _allowed
+                      ? () => ref.read(phoneSettingsOpenerProvider)()
+                      : null,
+              trailing:
+                  _allowed
+                      ? Icon(
+                        Icons.open_in_new_rounded,
+                        size: 20,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      )
+                      : TextButton(
+                        onPressed: _asking ? null : _turnOn,
+                        child: const Text('Turn on'),
+                      ),
             ),
           ],
         ),
-      );
-    }
-
-    // App-specific type toggles come from the config — no source edits needed
-    // when porting to a new app.
-    final config = ref.watch(notificationConfigProvider);
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return ListView(
-      children: [
-        // ── Push Notifications (master switch) ────────────────────────────────
-        _buildSectionHeader('Push Notifications'),
-        _buildSwitchTile(
-          title: 'Enable Push Notifications',
-          subtitle: 'Receive push notifications on your device',
-          value: state.pushEnabled,
-          onChanged: notifier.setPushEnabled,
+        NoteSection(
+          title: 'Chat',
+          children: [
+            _labelled(InfoRowWidget(
+              key: const ValueKey('notif-chat'),
+              // Icons in the middle of their rows (owner 2026-12-02).
+              pinAvatar: false,
+              title: 'Chat notifications',
+              subtitle:
+                  'Messages and reactions from your partner, and safety notices about your chat.',
+              icon: Icons.chat_bubble_outline_rounded,
+              showAvatar: false,
+              isToggleItem: true,
+              toggleValue: state.pushEnabled,
+              onToggleChanged: (on) {
+                if (!state.isSaving) notifier.setPushEnabled(on);
+              },
+            )),
+            _labelled(InfoRowWidget(
+              key: const ValueKey('notif-previews'),
+              // Icons in the middle of their rows (owner 2026-12-02).
+              pinAvatar: false,
+              title: 'Show message previews',
+              subtitle:
+                  'Off, a notification says only that there is a new message.',
+              icon: Icons.visibility_outlined,
+              showAvatar: false,
+              showDivider: false,
+              isToggleItem: true,
+              toggleValue:
+                  state.pushEnabled && state.chatMessagePreviewEnabled,
+              onToggleChanged: (on) {
+                if (!state.isSaving && state.pushEnabled) {
+                  notifier.setChatMessagePreviewEnabled(on);
+                }
+              },
+            )),
+          ],
         ),
-        _buildSwitchTile(
-          title: 'Chat Message Previews',
-          subtitle: 'Show message snippets on your lock screen and in push alerts',
-          value: state.chatMessagePreviewEnabled,
-          onChanged: notifier.setChatMessagePreviewEnabled,
-          enabled: state.pushEnabled,
+        // Planning to-dos plan, Task 10: read by planning_enqueue_reminders.
+        NoteSection(
+          title: l.notif_planningSection,
+          children: [
+            _labelled(InfoRowWidget(
+              key: const ValueKey('notif-todo-reminders'),
+              pinAvatar: false,
+              title: l.notif_todoReminders,
+              subtitle: l.notif_todoRemindersSub,
+              icon: Icons.checklist_rounded,
+              showAvatar: false,
+              isToggleItem: true,
+              toggleValue: state.planningTodoRemindersEnabled,
+              // InfoRowWidget's switch has no touch of its own.
+              onToggleChanged: withSelectionHaptic<bool>((on) {
+                if (!state.isSaving) {
+                  notifier.setPlanningTodoRemindersEnabled(on);
+                }
+              }),
+            )),
+            _labelled(InfoRowWidget(
+              key: const ValueKey('notif-goal-nudges'),
+              pinAvatar: false,
+              title: l.notif_goalNudges,
+              subtitle: l.notif_goalNudgesSub,
+              icon: Icons.flag_outlined,
+              showAvatar: false,
+              showDivider: false,
+              isToggleItem: true,
+              toggleValue: state.planningGoalNudgesEnabled,
+              onToggleChanged: withSelectionHaptic<bool>((on) {
+                if (!state.isSaving) notifier.setPlanningGoalNudgesEnabled(on);
+              }),
+            )),
+          ],
         ),
-
-        // ── App-specific notification type toggles ────────────────────────────
-        if (config.settingToggles.isNotEmpty) ...[
-          _buildSectionHeader('Notification Types'),
-          for (final toggle in config.settingToggles)
-            _buildSwitchTile(
-              title: toggle.label,
-              subtitle: toggle.description ?? '',
-              value: toggle.getValue(state),
-              onChanged: (v) => toggle.setValue(notifier, v),
-              enabled: state.pushEnabled,
-            ),
-        ],
-
-        // ── Marketing ─────────────────────────────────────────────────────────
-        _buildSectionHeader('Marketing'),
-        _buildSwitchTile(
-          title: 'Marketing Communications',
-          subtitle: 'Receive special offers and promotions',
-          value: state.marketingEnabled,
-          onChanged: notifier.setMarketingEnabled,
-          enabled: state.pushEnabled,
-        ),
-
-        // ── Email ─────────────────────────────────────────────────────────────
-        _buildSectionHeader('Email Notifications'),
-        _buildSwitchTile(
-          title: 'Email Notifications',
-          subtitle: 'Receive notifications via email',
-          value: state.emailEnabled,
-          onChanged: notifier.setEmailEnabled,
-        ),
-
-        // ── Reset ─────────────────────────────────────────────────────────────
-        if (state.pushEnabled || state.emailEnabled)
-          Padding(
-            padding: EdgeInsets.all(Spacing.lg.w),
-            child: OutlinedButton(
-              onPressed: state.isSaving ? null : notifier.resetToDefaults,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: colorScheme.error,
-                side: BorderSide(color: colorScheme.error),
-              ),
-              child: const Text('Reset to Defaults'),
-            ),
-          ),
-
-        if (state.isSaving)
-          Padding(
-            padding: EdgeInsets.all(Spacing.md.w),
-            child: const Center(child: CircularLoadingIndicator()),
-          ),
       ],
     );
   }
 
-  Widget _buildSectionHeader(String title) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        Spacing.lg.w,
-        Spacing.lg.h,
-        Spacing.lg.w,
-        Spacing.sm.h,
-      ),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSwitchTile({
-    required String title,
-    required String subtitle,
-    required bool value,
-    required void Function(bool) onChanged,
-    bool enabled = true,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return SwitchListTile(
-      title: Text(
-        title,
-        style: TextStyle(
-          color: enabled
-              ? colorScheme.onSurface
-              : colorScheme.onSurface.withValues(alpha: 0.5),
-        ),
-      ),
-      subtitle: subtitle.isEmpty
-          ? null
-          : Text(
-              subtitle,
-              style: TextStyle(
-                color: enabled
-                    ? colorScheme.onSurface.withValues(alpha: 0.6)
-                    : colorScheme.onSurface.withValues(alpha: 0.3),
-              ),
-            ),
-      value: value && enabled,
-      onChanged: enabled ? onChanged : null,
-      activeColor: colorScheme.primary,
-    );
-  }
+  /// A switch row is one labelled control for screen readers: its title and
+  /// subtitle name the switch (InfoRowWidget leaves toggle rows unmerged).
+  Widget _labelled(Widget row) => MergeSemantics(child: row);
 }

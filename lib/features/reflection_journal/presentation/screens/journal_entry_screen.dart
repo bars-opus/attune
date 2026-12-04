@@ -1,8 +1,12 @@
+import 'package:attune/core/widgets/photo_source_sheet.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
+import 'package:attune/core/dictation/widgets/dictation_field_mic.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -15,7 +19,6 @@ import 'package:attune/features/planning/presentation/widgets/planning_doc_scope
 import 'package:attune/features/planning/presentation/widgets/planning_ribbon.dart';
 import 'package:attune/features/opinions/presentation/widgets/need_support_link.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../data/models/journal_note.dart';
 import '../../data/repositories/reflection_journal_repository.dart';
@@ -119,25 +122,12 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
     }
   }
 
-  Future<ImageSource?> _askSource() => showModalBottomSheet<ImageSource>(
-    context: context,
-    showDragHandle: true,
-    builder: (c) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        ListTile(leading: const Icon(Icons.photo_camera_outlined), title: const Text('Camera'),
-            onTap: () => Navigator.pop(c, ImageSource.camera)),
-        ListTile(leading: const Icon(Icons.photo_library_outlined), title: const Text('Photo library'),
-            onTap: () => Navigator.pop(c, ImageSource.gallery)),
-      ]),
-    ),
-  );
-
   /// Insert, as in a word processor: where the cursor is (splitting the
   /// paragraph mid-way), else after the block last tapped, else at the end.
   Future<void> _insert(PlanningBlockType type) async {
     Map<String, dynamic>? payload;
     if (type == PlanningBlockType.photo) {
-      final source = await _askSource();
+      final source = await showPhotoSourceSheet(context);
       if (source == null || !mounted) return;
       final picked = await ref.read(planningPhotoPickerProvider)(source, 1);
       if (!mounted) return;
@@ -372,27 +362,62 @@ class _TitleField extends ConsumerStatefulWidget {
 }
 
 class _TitleFieldState extends ConsumerState<_TitleField> {
-  late final _c = TextEditingController(text: widget.detail.entry.title ?? '');
+  // A mic at the end of the title (dictation, plan 2026-12-03).
+  late final _c = DictationTextEditingController(text: widget.detail.entry.title ?? '', maxCodePoints: 120);
   final _focus = FocusNode();
+
+  /// The title shown when a rename was held back by a dictation session
+  /// (final review I1); null when nothing is held.
+  String? _heldFrom;
 
   @override
   void initState() {
     super.initState();
+    _c.dictationFocusNode = _focus;
+    _c.addListener(_onDictation);
     _focus.addListener(() {
-      if (!_focus.hasFocus) _save();
+      if (!_focus.hasFocus) {
+        // The words heard so far land before the save reads the title.
+        _c.keepDictatedWords();
+        if (_applyHeldRename()) return;
+        _save();
+      }
     });
   }
 
   @override
   void didUpdateWidget(_TitleField old) {
     super.didUpdateWidget(old);
-    // Titled from the first line, or renamed on another device.
+    // Titled from the first line, or renamed on another device; never under
+    // a dictation session (held, and shown when it ends).
     final t = widget.detail.entry.title ?? '';
-    if (!_focus.hasFocus && t != _c.text) _c.text = t;
+    if (t == _c.text) return;
+    if (_c.isDictating) {
+      // Focused or not: the mic focuses the title, but nothing is typed yet.
+      _heldFrom ??= _c.text;
+    } else if (!_focus.hasFocus) {
+      _c.text = t;
+    }
+  }
+
+  /// The session ended: a rename held back is shown, unless words landed.
+  void _onDictation() {
+    if (_heldFrom != null && !_c.isDictating && !_focus.hasFocus) _applyHeldRename();
+  }
+
+  /// True when the held rename was shown (the title wasn't changed here).
+  bool _applyHeldRename() {
+    final from = _heldFrom;
+    if (from == null || _c.isDictating) return false;
+    _heldFrom = null;
+    if (_c.text != from) return false; // words landed: the person's title
+    _c.text = widget.detail.entry.title ?? '';
+    return true;
   }
 
   @override
   void dispose() {
+    _c.removeListener(_onDictation);
     _c.dispose();
     _focus.dispose();
     super.dispose();
@@ -412,32 +437,48 @@ class _TitleFieldState extends ConsumerState<_TitleField> {
   }
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(minHeight: 48),
-    child: TextField(
-      controller: _c,
-      focusNode: _focus,
-      style: Theme.of(context).textTheme.headlineSmall,
-      textCapitalization: TextCapitalization.sentences,
-      textInputAction: TextInputAction.done,
-      inputFormatters: [CodePointLengthFormatter(120)],
-      maxLines: null,
-      decoration: InputDecoration(
-        hintText: MyDateFormat.toDate(widget.detail.entry.createdAt.toLocal()),
-        filled: false,
-        fillColor: Colors.transparent,
-        border: InputBorder.none,
-        enabledBorder: InputBorder.none,
-        focusedBorder: InputBorder.none,
-        disabledBorder: InputBorder.none,
-        errorBorder: InputBorder.none,
-        focusedErrorBorder: InputBorder.none,
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(vertical: Spacing.sm),
+  Widget build(BuildContext context) {
+    final mic = dictationFieldSuffix(ref, _c);
+    final hint = MyDateFormat.toDate(widget.detail.entry.createdAt.toLocal());
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: ListenableBuilder(
+        listenable: _c,
+        builder: (context, _) => TextField(
+          controller: _c,
+          focusNode: _focus,
+          style: Theme.of(context).textTheme.headlineSmall,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
+          inputFormatters: [CodePointLengthFormatter(120)],
+          maxLines: null,
+          // Dictation: a touch elsewhere or inside keeps the words; the caret
+          // waits until they land.
+          onTap: mic == null ? null : _c.onTapInsideWhileDictating,
+          onTapOutside: _c.isDictating ? _c.onTapOutsideWhileDictating : null,
+          showCursor: _c.dictationPreview.isNotEmpty ? false : null,
+          decoration: InputDecoration(
+            hintText: _c.hintWhileDictating(hint),
+            suffixIcon: mic,
+            filled: false,
+            fillColor: Colors.transparent,
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            disabledBorder: InputBorder.none,
+            errorBorder: InputBorder.none,
+            focusedErrorBorder: InputBorder.none,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(vertical: Spacing.sm),
+          ),
+          onSubmitted: (_) {
+            _c.keepDictatedWords(DictationStopReason.submitted);
+            _focus.unfocus();
+          },
+        ),
       ),
-      onSubmitted: (_) => _focus.unfocus(),
-    ),
-  );
+    );
+  }
 }
 
 class _PromptCard extends StatelessWidget {

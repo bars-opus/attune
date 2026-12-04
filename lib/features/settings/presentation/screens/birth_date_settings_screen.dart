@@ -1,7 +1,14 @@
 import 'dart:async';
 
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
+import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/flags/public_app_config.dart';
+import 'package:attune/core/ui/text/allow_large_text.dart';
+import 'package:attune/core/widgets/app_content_width.dart';
+import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:attune/core/providers/routing_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/constants.dart';
@@ -11,7 +18,6 @@ import 'package:attune/features/auth/sign_up/data/age_gate_store.dart';
 import 'package:attune/features/auth/sign_up/domain/birth_date_validator.dart';
 import 'package:attune/features/auth/sign_up/presentation/steps/birth_date_step.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
-import 'package:attune/features/auth/sign_up/presentation/widgets/flow_frame.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
 import 'package:attune/features/onboarding/data/onboarding_store.dart';
 import 'package:attune/features/onboarding/presentation/screens/onboarding_gate_v2.dart'
@@ -174,6 +180,48 @@ class _BirthDateSettingsScreenState
     }
   }
 
+  /// The page: "Date of birth" in the app's bar at its usual size (owner
+  /// 2026-12-02), the body, the button at the bottom.
+  Widget _page({required Widget body, List<Widget> actions = const []}) =>
+      AllowLargeText(
+        child: Scaffold(
+          appBar: CircleAppBar(
+            leading: CircleBackButton(onPressed: _back),
+            title: Text(_loc.flow_dobSettingsTitle),
+          ),
+          body: SafeArea(
+            child: AppContentWidth(
+              maxWidth: ContentWidth.form,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(Spacing.md),
+                      child: body,
+                    ),
+                  ),
+                  if (actions.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Spacing.md,
+                        Spacing.sm,
+                        Spacing.md,
+                        Spacing.md,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: actions,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final loc = _loc;
@@ -197,21 +245,14 @@ class _BirthDateSettingsScreenState
     final textStyle = theme.textTheme.bodyLarge?.copyWith(
       color: theme.colorScheme.onSurface,
     );
-    final waiting = FlowFrame(
-      title: loc.flow_dobSettingsTitle,
-      onBack: _back,
-      body: Center(
-        child: CircularProgressIndicator(
-          semanticsLabel: loc.flow_accountChecking,
-        ),
-      ),
+    final waiting = _page(
+      // The app's skeleton while it loads (owner 2026-12-02).
+      body: SchimmerSkeletonLines(semanticsLabel: loc.flow_accountChecking),
     );
     return status.when(
       loading: () => waiting,
       error:
-          (_, __) => FlowFrame(
-            title: loc.flow_dobSettingsTitle,
-            onBack: _back,
+          (_, __) => _page(
             body: FlowErrorLine(
               text: loc.flow_dobSettingsLoadFailed,
               style: theme.textTheme.bodyMedium,
@@ -232,26 +273,42 @@ class _BirthDateSettingsScreenState
         // Review B7 M-3: the line and the button agree (open needs a date).
         final open = value.canCorrect && until != null;
         final notice = _notice;
-        return FlowFrame(
-          title: loc.flow_dobSettingsTitle,
-          onBack: _back,
+        return _page(
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Just the age, "34 yrs" (owner 2026-12-02).
               Text(
                 age == null
                     ? loc.flow_dobSettingsNoAge
-                    : loc.flow_dobSettingsAge(age),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.onSurface,
-                ),
+                    : loc.flow_dobAgeShort(age),
+                style: (age == null
+                        ? theme.textTheme.titleMedium
+                        : theme.textTheme.headlineSmall)
+                    ?.copyWith(
+                      color: theme.colorScheme.onSurface,
+                      fontWeight: age == null ? null : FontWeight.bold,
+                    ),
               ),
-              const SizedBox(height: 12),
-              Text(
-                open
-                    ? loc.flow_dobSettingsFixUntil(MyDateFormat.toDate(until))
-                    : loc.flow_dobSettingsContact,
-                style: textStyle,
+              const SizedBox(height: Spacing.md),
+              // In the app's info box (owner 2026-12-02), its words in
+              // onSurface (§2.3).
+              SemanticContainerWidget(
+                title: '',
+                content: '',
+                icon: Icons.info_outline_rounded,
+                backgroundColor: theme.colorScheme.info.withValues(alpha: 0.1),
+                borderColor: theme.colorScheme.info,
+                iconColor: theme.colorScheme.info,
+                textTheme: theme.textTheme,
+                child: Text(
+                  open
+                      ? loc.flow_dobSettingsFixUntil(MyDateFormat.toDate(until))
+                      : loc.flow_dobSettingsContact,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
               ),
               if (notice != null) ...[
                 const SizedBox(height: 12),

@@ -1,4 +1,5 @@
 // lib/features/reminders/presentation/screens/add_edit_reminder_screen.dart
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/providers/run_write.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/couple_profile/presentation/about_us_entry.dart';
@@ -296,23 +297,13 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
   }
 
   Future<void> _delete() async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (c) => AlertDialog(
-            title: const Text('Delete this reminder?'),
-            content: const Text('It will be removed for both of you.'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(c).pop(false),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(c).pop(true),
-                child: const Text('Delete'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.destructive,
+      title: 'Delete this reminder?',
+      message: 'It will be removed for both of you.',
+      confirmText: 'Delete',
+      cancelText: 'Cancel',
     );
     if (confirmed != true || !mounted) return;
     try {
@@ -333,25 +324,13 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
 
   Future<void> _offerTimelineLink(String reminderId) async {
     if (_reminderType != 'anniversary') return;
-    final shouldLink = await showDialog<bool>(
+    final shouldLink = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Add to your Timeline too?'),
-            content: const Text(
-              'This will also log it as a memory you can look back on.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Not now'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Add it'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.info,
+      title: 'Add to your Timeline too?',
+      message: 'This will also log it as a memory you can look back on.',
+      confirmText: 'Add it',
+      cancelText: 'Not now',
     );
     if (shouldLink != true || !mounted) return;
 

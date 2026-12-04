@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -469,7 +470,7 @@ void main() {
     );
     await tapInReach(t, find.text('Delete event'));
     await t.pumpAndSettle();
-    await t.tap(find.widgetWithText(TextButton, 'Delete'));
+    await t.tap(find.widgetWithText(AppButton, 'Delete'));
     await t.pumpAndSettle();
     expect(g.calls.last.$1, 'delete_couple_event');
   });
@@ -502,7 +503,7 @@ void main() {
       expect(find.text('Leave event'), findsNothing);
       await tapInReach(t, find.text('Skip this week'));
       await t.pumpAndSettle();
-      await t.tap(find.widgetWithText(TextButton, 'Skip it'));
+      await t.tap(find.widgetWithText(AppButton, 'Skip it'));
       await t.pumpAndSettle();
       expect(g.calls.last.$1, 'skip_ritual_occurrence');
       expect(g.calls.last.$2, {'p_event_id': 'e1'});

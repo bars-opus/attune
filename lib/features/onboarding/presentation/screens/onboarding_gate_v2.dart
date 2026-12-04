@@ -1,3 +1,5 @@
+import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart'
+    show activeRelationshipIdProvider, activeOrPausedRelationshipIdProvider;
 import 'dart:async';
 
 import 'package:attune/features/auth/sign_up/presentation/steps/invite_code_step.dart';
@@ -365,6 +367,9 @@ class _OnboardingGateV2State extends ConsumerState<OnboardingGateV2> {
     try {
       await ref.read(invitePartnerServiceProvider).acceptInvite(code);
       await store.clearPendingInviteCode();
+      // Settings audit R3: linked now, so the cached ids are stale.
+      ref.invalidate(activeRelationshipIdProvider);
+      ref.invalidate(activeOrPausedRelationshipIdProvider);
       _joined = true;
       if (!mounted) return;
       // Joining is the Relationship path; A6 is skipped (§3.8 RI-3).

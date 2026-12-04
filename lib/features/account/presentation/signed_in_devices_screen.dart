@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/shop_listview_loading_shimmer.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -55,7 +56,13 @@ class SignedInDevicesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: CircleAppBar(title: const Text("Where you're signed in")),
       body: devices.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        // The app's skeleton, a row per phone (owner 2026-12-02).
+        loading:
+            () => Semantics(
+              liveRegion: true,
+              label: 'Loading your devices',
+              child: const ExcludeSemantics(child: ListviewLoadingShimmer()),
+            ),
         error:
             (_, __) => Center(
               child: ErrorStateWidget(
@@ -68,10 +75,19 @@ class SignedInDevicesScreen extends ConsumerWidget {
             (list) => ListView(
               padding: EdgeInsets.all(Spacing.lg.w),
               children: [
-                Text(
-                  'Phones you no longer use stay here until you sign them out.',
-                  style: text.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                // The app's warning box (owner 2026-12-02), its words in
+                // onSurface: the warning orange is too faint to read (§2.3).
+                SemanticContainerWidget(
+                  title: '',
+                  content: '',
+                  icon: Icons.warning_amber_rounded,
+                  backgroundColor: scheme.warning.withValues(alpha: 0.1),
+                  borderColor: scheme.warning,
+                  iconColor: scheme.warning,
+                  textTheme: text,
+                  child: Text(
+                    'Phones you no longer use stay here until you sign them out.',
+                    style: text.bodyMedium?.copyWith(color: scheme.onSurface),
                   ),
                 ),
                 Gap(Spacing.md.h),

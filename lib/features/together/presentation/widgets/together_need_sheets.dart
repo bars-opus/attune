@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz_providers;
@@ -132,11 +133,13 @@ class _ProposalSheetState extends ConsumerState<_ProposalSheet> {
           ),
           Gap(Spacing.sm),
           for (final o in need.options)
-            RadioListTile<String>(
-              value: o.id,
-              groupValue: _chosen,
-              title: Text(togetherOptionLabel(o)),
-              onChanged: (v) => setState(() => _chosen = v),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
+              child: AppChoiceCard(
+                label: togetherOptionLabel(o),
+                selected: _chosen == o.id,
+                onTap: () => setState(() => _chosen = o.id),
+              ),
             ),
           AppDivider(),
           AppTextFormField(

@@ -306,22 +306,59 @@ class _SafetyPinPromptCardState extends State<SafetyPinPromptCard> {
     return Padding(
       padding: EdgeInsets.only(bottom: Spacing.md.h),
       child: CardInkWell(
+        // The words to the left, the buttons in the middle (owner
+        // 2026-12-02).
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Set a Safety PIN', style: text.titleSmall),
+            Text(
+              'Set a Safety PIN',
+              style: text.titleSmall,
+            ),
             Gap(Spacing.xs.h),
             Text(
               'So no one can open Attune after you leave it in a hurry.',
               style: text.bodyMedium,
             ),
-            Gap(Spacing.sm.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+            // A little more room before the buttons (owner 2026-12-02).
+            Gap(Spacing.md.h),
+            // Side by side in the middle; one under the other when they don't
+            // fit (large text, a narrow sheet).
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: Spacing.sm.w,
+              runSpacing: Spacing.sm.h,
               children: [
-                TextButton(onPressed: _dismiss, child: const Text('Not now')),
-                Gap(Spacing.sm.w),
+                // A round outlined button (owner 2026-12-02).
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    shape: const StadiumBorder(),
+                    minimumSize: const Size(64, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    visualDensity: VisualDensity.standard,
+                    // One size for both (owner 2026-12-02): the theme gives
+                    // outlined buttons 16, filled ones 14.
+                    textStyle: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  onPressed: _dismiss,
+                  child: const Text('Not now'),
+                ),
+                // The same size as Not now (owner 2026-12-02).
                 FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(64, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    visualDensity: VisualDensity.standard,
+                    // One size for both (owner 2026-12-02): the theme gives
+                    // outlined buttons 16, filled ones 14.
+                    textStyle: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   onPressed: () => context.pushNamed('safetyPin'),
                   child: const Text('Set PIN'),
                 ),

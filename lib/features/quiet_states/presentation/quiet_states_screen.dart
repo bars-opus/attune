@@ -107,6 +107,13 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
     try {
       await _service.end();
       ref.invalidate(quietStateProvider);
+    } catch (_) {
+      // Settings audit: a calm line, never an uncaught error.
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Couldn't change it. Try again.")),
+        );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -143,7 +150,24 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
           Gap(Spacing.lg.h),
-          for (final kind in QuietKind.values)
+          // One card, Settings' height, room between the two (owner
+          // 2026-12-02).
+          CardInkWell(
+            margin: EdgeInsets.zero,
+            enableFeedback: false,
+            padding: const EdgeInsets.symmetric(
+              horizontal: Spacing.md,
+              vertical: Spacing.lg,
+            ),
+            child: Column(
+              children: [
+          for (final kind in QuietKind.values) ...[
+            // The app's divider between the two, the same room either side
+            // (owner 2026-12-02).
+            if (kind != QuietKind.values.first)
+              AppDivider(
+                padding: EdgeInsets.symmetric(vertical: Spacing.md.h),
+              ),
             InfoRowWidget(
               title: kind.label,
               subtitle: '',
@@ -156,8 +180,12 @@ class _QuietStatesScreenState extends ConsumerState<QuietStatesScreen> {
               onToggleChanged: (on) {
                 if (!_busy) _toggle(kind, on, state);
               },
-              showDivider: kind != QuietKind.values.last,
+              showDivider: false,
             ),
+          ],
+              ],
+            ),
+          ),
           if (state != null) ...[
             Gap(Spacing.lg.h),
             Text(

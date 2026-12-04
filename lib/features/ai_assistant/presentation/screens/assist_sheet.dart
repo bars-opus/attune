@@ -18,6 +18,7 @@
 // for why nothing else about the draft is reachable from that path.
 library;
 
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/ai_error_notice.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/assistant_notice_card.dart';
@@ -343,16 +344,17 @@ class _IdeasInputState extends State<_IdeasInput> {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         const SizedBox(height: 8),
-        TextField(
+        AppTextFormField(
           controller: widget.controller,
+          label: '',
+          semanticsLabel: 'Anything specific? (optional)',
           maxLines: 3,
-          decoration: InputDecoration(
-            hintText: 'e.g. something low-key, indoors',
-            border: const OutlineInputBorder(),
-            errorText: _overLimit
-                ? 'Keep it under $kIdeasInstructionMaxLength characters'
-                : null,
-          ),
+          keyboardType: TextInputType.multiline,
+          textInputAction: TextInputAction.newline,
+          hintText: 'e.g. something low-key, indoors',
+          errorText: _overLimit
+              ? 'Keep it under $kIdeasInstructionMaxLength characters'
+              : null,
         ),
         const SizedBox(height: 16),
         FilledButton(

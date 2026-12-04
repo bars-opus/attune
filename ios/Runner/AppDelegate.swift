@@ -20,6 +20,7 @@ import UIKit
   private var recordingHapticsChannel: FlutterMethodChannel?
   private var backupExclusionChannel: FlutterMethodChannel?
   private var ageSignalsChannel: FlutterMethodChannel?
+  private var notificationSettingsChannel: FlutterMethodChannel?
   private var switcherCover: UIView?
   // Spec 2 W8a (§6.7; F-4): attune/safety on iOS. While any Dating page is
   // open the screen's capture state is watched (recording, mirroring) and
@@ -152,6 +153,27 @@ import UIKit
     // in the listed App Store storefronts. Only a status goes back; nothing
     // is stored or sent. DeclaredAgeRange is weak-linked (OTHER_LDFLAGS
     // -weak_framework) and used only on iOS 26 and later.
+    // Settings -> Notifications (owner 2026-12-02): straight to Attune's
+    // notifications page in the phone's Settings (iOS 16+); false where it
+    // can't, and the app opens Attune's general page instead.
+    let notifChannel = FlutterMethodChannel(
+      name: "attune/notification_settings",
+      binaryMessenger: controller.binaryMessenger
+    )
+    notificationSettingsChannel = notifChannel
+    notifChannel.setMethodCallHandler { call, result in
+      guard call.method == "open" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      if #available(iOS 16.0, *),
+         let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+        UIApplication.shared.open(url, options: [:]) { opened in result(opened) }
+      } else {
+        result(false)
+      }
+    }
+
     let ageChannel = FlutterMethodChannel(
       name: "attune/age_signals",
       binaryMessenger: controller.binaryMessenger

@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'dart:async';
 
 import 'package:attune/app/documentations/legal_documentation/data/legal_documentation_data.dart';
@@ -431,6 +432,16 @@ Future<void> showTermsSheet(BuildContext context) async {
     context: context,
     document: LegalDocumentationData.termsOfService(context),
     showButtons: false,
+  );
+}
+
+/// Child Safety Standards on the Attune website, in the in-app browser
+/// (owner 2026-12-02). There is no copy in the app, so offline it says so.
+Future<void> showChildSafetyPage(BuildContext context) async {
+  if (await legalPageOpener(Uri.parse(AppConstants.childSafetyUrl))) return;
+  if (!context.mounted) return;
+  context.showErrorSnackbar(
+    "Couldn't open that page. Check your connection and try again.",
   );
 }
 

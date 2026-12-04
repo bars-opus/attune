@@ -1,4 +1,5 @@
 // lib/features/notifications/presentation/providers/notification_settings_notifier.dart
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/core/notifications/data/repositories/notification_repository_interface.dart';
 import 'notification_state.dart';
@@ -33,9 +34,17 @@ class NotificationSettingsNotifier
             settings['new_shops_nearby_enabled'] as bool? ?? true,
         chatMessagePreviewEnabled:
             settings['chat_message_preview_enabled'] as bool? ?? false,
+        // A row without the Planning columns means their defaults.
+        planningTodoRemindersEnabled:
+            settings['planning_todo_reminders'] as bool? ?? true,
+        planningGoalNudgesEnabled:
+            settings['planning_goal_nudges'] as bool? ?? false,
         isLoading: false,
       );
     } catch (e) {
+      // The real reason, in debug builds only (owner 2026-12-02): the
+      // screen says only "Couldn't load".
+      if (kDebugMode) debugPrint('[settings] notifications load failed: $e');
       state = state.copyWith(
         isLoading: false,
         error: 'Failed to load settings: $e',
@@ -73,6 +82,16 @@ class NotificationSettingsNotifier
     await _updateSetting(chatMessagePreviewEnabled: enabled);
   }
 
+  /// Planning: a morning reminder on the day a to-do is due.
+  Future<void> setPlanningTodoRemindersEnabled(bool enabled) async {
+    await _updateSetting(planningTodoRemindersEnabled: enabled);
+  }
+
+  /// Planning: at most once a week, when a goal falls behind its pace.
+  Future<void> setPlanningGoalNudgesEnabled(bool enabled) async {
+    await _updateSetting(planningGoalNudgesEnabled: enabled);
+  }
+
   /// Generic method to update settings
   Future<void> _updateSetting({
     bool? pushEnabled,
@@ -81,6 +100,8 @@ class NotificationSettingsNotifier
     bool? bookingRemindersEnabled,
     bool? newShopsNearbyEnabled,
     bool? chatMessagePreviewEnabled,
+    bool? planningTodoRemindersEnabled,
+    bool? planningGoalNudgesEnabled,
   }) async {
     final previousState = state;
     state = state.copyWith(
@@ -93,6 +114,10 @@ class NotificationSettingsNotifier
           newShopsNearbyEnabled ?? state.newShopsNearbyEnabled,
       chatMessagePreviewEnabled:
           chatMessagePreviewEnabled ?? state.chatMessagePreviewEnabled,
+      planningTodoRemindersEnabled:
+          planningTodoRemindersEnabled ?? state.planningTodoRemindersEnabled,
+      planningGoalNudgesEnabled:
+          planningGoalNudgesEnabled ?? state.planningGoalNudgesEnabled,
       isSaving: true,
       error: null,
     );
@@ -106,6 +131,8 @@ class NotificationSettingsNotifier
         bookingRemindersEnabled: bookingRemindersEnabled,
         newShopsNearbyEnabled: newShopsNearbyEnabled,
         chatMessagePreviewEnabled: chatMessagePreviewEnabled,
+        planningTodoRemindersEnabled: planningTodoRemindersEnabled,
+        planningGoalNudgesEnabled: planningGoalNudgesEnabled,
       );
 
       state = state.copyWith(isSaving: false);
@@ -126,6 +153,8 @@ class NotificationSettingsNotifier
       bookingRemindersEnabled: true,
       newShopsNearbyEnabled: true,
       chatMessagePreviewEnabled: false,
+      planningTodoRemindersEnabled: true,
+      planningGoalNudgesEnabled: false,
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/app/theme/app_theme.dart';
@@ -451,7 +453,11 @@ class ExpenseEditor extends StatefulWidget {
 }
 
 class _ExpenseEditorState extends State<ExpenseEditor> {
-  late final _label = TextEditingController(text: widget.item?.text ?? '');
+  // A mic in What for (dictation, plan 2026-12-03); none in amounts.
+  late final _label = DictationTextEditingController(
+    text: widget.item?.text ?? '',
+    maxCodePoints: 120,
+  );
   late final _amount = TextEditingController(
     text: _initialAmount(widget.item?.amountMinor),
   );
@@ -473,6 +479,9 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
 
   Future<void> _submit() async {
     if (_saving) return; // Done again while the first save is in flight
+    // Any Save (a screen reader's too, with no touch): the words heard land
+    // first.
+    _label.keepDictatedWords(DictationStopReason.submitted);
     if (!_valid) {
       setState(() => _tried = true);
       return;
@@ -573,6 +582,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
               children: [
                 AppTextFormField(
                   controller: _label,
+                  dictation: true,
                   autofocus: widget.item == null,
                   textCapitalization: TextCapitalization.sentences,
                   label: 'What for',

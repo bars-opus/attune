@@ -10,6 +10,7 @@
 // closes it, even mid-send (R-T4-6). Fix round 1: it says it is the one
 // appeal (M-5), its label is short and "Optional" with the count wraps
 // under the field (M-1), and it opens without the slide (§3.15, M-7).
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -226,8 +227,11 @@ class _AppealSheetState extends ConsumerState<_AppealSheet> {
                       style: theme.textTheme.titleSmall,
                     ),
                     const SizedBox(height: Spacing.xs),
-                    TextField(
+                    AppTextFormField(
                       key: const ValueKey('dating_appeal_text'),
+                      label: '',
+                      keyboardType: TextInputType.multiline,
+                      textInputAction: TextInputAction.newline,
                       controller: _text,
                       enabled: !_busy,
                       // R-T4-3: code points, as the server counts.
@@ -240,9 +244,6 @@ class _AppealSheetState extends ConsumerState<_AppealSheet> {
                       enableIMEPersonalizedLearning: false,
                       textCapitalization: TextCapitalization.sentences,
                       // "Optional" and the count wrap under the field.
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                      ),
                     ),
                   ],
                 ),

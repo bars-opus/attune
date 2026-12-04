@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/conflict_style_result_screen.dart
 
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -173,33 +174,19 @@ class _ConflictStyleResultScreenState
                 Text(description, style: textTheme.bodyMedium),
                 Gap(Spacing.xl.h),
                 // Limitation note
-                Container(
-                  padding: EdgeInsets.all(Spacing.md.w),
-                  decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerHighest.withValues(
-                      alpha: 0.3,
-                    ),
-                    borderRadius: BorderRadius.circular(
-                      BorderRadiusTokens.md.r,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.info_outline,
-                        size: 20,
-                        color: colorScheme.primary,
-                      ),
-                      Gap(Spacing.sm.w),
-                      Expanded(
-                        child: Text(
+                SemanticContainerWidget(
+ title: '',
+ content: '',
+ icon: Icons.info_outline,
+ backgroundColor: colorScheme.primary.withValues(alpha: 0.05),
+ borderColor: Colors.transparent,
+ iconColor: colorScheme.primary,
+ textTheme: textTheme,
+ child: Text(
                           'This reflects how you answered today. Conflict responses can change with context, power, safety, culture, and relationship dynamics.',
                           style: textTheme.bodySmall,
                         ),
-                      ),
-                    ],
-                  ),
-                ),
+),
                 Gap(Spacing.xl.h),
                 // Actions
                 ShareQuizButton(quizType: 'conflict', result: widget.result),

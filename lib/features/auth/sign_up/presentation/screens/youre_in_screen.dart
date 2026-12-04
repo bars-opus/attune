@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/documentations/user_manual/data/chat_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/dating_mode_docs.dart';
@@ -13,6 +11,7 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
+import 'package:attune/core/ui/motion/petal_bloom.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_arriving_cards.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
@@ -171,150 +170,12 @@ class YoureInScreen extends StatelessWidget {
           ),
           // Over everything, taking no taps, gone once it has bloomed.
           const Positioned.fill(
-            child: IgnorePointer(child: ExcludeSemantics(child: _Bloom())),
+            child: IgnorePointer(child: ExcludeSemantics(child: PetalBloom())),
           ),
         ],
       ),
     );
   }
-}
-
-/// A soft burst of green petals from behind the title, once: they drift
-/// out, turn a little and fade (owner 2026-11-28: calmer than confetti).
-/// Nothing with reduce motion.
-class _Bloom extends StatefulWidget {
-  const _Bloom();
-
-  @override
-  State<_Bloom> createState() => _BloomState();
-}
-
-class _BloomState extends State<_Bloom> with SingleTickerProviderStateMixin {
-  late final AnimationController _bloom = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1800),
-  );
-  late final List<_Petal> _petals;
-  bool _started = false;
-
-  @override
-  void initState() {
-    super.initState();
-    // Fixed seed: the same bloom every time (and in tests).
-    final random = math.Random(7);
-    _petals = List.generate(26, (i) {
-      final angle = -math.pi / 2 + (random.nextDouble() - 0.5) * math.pi * 1.6;
-      return _Petal(
-        angle: angle,
-        distance: 90 + random.nextDouble() * 170,
-        size: 7 + random.nextDouble() * 9,
-        spin: (random.nextDouble() - 0.5) * 4,
-        shade: random.nextInt(3),
-        delay: random.nextDouble() * 0.25,
-      );
-    });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    if (!reduceMotionOf(context)) _bloom.forward();
-  }
-
-  @override
-  void dispose() {
-    _bloom.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final shades = [
-      scheme.primary,
-      Color.lerp(scheme.primary, Colors.white, 0.35)!,
-      Color.lerp(scheme.primary, Colors.white, 0.6)!,
-    ];
-    return AnimatedBuilder(
-      animation: _bloom,
-      builder:
-          (context, _) =>
-              _bloom.value == 0 || _bloom.isCompleted
-                  ? const SizedBox.shrink()
-                  : CustomPaint(
-                    painter: _BloomPainter(
-                      t: _bloom.value,
-                      petals: _petals,
-                      shades: shades,
-                    ),
-                  ),
-    );
-  }
-}
-
-class _Petal {
-  const _Petal({
-    required this.angle,
-    required this.distance,
-    required this.size,
-    required this.spin,
-    required this.shade,
-    required this.delay,
-  });
-
-  final double angle;
-  final double distance;
-  final double size;
-  final double spin;
-  final int shade;
-  final double delay;
-}
-
-class _BloomPainter extends CustomPainter {
-  _BloomPainter({required this.t, required this.petals, required this.shades});
-
-  final double t;
-  final List<_Petal> petals;
-  final List<Color> shades;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Behind the title, near the top of the screen.
-    final origin = Offset(size.width / 2, size.height * 0.22);
-    for (final petal in petals) {
-      final local = ((t - petal.delay) / (1 - petal.delay)).clamp(0.0, 1.0);
-      if (local == 0) continue;
-      final travel = Curves.easeOutCubic.transform(local);
-      // A little fall after the burst.
-      final fall = 40 * local * local;
-      final at =
-          origin +
-          Offset(math.cos(petal.angle), math.sin(petal.angle)) *
-              (petal.distance * travel) +
-          Offset(0, fall);
-      final fade = local < 0.6 ? 1.0 : 1 - (local - 0.6) / 0.4;
-      final paint =
-          Paint()..color = shades[petal.shade].withValues(alpha: 0.85 * fade);
-      canvas
-        ..save()
-        ..translate(at.dx, at.dy)
-        ..rotate(petal.angle + petal.spin * local)
-        ..drawOval(
-          Rect.fromCenter(
-            center: Offset.zero,
-            width: petal.size,
-            height: petal.size * 0.55,
-          ),
-          paint,
-        )
-        ..restore();
-    }
-  }
-
-  @override
-  bool shouldRepaint(_BloomPainter old) => old.t != t;
 }
 
 /// The path's three tools as a small bento (owner 2026-11-28: not a list,

@@ -109,7 +109,7 @@ class _CouplesJournalRow extends ConsumerWidget {
         if (latest != null)
           planningRowDate(latest.entry.lastActivityAt, DateTime.now()),
       ]),
-      icon: Icons.checklist_outlined,
+      icon: Icons.people_alt_rounded,
       iconColor: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
       subTitleMaxLines: 1,
       titleMaxLines: 1,

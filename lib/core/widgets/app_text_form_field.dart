@@ -3,6 +3,17 @@ import 'dart:async';
 import 'package:debounce_throttle/debounce_throttle.dart';
 import 'package:flutter/services.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/dictation/dictation_machine.dart'
+    show DictationStopReason;
+import 'package:attune/core/dictation/dictation_providers.dart'
+    show dictationMicPendingProvider;
+import 'package:attune/core/dictation/dictation_session.dart'
+    show dictationMicShownProvider;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
+import 'package:attune/core/dictation/widgets/dictation_field_mic.dart'
+    show DictationFieldMic, followDictatedWords;
+import 'package:flutter_riverpod/flutter_riverpod.dart'
+    show Consumer, UncontrolledProviderScope;
 
 /// A comprehensive, production-ready text input field component with extensive customization.
 ///
@@ -292,6 +303,40 @@ class AppTextFormField extends StatefulWidget {
   /// [FormTokens.defaultFieldBorderWidth]. Focused is unchanged.
   final double? restingBorderWidth;
 
+  /// Whether the keyboard may learn from what is typed. Off for private
+  /// answers (Dating, reports).
+  final bool enableIMEPersonalizedLearning;
+
+  /// The direction of what is typed (and of the hint), for content that
+  /// reads left to right in every language, such as a phone number. Null:
+  /// the screen's direction.
+  final TextDirection? textDirection;
+
+  /// Fixed words before the input, such as "I noticed you ".
+  final String? prefixText;
+
+  /// A count under the field, drawn as the field's own counter and not read
+  /// out on every key press (unlike [buildCounter]).
+  final String? counterText;
+
+  /// How many lines [helperText] may take.
+  final int? helperMaxLines;
+
+  /// The field's name to a screen reader; [label], when shown, is then only
+  /// seen, and tapping it focuses the field. Null: as before.
+  final String? semanticsLabel;
+
+  /// Grows with large text, a counter or a helper instead of keeping the
+  /// fixed single-line height.
+  final bool fitContent;
+
+  /// Adds a trailing mic that turns speech into text in place (dictation,
+  /// plan 2026-12-03). Pass a [DictationTextEditingController] (or no
+  /// controller: the field then owns one). Shown only under a ProviderScope
+  /// while the `dictation` flag is on, on a phone; otherwise nothing
+  /// changes. Off (the default): the field is exactly as before.
+  final bool dictation;
+
   /// Creates a comprehensive text form field with extensive customization.
   ///
   /// [label] is required. All other parameters have sensible defaults following
@@ -340,7 +385,21 @@ class AppTextFormField extends StatefulWidget {
     this.labelPadding,
     this.labelColor,
     this.showErrorIcon = false,
-  });
+    this.enableIMEPersonalizedLearning = true,
+    this.textDirection,
+    this.prefixText,
+    this.counterText,
+    this.helperMaxLines,
+    this.semanticsLabel,
+    this.fitContent = false,
+    this.dictation = false,
+  }) : assert(
+         !dictation ||
+             controller == null ||
+             controller is DictationTextEditingController,
+         'dictation needs a DictationTextEditingController',
+       ),
+       assert(!dictation || !obscureText, 'never dictate into a secret');
 
   @override
   State<AppTextFormField> createState() => _AppTextFormFieldState();
@@ -399,11 +458,72 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   StreamSubscription<String>? _debouncerSub;
   bool _hasChanged = false;
 
+  // Dictation (only with `dictation: true`): the controller it is wired to,
+  // and the field's own scroll, so words past the edge stay in view.
+  DictationTextEditingController? _wired;
+  ScrollController? _dictationScroll;
+
+  DictationTextEditingController? get _dictationController {
+    final c = _controller;
+    return widget.dictation && c is DictationTextEditingController ? c : null;
+  }
+
+  void _wireDictation() {
+    final c = _dictationController;
+    if (identical(c, _wired)) {
+      c?.dictationFocusNode = _effectiveFocusNode;
+      _passLimits(c);
+      return;
+    }
+    _unwireDictation();
+    if (c == null) return;
+    _wired = c;
+    c.dictationFocusNode = _effectiveFocusNode;
+    c.onDictationCommitted = _handleChanged;
+    c.addListener(_keepWordsInView);
+    _passLimits(c);
+  }
+
+  // Dictated words keep to the field's maxLength and formatters.
+  void _passLimits(DictationTextEditingController? c) {
+    if (c == null) return;
+    c.fieldMaxLength = widget.maxLength;
+    c.inputFormatters = widget.inputFormatters;
+  }
+
+  void _unwireDictation() {
+    final c = _wired;
+    _wired = null;
+    if (c == null) return;
+    c.removeListener(_keepWordsInView);
+    if (c.onDictationCommitted == _handleChanged) c.onDictationCommitted = null;
+    if (c.dictationFocusNode == _effectiveFocusNode) c.dictationFocusNode = null;
+    c.fieldMaxLength = null;
+    c.inputFormatters = null;
+  }
+
+  // The caret sits before the words being heard, so the field wouldn't
+  // scroll to them by itself: follow them while they grow at the end.
+  void _keepWordsInView() {
+    final c = _wired;
+    final s = _dictationScroll;
+    if (c == null || s == null) return;
+    followDictatedWords(context, c, s);
+  }
+
   @override
   void initState() {
     super.initState();
     _ownsController = widget.controller == null;
-    _controller = widget.controller ?? TextEditingController();
+    _controller =
+        widget.controller ??
+        (widget.dictation
+            ? DictationTextEditingController()
+            : TextEditingController());
+    if (widget.dictation) {
+      _dictationScroll = ScrollController();
+      _wireDictation();
+    }
 
     if (widget.debounceDuration != null && widget.onDebouncedChanged != null) {
       _debouncer = Debouncer<String>(
@@ -424,9 +544,14 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
     super.didUpdateWidget(oldWidget);
 
     if (widget.controller != oldWidget.controller) {
+      if (widget.dictation || oldWidget.dictation) _unwireDictation();
       if (_ownsController) _controller.dispose();
       _ownsController = widget.controller == null;
-      _controller = widget.controller ?? TextEditingController();
+      _controller =
+          widget.controller ??
+          (widget.dictation
+              ? DictationTextEditingController()
+              : TextEditingController());
       _hasChanged = false;
     }
 
@@ -437,10 +562,17 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       oldNode?.removeListener(_onFocusChange);
       newNode.addListener(_onFocusChange);
     }
+
+    if (widget.dictation || oldWidget.dictation) {
+      if (widget.dictation) _dictationScroll ??= ScrollController();
+      _wireDictation();
+    }
   }
 
   @override
   void dispose() {
+    _unwireDictation();
+    _dictationScroll?.dispose();
     _effectiveFocusNode.removeListener(_onFocusChange);
     _ownedFocusNode?.dispose();
     _debouncerSub?.cancel();
@@ -450,6 +582,9 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   }
 
   void _onFocusChange() {
+    // Leaving the field keeps the words heard so far, before any save on
+    // focus loss reads the text.
+    if (!_effectiveFocusNode.hasFocus) _dictationController?.keepDictatedWords();
     if (!_effectiveFocusNode.hasFocus &&
         _hasChanged &&
         widget.onDebouncedChanged != null) {
@@ -488,25 +623,40 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
           if (widget.label.isNotEmpty) ...[
             Padding(
               padding: widget.labelPadding ?? EdgeInsets.zero,
-              child: Text(
-                widget.label,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: widget.labelColor ?? colorScheme.onSurface,
-                  fontSize:
-                      widget.labelFontSize ??
-                      (widget.isSmall ? 12.safeSp : 14.safeSp),
+              child: _buildLabel(
+                Text(
+                  widget.label,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: widget.labelColor ?? colorScheme.onSurface,
+                    fontSize:
+                        widget.labelFontSize ??
+                        (widget.isSmall ? 12.safeSp : 14.safeSp),
+                  ),
                 ),
               ),
             ),
             Gap(Spacing.xs.safeH),
           ],
 
-          _buildField(theme, colorScheme, isDark, errorText),
+          _buildDictationAware(theme, colorScheme, isDark, errorText),
         ],
       ),
     );
   }
+
+  // With a semanticsLabel the name is the field's own; the line above it is
+  // only seen, and a tap on it focuses the field.
+  Widget _buildLabel(Widget label) =>
+      widget.semanticsLabel == null
+          ? label
+          : ExcludeSemantics(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.enabled ? _effectiveFocusNode.requestFocus : null,
+              child: label,
+            ),
+          );
 
   // Always wrapped in a SizedBox, even when _calculateHeight() returns null
   // (multi-line). A bare multi-line TextFormField exposes its own internal
@@ -514,12 +664,73 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   // on there being a single scrollable on the screen — the SizedBox keeps
   // that contained. Multi-line height is still content-driven, because a
   // null height imposes no constraint.
-  Widget _buildField(
+  // Dictation off, or no ProviderScope above: exactly the plain field. On:
+  // the field follows the flag and its controller (words painted, the hint
+  // stepping aside, the mic's state).
+  Widget _buildDictationAware(
     ThemeData theme,
     ColorScheme colorScheme,
     bool isDark,
     String? errorText,
   ) {
+    final mic = _dictationController;
+    if (mic == null ||
+        context
+                .getElementForInheritedWidgetOfExactType<
+                  UncontrolledProviderScope
+                >() ==
+            null) {
+      return _buildField(theme, colorScheme, isDark, errorText);
+    }
+    return Consumer(
+      builder: (context, ref, _) {
+        final shown = ref.watch(dictationMicShownProvider);
+        // The flag's first read: keep the mic's place, so it fades in
+        // without moving the text.
+        final pending = !shown && ref.watch(dictationMicPendingProvider);
+        return ListenableBuilder(
+          listenable: mic,
+          builder:
+              (context, _) => _buildField(
+                theme,
+                colorScheme,
+                isDark,
+                errorText,
+                mic: shown ? mic : null,
+                reserveMic: pending,
+              ),
+        );
+      },
+    );
+  }
+
+  /// The mic (or, while the flag is first read, its empty place); it fades
+  /// in within the same 48dp.
+  Widget _micSuffix(DictationTextEditingController? mic) {
+    final button = DictationFieldMic(
+      target: mic,
+      enabled: widget.enabled && !widget.readOnly,
+    );
+    final other = widget.suffixIcon;
+    if (other == null) return button;
+    return Row(mainAxisSize: MainAxisSize.min, children: [button, other]);
+  }
+
+  // The mic is 48dp: a compact single-line field grows to hold it.
+  double? _dictationHeight() {
+    final h = _calculateHeight();
+    if (h == null || h >= kMinInteractiveDimension) return h;
+    return kMinInteractiveDimension;
+  }
+
+  Widget _buildField(
+    ThemeData theme,
+    ColorScheme colorScheme,
+    bool isDark,
+    String? errorText, {
+    DictationTextEditingController? mic,
+    bool reserveMic = false,
+  }) {
     final field = TextFormField(
       controller: _controller,
       focusNode: _effectiveFocusNode,
@@ -531,13 +742,37 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       obscureText: widget.obscureText,
       autocorrect: widget.autocorrect,
       enableSuggestions: widget.enableSuggestions,
+      enableIMEPersonalizedLearning: widget.enableIMEPersonalizedLearning,
+      textDirection: widget.textDirection,
       maxLines: widget.maxLines,
       minLines: widget.minLines,
       maxLength: widget.maxLength,
       validator: widget.validator,
       onChanged: _handleChanged,
-      onFieldSubmitted: widget.onFieldSubmitted,
-      onTap: widget.onTap,
+      onFieldSubmitted:
+          mic == null
+              ? widget.onFieldSubmitted
+              : (_) {
+                mic.keepDictatedWords(DictationStopReason.submitted);
+                widget.onFieldSubmitted?.call(mic.text);
+              },
+      onTap:
+          mic == null
+              ? widget.onTap
+              : () {
+                mic.onTapInsideWhileDictating();
+                widget.onTap?.call();
+              },
+      // Any touch elsewhere keeps the words, before a button reads the text.
+      onTapOutside:
+          mic != null && mic.isDictating
+              ? mic.onTapOutsideWhileDictating
+              : null,
+      // The caret sits before words still being heard: hidden until they land.
+      showCursor: mic != null && mic.dictationPreview.isNotEmpty ? false : null,
+      // The same controller whether or not the mic shows (no scroll reset
+      // when it appears).
+      scrollController: widget.dictation ? _dictationScroll : null,
       readOnly: widget.readOnly,
       enabled: widget.enabled,
       inputFormatters: widget.inputFormatters,
@@ -547,7 +782,14 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         fontSize: 14.safeSp,
       ),
       decoration: InputDecoration(
-        hintText: widget.hintText,
+        hintText:
+            mic == null
+                ? widget.hintText
+                : mic.hintWhileDictating(widget.hintText),
+        hintTextDirection: widget.textDirection,
+        prefixText: widget.prefixText,
+        counterText: widget.counterText,
+        helperMaxLines: widget.helperMaxLines,
         alignLabelWithHint: true,
         hintStyle: theme.textTheme.bodyMedium?.copyWith(
           color: colorScheme.onSurface.withValues(alpha: 0.4),
@@ -561,7 +803,8 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
                   color: colorScheme.onSurface.withValues(alpha: 0.5),
                 )
                 : null,
-        suffixIcon: widget.suffixIcon,
+        suffixIcon:
+            mic != null || reserveMic ? _micSuffix(mic) : widget.suffixIcon,
         suffixText: widget.suffixText,
         helperText: widget.helperText,
         helperStyle: theme.textTheme.bodySmall?.copyWith(fontSize: 12.safeSp),
@@ -628,7 +871,21 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       ),
     );
 
-    return SizedBox(height: _calculateHeight(), child: field);
+    final named =
+        widget.semanticsLabel == null
+            ? field
+            : Semantics(label: widget.semanticsLabel, child: field);
+    if (widget.fitContent) {
+      return ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: named,
+      );
+    }
+    return SizedBox(
+      height:
+          mic != null || reserveMic ? _dictationHeight() : _calculateHeight(),
+      child: named,
+    );
   }
 
   double? _calculateHeight() {

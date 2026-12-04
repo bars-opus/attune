@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:io';
 
+import 'package:attune/core/services/media/microphone_claim.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -49,10 +50,12 @@ class VoiceRecordingException implements Exception {
 /// (`lib/features/chat/presentation/screens/chat_screen.dart:57`:
 /// `final _imagePicker = ImagePickerService();`).
 class VoiceRecorderService {
-  VoiceRecorderService({AudioRecorder? recorder})
-    : _recorder = recorder ?? AudioRecorder();
+  VoiceRecorderService({AudioRecorder? recorder, MicrophoneClaim? claim})
+    : _recorder = recorder ?? AudioRecorder(),
+      _claim = claim ?? MicrophoneClaim.instance;
 
   final AudioRecorder _recorder;
+  final MicrophoneClaim _claim;
 
   static const Duration maxDuration = Duration(minutes: 5);
   static const Duration minDuration = Duration(milliseconds: 500);
@@ -110,6 +113,10 @@ class VoiceRecorderService {
   }
 
   Future<void> start() async {
+    // One microphone at a time (dictation plan 2026-12-03, Decision 8):
+    // speech_to_text's iOS stop deactivates the shared audio session and
+    // would cut a voice message.
+    await _claim.claimForVoiceMessage();
     _readings.clear();
     currentLevel.value = 0.0;
     _startedAt = DateTime.now();
@@ -117,7 +124,15 @@ class VoiceRecorderService {
     _pausedAt = null;
     _completedRecording = null;
 
-    final dir = await getTemporaryDirectory();
+    final Directory dir;
+    try {
+      dir = await getTemporaryDirectory();
+    } catch (_) {
+      // Never hold the microphone past a failed start (dictation would be
+      // refused until dispose).
+      _claim.release(MicrophoneUse.voiceMessage);
+      rethrow;
+    }
     _currentPath = p.join(
       dir.path,
       'voice_${DateTime.now().microsecondsSinceEpoch}.m4a',
@@ -133,6 +148,7 @@ class VoiceRecorderService {
         path: _currentPath!,
       );
     } catch (error) {
+      _claim.release(MicrophoneUse.voiceMessage);
       throw const VoiceRecordingException('recording_start_failed');
     }
 
@@ -319,6 +335,7 @@ class VoiceRecorderService {
   /// max-duration auto-stop path — callers are responsible for latching
   /// the result into [_completedRecording] as appropriate.
   Future<VoiceRecording> _performStop() async {
+    _claim.release(MicrophoneUse.voiceMessage);
     _maxDurationTimer?.cancel();
     _maxDurationTimer = null;
     await _amplitudeSubscription?.cancel();
@@ -354,6 +371,7 @@ class VoiceRecorderService {
   }
 
   Future<void> cancel() async {
+    _claim.release(MicrophoneUse.voiceMessage);
     _maxDurationTimer?.cancel();
     _maxDurationTimer = null;
     await _amplitudeSubscription?.cancel();
@@ -387,6 +405,7 @@ class VoiceRecorderService {
   }
 
   void dispose() {
+    _claim.release(MicrophoneUse.voiceMessage);
     _maxDurationTimer?.cancel();
     _maxDurationTimer = null;
     unawaited(_amplitudeSubscription?.cancel());

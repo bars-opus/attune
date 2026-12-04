@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/attachment_quiz_screen.dart
 
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/features/quiz/data/attachment_questions.dart';
 import 'package:attune/features/quiz/data/local/quiz_progress_store.dart';
 import 'package:attune/features/quiz/domain/models/attachment_result.dart';
@@ -214,31 +215,17 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
     }
   }
 
-  void _showExitConfirmation() {
-    showDialog(
+  Future<void> _showExitConfirmation() async {
+    final exit = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Exit quiz?'),
-            content: const Text(
-              'Your progress will be saved. You can continue later.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () {
-                  _saveProgress();
-                  Navigator.pop(context); // Close dialog
-                  Navigator.pop(context); // Exit quiz
-                },
-                child: const Text('Exit'),
-              ),
-            ],
-          ),
+      type: ConfirmationType.info,
+      title: 'Exit quiz?',
+      message: 'Your progress will be saved. You can continue later.',
+      confirmText: 'Exit',
     );
+    if (!exit || !mounted) return;
+    _saveProgress();
+    Navigator.pop(context);
   }
 
   Future<void> _submitQuiz() async {

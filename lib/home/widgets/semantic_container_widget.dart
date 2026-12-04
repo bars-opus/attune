@@ -110,6 +110,10 @@ class SemanticContainerWidget extends StatelessWidget {
   final IconData? icon;
   final IconData? prefixIcon;
 
+  /// Shown in [icon]'s place, for a lead an icon can't be, such as a
+  /// country's flag (owner 2026-12-02). Null: [icon], as before.
+  final Widget? leading;
+
   /// Title text displayed prominently at the top of the container.
   ///
   /// Should be short and descriptive (e.g., "Note", "Warning", "Documentation").
@@ -157,6 +161,7 @@ class SemanticContainerWidget extends StatelessWidget {
     this.icon,
     this.isSkeleton = false,
     this.prefixIcon,
+    this.leading,
     required this.title,
     required this.backgroundColor,
     required this.borderColor,
@@ -186,7 +191,7 @@ class SemanticContainerWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           //  Semantic icon if(icon != null)
-          Icon(icon, size: IconSizes.md.r, color: iconColor),
+          leading ?? Icon(icon, size: IconSizes.md.r, color: iconColor),
           // Gap between icon and title
           // Gap(Spacing.sm.w),
           // Container(color: iconColor, width: .3.w, height: 30.h),

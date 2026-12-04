@@ -207,9 +207,10 @@ class FormTokens {
   static const double defaultFieldHeight = 70.0;
   static const double compactFieldHeight = 45.0;
   static const double defaultFieldRadius = 10.0;
-  static const double defaultFieldBorderWidth = 0.5;
+  // 1 and 50% (owner 2026-12-02): 0.5 at 30% didn't show on a white card.
+  static const double defaultFieldBorderWidth = 1.0;
   static const double focusedFieldBorderWidth = 2.0;
-  static const double fieldBorderOpacity = 0.3;
+  static const double fieldBorderOpacity = 0.5;
   static const double disabledFieldBorderOpacity = 0.1;
   static const double darkFieldFillOpacity = 0.5;
 }

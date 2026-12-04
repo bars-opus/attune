@@ -3,6 +3,8 @@
 // to your story" and no partner ring, and says the read failed, with Retry.
 import 'dart:async';
 
+import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart'
+    show chatConnectivityProvider;
 import 'package:attune/features/stories/data/story_ring_last_known_store.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:clock/clock.dart';
@@ -188,9 +190,10 @@ void main() {
     );
     await tester.pump();
     expect(
-      find.text("Showing your last stories. Couldn't refresh."),
+      find.text("Couldn't refresh your stories"),
       findsOneWidget,
     );
+    expect(find.text('Showing the last ones this phone saw.'), findsOneWidget);
     expect(find.byKey(const ValueKey('story-ring-partner')), findsOneWidget);
     gateway
       ..summaryError = null
@@ -207,7 +210,45 @@ void main() {
     final gateway = RingGateway()..summaryError = StateError('offline');
     await pumpRings(tester, gateway);
     await tester.pump();
-    expect(find.text("Couldn't load stories."), findsOneWidget);
+    expect(find.text("Couldn't load your stories"), findsOneWidget);
     expect(find.text('Retry'), findsOneWidget);
+  });
+
+  // Owner 2026-12-01: offline is said so, and it loads by itself on return.
+  testWidgets('offline: says so; back online it retries', (tester) async {
+    final online = StreamController<bool>();
+    addTearDown(online.close);
+    final gateway = RingGateway()..summaryError = StateError('offline');
+    await pumpRings(
+      tester,
+      gateway,
+      overrides: [
+        chatConnectivityProvider.overrideWith((ref) => online.stream),
+      ],
+    );
+    online.add(false);
+    await tester.pump();
+    await tester.pump();
+    expect(find.text("You're offline"), findsOneWidget);
+    expect(find.text("They'll load when you're back online."), findsOneWidget);
+    // One line: Retry beside the words, not under them.
+    expect(
+      tester.getTopLeft(find.text('Retry')).dy,
+      lessThan(
+        tester
+            .getBottomLeft(find.text("They'll load when you're back online."))
+            .dy,
+      ),
+    );
+    gateway
+      ..summaryError = null
+      ..summary = [ringRow()];
+    final before = gateway.summaryCalls;
+    online.add(true);
+    await tester.pump();
+    await tester.pump();
+    await tester.pump();
+    expect(gateway.summaryCalls, before + 1);
+    expect(find.text('Retry'), findsNothing);
   });
 }

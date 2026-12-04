@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/conflict_toolkit/data/toolkit_texts.dart';
 import 'package:attune/features/conflict_toolkit/presentation/toolkit_overflow.dart';
@@ -87,12 +88,10 @@ class _PauseChoices extends StatelessWidget {
     return Column(
       children: [
         for (final entry in kPauseTexts.entries)
-          RadioListTile<int>(
-            contentPadding: EdgeInsets.zero,
-            value: entry.key,
-            groupValue: value,
-            onChanged: (v) => onChanged(v ?? 1),
-            title: Text(entry.value),
+          AppChoiceCard(
+            label: entry.value,
+            selected: value == entry.key,
+            onTap: () => onChanged(entry.key),
           ),
       ],
     );

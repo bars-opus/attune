@@ -97,9 +97,6 @@ class _GlassGalleryState extends State<GlassGallery> {
                   const SizedBox(height: 28),
                   Center(
                     child: GestureDetector(
-                      onTap: () => setState(
-                        () => LiquidGlassShader.debugCoordinates = !LiquidGlassShader.debugCoordinates,
-                      ),
                       onLongPress: widget.onToggleTheme,
                       child: const LiquidGlass(
                         padding: EdgeInsets.symmetric(horizontal: 28, vertical: 16),
@@ -157,7 +154,6 @@ class _GlassGalleryState extends State<GlassGallery> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: LiquidGlass(
-                      refraction: 16,
                       child: SizedBox(
                         height: 62,
                         child: LiquidLensRow(

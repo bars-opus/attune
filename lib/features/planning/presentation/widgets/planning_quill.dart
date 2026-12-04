@@ -1,4 +1,6 @@
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/dictation/dictation_config.dart' show kDictationProvisionalAlpha;
+import 'package:attune/core/dictation/quill_dictation_target.dart' show kDictationProvisionalToken;
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
@@ -20,6 +22,8 @@ Widget planningQuillScope(BuildContext context, Widget child) => Localizations.o
 QuillEditorConfig planningQuillEditorConfig(BuildContext context,
     {String? placeholder, bool expands = false, bool editable = false}) {
   final brightness = Theme.of(context).brightness;
+  // Dictation's provisional words: the text colour, faded (calm, not a tint).
+  final provisional = Theme.of(context).colorScheme.onSurface.withValues(alpha: kDictationProvisionalAlpha);
   return QuillEditorConfig(
     placeholder: placeholder,
     expands: expands,
@@ -29,13 +33,18 @@ QuillEditorConfig planningQuillEditorConfig(BuildContext context,
     // The named sizes, as the size menu shows them (Quill's own were 10 /
     // 18 / 22 around a 16 normal).
     customStyles: DefaultStyles(
-      palette: planningHighlightPalette(brightness),
+      // The provisional token is in the palette too: Quill resolves every
+      // colour value there first (an unknown one would throw).
+      palette: {...planningHighlightPalette(brightness), kDictationProvisionalToken: provisional},
       sizeSmall: TextStyle(fontSize: planningTextSizes['small']),
       sizeLarge: TextStyle(fontSize: planningTextSizes['large']),
       sizeHuge: TextStyle(fontSize: planningTextSizes['huge']),
     ),
     customStyleBuilder: (attribute) => attribute.key == Attribute.color.key && attribute.value is String
-        ? TextStyle(color: planningTextTone(attribute.value as String, brightness))
+        ? TextStyle(
+            color: attribute.value == kDictationProvisionalToken
+                ? provisional
+                : planningTextTone(attribute.value as String, brightness))
         : const TextStyle(),
   );
 }

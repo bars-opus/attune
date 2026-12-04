@@ -8,11 +8,14 @@ import 'package:attune/core/notes/note_date_sections.dart';
 import 'package:attune/core/notes/note_section.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
-import 'package:attune/features/reflection_journal/data/journal_prompts.dart';
+import 'package:attune/core/flags/journal_onboarding_flag.dart';
 import 'package:attune/features/reflection_journal/data/models/journal_note.dart';
+import 'package:attune/features/reflection_journal/presentation/providers/journal_onboarding_providers.dart';
 import 'package:attune/features/reflection_journal/presentation/providers/reflection_journal_providers.dart';
 import 'package:attune/features/reflection_journal/presentation/screens/journal_entry_screen.dart';
+import 'package:attune/features/reflection_journal/presentation/screens/journal_purpose_screen.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_entry_row.dart';
+import 'package:attune/features/reflection_journal/presentation/widgets/journal_starting_point_card.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_support_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -29,9 +32,28 @@ class _ReflectionJournalScreenState
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
+  /// Journal onboarding Spec 3: the first-run question is on screen. Held
+  /// while this route leaves, so the leaving page never turns into the
+  /// journal on its way out.
+  bool _asking = false;
+
+  /// The account this visit has already shown its journal to (fix round 1,
+  /// I-1): once the journal is decided, the question never replaces it in
+  /// the same visit (deleting the last entry, an Undo).
+  String? _settledFor;
+
   @override
   void initState() {
     super.initState();
+    // Fix round 1 (I-1): a journal read with entries in it is never asked
+    // about, now or later (deleting the last entry included).
+    ref.listenManual(journalListProvider, (_, next) {
+      final page = next.valueOrNull;
+      if (next.isLoading || page == null) return;
+      if (page.pinned.isNotEmpty || page.entries.isNotEmpty) {
+        ref.read(journalPurposeProvider.notifier).markHadEntries();
+      }
+    }, fireImmediately: true);
     _tabController = TabController(length: 2, vsync: this);
   }
 
@@ -43,6 +65,30 @@ class _ReflectionJournalScreenState
 
   @override
   Widget build(BuildContext context) {
+    // Journal onboarding Spec 3: the first open (flag on, this account not
+    // asked yet, no entries) asks what the journal is for, in its place.
+    final firstRun = ref.watch(journalFirstRunProvider);
+    if (firstRun == false) _settledFor = ref.read(journalAccountProvider);
+    final ask =
+        firstRun == true && _settledFor != ref.read(journalAccountProvider);
+    if (ask || _asking) {
+      // Only on the route on top: never under an entry, never while leaving.
+      final current = ModalRoute.of(context)?.isCurrent ?? true;
+      if (current) _asking = ask;
+    }
+    if (_asking) {
+      return _crossFade(JournalPurposeScreen(
+        key: const ValueKey('journal-purpose'),
+        // Final review M-7: "not now" keeps nothing; the journal shows for
+        // the rest of this visit (I-1's hold), and the next open asks.
+        onNotNow:
+            () => setState(() {
+              _settledFor = ref.read(journalAccountProvider);
+              _asking = false;
+            }),
+      ));
+    }
+
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final docs = ReflectionJournalDocs();
@@ -56,7 +102,8 @@ class _ReflectionJournalScreenState
       ),
     ];
 
-    return Scaffold(
+    return _crossFade(Scaffold(
+      key: const ValueKey('journal'),
       backgroundColor: colorScheme.neutral,
       appBar: CircleAppBar(
         centerTitle: false,
@@ -97,7 +144,9 @@ class _ReflectionJournalScreenState
         scrollable: false,
         showContent: true,
       ),
-      floatingActionButton: Tooltip(
+      // Fix round 1 (M-2): no new entry until it is known whether the
+      // first-run question comes first.
+      floatingActionButton: firstRun == null ? null : Tooltip(
         message: 'New entry',
         child: AppFab(
           icon: Icons.edit_outlined,
@@ -105,14 +154,29 @@ class _ReflectionJournalScreenState
           onPressed: () => openNewJournalEntry(context, ref),
         ),
       ),
-    );
+    ));
   }
+
+  /// The purpose question and the journal cross-fade into each other
+  /// (owner 2026-12-04); a plain swap under reduce motion.
+  Widget _crossFade(Widget page) => AnimatedSwitcher(
+    duration:
+        MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : journalPurposeCrossFade,
+    child: page,
+  );
 }
+
+/// How long the purpose question takes to fade into the journal.
+const journalPurposeCrossFade = Duration(milliseconds: 300);
 
 /// Creates an entry and opens it, ready to write. The list refreshes when
 /// it closes (an empty one is discarded there).
 Future<void> openNewJournalEntry(BuildContext context, WidgetRef ref) async {
-  final prompt = randomJournalPrompt();
+  // Journal onboarding Spec 3: the first entry's prompt fits the journal's
+  // purpose; otherwise (and with the flag off) today's random prompt.
+  final prompt = newJournalEntryPrompt(ref);
   try {
     final d = await ref.read(reflectionJournalRepositoryProvider).createEntryV2(promptUsed: prompt);
     if (!context.mounted) return;
@@ -146,6 +210,11 @@ class _EntriesTab extends ConsumerWidget {
       ),
       data: (s) {
         if (s.pinned.isEmpty && s.entries.isEmpty) {
+          // Journal onboarding Spec 3: while it isn't known whether the
+          // first-run question comes first, the empty state waits.
+          if (ref.watch(journalFirstRunProvider) == null) {
+            return const PlanningEntriesSkeleton(label: 'Loading entries');
+          }
           return EmptyStateWidget(
             icon: Icons.book_outlined,
             title: 'Your journal is empty',
@@ -224,11 +293,21 @@ class _PatternsTab extends ConsumerWidget {
       },
       data: (patterns) {
         if (patterns.status == 'insufficient_evidence') {
-          return EmptyStateWidget(
+          final empty = EmptyStateWidget(
             icon: Icons.pattern,
             title: 'Not enough entries yet',
             subtitle:
                 'Once you\'ve written a few entries, patterns across them will show up here.',
+          );
+          // Journal onboarding Spec 3: "Where you're starting" above it.
+          if (!ref.watch(journalOnboardingOnProvider)) return empty;
+          return ListView(
+            // Room for the new-entry button, as the Entries list has.
+            padding: AppContentWidth.padded(
+              context,
+              EdgeInsets.fromLTRB(Spacing.md.w, Spacing.md.w, Spacing.md.w, 96),
+            ),
+            children: [const JournalStartingPointCard(), empty],
           );
         }
         // Spec 1 W9c: the newest entry read as a crisis: support, no

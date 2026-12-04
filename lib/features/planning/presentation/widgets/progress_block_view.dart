@@ -1,3 +1,5 @@
+import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
+import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -361,7 +363,8 @@ class _AmountDialog extends StatefulWidget {
 
 class _AmountDialogState extends State<_AmountDialog> {
   final _amount = TextEditingController();
-  final _note = TextEditingController();
+  // A mic in the note (dictation, plan 2026-12-03); none in the amount.
+  final _note = DictationTextEditingController(maxCodePoints: 120);
 
   @override
   void dispose() {
@@ -382,6 +385,8 @@ class _AmountDialogState extends State<_AmountDialog> {
     final parsed = _parsed;
     final valid = parsed != null && parsed > 0;
     return AlertDialog(
+      // At large text the fields scroll instead of overflowing.
+      scrollable: true,
       title: Text(widget.title),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         AppTextFormField(
@@ -399,6 +404,7 @@ class _AmountDialogState extends State<_AmountDialog> {
         if (widget.withNote)
           AppTextFormField(
             controller: _note,
+            dictation: true,
             label: 'Note (optional)',
             hintText: 'Birthday money',
             textInputAction: TextInputAction.done,
@@ -409,10 +415,15 @@ class _AmountDialogState extends State<_AmountDialog> {
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
         FilledButton(
           onPressed: valid
-              ? () => Navigator.pop(context, <String, dynamic>{
+              ? () {
+                  // Any Add (a screen reader's too, with no touch): the words
+                  // heard land first.
+                  _note.keepDictatedWords(DictationStopReason.submitted);
+                  Navigator.pop(context, <String, dynamic>{
                     'amount_minor': _parsed,
                     if (_note.text.trim().isNotEmpty) 'label': _note.text.trim(),
-                  })
+                  });
+                }
               : null,
           child: Text(widget.action),
         ),

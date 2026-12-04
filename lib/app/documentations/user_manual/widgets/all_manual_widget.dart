@@ -8,6 +8,7 @@ import 'package:attune/app/documentations/user_manual/data/documentation_flags.d
 import 'package:attune/app/documentations/user_manual/data/documentation_groups.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/widgets/drawer_section.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -29,9 +30,14 @@ class DocumentationScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        actions: [AppTextButton()],
+        // The sheets' white pill (owner 2026-12-02).
+        actions: const [PillTextButton()],
       ),
-      body: const DocumentationList(),
+      // Room under Done (owner 2026-12-02).
+      body: const Padding(
+        padding: EdgeInsets.only(top: Spacing.md),
+        child: DocumentationList(),
+      ),
     );
   }
 }
@@ -200,14 +206,14 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                                     _open.contains(g) ? _open.remove(g) : _open.add(g);
                                   }),
                         ),
-                        // The section's guides in one white card, round
-                        // corners of 30 (owner 2026-11-28); it unrolls
+                        // The section's guides in one white card, with
+                        // Settings' corners (owner 2026-12-02); it unrolls
                         // under the heading as one piece.
                         rows: [
                           CardInkWell(
                             margin: EdgeInsets.zero,
                             elevation: 0.5,
-                            borderRadius: BorderRadiusTokens.floatingNavAll,
+                            borderRadius: BorderRadiusTokens.lgAll,
                             borderColor: Colors.transparent,
                             color: scheme.surface,
                             // Plain points, not screen-scaled, as the

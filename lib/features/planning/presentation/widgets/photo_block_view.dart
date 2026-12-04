@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/photo_source_sheet.dart';
 import 'dart:typed_data';
 import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
@@ -67,24 +68,7 @@ class _PhotoBlockViewState extends ConsumerState<PhotoBlockView> {
     // Taken up front: the picker and re-encode can outlast this screen.
     final ctl = ref.read(planningEntryProvider(widget.args).notifier);
     final pick = ref.read(planningPhotoPickerProvider);
-    final source = await showModalBottomSheet<ImageSource>(
-      context: context,
-      showDragHandle: true,
-      builder: (c) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
-            title: const Text('Choose from library'),
-            onTap: () => Navigator.pop(c, ImageSource.gallery),
-          ),
-          ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
-            title: const Text('Take a photo'),
-            onTap: () => Navigator.pop(c, ImageSource.camera),
-          ),
-        ]),
-      ),
-    );
+    final source = await showPhotoSourceSheet(context);
     if (source == null || !mounted) return;
     final room = _maxPhotos - widget.block.photoPaths.length;
     setState(() => _busy = true);

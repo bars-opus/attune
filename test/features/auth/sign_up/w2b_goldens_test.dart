@@ -104,14 +104,6 @@ void main() {
     );
   });
 
-  testWidgets('Welcome back', (tester) async {
-    await expectFlowGoldens(
-      tester,
-      'step_welcome_back',
-      () => const WelcomeBackStep(firstName: 'Esi'),
-    );
-  });
-
   testWidgets('G2 Join Attune', (tester) async {
     await expectFlowGoldens(
       tester,

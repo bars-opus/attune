@@ -1,4 +1,4 @@
-// Batch-4 review #3: with labelAbove, tapping the label above the field
+// Batch-4 review #3 (the label is always above now): tapping the label above the field
 // focuses the field, as the label inside the border did; the field stays
 // one labelled node.
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
@@ -29,7 +29,6 @@ void main() {
       FlowTextField(
         controller: TextEditingController(),
         label: "Your partner's first name",
-        labelAbove: true,
       ),
     );
     expect(_editable(tester, 0).focusNode.hasFocus, isFalse);
@@ -49,7 +48,6 @@ void main() {
       FlowTextField(
         controller: TextEditingController(),
         label: 'Name',
-        labelAbove: true,
         focusNode: node,
       ),
     );
@@ -65,7 +63,6 @@ void main() {
       FlowTextField(
         controller: TextEditingController(),
         label: 'Name',
-        labelAbove: true,
       ),
     );
     final node = tester.getSemantics(find.byType(TextField).first);

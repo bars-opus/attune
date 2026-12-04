@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
@@ -49,6 +50,26 @@ Future<void> openAboutUsQuestion(
   ),
 );
 
+/// Journal onboarding ("ask once"): only [questions], in order, pushed over
+/// the current screen as the first-time flow asks them ("1 of 3", Skip,
+/// saved on Continue); completes when the flow finishes or is left. Pass
+/// `aboutUsMissing(profile, core: aboutUsCoreQuestions)` so nothing either
+/// partner already answered is asked again.
+Future<void> openAboutUsQuestions(
+  BuildContext context,
+  AboutUsTarget target,
+  List<AboutUsQuestion> questions,
+) => Navigator.of(context).push<void>(
+  MaterialPageRoute(
+    builder:
+        (route) => AboutUsQuestionFlow(
+          target: target,
+          questions: List.unmodifiable(questions),
+          onDone: () => Navigator.of(route).pop(),
+        ),
+  ),
+);
+
 /// Settings -> Your relationship -> "About us" (§3.8), after linking (the
 /// shared space, also read-only while paused or in the ending window), or
 /// the draft while an invite is pending.
@@ -85,7 +106,7 @@ SettingsConfig? aboutUsSetting(BuildContext context, WidgetRef ref) {
       }
       final id =
           home.linkDetail.relationshipId ??
-          await ref.read(activeRelationshipIdProvider.future);
+          await ref.read(activeOrPausedRelationshipIdProvider.future);
       if (id != null && context.mounted) {
         await context.push(aboutUsLocation(id));
       }
@@ -379,7 +400,7 @@ class _AboutUsRoutePageState extends ConsumerState<AboutUsRoutePage> {
         onBack: widget.onClose,
         body:
             checking
-                ? LinearProgressIndicator(semanticsLabel: loc.aboutUs_title)
+                ? SchimmerSkeletonLines(semanticsLabel: loc.aboutUs_title)
                 : FlowErrorLine(
                   text: loc.aboutUs_loadFailed,
                   liveRegion: true,

@@ -72,6 +72,8 @@ void main() {
           'opinions_safety_v1',
           // Spec 2 W3c: Dating (R-35).
           'dating_mode_enabled',
+          // Dictation (plan 2026-12-03).
+          'dictation',
         }),
       );
     }

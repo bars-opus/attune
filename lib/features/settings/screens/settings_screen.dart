@@ -1,4 +1,13 @@
 // lib/features/settings/screens/settings_screen.dart
+import 'package:attune/features/onboarding/domain/home_state.dart';
+import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
+import 'package:attune/features/opinions/presentation/providers/opinion_providers.dart'
+    show mutedAuthorsProvider;
+import 'package:attune/features/settings/data/settings_audience.dart';
+import 'package:attune/app/app_info/app_info_widget.dart'
+    show appVersionLabelProvider;
+import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart'
+    show activeRelationshipIdProvider, activeOrPausedRelationshipIdProvider;
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/features/appreciation/data/appreciation_service.dart';
@@ -15,9 +24,6 @@ import 'package:attune/features/settings/data/sound_preference.dart';
 import 'package:attune/features/settings/utility/settings_exports.dart';
 import 'package:attune/features/safety/presentation/outside_perspective_screen.dart';
 import 'package:attune/features/safety/presentation/screens/report_child_concern_screen.dart';
-import 'package:attune/features/safety/presentation/providers/support_resources_providers.dart';
-import 'package:attune/features/safety/presentation/screens/support_resources_v2_screen.dart'
-    show supportResourcesSetting;
 
 /// Main Settings screen displaying categorized user preferences and app configurations.
 ///
@@ -171,15 +177,50 @@ class SettingsScreen extends ConsumerWidget {
       ],
     );
 
+    // Personal (owner 2026-12-02): what this person has. Unknown (signed
+    // out, or no answer yet) shows everything that applies.
+    final signedIn = currentUserId.isNotEmpty;
+    final home = signedIn ? ref.watch(homeStateProvider(currentUserId)) : null;
+    final audience = SettingsAudience.of(
+      known: home?.known ?? false,
+      link: home?.link ?? LinkState.none,
+      path: home?.path,
+      datingEnrolled: home?.dating?.enrolled ?? false,
+      muted: signedIn ? ref.watch(mutedAuthorsProvider).valueOrNull?.length : 0,
+    );
+
+    // Settings audit R3: a link, pause, resume or end seen here (either
+    // partner's) forgets the cached relationship ids.
+    if (signedIn) {
+      ref.listen(homeStateProvider(currentUserId).select((h) => h.link), (
+        previous,
+        next,
+      ) {
+        if (previous != next) {
+          ref.invalidate(activeRelationshipIdProvider);
+          ref.invalidate(activeOrPausedRelationshipIdProvider);
+        }
+      });
+    }
+
     // Dynamically load settings sections based on context
     final sections = SettingsDataSource.getSettingsSections(
       context,
       currentUserId,
+      showRelationship: audience.relationship,
+      relationshipPaused: home?.link == LinkState.paused,
+      onRelationshipChanged:
+          signedIn
+              ? () => ref.read(homeStateProvider(currentUserId).notifier).refresh()
+              : null,
+      showMuted: audience.muted,
       // Spec 7 (final review I-2): shown only once the feature is on.
       quietStatesOn: ref.watch(quietStatesEnabledProvider).valueOrNull ?? false,
       // Spec 8 (B10): placeholder content stays closed while its flag is off.
-      outsidePerspectiveOn: ref.watch(outsidePerspectiveEnabledProvider),
-      chatFeel: chatFeel,
+      outsidePerspectiveOn:
+          ref.watch(outsidePerspectiveEnabledProvider) &&
+          audience.outsidePerspective,
+      chatFeel: signedIn && audience.chat ? chatFeel : null,
       datingLock: datingLockSetting(context, ref, currentUserId),
       journalReminder:
           currentUserId.isEmpty ? null : journalReminderSetting(context, ref),
@@ -191,24 +232,13 @@ class SettingsScreen extends ConsumerWidget {
           currentUserId.isEmpty
               ? null
               : childReportSetting(context, id: 'child_report', order: 3),
-      childReportSupport:
-          currentUserId.isEmpty
-              ? null
-              : childReportSetting(
-                context,
-                id: 'child_report_support',
-                order: 0,
-              ),
-      supportResources:
-          ref.watch(supportResourcesV2Provider)
-              ? supportResourcesSetting(context)
-              : null,
       // Spec 2 W8b (R-80): the plain app icon, for everyone.
       appIcon: appIconSetting(context, ref),
     );
 
     // Access localization for language prefence
     final loc = AppLocalizations.of(context)!;
+    final appVersion = ref.watch(appVersionLabelProvider).valueOrNull;
 
     return Scaffold(
       backgroundColor: colorScheme.neutral,
@@ -312,9 +342,10 @@ class SettingsScreen extends ConsumerWidget {
               ), // Large padding around footer
               child: Column(
                 children: [
-                  // App version from constants (e.g., "App Version 1.2.3")
+                  // The installed version, as About Attune reads it
+                  // (settings audit R9); blank until it is read.
                   Text(
-                    'App Version ${AppConstants.appVersion}',
+                    appVersion == null ? ' ' : 'App Version $appVersion',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurface.withOpacity(0.5),
                     ),

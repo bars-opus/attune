@@ -1,3 +1,7 @@
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
+import 'package:attune/core/widgets/app_text_form_field.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'dart:async';
 
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
@@ -12,6 +16,7 @@ import 'package:attune/features/onboarding/presentation/providers/home_state_pro
 import 'package:attune/features/safety/data/child_report_service.dart';
 import 'package:attune/features/settings/models/settings_config.dart';
 import 'package:attune/home/home_seams.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -183,60 +188,106 @@ class _ReportChildConcernScreenState
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(loc.support_childReportBody, style: textStyle),
-          const SizedBox(height: 20),
-          Semantics(
-            header: true,
-            child: Text(
-              loc.support_childReportWhere,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.onSurface,
-              ),
+          // The size and grey of the check-in's and survey's line under
+          // the question (owner 2026-12-02).
+          Text(
+            loc.support_childReportBody,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final place in places)
-                ChoiceChip(
-                  label: Text(_placeLabel(place)),
-                  selected: _place == place,
-                  materialTapTargetSize: MaterialTapTargetSize.padded,
-                  onSelected: (selected) {
-                    HapticFeedback.selectionClick();
-                    setState(() => _place = selected ? place : null);
-                  },
+          const SizedBox(height: 20),
+          // Where it was, and the words, each in its own card (owner
+          // 2026-12-02).
+          CardInkWell(
+            margin: EdgeInsets.zero,
+            enableFeedback: false,
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    loc.support_childReportWhere,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: theme.colorScheme.onSurface,
+                    ),
+                  ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          TextField(
-            controller: _details,
-            minLines: 4,
-            maxLines: 8,
-            keyboardType: TextInputType.multiline,
-            textInputAction: TextInputAction.newline,
-            // A shared phone: the keyboard learns and suggests nothing from
-            // a report (Gboard's incognito; batch 8 review M-6).
-            enableSuggestions: false,
-            autocorrect: false,
-            enableIMEPersonalizedLearning: false,
-            decoration: InputDecoration(
-              labelText: loc.support_childReportDetails,
-              alignLabelWithHint: true,
-              border: const OutlineInputBorder(),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final place in places)
+                      ChoiceChip(
+                        label: Text(_placeLabel(place)),
+                        selected: _place == place,
+                        materialTapTargetSize: MaterialTapTargetSize.padded,
+                        onSelected: withSelectionHaptic((selected) {
+                          setState(() => _place = selected ? place : null);
+                        }),
+                      ),
+                  ],
+                ),
+              ],
             ),
           ),
-          if (_tooLong) ...[
-            const SizedBox(height: 8),
-            FlowErrorLine(
-              text: loc.support_childReportTooLong,
-              style: theme.textTheme.bodyMedium,
-              liveRegion: true,
+          const SizedBox(height: 16),
+          CardInkWell(
+            margin: EdgeInsets.zero,
+            enableFeedback: false,
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppTextFormField(
+                  controller: _details,
+                  label: loc.support_childReportDetails,
+                  semanticsLabel: loc.support_childReportDetails,
+                  minLines: 4,
+                  maxLines: 8,
+                  keyboardType: TextInputType.multiline,
+                  textInputAction: TextInputAction.newline,
+                  // A shared phone: the keyboard learns and suggests nothing from
+                  // a report (Gboard's incognito; batch 8 review M-6).
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  enableIMEPersonalizedLearning: false,
+                ),
+                const SizedBox(height: 12),
+                // Copying it is itself a crime; where it is is enough. The
+                // app's warning box (owner 2026-12-02), its words in
+                // onSurface: the warning orange is too faint to read (§2.3).
+                SemanticContainerWidget(
+                  title: '',
+                  content: '',
+                  icon: Icons.warning_amber_rounded,
+                  backgroundColor: theme.colorScheme.warning.withValues(
+                    alpha: 0.1,
+                  ),
+                  borderColor: theme.colorScheme.warning,
+                  iconColor: theme.colorScheme.warning,
+                  textTheme: theme.textTheme,
+                  child: Text(
+                    loc.support_childReportNoScreenshot,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+                if (_tooLong) ...[
+                  const SizedBox(height: 8),
+                  FlowErrorLine(
+                    text: loc.support_childReportTooLong,
+                    style: theme.textTheme.bodyMedium,
+                    liveRegion: true,
+                  ),
+                ],
+              ],
             ),
-          ],
+          ),
           if (error != null) ...[
             const SizedBox(height: 8),
             // Read out by _send (SemanticsService), once per failure.
@@ -279,7 +330,10 @@ class _ReportChildConcernScreenState
 /// the Support screen", §5.4 names it; P-28, batch 8 review M-4). Signed in
 /// only, like the route: the report needs the account.
 class ReportChildConcernLink extends ConsumerWidget {
-  const ReportChildConcernLink({super.key});
+  const ReportChildConcernLink({super.key, this.showDivider = true});
+
+  /// The line under the row; off when it is the last in its card.
+  final bool showDivider;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -293,6 +347,7 @@ class ReportChildConcernLink extends ConsumerWidget {
       icon: Icons.child_care_outlined,
       showAvatar: false,
       showTrailingArrow: true,
+      showDivider: showDivider,
       onTap: () => context.push(RouteNames.reportChildConcern),
     );
   }

@@ -303,10 +303,13 @@ class __SearchFormFieldContentState extends State<_SearchFormFieldContent> {
                         decoration: (widget.decoration ??
                                 InputDecoration(
                                   hintText: widget.hintText,
+                                  // 14, under the typed text (owner
+                                  // 2026-12-02).
                                   hintStyle:
                                       widget.hintStyle ??
                                       theme.textTheme.bodyLarge?.copyWith(
                                         color: effectiveHintColor,
+                                        fontSize: 14,
                                       ),
                                   border: InputBorder.none,
                                   contentPadding: EdgeInsets.zero,

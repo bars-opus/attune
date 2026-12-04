@@ -58,6 +58,8 @@ const _openToEveryone = <String>{
   ...flowV2OnlyRoutes,
   RouteNames.safetyResources,
   RouteNames.neutralScreen,
+  // Help: not being able to sign in is what some people need it for.
+  RouteNames.help,
 };
 
 /// What a guest (signed out, past G1) may open besides [_openToEveryone]:

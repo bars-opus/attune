@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -638,27 +639,15 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
           : _run(() => repo.deleteEvent(widget.item!.id), 'Deleted.'));
       return;
     }
-    final ok = await showDialog<bool>(
+    final ok = await ConfirmationDialog.show(
       context: context,
-      builder:
-          (c) => AlertDialog(
-            title: const Text('Delete this event?'),
-            content: Text(
-              both
+      type: ConfirmationType.destructive,
+      title: 'Delete this event?',
+      message: both
                   ? 'It will be removed for both of you.'
                   : 'It will be deleted.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(c).pop(false),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(c).pop(true),
-                child: const Text('Delete'),
-              ),
-            ],
-          ),
+      confirmText: 'Delete',
+      cancelText: 'Cancel',
     );
     if (ok != true || !mounted) return;
     await _run(

@@ -33,11 +33,9 @@ class AppConstants {
   // - MINOR: New features, backwards compatible
   // - PATCH: Bug fixes, backwards compatible
   // Used in: About screens, update checks, analytics, crash reporting
-  static const String appVersion = '1.0.0';
-  static const String appBuildNumber = '1';
-  static const String appSize = '20mb';
-  static const String appReleaseDate = '2024-01-19';
-  static const String appCopyright = '© 2024 Bars Opus, Ltd.';
+  static const String appVersion = '2.0.0';
+  /// This year's, so it never goes stale.
+  static String get appCopyright => '© ${DateTime.now().year} $appDeveloper';
   static const String appDeveloper = 'Bars Opus, Ltd.';
   static const String appPackageName = 'com.barsopus.attune';
   static const String appBundleId = 'com.barsopus.attune';
@@ -46,18 +44,25 @@ class AppConstants {
   static const String websiteUrl = 'https://barsopus.com';
   // The full legal pages on the Attune website (owner 2026-11-27).
   static const String privacyPolicyUrl = 'https://barsopus.com/attune/privacy';
-  static const String dataSharingPolicyUrl =
-      'https://barsopus.com/attune/privacy';
   static const String termsOfServiceUrl = 'https://barsopus.com/attune/terms';
+  static const String attuneUrl = 'https://barsopus.com/attune';
+  static const String whyAttuneUrl = 'https://barsopus.com/attune/why';
+  static const String childSafetyUrl =
+      'https://barsopus.com/attune/child-safety';
   static const String supportEmail = 'support@barsopus.com';
 
   /// Spec 1 W6c (D6, §8.1): the named child-safety contact's address, on
   /// the CSAE page too. The owner confirms it before the W6c gate.
   static const String childSafetyEmail = 'childsafety@barsopus.com';
-  static const String whatAppCustomerSupportLink = 'support@yourapp.com';
 
   // App Store Links
-  static const String appStoreLink = 'https://apps.apple.com/app/id';
+  /// PLACEHOLDER (owner 2026-12-01): the number Apple gives the app. While
+  /// empty, "Rate Attune" says the app isn't in the store yet.
+  static const String appStoreId = '';
+
+  /// PLACEHOLDER: true once the app's Google Play page is public.
+  static const bool inPlayStore = false;
+
   static const String playStoreLink =
       'https://play.google.com/store/apps/details?id=';
 

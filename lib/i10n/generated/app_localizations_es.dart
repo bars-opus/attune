@@ -63,39 +63,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appInfoVersion => 'Versión';
 
   @override
-  String get appInfoReleased => 'Publicado';
-
-  @override
-  String get appInfoPackageName => 'Nombre del Paquete';
-
-  @override
-  String get appInfoDeveloper => 'Nombre del Desarrollador';
-
-  @override
   String get appInfoSupportEmail => 'Email de Soporte';
 
   @override
-  String get appInfoTechnicalDetails => 'Detalles Técnicos';
+  String get appInfoAbout => 'Love, dating and you, in one calm place.';
 
   @override
-  String get appInfoBundleID => 'ID del Paquete';
+  String get appInfoVersionCopied => 'Version copied';
 
   @override
-  String get appInfoBuildVersion => 'Versión de Compilación';
+  String get appInfoCopyVersionHint => 'Copies it, for a message to support';
 
   @override
-  String get appInfoBuildNumber => 'Número de Compilación';
+  String get appInfoWhy => 'Why Attune';
 
   @override
-  String get appInfoReleaseDate => 'Fecha de Lanzamiento';
+  String get appInfoWhySubtitle => 'What we are building, and why';
 
   @override
-  String get appInfoAppSize => 'Tamaño de la App';
+  String get appInfoWebsite => 'Website';
 
   @override
-  String appInfoOverview(String appName) {
-    return '$appName es una aplicación móvil moderna construida con seguridad robusta y funcionalidad, diseñada para proporcionar una experiencia de usuario excepcional con arquitectura limpia y optimización de rendimiento.';
-  }
+  String get appInfoLicences => 'Open-source licences';
+
+  @override
+  String get appInfoLicencesSubtitle => 'The software Attune is built with';
 
   @override
   String introTitle(String appName) {
@@ -526,13 +518,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationsItemTitle => 'Notificaciones';
 
   @override
-  String get notificationsItemSubtitle => 'Gestiona notificaciones push y por correo';
-
-  @override
-  String get blockedItemTitle => 'Cuentas Bloqueadas';
-
-  @override
-  String get blockedItemSubtitle => 'Cuentas que has bloqueado';
+  String get notificationsItemSubtitle => 'Notificaciones del chat y vistas previas';
 
   @override
   String get mutedItemTitle => 'Cuentas Silenciadas';
@@ -589,10 +575,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guideItemSubtitle => 'Documentación y tutoriales';
 
   @override
-  String get helpItemTitle => 'Contactar Soporte';
+  String get helpItemTitle => 'Ayuda';
 
   @override
-  String get helpItemSubtitle => 'Obtén ayuda con la app';
+  String get helpItemSubtitle => 'Respuestas y contacto';
 
   @override
   String get feedbackItemTitle => 'Enviar Comentarios';
@@ -612,7 +598,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get appInfoItemSubtitle => 'Información técnica';
+  String get appInfoItemSubtitle => 'Version, links and licences';
 
   @override
   String get legalSectionTitle => 'Legal';
@@ -655,6 +641,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get logoutItemSubtitle => 'Cierra sesión en tu cuenta';
+
+  @override
+  String get logoutFailed => 'Couldn\'t sign you out. Check your connection and try again.';
 
   @override
   String get loadingDefaultMessage => 'Cargando...';
@@ -759,17 +748,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorContactSupport => 'Contactar soporte';
 
   @override
-  String get eulaTitle => 'Acuerdo de Licencia de Usuario Final';
-
-  @override
-  String eulaContent(String appName, String supportEmail) {
-    return 'Este Acuerdo de Licencia de Usuario Final (\"EULA\") es un acuerdo legal entre usted y Bars Opus, Ltd. para $appName.\n\nAl instalar, acceder o usar $appName, usted acepta estar sujeto a los términos de este EULA. $appName está licenciado, no vendido, para su uso solo bajo los términos de esta licencia. Bars Opus, Ltd. se reserva todos los derechos no expresamente otorgados a usted en este EULA.\n\nNo puede modificar, realizar ingeniería inversa, descompilar o desensamblar $appName. Esta licencia es válida hasta que sea terminada por usted o Bars Opus, Ltd. Sus derechos bajo esta licencia terminarán automáticamente sin previo aviso si incumple cualquier término.\n\nTodos los derechos de propiedad intelectual sobre $appName son propiedad de Bars Opus, Ltd. Este EULA se rige por las leyes de Inglaterra y Gales.\n\nPara preguntas sobre este EULA, por favor contacte: $supportEmail.';
-  }
-
-  @override
-  String get eulaFooter => 'Al aceptar, usted reconoce que ha leído y comprendido este Acuerdo de Licencia de Usuario Final.';
-
-  @override
   String get privacyPolicyTitle => 'Política de Privacidad';
 
   @override
@@ -789,21 +767,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get termsTitle => 'Términos de Servicio';
 
   @override
+  String get childSafetyTitle => 'Child Safety Standards';
+
+  @override
   String termsContent(String appName, String supportEmail) {
     return 'Estos Términos de Servicio (\"Términos\") rigen su acceso y uso de $appName. Al acceder o usar $appName, usted acepta estar sujeto a estos Términos.\n\nDebe tener al menos 13 años para usar $appName. Usted es responsable de proteger sus credenciales de cuenta y de todas las actividades bajo su cuenta. No puede usar $appName para ningún propósito ilegal o no autorizado.\n\nNos reservamos el derecho de modificar, suspender o descontinuar $appName en cualquier momento. Todo el contenido incluido en $appName es propiedad de Bars Opus, Ltd. o sus licenciantes.\n\nPodemos terminar o suspender su acceso a $appName inmediatamente si viola estos Términos. Estos Términos se regirán e interpretarán de acuerdo con las leyes de Inglaterra y Gales.\n\nPara cualquier pregunta sobre estos Términos, por favor contáctenos en $supportEmail.';
-  }
-
-  @override
-  String get dataSharingTitle => 'Acuerdo de Compartición de Datos';
-
-  @override
-  String dataSharingContent(String appName) {
-    return 'Este Acuerdo de Compartición de Datos describe cómo se puede compartir su información cuando usa las funciones sociales de $appName.\n\nCuando se conecta con amigos en $appName, ciertos datos de actividad pueden ser visibles para ellos. Los datos de actividad compartidos pueden incluir duración del entrenamiento, calorías quemadas, minutos de ejercicio y insignias de logros. Su información de perfil (nombre para mostrar y foto de perfil) es visible para los amigos con los que se conecta.\n\nSu dirección de correo electrónico e información de contacto permanecen privadas y nunca se comparten con otros usuarios. Usted controla qué datos se comparten a través de su configuración de privacidad de $appName. Puede revocar los permisos de compartición en cualquier momento en la configuración de la aplicación.\n\nLos datos compartidos con amigos se cifran durante la transmisión y el almacenamiento. Conservamos los datos compartidos solo el tiempo necesario para proporcionar la funcionalidad de compartición. Las integraciones de terceros pueden tener sus propias prácticas de compartición de datos, que recomendamos revisar.';
-  }
-
-  @override
-  String dataSharingFooter(String appName) {
-    return 'La compartición de datos en $appName ayuda a crear una comunidad de apoyo mientras respeta sus elecciones de privacidad.';
   }
 
   @override
@@ -2260,6 +2228,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get flow_reminderSheetTitle => 'When should we remind you?';
 
   @override
+  String get flow_reminderSwitch => 'Remind me';
+
+  @override
+  String get flow_reminderDays => 'Days';
+
+  @override
+  String get flow_reminderEveryDay => 'Every day';
+
+  @override
+  String get flow_reminderWeekdaysAll => 'Weekdays';
+
+  @override
+  String get flow_reminderWeekends => 'Weekends';
+
+  @override
+  String get flow_reminderPickDay => 'Choose at least one day.';
+
+  @override
+  String flow_reminderTimeHint(String start, String end) {
+    return '$start - $end';
+  }
+
+  @override
   String get flow_reminderDay => 'Day';
 
   @override
@@ -2627,7 +2618,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_save => 'Save';
 
   @override
-  String get aboutUs_moreAbout => 'More about this';
+  String get aboutUs_saving => 'Saving…';
+
+  @override
+  String get aboutUs_saved => 'Saved';
 
   @override
   String get aboutUs_moreAboutBody => 'Either of you can change these. It\'s never used to score or type you.';
@@ -2641,7 +2635,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_moreAboutDraftUnnamed => 'Before your partner joins, your answers are a draft only you can see. When your partner joins, your answers become your shared About us.';
 
   @override
-  String get aboutUs_stageQuestion => 'How would you describe where you two are?';
+  String get aboutUs_stageQuestion => 'What best describes you two right now?';
 
   @override
   String get aboutUs_stageDating => 'Dating';
@@ -2665,18 +2659,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_stageWordsLabel => 'In your own words';
 
   @override
-  String get aboutUs_stageWhy => 'So what Attune suggests fits you two. Either of you can change this. It\'s never used to score or type you.';
-
-  @override
   String get aboutUs_sinceQuestion => 'When did you two get together?';
 
   @override
-  String aboutUs_sinceHelper(String couple) {
-    return 'Use whichever date feels right to $couple.';
-  }
-
-  @override
-  String get aboutUs_sinceWhy => 'So we can remember your anniversary with you, if you\'d like.';
+  String get aboutUs_sinceWhy => 'So we can remember your anniversary. If you\'re not sure of the exact date, pick one close to something memorable from that time.';
 
   @override
   String get aboutUs_monthLabel => 'Month';
@@ -2697,10 +2683,84 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_notSure => 'Not sure';
 
   @override
-  String get aboutUs_sinceAddDay => 'Add the day';
+  String get aboutUs_sinceChoose => 'Choose a date';
 
   @override
-  String get aboutUs_sinceNoMonth => 'Not sure of the month';
+  String aboutUs_togetherYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutUs_togetherMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String aboutUs_togetherDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aboutUs_togetherToday => 'Starting today';
+
+  @override
+  String aboutUs_anniversaryIn(String span) {
+    return 'Your next anniversary is in $span';
+  }
+
+  @override
+  String get aboutUs_anniversaryIsToday => 'Your anniversary is today';
+
+  @override
+  String get aboutUs_stageCheerDating => 'Getting to know each other is its own adventure.';
+
+  @override
+  String get aboutUs_stageCheerEngaged => 'A promise made. Here\'s to the road ahead.';
+
+  @override
+  String get aboutUs_stageCheerMarried => 'Two lives, one story. Here\'s to every chapter.';
+
+  @override
+  String get aboutUs_stageCheerOther => 'Every relationship is its own story. Yours is too.';
+
+  @override
+  String get aboutUs_livingCheerTogether => 'Sharing a home, and all the everyday moments in it.';
+
+  @override
+  String get aboutUs_livingCheerNearby => 'Close by, with a little space of your own.';
+
+  @override
+  String get aboutUs_livingCheerFar => 'Miles apart, and still close.';
+
+  @override
+  String get aboutUs_cheerNew => 'Every story starts somewhere. Here\'s to yours.';
+
+  @override
+  String get aboutUs_cheerYears => 'Look how far you\'ve come together.';
+
+  @override
+  String get aboutUs_cheerFive => 'Years of choosing each other.';
+
+  @override
+  String get aboutUs_cheerDecade => 'A decade and more. That\'s something to celebrate.';
 
   @override
   String get aboutUs_sinceSuggestions => 'Suggested dates';
@@ -2747,7 +2807,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_removeCeremony => 'Remove this ceremony';
 
   @override
-  String get aboutUs_livingQuestion => 'Where do you two live?';
+  String get aboutUs_livingQuestion => 'How do you two live?';
 
   @override
   String get aboutUs_livingTogether => 'Together';
@@ -2777,31 +2837,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_childrenPreferNot => 'Prefer not to say';
 
   @override
-  String get aboutUs_childrenAges => 'Their ages (optional)';
-
-  @override
-  String get aboutUs_bandUnder2 => 'Under 2';
-
-  @override
-  String get aboutUs_band2to5 => '2–5';
-
-  @override
-  String get aboutUs_band6to12 => '6–12';
-
-  @override
-  String get aboutUs_band13to17 => '13–17';
-
-  @override
-  String get aboutUs_band18plus => '18+';
-
-  @override
   String get aboutUs_childrenWhy => 'So ideas and reminders suit your family.';
 
   @override
-  String get aboutUs_anniversaryQuestion => 'Remember your anniversary?';
+  String get aboutUs_anniversaryQuestion => 'Should we remind you of your anniversary?';
 
   @override
-  String get aboutUs_anniversaryNo => 'No, thanks';
+  String get aboutUs_anniversarySwitch => 'Remind us';
 
   @override
   String get aboutUs_anniversaryTogether => 'The day you got together';
@@ -2823,27 +2865,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_rowSince => 'Together since';
 
   @override
-  String get aboutUs_rowStage => 'Where you are';
+  String get aboutUs_rowStage => 'Your relationship';
 
   @override
-  String get aboutUs_rowCeremonies => 'Ceremonies';
+  String get aboutUs_rowCeremonies => 'Your ceremonies';
 
   @override
-  String get aboutUs_rowLiving => 'Where you live';
+  String get aboutUs_rowLiving => 'How you live';
 
   @override
   String get aboutUs_rowChildren => 'Children';
 
   @override
-  String get aboutUs_rowAnniversary => 'Anniversary';
+  String get aboutUs_rowAnniversary => 'Anniversary reminder';
 
   @override
   String get aboutUs_notAnswered => 'Not answered yet';
-
-  @override
-  String aboutUs_childrenYesBands(String bands) {
-    return 'Yes ($bands)';
-  }
 
   @override
   String get aboutUs_anniversaryOff => 'Off';
@@ -2885,7 +2922,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_rowEditHint => 'Change';
 
   @override
-  String get aboutUs_errorAnniversaryNeedsDay => 'Your anniversary reminder needs the full date. Add the day, or turn the reminder off first.';
+  String get aboutUs_errorAnniversaryNeedsDay => 'Your anniversary reminder needs the full date. Choose the day, or turn the reminder off first.';
 
   @override
   String get aboutUs_errorReadOnly => 'About us can\'t be changed right now.';
@@ -2905,6 +2942,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutUs_cardBodyUnnamed => 'A few easy questions about you two. Skip any of them. Your partner sees your answers after joining.';
 
   @override
+  String aboutUs_chatCardBody(String couple) {
+    return 'A few quick answers so plans, reminders and ideas fit $couple.';
+  }
+
+  @override
+  String get aboutUs_chatCardBodyUnnamed => 'A few quick answers so plans, reminders and ideas fit your relationship.';
+
+  @override
+  String get aboutUs_chatCardHidden => 'Hidden. About us stays in Settings, under Your relationship.';
+
+  @override
   String get aboutUs_settingsSubtitle => 'When you got together, where you live and more';
 
   @override
@@ -2921,9 +2969,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutUs_reminderStopOff => 'Turn it off';
-
-  @override
-  String get aboutUs_sinceHelperUnnamed => 'Use whichever date feels right.';
 
   @override
   String get aboutUs_reminderOffline => 'We couldn\'t check this reminder. Check your connection and try again.';
@@ -3034,6 +3079,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get support_childReportDetails => 'What did you see?';
 
   @override
+  String get support_childReportNoScreenshot => 'Please don\'t screenshot, save or forward anything you saw. Tell us where it is, and we\'ll find it.';
+
+  @override
   String support_childReportCount(int count, int max) {
     return '$count of $max';
   }
@@ -3074,6 +3122,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get support_quickExit => 'Quick exit';
+
+  @override
+  String get support_quickExitHowTitle => 'How exit now works';
+
+  @override
+  String get support_quickExitHow => 'Attune is covered at once. Behind the cover it clears what it keeps on this phone: the home-screen widget and lock-screen plan, saved map tiles and pins, and story pictures. The next time Attune opens, it asks for your Safety PIN if you have set one. On Android, Attune also closes. On an iPhone, swipe up to leave.';
 
   @override
   String get support_quickExitBody => 'Tap to exit the app and show a neutral screen.';
@@ -3305,6 +3359,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get journal_supportPatternsAwayBody => 'Your entries are saved and stay private to you.';
+
+  @override
+  String get journalPurpose_title => 'What would you like this journal for?';
+
+  @override
+  String get journalPurpose_hint => 'Your first entry will start with a question that fits. Nothing here is shared.';
+
+  @override
+  String get journalPurpose_understand => 'To understand myself';
+
+  @override
+  String get journalPurpose_workThrough => 'To work through something';
+
+  @override
+  String get journalPurpose_patterns => 'To notice my patterns';
+
+  @override
+  String get journalPurpose_skip => 'Skip';
+
+  @override
+  String get journalStart_title => 'Where you\'re starting';
+
+  @override
+  String get journalStart_bodyNone => 'A short quiz can give your patterns a place to start. It\'s up to you.';
+
+  @override
+  String get journalStart_bodySome => 'From your quizzes.';
+
+  @override
+  String get journalStart_lovingOffer => 'What feels loving';
+
+  @override
+  String get journalStart_lovingOfferHint => 'Five ratings, under a minute';
+
+  @override
+  String get journalStart_attachmentOffer => 'Attachment style';
+
+  @override
+  String get journalStart_attachmentOfferHint => '25 questions, about 5 minutes';
+
+  @override
+  String journalStart_lovingLine(String ways) {
+    return 'What feels loving to you: $ways.';
+  }
+
+  @override
+  String journalStart_lovingLineLittle(String ways) {
+    return 'What feels loving to you, a little: $ways.';
+  }
+
+  @override
+  String journalStart_attachmentLine(String sentence) {
+    return 'How you tend to connect: $sentence';
+  }
+
+  @override
+  String get journalStart_seeMore => 'See more';
+
+  @override
+  String get journalStart_loading => 'Loading where you\'re starting';
 
   @override
   String get dating_gentleWaitTitle => 'Before you begin';
@@ -5903,4 +6017,287 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dating_howWeMetThem => 'Your partner';
+
+  @override
+  String get todos_title => 'To-dos';
+
+  @override
+  String get todos_seeAll => 'See all';
+
+  @override
+  String get todos_filterMine => 'Mine';
+
+  @override
+  String get todos_filterCouple => 'Both of us';
+
+  @override
+  String get todos_filterOverdue => 'Overdue';
+
+  @override
+  String get todos_assigneeYou => 'You';
+
+  @override
+  String get todos_assigneePartner => 'Your partner';
+
+  @override
+  String get todos_overdue => 'Overdue';
+
+  @override
+  String get todos_emptyMine => 'Nothing on your list';
+
+  @override
+  String get todos_emptyCouple => 'No to-dos yet';
+
+  @override
+  String get todos_emptyOverdue => 'Nothing overdue';
+
+  @override
+  String get todos_emptyDetail => 'Add it in the To-dos category, or give any checklist item an owner or a due date, and it shows here.';
+
+  @override
+  String get todos_loading => 'Loading to-dos';
+
+  @override
+  String get todos_ticked => 'Ticked off';
+
+  @override
+  String get todos_undo => 'Undo';
+
+  @override
+  String get todos_truncated => 'Showing the first 200.';
+
+  @override
+  String todos_notDone(String text) {
+    return '$text, not done';
+  }
+
+  @override
+  String get todos_bill => 'Bill';
+
+  @override
+  String todos_billSemantics(String text, String date, String plan) {
+    return '$text, bill due $date, in $plan';
+  }
+
+  @override
+  String todos_billOverdueSemantics(String text, String date, String plan) {
+    return '$text, bill overdue since $date, in $plan';
+  }
+
+  @override
+  String get notif_planningSection => 'Planning';
+
+  @override
+  String get notif_todoReminders => 'To-do reminders';
+
+  @override
+  String get notif_todoRemindersSub => 'One morning reminder on the day a to-do is due.';
+
+  @override
+  String get notif_goalNudges => 'Goal nudges';
+
+  @override
+  String get notif_goalNudgesSub => 'At most once a week, when a goal falls behind its pace.';
+
+  @override
+  String get dictation_dictate => 'Dictate';
+
+  @override
+  String get dictation_stop => 'Stop dictating';
+
+  @override
+  String get dictation_listening => 'Listening';
+
+  @override
+  String get dictation_stopped => 'Stopped dictating';
+
+  @override
+  String get dictation_permissionTitle => 'Talk instead of typing';
+
+  @override
+  String get dictation_permissionBody => 'Attune turns what you say into text, right where you\'re writing. It listens only while the mic is on and doesn\'t record or keep anything you say. Your phone\'s own speech recognition does the listening, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.';
+
+  @override
+  String get dictation_permissionContinue => 'Continue';
+
+  @override
+  String get dictation_permissionNotNow => 'Not now';
+
+  @override
+  String get dictation_needsPermission => 'Dictation needs the microphone. Tap the mic again when you\'re ready.';
+
+  @override
+  String get dictation_needsPermissionInSettings => 'Dictation needs the microphone and speech recognition. You can turn them on in Settings.';
+
+  @override
+  String get dictation_openSettings => 'Open settings';
+
+  @override
+  String get dictation_unavailable => 'Dictation isn\'t available on this phone.';
+
+  @override
+  String get dictation_noSpeech => 'Didn\'t catch that. Try again when you\'re ready.';
+
+  @override
+  String get dictation_network => 'Dictation isn\'t available right now. Your text is as you left it.';
+
+  @override
+  String get dictation_busy => 'Your phone\'s speech service is busy. Try again in a moment.';
+
+  @override
+  String get dictation_voiceMessageRecording => 'Finish your voice message first.';
+
+  @override
+  String get dictation_full => 'That\'s as much as fits here.';
+
+  @override
+  String get dictation_languageUnavailable => 'Dictation isn\'t available in this language on this phone.';
+
+  @override
+  String get dictation_offlineUnavailable => 'Dictation needs your phone\'s offline speech for this language.';
+
+  @override
+  String get planningSetup_title => 'Set up your journal';
+
+  @override
+  String get planningSetup_skip => 'Skip setup';
+
+  @override
+  String get planningSetup_weddingQuestion => 'When\'s the wedding?';
+
+  @override
+  String get planningSetup_weddingHint => 'It goes in your wedding plan, with a countdown.';
+
+  @override
+  String get planningSetup_weddingRow => 'The day';
+
+  @override
+  String get planningSetup_visitQuestion => 'When\'s your next visit?';
+
+  @override
+  String get planningSetup_visitHint => 'It goes in a plan for the visit, with a countdown.';
+
+  @override
+  String get planningSetup_visitRow => 'Next visit';
+
+  @override
+  String get planningSetup_chooseDate => 'Choose a date';
+
+  @override
+  String get planningSetup_notSure => 'Not sure yet';
+
+  @override
+  String get planningSetup_billsQuestion => 'Which bills do you share?';
+
+  @override
+  String get planningSetup_billsHint => 'This month\'s bills plan starts with these.';
+
+  @override
+  String get planningSetup_billRent => 'Rent';
+
+  @override
+  String get planningSetup_billElectricity => 'Electricity';
+
+  @override
+  String get planningSetup_billWater => 'Water';
+
+  @override
+  String get planningSetup_billInternet => 'Internet';
+
+  @override
+  String get planningSetup_billTv => 'TV';
+
+  @override
+  String get planningSetup_billOther => 'Something else';
+
+  @override
+  String get planningSetup_ideasQuestion => 'What do you like doing on a date?';
+
+  @override
+  String get planningSetup_ideasHint => 'They go on a list of date ideas.';
+
+  @override
+  String get planningSetup_ideaDinnerOut => 'Dinner out';
+
+  @override
+  String get planningSetup_ideaMovies => 'Movies';
+
+  @override
+  String get planningSetup_ideaCooking => 'Cooking together';
+
+  @override
+  String get planningSetup_ideaWalks => 'Walks';
+
+  @override
+  String get planningSetup_ideaLiveMusic => 'Live music';
+
+  @override
+  String get planningSetup_ideaGamesNight => 'Games night';
+
+  @override
+  String get planningSetup_ideaNewFood => 'Trying new food';
+
+  @override
+  String get planningSetup_picksQuestion => 'What\'s on your minds right now?';
+
+  @override
+  String get planningSetup_picksHint => 'Choose any. Each one starts a plan.';
+
+  @override
+  String get planningSetup_pickTrip => 'A trip';
+
+  @override
+  String get planningSetup_pickSaving => 'Saving for something';
+
+  @override
+  String get planningSetup_pickMoving => 'Moving house';
+
+  @override
+  String get planningSetup_pickWedding => 'Our wedding';
+
+  @override
+  String get planningSetup_pickBaby => 'A baby on the way';
+
+  @override
+  String get planningSetup_pickTodos => 'Everyday to-dos';
+
+  @override
+  String get planningSetup_finish => 'Finish';
+
+  @override
+  String get planningSetup_failed => 'Your journal couldn\'t be set up just now. Check your connection and try again.';
+
+  @override
+  String get planningSetup_ready => 'Your journal is ready.';
+
+  @override
+  String get planningSetup_alreadySetUp => 'Your journal is already set up.';
+
+  @override
+  String planningSetup_setUpBy(String name) {
+    return '$name set up your journal.';
+  }
+
+  @override
+  String partnerTicks_one(String name, String task) {
+    return '$name ticked off \"$task\".';
+  }
+
+  @override
+  String partnerTicks_many(String name, int count) {
+    return '$name ticked off $count to-dos.';
+  }
+
+  @override
+  String partnerTicks_oneUnnamed(String task) {
+    return 'Your partner ticked off \"$task\".';
+  }
+
+  @override
+  String partnerTicks_manyUnnamed(int count) {
+    return 'Your partner ticked off $count to-dos.';
+  }
+
+  @override
+  String get partnerTicks_see => 'See';
 }

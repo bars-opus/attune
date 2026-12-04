@@ -2,11 +2,11 @@
 // then notifications, safety, privacy, care, app settings, support, legal,
 // the relationship and the account. Each category has its own icon colour;
 // app settings, support and legal stay grey.
+import 'package:attune/app/routing/app_router.dart';
+import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/screen_util_config.dart';
 import 'package:attune/features/safety/presentation/providers/support_resources_providers.dart';
-import 'package:attune/features/safety/presentation/screens/support_resources_v2_screen.dart'
-    show supportResourcesSetting;
 import 'package:attune/features/settings/data/settings_data.dart';
 import 'package:attune/features/settings/models/settings_config.dart';
 import 'package:attune/features/settings/screens/settings_screen.dart';
@@ -40,8 +40,6 @@ Future<(List<SettingsSection>, AppLocalizations)> _sections(
                 title: 'Chat feel',
                 items: [],
               ),
-              // Spec 1 W7a (ruling PF-L1): Find support, grey like Support.
-              supportResources: supportResourcesSetting(context),
             );
             return const SizedBox();
           },
@@ -78,7 +76,7 @@ void main() {
       [
         '',
         'Chat feel',
-        'Notifications & location',
+        'Notifications & reminders',
         'Safety',
         'Privacy & your data',
         'Care & wellbeing',
@@ -91,15 +89,35 @@ void main() {
     );
   });
 
+  // Owner 2026-12-01: Notifications and Change Location opened "Page not
+  // found". Every row that opens a screen opens one that exists.
+  testWidgets('every screen a row opens is a registered route', (t) async {
+    final (sections, _) = await _sections(t);
+    final routes = createAppRouter(
+      RoutingNotifier(flowV2: true, currentUserId: () => 'me'),
+    );
+    addTearDown(routes.dispose);
+    for (final section in sections) {
+      for (final item in section.items) {
+        final route = item.routeName;
+        if (item.type != SettingsItemType.navigation || route == null) continue;
+        expect(
+          routes.configuration.findMatch(route).isError,
+          isFalse,
+          reason: '${item.id} -> $route',
+        );
+      }
+    }
+  });
+
   testWidgets('each setting sits with its kind', (t) async {
     final (sections, _) = await _sections(t);
     final by = {for (final s in sections) s.id: _ids(s)};
-    expect(by['account'], ['profile', 'qr_code', 'share_profile']);
-    expect(by['notifications_location'], ['notifications', 'location']);
+    expect(by['account'], ['profile']);
+    expect(by['notifications_location'], ['notifications']);
     expect(by['safety'], [
       'safety_resources',
       'safety_pin',
-      'blocked',
       'muted',
     ]);
     expect(by['privacy'], ['signed_in_devices', 'download_my_data']);
@@ -109,17 +127,17 @@ void main() {
       'outside_perspective',
     ]);
     expect(by['app'], ['theme', 'language']);
+    // Find support and the child report live in Safety only (owner
+    // 2026-12-02: they were here twice).
     expect(by['support'], [
-      'support_resources',
       'guide',
       'help',
       'feedback',
-      'rate',
       'appInfoScreen',
     ]);
     expect(by['legal'], ['terms', 'licenses']);
     expect(by['relationship'], ['pause_relationship', 'endRelationship']);
-    expect(by['danger'], ['logout', 'deactivate', 'deleteAccount']);
+    expect(by['danger'], ['logout', 'deleteAccount']);
   });
 
   testWidgets(
@@ -204,15 +222,15 @@ void main() {
       );
       expect(
         t.getTopLeft(find.text('Chat feel')).dy,
-        lessThan(t.getTopLeft(find.text('Notifications & location')).dy),
+        lessThan(t.getTopLeft(find.text('Notifications & reminders')).dy),
       );
     },
   );
 
-  // Spec 1 W7a (§5.2; batch 3 review M-1): Settings shows "Find support"
-  // only while support_resources_v2 is on; off, Support is as before.
+  // Owner 2026-12-02: Find support is no longer in Support, flag on or off;
+  // the Safety section's row opens it.
   for (final on in [true, false]) {
-    testWidgets('on screen, Find support only with the flag (flag $on)', (
+    testWidgets('Support has no Find support (flag $on)', (
       t,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -243,7 +261,7 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(guide, findsOneWidget, reason: 'the Support card is on screen');
-      expect(find.text('Find support'), on ? findsOneWidget : findsNothing);
+      expect(find.text('Find support'), findsNothing);
     });
   }
 }

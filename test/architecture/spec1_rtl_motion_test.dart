@@ -45,7 +45,7 @@ const spec1Presentation = <String>[
   'lib/features/couple_profile/presentation/screens/about_us_question_flow.dart',
   'lib/features/couple_profile/presentation/screens/about_us_screen.dart',
   'lib/features/couple_profile/presentation/widgets/about_us_card.dart',
-  'lib/features/couple_profile/presentation/widgets/about_us_choice.dart',
+  'lib/core/widgets/app_choice_card.dart',
   'lib/features/couple_profile/presentation/widgets/changed_by_line.dart',
   'lib/features/healing/presentation/providers/healing_support_providers.dart',
   'lib/features/healing/presentation/widgets/healing_support.dart',

@@ -16,11 +16,14 @@
 // Since stories Wave 3 the app stays mounted (offstage) behind the cover,
 // so nothing is disposed when Attune leaves the screen: whatever must stop
 // when unseen listens to appContentVisibleProvider.
+import 'package:attune/core/services/system_prompt.dart';
 import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderSubscription;
+import 'package:attune/core/device/app_icon.dart';
 import 'package:attune/core/widgets/keep_mounted_cover.dart';
+import 'package:attune/core/widgets/splash_cover.dart';
 
 class AppPrivacyCover extends StatefulWidget {
   const AppPrivacyCover({super.key, required this.child});
@@ -50,16 +53,34 @@ class _AppPrivacyCoverState extends State<AppPrivacyCover> {
   /// return check has opened too, never over the checking cover.
   ProviderSubscription<bool>? _visible;
 
+  bool _logoReady = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_logoReady) return;
+    _logoReady = true;
+    // Decoded now: the cover must be whole in its first frame, which the
+    // phone's snapshot may be.
+    precacheImage(SplashCover.logo, context, onError: (_, __) {});
+  }
+
   @override
   void initState() {
     super.initState();
+    // Which icon the phone shows: the logo is drawn only for Attune's own.
+    const PlatformAppIcon().current();
     _visible = listenAppContentVisibleOf(
       context,
       (visible) => visible ? _restoreKeyboard() : _hideKeyboard(),
     );
     _lifecycleListener = AppLifecycleListener(
       onStateChange: (state) {
-        final shouldObscure = _obscuringStates.contains(state);
+        // A permission prompt Attune asked for stays over the screen that
+        // asked (owner 2026-12-02); leaving the app still covers it.
+        final shouldObscure =
+            _obscuringStates.contains(state) &&
+            !(state == AppLifecycleState.inactive && SystemPrompt.showing);
         // In the lifecycle callback itself: iOS can snapshot before the
         // next frame (see appContentVisibleProvider).
         if (shouldObscure) {
@@ -126,26 +147,10 @@ class _AppPrivacyCoverState extends State<AppPrivacyCover> {
     // finders still see only the neutral cover. See KeepMountedCover.
     return KeepMountedCover(
       obscured: _obscured,
-      cover: ColoredBox(
-        key: const Key('app_privacy_cover_overlay'),
-        color: Theme.of(context).scaffoldBackgroundColor,
-        child: const _NeutralCoverContent(),
-      ),
+      // Nothing of what was on screen a moment ago: no message text, no
+      // partner name; the launch screen, or a plain page (see SplashCover).
+      cover: const SplashCover(key: Key('app_privacy_cover_overlay')),
       child: widget.child,
-    );
-  }
-}
-
-class _NeutralCoverContent extends StatelessWidget {
-  const _NeutralCoverContent();
-
-  @override
-  Widget build(BuildContext context) {
-    // Deliberately minimal: the app's own icon/name only, nothing that
-    // could itself leak information about what was on screen a moment
-    // ago. No message text, no partner name, no screen-specific state.
-    return const Center(
-      child: Icon(Icons.favorite, size: 48),
     );
   }
 }

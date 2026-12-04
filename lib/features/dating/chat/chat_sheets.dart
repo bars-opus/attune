@@ -10,6 +10,7 @@
 // person has just blocked (M-7); the answer sheet says the answer waits for
 // both and has its own hint (C-9), and hands back what was written however
 // it closes without Send (M-9).
+import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
@@ -522,8 +523,12 @@ class _GuidedAnswerState extends ConsumerState<_GuidedAnswer> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TextField(
+                AppTextFormField(
                   key: const ValueKey('dating_guided_answer'),
+                  label: '',
+                  hintText: loc.dating_guidedAnswerHint,
+                  keyboardType: TextInputType.multiline,
+                  textInputAction: TextInputAction.newline,
                   controller: _text,
                   minLines: 2,
                   maxLines: 6,
@@ -534,14 +539,10 @@ class _GuidedAnswerState extends ConsumerState<_GuidedAnswer> {
                   enableSuggestions: false,
                   autocorrect: false,
                   enableIMEPersonalizedLearning: false,
-                  decoration: InputDecoration(
-                    hintText: loc.dating_guidedAnswerHint,
-                    counterText:
-                        count >= _guidedMax - 100
-                            ? loc.dating_chatCounter(count, _guidedMax)
-                            : null,
-                    border: const OutlineInputBorder(),
-                  ),
+                  counterText:
+                      count >= _guidedMax - 100
+                          ? loc.dating_chatCounter(count, _guidedMax)
+                          : null,
                 ),
                 if (over)
                   Padding(

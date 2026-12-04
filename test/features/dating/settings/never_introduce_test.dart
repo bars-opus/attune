@@ -73,7 +73,7 @@ void main() {
       expectPrivateKeyboard(t, find.byType(DatingNeverIntroduceScreen));
       expect(
         t
-            .widget<TextField>(find.byKey(const ValueKey('dating_never_label')))
+            .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('dating_never_label')), matching: find.byType(TextField), matchRoot: true))
             .maxLength,
         20,
       );

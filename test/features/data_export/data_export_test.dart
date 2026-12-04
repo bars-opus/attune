@@ -37,9 +37,18 @@ class _Fake extends DataExportService {
   int urls = 0;
   Object? requestError;
   String? opened;
+  // How many of the next status reads fail (settings audit).
+  int failLatest = 0;
+  int reads = 0;
   @override
-  Future<DataExportStatus?> latest() async =>
-      rows.isEmpty ? null : DataExportStatus.fromRow(rows.first);
+  Future<DataExportStatus?> latest() async {
+    reads++;
+    if (failLatest > 0) {
+      failLatest--;
+      throw StateError('offline');
+    }
+    return rows.isEmpty ? null : DataExportStatus.fromRow(rows.first);
+  }
   @override
   Future<void> request() async {
     requests++;
@@ -273,5 +282,55 @@ void main() {
     final s = DataExportStatus.fromRow(_row('failed', earlier: 1, earlierExpires: '2026-10-22T09:00:00Z'));
     expect(s.earlierParts, 1);
     expect(s.earlierExpiresAt, DateTime.utc(2026, 10, 22, 9));
+  });
+
+  // Settings audit: a failed status read is said, with Try again, never the
+  // "Prepare" state; a missed poll keeps polling.
+  group('status read failures', () {
+    testWidgets('a failed first read: an error with Try again, no Prepare', (
+      t,
+    ) async {
+      await t.pumpWidget(const SizedBox());
+      final fake = _Fake([_row('ready', expires: '2026-10-25T09:03:00Z', parts: 1)])
+        ..failLatest = 1;
+      await t.pumpWidget(
+        ProviderScope(
+          overrides: [dataExportServiceProvider.overrideWithValue(fake)],
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (_, __) => MaterialApp(
+              home: DataExportScreen(
+                pollEvery: const Duration(milliseconds: 50),
+                now: () => _clock,
+                confirmPin: (_) async => true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.pump();
+      await t.pump();
+      expect(find.textContaining("Couldn't check your download"), findsOneWidget);
+      expect(find.text('Prepare my download'), findsNothing);
+      await t.tap(find.text('Try again'));
+      await t.pump();
+      await t.pump();
+      expect(find.textContaining("Couldn't check your download"), findsNothing);
+      expect(find.text('Download'), findsOneWidget);
+    });
+
+    testWidgets('a missed poll while preparing: polling goes on', (t) async {
+      final fake = await _pump(t, [_row('building')]);
+      expect(find.textContaining('Getting it ready'), findsOneWidget);
+      fake.failLatest = 1;
+      await t.pump(const Duration(milliseconds: 60)); // the failed poll
+      await t.pump();
+      expect(find.textContaining('Getting it ready'), findsOneWidget);
+      fake.rows = [_row('ready', expires: '2026-10-25T09:03:00Z', parts: 1)];
+      await t.pump(const Duration(milliseconds: 60)); // polled again
+      await t.pump();
+      expect(find.text('Download'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    });
   });
 }
