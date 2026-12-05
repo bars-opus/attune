@@ -223,9 +223,9 @@ void main() {
     expect(
       _gamesClasses(
         "import 'package:attune/features/games/presentation/widgets/"
-        "game_grid_tile.dart' show GameGridTile;",
+        "game_icon.dart' show GameIcon;",
       ),
-      contains('GameGridTile'),
+      contains('GameIcon'),
     );
   });
 

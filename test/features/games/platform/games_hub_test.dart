@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/features/games/invites/state/game_invite_provider.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
@@ -491,6 +492,93 @@ void main() {
     await tester.pump();
 
     expect(opened, [('paint_ball', 's3')]);
+  });
+
+  testWidgets('every game type the server can make opens from an In play row', (
+    tester,
+  ) async {
+    // Stands in for the old picker sheet's "every game_type that can reach
+    // game_sessions resumes somewhere". Every type the invite can create is
+    // a row here; its tap opens that game's session route, its controller's,
+    // or the chat's routing -- never nothing, and never the landing page's
+    // "cannot open" (the control for that is 'a game this build cannot open
+    // at all opens its landing page').
+    expect(kInvitableGameTypes, isNotEmpty);
+    String id(String gameType) => 's-$gameType';
+    activeRows = [
+      for (final gameType in kInvitableGameTypes) _row(id(gameType), gameType),
+    ];
+    for (final gameType in kInvitableGameTypes) {
+      cards[id(gameType)] = _card(status: 'active', turn: 'me');
+    }
+    // A session route the game's own controller opens; null: the chat's
+    // routing (the legacy opener) is asked.
+    final routeFor = <String, String?>{
+      'this_or_that': 'opened:thisOrThatSessionRouter:${id('this_or_that')}',
+      'truth_or_dare':
+          'opened:truthOrDareSessionRouter:${id('truth_or_dare')}',
+      '36_questions': 'opened:thirtySixSession:${id('36_questions')}',
+      'word_hunt': wordHuntOpened(id('word_hunt')),
+      'snakes_and_ladders': snakesOpened(id('snakes_and_ladders')),
+      'mirror': null,
+      'sliding_scale': null,
+      'scenario': null,
+      'love_map': null,
+      'paint_ball': null,
+    };
+    // A type the server learns is a type this test learns.
+    expect(routeFor.keys.toSet(), kInvitableGameTypes);
+    await pumpHub(
+      tester,
+      routes: [
+        ...truthOrDareStandIns(),
+        ...thirtySixStandIns(),
+        ...wordHuntStandIns(),
+        ...snakesStandIns(),
+      ],
+      overrides: [
+        ...wordHuntOverrides(
+          gateway: FakeWordHuntGateway(hunt: const WordHuntFacts(started: true)),
+        ),
+        ...snakesOverrides(gateway: FakeSnakesGateway()),
+      ],
+    );
+    await pumpCard(tester);
+
+    for (final gameType in kInvitableGameTypes) {
+      final row = sessionRow(id(gameType));
+      await tester.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final route = routeFor[gameType];
+      final legacyBefore = opened.length;
+      await tester.tap(row);
+      await settleRoute(tester);
+      await tester.pump();
+      expect(
+        find.textContaining('opened:gameLanding:'),
+        findsNothing,
+        reason: '$gameType fell through to the landing page',
+      );
+      if (route == null) {
+        expect(
+          opened.skip(legacyBefore),
+          [(gameType, id(gameType))],
+          reason: '$gameType\'s row opened nothing',
+        );
+        expect(find.byType(GamesHubScreen), findsOneWidget);
+      } else {
+        expect(find.text(route), findsOneWidget, reason: gameType);
+        expect(opened, hasLength(legacyBefore), reason: gameType);
+        await tester.tap(find.byType(BackButton));
+        await settleBack(tester);
+        expect(row, findsOneWidget, reason: gameType);
+      }
+    }
+    expect(opened, hasLength(5));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('says nothing under Games while the name is unknown', (

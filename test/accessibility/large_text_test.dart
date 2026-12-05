@@ -5,7 +5,6 @@ import 'dart:io';
 
 import 'package:attune/core/ui/motion/stagger.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
-import 'package:attune/features/games/presentation/widgets/game_grid_tile.dart';
 import 'package:attune/features/together/domain/together_item.dart';
 import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
 import 'package:flutter/material.dart';
@@ -43,9 +42,6 @@ Future<void> _pump(WidgetTester t, Widget w, {double scale = 2.0}) async {
   await t.pump();
 }
 
-int? _lines(WidgetTester t, String text) =>
-    t.widget<Text>(find.textContaining(text, findRichText: false).first).maxLines;
-
 void main() {
   testWidgets('an agenda row wraps at 2x text and stays a labelled 44 dp target', (t) async {
     await _pump(t, TogetherItemRow(item: _item(), me: 'ama', partnerName: 'Kofi', onTap: () {}));
@@ -69,26 +65,6 @@ void main() {
     final at = src.indexOf('Widget _ritualRow(');
     final body = src.substring(at, src.indexOf('String _dayLabel', at));
     expect(body, contains('togetherRowLines(context)'));
-  });
-
-  testWidgets('a game tile grows at 2x text instead of clipping', (t) async {
-    await _pump(t, SizedBox(
-      width: 170,
-      child: GameGridTile(gameType: 'prototype', title: 'This or That', subtitle: _long, onTap: () {}),
-    ));
-    expect(t.takeException(), isNull);
-    expect(t.getSize(find.byType(GameGridTile)).height, greaterThanOrEqualTo(170 / 0.86));
-    expect(_lines(t, 'This or That'), 2);
-    await expectLater(t, meetsGuideline(iOSTapTargetGuideline));
-    await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
-  });
-
-  testWidgets('a game tile keeps its shape at normal size', (t) async {
-    await _pump(t, SizedBox(
-      width: 170,
-      child: GameGridTile(gameType: 'prototype', title: 'This or That', subtitle: 'Quick picks', onTap: () {}),
-    ), scale: 1.0);
-    expect(t.getSize(find.byType(GameGridTile)).height, closeTo(170 / 0.86, 0.5));
   });
 
   testWidgets('W10a: a row keeps a long trailing value and wraps at 2x', (t) async {

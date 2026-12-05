@@ -173,7 +173,7 @@ void main() {
   group('wiring', () {
     test('the game is reachable from the chat', () {
       // A game nobody can open is not shipped. These three files are the
-      // whole path: the sheet offers it, the chat routes it, the router
+      // whole path: the destinations name it, the chat routes it, the router
       // resolves it -- and each is a shared file where a later edit
       // could quietly drop one link.
       final destinations =
@@ -184,7 +184,7 @@ void main() {
       expect(
         destinations.contains("'snakes_and_ladders': ChatGameDestination"),
         isTrue,
-        reason: 'an in-progress game could not resume from the sheet',
+        reason: 'an in-progress game could not resume from a chat card',
       );
 
       final chat =
@@ -194,7 +194,7 @@ void main() {
       expect(
         destinations.contains('snakesGame'),
         isTrue,
-        reason: 'tapping the game in the sheet goes nowhere',
+        reason: 'tapping the game\'s chat card goes nowhere',
       );
 
       final router = File('lib/app/routing/app_router.dart').readAsStringSync();
