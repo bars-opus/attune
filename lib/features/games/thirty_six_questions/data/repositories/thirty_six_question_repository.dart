@@ -569,14 +569,6 @@ class ThirtySixQuestionRepository {
       questions: questions,
     );
 
-    await _sendChapterInvitation(
-      relationshipId: relationshipId,
-      sessionId: chapterSession.sessionId,
-      journeyId: journeyId,
-      chapter: chapter,
-      initiatorId: initiatorId,
-    );
-
     return chapterSession;
   }
 
@@ -702,35 +694,6 @@ class ThirtySixQuestionRepository {
       result[row['canonical_id'] as String] = row['question_text'] as String;
     }
     return result;
-  }
-
-  Future<void> _sendChapterInvitation({
-    required String relationshipId,
-    required String sessionId,
-    required String journeyId,
-    required int chapter,
-    required String initiatorId,
-  }) async {
-    final partnerId = await getPartnerId(relationshipId, initiatorId);
-    final profile =
-        await _supabase
-            .from('profiles')
-            .select('display_name')
-            .eq('id', initiatorId)
-            .maybeSingle();
-    final initiatorName = profile?['display_name'] as String? ?? 'Your partner';
-
-    await _supabase.functions.invoke(
-      'send-notification',
-      body: {
-        'userId': partnerId,
-        'type': 'thirty_six_question_invite',
-        'partnerName': initiatorName,
-        'chapter': chapter,
-        'journeyId': journeyId,
-        'sessionId': sessionId,
-      },
-    );
   }
 
   Future<void> _invalidateReflectionsForAnswer(String answerId) async {
