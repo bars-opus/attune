@@ -1,4 +1,6 @@
 import '../data/planning_models.dart';
+import 'planning_bills.dart';
+import 'planning_groceries.dart';
 import 'planning_money.dart';
 
 /// How an Expenses block's lines are ordered on this device.
@@ -59,15 +61,22 @@ List<PlanningItem> planningExpenseRows(List<PlanningItem> items, PlanningExpense
 }
 
 /// Per currency: the sum of [items], and how much of it is marked paid.
-Map<String, ({int total, int paid})> planningExpenseTotals(List<PlanningItem> items) {
+///
+/// With [today] (Round 6), a bill that repeats counts as paid when this
+/// month's is paid ([planningBillPaidThisMonth]).
+Map<String, ({int total, int paid})> planningExpenseTotals(List<PlanningItem> items, {DateTime? today}) {
   final out = <String, ({int total, int paid})>{};
   for (final i in items) {
     if (i.amountMinor == null || i.currency == null) continue;
     final t = out[i.currency!] ?? (total: 0, paid: 0);
-    out[i.currency!] = (total: t.total + i.amountMinor!, paid: t.paid + (i.isChecked ? i.amountMinor! : 0));
+    final paid = today == null ? i.isChecked : planningBillPaidThisMonth(i, today);
+    out[i.currency!] = (total: t.total + i.amountMinor!, paid: t.paid + (paid ? i.amountMinor! : 0));
   }
   return out;
 }
+
+bool _paid(PlanningItem i, DateTime? today) =>
+    today == null ? i.isChecked : planningBillPaidThisMonth(i, today);
 
 /// What a chart slice stands for, which sets its colour: an expense or row
 /// paid or not, a table row that is simply counted (its table has no yes/no
@@ -88,11 +97,13 @@ typedef PlanningChartLine = ({String label, int minor, String currency, Planning
 /// slice shows what's left of the budget. Past [limit] slices the smallest
 /// lines share one "Other", paid only if all of them are. Null with fewer
 /// than two amounts, when a chart would say nothing. Other currencies are
-/// left out, never converted, and [otherCurrencies] says so.
+/// left out, never converted, and [otherCurrencies] says so. With [today]
+/// (Round 6), a bill that repeats is paid while this month's is.
 PlanningChart? planningExpenseChart(
   List<PlanningItem> items, {
   ({int minor, String currency})? budgetLeft,
   int limit = 8,
+  DateTime? today,
 }) => _chart(
   [
     for (final i in items)
@@ -101,7 +112,7 @@ PlanningChart? planningExpenseChart(
           label: i.text,
           minor: i.amountMinor!,
           currency: i.currency!,
-          kind: i.isChecked ? PlanningChartSlice.paid : PlanningChartSlice.unpaid,
+          kind: _paid(i, today) ? PlanningChartSlice.paid : PlanningChartSlice.unpaid,
         ),
   ],
   budgetLeft: budgetLeft,
@@ -109,14 +120,19 @@ PlanningChart? planningExpenseChart(
 );
 
 /// A Budget's breakdown: the lines of what it counts — every Expenses
-/// block's, one Expenses block's, or a table's rows (named by their first
+/// block's, one Expenses block's, a shopping list's (its aisles' estimates),
+/// a Wishlist's (the viewer's own gifts and
+/// ideas only), or a table's rows (named by their first
 /// text cell, their money cells added up, paid by their first yes/no
 /// column) — in the budget's currency, with what's left of its target.
+/// With [today] (Round 6), a bill that repeats is paid while this month's
+/// is, as in the Expenses view.
 PlanningChart? planningBudgetChart(
   PlanningBlock budget,
   List<PlanningBlock> blocks, {
   required String planCurrency,
   int limit = 8,
+  DateTime? today,
 }) {
   final computed = budget.budget;
   final currency = budget.targetCurrency ?? planCurrency;
@@ -143,6 +159,37 @@ PlanningChart? planningBudgetChart(
             : (row.cells[paid.key] == true ? PlanningChartSlice.paid : PlanningChartSlice.unpaid),
       ));
     }
+  } else if (source == PlanningBudgetSource.groceries) {
+    // One slice per aisle of what's still to buy and has a price.
+    final list = blocks.where((b) => b.id == computed?.sourceBlockId).firstOrNull;
+    if (list == null) return null;
+    final open = [for (final i in list.items) if (!i.isChecked && i.details.priceMinor != null) i];
+    for (final g in planningAisleGroups(open, list.aisleMemory)) {
+      lines.add((
+        label: g.aisle,
+        minor: g.items.fold(0, (sum, i) => sum + planningItemEstimate(i)),
+        currency: currency,
+        kind: PlanningChartSlice.counted,
+      ));
+    }
+  } else if (source == PlanningBudgetSource.wishlist) {
+    // Only what the viewer has: wishes they are getting (paid once given)
+    // and their private ideas. Never anyone else's claim or wish.
+    final list = blocks.where((b) => b.id == computed?.sourceBlockId).firstOrNull;
+    if (list == null) return null;
+    for (final w in list.items) {
+      if (!w.claimedByMe || w.amountMinor == null) continue;
+      lines.add((
+        label: w.text,
+        minor: w.amountMinor!,
+        currency: w.currency ?? planCurrency,
+        kind: w.wishGivenAt != null ? PlanningChartSlice.paid : PlanningChartSlice.unpaid,
+      ));
+    }
+    for (final d in list.ideas) {
+      if (d.amountMinor == null) continue;
+      lines.add((label: d.text, minor: d.amountMinor!, currency: planCurrency, kind: PlanningChartSlice.unpaid));
+    }
   } else {
     for (final b in blocks) {
       if (b.type != PlanningBlockType.expenses) continue;
@@ -153,7 +200,7 @@ PlanningChart? planningBudgetChart(
           label: i.text,
           minor: i.amountMinor!,
           currency: i.currency!,
-          kind: i.isChecked ? PlanningChartSlice.paid : PlanningChartSlice.unpaid,
+          kind: _paid(i, today) ? PlanningChartSlice.paid : PlanningChartSlice.unpaid,
         ));
       }
     }

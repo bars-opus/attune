@@ -48,6 +48,19 @@ class PlanningInvalidInput extends PlanningError {
   final String field;
 }
 
+/// Round 5: a habit already has a mark for that day (one a day for the
+/// couple): who marked it and when, so the app can say so.
+class PlanningHabitDayTaken extends PlanningInvalidInput {
+  const PlanningHabitDayTaken({this.by, this.at}) : super('day');
+  final String? by;
+  final DateTime? at;
+}
+
+/// Round 6: that name or idea is already on the pick list.
+class PlanningPickDuplicate extends PlanningInvalidInput {
+  const PlanningPickDuplicate() : super('label');
+}
+
 /// Transient: offline, timeout, 5xx. Safe to retry.
 class PlanningNetwork extends PlanningError {
   const PlanningNetwork(this.cause);
@@ -76,6 +89,15 @@ PlanningError mapPlanningError(Object error) {
         case 'limit_reached':
           return PlanningLimitReached(detail['limit'] as String? ?? 'unknown');
         case 'invalid_input':
+          if (detail['field'] == 'day' && detail['reason'] == 'taken') {
+            return PlanningHabitDayTaken(
+              by: detail['by'] as String?,
+              at: detail['at'] is String ? DateTime.tryParse(detail['at'] as String) : null,
+            );
+          }
+          if (detail['field'] == 'label' && detail['reason'] == 'duplicate') {
+            return const PlanningPickDuplicate();
+          }
           return PlanningInvalidInput(detail['field'] as String? ?? 'unknown');
       }
     }
@@ -111,7 +133,10 @@ String planningErrorMessage(PlanningError error) => switch (error) {
       PlanningLimitReached(limit: 'categories') => 'You have the most categories allowed. Hide or delete one first.',
       PlanningLimitReached(limit: 'text_plain_chars') => 'That text is too long. Split it into two blocks.',
       PlanningLimitReached(limit: 'pinned_per_category') => 'You can pin up to 20 plans here. Unpin one to pin this.',
-      PlanningLimitReached(limit: 'table_rows') => 'This table is full (50 rows). Start a new table to add more.',
+      PlanningLimitReached(limit: 'table_rows') => 'This table is full (500 rows). Start a new table to add more.',
+      PlanningLimitReached(limit: 'contributions') => 'This goal is full (5,000 entries). Start a new one to keep going.',
+      PlanningHabitDayTaken() => 'Already counted for that day.',
+      PlanningPickDuplicate() => "That's already on the list.",
       PlanningLimitReached(limit: 'photos_per_block') => 'A photo block holds 10 photos. Add another photo block.',
       PlanningLimitReached() => 'That is over the limit. Make it shorter and try again.',
       PlanningInvalidInput(field: 'title') => 'Give it a title (up to 120 characters).',
@@ -121,6 +146,9 @@ String planningErrorMessage(PlanningError error) => switch (error) {
       PlanningInvalidInput(field: 'url') => 'Enter a web address starting with http:// or https://.',
       PlanningInvalidInput(field: 'amount_minor' || 'expense') => 'Enter what it was for and an amount like 12.50.',
       PlanningInvalidInput(field: 'split_share_minor') => "Their share can't be more than the amount.",
+      PlanningInvalidInput(field: 'split_pct' || 'split') => 'Enter a percentage from 0 to 100',
+      PlanningInvalidInput(field: 'repeat') => 'A bill can repeat every month only.',
+      PlanningInvalidInput(field: 'label') => 'Give it a name (up to 120 characters).',
       PlanningInvalidInput(field: 'currency') => 'Pick a currency.',
       PlanningInvalidInput(field: 'columns') => 'Give every column a name (up to 40 characters).',
       PlanningInvalidInput(field: 'path') => "That photo couldn't be added. Try another one.",

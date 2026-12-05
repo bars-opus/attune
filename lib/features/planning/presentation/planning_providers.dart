@@ -11,7 +11,12 @@ import '../data/planning_error.dart';
 import '../data/planning_media.dart';
 import '../data/planning_models.dart';
 import '../data/planning_repository.dart';
+import '../domain/goal_history.dart';
+import '../domain/planning_groceries.dart';
+import '../domain/planning_item_details.dart';
 import '../domain/planning_outbox.dart';
+import 'planning_workspace_flag.dart';
+import 'widgets/planning_item_details_sheet.dart' show PlanningItemEdit, planningEditOwner;
 
 const _uuid = Uuid();
 
@@ -140,6 +145,10 @@ final planningCurrentUserIdProvider =
 
 final planningOutboxStoreProvider = Provider<OutboxStore>((ref) => SharedPreferencesOutboxStore());
 
+/// Clashes waiting for a choice, kept across restarts (review I4).
+final planningConflictStoreProvider =
+    Provider<OutboxStore>((ref) => SharedPreferencesOutboxStore(key: 'planning_v2_conflicts_v1'));
+
 final planningOutboxSleepProvider =
     Provider<Future<void> Function(Duration)>((ref) => Future<void>.delayed);
 
@@ -147,16 +156,168 @@ final planningOutboxSleepProvider =
 /// outlive the screen that made them.
 final planningOutboxProvider = Provider<PlanningOutbox>((ref) {
   final repo = ref.watch(planningRepositoryProvider);
+  // Versions this device's own replayed ticks and edits produced: an edit
+  // queued behind its own tick of the same item is not a clash.
+  final own = <String, int>{};
+  Future<void> edit(EditItemOp op, int version) async {
+    final saved = await repo.updateItem(
+        id: op.itemId, version: version, text: op.text, section: op.section,
+        assignedTo: op.assignedTo, dueDate: op.dueDate, detailsPatch: op.detailsJson);
+    own[op.itemId] = saved.version;
+  }
+
   return PlanningOutbox(
     store: ref.watch(planningOutboxStoreProvider),
     sleep: ref.watch(planningOutboxSleepProvider),
-    send: (op) => switch (op) {
-      CheckItemOp() => repo.setItemChecked(id: op.itemId, checked: op.checked, opId: op.opId),
-      AddItemOp() => repo.addItem(
-          id: op.itemId, blockId: op.blockId, text: op.text, section: op.section, afterId: op.afterId),
+    send: (op) async {
+      switch (op) {
+        case CheckItemOp():
+          final saved = (await repo.checkItem(
+                  id: op.itemId,
+                  checked: op.checked,
+                  opId: op.opId,
+                  dueDate: op.dueDate == null ? null : DateTime.parse(op.dueDate!)))
+              .item;
+          own[op.itemId] = saved.version;
+        case AddItemOp():
+          await repo.addItem(
+              id: op.itemId, blockId: op.blockId, text: op.text, section: op.section, afterId: op.afterId);
+        case EditItemOp():
+          try {
+            await edit(op, op.baseVersion);
+          } on PlanningStaleVersion catch (e) {
+            final now = (e.current['version'] as num?)?.toInt();
+            if (now == null || now != own[op.itemId]) rethrow;
+            await edit(op, now);
+          }
+        case DeleteItemOp():
+          await repo.deleteItem(op.itemId);
+        case MoveItemOp():
+          await repo.moveItem(op.itemId, afterId: op.afterId);
+        case SaveRichItemOp():
+          await repo.saveRichItem(
+              id: op.itemId, blockId: op.blockId, version: op.baseVersion, fields: op.fieldsJson,
+              afterId: op.afterId);
+      }
+    },
+    handles: (op, error) {
+      if (op is EditItemOp && error is PlanningStaleVersion) {
+        try {
+          ref.read(planningItemConflictsProvider.notifier).add(
+              PlanningItemConflict.fromServer(op, error.current));
+          return true;
+        } catch (_) {
+          return false; // no readable row: reported like any other refusal
+        }
+      }
+      return error is PlanningNotFound && _isItemChange(op);
+    },
+    onReplayed: (r) {
+      for (var i = 0; i < r.dropped.length; i++) {
+        final op = r.dropped[i];
+        if (r.errors[i] is PlanningNotFound && _isItemChange(op) && op is! DeleteItemOp) {
+          ref.read(planningOfflineRemovedProvider.notifier).state++;
+          return; // once per batch
+        }
+      }
     },
   );
 });
+
+/// Ops that change an existing item: refused as not found when the partner
+/// removed the item (or the plan) first.
+bool _isItemChange(OutboxOp op) =>
+    op is EditItemOp || op is DeleteItemOp || op is MoveItemOp || (op is SaveRichItemOp && op.baseVersion != null);
+
+/// Replay batches that dropped offline changes to items the partner had
+/// removed, not yet told: the next plan the user opens (or the open one)
+/// says so once and resets it (review I4).
+final planningOfflineRemovedProvider = StateProvider<int>((ref) => 0);
+
+/// An offline edit the partner beat to the server: theirs is now saved.
+class PlanningItemConflict {
+  const PlanningItemConflict({required this.mine, required this.theirs, required this.theirsJson});
+  final EditItemOp mine;
+  final PlanningItem theirs;
+
+  /// Theirs as the server sent it, so the clash can be kept across restarts.
+  final Map<String, dynamic> theirsJson;
+
+  factory PlanningItemConflict.fromServer(EditItemOp mine, Map<String, dynamic> theirs) =>
+      PlanningItemConflict(mine: mine, theirs: PlanningItem.fromJson(theirs), theirsJson: theirs);
+
+  Map<String, dynamic> toJson() => {'mine': mine.toJson(), 'theirs': theirsJson};
+
+  static PlanningItemConflict? fromJson(Map<String, dynamic> j) {
+    try {
+      final mine = OutboxOp.fromJson(Map<String, dynamic>.from(j['mine'] as Map));
+      if (mine is! EditItemOp) return null;
+      return PlanningItemConflict.fromServer(mine, Map<String, dynamic>.from(j['theirs'] as Map));
+    } catch (_) {
+      return null; // unreadable: dropped rather than blocking Planning
+    }
+  }
+}
+
+/// Clashes waiting for the user, by entry id; asked when that plan is open.
+/// Kept in [planningConflictStoreProvider]: the op has left the outbox, so
+/// this is the only record of the user's edit until they choose (review I4).
+class PlanningItemConflicts extends Notifier<Map<String, List<PlanningItemConflict>>> {
+  OutboxStore get _store => ref.read(planningConflictStoreProvider);
+
+  @override
+  Map<String, List<PlanningItemConflict>> build() {
+    unawaited(_load());
+    return const {};
+  }
+
+  Future<void> _load() async {
+    final saved = [
+      for (final j in await _store.read())
+        if (PlanningItemConflict.fromJson(j) case final c?) c
+    ];
+    var next = state;
+    for (final c in saved) {
+      final list = next[c.mine.entryId] ?? const <PlanningItemConflict>[];
+      if (list.any((x) => x.mine.itemId == c.mine.itemId)) continue; // a newer one already
+      next = {...next, c.mine.entryId: [...list, c]};
+    }
+    if (!identical(next, state)) state = next;
+  }
+
+  Future<void> _persist() =>
+      _store.write([for (final list in state.values) for (final c in list) c.toJson()]);
+
+  void add(PlanningItemConflict c) {
+    final entry = c.mine.entryId;
+    state = {
+      ...state,
+      entry: [for (final x in state[entry] ?? const <PlanningItemConflict>[]) if (x.mine.itemId != c.mine.itemId) x, c],
+    };
+    unawaited(_persist());
+  }
+
+  void _remove(PlanningItemConflict c) {
+    final entry = c.mine.entryId;
+    final rest = [for (final x in state[entry] ?? const <PlanningItemConflict>[]) if (!identical(x, c)) x];
+    state = {...state, entry: rest};
+    unawaited(_persist());
+  }
+
+  /// Re-sends mine on their version, so it overwrites theirs.
+  Future<OutboxReplayResult> keepMine(PlanningItemConflict c) async {
+    final outbox = ref.read(planningOutboxProvider);
+    await outbox.enqueueEdit(c.mine.rebased(_uuid.v4(), c.theirs.version));
+    _remove(c);
+    return outbox.replay();
+  }
+
+  /// Theirs stays; mine is gone.
+  void useTheirs(PlanningItemConflict c) => _remove(c);
+}
+
+final planningItemConflictsProvider =
+    NotifierProvider<PlanningItemConflicts, Map<String, List<PlanningItemConflict>>>(PlanningItemConflicts.new);
 
 /// Change signal → refetch. The signal also fires on resubscribe and app
 /// resume (planningChangeSignalProvider), which is when connectivity has likely returned,
@@ -211,18 +372,38 @@ final planningRecentProvider =
   _refetchOnSignal(ref, relationshipId);
   return ref
       .watch(planningRepositoryProvider)
-      .listRecent(relationshipId, limit: planningRecentShown + 1);
+      .listRecent(relationshipId, limit: planningRecentShown + 1)
+      .then((page) {
+        _settleRecentEdits(ref, relationshipId, [...page.pinned, ...page.entries]);
+        return page;
+      });
 });
+
+/// A fresh Recent fetch retires the pins and deletes made here that it has
+/// caught up with (review I1), so a later change made elsewhere (in the
+/// plan's category, or by the partner) is what shows.
+void _settleRecentEdits(Ref ref, String relationshipId, List<PlanningRecentEntry> fetched) {
+  final edits = planningRecentEditsProvider(relationshipId);
+  if (!ref.exists(edits)) return;
+  final notifier = ref.read(edits.notifier);
+  // After this fetch's own state lands, never inside a provider's build.
+  Future.microtask(() => notifier.settle(fetched));
+}
 
 class PlanningRecentState {
   const PlanningRecentState({
     required this.entries,
     required this.cursorAt,
     required this.cursorId,
+    this.pinned = const [],
     this.loadingMore = false,
   });
 
+  /// Not pinned, newest activity first (every page loaded so far).
   final List<PlanningRecentEntry> entries;
+
+  /// Pinned, newest pin first (from the first page).
+  final List<PlanningRecentEntry> pinned;
   final DateTime? cursorAt;
   final String? cursorId;
   final bool loadingMore;
@@ -239,21 +420,27 @@ class PlanningRecentController
   Future<PlanningRecentState> build(String arg) async {
     _refetchOnSignal(ref, arg);
     final page = await _repo.listRecent(arg);
+    _settleRecentEdits(ref, arg, [...page.pinned, ...page.entries]);
     return PlanningRecentState(
-        entries: page.entries, cursorAt: page.nextCursorAt, cursorId: page.nextCursorId);
+        entries: page.entries, pinned: page.pinned, cursorAt: page.nextCursorAt, cursorId: page.nextCursorId);
   }
 
   Future<void> loadMore() async {
     final s = state.valueOrNull;
     if (s == null || s.loadingMore || !s.hasMore) return;
     state = AsyncData(PlanningRecentState(
-        entries: s.entries, cursorAt: s.cursorAt, cursorId: s.cursorId, loadingMore: true));
+        entries: s.entries, pinned: s.pinned, cursorAt: s.cursorAt, cursorId: s.cursorId, loadingMore: true));
     try {
       final page = await _repo.listRecent(arg, cursorAt: s.cursorAt, cursorId: s.cursorId);
+      _settleRecentEdits(ref, arg, [...page.pinned, ...page.entries]);
       final cur = state.valueOrNull ?? s;
       final shown = {for (final e in cur.entries) e.entry.id};
+      final shownPinned = {for (final e in cur.pinned) e.entry.id};
       state = AsyncData(PlanningRecentState(
         entries: [...cur.entries, for (final e in page.entries) if (!shown.contains(e.entry.id)) e],
+        // Only an older server's later pages carry pinned plans (split out
+        // by the page); the current one sends them on the first page.
+        pinned: [...cur.pinned, for (final e in page.pinned) if (!shownPinned.contains(e.entry.id)) e],
         cursorAt: page.nextCursorAt,
         cursorId: page.nextCursorId,
       ));
@@ -261,13 +448,201 @@ class PlanningRecentController
       // Keep what's shown; scrolling again retries.
       final cur = state.valueOrNull ?? s;
       state = AsyncData(PlanningRecentState(
-          entries: cur.entries, cursorAt: cur.cursorAt, cursorId: cur.cursorId));
+          entries: cur.entries, pinned: cur.pinned, cursorAt: cur.cursorAt, cursorId: cur.cursorId));
     }
   }
 }
 
 final planningRecentListProvider = AsyncNotifierProvider.autoDispose
     .family<PlanningRecentController, PlanningRecentState, String>(PlanningRecentController.new);
+
+/// Pins and deletes made from Recent (the home's section and See all),
+/// shown at once over whatever Recent last fetched, in both places.
+class PlanningRecentEdits {
+  const PlanningRecentEdits({this.removed = const {}, this.pins = const {}});
+
+  /// Deleted here (until Undo).
+  final Set<String> removed;
+
+  /// Pinned or unpinned here: what the server said then ([was]), what
+  /// was asked ([wanted]) and when, in order ([seq]: later is higher).
+  /// Once a fetch says otherwise than [was], the fetch wins; once every
+  /// live Recent fetch shows [wanted], the record is retired
+  /// ([PlanningRecentEditsController.settle]).
+  final Map<String, ({bool was, bool wanted, int seq})> pins;
+
+  /// [r] as it should show: pinned or not.
+  bool pinned(PlanningRecentEntry r) {
+    final p = pins[r.entry.id];
+    return p != null && r.entry.pinned == p.was ? p.wanted : r.entry.pinned;
+  }
+
+  /// Recent as it shows, from what was fetched ([fetchedPinned] newest pin
+  /// first, [entries] by activity), without what was deleted here: the
+  /// pinned plans first — those pinned here on top, latest first, as the
+  /// server will order them, then the fetched ones — and the rest by last
+  /// activity, so a plan unpinned here goes back to its place. A plan in
+  /// both lists (a later page after a pin changed) shows once.
+  ({List<PlanningRecentEntry> pinned, List<PlanningRecentEntry> rest}) arrange(
+    List<PlanningRecentEntry> fetchedPinned,
+    List<PlanningRecentEntry> entries,
+  ) {
+    final byId = <String, PlanningRecentEntry>{};
+    for (final r in [...fetchedPinned, ...entries]) {
+      if (!removed.contains(r.entry.id)) byId[r.entry.id] = r;
+    }
+    int? pinnedHere(PlanningRecentEntry r) {
+      final p = pins[r.entry.id];
+      return p != null && p.wanted && r.entry.pinned == p.was ? p.seq : null;
+    }
+
+    final here = [for (final r in byId.values) if (pinnedHere(r) != null) r]
+      ..sort((a, b) => pinnedHere(b)!.compareTo(pinnedHere(a)!));
+    final rest = [for (final r in byId.values) if (!pinned(r)) r]
+      ..sort((a, b) {
+        final at = b.entry.lastActivityAt.compareTo(a.entry.lastActivityAt);
+        return at != 0 ? at : b.entry.id.compareTo(a.entry.id);
+      });
+    return (
+      pinned: [
+        ...here,
+        for (final r in byId.values) if (pinnedHere(r) == null && pinned(r)) r,
+      ],
+      rest: rest,
+    );
+  }
+
+  /// [list] as fetched, without what was deleted here (each row shows its
+  /// own pin through [pinned]).
+  List<PlanningRecentEntry> kept(List<PlanningRecentEntry> list) =>
+      [for (final r in list) if (!removed.contains(r.entry.id)) r];
+}
+
+/// Pin and delete from Recent: the same RPCs as a plan row in a category
+/// (pin_planning_entry, delete_planning_entry, restore_planning_entry),
+/// optimistic through [PlanningRecentEdits]; a refusal puts the row back
+/// and rethrows.
+class PlanningRecentEditsController extends AutoDisposeFamilyNotifier<PlanningRecentEdits, String> {
+  late PlanningRepository _repo;
+  bool _alive = true;
+  int _seq = 0;
+
+  /// Deletes the server has confirmed: a fetch that still lists one of
+  /// these was restored elsewhere, so it shows again.
+  final Set<String> _deleted = {};
+
+  @override
+  PlanningRecentEdits build(String arg) {
+    _alive = true;
+    ref.onDispose(() => _alive = false);
+    // Kept for Undo, which can come after the last Recent row has gone.
+    _repo = ref.read(planningRepositoryProvider);
+    return const PlanningRecentEdits();
+  }
+
+  void _pin(String id, ({bool was, bool wanted, int seq})? p) {
+    if (!_alive) return;
+    final pins = {...state.pins}..remove(id);
+    if (p != null) pins[id] = p;
+    state = PlanningRecentEdits(removed: state.removed, pins: pins);
+  }
+
+  void _removed(String id, {required bool removed}) {
+    if (!_alive) return;
+    final ids = {...state.removed};
+    removed ? ids.add(id) : ids.remove(id);
+    state = PlanningRecentEdits(removed: ids, pins: state.pins);
+  }
+
+  /// Retires what [fetched] has caught up with: a pin it shows as asked
+  /// (and the other live Recent list agrees, so neither flickers back), and
+  /// a confirmed delete it lists again (restored elsewhere).
+  void settle(List<PlanningRecentEntry> fetched) {
+    if (!_alive) return;
+    final shownElsewhere = <String, bool>{};
+    void note(List<PlanningRecentEntry>? rows) {
+      for (final r in rows ?? const <PlanningRecentEntry>[]) {
+        shownElsewhere[r.entry.id] = r.entry.pinned;
+      }
+    }
+
+    final card = planningRecentProvider(arg);
+    if (ref.exists(card)) {
+      final page = ref.read(card).valueOrNull;
+      note(page == null ? null : [...page.pinned, ...page.entries]);
+    }
+    final list = planningRecentListProvider(arg);
+    if (ref.exists(list)) {
+      final s = ref.read(list).valueOrNull;
+      note(s == null ? null : [...s.pinned, ...s.entries]);
+    }
+    final pins = {...state.pins};
+    final removed = {...state.removed};
+    for (final r in fetched) {
+      final id = r.entry.id;
+      final p = pins[id];
+      if (p != null &&
+          r.entry.pinned == p.wanted &&
+          (shownElsewhere[id] ?? p.wanted) == p.wanted) {
+        pins.remove(id);
+      }
+      if (_deleted.remove(id)) removed.remove(id);
+    }
+    if (pins.length == state.pins.length && removed.length == state.removed.length) return;
+    state = PlanningRecentEdits(removed: removed, pins: pins);
+  }
+
+  /// [r] as fetched (not as shown).
+  Future<void> togglePin(PlanningRecentEntry r) async {
+    final id = r.entry.id;
+    final before = state.pins[id];
+    final want = !state.pinned(r);
+    _pin(id, (was: r.entry.pinned, wanted: want, seq: ++_seq));
+    try {
+      await _repo.pinEntry(id, pinned: want);
+    } catch (_) {
+      _pin(id, before);
+      rethrow;
+    }
+  }
+
+  /// Takes [r] off Recent at once; the caller offers Undo through [restore].
+  /// The plan's category and its to-dos refetch.
+  Future<void> delete(PlanningRecentEntry r) async {
+    _removed(r.entry.id, removed: true);
+    try {
+      await _repo.deleteEntry(r.entry.id);
+    } catch (_) {
+      _removed(r.entry.id, removed: false);
+      rethrow;
+    }
+    _deleted.add(r.entry.id);
+    _refreshAround();
+  }
+
+  /// Undo for [delete]: the server restores the plan, and Recent refetches
+  /// so it is back in its true place.
+  Future<void> restore(String entryId) async {
+    await _repo.restoreEntry(entryId);
+    _deleted.remove(entryId);
+    _removed(entryId, removed: false);
+    if (!_alive) return;
+    ref
+      ..invalidate(planningRecentProvider(arg))
+      ..invalidate(planningRecentListProvider(arg));
+    _refreshAround();
+  }
+
+  void _refreshAround() {
+    if (!_alive) return;
+    ref
+      ..invalidate(planningHomeProvider(arg))
+      ..invalidate(planningTodosProvider(arg));
+  }
+}
+
+final planningRecentEditsProvider = NotifierProvider.autoDispose
+    .family<PlanningRecentEditsController, PlanningRecentEdits, String>(PlanningRecentEditsController.new);
 
 // ---- to-dos ----------------------------------------------------------------
 
@@ -320,14 +695,29 @@ class PlanningTodosController extends AutoDisposeFamilyAsyncNotifier<PlanningTod
     );
   }
 
+  /// Where each row taken off was, so Undo puts it back in its place.
+  final Map<String, int> _removedAt = {};
+
   void _remove(String itemId) {
     final s = state.valueOrNull;
-    if (s != null) state = AsyncData(s.without(itemId));
+    if (s == null) return;
+    final i = s.todos.indexWhere((t) => t.id == itemId);
+    if (i >= 0) _removedAt[itemId] = i;
+    state = AsyncData(s.without(itemId));
   }
 
   void _putBack(PlanningTodo t) {
     final s = state.valueOrNull;
-    if (s != null) state = AsyncData(s.withTodo(t));
+    if (s != null) state = AsyncData(s.withTodo(t, at: _removedAt.remove(t.id)));
+  }
+
+  /// Done (the To-dos screen's tab) reads again after a tick or an untick
+  /// the server has (plan 2026-12-04-todos-done-tab-tick-sequence). Never
+  /// after a queued one: the read would fail offline (review I1); the
+  /// replay reads Done again once the op lands. A failed background read
+  /// says nothing (the screen only speaks for pull to refresh).
+  void _refreshDone() {
+    if (_alive) ref.invalidate(planningDoneTodosProvider(arg));
   }
 
   /// Queues [op] behind this plan's older queued ops and starts a replay.
@@ -339,20 +729,28 @@ class PlanningTodosController extends AutoDisposeFamilyAsyncNotifier<PlanningTod
       rethrow;
     }
     unawaited(_outbox.replay().then((r) {
-      if (_alive && (r.sent > 0 || r.dropped.isNotEmpty)) ref.invalidateSelf();
+      if (_alive && (r.sent > 0 || r.dropped.isNotEmpty)) {
+        ref.invalidateSelf();
+        _refreshDone();
+      }
     }));
     return TickOutcome.queued;
   }
 
   /// Sends [checked] for [t] now, or queues it when offline or when the plan
   /// already has queued ops (order). Not found and refusals rethrow.
+  /// A tick names the occurrence it was shown (its due date), so a tick of
+  /// one the partner already did is ignored: [TickOutcome.ignored]. So is
+  /// an Undo after a later tick.
   Future<TickOutcome> _send(PlanningTodo t, bool checked, void Function() revert) async {
+    final due = checked && t.dueDate != null ? planningYmd(t.dueDate!) : null;
     final op = CheckItemOp(
-        opId: _uuid.v4(), relationshipId: arg, entryId: t.entryId, itemId: t.id, checked: checked);
+        opId: _uuid.v4(), relationshipId: arg, entryId: t.entryId, itemId: t.id, checked: checked, dueDate: due);
     if (await _outbox.hasPendingFor(t.entryId)) return _queue(op, revert);
     try {
-      await _repo.setItemChecked(id: t.id, checked: checked, opId: op.opId);
-      return TickOutcome.synced;
+      final r = await _repo.checkItem(
+          id: t.id, checked: checked, opId: op.opId, dueDate: due == null ? null : t.dueDate);
+      return r.noop ? TickOutcome.ignored : TickOutcome.synced;
     } on PlanningNetwork {
       try {
         await _outbox.enqueue(op);
@@ -369,14 +767,19 @@ class PlanningTodosController extends AutoDisposeFamilyAsyncNotifier<PlanningTod
   /// the row back and rethrows.
   Future<TickOutcome> tick(PlanningTodo t) async {
     _remove(t.id);
+    final TickOutcome outcome;
     try {
-      return await _send(t, true, () => _putBack(t));
+      outcome = await _send(t, true, () => _putBack(t));
     } on PlanningNotFound {
       rethrow;
     } on PlanningError {
       _putBack(t);
       rethrow;
     }
+    if (outcome == TickOutcome.synced) _refreshDone();
+    // Ignored: the occurrence had moved on; read the list as it is now.
+    if (outcome == TickOutcome.ignored && _alive) ref.invalidateSelf();
+    return outcome;
   }
 
   /// Hides rows ticked elsewhere without a fetch: queued ticks in the
@@ -429,6 +832,7 @@ class PlanningTodosController extends AutoDisposeFamilyAsyncNotifier<PlanningTod
       ],
       truncated: fresh.truncated,
     ));
+    _refreshDone();
   }
 
   /// Unticks [t] (the snackbar's Undo) with a new op id. Once the server has
@@ -444,12 +848,222 @@ class PlanningTodosController extends AutoDisposeFamilyAsyncNotifier<PlanningTod
       _remove(t.id);
       rethrow;
     }
-    if (_alive && outcome == TickOutcome.synced) ref.invalidateSelf();
+    if (_alive && outcome != TickOutcome.queued) {
+      ref.invalidateSelf();
+      _refreshDone();
+    }
+  }
+
+  /// To-dos with an edit (below) in flight: a second one is ignored.
+  final Set<String> _editing = {};
+
+  /// Gives [t] a new owner ([assignedTo]; null: no one) and due date
+  /// ([dueDate]; null: none) through the checklist's own item edit
+  /// (update_planning_block_item). That RPC writes every field and a null
+  /// section clears it, and the To-dos read carries no section, so the
+  /// item's section and text are read from its plan first and sent back as
+  /// they are. [PlanningTodo.version] guards the write: when the plan
+  /// already shows a newer version (a partner's change since the list
+  /// loaded) it stops there with a [PlanningStaleVersion] and writes
+  /// nothing; the server refuses a race the same way. An item gone from
+  /// its plan is [PlanningNotFound].
+  ///
+  /// A save shows on the row at once (its new owner, date and version, so
+  /// a quick second edit is not refused as stale), or takes it off when it
+  /// no longer qualifies. While an edit of [t] is in flight another is
+  /// ignored. Afterwards (saved or refused) the list is fetched in place.
+  Future<void> edit(PlanningTodo t, {required String? assignedTo, required DateTime? dueDate}) async {
+    if (!_editing.add(t.id)) return;
+    try {
+      final detail = await _repo.getEntry(t.entryId);
+      final item = [
+        for (final b in detail.blocks)
+          for (final i in b.items)
+            if (i.id == t.id) i,
+      ].firstOrNull;
+      if (item == null) throw const PlanningNotFound();
+      if (item.version != t.version) throw const PlanningStaleVersion({});
+      final saved = await _repo.updateItem(
+        id: t.id,
+        version: t.version,
+        text: item.text,
+        section: item.section,
+        assignedTo: assignedTo,
+        dueDate: dueDate,
+      );
+      _saved(t, saved);
+    } finally {
+      _editing.remove(t.id);
+      if (_alive) await afterPlan();
+    }
+  }
+
+  /// The item behind [t], fresh from its plan, for the details sheet. An
+  /// item gone from its plan is [PlanningNotFound]; one changed since the
+  /// list loaded is [PlanningStaleVersion].
+  Future<PlanningItem> loadItem(PlanningTodo t) async {
+    final detail = await _repo.getEntry(t.entryId);
+    final item = [
+      for (final b in detail.blocks)
+        for (final i in b.items)
+          if (i.id == t.id) i,
+    ].firstOrNull;
+    if (item == null) throw const PlanningNotFound();
+    if (item.version != t.version) throw const PlanningStaleVersion({});
+    return item;
+  }
+
+  /// Saves the details sheet's [edit] of [item] (read by [loadItem]); with
+  /// [PlanningItemEdit.askPartner], the save keeps the owner and the ask
+  /// hands it over (one push, the ask's). Shown on the row at once, then
+  /// the list is fetched in place, as [edit].
+  Future<void> editDetails(PlanningTodo t, PlanningItem item, PlanningItemEdit edit) async {
+    if (!_editing.add(t.id)) return;
+    try {
+      var saved = await _repo.updateItem(
+        id: item.id,
+        version: item.version,
+        text: edit.text,
+        section: edit.section,
+        assignedTo: planningEditOwner(item, edit,
+            me: ref.read(planningCurrentUserIdProvider), members: state.valueOrNull?.members ?? const []),
+        dueDate: edit.dueDate,
+        details: edit.details,
+        base: item.details,
+      );
+      if (edit.askPartner) saved = await _repo.askItem(saved.id, saved.version);
+      _saved(t, saved);
+    } finally {
+      _editing.remove(t.id);
+      if (_alive) await afterPlan();
+    }
+  }
+
+  /// Answers an ask on [t] from the To-dos list (Accept, or Hand back with
+  /// [note]); shown at once, then the list is fetched in place.
+  Future<void> answerAsk(PlanningTodo t, {required bool accept, String? note}) async {
+    final item = t.item;
+    if (item == null || !_editing.add(t.id)) return;
+    try {
+      final saved = await _repo.answerAsk(item.id, item.version, accept: accept, note: note);
+      _saved(t, saved);
+    } finally {
+      _editing.remove(t.id);
+      if (_alive) await afterPlan();
+    }
+  }
+
+  /// [t] as [saved] by the server, in place; gone when it no longer
+  /// qualifies (no owner, no date, not in the To-dos category).
+  void _saved(PlanningTodo t, PlanningItem saved) {
+    final s = state.valueOrNull;
+    if (s == null || !_alive) return;
+    final keep = saved.assignedTo != null || saved.dueDate != null || t.inTodosCategory;
+    state = AsyncData(PlanningTodos(
+      members: s.members,
+      truncated: s.truncated,
+      todos: [
+        for (final x in s.todos)
+          if (x.id != t.id)
+            x
+          else if (keep)
+            PlanningTodo(
+              id: x.id,
+              text: saved.text,
+              assignedTo: saved.assignedTo,
+              dueDate: saved.dueDate,
+              version: saved.version,
+              blockId: x.blockId,
+              entryId: x.entryId,
+              entryTitle: x.entryTitle,
+              categoryId: x.categoryId,
+              categoryName: x.categoryName,
+              categoryIcon: x.categoryIcon,
+              categoryColor: x.categoryColor,
+              categorySeedKey: x.categorySeedKey,
+              item: saved,
+              isBill: x.isBill,
+              inTodosCategory: x.inTodosCategory,
+            ),
+      ],
+    ));
   }
 }
 
 final planningTodosProvider = AsyncNotifierProvider.autoDispose
     .family<PlanningTodosController, PlanningTodos, String>(PlanningTodosController.new);
+
+/// The to-dos ticked off in the last 30 days (the To-dos screen's Done tab),
+/// newest first; null when the server has no Done read yet (no Done tab).
+/// Bills never show here. Unticking goes through the open list's own path
+/// ([PlanningTodosController.undo]: outbox, refetch), so both lists agree.
+class PlanningDoneTodosController extends AutoDisposeFamilyAsyncNotifier<PlanningTodos?, String> {
+  PlanningRepository get _repo => ref.read(planningRepositoryProvider);
+  PlanningTodosController get _open => ref.read(planningTodosProvider(arg).notifier);
+
+  final Map<String, int> _removedAt = {};
+
+  @override
+  Future<PlanningTodos?> build(String arg) async {
+    _refetchOnSignal(ref, arg);
+    final done = await _repo.listDoneTodos(arg);
+    if (done == null) return null;
+    // A queued untick keeps its row off Done until it lands (the last
+    // queued op per item wins).
+    final ticked = <String, bool>{
+      for (final op in await ref.read(planningOutboxProvider).pending())
+        if (op is CheckItemOp) op.itemId: op.checked,
+    };
+    return PlanningTodos(
+      members: done.members,
+      todos: [for (final t in done.todos) if (!t.isBill && ticked[t.id] != false) t],
+      truncated: done.truncated,
+    );
+  }
+
+  void _remove(String itemId) {
+    final s = state.valueOrNull;
+    if (s == null) return;
+    final i = s.todos.indexWhere((t) => t.id == itemId);
+    if (i >= 0) _removedAt[itemId] = i;
+    state = AsyncData(s.without(itemId));
+  }
+
+  void _putBack(PlanningTodo t) {
+    final s = state.valueOrNull;
+    if (s != null) state = AsyncData(s.withTodo(t, at: _removedAt.remove(t.id)));
+  }
+
+  /// Unticks [t]: off Done at once and back on the open list. A deleted
+  /// item stays gone (PlanningNotFound rethrown); any other refusal puts
+  /// it back here and rethrows.
+  Future<void> untick(PlanningTodo t) async {
+    _remove(t.id);
+    try {
+      await _open.undo(t.reopened);
+    } on PlanningNotFound {
+      rethrow;
+    } catch (_) {
+      _putBack(t);
+      rethrow;
+    }
+  }
+
+  /// Undo for [untick]: ticked again, back on Done in its place, then read
+  /// again (its new tick time) by the open list's tick.
+  Future<void> retick(PlanningTodo t) async {
+    _putBack(t);
+    try {
+      await _open.tick(t.reopened);
+    } catch (_) {
+      _remove(t.id);
+      rethrow;
+    }
+  }
+}
+
+final planningDoneTodosProvider = AsyncNotifierProvider.autoDispose
+    .family<PlanningDoneTodosController, PlanningTodos?, String>(PlanningDoneTodosController.new);
 
 // ---- entries list --------------------------------------------------------
 
@@ -606,7 +1220,9 @@ final planningEntriesProvider = AsyncNotifierProvider.autoDispose
 
 typedef PlanningEntryArgs = ({String relationshipId, String entryId});
 
-enum TickOutcome { synced, queued }
+/// [ignored]: the server did nothing (a repeating occurrence already done,
+/// or an Undo after a later tick); no petals, no Undo.
+enum TickOutcome { synced, queued, ignored }
 
 sealed class TextSaveResult {
   const TextSaveResult();
@@ -663,14 +1279,83 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
           if (!exists && out.blocks.any((b) => b.id == op.blockId)) {
             out = _withBlockItems(out, op.blockId, (items) => [...items, _localItem(op.itemId, op.text, op.section)]);
           }
+        case EditItemOp():
+          out = _withBlockItems(out, op.blockId, (items) => [for (final i in items) i.id == op.itemId ? _applyEdit(i, op) : i]);
+        case DeleteItemOp():
+          out = _withBlockItems(out, op.blockId, (items) => [for (final i in items) if (i.id != op.itemId) i]);
+        case MoveItemOp():
+          out = _withBlockItems(out, op.blockId, (items) {
+            final moving = items.where((i) => i.id == op.itemId).firstOrNull;
+            if (moving == null) return items;
+            return _placed(items, moving, op.afterId);
+          });
+        case SaveRichItemOp():
+          out = _withBlockItems(out, op.blockId, (items) {
+            final existing = items.where((i) => i.id == op.itemId).firstOrNull;
+            final local = _richItem(op.itemId, existing, op.fieldsJson);
+            return existing == null ? [...items, local] : [for (final i in items) i.id == op.itemId ? local : i];
+          });
       }
     }
     return out;
   }
 
+  /// [item] as an offline edit left it.
+  static PlanningItem _applyEdit(PlanningItem item, EditItemOp op) => item.copyWith(
+      text: op.text,
+      section: op.section,
+      clearSection: op.section == null,
+      assignedTo: op.assignedTo,
+      clearAssignee: op.assignedTo == null,
+      dueDate: op.dueDate,
+      clearDue: op.dueDate == null,
+      details: item.details.withPatch(op.detailsJson));
+
+  /// [items] with [moving] right after [afterId] (first when null).
+  static List<PlanningItem> _placed(List<PlanningItem> items, PlanningItem moving, String? afterId) {
+    final rest = [for (final i in items) if (i.id != moving.id) i];
+    final at = afterId == null ? 0 : rest.indexWhere((i) => i.id == afterId) + 1;
+    return [...rest]..insert(at, moving);
+  }
+
+  /// An expense line as saved offline: [fields] over [existing].
+  static PlanningItem _richItem(String id, PlanningItem? existing, Map<String, dynamic> f) {
+    T? pick<T>(String key, T? old) => f.containsKey(key) ? f[key] as T? : old;
+    final due = f['due_date'];
+    return PlanningItem(
+      id: id,
+      sortKey: existing?.sortKey ?? '~',
+      text: pick<String>('label', existing?.text) ?? '',
+      section: existing?.section,
+      checkedAt: existing?.checkedAt,
+      checkedBy: existing?.checkedBy,
+      assignedTo: existing?.assignedTo,
+      dueDate: f.containsKey('due_date') ? (due == null ? null : DateTime.parse(due as String)) : existing?.dueDate,
+      version: existing?.version ?? 1,
+      createdAt: existing?.createdAt ?? DateTime.now(),
+      createdBy: existing?.createdBy,
+      amountMinor: (pick<num>('amount_minor', existing?.amountMinor))?.toInt(),
+      currency: pick<String>('currency', existing?.currency),
+      paidBy: pick<String>('paid_by', existing?.paidBy),
+      splitShareMinor: f['split_pct'] != null
+          ? null
+          : (pick<num>('split_share_minor', existing?.splitShareMinor))?.toInt(),
+      // Round 6: a percentage and an amount never both stand.
+      splitPct: f.containsKey('split_pct')
+          ? (f['split_pct'] as num?)?.toInt()
+          : (f['split_share_minor'] != null ? null : existing?.splitPct),
+      details: !f.containsKey('repeat')
+          ? existing?.details ?? const PlanningItemDetails()
+          : (existing?.details ?? const PlanningItemDetails()).copyWith(
+              repeat: PlanningRepeat.fromJson(f['repeat']), clearRepeat: f['repeat'] == null),
+      lastDone: existing?.lastDone,
+      cells: existing?.cells ?? const {},
+    );
+  }
+
   PlanningItem _localItem(String id, String text, String? section) => PlanningItem(
       id: id, sortKey: '~', text: text, section: section, checkedAt: null, checkedBy: null,
-      assignedTo: null, dueDate: null, version: 1);
+      assignedTo: null, dueDate: null, version: 1, createdAt: DateTime.now());
 
   PlanningEntryDetail get _current => state.requireValue;
   void _set(PlanningEntryDetail d) => state = AsyncData(d);
@@ -709,19 +1394,23 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     _set(_withItem(_current, blockId,
         checked ? item.copyWith(checkedAt: DateTime.now(), checkedBy: me) : item.copyWith(clearChecked: true)));
     final opId = _uuid.v4();
+    // A repeating tick names the occurrence it was shown (see _send in To-dos).
+    final due = checked && item.details.repeat != null && item.dueDate != null ? item.dueDate : null;
     final op = CheckItemOp(
-        opId: opId, relationshipId: arg.relationshipId, entryId: arg.entryId, itemId: item.id, checked: checked);
+        opId: opId, relationshipId: arg.relationshipId, entryId: arg.entryId, itemId: item.id, checked: checked,
+        dueDate: due == null ? null : planningYmd(due));
     void revert() => _set(_withItem(_current, blockId, item));
     if (await _outbox.hasPendingFor(arg.entryId)) return _queue(op, revert);
     try {
-      final saved = await _repo.setItemChecked(id: item.id, checked: checked, opId: opId);
-      if (state.hasValue) _set(_withItem(_current, blockId, saved));
+      final r = await _repo.checkItem(id: item.id, checked: checked, opId: opId, dueDate: due);
+      if (state.hasValue) _set(_withItem(_current, blockId, r.item));
       _refreshProgress();
-      return TickOutcome.synced;
+      // A tick changes a shopping list's Estimated total.
+      if (_groceriesFeedBudget(blockId)) unawaited(_refreshComputedQuietly());
+      return r.noop ? TickOutcome.ignored : TickOutcome.synced;
     } on PlanningNetwork {
       try {
-        await _outbox.enqueue(CheckItemOp(
-            opId: opId, relationshipId: arg.relationshipId, entryId: arg.entryId, itemId: item.id, checked: checked));
+        await _outbox.enqueue(op);
         return TickOutcome.queued;
       } on OutboxFullException {
         if (state.hasValue) _set(_withItem(_current, blockId, item));
@@ -736,6 +1425,10 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   Future<TickOutcome> addItem(String blockId, String text, {String? section}) async {
     final id = _uuid.v4();
     final block = _current.blocks.firstWhere((b) => b.id == blockId);
+    // A shopping list (Round 3) sorts the new item into its aisle.
+    if (section == null && block.isGroceries && ref.read(planningWorkspaceR3OnProvider)) {
+      section = planningClassifyAisle(text, memory: block.aisleMemory);
+    }
     final afterId = block.items.isEmpty ? null : block.items.last.id;
     _set(_withBlockItems(_current, blockId, (items) => [...items, _localItem(id, text.trim(), section)]));
     if (await _outbox.hasPendingFor(arg.entryId)) {
@@ -749,6 +1442,7 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
       final saved = await _repo.addItem(id: id, blockId: blockId, text: text.trim(), section: section, afterId: afterId);
       if (state.hasValue) _set(_withItem(_current, blockId, saved));
       _refreshProgress();
+      if (_groceriesFeedBudget(blockId)) unawaited(_refreshComputedQuietly());
       return TickOutcome.synced;
     } on PlanningNetwork {
       try {
@@ -767,17 +1461,322 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
 
   /// Stale: the partner changed it first — adopt theirs and rethrow so the
   /// UI can say so. Not found: drop it.
+  ///
+  /// [details], when given, shows on the row at once and is sent as a diff
+  /// against the item's current details; any other refusal puts the row back.
   Future<void> updateItem(String blockId, PlanningItem item,
-      {required String text, String? section, String? assignedTo, DateTime? dueDate}) async {
+      {required String text,
+      String? section,
+      String? assignedTo,
+      DateTime? dueDate,
+      PlanningItemDetails? details}) async {
+    final op = EditItemOp(
+        opId: _uuid.v4(), relationshipId: arg.relationshipId, entryId: arg.entryId, blockId: blockId,
+        itemId: item.id, baseVersion: item.version, text: text, section: section, assignedTo: assignedTo,
+        dueDate: dueDate, detailsJson: details == null ? const {} : details.diffJson(item.details));
+    // Offline (or behind older queued changes): saved locally and replayed;
+    // a clash on replay is the user's to settle (planningItemConflictsProvider).
+    Future<void> queue() async {
+      _set(_withItem(_current, blockId, _applyEdit(item, op)));
+      try {
+        await _outbox.enqueueEdit(op);
+      } on OutboxFullException {
+        if (state.hasValue) _set(_withItem(_current, blockId, item));
+        rethrow;
+      }
+      unawaited(_outbox.replay().then((r) {
+        if (_alive && (r.sent > 0 || r.dropped.isNotEmpty)) ref.invalidateSelf();
+      }));
+    }
+
+    if (details != null) {
+      _set(_withItem(_current, blockId,
+          item.copyWith(text: text, section: section, assignedTo: assignedTo, details: details)));
+    }
+    if (await _outbox.hasPendingFor(arg.entryId)) return queue();
     try {
       final saved = await _repo.updateItem(
-          id: item.id, version: item.version, text: text, section: section, assignedTo: assignedTo, dueDate: dueDate);
+          id: item.id,
+          version: item.version,
+          text: text,
+          section: section,
+          assignedTo: assignedTo,
+          dueDate: dueDate,
+          details: details,
+          base: item.details);
       _set(_withItem(_current, blockId, saved));
+      if (_groceriesFeedBudget(blockId)) unawaited(_refreshComputedQuietly());
+    } on PlanningNetwork {
+      if (state.hasValue) await queue();
     } on PlanningStaleVersion catch (e) {
       _set(_withItem(_current, blockId, PlanningItem.fromJson(e.current)));
       rethrow;
     } on PlanningNotFound {
       _set(_withBlockItems(_current, blockId, (items) => [for (final i in items) if (i.id != item.id) i]));
+      rethrow;
+    } on PlanningError {
+      if (details != null && state.hasValue) _set(_withItem(_current, blockId, item));
+      rethrow;
+    }
+  }
+
+  /// Runs [call] with [optimistic] showing on the row; the server's item
+  /// replaces it, a stale item is adopted, any other refusal restores [item].
+  Future<void> _itemAction(
+      String blockId, PlanningItem item, PlanningItem optimistic, Future<PlanningItem> Function() call) async {
+    _set(_withItem(_current, blockId, optimistic));
+    try {
+      final saved = await call();
+      if (state.hasValue) _set(_withItem(_current, blockId, saved));
+    } on PlanningStaleVersion catch (e) {
+      if (state.hasValue) _set(_withItem(_current, blockId, PlanningItem.fromJson(e.current)));
+      rethrow;
+    } on PlanningNotFound {
+      if (state.hasValue) _set(_withBlockItems(_current, blockId, (items) => [for (final i in items) if (i.id != item.id) i]));
+      rethrow;
+    } on PlanningError {
+      if (state.hasValue) _set(_withItem(_current, blockId, item));
+      rethrow;
+    }
+  }
+
+  Future<void> askItem(String blockId, PlanningItem item) {
+    final me = ref.read(planningCurrentUserIdProvider);
+    return _itemAction(blockId, item, item.copyWith(askedBy: me, askState: PlanningAskState.pending),
+        () => _repo.askItem(item.id, item.version));
+  }
+
+  /// Accepting takes the item on (asked-by cleared, assigned to me); declining
+  /// sends it back with [note].
+  Future<void> answerAsk(String blockId, PlanningItem item, {required bool accept, String? note}) {
+    final me = ref.read(planningCurrentUserIdProvider);
+    final optimistic = accept
+        ? item.copyWith(clearAsk: true, assignedTo: me)
+        : item.copyWith(askState: PlanningAskState.returned, askNote: note);
+    return _itemAction(blockId, item, optimistic,
+        () => _repo.answerAsk(item.id, item.version, accept: accept, note: note));
+  }
+
+  Future<void> setCheer(String blockId, PlanningItem item, bool on) {
+    final me = ref.read(planningCurrentUserIdProvider);
+    final others = [for (final u in item.cheeredBy) if (u != me) u];
+    return _itemAction(blockId, item, item.copyWith(cheeredBy: on ? [...others, if (me != null) me] : others),
+        () => _repo.setCheer(item.id, on));
+  }
+
+  // ---- wishes (Round 2) ----
+
+  /// Totals (the Wishlist's and a Budget following it) are worked out by
+  /// the server per person; only those figures are taken from a re-read, so
+  /// rows on screen never flicker back. A failed re-read is quiet.
+  Future<void> _refreshWishTotals() async {
+    try {
+      final fresh = await _repo.getEntry(arg.entryId);
+      if (!_alive || !state.hasValue) return;
+      final computed = {for (final b in fresh.blocks) b.id: b.computed};
+      _set(_withBlocks(_current, [
+        for (final b in _current.blocks) computed.containsKey(b.id) ? b.copyWith(computed: computed[b.id]) : b
+      ]));
+    } catch (_) {}
+  }
+
+  PlanningBlock _blockById(String blockId) => _current.blocks.firstWhere((b) => b.id == blockId);
+
+  PlanningEntryDetail _withIdeas(
+          PlanningEntryDetail d, String blockId, List<PlanningWishIdea> Function(List<PlanningWishIdea>) f) =>
+      _withBlocks(d, [for (final x in d.blocks) x.id == blockId ? x.copyWith(ideas: f(x.ideas)) : x]);
+
+  /// Adds one of my wishes ([existing] null; pass the same [id] on a retry)
+  /// or edits one. A new or changed address asks the server for its preview.
+  /// Wishes need a connection (no offline queue).
+  Future<PlanningItem> saveWish(String blockId,
+      {PlanningItem? existing, String? id, required Map<String, dynamic> fields}) async {
+    final block = _blockById(blockId);
+    final wishId = existing?.id ?? id ?? _uuid.v4();
+    try {
+      final saved = await _repo.saveWish(
+        id: wishId,
+        blockId: blockId,
+        version: existing?.version,
+        fields: fields,
+        afterId: existing == null && block.items.isNotEmpty ? block.items.last.id : null,
+      );
+      if (_alive && state.hasValue) {
+        _set(_blockById(blockId).items.any((i) => i.id == saved.id)
+            ? _withItem(_current, blockId, saved)
+            : _withBlockItems(_current, blockId, (items) => [...items, saved]));
+      }
+      final url = saved.url;
+      if (url != null && (existing == null || existing.url != url || !(saved.linkPreview?.isOk ?? false))) {
+        unawaited(_media.requestWishPreview(saved.id).then((_) {}, onError: (Object _) {}));
+      }
+      if (fields.containsKey('amount_minor')) await _refreshWishTotals();
+      return saved;
+    } on PlanningStaleVersion catch (e) {
+      if (state.hasValue) _set(_withItem(_current, blockId, PlanningItem.fromJson(e.current)));
+      rethrow;
+    } on PlanningNotFound {
+      if (existing != null && state.hasValue) {
+        _set(_withBlockItems(_current, blockId, (items) => [for (final i in items) if (i.id != existing.id) i]));
+      }
+      rethrow;
+    }
+  }
+
+  /// "Move to my wishes / {partner}'s wishes" for a wish still to sort.
+  Future<void> setWishOwner(String blockId, PlanningItem item, String owner) =>
+      _itemAction(blockId, item, item, () => _repo.setWishOwner(item.id, item.version, owner));
+
+  /// The wish goes at once; a refusal puts it back.
+  Future<void> deleteWish(String blockId, PlanningItem item) async {
+    final before = _current;
+    _set(_withBlockItems(before, blockId, (items) => [for (final i in items) if (i.id != item.id) i]));
+    try {
+      await _repo.deleteWish(item.id);
+    } on PlanningNotFound {
+      return; // already gone
+    } catch (_) {
+      if (_alive && state.hasValue) _set(_withBlockItems(_current, blockId, (_) => before.blocks.firstWhere((b) => b.id == blockId).items));
+      rethrow;
+    }
+    await _refreshWishTotals();
+  }
+
+  /// "I'll get this" / "Not getting it after all". Only the caller's own
+  /// claim exists in the app; totals follow.
+  Future<void> claimWish(String blockId, PlanningItem item, bool on) async {
+    await _itemAction(blockId, item, item.copyWith(claimedByMe: on), () => _repo.claimWish(item.id, on));
+    await _refreshWishTotals();
+  }
+
+  Future<void> giveWish(String blockId, PlanningItem item) =>
+      _itemAction(blockId, item, item.copyWith(wishGivenAt: DateTime.now()), () => _repo.giveWish(item.id));
+
+  /// Adds ([existing] null) or edits one of my private ideas.
+  Future<PlanningWishIdea> saveWishIdea(String blockId,
+      {PlanningWishIdea? existing, String? id, required Map<String, dynamic> fields}) async {
+    final saved = await _repo.saveWishIdea(
+        id: existing?.id ?? id ?? _uuid.v4(), blockId: blockId, version: existing?.version, fields: fields);
+    if (_alive && state.hasValue) {
+      _set(_withIdeas(_current, blockId, (ideas) => ideas.any((d) => d.id == saved.id)
+          ? [for (final d in ideas) d.id == saved.id ? saved : d]
+          : [...ideas, saved]));
+    }
+    await _refreshWishTotals();
+    return saved;
+  }
+
+  Future<void> deleteWishIdea(String blockId, PlanningWishIdea idea) async {
+    final before = _blockById(blockId).ideas;
+    _set(_withIdeas(_current, blockId, (ideas) => [for (final d in ideas) if (d.id != idea.id) d]));
+    try {
+      await _repo.deleteWishIdea(idea.id);
+    } on PlanningNotFound {
+      return;
+    } catch (_) {
+      if (_alive && state.hasValue) _set(_withIdeas(_current, blockId, (_) => before));
+      rethrow;
+    }
+    await _refreshWishTotals();
+  }
+
+  // ---- groceries (Round 3) ----
+
+  /// "I'm at the shop": starts or joins the list's trip.
+  Future<PlanningShopTrip> startShop(String blockId) async {
+    final trip = await _repo.startShopTrip(blockId);
+    if (_alive && state.hasValue) {
+      _set(_withBlocks(_current, [for (final x in _current.blocks) x.id == blockId ? x.copyWith(shopTrip: trip) : x]));
+    }
+    return trip;
+  }
+
+  /// "Done shopping": ends the trip; with [log], the total becomes a shared
+  /// expense line. With no open trip (started offline), or a trip that had
+  /// already ended unlogged, the total is still logged, once per [logId],
+  /// paid by the trip's shopper when known. Answers what was really logged
+  /// (null when there was no trip and nothing to log).
+  Future<PlanningShopResult?> endShop(
+    String blockId, {
+    int? totalMinor,
+    required bool log,
+    required String logId,
+  }) async {
+    final trip = _blockById(blockId).shopTrip;
+    PlanningShopResult? result;
+    if (trip != null) {
+      result = await _repo.endShopTrip(tripId: trip.id, totalMinor: totalMinor, log: log);
+      if (_alive && state.hasValue) {
+        _set(_withBlocks(_current, [for (final x in _current.blocks) x.id == blockId ? x.copyWith(clearShopTrip: true) : x]));
+      }
+    }
+    if (log && totalMinor != null && !(result?.logged ?? false)) {
+      result = await _repo.logShopTotal(
+        blockId: blockId,
+        totalMinor: totalMinor,
+        itemId: logId,
+        paidBy: trip?.shopper,
+      );
+    }
+    if (_alive && state.hasValue && (result?.logged ?? false) && result!.expenseEntryId == arg.entryId) {
+      await _refreshComputedQuietly();
+    }
+    return result;
+  }
+
+  Future<void> dismissWishNotice(String blockId, String noticeId) async {
+    final before = _blockById(blockId).wishNotices;
+    _set(_withBlocks(_current, [
+      for (final x in _current.blocks)
+        x.id == blockId ? x.copyWith(wishNotices: [for (final n in x.wishNotices) if (n.id != noticeId) n]) : x
+    ]));
+    try {
+      await _repo.dismissWishNotice(noticeId);
+    } on PlanningNotFound {
+      return;
+    } catch (_) {
+      if (_alive && state.hasValue) {
+        _set(_withBlocks(_current, [for (final x in _current.blocks) x.id == blockId ? x.copyWith(wishNotices: before) : x]));
+      }
+      rethrow;
+    }
+  }
+
+  /// Puts [item] right after [afterId] (first when null) at once; the server's
+  /// row (its new sort key) replaces the local one, a refusal puts the list back.
+  Future<void> moveItem(String blockId, PlanningItem item, String? afterId) async {
+    final before = _current;
+    _set(_withBlockItems(before, blockId, (items) => _placed(items, item, afterId)));
+    final op = MoveItemOp(opId: _uuid.v4(), relationshipId: arg.relationshipId, entryId: arg.entryId,
+        blockId: blockId, itemId: item.id, afterId: afterId);
+    if (await _outbox.hasPendingFor(arg.entryId)) {
+      await _queue(op, () => _set(before));
+      return;
+    }
+    try {
+      final saved = await _repo.moveItem(item.id, afterId: afterId);
+      if (state.hasValue) {
+        _set(_withBlockItems(_current, blockId,
+            (items) => [for (final i in items) i.id == item.id ? saved : i]));
+      }
+    } on PlanningNetwork {
+      if (state.hasValue) await _queue(op, () => _set(before));
+    } on PlanningError {
+      if (state.hasValue) _set(before);
+      rethrow;
+    }
+  }
+
+  /// Nothing shows locally: the reminder is the server's to hold back.
+  Future<void> snoozeReminder(String itemId, DateTime until) => _repo.snoozeReminder(itemId, until);
+
+  Future<void> setActivityMuted(bool muted) async {
+    final before = _current;
+    _set(before.copyWith(activityMuted: muted));
+    try {
+      await _repo.setActivityMuted(arg.entryId, muted);
+    } on PlanningError {
+      if (state.hasValue) _set(_current.copyWith(activityMuted: before.activityMuted));
       rethrow;
     }
   }
@@ -785,8 +1784,17 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   Future<void> deleteItem(String blockId, String itemId) async {
     final before = _current;
     _set(_withBlockItems(before, blockId, (items) => [for (final i in items) if (i.id != itemId) i]));
+    final op = DeleteItemOp(opId: _uuid.v4(), relationshipId: arg.relationshipId, entryId: arg.entryId,
+        blockId: blockId, itemId: itemId);
+    if (await _outbox.hasPendingFor(arg.entryId)) {
+      await _queue(op, () => _set(before));
+      return;
+    }
     try {
       await _repo.deleteItem(itemId);
+    } on PlanningNetwork {
+      if (state.hasValue) await _queue(op, () => _set(before));
+      return;
     } on PlanningError {
       _set(before);
       rethrow;
@@ -796,6 +1804,12 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   }
 
   Future<void> restoreItem(String blockId, String itemId, {required int index}) async {
+    // Undo of a delete still queued offline: take it back out; the server
+    // never lost the item.
+    if (await _outbox.removeWhere((o) => o is DeleteItemOp && o.itemId == itemId)) {
+      ref.invalidateSelf();
+      return;
+    }
     final restored = await _repo.restoreItem(itemId);
     _set(_withBlockItems(_current, blockId, (items) {
       final list = [for (final i in items) if (i.id != itemId) i];
@@ -923,6 +1937,36 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     }
   }
 
+  // ---- goals (Round 5) ----
+
+  /// One habit mark: today, or [day] (up to 6 days back). The server allows
+  /// one a day for the couple; a taken day throws PlanningHabitDayTaken.
+  Future<PlanningItem> markHabit(String blockId, {DateTime? day}) => saveRichItem(blockId, fields: {
+        if (day != null)
+          'day': '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-'
+              '${day.day.toString().padLeft(2, '0')}',
+      });
+
+  /// My "How's it going?" line for this week; the plan is re-read so the
+  /// story shows it.
+  Future<void> saveGoalCheckin(String blockId, {required String line, required PlanningFeeling feeling}) async {
+    await _repo.saveGoalCheckin(blockId, line: line, feeling: feeling);
+    await _refreshComputedQuietly();
+  }
+
+  Future<void> deleteGoalCheckin(String id) async {
+    await _repo.deleteGoalCheckin(id);
+    await _refreshComputedQuietly();
+  }
+
+  /// I've seen this goal's celebration. A nicety: a failure shows nothing
+  /// (it celebrates again on the next open).
+  Future<void> markCelebrationSeen() async {
+    try {
+      await _repo.markCelebrationSeen(arg.entryId);
+    } catch (_) {}
+  }
+
   /// Re-reads the plan so server-computed figures (budget spent, split
   /// balances) follow an expense change.
   Future<void> _refreshComputed() async {
@@ -940,9 +1984,13 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     unawaited(_repo.getEntry(arg.entryId).then((fresh) {
       if (!_alive || !state.hasValue) return;
       final computed = {for (final b in fresh.blocks) b.id: b.computed};
-      _set(_withBlocks(_current, [
+      final next = _withBlocks(_current, [
         for (final b in _current.blocks) computed.containsKey(b.id) ? b.copyWith(computed: computed[b.id]) : b
-      ]));
+      ]);
+      // Round 5: a tick that reached a goal brings its celebration with it.
+      final reached = fresh.entry.celebratedAt != _current.entry.celebratedAt ||
+          fresh.entry.celebrationSeen != _current.entry.celebrationSeen;
+      _set(reached ? next.copyWith(entry: fresh.entry) : next);
     }, onError: (Object _) {}));
   }
 
@@ -958,31 +2006,71 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   /// when a budget could be counting them.
   bool _feedsBudget(String blockId) => _current.blocks.any((b) =>
       b.id == blockId &&
-      (b.type == PlanningBlockType.expenses || (b.type == PlanningBlockType.table && _hasBudget)));
+      (b.type == PlanningBlockType.expenses ||
+          ((b.type == PlanningBlockType.table || b.type == PlanningBlockType.wishlist || b.isGroceries) &&
+              _hasBudget)));
+
+  /// A shopping list a budget could be counting (its Estimated total).
+  bool _groceriesFeedBudget(String blockId) =>
+      _hasBudget && _current.blocks.any((b) => b.id == blockId && b.isGroceries);
 
   bool get _hasBudget => _current.blocks.any((b) => b.type == PlanningBlockType.budget);
 
-  /// What a budget can count: Expenses blocks, and tables with a money column.
+  /// What a budget can count: Expenses blocks, tables with a money column,
+  /// and Wishlists (the viewer's own gifts and ideas).
   static bool isBudgetSource(PlanningBlock b) =>
       b.type == PlanningBlockType.expenses ||
+      b.type == PlanningBlockType.wishlist ||
+      b.isGroceries ||
       (b.type == PlanningBlockType.table && b.columns.any((c) => c.type == PlanningColumnType.money));
 
   /// Table rows, expense lines, poll options, contributions. Creates when
   /// [existing] is null. Pass the same [id] when retrying a create so the
-  /// server's idempotent create can't save it twice.
+  /// server's idempotent create can't save it twice. A create goes after
+  /// [after] when given (Round 7: an itinerary day), else at the end.
   Future<PlanningItem> saveRichItem(String blockId,
-      {PlanningItem? existing, String? id, required Map<String, dynamic> fields}) async {
+      {PlanningItem? existing, String? id, String? after, required Map<String, dynamic> fields}) async {
     final block = _current.blocks.firstWhere((b) => b.id == blockId);
+    final itemId = existing?.id ?? id ?? _uuid.v4();
+    final afterId = existing != null
+        ? null
+        : after != null && block.items.any((i) => i.id == after)
+            ? after
+            : block.items.isNotEmpty
+                ? block.items.last.id
+                : null;
+    // Where a new row shows until the next fetch: after [afterId].
+    List<PlanningItem> placed(List<PlanningItem> items, PlanningItem row) {
+      final rest = [for (final i in items) if (i.id != row.id) i];
+      final at = rest.indexWhere((i) => i.id == afterId);
+      return at < 0 ? [...rest, row] : [...rest.take(at + 1), row, ...rest.skip(at + 1)];
+    }
+    // Expense lines also save offline (Round 1); other rich rows need a connection.
+    final offline = block.type == PlanningBlockType.expenses;
+    Future<PlanningItem> queue() async {
+      final local = _richItem(itemId, existing, fields);
+      final before = _current;
+      _set(existing == null
+          ? _withBlockItems(before, blockId, (items) => placed(items, local))
+          : _withItem(before, blockId, local));
+      await _queue(
+          SaveRichItemOp(opId: _uuid.v4(), relationshipId: arg.relationshipId, entryId: arg.entryId,
+              blockId: blockId, itemId: itemId, baseVersion: existing?.version, afterId: afterId, fieldsJson: fields),
+          () => _set(before));
+      return local;
+    }
+
+    if (offline && await _outbox.hasPendingFor(arg.entryId)) return queue();
     try {
       final saved = await _repo.saveRichItem(
-        id: existing?.id ?? id ?? _uuid.v4(),
+        id: itemId,
         blockId: blockId,
         version: existing?.version,
         fields: fields,
-        afterId: existing == null && block.items.isNotEmpty ? block.items.last.id : null,
+        afterId: afterId,
       );
       _set(existing == null && !block.items.any((i) => i.id == saved.id)
-          ? _withBlockItems(_current, blockId, (items) => [...items, saved])
+          ? _withBlockItems(_current, blockId, (items) => placed(items, saved))
           : _withItem(_current, blockId, saved));
       if (block.type == PlanningBlockType.expenses ||
           block.type == PlanningBlockType.progress ||
@@ -990,6 +2078,9 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
         await _refreshComputedQuietly();
       }
       return saved;
+    } on PlanningNetwork {
+      if (offline && state.hasValue) return queue();
+      rethrow;
     } on PlanningStaleVersion catch (e) {
       _set(_withItem(_current, blockId, PlanningItem.fromJson(e.current)));
       rethrow;
@@ -1000,6 +2091,43 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
       rethrow;
     }
   }
+
+  // ---- pick lists (Round 6) ----
+
+  /// Hearts [item] (or takes the heart back), privately. Only that row's
+  /// heart state changes on screen; nothing else is refetched. Hearts need
+  /// a connection: on failure the row reverts and the error is rethrown.
+  Future<PlanningLikeState> setLike(String blockId, PlanningItem item, bool on) async {
+    _set(_withItem(_current, blockId,
+        item.withLike(likedByMe: on, matched: on && item.matched, matchedAt: item.matchedAt)));
+    try {
+      final r = await _repo.setLike(item.id, on);
+      if (_alive && state.hasValue) {
+        final now = _blockById(blockId).items.where((i) => i.id == item.id).firstOrNull ?? item;
+        _set(_withItem(_current, blockId,
+            now.withLike(likedByMe: r.likedByMe, matched: r.matched, matchedAt: r.matchedAt)));
+      }
+      return r;
+    } catch (_) {
+      if (_alive && state.hasValue) {
+        final now = _blockById(blockId).items.where((i) => i.id == item.id).firstOrNull;
+        if (now != null) {
+          _set(_withItem(_current, blockId,
+              now.withLike(likedByMe: item.likedByMe, matched: item.matched, matchedAt: item.matchedAt)));
+        }
+      }
+      rethrow;
+    }
+  }
+
+  /// Adds ([existing] null) or edits a pick list row. Pass the same [id]
+  /// when retrying an add. A label already there throws [PlanningPickDuplicate].
+  Future<PlanningItem> savePick(String blockId,
+          {PlanningItem? existing, String? id, required String label, String? note}) =>
+      saveRichItem(blockId, existing: existing, id: id, fields: {
+        'label': label,
+        if (note != null) 'note': note,
+      });
 
   // ---- photos ----
 
@@ -1145,3 +2273,79 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
 
 final planningEntryProvider = AsyncNotifierProvider.autoDispose
     .family<PlanningEntryController, PlanningEntryDetail, PlanningEntryArgs>(PlanningEntryController.new);
+
+/// A goal's history for its chart (Round 5). [stamp] changes whenever the
+/// goal moves (version and computed figures), so the chart re-reads.
+final planningProgressHistoryProvider = FutureProvider.autoDispose
+    .family<PlanningProgressHistory, ({String blockId, String stamp})>(
+  (ref, key) => ref.read(planningRepositoryProvider).progressHistory(key.blockId),
+);
+
+/// The [planningProgressHistoryProvider] stamp for [block].
+String planningProgressStamp(PlanningBlock block) {
+  final c = block.computed;
+  return '${block.version}:${c['current']}:${c['done']}:${c['total']}:${block.targetMinor}:${block.items.length}';
+}
+
+// ---- Round 7: Date nights -------------------------------------------------
+
+typedef PlanningDateNightsArgs = ({String relationshipId, String categoryId});
+
+/// The Date nights category's ideas bank (made on the first read) and
+/// whether the couple have a match. Refetches on the change signal.
+final planningDateNightsProvider =
+    FutureProvider.autoDispose.family<PlanningDateNights, PlanningDateNightsArgs>((ref, a) {
+  _refetchOnSignal(ref, a.relationshipId);
+  return ref.watch(planningRepositoryProvider).getDateNights(a.categoryId);
+});
+
+class PlanningDateLogState {
+  const PlanningDateLogState({
+    required this.rows,
+    this.nextDate,
+    this.nextId,
+    this.loadingMore = false,
+    this.loadMoreFailed = false,
+  });
+
+  final List<PlanningDateLogRow> rows;
+  final DateTime? nextDate;
+  final String? nextId;
+  final bool loadingMore;
+  final bool loadMoreFailed;
+
+  bool get hasMore => nextId != null;
+}
+
+/// Past date nights, newest first, a page at a time.
+class PlanningDateLogController
+    extends AutoDisposeFamilyAsyncNotifier<PlanningDateLogState, PlanningDateNightsArgs> {
+  PlanningRepository get _repo => ref.read(planningRepositoryProvider);
+
+  @override
+  Future<PlanningDateLogState> build(PlanningDateNightsArgs arg) async {
+    _refetchOnSignal(ref, arg.relationshipId);
+    final page = await _repo.listDateLog(arg.categoryId);
+    return PlanningDateLogState(rows: page.rows, nextDate: page.nextDate, nextId: page.nextId);
+  }
+
+  Future<void> loadMore() async {
+    final s = state.valueOrNull;
+    if (s == null || s.loadingMore || !s.hasMore) return;
+    state = AsyncData(PlanningDateLogState(rows: s.rows, nextDate: s.nextDate, nextId: s.nextId, loadingMore: true));
+    try {
+      final page = await _repo.listDateLog(arg.categoryId, beforeDate: s.nextDate, beforeId: s.nextId);
+      final shown = {for (final r in s.rows) r.entryId};
+      state = AsyncData(PlanningDateLogState(
+        rows: [...s.rows, for (final r in page.rows) if (!shown.contains(r.entryId)) r],
+        nextDate: page.nextDate,
+        nextId: page.nextId,
+      ));
+    } on PlanningError {
+      state = AsyncData(PlanningDateLogState(rows: s.rows, nextDate: s.nextDate, nextId: s.nextId, loadMoreFailed: true));
+    }
+  }
+}
+
+final planningDateLogProvider = AsyncNotifierProvider.autoDispose
+    .family<PlanningDateLogController, PlanningDateLogState, PlanningDateNightsArgs>(PlanningDateLogController.new);

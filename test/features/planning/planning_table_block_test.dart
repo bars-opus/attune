@@ -6,6 +6,7 @@ import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/table_block_view.dart';
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -234,7 +235,7 @@ void main() {
     await tester.pumpAndSettle();
     final field = find.widgetWithText(AppTextFormField, 'Column 1');
     final box = tester.getRect(find.descendant(of: field, matching: find.byType(InputDecorator)));
-    final type = find.byType(DropdownButton<PlanningColumnType>).first;
+    final type = find.byType(GlassSelect<PlanningColumnType>).first;
     final remove = find.byTooltip('Remove column').first;
     expect(tester.getCenter(type).dy, moreOrLessEquals(box.center.dy, epsilon: 1));
     expect(tester.getCenter(remove).dy, moreOrLessEquals(box.center.dy, epsilon: 1));

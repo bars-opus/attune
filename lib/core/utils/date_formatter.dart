@@ -19,6 +19,12 @@ class MyDateFormat {
     return '$date';
   }
 
+  /// Day and short month, e.g. "30 Nov": where space is tight (a chart's
+  /// week labels).
+  static String toDayMonth(DateTime dateTime) {
+    return DateFormat('d MMM').format(dateTime);
+  }
+
   /// Abbreviated weekday, full month name, no day number or year — e.g.
   /// "Sun, November". For a UI spot (the focused message menu) where
   /// [toDate]'s full "Sunday, November 8, 2026" ran too long next to a

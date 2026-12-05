@@ -177,6 +177,11 @@ Route<T> planningRoute<T>(Widget page) => MaterialPageRoute<T>(
   settings: const RouteSettings(name: planningRouteName),
 );
 
+/// A checklist item a partner changed first (a stale version): said calmly
+/// wherever an item is edited (the plan's checklist, the To-dos rows).
+const planningItemChangedMessage =
+    'Your partner just changed this item. Showing theirs.';
+
 void showPlanningError(BuildContext context, Object error) {
   final e = mapPlanningError(error);
   if (e is PlanningAccountNotReady) return _toOnboarding(context);

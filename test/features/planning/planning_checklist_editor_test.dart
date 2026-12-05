@@ -82,6 +82,9 @@ void main() {
     expect(info.showTrailingArrow, isTrue);
     expect(find.descendant(of: find.byType(BottomSheet), matching: find.byType(ListTile)), findsNothing);
 
+    // The details sheet is taller now (Round 1): bring the row into view.
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
     await tester.tap(row);
     await tester.pumpAndSettle();
     await tester.tapAt(const Offset(20, 20)); // close the wheel: today
@@ -92,5 +95,25 @@ void main() {
     await tester.tap(find.byTooltip('Clear due date'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(InfoRowWidget, 'No due date'), findsOneWidget);
+  });
+
+  testWidgets('Ask Kofi: saves without reassigning, then asks with the new version', (tester) async {
+    final g = _gateway();
+    g.handlers['update_planning_block_item'] =
+        (p) => fakeItemJson(id: 'i1', text: p['p_text'] as String, version: 2);
+    g.handlers['ask_planning_item'] =
+        (p) => {...fakeItemJson(id: 'i1', text: 'Tomatoes', version: 3, assignedTo: 'u-b'), 'ask_state': 'pending', 'asked_by': 'u-a'};
+    await _open(tester, g);
+    final ask = find.text('Ask Kofi');
+    await tester.ensureVisible(ask);
+    await tester.tap(ask);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(g.callsTo('update_planning_block_item').single['p_assigned_to'], isNull,
+        reason: "the ask hands it over; no separate 'gave you something to do'");
+    final asked = g.callsTo('ask_planning_item').single;
+    expect(asked['p_id'], 'i1');
+    expect(asked['p_version'], 2);
   });
 }

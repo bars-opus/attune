@@ -28,8 +28,10 @@ Future<void> _tap(WidgetTester tester, Map<String, dynamic> data) async {
         path: RouteNames.planningEntry,
         builder: (_, s) {
           final extra = s.extra as ({String relationshipId, String entryId});
+          final reminder = s.uri.queryParameters['reminder'];
           return Text(
-            'ENTRY ${extra.entryId} ${s.uri.queryParameters['item']}',
+            'ENTRY ${extra.entryId} ${s.uri.queryParameters['item']}'
+            '${reminder == null ? '' : ' reminder=$reminder'}',
           );
         },
       ),
@@ -66,6 +68,28 @@ void main() {
       'item_id': 'i1',
     });
     expect(find.text('ENTRY e1 i1'), findsOneWidget);
+  });
+
+  testWidgets('a reminder push (reminder: true) adds reminder=1 for the snooze offer', (
+    tester,
+  ) async {
+    await _tap(tester, const {
+      'type': 'planning_entry',
+      'relationship_id': 'r1',
+      'entry_id': 'e1',
+      'item_id': 'i1',
+      'reminder': true,
+    });
+    expect(find.text('ENTRY e1 i1 reminder=1'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await _tap(tester, const {
+      'type': 'planning_entry',
+      'relationship_id': 'r1',
+      'entry_id': 'e1',
+      'item_id': 'i1',
+      'reminder': 'true', // as some delivery paths send it
+    });
+    expect(find.text('ENTRY e1 i1 reminder=1'), findsOneWidget);
   });
 
   testWidgets('planning_entry without item_id is unchanged', (tester) async {

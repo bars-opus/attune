@@ -3,7 +3,12 @@
 // The server leaves out ideas the couple already has and puts fitting ones
 // first with suggested: true; the client renders exactly that, in order,
 // under "Suggested for you" and "More ideas".
+import 'dart:async';
+
+import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/data/planning_repository.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
@@ -291,4 +296,127 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  // Owner 2026-12-04: the app's skeleton while ideas load; Blank category in
+  // its own card; each group of ideas in one card, a divider between rows
+  // but none under the last.
+  group('the chooser\'s cards', () {
+    CardInkWell cardOf(WidgetTester tester, String text) =>
+        tester.widget<CardInkWell>(
+          find.ancestor(of: find.text(text), matching: find.byType(CardInkWell)),
+        );
+
+    InfoRowWidget rowOf(WidgetTester tester, String text) =>
+        tester.widget<InfoRowWidget>(
+          find.ancestor(
+            of: find.text(text),
+            matching: find.byType(InfoRowWidget),
+          ),
+        );
+
+    testWidgets('while ideas load: the app\'s skeleton card, no bar', (
+      tester,
+    ) async {
+      final pending = Completer<List<Map<String, dynamic>>>();
+      final g = FakePlanningGateway({
+        'get_planning_home':
+            (_) => {
+              'categories': [
+                fakeCategoryJson(id: 'c1', seedKey: 'goals', name: 'Goals'),
+              ],
+            },
+        'list_planning_gallery': (_) => pending.future,
+      });
+      final semantics = tester.ensureSemantics();
+      await tester.pumpWidget(
+        planningTestApp(g, const PlanningHomeScreen(relationshipId: 'r1')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('New category'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(PlanningRowsCardSkeleton), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.bySemanticsLabel('Loading ideas'), findsOneWidget);
+      pending.complete([_idea('baby', 'Baby')]);
+      await tester.pumpAndSettle();
+      expect(find.byType(PlanningRowsCardSkeleton), findsNothing);
+      expect(find.text('Baby'), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('Blank category is a plain row, outside any card', (
+      tester,
+    ) async {
+      await _openChooser(
+        tester,
+        _gateway(() => [_idea('baby', 'Baby'), _idea('wedding', 'Wedding')]),
+      );
+      expect(
+        find.ancestor(
+          of: find.text('Blank category'),
+          matching: find.byType(CardInkWell),
+        ),
+        findsNothing,
+      );
+      expect(rowOf(tester, 'Blank category').showDivider, isFalse);
+    });
+
+    testWidgets('the ideas card has room above and below its rows', (
+      tester,
+    ) async {
+      await _openChooser(tester, _gateway(() => [_idea('baby', 'Baby')]));
+      expect(
+        cardOf(tester, 'Baby').padding,
+        const EdgeInsets.symmetric(vertical: Spacing.md),
+      );
+    });
+
+    testWidgets('the ideas share one card, divided except the last', (
+      tester,
+    ) async {
+      await _openChooser(
+        tester,
+        _gateway(
+          () => [
+            _idea('baby', 'Baby'),
+            _idea('wedding', 'Wedding'),
+            _idea('moving_house', 'Moving house'),
+          ],
+        ),
+      );
+      final card = cardOf(tester, 'Baby');
+      expect(identical(cardOf(tester, 'Wedding'), card), isTrue);
+      expect(identical(cardOf(tester, 'Moving house'), card), isTrue);
+      expect(rowOf(tester, 'Baby').showDivider, isTrue);
+      expect(rowOf(tester, 'Wedding').showDivider, isTrue);
+      expect(rowOf(tester, 'Moving house').showDivider, isFalse);
+    });
+
+    testWidgets('suggested and more ideas: a card each, each ending clean', (
+      tester,
+    ) async {
+      await _openChooser(
+        tester,
+        _gateway(
+          () => [
+            _idea('wedding', 'Wedding', suggested: true),
+            _idea('baby', 'Baby', suggested: true),
+            _idea('moving_house', 'Moving house', suggested: false),
+          ],
+        ),
+      );
+      expect(
+        identical(cardOf(tester, 'Wedding'), cardOf(tester, 'Baby')),
+        isTrue,
+      );
+      expect(
+        identical(cardOf(tester, 'Baby'), cardOf(tester, 'Moving house')),
+        isFalse,
+      );
+      expect(rowOf(tester, 'Wedding').showDivider, isTrue);
+      expect(rowOf(tester, 'Baby').showDivider, isFalse);
+      expect(rowOf(tester, 'Moving house').showDivider, isFalse);
+    });
+  });
 }

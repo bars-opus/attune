@@ -1,13 +1,17 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/app_divider.dart';
+import 'package:attune/core/widgets/wheel_picker_sheet.dart';
 import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../../data/planning_models.dart';
 import '../../domain/planning_todos.dart';
 import '../planning_ui.dart';
 import '../screens/planning_entry_screen.dart';
+import 'planning_entry_actions.dart';
+import 'planning_item_meta.dart';
 
 /// Opens the plan a to-do lives in, scrolled to the item and tinted.
 void openPlanningTodo(
@@ -49,10 +53,16 @@ String planningTodoInfoLine(
   ]);
 }
 
+enum _TodoAction { open, details, due, noDue, assign }
+
 /// One open to-do: a tick box, then its text, its plan and category, and
 /// its date and owner. The tick box ticks it off; the rest opens the plan.
 /// A bill has the Expenses icon where the tick box would be (it can't be
 /// ticked here) and says "Bill"; the whole row opens its plan.
+///
+/// Long-press (and the same screen-reader actions) offers Open plan,
+/// Change due date, No due date (when it has one) and Assign to; a bill,
+/// only Open plan. No swipe and no delete here.
 class PlanningTodoRow extends StatelessWidget {
   const PlanningTodoRow({
     super.key,
@@ -62,7 +72,24 @@ class PlanningTodoRow extends StatelessWidget {
     required this.last,
     required this.onTick,
     required this.onOpen,
+    this.onEdit,
+    this.onEditDetails,
+    this.details = false,
+    this.onAnswer,
+    this.members = const [],
+    this.me = '',
+    this.ticked = false,
+    this.infoLine,
   });
+
+  /// Shows ticked off: the box ticked and the text struck through, as the
+  /// checklist does (a tick on its way out, and every Done row). Its box
+  /// then says "done" to a screen reader, and [onTick] unticks.
+  final bool ticked;
+
+  /// The line under the plan, in place of the date and who it's for (a Done
+  /// row: who ticked it and when).
+  final String? infoLine;
 
   final PlanningTodo todo;
 
@@ -80,6 +107,153 @@ class PlanningTodoRow extends StatelessWidget {
   /// caller gives the touch (tickPlanningTodo).
   final ValueChanged<Offset>? onTick;
   final VoidCallback onOpen;
+
+  /// Saves a new owner (null: no one) and due date (null: none); the
+  /// caller gives the save (editPlanningTodo). Null: no Change due date,
+  /// No due date or Assign to (a bill).
+  final void Function({required String? assignedTo, required DateTime? dueDate})?
+  onEdit;
+
+  /// Opens the item details sheet (Round 1; the caller loads the item and
+  /// saves). Null: no Edit details (a bill, a row on its way out, or the
+  /// round's flag off).
+  final VoidCallback? onEditDetails;
+
+  /// Round 1 (flag planning_workspace_r1): the quantity before the text and
+  /// the shared meta line (repeat, notes, steps, the Ask) under the row.
+  final bool details;
+
+  /// Answers an ask put to me (Accept, or Hand back with a note).
+  final Future<void> Function(bool accept, String? note)? onAnswer;
+
+  /// The couple, for Assign to: the partner by first name, then Me.
+  final List<PlanningMember> members;
+
+  /// The signed-in user's id.
+  final String me;
+
+  bool get _editable => onEdit != null && !todo.isBill;
+
+  /// Assign to's choices, in order: the partner by first name, Me, No one.
+  /// '' is no one (a sheet can't return null as a choice).
+  List<({String id, String label})> _assignChoices(AppLocalizations l) {
+    final partner = members.where((m) => m.id != me).firstOrNull;
+    final first = partner?.displayName.trim().split(RegExp(r'\s+')).first ?? '';
+    return [
+      if (partner != null)
+        (id: partner.id, label: first.isEmpty ? l.todos_assigneePartner : first),
+      (id: me, label: l.todos_assignMe),
+      (id: '', label: l.todos_assignNoOne),
+    ];
+  }
+
+  /// The app's wheel in its own sheet, with Done (owner 2026-12-04): only
+  /// Done saves; putting the sheet away saves nothing, dated or not. The
+  /// same day again saves nothing either.
+  Future<void> _changeDue(BuildContext context, AppLocalizations l) async {
+    final now = DateTime.now();
+    final was = todo.dueDate;
+    final initial = DateUtils.dateOnly(was ?? now);
+    final min = DateTime(now.year - 5);
+    final max = DateTime(now.year + 10, 12, 31);
+    final d = await showWheelPickerSheet(
+      context,
+      title: l.todos_changeDue,
+      mode: WheelPickerMode.date,
+      initial: initial,
+      // A saved date outside the usual window still opens on itself.
+      minimum: initial.isBefore(min) ? initial : min,
+      maximum: initial.isAfter(max) ? initial : max,
+    );
+    if (d == null) return;
+    final day = DateUtils.dateOnly(d);
+    if (was != null && DateUtils.isSameDay(day, was)) return;
+    onEdit?.call(assignedTo: todo.assignedTo, dueDate: day);
+  }
+
+  Future<void> _assign(BuildContext context, AppLocalizations l) async {
+    final current = todo.assignedTo ?? '';
+    final id = await showPlanningRowMenu<String>(context, [
+      for (final c in _assignChoices(l))
+        PlanningRowMenuItem(
+          value: c.id,
+          icon:
+              c.id.isEmpty
+                  ? Icons.people_outline_rounded
+                  : Icons.person_outline_rounded,
+          label: c.label,
+          selected: c.id == current,
+        ),
+    ]);
+    if (id == null || id == current) return;
+    onEdit?.call(assignedTo: id.isEmpty ? null : id, dueDate: todo.dueDate);
+  }
+
+  void _clearDue() =>
+      onEdit?.call(assignedTo: todo.assignedTo, dueDate: null);
+
+  Future<void> _menu(BuildContext context, AppLocalizations l) async {
+    final action = await showPlanningRowMenu<_TodoAction>(context, [
+      PlanningRowMenuItem(
+        value: _TodoAction.open,
+        icon: Icons.open_in_new_rounded,
+        label: l.todos_openPlan,
+      ),
+      if (_editable && onEditDetails != null)
+        PlanningRowMenuItem(
+          value: _TodoAction.details,
+          icon: Icons.edit_note_rounded,
+          label: l.todos_editDetails,
+        ),
+      if (_editable) ...[
+        PlanningRowMenuItem(
+          value: _TodoAction.due,
+          icon: Icons.event_rounded,
+          label: l.todos_changeDue,
+        ),
+        if (todo.dueDate != null)
+          PlanningRowMenuItem(
+            value: _TodoAction.noDue,
+            icon: Icons.event_busy_rounded,
+            label: l.todos_noDue,
+          ),
+        PlanningRowMenuItem(
+          value: _TodoAction.assign,
+          icon: Icons.person_outline_rounded,
+          label: l.todos_assignTo,
+        ),
+      ],
+    ]);
+    if (action == null || !context.mounted) return;
+    switch (action) {
+      case _TodoAction.open:
+        onOpen();
+      case _TodoAction.details:
+        onEditDetails?.call();
+      case _TodoAction.due:
+        await _changeDue(context, l);
+      case _TodoAction.noDue:
+        _clearDue();
+      case _TodoAction.assign:
+        await _assign(context, l);
+    }
+  }
+
+  /// The same choices for a screen reader, labelled with the same words.
+  Map<CustomSemanticsAction, VoidCallback> _semanticsActions(
+    BuildContext context,
+    AppLocalizations l,
+  ) => {
+    CustomSemanticsAction(label: l.todos_openPlan): onOpen,
+    if (_editable && onEditDetails != null)
+      CustomSemanticsAction(label: l.todos_editDetails): onEditDetails!,
+    if (_editable) ...{
+      CustomSemanticsAction(label: l.todos_changeDue): () => _changeDue(context, l),
+      if (todo.dueDate != null)
+        CustomSemanticsAction(label: l.todos_noDue): _clearDue,
+      CustomSemanticsAction(label: l.todos_assignTo): () => _assign(context, l),
+    },
+  };
 
   /// What a screen reader hears for a bill: what it is, when it's due (or
   /// since when it's overdue) and its plan.
@@ -114,6 +288,7 @@ class PlanningTodoRow extends StatelessWidget {
     final bill = todo.isBill;
     final open = InkWell(
       onTap: onOpen,
+      onLongPress: () => _menu(context, l),
       child: Padding(
         padding: const EdgeInsetsDirectional.only(
           top: Spacing.smMd,
@@ -124,11 +299,14 @@ class PlanningTodoRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              todo.text,
+              details && todo.item != null
+                  ? '${planningQuantityPrefix(todo.item!.details)}${todo.text}'
+                  : todo.text,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodyLarge?.copyWith(
-                color: scheme.onSurface,
+                color: ticked ? scheme.outline : scheme.onSurface,
+                decoration: ticked ? TextDecoration.lineThrough : null,
               ),
             ),
             const SizedBox(height: Spacing.xs),
@@ -162,13 +340,14 @@ class PlanningTodoRow extends StatelessWidget {
             ),
             const SizedBox(height: Spacing.xs / 2),
             Text(
-              planningTodoInfoLine(
-                todo,
-                assignee: assignee,
-                today: today,
-                overdueLabel: l.todos_overdue,
-                billLabel: l.todos_bill,
-              ),
+              infoLine ??
+                  planningTodoInfoLine(
+                    todo,
+                    assignee: assignee,
+                    today: today,
+                    overdueLabel: l.todos_overdue,
+                    billLabel: l.todos_bill,
+                  ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: muted,
@@ -201,12 +380,15 @@ class PlanningTodoRow extends StatelessWidget {
                 builder:
                     (box) => Semantics(
                       container: true,
-                      label: l.todos_notDone(todo.text),
-                      checked: false,
+                      label:
+                          ticked
+                              ? l.todos_done(todo.text)
+                              : l.todos_notDone(todo.text),
+                      checked: ticked,
                       excludeSemantics: true,
                       onTap: () => tick(box),
                       child: Checkbox(
-                        value: false,
+                        value: ticked,
                         materialTapTargetSize: MaterialTapTargetSize.padded,
                         onChanged: (_) => tick(box),
                       ),
@@ -221,12 +403,46 @@ class PlanningTodoRow extends StatelessWidget {
                         label: _billLabel(l),
                         excludeSemantics: true,
                         onTap: onOpen,
+                        customSemanticsActions: _semanticsActions(context, l),
                         child: open,
                       )
-                      : open,
+                      // One node for the text, its plan and its line, with
+                      // the long-press choices as actions on it.
+                      : MergeSemantics(
+                        child: Semantics(
+                          customSemanticsActions: _semanticsActions(
+                            context,
+                            l,
+                          ),
+                          child: open,
+                        ),
+                      ),
             ),
           ],
         ),
+        // Outside the row's one merged node: Accept and Hand back stay
+        // buttons of their own for a screen reader.
+        if (details &&
+            !bill &&
+            todo.item != null &&
+            PlanningItemMeta.shows(todo.item!, me, showDue: false))
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: kMinInteractiveDimension,
+              end: Spacing.md,
+              bottom: Spacing.xs,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: PlanningItemMeta(
+                item: todo.item!,
+                members: members,
+                meId: me,
+                showDue: false,
+                onAnswer: onAnswer,
+              ),
+            ),
+          ),
         if (!last)
           const AppDivider(
             padding: EdgeInsetsDirectional.only(start: Spacing.md),

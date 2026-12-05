@@ -59,15 +59,17 @@ END $$;
 DO $$
 DECLARE v jsonb;
 BEGIN
-  SELECT b -> 'payload' -> 'columns' INTO v FROM public.planning_starter_templates, jsonb_array_elements(blocks) b
-  WHERE seed_key = 'wishlist' AND b ->> 'type' = 'table';
-  IF v -> 2 <> '{"key":"c2","label":"Where to buy","type":"text","hint":"Shop or website"}'::jsonb
-     OR v -> 0 ->> 'hint' IS DISTINCT FROM 'Headphones' THEN
+  -- Planning workspace Round 2 (20261206100400): the Wishlist starter is a
+  -- Wishlist block now, with no table to hint.
+  SELECT blocks INTO v FROM public.planning_starter_templates WHERE seed_key = 'wishlist';
+  IF jsonb_path_query_array(v, '$[*].type') <> '["wishlist","budget"]'::jsonb THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: Wishlist template %', v;
   END IF;
   SELECT b -> 'payload' -> 'columns' INTO v FROM public.planning_starter_templates, jsonb_array_elements(blocks) b
   WHERE seed_key = 'trips' AND b ->> 'type' = 'table';
-  IF v -> 0 ->> 'hint' IS DISTINCT FROM 'Mon' OR v -> 2 ->> 'hint' IS DISTINCT FROM 'Old town' THEN
+  -- Round 7 (20261211100000): the Itinerary's Day is a date column now (no hint).
+  IF v -> 0 ->> 'type' IS DISTINCT FROM 'date' OR v -> 1 ->> 'hint' IS DISTINCT FROM 'Beach, then dinner'
+     OR v -> 2 ->> 'hint' IS DISTINCT FROM 'Old town' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: Itinerary template %', v;
   END IF;
   SELECT b -> 'payload' -> 'columns' INTO v FROM public.planning_gallery_templates, jsonb_array_elements(blocks) b

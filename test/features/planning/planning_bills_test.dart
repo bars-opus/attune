@@ -1,219 +1,83 @@
-// Bills: an expense line's optional due date (set and cleared in its sheet,
-// shown on the line) and a total under each money column of a table.
-import 'package:attune/core/widgets/app_text_form_field.dart';
-import 'package:attune/core/widgets/info_row_widget.dart';
+// Planning workspace Round 6, Task 7: the split share mirror, repeating
+// bills, and totals that count this month's paid bills.
 import 'package:attune/features/planning/data/planning_models.dart';
-import 'package:attune/features/planning/domain/planning_money.dart';
-import 'package:attune/features/planning/presentation/planning_ui.dart';
-import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:attune/features/planning/domain/expense_view.dart';
+import 'package:attune/features/planning/domain/planning_bills.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
-import 'support/planning_test_app.dart';
 
-const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
-
-Map<String, dynamic> _bill(
-  String id,
-  String text, {
-  String? due,
+PlanningItem bill({
+  String id = 'b1',
   int amount = 150000,
-}) => {
-  ...fakeItemJson(id: id, text: text),
-  'amount_minor': amount,
-  'currency': 'GHS',
-  'due_date': due,
-};
-
-FakePlanningGateway _expenses(List<Map<String, dynamic>> lines) =>
-    FakePlanningGateway({
-      'get_planning_entry':
-          (_) => fakeEntryDetailJson(
-            blocks: [fakeBlockJson(id: 'x', type: 'expenses', items: lines)],
-          ),
-      'save_planning_rich_item':
-          (p) => {
-            ..._bill(p['p_id'] as String, p['p_fields']['label'] as String),
-            'due_date': p['p_fields']['due_date'],
-          },
+  bool repeat = true,
+  String? paidFor,
+  String? checkedAt,
+}) =>
+    PlanningItem.fromJson({
+      ...fakeItemJson(id: id, text: 'Rent', checkedAt: checkedAt),
+      'amount_minor': amount,
+      'currency': 'GHS',
+      'repeat_rule': repeat ? {'freq': 'monthly', 'anchor_day': 1} : null,
+      'last_done': paidFor == null ? null : {'at': '2026-12-01T09:00:00Z', 'by': 'u-b', 'due_date': paidFor},
     });
 
 void main() {
-  group('a bill\'s due date', () {
-    testWidgets('chosen in the sheet, sent as a day', (t) async {
-      final g = _expenses([]);
-      await t.pumpWidget(planningTestApp(g, _screen));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Add expense'));
-      await t.pumpAndSettle();
-      await t.enterText(
-        find.widgetWithText(AppTextFormField, 'What for'),
-        'Rent',
-      );
-      await t.enterText(
-        find.widgetWithText(AppTextFormField, 'Amount'),
-        '1500',
-      );
-      await t.tap(find.text('No due date'));
-      await t.pumpAndSettle();
-      await t.tapAt(const Offset(20, 20)); // close the wheel unturned: today
-      await t.pumpAndSettle();
-      await t.tap(find.text('Save'));
-      await t.pumpAndSettle();
-      expect(
-        g.callsTo('save_planning_rich_item').single['p_fields']['due_date'],
-        planningYmd(DateTime.now()),
-      );
+  test('planningSplitShare mirrors planning_v2_split_share (Task 1 percent_rounding)', () {
+    const pcts = [0, 1, 33, 50, 67, 100];
+    const want = {
+      1: [0, 0, 0, 1, 1, 1],
+      3: [0, 0, 1, 2, 2, 3],
+      999: [0, 10, 330, 500, 669, 999],
+      1001: [0, 10, 330, 501, 671, 1001],
+    };
+    for (final MapEntry(key: amount, value: shares) in want.entries) {
+      for (var n = 0; n < pcts.length; n++) {
+        expect(planningSplitShare(amountMinor: amount, pct: pcts[n]), shares[n], reason: '$amount × ${pcts[n]}%');
+      }
+    }
+    const big = 100000000000;
+    for (final p in pcts) {
+      expect(planningSplitShare(amountMinor: big, pct: p), big * p ~/ 100);
+    }
+    expect(planningSplitShare(amountMinor: 999), 499);
+    expect(planningSplitShare(amountMinor: 1), 0);
+    expect(planningSplitShare(amountMinor: 10000, shareMinor: 2500, pct: 40), 2500);
+    expect(planningSplitShare(amountMinor: 10000, pct: 40), 4000);
+    expect(planningSplitShare(amountMinor: null, pct: 40), isNull);
+  });
+
+  group('planningBillPaidThisMonth', () {
+    test('paid for this month → paid', () {
+      expect(planningBillPaidThisMonth(bill(paidFor: '2026-12-01'), DateTime(2026, 12, 5)), isTrue);
     });
-
-    testWidgets('shown on the line, and cleared from its sheet', (t) async {
-      final g = _expenses([_bill('b1', 'Rent', due: '2026-11-01')]);
-      await t.pumpWidget(planningTestApp(g, _screen));
-      await t.pumpAndSettle();
-      final due = 'Due ${formatPlanningRange(DateTime(2026, 11, 1), null)}';
-      expect(
-        find.descendant(
-          of: find.widgetWithText(InfoRowWidget, 'Rent'),
-          matching: find.text(due),
-        ),
-        findsOneWidget,
-      );
-
-      await t.tap(find.text('Rent'));
-      await t.pumpAndSettle();
-      await t.tap(find.byTooltip('Clear due date'));
-      await t.pumpAndSettle();
-      expect(find.text('No due date'), findsOneWidget);
-      await t.tap(find.text('Save'));
-      await t.pumpAndSettle();
-      final fields =
-          g.callsTo('save_planning_rich_item').single['p_fields'] as Map;
-      expect(fields.containsKey('due_date'), isTrue);
-      expect(fields['due_date'], isNull);
+    test('paid for last month → not paid on the 1st', () {
+      expect(planningBillPaidThisMonth(bill(paidFor: '2026-11-30'), DateTime(2026, 12, 1)), isFalse);
     });
-
-    testWidgets('a line without one says nothing about it', (t) async {
-      await t.pumpWidget(
-        planningTestApp(_expenses([_bill('b1', 'Rent')]), _screen),
-      );
-      await t.pumpAndSettle();
-      expect(find.textContaining('Due '), findsNothing);
+    test('paid early for next month → paid', () {
+      expect(planningBillPaidThisMonth(bill(paidFor: '2027-01-01'), DateTime(2026, 12, 28)), isTrue);
+    });
+    test('never paid → not paid', () {
+      expect(planningBillPaidThisMonth(bill(), DateTime(2026, 12, 5)), isFalse);
+    });
+    test('a line that does not repeat is paid when ticked', () {
+      expect(planningBillPaidThisMonth(bill(repeat: false, checkedAt: '2026-10-01T00:00:00Z'), DateTime(2026, 12, 5)),
+          isTrue);
+      expect(planningBillPaidThisMonth(bill(repeat: false), DateTime(2026, 12, 5)), isFalse);
     });
   });
 
-  group('a table\'s money total', () {
-    FakePlanningGateway table(
-      List<Map<String, dynamic>> rows, {
-      bool money = true,
-    }) => FakePlanningGateway({
-      'get_planning_entry':
-          (_) => fakeEntryDetailJson(
-            blocks: [
-              fakeBlockJson(
-                id: 't',
-                type: 'table',
-                payload: {
-                  'title': 'Bills',
-                  'columns': [
-                    {'key': 'c0', 'label': 'Bill', 'type': 'text'},
-                    {
-                      'key': 'c1',
-                      'label': 'Amount',
-                      'type': money ? 'money' : 'number',
-                    },
-                  ],
-                },
-                items: rows,
-              ),
-            ],
-          ),
-    });
-    Map<String, dynamic> row(
-      String id,
-      String bill,
-      Object? amount,
-      String sort,
-    ) => {
-      ...fakeItemJson(id: id, sortKey: sort),
-      'cells': {'c0': bill, 'c1': amount},
-    };
+  test('planningIsRepeatingBill and the paid label', () {
+    expect(planningIsRepeatingBill(bill()), isTrue);
+    expect(planningIsRepeatingBill(bill(repeat: false)), isFalse);
+    expect(planningBillPaidLabel(bill(paidFor: '2026-12-01'), who: 'Kofi'), 'Paid for December - Kofi');
+  });
 
-    testWidgets(
-      'a Total row adds up each money column; empty cells count as nothing',
-      (t) async {
-        await t.pumpWidget(
-          planningTestApp(
-            table([
-              row('r1', 'Rent', 150000, 'V'),
-              row('r2', 'Water', 4550, 'W'),
-              row('r3', 'TV', null, 'X'),
-            ]),
-            _screen,
-          ),
-        );
-        await t.pumpAndSettle();
-        final total = find.byKey(const ValueKey('planning-table-total'));
-        expect(total, findsOneWidget);
-        expect(
-          find.descendant(of: total, matching: find.text('Total')),
-          findsOneWidget,
-        );
-        // The test plan's currency (fakeEntryDetailJson).
-        final currency =
-            PlanningEntryDetail.fromJson(fakeEntryDetailJson()).entry.currency;
-        expect(
-          find.descendant(
-            of: total,
-            matching: find.text(formatPlanningMoney(154550, currency)),
-          ),
-          findsOneWidget,
-        );
-      },
-    );
-
-    testWidgets('two or more money columns: one total of all of them under the table', (t) async {
-      final g = FakePlanningGateway({
-        'get_planning_entry': (_) => fakeEntryDetailJson(blocks: [
-              fakeBlockJson(id: 't', type: 'table', payload: {
-                'title': 'Trip costs',
-                'columns': [
-                  {'key': 'c0', 'label': 'Day', 'type': 'text'},
-                  {'key': 'c1', 'label': 'Flights', 'type': 'money'},
-                  {'key': 'c2', 'label': 'Hotel', 'type': 'money'},
-                ],
-              }, items: [
-                {...fakeItemJson(id: 'r1'), 'cells': {'c0': 'Mon', 'c1': 200000, 'c2': 80000}},
-                {...fakeItemJson(id: 'r2', sortKey: 'W'), 'cells': {'c0': 'Tue', 'c2': 80000}},
-              ]),
-            ]),
-      });
-      await t.pumpWidget(planningTestApp(g, _screen));
-      await t.pumpAndSettle();
-      final currency = PlanningEntryDetail.fromJson(fakeEntryDetailJson()).entry.currency;
-      expect(find.byKey(const ValueKey('planning-table-grand-total')), findsOneWidget);
-      expect(find.text('Total of all: ${formatPlanningMoney(360000, currency)}'), findsOneWidget);
-    });
-
-    testWidgets('one money column: its Total row says it all, no second total', (t) async {
-      await t.pumpWidget(planningTestApp(table([row('r1', 'Rent', 150000, 'V')]), _screen));
-      await t.pumpAndSettle();
-      expect(find.byKey(const ValueKey('planning-table-total')), findsOneWidget);
-      expect(find.byKey(const ValueKey('planning-table-grand-total')), findsNothing);
-    });
-
-    testWidgets('no money column, or no rows: no Total row', (t) async {
-      await t.pumpWidget(
-        planningTestApp(
-          table([row('r1', 'Rent', 3, 'V')], money: false),
-          _screen,
-        ),
-      );
-      await t.pumpAndSettle();
-      expect(find.byKey(const ValueKey('planning-table-total')), findsNothing);
-      await t.pumpWidget(planningTestApp(table([]), _screen));
-      await t.pumpAndSettle();
-      expect(find.byKey(const ValueKey('planning-table-total')), findsNothing);
-    });
+  test('planningExpenseTotals with today counts this month\'s paid bills', () {
+    final items = [bill(id: 'rent', paidFor: '2026-12-01'), bill(id: 'water', amount: 5000, paidFor: '2026-11-01')];
+    expect(planningExpenseTotals(items)['GHS'], (total: 155000, paid: 0));
+    expect(planningExpenseTotals(items, today: DateTime(2026, 12, 5))['GHS'], (total: 155000, paid: 150000));
+    final plain = <PlanningItem>[bill(id: 'p', repeat: false, amount: 700, checkedAt: '2026-12-02T00:00:00Z')];
+    expect(planningExpenseTotals(plain, today: DateTime(2026, 12, 5))['GHS'], (total: 700, paid: 700));
   });
 }

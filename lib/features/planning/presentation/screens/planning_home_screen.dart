@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
@@ -66,6 +67,34 @@ class PlanningHomeScreen extends ConsumerStatefulWidget {
 
 class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
   bool _showHidden = false;
+
+  /// The order just asked for (a drag, or Move up/down), shown until the
+  /// server's list comes back, so a dropped category never snaps back to
+  /// its old place first and then jumps to the new one.
+  List<String>? _order;
+
+  /// Counts moves: only the last one's answer clears [_order], so a quick
+  /// second move is never undone by the first move's reply (review I3).
+  int _moveGen = 0;
+
+  /// The categories' travel scope: a menu move glides the row there.
+  final _travel = GlobalKey<AnimatedKeyedTravelState>();
+
+  /// Bumped for a category moved from its menu: its row is keyed afresh in
+  /// its new place, so it flies there from where it was.
+  final _itemGen = <String, int>{};
+
+  /// Hide / Show again just asked for, shown until the server answers.
+  final _hiddenNow = <String, bool>{};
+  final _hideGen = <String, int>{};
+
+  /// Hidden at once: the row stays where it was while it closes up.
+  final _closing = <String>{};
+
+  /// Categories new to the list this frame (shown again, or a refused
+  /// Hide): their rows grow open.
+  final _appearing = <String>{};
+  Set<String>? _listed;
   bool _openedInitialTab = false;
 
   /// Journal onboarding Spec 2: the setup question is answered for this
@@ -415,15 +444,66 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
     );
   }
 
-  Future<void> _move(List<PlanningCategory> visible, int from, int to) async {
+  /// [glide]: a menu move, whose row flies to its new place (a dragged
+  /// row is already there when dropped).
+  Future<void> _move(
+    List<PlanningCategory> visible,
+    int from,
+    int to, {
+    bool glide = false,
+  }) async {
     final list = [...visible];
     final moving = list.removeAt(from);
     list.insert(to, moving);
+    final ids = [for (final c in list) c.id];
+    if (glide) {
+      _travel.currentState?.capture();
+      for (var i = 0; i < visible.length; i++) {
+        final id = visible[i].id;
+        if (ids[i] != id) _itemGen[id] = (_itemGen[id] ?? 0) + 1;
+      }
+    }
+    final gen = ++_moveGen;
+    setState(() => _order = ids);
+    // After the nearest category still listed (not one closing up).
+    String? after;
+    for (var i = ids.indexOf(moving.id) - 1; i >= 0; i--) {
+      if (!_closing.contains(ids[i])) {
+        after = ids[i];
+        break;
+      }
+    }
     await _run(
       () => ref
           .read(planningRepositoryProvider)
-          .moveCategory(moving.id, afterId: to == 0 ? null : list[to - 1].id),
+          .moveCategory(moving.id, afterId: after),
     );
+    // The server's order (the same, or the old one when the move failed).
+    try {
+      await ref.read(planningHomeProvider(widget.relationshipId).future);
+    } catch (_) {}
+    if (mounted && gen == _moveGen) setState(() => _order = null);
+  }
+
+  /// Hide or Show again at once: a hidden row closes up where it was, one
+  /// shown again grows open; the server's answer (or refusal) follows.
+  Future<void> _setHidden(PlanningCategory c, {required bool hidden}) async {
+    final gen = _hideGen[c.id] = (_hideGen[c.id] ?? 0) + 1;
+    setState(() {
+      _hiddenNow[c.id] = hidden;
+      hidden ? _closing.add(c.id) : _closing.remove(c.id);
+    });
+    await _run(
+      () => ref
+          .read(planningRepositoryProvider)
+          .setCategoryHidden(c.id, hidden: hidden),
+    );
+    try {
+      await ref.read(planningHomeProvider(widget.relationshipId).future);
+    } catch (_) {}
+    if (mounted && _hideGen[c.id] == gen) {
+      setState(() => _hiddenNow.remove(c.id));
+    }
   }
 
   void _open(PlanningCategory c) => Navigator.of(context).push(
@@ -490,7 +570,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
         ],
       ),
       body: gate == _SetupGate.loading
-          ? const PlanningCategoriesSkeleton()
+          ? const PlanningEntriesSkeleton(label: 'Loading categories')
           : gate == _SetupGate.failed
           ? PlanningErrorState(error: _setupGateError(), onRetry: _refresh)
           : TabsWithContent(
@@ -530,19 +610,49 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
     final async = ref.watch(planningHomeProvider(widget.relationshipId));
     return async.when(
       skipLoadingOnReload: true,
-      loading: () => const PlanningCategoriesSkeleton(),
+      loading: () => const PlanningEntriesSkeleton(label: 'Loading categories'),
       error: (e, _) => PlanningErrorState(error: e, onRetry: _refresh),
       data: (cats) {
         _askPartnerTicksOnce();
+        bool hiddenNow(PlanningCategory c) => _hiddenNow[c.id] ?? c.hidden;
         final visible = [
           for (final c in cats)
-            if (!c.hidden) c,
+            if (!hiddenNow(c) || _closing.contains(c.id)) c,
         ];
+        if (_order case final order?) {
+          int rank(PlanningCategory c) {
+            final i = order.indexOf(c.id);
+            return i < 0 ? order.length + visible.indexOf(c) : i;
+          }
+
+          final ranks = {for (final c in visible) c.id: rank(c)};
+          visible.sort((a, b) => ranks[a.id]!.compareTo(ranks[b.id]!));
+        }
         final hidden = [
           for (final c in cats)
-            if (c.hidden) c,
+            if (hiddenNow(c)) c,
         ];
-        return RefreshIndicator(
+        final listed = {for (final c in visible) c.id};
+        if (_listed case final before?) {
+          _appearing.addAll(listed.difference(before));
+          if (_appearing.isNotEmpty) {
+            WidgetsBinding.instance.addPostFrameCallback(
+              (_) => _appearing.clear(),
+            );
+          }
+        }
+        _listed = listed;
+        // Up / down past the rows still listed (not one closing up).
+        int? step(int i, int by) {
+          for (var j = i + by; j >= 0 && j < visible.length; j += by) {
+            if (!_closing.contains(visible[j].id)) return j;
+          }
+          return null;
+        }
+
+        return AnimatedKeyedTravel(
+          key: _travel,
+          child: RefreshIndicator(
           onRefresh: () {
             ref.invalidate(planningRecentProvider(widget.relationshipId));
             ref.invalidate(planningTodosProvider(widget.relationshipId));
@@ -594,29 +704,57 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
             itemCount: visible.length,
             onReorder:
                 (from, to) => _move(visible, from, to > from ? to - 1 : to),
-            itemBuilder:
-                (context, i) => ReorderableDelayedDragStartListener(
-                  key: ValueKey(visible[i].id),
-                  index: i,
-                  child: _CategoryTile(
-                    category: visible[i],
-                    onOpen: () => _open(visible[i]),
-                    onMoveUp: i == 0 ? null : () => _move(visible, i, i - 1),
-                    onMoveDown:
-                        i == visible.length - 1
-                            ? null
-                            : () => _move(visible, i, i + 1),
-                    onHide:
-                        () => _run(
-                          () => ref
-                              .read(planningRepositoryProvider)
-                              .setCategoryHidden(visible[i].id, hidden: true),
-                        ),
-                  ),
+            itemBuilder: (context, i) {
+              final c = visible[i];
+              final closing = _closing.contains(c.id);
+              final up = step(i, -1);
+              final down = step(i, 1);
+              return ReorderableDelayedDragStartListener(
+                key: ValueKey('${c.id}#${_itemGen[c.id] ?? 0}'),
+                index: i,
+                enabled: !closing,
+                // Hidden: closes up, then leaves the list. Shown again:
+                // grows open. Moved from its menu: flies to its place.
+                child: AnimatedKeyedColumn(
+                  appear: _appearing.contains(c.id),
+                  onEmptied:
+                      closing
+                          ? () {
+                            if (mounted) setState(() => _closing.remove(c.id));
+                          }
+                          : null,
+                  children: [
+                    if (!closing)
+                      _CategoryTile(
+                        key: ValueKey('category-${c.id}'),
+                        category: c,
+                        onOpen: () => _open(c),
+                        onMoveUp:
+                            up == null
+                                ? null
+                                : () => _move(visible, i, up, glide: true),
+                        onMoveDown:
+                            down == null
+                                ? null
+                                : () => _move(visible, i, down, glide: true),
+                        onHide: () => _setHidden(c, hidden: true),
+                      ),
+                  ],
                 ),
+              );
+            },
             footer: Column(
               children: [
-                if (hidden.isNotEmpty) ...[
+                // The Hidden header and its categories close up together
+                // when the last one is shown again.
+                AnimatedKeyedColumn(
+                  children: [
+                    if (hidden.isNotEmpty)
+                      KeyedSubtree(
+                        key: const ValueKey('hidden-categories'),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
                   InfoRowWidget(
                     padding: _rowPadding,
                     icon:
@@ -629,19 +767,25 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                     disableTrailing: true,
                     onTap: () => setState(() => _showHidden = !_showHidden),
                   ),
+                  // Opening Hidden grows its categories open; one shown
+                  // again closes up here.
+                  AnimatedKeyedColumn(
+                    children: [
                   if (_showHidden)
                     for (final c in hidden)
                       _CategoryTile(
+                        key: ValueKey('hidden-${c.id}'),
                         category: c,
                         onOpen: () => _open(c),
-                        onUnhide:
-                            () => _run(
-                              () => ref
-                                  .read(planningRepositoryProvider)
-                                  .setCategoryHidden(c.id, hidden: false),
-                            ),
+                        onUnhide: () => _setHidden(c, hidden: false),
                       ),
-                ],
+                    ],
+                  ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
                 Gap(Spacing.lg),
                 InfoRowWidget(
                   padding: _rowPadding,
@@ -678,6 +822,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                 const Gap(Spacing.xl),
               ],
             ),
+          ),
           ),
         );
       },
@@ -721,6 +866,7 @@ enum _CategoryAction { open, up, down, hide, unhide }
 
 class _CategoryTile extends StatelessWidget {
   const _CategoryTile({
+    super.key,
     required this.category,
     required this.onOpen,
     this.onMoveUp,
@@ -843,7 +989,8 @@ class _NewCategoryChooser extends ConsumerWidget {
         child: Text(text, style: theme.textTheme.labelLarge),
       ),
     );
-    Widget idea(PlanningGalleryTemplate g) => InfoRowWidget(
+    Widget idea(PlanningGalleryTemplate g, {required bool last}) =>
+        InfoRowWidget(
       padding: _rowPadding,
       icon: planningIcon(g.icon),
       iconColor:
@@ -851,10 +998,23 @@ class _NewCategoryChooser extends ConsumerWidget {
       backgroundColor: planningCategoryFill(context, g.color),
       title: g.name,
       subtitle: g.description,
-      showDivider: false,
+      // A divider between ideas, none under the last (owner 2026-12-04).
+      showDivider: !last,
       showTrailingArrow: true,
       onTap: () => Navigator.pop(context, g.key),
     );
+    // Each group of ideas in one card, with room above and below its rows
+    // (owner 2026-12-04).
+    Widget card(List<Widget> rows) => CardInkWell(
+      margin: const EdgeInsets.symmetric(horizontal: Spacing.md),
+      padding: const EdgeInsets.symmetric(vertical: Spacing.md),
+      enableFeedback: false,
+      child: Column(children: rows),
+    );
+    Widget ideaCard(List<PlanningGalleryTemplate> group) => card([
+      for (var i = 0; i < group.length; i++)
+        idea(group[i], last: i == group.length - 1),
+    ]);
     const startFromAnIdea = 'Start from an idea';
     return SafeArea(
       child: ConstrainedBox(
@@ -874,6 +1034,8 @@ class _NewCategoryChooser extends ConsumerWidget {
               ),
               child: Text('New category', style: theme.textTheme.titleLarge),
             ),
+            // Room between the title and Blank category (owner 2026-12-04).
+            const SizedBox(height: Spacing.md),
             InfoRowWidget(
               padding: _rowPadding,
               icon: Icons.add_rounded,
@@ -883,13 +1045,16 @@ class _NewCategoryChooser extends ConsumerWidget {
               showTrailingArrow: true,
               onTap: () => Navigator.pop(context, _blankCategory),
             ),
+            // Room between Blank category and the ideas (owner 2026-12-04).
+            const SizedBox(height: Spacing.lg),
             ...gallery.when(
               loading:
                   () => [
                     heading(startFromAnIdea),
+                    // The journal's loading look (owner 2026-12-04).
                     const Padding(
-                      padding: Spacing.allMd,
-                      child: LinearProgressIndicator(),
+                      padding: EdgeInsets.symmetric(horizontal: Spacing.md),
+                      child: PlanningRowsCardSkeleton(label: 'Loading ideas'),
                     ),
                   ],
               error:
@@ -915,13 +1080,13 @@ class _NewCategoryChooser extends ConsumerWidget {
                 return [
                   if (suggested.isNotEmpty) ...[
                     heading('Suggested for you'),
-                    for (final g in suggested) idea(g),
+                    ideaCard(suggested),
                   ],
                   if (more.isNotEmpty) ...[
                     heading(
                       suggested.isEmpty ? startFromAnIdea : 'More ideas',
                     ),
-                    for (final g in more) idea(g),
+                    ideaCard(more),
                   ],
                 ];
               },

@@ -1,0 +1,466 @@
+// Planning workspace Round 2: the Wishlist block — two sides, a secret
+// "I'll get this", Given, private "Ideas for {name}" and "Ours — to sort"
+// (plan docs/superpowers/plans/2026-12-05-planning-workspace-round2.md).
+//
+// Everything secret is decided by the server: a wish says only whether the
+// viewer is getting it (claimedByMe), ideas and notices arrive only for
+// their owner, and the total is the viewer's own. This view never works
+// out anything about the partner's claims.
+import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/ui/glass/glass.dart';
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gap/gap.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../data/planning_models.dart';
+import '../../domain/planning_money.dart';
+import '../../domain/planning_todos.dart' show planningFirstName;
+import '../planning_providers.dart';
+import '../planning_ui.dart';
+import '../planning_workspace_flag.dart';
+import 'link_block_view.dart' show PlanningPreviewImage;
+import 'wish_editor_sheet.dart';
+
+enum _WishMenu { edit, delete, give, unclaim }
+
+enum _IdeaMenu { edit, delete }
+
+class WishlistBlockView extends ConsumerWidget {
+  const WishlistBlockView({
+    super.key,
+    required this.args,
+    required this.block,
+    required this.detail,
+    this.menu,
+  });
+
+  final PlanningEntryArgs args;
+  final PlanningBlock block;
+  final PlanningEntryDetail detail;
+
+  /// The block's options menu, in the heading row.
+  final Widget? menu;
+
+  PlanningEntryController _ctl(WidgetRef ref) => ref.read(planningEntryProvider(args).notifier);
+
+  Future<void> _run(BuildContext context, Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (e) {
+      if (context.mounted) showPlanningError(context, e);
+    }
+  }
+
+  Future<void> _give(BuildContext context, WidgetRef ref, PlanningItem w, String partner) async {
+    final ok = await planningConfirm(
+      context,
+      title: 'Mark as given?',
+      message: '$partner will see it as received.',
+      confirmText: 'Mark as given',
+    );
+    if (!ok || !context.mounted) return;
+    await _run(context, () => _ctl(ref).giveWish(block.id, w));
+  }
+
+  Future<void> _deleteWish(BuildContext context, WidgetRef ref, PlanningItem w) async {
+    final ok = await planningConfirm(
+      context,
+      title: 'Remove this wish?',
+      message: '"${w.text}" will be removed from the list.',
+      confirmText: 'Remove',
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+    await _run(context, () => _ctl(ref).deleteWish(block.id, w));
+  }
+
+  Future<void> _deleteIdea(BuildContext context, WidgetRef ref, PlanningWishIdea d) async {
+    final ok = await planningConfirm(
+      context,
+      title: 'Remove this idea?',
+      message: '"${d.text}" will be removed from your ideas.',
+      confirmText: 'Remove',
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+    await _run(context, () => _ctl(ref).deleteWishIdea(block.id, d));
+  }
+
+  void _open(String? url) {
+    final uri = url == null ? null : Uri.tryParse(url);
+    if (uri != null) launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final on = ref.watch(planningWorkspaceR2OnProvider);
+    final me = ref.watch(planningCurrentUserIdProvider);
+    final partnerMember = detail.members.where((m) => m.id != me).firstOrNull;
+    final partner = planningFirstName(partnerMember?.displayName) ?? 'Your partner';
+    final currency = detail.entry.currency;
+
+    final heading = Row(
+      children: [
+        Expanded(child: Text(block.title ?? 'Wishlist', style: theme.textTheme.titleMedium)),
+        if (menu != null) menu!,
+      ],
+    );
+
+    // Flag off: a plain list of names, nothing to act on.
+    if (!on) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          heading,
+          for (final w in block.items)
+            Padding(padding: const EdgeInsets.symmetric(vertical: Spacing.xs), child: Text(w.text)),
+        ],
+      );
+    }
+    if (detail.entry.isTemplate) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          heading,
+          Text('Wishes are added in each plan, not the template.', style: TextStyle(color: scheme.outline)),
+        ],
+      );
+    }
+
+    final toSort = [for (final w in block.items) if (w.wishOwner == null) w];
+    final mine = [for (final w in block.items) if (w.wishOwner != null && w.wishOwner == me) w];
+    final theirs = [for (final w in block.items) if (w.wishOwner != null && w.wishOwner != me) w];
+
+    Widget wishMenu(PlanningItem w) => GlassMenuButton<_WishMenu>(
+      tooltip: 'Wish options',
+      onSelected: (m) => switch (m) {
+        _WishMenu.edit => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
+        _WishMenu.delete => _deleteWish(context, ref, w),
+        _ => Future<void>.value(),
+      },
+      itemBuilder: (_) => const [
+        GlassMenuItem(value: _WishMenu.edit, label: 'Edit'),
+        GlassMenuItem(value: _WishMenu.delete, label: 'Remove', destructive: true),
+      ],
+    );
+
+    Widget status(IconData icon, String text) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 18, color: scheme.primary),
+        const Gap(Spacing.xs),
+        Flexible(child: Text(text, style: theme.textTheme.labelLarge?.copyWith(color: scheme.primary))),
+      ],
+    );
+
+    List<Widget> rows(List<PlanningItem> list, Widget? Function(PlanningItem) actions,
+            {Widget? Function(PlanningItem)? trailing, void Function(PlanningItem)? onTap}) =>
+        [
+          for (final w in list)
+            KeyedSubtree(
+              key: ValueKey('wish-${w.id}'),
+              child: _WishRow(
+                name: w.text,
+                mostWanted: w.details.important,
+                priceMinor: w.amountMinor,
+                currency: w.currency ?? currency,
+                notes: w.details.notes,
+                url: w.url,
+                preview: w.linkPreview,
+                actions: actions(w),
+                trailing: trailing?.call(w),
+                onTap: onTap == null ? null : () => onTap(w),
+              ),
+            ),
+        ];
+
+    final children = <Widget>[
+      heading,
+      // The caller's private notices: a wish they were getting was removed.
+      for (final n in block.wishNotices)
+        _Notice(
+          key: ValueKey('notice-${n.id}'),
+          text: () {
+            final who =
+                planningFirstName(detail.members.where((m) => m.id == n.wisher).firstOrNull?.displayName) ?? partner;
+            return "$who removed '${n.text}' — it's in your Ideas for $who.";
+          }(),
+          onDismiss: () => _run(context, () => _ctl(ref).dismissWishNotice(block.id, n.id)),
+        ),
+      if (toSort.isNotEmpty) ...[
+        const _SectionTitle(text: 'Ours — to sort'),
+        AnimatedKeyedColumn(
+          children: rows(
+            toSort,
+            (w) => Wrap(
+              spacing: Spacing.xs,
+              children: [
+                if (w.wishGivenAt != null) status(Icons.check_circle_outline_rounded, 'Given'),
+                TextButton(
+                  onPressed: me == null ? null : () => _run(context, () => _ctl(ref).setWishOwner(block.id, w, me)),
+                  child: const Text('Move to my wishes'),
+                ),
+                if (partnerMember != null)
+                  TextButton(
+                    onPressed: () => _run(context, () => _ctl(ref).setWishOwner(block.id, w, partnerMember.id)),
+                    child: Text("Move to $partner's wishes"),
+                  ),
+              ],
+            ),
+            trailing: wishMenu,
+            onTap: (w) => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
+          ),
+        ),
+      ],
+      const _SectionTitle(text: 'My wishes'),
+      AnimatedKeyedColumn(
+        children: rows(
+          mine,
+          (w) => w.wishGivenAt == null ? null : status(Icons.redeem_rounded, 'Received'),
+          trailing: wishMenu,
+          onTap: (w) => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
+        ),
+      ),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          icon: const Icon(Icons.add_rounded),
+          label: const Text('Add a wish'),
+          onPressed: () => showWishEditor(context, ref, args: args, block: block, currency: currency),
+        ),
+      ),
+      if (theirs.isNotEmpty) ...[
+        _SectionTitle(text: "$partner's wishes"),
+        AnimatedKeyedColumn(
+          children: rows(
+            theirs,
+            (w) {
+              if (w.wishGivenAt != null) {
+                return status(Icons.redeem_rounded, w.claimedByMe ? 'You gave this' : 'Given');
+              }
+              if (w.claimedByMe) return status(Icons.card_giftcard_rounded, "You're getting this");
+              return TextButton.icon(
+                icon: const Icon(Icons.card_giftcard_rounded),
+                label: const Text("I'll get this"),
+                onPressed: () => _run(context, () => _ctl(ref).claimWish(block.id, w, true)),
+              );
+            },
+            trailing: (w) => w.claimedByMe && w.wishGivenAt == null
+                ? GlassMenuButton<_WishMenu>(
+                    tooltip: 'Gift options',
+                    onSelected: (m) => switch (m) {
+                      _WishMenu.give => _give(context, ref, w, partner),
+                      _WishMenu.unclaim => _run(context, () => _ctl(ref).claimWish(block.id, w, false)),
+                      _ => Future<void>.value(),
+                    },
+                    itemBuilder: (_) => const [
+                      GlassMenuItem(value: _WishMenu.give, label: 'Mark as given'),
+                      GlassMenuItem(value: _WishMenu.unclaim, label: 'Not getting it after all'),
+                    ],
+                  )
+                : null,
+            onTap: (w) => _open(w.url),
+          ),
+        ),
+      ],
+      _SectionTitle(text: 'Ideas for $partner', icon: Icons.lock_outline_rounded, subtitle: 'Only you can see this.'),
+      AnimatedKeyedColumn(
+        children: [
+          for (final d in block.ideas)
+            KeyedSubtree(
+              key: ValueKey('idea-${d.id}'),
+              child: _WishRow(
+                name: d.text,
+                mostWanted: false,
+                priceMinor: d.amountMinor,
+                currency: currency,
+                notes: d.notes,
+                url: d.url,
+                onTap: () => showWishIdeaEditor(context, ref,
+                    args: args, block: block, idea: d, currency: currency, partner: partner),
+                trailing: GlassMenuButton<_IdeaMenu>(
+                  tooltip: 'Idea options',
+                  onSelected: (m) => switch (m) {
+                    _IdeaMenu.edit => showWishIdeaEditor(context, ref,
+                        args: args, block: block, idea: d, currency: currency, partner: partner),
+                    _IdeaMenu.delete => _deleteIdea(context, ref, d),
+                  },
+                  itemBuilder: (_) => const [
+                    GlassMenuItem(value: _IdeaMenu.edit, label: 'Edit'),
+                    GlassMenuItem(value: _IdeaMenu.delete, label: 'Remove', destructive: true),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          icon: const Icon(Icons.lightbulb_outline_rounded),
+          label: const Text('Add an idea'),
+          onPressed: () =>
+              showWishIdeaEditor(context, ref, args: args, block: block, currency: currency, partner: partner),
+        ),
+      ),
+      if (block.giftsMinor > 0)
+        Padding(
+          padding: const EdgeInsets.only(top: Spacing.xs),
+          child: Text(
+            'Your gifts for $partner: ${formatPlanningMoney(block.giftsMinor, currency)}',
+            style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.text, this.icon, this.subtitle});
+  final String text;
+  final IconData? icon;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: Spacing.md, bottom: Spacing.xs),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Row(
+              children: [
+                if (icon != null) ...[Icon(icon, size: 16, color: scheme.onSurfaceVariant), const Gap(Spacing.xs)],
+                Flexible(child: Text(text, style: theme.textTheme.titleSmall)),
+              ],
+            ),
+          ),
+          if (subtitle != null)
+            Text(subtitle!, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+        ],
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  const _Notice({super.key, required this.text, required this.onDismiss});
+  final String text;
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(top: Spacing.sm),
+      padding: const EdgeInsetsDirectional.only(start: Spacing.sm),
+      decoration: BoxDecoration(color: scheme.secondaryContainer, borderRadius: BorderRadiusTokens.smAll),
+      child: Row(
+        children: [
+          Icon(Icons.lightbulb_outline_rounded, size: 18, color: scheme.onSecondaryContainer),
+          const Gap(Spacing.sm),
+          Expanded(child: Text(text, style: TextStyle(color: scheme.onSecondaryContainer))),
+          IconButton(tooltip: 'Dismiss', icon: const Icon(Icons.close_rounded), onPressed: onDismiss),
+        ],
+      ),
+    );
+  }
+}
+
+/// One wish or idea: picture (when its link has one), name, Most wanted,
+/// price, notes and the link's host; [actions] wrap below, so long names,
+/// large text and right-to-left all fit.
+class _WishRow extends StatelessWidget {
+  const _WishRow({
+    required this.name,
+    required this.mostWanted,
+    required this.priceMinor,
+    required this.currency,
+    required this.notes,
+    required this.url,
+    this.preview,
+    this.actions,
+    this.trailing,
+    this.onTap,
+  });
+
+  final String name;
+  final bool mostWanted;
+  final int? priceMinor;
+  final String currency;
+  final String? notes;
+  final String? url;
+  final PlanningLinkPreview? preview;
+  final Widget? actions;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final image = preview != null && preview!.isOk ? preview!.imagePath : null;
+    final host = url == null ? null : (preview?.isOk == true ? preview!.host : null) ?? Uri.tryParse(url!)?.host;
+    return InkWell(
+      borderRadius: BorderRadiusTokens.smAll,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (image != null) ...[
+              SizedBox(width: 48, height: 48, child: PlanningPreviewImage(path: image, aspectRatio: 1)),
+              const Gap(Spacing.sm),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Flexible(child: Text(name, style: theme.textTheme.bodyLarge)),
+                      if (mostWanted) ...[
+                        const Gap(Spacing.xs),
+                        Icon(Icons.star_rounded, size: 18, color: scheme.tertiary, semanticLabel: 'Most wanted'),
+                      ],
+                    ],
+                  ),
+                  if (priceMinor != null)
+                    Text(formatPlanningMoney(priceMinor!, currency),
+                        style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                  if (notes != null && notes!.isNotEmpty)
+                    Text(notes!, maxLines: 2, overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                  if (host != null && host.isNotEmpty)
+                    Row(
+                      children: [
+                        Icon(Icons.link_rounded, size: 14, color: scheme.primary),
+                        const Gap(Spacing.xs),
+                        Flexible(
+                          child: Text(host, maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary)),
+                        ),
+                      ],
+                    ),
+                  if (actions != null) actions!,
+                ],
+              ),
+            ),
+            if (trailing != null) trailing!,
+          ],
+        ),
+      ),
+    );
+  }
+}

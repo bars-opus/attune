@@ -477,7 +477,7 @@ void main() {
     );
     await pumpJournal(t, repo: repo);
     final list = find.descendant(
-      of: find.byType(ListView),
+      of: find.byType(CustomScrollView),
       matching: find.byType(Scrollable),
     );
     await t.scrollUntilVisible(find.text('Old'), 400, scrollable: list.first);

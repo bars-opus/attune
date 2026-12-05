@@ -3,6 +3,7 @@ import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/circular_documentation_container.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -61,7 +62,7 @@ void main() {
         reason: 'Spacing.sm between fields');
     expect(tester.getSize(what).height, lessThan(80), reason: 'compact: no room held for a counter it never shows');
     final box = tester.getRect(find.descendant(of: amount, matching: find.byType(InputDecorator)));
-    final currency = find.descendant(of: amount, matching: find.byType(DropdownButton<String>));
+    final currency = find.descendant(of: amount, matching: find.byType(GlassSelect<String>));
     expect(currency, findsOneWidget, reason: 'inside the amount field');
     expect(tester.getCenter(currency).dy, moreOrLessEquals(box.center.dy, epsilon: 1));
   });

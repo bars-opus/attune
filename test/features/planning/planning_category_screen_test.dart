@@ -1,6 +1,7 @@
 import 'package:attune/core/widgets/feedback/empty_state.dart';
 import 'package:attune/core/widgets/circular_documentation_container.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'dart:async';
 
@@ -99,6 +100,8 @@ void main() {
     final sheet = tester.widget<CircularDocumentationContainer>(find.byType(CircularDocumentationContainer));
     expect(sheet.color, Theme.of(tester.element(find.byType(BottomSheetHeader))).colorScheme.neutral);
     expect(find.text('Create'), findsNothing, reason: 'the header saves');
+    // Save is the app's pill, as the pickers' Done (owner 2026-12-04).
+    expect(find.widgetWithText(PillTextButton, 'Save'), findsOneWidget);
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(find.text('Give it a title'), findsOneWidget, reason: 'an empty title keeps the sheet open');

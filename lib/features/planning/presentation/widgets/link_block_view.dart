@@ -90,7 +90,7 @@ class LinkBlockView extends ConsumerWidget {
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (ok && preview.imagePath != null) ...[
-                _PreviewImage(path: preview.imagePath!),
+                PlanningPreviewImage(path: preview.imagePath!),
                 const Gap(Spacing.sm),
               ],
               if (title != null && title.isNotEmpty)
@@ -131,8 +131,9 @@ class LinkBlockView extends ConsumerWidget {
 }
 }
 
-class _PreviewImage extends ConsumerWidget {
-  const _PreviewImage({required this.path, this.aspectRatio = 1.91});
+/// A stored preview picture (a Link block's, or a wish's in the Wishlist).
+class PlanningPreviewImage extends ConsumerWidget {
+  const PlanningPreviewImage({required this.path, this.aspectRatio = 1.91});
   final String path;
   final double aspectRatio;
 
@@ -218,7 +219,7 @@ class _YouTubeLinkState extends ConsumerState<_YouTubeLink> {
                       // Our stored copy of the preview image when there is one;
                       // otherwise YouTube's own thumbnail (an image, no player).
                       if (ok && preview.imagePath != null)
-                        _PreviewImage(path: preview.imagePath!, aspectRatio: 16 / 9)
+                        PlanningPreviewImage(path: preview.imagePath!, aspectRatio: 16 / 9)
                       else
                         CachedNetworkImage(
                           imageUrl: 'https://i.ytimg.com/vi/${widget.videoId}/hqdefault.jpg',

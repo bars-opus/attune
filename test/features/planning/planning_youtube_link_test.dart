@@ -2,6 +2,7 @@ import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/features/planning/domain/youtube_link.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/link_block_view.dart';
+import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -136,7 +137,7 @@ void main() {
     await tester.pumpAndSettle();
     final link = find.byType(LinkBlockView);
     final menu = find.descendant(
-        of: link, matching: find.byWidgetPredicate((w) => w is PopupMenuButton && (w.tooltip ?? '').startsWith('Options for')));
+        of: link, matching: find.byWidgetPredicate((w) => w is GlassMenuButton && (w.tooltip ?? '').startsWith('Options for')));
     expect(menu, findsOneWidget, reason: 'the menu is part of the video block now');
     final video = tester.getRect(find.descendant(of: link, matching: find.byType(AspectRatio)).first);
     expect(video.width, moreOrLessEquals(tester.getSize(link).width), reason: 'full width, no menu column beside it');
@@ -148,7 +149,7 @@ void main() {
   });
 
   Finder menuIn(Finder block) => find.descendant(
-      of: block, matching: find.byWidgetPredicate((w) => w is PopupMenuButton && (w.tooltip ?? '').startsWith('Options for')));
+      of: block, matching: find.byWidgetPredicate((w) => w is GlassMenuButton && (w.tooltip ?? '').startsWith('Options for')));
 
   testWidgets("any link's preview spans the note; its ⋮ menu sits at the end of the address row", (tester) async {
     await tester.pumpWidget(app(gateway('https://villa.example/ubud',

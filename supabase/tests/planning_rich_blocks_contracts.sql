@@ -70,12 +70,12 @@ BEGIN
     PERFORM public.save_planning_rich_item(v_row1, v_table, 1, '{"cells":{"c2":"stale"}}', NULL);
     RAISE EXCEPTION 'EXPLOIT: stale row save accepted';
   EXCEPTION WHEN raise_exception THEN IF SQLERRM <> 'planning:stale_version' THEN RAISE; END IF; END;
-  FOR v_i IN 1..49 LOOP
+  FOR v_i IN 1..499 LOOP
     PERFORM public.save_planning_rich_item(gen_random_uuid(), v_table, NULL, '{"cells":{"c2":"r"}}', NULL);
   END LOOP;
   BEGIN
-    PERFORM public.save_planning_rich_item(gen_random_uuid(), v_table, NULL, '{"cells":{"c2":"51st"}}', NULL);
-    RAISE EXCEPTION 'EXPLOIT: 51st table row accepted';
+    PERFORM public.save_planning_rich_item(gen_random_uuid(), v_table, NULL, '{"cells":{"c2":"501st"}}', NULL);
+    RAISE EXCEPTION 'EXPLOIT: 501st table row accepted (limit 500, Round 1)';
   EXCEPTION WHEN raise_exception THEN IF SQLERRM <> 'planning:limit_reached' THEN RAISE; END IF; END;
 
   -- Contract 3: expense lines are integer minor units, and every change is audited.

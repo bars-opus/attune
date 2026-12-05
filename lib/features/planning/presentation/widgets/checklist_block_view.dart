@@ -6,24 +6,29 @@ import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/dictation/widgets/dictation_field_mic.dart';
 import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/app_divider.dart';
-import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
-import 'package:attune/app/theme/app_theme.dart';
-import 'package:attune/core/widgets/bottom_sheet_header.dart';
-import 'package:attune/core/widgets/info_row_widget.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 
 import '../../data/planning_error.dart';
 import '../../data/planning_models.dart';
 import '../../domain/code_point_limit.dart';
+import '../../domain/planning_groceries.dart';
+import '../../domain/planning_money.dart';
+import '../../domain/planning_todos.dart' show planningFirstName;
+import '../screens/planning_shop_screen.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import 'planning_doc_scope.dart';
+import 'planning_item_details_sheet.dart';
+import 'planning_item_meta.dart';
+import '../planning_workspace_flag.dart';
 
 class ChecklistBlockView extends ConsumerStatefulWidget {
   const ChecklistBlockView({
@@ -56,6 +61,22 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
   final _addFocus = FocusNode();
   final _addScroll = ScrollController();
   bool _showDone = false;
+
+  // Round 3: "Bought before" shows 30 until Show all.
+  bool _showAllBought = false;
+
+  /// A shopping list with Round 3 on: aisles, prices, Bought before, the shop.
+  bool get _groceries => ref.read(planningWorkspaceR3OnProvider) && widget.block.isGroceries;
+
+  /// The group an item is shown in: its aisle in a shopping list (its section
+  /// or, without one, the word list's), else its section.
+  String? _groupOf(PlanningItem i) =>
+      _groceries ? (i.section ?? planningClassifyAisle(i.text, memory: widget.block.aisleMemory)) : i.section;
+
+  // A drag of one row by its handle (Round 1): which row, how far it has
+  // been pulled. The row follows the finger; the move lands on release.
+  String? _dragId;
+  double _dragDy = 0;
 
   @override
   void initState() {
@@ -110,14 +131,28 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
   }
 
   Future<void> _edit(PlanningItem item) async {
-    final result = await showModalBottomSheet<
-      ({String text, String? section, String? assignedTo, DateTime? dueDate})
-    >(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      backgroundColor: Theme.of(context).colorScheme.neutral,
-      builder: (_) => _ItemEditor(item: item, members: widget.members),
+    final result = await showPlanningItemDetails(
+      context,
+      relationshipId: widget.args.relationshipId,
+      item: item,
+      members: widget.members,
+      meId: ref.read(planningCurrentUserIdProvider) ?? '',
+      asks: true,
+      // A shopping list (Round 3): Aisle instead of Section, and a price.
+      aisles:
+          _groceries
+              ? [
+                for (final a in [
+                  ...kPlanningAisles,
+                  for (final i in widget.block.items)
+                    if (i.section != null) i.section!,
+                ])
+                  a,
+              ].toSet().toList()
+              : null,
+      aisle: _groceries ? _groupOf(item) : null,
+      currency:
+          _groceries ? ref.read(planningEntryProvider(widget.args)).valueOrNull?.entry.currency ?? 'USD' : null,
     );
     if (result == null) return;
     try {
@@ -126,24 +161,109 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         item,
         text: result.text,
         section: result.section,
-        assignedTo: result.assignedTo,
+        // Asking hands it over with the ask's own push, not a second
+        // "gave you something to do".
+        assignedTo: planningEditOwner(
+          item,
+          result,
+          me: ref.read(planningCurrentUserIdProvider),
+          members: widget.members,
+        ),
         dueDate: result.dueDate,
+        details: result.details,
       );
+      if (result.askPartner) {
+        final saved = _current(item.id);
+        if (saved != null) await _ctl.askItem(widget.block.id, saved);
+      }
     } on PlanningStaleVersion {
       if (mounted) {
-        context.showInfoSnackbar(
-          'Your partner just changed this item. Showing theirs.',
-        );
+        context.showInfoSnackbar(planningItemChangedMessage);
       }
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     }
   }
 
-  Widget _row(PlanningItem item) {
+  /// The item as the plan holds it now (after a save, its new version).
+  PlanningItem? _current(String id) =>
+      ref
+          .read(planningEntryProvider(widget.args))
+          .valueOrNull
+          ?.blocks
+          .expand((b) => b.items)
+          .where((i) => i.id == id)
+          .firstOrNull;
+
+  /// The open items as shown (Important first when Round 1 is on).
+  List<PlanningItem> _displayedOpen() {
+    final open = [
+      for (final i in widget.block.items)
+        if (!i.isChecked) i,
+    ];
+    final sorted = ref.read(planningWorkspaceOnProvider) ? planningImportantFirst(open) : open;
+    if (!_groceries) return sorted;
+    return [for (final g in planningAisleGroups(sorted, widget.block.aisleMemory)) ...g.items];
+  }
+
+  /// The first and last index of the run of one section that holds [index].
+  (int, int) _sectionRun(List<PlanningItem> list, int index) {
+    var lo = index;
+    var hi = index;
+    final group = _groupOf(list[index]);
+    while (lo > 0 && _groupOf(list[lo - 1]) == group) {
+      lo--;
+    }
+    while (hi < list.length - 1 && _groupOf(list[hi + 1]) == group) {
+      hi++;
+    }
+    return (lo, hi);
+  }
+
+  /// Moves [item] [steps] places within its section (never across one). The
+  /// item after which it lands is the one shown just before its new place.
+  Future<void> _reorder(PlanningItem item, int steps) async {
+    final list = _displayedOpen();
+    final from = list.indexWhere((i) => i.id == item.id);
+    if (from < 0 || steps == 0) return;
+    final (lo, hi) = _sectionRun(list, from);
+    final to = (from + steps).clamp(lo, hi);
+    if (to == from) return;
+    final rest = [...list]..removeAt(from);
+    var afterId = to == 0 ? null : rest[to - 1].id;
+    if (_groceries && to == lo) {
+      // First in its aisle: the aisles are not in the list's own order, so it
+      // goes just before the aisle's first item in that order.
+      final first = list[lo == from ? lo + 1 : lo];
+      final at = widget.block.items.indexWhere((i) => i.id == first.id);
+      afterId = at <= 0 ? null : widget.block.items[at - 1].id;
+      if (afterId == item.id) return;
+    }
+    await _guard(() => _ctl.moveItem(widget.block.id, item, afterId));
+  }
+
+  void _dragEnd(PlanningItem item, double rowHeight) {
+    final steps = rowHeight <= 0 ? 0 : (_dragDy / rowHeight).round();
+    setState(() {
+      _dragId = null;
+      _dragDy = 0;
+    });
+    _reorder(item, steps);
+  }
+
+  Widget _row(PlanningItem item, {({bool up, bool down})? reorder, Widget? trailing, String? currency}) {
     final assignee =
         widget.members.where((m) => m.id == item.assignedTo).firstOrNull;
     final scheme = Theme.of(context).colorScheme;
+    // Round 1 (flag planning_workspace_r1): the quantity before the text,
+    // a star when Important, the shared meta line, a heart on a partner's tick.
+    final r1 = ref.watch(planningWorkspaceOnProvider);
+    final me = ref.watch(planningCurrentUserIdProvider) ?? '';
+    final partnerTicked =
+        r1 && item.isChecked && item.checkedBy != null && item.checkedBy != me;
+    final shown = r1 ? '${planningQuantityPrefix(item.details)}${item.text}' : item.text;
+    final priceLabel = planningItemPriceLabel(item, currency);
+    void toggle(bool v) => _guard(() => _ctl.setChecked(widget.block.id, item, v));
     return Dismissible(
       key: ValueKey('item-${item.id}'),
       direction:
@@ -164,20 +284,31 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         await _delete(item);
         return false;
       },
-      child: _highlighted(item, Row(
+      child: Builder(builder: (rowContext) => Transform.translate(
+        offset: Offset(0, _dragId == item.id ? _dragDy : 0),
+        child: _highlighted(item, Row(
         children: [
           Semantics(
             container: true,
-            label: '${item.text}, ${item.isChecked ? 'done' : 'not done'}',
+            label: '$shown, ${priceLabel == null ? '' : '$priceLabel, '}${item.isChecked ? 'done' : 'not done'}',
             excludeSemantics: true,
             checked: item.isChecked,
+            // The checkbox's own tap is excluded with its label, so the node
+            // carries it (review I4): a screen reader can tick the item.
+            onTap: () {
+              selectionHaptic();
+              toggle(!item.isChecked);
+            },
+            customSemanticsActions: {
+              if (reorder != null && reorder.up)
+                const CustomSemanticsAction(label: 'Move up'): () => _reorder(item, -1),
+              if (reorder != null && reorder.down)
+                const CustomSemanticsAction(label: 'Move down'): () => _reorder(item, 1),
+            },
             child: Checkbox(
               value: item.isChecked,
               materialTapTargetSize: MaterialTapTargetSize.padded,
-              onChanged:
-                  withSelectionHaptic((v) => _guard(
-                    () => _ctl.setChecked(widget.block.id, item, v ?? false),
-                  )),
+              onChanged: withSelectionHaptic((v) => toggle(v ?? false)),
             ),
           ),
           Expanded(
@@ -188,17 +319,32 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      item.text,
-                      style:
-                          item.isChecked
-                              ? TextStyle(
-                                decoration: TextDecoration.lineThrough,
-                                color: scheme.outline,
-                              )
-                              : null,
+                    PlanningItemLine(
+                      item: item,
+                      showQuantity: r1,
+                      currency: currency,
+                      leading: r1 && item.details.important
+                          ? Padding(
+                            padding: const EdgeInsetsDirectional.only(end: Spacing.xs),
+                            child: Semantics(
+                              label: 'Important',
+                              child: Icon(Icons.star_rounded, size: 16, color: scheme.primary),
+                            ),
+                          )
+                          : null,
                     ),
-                    if (item.dueDate != null)
+                    if (r1 && PlanningItemMeta.shows(item, me))
+                      PlanningItemMeta(
+                        item: item,
+                        members: widget.members,
+                        meId: me,
+                        showTurns: ref.watch(planningWorkspaceR4OnProvider),
+                        onAnswer:
+                            (accept, note) => _guard(
+                              () => _ctl.answerAsk(widget.block.id, item, accept: accept, note: note),
+                            ),
+                      ),
+                    if (!r1 && item.dueDate != null)
                       Text(
                         'Due ${formatPlanningRange(item.dueDate, null)}',
                         style: Theme.of(
@@ -210,6 +356,12 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
               ),
             ),
           ),
+          if (trailing != null) trailing,
+          if (partnerTicked)
+            PlanningCheerButton(
+              sent: item.cheeredBy.contains(me),
+              onCheer: (on) => _guard(() => _ctl.setCheer(widget.block.id, item, on)),
+            ),
           if (assignee != null)
             Semantics(
               container: true,
@@ -226,8 +378,31 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                 ),
               ),
             ),
+          if (reorder != null)
+            ExcludeSemantics(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onVerticalDragStart: (_) => setState(() {
+                  _dragId = item.id;
+                  _dragDy = 0;
+                }),
+                onVerticalDragUpdate: (d) => setState(() => _dragDy += d.delta.dy),
+                onVerticalDragEnd: (_) => _dragEnd(item, rowContext.size?.height ?? 0),
+                onVerticalDragCancel: () => setState(() {
+                  _dragId = null;
+                  _dragDy = 0;
+                }),
+                child: Tooltip(
+                  message: 'Reorder',
+                  child: Padding(
+                    padding: const EdgeInsets.all(Spacing.smMd),
+                    child: Icon(Icons.drag_indicator_rounded, color: scheme.outline),
+                  ),
+                ),
+              ),
+            ),
         ],
-      )),
+      )))),
     );
   }
 
@@ -248,6 +423,206 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     );
   }
 
+  // ---- Round 3: the shopping list ----
+
+  String get _meId => ref.read(planningCurrentUserIdProvider) ?? '';
+
+  String _partnerName() =>
+      planningFirstName(widget.members.where((m) => m.id != _meId).firstOrNull?.displayName) ?? 'Your partner';
+
+  Future<void> _openShop() => Navigator.of(context).push<void>(
+    planningRoute(PlanningShopScreen(args: widget.args, blockId: widget.block.id)),
+  );
+
+  Future<void> _startShop() async {
+    try {
+      await _ctl.startShop(widget.block.id);
+    } on PlanningNetwork {
+      if (mounted) context.showInfoSnackbar("You're offline, so ${_partnerName()} wasn't told.");
+    } catch (e) {
+      if (mounted) showPlanningError(context, e);
+      return;
+    }
+    if (mounted) await _openShop();
+  }
+
+  /// The heading, then "I'm at the shop" or who is at the shop now.
+  Widget _shopBar(BuildContext context, String currency) {
+    final detail = ref.watch(planningEntryProvider(widget.args)).valueOrNull;
+    if (detail == null || detail.entry.isTemplate) return const SizedBox.shrink();
+    final trip = widget.block.shopTrip;
+    final theme = Theme.of(context);
+    if (trip == null) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: Spacing.md),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: AppButton(
+            label: "I'm at the shop",
+            iconData: Icons.shopping_cart_outlined,
+            variant: ButtonVariant.outline,
+            center: false,
+            onPressed: _startShop,
+          ),
+        ),
+      );
+    }
+    final who =
+        trip.shopper == _meId
+            ? "You're at the shop"
+            : MyDateFormat.join(["${_partnerName()}'s at the shop", 'since ${MyDateFormat.toTime(trip.startedAt.toLocal())}']);
+    return Container(
+      margin: const EdgeInsets.only(bottom: Spacing.md),
+      padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.sm),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(BorderRadiusTokens.md),
+      ),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: Spacing.sm,
+        children: [
+          Icon(Icons.shopping_cart_outlined, size: 18, color: theme.colorScheme.primary),
+          Text(who, style: theme.textTheme.bodyMedium),
+          TextButton(onPressed: _openShop, child: const Text('Open shop view')),
+        ],
+      ),
+    );
+  }
+
+  Widget _groceriesBody(BuildContext context, Widget? mic, List<PlanningItem> sortedOpen) {
+    final theme = Theme.of(context);
+    final currency =
+        ref.watch(planningEntryProvider(widget.args)).valueOrNull?.entry.currency ?? 'USD';
+    final groups = planningAisleGroups(sortedOpen, widget.block.aisleMemory);
+    final flat = [for (final g in groups) ...g.items];
+    final rows = <Widget>[];
+    for (final g in groups) {
+      final first = rows.isEmpty;
+      rows.add(
+        Column(
+          key: ValueKey('aisle-${g.aisle}'),
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!first) ...[const Gap(Spacing.sm), const AppDivider()],
+            Padding(
+              padding: EdgeInsetsDirectional.only(top: first ? Spacing.sm : Spacing.md, start: Spacing.xs),
+              child: Semantics(header: true, child: Text(g.aisle, style: theme.textTheme.labelLarge)),
+            ),
+          ],
+        ),
+      );
+      for (final item in g.items) {
+        final n = flat.indexOf(item);
+        final run = _sectionRun(flat, n);
+        rows.add(
+          _row(
+            item,
+            reorder: ref.watch(planningWorkspaceOnProvider) ? (up: n > run.$1, down: n < run.$2) : null,
+            currency: currency,
+          ),
+        );
+      }
+    }
+    final bought = planningBoughtBefore(widget.block.items);
+    final shownBought = _showAllBought ? bought : bought.take(30).toList();
+    final total = planningEstimatedTotal(widget.block.items);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                widget.block.title ?? 'Shopping list',
+                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w400),
+              ),
+            ),
+            if (widget.menu != null) widget.menu!,
+          ],
+        ),
+        const Gap(Spacing.md),
+        _shopBar(context, currency),
+        AnimatedKeyedColumn(children: rows),
+        const Gap(Spacing.md),
+        _addField(mic),
+        if (total > 0)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: Spacing.xs, top: Spacing.xs),
+            child: Text(
+              'Estimated total: ${formatPlanningMoney(total, currency)}',
+              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
+        if (bought.isNotEmpty)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              icon: Icon(_showDone ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+              label: const Text('Bought before'),
+              onPressed: () => setState(() => _showDone = !_showDone),
+            ),
+          ),
+        AnimatedKeyedColumn(
+          children: [
+            if (_showDone)
+              for (final i in shownBought)
+                _row(
+                  i,
+                  trailing: Semantics(
+                    container: true,
+                    button: true,
+                    label: 'Add ${i.text} again',
+                    excludeSemantics: true,
+                    // The button's tap is excluded with its label (review I4).
+                    onTap: () => _guard(() => _ctl.setChecked(widget.block.id, i, false)),
+                    child: TextButton(
+                      onPressed: () => _guard(() => _ctl.setChecked(widget.block.id, i, false)),
+                      child: const Text('Add again'),
+                    ),
+                  ),
+                ),
+          ],
+        ),
+        if (_showDone && !_showAllBought && bought.length > 30)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(onPressed: () => setState(() => _showAllBought = true), child: const Text('Show all')),
+          ),
+      ],
+    );
+  }
+
+  /// The "Add item" field (a mic at its end).
+  Widget _addField(Widget? mic) => ListenableBuilder(
+    listenable: _add,
+    builder: (context, _) {
+      return TextField(
+        controller: _add,
+        focusNode: _addFocus,
+        scrollController: _addScroll,
+        inputFormatters: [CodePointLengthFormatter(500)],
+        textInputAction: TextInputAction.done,
+        // Dictation: a touch elsewhere or inside keeps the words; the
+        // caret waits until they land.
+        onTap: mic == null ? null : _add.onTapInsideWhileDictating,
+        onTapOutside: _add.isDictating ? _add.onTapOutsideWhileDictating : null,
+        showCursor: _add.dictationPreview.isNotEmpty ? false : null,
+        decoration: InputDecoration(
+          hintText: _add.hintWhileDictating('Add item'),
+          prefixIcon: const Icon(Icons.add_rounded),
+          suffixIcon: mic,
+          counterText: '',
+          border: InputBorder.none,
+        ),
+        onSubmitted: (_) {
+          _add.keepDictatedWords(DictationStopReason.submitted);
+          _submit();
+        },
+      );
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final mic = dictationFieldSuffix(ref, _add);
@@ -255,13 +630,19 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
       for (final i in widget.block.items)
         if (!i.isChecked) i,
     ];
+    final sortedOpen =
+        ref.watch(planningWorkspaceOnProvider) ? planningImportantFirst(open) : open;
     final done = [
       for (final i in widget.block.items)
         if (i.isChecked) i,
     ];
     final rows = <Widget>[];
     String? section;
-    for (final item in open) {
+    final r1 = ref.watch(planningWorkspaceOnProvider);
+    final groceries = ref.watch(planningWorkspaceR3OnProvider) && widget.block.isGroceries;
+    if (groceries) return _groceriesBody(context, mic, sortedOpen);
+    for (var n = 0; n < sortedOpen.length; n++) {
+      final item = sortedOpen[n];
       if (item.section != null && item.section != section) {
         // Each section after the first is set apart by a divider and room.
         final first = rows.isEmpty;
@@ -286,7 +667,8 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         );
       }
       section = item.section;
-      rows.add(_row(item));
+      final run = r1 ? _sectionRun(sortedOpen, n) : null;
+      rows.add(_row(item, reorder: run == null ? null : (up: n > run.$1, down: n < run.$2)));
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -309,35 +691,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         // Items grow in, fold away when ticked or deleted, and glide back on Undo.
         AnimatedKeyedColumn(children: rows),
         const Gap(Spacing.md),
-        ListenableBuilder(
-          listenable: _add,
-          builder: (context, _) {
-            return TextField(
-              controller: _add,
-              focusNode: _addFocus,
-              scrollController: _addScroll,
-              inputFormatters: [CodePointLengthFormatter(500)],
-              textInputAction: TextInputAction.done,
-              // Dictation: a touch elsewhere or inside keeps the words; the
-              // caret waits until they land.
-              onTap: mic == null ? null : _add.onTapInsideWhileDictating,
-              onTapOutside:
-                  _add.isDictating ? _add.onTapOutsideWhileDictating : null,
-              showCursor: _add.dictationPreview.isNotEmpty ? false : null,
-              decoration: InputDecoration(
-                hintText: _add.hintWhileDictating('Add item'),
-                prefixIcon: const Icon(Icons.add_rounded),
-                suffixIcon: mic,
-                counterText: '',
-                border: InputBorder.none,
-              ),
-              onSubmitted: (_) {
-                _add.keepDictatedWords(DictationStopReason.submitted);
-                _submit();
-              },
-            );
-          },
-        ),
+        _addField(mic),
         if (done.isNotEmpty)
           Align(
             alignment: Alignment.centerLeft,
@@ -354,170 +708,6 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         // Always there, so opening it lets the done items grow in.
         AnimatedKeyedColumn(children: [if (_showDone) for (final i in done) _row(i)]),
       ],
-    );
-  }
-}
-
-class _ItemEditor extends StatefulWidget {
-  const _ItemEditor({required this.item, required this.members});
-  final PlanningItem item;
-  final List<PlanningMember> members;
-
-  @override
-  State<_ItemEditor> createState() => _ItemEditorState();
-}
-
-class _ItemEditorState extends State<_ItemEditor> {
-  // A mic in the item (dictation, plan 2026-12-03); none in Section.
-  late final _text = DictationTextEditingController(
-    text: widget.item.text,
-    maxCodePoints: 500,
-  );
-  late final _section = TextEditingController(text: widget.item.section ?? '');
-  late String? _assignee = widget.item.assignedTo;
-  late DateTime? _due = widget.item.dueDate;
-
-  /// Set once Done is tapped with the item emptied, so its field says so.
-  bool _tried = false;
-
-  @override
-  void dispose() {
-    _text.dispose();
-    _section.dispose();
-    super.dispose();
-  }
-
-  void _done() {
-    // Any Save (a screen reader's too, with no touch): the words heard land
-    // first.
-    _text.keepDictatedWords(DictationStopReason.submitted);
-    final text = _text.text.trim();
-    if (text.isEmpty) {
-      setState(() => _tried = true);
-      return;
-    }
-    final section = _section.text.trim();
-    popPlanningSheet(context, (
-      text: text,
-      section: section.isEmpty ? null : section,
-      assignedTo: _assignee,
-      dueDate: _due,
-    ));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final labelColor = Theme.of(
-      context,
-    ).colorScheme.onSurface.withValues(alpha: 0.6);
-    // A tap on any blank part of the sheet puts the keyboard away.
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => FocusScope.of(context).unfocus(),
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // No title; Done saves. Stays put while the fields scroll.
-            BottomSheetHeader(title: '', actionLabel: 'Save', onPressed: _done),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  Spacing.lg,
-                  0,
-                  Spacing.lg,
-                  Spacing.lg,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AppTextFormField(
-                      controller: _text,
-                      dictation: true,
-                      label: 'Item',
-                      hintText: 'Milk',
-                      labelColor: labelColor,
-                      errorText:
-                          _tried && _text.text.trim().isEmpty
-                              ? 'Type the item'
-                              : null,
-                      inputFormatters: [CodePointLengthFormatter(500)],
-                      buildCounter: codePointCounter(_text, 500),
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    AppTextFormField(
-                      controller: _section,
-                      label: 'Section (optional)',
-                      hintText: 'Produce, Dairy…',
-                      labelColor: labelColor,
-                      textInputAction: TextInputAction.done,
-                      inputFormatters: [CodePointLengthFormatter(40)],
-                      buildCounter: codePointCounter(_section, 40),
-                    ),
-                    const Gap(Spacing.sm),
-                    Text(
-                      "Who's on it",
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const Gap(Spacing.xs),
-                    SegmentedButton<String>(
-                      segments: [
-                        for (final m in widget.members)
-                          ButtonSegment(
-                            value: m.id,
-                            label: Text(m.displayName),
-                          ),
-                        const ButtonSegment(value: '', label: Text('Either')),
-                      ],
-                      selected: {_assignee ?? ''},
-                      onSelectionChanged:
-                          (s) => setState(
-                            () => _assignee = s.first.isEmpty ? null : s.first,
-                          ),
-                    ),
-                    // The same row the Date block picks its dates from.
-                    InfoRowWidget(
-                      icon: Icons.event_rounded,
-                      showAvatar: false,
-                      iconSize: 20.h,
-                      iconColor: Theme.of(context).colorScheme.primary,
-                      title:
-                          _due == null
-                              ? 'No due date'
-                              : 'Due ${formatPlanningRange(_due, null)}',
-                      subtitle: '',
-                      padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-                      showDivider: false,
-                      showTrailingArrow: _due == null,
-                      trailing:
-                          _due == null
-                              ? null
-                              : IconButton(
-                                tooltip: 'Clear due date',
-                                icon: const Icon(Icons.close_rounded),
-                                onPressed: () => setState(() => _due = null),
-                              ),
-                      onTap: () async {
-                        final d = await pickPlanningDate(
-                          context,
-                          initial: _due,
-                          onChanged: (d) => setState(() => _due = d),
-                        );
-                        if (mounted) setState(() => _due = d);
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

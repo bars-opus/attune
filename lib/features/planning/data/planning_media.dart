@@ -15,6 +15,9 @@ abstract class PlanningMediaGateway {
   /// Asks the server to fetch a Link block's preview. Best effort: the
   /// block is already saved and shows a plain card until a preview lands.
   Future<void> requestLinkPreview(String blockId);
+
+  /// The same for a wish with a web address (Round 2).
+  Future<void> requestWishPreview(String itemId);
 }
 
 class SupabasePlanningMediaGateway implements PlanningMediaGateway {
@@ -40,5 +43,10 @@ class SupabasePlanningMediaGateway implements PlanningMediaGateway {
   @override
   Future<void> requestLinkPreview(String blockId) => _supabase.functions
       .invoke('planning-link-preview', body: {'block_id': blockId})
+      .timeout(const Duration(seconds: 10));
+
+  @override
+  Future<void> requestWishPreview(String itemId) => _supabase.functions
+      .invoke('planning-link-preview', body: {'item_id': itemId})
       .timeout(const Duration(seconds: 10));
 }

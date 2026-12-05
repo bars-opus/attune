@@ -28,10 +28,11 @@ BEGIN
 
   -- Contract 1: limits are exactly the spec's values.
   IF public.planning_limits() <> '{"categories":50,"blocks_per_entry":200,"items_per_block":500,
-      "payload_bytes":16384,"table_columns":12,"table_rows":50,"photos_per_block":10,
+      "payload_bytes":16384,"table_columns":12,"table_rows":500,"photos_per_block":10,
       "image_bytes":10485760,"text_plain_chars":10000,"entries_page_default":30,
       "entries_page_max":100,"title_chars":120,"category_name_chars":40,
-      "item_text_chars":500,"section_chars":40,"pinned_per_category":20,"poll_options":20}'::jsonb THEN
+      "item_text_chars":500,"section_chars":40,"pinned_per_category":20,"poll_options":20,
+      "contributions":5000}'::jsonb THEN
     RAISE EXCEPTION 'EXPLOIT: planning_limits drifted from spec';
   END IF;
 

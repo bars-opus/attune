@@ -167,13 +167,18 @@ class _BloomPainter extends CustomPainter {
 /// [PetalBloom] once over everything, then gone (owner 2026-12-02): for a
 /// moment worth marking. Nothing with reduce motion; taps pass through.
 /// The caller decides whether celebrating is welcome (Quiet for a while).
-void showPetalBloom(
+///
+/// [onDone] runs once the petals have faded and gone (the To-dos tick waits
+/// for it before the row leaves). Returns whether petals were shown: false
+/// with reduce motion or no overlay, and then [onDone] never runs.
+bool showPetalBloom(
   BuildContext context, {
   Offset origin = const Offset(0.5, 0.35),
+  VoidCallback? onDone,
 }) {
-  if (reduceMotionOf(context)) return;
+  if (reduceMotionOf(context)) return false;
   final overlay = Overlay.maybeOf(context);
-  if (overlay == null) return;
+  if (overlay == null) return false;
   late final OverlayEntry entry;
   entry = OverlayEntry(
     builder:
@@ -184,10 +189,12 @@ void showPetalBloom(
               origin: origin,
               onDone: () {
                 if (entry.mounted) entry.remove();
+                onDone?.call();
               },
             ),
           ),
         ),
   );
   overlay.insert(entry);
+  return true;
 }

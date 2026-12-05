@@ -74,6 +74,21 @@ void main() {
           'dating_mode_enabled',
           // Dictation (plan 2026-12-03).
           'dictation',
+          // Planning workspace Round 1.
+          'planning_workspace_r1',
+          'planning_activity_push',
+          // Planning workspace Round 2.
+          'planning_workspace_r2',
+          // Planning workspace Round 3.
+          'planning_workspace_r3',
+          // Planning workspace Round 4.
+          'planning_workspace_r4',
+          // Planning workspace Round 5.
+          'planning_workspace_r5',
+          // Planning workspace Round 6.
+          'planning_workspace_r6',
+          // Planning workspace Round 7.
+          'planning_workspace_r7',
         }),
       );
     }

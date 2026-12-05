@@ -93,7 +93,17 @@ class _FlakyBackend implements ChatCacheBackend {
     wipeRequests++;
   }
 
-  Future<T> _read<T>(String name, Future<T> Function() run) {
+  /// Like the io backend while its open is stuck (the connection exists,
+  /// statements queue behind the open): every call waits for [initGate].
+  bool callsWaitForOpen = false;
+
+  Future<void> _waitForOpen() async {
+    final gate = initGate;
+    if (callsWaitForOpen && !_opened && gate != null) await gate.future;
+  }
+
+  Future<T> _read<T>(String name, Future<T> Function() run) async {
+    await _waitForOpen();
     _checkOpen();
     if (throwOnReads || failOnly.contains(name)) {
       throw StateError('SQLITE_IOERR: disk I/O error');
@@ -101,7 +111,8 @@ class _FlakyBackend implements ChatCacheBackend {
     return run();
   }
 
-  Future<void> _write(String name, Future<void> Function() run) {
+  Future<void> _write(String name, Future<void> Function() run) async {
+    await _waitForOpen();
     _checkOpen();
     if (throwOnWrites || failOnly.contains(name)) {
       throw StateError('SQLITE_FULL: database or disk is full');
@@ -813,6 +824,98 @@ void main() {
 
     test('conversation gone (null) branch', () async {
       await run((repo) => repo..returnNullConversation = true);
+    });
+  });
+
+  group('while the store is still opening (main()\'s bound fired)', () {
+    // 2026-12-04: the Couples screen spun forever after a relaunch — the
+    // open was stuck, and the conversation list's cache read queued behind
+    // it. Until the open finishes, the cache is a miss, never a wait.
+    late _FlakyBackend backend;
+    late ChatCacheService cache;
+    const quick = Duration(milliseconds: 200);
+
+    setUp(() async {
+      backend =
+          _FlakyBackend()
+            ..callsWaitForOpen = true
+            ..initGate = Completer<void>();
+      cache = ChatCacheService.forTesting(backend: backend);
+      unawaited(cache.init());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    });
+
+    Future<T> notHeld<T>(Future<T> call) =>
+        call.timeout(quick, onTimeout: () => fail('held by the open'));
+
+    test('reads are misses', () async {
+      expect(await notHeld(cache.readConversations('user-a')), isEmpty);
+      expect(await notHeld(cache.readMessages('user-a', 'rel-1')), isEmpty);
+      expect(await notHeld(cache.readDraft('user-a', 'rel-1')), '');
+      expect(await notHeld(cache.readSyncCursor('user-a', 'rel-1')), isNull);
+    });
+
+    test('best-effort writes return at once', () async {
+      await notHeld(cache.writeConversations('user-a', const []));
+      await notHeld(cache.writeDraft('user-a', 'rel-1', 'hi'));
+      await notHeld(cache.clearDraft('user-a', 'rel-1'));
+      await notHeld(
+        cache.writeSyncCursor('user-a', 'rel-1', DateTime.utc(2026)),
+      );
+      await notHeld(cache.purgeRelationship('user-a', 'rel-1'));
+    });
+
+    test('the outbox and the history write fail fast (their callers\' '
+        'dead-cache path)', () async {
+      await expectLater(
+        notHeld(cache.putOutbox('user-a', pending('p1'))),
+        throwsStateError,
+      );
+      await expectLater(notHeld(cache.readOutbox('user-a')), throwsStateError);
+      await expectLater(
+        notHeld(cache.removeOutbox('user-a', 'rel-1', 'p1')),
+        throwsStateError,
+      );
+      await expectLater(
+        notHeld(cache.writeMessages('user-a', 'rel-1', const [])),
+        throwsStateError,
+      );
+      expect(await notHeld(cache.readOutboxStrict('user-a')), isNull);
+    });
+
+    test('a purge asked for now still runs once the store opens', () async {
+      await backend.inner.writeDraft('user-a', 'rel-1', 'secret');
+      await notHeld(cache.purgeRelationship('user-a', 'rel-1'));
+      expect(await backend.inner.readDraft('user-a', 'rel-1'), 'secret');
+      backend.initGate!.complete();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(await backend.inner.readDraft('user-a', 'rel-1'), isNull);
+    });
+
+    test('once the open finishes, the cache works again', () async {
+      backend.initGate!.complete();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await cache.writeDraft('user-a', 'rel-1', 'hello');
+      expect(await cache.readDraft('user-a', 'rel-1'), 'hello');
+    });
+
+    test('the conversation list loads from the server instead of waiting',
+        () async {
+      ConversationsNotifier.debugServedCache = false;
+      addTearDown(() => ConversationsNotifier.debugServedCache = true);
+      final repo =
+          FakeChatRepository(currentUserId: 'user-a')
+            ..conversations = [activeConversation('rel-1')];
+      final container = buildChatContainer(
+        repository: repo,
+        userId: 'user-a',
+        cache: cache,
+      );
+      addTearDown(container.dispose);
+      final list = await container
+          .read(conversationsProvider.future)
+          .timeout(quick, onTimeout: () => fail('the list never loaded'));
+      expect(list.map((c) => c.relationshipId), ['rel-1']);
     });
   });
 

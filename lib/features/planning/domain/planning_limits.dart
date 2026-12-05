@@ -8,7 +8,7 @@ class PlanningLimits {
   static const itemsPerBlock = 500;
   static const payloadBytes = 16384;
   static const tableColumns = 12;
-  static const tableRows = 50;
+  static const tableRows = 500;
   static const photosPerBlock = 10;
   static const imageBytes = 10485760;
   static const textPlainChars = 10000;
@@ -20,6 +20,9 @@ class PlanningLimits {
   static const sectionChars = 40;
   static const pinnedPerCategory = 20;
   static const pollOptions = 20;
+
+  /// A goal's contributions or habit marks (Round 5).
+  static const contributions = 5000;
 
   static const Map<String, int> all = {
     'categories': categories,
@@ -39,5 +42,6 @@ class PlanningLimits {
     'section_chars': sectionChars,
     'pinned_per_category': pinnedPerCategory,
     'poll_options': pollOptions,
+    'contributions': contributions,
   };
 }

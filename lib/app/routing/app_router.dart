@@ -822,6 +822,8 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             entryId: target.entryId,
             // A to-do reminder opens the plan at its item (?item=).
             highlightItemId: state.uri.queryParameters['item'],
+            // A reminder push offers "Remind me again" (?reminder=1).
+            offerSnooze: state.uri.queryParameters['reminder'] == '1',
           );
         },
       ),

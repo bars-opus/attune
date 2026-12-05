@@ -2,9 +2,11 @@
 /// the app's model style. JSON shapes: migrations 20261012200200..0400.
 library;
 
+import '../domain/planning_item_details.dart';
+
 enum PlanningBlockType {
   text, checklist, date, table, photo, link, place, expenses, budget,
-  datePoll, countdown, progress, dualClock, unsupported
+  datePoll, countdown, progress, dualClock, wishlist, pickList, unsupported
 }
 
 PlanningBlockType planningBlockTypeFromWire(String wire) => switch (wire) {
@@ -21,6 +23,8 @@ PlanningBlockType planningBlockTypeFromWire(String wire) => switch (wire) {
       'countdown' => PlanningBlockType.countdown,
       'progress' => PlanningBlockType.progress,
       'dual_clock' => PlanningBlockType.dualClock,
+      'wishlist' => PlanningBlockType.wishlist,
+      'pick_list' => PlanningBlockType.pickList,
       _ => PlanningBlockType.unsupported,
     };
 
@@ -28,15 +32,23 @@ String planningBlockTypeToWire(PlanningBlockType type) => switch (type) {
       PlanningBlockType.unsupported => throw ArgumentError('unsupported has no wire form'),
       PlanningBlockType.datePoll => 'date_poll',
       PlanningBlockType.dualClock => 'dual_clock',
+      PlanningBlockType.pickList => 'pick_list',
       _ => type.name,
     };
 
 /// A table column's value type; cells are validated per type by the server.
-/// [person]: one of the couple, by member id.
-enum PlanningColumnType { text, number, money, date, check, person }
+/// [person]: one of the couple, by member id. [choice] (Round 6): one of
+/// the column's [PlanningTableColumn.options].
+enum PlanningColumnType { text, number, money, date, check, person, choice }
 
 class PlanningTableColumn {
-  const PlanningTableColumn({required this.key, required this.label, required this.type, this.hint});
+  const PlanningTableColumn({
+    required this.key,
+    required this.label,
+    required this.type,
+    this.hint,
+    this.options = const [],
+  });
 
   final String key;
   final String label;
@@ -46,14 +58,24 @@ class PlanningTableColumn {
   /// by templates; null for most columns.
   final String? hint;
 
+  /// A choice column's answers, in order (1..12); empty for other types.
+  final List<String> options;
+
   factory PlanningTableColumn.fromJson(Map<String, dynamic> j) => PlanningTableColumn(
         key: j['key'] as String,
         label: (j['label'] as String?) ?? '',
         type: PlanningColumnType.values.firstWhere((t) => t.name == j['type'], orElse: () => PlanningColumnType.text),
         hint: j['hint'] as String?,
+        options: [for (final o in (j['options'] as List? ?? const [])) o as String],
       );
 
-  Map<String, dynamic> toJson() => {'key': key, 'label': label, 'type': type.name, if (hint != null) 'hint': hint};
+  Map<String, dynamic> toJson() => {
+        'key': key,
+        'label': label,
+        'type': type.name,
+        if (hint != null) 'hint': hint,
+        if (type == PlanningColumnType.choice) 'options': options,
+      };
 }
 
 /// Written only by the planning-link-preview function.
@@ -97,8 +119,11 @@ class PlanningPlace {
 }
 
 /// What a Budget counts: every Expenses line in the plan, one Expenses
-/// block, or a table's money columns.
-enum PlanningBudgetSource { all, expenses, table }
+/// block, a table's money columns, or a Wishlist (only the viewer's own
+/// gifts and ideas, worked out by the server per person).
+/// Round 3: [groceries] counts a shopping list's Estimated total (its open
+/// items' price × quantity).
+enum PlanningBudgetSource { all, expenses, table, wishlist, groceries }
 
 /// What a Budget block has spent, computed by the server from what it
 /// counts: in the budget's currency, plus any other currencies. [source] and
@@ -126,6 +151,8 @@ class PlanningBudgetComputed {
         source: switch (j['source']) {
           'expenses' => PlanningBudgetSource.expenses,
           'table' => PlanningBudgetSource.table,
+          'wishlist' => PlanningBudgetSource.wishlist,
+          'groceries' => PlanningBudgetSource.groceries,
           _ => PlanningBudgetSource.all,
         },
         sourceBlockId: j['source_block_id'] as String?,
@@ -164,9 +191,29 @@ class PlanningProgress {
     this.dateBlockId,
     this.targetDate,
     this.startedOn,
+    this.weekStart,
+    this.markedDays = const [],
+    this.checkinOn = false,
+    this.checkins = const [],
+    this.myCheckinThisWeek,
+    this.itemsMore = false,
   });
 
   final String mode;
+
+  /// A habit (Round 5): the Monday of the reader's week and the days
+  /// counted in it. Its times a week is [target]; [current] is this week.
+  final DateTime? weekStart;
+  final List<DateTime> markedDays;
+
+  /// The weekly "How's it going?" check-in is on (payload.checkin), the
+  /// goal's story (newest first, both of you) and my check-in this week.
+  final bool checkinOn;
+  final List<PlanningGoalCheckin> checkins;
+  final String? myCheckinThisWeek;
+
+  /// More contributions than the newest 60 the plan read embeds.
+  final bool itemsMore;
 
   /// The Date block it's due by, that date, and when its plan began: what
   /// its pace is worked out from. Null while there's no date.
@@ -184,7 +231,14 @@ class PlanningProgress {
   final String? currency;
 
   bool get isChecklist => mode == 'checklist';
-  bool get isMoney => !isChecklist && unit == 'money';
+  bool get isHabit => mode == 'habit';
+  bool get isMoney => !isChecklist && !isHabit && unit == 'money';
+
+  /// A habit's times a week.
+  int? get perWeek => isHabit ? target : null;
+
+  /// A habit has counted this week's times (never "complete": it resets).
+  bool get weekDone => isHabit && (target ?? 0) > 0 && current >= target!;
 
   double get fraction {
     if (isChecklist) return total == 0 ? 0 : done / total;
@@ -192,7 +246,54 @@ class PlanningProgress {
     return t <= 0 ? 0 : (current / t).clamp(0, 1).toDouble();
   }
 
-  bool get isComplete => isChecklist ? total > 0 && done == total : (target ?? 0) > 0 && current >= target!;
+  bool get isComplete => isHabit
+      ? false
+      : isChecklist
+          ? total > 0 && done == total
+          : (target ?? 0) > 0 && current >= target!;
+}
+
+/// How a week of a goal felt, in a check-in (Round 5).
+enum PlanningFeeling { great, good, okay, hard }
+
+PlanningFeeling? planningFeelingFromWire(Object? v) => switch (v) {
+      'great' => PlanningFeeling.great,
+      'good' => PlanningFeeling.good,
+      'okay' => PlanningFeeling.okay,
+      'hard' => PlanningFeeling.hard,
+      _ => null,
+    };
+
+/// One person's weekly "How's it going?" line on a goal (Round 5): part of
+/// the goal's story. Never counted.
+class PlanningGoalCheckin {
+  const PlanningGoalCheckin({
+    required this.id,
+    required this.userId,
+    required this.weekStart,
+    required this.line,
+    required this.feeling,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  final String id;
+  final String userId;
+  final DateTime weekStart;
+  final String line;
+  final PlanningFeeling feeling;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  factory PlanningGoalCheckin.fromJson(Map<String, dynamic> j) => PlanningGoalCheckin(
+        id: j['id'] as String,
+        userId: j['user_id'] as String,
+        weekStart: DateTime.parse(j['week_start'] as String),
+        line: j['line'] as String,
+        feeling: planningFeelingFromWire(j['feeling']) ?? PlanningFeeling.okay,
+        createdAt: DateTime.parse(j['created_at'] as String),
+        updatedAt: DateTime.parse(j['updated_at'] as String),
+      );
 }
 
 /// A category idea from the server's gallery (spec §4.1).
@@ -326,6 +427,9 @@ extension on String {
   String get characters0 => String.fromCharCode(runes.first).toUpperCase();
 }
 
+/// A to-do's ask to the partner: waiting for an answer, or sent back.
+enum PlanningAskState { pending, returned }
+
 class PlanningItem {
   const PlanningItem({
     required this.id,
@@ -337,6 +441,14 @@ class PlanningItem {
     required this.assignedTo,
     required this.dueDate,
     required this.version,
+    required this.createdAt,
+    this.createdBy,
+    this.details = const PlanningItemDetails(),
+    this.askedBy,
+    this.askState,
+    this.askNote,
+    this.cheeredBy = const [],
+    this.lastDone,
     this.amountMinor,
     this.currency,
     this.paidBy,
@@ -345,6 +457,16 @@ class PlanningItem {
     this.dateStart,
     this.dateEnd,
     this.votes = const [],
+    this.url,
+    this.linkPreview,
+    this.wishOwner,
+    this.wishGivenAt,
+    this.claimedByMe = false,
+    this.countsFor,
+    this.splitPct,
+    this.likedByMe = false,
+    this.matched = false,
+    this.matchedAt,
   });
 
   final String id;
@@ -357,6 +479,26 @@ class PlanningItem {
   final DateTime? dueDate;
   final int version;
 
+  final DateTime createdAt;
+  final String? createdBy;
+
+  /// Notes, quantity, sub-items, repeat and reminder.
+  final PlanningItemDetails details;
+
+  /// Ask the partner to take this on: who asked, where it stands, the answer note.
+  final String? askedBy;
+  final PlanningAskState? askState;
+  final String? askNote;
+
+  /// Who cheered this being done.
+  final List<String> cheeredBy;
+
+  /// Last completion of a repeating item; [dueDate] (Round 6) is the due
+  /// date that completion was for (a bill's "Paid for December").
+  /// The last month done: who ticked it ([by]), when, the due date it was
+  /// for, and (an Expenses bill) who paid it ([paidBy], Round 6).
+  final ({String by, DateTime at, DateTime? dueDate, String? paidBy})? lastDone;
+
   /// Expense line fields (integer minor units + ISO code).
   final int? amountMinor;
   final String? currency;
@@ -365,6 +507,10 @@ class PlanningItem {
   /// The other partner's share in minor units; null means an equal split.
   final int? splitShareMinor;
 
+  /// Round 6: the other partner's share as a percentage (0..100), set
+  /// instead of [splitShareMinor]; the server works the amount out.
+  final int? splitPct;
+
   /// Table row cells keyed by column key.
   final Map<String, dynamic> cells;
 
@@ -372,6 +518,26 @@ class PlanningItem {
   final DateTime? dateStart;
   final DateTime? dateEnd;
   final List<String> votes;
+
+  /// A wish (Round 2): its web address and the server-fetched preview; who
+  /// wished it (null: "Ours — to sort"); when it was given (both see that);
+  /// and whether the caller is the one getting it. Nothing else about a
+  /// claim ever reaches the app.
+  final String? url;
+  final PlanningLinkPreview? linkPreview;
+  final String? wishOwner;
+  final DateTime? wishGivenAt;
+  final bool claimedByMe;
+
+  /// A habit mark (Round 5): the day it counts for.
+  final DateTime? countsFor;
+
+  /// A pick list row (Round 6): whether I hearted it, and whether we both
+  /// did (then [matchedAt] is the later heart). The partner's own heart is
+  /// never sent.
+  final bool likedByMe;
+  final bool matched;
+  final DateTime? matchedAt;
 
   bool get isChecked => checkedAt != null;
 
@@ -385,6 +551,25 @@ class PlanningItem {
         assignedTo: j['assigned_to'] as String?,
         dueDate: _date(j['due_date']),
         version: (j['version'] as num).toInt(),
+        createdAt: _ts(j['created_at']) ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+        createdBy: j['created_by'] as String?,
+        details: PlanningItemDetails.fromJson(j),
+        askedBy: j['asked_by'] as String?,
+        askState: switch (j['ask_state']) {
+          'pending' => PlanningAskState.pending,
+          'returned' => PlanningAskState.returned,
+          _ => null,
+        },
+        askNote: j['ask_note'] as String?,
+        cheeredBy: [for (final v in (j['cheered_by'] as List? ?? const [])) v as String],
+        lastDone: j['last_done'] is Map
+            ? (
+                by: (j['last_done'] as Map)['by'] as String,
+                at: DateTime.parse((j['last_done'] as Map)['at'] as String),
+                dueDate: _date((j['last_done'] as Map)['due_date']),
+                paidBy: (j['last_done'] as Map)['paid_by'] as String?,
+              )
+            : null,
         amountMinor: (j['amount_minor'] as num?)?.toInt(),
         currency: j['currency'] as String?,
         paidBy: j['paid_by'] as String?,
@@ -393,35 +578,81 @@ class PlanningItem {
         dateStart: _date(j['date_start']),
         dateEnd: _date(j['date_end']),
         votes: [for (final v in (j['votes'] as List? ?? const [])) v as String],
+        url: j['url'] as String?,
+        linkPreview: j['link_preview'] is Map
+            ? PlanningLinkPreview.fromJson(Map<String, dynamic>.from(j['link_preview'] as Map))
+            : null,
+        wishOwner: j['wish_owner'] as String?,
+        wishGivenAt: _ts(j['wish_given_at']),
+        claimedByMe: j['claimed_by_me'] == true,
+        countsFor: _date(j['counts_for']),
+        splitPct: (j['split_pct'] as num?)?.toInt(),
+        likedByMe: j['liked_by_me'] == true,
+        matched: j['matched'] == true,
+        matchedAt: _ts(j['matched_at']),
       );
 
   PlanningItem withVotes(List<String> votes) => PlanningItem(
         id: id, sortKey: sortKey, text: text, section: section, checkedAt: checkedAt, checkedBy: checkedBy,
         assignedTo: assignedTo, dueDate: dueDate, version: version, amountMinor: amountMinor, currency: currency,
         paidBy: paidBy, splitShareMinor: splitShareMinor, cells: cells, dateStart: dateStart, dateEnd: dateEnd,
-        votes: votes,
+        votes: votes, createdAt: createdAt, createdBy: createdBy, details: details, askedBy: askedBy,
+        askState: askState, askNote: askNote, cheeredBy: cheeredBy, lastDone: lastDone,
+        url: url, linkPreview: linkPreview, wishOwner: wishOwner, wishGivenAt: wishGivenAt, claimedByMe: claimedByMe,
+        countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched, matchedAt: matchedAt,
+      );
+
+  /// This row with a new heart state (Round 6), everything else kept.
+  PlanningItem withLike({required bool likedByMe, required bool matched, DateTime? matchedAt}) => PlanningItem(
+        id: id, sortKey: sortKey, text: text, section: section, checkedAt: checkedAt, checkedBy: checkedBy,
+        assignedTo: assignedTo, dueDate: dueDate, version: version, amountMinor: amountMinor, currency: currency,
+        paidBy: paidBy, splitShareMinor: splitShareMinor, cells: cells, dateStart: dateStart, dateEnd: dateEnd,
+        votes: votes, createdAt: createdAt, createdBy: createdBy, details: details, askedBy: askedBy,
+        askState: askState, askNote: askNote, cheeredBy: cheeredBy, lastDone: lastDone,
+        url: url, linkPreview: linkPreview, wishOwner: wishOwner, wishGivenAt: wishGivenAt, claimedByMe: claimedByMe,
+        countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched,
+        matchedAt: matched ? matchedAt : null,
       );
 
   PlanningItem copyWith({
     String? text,
     String? section,
+    bool clearSection = false,
+    DateTime? dueDate,
+    bool clearDue = false,
     DateTime? checkedAt,
     bool clearChecked = false,
     String? checkedBy,
     String? assignedTo,
     bool clearAssignee = false,
     int? version,
+    PlanningItemDetails? details,
+    String? askedBy,
+    PlanningAskState? askState,
+    String? askNote,
+    bool clearAsk = false,
+    List<String>? cheeredBy,
+    bool? claimedByMe,
+    DateTime? wishGivenAt,
   }) =>
       PlanningItem(
         id: id,
         sortKey: sortKey,
         text: text ?? this.text,
-        section: section ?? this.section,
+        section: clearSection ? null : (section ?? this.section),
         checkedAt: clearChecked ? null : (checkedAt ?? this.checkedAt),
         checkedBy: clearChecked ? null : (checkedBy ?? this.checkedBy),
         assignedTo: clearAssignee ? null : (assignedTo ?? this.assignedTo),
-        dueDate: dueDate,
+        dueDate: clearDue ? null : (dueDate ?? this.dueDate),
         version: version ?? this.version,
+        createdAt: createdAt,
+        createdBy: createdBy,
+        details: details ?? this.details,
+        askedBy: clearAsk ? null : (askedBy ?? this.askedBy),
+        askState: clearAsk ? null : (askState ?? this.askState),
+        askNote: clearAsk ? null : (askNote ?? this.askNote),
+        cheeredBy: cheeredBy ?? this.cheeredBy,
+        lastDone: lastDone,
         amountMinor: amountMinor,
         currency: currency,
         paidBy: paidBy,
@@ -430,6 +661,87 @@ class PlanningItem {
         dateStart: dateStart,
         dateEnd: dateEnd,
         votes: votes,
+        url: url,
+        linkPreview: linkPreview,
+        wishOwner: wishOwner,
+        wishGivenAt: wishGivenAt ?? this.wishGivenAt,
+        claimedByMe: claimedByMe ?? this.claimedByMe,
+        countsFor: countsFor,
+        splitPct: splitPct,
+        likedByMe: likedByMe,
+        matched: matched,
+        matchedAt: matchedAt,
+      );
+}
+
+/// An idea in "Ideas for {name}" (Round 2): private, only its author ever
+/// reads it (the server sends only the caller's).
+class PlanningWishIdea {
+  const PlanningWishIdea({
+    required this.id,
+    required this.text,
+    required this.version,
+    required this.createdAt,
+    this.url,
+    this.amountMinor,
+    this.notes,
+    this.fromWish = false,
+  });
+
+  final String id;
+  final String text;
+  final String? url;
+  final int? amountMinor;
+  final String? notes;
+
+  /// Moved here when the partner removed a wish the caller was getting.
+  final bool fromWish;
+  final int version;
+  final DateTime createdAt;
+
+  factory PlanningWishIdea.fromJson(Map<String, dynamic> j) => PlanningWishIdea(
+        id: j['id'] as String,
+        text: (j['text'] as String?) ?? '',
+        url: j['url'] as String?,
+        amountMinor: (j['amount_minor'] as num?)?.toInt(),
+        notes: j['notes'] as String?,
+        fromWish: j['from_wish'] == true,
+        version: (j['version'] as num?)?.toInt() ?? 1,
+        createdAt: _ts(j['created_at']) ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+      );
+}
+
+/// The caller's private note that the partner removed a wish they were
+/// getting (it moved to their Ideas).
+class PlanningWishNotice {
+  const PlanningWishNotice({required this.id, required this.text, this.wisher});
+
+  final String id;
+  final String text;
+  final String? wisher;
+
+  factory PlanningWishNotice.fromJson(Map<String, dynamic> j) => PlanningWishNotice(
+        id: j['id'] as String,
+        text: (j['text'] as String?) ?? '',
+        wisher: j['wisher'] as String?,
+      );
+}
+
+/// What a pick list chooses (Round 6): names hide who added each one.
+enum PlanningPickKind { names, ideas }
+
+/// A heart's state after set_planning_item_like (Round 6).
+class PlanningLikeState {
+  const PlanningLikeState({required this.likedByMe, required this.matched, this.matchedAt});
+
+  final bool likedByMe;
+  final bool matched;
+  final DateTime? matchedAt;
+
+  factory PlanningLikeState.fromJson(Map<String, dynamic> j) => PlanningLikeState(
+        likedByMe: j['liked_by_me'] == true,
+        matched: j['matched'] == true,
+        matchedAt: _ts(j['matched_at']),
       );
 }
 
@@ -448,6 +760,13 @@ class PlanningBlock {
     this.targetMinor,
     this.targetCurrency,
     this.computed = const {},
+    this.ideas = const [],
+    this.wishNotices = const [],
+    this.aisleMemory = const {},
+    this.shopTrip,
+    this.checkins = const [],
+    this.checkinMineThisWeek,
+    this.itemsMore = false,
   });
 
   final String id;
@@ -468,7 +787,36 @@ class PlanningBlock {
   /// Server-computed figures (budget spent); empty for other types.
   final Map<String, dynamic> computed;
 
+  /// A Wishlist's private parts, the caller's own only: their ideas and
+  /// their "removed" notices.
+  final List<PlanningWishIdea> ideas;
+  final List<PlanningWishNotice> wishNotices;
+
+  /// Round 3: a shopping list's remembered aisles ({item key: aisle}), and
+  /// its open "I'm at the shop" trip.
+  final Map<String, String> aisleMemory;
+  final PlanningShopTrip? shopTrip;
+
+  /// Round 5, a goal (progress block): its story (the weekly check-ins,
+  /// newest first), my check-in this week, and whether there are more
+  /// contributions than the newest 60 embedded.
+  final List<PlanningGoalCheckin> checkins;
+  final String? checkinMineThisWeek;
+  final bool itemsMore;
+
+  /// A pick list's kind (Round 6): names (Baby) or ideas; names by default.
+  PlanningPickKind get pickKind => payload['kind'] == 'ideas' ? PlanningPickKind.ideas : PlanningPickKind.names;
+
+  /// A checklist the server marks as a shopping list (Round 3).
+  bool get isGroceries => type == PlanningBlockType.checklist && payload['mode'] == 'groceries';
+
+  /// What the caller is giving from a Wishlist (their claims + ideas).
+  int get giftsMinor => (computed['gifts_minor'] as num?)?.toInt() ?? 0;
+
   String? get title => payload['title'] as String?;
+
+  /// Round 7: a table grouped by day, through this date column's key.
+  String? get groupBy => payload['group_by'] as String?;
 
   List<PlanningTableColumn> get columns => [
         for (final c in (payload['columns'] as List? ?? const []))
@@ -514,6 +862,12 @@ class PlanningBlock {
           dateBlockId: computed['date_block_id'] as String?,
           targetDate: _date(computed['target_date']),
           startedOn: _date(computed['started_on']),
+          weekStart: _date(computed['week_start']),
+          markedDays: [for (final d in (computed['marked_days'] as List? ?? const [])) DateTime.parse(d as String)],
+          checkinOn: payload['checkin'] == true,
+          checkins: checkins,
+          myCheckinThisWeek: checkinMineThisWeek,
+          itemsMore: itemsMore,
         )
       : null;
 
@@ -546,13 +900,115 @@ class PlanningBlock {
         targetMinor: (j['target_minor'] as num?)?.toInt(),
         targetCurrency: j['target_currency'] as String?,
         computed: j['computed'] is Map ? Map<String, dynamic>.from(j['computed'] as Map) : const {},
+        ideas: [
+          for (final d in (j['ideas'] as List? ?? const []))
+            PlanningWishIdea.fromJson(Map<String, dynamic>.from(d as Map))
+        ],
+        wishNotices: [
+          for (final n in (j['wish_notices'] as List? ?? const []))
+            PlanningWishNotice.fromJson(Map<String, dynamic>.from(n as Map))
+        ],
+        aisleMemory: {
+          if (j['aisle_memory'] is Map)
+            for (final e in (j['aisle_memory'] as Map).entries)
+              if (e.value is String) e.key as String: e.value as String,
+        },
+        shopTrip: j['shop_trip'] is Map
+            ? PlanningShopTrip.fromJson(Map<String, dynamic>.from(j['shop_trip'] as Map))
+            : null,
+        checkins: [
+          for (final c in (j['checkins'] as List? ?? const []))
+            PlanningGoalCheckin.fromJson(Map<String, dynamic>.from(c as Map))
+        ],
+        checkinMineThisWeek: j['checkin_mine_this_week'] as String?,
+        itemsMore: j['items_more'] == true,
       );
 
-  PlanningBlock copyWith({List<PlanningItem>? items, int? version, Map<String, dynamic>? computed}) => PlanningBlock(
+  PlanningBlock copyWith({
+    List<PlanningItem>? items,
+    int? version,
+    Map<String, dynamic>? computed,
+    List<PlanningWishIdea>? ideas,
+    List<PlanningWishNotice>? wishNotices,
+    PlanningShopTrip? shopTrip,
+    bool clearShopTrip = false,
+  }) => PlanningBlock(
         id: id, type: type, rawType: rawType, sortKey: sortKey, payload: payload,
         plainText: plainText, dateStart: dateStart, dateEnd: dateEnd,
         version: version ?? this.version, items: items ?? this.items,
         targetMinor: targetMinor, targetCurrency: targetCurrency, computed: computed ?? this.computed,
+        ideas: ideas ?? this.ideas, wishNotices: wishNotices ?? this.wishNotices,
+        aisleMemory: aisleMemory,
+        shopTrip: clearShopTrip ? null : (shopTrip ?? this.shopTrip),
+        checkins: checkins, checkinMineThisWeek: checkinMineThisWeek, itemsMore: itemsMore,
+      );
+}
+
+/// Where "Done shopping" logs the total (Round 3): the couple's Home & bills
+/// plan when there is one, else this plan ([blockId] null: a "Shopping"
+/// Expenses block is made).
+class PlanningShopTarget {
+  const PlanningShopTarget({required this.entryId, this.blockId, required this.title, required this.homeBills});
+
+  final String entryId;
+  final String? blockId;
+  final String title;
+  final bool homeBills;
+
+  factory PlanningShopTarget.fromJson(Map<String, dynamic> j) => PlanningShopTarget(
+        entryId: j['entry_id'] as String,
+        blockId: j['block_id'] as String?,
+        title: (j['title'] as String?) ?? '',
+        homeBills: j['home_bills'] == true,
+      );
+}
+
+/// What a Done shopping total became (Round 3 final review C1): the expense
+/// line the server really made, or nothing ([logged] false).
+class PlanningShopResult {
+  const PlanningShopResult({this.expenseEntryId, this.expenseItemId, this.totalMinor, this.title});
+
+  final String? expenseEntryId;
+  final String? expenseItemId;
+  final int? totalMinor;
+
+  /// The plan the line went to.
+  final String? title;
+
+  bool get logged => expenseItemId != null;
+
+  factory PlanningShopResult.fromJson(Map<String, dynamic> j) => PlanningShopResult(
+        expenseEntryId: j['expense_entry_id'] as String?,
+        expenseItemId: j['expense_item_id'] as String?,
+        totalMinor: (j['total_minor'] as num?)?.toInt(),
+        title: j['expense_title'] as String?,
+      );
+}
+
+/// An open "I'm at the shop" trip on a shopping list (Round 3).
+class PlanningShopTrip {
+  const PlanningShopTrip({
+    required this.id,
+    required this.blockId,
+    required this.shopper,
+    required this.startedAt,
+    this.target,
+  });
+
+  final String id;
+  final String blockId;
+  final String shopper;
+  final DateTime startedAt;
+  final PlanningShopTarget? target;
+
+  factory PlanningShopTrip.fromJson(Map<String, dynamic> j) => PlanningShopTrip(
+        id: j['id'] as String,
+        blockId: j['block_id'] as String,
+        shopper: j['shopper'] as String,
+        startedAt: DateTime.parse(j['started_at'] as String),
+        target: j['expense_target'] is Map
+            ? PlanningShopTarget.fromJson(Map<String, dynamic>.from(j['expense_target'] as Map))
+            : null,
       );
 }
 
@@ -569,6 +1025,9 @@ class PlanningEntry {
     required this.lastActivityAt,
     this.pinnedAt,
     this.split,
+    this.celebratedAt,
+    this.celebrationSeen = true,
+    this.purpose,
   });
 
   final String id;
@@ -585,7 +1044,19 @@ class PlanningEntry {
   /// Null when split is off for this plan.
   final PlanningSplit? split;
 
+  /// Round 5: when the goal was reached, and whether this reader has seen
+  /// it celebrated (absent: seen, so an older read never celebrates).
+  final DateTime? celebratedAt;
+  final bool celebrationSeen;
+
   bool get isPinned => pinnedAt != null;
+
+  /// Round 7: 'date_ideas' marks a Date nights category's shared ideas bank.
+  final String? purpose;
+
+  /// The Date nights ideas bank (Round 7): shown as the category's card,
+  /// never deleted, finished or copied from its menus.
+  bool get isDateBank => purpose == 'date_ideas';
 
   factory PlanningEntry.fromJson(Map<String, dynamic> j) => PlanningEntry(
         id: j['id'] as String,
@@ -599,17 +1070,29 @@ class PlanningEntry {
         lastActivityAt: DateTime.parse(j['last_activity_at'] as String),
         pinnedAt: _ts(j['pinned_at']),
         split: j['split'] is Map ? PlanningSplit.fromJson(Map<String, dynamic>.from(j['split'] as Map)) : null,
+        celebratedAt: _ts(j['celebrated_at']),
+        celebrationSeen: j['celebration_seen'] != false,
+        purpose: j['purpose'] as String?,
       );
 }
 
 class PlanningEntryDetail {
-  const PlanningEntryDetail({required this.entry, required this.members, required this.blocks});
+  const PlanningEntryDetail({
+    required this.entry,
+    required this.members,
+    required this.blocks,
+    this.activityMuted = false,
+  });
 
   final PlanningEntry entry;
   final List<PlanningMember> members;
   final List<PlanningBlock> blocks;
 
+  /// The caller has muted this plan's activity notifications.
+  final bool activityMuted;
+
   factory PlanningEntryDetail.fromJson(Map<String, dynamic> j) => PlanningEntryDetail(
+        activityMuted: (j['activity_muted'] as bool?) ?? false,
         entry: PlanningEntry.fromJson(Map<String, dynamic>.from(j['entry'] as Map)),
         members: [
           for (final m in (j['members'] as List? ?? const []))
@@ -621,8 +1104,12 @@ class PlanningEntryDetail {
         ],
       );
 
-  PlanningEntryDetail copyWith({PlanningEntry? entry, List<PlanningBlock>? blocks}) =>
-      PlanningEntryDetail(entry: entry ?? this.entry, members: members, blocks: blocks ?? this.blocks);
+  PlanningEntryDetail copyWith({PlanningEntry? entry, List<PlanningBlock>? blocks, bool? activityMuted}) =>
+      PlanningEntryDetail(
+          entry: entry ?? this.entry,
+          members: members,
+          blocks: blocks ?? this.blocks,
+          activityMuted: activityMuted ?? this.activityMuted);
 
   PlanningMember? member(String? id) {
     for (final m in members) {
@@ -644,6 +1131,7 @@ class PlanningEntrySummary {
     required this.checklistTotal,
     this.pinned = false,
     this.hasNew = false,
+    this.purpose,
   });
 
   final String id;
@@ -659,10 +1147,14 @@ class PlanningEntrySummary {
   /// The partner changed it after this person last opened it.
   final bool hasNew;
 
+  /// Round 7: 'date_ideas' marks the Date nights ideas bank.
+  final String? purpose;
+  bool get isDateBank => purpose == 'date_ideas';
+
   PlanningEntrySummary copyWith({bool? pinned, bool? hasNew}) => PlanningEntrySummary(
         id: id, title: title, status: status, lastActivityAt: lastActivityAt, dateStart: dateStart,
         dateEnd: dateEnd, checklistDone: checklistDone, checklistTotal: checklistTotal,
-        pinned: pinned ?? this.pinned, hasNew: hasNew ?? this.hasNew,
+        pinned: pinned ?? this.pinned, hasNew: hasNew ?? this.hasNew, purpose: purpose,
       );
 
   factory PlanningEntrySummary.fromJson(Map<String, dynamic> j) => PlanningEntrySummary(
@@ -676,7 +1168,83 @@ class PlanningEntrySummary {
         checklistTotal: (j['checklist_total'] as num).toInt(),
         pinned: (j['pinned'] as bool?) ?? false,
         hasNew: (j['has_new'] as bool?) ?? false,
+        purpose: j['purpose'] as String?,
       );
+}
+
+/// Round 7: a Date nights category's ideas bank, from
+/// get_planning_date_nights. [hasMatches]: an idea the couple both like
+/// (only matches; never one person's like alone).
+class PlanningDateNights {
+  const PlanningDateNights({required this.ideasEntryId, required this.ideasBlockId, required this.hasMatches});
+
+  final String ideasEntryId;
+
+  /// Null when the couple deleted the bank's list.
+  final String? ideasBlockId;
+  final bool hasMatches;
+
+  factory PlanningDateNights.fromJson(Map<String, dynamic> j) => PlanningDateNights(
+        ideasEntryId: j['ideas_entry_id'] as String,
+        ideasBlockId: j['ideas_block_id'] as String?,
+        hasMatches: j['has_matches'] == true,
+      );
+}
+
+/// Round 7: one past date night in the log.
+class PlanningDateLogRow {
+  const PlanningDateLogRow({
+    required this.entryId,
+    required this.title,
+    required this.status,
+    required this.dateStart,
+    this.dateEnd,
+    this.placeName,
+    this.loved,
+  });
+
+  final String entryId;
+  final String title;
+  final String status;
+  final DateTime dateStart;
+  final DateTime? dateEnd;
+  final String? placeName;
+
+  /// The plan's "What we loved" text, without its heading.
+  final String? loved;
+
+  factory PlanningDateLogRow.fromJson(Map<String, dynamic> j) => PlanningDateLogRow(
+        entryId: j['entry_id'] as String,
+        title: j['title'] as String,
+        status: j['status'] as String,
+        dateStart: _date(j['date_start'])!,
+        dateEnd: _date(j['date_end']),
+        placeName: j['place_name'] as String?,
+        loved: j['loved'] as String?,
+      );
+}
+
+/// Round 7: a page of the date-night log, newest first.
+class PlanningDateLogPage {
+  const PlanningDateLogPage({required this.rows, this.nextDate, this.nextId});
+
+  final List<PlanningDateLogRow> rows;
+  final DateTime? nextDate;
+  final String? nextId;
+
+  bool get hasMore => nextId != null;
+
+  factory PlanningDateLogPage.fromJson(Map<String, dynamic> j) {
+    final cursor = j['next_cursor'];
+    return PlanningDateLogPage(
+      rows: [
+        for (final r in (j['rows'] as List? ?? const []))
+          PlanningDateLogRow.fromJson(Map<String, dynamic>.from(r as Map))
+      ],
+      nextDate: cursor is Map ? _date(cursor['date']) : null,
+      nextId: cursor is Map ? cursor['id'] as String? : null,
+    );
+  }
 }
 
 class PlanningEntriesPage {
@@ -801,9 +1369,15 @@ class PlanningRecentPage {
     required this.entries,
     required this.nextCursorAt,
     required this.nextCursorId,
+    this.pinned = const [],
   });
 
+  /// Not pinned, newest activity first.
   final List<PlanningRecentEntry> entries;
+
+  /// Pinned plans, newest pin first: on the first page only, never
+  /// repeated in [entries].
+  final List<PlanningRecentEntry> pinned;
   final DateTime? nextCursorAt;
   final String? nextCursorId;
 
@@ -811,11 +1385,21 @@ class PlanningRecentPage {
 
   factory PlanningRecentPage.fromJson(Map<String, dynamic> j) {
     final cursor = j['next_cursor'];
+    final entries = [
+      for (final e in (j['entries'] as List? ?? const []))
+        PlanningRecentEntry.fromJson(Map<String, dynamic>.from(e as Map)),
+    ];
+    // An older server (before 20261204300000) sends no `pinned` and lists
+    // pinned plans among the rest: split them out here, in the order given.
+    final legacy = !j.containsKey('pinned');
     return PlanningRecentPage(
-      entries: [
-        for (final e in (j['entries'] as List? ?? const []))
-          PlanningRecentEntry.fromJson(Map<String, dynamic>.from(e as Map)),
-      ],
+      entries: legacy ? [for (final r in entries) if (!r.entry.pinned) r] : entries,
+      pinned: legacy
+          ? [for (final r in entries) if (r.entry.pinned) r]
+          : [
+              for (final e in (j['pinned'] as List? ?? const []))
+                PlanningRecentEntry.fromJson(Map<String, dynamic>.from(e as Map)),
+            ],
       nextCursorAt: cursor is Map ? DateTime.parse(cursor['at'] as String) : null,
       nextCursorId: cursor is Map ? cursor['id'] as String : null,
     );
@@ -844,9 +1428,25 @@ class PlanningTodo {
     required this.categorySeedKey,
     this.isBill = false,
     this.inTodosCategory = false,
+    this.checkedAt,
+    this.checkedBy,
+    this.item,
   });
 
   final String id;
+
+  /// The item itself (Round 1: the To-dos read carries the item object's
+  /// fields), for the shared meta line: notes, steps, repeat, the Ask.
+  /// Null from a read without them (the Done tab).
+  final PlanningItem? item;
+
+  /// When it was ticked off, on this device's clock (Done tab,
+  /// `list_planning_done_todos`); null on an open to-do.
+  final DateTime? checkedAt;
+
+  /// Who ticked it off; null on an open to-do, or when the server no longer
+  /// counts them a member.
+  final String? checkedBy;
 
   /// A Home & bills Expenses line with a due date (server kind 'bill'): no
   /// tick box; it opens its plan. An older server sends no kind: a to-do.
@@ -886,8 +1486,31 @@ class PlanningTodo {
       categorySeedKey: c['seed_key'] as String?,
       isBill: j['kind'] == 'bill',
       inTodosCategory: j['in_todos_category'] == true,
+      checkedAt: _ts(j['checked_at'])?.toLocal(),
+      checkedBy: j['checked_by'] as String?,
+      item: j.containsKey('created_at') && j.containsKey('sort_key') ? PlanningItem.fromJson(j) : null,
     );
   }
+
+  /// This to-do open again (unticked from Done): no tick time, no ticker.
+  PlanningTodo get reopened => PlanningTodo(
+        id: id,
+        text: text,
+        assignedTo: assignedTo,
+        dueDate: dueDate,
+        version: version,
+        blockId: blockId,
+        entryId: entryId,
+        entryTitle: entryTitle,
+        categoryId: categoryId,
+        categoryName: categoryName,
+        categoryIcon: categoryIcon,
+        categoryColor: categoryColor,
+        categorySeedKey: categorySeedKey,
+        isBill: isBill,
+        inTodosCategory: inTodosCategory,
+        item: item,
+      );
 }
 
 /// The To-dos list: the couple's members (for "who"), the open to-dos in
@@ -915,9 +1538,13 @@ class PlanningTodos {
   PlanningTodos without(String itemId) => PlanningTodos(
       members: members, todos: [for (final t in todos) if (t.id != itemId) t], truncated: truncated);
 
-  /// Puts [t] back (at the end; server order is restored on refetch). A row
-  /// already in the list is never added twice.
-  PlanningTodos withTodo(PlanningTodo t) => todos.any((x) => x.id == t.id)
+  /// Puts [t] back at [at] (where it was taken from; clamped), or at the
+  /// end; server order is restored on refetch. A row already in the list is
+  /// never added twice.
+  PlanningTodos withTodo(PlanningTodo t, {int? at}) => todos.any((x) => x.id == t.id)
       ? this
-      : PlanningTodos(members: members, todos: [...todos, t], truncated: truncated);
+      : PlanningTodos(
+          members: members,
+          todos: [...todos]..insert(at == null ? todos.length : at.clamp(0, todos.length), t),
+          truncated: truncated);
 }

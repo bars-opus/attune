@@ -99,8 +99,13 @@ BEGIN
   IF (pg_temp.computed('7fbe0000-0000-0000-0000-0000000000e2') ->> 'target_date')::date IS DISTINCT FROM current_date + 60 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: the trip''s countdown missed its locked date %', pg_temp.computed('7fbe0000-0000-0000-0000-0000000000e2');
   END IF;
-  IF public.planning_v2_pin_block_links() <> 1 THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: a second run should pin only the trip''s countdown, now it has a date';
+  -- Round 7 (20261211100100): the lock itself pins the trip's countdown to
+  -- the locked dates, so a later pinning run has nothing left to do.
+  IF pg_temp.link('7fbe0000-0000-0000-0000-0000000000e2', 'date_block_id') IS DISTINCT FROM '7fbe0000-0000-0000-0000-0000000000e1' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the lock did not pin the trip''s countdown';
+  END IF;
+  IF public.planning_v2_pin_block_links() <> 0 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a pinning run after the lock should find nothing to pin';
   END IF;
   IF public.planning_v2_pin_block_links() <> 0 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: pinning is not idempotent'; END IF;
 END $$;

@@ -1,5 +1,6 @@
 // planning-link-preview (spec §7.1). Called by the app after a Link block
-// is saved, with the user's JWT. Membership and the 30/min rate limit are
+// is saved ({block_id}) or a Wishlist wish with an address is saved
+// ({item_id}, Planning workspace Round 2), with the user's JWT. Membership and the 30/min rate limit are
 // checked by planning_link_preview_target AS the user before anything is
 // fetched; every fetch goes through guard.ts. A failure writes
 // preview.status = 'failed' -- the block itself was saved long before.
@@ -21,7 +22,9 @@ const IMAGE_LONG_EDGE = 1200;
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 interface Target {
+  /// A Link block's id, or a wish's (item) id when `kind` is "item".
   block_id: string;
+  kind: "block" | "item";
   url: string;
   relationship_id: string;
   entry_id: string;
@@ -120,6 +123,13 @@ async function storeImage(service: SupabaseClient, target: Target, imageUrl: str
   return path;
 }
 
+/// Writes the preview through the block's or the wish's setter.
+function setPreview(service: SupabaseClient, target: Target, preview: Record<string, unknown>) {
+  return target.kind === "item"
+    ? service.rpc("set_planning_wish_preview", { p_item_id: target.block_id, p_url: target.url, p_preview: preview })
+    : service.rpc("set_planning_link_preview", { p_block_id: target.block_id, p_url: target.url, p_preview: preview });
+}
+
 serve(async (req) => {
   const requestId = crypto.randomUUID();
   const started = Date.now();
@@ -132,10 +142,13 @@ serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
     const blockId = typeof body.block_id === "string" ? body.block_id : null;
-    if (!blockId) throw new HttpError("block_id required", 400);
+    const itemId = typeof body.item_id === "string" ? body.item_id : null;
+    if (!blockId && !itemId) throw new HttpError("block_id or item_id required", 400);
 
     const { client } = await userScopedClient(req);
-    const { data, error } = await client.rpc("planning_link_preview_target", { p_block_id: blockId });
+    const { data, error } = itemId
+      ? await client.rpc("planning_wish_preview_target", { p_item_id: itemId })
+      : await client.rpc("planning_link_preview_target", { p_block_id: blockId });
     if (error) {
       if (error.message === "planning:rate_limited") {
         log(requestId, "rate_limited", started, null);
@@ -147,7 +160,9 @@ serve(async (req) => {
       if (error.message === "planning:not_found") throw new HttpError("not_found", 404);
       throw error;
     }
-    target = data as Target;
+    target = itemId
+      ? { ...(data as Omit<Target, "block_id" | "kind">), block_id: (data as { item_id: string }).item_id, kind: "item" }
+      : { ...(data as Omit<Target, "kind">), kind: "block" };
     try {
       host = new URL(target.url).hostname;
     } catch {
@@ -156,15 +171,13 @@ serve(async (req) => {
 
     const preview = await loadPreview(service, target.url);
     const text = { status: "ok", title: preview.title, description: preview.description, host: preview.host };
-    const { data: applied } = await service.rpc("set_planning_link_preview",
-      { p_block_id: target.block_id, p_url: target.url, p_preview: text });
+    const { data: applied } = await setPreview(service, target, text);
 
     // The text preview is already visible; the image is a best-effort extra.
     if (applied && preview.image_url) {
       try {
         const path = await storeImage(service, target, preview.image_url);
-        const { data: kept } = await service.rpc("set_planning_link_preview",
-          { p_block_id: target.block_id, p_url: target.url, p_preview: { ...text, image_path: path } });
+        const { data: kept } = await setPreview(service, target, { ...text, image_path: path });
         if (!kept) await service.storage.from("planning-media").remove([path]);
       } catch (e) {
         log(requestId, `image_${e instanceof PreviewError ? e.code : "failed"}`, started, host);
@@ -179,9 +192,7 @@ serve(async (req) => {
     }
     const code = e instanceof PreviewError ? e.code : "error";
     if (target) {
-      await service.rpc("set_planning_link_preview",
-        { p_block_id: target.block_id, p_url: target.url, p_preview: { status: "failed", host } })
-        .then(() => {}, () => {});
+      await setPreview(service, target, { status: "failed", host }).then(() => {}, () => {});
     }
     log(requestId, code, started, host);
     // A failed preview is an expected outcome, not a server error.

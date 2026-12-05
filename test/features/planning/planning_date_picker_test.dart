@@ -44,6 +44,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tomatoes'));
     await tester.pumpAndSettle();
+    // The details sheet is taller now (Round 1): bring the row into view.
+    await tester.ensureVisible(find.widgetWithText(InfoRowWidget, 'No due date'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(InfoRowWidget, 'No due date'));
     await tester.pumpAndSettle();
     await _pick(tester, DateTime(2026, 11, 20));

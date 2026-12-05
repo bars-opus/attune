@@ -11,6 +11,7 @@ import 'package:attune/features/planning/presentation/screens/planning_todos_scr
 import 'package:attune/features/planning/presentation/widgets/planning_todo_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:attune/home/widgets/tabs_with_content.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'planning_todos_test.dart' show todoJson;
@@ -93,11 +94,15 @@ Widget _app(FakePlanningGateway g, {MediaQueryData? media}) {
     g,
     const PlanningTodosScreen(relationshipId: 'r1'),
     coupleName: 'The Mensahs',
+    // These pin the three-view bar (Round 4 off); Round 4's views:
+    // planning_todos_views_screen_test.dart.
+    workspaceR4: false,
   );
   return media == null ? app : MediaQuery(data: media, child: app);
 }
 
-Finder _chip(String label) => find.widgetWithText(AppFilterChip, label);
+/// The app's tab bar (owner 2026-12-04), not filter chips.
+Finder _chip(String label) => find.widgetWithText(Tab, label);
 
 void main() {
   testWidgets(
@@ -161,7 +166,8 @@ void main() {
 
     await tester.tap(_chip('Both of us'));
     await tester.pumpAndSettle();
-    expect(haptics, hasLength(1));
+    // Tabs, as the journals': no tap of their own.
+    expect(haptics, isEmpty);
     for (final t in [
       'Pay the plumber',
       'Book flights',
@@ -183,7 +189,7 @@ void main() {
 
     await tester.tap(_chip('Overdue'));
     await tester.pumpAndSettle();
-    expect(haptics, hasLength(2));
+    expect(haptics, isEmpty);
     expect(find.text('Pay the plumber'), findsOneWidget);
     expect(find.text('Book flights'), findsNothing);
     expect(find.text('Call the vet'), findsNothing);
@@ -204,7 +210,9 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Book flights, not done'));
     await tester.pump();
-    expect(find.text('Book flights'), findsNothing);
+    // Shown ticked for a moment (the sequential tick, owner 2026-12-04),
+    // then it leaves (planning_todo_tick_sequence_test.dart).
+    expect(find.bySemanticsLabel('Book flights, done'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Ticked off'), findsOneWidget);
     expect(find.text('Undo'), findsOneWidget);
@@ -351,54 +359,40 @@ void main() {
   });
 
   testWidgets(
-    'the chips: a 48dp target around a pill as tall as any other chip',
+    "the filters are the app's tab bar, as the journals and the guide",
     (tester) async {
       await tester.pumpWidget(_app(_gateway()));
       await tester.pumpAndSettle();
-      final chip = _chip('Mine');
-      expect(tester.getSize(chip).height, greaterThanOrEqualTo(48));
-      // The painted pill: the chip's Material, as in any other AppFilterChip.
-      final pill =
-          find.descendant(of: chip, matching: find.byType(Material)).first;
-      final pillHeight = tester.getSize(pill).height;
-      // The whole 48dp target takes the tap, its top and bottom edges too.
-      final both = tester.getRect(_chip('Both of us'));
-      await tester.tapAt(Offset(both.center.dx, both.bottom - 2));
-      await tester.pumpAndSettle();
-      expect(
-        find.text('Call the vet'),
-        findsOneWidget,
-        reason: 'Both of us is on',
-      );
-      final overdue = tester.getRect(_chip('Overdue'));
-      await tester.tapAt(Offset(overdue.center.dx, overdue.top + 2));
-      await tester.pumpAndSettle();
-      expect(find.text('Book flights'), findsNothing, reason: 'Overdue is on');
-
-      await tester.pumpWidget(
-        planningTestApp(
-          _gateway(),
-          Scaffold(
-            body: Center(
-              child: AppFilterChip(
-                label: 'Mine',
-                selected: true,
-                onSelected: (_) {},
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final reference = find.byType(AppFilterChip);
-      expect(
-        tester.getSize(reference).height,
-        lessThan(48),
-        reason: 'default unchanged',
-      );
-      expect(pillHeight, tester.getSize(reference).height);
+      expect(find.byType(TabsWithContent), findsOneWidget);
+      expect(find.byType(AppFilterChip), findsNothing);
+      for (final label in ['Mine', 'Both of us', 'Overdue']) {
+        expect(_chip(label), findsOneWidget, reason: label);
+      }
+      // 48dp targets: the guideline test below checks every tab.
     },
   );
+
+  testWidgets('opened on Overdue, the Overdue tab is the one showing', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      planningTestApp(
+        _gateway(),
+        const PlanningTodosScreen(
+          relationshipId: 'r1',
+          initialFilter: PlanningTodoFilter.overdue,
+        ),
+        coupleName: 'The Mensahs',
+        workspaceR4: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final controller = DefaultTabController.maybeOf(
+      tester.element(_chip('Overdue')),
+    );
+    final bar = tester.widget<TabBar>(find.byType(TabBar));
+    expect((bar.controller ?? controller)!.index, 2);
+  });
 
   testWidgets('Overdue is recomputed when the app comes back', (tester) async {
     var clock = _today.add(const Duration(hours: 9));
@@ -407,6 +401,7 @@ void main() {
         _gateway(),
         const PlanningTodosScreen(relationshipId: 'r1'),
         coupleName: 'The Mensahs',
+        workspaceR4: false,
         overrides: [planningClockProvider.overrideWithValue(() => clock)],
       ),
     );
@@ -499,6 +494,10 @@ void main() {
     final card = find.byKey(const ValueKey('planning-todos-list'));
     final before = tester.getSize(card).height;
     await tester.tap(find.bySemanticsLabel('Book flights, not done'));
+    await tester.pump();
+    // Held, ticked, for a moment; then simply gone (the sequential tick).
+    expect(find.text('Book flights'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump();
     expect(find.text('Book flights'), findsNothing);
     expect(
@@ -648,7 +647,8 @@ void main() {
     });
   });
 
-  test('the filter enum backs the three chips', () {
-    expect(PlanningTodoFilter.values, hasLength(3));
+  test('the filter enum backs the five views (three with Round 4 off)', () {
+    expect(PlanningTodoFilter.values, hasLength(5));
+    expect(planningTodoFiltersShown(r4: false), hasLength(3));
   });
 }

@@ -4,6 +4,7 @@ import 'package:attune/core/flags/couple_link_couple_side.dart';
 import 'package:attune/core/flags/couple_link_flag.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
 import 'package:attune/features/chat/presentation/screens/conversations_screen.dart';
+import 'package:attune/features/chat/presentation/widgets/conversations_skeleton.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
 import 'package:attune/features/dating/data/dating_providers.dart';
 import 'package:attune/features/dating/link/link_offer_card.dart';
@@ -193,15 +194,20 @@ void main() {
   );
 
   testWidgets(
-    'the very first load ever (no previous value) still shows the spinner',
+    'the very first load ever (no previous value) shows the screen\'s '
+    'skeleton, not a spinner (owner 2026-12-04)',
     (tester) async {
+      final handle = tester.ensureSemantics();
       final harness = wrap(const AsyncLoading<List<Conversation>>());
       addTearDown(harness.container.dispose);
 
       await tester.pumpWidget(harness.widget);
       await tester.pump();
 
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(ConversationsSkeleton), findsOneWidget);
+      expect(find.bySemanticsLabel('Loading chat'), findsOneWidget);
+      handle.dispose();
     },
   );
 

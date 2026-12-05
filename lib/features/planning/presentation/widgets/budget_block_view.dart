@@ -18,16 +18,19 @@ import '../../data/planning_models.dart';
 import '../../domain/expense_view.dart';
 import '../../domain/planning_money.dart';
 import '../planning_providers.dart';
+import '../planning_workspace_flag.dart';
 import '../planning_ui.dart';
 import 'planning_block_picker.dart';
 import 'planning_rolling_amount.dart';
 import 'planning_spend_chart.dart';
 
 /// How a budget names what it counts, in its Counts row.
-String planningBudgetSourceLabel(PlanningBlock source) =>
-    source.type == PlanningBlockType.table
-        ? '${source.title ?? 'Table'} (table)'
-        : source.title ?? 'Expenses';
+String planningBudgetSourceLabel(PlanningBlock source) => switch (source.type) {
+  _ when source.isGroceries => '${source.title ?? 'Shopping list'} (estimate)',
+  PlanningBlockType.table => '${source.title ?? 'Table'} (table)',
+  PlanningBlockType.wishlist => '${source.title ?? 'Wishlist'} (your gifts)',
+  _ => source.title ?? 'Expenses',
+};
 
 /// A target against what it counts — all of the plan's expense lines, one
 /// Expenses block, or a table's money columns (its Counts row). Spent is
@@ -96,15 +99,26 @@ class BudgetBlockView extends ConsumerWidget {
             id: b.id,
             title:
                 b.title ??
-                (b.type == PlanningBlockType.table ? 'Table' : 'Expenses'),
-            subtitle:
-                b.type == PlanningBlockType.table
-                    ? 'Table - all its money columns'
-                    : 'Expenses',
-            icon:
-                b.type == PlanningBlockType.table
-                    ? Icons.table_chart_outlined
-                    : Icons.payments_outlined,
+                switch (b.type) {
+                  _ when b.isGroceries => 'Shopping list',
+                  PlanningBlockType.table => 'Table',
+                  PlanningBlockType.wishlist => 'Wishlist',
+                  _ => 'Expenses',
+                },
+            subtitle: switch (b.type) {
+              _ when b.isGroceries =>
+                '${b.title ?? 'Shopping list'} - estimated total',
+              PlanningBlockType.table => 'Table - all its money columns',
+              PlanningBlockType.wishlist =>
+                '${b.title ?? 'Wishlist'} - your gifts and ideas',
+              _ => 'Expenses',
+            },
+            icon: switch (b.type) {
+              _ when b.isGroceries => Icons.shopping_cart_outlined,
+              PlanningBlockType.table => Icons.table_chart_outlined,
+              PlanningBlockType.wishlist => Icons.card_giftcard_rounded,
+              _ => Icons.payments_outlined,
+            },
           ),
       ],
     );
@@ -132,9 +146,15 @@ class BudgetBlockView extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final blocks =
         ref.watch(planningEntryProvider(args)).valueOrNull?.blocks ?? const [];
+    // Wishlists count only with Round 2 on; shopping lists with Round 3.
+    final wishlists = ref.watch(planningWorkspaceR2OnProvider);
+    final groceries = ref.watch(planningWorkspaceR3OnProvider);
     final sources = [
       for (final b in blocks)
-        if (PlanningEntryController.isBudgetSource(b)) b,
+        if (PlanningEntryController.isBudgetSource(b) &&
+            (wishlists || b.type != PlanningBlockType.wishlist) &&
+            (groceries || !b.isGroceries))
+          b,
     ];
     final computed =
         block.budget ??
@@ -145,13 +165,20 @@ class BudgetBlockView extends ConsumerWidget {
         computed.source == PlanningBudgetSource.all
             ? null
             : blocks.where((b) => b.id == computed.sourceBlockId).firstOrNull;
+    // A shopping list's budget reads its Estimated total, not money spent.
+    final estimate = computed.source == PlanningBudgetSource.groceries;
     final target = block.targetMinor;
     final spent = computed.spentMinor;
     final over = target != null && spent > target;
+    // Round 6: a bill that repeats reads as paid while this month's is,
+    // exactly as the Expenses view reads it.
+    final r6 = ref.watch(planningWorkspaceR6OnProvider);
+    final today = ref.watch(planningTodayProvider);
     final chart = planningBudgetChart(
       block,
       blocks,
       planCurrency: defaultCurrency,
+      today: r6 ? today : null,
     );
     // Budget: the gauge, what it counts and Set budget. Breakdown: only the
     // chart of what it counts, and its key.
@@ -162,7 +189,10 @@ class BudgetBlockView extends ConsumerWidget {
           PlanningRollingMoney(
             minor: spent,
             currency: _currency,
-            prefix: 'No budget set. Spent so far: ',
+            prefix:
+                estimate
+                    ? 'No budget set. Estimated total: '
+                    : 'No budget set. Spent so far: ',
             style: TextStyle(color: scheme.outline),
           )
         else ...[
@@ -192,7 +222,7 @@ class BudgetBlockView extends ConsumerWidget {
             child: PlanningRollingMoney(
               minor: spent,
               currency: _currency,
-              suffix: ' spent',
+              suffix: estimate ? ' estimated' : ' spent',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -203,7 +233,7 @@ class BudgetBlockView extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Text(
-              'Also spent ${computed.otherCurrencies.map((o) => formatPlanningMoney(o.$2, o.$1)).join(' · ')} '
+              'Also ${estimate ? 'estimated' : 'spent'} ${computed.otherCurrencies.map((o) => formatPlanningMoney(o.$2, o.$1)).join(' · ')} '
               '(not counted)',
               style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline),
             ),

@@ -4,6 +4,7 @@ import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/screens/planning_category_screen.dart';
 import 'package:attune/features/planning/presentation/screens/planning_home_screen.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -28,6 +29,8 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(find.byType(SchimmerSkeleton), findsWidgets);
       expect(find.bySemanticsLabel('Loading categories'), findsOneWidget);
+      // The personal journal's loading look (owner 2026-12-04).
+      expect(find.byType(PlanningEntriesSkeleton), findsOneWidget);
 
       home.complete({
         'categories': [

@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:gap/gap.dart';
@@ -57,6 +58,9 @@ class DatePollBlockView extends ConsumerWidget {
       const Gap(Spacing.xs),
       if (block.items.isEmpty)
         Text('Suggest a few dates and vote on what works.', style: TextStyle(color: scheme.outline)),
+      // A removed date closes up, a suggested one opens, Undo puts it back
+      // in place (AnimatedKeyedColumn).
+      AnimatedKeyedColumn(crossAxisAlignment: CrossAxisAlignment.start, children: [
       for (final option in block.items)
         Dismissible(
           key: ValueKey('option-${option.id}'),
@@ -115,6 +119,7 @@ class DatePollBlockView extends ConsumerWidget {
             ]),
           ),
         ),
+      ]),
       if (block.items.length < 20)
         Align(
           alignment: Alignment.centerLeft,

@@ -135,10 +135,13 @@ void main() {
     }
     expect(counts, {
       'planning_category_screen.dart': 1, // New plan title
-      'checklist_block_view.dart': 1, // the item editor's Item
+      'planning_item_details_sheet.dart': 2, // the item details sheet's Item and Notes
       'table_block_view.dart': 1, // text cells only
       'expenses_block_view.dart': 1, // What for
+      'planning_shop_screen.dart': 1, // the shop view's Add item
       'progress_block_view.dart': 1, // Note (optional)
+      'wish_editor_sheet.dart': 2, // a wish's or idea's Name and Size, colour or notes
+      'goal_checkin_sheet.dart': 1, // a goal's weekly check-in line (Round 5)
     });
     for (final file in [
       'budget_block_view.dart',

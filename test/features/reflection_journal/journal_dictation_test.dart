@@ -202,6 +202,11 @@ void main() {
       t.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
       await t.pumpAndSettle();
+      // The privacy card fills this small screen at 200%: put it away.
+      await t.ensureVisible(find.text('Got it'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Got it'));
+      await t.pumpAndSettle();
       await t.tap(find.textContaining('A long title').first);
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);

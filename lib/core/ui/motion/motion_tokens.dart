@@ -13,6 +13,12 @@ const Curve kSettleCurve = Curves.easeOutBack;
 const Duration kMakeRoomDuration = Duration(milliseconds: 320);
 const Curve kMakeRoomCurve = Curves.easeOutCubic;
 
+/// A list item leaving: its room closes fast at first and slows to a stop
+/// (owner 2026-12-04), never a slow start then a snap. Used as the reverse
+/// of [kMakeRoomCurve]: played from 1 to 0, an ease-in curve gives the
+/// fast-start, slow-finish motion on screen.
+const Curve kLeaveRoomCurve = Curves.easeInCubic;
+
 /// A list item moving to its new place when the list is re-sorted, filtered
 /// or put back. Emphasized decelerate: it sets off promptly and glides into
 /// place, so the eye can follow each item to where it landed.

@@ -2,6 +2,7 @@ import 'package:attune/core/notes/note_section.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/reflection_journal/presentation/screens/journal_entry_screen.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_entry_row.dart';
+import 'package:attune/features/reflection_journal/presentation/widgets/journal_privacy_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_journal.dart';
@@ -67,8 +68,13 @@ void main() {
     expect(repo.entries, hasLength(1));
   });
 
+  // Said once, by the privacy card above the empty state (AI known off).
   testWidgets('the empty journal says nothing is shared', (t) async {
-    await pumpJournal(t, repo: FakeJournalRepository(now: DateTime.now()));
+    await pumpJournal(
+      t,
+      repo: FakeJournalRepository(now: DateTime.now()),
+      overrides: [journalAiInsightsOnProvider.overrideWith((ref) async => false)],
+    );
     expect(find.textContaining('Nothing here is ever shared with anyone.'), findsOneWidget);
   });
 }

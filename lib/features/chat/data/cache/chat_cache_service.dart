@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:attune/features/chat/data/cache/chat_cache_backend.dart';
@@ -92,7 +93,31 @@ class ChatCacheService {
 
   Future<void>? _initFlight;
 
+  /// Set when [init] has finished, however it ended.
+  bool _initDone = false;
+
+  /// An [init] has started and not finished: main() stopped waiting for it
+  /// (its 8 s bound), and the store may never open this session (a stuck
+  /// open queues every statement behind it). Until it finishes the cache
+  /// is a miss, never a wait (2026-12-04: the Couples screen spun forever
+  /// on a relaunch whose open was stuck). Guarded reads return their
+  /// fallback, guarded writes are skipped, and the calls whose callers act
+  /// on failure throw.
+  bool get _opening => _initFlight != null && !_initDone;
+
+  void _throwIfOpening() {
+    if (_opening) throw StateError('chat cache is still opening');
+  }
+
   Future<void> _init() async {
+    try {
+      await _openAndKey();
+    } finally {
+      _initDone = true;
+    }
+  }
+
+  Future<void> _openAndKey() async {
     await _openBackendWithRecovery();
     // Fail-closed on privacy: if key setup fails we operate without a cache
     // rather than persisting plaintext content to disk (Spec 4.4). Bounded:
@@ -176,6 +201,7 @@ class ChatCacheService {
     Future<T> Function() run,
     T fallback,
   ) async {
+    if (_opening) return fallback;
     try {
       return await run();
     } catch (error) {
@@ -185,6 +211,7 @@ class ChatCacheService {
   }
 
   Future<void> _guardWrite(String what, Future<void> Function() run) async {
+    if (_opening) return;
     try {
       await run();
     } catch (error) {
@@ -230,6 +257,7 @@ class ChatCacheService {
     String relationshipId,
     List<Message> messages,
   ) async {
+    _throwIfOpening();
     final limited =
         messages.length > _maxMessagesPerRelationship
             ? messages.sublist(0, _maxMessagesPerRelationship)
@@ -283,6 +311,7 @@ class ChatCacheService {
     String userId, {
     String? relationshipId,
   }) async {
+    _throwIfOpening();
     final rows = await _backend.readOutbox(
       userId,
       relationshipId: relationshipId,
@@ -311,7 +340,7 @@ class ChatCacheService {
   /// caller that deletes files nothing else references (ChatImagePicker's
   /// stale sweep), where "unknown" must mean "keep everything".
   Future<List<PendingSend>?> readOutboxStrict(String userId) async {
-    if (_cipher == null || _degraded) return null;
+    if (_cipher == null || _degraded || _opening) return null;
     try {
       final rows = await _backend.readOutbox(userId);
       final sends = <PendingSend>[];
@@ -333,6 +362,7 @@ class ChatCacheService {
   /// Throws when the row cannot be written — including when there is no
   /// key this session — so the caller's dead-cache path runs.
   Future<void> putOutbox(String userId, PendingSend send) async {
+    _throwIfOpening();
     final payload = _encrypt(jsonEncode(send.toJson()));
     if (payload == null) {
       throw StateError('chat cache has no key this session; outbox unavailable');
@@ -367,6 +397,7 @@ class ChatCacheService {
     String relationshipId,
     String clientMessageId,
   ) async {
+    _throwIfOpening();
     await _backend.removeOutbox(userId, relationshipId, clientMessageId);
   }
 
@@ -379,6 +410,15 @@ class ChatCacheService {
   /// it next sees the relationship archived — or a sign-out wipe
   /// ([clearAll]) reaches them.
   Future<void> purgeRelationship(String userId, String relationshipId) async {
+    // Still opening: the purge runs when the open finishes, without holding
+    // the caller on a store that may never open this session.
+    final opening = _initFlight;
+    if (_opening && opening != null) {
+      unawaited(
+        opening.then((_) => purgeRelationship(userId, relationshipId)),
+      );
+      return;
+    }
     await _purgeOn(_backend, userId, relationshipId);
     final disk = _diskBackend;
     if (disk == null) return;

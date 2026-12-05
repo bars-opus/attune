@@ -1,6 +1,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../domain/planning_item_details.dart';
 import 'planning_error.dart';
+import '../domain/goal_history.dart';
 import 'planning_models.dart';
 import 'planning_partner_ticks.dart';
 import 'planning_setup.dart';
@@ -48,6 +50,23 @@ class PlanningRepository {
     'get_planning_setup', 'complete_planning_setup', 'skip_planning_setup',
     // Partner ticks (plan 2026-12-04-planning-partner-ticks).
     'list_planning_partner_ticks', 'mark_planning_partner_ticks_seen',
+    // To-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence).
+    'list_planning_done_todos',
+    // Item details (Round 1): asks, cheers, reminder snooze, activity mute.
+    'ask_planning_item', 'answer_planning_item_ask', 'set_planning_item_cheer',
+    'snooze_planning_item_reminder', 'set_planning_activity_muted',
+    // Wishlist and gifts (Round 2).
+    'save_planning_wish', 'set_planning_wish_owner', 'delete_planning_wish', 'claim_planning_wish',
+    'give_planning_wish', 'save_planning_wish_idea', 'delete_planning_wish_idea', 'dismiss_planning_wish_notice',
+    // Groceries (Round 3): "I'm at the shop" and "Done shopping".
+    'start_planning_shop_trip', 'end_planning_shop_trip', 'log_planning_shop_total',
+    // Goals (Round 5): progress over time, the weekly check-in, celebrated once each.
+    'get_planning_progress_history', 'save_planning_goal_checkin', 'delete_planning_goal_checkin',
+    'mark_planning_goal_celebration_seen',
+    // Money and big days (Round 6): private hearts on a pick list.
+    'set_planning_item_like',
+    // The rest (Round 7): the Date nights ideas bank, Surprise us, the log.
+    'get_planning_date_nights', 'surprise_planning_date', 'list_planning_date_log',
   };
 
   Future<Map<String, dynamic>> _call(String fn, Map<String, dynamic> params) async {
@@ -177,6 +196,19 @@ class PlanningRepository {
   Future<PlanningTodos> listTodos(String relationshipId) async =>
       PlanningTodos.fromJson(await _call('list_planning_todos', {'p_relationship_id': relationshipId}));
 
+  /// The to-dos ticked off in the last 30 days, newest first (the To-dos
+  /// screen's Done tab). A server without the RPC (an app newer than its
+  /// server) answers null: no Done tab. Any other failure throws.
+  Future<PlanningTodos?> listDoneTodos(String relationshipId) async {
+    try {
+      return PlanningTodos.fromJson(
+          await _call('list_planning_done_todos', {'p_relationship_id': relationshipId}));
+    } on PlanningError catch (e) {
+      if (planningSetupMissingOnServer(e)) return null;
+      rethrow;
+    }
+  }
+
   Future<PlanningEntryDetail> createEntry({
     required String id,
     required String categoryId,
@@ -293,16 +325,56 @@ class PlanningRepository {
     String? section,
     String? assignedTo,
     DateTime? dueDate,
+    PlanningItemDetails? details,
+    PlanningItemDetails? base,
+    Map<String, dynamic>? detailsPatch,
   }) async =>
       PlanningItem.fromJson(await _call('update_planning_block_item', {
         'p_id': id, 'p_version': version, 'p_text': text, 'p_section': section,
         'p_assigned_to': assignedTo,
         'p_due_date': dueDate == null ? null : planningYmd(dueDate),
+        // Only what changed against [base] (the item's current details).
+        // [detailsPatch]: an offline edit's diff, as it was queued.
+        'p_details': detailsPatch ??
+            (details == null ? const <String, dynamic>{} : details.diffJson(base ?? const PlanningItemDetails())),
       }));
+
+  Future<PlanningItem> askItem(String id, int version) async =>
+      PlanningItem.fromJson(await _call('ask_planning_item', {'p_id': id, 'p_version': version}));
+
+  Future<PlanningItem> answerAsk(String id, int version, {required bool accept, String? note}) async =>
+      PlanningItem.fromJson(await _call(
+          'answer_planning_item_ask', {'p_id': id, 'p_version': version, 'p_accept': accept, 'p_note': note}));
+
+  Future<PlanningItem> setCheer(String id, bool on) async =>
+      PlanningItem.fromJson(await _call('set_planning_item_cheer', {'p_id': id, 'p_on': on}));
+
+  /// [until] must be in the future and within 7 days.
+  Future<void> snoozeReminder(String id, DateTime until) async {
+    await _callValue('snooze_planning_item_reminder', {'p_id': id, 'p_until': until.toUtc().toIso8601String()});
+  }
+
+  Future<void> setActivityMuted(String entryId, bool muted) async {
+    await _callValue('set_planning_activity_muted', {'p_entry_id': entryId, 'p_muted': muted});
+  }
 
   Future<PlanningItem> setItemChecked({required String id, required bool checked, required String opId}) async =>
       PlanningItem.fromJson(await _call('set_planning_block_item_checked',
           {'p_id': id, 'p_checked': checked, 'p_op_id': opId}));
+
+  /// A tick that names the occurrence it was shown ([dueDate], repeating
+  /// items only). [noop] is true when the server ignored it: that
+  /// occurrence was already done, or (Undo) a later tick came after it.
+  Future<({PlanningItem item, bool noop})> checkItem(
+      {required String id, required bool checked, required String opId, DateTime? dueDate}) async {
+    final j = await _call('set_planning_block_item_checked', {
+      'p_id': id,
+      'p_checked': checked,
+      'p_op_id': opId,
+      if (dueDate != null) 'p_due_date': planningYmd(dueDate),
+    });
+    return (item: PlanningItem.fromJson(j), noop: j['noop'] == true);
+  }
 
   Future<void> deleteItem(String id) => _call('delete_planning_block_item', {'p_id': id});
 
@@ -311,6 +383,79 @@ class PlanningRepository {
 
   Future<PlanningItem> moveItem(String id, {required String? afterId}) async =>
       PlanningItem.fromJson(await _call('move_planning_block_item', {'p_id': id, 'p_after_id': afterId}));
+
+  // ---- wishes (Round 2) ----
+
+  /// Adds one of the caller's wishes when [version] is null (idempotent by
+  /// [id]); otherwise edits the wish read at [version].
+  Future<PlanningItem> saveWish({
+    required String id,
+    required String blockId,
+    int? version,
+    required Map<String, dynamic> fields,
+    String? afterId,
+  }) async =>
+      PlanningItem.fromJson(await _call('save_planning_wish', {
+        'p_id': id, 'p_block_id': blockId, 'p_version': version, 'p_fields': fields, 'p_after_id': afterId,
+      }));
+
+  /// "Move to my wishes / {partner}'s wishes" for a wish still to sort.
+  Future<PlanningItem> setWishOwner(String id, int version, String owner) async =>
+      PlanningItem.fromJson(await _call('set_planning_wish_owner', {'p_id': id, 'p_version': version, 'p_owner': owner}));
+
+  Future<void> deleteWish(String id) => _call('delete_planning_wish', {'p_id': id});
+
+  /// "I'll get this" on / off (secret from the wisher).
+  Future<PlanningItem> claimWish(String id, bool on) async =>
+      PlanningItem.fromJson(await _call('claim_planning_wish', {'p_id': id, 'p_on': on}));
+
+  Future<PlanningItem> giveWish(String id) async =>
+      PlanningItem.fromJson(await _call('give_planning_wish', {'p_id': id}));
+
+  // ---- groceries (Round 3) ----
+
+  /// Starts (or joins) the shopping list's trip; the partner may get one push.
+  Future<PlanningShopTrip> startShopTrip(String blockId) async =>
+      PlanningShopTrip.fromJson(await _call('start_planning_shop_trip', {'p_block_id': blockId}));
+
+  /// Ends the trip; when [log], the total becomes a shared expense line.
+  /// Answers what was really logged (an ended trip answers its stored line).
+  Future<PlanningShopResult> endShopTrip({required String tripId, int? totalMinor, required bool log}) async =>
+      PlanningShopResult.fromJson(await _call('end_planning_shop_trip', {
+        'p_trip_id': tripId,
+        'p_total_minor': totalMinor,
+        'p_log': log,
+      }));
+
+  /// Logs a Done shopping total with no open trip (started offline, or the
+  /// trip had already ended unlogged). [itemId] makes a retry harmless;
+  /// [paidBy] null means the caller paid.
+  Future<PlanningShopResult> logShopTotal({
+    required String blockId,
+    required int totalMinor,
+    required String itemId,
+    String? paidBy,
+  }) async =>
+      PlanningShopResult.fromJson(await _call('log_planning_shop_total', {
+        'p_block_id': blockId,
+        'p_total_minor': totalMinor,
+        'p_item_id': itemId,
+        'p_paid_by': paidBy,
+      }));
+
+  Future<PlanningWishIdea> saveWishIdea({
+    required String id,
+    required String blockId,
+    int? version,
+    required Map<String, dynamic> fields,
+  }) async =>
+      PlanningWishIdea.fromJson(await _call('save_planning_wish_idea', {
+        'p_id': id, 'p_block_id': blockId, 'p_version': version, 'p_fields': fields,
+      }));
+
+  Future<void> deleteWishIdea(String id) => _call('delete_planning_wish_idea', {'p_id': id});
+
+  Future<void> dismissWishNotice(String id) => _call('dismiss_planning_wish_notice', {'p_id': id});
 
   // ---- rich items (table rows, expense lines) ----
 
@@ -326,6 +471,68 @@ class PlanningRepository {
       PlanningItem.fromJson(await _call('save_planning_rich_item', {
         'p_id': id, 'p_block_id': blockId, 'p_version': version, 'p_fields': fields, 'p_after_id': afterId,
       }));
+
+  // ---- pick lists (Round 6) ----
+
+  /// Hearts [id] (or takes the heart back). The reply is only my heart and
+  /// whether we both hearted it; the partner's own heart never comes back.
+  /// Round 7: the Date nights category's ideas bank (made on first call).
+  Future<PlanningDateNights> getDateNights(String categoryId) async =>
+      PlanningDateNights.fromJson(await _call('get_planning_date_nights', {'p_category_id': categoryId}));
+
+  /// Round 7: one of the couple's matched ideas at random, or null with
+  /// none. [skip]: the one just shown ("Another").
+  Future<PlanningItem?> surpriseDate(String categoryId, {String? skip}) async {
+    final r = await _call('surprise_planning_date', {'p_category_id': categoryId, 'p_skip': skip});
+    final idea = r['idea'];
+    return idea is Map ? PlanningItem.fromJson(Map<String, dynamic>.from(idea)) : null;
+  }
+
+  /// Round 7: past date nights, newest first (keyset by date and id).
+  Future<PlanningDateLogPage> listDateLog(String categoryId, {DateTime? beforeDate, String? beforeId, int limit = 30}) async =>
+      PlanningDateLogPage.fromJson(await _call('list_planning_date_log', {
+        'p_category_id': categoryId,
+        'p_before_date': beforeDate == null ? null : planningYmd(beforeDate),
+        'p_before_id': beforeId,
+        'p_limit': limit,
+      }));
+
+  Future<PlanningLikeState> setLike(String id, bool on) async =>
+      PlanningLikeState.fromJson(await _call('set_planning_item_like', {'p_id': id, 'p_on': on}));
+
+  /// Adds (version null) or edits a pick list row: its label and note.
+  /// A label already on the list is [PlanningPickDuplicate].
+  Future<PlanningItem> savePick({
+    required String id,
+    required String blockId,
+    int? version,
+    required String label,
+    String? note,
+    String? afterId,
+  }) =>
+      saveRichItem(
+        id: id,
+        blockId: blockId,
+        version: version,
+        fields: {'label': label, if (note != null) 'note': note},
+        afterId: afterId,
+      );
+
+  // ---- goals (Round 5) ----
+
+  /// A goal's history for its chart (no user in it).
+  Future<PlanningProgressHistory> progressHistory(String blockId) async =>
+      PlanningProgressHistory.fromJson(await _call('get_planning_progress_history', {'p_block_id': blockId}));
+
+  /// My "How's it going?" line for this week (replaces this week's).
+  Future<void> saveGoalCheckin(String blockId, {required String line, required PlanningFeeling feeling}) =>
+      _call('save_planning_goal_checkin', {'p_block_id': blockId, 'p_line': line, 'p_feeling': feeling.name});
+
+  Future<void> deleteGoalCheckin(String id) => _callValue('delete_planning_goal_checkin', {'p_id': id});
+
+  /// I have seen this goal's celebration.
+  Future<void> markCelebrationSeen(String entryId) =>
+      _callValue('mark_planning_goal_celebration_seen', {'p_entry_id': entryId});
 
   Future<PlanningBlock> updateBlockTarget({
     required String id,

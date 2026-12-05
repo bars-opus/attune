@@ -2,6 +2,7 @@ import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/expense_view.dart';
 import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -83,8 +84,13 @@ void main() {
     for (final o in ['Order added', 'Lowest to highest', 'Highest to lowest', 'Paid by anyone', 'Paid by Ama', 'Paid by Kofi']) {
       expect(find.text(o), findsOneWidget, reason: o);
     }
-    expect(tester.widget<CheckedPopupMenuItem<Object>>(find.ancestor(of: find.text('Order added'), matching: find.byType(CheckedPopupMenuItem<Object>))).checked,
-        isTrue);
+    // The glass menu (owner 2026-12-04), with a tick on the current choices.
+    expect(find.byType(GlassMenuButton<Object>), findsWidgets);
+    final tick = find.byIcon(Icons.check_rounded);
+    expect(tick, findsNWidgets(2), reason: 'Order added and Paid by anyone');
+    final ticked = [for (var i = 0; i < 2; i++) tester.getCenter(tick.at(i)).dy];
+    expect(ticked.any((y) => (y - tester.getCenter(find.text('Order added')).dy).abs() < 2), isTrue);
+    expect(ticked.any((y) => (y - tester.getCenter(find.text('Paid by anyone')).dy).abs() < 2), isTrue);
     await tester.tapAt(const Offset(5, 5)); // close the menu
     await tester.pumpAndSettle();
 

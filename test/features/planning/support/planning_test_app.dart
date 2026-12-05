@@ -6,6 +6,7 @@ import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:attune/features/planning/data/planning_repository.dart';
 import 'package:attune/features/planning/domain/planning_outbox.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart';
+import 'package:attune/features/planning/presentation/planning_workspace_flag.dart';
 import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart'
@@ -33,8 +34,29 @@ List<Override> planningOverrides(
   String? coupleName,
   bool mapEnabled = false,
   bool? journalOnboarding = false,
+  bool workspaceR1 = true,
+  bool workspaceR2 = true,
+  bool workspaceR3 = true,
+  bool workspaceR4 = true,
+  bool workspaceR5 = true,
+  bool workspaceR6 = true,
+  bool workspaceR7 = true,
 }) =>
     [
+      // Planning workspace Round 1 UI (seeded on).
+      planningWorkspaceR1Provider.overrideWith((ref) async => workspaceR1),
+      // Round 2: Wishlist and gifts (seeded on).
+      planningWorkspaceR2Provider.overrideWith((ref) async => workspaceR2),
+      // Round 3: Groceries (seeded on).
+      planningWorkspaceR3Provider.overrideWith((ref) async => workspaceR3),
+      // Round 4: To-dos (seeded on).
+      planningWorkspaceR4Provider.overrideWith((ref) async => workspaceR4),
+      // Round 5: Goals (seeded on).
+      planningWorkspaceR5Provider.overrideWith((ref) async => workspaceR5),
+      // Round 6: Money and big days (seeded on).
+      planningWorkspaceR6Provider.overrideWith((ref) async => workspaceR6),
+      // Round 7: the rest (seeded on).
+      planningWorkspaceR7Provider.overrideWith((ref) async => workspaceR7),
       // Journal onboarding (Spec 2's setup before the first home read): off
       // unless a test asks, so the journal opens as it always has. Null:
       // the real flag provider (the test overrides its reader).
@@ -50,6 +72,7 @@ List<Override> planningOverrides(
       planningMediaGatewayProvider.overrideWithValue(media ?? FakePlanningMediaGateway()),
       planningChangeSignalProvider.overrideWith((ref, relationshipId) => const Stream<void>.empty()),
       planningOutboxStoreProvider.overrideWithValue(store ?? MemoryOutboxStore()),
+      planningConflictStoreProvider.overrideWithValue(MemoryOutboxStore()),
       planningOutboxSleepProvider.overrideWithValue((_) async {}),
       planningCurrentUserIdProvider.overrideWithValue(userId),
       // The Planning home's Calendar tab is the shared TimelineScreen.
@@ -76,12 +99,19 @@ Widget planningTestApp(
   String? coupleName,
   bool mapEnabled = false,
   bool? journalOnboarding = false,
+  bool workspaceR1 = true,
+  bool workspaceR2 = true,
+  bool workspaceR3 = true,
+  bool workspaceR4 = true,
+  bool workspaceR5 = true,
+  bool workspaceR6 = true,
+  bool workspaceR7 = true,
   List<Override> overrides = const [],
 }) =>
     ProviderScope(
       overrides: [
         ...planningOverrides(gateway, store: store, coupleName: coupleName, mapEnabled: mapEnabled,
-            journalOnboarding: journalOnboarding),
+            journalOnboarding: journalOnboarding, workspaceR1: workspaceR1, workspaceR2: workspaceR2, workspaceR3: workspaceR3, workspaceR4: workspaceR4, workspaceR5: workspaceR5, workspaceR6: workspaceR6, workspaceR7: workspaceR7),
         ...overrides,
       ],
       // The app's shared widgets (ErrorStateWidget, CardInkWell, AppButton...)

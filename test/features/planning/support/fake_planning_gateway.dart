@@ -41,6 +41,25 @@ Map<String, dynamic> fakeItemJson({
       'id': id, 'sort_key': sortKey, 'text': text, 'section': section,
       'checked_at': checkedAt, 'checked_by': checkedAt == null ? null : 'u-a',
       'assigned_to': assignedTo, 'due_date': null, 'version': version,
+      // Item details (Round 1), as the server returns them when unset.
+      'created_at': '2026-10-12T09:00:00Z', 'created_by': 'u-a', 'notes': null,
+      'quantity': null, 'unit': null, 'important': false, 'subitems': <Object>[],
+      'asked_by': null, 'ask_state': null, 'ask_note': null, 'cheered_by': <Object>[],
+      'repeat_rule': null, 'last_done': null, 'reminder': 'default', 'reminder_time': null,
+    };
+
+/// A set_planning_item_like reply (Round 6): my heart and the match only.
+Map<String, dynamic> fakeLikeJson(String id, {required bool on, bool matched = false, String? matchedAt}) => {
+      'item_id': id, 'liked_by_me': on, 'matched': matched, 'matched_at': matched ? matchedAt : null,
+    };
+
+/// A set_planning_item_like handler: hearts in [matchedBy] (the partner's,
+/// which the app never sees) match when I heart them too.
+RpcHandler fakeLikeHandler({Set<String> matchedBy = const {}, String matchedAt = '2026-12-05T10:00:00Z'}) =>
+    (p) {
+      final id = p['p_id'] as String;
+      final on = p['p_on'] as bool;
+      return fakeLikeJson(id, on: on, matched: on && matchedBy.contains(id), matchedAt: matchedAt);
     };
 
 Map<String, dynamic> fakeBlockJson({
@@ -69,14 +88,18 @@ Map<String, dynamic> fakeEntryDetailJson({
   String seedKey = 'groceries',
   String categoryName = 'Groceries',
   String? pinnedAt,
+  bool activityMuted = false,
+  String? purpose,
 }) =>
     {
+      'activity_muted': activityMuted,
       'entry': {
         'id': id, 'category_id': 'c1', 'category_name': categoryName,
         'category_seed_key': seedKey, 'is_template': isTemplate, 'title': title, 'pinned_at': pinnedAt,
         'status': 'active', 'currency': 'GHS', 'cover_path': null,
         'last_activity_at': '2026-10-12T09:00:00Z',
         'created_at': '2026-10-12T09:00:00Z', 'updated_at': '2026-10-12T09:00:00Z',
+        'purpose': purpose,
       },
       'members': [
         {'id': 'u-a', 'display_name': 'Ama'},
@@ -105,6 +128,7 @@ Map<String, dynamic> fakeCategoryJson({
 class FakePlanningMediaGateway implements PlanningMediaGateway {
   final List<(String, Uint8List)> uploads = [];
   final List<String> previewRequests = [];
+  final List<String> wishPreviewRequests = [];
 
   @override
   Future<void> uploadJpeg(String path, Uint8List bytes) async => uploads.add((path, bytes));
@@ -114,4 +138,7 @@ class FakePlanningMediaGateway implements PlanningMediaGateway {
 
   @override
   Future<void> requestLinkPreview(String blockId) async => previewRequests.add(blockId);
+
+  @override
+  Future<void> requestWishPreview(String itemId) async => wishPreviewRequests.add(itemId);
 }

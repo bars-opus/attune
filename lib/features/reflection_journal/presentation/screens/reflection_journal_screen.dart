@@ -6,6 +6,8 @@ import 'package:attune/app/documentations/user_manual/data/reflection_journal_do
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/notes/note_date_sections.dart';
 import 'package:attune/core/notes/note_section.dart';
+import 'package:attune/core/notes/note_sections.dart';
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:attune/core/flags/journal_onboarding_flag.dart';
@@ -17,6 +19,7 @@ import 'package:attune/features/reflection_journal/presentation/screens/journal_
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_entry_row.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_starting_point_card.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_support_card.dart';
+import 'package:attune/features/reflection_journal/presentation/widgets/journal_privacy_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ReflectionJournalScreen extends ConsumerStatefulWidget {
@@ -187,11 +190,21 @@ Future<void> openNewJournalEntry(BuildContext context, WidgetRef ref) async {
   }
 }
 
-class _EntriesTab extends ConsumerWidget {
+class _EntriesTab extends ConsumerStatefulWidget {
   const _EntriesTab();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_EntriesTab> createState() => _EntriesTabState();
+}
+
+class _EntriesTabState extends ConsumerState<_EntriesTab> {
+  /// The list has shown entries this visit: emptied now (the last one
+  /// deleted), it closes in place and the empty state opens within it,
+  /// rather than the whole tab swapping at once.
+  bool _hadEntries = false;
+
+  @override
+  Widget build(BuildContext context) {
     final async = ref.watch(journalListProvider);
     return async.when(
       // Spec 1 W9c (D8, batch-8 re-review N-1): a reload is an account
@@ -209,20 +222,58 @@ class _EntriesTab extends ConsumerWidget {
         ),
       ),
       data: (s) {
-        if (s.pinned.isEmpty && s.entries.isEmpty) {
+        final empty = s.pinned.isEmpty && s.entries.isEmpty;
+        Widget emptyState() => EmptyStateWidget(
+              key: const ValueKey('journal-empty'),
+              icon: Icons.book_outlined,
+              title: 'Your journal is empty',
+              // What stays private is the card above's to say (owner 2026-12-04).
+              subtitle: "Write your first entry whenever you're ready.",
+              actionLabel: 'Write an entry',
+              onAction: () => openNewJournalEntry(context, ref),
+            );
+        // Owner 2026-12-04: the journal's promise, below the entries until
+        // put away: "Got it", or a swipe either way (it closes up).
+        void putAway() => ref.read(journalPrivacyNoteSeenProvider.notifier).dismiss();
+        final privacy = AnimatedKeyedColumn(
+          children: [
+            if (!ref.watch(journalPrivacyNoteSeenProvider))
+              Padding(
+                key: const ValueKey('journal-privacy'),
+                padding: const EdgeInsets.fromLTRB(Spacing.md, Spacing.md, Spacing.md, 0),
+                child: Dismissible(
+                  key: const ValueKey('journal-privacy-swipe'),
+                  onDismissed: (_) => putAway(),
+                  child: JournalPrivacyCard(onGotIt: putAway),
+                ),
+              ),
+          ],
+        );
+        if (empty && !_hadEntries) {
           // Journal onboarding Spec 3: while it isn't known whether the
           // first-run question comes first, the empty state waits.
           if (ref.watch(journalFirstRunProvider) == null) {
             return const PlanningEntriesSkeleton(label: 'Loading entries');
           }
-          return EmptyStateWidget(
-            icon: Icons.book_outlined,
-            title: 'Your journal is empty',
-            subtitle: "Write your first entry whenever you're ready. Nothing here is ever shared with anyone.",
-            actionLabel: 'Write an entry',
-            onAction: () => openNewJournalEntry(context, ref),
+          // Scrolls, so large text never runs the two off the screen.
+          return CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Padding(
+                  padding: AppContentWidth.padded(context, const EdgeInsets.only(bottom: 96)),
+                  child: Column(
+                    children: [
+                      Expanded(child: Center(child: emptyState())),
+                      privacy,
+                    ],
+                  ),
+                ),
+              ),
+            ],
           );
         }
+        _hadEntries = true;
         final now = DateTime.now();
         Future<void> open(String id) async {
           await context.pushNamed('journalEntry', extra: JournalEntryArgs(entryId: id));
@@ -234,11 +285,20 @@ class _EntriesTab extends ConsumerWidget {
         // the account changes, D8).
         final offered = ref.watch(journalSupportOffersProvider).isNotEmpty;
 
-        Widget section(String title, List<JournalEntrySummary> rows) => NoteSection(
+        // Rows keyed, so a deleted entry closes up, one put back opens in
+        // place, and (with the AnimatedKeyedTravel below) a pinned one
+        // glides up into Pinned.
+        NoteSectionRows section(String title, List<JournalEntrySummary> rows) => (
           title: title,
-          children: [
+          rows: [
             for (var i = 0; i < rows.length; i++)
-              JournalEntryRow(entry: rows[i], now: now, last: i == rows.length - 1, onTap: () => open(rows[i].id)),
+              JournalEntryRow(
+                key: ValueKey('journal-row-${rows[i].id}'),
+                entry: rows[i],
+                now: now,
+                last: i == rows.length - 1,
+                onTap: () => open(rows[i].id),
+              ),
           ],
         );
         return NotificationListener<ScrollNotification>(
@@ -246,25 +306,60 @@ class _EntriesTab extends ConsumerWidget {
             if (n.metrics.extentAfter < 400) ref.read(journalListProvider.notifier).loadMore();
             return false;
           },
-          child: RefreshIndicator(
+          child: AnimatedKeyedTravel(
+            decorate: NoteSection.rowInFlight,
+            child: RefreshIndicator(
             onRefresh: () => ref.read(journalListProvider.notifier).refresh(),
-            child: ListView(
-              padding: AppContentWidth.padded(
-                context,
-                const EdgeInsets.only(bottom: 96),
-              ),
-              children: [
-                if (offered)
-                  Padding(
-                    padding: Spacing.horizontalMd,
-                    child: JournalSupportCard(
-                      onNotNow: () => ref.read(journalSupportOffersProvider.notifier).dismissAll(),
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: AppContentWidth.padded(
+                    context,
+                    const EdgeInsets.only(bottom: 96),
+                  ),
+                  sliver: SliverMainAxisGroup(
+                    slivers: [
+                      if (offered)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: Spacing.horizontalMd,
+                            child: JournalSupportCard(
+                              onNotNow: () => ref.read(journalSupportOffersProvider.notifier).dismissAll(),
+                            ),
+                          ),
+                        ),
+                      // Lazily, per section: only the sections on screen
+                      // are built. A section opens and closes as a whole
+                      // (its first entry pinned, its last deleted).
+                      NoteSectionsSliver(
+                        sections: [
+                          if (s.pinned.isNotEmpty) section('Pinned', s.pinned),
+                          for (final g in noteDateSections(s.entries, (e) => e.createdAt, now)) section(g.title, g.items),
+                        ],
+                      ),
+                      // Below the entries (owner 2026-12-04); once the
+                      // last one is deleted, below the empty state instead.
+                      if (!empty) SliverToBoxAdapter(child: privacy),
+                    ],
+                  ),
+                ),
+                // The last entry deleted: the empty state opens here as the
+                // list closes (and closes again when one comes back).
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: AppContentWidth.padded(context, const EdgeInsets.only(bottom: 96)),
+                    child: Column(
+                      children: [
+                        Expanded(child: Center(child: AnimatedKeyedColumn(children: [if (empty) emptyState()]))),
+                        if (empty) privacy,
+                      ],
                     ),
                   ),
-                if (s.pinned.isNotEmpty) section('Pinned', s.pinned),
-                for (final g in noteDateSections(s.entries, (e) => e.createdAt, now)) section(g.title, g.items),
+                ),
               ],
             ),
+          ),
           ),
         );
       },

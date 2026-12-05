@@ -36,6 +36,67 @@ class PlanningDocs implements DocumentationModule {
         documentationFlagsOf(context),
       );
 
+  /// Planning workspace Round 1: item details, Ask, hearts, reminders and
+  /// reordering exist only under `planning_workspace_r1`.
+  static bool _workspace(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningWorkspace',
+        documentationFlagsOf(context),
+      );
+
+  /// The activity switch also needs the server's `planning_activity_push`.
+  static bool _activity(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningActivity',
+        documentationFlagsOf(context),
+      );
+
+  /// Round 2: the Wishlist block exists only under `planning_workspace_r2`.
+  static bool _wishlist(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningWishlist',
+        documentationFlagsOf(context),
+      );
+
+  /// Round 3: the shopping list exists only under `planning_workspace_r3`.
+  static bool _groceries(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningGroceries',
+        documentationFlagsOf(context),
+      );
+
+  /// Round 4: take turns and the Today / Upcoming views exist only under
+  /// `planning_workspace_r4`.
+  static bool _todosR4(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningTodosR4',
+        documentationFlagsOf(context),
+      );
+
+  /// Round 5: Goals (kinds, habits, who and when, the chart, the weekly
+  /// check-in, reaching a goal) exist only under `planning_workspace_r5`.
+  static bool _goalsR5(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningGoalsR5',
+        documentationFlagsOf(context),
+      );
+
+  /// Round 6: bills that repeat, the percentage split, the guest list and
+  /// private hearts exist only under `planning_workspace_r6`.
+  static bool _moneyR6(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningMoneyR6',
+        documentationFlagsOf(context),
+      );
+
+  /// Round 7: date ideas, the itinerary by day and the countdown's "Pick
+  /// your dates" exist only under `planning_workspace_r7`.
+  static bool _restR7(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningRestR7',
+        documentationFlagsOf(context),
+      );
+
   @override
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
@@ -172,7 +233,9 @@ class PlanningDocs implements DocumentationModule {
           title: 'Bills',
           numberPrefix: '6',
           content:
-              'Give an expense a due date and it shows on the Calendar that day, marked as a bill. "Start the next one" carries your bills into a new plan, unpaid, with past due dates moved to the next month.',
+              _moneyR6(context)
+                  ? 'Give an expense a due date and it shows on the Calendar that day, marked as a bill. In Home & bills a bill repeats every month by itself: mark it paid and it moves on to next month.'
+                  : 'Give an expense a due date and it shows on the Calendar that day, marked as a bill. "Start the next one" carries your bills into a new plan, unpaid, with past due dates moved to the next month.',
         ),
         ManualContent(
           id: 'planning_table_total',
@@ -232,6 +295,22 @@ class PlanningDocs implements DocumentationModule {
           content:
               'Turn on Goal nudges in Settings → Notifications to hear, at most once a week, about a goal that\'s behind its pace.',
         ),
+        if (_todosR4(context)) ...const [
+          ManualContent(
+            id: 'planning_todos_turns',
+            title: 'Take turns',
+            numberPrefix: '4',
+            content:
+                'Give a repeating to-do an owner and turn on Take turns in its details. Each time it\'s done it goes to the other of you, and its reminder follows. Undo puts it back. Choose your couple as the owner to stop taking turns.',
+          ),
+          ManualContent(
+            id: 'planning_todos_today_upcoming',
+            title: 'Today and Upcoming',
+            numberPrefix: '5',
+            content:
+                'Today shows everything due today, yours and your partner\'s, bills included. Upcoming shows what\'s next, grouped by day. The tab with your couple\'s name shows everything.',
+          ),
+        ],
         ManualContent(
           id: 'planning_reminders_quiet',
           title: '',
@@ -281,6 +360,282 @@ class PlanningDocs implements DocumentationModule {
         ),
       ],
     ),
+    if (_workspace(context))
+      ManualSection(
+        id: 'planning_item_details',
+        title: 'Details on an item',
+        subtitle: 'Who, when, how often, and a little nudge',
+        icon: Icons.tune_rounded,
+        category: 'Planning',
+        order: 6,
+        contents: [
+          const ManualContent(
+            id: 'planning_details_edit',
+            title: 'Edit details',
+            numberPrefix: '1',
+            content:
+                'Open a checklist item or a to-do and choose Edit details. Add a quantity and unit, star it as Important (it moves to the top of its section), pick its section, and say who\'s on it: you, your partner, or the two of you. Give it a due date, a repeat (every day, week, month or chosen days), a few steps (up to 20) and notes.',
+          ),
+          const ManualContent(
+            id: 'planning_details_seen',
+            title: 'What a row shows',
+            numberPrefix: '2',
+            content:
+                'A row shows who ticked it and when, how many steps are done (1/3), and small marks for notes and repeats.',
+          ),
+          const ManualContent(
+            id: 'planning_ask',
+            title: 'Ask your partner',
+            numberPrefix: '3',
+            content:
+                'Choose Ask on an item to hand it to your partner. They can Accept it, or Hand it back with a note if they like.',
+          ),
+          const ManualContent(
+            id: 'planning_hearts',
+            title: 'Send a heart',
+            numberPrefix: '4',
+            content:
+                'When your partner ticks something off, send a heart. It\'s just a small thank-you; nothing is counted.',
+          ),
+          const ManualContent(
+            id: 'planning_item_reminders',
+            title: 'Reminders',
+            numberPrefix: '5',
+            content:
+                'Choose the morning of the day, a time on the day, or a time the day before, or no reminder. When a reminder arrives, tap it to be reminded again in an hour or tomorrow morning.',
+          ),
+          if (_activity(context))
+            const ManualContent(
+              id: 'planning_activity_switch',
+              title: 'Hear when your partner changes a plan',
+              numberPrefix: '6',
+              content:
+                  'In a plan\'s menu, turn on "Tell me when your partner changes this plan". You\'ll hear about it at most once every three hours, with changes gathered together.',
+            ),
+          const ManualContent(
+            id: 'planning_reorder',
+            title: 'Put things in order',
+            numberPrefix: '7',
+            content:
+                'Press and drag an item to move it. With a screen reader, use Move up and Move down.',
+          ),
+          const ManualContent(
+            id: 'planning_offline_conflict',
+            title: 'If you both changed the same item',
+            numberPrefix: '8',
+            content:
+                'Edits, deletes, moves and expense lines you make offline are kept and sent later. If your partner changed the same item meanwhile, you choose Keep mine or Use theirs.',
+          ),
+        ],
+      ),
+    if (_wishlist(context))
+      const ManualSection(
+        id: 'planning_wishlist',
+        title: 'Wishlist and gifts',
+        subtitle: 'What you would love, and the surprises you plan',
+        icon: Icons.card_giftcard_rounded,
+        category: 'Planning',
+        order: 7,
+        contents: [
+          ManualContent(
+            id: 'planning_wish_add',
+            title: 'Add your wishes',
+            numberPrefix: '1',
+            content:
+                'In a Wishlist, choose Add a wish. Give it a name, and if you like a link, a price, a size or colour, and a star for Most wanted. A link shows a small picture of the item. Things you listed together sit under Ours — to sort until one of you moves them to your own wishes or your partner\'s.',
+          ),
+          ManualContent(
+            id: 'planning_wish_secret',
+            title: 'Getting a gift stays a surprise',
+            numberPrefix: '2',
+            content:
+                'On your partner\'s wishes, choose I\'ll get this. They never see who is getting what, or that anyone is. When you have given it, choose Mark as given and it shows to them as received. If they remove a wish you were getting, it moves into your Ideas and you get a short note.',
+          ),
+          ManualContent(
+            id: 'planning_wish_ideas',
+            title: 'Your private ideas',
+            numberPrefix: '3',
+            content:
+                'Ideas for your partner are only for you: they never see them. A budget can follow a Wishlist; it then counts only your own gifts and ideas, so each of you sees your own.',
+          ),
+        ],
+      ),
+    if (_groceries(context))
+      const ManualSection(
+        id: 'planning_groceries',
+        title: 'Groceries',
+        subtitle: 'One shared shopping list, sorted by aisle',
+        icon: Icons.shopping_cart_outlined,
+        category: 'Planning',
+        order: 8,
+        contents: [
+          ManualContent(
+            id: 'planning_groceries_prices',
+            title: 'Prices and the Estimated total',
+            numberPrefix: '1',
+            content:
+                'Tap an item to add how many and a price each (or per kilo, per pack). The list shows an Estimated total of what is still to buy. A budget can follow the list and count that estimate.',
+          ),
+          ManualContent(
+            id: 'planning_groceries_aisles',
+            title: 'Aisles sort themselves',
+            numberPrefix: '2',
+            content:
+                'New items go under the aisle they belong to, like Produce or Dairy. If one lands in the wrong aisle, move it or pick its aisle in the item details. The plan remembers, so next time it goes where you put it.',
+          ),
+          ManualContent(
+            id: 'planning_groceries_again',
+            title: 'Bought before',
+            numberPrefix: '3',
+            content:
+                'Ticked items gather under Bought before. Choose Add again to put one back on the list, with its amount and price.',
+          ),
+          ManualContent(
+            id: 'planning_groceries_shop',
+            title: "I'm at the shop",
+            numberPrefix: '4',
+            content:
+                "Choose I'm at the shop when you get there. Your partner gets one note asking if there is anything to add, and what they add shows up on your screen straight away, marked New. The shop view has large rows, sorted by aisle; tick as you go, and tap again to untick.",
+          ),
+          ManualContent(
+            id: 'planning_groceries_done',
+            title: 'Done shopping',
+            numberPrefix: '5',
+            content:
+                'When you are done, type what it came to. You can log it as a shared expense: it goes to Home & bills if you have that plan, or to this plan\'s expenses.',
+          ),
+        ],
+      ),
+    if (_goalsR5(context))
+      const ManualSection(
+        id: 'planning_goals',
+        title: 'Goals',
+        subtitle: 'Reach a number, finish steps, or build a habit',
+        icon: Icons.flag_outlined,
+        category: 'Planning',
+        order: 9,
+        contents: [
+          ManualContent(
+            id: 'planning_goals_kinds',
+            title: 'Kinds of goal',
+            numberPrefix: '1',
+            content:
+                'When you add a Progress block, choose what kind of goal it is: reach an amount of money, reach a number, finish the steps in a checklist, or build a habit. Change kind in the block\'s menu switches it later; once something has been added, money and counted goals can\'t swap with each other.',
+          ),
+          ManualContent(
+            id: 'planning_goals_habits',
+            title: 'Habits',
+            numberPrefix: '2',
+            content:
+                'A habit counts days: choose how many times a week, from 1 to 7, and tap Did it today. One mark a day for your couple, whoever taps it, and Another day lets you add one from the last week. The week starts fresh every Monday. Diet\'s Cook at home is a habit.',
+          ),
+          ManualContent(
+            id: 'planning_goals_who_when',
+            title: 'Who and when',
+            numberPrefix: '3',
+            content:
+                'Each contribution says who added it and when, so you can see how it came together. Nothing is added up by person.',
+          ),
+          ManualContent(
+            id: 'planning_goals_chart',
+            title: 'Progress over time',
+            numberPrefix: '4',
+            content:
+                'Under the bar, a chart shows how the goal has moved since it started. A habit shows its recent weeks as bars.',
+          ),
+          ManualContent(
+            id: 'planning_goals_checkin',
+            title: 'A weekly check-in',
+            numberPrefix: '5',
+            content:
+                'Turn on Weekly check-in in a goal\'s menu, and each of you can add one line and a feeling about the week. They\'re kept as the goal\'s story under How it\'s been going. It\'s off until you turn it on, nothing is counted, and there are no reminders.',
+          ),
+          ManualContent(
+            id: 'planning_goals_reached',
+            title: 'Reaching a goal',
+            numberPrefix: '6',
+            content:
+                'When a goal is reached, each of you sees it celebrated once, on your own phone. From there you can Share a win.',
+          ),
+        ],
+      ),
+    if (_moneyR6(context))
+      const ManualSection(
+        id: 'planning_money_big_days',
+        title: 'Money and big days',
+        subtitle: 'Bills that repeat, fair splits, guests and names',
+        icon: Icons.celebration_outlined,
+        category: 'Planning',
+        order: 10,
+        contents: [
+          ManualContent(
+            id: 'planning_bills_repeat',
+            title: 'Bills that repeat',
+            numberPrefix: '1',
+            content:
+                'In Home & bills, a bill with a due date repeats every month. Mark it paid and that month is kept, and the bill moves on to the same day next month. You\'re reminded the day before it is due. Paid by mistake? Undo takes it back for a few minutes. "Repeats every month" in the bill turns it on or off, in any plan.',
+          ),
+          ManualContent(
+            id: 'planning_split_percent',
+            title: 'Splitting a bill',
+            numberPrefix: '2',
+            content:
+                'With split on, each expense can be shared equally, by an amount, or by a percentage: say what share the other person owes, and you see what that comes to.',
+          ),
+          ManualContent(
+            id: 'planning_guest_list',
+            title: 'The guest list',
+            numberPrefix: '3',
+            content:
+                'A wedding\'s guest list holds up to 500 guests, each with an RSVP and a meal. The answers are counted above the list: tap one to see just those guests, and tap it again to see everyone. With a long list you can search too. Any table can have a choice column like these.',
+          ),
+          ManualContent(
+            id: 'planning_private_hearts',
+            title: 'Private hearts',
+            numberPrefix: '4',
+            content:
+                'In a list of names (or ideas), each of you can heart the ones you like. Your hearts are private: nothing in Attune shows your heart to your partner. Only a name you both heart shows, under "You both love this". A heart sends no notification. Your own hearts are included in Download my data.',
+          ),
+        ],
+      ),
+    if (_restR7(context))
+      const ManualSection(
+        id: 'planning_rest',
+        title: 'Date nights, trips and visits',
+        subtitle: 'Ideas to share, days to fill, dates to pick',
+        icon: Icons.favorite_border_rounded,
+        category: 'Planning',
+        order: 11,
+        contents: [
+          ManualContent(
+            id: 'planning_date_ideas',
+            title: 'Date ideas',
+            numberPrefix: '1',
+            content: '',
+            type: ManualContentType.bulletList,
+            bulletPoints: [
+              '**Ideas:** Date nights starts with a few everyday ideas, plus any you picked when you set up Planning. Either of you can add, change or remove them; See ideas opens the list.',
+              '**Likes are private:** nothing in Attune shows your like to your partner. Only an idea you both like shows, as "You both liked this". A like sends no notification, and your own likes are in Download my data.',
+              '**Surprise us:** picks one of the ideas you both like, at random, on your phone only. Another picks again. Plan this date turns it into a plan you both see.',
+              '**Past date nights:** the date nights you\'ve had, newest first, with where you went and what you loved. Tap one to open it.',
+            ],
+          ),
+          ManualContent(
+            id: 'planning_trip_days',
+            title: 'A trip, day by day',
+            numberPrefix: '2',
+            content:
+                'A trip\'s itinerary groups its plans by day. Once the trip has dates, every day shows, empty ones too, so you can fill them: Add to this day starts a row on that day. Plans with no day yet sit at the end. "Group by day" in Edit columns turns it on or off for any table with a date column.',
+          ),
+          ManualContent(
+            id: 'planning_pick_your_dates',
+            title: 'Pick your dates',
+            numberPrefix: '3',
+            content:
+                'Before your dates are locked, a visit\'s countdown helps you pick them: suggest a few dates in the poll, mark the ones that work for you, and when you both chose the same dates, Lock it in. Then it counts down. During the visit it shows the day you\'re on, and afterwards how long ago it was.',
+          ),
+        ],
+      ),
   ];
 
   @override

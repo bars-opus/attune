@@ -96,6 +96,22 @@ class DocumentationRegistry {
     'opinionsSafety': ['opinions_safety_v1'],
     // Dictation (plan 2026-12-03).
     'dictation': ['dictation'],
+    // Planning workspace Round 1: item details, Ask, hearts, reminders,
+    // reordering; the activity switch also needs the server's push flag.
+    'planningWorkspace': ['planning_workspace_r1'],
+    'planningActivity': ['planning_workspace_r1', 'planning_activity_push'],
+    // Planning workspace Round 2: Wishlist and gifts.
+    'planningWishlist': ['planning_workspace_r2'],
+    // Planning workspace Round 3: Groceries.
+    'planningGroceries': ['planning_workspace_r3'],
+    // Planning workspace Round 4: To-dos (take turns, Today / Upcoming).
+    'planningTodosR4': ['planning_workspace_r4'],
+    // Planning workspace Round 5: Goals.
+    'planningGoalsR5': ['planning_workspace_r5'],
+    // Planning workspace Round 6: Money and big days.
+    'planningMoneyR6': ['planning_workspace_r6'],
+    // Planning workspace Round 7: date ideas, trip days, pick your dates.
+    'planningRestR7': ['planning_workspace_r7'],
   };
 
   static bool passageVisible(String passageId, Set<String> enabledFlags) =>

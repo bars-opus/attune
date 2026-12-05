@@ -45,6 +45,19 @@ void main() {
     expect([c.eventId, c.title], ['e1', 'Got the grant!']);
   });
 
+  testWidgets('a prefilled title starts ready; none starts empty', (t) async {
+    final g = FakeTogetherGateway({'share_a_win': (_) => 'e1'});
+    final overrides = [togetherRepositoryProvider.overrideWithValue(TogetherRepository(g))];
+    await t.pumpWidget(_app(const ShareWinSheet(relationshipId: 'r1', initialTitle: 'X'), overrides: overrides));
+    TextField title() => t.widget<TextField>(
+        find.descendant(of: find.byKey(const ValueKey('win-title')), matching: find.byType(TextField)));
+    expect(title().controller!.text, 'X');
+    expect(t.widget<FilledButton>(find.widgetWithText(FilledButton, 'Share')).onPressed, isNotNull);
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(_app(const ShareWinSheet(relationshipId: 'r1'), overrides: overrides));
+    expect(title().controller!.text, '');
+  });
+
   testWidgets('sharing a win sends title and note; nothing without a title', (
     t,
   ) async {

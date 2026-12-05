@@ -161,7 +161,9 @@ void main() {
     },
   );
 
-  testWidgets('a trip waiting on its poll says so', (t) async {
+  // Round 7 replaces this wording with "Pick your dates"
+  // (planning_countdown_view_test.dart); flag off it stays.
+  testWidgets('a trip waiting on its poll says so (R7 off)', (t) async {
     await t.pumpWidget(
       planningTestApp(
         _gateway([
@@ -169,6 +171,7 @@ void main() {
           _countdown(follows: null, target: null),
         ]),
         _screen,
+        workspaceR7: false,
       ),
     );
     await t.pumpAndSettle();

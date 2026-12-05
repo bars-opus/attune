@@ -47,6 +47,23 @@ void main() {
     expect(_y(tester, 'c'), cBefore - 40);
   });
 
+  // Owner 2026-12-04: leaving starts fast and slows in (no slow start then a
+  // snap, which reads as a spring).
+  testWidgets('a removed item closes fast at first, then slows to a stop', (tester) async {
+    await tester.pumpWidget(_app(['a', 'b', 'c']));
+    final cBefore = _y(tester, 'c');
+    await tester.pumpWidget(_app(['a', 'c']));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 80)); // a quarter of the way
+    final early = cBefore - _y(tester, 'c');
+    expect(early, greaterThan(20), reason: 'over half the room closed in the first quarter');
+    await tester.pump(const Duration(milliseconds: 160)); // three quarters
+    final late = cBefore - _y(tester, 'c');
+    expect(40 - late, lessThan(4), reason: 'the last quarter only settles');
+    await tester.pumpAndSettle();
+    expect(_y(tester, 'c'), cBefore - 40);
+  });
+
   testWidgets('reordered items glide from where they were to where they now are', (tester) async {
     await tester.pumpWidget(_app(['a', 'b', 'c']));
     final aStart = _y(tester, 'a');

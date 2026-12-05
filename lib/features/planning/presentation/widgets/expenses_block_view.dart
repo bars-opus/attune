@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
@@ -10,6 +11,7 @@ import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/core/utils/date_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/semantics.dart';
@@ -21,9 +23,11 @@ import '../../data/planning_error.dart';
 import '../../data/planning_models.dart';
 import '../../domain/expense_view.dart';
 import '../../domain/code_point_limit.dart';
+import '../../domain/planning_bills.dart';
 import '../../domain/planning_money.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
+import '../planning_workspace_flag.dart';
 import 'planning_rolling_amount.dart';
 
 /// Currencies offered first in the expense editor; the plan's own currency
@@ -81,6 +85,9 @@ class ExpensesBlockView extends ConsumerWidget {
         me: ref.read(planningCurrentUserIdProvider),
         defaultCurrency: detail.entry.currency,
         splitOn: detail.entry.split != null,
+        r6: ref.read(planningWorkspaceR6OnProvider),
+        inBills: detail.entry.categorySeedKey == 'home_bills',
+        today: ref.read(planningTodayProvider),
         save: (fields, id) async {
           try {
             await ctl.saveRichItem(
@@ -105,15 +112,54 @@ class ExpensesBlockView extends ConsumerWidget {
 
   /// Paid lines stay in the list, struck through, and count toward what's
   /// paid rather than what's left. Shared: the partner sees it too.
+  ///
+  /// A bill that repeats (Round 6) moves to next month once paid; the
+  /// snackbar says so and Undo takes the payment back (within 10 minutes).
   Future<void> _togglePaid(
     BuildContext context,
     WidgetRef ref,
     PlanningItem item,
   ) async {
+    final ctl = ref.read(planningEntryProvider(args).notifier);
+    final bill = ref.read(planningWorkspaceR6OnProvider) && planningIsRepeatingBill(item);
+    final paid =
+        bill
+            ? planningBillPaidThisMonth(item, ref.read(planningTodayProvider))
+            : item.isChecked;
     try {
-      await ref
-          .read(planningEntryProvider(args).notifier)
-          .setChecked(block.id, item, !item.isChecked);
+      final outcome = await ctl.setChecked(block.id, item, !paid);
+      if (!bill || !context.mounted) return;
+      if (outcome == TickOutcome.ignored) {
+        ref.invalidate(planningEntryProvider(args));
+        context.showInfoSnackbar(
+          paid ? 'Showing the latest.' : 'Already paid. Showing the latest.',
+        );
+        return;
+      }
+      if (paid || outcome != TickOutcome.synced || item.dueDate == null) return;
+      final now =
+          ref
+              .read(planningEntryProvider(args))
+              .valueOrNull
+              ?.blocks
+              .where((b) => b.id == block.id)
+              .firstOrNull
+              ?.items
+              .where((i) => i.id == item.id)
+              .firstOrNull;
+      final next = now?.dueDate;
+      context.showInfoSnackbar(
+        '${item.text} paid for ${MyDateFormat.toMonth(item.dueDate!)}.'
+        '${next == null ? '' : ' Next due ${MyDateFormat.toDayMonth(next)}'}',
+        actionLabel: 'Undo',
+        onAction: () async {
+          try {
+            await ctl.setChecked(block.id, now ?? item, false);
+          } catch (e) {
+            if (context.mounted) showPlanningError(context, e);
+          }
+        },
+      );
     } catch (e) {
       if (context.mounted) showPlanningError(context, e);
     }
@@ -146,7 +192,13 @@ class ExpensesBlockView extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final view = ref.watch(planningExpenseViewProvider(block.id));
     final rows = planningExpenseRows(block.items, view);
-    final totals = planningExpenseTotals(rows);
+    final r6 = ref.watch(planningWorkspaceR6OnProvider);
+    final today = ref.watch(planningTodayProvider);
+    final me = ref.watch(planningCurrentUserIdProvider);
+    // Round 6: a bill that repeats reads as paid while this month's is.
+    bool isPaid(PlanningItem i) =>
+        r6 ? planningBillPaidThisMonth(i, today) : i.isChecked;
+    final totals = planningExpenseTotals(rows, today: r6 ? today : null);
     String money(int Function(({int total, int paid}) t) pick) => totals.entries
         .map((e) => formatPlanningMoney(pick(e.value), e.key))
         .join(' · ');
@@ -208,6 +260,7 @@ class ExpensesBlockView extends ConsumerWidget {
         AnimatedKeyedColumn(
           children: [
             for (final item in rows)
+              for (final paid in [isPaid(item)])
               // A line and the divider under it move together; none under the last.
               KeyedSubtree(
                 key: ValueKey('expense-line-${item.id}'),
@@ -231,7 +284,7 @@ class ExpensesBlockView extends ConsumerWidget {
                         alignment: Alignment.centerRight,
                         padding: Spacing.horizontalMd,
                         color:
-                            item.isChecked
+                            paid
                                 ? scheme.surfaceContainerHighest
                                 : scheme.primaryContainer,
                         child: Row(
@@ -239,12 +292,12 @@ class ExpensesBlockView extends ConsumerWidget {
                           children: [
                             Flexible(
                               child: Text(
-                              item.isChecked
+                              paid
                                   ? 'Mark as unpaid'
                                   : 'Mark as paid',
                               style: TextStyle(
                                 color:
-                                    item.isChecked
+                                    paid
                                         ? scheme.onSurfaceVariant
                                         : scheme.onPrimaryContainer,
                               ),
@@ -252,11 +305,11 @@ class ExpensesBlockView extends ConsumerWidget {
                             ),
                             const Gap(Spacing.sm),
                             Icon(
-                              item.isChecked
+                              paid
                                   ? Icons.undo_rounded
                                   : Icons.check_circle_outline_rounded,
                               color:
-                                  item.isChecked
+                                  paid
                                       ? scheme.onSurfaceVariant
                                       : scheme.onPrimaryContainer,
                             ),
@@ -280,7 +333,7 @@ class ExpensesBlockView extends ConsumerWidget {
                           customSemanticsActions: {
                             CustomSemanticsAction(
                                   label:
-                                      item.isChecked
+                                      paid
                                           ? 'Mark as unpaid'
                                           : 'Mark as paid',
                                 ):
@@ -298,10 +351,50 @@ class ExpensesBlockView extends ConsumerWidget {
                               fontSize: 14.sp,
                               fontWeight: FontWeight.normal,
                             ),
-                            subtitle:
-                                item.dueDate == null
-                                    ? ''
-                                    : 'Due ${formatPlanningRange(item.dueDate, null)}',
+                            subtitle: [
+                              if (item.dueDate != null)
+                                'Due ${formatPlanningRange(item.dueDate, null)}',
+                              // "Paid for December - Kofi" (Round 6): who
+                              // paid that month, never who ticked it.
+                              if (r6 &&
+                                  paid &&
+                                  planningIsRepeatingBill(item) &&
+                                  item.lastDone != null)
+                                planningBillPaidLabel(
+                                  item,
+                                  who: switch (item.lastDone!.paidBy ??
+                                      item.paidBy) {
+                                    null => null,
+                                    final p when p == me => 'You',
+                                    final p => planningMemberName(
+                                      detail.members,
+                                      p,
+                                    ),
+                                  },
+                                ),
+                            ].join('\n'),
+                            subTitleMaxLines: 2,
+                            // A bill that repeats carries the checklist's glyph.
+                            titleBuilder:
+                                r6 && planningIsRepeatingBill(item)
+                                    ? (title) => Row(
+                                      children: [
+                                        Flexible(child: title),
+                                        const Gap(Spacing.xs),
+                                        Semantics(
+                                          label: 'Repeats monthly',
+                                          child: Icon(
+                                            Icons.repeat_rounded,
+                                            key: ValueKey(
+                                              'expense-repeat-${item.id}',
+                                            ),
+                                            size: 16,
+                                            color: scheme.primary,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                    : null,
 
                             titleMaxLines: 2,
                             showDivider: false,
@@ -314,7 +407,7 @@ class ExpensesBlockView extends ConsumerWidget {
                                 radius: 14,
                                 // Light primary until paid, then primary: the budget chart's colours.
                                 backgroundColor:
-                                    item.isChecked
+                                    paid
                                         ? scheme.primary
                                         : scheme.primary.withValues(
                                           alpha: 0.18,
@@ -324,7 +417,7 @@ class ExpensesBlockView extends ConsumerWidget {
                                   style: TextStyle(
                                     fontSize: 12.h,
                                     color:
-                                        item.isChecked
+                                        paid
                                             ? scheme.onPrimary
                                             : scheme.primary,
                                   ),
@@ -345,11 +438,11 @@ class ExpensesBlockView extends ConsumerWidget {
                                         ],
                                         // A paid amount is struck through and no longer counts toward what's left.
                                         decoration:
-                                            item.isChecked
+                                            paid
                                                 ? TextDecoration.lineThrough
                                                 : null,
                                         color:
-                                            item.isChecked
+                                            paid
                                                 ? scheme.outline
                                                 : null,
                                       ),
@@ -440,6 +533,9 @@ class ExpenseEditor extends StatefulWidget {
     required this.defaultCurrency,
     required this.splitOn,
     required this.save,
+    this.r6 = false,
+    this.inBills = false,
+    this.today,
   });
   final Future<String?> Function(Map<String, dynamic> fields, String id) save;
   final PlanningItem? item;
@@ -447,6 +543,16 @@ class ExpenseEditor extends StatefulWidget {
   final String? me;
   final String defaultCurrency;
   final bool splitOn;
+
+  /// Round 6 on: "Repeats every month" and the Equal / amount / percentage
+  /// split. Off: the editor exactly as before.
+  final bool r6;
+
+  /// A Home & bills plan: a new line with a due date repeats by default.
+  final bool inBills;
+
+  /// The device's today, for a repeat turned on with no due date.
+  final DateTime? today;
 
   @override
   State<ExpenseEditor> createState() => _ExpenseEditorState();
@@ -467,6 +573,24 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
   late String _currency = widget.item?.currency ?? widget.defaultCurrency;
   late String? _paidBy = widget.item?.paidBy ?? widget.me;
   late bool _equal = widget.item?.splitShareMinor == null;
+
+  /// Round 6: how the other person's share is set.
+  late _SplitMode _mode =
+      widget.item?.splitPct != null
+          ? _SplitMode.percent
+          : (widget.item?.splitShareMinor != null
+              ? _SplitMode.amount
+              : _SplitMode.equal);
+  late final _pct = TextEditingController(
+    text: widget.item?.splitPct?.toString() ?? '',
+  );
+
+  /// Round 6: the line's repeat as it was, and as set now. A new line in
+  /// Home & bills turns it on when a due date is first picked.
+  late final bool _repeatBefore =
+      widget.item != null && planningIsRepeatingBill(widget.item!);
+  late bool _repeat = _repeatBefore;
+  bool _repeatTouched = false;
 
   /// A bill's due date: optional, shown on the calendar.
   late DateTime? _due = widget.item?.dueDate;
@@ -490,14 +614,36 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
       _saving = true;
       _error = null;
     });
-    final error = await widget.save(<String, dynamic>{
+    final fields = <String, dynamic>{
       'label': _label.text.trim(),
       'amount_minor': _amountMinor,
       'currency': _currency,
       'paid_by': _paidBy,
       'split_share_minor': _shareMinor,
       'due_date': _due == null ? null : planningYmd(_due!),
-    }, _id);
+    };
+    if (widget.r6) {
+      if (widget.splitOn) {
+        switch (_mode) {
+          case _SplitMode.equal:
+            fields['split_share_minor'] = null;
+            if (widget.item?.splitPct != null) fields['split_pct'] = null;
+          case _SplitMode.amount:
+            fields['split_share_minor'] = parsePlanningMoney(
+              _share.text,
+              _currency,
+            );
+          case _SplitMode.percent:
+            fields.remove('split_share_minor');
+            fields['split_pct'] = _pctValue;
+        }
+      }
+      // Sent only when it changed, so an edit doesn't resend the rule.
+      if (_repeat != _repeatBefore) {
+        fields['repeat'] = _repeat ? {'freq': 'monthly'} : null;
+      }
+    }
+    final error = await widget.save(fields, _id);
     if (!mounted) return;
     if (error == null) {
       popPlanningSheet(context);
@@ -524,8 +670,67 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
     _label.dispose();
     _amount.dispose();
     _share.dispose();
+    _pct.dispose();
     super.dispose();
   }
+
+  /// The percentage typed, when it is a whole number from 0 to 100.
+  int? get _pctValue {
+    final n = int.tryParse(_pct.text.trim());
+    return n != null && n >= 0 && n <= 100 ? n : null;
+  }
+
+  bool get _pctInvalid =>
+      widget.r6 &&
+      widget.splitOn &&
+      _mode == _SplitMode.percent &&
+      _pct.text.trim().isNotEmpty &&
+      _pctValue == null;
+
+  void _setDue(DateTime? d) {
+    setState(() {
+      // A new Home & bills line repeats once it has a due date, unless
+      // the switch was already set by hand.
+      if (widget.r6 &&
+          widget.inBills &&
+          widget.item == null &&
+          !_repeatTouched &&
+          _due == null &&
+          d != null) {
+        _repeat = true;
+      }
+      _due = d;
+    });
+  }
+
+  void _setRepeat(bool on) => setState(() {
+    _repeatTouched = true;
+    _repeat = on;
+    // As the server would: a bill that repeats needs a due date.
+    if (on && _due == null) {
+      final t = widget.today ?? DateTime.now();
+      _due = DateTime(t.year, t.month, t.day);
+    }
+  });
+
+  /// "Repeats every month": the whole row toggles (no ListTile in sheets).
+  Widget _repeatRow(ColorScheme scheme) => MergeSemantics(
+    child: InkWell(
+      key: const ValueKey('expense-repeat-row'),
+      onTap: () => _setRepeat(!_repeat),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
+        child: Row(
+          children: [
+            Icon(Icons.repeat_rounded, color: scheme.primary),
+            const Gap(Spacing.md),
+            const Expanded(child: Text('Repeats every month')),
+            Switch(value: _repeat, onChanged: _setRepeat),
+          ],
+        ),
+      ),
+    ),
+  );
 
   int? get _amountMinor => parsePlanningMoney(_amount.text, _currency);
   int? get _shareMinor =>
@@ -534,7 +739,16 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
   bool get _valid =>
       _label.text.trim().isNotEmpty &&
       _amountMinor != null &&
-      (_equal || (_shareMinor != null && _shareMinor! <= _amountMinor!));
+      (widget.r6 && widget.splitOn
+          ? switch (_mode) {
+            _SplitMode.equal => true,
+            _SplitMode.amount => () {
+              final share = parsePlanningMoney(_share.text, _currency);
+              return share != null && share <= _amountMinor!;
+            }(),
+            _SplitMode.percent => _pctValue != null,
+          }
+          : (_equal || (_shareMinor != null && _shareMinor! <= _amountMinor!)));
 
   @override
   Widget build(BuildContext context) {
@@ -554,13 +768,24 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
             : (_tried && _amount.text.trim().isEmpty
                 ? 'Enter an amount'
                 : null);
+    final byAmount =
+        widget.r6 && widget.splitOn ? _mode == _SplitMode.amount : !_equal;
+    final typedShare = parsePlanningMoney(_share.text, _currency);
     final shareError =
-        !_equal &&
+        byAmount &&
                 _tried &&
-                (_shareMinor == null ||
-                    (_amountMinor != null && _shareMinor! > _amountMinor!))
+                (typedShare == null ||
+                    (_amountMinor != null && typedShare > _amountMinor!))
             ? 'Enter their share, up to the amount'
             : null;
+    final pctError =
+        _pctInvalid || (_tried && _mode == _SplitMode.percent && _pctValue == null)
+            ? 'Enter a percentage from 0 to 100'
+            : null;
+    final pctShare =
+        _pctValue == null || _amountMinor == null
+            ? null
+            : planningSplitShare(amountMinor: _amountMinor, pct: _pctValue);
     // Compact fields, with room for an error line only while there is one.
     double? height(String? error) =>
         error == null ? FormTokens.compactFieldHeight : null;
@@ -571,6 +796,8 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
         BottomSheetHeader(
             actionLabel: 'Save',
           title: widget.item == null ? 'Add expense' : 'Edit expense',
+          // A percentage over 100 keeps the sheet open (_valid); a null
+          // onPressed would close it.
           onPressed: _submit,
         ),
         if (_saving) const LinearProgressIndicator(),
@@ -611,16 +838,10 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                   onChanged: (_) => setState(() {}),
                   suffixIcon: Padding(
                     padding: const EdgeInsets.only(right: Spacing.sm),
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: _currency,
-                        items: [
-                          for (final c in currencies)
-                            DropdownMenuItem(value: c, child: Text(c)),
-                        ],
-                        onChanged:
-                            (c) => setState(() => _currency = c ?? _currency),
-                      ),
+                    child: GlassSelect<String>(
+                      value: _currency,
+                      items: [for (final c in currencies) (c, c)],
+                      onChanged: (c) => setState(() => _currency = c),
                     ),
                   ),
                 ),
@@ -650,11 +871,17 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     final d = await pickPlanningDate(
                       context,
                       initial: _due,
-                      onChanged: (d) => setState(() => _due = d),
+                      onChanged: widget.r6 ? _setDue : (d) => setState(() => _due = d),
                     );
-                    if (mounted) setState(() => _due = d);
+                    if (!mounted) return;
+                    if (widget.r6) {
+                      _setDue(d);
+                    } else {
+                      setState(() => _due = d);
+                    }
                   },
                 ),
+                if (widget.r6) _repeatRow(scheme),
                 const Gap(Spacing.sm),
                 Text(
                   'Paid by',
@@ -685,7 +912,66 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     if (s.isNotEmpty) setState(() => _paidBy = s.first);
                   },
                 ),
-                if (widget.splitOn) ...[
+                if (widget.splitOn && widget.r6) ...[
+                  const Gap(Spacing.sm),
+                  GlassSelect<_SplitMode>(
+                    key: const ValueKey('expense-split-mode'),
+                    value: _mode,
+                    decoration: const InputDecoration(labelText: 'Split'),
+                    items: const [
+                      (_SplitMode.equal, 'Equal'),
+                      (_SplitMode.amount, 'An amount'),
+                      (_SplitMode.percent, 'A percentage'),
+                    ],
+                    onChanged: (m) => setState(() => _mode = m),
+                  ),
+                  if (_mode == _SplitMode.amount) ...[
+                    const Gap(Spacing.sm),
+                    AppTextFormField(
+                      controller: _share,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      textInputAction: TextInputAction.done,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                      ],
+                      label: "The other person's share",
+                      hintText: planningMoneyHint(_currency),
+                      labelColor: labelColor,
+                      helperText:
+                          shareError == null
+                              ? 'What the one who did not pay owes'
+                              : null,
+                      errorText: shareError,
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ],
+                  if (_mode == _SplitMode.percent) ...[
+                    const Gap(Spacing.sm),
+                    AppTextFormField(
+                      key: const ValueKey('expense-split-pct'),
+                      controller: _pct,
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.done,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(3),
+                      ],
+                      label: "The other person's share (%)",
+                      hintText: '50',
+                      labelColor: labelColor,
+                      suffixText: '%',
+                      helperText:
+                          pctError == null && pctShare != null
+                              ? '= ${formatPlanningMoney(pctShare, _currency)}'
+                              : null,
+                      errorText: pctError,
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ],
+                ],
+                if (widget.splitOn && !widget.r6) ...[
                   const Gap(Spacing.xs),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -727,6 +1013,9 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
     );
   }
 }
+
+/// How the other person's share is set (Round 6).
+enum _SplitMode { equal, amount, percent }
 
 /// A line of an Expenses block's totals: the app's InfoRowWidget, with the
 /// amount at the end, under Prices.

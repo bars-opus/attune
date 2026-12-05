@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 Future<bool?> showShareWinSheet(
   BuildContext context, {
   required String relationshipId,
+  String? initialTitle,
 }) => showModalBottomSheet<bool>(
   context: context,
   isScrollControlled: true,
@@ -15,21 +16,31 @@ Future<bool?> showShareWinSheet(
         padding: EdgeInsets.only(
           bottom: MediaQuery.viewInsetsOf(context).bottom,
         ),
-        child: ShareWinSheet(relationshipId: relationshipId),
+        child: ShareWinSheet(
+          relationshipId: relationshipId,
+          initialTitle: initialTitle,
+        ),
       ),
 );
 
 class ShareWinSheet extends ConsumerStatefulWidget {
-  const ShareWinSheet({super.key, required this.relationshipId});
+  const ShareWinSheet({
+    super.key,
+    required this.relationshipId,
+    this.initialTitle,
+  });
 
   final String relationshipId;
+
+  /// A title to start from (a goal reached in Planning); null starts empty.
+  final String? initialTitle;
 
   @override
   ConsumerState<ShareWinSheet> createState() => _ShareWinSheetState();
 }
 
 class _ShareWinSheetState extends ConsumerState<ShareWinSheet> {
-  final _title = TextEditingController();
+  late final _title = TextEditingController(text: widget.initialTitle);
   final _note = TextEditingController();
   bool _sending = false;
 

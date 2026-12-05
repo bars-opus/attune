@@ -4,6 +4,7 @@ import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/presentation/widgets/link_block_view.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -226,7 +227,7 @@ void main() {
 
     final block = find.byKey(const ValueKey('block-ln'));
     await tester.tap(find.descendant(
-        of: block, matching: find.byWidgetPredicate((w) => w is PopupMenuButton && (w.tooltip ?? '').startsWith('Options for'))));
+        of: block, matching: find.byWidgetPredicate((w) => w is GlassMenuButton && (w.tooltip ?? '').startsWith('Options for'))));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Edit link'));
     await tester.pumpAndSettle();

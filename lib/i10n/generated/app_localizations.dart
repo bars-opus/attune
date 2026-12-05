@@ -11155,6 +11155,12 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get todos_undo;
 
+  /// Planning to-dos (Round 4 review M5): snackbar when a repeating to-do's tick was ignored because this occurrence was already done (by the partner); no Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Already done. It has moved on.'**
+  String get todos_alreadyDone;
+
   /// Planning to-dos (plan 2026-12-03 Task 8): under a list the server capped.
   ///
   /// In en, this message translates to:
@@ -11184,6 +11190,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{text}, bill overdue since {date}, in {plan}'**
   String todos_billOverdueSemantics(String text, String date, String plan);
+
+  /// Planning to-dos row actions (plan 2026-12-04): long-press and screen reader action that opens the plan the to-do is in.
+  ///
+  /// In en, this message translates to:
+  /// **'Open plan'**
+  String get todos_openPlan;
+
+  /// Planning to-dos row actions (plan 2026-12-04): long-press and screen reader action that opens the date wheel for the to-do's due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Change due date'**
+  String get todos_changeDue;
+
+  /// Planning to-dos row actions (plan 2026-12-04): long-press and screen reader action that clears the to-do's due date (the checklist's own wording).
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get todos_noDue;
+
+  /// Planning to-dos row actions (plan 2026-12-04): long-press and screen reader action that opens the choice of who the to-do is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to'**
+  String get todos_assignTo;
+
+  /// Planning to-dos row actions (Round 1 2026-12-04, Plan copy): long-press and screen reader action that opens the item details sheet (notes, steps, repeat, reminder, who and when).
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get todos_editDetails;
+
+  /// Planning to-dos row actions (plan 2026-12-04): Assign to choice: the to-do is yours.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get todos_assignMe;
+
+  /// Planning to-dos row actions (plan 2026-12-04): Assign to choice: the to-do has no owner.
+  ///
+  /// In en, this message translates to:
+  /// **'No one'**
+  String get todos_assignNoOne;
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): the tab after Overdue: to-dos ticked off in the last 30 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get todos_filterDone;
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): empty state of the Done tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing ticked off in the last 30 days.'**
+  String get todos_emptyDone;
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): under the Done list when the server capped it (100).
+  ///
+  /// In en, this message translates to:
+  /// **'Older ones stay in their plans.'**
+  String get todos_doneTruncated;
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): a ticked box's screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'{text}, done'**
+  String todos_done(String text);
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): on a Done row you ticked, before the date.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked by you'**
+  String get todos_tickedByYou;
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): on a Done row the partner ticked, before the date; the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked by {name}'**
+  String todos_tickedBy(String name);
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): on a Done row the partner ticked when their name is blank or only a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked by your partner'**
+  String get todos_tickedByPartner;
+
+  /// Planning to-dos Done tab (plan 2026-12-04-todos-done-tab-tick-sequence): snackbar after unticking a Done row (with Undo).
+  ///
+  /// In en, this message translates to:
+  /// **'Unticked'**
+  String get todos_unticked;
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): on a take-turns to-do that is the viewer's this time, in place of 'You'. Never a count.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get todos_yourTurn;
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): on a take-turns to-do that is the partner's this time; their first name (or the 'Your partner' fallback). Never a count.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s turn'**
+  String todos_partnerTurn(String name);
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): the tab of to-dos due today (the couple's, bills included).
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todos_filterToday;
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): the tab of to-dos due after today, grouped by day.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get todos_filterUpcoming;
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): the Today tab with nothing due today.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today'**
+  String get todos_emptyToday;
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): the Upcoming tab with nothing dated after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing coming up'**
+  String get todos_emptyUpcoming;
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): the line under the empty Today and Upcoming messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a to-do a due date and it shows here.'**
+  String get todos_emptyDatedDetail;
+
+  /// Planning to-dos (plan 2026-12-05-planning-workspace-round4): the Upcoming tab's header for to-dos due tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get todos_tomorrow;
 
   /// Settings > Notifications (plan 2026-12-03 Task 10): the Planning section's title.
   ///

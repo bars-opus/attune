@@ -4,6 +4,8 @@ import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/notes/note_section.dart';
+import 'package:attune/core/notes/note_sections.dart';
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
@@ -11,22 +13,24 @@ import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'dart:async';
 import 'package:gap/gap.dart';
-import 'package:attune/core/widgets/feedback/export_extensions.dart';
 
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/buttons/app_fab.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/core/widgets/buttons/app_button.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../data/planning_error.dart';
 import '../../data/planning_models.dart';
 import '../../domain/code_point_limit.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
+import '../planning_workspace_flag.dart';
 import '../widgets/category_editor_sheet.dart';
+import '../widgets/date_surprise_sheet.dart';
+import '../widgets/planning_entry_actions.dart';
 import '../widgets/planning_skeletons.dart';
 import 'planning_entry_screen.dart';
 import 'package:attune/core/ui/text/large_text.dart';
@@ -208,6 +212,9 @@ class _PlanningCategoryScreenState
   @override
   Widget build(BuildContext context) {
     final open = ref.watch(planningEntriesProvider(_open));
+    // Round 7: the ideas bank is the card above, never a plan row.
+    final r7 = ref.watch(planningWorkspaceR7OnProvider);
+    final dateNights = r7 && _category.seedKey == 'date_nights';
     return Scaffold(
       appBar: CircleAppBar(
         centerTitle: false,
@@ -278,7 +285,11 @@ class _PlanningCategoryScreenState
               onRetry: () => ref.invalidate(planningEntriesProvider(_open)),
             ),
         data:
-            (s) => RefreshIndicator(
+            (s) => AnimatedKeyedTravel(
+              // A pinned plan glides up into Pinned, an unpinned one back
+              // down among its dates.
+              decorate: NoteSection.rowInFlight,
+              child: RefreshIndicator(
               onRefresh:
                   () => ref.refresh(planningEntriesProvider(_open).future),
               child: NotificationListener<ScrollNotification>(
@@ -292,15 +303,28 @@ class _PlanningCategoryScreenState
                   }
                   return false;
                 },
-                child: ListView(
+                child: CustomScrollView(
+                  slivers: [
+                    SliverPadding(
                   padding: AppContentWidth.padded(
                     context,
                     const EdgeInsets.only(bottom: Spacing.xxl * 2),
                   ),
-                  children: [
-                    if (s.entries.isEmpty && s.pinned.isEmpty)
+                  sliver: SliverMainAxisGroup(
+                  slivers: [
+                    if (dateNights)
+                      SliverToBoxAdapter(
+                        child: _DateNightsHeader(
+                          relationshipId: widget.relationshipId,
+                          category: _category,
+                          onOpen: _openEntry,
+                        ),
+                      ),
+                    ..._entryTiles(s, _open, _openEntry, hideBank: r7, empty: [
+                    if ([...s.entries, ...s.pinned].every((e) => r7 && e.isDateBank))
                       // The app's empty state, centred in the screen.
                       ConstrainedBox(
+                        key: const ValueKey('planning-empty'),
                         // Spec 1 W10a: at large text the empty state stays
                         // centred in the same height while it fits, and
                         // takes the height it needs (scrolling with the
@@ -330,14 +354,17 @@ class _PlanningCategoryScreenState
                           ),
                         ),
                       ),
-                    ..._entryTiles(s, _open, _openEntry),
+                    ]),
                     if (s.loadingMore)
-                      const Padding(
+                      const SliverToBoxAdapter(
+                        child: Padding(
                         padding: Spacing.allMd,
                         child: Center(child: CircularProgressIndicator()),
                       ),
+                      ),
                     if (s.loadMoreFailed)
-                      TextButton(
+                      SliverToBoxAdapter(
+                        child: TextButton(
                         onPressed:
                             () =>
                                 ref
@@ -347,9 +374,14 @@ class _PlanningCategoryScreenState
                                     .loadMore(),
                         child: const Text('Could not load more. Try again'),
                       ),
+                      ),
+                  ],
+                ),
+                    ),
                   ],
                 ),
               ),
+            ),
             ),
       ),
     );
@@ -363,7 +395,10 @@ class _ClosedEntriesScreen extends ConsumerWidget {
   final void Function(String) onOpen;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Round 7 (final review M4): the ideas bank is never a finished plan.
+    final r7 = ref.watch(planningWorkspaceR7OnProvider);
+    return Scaffold(
     appBar: CircleAppBar(title: const Text('Done & archived')),
     body: ref
         .watch(planningEntriesProvider(args))
@@ -376,37 +411,63 @@ class _ClosedEntriesScreen extends ConsumerWidget {
                 onRetry: () => ref.invalidate(planningEntriesProvider(args)),
               ),
           data:
-              (s) => ListView(
+              (s) => AnimatedKeyedTravel(
+                decorate: NoteSection.rowInFlight,
+                child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
                 padding: AppContentWidth.padded(
                   context,
                   const EdgeInsets.only(bottom: Spacing.xxl),
                 ),
-                children: [
-                  if (s.entries.isEmpty && s.pinned.isEmpty)
+                sliver: SliverMainAxisGroup(
+                slivers: [
+                  ..._entryTiles(s, args, onOpen, hideBank: r7, empty: [
+                  if ([...s.entries, ...s.pinned].every((e) => r7 && e.isDateBank))
                     const Padding(
+                      key: ValueKey('planning-empty'),
                       padding: Spacing.allMd,
                       child: Center(child: Text('Nothing finished yet')),
                     ),
-                  ..._entryTiles(s, args, onOpen),
+                  ]),
                 ],
+              ),
+                  ),
+                ],
+              ),
               ),
         ),
   );
+  }
 }
 
 /// Pinned first, then Today, Yesterday, Previous 7 Days and so on — each a
-/// titled card of rows, laid out like the Settings screen's sections.
+/// titled card of rows, laid out like the Settings screen's sections; or
+/// [empty] when there are none.
+///
+/// Slivers: the empty state (opening as the last plan closes), then the
+/// sections, lazily (NoteSectionsSliver: only those on screen are built).
+/// Each section animates its rows: a deleted plan closes up (its section
+/// too, when it was the last), Undo opens it again in place, and with the
+/// screen's AnimatedKeyedTravel a pinned plan glides up into Pinned.
 List<Widget> _entryTiles(
   PlanningEntriesState s,
   PlanningEntriesArgs args,
-  void Function(String) onOpen,
-) {
+  void Function(String) onOpen, {
+  List<Widget> empty = const [],
+  bool hideBank = false,
+}) {
   final now = DateTime.now();
-  Widget section(String title, List<PlanningEntrySummary> entries) => NoteSection(
+  List<PlanningEntrySummary> shown(List<PlanningEntrySummary> list) =>
+      hideBank ? [for (final e in list) if (!e.isDateBank) e] : list;
+  final pinned = shown(s.pinned);
+  final entries = shown(s.entries);
+  NoteSectionRows section(String title, List<PlanningEntrySummary> entries) => (
     title: title,
-    children: [
+    rows: [
       for (var i = 0; i < entries.length; i++)
         _EntryTile(
+          key: ValueKey('plan-${entries[i].id}'),
           entry: entries[i],
           args: args,
           now: now,
@@ -416,20 +477,23 @@ List<Widget> _entryTiles(
     ],
   );
   return [
-    if (s.pinned.isNotEmpty) section('Pinned', s.pinned),
-    for (final g in planningDateSections(s.entries, now))
-      section(g.title, g.entries),
+    SliverToBoxAdapter(child: AnimatedKeyedColumn(children: empty)),
+    NoteSectionsSliver(
+      sections: [
+        if (pinned.isNotEmpty) section('Pinned', pinned),
+        for (final g in planningDateSections(entries, now))
+          section(g.title, g.entries),
+      ],
+    ),
   ];
 }
 
-enum _EntryAction { pin, delete }
-
-/// One plan in a category. Swipe RIGHT deletes (with Undo); swipe LEFT pins
-/// or unpins and leaves the plan on screen. Long-press and screen-reader
-/// actions offer the same two choices, since swipes are neither
-/// discoverable nor available to assistive technology.
+/// One plan in a category. Its hidden actions (swipe, long-press and
+/// screen-reader Pin/Unpin and Delete with Undo) are the ones Recent shares:
+/// PlanningEntryActions.
 class _EntryTile extends ConsumerWidget {
   const _EntryTile({
+    super.key,
     required this.entry,
     required this.args,
     required this.now,
@@ -444,107 +508,6 @@ class _EntryTile extends ConsumerWidget {
   final bool last;
   final VoidCallback onTap;
 
-  String get _pinLabel => entry.pinned ? 'Unpin' : 'Pin';
-
-  Future<void> _togglePin(BuildContext context, WidgetRef ref) async {
-    final ctl = ref.read(planningEntriesProvider(args).notifier);
-    // The screen's context: this row can leave the list while we wait.
-    final host = Navigator.of(context).context;
-    try {
-      await ctl.togglePin(entry);
-    } catch (e) {
-      host.showErrorSnackbar(planningErrorMessage(mapPlanningError(e)));
-    }
-  }
-
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final ctl = ref.read(planningEntriesProvider(args).notifier);
-    // The screen's context: this row leaves the list as soon as it's deleted.
-    final host = Navigator.of(context).context;
-    try {
-      await ctl.delete(entry);
-    } catch (e) {
-      host.showErrorSnackbar(planningErrorMessage(mapPlanningError(e)));
-      return;
-    }
-    host.showInfoSnackbar(
-      'Deleted ${entry.title}',
-      actionLabel: 'Undo',
-      onAction: () async {
-        try {
-          await ctl.restore(entry.id);
-        } catch (e) {
-          host.showErrorSnackbar(planningErrorMessage(mapPlanningError(e)));
-        }
-      },
-    );
-  }
-
-  Future<void> _menu(BuildContext context, WidgetRef ref) async {
-    final action = await showModalBottomSheet<_EntryAction>(
-      context: context,
-      showDragHandle: true,
-      builder:
-          (c) => SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ListTile(
-                  leading: Icon(
-                    entry.pinned
-                        ? Icons.push_pin_outlined
-                        : Icons.push_pin_rounded,
-                  ),
-                  title: Text(_pinLabel),
-                  onTap: () => Navigator.pop(c, _EntryAction.pin),
-                ),
-                ListTile(
-                  leading: Icon(
-                    Icons.delete_outline_rounded,
-                    color: Theme.of(c).colorScheme.error,
-                  ),
-                  title: const Text('Delete'),
-                  onTap: () => Navigator.pop(c, _EntryAction.delete),
-                ),
-              ],
-            ),
-          ),
-    );
-    if (!context.mounted || action == null) return;
-    switch (action) {
-      case _EntryAction.pin:
-        await _togglePin(context, ref);
-      case _EntryAction.delete:
-        await _delete(context, ref);
-    }
-  }
-
-  Widget _swipeBackground(BuildContext context, {required bool delete}) {
-    final scheme = Theme.of(context).colorScheme;
-    final bg = delete ? scheme.errorContainer : scheme.primaryContainer;
-    final fg = delete ? scheme.onErrorContainer : scheme.onPrimaryContainer;
-    return Container(
-      padding: Spacing.horizontalMd,
-      color: bg,
-      alignment: delete ? Alignment.centerLeft : Alignment.centerRight,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            delete
-                ? Icons.delete_outline_rounded
-                : (entry.pinned
-                    ? Icons.push_pin_outlined
-                    : Icons.push_pin_rounded),
-            color: fg,
-          ),
-          const Gap(Spacing.xs),
-          Text(delete ? 'Delete' : _pinLabel, style: TextStyle(color: fg)),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final parts = [
@@ -554,33 +517,14 @@ class _EntryTile extends ConsumerWidget {
       if (entry.checklistTotal > 0)
         '${entry.checklistDone} of ${entry.checklistTotal} done',
     ];
-    return Dismissible(
-      key: ValueKey('entry-${entry.id}'),
-      background: _swipeBackground(context, delete: true), // swipe right
-      secondaryBackground: _swipeBackground(
-        context,
-        delete: false,
-      ), // swipe left
-      confirmDismiss: (direction) async {
-        if (direction == DismissDirection.endToStart) {
-          await _togglePin(context, ref);
-          return false; // pinning keeps the plan on screen
-        }
-        // The delete takes the plan off the list itself (and puts it back if
-        // it fails), so the swipe never leaves a dismissed widget behind.
-        await _delete(context, ref);
-        return false;
-      },
-      child: Semantics(
-        customSemanticsActions: {
-          CustomSemanticsAction(label: _pinLabel):
-              () => _togglePin(context, ref),
-          const CustomSemanticsAction(label: 'Delete'):
-              () => _delete(context, ref),
-        },
-        child: GestureDetector(
-          onLongPress: () => _menu(context, ref),
-          child: InfoRowWidget(
+    // Held here, not read at Undo: the row has left the list by then.
+    final ctl = ref.read(planningEntriesProvider(args).notifier);
+    return PlanningEntryActions(
+      entry: entry,
+      onTogglePin: () => ctl.togglePin(entry),
+      onDelete: () => ctl.delete(entry),
+      onRestore: () => ctl.restore(entry.id),
+      child: InfoRowWidget(
             // No leading icon: like Notes, the title and date carry the row.
             leadingWidget: const SizedBox.shrink(),
             avatarRadius: 0,
@@ -604,8 +548,6 @@ class _EntryTile extends ConsumerWidget {
               onTap();
             },
           ),
-        ),
-      ),
     );
   }
 }
@@ -648,7 +590,7 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      BottomSheetHeader(title: 'New plan', actionLabel: 'Save', onPressed: _save),
+      BottomSheetHeader(title: 'New plan', actionLabel: 'Save', onPressed: _save, pillAction: true),
       AppTextFormField(
         controller: _title,
         dictation: true,
@@ -683,4 +625,258 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
       ),
     ],
   );
+}
+
+
+/// Round 7, Date nights: the ideas card (private likes, Surprise us, See
+/// ideas) and the way into past date nights. No counts anywhere.
+class _DateNightsHeader extends ConsumerWidget {
+  const _DateNightsHeader({
+    required this.relationshipId,
+    required this.category,
+    required this.onOpen,
+  });
+  final String relationshipId;
+  final PlanningCategory category;
+  final void Function(String) onOpen;
+
+  PlanningDateNightsArgs get _args =>
+      (relationshipId: relationshipId, categoryId: category.id);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Spacing.md,
+        vertical: Spacing.sm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _DateIdeasCard(
+            relationshipId: relationshipId,
+            category: category,
+            onOpen: onOpen,
+          ),
+          const Gap(Spacing.sm),
+          CardInkWell(
+            margin: EdgeInsets.zero,
+            child: InfoRowWidget(
+              key: const ValueKey('planning-date-log-row'),
+              icon: Icons.history_rounded,
+              showAvatar: false,
+              iconSize: 20,
+              iconColor: Theme.of(context).colorScheme.primary,
+              title: 'Past date nights',
+              subtitle: '',
+              padding: const EdgeInsets.symmetric(
+                horizontal: Spacing.md,
+                vertical: Spacing.xs,
+              ),
+              showDivider: false,
+              showTrailingArrow: true,
+              onTap:
+                  () => Navigator.of(context).push(
+                    planningRoute(_DateLogScreen(args: _args, onOpen: onOpen)),
+                  ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DateIdeasCard extends ConsumerWidget {
+  const _DateIdeasCard({
+    required this.relationshipId,
+    required this.category,
+    required this.onOpen,
+  });
+  final String relationshipId;
+  final PlanningCategory category;
+  final void Function(String) onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final args = (relationshipId: relationshipId, categoryId: category.id);
+    final nights = ref.watch(planningDateNightsProvider(args));
+    if (nights.isLoading && !nights.hasValue) {
+      return const PlanningRowsCardSkeleton(
+        rows: [0.4, 0.8],
+        label: 'Loading date ideas',
+      );
+    }
+    final data = nights.valueOrNull;
+    final hasMatches = data?.hasMatches ?? false;
+    return CardInkWell(
+      key: const ValueKey('planning-date-ideas-card'),
+      margin: EdgeInsets.zero,
+      padding: Spacing.allMd,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text('Date ideas', style: theme.textTheme.titleMedium),
+          ),
+          const Gap(Spacing.xs),
+          Text(
+            'Like ideas privately. Only the ones you both like show as matches.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          if (data == null)
+            // A quiet retry; the plans below still show.
+            TextButton(
+              onPressed: () => ref.invalidate(planningDateNightsProvider(args)),
+              child: const Text('Could not load ideas. Try again'),
+            )
+          else ...[
+            const Gap(Spacing.md),
+            Wrap(
+              spacing: Spacing.sm,
+              runSpacing: Spacing.sm,
+              children: [
+                AppButton(
+                  label: 'Surprise us',
+                  iconData: Icons.casino_outlined,
+                  onPressed:
+                      hasMatches
+                          ? () => showDateSurpriseSheet(
+                            context,
+                            ref,
+                            relationshipId: relationshipId,
+                            categoryId: category.id,
+                            categoryName: category.name,
+                          )
+                          : null,
+                ),
+                AppButton(
+                  label: 'See ideas',
+                  variant: ButtonVariant.outline,
+                  onPressed: () => onOpen(data.ideasEntryId),
+                ),
+              ],
+            ),
+            if (!hasMatches) ...[
+              const Gap(Spacing.sm),
+              Text(
+                'When you both like an idea, Surprise us can pick one.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.outline,
+                ),
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Past date nights, newest first, paged as the list scrolls. A row opens
+/// its plan. No counts, no totals.
+class _DateLogScreen extends ConsumerWidget {
+  const _DateLogScreen({required this.args, required this.onOpen});
+  final PlanningDateNightsArgs args;
+  final void Function(String) onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final log = ref.watch(planningDateLogProvider(args));
+    return Scaffold(
+      appBar: CircleAppBar(title: const Text('Past date nights')),
+      body: log.when(
+        skipLoadingOnReload: true,
+        loading: () => const PlanningEntriesSkeleton(label: 'Loading'),
+        error:
+            (e, _) => PlanningErrorState(
+              error: e,
+              onRetry: () => ref.invalidate(planningDateLogProvider(args)),
+            ),
+        data: (s) {
+          if (s.rows.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: Spacing.allMd,
+                child: Text(
+                  "Date nights you've had will show here.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: scheme.outline),
+                ),
+              ),
+            );
+          }
+          final ctl = ref.read(planningDateLogProvider(args).notifier);
+          final tail = s.hasMore || s.loadMoreFailed ? 1 : 0;
+          return ListView.builder(
+            padding: AppContentWidth.padded(
+              context,
+              const EdgeInsets.fromLTRB(
+                Spacing.md,
+                Spacing.sm,
+                Spacing.md,
+                Spacing.xxl,
+              ),
+            ),
+            itemCount: s.rows.length + tail,
+            itemBuilder: (context, i) {
+              if (i == s.rows.length) {
+                if (s.loadMoreFailed) {
+                  return TextButton(
+                    onPressed: ctl.loadMore,
+                    child: const Text('Could not load more. Try again'),
+                  );
+                }
+                // The end of the list is on screen: fetch the next page.
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => ctl.loadMore(),
+                );
+                return const Padding(
+                  padding: Spacing.allMd,
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              final r = s.rows[i];
+              final loved = r.loved?.trim();
+              return InfoRowWidget(
+                key: ValueKey('date-log-${r.entryId}'),
+                leadingWidget: const SizedBox.shrink(),
+                avatarRadius: 0,
+                iconSize: 0,
+                padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
+                title: r.title,
+                subtitle: MyDateFormat.join([
+                  formatPlanningRange(r.dateStart, r.dateEnd),
+                  r.placeName ?? '',
+                ]),
+                titleMaxLines: 2,
+                subTitleMaxLines: 2,
+                showDivider: i < s.rows.length - 1,
+                disableTrailing: true,
+                bottomWidget:
+                    loved == null || loved.isEmpty
+                        ? null
+                        : Text(
+                          loved,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                onTap: () => onOpen(r.entryId),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
 }

@@ -7,6 +7,7 @@ import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/cupertino.dart' show CupertinoDatePicker;
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -197,7 +198,7 @@ void main() {
     // Paid by's type, shown as its picker's value.
     expect(
       find.descendant(
-        of: find.byType(DropdownButton<PlanningColumnType>),
+        of: find.byType(GlassSelect<PlanningColumnType>),
         matching: find.text('Person'),
       ),
       findsOneWidget,

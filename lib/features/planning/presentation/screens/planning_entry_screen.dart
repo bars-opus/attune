@@ -26,6 +26,7 @@ import '../widgets/checklist_block_view.dart';
 import '../widgets/countdown_block_view.dart';
 import '../widgets/date_poll_block_view.dart';
 import '../widgets/dual_clock_block_view.dart';
+import '../widgets/goal_reached_card.dart';
 import '../widgets/progress_block_view.dart';
 import '../widgets/date_block_view.dart';
 import '../widgets/expenses_block_view.dart';
@@ -34,16 +35,23 @@ import '../widgets/link_block_view.dart';
 import '../widgets/photo_block_view.dart';
 import '../widgets/place_block_view.dart';
 import '../widgets/table_block_view.dart';
+import '../widgets/pick_list_block_view.dart';
+import '../widgets/planning_block_picker.dart';
+import '../widgets/wishlist_block_view.dart';
 import '../widgets/inline_text_block.dart';
 import '../widgets/planning_block_motion.dart';
 import '../widgets/planning_doc_scope.dart';
 import '../widgets/planning_ribbon.dart';
+import '../widgets/planning_snooze_sheet.dart';
+import '../widgets/conflict_sheet.dart';
+import '../planning_workspace_flag.dart';
+import '../../domain/planning_todos.dart' show planningFirstName;
 import '../../domain/delta_sanitizer.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
-enum _EntryMenu { done, reopen, putAway, next, splitOn, splitOff }
+enum _EntryMenu { done, reopen, putAway, next, splitOn, splitOff, activity }
 
-enum _BlockMenu { edit, up, down, delete }
+enum _BlockMenu { edit, kind, checkin, up, down, delete }
 
 /// Shown as part of the note rather than in a card: text always, and a
 /// content block once it holds something.
@@ -69,10 +77,15 @@ class PlanningEntryScreen extends ConsumerStatefulWidget {
     this.categoryId,
     this.categoryName,
     this.highlightItemId,
+    this.offerSnooze = false,
   });
   final String relationshipId;
   final String entryId;
   final bool openEditor;
+
+  /// Opened from a single-item reminder push (Round 1): "Remind me again"
+  /// is offered once, if [highlightItemId] is still open.
+  final bool offerSnooze;
 
   /// Opened at a checklist item (a To-dos row, a reminder): the page
   /// scrolls to it and tints it for a moment.
@@ -90,9 +103,115 @@ class PlanningEntryScreen extends ConsumerStatefulWidget {
 class _PlanningEntryScreenState extends ConsumerState<PlanningEntryScreen> {
   final _doc = PlanningDocController();
 
+  /// "Remind me again", once: when opened from a reminder push at an item
+  /// that is still open, with the round's flag on.
+  void _listenForSnooze() {
+    final id = widget.highlightItemId;
+    if (!widget.offerSnooze || id == null) return;
+    var offered = false;
+    ref.listenManual(
+      planningEntryProvider((relationshipId: widget.relationshipId, entryId: widget.entryId)),
+      (_, next) {
+        final d = next.valueOrNull;
+        if (offered || d == null) return;
+        offered = true;
+        final open = d.blocks.any((b) => b.items.any((i) => i.id == id && !i.isChecked));
+        if (!open) return;
+        WidgetsBinding.instance.addPostFrameCallback((_) => _offerSnooze(id));
+      },
+      fireImmediately: true,
+    );
+  }
+
+  Future<void> _offerSnooze(String itemId) async {
+    // The round's flag may still be loading on a cold start from the push.
+    final on = await ref.read(planningWorkspaceR1Provider.future).catchError((_) => false);
+    if (!on || !mounted) return;
+    final until = await showPlanningSnoozeSheet(context);
+    if (until == null || !mounted) return;
+    try {
+      await ref
+          .read(planningEntryProvider((relationshipId: widget.relationshipId, entryId: widget.entryId)).notifier)
+          .snoozeReminder(itemId, until);
+      if (mounted) context.showInfoSnackbar("We'll remind you again.");
+    } catch (e) {
+      if (mounted) showPlanningError(context, e);
+    }
+  }
+
+  /// The partner's first name in this plan, or "your partner".
+  String _partner({bool capital = false}) {
+    final args = (relationshipId: widget.relationshipId, entryId: widget.entryId);
+    final d = ref.read(planningEntryProvider(args)).valueOrNull;
+    final me = ref.read(planningCurrentUserIdProvider);
+    final name = planningFirstName(d?.members.where((m) => m.id != me).firstOrNull?.displayName);
+    return name ?? (capital ? 'Your partner' : 'your partner');
+  }
+
+  bool _askingConflict = false;
+
+  /// Offline edits the partner beat to the server (Round 1): asked one at a
+  /// time while this plan is open, or when it is next opened.
+  void _listenForConflicts() {
+    ref.listenManual(
+      planningItemConflictsProvider.select((m) => m[widget.entryId] ?? const <PlanningItemConflict>[]),
+      (_, list) {
+        if (list.isEmpty || _askingConflict) return;
+        WidgetsBinding.instance.addPostFrameCallback((_) => _askConflict(list.first));
+      },
+      fireImmediately: true,
+    );
+    // Told once, by whichever plan is open next (the replay may have run
+    // from Planning's home or To-dos): shown when the plan has loaded, so the
+    // partner's name is known.
+    ref.listenManual(planningOfflineRemovedProvider, (_, __) => _tellRemoved(), fireImmediately: true);
+    ref.listenManual(
+      planningEntryProvider((relationshipId: widget.relationshipId, entryId: widget.entryId)),
+      (_, __) => _tellRemoved(),
+    );
+  }
+
+  void _tellRemoved() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || ref.read(planningOfflineRemovedProvider) == 0) return;
+      final args = (relationshipId: widget.relationshipId, entryId: widget.entryId);
+      if (!ref.read(planningEntryProvider(args)).hasValue) return;
+      ref.read(planningOfflineRemovedProvider.notifier).state = 0;
+      context.showInfoSnackbar('Something you changed offline was removed by ${_partner()}.');
+    });
+  }
+
+  Future<void> _askConflict(PlanningItemConflict c) async {
+    if (!mounted || _askingConflict) return;
+    _askingConflict = true;
+    final choice = await showConflictSheet(
+      context,
+      title: '${_partner(capital: true)} changed this too',
+      theirs: c.theirs.text,
+      mine: c.mine.text,
+      offerCopy: false,
+    );
+    _askingConflict = false;
+    if (!mounted || choice == null) return; // put away: asked again next time
+    final args = (relationshipId: widget.relationshipId, entryId: widget.entryId);
+    final conflicts = ref.read(planningItemConflictsProvider.notifier);
+    if (choice == ConflictChoice.keepMine) {
+      try {
+        await conflicts.keepMine(c);
+      } catch (e) {
+        if (mounted) showPlanningError(context, e);
+      }
+    } else {
+      conflicts.useTheirs(c);
+    }
+    if (mounted) ref.invalidate(planningEntryProvider(args));
+  }
+
   @override
   void initState() {
     super.initState();
+    _listenForSnooze();
+    _listenForConflicts();
     // Loading the plan marked it seen on the server, so the dots that
     // pointed here (Recent, and the category on Planning's home and on
     // Conversations) refetch once — after this frame, never mid-build. The
@@ -202,6 +321,14 @@ class _EntryBody extends ConsumerWidget {
 
   PlanningEntryArgs get _args => (relationshipId: relationshipId, entryId: entryId);
 
+  /// The partner's first name for the activity row ("your partner" when
+  /// unknown, blank or a phone number).
+  String _partnerFirst(WidgetRef ref, PlanningEntryDetail d) {
+    final me = ref.read(planningCurrentUserIdProvider);
+    final partner = d.members.where((m) => m.id != me).firstOrNull;
+    return planningFirstName(partner?.displayName) ?? 'your partner';
+  }
+
   Future<void> _guard(BuildContext context, Future<void> Function() f) async {
     try {
       await f();
@@ -230,6 +357,9 @@ class _EntryBody extends ConsumerWidget {
         await _guard(context, () => ctl.setSplit(true));
       case _EntryMenu.splitOff:
         await _guard(context, () => ctl.setSplit(false));
+      case _EntryMenu.activity:
+        // Ticked = told; a tap flips it (muted on the server per person).
+        await _guard(context, () => ctl.setActivityMuted(!d.activityMuted));
       case _EntryMenu.next:
         await _guard(context, () async {
           final copy = await ref
@@ -313,9 +443,36 @@ class _EntryBody extends ConsumerWidget {
       final place = await showPlanningPlacePicker(context);
       if (place == null || !context.mounted) return;
       payload = place.toJson();
-    } else if (type == PlanningBlockType.progress) {
-      payload = await _askProgressKind(context);
+    } else if (type == PlanningBlockType.pickList) {
+      // Round 6: "What are you choosing?" — names (Baby) or ideas.
+      final kind = await pickPlanningLink(
+        context,
+        title: 'What are you choosing?',
+        current: null,
+        options: const [
+          PlanningLinkOption(id: 'names', title: 'Names', subtitle: 'Hearts stay private until you both love one', icon: Icons.child_care_rounded),
+          PlanningLinkOption(id: 'ideas', title: 'Ideas', subtitle: 'Likes stay private until you both like one', icon: Icons.lightbulb_outline_rounded),
+        ],
+      );
+      if (kind == null || !context.mounted) return;
+      payload = {'title': kind == 'names' ? 'Names we like' : 'Ideas', 'kind': kind};
+    }
+    int? perWeek;
+    if (type == PlanningBlockType.progress) {
+      final r5 = await ref.read(planningWorkspaceR5Provider.future).catchError((_) => false);
+      if (!context.mounted) return;
+      payload = await _askProgressKind(context, r5: r5);
       if (payload == null || !context.mounted) return;
+      // Round 5: a new habit asks how many times a week before it is added;
+      // cancelling adds nothing.
+      if (payload['mode'] == 'habit') {
+        perWeek = await askPlanningTimesAWeek(context);
+        if (perWeek == null || !context.mounted) return;
+      }
+    }
+    // A habit's weekly number, once the goal exists.
+    Future<void> setPerWeek(PlanningBlock added) async {
+      if (perWeek != null) await ctl.setTarget(added, perWeek, null);
     }
     await _guard(context, () async {
       final blocks = ref.read(planningEntryProvider(_args)).valueOrNull?.blocks ?? const [];
@@ -336,6 +493,7 @@ class _EntryBody extends ConsumerWidget {
                   payload: payload,
                 )
                 : await ctl.addBlock(type, payload: payload, afterId: active.blockId);
+        await setPerWeek(added);
         if (type == PlanningBlockType.text) doc.focusWhenShown(added.id);
         return;
       }
@@ -345,11 +503,21 @@ class _EntryBody extends ConsumerWidget {
       // Added at the end, possibly far below: scroll there so it is built
       // and its entrance is seen.
       if (after == null || after == blocks.last.id) doc.revealEnd();
+      await setPerWeek(added);
       if (type == PlanningBlockType.text) doc.focusWhenShown(added.id);
     });
   }
 
-  static Future<Map<String, dynamic>?> _askProgressKind(BuildContext context) =>
+  /// Round 5 on: the four kinds in the app's picker. Off: the earlier sheet.
+  static Future<Map<String, dynamic>?> _askProgressKind(BuildContext context, {required bool r5}) async {
+    if (r5) {
+      final kind = await askPlanningGoalKind(context);
+      return kind == null ? null : planningGoalKindPayload(kind);
+    }
+    return _askProgressKindR4(context);
+  }
+
+  static Future<Map<String, dynamic>?> _askProgressKindR4(BuildContext context) =>
       showModalBottomSheet<Map<String, dynamic>>(
         context: context,
         showDragHandle: true,
@@ -388,6 +556,8 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.checklist,
     PlanningBlockType.photo,
     PlanningBlockType.link, // beside its address, so its preview spans the note
+    PlanningBlockType.wishlist,
+    PlanningBlockType.pickList,
   };
 
   /// Whether [b] places its own options menu, so its body takes the full width.
@@ -419,8 +589,15 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.budget => BudgetBlockView(args: _args, block: b, defaultCurrency: d.entry.currency),
     PlanningBlockType.datePoll => DatePollBlockView(args: _args, block: b, members: d.members),
     PlanningBlockType.countdown => CountdownBlockView(args: _args, block: b, detail: d),
-    PlanningBlockType.progress => ProgressBlockView(args: _args, block: b, defaultCurrency: d.entry.currency),
+    PlanningBlockType.progress => ProgressBlockView(
+      args: _args,
+      block: b,
+      defaultCurrency: d.entry.currency,
+      members: d.members,
+    ),
     PlanningBlockType.dualClock => DualClockBlockView(args: _args, block: b),
+    PlanningBlockType.wishlist => WishlistBlockView(args: _args, block: b, detail: d, menu: menu),
+    PlanningBlockType.pickList => PickListBlockView(args: _args, block: b, detail: d, menu: menu),
     PlanningBlockType.unsupported => const Padding(
       padding: EdgeInsets.symmetric(vertical: Spacing.sm),
       child: Text('This block needs a newer version of Attune.'),
@@ -450,6 +627,7 @@ class _EntryBody extends ConsumerWidget {
               titleId == null || titleName == null ? null : PlanningCategoryTitle(categoryId: titleId, name: titleName),
           actions: [
             if (async.valueOrNull case final d?)
+              if (d.entry.isDateBank && ref.watch(planningWorkspaceR7OnProvider) case final bank)
               GlassMenuButton<_EntryMenu>(
                 tooltip: 'Plan options',
                 circleIcon: Icons.more_vert, // vertical in app bars, on every platform
@@ -458,19 +636,29 @@ class _EntryBody extends ConsumerWidget {
                 onSelected: (m) => _menu(context, ref, d, m),
                 itemBuilder:
                     (_) => [
-                      if (!d.entry.isTemplate && d.entry.status == 'active')
+                      // Round 7: the Date nights ideas bank is never done,
+                      // put away or repeated; it is the couple's list.
+                      if (!d.entry.isTemplate && !bank && d.entry.status == 'active')
                         const GlassMenuItem(value: _EntryMenu.done, label: 'Mark done'),
-                      if (!d.entry.isTemplate && d.entry.status != 'active')
+                      if (!d.entry.isTemplate && !bank && d.entry.status != 'active')
                         const GlassMenuItem(value: _EntryMenu.reopen, label: 'Reopen'),
                       // Spec 7 (B9 (c)): archived quietly, no notice to anyone.
-                      if (!d.entry.isTemplate && d.entry.status != 'archived')
+                      if (!d.entry.isTemplate && !bank && d.entry.status != 'archived')
                         const GlassMenuItem(value: _EntryMenu.putAway, label: 'Put away gently'),
-                      if (!d.entry.isTemplate)
+                      if (!d.entry.isTemplate && !bank)
                         const GlassMenuItem(value: _EntryMenu.next, label: 'Start next one'),
                       if (!d.entry.isTemplate && d.entry.split == null)
                         const GlassMenuItem(value: _EntryMenu.splitOn, label: 'Split costs'),
                       if (!d.entry.isTemplate && d.entry.split != null)
                         const GlassMenuItem(value: _EntryMenu.splitOff, label: 'Stop splitting costs'),
+                      // Round 1: the partner's activity digest for this plan.
+                      if (!d.entry.isTemplate && ref.watch(planningWorkspaceOnProvider))
+                        GlassMenuItem(
+                          value: _EntryMenu.activity,
+                          label: 'Tell me when ${_partnerFirst(ref, d)} changes this plan',
+                          checked: !d.activityMuted,
+                          dividerAbove: true,
+                        ),
                     ],
               ),
           ],
@@ -502,7 +690,14 @@ class _EntryBody extends ConsumerWidget {
                       scrollController: doc.scroll,
                       buildDefaultDragHandles: false,
                       padding: AppContentWidth.padded(context, Spacing.horizontalMd),
-                      header: _Hero(detail: d, args: _args),
+                      header: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _Hero(detail: d, args: _args),
+                          // Round 5: a goal reached — petals once, then its card.
+                          GoalReachedHost(args: _args),
+                        ],
+                      ),
                       footer: const SizedBox(height: Spacing.xxl * 2),
                       itemCount: d.blocks.length,
                       onReorder:
@@ -516,12 +711,19 @@ class _EntryBody extends ConsumerWidget {
                         final b = d.blocks[i];
                         final name = b.title ?? planningBlockLabel(b.type);
                         final ctl = ref.read(planningEntryProvider(_args).notifier);
+                        final r5On = ref.watch(planningWorkspaceR5OnProvider);
                         final expenseView = b.type == PlanningBlockType.expenses ? ref.watch(planningExpenseViewProvider(b.id)) : null;
-                        final menu = PopupMenuButton<Object>(
+                        final menu = GlassMenuButton<Object>(
                           tooltip: 'Options for $name',
                           onSelected:
                               (m) => switch (m) {
                                 _BlockMenu.edit => editPlanningLink(page, ref, _args, b),
+                                _BlockMenu.kind => changePlanningGoalKind(page, ref, _args, b),
+                                // Round 5: the weekly "How's it going?" on or off.
+                                _BlockMenu.checkin => _guard(page, () => ctl.updateBlockPayload(b, {
+                                      ...Map<String, dynamic>.from(b.payload)..remove('checkin'),
+                                      if (!(b.progress?.checkinOn ?? false)) 'checkin': true,
+                                    })),
                                 _BlockMenu.up => _guard(page, () => ctl.moveBlock(b.id, i - 1)),
                                 _BlockMenu.down => _guard(page, () => ctl.moveBlock(b.id, i + 1)),
                                 _BlockMenu.delete => _deleteBlock(page, ref, d, b),
@@ -535,34 +737,42 @@ class _EntryBody extends ConsumerWidget {
                           itemBuilder:
                               (_) => [
                                 if (b.type == PlanningBlockType.link && b.linkUrl != null)
-                                  const PopupMenuItem(value: _BlockMenu.edit, child: Text('Edit link')),
-                                if (i > 0) const PopupMenuItem(value: _BlockMenu.up, child: Text('Move up')),
+                                  const GlassMenuItem(value: _BlockMenu.edit, label: 'Edit link'),
+                                if (b.type == PlanningBlockType.progress && b.progress != null && r5On)
+                                  const GlassMenuItem(value: _BlockMenu.kind, label: 'Change kind'),
+                                if (b.type == PlanningBlockType.progress && b.progress != null && r5On && !d.entry.isTemplate)
+                                  GlassMenuItem(
+                                    value: _BlockMenu.checkin,
+                                    label: 'Weekly check-in',
+                                    checked: b.progress!.checkinOn,
+                                  ),
+                                if (i > 0) const GlassMenuItem(value: _BlockMenu.up, label: 'Move up'),
                                 if (i < d.blocks.length - 1)
-                                  const PopupMenuItem(value: _BlockMenu.down, child: Text('Move down')),
-                                const PopupMenuItem(value: _BlockMenu.delete, child: Text('Delete')),
+                                  const GlassMenuItem(value: _BlockMenu.down, label: 'Move down'),
+                                const GlassMenuItem(value: _BlockMenu.delete, label: 'Delete', destructive: true),
                                 if (expenseView != null) ...[
-                                  const PopupMenuDivider(),
-                                  for (final (sort, label) in const [
+                                  for (final (n, (sort, label)) in const [
                                     (PlanningExpenseSort.added, 'Order added'),
                                     (PlanningExpenseSort.lowest, 'Lowest to highest'),
                                     (PlanningExpenseSort.highest, 'Highest to lowest'),
-                                  ])
-                                    CheckedPopupMenuItem<Object>(
+                                  ].indexed)
+                                    GlassMenuItem<Object>(
                                       value: sort,
+                                      label: label,
                                       checked: expenseView.sort == sort,
-                                      child: Text(label),
+                                      dividerAbove: n == 0,
                                     ),
-                                  const PopupMenuDivider(),
-                                  CheckedPopupMenuItem<Object>(
+                                  GlassMenuItem<Object>(
                                     value: const PlanningExpensePayer(null),
+                                    label: 'Paid by anyone',
                                     checked: expenseView.paidBy == null,
-                                    child: const Text('Paid by anyone'),
+                                    dividerAbove: true,
                                   ),
                                   for (final m in d.members)
-                                    CheckedPopupMenuItem<Object>(
+                                    GlassMenuItem<Object>(
                                       value: PlanningExpensePayer(m.id),
+                                      label: 'Paid by ${planningMemberName(d.members, m.id)}',
                                       checked: expenseView.paidBy == m.id,
-                                      child: Text('Paid by ${planningMemberName(d.members, m.id)}'),
                                     ),
                                 ],
                               ],
@@ -642,7 +852,13 @@ class _EntryBody extends ConsumerWidget {
                 },
               ),
             ),
-            if (async.hasValue) PlanningRibbon(onInsert: (type) => _addBlock(context, ref, type)),
+            if (async.hasValue) PlanningRibbon(
+                onInsert: (type) => _addBlock(context, ref, type),
+                // Round 2: Wishlist joins Insert only with its flag on.
+                tools: planningInsertTools(
+                    wishlist: ref.watch(planningWorkspaceR2OnProvider),
+                    pick: ref.watch(planningWorkspaceR6OnProvider)),
+              ),
           ],
         ),
       ),

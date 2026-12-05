@@ -225,7 +225,7 @@ BEGIN
   PERFORM pg_temp.want('C3 pending now', r.status || ' ' || (r.scheduled_for = TIMESTAMPTZ '2026-12-10 08:30Z'),
     'pending true');
   PERFORM pg_temp.want('C3 ledger', (SELECT count(*) FROM public.planning_reminder_log
-    WHERE user_id = pg_temp.a() AND kind = 'todo' AND period = '')::text, '4');
+    WHERE user_id = pg_temp.a() AND kind = 'todo' AND period IN ('2026-12-10', '2026-12-11'))::text, '4');
 END $$;
 
 -- C4 one item: opens the plan at the item.
@@ -270,6 +270,68 @@ BEGIN
     '1 thing is due tomorrow.');
 END $$;
 
+-- C5b (Round 6) a repeating bill is reminded the day before every month:
+-- paying moves it a month on, so the same day queues nothing new and the
+-- next month's day before queues again.
+DO $$
+DECLARE n int;
+BEGIN
+  PERFORM pg_temp.reset();
+  PERFORM pg_temp.as_user(pg_temp.a());
+  PERFORM public.save_planning_rich_item(pg_temp.id('x-rent-rep'), pg_temp.id('b-house-exp'), NULL,
+    '{"label":"Rent rep zq7","amount_minor":100,"due_date":"2026-12-11","repeat":{"freq":"monthly"}}'::jsonb, NULL);
+  PERFORM pg_temp.no_user();
+  INSERT INTO fx_text VALUES ('Rent rep zq7');
+  PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-10 08:30Z');
+  PERFORM pg_temp.want('C5b reminded the day before', (SELECT string_agg(period, ',') FROM public.planning_reminder_log
+    WHERE kind = 'todo' AND user_id = pg_temp.a() AND subject_id = pg_temp.id('x-rent-rep')), '2026-12-11');
+  PERFORM pg_temp.as_user(pg_temp.a());
+  PERFORM public.set_planning_block_item_checked(pg_temp.id('x-rent-rep'), true, gen_random_uuid(), DATE '2026-12-11');
+  PERFORM pg_temp.no_user();
+  PERFORM pg_temp.want('C5b moved a month', (SELECT due_date::text FROM public.planning_block_items
+    WHERE id = pg_temp.id('x-rent-rep')), '2027-01-11');
+  PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-10 09:00Z');
+  SELECT count(*) INTO n FROM public.planning_reminder_log WHERE subject_id = pg_temp.id('x-rent-rep');
+  PERFORM pg_temp.want('C5b nothing new the same day', n::text, '2');  -- A and B (unassigned), from the first run
+  PERFORM pg_temp.run(TIMESTAMPTZ '2027-01-10 08:30Z');
+  PERFORM pg_temp.want('C5b next month', (SELECT string_agg(period, ',' ORDER BY period) FROM public.planning_reminder_log
+    WHERE kind = 'todo' AND user_id = pg_temp.a() AND subject_id = pg_temp.id('x-rent-rep')), '2026-12-11,2027-01-11');
+  DELETE FROM public.planning_block_items WHERE id = pg_temp.id('x-rent-rep');
+END $$;
+
+-- C5c (Round 6 final-review I2) deploy day: the bills move turns open past-due
+-- Home & bills lines monthly and moves them to the first month on/after
+-- today. Neither today's morning run nor tomorrow's queues anything for them
+-- (one lands today, one tomorrow: the worst cases). Control: a repeating
+-- bill made today for tomorrow is still reminded.
+DO $$
+DECLARE v_today date; v_a uuid; v_b uuid; t timestamptz; n int;
+BEGIN
+  PERFORM pg_temp.reset();
+  v_today := (now() AT TIME ZONE 'Africa/Accra')::date;
+  v_a := pg_temp.item(pg_temp.id('b-house-exp'), 'Old rent zq7', NULL, (v_today - interval '3 months')::date);
+  v_b := pg_temp.item(pg_temp.id('b-house-exp'), 'Old water zq7', NULL, (v_today - interval '3 months')::date + 1);
+  PERFORM public.planning_v2_migrate_bill_repeats();
+  n := (SELECT count(*) FROM public.planning_reminder_log WHERE subject_id IN (v_a, v_b));
+  PERFORM pg_temp.want('C5c moved on', (SELECT bool_and(due_date >= v_today AND due_date <= v_today + 31)::text
+    FROM public.planning_block_items WHERE id IN (v_a, v_b)), 'true');
+  PERFORM pg_temp.want('C5c no paid months', (SELECT count(*)::text FROM public.planning_item_occurrences
+    WHERE item_id IN (v_a, v_b)), '0');
+  PERFORM pg_temp.as_user(pg_temp.a());
+  PERFORM public.save_planning_rich_item(pg_temp.id('x-rent-ctl'), pg_temp.id('b-house-exp'), NULL,
+    jsonb_build_object('label', 'Control zq7', 'amount_minor', 100, 'due_date', v_today + 1, 'repeat', '{"freq":"monthly"}'::jsonb), NULL);
+  PERFORM pg_temp.no_user();
+  INSERT INTO fx_text VALUES ('Control zq7');
+  FOR t IN SELECT (d + time '08:30') AT TIME ZONE 'Africa/Accra' FROM unnest(ARRAY[v_today, v_today + 1, v_today + 2]) d LOOP
+    PERFORM pg_temp.run(t);
+  END LOOP;
+  PERFORM pg_temp.want('C5c control reminded', (SELECT count(*)::text FROM public.planning_reminder_log
+    WHERE subject_id = pg_temp.id('x-rent-ctl') AND kind = 'todo' AND user_id = pg_temp.a()), '1');
+  PERFORM pg_temp.want('C5c nothing picked for moved lines', (SELECT count(*) FROM public.planning_reminder_log
+    WHERE subject_id IN (v_a, v_b))::text, n::text);
+  DELETE FROM public.planning_block_items WHERE id IN (v_a, v_b, pg_temp.id('x-rent-ctl'));
+END $$;
+
 -- C6 exclusions (all A-owned, due today unless stated): no due date;
 -- checked; deleted item; deleted block; deleted plan; template; plan done;
 -- plan put away; hidden category; an Expenses line outside home_bills.
@@ -295,8 +357,9 @@ BEGIN
   PERFORM pg_temp.want('C6 no ledger', (SELECT count(*) FROM public.planning_reminder_log)::text, '0');
 END $$;
 
--- C7 once: three runs in the window, one row; the next day the overdue
--- item is not nagged; one ledger row.
+-- C7 once: three runs in the window, one row; the next morning one overdue
+-- follow-up (reminders v2), then never again; one ledger row per kind,
+-- period = the due date.
 DO $$
 DECLARE v uuid;
 BEGIN
@@ -307,9 +370,13 @@ BEGIN
   PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-10 10:30Z');
   PERFORM pg_temp.want('C7 one row', pg_temp.todo_pushes(pg_temp.a())::text, '1');
   PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-11 08:30Z');
-  PERFORM pg_temp.want('C7 overdue: nothing new', pg_temp.todo_pushes(pg_temp.a())::text, '1');
+  PERFORM pg_temp.want('C7 overdue: one follow-up', pg_temp.todo_pushes(pg_temp.a())::text, '2');
+  PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-12 08:30Z');
+  PERFORM pg_temp.want('C7 overdue: never again', pg_temp.todo_pushes(pg_temp.a())::text, '2');
   PERFORM pg_temp.want('C7 one ledger row', (SELECT count(*) FROM public.planning_reminder_log
-    WHERE kind = 'todo' AND subject_id = v AND user_id = pg_temp.a() AND period = '')::text, '1');
+    WHERE kind = 'todo' AND subject_id = v AND user_id = pg_temp.a() AND period = '2026-12-10')::text, '1');
+  PERFORM pg_temp.want('C7 one follow-up row', (SELECT count(*) FROM public.planning_reminder_log
+    WHERE kind = 'todo_overdue' AND subject_id = v AND user_id = pg_temp.a() AND period = '2026-12-10')::text, '1');
 END $$;
 
 -- C8 opted out: A nothing, B still.
@@ -441,8 +508,9 @@ BEGIN
 END $$;
 
 -- C15 two zones: A in Auckland, B in Toronto, an unassigned item due
--- 12-10; every 15 minutes for three UTC days -> each gets exactly one push,
--- on their own 12-10 morning.
+-- 12-10; every 15 minutes for three UTC days -> each gets exactly one push
+-- on their own 12-10 morning, then (reminders v2) one overdue follow-up on
+-- their own 12-11 morning.
 DO $$
 DECLARE
   t timestamptz;
@@ -458,7 +526,9 @@ BEGIN
     PERFORM pg_temp.run(t);
   END LOOP;
   FOR v_user, v_tz IN VALUES (pg_temp.a(), 'Pacific/Auckland'), (pg_temp.b(), 'America/Toronto') LOOP
-    PERFORM pg_temp.want('C15 one push in ' || v_tz, pg_temp.todo_pushes(v_user)::text, '1');
+    PERFORM pg_temp.want('C15 due day + follow-up in ' || v_tz, pg_temp.todo_pushes(v_user)::text, '2');
+    PERFORM pg_temp.want('C15 follow-up key in ' || v_tz, (SELECT max(split_part(source_key, ':', 3))
+      FROM public.scheduled_notifications WHERE user_id = v_user AND source_key LIKE 'planning_todo:%'), '2026-12-11');
     r := pg_temp.todo_row(v_user);
     PERFORM pg_temp.want('C15 key day in ' || v_tz, split_part(r.source_key, ':', 3), '2026-12-10');
     IF (r.scheduled_for AT TIME ZONE v_tz)::date <> DATE '2026-12-10'
@@ -589,6 +659,38 @@ BEGIN
   PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-03 08:30Z');
   PERFORM pg_temp.want('G2 A', pg_temp.goal_pushes(pg_temp.a())::text, '1');
   PERFORM pg_temp.want('G2 B default off', pg_temp.goal_pushes(pg_temp.b())::text, '0');
+END $$;
+
+-- G8 (Planning Round 5 Task 2): a habit gets no nudge (no guilt). A habit
+-- bar sorted first is passed over for the goal's first non-habit bar; a
+-- goal whose only bar is a habit gets nothing. Undone afterwards.
+DO $$
+DECLARE v_prog uuid;
+BEGIN
+  BEGIN
+    PERFORM pg_temp.reset();
+    PERFORM pg_temp.goal_state(pg_temp.id('g-run'), 2, DATE '2026-12-24');
+    UPDATE public.notification_settings SET planning_goal_nudges = true WHERE user_id IN (pg_temp.a(), pg_temp.b());
+    SELECT id INTO v_prog FROM public.planning_blocks
+     WHERE entry_id = pg_temp.id('g-run') AND block_type = 'progress' AND deleted_at IS NULL;
+    INSERT INTO public.planning_blocks (id, relationship_id, entry_id, block_type, sort_key, payload, target_minor)
+    VALUES (pg_temp.id('g-run habit'), pg_temp.rel(), pg_temp.id('g-run'), 'progress', '0', '{"mode":"habit"}', 3);
+    PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-03 08:30Z');
+    PERFORM pg_temp.want('G8 habit first, numeric still nudged A', pg_temp.goal_pushes(pg_temp.a())::text, '1');
+    PERFORM pg_temp.reset();
+    PERFORM pg_temp.goal_state(pg_temp.id('g-run'), 2, DATE '2026-12-24');
+    UPDATE public.notification_settings SET planning_goal_nudges = true WHERE user_id IN (pg_temp.a(), pg_temp.b());
+    -- 1 of 7 this week would read as "behind" if a habit were paced.
+    UPDATE public.planning_blocks SET payload = '{"mode":"habit"}', target_minor = 7 WHERE id = v_prog;
+    INSERT INTO public.planning_block_items (id, relationship_id, block_id, sort_key, amount_minor, counts_for, created_by)
+    VALUES (pg_temp.id('g-run mark'), pg_temp.rel(), v_prog, 'm', 1, (now() AT TIME ZONE 'UTC')::date, pg_temp.a());
+    PERFORM pg_temp.run(TIMESTAMPTZ '2026-12-03 08:30Z');
+    PERFORM pg_temp.want('G8 only habits: no nudge A', pg_temp.goal_pushes(pg_temp.a())::text, '0');
+    PERFORM pg_temp.want('G8 only habits: no nudge B', pg_temp.goal_pushes(pg_temp.b())::text, '0');
+    RAISE EXCEPTION 'pg_temp_undo';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'pg_temp_undo' THEN RAISE; END IF;
+  END;
 END $$;
 
 -- G3 weekly: 12-03 (week 49) one each; 12-04 and 12-06 (week 49) none

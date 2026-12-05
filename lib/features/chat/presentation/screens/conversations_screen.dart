@@ -1,6 +1,7 @@
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/features/chat/presentation/widgets/conversations_home_cards.dart';
+import 'package:attune/features/chat/presentation/widgets/conversations_skeleton.dart';
 import 'package:attune/features/chat/presentation/widgets/reorderable_home_cards.dart';
 import 'package:attune/core/ui/motion/settle_in.dart';
 import 'package:attune/app/routing/app_router.dart';
@@ -234,7 +235,8 @@ class ConversationsScreen extends ConsumerWidget {
                     child: const Text('Reload chat'),
                   ),
                 )
-                : const Center(child: CircularProgressIndicator()),
+                // The screen's own shape while the first load runs.
+                : const ConversationsSkeleton(),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/ui/motion/motion_tokens.dart';
 import 'package:attune/core/widgets/app_radio.dart';
@@ -934,7 +935,7 @@ class _StepFrame extends StatelessWidget {
   }
 }
 
-/// A labelled dropdown, full width, that grows with the text size.
+/// A labelled select, full width, that grows with the text size.
 class _PartDropdown<T> extends StatelessWidget {
   const _PartDropdown({
     super.key,
@@ -953,17 +954,14 @@ class _PartDropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: Spacing.sm),
-      child: DropdownButtonFormField<T>(
+      // The glass select (owner 2026-12-04: no old dropdowns).
+      child: GlassSelect<T?>(
         value: value,
-        isExpanded: true,
         decoration: InputDecoration(
           labelText: label,
           border: const OutlineInputBorder(),
         ),
-        items: [
-          for (final (item, text) in items)
-            DropdownMenuItem<T>(value: item, child: Text(text)),
-        ],
+        items: items,
         onChanged: onChanged,
       ),
     );

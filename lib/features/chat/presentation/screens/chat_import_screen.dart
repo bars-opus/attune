@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -562,19 +563,10 @@ class _MappingCard extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               ...parsed!.participantLabels.map(
-                (label) => DropdownButtonFormField<String>(
+                (label) => GlassSelect<String?>(
                   value: mapping[label],
                   decoration: InputDecoration(labelText: '“$label” is'),
-                  items: [
-                    DropdownMenuItem(
-                      value: currentUserId,
-                      child: const Text('Me'),
-                    ),
-                    DropdownMenuItem(
-                      value: partnerId,
-                      child: Text(partnerName),
-                    ),
-                  ],
+                  items: [(currentUserId, 'Me'), (partnerId, partnerName)],
                   onChanged:
                       working
                           ? null

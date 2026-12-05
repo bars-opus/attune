@@ -19,6 +19,8 @@ class GlassMenuItem<T> {
     this.icon,
     this.destructive = false,
     this.enabled = true,
+    this.checked,
+    this.dividerAbove = false,
   });
 
   final T value;
@@ -28,7 +30,16 @@ class GlassMenuItem<T> {
   /// Shown in the error colour (Delete, Remove, Leave).
   final bool destructive;
   final bool enabled;
+
+  /// A choice row (as CheckedPopupMenuItem): true shows a tick, false keeps
+  /// the tick's room so the labels line up; null is a plain row.
+  final bool? checked;
+
+  /// A thin line above this row, starting a new group (as PopupMenuDivider).
+  final bool dividerAbove;
 }
+
+const double _dividerHeight = 13;
 
 /// Opens a glass menu grown from [anchorRect] (global coordinates); returns
 /// the chosen item's value, or null when dismissed.
@@ -207,7 +218,9 @@ class _GlassMenuBody<T> extends StatelessWidget {
     final safe = media.padding;
     final menuWidth = math.min(width * math.max(1.0, textScale * 0.9), screen.width - 32);
     final menuHeight = math.min(
-      items.length * rowHeight + _pad * 2,
+      items.length * rowHeight +
+          items.where((i) => i.dividerAbove).length * _dividerHeight +
+          _pad * 2,
       screen.height - safe.top - safe.bottom - 32,
     );
 
@@ -228,6 +241,17 @@ class _GlassMenuBody<T> extends StatelessWidget {
         : math.max(anchorRect.top - 8 - menuHeight, safe.top + 8);
     final target = Rect.fromLTWH(left, top, menuWidth, menuHeight);
     final reduceMotion = media.disableAnimations;
+    // A long list (a select's years) opens with the ticked row in the
+    // middle, as a dropdown opens at its value.
+    var scrollTo = 0.0;
+    final ticked = items.indexWhere((i) => i.checked == true);
+    if (ticked > 0) {
+      double at(int n) =>
+          n * rowHeight + items.take(n + 1).where((i) => i.dividerAbove).length * _dividerHeight;
+      final content = at(items.length) + _pad * 2;
+      scrollTo = (_pad + at(ticked) - (menuHeight - rowHeight) / 2)
+          .clamp(0.0, math.max(0.0, content - menuHeight));
+    }
 
     return AnimatedBuilder(
       animation: animation,
@@ -274,7 +298,7 @@ class _GlassMenuBody<T> extends StatelessWidget {
                     maxHeight: target.height,
                     child: Opacity(
                       opacity: contentOpacity,
-                      child: _MenuRows<T>(items: items, rowHeight: rowHeight),
+                      child: _MenuRows<T>(items: items, rowHeight: rowHeight, scrollTo: scrollTo),
                     ),
                   ),
                 ),
@@ -289,14 +313,32 @@ class _GlassMenuBody<T> extends StatelessWidget {
   static double _lerp(double a, double b, double t) => a + (b - a) * t;
 }
 
-class _MenuRows<T> extends StatelessWidget {
-  const _MenuRows({required this.items, required this.rowHeight});
+class _MenuRows<T> extends StatefulWidget {
+  const _MenuRows({required this.items, required this.rowHeight, this.scrollTo = 0});
 
   final List<GlassMenuItem<T>> items;
   final double rowHeight;
 
+  /// Where the list opens (the ticked row), set once.
+  final double scrollTo;
+
+  @override
+  State<_MenuRows<T>> createState() => _MenuRowsState<T>();
+}
+
+class _MenuRowsState<T> extends State<_MenuRows<T>> {
+  late final _scroll = ScrollController(initialScrollOffset: widget.scrollTo);
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final items = widget.items;
+    final rowHeight = widget.rowHeight;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     // As PopupMenu's: a route of its own to a screen reader (review I4).
@@ -308,13 +350,28 @@ class _MenuRows<T> extends StatelessWidget {
       child: Material(
       type: MaterialType.transparency,
       child: SingleChildScrollView(
+        controller: _scroll,
         padding: const EdgeInsets.all(_GlassMenuBody._pad),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final item in items)
+            for (final item in items) ...[
+              if (item.dividerAbove)
+                SizedBox(
+                  height: _dividerHeight,
+                  child: Center(
+                    child: Divider(
+                      height: 1,
+                      thickness: 1,
+                      indent: 14,
+                      endIndent: 14,
+                      color: scheme.onSurface.withValues(alpha: 0.12),
+                    ),
+                  ),
+                ),
               _MenuRow<T>(item: item, height: rowHeight, scheme: scheme, theme: theme),
+            ],
           ],
         ),
       ),
@@ -338,6 +395,7 @@ class _MenuRow<T> extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: item.enabled,
+      checked: item.checked,
       child: InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: item.enabled
@@ -352,6 +410,15 @@ class _MenuRow<T> extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Row(
             children: [
+              if (item.checked != null) ...[
+                SizedBox(
+                  width: 21,
+                  child: item.checked!
+                      ? Icon(Icons.check_rounded, size: 21, color: fg)
+                      : null,
+                ),
+                const SizedBox(width: 14),
+              ],
               if (item.icon != null) ...[
                 Icon(item.icon, size: 21, color: fg),
                 const SizedBox(width: 14),

@@ -93,14 +93,20 @@ void main() {
       expect(g.callsTo('save_planning_rich_item').single['p_id'], 'fixed-id');
     });
 
-    testWidgets('a failed save keeps the sheet and retries with the same id', (tester) async {
+    // Round 1 Task 11: an expense saved offline queues, shows at once and
+    // replays under the same client id, so it still cannot save twice.
+    testWidgets('an offline save closes the sheet, shows the line, and replays with the same id', (tester) async {
       var attempts = 0;
+      final saved = <Map<String, dynamic>>[];
       final g = FakePlanningGateway({
-        'get_planning_entry': (_) => fakeEntryDetailJson(blocks: [fakeBlockJson(id: 'x', type: 'expenses')]),
+        'get_planning_entry': (_) =>
+            fakeEntryDetailJson(blocks: [fakeBlockJson(id: 'x', type: 'expenses', items: saved)]),
         'save_planning_rich_item': (p) {
           attempts++;
           if (attempts == 1) throw Exception('SocketException: offline');
-          return {...fakeItemJson(id: p['p_id'] as String, text: 'Taxi'), 'amount_minor': 1200, 'currency': 'GHS'};
+          final row = {...fakeItemJson(id: p['p_id'] as String, text: 'Taxi'), 'amount_minor': 1200, 'currency': 'GHS'};
+          saved.add(row);
+          return row;
         },
       });
       await tester.pumpWidget(planningTestApp(g, _screen));
@@ -112,14 +118,11 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(AppTextFormField, 'What for'), findsOneWidget, reason: 'the sheet stays open with what was typed');
+      expect(find.widgetWithText(AppTextFormField, 'What for'), findsNothing, reason: 'queued: the sheet closes');
       expect(find.text('Taxi'), findsWidgets);
-      await tester.tap(find.text('Save'));
-      await tester.pumpAndSettle();
       final ids = [for (final c in g.callsTo('save_planning_rich_item')) c['p_id']];
-      expect(ids, hasLength(2));
+      expect(ids, hasLength(2), reason: 'the queued line replayed once');
       expect(ids[0], ids[1]);
-      expect(find.widgetWithText(AppTextFormField, 'What for'), findsNothing, reason: 'closed once saved');
     });
   });
 

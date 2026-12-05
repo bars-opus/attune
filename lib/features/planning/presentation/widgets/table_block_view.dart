@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_providers.dart'
     show dictationMicPendingProvider;
@@ -14,6 +15,8 @@ import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/core/widgets/app_filer_chip.dart';
+import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,9 +26,13 @@ import 'package:intl/intl.dart';
 import '../../data/planning_error.dart';
 import '../../data/planning_models.dart';
 import '../../domain/code_point_limit.dart';
+import '../../domain/planning_itinerary.dart';
+import '../../domain/planning_limits.dart';
 import '../../domain/planning_money.dart';
+import '../../domain/planning_table_counts.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
+import '../planning_workspace_flag.dart';
 import 'planning_rolling_amount.dart';
 
 const _maxColumns = 12;
@@ -54,7 +61,9 @@ Object? _typed(PlanningColumnType type, Object? v) => switch (type) {
   PlanningColumnType.date =>
     v is String && DateTime.tryParse(v) != null ? v : null,
   PlanningColumnType.check => v is bool ? v : null,
-  PlanningColumnType.text || PlanningColumnType.person => v is String ? v : null,
+  PlanningColumnType.text ||
+  PlanningColumnType.person ||
+  PlanningColumnType.choice => v is String ? v : null,
 };
 
 /// The columns as edited, each keeping its hint while it keeps its type (a
@@ -74,12 +83,26 @@ List<PlanningTableColumn> planningColumnsKeepingHints(
               .where((b) => b.key == c.key && b.type == c.type)
               .firstOrNull
               ?.hint,
+      options: c.options,
     ),
 ];
 
-/// A small typed table: up to 12 columns, 50 rows. A row opens an editor
-/// with one field per column; money cells use the plan's currency.
-class TableBlockView extends ConsumerWidget {
+/// Rows the grid builds at a time; "Show more" adds this many (Round 6).
+const _pageSize = 50;
+
+/// Rows past which a table offers search (Round 6).
+const _searchFrom = 20;
+
+/// A choice column's most options, and an option's most characters.
+const _maxOptions = 12;
+const _optionChars = 30;
+
+/// A small typed table: up to 12 columns, 500 rows. A row opens an editor
+/// with one field per column; money cells use the plan's currency. The grid
+/// builds 50 rows at a time (Round 6); with the flag on, choice and yes/no
+/// columns get count chips that filter, and a long table gets search. The
+/// filters are this screen's only, never saved.
+class TableBlockView extends ConsumerStatefulWidget {
   const TableBlockView({
     super.key,
     required this.args,
@@ -95,11 +118,38 @@ class TableBlockView extends ConsumerWidget {
   /// grid below gets the full width.
   final Widget? menu;
 
+  @override
+  ConsumerState<TableBlockView> createState() => _TableBlockViewState();
+}
+
+class _TableBlockViewState extends ConsumerState<TableBlockView> {
+  PlanningEntryArgs get args => widget.args;
+  PlanningBlock get block => widget.block;
+  String get currency => widget.currency;
+  Widget? get menu => widget.menu;
+
+  /// How many rows the grid builds.
+  int _shown = _pageSize;
+
+  /// The count chip filtering the grid, if any.
+  PlanningTableCount? _chip;
+  final _query = TextEditingController();
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  /// Opens the row editor. A new row can start with [prefill] cells and go
+  /// after the row [after] (Round 7: "Add to this day").
   Future<void> _editRow(
     BuildContext context,
     WidgetRef ref,
-    PlanningItem? row,
-  ) async {
+    PlanningItem? row, {
+    Map<String, dynamic> prefill = const {},
+    String? after,
+  }) async {
     final cells = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
       isScrollControlled: true,
@@ -118,7 +168,7 @@ class TableBlockView extends ConsumerWidget {
               title:
                   'Row ${(row == null ? block.items.length : block.items.indexOf(row)) + 1}',
               columns: block.columns,
-              cells: row?.cells ?? const {},
+              cells: row?.cells ?? prefill,
               currency: currency,
               members:
                   ref.read(planningEntryProvider(args)).valueOrNull?.members ??
@@ -128,10 +178,19 @@ class TableBlockView extends ConsumerWidget {
           ),
     );
     if (cells == null || !context.mounted) return;
+    // A new row shows: the window grows to reach it.
+    if (row == null && block.items.length >= _shown && mounted) {
+      setState(() => _shown = block.items.length + 1);
+    }
     try {
       await ref
           .read(planningEntryProvider(args).notifier)
-          .saveRichItem(block.id, existing: row, fields: {'cells': cells});
+          .saveRichItem(
+            block.id,
+            existing: row,
+            after: after,
+            fields: {'cells': cells},
+          );
     } on PlanningStaleVersion {
       if (context.mounted) {
         context.showInfoSnackbar(
@@ -144,7 +203,8 @@ class TableBlockView extends ConsumerWidget {
   }
 
   Future<void> _editColumns(BuildContext context, WidgetRef ref) async {
-    final columns = await showModalBottomSheet<List<PlanningTableColumn>>(
+    final r7 = ref.read(planningWorkspaceR7OnProvider);
+    final edited = await showModalBottomSheet<PlanningColumnsEdit>(
       context: context,
       isScrollControlled: true,
       // Keyboard up, the sheet scrolls inside this cap instead of growing
@@ -157,19 +217,44 @@ class TableBlockView extends ConsumerWidget {
       backgroundColor: Theme.of(context).colorScheme.neutral,
       builder:
           (_) => DismissKeyboardOnTap(
-            child: _ColumnsEditor(columns: block.columns, rows: block.items),
+            child: _ColumnsEditor(
+              columns: block.columns,
+              rows: block.items,
+              r6: ref.read(planningWorkspaceR6OnProvider),
+              r7: r7,
+              groupBy: block.groupBy,
+            ),
           ),
     );
-    if (columns == null || !context.mounted) return;
+    if (edited == null || !context.mounted) return;
+    // Round 7: grouped by a date column the table still has, else not
+    // grouped. With the flag off the table keeps its grouping.
+    final wanted = r7 ? edited.groupBy : block.groupBy;
+    final groupBy =
+        edited.columns.any(
+              (c) => c.key == wanted && c.type == PlanningColumnType.date,
+            )
+            ? wanted
+            : null;
     try {
       await ref.read(planningEntryProvider(args).notifier).updateBlockPayload(
         block,
         {
+          // Every saved key stays (group_by, and any later one).
+          for (final e in block.payload.entries)
+            if (e.key != 'renames') e.key: e.value,
           if (block.title != null) 'title': block.title,
           'columns': [
-            for (final c in planningColumnsKeepingHints(block.columns, columns))
+            for (final c in planningColumnsKeepingHints(
+              block.columns,
+              edited.columns,
+            ))
               c.toJson(),
           ],
+          if (groupBy != null || block.payload.containsKey('group_by'))
+            'group_by': groupBy,
+          // Renamed choice options: the server carries the rows' answers.
+          if (edited.renames.isNotEmpty) 'renames': edited.renames,
         },
       );
     } catch (e) {
@@ -237,13 +322,30 @@ class TableBlockView extends ConsumerWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
+      // Round 6: a choice is its words; an empty one is blank.
+      PlanningColumnType.choice => Text(
+        '$v',
+        style: Theme.of(context).textTheme.bodyMedium,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
     };
   }
 
   /// A bordered grid: an outer rounded border, a line between every column
   /// and row, and a shaded header. Columns share the width when they fit and
   /// scroll sideways when they don't.
-  Widget _grid(BuildContext context, WidgetRef ref, double maxWidth) {
+  ///
+  /// With [groups] (Round 7, a table grouped by day) each day gets a header
+  /// over its rows and, when it has a date, "Add to this day" under them.
+  Widget _grid(
+    BuildContext context,
+    WidgetRef ref,
+    double maxWidth,
+    List<PlanningItem> rows, {
+    List<PlanningItineraryDay>? groups,
+    String? dayKey,
+  }) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final columns = block.columns;
@@ -273,6 +375,95 @@ class TableBlockView extends ConsumerWidget {
         ),
       ),
     );
+
+    // A row: tap to edit, swipe right to delete.
+    Widget rowTile(PlanningItem row) => Dismissible(
+                    key: ValueKey('row-${row.id}'),
+                    direction:
+                        DismissDirection
+                            .startToEnd, // swipe right = delete, as everywhere in Planning
+                    background: Container(
+                      alignment: Alignment.centerLeft,
+                      padding: Spacing.horizontalMd,
+                      color: scheme.errorContainer,
+                      child: Icon(
+                        Icons.delete_outline_rounded,
+                        color: scheme.onErrorContainer,
+                      ),
+                    ),
+                    // The delete takes the row away itself (and puts it back if it fails),
+                    // so the swipe never leaves a dismissed widget in the tree.
+                    confirmDismiss: (_) async {
+                      await _delete(context, ref, row);
+                      return false;
+                    },
+                    child: InkWell(
+                      onTap: () => _editRow(context, ref, row),
+                      child: Container(
+                        key: const ValueKey('planning-table-row'),
+                        decoration: BoxDecoration(border: Border(top: line)),
+                        child: cells(48, [
+                          for (final (i, c) in columns.indexed)
+                            cell(
+                              i,
+                              const EdgeInsets.symmetric(
+                                vertical: Spacing.sm,
+                                horizontal: Spacing.sm,
+                              ),
+                              _cell(context, c, row.cells[c.key], members),
+                            ),
+                        ]),
+                      ),
+                    ),
+                  );
+
+    final full = width * columns.length;
+
+    // A day's heading (Round 7): the trip day and date, or "No day yet".
+    Widget dayHeader(PlanningItineraryDay g) => Container(
+      key: ValueKey('day-${g.day == null ? 'none' : planningYmd(g.day!)}'),
+      width: full,
+      padding: const EdgeInsets.fromLTRB(
+        Spacing.sm,
+        Spacing.md,
+        Spacing.sm,
+        Spacing.xs,
+      ),
+      decoration: BoxDecoration(border: Border(top: line)),
+      child: Semantics(
+        header: true,
+        child: Text(
+          planningItineraryHeader(g),
+          style: theme.textTheme.titleSmall,
+        ),
+      ),
+    );
+
+    // "Add to this day": a new row on that day, after the day's rows.
+    Widget dayAdd(PlanningItineraryDay g, String? after) {
+      final ymd = planningYmd(g.day!);
+      return Container(
+        key: ValueKey('day-add-$ymd'),
+        width: full,
+        alignment: AlignmentDirectional.centerStart,
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.xs),
+        child: TextButton.icon(
+          key: ValueKey('planning-day-add-$ymd'),
+          icon: const Icon(Icons.add_rounded),
+          label: const Text('Add to this day'),
+          onPressed:
+              block.items.length >= PlanningLimits.tableRows
+                  ? null
+                  : () => _editRow(
+                    context,
+                    ref,
+                    null,
+                    prefill: {dayKey!: ymd},
+                    after: after,
+                  ),
+        ),
+      );
+    }
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -314,46 +505,14 @@ class TableBlockView extends ConsumerWidget {
             AnimatedKeyedColumn(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final row in block.items)
-                  Dismissible(
-                    key: ValueKey('row-${row.id}'),
-                    direction:
-                        DismissDirection
-                            .startToEnd, // swipe right = delete, as everywhere in Planning
-                    background: Container(
-                      alignment: Alignment.centerLeft,
-                      padding: Spacing.horizontalMd,
-                      color: scheme.errorContainer,
-                      child: Icon(
-                        Icons.delete_outline_rounded,
-                        color: scheme.onErrorContainer,
-                      ),
-                    ),
-                    // The delete takes the row away itself (and puts it back if it fails),
-                    // so the swipe never leaves a dismissed widget in the tree.
-                    confirmDismiss: (_) async {
-                      await _delete(context, ref, row);
-                      return false;
-                    },
-                    child: InkWell(
-                      onTap: () => _editRow(context, ref, row),
-                      child: Container(
-                        key: const ValueKey('planning-table-row'),
-                        decoration: BoxDecoration(border: Border(top: line)),
-                        child: cells(48, [
-                          for (final (i, c) in columns.indexed)
-                            cell(
-                              i,
-                              const EdgeInsets.symmetric(
-                                vertical: Spacing.sm,
-                                horizontal: Spacing.sm,
-                              ),
-                              _cell(context, c, row.cells[c.key], members),
-                            ),
-                        ]),
-                      ),
-                    ),
-                  ),
+                if (groups == null)
+                  for (final row in rows) rowTile(row)
+                else
+                  for (final (i, g) in groups.indexed) ...[
+                    dayHeader(g),
+                    for (final row in g.rows) rowTile(row),
+                    if (g.day != null) dayAdd(g, _afterFor(groups, i)),
+                  ],
               ],
             ),
             // What each money column adds up to, in the plan's currency; an
@@ -394,19 +553,149 @@ class TableBlockView extends ConsumerWidget {
     );
   }
 
+  /// The days the paged window reaches: each day's shown rows, and an empty
+  /// day only when it falls before the window's last shown row.
+  static List<PlanningItineraryDay> _window(
+    List<PlanningItineraryDay> all,
+    List<PlanningItem> shown,
+  ) {
+    final ids = {for (final r in shown) r.id};
+    final last = all.lastIndexWhere((g) => g.rows.any((r) => ids.contains(r.id)));
+    return [
+      for (final (i, g) in all.indexed)
+        if (g.rows.any((r) => ids.contains(r.id)))
+          PlanningItineraryDay(
+            day: g.day,
+            dayNumber: g.dayNumber,
+            rows: [for (final r in g.rows) if (ids.contains(r.id)) r],
+          )
+        else if (g.rows.isEmpty && i < last)
+          g,
+    ];
+  }
+
+  /// The row a day's new row goes after: the day's last row, else the last
+  /// row of the nearest earlier day that has one; null: at the end.
+  static String? _afterFor(List<PlanningItineraryDay> groups, int i) {
+    for (var j = i; j >= 0; j--) {
+      if (groups[j].rows.isNotEmpty) return groups[j].rows.last.id;
+    }
+    return null;
+  }
+
   int _total(PlanningTableColumn c) => block.items.fold(0, (sum, row) {
     final v = _typed(PlanningColumnType.money, row.cells[c.key]);
     return v is num ? sum + v.toInt() : sum;
   });
 
+  /// The count chips (Round 6): tapping one filters to it, again clears.
+  Widget _counts(BuildContext context, List<PlanningTableCount> counts) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Spacing.sm),
+      child: Wrap(
+        key: const ValueKey('planning-table-counts'),
+        spacing: Spacing.xs,
+        runSpacing: Spacing.xs,
+        children: [
+          for (final c in counts)
+            Semantics(
+              button: true,
+              selected: _same(_chip, c),
+              label:
+                  '${c.label}, ${c.count} ${c.count == 1 ? 'row' : 'rows'}, filter',
+              excludeSemantics: true,
+              child: AppFilterChip(
+                label: '${c.label} ${c.count}',
+                selected: _same(_chip, c),
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+                onSelected:
+                    (_) => setState(() {
+                      _chip = _same(_chip, c) ? null : c;
+                      _shown = _pageSize;
+                    }),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  static bool _same(PlanningTableCount? a, PlanningTableCount b) =>
+      a != null &&
+      a.columnKey == b.columnKey &&
+      a.value == b.value &&
+      a.isCheck == b.isCheck;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final columns = block.columns;
     final moneyColumns = [
       for (final c in columns)
         if (c.type == PlanningColumnType.money) c,
     ];
+    final r6 = ref.watch(planningWorkspaceR6OnProvider);
+    final counts =
+        r6 ? planningTableCounts(columns, block.items) : <PlanningTableCount>[];
+    // A chip whose answer no longer exists filters nothing.
+    final chip =
+        _chip != null && counts.any((c) => _same(_chip, c)) ? _chip : null;
+    final searching = r6 && block.items.length > _searchFrom;
+    final query = searching ? _query.text : '';
+    final filtered =
+        chip == null && query.trim().isEmpty
+            ? block.items
+            : planningTableFilter(
+              block.items,
+              query: query,
+              choice:
+                  chip == null || chip.isCheck
+                      ? null
+                      : (columnKey: chip.columnKey, value: chip.value),
+              choiceOptions:
+                  chip == null
+                      ? const []
+                      : columns
+                              .where((c) => c.key == chip.columnKey)
+                              .firstOrNull
+                              ?.options ??
+                          const [],
+              checkKey: chip != null && chip.isCheck ? chip.columnKey : null,
+              textKeys: [
+                for (final c in columns)
+                  if (c.type == PlanningColumnType.text ||
+                      c.type == PlanningColumnType.choice)
+                    c.key,
+              ],
+            );
+    final filtering = !identical(filtered, block.items);
+    // Round 7: grouped by a date column the table has, days in order.
+    final dayKey =
+        ref.watch(planningWorkspaceR7OnProvider) &&
+                columns.any(
+                  (c) =>
+                      c.key == block.groupBy &&
+                      c.type == PlanningColumnType.date,
+                )
+            ? block.groupBy
+            : null;
+    List<PlanningItineraryDay>? groups;
+    List<PlanningItem> visible;
+    if (dayKey == null) {
+      visible = filtered.take(_shown).toList();
+    } else {
+      final detail = ref.watch(planningEntryProvider(args)).valueOrNull;
+      // Empty trip days only while nothing filters the rows.
+      final all = planningItineraryGroups(
+        filtered,
+        dayKey: dayKey,
+        trip: detail == null ? null : planningTripRange(detail),
+        fillEmptyDays: !filtering,
+      );
+      final ordered = [for (final g in all) ...g.rows];
+      visible = ordered.take(_shown).toList();
+      groups = ordered.length <= _shown ? all : _window(all, visible);
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -426,11 +715,63 @@ class TableBlockView extends ConsumerWidget {
             if (menu != null) menu!,
           ],
         ),
-        if (columns.isNotEmpty)
+        if (counts.isNotEmpty) _counts(context, counts),
+        if (searching)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Spacing.sm),
+            child: SearchFormField(
+              controller: _query,
+              hintText: 'Search rows',
+              onChanged: (_) => setState(() => _shown = _pageSize),
+              onClearPressed:
+                  () => setState(() {
+                    _query.clear();
+                    _shown = _pageSize;
+                  }),
+            ),
+          ),
+        if (columns.isNotEmpty && filtering && filtered.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
+            child: Text(
+              'No rows match',
+              style: TextStyle(color: theme.colorScheme.outline),
+            ),
+          )
+        else if (columns.isNotEmpty)
           LayoutBuilder(
             builder:
-                (context, constraints) =>
-                    _grid(context, ref, constraints.maxWidth),
+                (context, constraints) => _grid(
+                  context,
+                  ref,
+                  constraints.maxWidth,
+                  visible,
+                  groups: groups,
+                  dayKey: dayKey,
+                ),
+          ),
+        if (filtered.length > visible.length)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => setState(() => _shown += _pageSize),
+              child: Text(
+                'Show ${(filtered.length - visible.length).clamp(0, _pageSize)} more of ${filtered.length}',
+              ),
+            ),
+          ),
+        // Money totals always count every row.
+        if (filtering &&
+            block.items.isNotEmpty &&
+            moneyColumns.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: Spacing.xs),
+            child: Text(
+              'Totals are for all rows',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.outline,
+              ),
+            ),
           ),
         // With two or more money columns, everything added up; with one, its
         // Total row already says it.
@@ -450,7 +791,7 @@ class TableBlockView extends ConsumerWidget {
               ),
             ),
           ),
-        if (block.items.length < 50)
+        if (block.items.length < PlanningLimits.tableRows)
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
@@ -530,7 +871,8 @@ class _RowEditorState extends State<_RowEditor> {
   static bool _isRow(PlanningTableColumn c) =>
       c.type == PlanningColumnType.date ||
       c.type == PlanningColumnType.check ||
-      c.type == PlanningColumnType.person;
+      c.type == PlanningColumnType.person ||
+      c.type == PlanningColumnType.choice;
 
   /// Null when a field doesn't parse for its column type.
   Map<String, dynamic>? _collect() {
@@ -558,7 +900,8 @@ class _RowEditorState extends State<_RowEditor> {
           }
         case PlanningColumnType.date ||
             PlanningColumnType.check ||
-            PlanningColumnType.person:
+            PlanningColumnType.person ||
+            PlanningColumnType.choice:
           out[c.key] = _values[c.key];
       }
     }
@@ -775,6 +1118,22 @@ class _RowEditorState extends State<_RowEditor> {
                           const Gap(Spacing.md),
                         ],
                       ),
+                      // Round 6 (with the flag on or off): one of the
+                      // column's answers, or none. A value no longer offered
+                      // shows as "(removed)" until it is changed.
+                      PlanningColumnType.choice => GlassSelect<String?>(
+                        key: ValueKey('planning-table-choice-${c.key}'),
+                        value: _values[c.key] as String?,
+                        decoration: InputDecoration(labelText: c.label),
+                        items: [
+                          (null, 'No answer'),
+                          for (final o in c.options) (o, o),
+                          if (_values[c.key] is String &&
+                              !c.options.contains(_values[c.key]))
+                            (_values[c.key] as String, '${_values[c.key]} (removed)'),
+                        ],
+                        onChanged: (v) => setState(() => _values[c.key] = v),
+                      ),
                     },
                   ],
                 ],
@@ -787,27 +1146,223 @@ class _RowEditorState extends State<_RowEditor> {
   }
 }
 
+/// What the columns editor saves: the columns, and per choice column the
+/// options renamed (old name to new), so rows keep their answers.
+typedef PlanningColumnsEdit = ({
+  List<PlanningTableColumn> columns,
+  Map<String, Map<String, String>> renames,
+  String? groupBy,
+});
+
 class _ColumnsEditor extends StatefulWidget {
-  const _ColumnsEditor({required this.columns, required this.rows});
+  const _ColumnsEditor({
+    required this.columns,
+    required this.rows,
+    this.r6 = false,
+    this.r7 = false,
+    this.groupBy,
+  });
   final List<PlanningTableColumn> columns;
   final List<PlanningItem> rows;
+
+  /// Round 7 on: "Group by day" is offered when there's a date column.
+  final bool r7;
+
+  /// The date column the table is grouped by, if any.
+  final String? groupBy;
+
+  /// Round 6 on: Choice is offered. Off, an existing choice column keeps
+  /// its type and options.
+  final bool r6;
 
   @override
   State<_ColumnsEditor> createState() => _ColumnsEditorState();
 }
 
 class _ColumnsEditorState extends State<_ColumnsEditor> {
+  /// The date column to group by (Round 7); null: not grouped.
+  late String? _groupBy = widget.groupBy;
+
+  List<(String, String)> get _dateColumns => [
+    for (final (i, c) in _cols.indexed)
+      if (c.$3 == PlanningColumnType.date)
+        (c.$1, c.$2.text.trim().isEmpty ? 'Column ${i + 1}' : c.$2.text.trim()),
+  ];
+
+  /// The grouping as it stands: a removed or retyped column ungroups.
+  String? get _liveGroupBy =>
+      _dateColumns.any((d) => d.$1 == _groupBy) ? _groupBy : null;
+
+  /// "Group by day": a switch row, and which date column when there are two
+  /// or more.
+  Widget _groupRow() {
+    final dates = _dateColumns;
+    final on = _liveGroupBy != null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MergeSemantics(
+          child: InkWell(
+            key: const ValueKey('planning-table-group-by-day'),
+            borderRadius: BorderRadiusTokens.smAll,
+            onTap: () => setState(() => _groupBy = on ? null : dates.first.$1),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: kMinInteractiveDimension,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(left: Spacing.lg),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Group by day',
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                    ),
+                    Switch(
+                      value: on,
+                      onChanged:
+                          (v) => setState(
+                            () => _groupBy = v ? dates.first.$1 : null,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (on && dates.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(left: Spacing.lg),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: GlassSelect<String>(
+                value: _liveGroupBy,
+                items: dates,
+                onChanged: (k) => setState(() => _groupBy = k),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
   late final List<(String, TextEditingController, PlanningColumnType)> _cols = [
     for (final c in widget.columns)
       (c.key, TextEditingController(text: c.label), c.type),
   ];
+
+  /// Each saved option's name as it was, by its field: a rename carries the
+  /// rows' answers, and an option in use stays protected while typed over.
+  final Map<TextEditingController, String> _original = {};
+
+  /// A choice column's options, by column key (Round 6).
+  late final Map<String, List<TextEditingController>> _options = {
+    for (final c in widget.columns)
+      if (c.type == PlanningColumnType.choice)
+        c.key: [
+          for (final o in c.options) _savedOption(o),
+        ],
+  };
+
+  TextEditingController _savedOption(String name) {
+    final field = TextEditingController(text: name);
+    _original[field] = name;
+    return field;
+  }
+
+  /// Why a choice column's options can't be saved, by column key.
+  final Map<String, String> _optionErrors = {};
 
   @override
   void dispose() {
     for (final c in _cols) {
       c.$2.dispose();
     }
+    for (final list in _options.values) {
+      for (final o in list) {
+        o.dispose();
+      }
+    }
     super.dispose();
+  }
+
+  /// Whether a row answers [key] with [option], so it can't be removed.
+  bool _inUse(String key, String option) =>
+      option.trim().isNotEmpty &&
+      widget.rows.any((r) => r.cells[key] == option.trim());
+
+  /// The options of the column at [i]: a field each, a remove button
+  /// (disabled while a row uses it), and Add option.
+  Widget _optionsEditor(int i) {
+    final key = _cols[i].$1;
+    final list = _options.putIfAbsent(key, () => []);
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(left: Spacing.lg, top: Spacing.xs),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AnimatedKeyedColumn(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (j, o) in list.indexed)
+                Padding(
+                  key: ObjectKey(o),
+                  padding: const EdgeInsets.only(bottom: Spacing.xs),
+                  child: AppTextFormField(
+                    key: ValueKey('planning-option-$key-$j'),
+                    controller: o,
+                    label: 'Option ${j + 1}',
+                    labelPadding: const EdgeInsets.only(left: Spacing.lg),
+                    labelColor: scheme.onSurface.withValues(alpha: 0.6),
+                    height: kMinInteractiveDimension,
+                    inputFormatters: [CodePointLengthFormatter(_optionChars)],
+                    onChanged: (_) => setState(() => _optionErrors.remove(key)),
+                    suffixIcon: Builder(
+                      builder: (context) {
+                        final used = _inUse(key, _original[o] ?? o.text);
+                        return IconButton(
+                          key: ValueKey('planning-option-remove-$key-$j'),
+                          tooltip: used ? 'In use' : 'Remove option',
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed:
+                              used
+                                  ? null
+                                  : () => setState(() {
+                                    list.removeAt(j).dispose();
+                                    _optionErrors.remove(key);
+                                  }),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (_optionErrors[key] case final error?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Spacing.xs),
+              child: Text(error, style: TextStyle(color: scheme.error)),
+            ),
+          if (list.length < _maxOptions)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                icon: const Icon(Icons.add_rounded),
+                label: const Text('Add option'),
+                onPressed:
+                    () => setState(() {
+                      list.add(TextEditingController());
+                      _optionErrors.remove(key);
+                    }),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   String _nextKey() => nextPlanningColumnKey([
@@ -823,20 +1378,83 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
     PlanningColumnType.date: 'Date',
     PlanningColumnType.check: 'Yes / no',
     PlanningColumnType.person: 'Person',
+    PlanningColumnType.choice: 'Choice',
   };
+
+  /// The types offered for the column at [i]: Choice only with the flag on,
+  /// or when the column is already one.
+  List<(PlanningColumnType, String)> _typesFor(int i) => [
+    for (final t in PlanningColumnType.values)
+      if (t != PlanningColumnType.choice ||
+          widget.r6 ||
+          _cols[i].$3 == PlanningColumnType.choice)
+        (t, _typeLabels[t]!),
+  ];
 
   /// Set once Done is tapped with a column unnamed, so its field says so.
   bool _tried = false;
+
+  List<String> _optionsOf(String key) => [
+    for (final o in _options[key] ?? const <TextEditingController>[])
+      if (o.text.trim().isNotEmpty) o.text.trim(),
+  ];
 
   void _done() {
     if (_cols.isEmpty || _cols.any((c) => c.$2.text.trim().isEmpty)) {
       setState(() => _tried = true);
       return;
     }
-    popPlanningSheet(context, [
+    // A choice column needs answers, each different, and an option rows
+    // use keeps a name.
+    _optionErrors.clear();
+    for (final c in _cols) {
+      if (c.$3 != PlanningColumnType.choice) continue;
+      final options = _optionsOf(c.$1);
+      if ((_options[c.$1] ?? const <TextEditingController>[]).any(
+        (o) =>
+            o.text.trim().isEmpty &&
+            _original[o] != null &&
+            _inUse(c.$1, _original[o]!),
+      )) {
+        _optionErrors[c.$1] = 'Name every option in use';
+      } else if (options.isEmpty) {
+        _optionErrors[c.$1] = 'Add at least one option';
+      } else if (options.map((o) => o.toLowerCase()).toSet().length !=
+          options.length) {
+        _optionErrors[c.$1] = 'Options must differ';
+      }
+    }
+    if (_optionErrors.isNotEmpty) {
+      setState(() {});
+      return;
+    }
+    final renames = <String, Map<String, String>>{
       for (final c in _cols)
-        PlanningTableColumn(key: c.$1, label: c.$2.text.trim(), type: c.$3),
-    ]);
+        if (c.$3 == PlanningColumnType.choice)
+          if ({
+                for (final o in _options[c.$1] ?? const <TextEditingController>[])
+                  if (_original[o] case final was?)
+                    if (o.text.trim() case final now
+                        when now.isNotEmpty && now != was)
+                      was: now,
+              }
+              case final m when m.isNotEmpty)
+            c.$1: m,
+    };
+    popPlanningSheet<PlanningColumnsEdit>(context, (
+      columns: [
+        for (final c in _cols)
+          PlanningTableColumn(
+            key: c.$1,
+            label: c.$2.text.trim(),
+            type: c.$3,
+            options:
+                c.$3 == PlanningColumnType.choice ? _optionsOf(c.$1) : const [],
+          ),
+      ],
+      renames: renames,
+      groupBy: _liveGroupBy,
+    ));
   }
 
   @override
@@ -862,7 +1480,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (var i = 0; i < _cols.length; i++)
+                  for (var i = 0; i < _cols.length; i++) ...[
                     AppTextFormField(
                       controller: _cols[i].$2,
                       label: 'Column ${i + 1}',
@@ -879,26 +1497,13 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          DropdownButtonHideUnderline(
-                            child: DropdownButton<PlanningColumnType>(
-                              value: _cols[i].$3,
-                              items: [
-                                for (final t in PlanningColumnType.values)
-                                  DropdownMenuItem(
-                                    value: t,
-                                    child: Text(_typeLabels[t]!),
-                                  ),
-                              ],
-                              onChanged:
-                                  (t) => setState(
-                                    () =>
-                                        _cols[i] = (
-                                          _cols[i].$1,
-                                          _cols[i].$2,
-                                          t ?? _cols[i].$3,
-                                        ),
-                                  ),
-                            ),
+                          GlassSelect<PlanningColumnType>(
+                            value: _cols[i].$3,
+                            items: _typesFor(i),
+                            onChanged:
+                                (t) => setState(
+                                  () => _cols[i] = (_cols[i].$1, _cols[i].$2, t),
+                                ),
                           ),
                           IconButton(
                             tooltip: 'Remove column',
@@ -913,6 +1518,9 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                         ],
                       ),
                     ),
+                    if (_cols[i].$3 == PlanningColumnType.choice)
+                      _optionsEditor(i),
+                  ],
                   if (_cols.length < _maxColumns)
                     Align(
                       alignment: Alignment.centerLeft,
@@ -929,6 +1537,8 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                             ),
                       ),
                     ),
+                  // Round 7: a table with a date column can be a day-by-day plan.
+                  if (widget.r7 && _dateColumns.isNotEmpty) _groupRow(),
                 ],
               ),
             ),

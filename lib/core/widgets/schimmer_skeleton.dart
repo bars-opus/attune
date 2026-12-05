@@ -1,3 +1,4 @@
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -66,5 +67,56 @@ class SchimmerSkeletonLines extends StatelessWidget {
         ],
       ),
     ),
+  );
+}
+
+/// A grey bar [widthFactor] of the row's width, centred in a text line
+/// [lineHeight] tall, so a skeleton row is as tall as the real one.
+class SchimmerSkeletonBar extends StatelessWidget {
+  const SchimmerSkeletonBar({
+    super.key,
+    required this.widthFactor,
+    this.barHeight = 12,
+    this.lineHeight = 20,
+  });
+
+  final double widthFactor;
+  final double barHeight;
+  final double lineHeight;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    height: lineHeight,
+    child: Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: FractionallySizedBox(
+        widthFactor: widthFactor,
+        child: SchimmerSkeleton(height: barHeight, raduis: 6),
+      ),
+    ),
+  );
+}
+
+/// An InfoRowWidget's title and subtitle lines, as it lays them out:
+/// [title] and [subtitle] are each line's share of the row's width.
+class SchimmerSkeletonRowLines extends StatelessWidget {
+  const SchimmerSkeletonRowLines({
+    super.key,
+    required this.title,
+    required this.subtitle,
+  });
+
+  final double title;
+  final double subtitle;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      SizedBox(height: Spacing.xs.h),
+      SchimmerSkeletonBar(widthFactor: title),
+      SizedBox(height: Spacing.xs.h),
+      SchimmerSkeletonBar(widthFactor: subtitle, barHeight: 10, lineHeight: 17),
+    ],
   );
 }

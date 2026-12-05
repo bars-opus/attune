@@ -25,6 +25,7 @@ import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:attune/core/widgets/app_radio.dart';
 import 'package:attune/core/widgets/app_toggle_switch.dart';
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -1044,7 +1045,7 @@ void main() {
         );
         expect(server.calls, isEmpty, reason: '$question: nothing fetched');
         expect(find.byType(AppChoiceCard), findsNothing);
-        expect(find.byType(DropdownButtonFormField<int>), findsNothing);
+        expect(find.byType(GlassSelect<int?>), findsNothing);
         expect(find.text('About us'), findsNothing);
         expect(done, 1, reason: '$question: closed once');
       }

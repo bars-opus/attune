@@ -214,12 +214,15 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.bySemanticsLabel('First, not done'));
     await t.pump();
-    expect(find.text('First'), findsNothing);
     expect(
       g.callsTo('set_planning_block_item_checked').single['p_checked'],
       isTrue,
     );
+    // Shown ticked for a moment (the sequential tick), then it leaves.
+    expect(find.bySemanticsLabel('First, done'), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 400));
     await t.pumpAndSettle();
+    expect(find.text('First'), findsNothing);
     // The next of mine moves up.
     expect(find.text('Fourth'), findsOneWidget);
     expect(find.text('Ticked off'), findsOneWidget);

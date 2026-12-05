@@ -220,7 +220,7 @@ END $$;
 -- ---------------------------------------------------------------------------
 -- T3 each step-2 answer.
 DO $$
-DECLARE v_rel uuid; v_e uuid;
+DECLARE v_rel uuid; v_e uuid; v jsonb;
 BEGIN
   -- T3a wedding, "Not sure yet": the plan, no date.
   v_rel := pg_temp.couple('t3a');
@@ -279,23 +279,43 @@ BEGIN
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{"bills": ["rent"]}', '{}');
   PERFORM pg_temp.want('T3g bills without Home & bills', pg_temp.plans(v_rel), '');
 
-  -- T3h dating, date ideas: Date nights plan + a checklist of the picks, fixed order.
+  -- T3h dating, date ideas (Round 7 final review I4): the picks go into
+  -- the Date nights ideas bank's list — one "date ideas" concept, no
+  -- checklist plan — in fixed order after the bank's own ideas, with no
+  -- adder and no activity. The bank is not a setup plan (entry_ids).
   v_rel := pg_temp.couple('t3h');
   PERFORM pg_temp.profile(v_rel, 'dating', 'apart_nearby', 'none');
-  PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{"date_ideas": ["walks", "dinner_out", "new_food", "walks"]}', '{}');
+  v := pg_temp.complete(v_rel, pg_temp.a(v_rel), '{"date_ideas": ["walks", "dinner_out", "new_food", "walks"]}', '{}');
   v_e := pg_temp.plan(v_rel, 'Date ideas');
-  PERFORM pg_temp.want('T3h date ideas plan', pg_temp.plans(v_rel), 'date_nights:Date ideas');
-  PERFORM pg_temp.want('T3h ideas checklist first, then the template',
-    pg_temp.blocks(v_e), 'checklist:Ideas to try,date:When,place:Where,text,budget,link:Ideas,text');
-  PERFORM pg_temp.want('T3h ideas, fixed order', pg_temp.items(v_e, 'checklist', 'Ideas to try'),
-    'Dinner out|Walks|Trying new food');
+  PERFORM pg_temp.want('T3h the bank', (SELECT purpose FROM public.planning_entries WHERE id = v_e), 'date_ideas');
+  PERFORM pg_temp.want('T3h no other plan', pg_temp.plans(v_rel), 'date_nights:Date ideas');
+  PERFORM pg_temp.want('T3h one ideas list', pg_temp.blocks(v_e), 'pick_list:Date ideas');
+  PERFORM pg_temp.want('T3h picks after the bank''s ideas', pg_temp.items(v_e, 'pick_list'),
+    'Picnic in the park|Cook something new together|Sunset walk|Movie night at home|Try a new restaurant|Dance class|Stargazing|Game night|Dinner out|Walks|Trying new food');
+  PERFORM pg_temp.want('T3h no adder', (SELECT count(*) FROM public.planning_block_items i JOIN public.planning_blocks b ON b.id = i.block_id
+    WHERE b.entry_id = v_e AND i.created_by IS NOT NULL)::text, '0');
+  PERFORM pg_temp.want('T3h no activity for the bank', (SELECT count(*) FROM public.planning_activity_events a
+    WHERE a.relationship_id = v_rel AND (a.subject_id = v_e OR a.subject_id IN (SELECT b.id FROM public.planning_blocks b WHERE b.entry_id = v_e)
+      OR a.subject_id IN (SELECT i.id FROM public.planning_block_items i JOIN public.planning_blocks b ON b.id = i.block_id WHERE b.entry_id = v_e)))::text, '0');
+  PERFORM pg_temp.want('T3h bank not in entry_ids', (v -> 'entry_ids')::text, '[]');
   -- T3i every idea key maps to its words.
   v_rel := pg_temp.couple('t3i');
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel),
     '{"date_ideas": ["new_food", "games_night", "live_music", "walks", "cooking", "movies", "dinner_out"]}', '{}');
-  PERFORM pg_temp.want('T3i every idea', pg_temp.items(pg_temp.plan(v_rel, 'Date ideas'), 'checklist', 'Ideas to try'),
-    'Dinner out|Movies|Cooking together|Walks|Live music|Games night|Trying new food');
-  -- T3j no ideas picked: no plan.
+  PERFORM pg_temp.want('T3i every idea', pg_temp.items(pg_temp.plan(v_rel, 'Date ideas'), 'pick_list'),
+    'Picnic in the park|Cook something new together|Sunset walk|Movie night at home|Try a new restaurant|Dance class|Stargazing|Game night|Dinner out|Movies|Cooking together|Walks|Live music|Games night|Trying new food');
+  -- T3k an idea already in the bank (any case) is not added twice.
+  v_rel := pg_temp.couple('t3k');
+  PERFORM pg_temp.profile(v_rel, 'dating', 'apart_nearby', 'none');
+  PERFORM public.planning_v2_ensure_starters(v_rel);
+  v_e := public.planning_v2_date_bank((SELECT id FROM public.planning_categories WHERE relationship_id = v_rel AND seed_key = 'date_nights' AND deleted_at IS NULL));
+  INSERT INTO public.planning_block_items (id, relationship_id, block_id, sort_key, text)
+  SELECT gen_random_uuid(), v_rel, b.id, 'zz', 'WALKS' FROM public.planning_blocks b WHERE b.entry_id = v_e AND b.block_type = 'pick_list';
+  PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{"date_ideas": ["walks", "movies"]}', '{}');
+  PERFORM pg_temp.want('T3k no duplicate', (SELECT string_agg(i.text, '|' ORDER BY i.sort_key) FROM public.planning_block_items i
+    JOIN public.planning_blocks b ON b.id = i.block_id WHERE b.entry_id = v_e AND i.text ILIKE ANY (ARRAY['walks', 'movies'])), 'WALKS|Movies');
+  PERFORM pg_temp.want('T3k one bank', (SELECT count(*) FROM public.planning_entries WHERE relationship_id = v_rel AND purpose = 'date_ideas')::text, '1');
+  -- T3j no ideas picked: no plan, no bank.
   v_rel := pg_temp.couple('t3j');
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{"date_ideas": []}', '{}');
   PERFORM pg_temp.want('T3j no ideas -> no plan', pg_temp.plans(v_rel), '');

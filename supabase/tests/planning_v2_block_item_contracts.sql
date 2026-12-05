@@ -98,9 +98,9 @@ BEGIN
   IF v_r ->> 'checked_at' <> v_hint THEN RAISE EXCEPTION 'EXPLOIT: re-tick moved timestamp'; END IF;
 
   -- Contract 8: item update with version; stale rejected.
-  v_r := public.update_planning_block_item(v_i2, 1, 'Milk (2L)', 'Dairy', v_a, NULL);
+  v_r := public.update_planning_block_item(v_i2, 1, 'Milk (2L)', 'Dairy', v_a, NULL, '{}');
   IF v_r ->> 'text' <> 'Milk (2L)' OR (v_r ->> 'version')::int <> 2 THEN RAISE EXCEPTION 'EXPLOIT: item update wrong'; END IF;
-  BEGIN PERFORM public.update_planning_block_item(v_i2, 1, 'Milk', NULL, NULL, NULL); RAISE EXCEPTION 'EXPLOIT: stale item save';
+  BEGIN PERFORM public.update_planning_block_item(v_i2, 1, 'Milk', NULL, NULL, NULL, '{}'); RAISE EXCEPTION 'EXPLOIT: stale item save';
   EXCEPTION WHEN raise_exception THEN IF SQLERRM <> 'planning:stale_version' THEN RAISE; END IF; END;
 
   -- Contract 9: move item to first; move block to first.

@@ -1,4 +1,4 @@
-import 'dart:ui' show SemanticsAction;
+import 'dart:ui' show SemanticsAction, SemanticsFlag;
 
 import 'package:attune/core/ui/glass/glass.dart';
 import 'package:flutter/material.dart';
@@ -71,6 +71,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(chosen, 'delete');
     expect(find.text('Edit'), findsNothing);
+  });
+
+  testWidgets('glass menu: a check row shows a tick only when chosen, and says so to screen readers', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_app(
+      GlassMenuButton<String>(
+        tooltip: 'More',
+        itemBuilder: (_) => const [
+          GlassMenuItem(value: 'a', label: 'Order added', checked: true),
+          GlassMenuItem(value: 'b', label: 'Lowest first', checked: false),
+        ],
+        onSelected: (_) {},
+      ),
+    ));
+    await tester.tap(find.byTooltip('More'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(tester.getCenter(find.byIcon(Icons.check_rounded)).dy,
+        moreOrLessEquals(tester.getCenter(find.text('Order added')).dy, epsilon: 2));
+    // Both labels start at the same x: the unchecked row keeps the tick's room.
+    expect(tester.getTopLeft(find.text('Lowest first')).dx, tester.getTopLeft(find.text('Order added')).dx);
+    final on = tester.getSemantics(find.text('Order added')).getSemanticsData();
+    final off = tester.getSemantics(find.text('Lowest first')).getSemanticsData();
+    expect(on.hasFlag(SemanticsFlag.hasCheckedState) && on.hasFlag(SemanticsFlag.isChecked), isTrue);
+    expect(off.hasFlag(SemanticsFlag.hasCheckedState), isTrue);
+    expect(off.hasFlag(SemanticsFlag.isChecked), isFalse);
+    handle.dispose();
+  });
+
+  testWidgets('glass menu: a divider separates groups and the menu fits them', (tester) async {
+    await tester.pumpWidget(_app(
+      GlassMenuButton<String>(
+        tooltip: 'More',
+        itemBuilder: (_) => const [
+          GlassMenuItem(value: 'a', label: 'Delete'),
+          GlassMenuItem(value: 'b', label: 'Sort', dividerAbove: true),
+        ],
+        onSelected: (_) {},
+      ),
+    ));
+    await tester.tap(find.byTooltip('More'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Divider), findsOneWidget);
+    final divider = tester.getRect(find.byType(Divider));
+    expect(divider.top, greaterThan(tester.getBottomLeft(find.text('Delete')).dy));
+    expect(divider.bottom, lessThan(tester.getTopLeft(find.text('Sort')).dy));
+    expect(tester.takeException(), isNull);
+    // No scrolling needed: both rows fully inside the menu.
+    final scroll = tester.state<ScrollableState>(find.byType(Scrollable).last);
+    expect(scroll.position.maxScrollExtent, 0);
   });
 
   testWidgets('glass menu: a tap outside closes it and chooses nothing', (tester) async {

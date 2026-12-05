@@ -214,11 +214,17 @@ NotificationConfig buildNanoEmbryoNotificationConfig() {
             // A to-do reminder carries its item: open the plan at it (plan
             // 2026-12-03 Task 11). Without one, exactly as before.
             final itemId = notification.data?['item_id'];
+            // A reminder push (Round 1) also offers "Remind me again".
+            final reminder = notification.data?['reminder'];
+            final isReminder = reminder == true || reminder == 'true';
             GoRouter.of(context).push(
               itemId is String && itemId.isNotEmpty
                   ? Uri(
                     path: RouteNames.planningEntry,
-                    queryParameters: {'item': itemId},
+                    queryParameters: {
+                      'item': itemId,
+                      if (isReminder) 'reminder': '1',
+                    },
                   ).toString()
                   : RouteNames.planningEntry,
               extra: target,

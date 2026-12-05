@@ -7,6 +7,7 @@ import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/link_block_view.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
+import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -43,7 +44,7 @@ double _lines(WidgetTester t, Finder finder) {
 Finder _menuIn(Finder block) => find.descendant(
   of: block,
   matching: find.byWidgetPredicate(
-    (w) => w is PopupMenuButton && (w.tooltip ?? '').startsWith('Options for'),
+    (w) => w is GlassMenuButton && (w.tooltip ?? '').startsWith('Options for'),
   ),
 );
 
@@ -192,7 +193,7 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      final list = t.getRect(find.byType(ListView).first);
+      final list = t.getRect(find.byType(CustomScrollView).first);
       final empty = t.getRect(find.byType(PlanningEmptyState));
       expect(
         empty.center.dy,

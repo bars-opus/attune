@@ -19,7 +19,24 @@ const planningBlockTools = <(PlanningBlockType, IconData, String)>[
   (PlanningBlockType.dualClock, Icons.schedule_rounded, 'Dual clock'),
 ];
 
+/// The Wishlist block (Round 2): offered by Insert only with
+/// planning_workspace_r2 on.
+const planningWishlistTool = (PlanningBlockType.wishlist, Icons.card_giftcard_rounded, 'Wishlist');
+
+/// The pick list (Round 6): offered by Insert only with planning_workspace_r6 on.
+const planningPickTool = (PlanningBlockType.pickList, Icons.favorite_border_rounded, 'Heart privately');
+
+/// The tools Insert offers: every block, plus Wishlist when [wishlist] and
+/// the pick list when [pick].
+List<(PlanningBlockType, IconData, String)> planningInsertTools({required bool wishlist, bool pick = false}) => [
+  ...planningBlockTools,
+  if (wishlist) planningWishlistTool,
+  if (pick) planningPickTool,
+];
+
 String planningBlockLabel(PlanningBlockType type) => switch (type) {
   PlanningBlockType.unsupported => 'Block',
+  PlanningBlockType.wishlist => planningWishlistTool.$3,
+  PlanningBlockType.pickList => planningPickTool.$3,
   _ => planningBlockTools.firstWhere((t) => t.$1 == type).$3,
 };

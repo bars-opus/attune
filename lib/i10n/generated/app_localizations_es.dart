@@ -6064,6 +6064,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get todos_undo => 'Undo';
 
   @override
+  String get todos_alreadyDone => 'Already done. It has moved on.';
+
+  @override
   String get todos_truncated => 'Showing the first 200.';
 
   @override
@@ -6083,6 +6086,81 @@ class AppLocalizationsEs extends AppLocalizations {
   String todos_billOverdueSemantics(String text, String date, String plan) {
     return '$text, bill overdue since $date, in $plan';
   }
+
+  @override
+  String get todos_openPlan => 'Open plan';
+
+  @override
+  String get todos_changeDue => 'Change due date';
+
+  @override
+  String get todos_noDue => 'No due date';
+
+  @override
+  String get todos_assignTo => 'Assign to';
+
+  @override
+  String get todos_editDetails => 'Edit details';
+
+  @override
+  String get todos_assignMe => 'Me';
+
+  @override
+  String get todos_assignNoOne => 'No one';
+
+  @override
+  String get todos_filterDone => 'Done';
+
+  @override
+  String get todos_emptyDone => 'Nothing ticked off in the last 30 days.';
+
+  @override
+  String get todos_doneTruncated => 'Older ones stay in their plans.';
+
+  @override
+  String todos_done(String text) {
+    return '$text, done';
+  }
+
+  @override
+  String get todos_tickedByYou => 'Ticked by you';
+
+  @override
+  String todos_tickedBy(String name) {
+    return 'Ticked by $name';
+  }
+
+  @override
+  String get todos_tickedByPartner => 'Ticked by your partner';
+
+  @override
+  String get todos_unticked => 'Unticked';
+
+  @override
+  String get todos_yourTurn => 'Your turn';
+
+  @override
+  String todos_partnerTurn(String name) {
+    return '$name\'s turn';
+  }
+
+  @override
+  String get todos_filterToday => 'Today';
+
+  @override
+  String get todos_filterUpcoming => 'Upcoming';
+
+  @override
+  String get todos_emptyToday => 'Nothing due today';
+
+  @override
+  String get todos_emptyUpcoming => 'Nothing coming up';
+
+  @override
+  String get todos_emptyDatedDetail => 'Give a to-do a due date and it shows here.';
+
+  @override
+  String get todos_tomorrow => 'Tomorrow';
 
   @override
   String get notif_planningSection => 'Planning';

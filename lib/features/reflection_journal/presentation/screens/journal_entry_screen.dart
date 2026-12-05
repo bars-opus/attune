@@ -15,6 +15,7 @@ import 'package:attune/features/planning/domain/delta_sanitizer.dart';
 import 'package:attune/features/planning/data/planning_models.dart' show PlanningBlockType;
 import 'package:attune/features/planning/presentation/widgets/note_text_block.dart';
 import 'package:attune/features/planning/presentation/widgets/photo_block_view.dart' show planningPhotoPickerProvider;
+import 'package:attune/features/planning/presentation/widgets/planning_block_motion.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_doc_scope.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_ribbon.dart';
 import 'package:attune/features/opinions/presentation/widgets/need_support_link.dart';
@@ -111,6 +112,47 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
   }
 
   JournalEntryController get _ctl => ref.read(journalEntryDetailProvider(widget.entryId).notifier);
+
+  /// Removes that came back (the server refused): their block grows in
+  /// again under a fresh key.
+  final Map<String, int> _cameBack = {};
+
+  /// Blocks just put back that way: they grow in under their fresh key even
+  /// if a rebuild in between already used up `appeared` (review M5).
+  final Set<String> _growBack = {};
+
+  /// As a plan's blocks (PlanningBlockMotion): a block inserted grows in,
+  /// one removed folds away before it goes, so the page never jumps.
+  Widget _motion(String id, Widget child) {
+    final enter = _growBack.remove(id) || _doc.appeared(id);
+    return ListenableBuilder(
+      listenable: _doc,
+      builder: (_, child) => PlanningBlockMotion(
+        key: ValueKey('motion-$id-${_cameBack[id] ?? 0}'),
+        enter: enter,
+        leaving: _doc.isLeaving(id),
+        onLeft: () => _doc.left(id),
+        child: child!,
+      ),
+      child: child,
+    );
+  }
+
+  Future<void> _remove(String id) async {
+    await _doc.leave(id);
+    if (!mounted) return;
+    var removed = false;
+    await _guard(() async {
+      await _ctl.deleteBlock(id);
+      removed = true;
+    });
+    if (!removed && mounted) {
+      setState(() {
+        _cameBack[id] = (_cameBack[id] ?? 0) + 1;
+        _growBack.add(id);
+      });
+    }
+  }
 
   Future<void> _guard(Future<void> Function() f) async {
     try {
@@ -314,7 +356,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
           onSelected: (m) => switch (m) {
             _BlockMenu.up => _guard(() => _ctl.moveBlock(b.id, i - 1)),
             _BlockMenu.down => _guard(() => _ctl.moveBlock(b.id, i + 1)),
-            _BlockMenu.remove => _guard(() => _ctl.deleteBlock(b.id)),
+            _BlockMenu.remove => _remove(b.id),
           },
           itemBuilder: (_) => [
             if (i > 0) const GlassMenuItem(value: _BlockMenu.up, label: 'Move up'),
@@ -342,9 +384,12 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
         return ReorderableDelayedDragStartListener(
           key: ValueKey('block-${b.id}'),
           index: i,
-          child: GestureDetector(
-            onTap: b.isPhoto ? () => _doc.select(b.id) : null,
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: body), menu]),
+          child: _motion(
+            b.id,
+            GestureDetector(
+              onTap: b.isPhoto ? () => _doc.select(b.id) : null,
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: body), menu]),
+            ),
           ),
         );
       },
