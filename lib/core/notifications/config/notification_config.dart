@@ -7,8 +7,11 @@
 //
 // See NOTIFICATION_ENGINE.md for the full integration guide.
 
+import 'dart:async';
+
 import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:go_router/go_router.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart' show AppTab;
 import 'package:attune/home/home_location.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart' show planningEntryTarget;
@@ -234,6 +237,13 @@ NotificationConfig buildNanoEmbryoNotificationConfig() {
           // way to scroll-to/highlight a specific entry, so the correct
           // destination is the plain timeline screen.
           GoRouter.of(context).go(RouteNames.timeline);
+          return;
+
+        // A game's push (platform phase 5): that game, opened once.
+        case 'game_invite':
+        case 'game_turn':
+        case 'game_reminder':
+          unawaited(openGameFromPush(context, notification.data));
           return;
 
         default:

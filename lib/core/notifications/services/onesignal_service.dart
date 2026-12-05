@@ -15,6 +15,7 @@ import 'package:attune/features/chat/presentation/providers/chat_experience_prov
     show chatConnectivityProvider;
 import 'package:attune/features/chat/presentation/state/chat_state.dart'
     show chatRepositoryProvider;
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart';
 import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
 import 'package:attune/features/safety/presentation/safety_lock_controller.dart';
@@ -122,7 +123,8 @@ class OneSignalService implements PushAsker {
       if (shouldSuppressForegroundPush(
         _ref.read(safetyLockProvider),
         _currentPath(),
-      )) {
+      ) ||
+          _aboutGameInFront(event.notification.additionalData)) {
         event.preventDefault();
       }
     });
@@ -727,6 +729,15 @@ class OneSignalService implements PushAsker {
           .path;
     } catch (_) {
       return '';
+    }
+  }
+
+  /// A push about the game on screen shows no banner over it.
+  bool _aboutGameInFront(Map<String, dynamic>? data) {
+    try {
+      return gamePushIsForGameInFront(data, _ref.read(appRouterProvider));
+    } catch (_) {
+      return false;
     }
   }
 
