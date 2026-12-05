@@ -279,12 +279,20 @@ void main() {
     final handle = tester.ensureSemantics();
     await pumpHub(tester);
 
+    // Aimed at the card itself, brought fully on screen: a tap that missed
+    // it would pass the check below for the wrong reason.
+    final card = find.ancestor(
+      of: find.text('Mirror'),
+      matching: find.byType(GameHubCard),
+    );
     await tester.scrollUntilVisible(
-      find.text('Mirror'),
+      card,
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Mirror'), warnIfMissed: false);
+    await tester.ensureVisible(card);
+    await tester.pump();
+    await tester.tap(card);
     await settleRoute(tester);
 
     // The control is "a launch game opens its landing page", where the same
@@ -949,12 +957,19 @@ void main() {
   for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
     testWidgets('the largest text size scrolls and does not overflow'
         '${fitThemeSuffix(themeName, theme)}', (tester) async {
-      // Stands in for the sheet's "the sheet grows with large text".
+      // Stands in for the sheet's "the sheet grows with large text", and
+      // for its tile's tap-target checks: every card and row on screen, at
+      // the top and at the bottom of the list, is a labelled 44 dp target.
+      final handle = tester.ensureSemantics();
       activeRows = [_row('s1', 'truth_or_dare'), _row('s2', 'mirror')];
       cards['s1'] = _card(status: 'active', turn: 'me');
       cards['s2'] = _card(status: 'active', turn: 'partner');
       await pumpHub(tester, textScale: 2, theme: theme);
       expect(tester.takeException(), isNull);
+      // The control: the guidelines below have targets to measure.
+      expect(find.bySemanticsLabel('This or That'), findsOneWidget);
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 
       await tester.scrollUntilVisible(
         find.text('Never Have I Ever'),
@@ -963,6 +978,9 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(find.text('Never Have I Ever'), findsOneWidget);
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
     });
   }
 

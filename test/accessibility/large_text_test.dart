@@ -1,6 +1,7 @@
 // Spec 5 (R5-13, F16): at large text sizes Together rows wrap instead of
-// truncating to one line, and game tiles grow instead of clipping; targets
-// stay labelled and at least 44 dp. Reduced motion is honoured (I7).
+// truncating to one line; targets stay labelled and at least 44 dp. The
+// games hub's cards are checked in games_hub_test. Reduced motion is
+// honoured (I7).
 import 'dart:io';
 
 import 'package:attune/core/ui/motion/stagger.dart';

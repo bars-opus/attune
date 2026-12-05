@@ -140,7 +140,7 @@ _opens = {
 };
 
 /// The icon each game type had, recorded from the old picker sheet's
-/// catalogue (chat_games_sheet.dart's `_chatGameCategories`).
+/// catalogue before the sheet was removed (phase 5, task 17).
 const Map<String, IconData> _iconByType = {
   'this_or_that': Icons.compare_arrows_rounded,
   'truth_or_dare': Icons.casino_outlined,
