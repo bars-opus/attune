@@ -28,8 +28,8 @@ stale is the game list and the roadmap.
 | This or That | launch, on the games shell | Specced here in full (§6) |
 | Truth or Dare | launch, on the games shell | §7 |
 | 36 Questions | launch, on the games shell | §8; built as a three-chapter *journey*, see `CONTEXT.md` |
-| Mirror | coming soon: listed, not startable; a game in progress still opens | §13 lists it as deferred. It is not. |
-| Sliding Scale | coming soon: listed, not startable; a game in progress still opens | §13 lists it as deferred. It is not. |
+| Mirror | coming soon: listed, not startable; a game in progress still opens | Built; held back from launch (coming soon). |
+| Sliding Scale | coming soon: listed, not startable; a game in progress still opens | Built; held back from launch (coming soon). |
 | Scenario | coming soon: listed, not startable; a game in progress still opens | Not mentioned anywhere in this document |
 | Love Map | coming soon: listed, not startable; a game in progress still opens | Not mentioned anywhere in this document |
 | Paint Ball | coming soon: listed, not startable; a game in progress still opens | Not mentioned; Arcade tier, no disclosure |
@@ -426,7 +426,7 @@ This spec now satisfies all **P0-U** and **P1** checks from the algorithm qualit
 
 All previous open questions resolved. The following are **deferred to post‑MVP**:
 
-- ~~Additional games (Mirror, Sliding Scale, etc.)~~ — **shipped**; see the
+- ~~Additional games (Mirror, Sliding Scale, etc.)~~ — **built; coming soon at launch**; see the
   reconciliation note at the top of this document
 - Full round list on end screen (v1 uses summary only)
 - Session pause/resume for 36 Questions (current behaviour accepted)
