@@ -14,7 +14,16 @@ abstract class WordHuntGateway {
   });
 
   Future<void> acceptSession(String sessionId);
-  Future<void> declineSession(String sessionId);
+
+  /// Ends an invitation or a hunt nobody has started, for the couple --
+  /// only while it is in [whileStatus] ('invited' or 'active'). A hunt in
+  /// another state is refused with the code STATE_CHANGED; an active hunt
+  /// with an attempt by either partner, GAME_IN_PROGRESS; a hunt already
+  /// over is done (existing).
+  Future<void> declineSession(
+    String sessionId, {
+    required String whileStatus,
+  });
 
   /// Starts the clock AND returns the puzzle, in one call, because they
   /// commit in one transaction.
@@ -93,11 +102,23 @@ class WordHuntService implements WordHuntGateway {
     );
   }
 
+  /// `word_hunt_end_session`, which ends the hunt under its row lock only
+  /// while it is still in [whileStatus]. An already ended hunt answers
+  /// `existing: true`, which is done.
   @override
-  Future<void> declineSession(String sessionId) async {
+  Future<void> declineSession(
+    String sessionId, {
+    required String whileStatus,
+  }) async {
     _unwrap(
       await _supabase
-          .rpc('word_hunt_decline_session', params: {'p_session_id': sessionId})
+          .rpc(
+            'word_hunt_end_session',
+            params: {
+              'p_session_id': sessionId,
+              'p_expected_status': whileStatus,
+            },
+          )
           .timeout(_timeout),
     );
   }

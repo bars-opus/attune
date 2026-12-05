@@ -188,4 +188,157 @@ void main() {
     await expectLater(gateway.start('s1'), throwsA(isA<Exception>()));
     gateway.verifyAllUsed();
   });
+
+  group('the fake\'s decline answers as the server\'s does', () {
+    // word_hunt_end_session's matrix (20261201100040_snakes_word_hunt_rules
+    // .sql:228-298; its contract, snakes_word_hunt_rules_contracts.sql block
+    // 7): each real state against each expected status, and what is left.
+    const states = <String, WordHuntFacts>{
+      'invited': WordHuntFacts(status: 'invited'),
+      'active, nobody started': WordHuntFacts(),
+      'active, I started': WordHuntFacts(started: true),
+      'active, the partner started': WordHuntFacts(partnerStarted: true),
+      'active, my attempt over': WordHuntFacts(
+        started: true,
+        mine: WordHuntStatus.gaveUp,
+      ),
+      'active, the partner\'s attempt over': WordHuntFacts(
+        partnerStarted: true,
+        partner: WordHuntStatus.found,
+        partnerMs: 20000,
+      ),
+      'completed': WordHuntFacts(
+        status: 'completed',
+        started: true,
+        mine: WordHuntStatus.found,
+        partnerStarted: true,
+        partner: WordHuntStatus.gaveUp,
+      ),
+      'abandoned': WordHuntFacts(status: 'abandoned'),
+    };
+    // ended | already | a refusal's code.
+    const want = <(String, String), String>{
+      ('invited', 'invited'): 'ended',
+      ('invited', 'active'): 'STATE_CHANGED',
+      ('active, nobody started', 'invited'): 'STATE_CHANGED',
+      ('active, nobody started', 'active'): 'ended',
+      ('active, I started', 'invited'): 'STATE_CHANGED',
+      ('active, I started', 'active'): 'GAME_IN_PROGRESS',
+      ('active, the partner started', 'invited'): 'STATE_CHANGED',
+      ('active, the partner started', 'active'): 'GAME_IN_PROGRESS',
+      ('active, my attempt over', 'invited'): 'STATE_CHANGED',
+      ('active, my attempt over', 'active'): 'GAME_IN_PROGRESS',
+      ('active, the partner\'s attempt over', 'invited'): 'STATE_CHANGED',
+      ('active, the partner\'s attempt over', 'active'): 'GAME_IN_PROGRESS',
+      ('completed', 'invited'): 'already',
+      ('completed', 'active'): 'already',
+      ('abandoned', 'invited'): 'already',
+      ('abandoned', 'active'): 'already',
+    };
+
+    test('every state meets each expected status', () {
+      expect(states, isNotEmpty);
+      expect(want, hasLength(states.length * 2));
+      for (final state in states.keys) {
+        for (final expected in ['invited', 'active']) {
+          expect(want[(state, expected)], isNotNull, reason: state);
+        }
+      }
+    });
+
+    for (final MapEntry(key: state, value: facts) in states.entries) {
+      for (final expected in ['invited', 'active']) {
+        for (final caller in [wordHuntMe, wordHuntPartner]) {
+          final answer = want[(state, expected)]!;
+          test('$state, sent while $expected, by '
+              '${caller == wordHuntMe ? 'me' : 'the partner'}: $answer', () async {
+            final gateway = FakeWordHuntGateway(hunt: facts)..signedIn = caller;
+            final before = gateway.hunt;
+            Object? refusal;
+            try {
+              await gateway.declineSession('s1', whileStatus: expected);
+            } catch (error) {
+              refusal = error;
+            }
+            expect(gateway.count('declineSession'), 1);
+            switch (answer) {
+              case 'ended':
+                expect(refusal, isNull);
+                expect(gateway.hunt!.status, 'abandoned');
+                expect(gateway.abandonReasons['s1'], 'user_initiated');
+                expect(gateway.ends, [(sessionId: 's1', existing: false)]);
+                // Nobody's attempt was made or touched.
+                expect(gateway.hunt!.started, facts.started);
+                expect(gateway.hunt!.partnerStarted, facts.partnerStarted);
+                // Read by either partner, it is the hunt that ended before
+                // it was played.
+                final seen = await gateway.getState('s1');
+                expect(seen.status, 'abandoned');
+                expect(seen.hasStarted, isFalse);
+              case 'already':
+                expect(refusal, isNull);
+                expect(gateway.hunt, same(before));
+                expect(gateway.abandonReasons, isEmpty);
+                expect(gateway.ends, [(sessionId: 's1', existing: true)]);
+              default:
+                expect(refusal, isA<WordHuntApiError>());
+                expect((refusal! as WordHuntApiError).code, answer);
+                // A refused end changes nothing.
+                expect(gateway.hunt, same(before));
+                expect(gateway.abandonReasons, isEmpty);
+                expect(gateway.ends, isEmpty);
+            }
+          });
+        }
+      }
+    }
+
+    test('its refusals before the hunt is looked at, in the server\'s '
+        'order', () async {
+      Future<String?> code(
+        FakeWordHuntGateway gateway,
+        String sessionId,
+        String expected,
+      ) async {
+        try {
+          await gateway.declineSession(sessionId, whileStatus: expected);
+          return null;
+        } on WordHuntApiError catch (error) {
+          return error.code;
+        }
+      }
+
+      final gateway = FakeWordHuntGateway();
+      final before = gateway.hunt;
+      // An expected status it does not take, before the hunt is looked for.
+      for (final expected in ['completed', 'x', '']) {
+        expect(await code(gateway, 's1', expected), 'INVALID_INPUT');
+        expect(await code(gateway, 'nope', expected), 'INVALID_INPUT');
+      }
+      expect(await code(gateway, 'nope', 'active'), 'NOT_FOUND');
+      // No caller: before anything else.
+      gateway.signedIn = null;
+      expect(await code(gateway, 'nope', 'x'), 'UNAUTHORIZED');
+      expect(await code(gateway, 's1', 'active'), 'UNAUTHORIZED');
+      // Not one of the couple.
+      gateway.signedIn = 'someone-else';
+      expect(await code(gateway, 's1', 'active'), 'FORBIDDEN');
+      expect(gateway.hunt, same(before));
+      expect(gateway.ends, isEmpty);
+      // The control: the same hunt, its own caller, ends.
+      gateway.signedIn = wordHuntMe;
+      expect(await code(gateway, 's1', 'active'), isNull);
+      expect(gateway.hunt!.status, 'abandoned');
+    });
+
+    test('the check comes before the write: a held end has already acted', () async {
+      final gateway = FakeWordHuntGateway();
+      final held = Completer<void>();
+      gateway.holdNext('declineSession', held);
+      final ending = gateway.declineSession('s1', whileStatus: 'active');
+      expect(gateway.hunt!.status, 'abandoned');
+      held.complete();
+      await ending;
+    });
+  });
 }

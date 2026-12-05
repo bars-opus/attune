@@ -343,6 +343,32 @@ GameShellScreen wordHuntStartFailed({String? partnerName = 'Ama'}) =>
       },
     );
 
+/// Start, the partner having started, End hunt asked from the gear's Leave
+/// game: the question open; with [confirm], answered End hunt, and the
+/// end refused (GAME_IN_PROGRESS): its line over Start.
+GameShellScreen wordHuntEndHunt({
+  required bool confirm,
+  String? partnerName = 'Ama',
+}) => wordHuntRouterScreen(
+  const WordHuntFacts(partnerStarted: true),
+  partnerName: partnerName,
+  then: (tester, gateway) async {
+    expect(find.text(WordHuntStrings.endRefused), findsNothing);
+    await tester.tap(find.bySemanticsLabel(GameStrings.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel(GameStrings.support));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.pumpAndSettle();
+    expect(find.text(WordHuntStrings.endHuntTitle), findsOneWidget);
+    if (!confirm) return;
+    await tester.tap(_inDialog(WordHuntStrings.endHunt));
+    await tester.pumpAndSettle();
+    expect(gateway.count('declineSession'), 1);
+    expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+  },
+);
+
 /// The result, a Play again tapped and failing: the failure line under the
 /// board, brought into view.
 GameShellScreen wordHuntPlayAgainFailed({String? partnerName = 'Ama'}) =>

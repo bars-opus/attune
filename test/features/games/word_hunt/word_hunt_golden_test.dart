@@ -214,6 +214,26 @@ void main() {
       );
     }, skip: !comparedHere);
   }
+
+  // End hunt on Start (task 11): its question, and its refusal's line over
+  // Start, at 320x568 with the longest name.
+  for (final (file, confirm) in [
+    ('end_hunt_dialog.small', false),
+    ('start_end_refused.small', true),
+  ]) {
+    testWidgets('the picture $file', (tester) async {
+      await pumpGameScreen(
+        tester,
+        wordHuntEndHunt(confirm: confirm, partnerName: 'Bartholomew-James'),
+        size: const Size(320, 568),
+      );
+      expect(tester.takeException(), isNull);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/$file.png'),
+      );
+    }, skip: !comparedHere);
+  }
 }
 
 /// Grids with TIGER once, from column 2 of the top row and of the bottom

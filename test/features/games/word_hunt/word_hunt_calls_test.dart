@@ -9,6 +9,7 @@ import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:attune/features/games/word_hunt/presentation/state/word_hunt_provider.dart';
 import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
+import 'package:attune/features/games/word_hunt/services/word_hunt_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -877,6 +878,257 @@ void main() {
       expect(gateway.pastReads, hasLength(1));
     },
   );
+
+  group('wordHuntEndWhile: ends only the hunt the screen was drawn for', () {
+    const start = WordHuntFacts();
+    const sent = WordHuntFacts(status: 'invited', viewerSent: true);
+
+    test('drawn for and still so: one read, then the end, sent with that '
+        'state; null', () async {
+      for (final (facts, status) in [(start, 'active'), (sent, 'invited')]) {
+        gateway = FakeWordHuntGateway(hunt: facts);
+        final c = container();
+        final now = await wordHuntEndWhile(c, 's1', status: status);
+        expect(now, isNull, reason: status);
+        expect(gateway.calls, ['getState', 'declineSession'], reason: status);
+        expect(gateway.ends, [(sessionId: 's1', existing: false)]);
+        expect(gateway.hunt!.status, 'abandoned');
+        // It marks nothing and drops nothing: its callers do.
+        expect(c.read(gameWriteLandedProvider('s1')), 0);
+      }
+    });
+
+    test('the hunt read is no longer what was drawn: nothing is sent, and '
+        'that reading is returned', () async {
+      final cases = <(WordHuntFacts, String, WordHuntStepKind)>[
+        // I started on another phone: the hunt, not Start.
+        (start.copyWith(started: true), 'active', WordHuntStepKind.hunt),
+        // Still an invitation, not yet joined.
+        (sent, 'active', WordHuntStepKind.invitationSent),
+        // Joined under the invitation.
+        (start, 'invited', WordHuntStepKind.start),
+        // Lapsed.
+        (
+          const WordHuntFacts(status: 'abandoned'),
+          'active',
+          WordHuntStepKind.endedUnplayed,
+        ),
+      ];
+      expect(cases, isNotEmpty);
+      for (final (facts, status, kind) in cases) {
+        gateway = FakeWordHuntGateway(hunt: facts);
+        final now = await wordHuntEndWhile(container(), 's1', status: status);
+        expect(now, isNotNull, reason: '$kind');
+        expect(wordHuntStepFor(now!.session), kind);
+        expect(gateway.calls, ['getState'], reason: '$kind');
+      }
+      // No such hunt: the reading with none.
+      gateway = FakeWordHuntGateway(hunt: start);
+      final none = await wordHuntEndWhile(container(), 'nope', status: 'active');
+      expect(none!.session, isNull);
+      expect(gateway.count('declineSession'), 0);
+    });
+
+    test('the partner joined between the read and the write: STATE_CHANGED '
+        'is news, and the hunt is read again', () async {
+      gateway = FakeWordHuntGateway(hunt: sent);
+      final c = container();
+      // The read is held: what it answers is the invitation.
+      final checking = Completer<void>();
+      gateway.holdNext('getState', checking);
+      // The partner's Join lands as the end is made.
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          gateway.hunt = gateway.hunt!.copyWith(status: 'active');
+        }
+      };
+      final ending = wordHuntEndWhile(c, 's1', status: 'invited');
+      await settle();
+      expect(gateway.calls, ['getState']);
+      checking.complete();
+      final now = await ending;
+      expect(gateway.calls, ['getState', 'declineSession', 'getState']);
+      expect(gateway.ends, isEmpty);
+      expect(gateway.hunt!.status, 'active');
+      expect(now, isNotNull);
+      expect(wordHuntStepFor(now!.session), WordHuntStepKind.start);
+    });
+
+    test('STATE_CHANGED\'s re-read is made for whoever is signed in at that '
+        'moment', () async {
+      gateway = FakeWordHuntGateway(hunt: sent);
+      final c = container();
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          gateway.hunt = gateway.hunt!.copyWith(status: 'active');
+        }
+      };
+      // The end's reply is held: the server has refused it already; the
+      // account changes before the re-read is asked.
+      final replying = Completer<void>();
+      gateway.holdNext('declineSession', replying);
+      final ending = wordHuntEndWhile(c, 's1', status: 'invited');
+      await settle();
+      expect(gateway.calls, ['getState', 'declineSession']);
+      gateway.signedIn = wordHuntPartner;
+      replying.complete();
+      final now = await ending;
+      expect(gateway.calls, ['getState', 'declineSession', 'getState']);
+      // The server answered the partner: the hunt from their side.
+      expect(now!.session!.partnerId, wordHuntMe);
+      // From their side the one who sent it is their partner.
+      expect(now.session!.initiatorId, now.session!.partnerId);
+
+      // Nobody signed in by then: the re-read fails, and so does the call.
+      gateway = FakeWordHuntGateway(hunt: sent);
+      final c2 = container();
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          gateway.hunt = gateway.hunt!.copyWith(status: 'active');
+        }
+      };
+      final replying2 = Completer<void>();
+      gateway.holdNext('declineSession', replying2);
+      final ending2 = wordHuntEndWhile(c2, 's1', status: 'invited');
+      await settle();
+      gateway.signedIn = null;
+      replying2.complete();
+      await expectLater(
+        ending2,
+        throwsA(
+          isA<WordHuntApiError>().having((e) => e.code, 'code', 'UNAUTHORIZED'),
+        ),
+      );
+    });
+
+    test('every other refusal is thrown: GAME_IN_PROGRESS, a news code, a '
+        'lost reply; a re-read that fails throws', () async {
+      // The partner has started: Start is still my step.
+      gateway = FakeWordHuntGateway(hunt: start.copyWith(partnerStarted: true));
+      await expectLater(
+        wordHuntEndWhile(container(), 's1', status: 'active'),
+        throwsA(
+          isA<WordHuntApiError>().having(
+            (e) => e.code,
+            'code',
+            'GAME_IN_PROGRESS',
+          ),
+        ),
+      );
+      expect(gateway.calls, ['getState', 'declineSession']);
+      expect(gateway.hunt!.status, 'active');
+
+      for (final error in <Object>[
+        wordHuntRefusal('SESSION_EXPIRED'),
+        Exception('offline'),
+      ]) {
+        gateway = FakeWordHuntGateway(hunt: start);
+        gateway.failNext('declineSession', error);
+        await expectLater(
+          wordHuntEndWhile(container(), 's1', status: 'active'),
+          throwsA(same(error)),
+        );
+        expect(gateway.calls, ['getState', 'declineSession']);
+      }
+
+      // The read before the write fails: nothing is sent.
+      gateway = FakeWordHuntGateway(hunt: start);
+      final offline = Exception('offline');
+      gateway.failNext('getState', offline);
+      await expectLater(
+        wordHuntEndWhile(container(), 's1', status: 'active'),
+        throwsA(same(offline)),
+      );
+      expect(gateway.calls, ['getState']);
+
+      // STATE_CHANGED, and the read again fails.
+      gateway = FakeWordHuntGateway(hunt: sent);
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          gateway.hunt = gateway.hunt!.copyWith(status: 'active');
+          gateway.failNext('getState', offline);
+        }
+      };
+      await expectLater(
+        wordHuntEndWhile(container(), 's1', status: 'invited'),
+        throwsA(same(offline)),
+      );
+      expect(gateway.calls, ['getState', 'declineSession', 'getState']);
+    });
+
+    test('a hunt already over when the end arrives is done', () async {
+      gateway = FakeWordHuntGateway(hunt: start);
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          gateway.hunt = gateway.hunt!.copyWith(status: 'abandoned');
+        }
+      };
+      expect(await wordHuntEndWhile(container(), 's1', status: 'active'), isNull);
+      expect(gateway.ends, [(sessionId: 's1', existing: true)]);
+    });
+
+    test('the server is asked through word_hunt_end_session, with the state '
+        'it was drawn for, never the old decline', () async {
+      final requests = <http.Request>[];
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-anon-key',
+        httpClient: MockClient((request) async {
+          requests.add(request);
+          return http.Response(
+            jsonEncode({'ok': true, 'existing': false}),
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }),
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      addTearDown(client.dispose);
+      final service = WordHuntService(client);
+      for (final status in ['invited', 'active']) {
+        await service.declineSession('s1', whileStatus: status);
+      }
+      expect(requests, hasLength(2));
+      for (final (request, status) in [
+        (requests[0], 'invited'),
+        (requests[1], 'active'),
+      ]) {
+        expect(request.method, 'POST');
+        expect(request.url.path, '/rest/v1/rpc/word_hunt_end_session');
+        expect(jsonDecode(request.body), {
+          'p_session_id': 's1',
+          'p_expected_status': status,
+        });
+      }
+
+      // A refusal the server words is its code, thrown.
+      final refusing = SupabaseClient(
+        'http://localhost:54321',
+        'test-anon-key',
+        httpClient: MockClient(
+          (request) async => http.Response(
+            jsonEncode({
+              'error': true,
+              'code': 'STATE_CHANGED',
+              'message': 'Something went wrong. Please try again.',
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          ),
+        ),
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      addTearDown(refusing.dispose);
+      await expectLater(
+        WordHuntService(refusing).declineSession('s1', whileStatus: 'active'),
+        throwsA(
+          isA<WordHuntApiError>().having((e) => e.code, 'code', 'STATE_CHANGED'),
+        ),
+      );
+    });
+  });
 }
 
 /// The held read of the read-again group.

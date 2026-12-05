@@ -19,6 +19,7 @@ import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_s
 import 'package:attune/features/games/word_hunt/presentation/screens/word_hunt_wait_screen.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_game_ui.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_tile_board.dart';
+import 'package:attune/features/games/word_hunt/presentation/word_hunt_calls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -171,7 +172,7 @@ void main() {
   WordHuntReading readingOf(WordHuntSession? session) =>
       WordHuntReading(session: session, sinceArrival: () => Duration.zero);
 
-  test('every step has a screen, and none but the hunt offers Leave game', () {
+  test('every step has a screen, and only Start and the hunt offer Leave game', () {
     final readings = <WordHuntStepKind, WordHuntReading>{
       WordHuntStepKind.notFound: readingOf(null),
       WordHuntStepKind.invitationSent: readingOf(
@@ -229,7 +230,7 @@ void main() {
       expect(screen.runtimeType, screens[kind], reason: kind.name);
       expect(screen.key, isNotNull, reason: kind.name);
       keys.add(screen.key);
-      expect(wordHuntOffersLeave(kind), kind == WordHuntStepKind.hunt);
+      expect(wordHuntOffersLeave(kind), kind == WordHuntStepKind.start || kind == WordHuntStepKind.hunt);
     }
     // Each step a key of its own: the invitation's two faces are never one.
     expect(keys, hasLength(WordHuntStepKind.values.length));
@@ -739,7 +740,7 @@ void main() {
   });
 
   group('Leave game', () {
-    testWidgets('is offered only on the hunt', (tester) async {
+    testWidgets('is offered only on Start and the hunt', (tester) async {
       final steps = <String, WordHuntFacts>{
         'hunt': hunting,
         'start': const WordHuntFacts(),
@@ -754,7 +755,7 @@ void main() {
         await pumpWordHuntRouter(tester, overrides: overrides(tester));
         expect(
           find.byType(GameLeaveScope),
-          step.key == 'hunt' ? findsOneWidget : findsNothing,
+          step.key == 'hunt' || step.key == 'start' ? findsOneWidget : findsNothing,
           reason: step.key,
         );
         // Nor is Stop looking there before Start or once the attempt is
@@ -768,7 +769,7 @@ void main() {
           await openSupport(tester);
           expect(
             find.text(GameStrings.leaveGame),
-            step.key == 'hunt' ? findsOneWidget : findsNothing,
+            step.key == 'hunt' || step.key == 'start' ? findsOneWidget : findsNothing,
             reason: step.key,
           );
         }
@@ -1582,5 +1583,397 @@ void main() {
     expect(find.byType(WordHuntGameScreen), findsNothing);
     expect(find.text(aloneHub), findsOneWidget);
     expect(routerPages(router), 1);
+  });
+
+  group('End hunt, on Start', () {
+    const ready = WordHuntFacts();
+    final startTitle = WordHuntStrings.startTitle(wordHuntWord.length);
+
+    GamePrimaryButton startButton(WidgetTester tester) =>
+        tester.widget<GamePrimaryButton>(primary(WordHuntStrings.start));
+    WordHuntStartScreen startScreen(WidgetTester tester) =>
+        tester.widget<WordHuntStartScreen>(find.byType(WordHuntStartScreen));
+
+    /// The gear's Leave game, on Start: the question.
+    Future<void> askToEnd(WidgetTester tester) async {
+      await openSupport(tester);
+      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+      expect(find.text(WordHuntStrings.endHuntTitle), findsOneWidget);
+    }
+
+    Future<void> confirmEnd(WidgetTester tester) async {
+      await tester.tap(inDialog(WordHuntStrings.endHunt));
+      await tester.pump();
+    }
+
+    for (final name in ['Ama', null]) {
+      testWidgets('Leave game on Start asks first, in a dialog readable in a '
+          'light app, and names the partner (${name ?? 'no name'})', (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          hunt: ready,
+          partnerName: name,
+          theme: AppTheme.lightTheme,
+        );
+        expect(find.byType(WordHuntStartScreen), findsOneWidget);
+        await askToEnd(tester);
+        // The sheet was closed first: the question is over the game.
+        expect(find.text(GameStrings.howToPlay), findsNothing);
+        expect(gateway.count('declineSession'), 0);
+        final message = WordHuntStrings.endHuntBody(name);
+        expect(find.text(message), findsOneWidget);
+        expect(message, contains(name ?? 'your partner'));
+        expect(find.textContaining('Partner'), findsNothing);
+        expect(
+          WordHuntStrings.endHuntTitle,
+          'End this hunt?',
+        );
+        final dialog = find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(Material),
+        );
+        expect(dialog, findsWidgets);
+        final surface = tester.widget<Material>(dialog.first).color!;
+        expect(surface.computeLuminance(), lessThan(0.05));
+        final title = find.text(WordHuntStrings.endHuntTitle);
+        expect(Theme.of(tester.element(title)).brightness, Brightness.dark);
+        for (final words in [
+          WordHuntStrings.endHuntTitle,
+          message,
+          WordHuntStrings.keepHunt,
+          WordHuntStrings.endHunt,
+        ]) {
+          final ink =
+              tester
+                  .widget<RichText>(
+                    find.descendant(
+                      of: inDialog(words),
+                      matching: find.byType(RichText),
+                    ),
+                  )
+                  .text
+                  .style!
+                  .color!;
+          expect(
+            contrast(ink, surface),
+            greaterThanOrEqualTo(4.5),
+            reason: words,
+          );
+        }
+      });
+    }
+
+    testWidgets('Keep it changes nothing', (tester) async {
+      await pump(tester, hunt: ready);
+      final shown = tester.element(find.byType(WordHuntStartScreen));
+      await askToEnd(tester);
+      await tester.tap(inDialog(WordHuntStrings.keepHunt));
+      await tester.pumpAndSettle();
+      expect(find.text(WordHuntStrings.endHuntTitle), findsNothing);
+      expect(gateway.count('declineSession'), 0);
+      expect(reads(), 1);
+      expect(marks(tester), 0);
+      expect(tester.element(find.byType(WordHuntStartScreen)), same(shown));
+      expect(startButton(tester).onTap, isNotNull);
+      expect(startScreen(tester).leaving, isFalse);
+      // And it can be asked again.
+      await askToEnd(tester);
+    });
+
+    testWidgets('End hunt ends it for the couple and goes back by the game\'s '
+        'own route', (tester) async {
+      await pump(tester, hunt: ready);
+      // Where the couple stands, read once and kept.
+      final container = wordHuntRouterContainer(tester);
+      final standing = wordHuntStandingProvider(wordHuntMe);
+      await container.read(standing.future);
+      container.read(standing);
+      final standingReads = gateway.count('getActiveSession');
+      await askToEnd(tester);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 1);
+      expect(gateway.sentWhile, ['active']);
+      expect(gateway.ends, [(sessionId: 's1', existing: false)]);
+      expect(gateway.hunt!.status, 'abandoned');
+      expect(gateway.abandonReasons['s1'], 'user_initiated');
+      // The read before the write, and nothing after it.
+      expect(reads(), 2);
+      expect(find.byType(WordHuntGameScreen), findsNothing);
+      expect(find.text(wordHuntRouterOpener), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      // Dropped: read again, it asks the server.
+      await container.read(standing.future);
+      expect(gateway.count('getActiveSession'), greaterThan(standingReads));
+    });
+
+    testWidgets('End hunt with nowhere to go back to shows that the hunt ended '
+        'before it was played', (tester) async {
+      await pump(tester, hunt: ready, fromAPage: false);
+      await askToEnd(tester);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 1);
+      expect(find.byType(WordHuntGameScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.endedTitle), findsOneWidget);
+      expect(find.text(WordHuntStrings.endedBody), findsOneWidget);
+      expect(find.byType(WordHuntStartScreen), findsNothing);
+      expect(reads(), 3);
+      expect(marks(tester), 1);
+    });
+
+    testWidgets('End hunt refused because the hunt has begun: one sentence '
+        'above Start, the hunt read again, Start works', (tester) async {
+      // The partner has started; this phone's payload does not say so.
+      await pump(tester, hunt: ready.copyWith(partnerStarted: true));
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+      final reread = Completer<void>();
+      var check = true;
+      gateway.onCall = (name) {
+        // The read after the refusal is held; the read before the end is
+        // not.
+        if (name == 'getState' && !check) gateway.holdNext('getState', reread);
+        if (name == 'declineSession') check = false;
+      };
+      await askToEnd(tester);
+      await confirmEnd(tester);
+      await tester.pump();
+      await tester.pump();
+      expect(gateway.count('declineSession'), 1);
+      expect(gateway.ends, isEmpty);
+      expect(gateway.hunt!.status, 'active');
+      expect(marks(tester), 1);
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+      // Said, above Start; never "did not go through" (the control: the
+      // next test finds it).
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+      expect(
+        WordHuntStrings.endRefused,
+        'This hunt could not be ended. It may already have begun.',
+      );
+      expect(find.text(GameStrings.notThrough), findsNothing);
+      expect(
+        tester.getRect(find.text(WordHuntStrings.endRefused)).bottom,
+        lessThanOrEqualTo(tester.getRect(primary(WordHuntStrings.start)).top),
+      );
+      // Being read again: Start takes no tap.
+      expect(startButton(tester).onTap, isNull);
+      gateway.onCall = null;
+      reread.complete();
+      await tester.pumpAndSettle();
+      // Opened, the read before the end, the read after it.
+      expect(reads(), 3);
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+      expect(startButton(tester).onTap, isNotNull);
+
+      // Start works.
+      await tester.tap(primary(WordHuntStrings.start));
+      await tester.pumpAndSettle();
+      expect(gateway.count('start'), 1);
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.endRefused), findsNothing);
+    });
+
+    testWidgets('End hunt refused: the line goes when End hunt is asked again, '
+        'and the question asks again', (tester) async {
+      await pump(tester, hunt: ready.copyWith(partnerStarted: true));
+      await askToEnd(tester);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+      await askToEnd(tester);
+      expect(find.text(WordHuntStrings.endRefused), findsNothing);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 2);
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+    });
+
+    testWidgets('End hunt that fails says so above Start, re-reads nothing, '
+        'and can be asked again', (tester) async {
+      await pump(tester, hunt: ready);
+      gateway.failNext('declineSession', Exception('offline'));
+      await askToEnd(tester);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 1);
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+      expect(find.text(GameStrings.notThrough), findsOneWidget);
+      expect(find.text(WordHuntStrings.endRefused), findsNothing);
+      // The read before the write only; nothing marked or read after.
+      expect(reads(), 2);
+      expect(marks(tester), 0);
+      expect(startScreen(tester).leaving, isFalse);
+      expect(startButton(tester).onTap, isNotNull);
+
+      await askToEnd(tester);
+      expect(find.text(GameStrings.notThrough), findsNothing);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 2);
+      expect(gateway.hunt!.status, 'abandoned');
+      expect(find.text(wordHuntRouterOpener), findsOneWidget);
+    });
+
+    testWidgets('while it is sent the screen takes no touch and a working sign '
+        'shows', (tester) async {
+      await pump(tester, hunt: ready);
+      final checking = Completer<void>();
+      final ending = Completer<void>();
+      gateway
+        ..holdNext('getState', checking)
+        ..holdNext('declineSession', ending);
+      await askToEnd(tester);
+      expect(find.bySemanticsLabel(GameStrings.working), findsNothing);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      for (final (stage, hold) in [('the read', checking), ('the end', ending)]) {
+        expect(find.byType(WordHuntStartScreen), findsOneWidget, reason: stage);
+        expect(startScreen(tester).leaving, isTrue, reason: stage);
+        expect(startButton(tester).onTap, isNull, reason: stage);
+        expect(
+          find.bySemanticsLabel(GameStrings.working),
+          findsOneWidget,
+          reason: stage,
+        );
+        final ignoring = tester.widget<IgnorePointer>(
+          find
+              .descendant(
+                of: find.byType(WordHuntStartScreen),
+                matching: find.byType(IgnorePointer),
+              )
+              .first,
+        );
+        expect(ignoring.ignoring, isTrue, reason: stage);
+        hold.complete();
+        await tester.pump();
+        await tester.pump();
+        if (stage == 'the read') expect(gateway.count('declineSession'), 1);
+      }
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 1);
+      expect(find.text(wordHuntRouterOpener), findsOneWidget);
+    });
+
+    testWidgets('two confirms end once', (tester) async {
+      await pump(tester, hunt: ready);
+      final scope = tester.widget<GameLeaveScope>(find.byType(GameLeaveScope));
+      // Two taps in one frame: one question.
+      scope.onLeave();
+      scope.onLeave();
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      final held = Completer<void>();
+      gateway.holdNext('declineSession', held);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 1);
+      // While it runs, asked again twice: nothing is asked, nothing sent,
+      // and it is still under way.
+      scope.onLeave();
+      scope.onLeave();
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(startScreen(tester).leaving, isTrue);
+      held.complete();
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 1);
+      expect(find.text(wordHuntRouterOpener), findsOneWidget);
+    });
+
+    testWidgets('the partner starting between the read and the end: the end '
+        'is refused and said, nothing ended', (tester) async {
+      await pump(tester, hunt: ready);
+      // The read before the end is held: it answers Start, nobody started.
+      final checking = Completer<void>();
+      gateway.holdNext('getState', checking);
+      var started = 0;
+      gateway.onCall = (name) {
+        // The partner's Start lands as the end is made.
+        if (name == 'declineSession') {
+          started++;
+          gateway.hunt = gateway.hunt!.copyWith(partnerStarted: true);
+        }
+      };
+      await askToEnd(tester);
+      await confirmEnd(tester);
+      await tester.pump();
+      expect(gateway.count('declineSession'), 0);
+      checking.complete();
+      await tester.pumpAndSettle();
+      expect(started, 1);
+      expect(gateway.count('declineSession'), 1);
+      expect(gateway.ends, isEmpty);
+      expect(gateway.hunt!.status, 'active');
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+      expect(find.text(GameStrings.notThrough), findsNothing);
+      expect(find.text(wordHuntRouterOpener), findsNothing);
+    });
+
+    testWidgets('End hunt answered after I started under the question ends '
+        'nothing', (tester) async {
+      await pump(tester, hunt: ready);
+      await askToEnd(tester);
+      // I started on another phone; the event reaches this one under the
+      // question: the hunt is drawn under it.
+      gateway.hunt = now().copyWith(started: true, secondsSinceStart: 0);
+      await fire(tester);
+      await tester.pumpAndSettle();
+      expect(reads(), 2);
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      expect(find.text(WordHuntStrings.endHuntTitle), findsOneWidget);
+      await confirmEnd(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('declineSession'), 0);
+      expect(reads(), 2);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      // The hunt's own leave still asks: Stop looking.
+      await askToStop(tester);
+    });
+
+    testWidgets('Leave game tapped after the hunt moved on under the sheet '
+        'closes the sheet and asks nothing', (tester) async {
+      await pump(tester, hunt: ready);
+      await openSupport(tester);
+      // The hunt lapsed with the sheet open: read again, it is the ended
+      // screen under it.
+      gateway.hunt = now().copyWith(status: 'abandoned');
+      await fire(tester);
+      await tester.pumpAndSettle();
+      expect(reads(), 2);
+      expect(find.text(WordHuntStrings.endedTitle), findsOneWidget);
+      // The control: the row is there to tap.
+      expect(find.text(GameStrings.leaveGame), findsOneWidget);
+      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.howToPlay), findsNothing);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(gateway.count('declineSession'), 0);
+      expect(find.text(WordHuntStrings.endedTitle), findsOneWidget);
+    });
+
+    testWidgets('during the hunt, Leave game still stops this player\'s '
+        'looking and ends nothing for the partner', (tester) async {
+      await pump(tester, hunt: hunting);
+      await openSupport(tester);
+      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.pumpAndSettle();
+      expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
+      expect(find.text(WordHuntStrings.endHuntTitle), findsNothing);
+      await confirmStop(tester);
+      await tester.pumpAndSettle();
+      expect(gateway.count('giveUp'), 1);
+      expect(gateway.count('declineSession'), 0);
+      expect(gateway.hunt!.status, 'active');
+      expect(gateway.hunt!.mine, WordHuntStatus.gaveUp);
+      expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+      expect(find.text(startTitle), findsNothing);
+    });
   });
 }

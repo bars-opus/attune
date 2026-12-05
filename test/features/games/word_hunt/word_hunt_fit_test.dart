@@ -556,6 +556,87 @@ void main() {
       });
     }
   });
+  group('End hunt on Start fits and reads', () {
+    final start = primary(WordHuntStrings.start);
+    Finder inDialog(String text) =>
+        find.descendant(of: find.byType(AlertDialog), matching: find.text(text));
+
+    test('it is fitted under every theme', () => expect(fitThemes, isNotEmpty));
+
+    for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+      for (final (surface, surfaceName) in [
+        (small, '320x568'),
+        (compact, '360x640'),
+      ]) {
+        final where = '$surfaceName${fitThemeSuffix(themeName, theme)}';
+
+        testWidgets('Start with the could-not-be-ended line fits, and the line '
+            'is on screen ($where)', (tester) async {
+          await pumpGameScreen(
+            tester,
+            wordHuntEndHunt(confirm: true, partnerName: longName),
+            size: surface,
+            theme: theme,
+          );
+          final line = find.text(WordHuntStrings.endRefused);
+          expect(line, findsOneWidget);
+          expect(find.text(GameStrings.notThrough), findsNothing);
+          expectFits(
+            tester,
+            surface: surface,
+            pinned: [line, start],
+            lead: find.text(WordHuntStrings.startTitle(wordHuntWord.length)),
+          );
+          // The line whole on screen, above Start, never below the fold.
+          final rect = tester.getRect(line);
+          expect(rect.top, greaterThanOrEqualTo(0));
+          expect(rect.bottom, lessThanOrEqualTo(tester.getRect(start).top));
+          expect(tester.getRect(start).bottom, lessThanOrEqualTo(surface.height));
+          // The sample whole above it.
+          final sample = tester.getRect(find.byType(WordHuntSample));
+          expect(sample.top, greaterThanOrEqualTo(0));
+          expect(sample.bottom, lessThanOrEqualTo(rect.top));
+          expect(tester.takeException(), isNull);
+        });
+
+        testWidgets('the End this hunt question is readable on the dark '
+            'ground, and fits ($where)', (tester) async {
+          await pumpGameScreen(
+            tester,
+            wordHuntEndHunt(confirm: false, partnerName: longName),
+            size: surface,
+            theme: theme,
+          );
+          final message = WordHuntStrings.endHuntBody(longName);
+          expect(find.text(message), findsOneWidget);
+          expectDialogReadable(tester, [
+            WordHuntStrings.endHuntTitle,
+            message,
+            WordHuntStrings.keepHunt,
+            WordHuntStrings.endHunt,
+          ]);
+          final dialog = tester.getRect(find.byType(Dialog));
+          expect((Offset.zero & surface).contains(dialog.topLeft), isTrue);
+          expect(dialog.bottom, lessThanOrEqualTo(surface.height));
+          for (final words in [
+            WordHuntStrings.endHuntTitle,
+            message,
+            WordHuntStrings.keepHunt,
+            WordHuntStrings.endHunt,
+          ]) {
+            final rect = tester.getRect(inDialog(words));
+            expect(dialog.contains(rect.topLeft), isTrue, reason: words);
+            expect(
+              dialog.contains(rect.bottomRight - const Offset(0.1, 0.1)),
+              isTrue,
+              reason: words,
+            );
+          }
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  });
 }
 
 /// The heights of the letters the board paints, one per tile.

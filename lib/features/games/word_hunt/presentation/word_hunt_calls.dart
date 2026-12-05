@@ -239,6 +239,58 @@ void wordHuntReadAgain(ProviderContainer container, String sessionId) {
   );
 }
 
+/// Ends [sessionId] for the couple -- but only after reading, inside this
+/// call, that it is still what the screen was drawn for: an invitation for
+/// [status] 'invited', the Start step for 'active'. Null: the end was sent
+/// and worked (or the hunt was already over). A reading: the hunt as just
+/// read, which was not that (or was not found): nothing was sent; or the
+/// server refused the end with STATE_CHANGED and this is the hunt read
+/// again: nothing was ended. Throws what a read or the end threw --
+/// GAME_IN_PROGRESS included, for its caller to say.
+///
+/// The read keeps a stale screen from sending anything. What only the
+/// server could close -- the partner's Join landing between this read and
+/// the write -- is closed by the write itself: it carries [status], and the
+/// server ends the hunt under its row lock only while it is still in that
+/// state, and, for 'active', only while nobody has started.
+///
+/// Each read is made for whoever is signed in as it is made: the server
+/// answers the caller. It calls wordHuntWriteLanded for nothing: its
+/// callers do.
+Future<WordHuntReading?> wordHuntEndWhile(
+  ProviderContainer container,
+  String sessionId, {
+  required String status,
+}) async {
+  assert(
+    status == 'invited' || status == 'active',
+    'An end is drawn for an invitation or the Start step, not $status.',
+  );
+  final gateway = container.read(wordHuntGatewayProvider);
+  final stamp = container.read(wordHuntStampProvider);
+  Future<WordHuntReading> readNow() =>
+      _askForHunt(gateway, stamp, sessionId);
+
+  final checked = await readNow();
+  final session = checked.session;
+  final drawnFor =
+      session != null &&
+      (status == 'invited'
+          ? session.isInvited
+          : wordHuntStepFor(session) == WordHuntStepKind.start);
+  if (!drawnFor) return checked;
+  try {
+    await gateway.declineSession(sessionId, whileStatus: status);
+  } on WordHuntApiError catch (error) {
+    // The hunt moved on between the read and the write: news, not a
+    // failure. Drawn as it now is. (Its message is the server's fallback
+    // sentence, and is never shown.)
+    if (error.code != 'STATE_CHANGED') rethrow;
+    return readNow();
+  }
+  return null;
+}
+
 /// The couple's completed hunts, newest first.
 final wordHuntPastHuntsReaderProvider = Provider<
   Future<List<WordHuntPastHunt>> Function(String relationshipId, {int limit})

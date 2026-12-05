@@ -113,8 +113,10 @@ class _WordHuntInvitationScreenState
     }, control: _Write.join);
   }
 
-  /// Not now, and Cancel invitation: the invitation ends, and the player is
-  /// taken back where they came from.
+  /// Not now, and Cancel invitation: sent only for a hunt still invited.
+  /// The invitation ends, and the player is taken back where they came
+  /// from; no longer an invitation, nothing is ended and it is drawn as it
+  /// now is.
   Future<void> _declineHunt() async {
     final container = ProviderScope.containerOf(context, listen: false);
     final sessionId = _sessionId;
@@ -127,10 +129,16 @@ class _WordHuntInvitationScreenState
     var moved = false;
     final declined = await _decline.run(() async {
       try {
-        await gateway.declineSession(sessionId);
+        // Ended only while it is still an invitation: a Cancel crossing
+        // the partner's Join ends nothing (STATE_CHANGED).
+        await gateway.declineSession(sessionId, whileStatus: 'invited');
       } on WordHuntApiError catch (error) {
-        if (!wordHuntRefusalIsNews(error.code)) rethrow;
-        // The partner joined, or it ended: shown where it now is, here.
+        if (error.code != 'STATE_CHANGED' &&
+            !wordHuntRefusalIsNews(error.code)) {
+          rethrow;
+        }
+        // The partner joined, or it ended: nothing was ended. Shown where
+        // it now is, here, with nothing said.
         moved = true;
         wordHuntWriteLanded(container, sessionId);
       }

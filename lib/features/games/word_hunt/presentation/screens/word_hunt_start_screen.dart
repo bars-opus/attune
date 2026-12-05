@@ -31,10 +31,23 @@ const String _coachGame = 'word_hunt';
 /// is the puzzle: it is handed to the read, and the router draws the hunt
 /// from it with no second round trip.
 class WordHuntStartScreen extends ConsumerStatefulWidget {
-  const WordHuntStartScreen({super.key, required this.reading});
+  const WordHuntStartScreen({
+    super.key,
+    required this.reading,
+    this.leaving = false,
+    this.leaveLine,
+  });
 
   /// The hunt as last read; its session is not null.
   final WordHuntReading reading;
+
+  /// End hunt is being sent: nothing on the screen takes a touch, and a
+  /// working sign shows.
+  final bool leaving;
+
+  /// What the last End hunt came to, said above the pinned button: null,
+  /// GameStrings.notThrough or WordHuntStrings.endRefused.
+  final String? leaveLine;
 
   @override
   ConsumerState<WordHuntStartScreen> createState() =>
@@ -64,10 +77,20 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
   bool _coaching = false;
   bool _coachMarked = false;
 
+  /// Start was tapped since [WordHuntStartScreen.leaveLine] last changed:
+  /// Start's own outcome is what the line says now.
+  bool _startedSinceLeaveLine = false;
+
   @override
   void initState() {
     super.initState();
     _coaching = !ref.read(gameCoachStoreProvider).seen(_coachGame);
+  }
+
+  @override
+  void didUpdateWidget(WordHuntStartScreen old) {
+    super.didUpdateWidget(old);
+    if (old.leaveLine != widget.leaveLine) _startedSinceLeaveLine = false;
   }
 
   /// Tapping Start counts as having seen the tutorial (decision 31), and
@@ -95,10 +118,13 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
     final gateway = container.read(wordHuntGatewayProvider);
     final stamp = container.read(wordHuntStampProvider);
     final feedback = ref.read(gameFeedbackProvider);
+    // End hunt is under way: Start takes no tap.
+    if (widget.leaving) return;
     await _start.run(() async {
       // Inside the gate, so a second tap does neither: the touch is
       // answered at once, not a round trip later.
       _sawTutorial();
+      _startedSinceLeaveLine = true;
       feedback.fire(GameEvent.tap);
       WordHuntReading? reply;
       try {
@@ -187,7 +213,10 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
       },
     );
 
-    final quiet = _start.quiet;
+    final leaving = widget.leaving;
+    final quiet = _start.quiet || leaving;
+    // End hunt's line, until Start is tapped again; then Start's own.
+    final leaveLine = _startedSinceLeaveLine ? null : widget.leaveLine;
     return WordHuntScaffold(
       // Wrapped whole below: the tutorial's bubble needs the body's area.
       scrolls: false,
@@ -196,10 +225,11 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Start is the primary and shows its own ring; End hunt's is here.
           GameWriteStatus(
-            working: false,
-            failed: _start.failed,
-            failureText: WordHuntStrings.startFailed,
+            working: leaving,
+            failed: leaveLine != null || _start.failed,
+            failureText: leaveLine ?? WordHuntStrings.startFailed,
           ),
           KeyedSubtree(
             key: _startKey,
@@ -212,33 +242,37 @@ class _WordHuntStartScreenState extends ConsumerState<WordHuntStartScreen>
           ),
         ],
       ),
-      child:
-          !_coaching
-              ? body
-              : GameCoach(
-                gameType: _coachGame,
-                // Drawn only for a first-time player and for How to play.
-                force: true,
-                replay: coachReplay,
-                onDone: () {
-                  if (mounted) setState(() => _coaching = false);
-                },
-                steps: [
-                  GameCoachStep(
-                    text: WordHuntStrings.coach[0],
-                    target: _sampleKey,
-                  ),
-                  GameCoachStep(
-                    text: WordHuntStrings.coach[1],
-                    target: _sampleKey,
-                  ),
-                  GameCoachStep(
-                    text: WordHuntStrings.coach[2],
-                    target: _startKey,
-                  ),
-                ],
-                child: body,
-              ),
+      child: IgnorePointer(
+        // End hunt is under way: nothing here takes a touch.
+        ignoring: leaving,
+        child:
+            !_coaching
+                ? body
+                : GameCoach(
+                  gameType: _coachGame,
+                  // Drawn only for a first-time player and for How to play.
+                  force: true,
+                  replay: coachReplay,
+                  onDone: () {
+                    if (mounted) setState(() => _coaching = false);
+                  },
+                  steps: [
+                    GameCoachStep(
+                      text: WordHuntStrings.coach[0],
+                      target: _sampleKey,
+                    ),
+                    GameCoachStep(
+                      text: WordHuntStrings.coach[1],
+                      target: _sampleKey,
+                    ),
+                    GameCoachStep(
+                      text: WordHuntStrings.coach[2],
+                      target: _startKey,
+                    ),
+                  ],
+                  child: body,
+                ),
+      ),
     );
   }
 }

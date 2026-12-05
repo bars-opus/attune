@@ -46,16 +46,17 @@ class WordHuntGameScreen extends ConsumerStatefulWidget {
   ConsumerState<WordHuntGameScreen> createState() => _WordHuntGameScreenState();
 }
 
-/// Whether Leave game is offered on [kind]: the hunt alone (decision 1).
-/// On an invitation its own Cancel invitation / Not now does the job; before
-/// Start, and once the attempt is over, there is nothing to leave.
+/// Whether Leave game is offered on [kind]: Start (it ends the hunt for the
+/// couple) and the hunt (it stops this player's looking). On an invitation
+/// its own Cancel invitation / Not now does the job; once the attempt is
+/// over, there is nothing to leave.
 @visibleForTesting
 bool wordHuntOffersLeave(WordHuntStepKind kind) =>
-    kind == WordHuntStepKind.hunt;
+    kind == WordHuntStepKind.start || kind == WordHuntStepKind.hunt;
 
 /// The screen for [kind] of [reading]. Back to games on the router's own
 /// screens is [onBack]; [onStopLooking], [stopping] and [stopFailed] are the
-/// hunt's.
+/// hunt's; [ending] and [endLine] are Start's (End hunt).
 ///
 /// Each step's screen has a key of its own: a re-read keeps its State, and
 /// a new step is a new screen (the invitation's two faces are never one).
@@ -70,6 +71,8 @@ Widget wordHuntStepScreen(
   required VoidCallback onStopLooking,
   bool stopping = false,
   bool stopFailed = false,
+  bool ending = false,
+  String? endLine,
 }) {
   final session = reading.session;
   final key = ValueKey('word-hunt-$kind-${session?.sessionId}');
@@ -122,7 +125,12 @@ Widget wordHuntStepScreen(
     case WordHuntStepKind.start:
       // A hunt with no puzzle is told before Start: no clock is started.
       if (session.wordLength <= 0) return notSetUp();
-      return WordHuntStartScreen(key: key, reading: reading);
+      return WordHuntStartScreen(
+        key: key,
+        reading: reading,
+        leaving: ending,
+        leaveLine: endLine,
+      );
     case WordHuntStepKind.hunt:
       if (session.grid == null || session.word == null) return notSetUp();
       // Made new each time: its gate settles, and its held guess is sent,
@@ -173,6 +181,21 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
   bool _stopLanded = false;
   WordHuntReading? _landedOver;
 
+  /// End hunt on Start: from the end being confirmed until it failed, was
+  /// refused, or found the hunt elsewhere -- and for good once it worked.
+  /// Never cleared by a run that asked nothing (GameLeaveResult.stayed).
+  bool _ending = false;
+
+  /// What the last End hunt came to, above Start: null,
+  /// GameStrings.notThrough or WordHuntStrings.endRefused.
+  String? _endLine;
+
+  /// End hunt was refused or met news, and the hunt is being read again:
+  /// nothing on Start takes a touch until it is back with data newer than
+  /// [_endLandedOver] -- then a new leave gate, so End hunt asks again.
+  bool _endLanded = false;
+  WordHuntReading? _endLandedOver;
+
   /// Back at the front and the read again failed: asked again every
   /// overRetry until one lands (the hunt's clock and the wait's poll stand
   /// still while the phone sleeps).
@@ -199,6 +222,10 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     _stopFailed = false;
     _stopLanded = false;
     _landedOver = null;
+    _ending = false;
+    _endLine = null;
+    _endLanded = false;
+    _endLandedOver = null;
     _resumeRetry?.cancel();
     _resumeRetry = null;
     _found = null;
@@ -419,6 +446,184 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     }
   }
 
+  // ---- End hunt: Leave game on Start.
+
+  /// End hunt, from the gear's Leave game on Start. Asked from this
+  /// router's own context: the sheet the tap came from is closed first, and
+  /// the screen under it may have been replaced.
+  void _endBeforeStart() => unawaited(_endHunt());
+
+  Future<void> _endHunt() async {
+    final sessionId = _sessionId;
+    if (!mounted || sessionId == null) return;
+    // Read before the first await: the hunt is read again even if this
+    // screen has gone by then.
+    final container = ProviderScope.containerOf(context, listen: false);
+    final read = wordHuntReadingProvider(sessionId);
+    WordHuntSession? held() =>
+        container.exists(read) ? container.read(read).valueOrNull?.session : null;
+    final session = held();
+    // Start is no longer the step (the hunt began, or ended, under the
+    // open sheet): what is open over the game is closed, and nothing is
+    // asked.
+    if (session == null ||
+        wordHuntStepFor(session) != WordHuntStepKind.start) {
+      closeRoutesAbove(context);
+      return;
+    }
+    final partnerName =
+        container.read(wordHuntPartnerNameProvider(session.partnerId)).valueOrNull;
+    final gate = _leave;
+    // Asked again: the line of the last attempt goes.
+    if (_endLine != null) setState(() => _endLine = null);
+    // Nothing was ended (the question answered after Start moved on, or the
+    // hunt found elsewhere): a gate that asks again.
+    var stale = false;
+
+    GameLeaveResult result;
+    try {
+      result = await gate.run(
+        context,
+        theme: wordHuntTheme,
+        title: WordHuntStrings.endHuntTitle,
+        message: WordHuntStrings.endHuntBody(partnerName),
+        stayLabel: WordHuntStrings.keepHunt,
+        leaveLabel: WordHuntStrings.endHunt,
+        end: () async {
+          // Answered after the step moved on (I started, the hunt lapsed,
+          // under the question): what is shown is already true.
+          final now = held();
+          if (now == null ||
+              wordHuntStepFor(now) != WordHuntStepKind.start ||
+              !identical(gate, _leave)) {
+            stale = true;
+            return;
+          }
+          if (mounted) {
+            setState(() {
+              _ending = true;
+              _endLine = null;
+            });
+          }
+          final WordHuntReading? moved;
+          try {
+            // Sent only for a hunt still on its Start step, read inside
+            // this call; the server ends it only while nobody has started.
+            moved = await wordHuntEndWhile(
+              container,
+              sessionId,
+              status: 'active',
+            );
+          } on WordHuntApiError catch (error) {
+            if (error.code == 'GAME_IN_PROGRESS') {
+              // The partner has started (the payload does not say so):
+              // nothing was ended, and that is said. Not a failure of the
+              // connection: the hunt is read again, and Start stays quiet
+              // until it is back with data.
+              _heldForEnd(container, sessionId, refused: true);
+              return;
+            }
+            if (!wordHuntRefusalIsNews(error.code)) rethrow;
+            // The hunt lapsed or ended under the question: nothing was
+            // ended, nothing is said, and it is read again.
+            stale = true;
+            _heldForEnd(container, sessionId, refused: false);
+            return;
+          }
+          if (moved != null) {
+            // Not on its Start step any more: nothing was ended. The last
+            // step, synchronously: drawn from that read.
+            stale = true;
+            if (mounted) setState(() => _ending = false);
+            wordHuntWriteLanded(container, sessionId, reply: moved);
+            return;
+          }
+          // Ended. Where the couple stands has changed: dropped first.
+          container.invalidate(wordHuntStandingProvider);
+          void reread() => wordHuntWriteLanded(container, sessionId);
+          if (!mounted) {
+            reread();
+            return;
+          }
+          // Back by the game's own route; with nowhere to go back to, the
+          // hunt is read again and shows that it ended before it was
+          // played.
+          leaveGameByItsRoute(context, reread: reread);
+        },
+      );
+    } catch (error) {
+      debugPrint('Word Hunt: End hunt could not be asked: $error');
+      result = GameLeaveResult.stayed;
+    }
+    if (!mounted) return;
+    switch (result) {
+      case GameLeaveResult.left:
+        // Nothing was ended and nothing is being read for it: a gate that
+        // asks again. (Refused or news: a new gate once the hunt is back.)
+        if (stale && !_endLanded && identical(gate, _leave)) {
+          _leave = GameLeaveGate();
+        }
+        setState(() {});
+      case GameLeaveResult.failed:
+        // Said above Start; nothing is read again; it can be asked again.
+        if (!identical(gate, _leave)) return;
+        setState(() {
+          _ending = false;
+          _endLine = GameStrings.notThrough;
+        });
+      case GameLeaveResult.stayed:
+        // Kept it, or asked while an end runs: nothing changes (an end
+        // under way is still under way).
+        break;
+    }
+  }
+
+  /// End hunt was refused ([refused]: said as endRefused) or met news:
+  /// nothing was ended. The hunt is read again; until it is back with data,
+  /// nothing on Start takes a touch.
+  void _heldForEnd(
+    ProviderContainer container,
+    String sessionId, {
+    required bool refused,
+  }) {
+    final read = wordHuntReadingProvider(sessionId);
+    _endLanded = true;
+    _endLandedOver =
+        container.exists(read) ? container.read(read).valueOrNull : null;
+    if (mounted) {
+      setState(() {
+        _ending = false;
+        _endLine = refused ? WordHuntStrings.endRefused : null;
+      });
+    }
+    // The last step, synchronously: the hunt is read again.
+    wordHuntWriteLanded(container, sessionId);
+  }
+
+  /// Start, drawn from [reading], under End hunt's leave scope: quiet while
+  /// an end is sent, and after one was refused until the hunt is back.
+  Widget _start(
+    WordHuntReading reading,
+    String sessionId, {
+    required String? partnerName,
+  }) {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final held =
+        _endLanded &&
+        (wordHuntRereading(container, sessionId) ||
+            identical(reading, _endLandedOver));
+    final screen = wordHuntStepScreen(
+      WordHuntStepKind.start,
+      reading,
+      partnerName: partnerName,
+      onBack: _toGames,
+      onStopLooking: _stopLooking,
+      ending: _ending || held,
+      endLine: _endLine,
+    );
+    return GameLeaveScope(onLeave: _endBeforeStart, child: screen);
+  }
+
   /// The hunt, drawn from [reading]: after a stop landed, with nothing
   /// taking a touch until the hunt is back with data newer than it -- then
   /// a new leave gate, so Stop looking asks again.
@@ -523,7 +728,21 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
                 .watch(wordHuntPartnerNameProvider(session.partnerId))
                 .valueOrNull;
     final kind = wordHuntStepFor(session);
-    if (wordHuntOffersLeave(kind)) {
+    if (_endLanded) {
+      // End hunt was refused or met news: once the hunt is back with data,
+      // a new leave gate, so Leave game asks again -- on Start or the hunt.
+      final container = ProviderScope.containerOf(context, listen: false);
+      if (!wordHuntRereading(container, sessionId) &&
+          !identical(reading, _endLandedOver)) {
+        _endLanded = false;
+        _endLandedOver = null;
+        _leave = GameLeaveGate();
+      }
+    }
+    if (kind == WordHuntStepKind.start) {
+      return _start(reading, sessionId, partnerName: partnerName);
+    }
+    if (kind == WordHuntStepKind.hunt) {
       return _hunt(reading, sessionId, partnerName: partnerName);
     }
     return wordHuntStepScreen(

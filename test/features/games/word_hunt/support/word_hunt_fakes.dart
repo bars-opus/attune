@@ -387,9 +387,9 @@ typedef WordHuntGatewayCall =
 /// - The writes move a hunt the server's way, with the server's refusals
 ///   (`20260936190000…`, `…200000…`, `…210000…`): Join makes an
 ///   invitation active (refused to its sender, `FORBIDDEN`; an active hunt
-///   is success; anything else `SESSION_EXPIRED`); Not now / Cancel abandon
-///   an invitation (`GAME_IN_PROGRESS` once joined; an ended hunt is
-///   success); Start starts the caller's clock and answers the puzzle
+///   is success; anything else `SESSION_EXPIRED`); Not now / Cancel and End
+///   hunt end the hunt only in the state they were sent for
+///   (`word_hunt_end_session`: see [declineSession]); Start starts the caller's clock and answers the puzzle
 ///   (`NOT_STARTED` on an invitation; already started: the stored state);
 ///   a guess on an attempt already over answers the stored state; a guess
 ///   of another length than the word, or not one straight line, is
@@ -503,6 +503,18 @@ class FakeWordHuntGateway implements WordHuntGateway {
 
   /// Runs as each call is made, before it is answered.
   void Function(String name)? onCall;
+
+  /// The state (p_expected_status) of each end the server acted on (not one
+  /// [failNext] stopped before it arrived), in order.
+  final List<String> sentWhile = [];
+
+  /// What each end that was answered came to, in order: `existing` is the
+  /// server's reply (true: the hunt was already over).
+  final List<({String sessionId, bool existing})> ends = [];
+
+  /// `game_sessions.abandon_reason` of each hunt an end wrote (the payload
+  /// does not carry it).
+  final Map<String, String> abandonReasons = {};
 
   final List<WordHuntGatewayCall> log = [];
   List<String> get calls => [for (final call in log) call.name];
@@ -744,14 +756,41 @@ class FakeWordHuntGateway implements WordHuntGateway {
         _store(seen.copyWith(status: 'active'));
       });
 
+  /// `word_hunt_end_session(p_session_id, p_expected_status)`
+  /// (`20261201100040_snakes_word_hunt_rules.sql:228-298`), its checks in
+  /// its order: no caller UNAUTHORIZED; an expected status other than
+  /// 'invited' or 'active' INVALID_INPUT; no such hunt NOT_FOUND; not one
+  /// of the couple FORBIDDEN; a hunt already completed or abandoned is done,
+  /// nothing written ([ends] records `existing: true`); a status other than
+  /// the one expected STATE_CHANGED; expected 'active' and an attempt row
+  /// of either partner, in progress or over, GAME_IN_PROGRESS; else the hunt
+  /// is abandoned with the reason 'user_initiated' unless one was written
+  /// before ([abandonReasons]), and [ends] records `existing: false`. Its
+  /// clock is not read: no attempt is timed out here.
   @override
-  Future<void> declineSession(String sessionId) =>
-      _call('declineSession', sessionId: sessionId, () {
-        final seen = _seen(sessionId);
-        if (seen.isOver) return;
-        if (seen.status != 'invited') throw wordHuntRefusal('GAME_IN_PROGRESS');
-        _store(seen.copyWith(status: 'abandoned'));
-      });
+  Future<void> declineSession(
+    String sessionId, {
+    required String whileStatus,
+  }) => _call('declineSession', sessionId: sessionId, () {
+    sentWhile.add(whileStatus);
+    final caller = signedIn;
+    if (caller == null) throw wordHuntRefusal('UNAUTHORIZED');
+    if (whileStatus != 'invited' && whileStatus != 'active') {
+      throw wordHuntRefusal('INVALID_INPUT');
+    }
+    final seen = _seen(sessionId);
+    if (seen.isOver) {
+      ends.add((sessionId: sessionId, existing: true));
+      return;
+    }
+    if (seen.status != whileStatus) throw wordHuntRefusal('STATE_CHANGED');
+    if (whileStatus == 'active' && (seen.started || seen.partnerStarted)) {
+      throw wordHuntRefusal('GAME_IN_PROGRESS');
+    }
+    _store(seen.copyWith(status: 'abandoned'));
+    abandonReasons.putIfAbsent(sessionId, () => 'user_initiated');
+    ends.add((sessionId: sessionId, existing: false));
+  });
 
   @override
   Future<WordHuntSession> start(String sessionId) => _call(

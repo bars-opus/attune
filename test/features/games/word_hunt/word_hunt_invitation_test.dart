@@ -774,4 +774,64 @@ void main() {
       }, skip: !Platform.isMacOS);
     }
   });
+
+  group('ended only while it is an invitation', () {
+    for (final (label, hunt) in [
+      (WordHuntStrings.notNow, theirs),
+      (WordHuntStrings.cancelInvitation, mine),
+    ]) {
+      testWidgets('$label is sent for an invitation', (tester) async {
+        await pump(tester, hunt: hunt, fromAPage: true);
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        expect(gateway.count('declineSession'), 1);
+        expect(gateway.sentWhile, ['invited']);
+        expect(gateway.ends, [(sessionId: 's1', existing: false)]);
+        expect(gateway.hunt!.status, 'abandoned');
+        expect(find.text(wordHuntHostOpener), findsOneWidget);
+      });
+    }
+
+    testWidgets('Cancel invitation crossing the partner\'s Join ends nothing: '
+        'the hunt they joined is drawn, with nothing said', (tester) async {
+      await pump(tester, hunt: mine, fromAPage: true);
+      final before = reads();
+      // The partner's Join lands as the Cancel is made: the server has the
+      // hunt joined when the end arrives.
+      var joined = 0;
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          joined++;
+          gateway.hunt = gateway.hunt!.copyWith(status: 'active');
+        }
+      };
+
+      await tester.tap(find.text(WordHuntStrings.cancelInvitation));
+      await tester.pumpAndSettle();
+      // The move landed inside the call.
+      expect(joined, 1);
+      expect(gateway.count('declineSession'), 1);
+      expect(gateway.sentWhile, ['invited']);
+      // Refused STATE_CHANGED: nothing was ended.
+      expect(gateway.ends, isEmpty);
+      expect(gateway.hunt!.status, 'active');
+      // Read again, and Start is what is true; no failure line, still here.
+      expect(reads(), before + 1);
+      expect(marks(tester), 1);
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+      expect(find.text(startTitle), findsOneWidget);
+      expect(find.text(notThrough), findsNothing);
+      expect(find.text(wordHuntHostOpener), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('...the control: a Cancel that fails says so', (tester) async {
+      await pump(tester, hunt: mine, fromAPage: true);
+      gateway.failNext('declineSession', Exception('offline'));
+      await tester.tap(find.text(WordHuntStrings.cancelInvitation));
+      await tester.pumpAndSettle();
+      expect(find.text(notThrough), findsOneWidget);
+      expect(find.text(myTitle), findsOneWidget);
+    });
+  });
 }
