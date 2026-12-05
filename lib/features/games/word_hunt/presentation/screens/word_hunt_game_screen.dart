@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -56,7 +57,8 @@ bool wordHuntOffersLeave(WordHuntStepKind kind) =>
 
 /// The screen for [kind] of [reading]. Back to games on the router's own
 /// screens is [onBack]; [onStopLooking], [stopping] and [stopFailed] are the
-/// hunt's; [ending] and [endLine] are Start's (End hunt).
+/// hunt's; [ending] and [endLine] are Start's (End hunt); [witness] is the
+/// result's.
 ///
 /// Each step's screen has a key of its own: a re-read keeps its State, and
 /// a new step is a new screen (the invitation's two faces are never one).
@@ -73,6 +75,7 @@ Widget wordHuntStepScreen(
   bool stopFailed = false,
   bool ending = false,
   String? endLine,
+  GameEndWitness? witness,
 }) {
   final session = reading.session;
   final key = ValueKey('word-hunt-$kind-${session?.sessionId}');
@@ -153,6 +156,7 @@ Widget wordHuntStepScreen(
         key: key,
         reading: reading,
         partnerName: partnerName,
+        witness: witness,
       );
   }
 }
@@ -200,6 +204,11 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
   /// overRetry until one lands (the hunt's clock and the wait's poll stand
   /// still while the phone sleeps).
   Timer? _resumeRetry;
+
+  /// Whether this route saw the hunt before both attempts were over: the
+  /// result celebrates once, and only then. One per session and account.
+  GameEndWitness _witness = GameEndWitness();
+  String? _witnessFor;
 
   @override
   void initState() {
@@ -741,6 +750,12 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
                 .watch(wordHuntPartnerNameProvider(session.partnerId))
                 .valueOrNull;
     final kind = wordHuntStepFor(session);
+    final witnessFor = '$sessionId:${ref.read(wordHuntSignedInNowProvider)()}';
+    if (_witnessFor != witnessFor) {
+      _witnessFor = witnessFor;
+      _witness = GameEndWitness();
+    }
+    _witness.note(finished: kind == WordHuntStepKind.result);
     if (_endLanded) {
       // End hunt was refused or met news: once the hunt is back with data,
       // a new leave gate, so Leave game asks again -- on Start or the hunt.
@@ -764,6 +779,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       partnerName: partnerName,
       onBack: _toGames,
       onStopLooking: _stopLooking,
+      witness: _witness,
     );
   }
 }

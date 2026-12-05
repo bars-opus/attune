@@ -17,10 +17,11 @@ import 'package:flutter/scheduler.dart';
 /// Where the move is comes from [snakesMoveFrame] at the ticker's elapsed
 /// time, never a wall clock. Each event fires once, as the frame first says
 /// so: [GameEvent.roll] when the die has landed, one [GameEvent.step] for
-/// every square reached (a slow frame that passes three squares fires three),
-/// [GameEvent.climb] or [GameEvent.slide] when the feature begins. A walk of
-/// no length (reduce motion) is not walked, so it fires no step: a move with
-/// no time says its roll and its climb or slide, and nothing else.
+/// each frame that reaches a new square (a slow frame that passes three
+/// squares fires one), [GameEvent.climb] or [GameEvent.slide] when the
+/// feature begins. A walk of no length (reduce motion) is not walked, so it
+/// fires no step: a move with no time says its roll and its climb or slide,
+/// and nothing else.
 ///
 /// When the move ends, the value is cleared and `onDone` is called in the
 /// same turn, before the frame is drawn: the owner moves the resting square
@@ -114,8 +115,11 @@ class SnakesMovePlayer extends ChangeNotifier
     if (_times.step == Duration.zero) {
       _stepped = frame.stepsDone;
     }
-    while (_stepped < frame.stepsDone) {
-      _stepped++;
+    // One step a frame, however many squares it passed (decision 31): a
+    // phone coming back mid-move draws one long frame, and a clip and a
+    // buzz per square would burst.
+    if (_stepped < frame.stepsDone) {
+      _stepped = frame.stepsDone;
       _fire(GameEvent.step);
       if (!still()) return false;
     }

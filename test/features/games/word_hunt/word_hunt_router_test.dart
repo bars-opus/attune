@@ -532,16 +532,55 @@ void main() {
   testWidgets('a re-read under the result keeps the same screen: its sound '
       'plays once', (tester) async {
     final sound = FakeSoundService();
-    await pump(tester, hunt: completed, sound: sound);
+    // Reached by playing (decision 30): an old result opened later is
+    // silent, so the result is met here as the partner finishes.
+    await pump(tester, hunt: waiting, sound: sound);
+    gateway.hunt = now().copyWith(
+      status: 'completed',
+      partner: WordHuntStatus.found,
+      partnerMs: 45000,
+    );
+    await fire(tester);
+    await tester.pumpAndSettle();
     expect(find.byType(WordHuntResultScreen), findsOneWidget);
     final played = sound.played.length;
     expect(played, greaterThan(0), reason: 'the completion sound plays');
     final shown = tester.element(find.byType(WordHuntResultScreen));
     await fire(tester);
-    expect(reads(), 2);
+    expect(reads(), 3);
     await tester.pumpAndSettle();
     expect(tester.element(find.byType(WordHuntResultScreen)), same(shown));
     expect(sound.played, hasLength(played));
+  });
+
+  testWidgets('a finished game opened later is silent; played to its end with '
+      'the route open, it sounds once', (tester) async {
+    int completions(FakeSoundService sound) =>
+        sound.played.where((s) => s == AppSound.gameComplete).length;
+
+    // An old result: the route only ever read it finished.
+    final old = FakeSoundService();
+    await pump(tester, hunt: completed, sound: old);
+    expect(find.byType(WordHuntResultScreen), findsOneWidget);
+    expect(completions(old), 0);
+
+    // Played to its end with the route open: the wait, then the partner
+    // finishes.
+    final played = FakeSoundService();
+    await tester.pumpWidget(const SizedBox());
+    gateway.hunt = waiting;
+    await pump(tester, sound: played);
+    expect(find.byType(WordHuntWaitScreen), findsOneWidget);
+    expect(completions(played), 0);
+    gateway.hunt = now().copyWith(
+      status: 'completed',
+      partner: WordHuntStatus.found,
+      partnerMs: 45000,
+    );
+    await fire(tester);
+    await tester.pumpAndSettle();
+    expect(find.byType(WordHuntResultScreen), findsOneWidget);
+    expect(completions(played), 1);
   });
 
   testWidgets('a write that worked whose re-read fails is the error, and Try '

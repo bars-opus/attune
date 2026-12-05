@@ -47,6 +47,14 @@ void main() {
     final lift = 0.5 * _note(t, 0.06, 0.20, 659.25);
     return 0.20 * (body + lift) * _envelope(t, duration, 0.008, 0.15);
   });
+
+  // The card beginning to turn: a short, dry double tick, quieter than
+  // either landing sound, so the truth or the dare that follows is the event.
+  _write('game_card_flip.wav', 0.16, (t, duration) {
+    final first = _note(t, 0, 0.05, 1174.66);
+    final second = _note(t, 0.05, 0.09, 880.0);
+    return 0.18 * (first + second) * _envelope(t, duration, 0.003, 0.08);
+  });
 }
 
 void _write(String filename, double duration, _Sample sample) {

@@ -180,6 +180,19 @@ void main() {
   SnakesMovingToken? moving(WidgetTester tester) =>
       boardOf(tester).moving?.value;
   int count(String event) => said.where((e) => e == event).length;
+
+  /// Pumps [total] in frames shorter than a square's 90 ms: a frame fires
+  /// one step at most (decision 31), so a walk whose steps are counted is
+  /// pumped square by square.
+  Future<void> squareBySquare(WidgetTester tester, Duration total) async {
+    const frame = Duration(milliseconds: 45);
+    var left = total;
+    while (left > Duration.zero) {
+      final next = left < frame ? left : frame;
+      await tester.pump(next);
+      left -= next;
+    }
+  }
   int marks(WidgetTester tester) =>
       snakesHostContainer(tester).read(gameWriteLandedProvider('s1'));
 
@@ -382,7 +395,7 @@ void main() {
       expect(dieTile(tester).face, 3, reason: 'the server\'s number');
       expect(moving(tester), isNotNull, reason: 'the token walks');
 
-      await tester.pump(const Duration(milliseconds: 400));
+      await squareBySquare(tester, const Duration(milliseconds: 400));
       await tester.pump();
       expect(said, ['tap', 'roll', 'step', 'step', 'step']);
       expect(moving(tester), isNull);
@@ -573,7 +586,7 @@ void main() {
       // The tumble's 600 ms are long gone: the die lands as the walk begins.
       expect(count('roll'), 1);
       expect(moving(tester), isNotNull, reason: 'the token walks');
-      await tester.pump(const Duration(milliseconds: 400));
+      await squareBySquare(tester, const Duration(milliseconds: 400));
       await tester.pump();
       expect(count('step'), 3);
       expect(boardOf(tester).mine, 3);
@@ -790,7 +803,7 @@ void main() {
 
       reply.complete();
       await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
+      await squareBySquare(tester, const Duration(seconds: 1));
       // The walk is over and no further reading has come: the gate is open
       // at once from the known reply -- Ama's roll, the waiting mark.
       expect(moving(tester), isNull);
@@ -843,7 +856,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       expect(moving(tester)?.mine, isFalse, reason: 'their token walks');
       expect(find.text(sentence(3, 3, who: 'Ama')), findsOneWidget);
-      await tester.pump(const Duration(milliseconds: 400));
+      await squareBySquare(tester, const Duration(milliseconds: 400));
       await tester.pump();
 
       expect(said, ['roll', 'step', 'step', 'step', 'turn']);
@@ -940,13 +953,44 @@ void main() {
       expect(moving(tester)?.motion.from, 0);
       expect(boardOf(tester).mine, 3);
       await tester.pumpAndSettle();
-      expect(said, ['roll', ...List.filled(5, 'step'), 'turn']);
+      // No "your turn" after the replay on opening: the die says it.
+      expect(said, ['roll', ...List.filled(5, 'step')]);
       expect(boardOf(tester).theirs, 5);
 
       said.clear();
       await fireLanded(tester);
       await tester.pumpAndSettle();
       expect(said, isEmpty, reason: 'once');
+    });
+
+    testWidgets('opening a game after the partner rolled replays their move '
+        'and does not sound your turn', (tester) async {
+      // The control, a roll while the board is open, sounding "your turn"
+      // once: 'the partner rolling while I watch: ...' above.
+      final open = Completer<void>();
+      await pumpGame(
+        tester,
+        game: myTurn,
+        reduceMotion: false,
+        holdOpening: open,
+      );
+      await openHeld(tester, open);
+      expect(moving(tester)?.mine, isFalse, reason: 'their move replays');
+      await tester.pumpAndSettle();
+
+      expect(count('roll'), 1, reason: 'the replay played');
+      expect(count('step'), 5);
+      expect(count('turn'), 0);
+      expect(find.text(SnakesStrings.yourRoll), findsOneWidget);
+      expect(dieTile(tester).look, SnakesDieLook.ready);
+
+      // And under reduce motion, where the replay ends before it returns.
+      await tester.pumpWidget(const SizedBox());
+      said.clear();
+      await pumpGame(tester, game: myTurn);
+      expect(count('roll'), 1, reason: 'the replay played');
+      expect(count('turn'), 0);
+      expect(dieTile(tester).look, SnakesDieLook.ready);
     });
 
     testWidgets('opened again in the same app run: not replayed; the sentence '
@@ -1014,8 +1058,9 @@ void main() {
       await reopen(tester);
       await tester.pumpAndSettle();
 
-      // Played, not jumped: under reduce motion at its end at once.
-      expect(said, ['roll', 'turn']);
+      // Played, not jumped: under reduce motion at its end at once. A
+      // replay on opening says no "your turn".
+      expect(said, ['roll']);
       expect(find.text('You: start'), findsOneWidget);
       expect(partnerAt('Kofi', 3), findsOneWidget);
       expect(find.text(sentence(3, 3, who: 'Kofi')), findsOneWidget);
@@ -1066,7 +1111,7 @@ void main() {
       await tester.tap(die());
       await tester.pump();
       expect(moving(tester), isNotNull, reason: 'still walking');
-      await tester.pump(const Duration(seconds: 1));
+      await squareBySquare(tester, const Duration(seconds: 1));
       expect(count('step'), 6);
       expect(gateway.count('rollDie'), 1);
     });
@@ -1262,7 +1307,7 @@ void main() {
       await tester.tap(die());
       await tester.pump();
       expect(moving(tester), isNotNull, reason: 'the replay plays on');
-      await tester.pump(const Duration(seconds: 1));
+      await squareBySquare(tester, const Duration(seconds: 1));
       expect(moving(tester), isNull);
       expect(count('step'), 5, reason: 'played to its end, not cut short');
       expect(gateway.count('rollDie'), 0);
@@ -1392,7 +1437,7 @@ void main() {
         holdOpening: again,
       );
       await openHeld(tester, again);
-      await tester.pump(const Duration(milliseconds: 300));
+      await squareBySquare(tester, const Duration(milliseconds: 300));
       await tester.pump();
       expect(moving(tester), isNull, reason: 'the move is over');
       expect(said, ['roll', 'step', 'step', 'step']);

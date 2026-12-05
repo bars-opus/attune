@@ -778,6 +778,33 @@ void main() {
     expect(find.byType(SnakesResultScreen), findsOneWidget);
   });
 
+  testWidgets('a finished game opened later is silent; played to its end with '
+      'the route open, it sounds once', (tester) async {
+    // An old result: the route only ever read it finished.
+    await pump(tester, game: theirNearHome.after([3]));
+    expect(find.byType(SnakesResultScreen), findsOneWidget);
+    expect(count('complete'), 0, reason: 'an old result is not celebrated');
+    // Drawn again (a rebuild of the route): still silent.
+    await tester.pumpAndSettle();
+    expect(count('complete'), 0);
+    await close(tester);
+
+    // Played to its end with the route open: once.
+    gateway.game = theirNearHome;
+    await openSnakesAgain(tester);
+    expect(find.byType(SnakesPlayScreen), findsOneWidget);
+    partnerRolls(3);
+    await fire(tester);
+    await tester.pumpAndSettle();
+    expect(find.byType(SnakesResultScreen), findsOneWidget);
+    expect(count('complete'), 1);
+    // A live event on the finished game re-reads it: no second sound.
+    await fire(tester);
+    await tester.pumpAndSettle();
+    expect(find.byType(SnakesResultScreen), findsOneWidget);
+    expect(count('complete'), 1);
+  });
+
   testWidgets('the partner ending the game while my board is open: this game '
       'ended before anyone reached 100', (tester) async {
     await pump(tester, game: myTurn);

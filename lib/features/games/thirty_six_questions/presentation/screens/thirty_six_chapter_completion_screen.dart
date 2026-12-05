@@ -40,7 +40,12 @@ class ThirtySixChapterCompletionScreen extends ConsumerStatefulWidget {
     super.key,
     required this.sessionId,
     required this.chapter,
+    this.witness,
   });
+
+  /// Handed on to [GameCompleteScreen.witness]: whether the completion
+  /// sounds.
+  final GameEndWitness? witness;
 
   @override
   ConsumerState<ThirtySixChapterCompletionScreen> createState() =>
@@ -339,6 +344,7 @@ class _ThirtySixChapterCompletionScreenState
       primaryIcon: Icons.arrow_forward_rounded,
       busy: quiet,
       onBackToGames: () => backToGames(context),
+      witness: widget.witness,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

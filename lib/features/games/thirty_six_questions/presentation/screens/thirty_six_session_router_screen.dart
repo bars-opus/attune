@@ -1,6 +1,7 @@
 import 'package:attune/core/providers/locale_provider.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
 import 'package:attune/features/games/platform/shell/game_write_gate.dart';
@@ -49,12 +50,13 @@ bool thirtySixOffersLeave(ThirtySixStepKind kind) => _leaveSteps.contains(kind);
 
 /// The screen the router draws for [step] of [chapter] (null only when the
 /// step is not found). [onBack] is Back to games on the router's own
-/// screens.
+/// screens; [witness] is the completion's.
 @visibleForTesting
 Widget thirtySixStepScreen(
   ThirtySixStep step,
   ThirtySixChapterSnapshot? chapter, {
   required VoidCallback onBack,
+  GameEndWitness? witness,
 }) {
   final round = step.round;
   final notFound = ThirtySixStatusScreen(
@@ -128,6 +130,7 @@ Widget thirtySixStepScreen(
       return ThirtySixChapterCompletionScreen(
         sessionId: chapter.sessionId,
         chapter: chapter.chapter,
+        witness: witness,
       );
   }
 }
@@ -140,6 +143,11 @@ class _ThirtySixSessionRouterScreenState
   /// Asks once and ends once: a second tap on the sheet's row asks nothing
   /// more, and a second confirm cannot end the journey twice.
   final GameLeaveGate _leave = GameLeaveGate();
+
+  /// Whether this route saw the chapter before it completed: the completion
+  /// celebrates once, and only then. One per session and account.
+  GameEndWitness _witness = GameEndWitness();
+  String? _witnessFor;
 
   /// The repair of a chapter in play with no rounds, once per visit: the
   /// old start made its twelve rounds one insert at a time, and a start
@@ -307,11 +315,11 @@ class _ThirtySixSessionRouterScreenState
             onAction: retry,
             busy: busy,
           ),
-      builder: (_, gate) => _chapter(gate, visit),
+      builder: (_, gate) => _chapter(gate, visit, userId),
     );
   }
 
-  Widget _chapter(GameGate gate, ThirtySixVisit visit) {
+  Widget _chapter(GameGate gate, ThirtySixVisit visit, String? userId) {
     // Never waited for: no name is "your partner".
     final partnerName = gate.watch(partnerNameProvider).valueOrNull;
     return gate.when(
@@ -331,8 +339,19 @@ class _ThirtySixSessionRouterScreenState
         // Repaired and still no rounds, or the repair failed: not found.
 
         final step = thirtySixStepFor(chapter, visit);
+        final witnessFor = '$sessionId:$userId';
+        if (_witnessFor != witnessFor) {
+          _witnessFor = witnessFor;
+          _witness = GameEndWitness();
+        }
+        _witness.note(finished: step.kind == ThirtySixStepKind.completion);
         final screen = _held(
-          thirtySixStepScreen(step, chapter, onBack: _toGames),
+          thirtySixStepScreen(
+            step,
+            chapter,
+            onBack: _toGames,
+            witness: _witness,
+          ),
         );
         // Only while the chapter is in play: a reveal still looked at after
         // the chapter completed is not one, and ending the journey then

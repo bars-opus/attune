@@ -2,6 +2,7 @@ import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -42,6 +43,20 @@ class _TruthOrDareSessionRouterScreenState
   /// Asks once and ends once: a second tap on the sheet's row asks
   /// nothing more, and a second confirm cannot end the game twice.
   final GameLeaveGate _leave = GameLeaveGate();
+
+  /// Whether this route saw the game before it finished: the end celebrates
+  /// once, and only then. One per session and account.
+  GameEndWitness _witness = GameEndWitness();
+  String? _witnessFor;
+
+  GameEndWitness _witnessOf(String userId) {
+    final key = '$sessionId:$userId';
+    if (_witnessFor != key) {
+      _witnessFor = key;
+      _witness = GameEndWitness();
+    }
+    return _witness;
+  }
 
   /// Leave game, from the gear of a screen of the game in play: the sheet
   /// closes, the player is asked, and the game ends for both. The partner's
@@ -131,6 +146,9 @@ class _TruthOrDareSessionRouterScreenState
     return gate.when(
       truthOrDareSessionProvider(sessionId),
       data: (session) {
+        _witnessOf(
+          userId,
+        ).note(finished: session != null && _truthOrDareOver(session));
         if (session == null) {
           return const _StatusScreen(
             icon: Icons.search_off_rounded,
@@ -347,8 +365,7 @@ class _TruthOrDareSessionRouterScreenState
             )
             .length;
 
-    if (session.status == 'completed' ||
-        session.currentRound > session.totalRounds) {
+    if (_truthOrDareOver(session)) {
       return _FinishedGame(
         // A session always has a tone; an empty one starts in the game's
         // default rather than in no tone at all.
@@ -359,6 +376,7 @@ class _TruthOrDareSessionRouterScreenState
         partnerDares: isPartnerA ? daresForB : daresForA,
         mostInterestingPick: _buildMostInterestingPick(rounds),
         partnerName: partnerName,
+        witness: _witness,
       );
     }
 
@@ -555,6 +573,7 @@ class _FinishedGame extends ConsumerStatefulWidget {
     required this.partnerDares,
     required this.mostInterestingPick,
     required this.partnerName,
+    required this.witness,
   });
 
   final String tone;
@@ -564,6 +583,7 @@ class _FinishedGame extends ConsumerStatefulWidget {
   final int partnerDares;
   final Map<String, dynamic> mostInterestingPick;
   final String partnerName;
+  final GameEndWitness witness;
 
   @override
   ConsumerState<_FinishedGame> createState() => _FinishedGameState();
@@ -605,9 +625,14 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       onPlayAgain: _playAgain,
       onTryAnotherGame: () => backToGames(context),
       busy: _starting,
+      witness: widget.witness,
     );
   }
 }
+
+/// Whether [session] has reached its end: its end screen is drawn.
+bool _truthOrDareOver(GameSession session) =>
+    session.status == 'completed' || session.currentRound > session.totalRounds;
 
 /// Whether the game is still being read again after a write: the router's
 /// own screens keep their controls quiet until it is not. A re-read that

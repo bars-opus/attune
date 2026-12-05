@@ -243,7 +243,10 @@ void main() {
         same(screen),
       );
       expect(closes.value, 1);
-      expect(sound.played, [AppSound.gameComplete]);
+      // Opened at its end, every question already revealed: an old result,
+      // silent (decision 30). Reached by playing, it sounds once: 'after
+      // the last reveal, Next shows the chapter's end'.
+      expect(sound.played, isEmpty);
       expect(complete(tester).busy, isFalse);
     });
 
@@ -292,7 +295,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(complete(tester).busy, isFalse);
       expect(closes.value, 1);
-      expect(sound.played, [AppSound.gameComplete]);
+      // Opened at its end: silent (decision 30).
+      expect(sound.played, isEmpty);
     });
 
     testWidgets('opened by its older route, the door closes nothing and the '
@@ -303,7 +307,8 @@ void main() {
       expect(find.byType(ThirtySixSessionRouterScreen), findsOneWidget);
       expect(find.byType(GameCompleteScreen), findsOneWidget);
       expect(closes.value, 1);
-      expect(sound.played, [AppSound.gameComplete]);
+      // Opened at its end: silent (decision 30).
+      expect(sound.played, isEmpty);
       // In its place, not over it: back is the first page.
       GoRouter.of(
         tester.element(find.byType(ThirtySixSessionRouterScreen)),
@@ -316,8 +321,25 @@ void main() {
         'nothing, and Try again closes it', (tester) async {
       final close = Completer<void>();
       final closes = endOf(fail: 1, before: () => close.future);
-      await pumpApp(tester);
+      // Reached by playing (decision 30): the last reveal, then Next.
+      await pumpApp(
+        tester,
+        extra: [
+          thirtySixVisitProvider.overrideWith(
+            (ref, sessionId) =>
+                const ThirtySixVisit(begun: true, lookingAtRoundId: 'r12'),
+          ),
+        ],
+      );
       await open(tester);
+      await tester.tap(
+        find.widgetWithText(GamePrimaryButton, GameStrings.next),
+      );
+      await tester.pump();
+      await tester.pump();
+      // The reveal's sound and Next's tap; the end's is still to come.
+      expect(sound.played, [AppSound.gameReveal, AppSound.gameTap]);
+      sound.played.clear();
       expect(closes.value, 1);
       final reads = calls.reads.length;
 
@@ -758,6 +780,88 @@ void main() {
       await open(tester);
       expect(find.text('Start Chapter 2'), findsOneWidget);
       expect(find.text('See your journey'), findsNothing);
+    });
+
+    testWidgets('a finished game opened later is silent; played to its end '
+        'with the route open, it sounds once', (tester) async {
+      int completions() =>
+          sound.played.where((s) => s == AppSound.gameComplete).length;
+
+      // Opened later: every question already revealed when the route
+      // opened, so it only ever read the chapter at its end.
+      endOf();
+      await pumpApp(tester);
+      await open(tester);
+      expect(find.byType(ThirtySixChapterCompletionScreen), findsOneWidget);
+      expect(find.text(summary), findsOneWidget);
+      expect(completions(), 0);
+
+      // Played to its end with the route open: the last reveal, then Next.
+      await tester.pumpWidget(const SizedBox());
+      sound.played.clear();
+      endOf();
+      await pumpApp(
+        tester,
+        extra: [
+          thirtySixVisitProvider.overrideWith(
+            (ref, sessionId) =>
+                const ThirtySixVisit(begun: true, lookingAtRoundId: 'r12'),
+          ),
+        ],
+      );
+      await open(tester);
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      expect(completions(), 0);
+      await tester.tap(
+        find.widgetWithText(GamePrimaryButton, GameStrings.next),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixChapterCompletionScreen), findsOneWidget);
+      expect(completions(), 1);
+    });
+
+    testWidgets('Chapter 3\'s end sounds once: the chapter\'s, and the '
+        'journey\'s screen is silent', (tester) async {
+      var inProgress = true;
+      when(() => repository.getActiveJourney(any())).thenAnswer(
+        (_) async => inProgress ? thirtySixJourney(completed: 2) : null,
+      );
+      when(
+        () => repository.getJourneyChapters(any()),
+      ).thenAnswer((_) async => const []);
+      endOf(chapter: 3, journeyCompleted: true, then: () => inProgress = false);
+      stubThirtySixReflections(repository, journey: journeyObservation);
+      await pumpApp(
+        tester,
+        extra: [
+          thirtySixVisitProvider.overrideWith(
+            (ref, sessionId) =>
+                const ThirtySixVisit(begun: true, lookingAtRoundId: 'r12'),
+          ),
+        ],
+      );
+      await open(tester);
+      expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+      await tester.tap(
+        find.widgetWithText(GamePrimaryButton, GameStrings.next),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Chapter 3: Vulnerable'), findsOneWidget);
+      expect(
+        sound.played.where((s) => s == AppSound.gameComplete),
+        hasLength(1),
+        reason: 'the chapter\'s end, reached by playing',
+      );
+
+      await tester.tap(find.text('See your journey'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ThirtySixJourneyCompletionScreen), findsOneWidget);
+      expect(find.text(journeyObservation), findsOneWidget);
+      expect(
+        sound.played.where((s) => s == AppSound.gameComplete),
+        hasLength(1),
+        reason: 'the journey\'s end does not sound a second time',
+      );
     });
   });
 
@@ -1264,16 +1368,31 @@ void main() {
     expect(find.text(openChapterLabel), findsOneWidget);
   });
 
-  testWidgets('the win sound plays once on each', (tester) async {
+  testWidgets('the win sound plays once at a chapter\'s end reached by '
+      'playing; the journey\'s end opened on its own is silent', (
+    tester,
+  ) async {
+    // Reached by playing (decision 30): the last reveal, then Next.
     endOf();
     stubThirtySixReflections(repository, chapter: observation);
-    await pumpApp(tester);
+    await pumpApp(
+      tester,
+      extra: [
+        thirtySixVisitProvider.overrideWith(
+          (ref, sessionId) =>
+              const ThirtySixVisit(begun: true, lookingAtRoundId: 'r12'),
+        ),
+      ],
+    );
     await open(tester);
+    sound.played.clear();
+    await tester.tap(find.widgetWithText(GamePrimaryButton, GameStrings.next));
+    await tester.pumpAndSettle();
     // Closed, read again, the reflection in, and a live event since.
     live.fire();
     await tester.pumpAndSettle();
     expect(find.text(observation), findsOneWidget);
-    expect(sound.played, [AppSound.gameComplete]);
+    expect(sound.played, [AppSound.gameTap, AppSound.gameComplete]);
 
     await tester.tap(find.text(GameStrings.backToGames));
     await tester.pumpAndSettle();
@@ -1285,7 +1404,8 @@ void main() {
     stubThirtySixReflections(repository, journey: journeyObservation);
     await open(tester, openJourneyLabel);
     expect(find.text(journeyObservation), findsOneWidget);
-    expect(sound.played, [AppSound.gameComplete]);
+    // Chapter 3's end, which leads here, already sounded (decision 30).
+    expect(sound.played, isEmpty);
   });
 
   testWidgets('neither ranks the players', (tester) async {

@@ -1,5 +1,6 @@
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
@@ -36,6 +37,20 @@ class _ThisOrThatSessionRouterScreenState
   /// until then a read in flight is the loading screen, not the last read.
   bool _sessionSettled = false;
   bool _roundsSettled = false;
+
+  /// Whether this route saw the game before it finished: the end celebrates
+  /// once, and only then. One per session and account.
+  GameEndWitness _witness = GameEndWitness();
+  String? _witnessFor;
+
+  GameEndWitness _witnessOf(String userId) {
+    final key = '$sessionId:$userId';
+    if (_witnessFor != key) {
+      _witnessFor = key;
+      _witness = GameEndWitness();
+    }
+    return _witness;
+  }
 
   @override
   void initState() {
@@ -86,6 +101,7 @@ class _ThisOrThatSessionRouterScreenState
             onAction: () => ref.invalidate(sessionProvider(sessionId)),
           ),
       data: (session) {
+        _witnessOf(userId).note(finished: session?.status == 'completed');
         if (session == null) {
           return _GameStatusScreen(
             title: 'This game has ended',
@@ -277,6 +293,7 @@ class _ThisOrThatSessionRouterScreenState
         matchCount: matchCount,
         totalRounds: session.totalRounds,
         mostInterestingPick: interestingPick,
+        witness: _witness,
       );
     }
 
@@ -568,12 +585,14 @@ class _FinishedGame extends ConsumerStatefulWidget {
     required this.matchCount,
     required this.totalRounds,
     required this.mostInterestingPick,
+    required this.witness,
   });
 
   final String tone;
   final int matchCount;
   final int totalRounds;
   final Map<String, dynamic> mostInterestingPick;
+  final GameEndWitness witness;
 
   @override
   ConsumerState<_FinishedGame> createState() => _FinishedGameState();
@@ -611,6 +630,7 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       onPlayAgain: _playAgain,
       onTryAnotherGame: () => backToGames(context),
       busy: _starting,
+      witness: widget.witness,
     );
   }
 }

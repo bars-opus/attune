@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
@@ -40,6 +42,23 @@ void main() {
         isTrue,
         reason: '$event has no sound',
       );
+    }
+  });
+
+  test('every clip an event plays has a file on disk', () {
+    // A clip named in the map but missing from assets/sounds is silent on a
+    // phone: the player preloads each one and drops a failure quietly.
+    final clips = GameFeedback.sounds.values.toSet();
+    expect(clips, isNotEmpty);
+    final service =
+        File('lib/core/ui/feedback/sound_service.dart').readAsStringSync();
+    for (final clip in clips) {
+      final line = RegExp(
+        "AppSound\\.${clip.name}: '(sounds/[^']+)'",
+      ).firstMatch(service);
+      expect(line, isNotNull, reason: '$clip has no path in the service');
+      final path = 'assets/${line!.group(1)}';
+      expect(File(path).existsSync(), isTrue, reason: '$clip: $path');
     }
   });
 

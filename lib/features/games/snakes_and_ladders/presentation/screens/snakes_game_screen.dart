@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
@@ -56,7 +57,8 @@ bool snakesOffersLeave(SnakesStepKind step) => step == SnakesStepKind.play;
 
 /// The screen for [drawn] of [reading]. Back to games on the router's own
 /// screens is [onBack]; [onLeave], [leaving], [leaveFailed] and
-/// [onEndingShown] are the board's; [partnerNameSettled] is the result's.
+/// [onEndingShown] are the board's; [partnerNameSettled] and [witness] are
+/// the result's.
 ///
 /// Each step's screen has a key of its own: a re-read keeps its State, and
 /// a new step is a new screen (the invitation's two faces are never one).
@@ -75,6 +77,7 @@ Widget snakesStepScreen(
   bool leaving = false,
   bool leaveFailed = false,
   VoidCallback? onEndingShown,
+  GameEndWitness? witness,
 }) {
   final session = reading.session;
   Widget status(
@@ -149,6 +152,7 @@ Widget snakesStepScreen(
         reading: reading,
         partnerName: partnerName,
         partnerNameSettled: partnerNameSettled,
+        witness: witness,
       );
   }
 }
@@ -185,6 +189,11 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
   /// game finished under it and its last move is still being shown).
   GlobalKey _boardSlot = GlobalKey();
   String? _boardSlotFor;
+
+  /// Whether this route saw the game before it finished: the result
+  /// celebrates once, and only then. Made anew with the board's slot, per
+  /// session and account.
+  GameEndWitness _witness = GameEndWitness();
 
   /// A reading made for another account was met: asked about after this
   /// frame, once.
@@ -533,6 +542,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       }
       _boardSlotFor = slotFor;
       _boardSlot = GlobalKey();
+      _witness = GameEndWitness();
     }
     final session = reading.session;
     // Never waited for, never kept: no name yet is "your partner".
@@ -546,6 +556,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       nameSettled = !name.isLoading;
     }
     final step = snakesStepFor(reading);
+    _witness.note(finished: step == SnakesStepKind.result);
     if (step == SnakesStepKind.play) _boardOpen = true;
     final drawn = snakesStepToDraw(
       step,
@@ -562,6 +573,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
       leaving: _leaving,
       leaveFailed: _leaveFailed,
       onEndingShown: () => _endingWasShown(sessionId),
+      witness: _witness,
     );
     if (drawn != SnakesStepKind.play) return screen;
     final board = KeyedSubtree(key: _boardSlot, child: screen);

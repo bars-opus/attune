@@ -38,6 +38,7 @@ class WordHuntResultScreen extends ConsumerStatefulWidget {
     super.key,
     required this.reading,
     this.partnerName,
+    this.witness,
   });
 
   /// The hunt as last read; its session is not null, and both attempts are
@@ -47,6 +48,10 @@ class WordHuntResultScreen extends ConsumerStatefulWidget {
   /// Null: "your partner". Read from here on every build: it arrives after
   /// the first frames under the router.
   final String? partnerName;
+
+  /// Handed on to [GameCompleteScreen.witness]: whether the completion
+  /// sounds.
+  final GameEndWitness? witness;
 
   @override
   ConsumerState<WordHuntResultScreen> createState() =>
@@ -145,6 +150,7 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
       onPlayAgain: _playAgain,
       onBackToGames: () => backToGames(context),
       busy: _again.quiet,
+      witness: widget.witness,
       summary: _Summary(
         session: session,
         partnerName: widget.partnerName,

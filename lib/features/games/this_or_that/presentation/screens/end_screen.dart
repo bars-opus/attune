@@ -22,6 +22,7 @@ class EndScreen extends ConsumerWidget {
     required this.onPlayAgain,
     required this.onTryAnotherGame,
     this.busy = false,
+    this.witness,
   });
 
   final int matchCount;
@@ -33,6 +34,10 @@ class EndScreen extends ConsumerWidget {
   /// Play again is starting a game: the completion screen shows it is
   /// working and takes no other tap.
   final bool busy;
+
+  /// Handed on to [GameCompleteScreen.witness]: whether the completion
+  /// sounds.
+  final GameEndWitness? witness;
 
   double get matchRatio => totalRounds == 0 ? 0 : matchCount / totalRounds;
 
@@ -50,6 +55,7 @@ class EndScreen extends ConsumerWidget {
       onPlayAgain: onPlayAgain,
       onBackToGames: onTryAnotherGame,
       busy: busy,
+      witness: witness,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

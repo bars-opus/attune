@@ -120,6 +120,11 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   /// The first reading has been met.
   bool _opened = false;
 
+  /// The move in play was begun by the first reading: the replay of what
+  /// happened while the board was closed. Its end does not say "your turn"
+  /// -- the die being ready says it.
+  bool _playingFromOpening = false;
+
   /// The burst on the board: raised when a climb ends or a token reaches
   /// 100.
   int _burst = 0;
@@ -231,6 +236,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
       _playingTurn = newest;
       _playingMine = mine;
     });
+    _playingFromOpening = opening;
     // Under reduce motion the move is at its end before this returns.
     _player.play(
       path,
@@ -244,6 +250,8 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
   /// this same turn, so no frame shows the token back where it set off.
   void _moveEnded(SnakesMovePath path, {required bool mine}) {
     if (!mounted) return;
+    final replayed = _playingFromOpening;
+    _playingFromOpening = false;
     setState(() {
       _shown = _seen;
       _sentence = _playingTurn ?? _sentence;
@@ -262,7 +270,7 @@ class _SnakesPlayScreenState extends ConsumerState<SnakesPlayScreen>
     final newest =
         reading.session == null ? null : snakesNewestRoll(reading.session!);
     final nothingMore = newest == null || newest.roundNumber <= _shown;
-    if (!mine && nothingMore && snakesCanRoll(reading)) {
+    if (!mine && !replayed && nothingMore && snakesCanRoll(reading)) {
       ref.read(gameFeedbackProvider).fire(GameEvent.turn);
     }
     _consider(reading, opening: false);

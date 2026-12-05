@@ -34,6 +34,10 @@ class TruthOrDareEndScreen extends StatelessWidget {
   /// working and takes no other tap.
   final bool busy;
 
+  /// Handed on to [GameCompleteScreen.witness]: whether the completion
+  /// sounds.
+  final GameEndWitness? witness;
+
   const TruthOrDareEndScreen({
     super.key,
     required this.userTruths,
@@ -46,6 +50,7 @@ class TruthOrDareEndScreen extends StatelessWidget {
     this.tone,
     this.partnerName,
     this.busy = false,
+    this.witness,
   });
 
   static String _count(int count, String one) =>
@@ -75,6 +80,7 @@ class TruthOrDareEndScreen extends StatelessWidget {
       onPlayAgain: onPlayAgain,
       onBackToGames: onTryAnotherGame,
       busy: busy,
+      witness: witness,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

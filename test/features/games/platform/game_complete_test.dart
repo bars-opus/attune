@@ -23,6 +23,7 @@ void main() {
     bool reduceMotion = false,
     double textScale = 1,
     FakeSoundService? sound,
+    GameEndWitness? witness,
   }) async {
     useSurface(tester, phone);
     final fake = sound ?? FakeSoundService();
@@ -36,6 +37,7 @@ void main() {
           summary: summary,
           onPlayAgain: onPlayAgain,
           onBackToGames: onBackToGames ?? () {},
+          witness: witness,
         ),
         prefs: await testPrefs(stored),
         sound: fake,
@@ -263,6 +265,95 @@ void main() {
 
     expect(find.text('You matched on 7 of 10.'), findsOneWidget);
     expect(sound.played, [AppSound.gameComplete]);
+  });
+
+  group('the witness', () {
+    int completions(FakeSoundService sound) =>
+        sound.played.where((s) => s == AppSound.gameComplete).length;
+
+    testWidgets('with no witness the completion sounds once when the screen '
+        'arrives', (tester) async {
+      final sound = await pump(tester);
+
+      expect(completions(sound), 1);
+    });
+
+    testWidgets('a witness that saw the game unfinished: one completion '
+        'sound', (tester) async {
+      final witness =
+          GameEndWitness()
+            ..note(finished: false)
+            ..note(finished: true);
+
+      final sound = await pump(tester, witness: witness);
+
+      expect(completions(sound), 1);
+    });
+
+    testWidgets('a witness that only ever saw it finished: silent', (
+      tester,
+    ) async {
+      // An old result, opened later. The control is the test above.
+      final witness = GameEndWitness()..note(finished: true);
+
+      final sound = await pump(tester, witness: witness);
+
+      expect(find.text('Back to games'), findsOneWidget);
+      expect(sound.played, isEmpty);
+    });
+
+    testWidgets('the screen built again with the same witness is silent', (
+      tester,
+    ) async {
+      // After an error and Try again the route draws a new result screen;
+      // the ending was already celebrated.
+      final witness =
+          GameEndWitness()
+            ..note(finished: false)
+            ..note(finished: true);
+      final sound = await pump(tester, witness: witness);
+      expect(completions(sound), 1);
+
+      await tester.pumpWidget(const SizedBox());
+      await pump(tester, witness: witness, sound: sound);
+
+      expect(find.text('Back to games'), findsOneWidget);
+      expect(completions(sound), 1);
+    });
+
+    test('a witness celebrates once', () {
+      final witness =
+          GameEndWitness()
+            ..note(finished: false)
+            ..note(finished: true);
+
+      expect(witness.takeCelebration(), isTrue);
+      expect(witness.takeCelebration(), isFalse);
+      witness.note(finished: true);
+      expect(witness.takeCelebration(), isFalse);
+    });
+
+    test('a witness told finished first never celebrates, whatever it is '
+        'told later', () {
+      final witness = GameEndWitness()..note(finished: true);
+      expect(witness.takeCelebration(), isFalse);
+
+      witness
+        ..note(finished: false)
+        ..note(finished: true);
+      expect(witness.takeCelebration(), isFalse);
+    });
+
+    test('a witness that has not seen the end yet does not celebrate', () {
+      final fresh = GameEndWitness();
+      expect(fresh.takeCelebration(), isFalse);
+
+      final playing = GameEndWitness()..note(finished: false);
+      expect(playing.takeCelebration(), isFalse);
+      // Taking too early spends nothing: the end still celebrates.
+      playing.note(finished: true);
+      expect(playing.takeCelebration(), isTrue);
+    });
   });
 
   testWidgets('with sound switched off the screen arrives silently', (

@@ -38,6 +38,7 @@ class SnakesResultScreen extends ConsumerStatefulWidget {
     required this.reading,
     this.partnerName,
     this.partnerNameSettled = true,
+    this.witness,
   });
 
   /// The game as last read, for the account that asked: its session is not
@@ -52,6 +53,10 @@ class SnakesResultScreen extends ConsumerStatefulWidget {
   /// failure). The headline is announced once, on the first build where
   /// this is true.
   final bool partnerNameSettled;
+
+  /// Handed on to [GameCompleteScreen.witness]: whether the completion
+  /// sounds.
+  final GameEndWitness? witness;
 
   @override
   ConsumerState<SnakesResultScreen> createState() => _SnakesResultScreenState();
@@ -143,6 +148,7 @@ class _SnakesResultScreenState extends ConsumerState<SnakesResultScreen>
       onPlayAgain: _playAgain,
       onBackToGames: () => backToGames(context),
       busy: _again.quiet,
+      witness: widget.witness,
       summary: _Summary(
         reading: reading,
         partnerName: widget.partnerName,

@@ -477,11 +477,14 @@ void main() {
       String? relationshipId = 'rel-1',
       String userId = 'user-a',
       String? partnerName = 'Ama',
+      ThisOrThatSession? Function()? sessionNow,
     }) => [
       thisOrThatRepositoryProvider.overrideWithValue(repository),
       currentUserIdProvider.overrideWithValue(userId),
       currentRelationshipIdProvider.overrideWith((ref) async => relationshipId),
-      sessionProvider.overrideWith((_, __) async => session),
+      sessionProvider.overrideWith(
+        (_, __) async => sessionNow != null ? sessionNow() : session,
+      ),
       sessionRoundsProvider.overrideWith((_, __) async => rounds),
       partnerNameProvider.overrideWith((_) async => partnerName),
       gamePartnerNameProvider.overrideWith((_) async => partnerName),
@@ -500,6 +503,7 @@ void main() {
       String? relationshipId = 'rel-1',
       String userId = 'user-a',
       String? partnerName = 'Ama',
+      ThisOrThatSession? Function()? sessionNow,
     }) async {
       useSurface(tester, phone);
       await tester.pumpWidget(
@@ -525,6 +529,7 @@ void main() {
             relationshipId: relationshipId,
             userId: userId,
             partnerName: partnerName,
+            sessionNow: sessionNow,
           ),
           routes: [
             GoRoute(
@@ -563,6 +568,51 @@ void main() {
       expect(find.byType(EndScreen), findsOneWidget);
       expect(find.text('You matched on 7 of 10.'), findsOneWidget);
       expect(find.text('You & Ama'), findsOneWidget);
+    });
+
+    testWidgets('a finished game opened later is silent; played to its end '
+        'with the route open, it sounds once', (tester) async {
+      int completions() =>
+          (ProviderScope.containerOf(
+                    tester.element(find.byType(ThisOrThatSessionRouterScreen)),
+                  ).read(soundServiceProvider)
+                  as FakeSoundService)
+              .played
+              .where((s) => s == AppSound.gameComplete)
+              .length;
+
+      // An old result: the route only ever read it finished.
+      await pumpRouter(tester, finished);
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(completions(), 0);
+
+      // Played to its end with the route open: the last reveal, then the
+      // game completes under it.
+      var current = thisOrThatSession(
+        tone: 'playful',
+        status: 'active',
+        currentRound: 10,
+      );
+      // A new app: nothing of the first one's is kept.
+      await tester.pumpWidget(const SizedBox());
+      await pumpRouter(tester, null, sessionNow: () => current);
+      expect(find.byType(EndScreen), findsNothing);
+      expect(completions(), 0);
+      current = finished;
+      ProviderScope.containerOf(
+        tester.element(find.byType(ThisOrThatSessionRouterScreen)),
+      ).invalidate(sessionProvider('s1'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(completions(), 1);
+
+      // Read again (a live event): no second sound.
+      ProviderScope.containerOf(
+        tester.element(find.byType(ThisOrThatSessionRouterScreen)),
+      ).invalidate(sessionProvider('s1'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(completions(), 1);
     });
 
     testWidgets('each pick is coloured by the side its player chose, for '

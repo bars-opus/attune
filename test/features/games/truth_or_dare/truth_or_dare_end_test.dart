@@ -776,6 +776,69 @@ void main() {
       expect(find.text('Ama: 2 truths, 1 dare.'), findsOneWidget);
     });
 
+    testWidgets('a finished game opened later is silent; played to its end '
+        'with the route open, it sounds once', (tester) async {
+      int completions() =>
+          (ProviderScope.containerOf(
+                    tester.element(find.byType(TruthOrDareSessionRouterScreen)),
+                  ).read(soundServiceProvider)
+                  as FakeSoundService)
+              .played
+              .where((s) => s == AppSound.gameComplete)
+              .length;
+
+      // An old result: the route only ever read it finished.
+      await pumpFinished(tester);
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(completions(), 0);
+
+      // Played to its end with the route open: the last round's See how it
+      // went, then the end.
+      var completed = false;
+      when(
+        () => repository.advanceSession(
+          sessionId: any(named: 'sessionId'),
+          nextRound: any(named: 'nextRound'),
+          isCompleted: any(named: 'isCompleted'),
+        ),
+      ).thenAnswer((_) async => completed = true);
+      await pumpRouter(
+        tester,
+        session:
+            () => truthOrDareSession(
+              totalRounds: 5,
+              currentRound: completed ? 6 : 5,
+              status: completed ? 'completed' : 'active',
+            ),
+        rounds:
+            () => [
+              ...finishedGameRounds().take(4),
+              finishedRound(
+                id: 'r5',
+                roundNumber: 5,
+                activePartnerId: 'user-a',
+                questionType: 'dare',
+                answer: 'completed',
+              ),
+            ],
+        userId: 'user-b',
+      );
+      expect(find.byType(TruthOrDareEndScreen), findsNothing);
+      expect(completions(), 0);
+      await tester.tap(find.text('See how it went'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(completions(), 1);
+
+      // Read again (a live event): no second sound.
+      ProviderScope.containerOf(
+        tester.element(find.byType(TruthOrDareSessionRouterScreen)),
+      ).invalidate(truthOrDareSessionProvider('s1'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(completions(), 1);
+    });
+
     testWidgets('Play again starts a new game in the same tone', (
       tester,
     ) async {

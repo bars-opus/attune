@@ -37,6 +37,10 @@ class _ThirtySixJourneyCompletionScreenState
   /// Play again. The screen leaves once it worked.
   late final GameWriteGate _again = writeGate(rereading: () => true);
 
+  /// Never celebrates (decision 30): Chapter 3's completion, which leads
+  /// here, already did.
+  final GameEndWitness _witness = GameEndWitness();
+
   /// The journey's reflection, once one has arrived.
   String? _reflection;
 
@@ -103,6 +107,7 @@ class _ThirtySixJourneyCompletionScreenState
       onPlayAgain: _playAgain,
       busy: _again.quiet,
       onBackToGames: () => backToGames(context),
+      witness: _witness,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -281,9 +281,14 @@ void main() {
 
     host.play(path, _times);
     await tester.pump();
-    await tester.pump(_ms * 270); // the third square: 100
+    // Square by square: a frame fires one step at most (decision 31).
+    for (var i = 0; i < 3; i++) {
+      await tester.pump(_ms * 90);
+    } // the third square: 100
     expect(_disc(tester), _at(_centre(tester, 100)));
-    await tester.pump(_ms * 180); // back on 98
+    for (var i = 0; i < 2; i++) {
+      await tester.pump(_ms * 90);
+    } // back on 98
     expect(_disc(tester), _at(_centre(tester, 98)));
     await tester.pump(_ms * 200); // the slide begins
     await tester.pump(_ms * 210); // half-way down the snake's own curve
@@ -342,8 +347,10 @@ void main() {
     expect(host.player.landed, isTrue);
   });
 
-  testWidgets('a slow frame that passes three squares steps three times, and '
-      'a frame on a boundary steps once', (tester) async {
+  testWidgets('a slow frame that passes three squares steps once, and a frame '
+      'on a boundary steps once', (tester) async {
+    // Decision 31: one step sound a frame, so a phone coming back mid-move
+    // (one long frame) does not burst a clip and a buzz per square.
     final fired = <GameEvent>[];
     final host = await _pump(tester, fired, mine: 30);
     final path = snakesMovePath(from: 0, die: 6, board: SnakesBoard.empty);
@@ -351,14 +358,48 @@ void main() {
     await tester.pump();
 
     await tester.pump(_ms * (3 * 90 + 10)); // one frame, three squares
-    expect(fired.where((e) => e == GameEvent.step), hasLength(3));
+    expect(fired.where((e) => e == GameEvent.step), hasLength(1));
     await tester.pump(_ms * 80); // exactly on the fourth square
-    expect(fired.where((e) => e == GameEvent.step), hasLength(4));
+    expect(fired.where((e) => e == GameEvent.step), hasLength(2));
     await tester.pump(Duration.zero); // the same moment again
     await tester.pump(Duration.zero);
-    expect(fired.where((e) => e == GameEvent.step), hasLength(4));
+    expect(fired.where((e) => e == GameEvent.step), hasLength(2));
     await tester.pump(const Duration(seconds: 1));
-    expect(fired, [GameEvent.roll, for (var i = 0; i < 6; i++) GameEvent.step]);
+    expect(fired, [
+      GameEvent.roll,
+      GameEvent.step,
+      GameEvent.step,
+      GameEvent.step,
+    ]);
+    expect(host.dones, 1);
+  });
+
+  testWidgets('a slow frame that also lands the die and reaches a ladder fires '
+      'a roll, one step and a climb', (tester) async {
+    // The roll, the climb and the slide still fire once each: only the
+    // steps are folded into one a frame.
+    final fired = <GameEvent>[];
+    final host = await _pump(tester, fired, mine: 26);
+    final path = snakesMovePath(from: 26, die: 2, board: _v1); // 27, 28 -> 84
+    expect(path.feature, SnakesFeature.ladder);
+    const lead = SnakesMoveTimes(
+      lead: Duration(milliseconds: 300),
+      step: Duration(milliseconds: 90),
+      pause: Duration(milliseconds: 200),
+      climb: Duration(milliseconds: 420),
+    );
+    host.play(path, lead);
+    await tester.pump();
+    expect(fired, isEmpty, reason: 'the die is still tumbling');
+
+    // One frame past the tumble, both squares and the pause.
+    await tester.pump(_ms * (300 + 2 * 90 + 200 + 10));
+    expect(fired, [GameEvent.roll, GameEvent.step, GameEvent.climb]);
+    expect(host.player.playing, isTrue, reason: 'still climbing');
+
+    await tester.pump(const Duration(seconds: 1));
+    expect(fired, [GameEvent.roll, GameEvent.step, GameEvent.climb]);
+    expect(host.mine, 84);
     expect(host.dones, 1);
   });
 
@@ -434,7 +475,10 @@ void main() {
       () => host.play(snakesMovePath(from: 51, die: 1, board: _v1), _times),
       throwsAssertionError,
     );
-    await tester.pump(const Duration(seconds: 1));
+    // Square by square: a frame fires one step at most (decision 31).
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(_ms * 90);
+    }
     expect(fired, [GameEvent.roll, for (var i = 0; i < 3; i++) GameEvent.step]);
     expect(host.dones, 1);
     expect(host.mine, 33);
@@ -573,7 +617,10 @@ void main() {
     expect(SnakesTileBoard.debugTokenPaints, paints + 2);
     expect(fired, [GameEvent.roll]);
 
-    await tester.pump(const Duration(seconds: 1));
+    // Square by square: a frame fires one step at most (decision 31).
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(_ms * 90);
+    }
     expect(fired, [GameEvent.roll, for (var i = 0; i < 3; i++) GameEvent.step]);
     expect(host.dones, 1);
   });
