@@ -6,11 +6,16 @@ import 'dart:io';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/notifications/config/notification_config.dart';
 import 'package:attune/core/notifications/domain/entities/app_notification.dart';
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show currentUserProvider;
 import 'package:attune/features/games/platform/game_push.dart';
+import 'package:attune/features/safety/presentation/safety_lock_controller.dart'
+    show SafetyLockState, safetyLockSeedProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 class _Tap {
   late BuildContext context;
@@ -64,6 +69,16 @@ Future<_Tap> _pump(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        safetyLockSeedProvider.overrideWithValue(SafetyLockState.open),
+        currentUserProvider.overrideWithValue(
+          User(
+            id: 'u1',
+            appMetadata: const {},
+            userMetadata: const {},
+            aud: 'authenticated',
+            createdAt: '2026-12-01T00:00:00Z',
+          ),
+        ),
         gamePushSessionReadProvider.overrideWithValue((sessionId) async {
           tap.asked.add(sessionId);
           return (gameType: 'word_hunt', relationshipId: 'r1');

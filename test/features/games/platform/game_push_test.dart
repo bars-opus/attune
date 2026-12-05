@@ -6,10 +6,16 @@ import 'dart:io';
 
 import 'package:attune/app/routing/app_router.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show currentUserProvider;
 import 'package:attune/features/games/platform/game_push.dart';
+import 'package:attune/features/safety/presentation/safety_lock_controller.dart'
+    show SafetyLockState, safetyLockSeedProvider;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
@@ -42,6 +48,20 @@ GoRoute _game(String name, String path) => GoRoute(
   name: name,
   builder: (context, state) => _GameStandIn(name, state),
 );
+
+/// Whoever is signed in; set to null to sign out.
+final _signedIn = StateProvider<User?>(
+  (_) => User(
+    id: 'u1',
+    appMetadata: const {},
+    userMetadata: const {},
+    aud: 'authenticated',
+    createdAt: '2026-12-01T00:00:00Z',
+  ),
+);
+
+/// Quick exit's decoy, as the app's router has it.
+const String _decoy = 'neutralScreen';
 
 /// The page a tap can come from, and that can be closed under it.
 const String _tapPage = 'tapPage';
@@ -87,6 +107,8 @@ Future<_Host> _pump(
         },
       ),
       overrides: [
+        safetyLockSeedProvider.overrideWithValue(SafetyLockState.open),
+        currentUserProvider.overrideWith((ref) => ref.watch(_signedIn)),
         gamePushSessionReadProvider.overrideWithValue((sessionId) {
           host.asked.add(sessionId);
           if (read == null) {
@@ -96,6 +118,11 @@ Future<_Host> _pump(
         }),
       ],
       routes: [
+        GoRoute(
+          path: RouteNames.neutralScreen,
+          name: _decoy,
+          builder: (_, __) => const Scaffold(body: Text('DECOY')),
+        ),
         _game('truthOrDareSessionRouter', '/stand-in/truth-or-dare'),
         _game('thirtySixSession', '/stand-in/thirty-six'),
         _game('snakesGame', '/games/snakes/:relationshipId'),
@@ -324,6 +351,15 @@ void main() {
         gamePushIsForGameInFront(_push('s1', type: 'new_message'), host.router),
         isFalse,
       );
+      // Only "Your move" hides: an invitation or a reminder about the game
+      // in front still shows.
+      for (final type in const ['game_invite', 'game_reminder']) {
+        expect(
+          gamePushIsForGameInFront(_push('s1', type: type), host.router),
+          isFalse,
+          reason: type,
+        );
+      }
       expect(gamePushIsForGameInFront(null, host.router), isFalse);
       expect(
         gamePushIsForGameInFront({
@@ -550,5 +586,84 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(host.pages, [null]);
+  });
+
+  group('quick exit and sign-out', () {
+    Future<void> settleTap(WidgetTester tester, Future<void> tap) async {
+      await expectLater(tap, completes);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+
+    for (final answer in const ['a game', 'nothing']) {
+      testWidgets('quick exit while the read is in flight ($answer): the '
+          'decoy stays in front, nothing is pushed over it', (tester) async {
+        final read = Completer<GamePushSession?>();
+        final host = await _pump(tester, read: (_) => read.future);
+        final tap = openGameFromPush(host.navigator, _push('s1'));
+        await tester.pump();
+        expect(host.asked, ['s1']);
+
+        host.router.goNamed(_decoy); // quick exit
+        await tester.pumpAndSettle();
+        expect(host.pages, [_decoy]);
+
+        read.complete(
+          answer == 'a game'
+              ? (gameType: 'snakes_and_ladders', relationshipId: 'r1')
+              : null,
+        );
+        await settleTap(tester, tap);
+        expect(host.pages, [_decoy]);
+        expect(find.text('DECOY').hitTestable(), findsOneWidget);
+      });
+    }
+
+    testWidgets('quick exit before the tap: nothing opens, nothing is read', (
+      tester,
+    ) async {
+      final host = await _pump(
+        tester,
+        read:
+            (_) async => (gameType: 'snakes_and_ladders', relationshipId: 'r1'),
+      );
+      host.router.goNamed(_decoy);
+      await tester.pumpAndSettle();
+
+      await settleTap(tester, openGameFromPush(host.navigator, _push('s1')));
+      expect(host.pages, [_decoy]);
+      expect(host.asked, isEmpty);
+      // Nor the hub, for a push with no session.
+      await settleTap(tester, openGameFromPush(host.navigator, null));
+      expect(host.pages, [_decoy]);
+    });
+
+    testWidgets('signed out while the read is in flight: nothing opens', (
+      tester,
+    ) async {
+      final read = Completer<GamePushSession?>();
+      final host = await _pump(tester, read: (_) => read.future);
+      final tap = openGameFromPush(host.navigator, _push('s1'));
+      await tester.pump();
+      expect(host.asked, ['s1']);
+
+      ProviderScope.containerOf(host.home).read(_signedIn.notifier).state =
+          null;
+      read.complete((gameType: 'snakes_and_ladders', relationshipId: 'r1'));
+      await settleTap(tester, tap);
+      expect(host.pages, [null]);
+    });
+
+    testWidgets('control: with no quick exit and someone signed in, the game '
+        'opens after the held read', (tester) async {
+      final read = Completer<GamePushSession?>();
+      final host = await _pump(tester, read: (_) => read.future);
+      final tap = openGameFromPush(host.navigator, _push('s1'));
+      await tester.pump();
+      read.complete((gameType: 'snakes_and_ladders', relationshipId: 'r1'));
+      await settleTap(tester, tap);
+      expect(host.pages, [null, 'snakesGame']);
+      expect(find.text('opened:snakesGame:r1?session=s1'), findsOneWidget);
+    });
   });
 }

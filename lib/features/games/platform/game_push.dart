@@ -5,8 +5,12 @@
 // it from the server, for whoever is signed in now.
 import 'dart:async';
 
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show currentUserProvider;
 import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
+import 'package:attune/features/safety/presentation/safety_lock_controller.dart'
+    show safetyLockProvider, shouldSuppressForegroundPush;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -86,23 +90,27 @@ bool gamePushIsForGameInFront(Map<String, dynamic>? data, GoRouter router) {
 /// The game is pushed over whatever is open, as a chat push is. It is opened
 /// with the router's own navigator context (mounted as long as the router
 /// is), so the page the tap came from may close while the game is open.
+///
+/// Nothing opens, the hub included, while the Safety lock's rule says nothing
+/// may be shown (quick exit's decoy in front, the lock not open) or nobody is
+/// signed in: asked before the read and again after it, since quick exit or a
+/// sign-out can arrive while the read is in flight.
 Future<void> openGameFromPush(
   BuildContext context,
   Map<String, dynamic>? data,
 ) async {
   try {
     final router = GoRouter.of(context);
+    final container = ProviderScope.containerOf(context, listen: false);
+    if (_nothingMayShow(container, router)) return;
     final sessionId = data?['session_id'];
     if (sessionId is! String || sessionId.isEmpty) {
-      _openHub(router);
+      _openHub(container, router);
       return;
     }
     if (gameSessionInFront(router) == sessionId) return;
 
-    final read = ProviderScope.containerOf(
-      context,
-      listen: false,
-    ).read(gamePushSessionReadProvider);
+    final read = container.read(gamePushSessionReadProvider);
     GamePushSession? session;
     try {
       session = await read(sessionId);
@@ -111,11 +119,12 @@ Future<void> openGameFromPush(
       session = null;
     }
     if (!context.mounted) return;
+    if (_nothingMayShow(container, router)) return;
 
     final destination =
         session == null ? null : chatGameDestinationForType(session.gameType);
     if (session == null || destination == null) {
-      _openHub(router);
+      _openHub(container, router);
       return;
     }
     // Opened while the read was in flight: not a second copy.
@@ -131,7 +140,7 @@ Future<void> openGameFromPush(
         sessionId: sessionId,
       ).catchError((Object error) {
         debugPrint('[games] push tap open: ${error.runtimeType}');
-        _openHub(router);
+        _openHub(container, router);
       }),
     );
   } catch (error) {
@@ -139,9 +148,34 @@ Future<void> openGameFromPush(
   }
 }
 
-/// The hub, pushed over what is open; nothing when it is in front already.
-void _openHub(GoRouter router) {
+/// True when a tap may open nothing: nobody is signed in, or the Safety
+/// lock's own banner rule says no content may be shown -- the lock is not
+/// open, or quick exit's decoy is in front. The decoy is reached by `go`, so
+/// it is the outer location; the top page's location is asked too, so a page
+/// over the decoy cannot hide it. Fails closed: an error answers true.
+bool _nothingMayShow(ProviderContainer container, GoRouter router) {
   try {
+    if (container.read(currentUserProvider) == null) return true;
+    final lock = container.read(safetyLockProvider);
+    final configuration = router.routerDelegate.currentConfiguration;
+    final top = configuration.isEmpty ? null : configuration.last;
+    final topPath =
+        top is ImperativeRouteMatch
+            ? top.matches.uri.path
+            : configuration.uri.path;
+    return shouldSuppressForegroundPush(lock, configuration.uri.path) ||
+        shouldSuppressForegroundPush(lock, topPath);
+  } catch (error) {
+    debugPrint('[games] push tap guard: ${error.runtimeType}');
+    return true;
+  }
+}
+
+/// The hub, pushed over what is open; nothing when it is in front already, or
+/// when nothing may be shown ([_nothingMayShow]).
+void _openHub(ProviderContainer container, GoRouter router) {
+  try {
+    if (_nothingMayShow(container, router)) return;
     final configuration = router.routerDelegate.currentConfiguration;
     if (configuration.isNotEmpty) {
       if (configuration.last.route case GoRoute(name: _gamesHub)) return;
