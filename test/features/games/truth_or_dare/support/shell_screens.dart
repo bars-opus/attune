@@ -121,10 +121,14 @@ List<Override> promptListOverrides({
 
 /// The screens this task moved onto the shell, settled under reduced
 /// motion: everything the session router draws itself that a player waits
-/// on or decides on, past games, the prompt list and the prompt form.
-Map<String, TruthOrDareShellScreen> truthOrDareShellScreens() => {
+/// on or decides on, past games, the prompt list and the prompt form. The
+/// partner is named [partnerName] (null: no name found).
+Map<String, TruthOrDareShellScreen> truthOrDareShellScreens({
+  String? partnerName = 'Ama',
+}) => {
   'invite_sent': routerScreen(
     truthOrDareSession(status: 'invited', currentRound: 1),
+    partnerName: partnerName,
   ),
   'invitation': routerScreen(
     truthOrDareSession(
@@ -132,6 +136,7 @@ Map<String, TruthOrDareShellScreen> truthOrDareShellScreens() => {
       status: 'invited',
       currentRound: 1,
     ),
+    partnerName: partnerName,
   ),
   'invitation_intimate': routerScreen(
     truthOrDareSession(
@@ -140,10 +145,17 @@ Map<String, TruthOrDareShellScreen> truthOrDareShellScreens() => {
       status: 'invited',
       currentRound: 1,
     ),
+    partnerName: partnerName,
   ),
-  'expired': routerScreen(truthOrDareSession(status: 'abandoned')),
+  'expired': routerScreen(
+    truthOrDareSession(status: 'abandoned'),
+    partnerName: partnerName,
+  ),
   // Round 3, with no card drawn yet: the initiator, user-b, is up.
-  'partner_up': routerScreen(truthOrDareSession(initiatorId: 'user-b')),
+  'partner_up': routerScreen(
+    truthOrDareSession(initiatorId: 'user-b'),
+    partnerName: partnerName,
+  ),
   'past_games': (
     build: () => const TruthOrDareHistoryScreen(),
     overrides:
@@ -157,7 +169,7 @@ Map<String, TruthOrDareShellScreen> truthOrDareShellScreens() => {
   ),
   'prompt_list': (
     build: () => const CustomTruthOrDareListScreen(),
-    overrides: promptListOverrides,
+    overrides: () => promptListOverrides(partnerName: partnerName),
     then: null,
   ),
   'prompt_form': (
@@ -462,17 +474,23 @@ Map<String, TruthOrDareShellScreen> truthOrDareFlipScreens({
 ///
 /// One list, so a check meant for every screen cannot miss one that a
 /// later task adds to only one of the maps above.
-Map<String, TruthOrDareShellScreen> truthOrDarePlayScreens() => {
-  ...truthOrDareFlipScreens(),
-  ...truthOrDareRoundScreens(),
+///
+/// The partner is named [partnerName]; null is a partner with no name
+/// found, which the screens the session router hands a name to receive as
+/// the router's own stand-in, the empty name.
+Map<String, TruthOrDareShellScreen> truthOrDarePlayScreens({
+  String? partnerName = 'Ama',
+}) => {
+  ...truthOrDareFlipScreens(partnerName: partnerName ?? ''),
+  ...truthOrDareRoundScreens(partnerName: partnerName ?? ''),
   // The truth as a player first sees it: the hint in the field.
   'truth_empty': (
-    build: () => truthOnRound(),
+    build: () => truthOnRound(partnerName: partnerName ?? ''),
     overrides: () => roundOverrides(FakeTruthOrDareRoundCalls()),
     then: null,
   ),
-  ...truthOrDareEndScreens(),
-  ...truthOrDareShellScreens(),
+  ...truthOrDareEndScreens(partnerName: partnerName),
+  ...truthOrDareShellScreens(partnerName: partnerName),
   'error': (
     build: () => const TruthOrDareSessionRouterScreen(sessionId: 's1'),
     overrides: () => routerOverrides(null, sessionError: Exception('offline')),
