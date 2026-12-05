@@ -73,7 +73,7 @@ String gameCardLabel({
         // be on. Displayed as 1-based, and only when it is a real round.
         final round = state.currentRound;
         final total = state.totalRounds;
-        if (round != null && total != null && total > 0 && round > 0) {
+        if (round != null && total != null && total > 1 && round > 0) {
           return 'Round $round of $total';
         }
         return 'Tap to play';

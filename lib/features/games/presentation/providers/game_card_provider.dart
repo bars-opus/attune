@@ -156,6 +156,8 @@ final gameCardProvider = StreamProvider.autoDispose
         latestSession = rows;
         final next = await load(rows);
         if (!controller.isClosed) controller.add(next);
+      }, onError: (Object error, StackTrace stack) {
+        if (!controller.isClosed) controller.addError(error, stack);
       });
 
       final roundSub = roundRows.listen((_) async {
@@ -163,6 +165,8 @@ final gameCardProvider = StreamProvider.autoDispose
         if (rows == null) return;
         final next = await load(rows);
         if (!controller.isClosed) controller.add(next);
+      }, onError: (Object error, StackTrace stack) {
+        if (!controller.isClosed) controller.addError(error, stack);
       });
 
       ref.onDispose(() {

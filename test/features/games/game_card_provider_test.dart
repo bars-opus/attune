@@ -165,4 +165,35 @@ void main() {
     expect(dispose.contains('roundSub.cancel()'), isTrue);
     expect(dispose.contains('controller.close()'), isTrue);
   });
+
+  test('both subscriptions pass an error on', () {
+    // A failed stream used to be silence: the chat card never said it could
+    // not load, and the landing page waited out its six seconds. Each
+    // listen hands its error to the card's own stream.
+    final source =
+        File(
+          'lib/features/games/presentation/providers/game_card_provider.dart',
+        ).readAsStringSync();
+
+    final listens = [
+      source.substring(
+        source.indexOf('final sessionSub = sessionRows.listen('),
+        source.indexOf('final roundSub = roundRows.listen('),
+      ),
+      source.substring(
+        source.indexOf('final roundSub = roundRows.listen('),
+        source.indexOf('ref.onDispose(() {'),
+      ),
+    ];
+    expect(listens, hasLength(2));
+    for (final listen in listens) {
+      expect(listen, isNotEmpty);
+      final handler = listen.indexOf('onError:');
+      expect(handler, isNot(-1), reason: listen);
+      final after = listen.substring(handler);
+      expect(after, contains('controller.isClosed'), reason: listen);
+      expect(after, contains('controller.addError(error, stack)'), reason: listen);
+    }
+    expect('onError:'.allMatches(source), hasLength(2));
+  });
 }

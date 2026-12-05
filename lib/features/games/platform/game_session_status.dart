@@ -22,42 +22,58 @@ GameLandingState landingStateFromCard({
 }) {
   final round = card.currentRound ?? 0;
   final total = card.totalRounds ?? 0;
+  final (status, moveKnown) = _status(
+    card,
+    viewerId: viewerId,
+    viewerStarted: viewerStarted,
+  );
   return GameLandingState(
-    status: _status(card, viewerId: viewerId, viewerStarted: viewerStarted),
+    status: status,
     sessionId: sessionId,
     partnerName: partnerName,
-    caption: round > 0 && total > 0 ? GameStrings.roundOf(round, total) : null,
+    caption: round > 0 && total > 1 ? GameStrings.roundOf(round, total) : null,
+    moveKnown: moveKnown,
   );
 }
 
-GameLandingStatus _status(
+/// The status, and whether whose move it is was named.
+(GameLandingStatus, bool) _status(
   GameCardState card, {
   required String viewerId,
   required bool viewerStarted,
 }) {
   switch (card.status) {
     case 'invited':
-      return viewerStarted
-          ? GameLandingStatus.waiting
-          : GameLandingStatus.invited;
+      return (
+        viewerStarted ? GameLandingStatus.waiting : GameLandingStatus.invited,
+        true,
+      );
     case 'active':
       final turn = card.currentTurnUserId;
       if (turn != null) {
-        return turn == viewerId
-            ? GameLandingStatus.yourTurn
-            : GameLandingStatus.waiting;
+        return (
+          turn == viewerId
+              ? GameLandingStatus.yourTurn
+              : GameLandingStatus.waiting,
+          true,
+        );
       }
-      // No turn order: both answer the same round. Waiting only when the
-      // answers say so for certain. The round-state read can fail, and a
-      // wrong "waiting" would lock the game shut.
-      if (card.viewerAnswered == true && card.partnerAnswered == false) {
-        return GameLandingStatus.waiting;
+      // No turn order: the server's round state says who is waited on.
+      // Waiting only on (true, false): a wrong "waiting" would lock the
+      // game shut. (false, true) names the viewer, and so does (false,
+      // false): neither has done their part of the open round. Anything
+      // else (no row, a failed read, a missing flag, (true, true)) names
+      // nobody: the player is let in, and nothing says it is their turn.
+      final viewer = card.viewerAnswered;
+      final partner = card.partnerAnswered;
+      if (viewer == true && partner == false) {
+        return (GameLandingStatus.waiting, true);
       }
-      return GameLandingStatus.yourTurn;
+      return (GameLandingStatus.yourTurn, viewer == false && partner != null);
     case 'completed':
-      return GameLandingStatus.finished;
+      return (GameLandingStatus.finished, true);
     default:
-      return GameLandingStatus.fresh;
+      return (GameLandingStatus.fresh, true);
   }
 }
 
@@ -111,10 +127,12 @@ GameLandingState watchSessionLanding(
   }
   final card = cardValue.valueOrNull;
   if (card == null) {
+    // No row, a failed card, or the wait over: nobody is named.
     return GameLandingState(
       status: GameLandingStatus.yourTurn,
       sessionId: sessionId,
       partnerName: partnerName,
+      moveKnown: false,
     );
   }
   return landingStateFromCard(

@@ -237,7 +237,13 @@ void main() {
       overrides:
           () => overrides(
             session: thisOrThatSession(),
-            cards: {'s1': card(gameType: 'this_or_that')},
+            cards: {
+              's1': card(
+                gameType: 'this_or_that',
+                viewerAnswered: false,
+                partnerAnswered: true,
+              ),
+            },
           ),
       check: (tester) {
         expect(find.text('Your turn'), findsOneWidget);

@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/demo_game.dart';
+import 'support/fit.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
 
@@ -73,6 +74,34 @@ void main() {
       );
     });
 
+    test('the button says Open game, and can be pressed, when the move is '
+        'not known', () {
+      final action = landingAction(
+        const GameLandingState(
+          status: GameLandingStatus.yourTurn,
+          sessionId: 's1',
+          moveKnown: false,
+        ),
+      );
+      expect(action.label, 'Open game');
+      expect(action.enabled, isTrue);
+      // The same icon as Your turn.
+      expect(action.icon, Icons.play_arrow_rounded);
+    });
+
+    test('the button says Your turn when the server named the viewer', () {
+      // The control for the test above.
+      final action = landingAction(
+        const GameLandingState(
+          status: GameLandingStatus.yourTurn,
+          sessionId: 's1',
+        ),
+      );
+      expect(action.label, 'Your turn');
+      expect(action.enabled, isTrue);
+      expect(action.icon, Icons.play_arrow_rounded);
+    });
+
     test('falls back when the name has not loaded', () {
       for (final name in [null, '', '   ']) {
         expect(
@@ -101,8 +130,10 @@ void main() {
       double textScale = 1,
       List<GameEntry> entries = demoEntries,
       bool numberedRows = true,
+      Size surface = phone,
+      ThemeData? theme,
     }) async {
-      useSurface(tester, phone);
+      useSurface(tester, surface);
       await tester.pumpWidget(
         gameHost(
           GameLandingScreen(
@@ -115,9 +146,68 @@ void main() {
           ),
           prefs: await testPrefs(),
           textScale: textScale,
+          theme: theme,
         ),
       );
       await tester.pump();
+    }
+
+    for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+      for (final size in const [Size(320, 568), Size(360, 640)]) {
+        testWidgets('a button that says Open game fits at '
+            '${size.width.toInt()}x${size.height.toInt()}'
+            '${fitThemeSuffix(themeName, theme)}', (tester) async {
+          var pressed = 0;
+          await pump(
+            tester,
+            surface: size,
+            theme: theme,
+            state: const GameLandingState(
+              status: GameLandingStatus.yourTurn,
+              sessionId: 's1',
+              partnerName: 'Bartholomew-James',
+              caption: 'Round 3 of 10',
+              moveKnown: false,
+            ),
+            onPrimary: () => pressed++,
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+
+          // The button sits in the page's scroll, as Your turn does: brought
+          // into view, it is whole on screen with its words inside it.
+          final button = find.widgetWithText(GamePrimaryButton, 'Open game');
+          await tester.ensureVisible(button);
+          await tester.pumpAndSettle();
+          expectFits(
+            tester,
+            surface: size,
+            pinned: [button],
+            lead: find.byType(GameLandingScreen),
+          );
+          expect(find.text('Your turn'), findsNothing);
+          final openGame = tester.getSize(button);
+          await tester.tap(button);
+          expect(pressed, 1);
+
+          // The control: the same page saying Your turn, the same size.
+          await pump(
+            tester,
+            surface: size,
+            theme: theme,
+            state: const GameLandingState(
+              status: GameLandingStatus.yourTurn,
+              sessionId: 's1',
+              partnerName: 'Bartholomew-James',
+              caption: 'Round 3 of 10',
+            ),
+            onPrimary: () {},
+          );
+          await tester.pumpAndSettle();
+          final yourTurn = find.widgetWithText(GamePrimaryButton, 'Your turn');
+          expect(tester.getSize(yourTurn), openGame);
+        });
+      }
     }
 
     testWidgets('shows the game, its tagline and its ways to play', (

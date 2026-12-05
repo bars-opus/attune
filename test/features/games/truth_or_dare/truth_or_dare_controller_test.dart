@@ -19,7 +19,11 @@ import '../platform/support/game_test_support.dart';
 import '../platform/support/route_recorder.dart';
 import 'support/truth_or_dare_fakes.dart';
 
-GameCardState _card(String status) {
+GameCardState _card(
+  String status, {
+  bool? viewerAnswered,
+  bool? partnerAnswered,
+}) {
   return GameCardState(
     gameType: 'truth_or_dare',
     status: status,
@@ -27,8 +31,8 @@ GameCardState _card(String status) {
     winnerUserId: null,
     currentRound: 3,
     totalRounds: 10,
-    viewerAnswered: null,
-    partnerAnswered: null,
+    viewerAnswered: viewerAnswered,
+    partnerAnswered: partnerAnswered,
   );
 }
 
@@ -332,7 +336,9 @@ void main() {
       ),
     ).thenAnswer((_) => creating.future);
     sessions = [null, truthOrDareSession(id: 's1')];
-    cards = {'s1': _card('active')};
+    cards = {
+      's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+    };
     await pumpPage(tester);
     // Romantic: where its row stood, the new list has no row, so the row
     // itself is taken out of the page rather than reused for another.
@@ -596,11 +602,36 @@ void main() {
     expect(seen.status, GameLandingStatus.fresh);
   });
 
+  testWidgets('a game in progress whose card names nobody says Open game, '
+      'and one that names the viewer says Your turn', (tester) async {
+    // The card carries no flags: no row, or a failed read.
+    sessions = [truthOrDareSession()];
+    cards = {'s1': _card('active')};
+    await pumpProbe(tester);
+    expect(seen.status, GameLandingStatus.yourTurn);
+    expect(seen.moveKnown, isFalse);
+    expect(landingAction(seen).label, 'Open game');
+    expect(seen.caption, 'Round 3 of 10');
+
+    // The control: the server named the viewer.
+    await tester.pumpWidget(const SizedBox());
+    sessions = [truthOrDareSession()];
+    cards = {
+      's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+    };
+    await pumpProbe(tester);
+    expect(seen.status, GameLandingStatus.yourTurn);
+    expect(seen.moveKnown, isTrue);
+    expect(landingAction(seen).label, 'Your turn');
+  });
+
   testWidgets('coming back re-reads where the game stands', (tester) async {
     // Through the real page. The session provider answers 'none' the first
     // time and an active session the second.
     sessions = [null, truthOrDareSession()];
-    cards = {'s1': _card('active')};
+    cards = {
+      's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+    };
     await pumpPage(tester);
     expect(reads, 1);
     expect(find.text('Play'), findsOneWidget);

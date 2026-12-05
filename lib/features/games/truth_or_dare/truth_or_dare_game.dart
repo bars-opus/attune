@@ -91,6 +91,7 @@ class TruthOrDareController extends GameController {
       status: live.status,
       sessionId: live.sessionId,
       partnerName: live.partnerName,
+      moveKnown: live.moveKnown,
       caption:
           total > 0
               ? GameStrings.roundOf(session.currentRound.clamp(1, total), total)

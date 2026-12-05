@@ -18,6 +18,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../snakes_and_ladders/support/snakes_fakes.dart';
+import '../snakes_and_ladders/support/snakes_landing_support.dart';
 import '../thirty_six_questions/support/thirty_six_landing_support.dart';
 import '../truth_or_dare/support/truth_or_dare_fakes.dart';
 import '../word_hunt/support/word_hunt_fakes.dart';
@@ -26,6 +28,7 @@ import 'support/demo_game.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
 import 'support/route_recorder.dart';
+import 'support/whose_move_rows.dart';
 
 const List<String> _launchTitles = [
   'This or That',
@@ -526,7 +529,9 @@ void main() {
     cardStreams['s1'] = live.stream;
     await pumpHub(tester);
 
-    live.add(_card(status: 'active'));
+    live.add(
+      _card(status: 'active', viewerAnswered: false, partnerAnswered: true),
+    );
     await pumpCard(tester);
     expect(find.text('Your turn'), findsOneWidget);
 
@@ -536,6 +541,259 @@ void main() {
     await pumpCard(tester);
     expect(find.text('Waiting for Ama'), findsOneWidget);
     expect(find.text('Your turn'), findsNothing);
+  });
+
+  group('whose move on an In play row', () {
+    /// The words drawn inside [row], its name included.
+    List<String> wordsIn(WidgetTester tester, Finder row) => [
+      for (final text in tester.widgetList<Text>(
+        find.descendant(of: row, matching: find.byType(Text)),
+      ))
+        text.data ?? '',
+    ];
+
+    testWidgets('an In play row says Your turn only when the server names the '
+        'viewer', (tester) async {
+      final live = StreamController<GameCardState?>();
+      addTearDown(() => unawaited(live.close()));
+      activeRows = [_row('s1', 'truth_or_dare')];
+      cardStreams['s1'] = live.stream;
+      await pumpHub(tester, routes: truthOrDareStandIns());
+
+      // The server names the viewer: the control, and the proof the card
+      // landed.
+      live.add(
+        _card(status: 'active', viewerAnswered: false, partnerAnswered: true),
+      );
+      await pumpCard(tester);
+      expect(wordsIn(tester, sessionRow('s1')), ['Truth or Dare', 'Your turn']);
+
+      // The same session, a card that names nobody.
+      live.add(_card(status: 'active'));
+      await pumpCard(tester);
+      expect(wordsIn(tester, sessionRow('s1')), ['Truth or Dare']);
+      expect(find.text('Your turn'), findsNothing);
+      expect(find.textContaining('Waiting'), findsNothing);
+
+      // And the row still opens the game.
+      await tester.tap(sessionRow('s1'));
+      await settleRoute(tester);
+      expect(find.text('opened:truthOrDareSessionRouter:s1'), findsOneWidget);
+    });
+
+    testWidgets('between Truth or Dare rounds the waited-on partner reads Your '
+        'turn and the other Waiting for Ama', (tester) async {
+      final rows = whoseMoveRows.where((r) => r.block == 'tod_answered');
+      expect(rows, hasLength(2));
+      final reader = rows.singleWhere((r) => r.partner == true);
+      final answerer = rows.singleWhere((r) => r.viewer == true);
+      GameCardState cardOf(WhoseMoveRow row) => GameCardState(
+        gameType: row.gameType,
+        status: row.sessionStatus,
+        currentTurnUserId: null,
+        winnerUserId: null,
+        currentRound: 1,
+        totalRounds: 10,
+        viewerAnswered: row.viewer,
+        partnerAnswered: row.partner,
+      );
+
+      // The reader's hub.
+      activeRows = [_row('s1', 'truth_or_dare')];
+      cards['s1'] = cardOf(reader);
+      await pumpHub(tester);
+      expect(wordsIn(tester, sessionRow('s1')), ['Truth or Dare', 'Your turn']);
+
+      // The answerer's hub, on a phone of its own: nothing kept from the
+      // reader's.
+      await tester.pumpWidget(const SizedBox());
+      cards['s1'] = cardOf(answerer);
+      await pumpHub(tester);
+      expect(wordsIn(tester, sessionRow('s1')), [
+        'Truth or Dare',
+        'Waiting for Ama',
+      ]);
+      expect(find.text('Your turn'), findsNothing);
+    });
+
+    testWidgets('when the card names nobody (no row, a failed read, a missing '
+        'flag, (true, true)), every In play row is silent and still opens its '
+        'game', (tester) async {
+      // The control, a row that says Your turn, is the first test of this
+      // group.
+      activeRows = [
+        _row('s-tot', 'this_or_that'),
+        _row('s-tod', 'truth_or_dare'),
+        _row('s-36', '36_questions'),
+        _row('s-wh', 'word_hunt'),
+        _row('s-sn', 'snakes_and_ladders'),
+      ];
+      // The round state's read answered no row or failed: no flags.
+      cards['s-tot'] = _card(status: 'active');
+      cards['s-tod'] = _card(
+        status: 'active',
+        viewerAnswered: true,
+        partnerAnswered: true,
+      );
+      cards['s-36'] = _card(status: 'active', viewerAnswered: false);
+      // The card itself failed.
+      cardStreams['s-wh'] = Stream.error(Exception('offline'));
+      // No session row.
+      cards['s-sn'] = null;
+      final wordHunt = FakeWordHuntGateway(
+        hunt: const WordHuntFacts(started: true),
+      );
+      await pumpHub(
+        tester,
+        routes: [
+          ...truthOrDareStandIns(),
+          ...thirtySixStandIns(),
+          ...wordHuntStandIns(),
+          ...snakesStandIns(),
+        ],
+        overrides: [
+          ...wordHuntOverrides(gateway: wordHunt),
+          ...snakesOverrides(gateway: FakeSnakesGateway()),
+        ],
+      );
+      await pumpCard(tester);
+
+      final opens = {
+        's-tot': ('This or That', 'opened:thisOrThatSessionRouter:s-tot'),
+        's-tod': ('Truth or Dare', 'opened:truthOrDareSessionRouter:s-tod'),
+        's-36': ('36 Questions', 'opened:thirtySixSession:s-36'),
+        's-wh': ('Word Hunt', wordHuntOpened('s-wh')),
+        's-sn': ('Snakes and Ladders', snakesOpened('s-sn')),
+      };
+      expect(opens, hasLength(5));
+      for (final MapEntry(key: id, value: (title, _)) in opens.entries) {
+        expect(wordsIn(tester, sessionRow(id)), [title], reason: id);
+      }
+      expect(find.text('Your turn'), findsNothing);
+      expect(find.textContaining('Waiting'), findsNothing);
+
+      for (final MapEntry(key: id, value: (_, opened)) in opens.entries) {
+        await tester.tap(sessionRow(id));
+        await settleRoute(tester);
+        await tester.pump();
+        expect(find.text(opened), findsOneWidget, reason: id);
+        await tester.tap(find.byType(BackButton));
+        await settleBack(tester);
+        expect(sessionRow(id), findsOneWidget, reason: id);
+      }
+      expect(opened, isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets("a row with no line is read as the game's name alone", (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      activeRows = [_row('s1', 'truth_or_dare'), _row('s2', 'this_or_that')];
+      cards['s1'] = _card(status: 'active');
+      // The control: a row the server named the viewer on.
+      cards['s2'] = GameCardState(
+        gameType: 'this_or_that',
+        status: 'active',
+        currentTurnUserId: null,
+        winnerUserId: null,
+        currentRound: null,
+        totalRounds: null,
+        viewerAnswered: false,
+        partnerAnswered: true,
+      );
+      await pumpHub(tester);
+
+      final silent = tester.getSemantics(sessionRow('s1'));
+      expect(silent.label, 'Truth or Dare');
+      expect(silent.hasFlag(SemanticsFlag.isButton), isTrue);
+      expect(silent.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      expect(
+        tester.getSemantics(sessionRow('s2')).label,
+        'This or That, Your turn',
+      );
+      handle.dispose();
+    });
+
+    for (final MapEntry(key: themeName, value: theme) in fitThemes.entries) {
+      for (final size in const [Size(320, 568), Size(360, 640)]) {
+        testWidgets('rows with a line and rows with none fit at '
+            '${size.width.toInt()}x${size.height.toInt()}'
+            '${fitThemeSuffix(themeName, theme)}', (tester) async {
+          activeRows = [
+            _row('s1', 'truth_or_dare'),
+            _row('s2', 'this_or_that'),
+            _row('s3', '36_questions'),
+          ];
+          // A line, no line, and a waiting line with a long name.
+          cards['s1'] = _card(
+            status: 'active',
+            viewerAnswered: false,
+            partnerAnswered: true,
+          );
+          cards['s2'] = _card(status: 'active');
+          cards['s3'] = _card(
+            status: 'active',
+            viewerAnswered: true,
+            partnerAnswered: false,
+          );
+          await pumpHub(
+            tester,
+            surface: size,
+            theme: theme,
+            partnerName: 'Bartholomew-James',
+          );
+          await pumpCard(tester);
+          expect(tester.takeException(), isNull);
+
+          final rows = ['s1', 's2', 's3'];
+          expect(rows, isNotEmpty);
+          for (final id in rows) {
+            final rect = tester.getRect(sessionRow(id));
+            expect(rect.left, greaterThanOrEqualTo(0), reason: id);
+            expect(rect.right, lessThanOrEqualTo(size.width), reason: id);
+            for (final text in find
+                .descendant(of: sessionRow(id), matching: find.byType(Text))
+                .evaluate()) {
+              final words = tester.getRect(
+                find.byElementPredicate((e) => e == text),
+              );
+              expect(
+                rect.inflate(0.5).contains(words.topLeft) &&
+                    rect.inflate(0.5).contains(words.bottomRight),
+                isTrue,
+                reason: '$id: a label is cut off',
+              );
+            }
+          }
+          expect(find.text('Waiting for Bartholomew-James'), findsOneWidget);
+
+          // A row with no line keeps the height its icon gives every row,
+          // its name centred on that icon. A row with a line is that height
+          // too, or a few pixels more where the theme's line height makes
+          // the two lines taller than the icon (the app's theme: 3 px, as a
+          // row whose state is loading is today).
+          expect(wordsIn(tester, sessionRow('s2')), ['This or That']);
+          final silent = tester.getRect(sessionRow('s2')).height;
+          final lined = tester.getRect(sessionRow('s1')).height;
+          expect(silent, 44 + 2 * 12);
+          expect(lined, greaterThanOrEqualTo(silent));
+          expect(lined - silent, lessThanOrEqualTo(4));
+          if (theme == null) expect(lined, silent);
+          final name = tester.getRect(
+            find.descendant(
+              of: sessionRow('s2'),
+              matching: find.text('This or That'),
+            ),
+          );
+          final icon = tester.getRect(
+            find.descendant(of: sessionRow('s2'), matching: find.byType(Icon))
+                .first,
+          );
+          expect((name.center.dy - icon.center.dy).abs(), lessThan(1));
+        });
+      }
+    }
   });
 
   testWidgets('a game whose state is still loading shows no label', (

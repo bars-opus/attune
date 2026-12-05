@@ -310,13 +310,38 @@ void main() {
     expect(seen.status, GameLandingStatus.fresh);
   });
 
+  testWidgets('a game in progress whose card names nobody says Open game, '
+      'and one that names the viewer says Your turn', (tester) async {
+    // The card carries no flags: no row, or a failed read.
+    sessions = [thisOrThatSession()];
+    cards = {'s1': _card('active')};
+    await pumpProbe(tester);
+    expect(seen.status, GameLandingStatus.yourTurn);
+    expect(seen.moveKnown, isFalse);
+    expect(landingAction(seen).label, 'Open game');
+    expect(seen.caption, 'Round 3 of 10');
+
+    // The control: the server named the viewer.
+    await tester.pumpWidget(const SizedBox());
+    sessions = [thisOrThatSession()];
+    cards = {
+      's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+    };
+    await pumpProbe(tester);
+    expect(seen.status, GameLandingStatus.yourTurn);
+    expect(seen.moveKnown, isTrue);
+    expect(landingAction(seen).label, 'Your turn');
+  });
+
   testWidgets('coming back from the game re-reads where it stands', (
     tester,
   ) async {
     // Review Focus 3, through the real page. The session provider answers
     // 'none' the first time and an active session the second.
     sessions = [null, thisOrThatSession()];
-    cards = {'s1': _card('active')};
+    cards = {
+      's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+    };
     await pumpPage(tester);
     expect(reads, 1);
     expect(find.text('Play'), findsOneWidget);
@@ -844,7 +869,9 @@ void main() {
     testWidgets('on the page, your turn and its round stay drawn while it '
         're-reads', (tester) async {
       sessions = [thisOrThatSession()];
-      cards = {'s1': _card('active')};
+      cards = {
+        's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+      };
       await pumpPage(tester);
       expect(find.text('Your turn'), findsOneWidget);
       expect(find.text('ROUND 3 OF 10'), findsOneWidget);
@@ -947,7 +974,9 @@ void main() {
         ),
       ).thenAnswer((_) => creating.future);
       sessions = [null, thisOrThatSession(id: 's1')];
-      cards = {'s1': _card('active')};
+      cards = {
+        's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+      };
       await pumpPage(tester);
       // Romantic: where its row stood, the new list has a divider, so the
       // row itself is taken out of the page rather than reused for another.

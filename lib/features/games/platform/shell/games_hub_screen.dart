@@ -338,9 +338,12 @@ class _SessionRow extends ConsumerWidget {
       initiatorId: initiatorId,
     );
     // Nothing while the state is on its way: landingAction says Play for
-    // loading, which is wrong for a game already under way.
+    // loading, which is wrong for a game already under way. Nothing either
+    // when the server has not named whose move it is.
     final action =
-        state.status == GameLandingStatus.loading ? null : landingAction(state);
+        state.status == GameLandingStatus.loading || !state.moveKnown
+            ? null
+            : landingAction(state);
     final title = definition?.title ?? gameTypeDisplayName(gameType);
     final colour = definition?.theme.primary ?? GameColors.comingSoon;
     final icon = definition?.icon ?? gameGlyphFor(gameType);
