@@ -24,8 +24,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// navigates forward: a write that worked has the game read again, and the
 /// router draws what the game now is. Not now and Cancel invitation are sent
 /// only for a game still invited (snakesDeclineWhile): one that worked
-/// leaves by the game's own route; one that found the game had moved sends
-/// nothing, and the game is drawn from that check's own read.
+/// leaves by the game's own route; one that found the game had moved ends
+/// nothing, and the game is drawn as that read found it.
 class SnakesInvitationScreen extends ConsumerStatefulWidget {
   const SnakesInvitationScreen({
     super.key,
@@ -137,8 +137,8 @@ class _SnakesInvitationScreenState extends ConsumerState<SnakesInvitationScreen>
       );
       if (now == null) return;
       // No longer an invitation (the partner joined, it was cancelled or
-      // lapsed): nothing was sent. The last step, synchronously: the screen
-      // that is true is drawn from the check's own read, and nothing is
+      // lapsed): nothing was ended. The last step, synchronously: the screen
+      // that is true is drawn from the game as just read, and nothing is
       // said. The standing is dropped with it.
       moved = true;
       snakesWriteLanded(container, sessionId, reply: now);

@@ -370,7 +370,7 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
           );
           if (now != null) {
             // It had finished or ended under the question: nothing was
-            // sent. The last step, synchronously: drawn from that read --
+            // ended. The last step, synchronously: drawn from that read --
             // the last move, then the result; or the ended screen.
             stale = true;
             if (mounted) setState(() => _leaving = false);

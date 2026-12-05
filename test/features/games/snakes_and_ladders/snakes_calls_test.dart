@@ -1242,6 +1242,35 @@ void main() {
         expect(gateway.game!.status, 'active');
       },
     );
+
+    test(
+      'STATE_CHANGED\'s re-read asks who is signed in at that moment',
+      () async {
+        gateway.game = const SnakesFacts.invited(from: snakesMe);
+        final c = container();
+        // The partner joins as the decline is made, and the phone switches to
+        // the partner's account before the re-read.
+        gateway.onCall = (name) {
+          if (name == 'declineSession') {
+            gateway.game = gateway.game!.copyWith(
+              status: 'active',
+              currentTurn: snakesPartner,
+              startedAt: Duration.zero,
+            );
+            gateway.signedIn = snakesPartner;
+          }
+        };
+        final now = await snakesDeclineWhile(c, 's1', status: 'invited');
+        expect(gateway.calls, ['getState', 'declineSession', 'getState']);
+        // The decline was made as me; the re-read as the partner.
+        expect(gateway.log[1].caller, snakesMe);
+        expect(gateway.log[2].caller, snakesPartner);
+        expect(now, isNotNull);
+        expect(now!.session!.status, 'active');
+        expect(now.viewerId, snakesPartner);
+        expect(gateway.game!.status, 'active');
+      },
+    );
   });
 
   group('the decline, against the server', () {
