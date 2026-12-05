@@ -29,6 +29,18 @@ void main() {
     expect(gameCardProvider('a'), isNot(equals(gameCardProvider('b'))));
   });
 
+  test('the card is read for the account signed in', () {
+    // viewerAnswered and partnerAnswered are the viewer's: a card kept for
+    // one account would tell the next one it is waiting. Watching the
+    // games' account id makes another account's card a read of its own.
+    // The behaviour is pinned in platform/game_account_test.dart.
+    final source =
+        File(
+          'lib/features/games/presentation/providers/game_card_provider.dart',
+        ).readAsStringSync();
+    expect(source.contains('ref.watch(currentUserIdProvider);'), isTrue);
+  });
+
   test('GameCardState.fromRow tolerates a partial row', () {
     // game_sessions carries columns that only some games populate --
     // current_turn_user_id is null for games where both partners answer

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:attune/features/games/platform/feel/game_tile.dart';
-import 'package:attune/features/games/platform/game_account.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_registry.dart';
@@ -25,6 +24,7 @@ import '../thirty_six_questions/support/thirty_six_landing_support.dart';
 import '../truth_or_dare/support/truth_or_dare_fakes.dart';
 import '../word_hunt/support/word_hunt_fakes.dart';
 import '../word_hunt/support/word_hunt_landing_support.dart';
+import 'support/auth_switch.dart';
 import 'support/demo_game.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
@@ -1114,20 +1114,25 @@ void main() {
 
     group('another account on the same phone', () {
       // 'a' (partner Bea) signs out and 'b' (partner Ama) signs in, both
-      // on this phone. The hub's reads are kept for the app run.
-      late String signedIn;
+      // on this phone, through the app's sign-in. The games' account id is
+      // the one that ships; each read below watches it, as the real ones
+      // do (pinned in game_account_test.dart).
+      late AuthSwitch auth;
       late ValueNotifier<bool> hubShown;
       late int relationshipReads;
       late int cardReads;
       late Map<String, GameCardState> cardFor;
+      late Map<String, StreamController<GameCardState?>> heldCardFor;
       late Map<String, List<Map<String, dynamic>>> gamesOf;
 
       setUp(() {
-        signedIn = 'a';
+        auth = AuthSwitch('a');
+        addTearDown(auth.close);
         hubShown = ValueNotifier(true);
         relationshipReads = 0;
         cardReads = 0;
         cardFor = {};
+        heldCardFor = {};
         gamesOf = {};
       });
 
@@ -1155,14 +1160,14 @@ void main() {
             ),
             prefs: await testPrefs(),
             overrides: [
-              gamesSignedInNowProvider.overrideWithValue(() => signedIn),
-              currentUserIdProvider.overrideWith((ref) => signedIn),
+              ...auth.overrides,
               currentRelationshipIdProvider.overrideWith((ref) async {
                 relationshipReads++;
-                return 'rel-$signedIn';
+                return 'rel-${ref.watch(currentUserIdProvider)}';
               }),
               activeGamesProvider.overrideWith((ref) async {
                 listReads++;
+                ref.watch(currentUserIdProvider);
                 final relationshipId = await ref.read(
                   currentRelationshipIdProvider.future,
                 );
@@ -1172,17 +1177,21 @@ void main() {
                 // The real card holds its read for 30 seconds after its
                 // last watcher: a sign-out and a sign-in fit inside that.
                 ref.keepAlive();
+                final account = ref.watch(currentUserIdProvider);
                 cardReads++;
-                return Stream.value(cardFor[signedIn]);
+                final held = heldCardFor[account];
+                if (held != null) return held.stream;
+                return Stream.value(cardFor[account]);
               }),
               gameSessionEventsProvider.overrideWith((ref) {
                 final channel = StreamController<void>();
                 ref.onDispose(channel.close);
                 return channel.stream;
               }),
-              gamePartnerNameProvider.overrideWith(
-                (ref) async => signedIn == 'a' ? 'Bea' : 'Ama',
-              ),
+              gamePartnerNameProvider.overrideWith((ref) async {
+                final account = ref.watch(currentUserIdProvider);
+                return account == null ? null : (account == 'a' ? 'Bea' : 'Ama');
+              }),
             ],
           ),
         );
@@ -1197,7 +1206,9 @@ void main() {
         hubShown.value = false;
         await tester.pump();
         expect(find.text('signed out'), findsOneWidget);
-        signedIn = 'b';
+        auth.signOut();
+        await tester.pump();
+        auth.signIn('b');
         hubShown.value = true;
         // The hub's first frame, its check after it, then the reads for
         // the second account and the frames that draw them.
@@ -1205,6 +1216,67 @@ void main() {
           await tester.pump();
         }
       }
+
+      testWidgets('a second account sees its own partner\'s name when the '
+          'first had no game in progress', (tester) async {
+        // Review I1: nothing but the name was ever read for the first
+        // account.
+        await pumpSwitchingHub(tester);
+        // The control: the first account's hub, with no game in progress.
+        expect(find.text('Play with Bea'), findsOneWidget);
+        expect(find.text('In play'), findsNothing);
+
+        await switchAccount(tester);
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('Play with Ama'), findsOneWidget);
+        expect(find.text('Play with Bea'), findsNothing);
+      });
+
+      testWidgets('a row being read for another account says nothing, then '
+          'the new account\'s move', (tester) async {
+        gamesOf['rel-a'] = [_row('s1', 'truth_or_dare')];
+        gamesOf['rel-b'] = [_row('s1', 'truth_or_dare')];
+        cardFor['a'] = _card(
+          status: 'active',
+          viewerAnswered: true,
+          partnerAnswered: false,
+        );
+        final held = StreamController<GameCardState?>();
+        addTearDown(() => unawaited(held.close()));
+        heldCardFor['b'] = held;
+        await pumpSwitchingHub(tester);
+        expect(
+          find.descendant(
+            of: sessionRow('s1'),
+            matching: find.text('Waiting for Bea'),
+          ),
+          findsOneWidget,
+        );
+
+        // Replaced while the hub is on screen: the card reloads for b.
+        auth.signIn('b');
+        for (var i = 0; i < 4; i++) {
+          await tester.pump();
+        }
+        expect(cardReads, 2, reason: 'the card is being read for b');
+        expect(sessionRow('s1'), findsOneWidget);
+        expect(find.textContaining('Waiting'), findsNothing);
+        expect(find.text('Your turn'), findsNothing);
+
+        held.add(
+          _card(status: 'active', viewerAnswered: false, partnerAnswered: true),
+        );
+        await pumpCard(tester);
+        expect(tester.takeException(), isNull);
+        expect(
+          find.descendant(
+            of: sessionRow('s1'),
+            matching: find.text('Your turn'),
+          ),
+          findsOneWidget,
+        );
+      });
 
       testWidgets('a second account on the same phone sees its own games '
           'when the hub opens', (tester) async {
@@ -1270,20 +1342,24 @@ void main() {
         expect(find.textContaining('Waiting'), findsNothing);
       });
 
-      testWidgets('the account check never runs inside a build', (
-        tester,
-      ) async {
-        // Something outside the hub watches the account and the list: an
-        // invalidate while the tree builds throws.
+      testWidgets('an account changed while the hub is on screen throws '
+          'nothing and is followed', (tester) async {
+        // Something outside the hub watches the account and the list: a
+        // provider changed while the tree builds would throw.
         gamesOf['rel-a'] = [_row('s-a', 'truth_or_dare')];
         gamesOf['rel-b'] = [_row('s-b', 'this_or_that')];
         await pumpSwitchingHub(tester, outsideReader: true);
         expect(find.text('outside:a:1'), findsOneWidget);
+        expect(find.text('Play with Bea'), findsOneWidget);
 
-        await switchAccount(tester);
+        // Replaced with no sign-out, as a sign-in link does.
+        auth.signIn('b');
+        for (var i = 0; i < 5; i++) {
+          await tester.pump();
+        }
 
         expect(tester.takeException(), isNull);
-        // The positive control: the check did run, and dropped the reads.
+        // The positive control: the account was followed.
         expect(find.text('outside:b:1'), findsOneWidget);
         expect(find.text('Play with Ama'), findsOneWidget);
         expect(sessionRow('s-b'), findsOneWidget);

@@ -1,3 +1,5 @@
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    show currentUserIdProvider;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -14,8 +16,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// depending on an unrelated game's data layer. This one belongs to the
 /// games layer and reads the same source they all do.
 final gamePartnerNameProvider = FutureProvider<String?>((ref) async {
+  final userId = ref.watch(currentUserIdProvider);
+  // A first read for an account just signed in that fails answers no name:
+  // kept through the error, the last account's partner would be drawn.
+  final forAnotherAccount = ref.state.isReloading;
+  try {
+    return await _readPartnerName(userId);
+  } catch (_) {
+    if (forAnotherAccount) return null;
+    rethrow;
+  }
+});
+
+Future<String?> _readPartnerName(String? userId) async {
   final supabase = Supabase.instance.client;
-  final userId = supabase.auth.currentUser?.id;
   if (userId == null) return null;
 
   final relationship =
@@ -42,7 +56,14 @@ final gamePartnerNameProvider = FutureProvider<String?>((ref) async {
 
   final name = (profile?['display_name'] as String?)?.trim();
   return (name == null || name.isEmpty) ? null : name;
-});
+}
+
+/// The partner's name as it may be drawn. Null while it is being read for
+/// another account: the name it still holds is the other account's partner.
+/// A name read again for the same account (a rename) stays until the new
+/// one is in.
+String? gamePartnerNameIn(AsyncValue<String?> name) =>
+    name.isReloading ? null : name.valueOrNull;
 
 /// The partner's name, or a neutral stand-in while it loads or is unset.
 ///
@@ -51,6 +72,6 @@ final gamePartnerNameProvider = FutureProvider<String?>((ref) async {
 /// wants something that reads. Both need SOMETHING, because a label that
 /// renders empty is worse than a formal one.
 String partnerNameOr(WidgetRef ref, {String fallback = 'Partner'}) {
-  final name = ref.watch(gamePartnerNameProvider).valueOrNull;
+  final name = gamePartnerNameIn(ref.watch(gamePartnerNameProvider));
   return (name == null || name.isEmpty) ? fallback : name;
 }

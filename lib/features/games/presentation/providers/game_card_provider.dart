@@ -93,6 +93,9 @@ final gameCardProvider = StreamProvider.autoDispose
       ref.onDispose(() => expiry?.cancel());
 
       final supabase = ref.watch(supabaseClientProvider);
+      // Read for the account signed in: viewerAnswered and partnerAnswered
+      // are the viewer's, so another account gets its own card.
+      ref.watch(currentUserIdProvider);
 
       // Watches the ROUNDS as well as the session.
       //

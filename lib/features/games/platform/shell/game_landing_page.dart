@@ -37,24 +37,11 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
   @override
   void onTapHeldChanged() => setState(() {});
 
-  /// Who is signed in is asked once the page's first frame is drawn, never
-  /// while it builds: another account may have signed in on this phone
-  /// since the reads it stands on were made, and dropping them invalidates.
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) followGamesAccount(ref);
-    });
-  }
-
   /// The page is in front again after a game, a sheet or anything else
-  /// covered it: the account is asked first, a relationship read that failed
-  /// is tried again, the partner's name is read again, and the game re-reads
-  /// its state.
+  /// covered it: a relationship read that failed is tried again, the
+  /// partner's name is read again, and the game re-reads its state.
   @override
   void onRouteResumed() {
-    followGamesAccount(ref);
     retryFailedRelationshipRead(ref);
     rereadGamePartnerName(ref);
     ref

@@ -115,8 +115,11 @@ GameLandingState watchSessionLanding(
   final viewerId = ref.watch(currentUserIdProvider);
   final cardValue = ref.watch(gameCardProvider(sessionId));
   // The name is not waited for: the button falls back to "your partner".
-  final partnerName = ref.watch(gamePartnerNameProvider).valueOrNull;
-  final cardOnItsWay = !cardValue.hasValue && !cardValue.hasError;
+  final partnerName = gamePartnerNameIn(ref.watch(gamePartnerNameProvider));
+  // A card being read for another account is on its way, like one never
+  // read. One read again for the same account stays drawn.
+  final cardOnItsWay =
+      cardValue.isReloading || (!cardValue.hasValue && !cardValue.hasError);
   if (viewerId == null ||
       (cardOnItsWay &&
           !ref.watch(_cardPatienceProvider(sessionId)).hasValue)) {
@@ -125,7 +128,7 @@ GameLandingState watchSessionLanding(
       sessionId: sessionId,
     );
   }
-  final card = cardValue.valueOrNull;
+  final card = cardValue.isReloading ? null : cardValue.valueOrNull;
   if (card == null) {
     // No row, a failed card, or the wait over: nobody is named.
     return GameLandingState(

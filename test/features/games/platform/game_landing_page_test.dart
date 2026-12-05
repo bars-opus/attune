@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:attune/features/games/platform/game_account.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_registry.dart';
@@ -17,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'support/auth_switch.dart';
 import 'support/demo_game.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
@@ -1034,16 +1034,21 @@ void main() {
 
   group('the account signed in', () {
     // Both partners on one phone: 'a' (partner Bea) signs out and 'b'
-    // (partner Ama) signs in. The game in progress is the couple's s1.
-    late String signedIn;
+    // (partner Ama) signs in, through the app's sign-in. The game in
+    // progress is the couple's s1. The games' account id is the one that
+    // ships; the name and the card watch it, as the real ones do.
+    late AuthSwitch auth;
     late Map<String, GameCardState> cardFor;
+    late Map<String, StreamController<GameCardState?>> heldCardFor;
     late int cardReads;
     late ValueNotifier<bool> pageShown;
 
     setUp(() {
-      signedIn = 'a';
+      auth = AuthSwitch('a');
+      addTearDown(auth.close);
       cardReads = 0;
       cardFor = {};
+      heldCardFor = {};
       pageShown = ValueNotifier(true);
     });
 
@@ -1077,17 +1082,20 @@ void main() {
             gameRegistryProvider.overrideWithValue(
               GameRegistry([demoGame(controller: const _SessionController())]),
             ),
-            gamesSignedInNowProvider.overrideWithValue(() => signedIn),
-            currentUserIdProvider.overrideWith((ref) => signedIn),
-            gamePartnerNameProvider.overrideWith(
-              (ref) async => signedIn == 'a' ? 'Bea' : 'Ama',
-            ),
+            ...auth.overrides,
+            gamePartnerNameProvider.overrideWith((ref) async {
+              final account = ref.watch(currentUserIdProvider);
+              return account == null ? null : (account == 'a' ? 'Bea' : 'Ama');
+            }),
             gameCardProvider.overrideWith((ref, id) {
               // The real card holds its read for 30 seconds after its last
               // watcher: a sign-out and a sign-in fit inside that.
               ref.keepAlive();
+              final account = ref.watch(currentUserIdProvider);
               cardReads++;
-              return Stream.value(cardFor[signedIn]);
+              final held = heldCardFor[account];
+              if (held != null) return held.stream;
+              return Stream.value(cardFor[account]);
             }),
           ],
         ),
@@ -1103,7 +1111,9 @@ void main() {
       pageShown.value = false;
       await tester.pump();
       expect(find.text('signed out'), findsOneWidget);
-      signedIn = 'b';
+      auth.signOut();
+      await tester.pump();
+      auth.signIn('b');
       pageShown.value = true;
       // The page's first frame, its check after it, then the card read for
       // the second account and the frame that draws it.
@@ -1147,6 +1157,95 @@ void main() {
       expect(_button(tester).label, 'Your turn');
       expect(_button(tester).onTap, isNotNull);
       expect(find.textContaining('Waiting'), findsNothing);
+    });
+
+    testWidgets('a card being read for another account is on its way: no '
+        'Waiting, then Open game after the wait, then its move', (
+      tester,
+    ) async {
+      cardFor['a'] = card(viewer: true, partner: false);
+      final held = StreamController<GameCardState?>();
+      addTearDown(() => unawaited(held.close()));
+      heldCardFor['b'] = held;
+      await pumpLanding(tester);
+      // The control: the first account waits on its partner, disabled.
+      expect(_button(tester).label, 'Waiting for Bea');
+      expect(_button(tester).onTap, isNull);
+
+      // Replaced while the page is on screen, as a sign-in link does.
+      auth.signIn('b');
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+      expect(cardReads, 2, reason: 'the card is being read for b');
+      expect(find.textContaining('Waiting'), findsNothing);
+      // On its way, as on a first open: Play, taking no tap yet.
+      expect(_button(tester).label, 'Play');
+      expect(_button(tester).onTap, isNull);
+
+      // Offline: the wait ends and the game can still be opened.
+      await tester.pump(sessionCardPatience);
+      await tester.pump();
+      expect(_button(tester).label, 'Open game');
+      expect(_button(tester).onTap, isNotNull);
+      expect(find.textContaining('Waiting'), findsNothing);
+
+      held.add(card(viewer: false, partner: true));
+      await tester.pump();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+    });
+
+    testWidgets('a card read again for the same account keeps its move drawn',
+        (tester) async {
+      cardFor['a'] = card(viewer: false, partner: true);
+      await pumpLanding(tester);
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+
+      // Word Hunt's re-read after an attempt: an invalidate, the same
+      // account, the second read held.
+      final held = StreamController<GameCardState?>();
+      addTearDown(() => unawaited(held.close()));
+      heldCardFor['a'] = held;
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GameLandingPage)),
+      );
+      container.invalidate(gameCardProvider('s1'));
+      await tester.pump();
+      await tester.pump();
+
+      final reading = container.read(gameCardProvider('s1'));
+      expect(cardReads, 2, reason: 'the re-read is in flight');
+      expect(reading.isRefreshing, isTrue);
+      expect(reading.isReloading, isFalse);
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('signed out with the page open: loading, nothing thrown', (
+      tester,
+    ) async {
+      cardFor['a'] = card(viewer: false, partner: true);
+      await pumpLanding(tester);
+      // The control: signed in, the first account's move.
+      expect(_button(tester).label, 'Your turn');
+
+      auth.signOut();
+      await tester.pump();
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GameLandingPage)),
+      );
+      expect(container.read(currentUserIdProvider), isNull);
+      // Loading: Play, and it takes no tap.
+      expect(_button(tester).label, 'Play');
+      expect(_button(tester).onTap, isNull);
     });
   });
 }
