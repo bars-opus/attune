@@ -204,9 +204,9 @@ void main() {
   final paths = _namedPaths(router.configuration.routes);
   router.dispose();
 
-  test('the Games routes are found (39 today)', () {
+  test('the Games routes are found (36 today)', () {
     expect(games, isNotEmpty);
-    expect(gamesRouteNames.length, greaterThanOrEqualTo(39));
+    expect(gamesRouteNames.length, greaterThanOrEqualTo(36));
     expect(paths.keys, containsAll(gamesRouteNames));
     expect(paths.keys, containsAll(_notYetAudited));
   });

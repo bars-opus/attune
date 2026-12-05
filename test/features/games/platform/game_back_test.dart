@@ -748,11 +748,6 @@ const List<({String file, String line, String reason})> _allowedPops = [
     reason: 'a pageless chooser over the game returns its answer',
   ),
   (
-    file: 'custom_question_create_screen.dart',
-    line: 'Navigator.pop(context',
-    reason: 'a form page (and its emoji sheet) returns to its opener',
-  ),
-  (
     file: 'this_or_that_custom_create_screen.dart',
     line: 'Navigator.pop(context, true)',
     reason: 'a form page returns to its list',

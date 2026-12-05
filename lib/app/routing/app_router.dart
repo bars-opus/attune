@@ -90,23 +90,17 @@ import 'package:attune/features/games/thirty_six_questions/presentation/screens/
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_list_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_game_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_history_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_session_router_screen.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_tone_selector_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/screens/dare_reveal_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_session_router_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/custom_question_create_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/custom_question_list_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_detail_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_history_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_create_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_list_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_games_hub_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/tone_selector_screen.dart';
 import 'package:attune/features/games/love_map/presentation/screens/love_map_screen.dart';
 import 'package:attune/features/games/session_games/presentation/screens/session_game_flow_scaffold.dart';
 import 'package:attune/features/community/presentation/screens/community_feed_screen.dart';
@@ -326,8 +320,6 @@ class RouteNames {
   static const String thirtySixJourneyCompletion =
       '/thirtySixJourneyCompletion';
   static const String thirtySixChapterHistory = '/thirtySixChapterHistory';
-  static const String truthOrDareGame = '/truthOrDareGame';
-  static const String truthOrDareToneSelector = '/truthOrDareToneSelector';
   static const String truthOrDareSessionRouter = '/truthOrDareSessionRouter';
   static const String customTruthOrDareList = '/customTruthOrDareList';
   static const String customTruthOrDareCreate = '/customTruthOrDareCreate';
@@ -338,11 +330,7 @@ class RouteNames {
   static const String thirtySixJourneyOverview = '/thirtySixJourneyOverview';
   static const String thirtySixSession = '/thirtySixSession';
   static const String communityFeed = '/communityFeed';
-  static const String thisOrThatGamesHub = '/thisOrThatGamesHub';
-  static const String thisOrThatToneSelector = '/thisOrThatToneSelector';
   static const String thisOrThatSessionRouter = '/thisOrThatSessionRouter';
-  static const String customQuestionList = '/customQuestionList';
-  static const String customQuestionCreate = '/customQuestionCreate';
   static const String thisOrThatSessionHistory = '/thisOrThatSessionHistory';
   static const String thisOrThatSessionDetail = '/thisOrThatSessionDetail';
   static const String thisOrThatCustomList = '/thisOrThatCustomList';
@@ -1205,16 +1193,6 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         },
       ),
       GoRoute(
-        path: RouteNames.truthOrDareGame,
-        name: 'truthOrDareGame',
-        builder: (context, state) => const TruthOrDareGameScreen(),
-      ),
-      GoRoute(
-        path: RouteNames.truthOrDareToneSelector,
-        name: 'truthOrDareToneSelector',
-        builder: (context, state) => const TruthOrDareToneSelectorScreen(),
-      ),
-      GoRoute(
         path: RouteNames.truthOrDareSessionRouter,
         name: 'truthOrDareSessionRouter',
         builder: (context, state) {
@@ -1317,10 +1295,8 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         },
       ),
       GoRoute(
-        // Resume-or-start. The chat sheet has no journey id, so it cannot
-        // link to the overview directly — that decision used to live in
-        // the games hub, which is why 36 Questions was the one game routed
-        // there rather than to itself.
+        // The old way into 36 Questions, kept for a stale link: the screen
+        // replaces itself with the game's landing page and creates nothing.
         path: RouteNames.thirtySixEntry,
         name: 'thirtySixQuestions',
         builder: (context, state) => const ThirtySixEntryScreen(),
@@ -1362,16 +1338,6 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
             ),
       ),
       GoRoute(
-        path: RouteNames.thisOrThatGamesHub,
-        name: 'thisOrThatGamesHub',
-        builder: (context, state) => const ThisOrThatGamesHubScreen(),
-      ),
-      GoRoute(
-        path: RouteNames.thisOrThatToneSelector,
-        name: 'thisOrThatToneSelector',
-        builder: (context, state) => const ToneSelectorScreen(),
-      ),
-      GoRoute(
         path: RouteNames.thisOrThatSessionRouter,
         name: 'thisOrThatSessionRouter',
         builder: (context, state) {
@@ -1409,16 +1375,6 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         path: RouteNames.loveMap,
         name: 'loveMap',
         builder: (context, state) => const LoveMapScreen(),
-      ),
-      GoRoute(
-        path: RouteNames.customQuestionList,
-        name: 'customQuestionList',
-        builder: (context, state) => const CustomQuestionListScreen(),
-      ),
-      GoRoute(
-        path: RouteNames.customQuestionCreate,
-        name: 'customQuestionCreate',
-        builder: (context, state) => const CustomQuestionCreateScreen(),
       ),
       GoRoute(
         path: RouteNames.thisOrThatSessionHistory,
@@ -1812,10 +1768,10 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
           return PaintBallKnockoutScreen(sessionId: sessionId);
         },
       ),
-      // One Snakes route, not two. The lobby that used to sit in front of
-      // the board is gone: every tap that opens this game -- from the
-      // picker, from a card you sent, from a card they sent -- lands on
-      // the board, which resolves the session itself.
+      // One Snakes and Ladders route: the game's session route. A chat card,
+      // the hub and the landing page open it with ?session=. Opened with none,
+      // it shows the couple's open game or puts the landing page in its place;
+      // it never starts a game.
       GoRoute(
         path: '/games/snakes/:relationshipId',
         name: 'snakesGame',
@@ -1823,8 +1779,8 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
           final relationshipId = state.pathParameters['relationshipId']!;
           return SnakesGameScreen(
             relationshipId: relationshipId,
-            // Set by a tap on a chat card. Absent when the picker opened
-            // this, in which case the screen finds or starts the game.
+            // The session to show. Absent: the screen looks for the couple's open
+            // game, and never starts one.
             sessionId: state.uri.queryParameters['session'],
           );
         },
@@ -1849,9 +1805,9 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         name: 'dotsBoxesPrototype',
         builder: (context, state) => const DotsBoxesPrototypeScreen(),
       ),
-      // One Word Hunt route, as with Snakes. The lobby is gone: every tap
-      // that opens this game lands on the hunt, which resolves the
-      // session itself.
+      // One Word Hunt route, as with Snakes and Ladders: the game's session
+      // route, opened with ?session=. With none it shows the open hunt or the
+      // landing page, and never starts one.
       GoRoute(
         path: '/games/word-hunt/:relationshipId',
         name: 'wordHuntGame',

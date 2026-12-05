@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:attune/app/routing/app_router.dart';
+import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/features/games/paint_ball/models/paint_ball_models.dart';
 import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:flutter/material.dart';
@@ -479,4 +481,218 @@ void main() {
       ),
     );
   });
+  group('the old hubs and lobbies are gone (Task 18)', () {
+    /// The six routes removed, and the strings a pusher would name each by.
+    const removed = [
+      'thisOrThatGamesHub',
+      'thisOrThatToneSelector',
+      'customQuestionList',
+      'customQuestionCreate',
+      'truthOrDareGame',
+      'truthOrDareToneSelector',
+    ];
+
+    Map<String, String> registered() {
+      final router = createAppRouter(RoutingNotifier());
+      addTearDown(router.dispose);
+      return _namedPaths(router.configuration.routes);
+    }
+
+    List<File> dartFilesUnder(String root) {
+      final files =
+          Directory(root)
+              .listSync(recursive: true)
+              .whereType<File>()
+              .where((file) => file.path.endsWith('.dart'))
+              .toList();
+      expect(files, isNotEmpty, reason: root);
+      return files;
+    }
+
+    test('onboarding\'s way into This or That is its landing page', () {
+      // Review Focus 9.
+      final source =
+          File(
+            'lib/features/onboarding/presentation/screens/ask2_flow.dart',
+          ).readAsStringSync();
+      final line = source
+          .split('\n')
+          .where((line) => line.contains('onThisOrThat:'))
+          .toList();
+      expect(line, hasLength(1));
+      expect(line.single, contains("pushNamed('gameLanding'"));
+      expect(line.single, contains("'gameType': 'this_or_that'"));
+      expect(source, isNot(contains('thisOrThatGamesHub')));
+      // The control: the Love Map line beside it is the line it was.
+      expect(
+        source,
+        contains('onLoveMap: () => context.push(RouteNames.loveMap),'),
+      );
+    });
+
+    test('no pusher is left for a removed route', () {
+      // Review Focus 10. A route name quoted, a RouteNames member, or the
+      // route's path quoted. (The GameDefinition variable truthOrDareGame
+      // is not a route name, so the bare word is not looked for.)
+      final files = dartFilesUnder('lib');
+      final found = <String>[];
+      var sawALiveRoute = false;
+      for (final file in files) {
+        final source = file.readAsStringSync();
+        if (source.contains("'thisOrThatSessionRouter'")) {
+          sawALiveRoute = true;
+        }
+        for (final name in removed) {
+          for (final needle in [
+            "'$name'",
+            'RouteNames.$name',
+            "'/$name'",
+          ]) {
+            if (source.contains(needle)) found.add('${file.path}: $needle');
+          }
+        }
+      }
+      // The control: the scan finds a route that stays, quoted.
+      expect(sawALiveRoute, isTrue);
+      expect(found, isEmpty);
+      // And the router registers none of them.
+      final routes = registered();
+      expect(routes, isNotEmpty);
+      for (final name in removed) {
+        expect(routes.containsKey(name), isFalse, reason: name);
+      }
+    });
+
+    test('the doors that stay are still registered', () {
+      final routes = registered();
+      for (final name in [
+        // The six older 36 Questions doors, its entry, the two reveals and
+        // This or That's own question lists.
+        'thirtySixChapterInvitation',
+        'thirtySixChapterIntroduction',
+        'thirtySixQuestion',
+        'thirtySixChapterCompletion',
+        'thirtySixWaiting',
+        'thirtySixReveal',
+        'thirtySixQuestions',
+        'truthReveal',
+        'dareReveal',
+        'thisOrThatCustomList',
+        'thisOrThatCustomCreate',
+      ]) {
+        expect(routes.containsKey(name), isTrue, reason: name);
+      }
+    });
+
+    test('every route openGameRoute pushes is still registered', () {
+      final source =
+          File(
+            'lib/features/games/platform/game_destinations.dart',
+          ).readAsStringSync();
+      final pushed = {
+        for (final match in RegExp(
+          r"pushNamed(?:<\w+>)?\(\s*'([A-Za-z]+)'",
+        ).allMatches(source))
+          match.group(1)!,
+      };
+      expect(
+        pushed,
+        containsAll([
+          'gamesHub',
+          'gameLanding',
+          'thisOrThatSessionRouter',
+          'truthOrDareSessionRouter',
+          'thirtySixSession',
+          'snakesGame',
+          'wordHuntGame',
+          'mirrorGame',
+          'slidingScaleGame',
+          'scenarioGame',
+          'loveMap',
+          'dotsBoxesPrototype',
+          'constellationPrototype',
+          'paintBallLobby',
+        ]),
+      );
+      final routes = registered();
+      for (final name in pushed) {
+        expect(routes.containsKey(name), isTrue, reason: name);
+      }
+    });
+
+    test('the old 36 Questions push still has its door', () {
+      // Review Focus 10: a push sent before this release still opens.
+      final source =
+          File(
+            'lib/core/notifications/config/notification_config.dart',
+          ).readAsStringSync();
+      final start = source.indexOf("case 'thirty_six_question_invite':");
+      expect(start, isNonNegative);
+      final end = source.indexOf('return;', start);
+      expect(end, greaterThan(start));
+      expect(
+        source.substring(start, end),
+        contains('RouteNames.thirtySixChapterInvitation'),
+      );
+      final routes = registered();
+      expect(
+        routes['thirtySixChapterInvitation'],
+        RouteNames.thirtySixChapterInvitation,
+      );
+    });
+
+    test('no This or That or Truth or Dare screen replaces a page '
+        'imperatively', () {
+      // An imperative replace on a GoRouter page throws ("A page-based route
+      // cannot be completed using imperative api") after the game was
+      // created. The session routers are reached by name instead.
+      final replace = RegExp(
+        r'Navigator\s*\.\s*(?:of\([^)]*\)\s*\.\s*)?pushReplacement\(|'
+        r'navigator\s*\.\s*pushReplacement\(',
+      );
+      // The one replace that stays: a round recap, a pageless route the
+      // session router pushed itself, replaced by the recap before it.
+      const allowed = {
+        'this_or_that_session_router_screen.dart':
+            'await Navigator.of(context).pushReplacement(route);',
+      };
+      final found = <String>[];
+      final used = <String>{};
+      var byName = 0;
+      for (final root in [
+        'lib/features/games/this_or_that',
+        'lib/features/games/truth_or_dare',
+      ]) {
+        for (final file in dartFilesUnder(root)) {
+          final name = file.uri.pathSegments.last;
+          final lines = file.readAsLinesSync();
+          for (var i = 0; i < lines.length; i++) {
+            final line = lines[i].trim();
+            if (line.contains("pushReplacementNamed('thisOrThatSession") ||
+                line.contains("pushReplacementNamed('truthOrDareSession")) {
+              byName++;
+            }
+            if (!replace.hasMatch(line)) continue;
+            if (allowed[name] == line) {
+              used.add(name);
+            } else {
+              found.add('${file.path}:${i + 1}: $line');
+            }
+          }
+        }
+      }
+      // The control: the routers' own replaces, by name, are read.
+      expect(byName, greaterThanOrEqualTo(2));
+      expect(found, isEmpty);
+      // The allowance still stands for a line.
+      expect(used, allowed.keys.toSet());
+    });
+  });
 }
+
+Map<String, String> _namedPaths(List<RouteBase> routes) => {
+  for (final route in routes) ...{
+    if (route is GoRoute && route.name != null) route.name!: route.path,
+    ..._namedPaths(route.routes),
+  },
+};

@@ -212,7 +212,7 @@ class _Ask2FlowState extends ConsumerState<Ask2Flow> {
           if (context.mounted) Navigator.of(context).maybePop();
         },
         onLoveMap: () => context.push(RouteNames.loveMap),
-        onThisOrThat: () => context.push(RouteNames.thisOrThatGamesHub),
+        onThisOrThat: () => context.pushNamed('gameLanding', pathParameters: const {'gameType': 'this_or_that'}),
       ),
     };
 

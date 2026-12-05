@@ -19,7 +19,6 @@ import 'package:attune/features/games/this_or_that/presentation/screens/reveal_s
 import 'package:attune/features/games/this_or_that/presentation/screens/session_detail_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_history_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
-import 'package:attune/features/games/this_or_that/presentation/screens/tone_selector_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_tab_card.dart';
@@ -943,24 +942,6 @@ void main() {
         isCompleted: true,
       ),
     ).called(1);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('tone selection has no overflow on a phone viewport', (
-    tester,
-  ) async {
-    _usePhoneViewport(tester);
-    await tester.pumpWidget(
-      _wrap(
-        repository: repository,
-        brightness: Brightness.dark,
-        child: const ToneSelectorScreen(),
-      ),
-    );
-    await tester.pump();
-
-    expect(find.text('Connecting'), findsOneWidget);
-    expect(find.text('Intimate'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

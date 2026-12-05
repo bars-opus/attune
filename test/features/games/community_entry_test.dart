@@ -24,13 +24,13 @@ void main() {
     // This or That, Truth or Dare and 36 Questions all draw from question
     // pools, so each should surface what other couples are asking.
     for (final path in [
-      'lib/features/games/this_or_that/presentation/screens/this_or_that_games_hub_screen.dart',
-      'lib/features/games/truth_or_dare/presentation/screens/truth_or_dare_tone_selector_screen.dart',
+      'lib/features/games/this_or_that/this_or_that_game.dart',
+      'lib/features/games/truth_or_dare/truth_or_dare_game.dart',
     ]) {
       expect(
         File(path).readAsStringSync(),
-        contains('CommunityQuestionsEntry'),
-        reason: '$path has no community questions entry',
+        contains("'communityFeed'"),
+        reason: '$path\'s landing page has no community questions entry',
       );
     }
     expect(
