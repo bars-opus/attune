@@ -4,8 +4,6 @@ import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
-import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
@@ -21,8 +19,8 @@ import 'package:go_router/go_router.dart';
 /// The header: the chapter's title small above, and below it in bold
 /// 'Question 5 of 12' with [question], or [title] without (as This or That
 /// and Truth or Dare draw theirs). The body always scrolls, centred when it
-/// fits; [bottom] is pinned. The gear opens the settings, with Leave game
-/// when a GameLeaveScope is above.
+/// fits; [bottom] is pinned. The gear opens the settings (openGameSettings),
+/// with the Leave row when a GameLeaveScope is above.
 class ThirtySixScaffold extends StatelessWidget {
   const ThirtySixScaffold({
     super.key,
@@ -69,19 +67,12 @@ class ThirtySixScaffold extends StatelessWidget {
       // Without a chapter, a question still says which game it is in.
       subtitle: chapterTitle ?? (question == null ? null : title),
       onBack: onBack,
-      onSettings: () {
-        // Read when the gear is tapped: the router puts it above the
-        // screens of a chapter in play, and nowhere else.
-        final leave = GameLeaveScope.maybeOf(context);
-        showGameSettingsSheet(
-          context,
-          definition: thirtySixGame,
-          onHowToPlay:
-              onHowToPlay ??
-              () => showGameHowToPlay(context, definition: thirtySixGame),
-          onLeaveGame: leave?.onLeave,
-        );
-      },
+      onSettings:
+          () => openGameSettings(
+            context,
+            definition: thirtySixGame,
+            onHowToPlay: onHowToPlay,
+          ),
       bottom:
           bottom == null
               ? null

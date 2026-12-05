@@ -8,6 +8,7 @@ import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_state.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
@@ -168,6 +169,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(GameStrings.howToPlay), findsOneWidget);
   }
+
+  /// The gear's Leave row, in the sheet: its words can be on the screen
+  /// under it too (Stop looking).
+  Finder leaveRow(String label) => find.descendant(
+    of: find.byType(GameSettingsSheet),
+    matching: find.text(label),
+  );
 
   WordHuntReading readingOf(WordHuntSession? session) =>
       WordHuntReading(session: session, sinceArrival: () => Duration.zero);
@@ -768,7 +776,11 @@ void main() {
         if (step.key == 'hunt' || step.key == 'start') {
           await openSupport(tester);
           expect(
-            find.text(GameStrings.leaveGame),
+            leaveRow(
+              step.key == 'hunt'
+                  ? WordHuntStrings.stopLooking
+                  : WordHuntStrings.endThisHunt,
+            ),
             step.key == 'hunt' || step.key == 'start' ? findsOneWidget : findsNothing,
             reason: step.key,
           );
@@ -975,7 +987,7 @@ void main() {
         'sheet closed first', (tester) async {
       await pump(tester, hunt: hunting);
       await openSupport(tester);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.tap(leaveRow(WordHuntStrings.stopLooking));
       await tester.pumpAndSettle();
       expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
       expect(find.text(WordHuntStrings.stopBody('Ama')), findsOneWidget);
@@ -996,9 +1008,9 @@ void main() {
       gateway.hunt = now().copyWith(secondsSinceStart: 601);
       await tester.pump(const Duration(seconds: 11));
       await tester.pumpAndSettle();
-      expect(find.text(GameStrings.leaveGame), findsOneWidget);
+      expect(leaveRow(WordHuntStrings.stopLooking), findsOneWidget);
       expect(reads(), 2);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.tap(leaveRow(WordHuntStrings.stopLooking));
       await tester.pumpAndSettle();
       expect(find.text(GameStrings.howToPlay), findsNothing);
       expect(find.byType(AlertDialog), findsNothing);
@@ -1018,7 +1030,7 @@ void main() {
       expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
       expect(find.byType(WordHuntHuntScreen), findsOneWidget);
       await openSupport(tester);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.tap(leaveRow(WordHuntStrings.stopLooking));
       await tester.pumpAndSettle();
       expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
       await confirmStop(tester);
@@ -1082,7 +1094,7 @@ void main() {
         );
         if (through == 'the gear') {
           await openSupport(tester);
-          await tester.tap(find.text(GameStrings.leaveGame));
+          await tester.tap(leaveRow(WordHuntStrings.stopLooking));
         } else {
           tester.widget<GameLeaveScope>(find.byType(GameLeaveScope)).onLeave();
         }
@@ -1179,7 +1191,7 @@ void main() {
       expect(find.text(WordHuntStrings.timeUp), findsOneWidget);
       gateway.failNext('giveUp', Exception('offline'));
       await openSupport(tester);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.tap(leaveRow(WordHuntStrings.stopLooking));
       await tester.pumpAndSettle();
       await confirmStop(tester);
       await tester.pumpAndSettle();
@@ -1190,7 +1202,7 @@ void main() {
       expect(find.text(WordHuntStrings.timeUp), findsNothing);
 
       await openSupport(tester);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.tap(leaveRow(WordHuntStrings.stopLooking));
       await tester.pumpAndSettle();
       await confirmStop(tester);
       await tester.pumpAndSettle();
@@ -1597,7 +1609,7 @@ void main() {
     /// The gear's Leave game, on Start: the question.
     Future<void> askToEnd(WidgetTester tester) async {
       await openSupport(tester);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.tap(leaveRow(WordHuntStrings.endThisHunt));
       await tester.pumpAndSettle();
       expect(find.text(WordHuntStrings.endHuntTitle), findsOneWidget);
     }
@@ -1793,6 +1805,72 @@ void main() {
       expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
     });
 
+    testWidgets('End hunt refused, and the gear\'s row tapped while the hunt '
+        'is read again: nothing is asked and the refusal stays', (
+      tester,
+    ) async {
+      await pump(tester, hunt: ready.copyWith(partnerStarted: true));
+      final reread = Completer<void>();
+      var check = true;
+      gateway.onCall = (name) {
+        // The read after the refusal is held.
+        if (name == 'getState' && !check) gateway.holdNext('getState', reread);
+        if (name == 'declineSession') check = false;
+      };
+      await askToEnd(tester);
+      await confirmEnd(tester);
+      await tester.pump();
+      await tester.pump();
+      gateway.onCall = null;
+      expect(gateway.count('declineSession'), 1);
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+      // Being read again: Start takes no tap.
+      expect(startButton(tester).onTap, isNull);
+
+      await openSupport(tester);
+      await tester.tap(leaveRow(WordHuntStrings.endThisHunt));
+      await tester.pumpAndSettle();
+      // Nothing was asked: the sheet closed, no question.
+      expect(find.text(GameStrings.howToPlay), findsNothing);
+      expect(find.text(WordHuntStrings.endHuntTitle), findsNothing);
+      // The refusal is still said.
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+
+      reread.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(WordHuntStrings.endRefused), findsOneWidget);
+      expect(startButton(tester).onTap, isNotNull);
+      // Back with data: End hunt asks again, and the line goes as it does.
+      await askToEnd(tester);
+      expect(find.text(WordHuntStrings.endRefused), findsNothing);
+    });
+
+    testWidgets('the gear\'s Leave row says End this hunt on Start', (
+      tester,
+    ) async {
+      await pump(tester, hunt: ready);
+      expect(find.byType(WordHuntStartScreen), findsOneWidget);
+      await openSupport(tester);
+      expect(WordHuntStrings.endThisHunt, 'End this hunt');
+      expect(leaveRow(WordHuntStrings.endThisHunt), findsOneWidget);
+      // The control: the row above is in the same sheet.
+      expect(find.text(GameStrings.leaveGame), findsNothing);
+      expect(find.text(WordHuntStrings.stopLooking), findsNothing);
+    });
+
+    testWidgets('the gear\'s Leave row says Stop looking during the hunt', (
+      tester,
+    ) async {
+      await pump(tester, hunt: hunting);
+      expect(find.byType(WordHuntHuntScreen), findsOneWidget);
+      await openSupport(tester);
+      expect(WordHuntStrings.stopLooking, 'Stop looking');
+      expect(leaveRow(WordHuntStrings.stopLooking), findsOneWidget);
+      // The control: the row above is in the same sheet.
+      expect(find.text(GameStrings.leaveGame), findsNothing);
+      expect(find.text(WordHuntStrings.endThisHunt), findsNothing);
+    });
+
     testWidgets('End hunt that fails says so above Start, re-reads nothing, '
         'and can be asked again', (tester) async {
       await pump(tester, hunt: ready);
@@ -1949,8 +2027,8 @@ void main() {
       expect(reads(), 2);
       expect(find.text(WordHuntStrings.endedTitle), findsOneWidget);
       // The control: the row is there to tap.
-      expect(find.text(GameStrings.leaveGame), findsOneWidget);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      expect(leaveRow(WordHuntStrings.endThisHunt), findsOneWidget);
+      await tester.tap(leaveRow(WordHuntStrings.endThisHunt));
       await tester.pumpAndSettle();
       expect(find.text(GameStrings.howToPlay), findsNothing);
       expect(find.byType(AlertDialog), findsNothing);
@@ -1962,7 +2040,7 @@ void main() {
         'looking and ends nothing for the partner', (tester) async {
       await pump(tester, hunt: hunting);
       await openSupport(tester);
-      await tester.tap(find.text(GameStrings.leaveGame));
+      await tester.tap(leaveRow(WordHuntStrings.stopLooking));
       await tester.pumpAndSettle();
       expect(find.text(WordHuntStrings.stopTitle), findsOneWidget);
       expect(find.text(WordHuntStrings.endHuntTitle), findsNothing);

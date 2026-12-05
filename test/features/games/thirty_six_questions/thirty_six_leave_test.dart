@@ -193,7 +193,7 @@ void main() {
   /// Through the gear: Leave game.
   Future<void> leaveGame(WidgetTester tester) async {
     await openSupport(tester);
-    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.tap(find.text(thirtySixEndJourneyLabel));
     await tester.pumpAndSettle();
   }
 
@@ -271,7 +271,7 @@ void main() {
         final gear = find.bySemanticsLabel(GameStrings.settings);
         if (offered.contains(kind)) {
           await openSupport(tester);
-          expect(find.text(GameStrings.leaveGame), findsOneWidget);
+          expect(find.text(thirtySixEndJourneyLabel), findsOneWidget);
           return;
         }
         // The completion has no gear; every other screen does, without
@@ -279,11 +279,11 @@ void main() {
         expect(find.byType(GameLeaveScope), findsNothing);
         if (kind == ThirtySixStepKind.completion) {
           expect(gear, findsNothing);
-          expect(find.text(GameStrings.leaveGame), findsNothing);
+          expect(find.text(thirtySixEndJourneyLabel), findsNothing);
           return;
         }
         await openSupport(tester);
-        expect(find.text(GameStrings.leaveGame), findsNothing);
+        expect(find.text(thirtySixEndJourneyLabel), findsNothing);
       });
     }
   });
@@ -622,7 +622,7 @@ void main() {
     expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
     expect(find.byType(ThirtySixWaitingScreen), findsNothing);
 
-    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.tap(find.text(thirtySixEndJourneyLabel));
     await tester.pumpAndSettle();
     // Asked over the new screen, with the sheet closed.
     expect(find.text(endTitle), findsOneWidget);
@@ -632,6 +632,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(asked.value, 1);
     expect(find.text(openLabel), findsOneWidget);
+  });
+
+  testWidgets('How to play from a settings sheet that outlived its screen '
+      'opens the rules', (tester) async {
+    // All twelve answered; the partner is on Question 6.
+    calls.snapshots['s1'] = thirtySixWaitSnapshot();
+    await pumpChapter(tester);
+    expect(find.byType(ThirtySixWaitingScreen), findsOneWidget);
+
+    await openSupport(tester);
+    // The partner answers Question 6 while the sheet is open: the event
+    // landed, the reveal replaced the wait under the sheet.
+    calls.snapshots['s1'] = thirtySixSnapshot(mine: 12, revealed: 6);
+    live.fire();
+    await tester.pumpAndSettle();
+    expect(find.byType(ThirtySixRevealScreen), findsOneWidget);
+    expect(find.byType(ThirtySixWaitingScreen), findsNothing);
+    expect(find.byType(BottomSheet), findsOneWidget);
+
+    await tester.tap(find.text(GameStrings.howToPlay));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    // The rules sheet, over the settings sheet.
+    expect(
+      find.textContaining('There is no clock. A chapter can wait for days.'),
+      findsOneWidget,
+    );
+    expect(find.byType(BottomSheet), findsNWidgets(2));
+  });
+
+  testWidgets('the gear\'s Leave row says End journey', (tester) async {
+    calls.snapshots['s1'] = thirtySixQuestionSnapshot();
+    await pumpChapter(tester);
+    expect(find.byType(ThirtySixQuestionScreen), findsOneWidget);
+    await openSupport(tester);
+    expect(thirtySixEndJourneyLabel, 'End journey');
+    expect(find.text(thirtySixEndJourneyLabel), findsOneWidget);
+    // The control: the row above is in the same sheet.
+    expect(find.text(GameStrings.leaveGame), findsNothing);
+    await tester.tap(find.text(thirtySixEndJourneyLabel));
+    await tester.pumpAndSettle();
+    expect(find.text(endTitle), findsOneWidget);
   });
 
   final lightApps = <String, ThemeData>{
@@ -701,7 +743,7 @@ void main() {
       inPlay();
       await pumpJourney(tester);
       await openSupport(tester);
-      expect(find.text(GameStrings.leaveGame), findsOneWidget);
+      expect(find.text(thirtySixEndJourneyLabel), findsOneWidget);
 
       // The control: complete, and ended.
       for (final status in ['completed', 'abandoned']) {
@@ -713,7 +755,7 @@ void main() {
         await pumpJourney(tester);
         expect(find.byType(ThirtySixJourneyOverviewScreen), findsOneWidget);
         await openSupport(tester);
-        expect(find.text(GameStrings.leaveGame), findsNothing, reason: status);
+        expect(find.text(thirtySixEndJourneyLabel), findsNothing, reason: status);
       }
     });
 
@@ -881,7 +923,7 @@ void main() {
       expect(find.text('Chapter 2 of 3'), findsOneWidget);
       expect(find.byType(GameLeaveScope), findsNothing);
       await openSupport(tester);
-      expect(find.text(GameStrings.leaveGame), findsNothing);
+      expect(find.text(thirtySixEndJourneyLabel), findsNothing);
       await tester.tapAt(const Offset(20, 20));
       await tester.pumpAndSettle();
       expect(find.text(GameStrings.howToPlay), findsNothing);
@@ -893,7 +935,7 @@ void main() {
       expect(find.text('Chapter 2 of 3'), findsNothing);
       expect(find.text('In progress'), findsNothing);
       await openSupport(tester);
-      expect(find.text(GameStrings.leaveGame), findsNothing);
+      expect(find.text(thirtySixEndJourneyLabel), findsNothing);
     });
 
     testWidgets('ended from Your journey with the sheet opened again and '

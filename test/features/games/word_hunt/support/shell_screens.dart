@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
+import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_state.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
@@ -241,6 +242,13 @@ Future<void> wordHuntTurn(WidgetTester tester) async {
 Finder _secondary(String label) =>
     find.widgetWithText(GameSecondaryButton, label);
 Finder _primary(String label) => find.widgetWithText(GamePrimaryButton, label);
+
+/// The gear's Leave row, in the sheet: its words can be on the screen under
+/// it too (Stop looking).
+Finder _leaveRow(String label) => find.descendant(
+  of: find.byType(GameSettingsSheet),
+  matching: find.text(label),
+);
 Finder _inDialog(String text) =>
     find.descendant(of: find.byType(AlertDialog), matching: find.text(text));
 
@@ -263,7 +271,7 @@ Future<void> wordHuntLeaveFromTheGear(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await tester.tap(find.bySemanticsLabel(GameStrings.support));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(GameStrings.leaveGame));
+  await tester.tap(_leaveRow(WordHuntStrings.stopLooking));
   await tester.pumpAndSettle();
   await tester.tap(_inDialog(WordHuntStrings.stopLooking));
   await tester.pumpAndSettle();
@@ -358,7 +366,7 @@ GameShellScreen wordHuntEndHunt({
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel(GameStrings.support));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.tap(_leaveRow(WordHuntStrings.endThisHunt));
     await tester.pumpAndSettle();
     expect(find.text(WordHuntStrings.endHuntTitle), findsOneWidget);
     if (!confirm) return;

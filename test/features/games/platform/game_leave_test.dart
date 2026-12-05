@@ -186,6 +186,8 @@ void main() {
     );
     expect(above, isNull);
     expect(below, isNotNull);
+    // No label: the gear's row says Leave game.
+    expect(below!.label, isNull);
     below!.onLeave();
     expect(left, 'first');
     expect(belowBuilds, 1);
@@ -411,6 +413,62 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(title), findsNothing);
       expect(results, [GameLeaveResult.left, GameLeaveResult.stayed]);
+      expect(ends, 1);
+    });
+
+    testWidgets('onAsk is called once the question is asked, and not for a '
+        'run that asks nothing', (tester) async {
+      var asked = 0;
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(fontFamily: 'Roboto'),
+          home: Builder(
+            builder:
+                (page) => Scaffold(
+                  body: Center(
+                    child: TextButton(
+                      onPressed: () async {
+                        results.add(
+                          await gate.run(
+                            page,
+                            theme: theme,
+                            title: title,
+                            message: message,
+                            onAsk: () {
+                              asked++;
+                              // Called before the question is shown.
+                              expect(find.text(title), findsNothing);
+                            },
+                            end: () async => ends++,
+                          ),
+                        );
+                      },
+                      child: const Text('Ask'),
+                    ),
+                  ),
+                ),
+          ),
+        ),
+      );
+      final ask =
+          tester
+              .widget<TextButton>(find.widgetWithText(TextButton, 'Ask'))
+              .onPressed!;
+      // Two in one frame: one question, one onAsk.
+      ask();
+      ask();
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      expect(asked, 1);
+      await leave(tester);
+      expect(results, [GameLeaveResult.stayed, GameLeaveResult.left]);
+
+      // After an end that worked, a run asks nothing: no onAsk.
+      await tester.tap(find.text('Ask'));
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsNothing);
+      expect(asked, 1);
       expect(ends, 1);
     });
 

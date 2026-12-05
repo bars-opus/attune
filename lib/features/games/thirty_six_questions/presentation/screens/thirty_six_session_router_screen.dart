@@ -340,6 +340,7 @@ class _ThirtySixSessionRouterScreenState
         if (!inPlay || !thirtySixOffersLeave(step.kind)) return screen;
         return GameLeaveScope(
           onLeave: () => _leaveGame(chapter.journeyId, partnerName),
+          label: thirtySixEndJourneyLabel,
           child: screen,
         );
       },

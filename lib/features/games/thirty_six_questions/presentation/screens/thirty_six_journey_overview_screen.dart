@@ -281,6 +281,7 @@ class _ThirtySixJourneyOverviewScreenState
     if (!inProgress || _ending) return screen;
     return GameLeaveScope(
       onLeave: () => _leaveGame(chapters, partnerName),
+      label: thirtySixEndJourneyLabel,
       child: screen,
     );
   }

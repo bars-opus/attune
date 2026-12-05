@@ -1,20 +1,73 @@
+import 'dart:async';
+
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Opens a game's settings.
+/// Opens [definition]'s settings from a screen's gear.
+///
+/// Read at the tap, from [context]: the leave scope above the screen and the
+/// navigator. [onLeaveGame] and [leaveLabel], when given, are used in place of
+/// the scope's. How to play runs [onHowToPlay] (or opens the rules) while the
+/// screen is still there; when the sheet has outlived its screen it opens the
+/// rules from the navigator; when the navigator has gone too, nothing.
+void openGameSettings(
+  BuildContext context, {
+  required GameDefinition definition,
+  VoidCallback? onHowToPlay,
+  VoidCallback? onLeaveGame,
+  String? leaveLabel,
+}) {
+  // Read now, when the gear is tapped: the router puts its scope above the
+  // screens of a game in play, and nowhere else.
+  final leave = GameLeaveScope.maybeOf(context);
+  // Kept from the tap: the sheet can outlive this screen (the partner
+  // moved, a write landed, under it).
+  final navigator = Navigator.of(context);
+  unawaited(
+    showGameSettingsSheet(
+      context,
+      definition: definition,
+      onHowToPlay: () {
+        if (!context.mounted) {
+          // The screen has gone: the rules, from the navigator -- never the
+          // screen's handler on a gone context. The navigator is checked
+          // before its context is read: gone too, nothing is shown.
+          if (navigator.mounted) {
+            showGameHowToPlay(navigator.context, definition: definition);
+          }
+          return;
+        }
+        final own = onHowToPlay;
+        if (own != null) {
+          own();
+        } else {
+          showGameHowToPlay(context, definition: definition);
+        }
+      },
+      onLeaveGame: onLeaveGame ?? leave?.onLeave,
+      leaveLabel: leaveLabel ?? leave?.label,
+    ),
+  );
+}
+
+/// Opens a game's settings. A screen's gear opens them through
+/// [openGameSettings].
 Future<void> showGameSettingsSheet(
   BuildContext context, {
   required GameDefinition definition,
   VoidCallback? onHowToPlay,
   VoidCallback? onReportProblem,
   VoidCallback? onLeaveGame,
+  String? leaveLabel,
 }) {
   // Built once, from where it is opened: the builder below runs again on
   // every rebuild of the sheet, by which time that context may be gone.
@@ -36,6 +89,7 @@ Future<void> showGameSettingsSheet(
             onHowToPlay: onHowToPlay,
             onReportProblem: onReportProblem,
             onLeaveGame: onLeaveGame,
+            leaveLabel: leaveLabel,
           ),
         ),
   );
@@ -53,12 +107,16 @@ class GameSettingsSheet extends ConsumerStatefulWidget {
     this.onHowToPlay,
     this.onReportProblem,
     this.onLeaveGame,
+    this.leaveLabel,
   });
 
   final GameDefinition definition;
   final VoidCallback? onHowToPlay;
   final VoidCallback? onReportProblem;
   final VoidCallback? onLeaveGame;
+
+  /// What the Leave row says. Null: GameStrings.leaveGame.
+  final String? leaveLabel;
 
   @override
   ConsumerState<GameSettingsSheet> createState() => _GameSettingsSheetState();
@@ -193,7 +251,7 @@ class _GameSettingsSheetState extends ConsumerState<GameSettingsSheet> {
         ),
       if (widget.onLeaveGame != null)
         (
-          label: GameStrings.leaveGame,
+          label: widget.leaveLabel ?? GameStrings.leaveGame,
           icon: Icons.logout_rounded,
           onTap: widget.onLeaveGame!,
         ),

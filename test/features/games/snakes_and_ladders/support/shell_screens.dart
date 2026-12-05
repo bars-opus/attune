@@ -212,7 +212,7 @@ Future<void> snakesAskToLeave(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await tester.tap(find.bySemanticsLabel(GameStrings.support));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(GameStrings.leaveGame));
+  await tester.tap(find.text(SnakesStrings.endThisGame));
   await tester.pumpAndSettle();
   expect(find.text(SnakesStrings.leaveTitle), findsOneWidget);
 }

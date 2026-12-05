@@ -2,8 +2,6 @@ import 'dart:math' as math;
 
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
-import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
@@ -11,8 +9,8 @@ import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
 
 /// Every Word Hunt screen's frame: the shell, in green. The gear opens the
-/// settings for wordHuntGame, with Leave game when a GameLeaveScope is above
-/// (read when the gear is tapped, as ThirtySixScaffold does). [scrolls]: the
+/// settings for wordHuntGame (openGameSettings), with the Leave row when a
+/// GameLeaveScope is above (read when the gear is tapped). [scrolls]: the
 /// body scrolls, centred when it fits; false for the hunt, whose board must
 /// not scroll under a drag.
 class WordHuntScaffold extends StatelessWidget {
@@ -55,35 +53,14 @@ class WordHuntScaffold extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       onBack: onBack,
-      onSettings: () {
-        // Read when the gear is tapped: the router puts it above the
-        // screens of a hunt in play, and nowhere else.
-        final leave = GameLeaveScope.maybeOf(context);
-        // Kept from the tap: the sheet can outlive this screen (the partner
-        // moved, a write landed, under it). Then How to play opens the
-        // rules from the navigator -- during a hunt, the rules sheet only
-        // (decision 31) -- never this screen's handler on a gone context.
-        final navigator = Navigator.of(context);
-        showGameSettingsSheet(
-          context,
-          definition: wordHuntGame,
-          onHowToPlay: () {
-            if (!context.mounted) {
-              if (navigator.mounted) {
-                showGameHowToPlay(navigator.context, definition: wordHuntGame);
-              }
-              return;
-            }
-            final own = onHowToPlay;
-            if (own != null) {
-              own();
-            } else {
-              showGameHowToPlay(context, definition: wordHuntGame);
-            }
-          },
-          onLeaveGame: leave?.onLeave,
-        );
-      },
+      // The rules sheet only when the sheet has outlived this screen: during
+      // a hunt, decision 31.
+      onSettings:
+          () => openGameSettings(
+            context,
+            definition: wordHuntGame,
+            onHowToPlay: onHowToPlay,
+          ),
       bottom:
           bottom == null
               ? null

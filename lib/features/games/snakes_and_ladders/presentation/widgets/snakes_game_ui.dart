@@ -2,8 +2,6 @@ import 'dart:math' as math;
 
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
-import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_message.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
@@ -11,8 +9,9 @@ import 'package:attune/features/games/snakes_and_ladders/snakes_game.dart';
 import 'package:flutter/material.dart';
 
 /// Every Snakes and Ladders screen's frame: the shell, in blue. The gear opens
-/// the settings for snakesGame, with Leave game when a GameLeaveScope is
-/// above (read when the gear is tapped). How to play opens the rules sheet.
+/// the settings for snakesGame (openGameSettings), with the Leave row when a
+/// GameLeaveScope is above (read when the gear is tapped). How to play opens
+/// the rules sheet.
 /// [scrolls]: the body scrolls, centred when it fits; false for the board.
 class SnakesScaffold extends StatelessWidget {
   const SnakesScaffold({
@@ -51,33 +50,9 @@ class SnakesScaffold extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       onBack: onBack,
-      onSettings: () {
-        // Read when the gear is tapped: the router puts it above the
-        // screens of a game in play, and nowhere else.
-        final leave = GameLeaveScope.maybeOf(context);
-        // Kept from the tap: the sheet can outlive this screen (the partner
-        // moved, a write landed, under it). Then How to play opens the
-        // rules from the navigator, never from a gone context.
-        final navigator = Navigator.of(context);
-        showGameSettingsSheet(
-          context,
-          definition: snakesGame,
-          onHowToPlay: () {
-            // Decision 31: the rules sheet on every screen; the tutorial is
-            // not replayed.
-            if (!context.mounted) {
-              // The navigator is checked before its context is read: gone,
-              // nothing is shown.
-              if (navigator.mounted) {
-                showGameHowToPlay(navigator.context, definition: snakesGame);
-              }
-              return;
-            }
-            showGameHowToPlay(context, definition: snakesGame);
-          },
-          onLeaveGame: leave?.onLeave,
-        );
-      },
+      // Decision 31: the rules sheet on every screen; the tutorial is not
+      // replayed.
+      onSettings: () => openGameSettings(context, definition: snakesGame),
       bottom:
           bottom == null
               ? null

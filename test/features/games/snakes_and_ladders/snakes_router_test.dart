@@ -7,6 +7,7 @@ import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
 import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_state.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
@@ -274,7 +275,7 @@ void main() {
   /// Leave game from the gear, and the question asked.
   Future<void> askToLeave(WidgetTester tester) async {
     await openSupport(tester);
-    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.tap(find.text(SnakesStrings.endThisGame));
     await tester.pumpAndSettle();
     expect(find.text(SnakesStrings.leaveTitle), findsOneWidget);
   }
@@ -1596,7 +1597,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel(GameStrings.support));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.tap(find.text(SnakesStrings.endThisGame));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(AlertDialog), findsNothing);
@@ -1717,11 +1718,28 @@ void main() {
     expect(dieTile(tester).look, SnakesDieLook.ready);
   });
 
+  testWidgets('the gear\'s Leave row says End this game', (tester) async {
+    await pump(tester, game: myTurn);
+    await openSupport(tester);
+    final row = find.descendant(
+      of: find.byType(GameSettingsSheet),
+      matching: find.text(SnakesStrings.endThisGame),
+    );
+    expect(row, findsOneWidget);
+    expect(SnakesStrings.endThisGame, 'End this game');
+    // The row is the game's leave, not a generic Leave game (the control:
+    // the row above is found in the same sheet).
+    expect(find.text(GameStrings.leaveGame), findsNothing);
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(find.text(SnakesStrings.leaveTitle), findsOneWidget);
+  });
+
   testWidgets('Leave game from the gear asks the same question, with the sheet '
       'closed first', (tester) async {
     await pump(tester, game: myTurn);
     await openSupport(tester);
-    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.tap(find.text(SnakesStrings.endThisGame));
     await tester.pumpAndSettle();
     expect(find.text(SnakesStrings.leaveTitle), findsOneWidget);
     expect(find.text(SnakesStrings.leaveBody('Ama')), findsOneWidget);
@@ -1739,9 +1757,9 @@ void main() {
     gateway.game = now().copyWith(status: 'abandoned', currentTurn: null);
     await fire(tester);
     await tester.pumpAndSettle();
-    expect(find.text(GameStrings.leaveGame), findsOneWidget);
+    expect(find.text(SnakesStrings.endThisGame), findsOneWidget);
     expect(find.text(SnakesStrings.endedTitle), findsOneWidget);
-    await tester.tap(find.text(GameStrings.leaveGame));
+    await tester.tap(find.text(SnakesStrings.endThisGame));
     await tester.pumpAndSettle();
     expect(find.text(GameStrings.howToPlay), findsNothing);
     expect(find.byType(AlertDialog), findsNothing);
@@ -1786,7 +1804,7 @@ void main() {
         if (step.value.gear) {
           await openSupport(tester);
           expect(
-            find.text(GameStrings.leaveGame),
+            find.text(SnakesStrings.endThisGame),
             step.value.offered ? findsOneWidget : findsNothing,
             reason: step.key,
           );

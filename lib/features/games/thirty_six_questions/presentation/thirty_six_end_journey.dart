@@ -7,6 +7,10 @@ import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// The gear's Leave row while a chapter is in play, and the question's own
+/// button: what leaving does in 36 Questions.
+const String thirtySixEndJourneyLabel = 'End journey';
+
 /// What End journey's question says: what it ends, for you and the
 /// partner. With a chapter in play, that chapter ends with the journey;
 /// between chapters there is none to name.
@@ -51,7 +55,7 @@ Future<GameLeaveResult> endThirtySixJourney(
       chapterInPlay: sessions.isNotEmpty,
     ),
     stayLabel: 'Keep going',
-    leaveLabel: 'End journey',
+    leaveLabel: thirtySixEndJourneyLabel,
     end:
         () => container
             .read(thirtySixQuestionRepositoryProvider)

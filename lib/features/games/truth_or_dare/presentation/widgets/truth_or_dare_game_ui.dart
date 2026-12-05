@@ -4,7 +4,6 @@ import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
 import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
@@ -197,17 +196,13 @@ class TruthOrDareScaffold extends StatelessWidget {
                 : title,
         subtitle: hasProgress ? title : null,
         onBack: onBack,
-        onSettings: () {
-          final leave = TruthOrDareLeaveGame.maybeOf(context);
-          showGameSettingsSheet(
-            context,
-            definition: truthOrDareGame,
-            onHowToPlay:
-                onHowToPlay ??
-                () => showGameHowToPlay(context, definition: truthOrDareGame),
-            onLeaveGame: leave?.onLeave,
-          );
-        },
+        onSettings:
+            () => openGameSettings(
+              context,
+              definition: truthOrDareGame,
+              onHowToPlay: onHowToPlay,
+              onLeaveGame: TruthOrDareLeaveGame.maybeOf(context)?.onLeave,
+            ),
         bottom:
             bottom == null
                 ? null

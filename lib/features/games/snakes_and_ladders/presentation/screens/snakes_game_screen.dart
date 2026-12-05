@@ -567,6 +567,10 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
     final board = KeyedSubtree(key: _boardSlot, child: screen);
     // Leave game only for a game in play, never while its ending shows.
     if (!snakesOffersLeave(step)) return board;
-    return GameLeaveScope(onLeave: _leaveGame, child: board);
+    return GameLeaveScope(
+      onLeave: _leaveGame,
+      label: SnakesStrings.endThisGame,
+      child: board,
+    );
   }
 }

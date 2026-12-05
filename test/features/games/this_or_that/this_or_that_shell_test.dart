@@ -221,6 +221,50 @@ void main() {
     expect(find.textContaining('There are no wrong answers.'), findsNothing);
   });
 
+  testWidgets('How to play from a settings sheet that outlived its screen '
+      'opens the rules', (tester) async {
+    useSurface(tester, phone);
+    final shown = ValueNotifier(true);
+    var own = 0;
+    await tester.pumpWidget(
+      await host(
+        ValueListenableBuilder<bool>(
+          valueListenable: shown,
+          builder:
+              (_, isShown, __) =>
+                  isShown
+                      ? ThisOrThatGameScaffold(
+                        key: const ValueKey('the screen'),
+                        onHowToPlay: () => own++,
+                        child: const Text('the screen'),
+                      )
+                      : const ThisOrThatGameScaffold(
+                        key: ValueKey('the next screen'),
+                        child: Text('the next screen'),
+                      ),
+        ),
+      ),
+    );
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Support'));
+    await tester.pumpAndSettle();
+    // The screen under the sheet is replaced by the next one.
+    shown.value = false;
+    await tester.pumpAndSettle();
+    expect(find.text('the screen'), findsNothing);
+    expect(find.text('the next screen'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsOneWidget);
+
+    await tester.tap(find.text('How to play'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    // Not the gone screen's handler: the rules sheet, over the settings.
+    expect(own, 0);
+    expect(find.textContaining('There are no wrong answers.'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNWidgets(2));
+  });
+
   testWidgets('the primary action shows progress while loading and takes no '
       'taps', (tester) async {
     useSurface(tester, phone);

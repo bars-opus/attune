@@ -13,6 +13,7 @@ class GameLeaveScope extends InheritedWidget {
   const GameLeaveScope({
     super.key,
     required this.onLeave,
+    this.label,
     required super.child,
   });
 
@@ -20,6 +21,9 @@ class GameLeaveScope extends InheritedWidget {
   /// from the router's own context: the screen whose gear was tapped may
   /// have been replaced behind the sheet by then (the partner moved).
   final VoidCallback onLeave;
+
+  /// What the gear's Leave row says here. Null: GameStrings.leaveGame.
+  final String? label;
 
   /// The nearest one above [context], read without depending on it: it is
   /// only asked for when the gear is tapped.
@@ -146,6 +150,9 @@ class GameLeaveGate {
 
   /// Asks from [context] (the router's own, never the screen's under the
   /// sheet), then runs [end] when the player confirms.
+  ///
+  /// [onAsk] is called once this run is going to ask, just before the
+  /// question is shown -- never for a run that asks nothing.
   Future<GameLeaveResult> run(
     BuildContext context, {
     required GameTheme theme,
@@ -153,6 +160,7 @@ class GameLeaveGate {
     required String message,
     String stayLabel = GameStrings.stay,
     String leaveLabel = GameStrings.leaveGame,
+    VoidCallback? onAsk,
     required Future<void> Function() end,
   }) async {
     if (!context.mounted) return GameLeaveResult.stayed;
@@ -166,6 +174,7 @@ class GameLeaveGate {
     _asking = true;
     final bool leave;
     try {
+      onAsk?.call();
       leave = await askToLeaveGame(
         context,
         theme: theme,

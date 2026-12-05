@@ -4,7 +4,6 @@ import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
@@ -147,12 +146,10 @@ class ThisOrThatGameScaffold extends StatelessWidget {
       subtitle: hasProgress ? title : null,
       onBack: onBack,
       onSettings:
-          () => showGameSettingsSheet(
+          () => openGameSettings(
             context,
             definition: thisOrThatGame,
-            onHowToPlay:
-                onHowToPlay ??
-                () => showGameHowToPlay(context, definition: thisOrThatGame),
+            onHowToPlay: onHowToPlay,
           ),
       bottom:
           bottom == null

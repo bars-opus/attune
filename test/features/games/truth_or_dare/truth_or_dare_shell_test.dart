@@ -201,6 +201,73 @@ void main() {
     );
   });
 
+  testWidgets('How to play from a settings sheet that outlived its screen '
+      'opens the rules', (tester) async {
+    useSurface(tester, phone);
+    final shown = ValueNotifier(true);
+    var own = 0;
+    await tester.pumpWidget(
+      await host(
+        ValueListenableBuilder<bool>(
+          valueListenable: shown,
+          builder:
+              (_, isShown, __) =>
+                  isShown
+                      ? TruthOrDareScaffold(
+                        key: const ValueKey('the screen'),
+                        onHowToPlay: () => own++,
+                        child: const Text('the screen'),
+                      )
+                      : const TruthOrDareScaffold(
+                        key: ValueKey('the next screen'),
+                        child: Text('the next screen'),
+                      ),
+        ),
+      ),
+    );
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Support'));
+    await tester.pumpAndSettle();
+    // The screen under the sheet is replaced by the next one.
+    shown.value = false;
+    await tester.pumpAndSettle();
+    expect(find.text('the screen'), findsNothing);
+    expect(find.text('the next screen'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsOneWidget);
+
+    await tester.tap(find.text('How to play'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    // Not the gone screen's handler: the rules sheet, over the settings.
+    expect(own, 0);
+    expect(find.textContaining('Ten rounds. There is no score.'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNWidgets(2));
+  });
+
+  testWidgets('the Leave row is kept, and says Leave game', (tester) async {
+    // Truth or Dare's own scope (TruthOrDareLeaveGame) offers the leave;
+    // its row keeps the platform's words. (The control for the row's
+    // absence: the gear with no scope above, in the test above that.)
+    useSurface(tester, phone);
+    var left = 0;
+    await tester.pumpWidget(
+      await host(
+        TruthOrDareLeaveGame(
+          onLeave: () => left++,
+          child: const TruthOrDareScaffold(child: SizedBox()),
+        ),
+      ),
+    );
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Support'));
+    await tester.pumpAndSettle();
+    expect(find.text('Leave game'), findsOneWidget);
+    await tester.tap(find.text('Leave game'));
+    expect(left, 1);
+  });
+
   testWidgets('the primary action shows progress while busy and takes no '
       'taps', (tester) async {
     useSurface(tester, phone);

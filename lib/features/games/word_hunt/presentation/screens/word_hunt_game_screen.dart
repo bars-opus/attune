@@ -475,8 +475,6 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
     final partnerName =
         container.read(wordHuntPartnerNameProvider(session.partnerId)).valueOrNull;
     final gate = _leave;
-    // Asked again: the line of the last attempt goes.
-    if (_endLine != null) setState(() => _endLine = null);
     // Nothing was ended (the question answered after Start moved on, or the
     // hunt found elsewhere): a gate that asks again.
     var stale = false;
@@ -490,6 +488,12 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
         message: WordHuntStrings.endHuntBody(partnerName),
         stayLabel: WordHuntStrings.keepHunt,
         leaveLabel: WordHuntStrings.endHunt,
+        // Asked again: the line of the last attempt goes -- only once the
+        // question is asked. A tap the gate turns away (the hunt being read
+        // again after a refusal) leaves the refusal said.
+        onAsk: () {
+          if (mounted && _endLine != null) setState(() => _endLine = null);
+        },
         end: () async {
           // Answered after the step moved on (I started, the hunt lapsed,
           // under the question): what is shown is already true.
@@ -622,7 +626,11 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       ending: _ending || held,
       endLine: _endLine,
     );
-    return GameLeaveScope(onLeave: _endBeforeStart, child: screen);
+    return GameLeaveScope(
+      onLeave: _endBeforeStart,
+      label: WordHuntStrings.endThisHunt,
+      child: screen,
+    );
   }
 
   /// The hunt, drawn from [reading]: after a stop landed, with nothing
@@ -652,7 +660,11 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
       stopping: _stopping,
       stopFailed: _stopFailed,
     );
-    return GameLeaveScope(onLeave: _stopLooking, child: screen);
+    return GameLeaveScope(
+      onLeave: _stopLooking,
+      label: WordHuntStrings.stopLooking,
+      child: screen,
+    );
   }
 
   // ---- The screen.
