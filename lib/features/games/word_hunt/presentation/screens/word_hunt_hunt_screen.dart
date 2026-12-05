@@ -271,6 +271,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
         if (beat > Duration.zero) await Future<void>.delayed(beat);
         // The last step, synchronously: the reply is the next read.
         wordHuntWriteLanded(container, sessionId, reply: reply);
+        wordHuntAttemptEnded(container, sessionId);
         return;
       }
       if (reply.session!.myStatus.isTerminal) {
@@ -278,6 +279,7 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
         outcome = _Outcome.over;
         if (mounted) setState(() => _held = null);
         wordHuntWriteLanded(container, sessionId, reply: reply);
+        wordHuntAttemptEnded(container, sessionId);
         return;
       }
       // A write that worked and changed nothing: nothing to read again, so
@@ -399,6 +401,21 @@ class _WordHuntHuntScreenState extends ConsumerState<WordHuntHuntScreen>
 
   @override
   Widget build(BuildContext context) {
+    // At zero the hunt is read again until the server says the attempt is
+    // over: then the card is read again too. (A guess or Stop looking that
+    // ends the attempt says so where its write lands.)
+    ref.listen<AsyncValue<WordHuntReading>>(
+      wordHuntReadingProvider(_sessionId),
+      (previous, next) {
+        if (!_over) return;
+        final before = previous?.valueOrNull?.session?.myStatus;
+        final now = next.valueOrNull?.session?.myStatus;
+        if (before != null && !before.isTerminal && now != null &&
+            now.isTerminal) {
+          wordHuntAttemptEnded(_container, _sessionId);
+        }
+      },
+    );
     final session = widget.reading.session!;
     final word = session.word!;
     final held = _held;

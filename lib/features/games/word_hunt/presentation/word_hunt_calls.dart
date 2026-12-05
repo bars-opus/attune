@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_state.dart';
 import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
@@ -208,6 +209,17 @@ void wordHuntWriteLanded(
     // hunt is read once more after it.
     unawaited(pending.whenComplete(() => container.invalidate(read)));
   }
+}
+
+/// The player's attempt ended (Stop looking, the find, the clock): the
+/// game's card -- the hub's In play row and the chat's card -- is read
+/// again. The end is written to word_hunt_attempts, which the card does
+/// not stream, so without this the finisher would read "Your turn" until
+/// the partner finished. The card keeps its last value while it re-reads.
+///
+/// Through the container: the screen that made the write may be gone.
+void wordHuntAttemptEnded(ProviderContainer container, String sessionId) {
+  container.invalidate(gameCardProvider(sessionId));
 }
 
 /// Still being read again after a write: only data settles it.

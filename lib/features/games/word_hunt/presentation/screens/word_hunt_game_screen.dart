@@ -417,6 +417,7 @@ class _WordHuntGameScreenState extends ConsumerState<WordHuntGameScreen>
               container.exists(read) ? container.read(read).valueOrNull : null;
           // The last step, synchronously: the reply is the next read.
           wordHuntWriteLanded(container, sessionId, reply: reply);
+          wordHuntAttemptEnded(container, sessionId);
         },
       );
     } catch (error) {
