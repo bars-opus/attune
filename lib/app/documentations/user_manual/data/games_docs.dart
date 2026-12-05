@@ -85,7 +85,7 @@ class GamesDocs implements DocumentationModule {
           title: 'Games and In play',
           numberPrefix: '1',
           content:
-              'The games button in your chat opens Games. In play lists the games you and your partner have in progress. Where the app knows whose move it is, a row says Your turn, or Waiting for with your partner\'s name; where it can\'t tell, the row just names the game.',
+              'The games button in your chat opens Games. In play lists the games you and your partner have in progress. Where the app knows whose move it is, a row says Your turn, or Waiting for followed by your partner\'s name (Waiting for your partner when the name isn\'t known); where it can\'t tell, the row just names the game.',
           type: ManualContentType.text,
         ),
         ManualContent(
@@ -93,7 +93,7 @@ class GamesDocs implements DocumentationModule {
           title: 'A page for each game',
           numberPrefix: '2',
           content:
-              'Each game has its own page with one button that says what you can do now: Play, Join, Your turn, Waiting for your partner, or Play again. When the app can\'t tell whose move it is, the button says Open game. Under it are the game\'s rows — such as its tones, your own questions and Past games — and "?" explains how to play.',
+              'Each game has its own page with one button that says what you can do now: Play, Join, Your turn, Waiting for followed by your partner\'s name (Waiting for your partner when the name isn\'t known), or Play again. When the app can\'t tell whose move it is, the button says Open game. Under it are the game\'s rows — such as its tones, your own questions and Past games — and "?" explains how to play.',
           type: ManualContentType.text,
         ),
         ManualContent(
@@ -198,7 +198,7 @@ class GamesDocs implements DocumentationModule {
           id: 'games_push_private',
           title: '',
           content:
-              'A game\'s notification names the game and nothing more: never who did what, never an answer, never a tone. Whoever holds your phone learns only that a game is waiting.',
+              'A game\'s notification says the game\'s name and one short line: that it\'s your move, that your partner has joined, or that the game has finished. It never says what anyone answered, picked or rolled, and never names the game\'s tone.',
           type: ManualContentType.important,
         ),
         ManualContent(
@@ -267,7 +267,7 @@ class GamesDocs implements DocumentationModule {
         id: 'faq_games_push_lock_screen',
         question: 'Can someone who sees my lock screen read our game?',
         answer:
-            'No. A game\'s notification names the game and nothing else: no answer, no tone, and not who did what.',
+            'No. A game\'s notification says only the game\'s name and that it\'s your move, that your partner has joined, or that the game has finished. It never shows what anyone answered, picked or rolled, or the game\'s tone.',
         category: 'Games',
         order: 6,
       ),

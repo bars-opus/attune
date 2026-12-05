@@ -173,7 +173,7 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_one_active',
           title: '',
           content:
-              'You can have one This or That game with your partner at a time. While it\'s under way, This or That\'s page opens that game instead of offering the tones.',
+              'You can have one This or That game with your partner at a time. While it\'s under way, This or That\'s page hides the tones, and its button opens the game in progress.',
           type: ManualContentType.important,
         ),
       ],
@@ -198,7 +198,7 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_reminder_words',
           title: '',
           content:
-              'The reminder reaches your partner as a notification that says only "Your move" and "This or That is waiting for you." — not your name, not the question, not your pick.',
+              'The reminder is sent to your partner as a notification that says only "Your move" and "This or That is waiting for you." — not your name, not the question, not your pick.',
           type: ManualContentType.tip,
         ),
       ],
@@ -244,7 +244,7 @@ class ThisOrThatDocs implements DocumentationModule {
         id: 'faq_tot_second_game',
         question: 'Can we play a second game while one is already going?',
         answer:
-            'Not for This or That — only one game can be under way with your partner at a time. This or That\'s page opens the one you have.',
+            'Not for This or That — only one game can be under way with your partner at a time. While it is, This or That\'s page hides the tones, and its button opens the game in progress.',
         category: 'This or That',
         order: 5,
       ),

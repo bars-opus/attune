@@ -153,7 +153,7 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
           id: 'tsq_reflection_optional',
           title: '',
           content:
-              'This reflection only appears when there\'s genuinely enough material to say something meaningful and specific. If you skipped a lot of questions, you may not see one at all — that\'s intentional, so nothing gets said that isn\'t really grounded in what you wrote.',
+              'This reflection only appears when there\'s genuinely enough material to say something meaningful and specific. If there isn\'t, you may not see one at all — that\'s intentional, so nothing gets said that isn\'t really grounded in what you wrote.',
           type: ManualContentType.important,
         ),
       ],
@@ -170,7 +170,7 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
           id: 'tsq_landing_rows',
           title: 'The chapters as they stand',
           content:
-              '36 Questions\' page shows the three chapters as they stand — Start here, In progress, Completed or Next — and Your journey once you\'ve begun. Its button says Play, Join, Your turn or Waiting for your partner.',
+              '36 Questions\' page shows the three chapters as they stand — Start here, In progress, Completed or Next — and Your journey once you\'ve begun. Its button says Play, Join, Your turn, or Waiting for followed by your partner\'s name (Waiting for your partner when the name isn\'t known).',
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
