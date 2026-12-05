@@ -2,6 +2,7 @@ import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/game_test_support.dart';
@@ -325,6 +326,106 @@ void main() {
     final body = tester.getRect(find.byKey(const ValueKey('body')));
     expect(body.width, lessThan(tablet.width));
     expect(body.center.dx, closeTo(tablet.width / 2, 0.5));
+  });
+
+  group('the title', () {
+    setUpAll(loadGameTestFonts);
+    const small = Size(320, 568);
+
+    Future<void> pumpTitle(
+      WidgetTester tester,
+      String title, {
+      ThemeData? appTheme,
+    }) async {
+      useSurface(tester, small);
+      await tester.pumpWidget(
+        gameHost(
+          GameScaffold(
+            theme: theme,
+            title: title,
+            subtitle: 'Play',
+            body: const SizedBox(),
+            onSettings: () {},
+          ),
+          prefs: await testPrefs(),
+          theme: appTheme,
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    }
+
+    RenderParagraph paragraph(WidgetTester tester, String title) =>
+        tester.renderObject<RenderParagraph>(find.text(title));
+
+    /// The lines [title] is laid out in: one box per line.
+    int lines(WidgetTester tester, String title) {
+      final boxes = paragraph(tester, title).getBoxesForSelection(
+        TextSelection(baseOffset: 0, extentOffset: title.length),
+      );
+      expect(boxes, isNotEmpty);
+      return boxes.map((box) => box.top.round()).toSet().length;
+    }
+
+    test('there is something to fit', () => expect(fitThemes, isNotEmpty));
+    for (final themed in fitThemes.entries) {
+      final suffix = fitThemeSuffix(themed.key, themed.value);
+
+      testWidgets('a long title at 320 wide is one line, whole, and '
+          'smaller$suffix', (tester) async {
+        const title = 'Snakes and Ladders';
+        await pumpTitle(tester, title, appTheme: themed.value);
+
+        final laidOut = paragraph(tester, title);
+        expect(lines(tester, title), 1);
+        // Whole: nothing cut, no ellipsis, every letter laid out.
+        expect(laidOut.didExceedMaxLines, isFalse);
+        expect(
+          laidOut.size.width,
+          greaterThanOrEqualTo(
+            laidOut.getMaxIntrinsicWidth(double.infinity) - 0.5,
+          ),
+        );
+        // Smaller, and inside the space between the two buttons.
+        final painted = tester.getRect(find.text(title));
+        expect(painted.width, lessThan(laidOut.size.width));
+        final buttons = find.byType(GameRoundButton);
+        expect(buttons, findsNWidgets(2));
+        expect(
+          painted.left,
+          greaterThanOrEqualTo(tester.getRect(buttons.first).right),
+        );
+        expect(
+          painted.right,
+          lessThanOrEqualTo(tester.getRect(buttons.last).left),
+        );
+      });
+
+      testWidgets('a short title is drawn at its own size$suffix', (
+        tester,
+      ) async {
+        const title = 'Word Hunt';
+        await pumpTitle(tester, title, appTheme: themed.value);
+
+        final laidOut = paragraph(tester, title);
+        expect(lines(tester, title), 1);
+        expect(laidOut.text.style!.fontSize, 20);
+        final painted = tester.getRect(find.text(title));
+        expect(painted.size, laidOut.size, reason: 'not scaled');
+      });
+    }
+
+    testWidgets('the title is still a header for a screen reader, and reads '
+        'whole', (tester) async {
+      final handle = tester.ensureSemantics();
+      const title = 'Snakes and Ladders';
+      await pumpTitle(tester, title);
+
+      expect(
+        tester.getSemantics(find.text(title)),
+        containsSemantics(label: title, isHeader: true),
+      );
+      handle.dispose();
+    });
   });
 }
 

@@ -86,16 +86,36 @@ class GameScaffold extends StatelessWidget {
                               ),
                             Semantics(
                               header: true,
-                              child: Text(
-                                title,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: GameTheme.onGround,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w800,
-                                ),
+                              // One line, always: a title too long for its
+                              // space is drawn smaller, never wrapped or
+                              // cut. One that fits is laid out across the
+                              // whole space, as it always was, so it is
+                              // drawn exactly where and as it was.
+                              child: LayoutBuilder(
+                                builder:
+                                    (context, space) => FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          minWidth: space.maxWidth,
+                                        ),
+                                        // As wide as the space, or as the
+                                        // title on one line where that is
+                                        // wider.
+                                        child: IntrinsicWidth(
+                                          child: Text(
+                                            title,
+                                            maxLines: 1,
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              color: GameTheme.onGround,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                               ),
                             ),
                           ],

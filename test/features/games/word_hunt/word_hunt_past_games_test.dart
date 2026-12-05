@@ -10,7 +10,7 @@ import 'package:attune/features/games/word_hunt/domain/word_hunt_strings.dart';
 import 'package:attune/features/games/word_hunt/models/word_hunt_models.dart';
 import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_past_games_sheet.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../platform/support/controlled_live.dart';
@@ -21,12 +21,13 @@ import 'support/word_hunt_fakes.dart';
 import 'support/word_hunt_landing_support.dart';
 
 /// The row's date line for a hunt completed at [utc]: the local date and
-/// time, as the sheet shows them.
+/// time, as the sheet shows them -- the time's space non-breaking, so
+/// "02:30 PM" never splits.
 String _dateLine(DateTime utc) {
   final local = utc.toLocal();
   return MyDateFormat.join([
     MyDateFormat.toDate(local),
-    MyDateFormat.toTime(local),
+    MyDateFormat.toTime(local).replaceAll(' ', '\u00A0'),
   ]);
 }
 
@@ -84,8 +85,12 @@ void main() {
     await events.close();
   });
 
-  Future<void> pumpOpener(WidgetTester tester, {ThemeData? theme}) async {
-    useSurface(tester, phone);
+  Future<void> pumpOpener(
+    WidgetTester tester, {
+    ThemeData? theme,
+    Size surface = phone,
+  }) async {
+    useSurface(tester, surface);
     await tester.pumpWidget(
       gameRouterHost(
         home: _Opener(opened.add),
@@ -346,4 +351,44 @@ void main() {
     expect(sheet(), findsNothing);
     handle.dispose();
   });
+  // At 320 wide every date wraps; on a phone the longest one does, where
+  // the plain space used to leave "PM" alone on the second line.
+  for (final surface in {'320 wide': const Size(320, 568), 'a phone': phone}
+      .entries) {
+    testWidgets('a past hunt\'s time never splits before AM or PM, '
+        '${surface.key}', (tester) async {
+      await pumpOpener(tester, surface: surface.value);
+      await openSheet(tester);
+
+      final dates = [newest, middle, oldest];
+      expect(dates, isNotEmpty);
+      var wrapped = 0;
+      for (final date in dates) {
+        final time = MyDateFormat.toTime(date.toLocal());
+        expect(time, contains(' '), reason: 'control: the plain time has one');
+        final shown = tester.widget<Text>(find.text(_dateLine(date))).data!;
+        expect(shown, endsWith(time.replaceAll(' ', '\u00A0')));
+        expect(shown, isNot(contains(time)));
+
+        // The time stays whole on one line of the date: "12:00" and its
+        // AM or PM are laid out on the same line.
+        final line = tester.renderObject<RenderParagraph>(
+          find.text(_dateLine(date)),
+        );
+        final all = line.getBoxesForSelection(
+          TextSelection(baseOffset: 0, extentOffset: shown.length),
+        );
+        if (all.map((box) => box.top.round()).toSet().length > 1) wrapped++;
+        final boxes = line.getBoxesForSelection(
+          TextSelection(
+            baseOffset: shown.length - time.length,
+            extentOffset: shown.length,
+          ),
+        );
+        expect(boxes, isNotEmpty);
+        expect(boxes.map((box) => box.top.round()).toSet(), hasLength(1));
+      }
+      expect(wrapped, greaterThan(0), reason: 'control: a date does wrap');
+    });
+  }
 }

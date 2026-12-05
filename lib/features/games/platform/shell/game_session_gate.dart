@@ -66,6 +66,11 @@ bool gameRereading(AsyncValue<Object?> read) => read.isLoading || read.hasError;
 ///   again, never the screen the write was made from with its controls
 ///   given back.
 ///
+/// The first opening of a session reads twice, on purpose: once when the
+/// gate opens, and once when the live channel reports that it has
+/// subscribed. The second read closes a gap: a move made between the first
+/// read and the subscription would otherwise be missed until the next event.
+///
 /// The gate does not notice a changed [sessionId] or [reads] under the same
 /// State: key it by the session (`ValueKey(sessionId)`) wherever one screen
 /// could be handed another session.
