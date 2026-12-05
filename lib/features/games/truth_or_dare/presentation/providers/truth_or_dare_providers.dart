@@ -1,5 +1,7 @@
 // lib/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart
 
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show authStateProvider;
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/truth_or_dare/data/models/custom_truth_or_dare_question.dart';
 import 'package:attune/features/games/truth_or_dare/data/repositories/truth_or_dare_repository.dart';
@@ -16,14 +18,22 @@ final truthOrDareRepositoryProvider = Provider<TruthOrDareRepository>((ref) {
 });
 
 // Current user ID
+//
+// Follows the app's sign-in: another account signed in on this phone is a
+// new id, and every read kept for an account watches it. A token refresh
+// is the same id, so nothing downstream is told.
 final currentUserIdProvider = Provider<String?>((ref) {
+  final signedIn = ref.watch(authStateProvider);
+  if (signedIn.hasValue && !signedIn.hasError) return signedIn.valueOrNull?.id;
+  // The app's sign-in has not answered (on its way, failed, or a host with
+  // none): the client is asked now.
   final supabase = ref.read(supabaseClientProvider);
   return supabase.auth.currentUser?.id;
 });
 
 // Current relationship ID
 final currentRelationshipIdProvider = FutureProvider<String?>((ref) async {
-  final userId = ref.read(currentUserIdProvider);
+  final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return null;
   final repository = ref.read(truthOrDareRepositoryProvider);
   return await repository.getRelationshipId(userId);
@@ -31,7 +41,7 @@ final currentRelationshipIdProvider = FutureProvider<String?>((ref) async {
 
 // Partner name
 final partnerNameProvider = FutureProvider<String?>((ref) async {
-  final userId = ref.read(currentUserIdProvider);
+  final userId = ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
   if (userId == null || relationshipId == null) return null;
   final repository = ref.read(truthOrDareRepositoryProvider);
@@ -51,7 +61,7 @@ final partnerIdProvider = FutureProvider.family<String, String>((
   ref,
   sessionId,
 ) async {
-  final userId = ref.read(currentUserIdProvider);
+  final userId = ref.watch(currentUserIdProvider);
   if (userId == null) throw Exception('Not authenticated');
 
   final session =
@@ -103,6 +113,7 @@ final acceptTruthOrDareSessionProvider = FutureProvider.family<
 final activeTruthOrDareSessionProvider = FutureProvider<GameSession?>((
   ref,
 ) async {
+  ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
   if (relationshipId == null) return null;
 
@@ -121,7 +132,7 @@ final truthOrDareSessionProvider = FutureProvider.family<GameSession?, String>((
 // Custom questions
 final myCustomTruthOrDareQuestionsProvider =
     FutureProvider<List<CustomTruthOrDareQuestion>>((ref) async {
-      final userId = ref.read(currentUserIdProvider);
+      final userId = ref.watch(currentUserIdProvider);
       if (userId == null) return [];
       final repository = ref.read(truthOrDareRepositoryProvider);
       return await repository.getMyCustomQuestions(userId);
@@ -129,7 +140,7 @@ final myCustomTruthOrDareQuestionsProvider =
 
 final partnerCustomTruthOrDareQuestionsProvider =
     FutureProvider<List<CustomTruthOrDareQuestion>>((ref) async {
-      final userId = ref.read(currentUserIdProvider);
+      final userId = ref.watch(currentUserIdProvider);
       final relationshipId = await ref.read(
         currentRelationshipIdProvider.future,
       );

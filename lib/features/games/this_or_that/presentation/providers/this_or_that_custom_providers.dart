@@ -1,5 +1,7 @@
 // lib/features/games/this_or_that/presentation/providers/this_or_that_custom_providers.dart
 
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show authStateProvider;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/repositories/this_or_that_repository.dart';
@@ -14,14 +16,21 @@ final thisOrThatRepositoryProvider = Provider<ThisOrThatRepository>((ref) {
   return ThisOrThatRepository(supabase);
 });
 
+// Follows the app's sign-in: another account signed in on this phone is a
+// new id, and every read kept for an account watches it. A token refresh
+// is the same id, so nothing downstream is told.
 final currentUserIdProvider = Provider<String?>((ref) {
+  final signedIn = ref.watch(authStateProvider);
+  if (signedIn.hasValue && !signedIn.hasError) return signedIn.valueOrNull?.id;
+  // The app's sign-in has not answered (on its way, failed, or a host with
+  // none): the client is asked now.
   final supabase = ref.read(supabaseClientProvider);
   return supabase.auth.currentUser?.id;
 });
 
 final currentRelationshipIdProvider = FutureProvider<String?>((ref) async {
   final supabase = ref.read(supabaseClientProvider);
-  final userId = supabase.auth.currentUser?.id;
+  final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return null;
 
   final response =
@@ -37,8 +46,8 @@ final currentRelationshipIdProvider = FutureProvider<String?>((ref) async {
 
 final partnerNameProvider = FutureProvider<String?>((ref) async {
   final supabase = ref.read(supabaseClientProvider);
+  final userId = ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-  final userId = supabase.auth.currentUser?.id;
   if (relationshipId == null || userId == null) return null;
 
   final response =
@@ -64,7 +73,7 @@ final partnerNameProvider = FutureProvider<String?>((ref) async {
 // My custom questions
 final myThisOrThatCustomQuestionsProvider =
     FutureProvider<List<CustomThisOrThatQuestion>>((ref) async {
-      final userId = ref.read(currentUserIdProvider);
+      final userId = ref.watch(currentUserIdProvider);
       if (userId == null) return [];
       final repository = ref.read(thisOrThatRepositoryProvider);
       final questions = await repository.getMyCustomQuestions(userId);
@@ -94,7 +103,7 @@ final myThisOrThatCustomQuestionsProvider =
 // Partner's custom questions
 final partnerThisOrThatCustomQuestionsProvider =
     FutureProvider<List<CustomThisOrThatQuestion>>((ref) async {
-      final userId = ref.read(currentUserIdProvider);
+      final userId = ref.watch(currentUserIdProvider);
       final relationshipId = await ref.read(
         currentRelationshipIdProvider.future,
       );
