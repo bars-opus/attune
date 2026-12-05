@@ -1,9 +1,11 @@
 // lib/app/documentations/user_manual/data/games_docs.dart
 //
-// Documents the Games hub — the shared entry point, tone system, and session
-// lifecycle behind Attune's games. Sourced from lib/architecture/GAMES.md.
-// The individual games (This or That, Truth or Dare, 36 Questions) have
-// their own docs elsewhere in this registry with the full play-by-play.
+// Documents Games as built: the five games, the hub, a page for each game,
+// the settings, leaving and the notifications. Sourced from the games
+// platform plans (phases 2 to 5) and the games' own strings. The individual
+// games (This or That, Truth or Dare, 36 Questions, Word Hunt, Snakes and
+// Ladders) have their own docs elsewhere in this registry with the full
+// play-by-play.
 
 import 'package:flutter/material.dart';
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart'
@@ -49,94 +51,97 @@ class GamesDocs implements DocumentationModule {
         ),
         ManualContent(
           id: 'games_list',
-          title: 'Three games, three feels',
+          title: 'Five games',
           content: '',
           numberPrefix: '2',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**This or That:** Quick binary choices, 10 rounds, see how often you pick the same thing.',
-            '**Truth or Dare:** Alternate turns choosing a truth to answer or a dare to complete.',
-            '**36 Questions:** A guided, three-level journey of increasingly personal questions, based on the well-known psychology study on closeness.',
-          ],
-        ),
-      ],
-    ),
-    ManualSection(
-      id: 'games_tone',
-      title: 'Choosing a tone',
-      subtitle: 'Every game starts with how deep you want to go',
-      icon: Icons.tune,
-      category: 'Games',
-      order: 2,
-      contents: [
-        ManualContent(
-          id: 'games_tone_list',
-          title: 'Five tones to pick from',
-          content:
-              'Before a game starts, you pick a tone that shapes the kinds of questions or dares you\'ll get:',
-          numberPrefix: '1',
-          type: ManualContentType.bulletList,
-          bulletPoints: [
-            '💙 **Connecting** — the default, warm and easygoing',
-            '❤️ **Romantic** — about your relationship and feelings for each other',
-            '😄 **Playful** — light, funny, low-stakes',
-            '🔥 **Spicy** — flirtier and bolder',
-            '🌙 **Intimate** — the most personal tone, with an extra check-in before it starts',
+            '**This or That:** Quick choices, shared reveals.',
+            '**Truth or Dare:** Playful prompts for two.',
+            '**36 Questions:** A slow, guided way to feel closer.',
+            '**Word Hunt:** One hidden word. Find it your own way.',
+            '**Snakes and Ladders:** No questions, just a die.',
           ],
         ),
         ManualContent(
-          id: 'games_intimate_consent',
+          id: 'games_coming_soon',
           title: '',
           content:
-              'Intimate tone always asks for your explicit confirmation before starting. If your partner invites you to an Intimate-tone game and you\'d rather not, you can decline and fall back to Spicy instead — no pressure either way.',
-          type: ManualContentType.important,
-        ),
-      ],
-    ),
-    ManualSection(
-      id: 'games_playing',
-      title: 'How a game session works',
-      subtitle: 'From invite to the final reveal',
-      icon: Icons.play_circle_outline,
-      category: 'Games',
-      order: 3,
-      contents: [
-        ManualContent(
-          id: 'games_invite',
-          title: 'Starting a game',
-          content:
-              'Either partner can start a game from the Games hub. You choose the game, pick a tone, and send an invite. Your partner sees the game and tone before accepting, and can accept, decline, or (for Intimate) ask to play a gentler tone instead.',
-          numberPrefix: '1',
-          type: ManualContentType.text,
-        ),
-        ManualContent(
-          id: 'games_answering',
-          title: 'Answering rounds',
-          content:
-              'You and your partner each answer independently — you won\'t see your partner\'s answer until you\'ve both submitted yours for that round. You can change your answer any time before your partner has also answered.',
-          numberPrefix: '2',
-          type: ManualContentType.text,
-        ),
-        ManualContent(
-          id: 'games_reveal',
-          title: 'The reveal',
-          content:
-              'Once you\'ve both answered, the round reveals both choices side by side, with a simple indicator showing whether you matched. No score is kept against you — it\'s just a moment to see where you align and where you differ.',
-          numberPrefix: '3',
-          type: ManualContentType.text,
-        ),
-        ManualContent(
-          id: 'games_remind',
-          title: '',
-          content:
-              'If your partner hasn\'t answered yet, a "remind" button appears after a couple of hours so you can nudge them gently — it\'s limited to once every few hours so it never feels like nagging.',
+              'The other games in Games are marked Coming soon. They can\'t be started yet.',
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
+      id: 'games_hub',
+      title: 'Finding a game',
+      subtitle: 'Games, and a page for each game',
+      icon: Icons.grid_view_outlined,
+      category: 'Games',
+      order: 2,
+      contents: [
+        ManualContent(
+          id: 'games_open_hub',
+          title: 'Games and In play',
+          numberPrefix: '1',
+          content:
+              'The games button in your chat opens Games. In play lists the games you and your partner have in progress. Where the app knows whose move it is, a row says Your turn, or Waiting for with your partner\'s name; where it can\'t tell, the row just names the game.',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'games_page',
+          title: 'A page for each game',
+          numberPrefix: '2',
+          content:
+              'Each game has its own page with one button that says what you can do now: Play, Join, Your turn, Waiting for your partner, or Play again. When the app can\'t tell whose move it is, the button says Open game. Under it are the game\'s rows — such as its tones, your own questions and Past games — and "?" explains how to play.',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'games_play_invites',
+          title: 'Play sends the invitation',
+          numberPrefix: '3',
+          content:
+              'Play makes the invitation, and a card for the game appears in your chat. Tapping the card opens that game.',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'games_settings',
+          title: 'The gear',
+          numberPrefix: '4',
+          content:
+              'The gear on a game\'s screens holds Sound effects and Vibration. They\'re kept on this phone and apply to every game.',
+          type: ManualContentType.text,
+        ),
+      ],
+    ),
+    ManualSection(
+      id: 'games_leaving',
+      title: 'Leaving a game',
+      subtitle: 'What it does differs by game',
+      icon: Icons.logout,
+      category: 'Games',
+      order: 3,
+      contents: [
+        ManualContent(
+          id: 'games_leave_by_game',
+          title: 'The way out, game by game',
+          content:
+              'What leaving does differs by game, and each game\'s own topic says more. In the gear\'s settings:',
+          numberPrefix: '1',
+          type: ManualContentType.bulletList,
+          bulletPoints: [
+            '**This or That:** there\'s no Leave row in the settings. The game waits for you, with any pick you\'ve made saved.',
+            '**Truth or Dare:** Leave game asks first, then ends the game for you and your partner.',
+            '**36 Questions:** End journey asks first, then ends the journey for you and your partner.',
+            '**Word Hunt:** during your hunt, Stop looking ends only your own looking. Before anyone has started, End this hunt asks first, then ends the hunt for you and your partner.',
+            '**Snakes and Ladders:** End this game asks first, then ends the game for you and your partner.',
+          ],
+        ),
+      ],
+    ),
+    ManualSection(
       id: 'games_pausing',
-      title: 'Pausing and resuming',
+      title: 'Coming back to a game',
       subtitle: 'Life happens — your game waits for you',
       icon: Icons.pause_circle_outline,
       category: 'Games',
@@ -144,9 +149,9 @@ class GamesDocs implements DocumentationModule {
       contents: [
         ManualContent(
           id: 'games_resume',
-          title: 'Games save your progress',
+          title: 'Where it stands now',
           content:
-              'If you close the app mid-round, reopening it takes you right back to where you left off — your answer so far is preserved. A game only ends if it\'s been inactive for a full day, at which point it\'s marked as expired rather than lost, and you can simply start a fresh one.',
+              'If you close the app mid-game, opening the game again reads it afresh and shows where it stands now, including any move your partner made meanwhile.',
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -154,9 +159,62 @@ class GamesDocs implements DocumentationModule {
           id: 'games_history',
           title: 'Looking back',
           content:
-              'Completed games are saved to your history in the Games hub, so you can revisit rounds and reveals later. If you\'d rather not see a particular game in your own history, you can hide it — this only affects your view, never your partner\'s.',
+              'Finished games are listed under Past games on the pages of This or That, Truth or Dare, Word Hunt and Snakes and Ladders. In 36 Questions, Your journey and each chapter\'s answers hold what you wrote.',
           numberPrefix: '2',
           type: ManualContentType.text,
+        ),
+      ],
+    ),
+    ManualSection(
+      id: 'games_notifications',
+      title: 'Notifications',
+      subtitle: 'A short note when a game needs you',
+      icon: Icons.notifications_none_outlined,
+      category: 'Games',
+      order: 5,
+      contents: [
+        ManualContent(
+          id: 'games_push_when',
+          title: 'When you hear from a game',
+          content: 'Attune sends you a notification:',
+          numberPrefix: '1',
+          type: ManualContentType.bulletList,
+          bulletPoints: [
+            'When it becomes your move: "Your move", with the game\'s name and "is waiting for you."',
+            'When your partner joins a game you started: "Your partner has joined." In Snakes and Ladders whoever joins rolls first, so you hear "Your move" after their roll instead.',
+            'When a game finishes: "Your game has finished."',
+            'In This or That, when your partner sends you a reminder: "Your move" and "This or That is waiting for you."',
+          ],
+        ),
+        ManualContent(
+          id: 'games_push_timing',
+          title: 'About a minute later',
+          content:
+              'A move\'s notification comes about a minute after the move, and not at all if you\'ve played in the meantime. None is sent when a game is left, declined or runs out. Between 10 pm and 8 am your time, a game\'s notification waits until 8 am, unless the game is being played right now.',
+          numberPrefix: '2',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'games_push_private',
+          title: '',
+          content:
+              'A game\'s notification names the game and nothing more: never who did what, never an answer, never a tone. Whoever holds your phone learns only that a game is waiting.',
+          type: ManualContentType.important,
+        ),
+        ManualContent(
+          id: 'games_push_tap',
+          title: 'Tapping a notification',
+          content:
+              'Tapping a game\'s notification opens that game, even when Attune was closed. If that game can\'t be opened, Games opens instead.',
+          numberPrefix: '3',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'games_push_off',
+          title: '',
+          content:
+              'To stop them, switch off Enable Push Notifications in Settings → Notifications. That stops every push from Attune, not only the games\'.',
+          type: ManualContentType.tip,
         ),
       ],
     ),
@@ -174,42 +232,42 @@ class GamesDocs implements DocumentationModule {
         order: 1,
       ),
       FAQModel(
-        id: 'faq_games_intimate_decline',
-        question: 'What happens if I don\'t want to play the Intimate tone?',
+        id: 'faq_games_coming_soon',
+        question: 'Why can\'t I start some of the games?',
         answer:
-            'You\'re always free to decline. If your partner invites you to an Intimate-tone game, you can choose to play it at the Spicy tone instead, or not play that round at all — there\'s no pressure or penalty.',
+            'Those are marked Coming soon. For now you can play This or That, Truth or Dare, 36 Questions, Word Hunt and Snakes and Ladders.',
         category: 'Games',
         order: 2,
-      ),
-      FAQModel(
-        id: 'faq_games_change_answer',
-        question: 'Can I change my answer after submitting?',
-        answer:
-            'Yes, as long as your partner hasn\'t submitted their answer for that round yet. Once you\'ve both answered, the round reveals and locks in.',
-        category: 'Games',
-        order: 3,
       ),
       FAQModel(
         id: 'faq_games_see_partner_first',
         question: 'Can I see my partner\'s answer before I submit mine?',
         answer:
-            'No — answers stay hidden from each other until you\'ve both submitted for that round. That\'s intentional, so your answer is genuinely yours and not influenced by seeing theirs first.',
+            'No. In This or That and 36 Questions, answers stay hidden from each other until you\'ve both answered. That\'s intentional, so your answer is genuinely yours and not influenced by seeing theirs first.',
         category: 'Games',
-        order: 4,
+        order: 3,
       ),
       FAQModel(
         id: 'faq_games_left_mid_game',
         question: 'What happens if I close the app in the middle of a game?',
         answer:
-            'Nothing is lost. Reopening the app returns you right to where you left off, with your progress saved. A game only expires after a full day of no activity.',
+            'Your game is kept. Opening the game again shows where it stands now, including any move your partner made meanwhile.',
+        category: 'Games',
+        order: 4,
+      ),
+      FAQModel(
+        id: 'faq_games_push_delay',
+        question: 'Why does a "Your move" notification come a minute after the move?',
+        answer:
+            'Attune waits about a minute, and sends nothing if you\'ve played in the meantime, so you aren\'t notified about a game you\'re already playing.',
         category: 'Games',
         order: 5,
       ),
       FAQModel(
-        id: 'faq_games_hide_history',
-        question: 'Can I hide a game from my history without my partner knowing?',
+        id: 'faq_games_push_lock_screen',
+        question: 'Can someone who sees my lock screen read our game?',
         answer:
-            'Yes. Hiding a completed game only affects what you see in your own Games hub — your partner\'s view is unaffected.',
+            'No. A game\'s notification names the game and nothing else: no answer, no tone, and not who did what.',
         category: 'Games',
         order: 6,
       ),

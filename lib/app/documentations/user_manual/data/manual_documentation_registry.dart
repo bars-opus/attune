@@ -25,13 +25,14 @@ import 'package:attune/app/documentations/user_manual/data/games_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/healing_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/love_language_quiz_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/opinions_docs.dart';
-import 'package:attune/app/documentations/user_manual/data/paint_ball_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/pulse_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/reflection_journal_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/safety_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/thirty_six_questions_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/this_or_that_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/truth_or_dare_docs.dart';
+import 'package:attune/app/documentations/user_manual/data/word_hunt_docs.dart';
+import 'package:attune/app/documentations/user_manual/data/snakes_and_ladders_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/verdict_docs.dart';
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart';
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
@@ -111,7 +112,13 @@ class DocumentationRegistry {
   static List<String> getRelatedModuleIds(String moduleId) {
     switch (moduleId) {
       case 'games':
-        return const ['truthOrDare', 'thisOrThat', 'thirtySixQuestions'];
+        return const [
+          'thisOrThat',
+          'truthOrDare',
+          'thirtySixQuestions',
+          'wordHunt',
+          'snakesAndLadders',
+        ];
       case 'safety':
         return const ['safetyCheck', 'privacyData', 'relationshipLifecycle'];
       case 'chat':
@@ -156,6 +163,8 @@ class DocumentationRegistry {
       TruthOrDareDocs(),
       ThisOrThatDocs(),
       ThirtySixQuestionsDocs(),
+      WordHuntDocs(),
+      SnakesAndLaddersDocs(),
       HealingDocs(),
       ReflectionJournalDocs(),
       PulseDocs(),
@@ -167,7 +176,6 @@ class DocumentationRegistry {
       DatingModeDocs(),
       OpinionsDocs(),
       CommunityQuestionsDocs(),
-      PaintBallDocs(),
       AttachmentStyleQuizDocs(),
       CommunicationStyleQuizDocs(),
       ConflictStyleQuizDocs(),

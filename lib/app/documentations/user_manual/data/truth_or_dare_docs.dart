@@ -69,30 +69,79 @@ class TruthOrDareDocs implements DocumentationModule {
           numberPrefix: '4',
           type: ManualContentType.text,
         ),
+        ManualContent(
+          id: 'tod_reading',
+          title: 'One answers, the other reads',
+          content:
+              'Only the player whose card it is answers. The other reads the result and taps Next round, and until then the one who answered sees that their partner is reading it.',
+          numberPrefix: '5',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'tod_result',
+          title: 'The result and the end',
+          content:
+              'Each round\'s result names whoever answered. The game ends on a shared screen, where Play again starts a new game in the same tone.',
+          numberPrefix: '6',
+          type: ManualContentType.text,
+        ),
       ],
     ),
     ManualSection(
-      id: 'tod_skip',
-      title: 'The skip',
-      subtitle: 'One per person, and it\'s private',
-      icon: Icons.skip_next_outlined,
+      id: 'tod_landing',
+      title: 'Starting a game',
+      subtitle: 'Truth or Dare\'s page',
+      icon: Icons.tune,
       category: 'Truth or Dare',
       order: 2,
       contents: [
         ManualContent(
-          id: 'tod_skip_what',
-          title: 'You get one skip per session',
+          id: 'tod_tones',
+          title: 'Five tones',
           content:
-              'If you get a Dare you\'d rather not do, you can skip it once per session — it swaps in a different Truth question instead, in the same tone.',
+              'On Truth or Dare\'s page, pick a tone to start a game. The tone shapes the truths and dares you get:',
           numberPrefix: '1',
-          type: ManualContentType.text,
+          type: ManualContentType.bulletList,
+          bulletPoints: [
+            '**Connecting:** Warm questions and gentle dares.',
+            '**Romantic:** Soft, close and affectionate.',
+            '**Playful:** Silly truths and sillier dares.',
+            '**Spicy:** Flirty, with extra heat.',
+            '**Intimate:** Adult prompts, and each of you is asked first.',
+          ],
         ),
         ManualContent(
-          id: 'tod_skip_private',
+          id: 'tod_intimate',
           title: '',
           content:
-              'Your partner is never told you used a skip. They just see a Truth appear, no explanation attached. There\'s no skip count shown anywhere, even on the end screen — so using it never feels like it\'s being tracked against you.',
+              'Intimate asks you to confirm before the game is made, and your partner will need to confirm before the game starts.',
           type: ManualContentType.important,
+        ),
+        ManualContent(
+          id: 'tod_landing_rows',
+          title: 'Your prompts and Past games',
+          content:
+              'Your prompts holds the truths and dares you write yourself. Past games lists your finished games.',
+          numberPrefix: '2',
+          type: ManualContentType.text,
+        ),
+      ],
+    ),
+    ManualSection(
+      id: 'tod_skip',
+      title: 'The swap',
+      subtitle: 'A dare you\'d rather not do',
+      icon: Icons.skip_next_outlined,
+      category: 'Truth or Dare',
+      order: 3,
+      contents: [
+        ManualContent(
+          id: 'tod_swap_what',
+          title: 'Once a game, swap a dare for a truth',
+          content:
+              'Once a game, each of you can swap a dare for a truth. On a dare, tap Swap this for a truth. Once you\'ve used it, a dare tells you "You have used your swap for this game."',
+          numberPrefix: '1',
+          type: ManualContentType.text,
         ),
       ],
     ),
@@ -102,7 +151,7 @@ class TruthOrDareDocs implements DocumentationModule {
       subtitle: 'Custom Truths and Dares, private by default',
       icon: Icons.edit_note,
       category: 'Truth or Dare',
-      order: 3,
+      order: 4,
       contents: [
         ManualContent(
           id: 'tod_custom_create',
@@ -128,7 +177,7 @@ class TruthOrDareDocs implements DocumentationModule {
       subtitle: 'What\'s kept, and what looks out for you',
       icon: Icons.shield_outlined,
       category: 'Truth or Dare',
-      order: 4,
+      order: 5,
       contents: [
         ManualContent(
           id: 'tod_safety_check',
@@ -155,6 +204,24 @@ class TruthOrDareDocs implements DocumentationModule {
         ),
       ],
     ),
+    ManualSection(
+      id: 'tod_leaving',
+      title: 'Leaving a game',
+      subtitle: 'It ends for you and your partner',
+      icon: Icons.logout,
+      category: 'Truth or Dare',
+      order: 6,
+      contents: [
+        ManualContent(
+          id: 'tod_leave_game',
+          title: 'Leave game',
+          content:
+              'Leave game, in the settings (the gear) of a game in play, asks first, then ends the game for you and your partner.',
+          numberPrefix: '1',
+          type: ManualContentType.text,
+        ),
+      ],
+    ),
   ];
 
   @override
@@ -169,18 +236,18 @@ class TruthOrDareDocs implements DocumentationModule {
         order: 1,
       ),
       FAQModel(
-        id: 'faq_tod_skip_visible',
-        question: 'Will my partner know if I used my skip?',
+        id: 'faq_tod_skip_count',
+        question: 'How many swaps do I get?',
         answer:
-            'No. Skips are completely private — your partner just sees a Truth appear where a Dare would have been, with no indication a skip happened. Skip counts are never shown, even at the end of the session.',
+            'One each, once a game. A swap can only be used on a dare, and it gives you a truth instead.',
         category: 'Truth or Dare',
         order: 2,
       ),
       FAQModel(
-        id: 'faq_tod_skip_count',
-        question: 'How many skips do I get?',
+        id: 'faq_tod_next_round',
+        question: 'Who taps Next round?',
         answer:
-            'One per person, per session. It can only be used on a Dare, and it swaps in a different Truth question at the same tone.',
+            'The partner who is reading. The one who answered sees that their partner is reading it until then.',
         category: 'Truth or Dare',
         order: 3,
       ),
