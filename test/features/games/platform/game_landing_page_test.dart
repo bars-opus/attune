@@ -1,12 +1,16 @@
 import 'dart:async';
 
+import 'package:attune/features/games/platform/game_account.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_registry.dart';
+import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
+import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
+import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -1027,4 +1031,146 @@ void main() {
       expect(find.text('Waiting for Bartholomew-James'), findsOneWidget);
     });
   }
+
+  group('the account signed in', () {
+    // Both partners on one phone: 'a' (partner Bea) signs out and 'b'
+    // (partner Ama) signs in. The game in progress is the couple's s1.
+    late String signedIn;
+    late Map<String, GameCardState> cardFor;
+    late int cardReads;
+    late ValueNotifier<bool> pageShown;
+
+    setUp(() {
+      signedIn = 'a';
+      cardReads = 0;
+      cardFor = {};
+      pageShown = ValueNotifier(true);
+    });
+
+    GameCardState card({required bool viewer, required bool partner}) {
+      return GameCardState(
+        gameType: 'demo',
+        status: 'active',
+        currentTurnUserId: null,
+        winnerUserId: null,
+        currentRound: 1,
+        totalRounds: 10,
+        viewerAnswered: viewer,
+        partnerAnswered: partner,
+      );
+    }
+
+    Future<void> pumpLanding(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: ValueListenableBuilder<bool>(
+            valueListenable: pageShown,
+            builder:
+                (context, shown, _) =>
+                    shown
+                        ? const GameLandingPage(gameType: 'demo')
+                        : const Scaffold(body: Text('signed out')),
+          ),
+          prefs: await testPrefs(),
+          overrides: [
+            gameRegistryProvider.overrideWithValue(
+              GameRegistry([demoGame(controller: const _SessionController())]),
+            ),
+            gamesSignedInNowProvider.overrideWithValue(() => signedIn),
+            currentUserIdProvider.overrideWith((ref) => signedIn),
+            gamePartnerNameProvider.overrideWith(
+              (ref) async => signedIn == 'a' ? 'Bea' : 'Ama',
+            ),
+            gameCardProvider.overrideWith((ref, id) {
+              // The real card holds its read for 30 seconds after its last
+              // watcher: a sign-out and a sign-in fit inside that.
+              ref.keepAlive();
+              cardReads++;
+              return Stream.value(cardFor[signedIn]);
+            }),
+          ],
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+    }
+
+    /// The first account leaves the page, signs out, and the second signs in
+    /// and opens it on the same phone.
+    Future<void> switchAccount(WidgetTester tester) async {
+      pageShown.value = false;
+      await tester.pump();
+      expect(find.text('signed out'), findsOneWidget);
+      signedIn = 'b';
+      pageShown.value = true;
+      // The page's first frame, its check after it, then the card read for
+      // the second account and the frame that draws it.
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+    }
+
+    testWidgets('a landing page opened by a second account reads for that '
+        'account', (tester) async {
+      cardFor['a'] = card(viewer: false, partner: true);
+      cardFor['b'] = card(viewer: true, partner: false);
+      await pumpLanding(tester);
+      // The control: the first account's page.
+      expect(_button(tester).label, 'Your turn');
+      expect(cardReads, 1);
+
+      await switchAccount(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(cardReads, 2, reason: 'the card was read again for b');
+      expect(_button(tester).label, 'Waiting for Ama');
+      expect(find.text('Waiting for Bea'), findsNothing);
+    });
+
+    testWidgets("a card read for the first account as waiting does not shut "
+        'the second out of its turn', (tester) async {
+      cardFor['a'] = card(viewer: true, partner: false);
+      cardFor['b'] = card(viewer: false, partner: true);
+      await pumpLanding(tester);
+      // The control: the first account waits on its partner, disabled.
+      expect(_button(tester).label, 'Waiting for Bea');
+      expect(_button(tester).onTap, isNull);
+      expect(cardReads, 1);
+
+      await switchAccount(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(cardReads, 2, reason: 'the card was read again for b');
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+      expect(find.textContaining('Waiting'), findsNothing);
+    });
+  });
+}
+
+/// A game whose landing state is the platform's live session read, as Truth
+/// or Dare's and This or That's are: the account, the card and the name.
+class _SessionController extends GameController {
+  const _SessionController();
+
+  @override
+  GameLandingState watchLanding(WidgetRef ref) =>
+      watchSessionLanding(ref, sessionId: 's1', initiatorId: 'a');
+
+  @override
+  Future<void> onPrimary(
+    BuildContext context,
+    WidgetRef ref,
+    GameLandingState state,
+  ) async {}
+
+  @override
+  Future<void> openSession(
+    BuildContext context,
+    WidgetRef ref, {
+    required String sessionId,
+  }) async {}
 }

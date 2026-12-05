@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/features/games/platform/game_account.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
@@ -37,13 +38,27 @@ class GamesHubScreen extends ConsumerStatefulWidget {
 
 class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
     with GameRouteResume<GamesHubScreen>, GameTapGuard<GamesHubScreen> {
+  /// Who is signed in is asked once the hub's first frame is drawn, never
+  /// while it builds: another account may have signed in on this phone
+  /// since the hub's reads were made, and dropping them invalidates.
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) followGamesAccount(ref);
+    });
+  }
+
   /// The hub is in front again after a game or a landing page: a game may
   /// have started or ended there without an event the list heard. A
   /// relationship read that failed is tried again with it, or the list
-  /// would fail the same way.
+  /// would fail the same way. The account is asked first, and the partner's
+  /// name read again (a rename shows now, not after a restart).
   @override
   void onRouteResumed() {
+    followGamesAccount(ref);
     retryFailedRelationshipRead(ref);
+    rereadGamePartnerName(ref);
     ref.invalidate(activeGamesProvider);
   }
 
