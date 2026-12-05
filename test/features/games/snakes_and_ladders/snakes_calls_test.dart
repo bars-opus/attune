@@ -10,6 +10,7 @@ import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.d
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
 import 'package:attune/features/games/snakes_and_ladders/presentation/state/snakes_provider.dart';
+import 'package:attune/features/games/snakes_and_ladders/services/snakes_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -1091,6 +1092,266 @@ void main() {
         expect(c.read(landed), 0);
       },
     );
+
+    test('a decline carries the state its button was drawn for', () async {
+      // Not now / Cancel invitation: drawn for an invitation.
+      gateway.game = const SnakesFacts.invited();
+      final c = container();
+      expect(await snakesDeclineWhile(c, 's1', status: 'invited'), isNull);
+      // Leave game / End this game: drawn for a game in play.
+      gateway.game = const SnakesFacts(sessionId: 's2').after([3]);
+      expect(await snakesDeclineWhile(c, 's2', status: 'active'), isNull);
+      final sent = [
+        for (final call in gateway.log)
+          if (call.name == 'declineSession') (call.sessionId, call.whileStatus),
+      ];
+      expect(sent, [('s1', 'invited'), ('s2', 'active')]);
+      expect(gateway.games['s1']!.status, 'abandoned');
+      expect(gateway.games['s2']!.status, 'abandoned');
+    });
+
+    test(
+      'the partner\'s Join landing between the read and the write ends nothing: the game as it is now is returned',
+      () async {
+        // I sent it; the screen drew Cancel invitation.
+        gateway.game = const SnakesFacts.invited(from: snakesMe);
+        final c = container();
+        // The check read is answered "invited", and its reply held.
+        final held = Completer<void>();
+        gateway.holdNext('getState', held);
+        final pending = snakesDeclineWhile(c, 's1', status: 'invited');
+        await settle();
+        expect(gateway.calls, ['getState']);
+        // The partner's Join lands before the decline is sent.
+        gateway.signedIn = snakesPartner;
+        await gateway.acceptSession('s1');
+        gateway.signedIn = snakesMe;
+        expect(gateway.game!.status, 'active');
+        held.complete();
+
+        final now = await pending;
+        expect(gateway.calls, [
+          'getState',
+          'acceptSession',
+          'declineSession',
+          'getState',
+        ]);
+        expect(gateway.log[2].whileStatus, 'invited');
+        // The game as it is now: joined, the partner's roll.
+        expect(now, isNotNull);
+        expect(now!.viewerId, snakesMe);
+        expect(now.session!.status, 'active');
+        expect(now.session!.currentTurnUserId, snakesPartner);
+        // Nothing was ended.
+        expect(gateway.game!.status, 'active');
+        expect(gateway.game!.currentTurn, snakesPartner);
+        // It marks nothing: its caller does.
+        expect(c.read(landed), 0);
+      },
+    );
+
+    test('a game already ended when the decline lands counts as done', () async {
+      // Their invitation; they cancel it between my read and my Not now.
+      gateway.game = const SnakesFacts.invited();
+      final c = container();
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          gateway.game = gateway.game!.copyWith(
+            status: 'abandoned',
+            currentTurn: null,
+          );
+        }
+      };
+      expect(await snakesDeclineWhile(c, 's1', status: 'invited'), isNull);
+      expect(gateway.calls, ['getState', 'declineSession']);
+      expect(gateway.game!.status, 'abandoned');
+    });
+
+    test('a refusal that is not STATE_CHANGED is a failure, as before', () async {
+      gateway.game = const SnakesFacts.invited();
+      final c = container();
+      final errors = <Object>[
+        snakesRefusal('FORBIDDEN'),
+        snakesRefusal('UNKNOWN'),
+        // The write guard's raw exception: the couple is paused or ended.
+        const PostgrestException(message: 'lifecycle:not_active', code: 'P0001'),
+      ];
+      expect(errors, isNotEmpty);
+      for (final error in errors) {
+        gateway.log.clear();
+        gateway.failNext('declineSession', error);
+        await expectLater(
+          snakesDeclineWhile(c, 's1', status: 'invited'),
+          throwsA(same(error)),
+        );
+        // No read after it: nothing is drawn.
+        expect(gateway.calls, ['getState', 'declineSession']);
+        expect(gateway.game!.status, 'invited');
+      }
+      expect(c.read(landed), 0);
+    });
+
+    test(
+      'STATE_CHANGED whose re-read fails is a failure: nothing is drawn from a read that was not made',
+      () async {
+        gateway.game = const SnakesFacts.invited(from: snakesMe);
+        final c = container();
+        // The partner joins as the decline is made, and the re-read fails.
+        gateway.onCall = (name) {
+          if (name == 'declineSession') {
+            gateway.game = gateway.game!.copyWith(
+              status: 'active',
+              currentTurn: snakesPartner,
+              startedAt: Duration.zero,
+            );
+            gateway.failNext('getState', Exception('offline'));
+          }
+        };
+        await expectLater(
+          snakesDeclineWhile(c, 's1', status: 'invited'),
+          throwsA(
+            isA<Exception>().having(
+              (error) => error is SnakesApiError,
+              'a refusal',
+              isFalse,
+            ),
+          ),
+        );
+        expect(gateway.calls, ['getState', 'declineSession', 'getState']);
+        expect(gateway.game!.status, 'active');
+        expect(c.read(landed), 0);
+
+        // The re-read answering FORBIDDEN is the first read's answer: no game.
+        gateway.log.clear();
+        gateway.game = const SnakesFacts.invited(from: snakesMe);
+        gateway.onCall = (name) {
+          if (name == 'declineSession') {
+            gateway.game = gateway.game!.copyWith(
+              status: 'active',
+              currentTurn: snakesPartner,
+              startedAt: Duration.zero,
+            );
+            gateway.failNext('getState', snakesRefusal('FORBIDDEN'));
+          }
+        };
+        final gone = await snakesDeclineWhile(c, 's1', status: 'invited');
+        expect(gone, isNotNull);
+        expect(gone!.session, isNull);
+        expect(gone.viewerId, snakesMe);
+        expect(gateway.calls, ['getState', 'declineSession', 'getState']);
+        expect(gateway.game!.status, 'active');
+      },
+    );
+  });
+
+  group('the decline, against the server', () {
+    late List<http.Request> requests;
+    late http.Response Function(http.Request request) answer;
+
+    http.Response reply(http.Request request, Object body, [int code = 200]) =>
+        http.Response(
+          jsonEncode(body),
+          code,
+          headers: {'content-type': 'application/json'},
+          request: request,
+        );
+
+    SnakesGateway served() {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-anon-key',
+        httpClient: MockClient((request) async {
+          requests.add(request);
+          return answer(request);
+        }),
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      addTearDown(client.dispose);
+      final made = ProviderContainer(
+        overrides: [snakesClientProvider.overrideWithValue(client)],
+      );
+      addTearDown(made.dispose);
+      return made.read(snakesGatewayProvider);
+    }
+
+    setUp(() => requests = []);
+
+    test(
+      'a server with snakes_end_session is asked once, with the session and the expected state',
+      () async {
+        final server = served();
+        answer = (request) => reply(request, {'ok': true, 'existing': false});
+        for (final status in ['invited', 'active']) {
+          requests.clear();
+          await server.declineSession('s1', whileStatus: status);
+          final request = requests.single;
+          expect(request.method, 'POST');
+          expect(request.url.path, '/rest/v1/rpc/snakes_end_session');
+          expect(jsonDecode(request.body), {
+            'p_session_id': 's1',
+            'p_expected_status': status,
+          });
+        }
+
+        // Already abandoned: one end is one end, and it is done.
+        requests.clear();
+        answer = (request) => reply(request, {'ok': true, 'existing': true});
+        await server.declineSession('s1', whileStatus: 'invited');
+        expect(requests.single.url.path, '/rest/v1/rpc/snakes_end_session');
+
+        // With no state, the old function, as before.
+        requests.clear();
+        answer = (request) => reply(request, {'ok': true, 'existing': false});
+        await server.declineSession('s1');
+        expect(requests.single.url.path, '/rest/v1/rpc/snakes_decline_session');
+        expect(jsonDecode(requests.single.body), {'p_session_id': 's1'});
+      },
+    );
+
+    test('STATE_CHANGED comes back as its code, asked once', () async {
+      final server = served();
+      // snakes_error's fallback: the code survives, the sentence is not shown.
+      answer =
+          (request) => reply(request, {
+            'code': 'STATE_CHANGED',
+            'error': true,
+            'message': 'Something went wrong. Please try again.',
+          });
+      await expectLater(
+        server.declineSession('s1', whileStatus: 'active'),
+        throwsA(
+          isA<SnakesApiError>().having(
+            (error) => error.code,
+            'code',
+            'STATE_CHANGED',
+          ),
+        ),
+      );
+      expect(requests, hasLength(1));
+      expect(requests.single.url.path, '/rest/v1/rpc/snakes_end_session');
+    });
+
+    test('the write guard\'s raw exception is thrown as it came, asked once', () async {
+      final server = served();
+      answer =
+          (request) => reply(request, {
+            'code': 'P0001',
+            'message': 'lifecycle:not_active',
+            'details': null,
+            'hint': null,
+          }, 400);
+      await expectLater(
+        server.declineSession('s1', whileStatus: 'invited'),
+        throwsA(
+          isA<PostgrestException>().having(
+            (error) => error.message,
+            'message',
+            'lifecycle:not_active',
+          ),
+        ),
+      );
+      expect(requests, hasLength(1));
+    });
   });
 
   group('the standing', () {

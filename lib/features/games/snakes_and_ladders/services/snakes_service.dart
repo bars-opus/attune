@@ -9,7 +9,11 @@ abstract class SnakesGateway {
   });
 
   Future<void> acceptSession(String sessionId);
-  Future<void> declineSession(String sessionId);
+
+  /// Ends an invitation or a game for the couple. With [whileStatus]
+  /// ('invited' or 'active') the server ends it only while it is in that state,
+  /// and otherwise refuses with the code STATE_CHANGED.
+  Future<void> declineSession(String sessionId, {String? whileStatus});
 
   /// The server's whole reply: the roll, both positions after it, whose
   /// turn it now is and who reached 100.
@@ -68,8 +72,25 @@ class SnakesService implements SnakesGateway {
     );
   }
 
+  /// With [whileStatus]: `snakes_end_session`, which ends the game under its
+  /// row lock only while it is still in that state. An already abandoned
+  /// game answers `existing: true`, which is done.
   @override
-  Future<void> declineSession(String sessionId) async {
+  Future<void> declineSession(String sessionId, {String? whileStatus}) async {
+    if (whileStatus != null) {
+      _unwrap(
+        await _supabase
+            .rpc(
+              'snakes_end_session',
+              params: {
+                'p_session_id': sessionId,
+                'p_expected_status': whileStatus,
+              },
+            )
+            .timeout(_timeout),
+      );
+      return;
+    }
     _unwrap(
       await _supabase
           .rpc('snakes_decline_session', params: {'p_session_id': sessionId})

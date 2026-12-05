@@ -1665,6 +1665,42 @@ void main() {
     expect(find.text(SnakesStrings.endedTitle), findsOneWidget);
   });
 
+  // Review Focus 16. Control: answered on a game still in play, the game is
+  // ended (the test above, and 'End game reads, ends the game …').
+  testWidgets('End game sent as the partner\'s winning roll lands: the last '
+      'move, then the result; nothing ended', (tester) async {
+    await pump(tester, game: theirNearHome, settle: false);
+    await askToLeave(tester);
+    // The check read finds the game in play; Ama's winning roll reaches the
+    // server as the end is made, before the server takes it. No event has
+    // reached this phone.
+    gateway.onCall = (name) {
+      if (name == 'declineSession') partnerRolls(3);
+    };
+    await confirmEnd(tester);
+    var moveBeforeResult = false;
+    var result = false;
+    for (var frame = 0; frame < 30 && !result; frame++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      if (find.byType(SnakesResultScreen).evaluate().isNotEmpty) {
+        result = true;
+        moveBeforeResult = count('roll') == 1;
+      }
+    }
+    expect(result, isTrue);
+    expect(moveBeforeResult, isTrue, reason: 'the last move, then the result');
+    await tester.pumpAndSettle();
+    // The check, the end (refused: STATE_CHANGED), the game read again.
+    expect(gateway.calls, ['getState', 'getState', 'declineSession', 'getState']);
+    expect(gateway.log[2].whileStatus, 'active');
+    expect(count('roll'), 1, reason: 'the last move was shown');
+    expect(find.byType(SnakesResultScreen), findsOneWidget);
+    expect(find.text(SnakesStrings.headlineTheirs('Ama')), findsOneWidget);
+    expect(find.text(GameStrings.notThrough), findsNothing);
+    expect(now().status, 'completed');
+    expect(now().winner, snakesPartner);
+  });
+
   testWidgets('End game whose check read fails is said on the board, and '
       'nothing was ended', (tester) async {
     await pump(tester, game: myTurn);

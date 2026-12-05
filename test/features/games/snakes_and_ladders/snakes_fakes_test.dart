@@ -293,6 +293,90 @@ void main() {
     },
   );
 
+  // 20261201100040 (snakes_end_session), against Task 3's matrix
+  // (supabase/tests/snakes_word_hunt_rules_contracts.sql, block 1).
+  test('the fake\'s guarded decline answers as the server\'s does', () async {
+    final gateway = FakeSnakesGateway(game: null);
+    SnakesFacts facts(String id, String status) => switch (status) {
+      'invited' => SnakesFacts.invited(sessionId: id),
+      'active' => SnakesFacts(sessionId: id).after([3]),
+      'completed' => SnakesFacts(sessionId: id, positionB: 97).after([3]),
+      _ => SnakesFacts(sessionId: id, status: 'abandoned', currentTurn: null),
+    };
+    const cases = [
+      ('invited', 'invited', 'ended'),
+      ('active', 'invited', 'STATE_CHANGED'),
+      ('completed', 'invited', 'STATE_CHANGED'),
+      ('abandoned', 'invited', 'already'),
+      ('invited', 'active', 'STATE_CHANGED'),
+      ('active', 'active', 'ended'),
+      ('completed', 'active', 'STATE_CHANGED'),
+      ('abandoned', 'active', 'already'),
+    ];
+    expect(cases, hasLength(8));
+    var ran = 0;
+    for (final (real, expected, want) in cases) {
+      final id = 'm-$real-$expected';
+      gateway.game = facts(id, real);
+      final before = gateway.games[id]!;
+      // The fixtures' positive controls.
+      if (real == 'active') expect(before.currentTurn, isNotNull);
+      if (real == 'completed') expect(before.winner, snakesMe);
+      final code = await refusal(
+        () => gateway.declineSession(id, whileStatus: expected),
+      );
+      final after = gateway.games[id]!;
+      final why = 'real $real, expected $expected';
+      switch (want) {
+        case 'ended':
+          expect(code, isNull, reason: why);
+          expect(after.status, 'abandoned', reason: why);
+          expect(after.currentTurn, isNull, reason: why);
+          expect(after.winner, before.winner, reason: why);
+          expect(after.rolls, before.rolls, reason: why);
+        case 'already':
+          expect(code, isNull, reason: why);
+          expect(after, same(before), reason: '$why: written again');
+        default:
+          expect(code, want, reason: why);
+          expect(after, same(before), reason: '$why: the refusal wrote');
+      }
+      expect(gateway.log.last.name, 'declineSession');
+      expect(gateway.log.last.whileStatus, expected);
+      ran++;
+    }
+    expect(ran, 8);
+
+    // The checks before the matrix, in the server's order: UNAUTHORIZED,
+    // INVALID_INPUT, NOT_FOUND, FORBIDDEN.
+    gateway.game = facts('o1', 'active');
+    gateway.signedIn = null;
+    expect(
+      await refusal(() => gateway.declineSession('nope', whileStatus: 'x')),
+      'UNAUTHORIZED',
+    );
+    gateway.signedIn = 'stranger';
+    expect(
+      await refusal(() => gateway.declineSession('nope', whileStatus: 'x')),
+      'INVALID_INPUT',
+    );
+    expect(
+      await refusal(
+        () => gateway.declineSession('o1', whileStatus: 'completed'),
+      ),
+      'INVALID_INPUT',
+    );
+    expect(
+      await refusal(() => gateway.declineSession('nope', whileStatus: 'active')),
+      'NOT_FOUND',
+    );
+    expect(
+      await refusal(() => gateway.declineSession('o1', whileStatus: 'active')),
+      'FORBIDDEN',
+    );
+    expect(gateway.games['o1']!.status, 'active');
+  });
+
   // final:352-439, one case per check, each set up so that the NEXT check
   // would also refuse: the earlier code wins.
   test('a roll is refused in the server\'s order', () async {

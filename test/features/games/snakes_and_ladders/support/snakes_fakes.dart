@@ -382,6 +382,7 @@ typedef SnakesGatewayCall =
       String? idempotencyKey,
       int? round,
       String? caller,
+      String? whileStatus,
     });
 
 /// The server, and the account the phone is signed in as.
@@ -545,6 +546,7 @@ class FakeSnakesGateway implements SnakesGateway {
     String? relationshipId,
     String? idempotencyKey,
     int? round,
+    String? whileStatus,
   }) async {
     final caller = signedIn;
     log.add((
@@ -554,6 +556,7 @@ class FakeSnakesGateway implements SnakesGateway {
       idempotencyKey: idempotencyKey,
       round: round,
       caller: caller,
+      whileStatus: whileStatus,
     ));
     final failure = _failures.remove(name);
     final held = _holds.remove(name);
@@ -766,12 +769,37 @@ class FakeSnakesGateway implements SnakesGateway {
         );
       });
 
-  /// `snakes_decline_session` (`rpcs:253-292`): UNAUTHORIZED; NOT_FOUND;
-  /// FORBIDDEN; already over is success; else abandoned with no turn --
-  /// WHATEVER the status was, for either member. It checks no status.
+  /// With no [whileStatus]: `snakes_decline_session` (`rpcs:253-292`):
+  /// UNAUTHORIZED; NOT_FOUND; FORBIDDEN; already over is success; else
+  /// abandoned with no turn -- WHATEVER the status was, for either member.
+  /// It checks no status.
+  ///
+  /// With one: `snakes_end_session` (`20261201100040`), in its order:
+  /// UNAUTHORIZED; not 'invited' or 'active' INVALID_INPUT; NOT_FOUND;
+  /// FORBIDDEN; abandoned is success (`existing: true`), unchanged; a
+  /// status other than [whileStatus] (completed included) STATE_CHANGED,
+  /// unchanged; else abandoned with no turn. Recorded as `declineSession`
+  /// either way, with [whileStatus]. Not modelled: abandon_reason and
+  /// abandoned_at (no read sends them), and the write guard's raw
+  /// exception for a couple paused or ended (use [failNext]).
   @override
-  Future<void> declineSession(String sessionId) =>
-      _call('declineSession', sessionId: sessionId, (caller) {
+  Future<void> declineSession(String sessionId, {String? whileStatus}) =>
+      _call('declineSession', sessionId: sessionId, whileStatus: whileStatus, (
+        caller,
+      ) {
+        if (whileStatus != null) {
+          if (caller == null) throw snakesRefusal('UNAUTHORIZED');
+          if (whileStatus != 'invited' && whileStatus != 'active') {
+            throw snakesRefusal('INVALID_INPUT');
+          }
+          final held = _member(caller, sessionId);
+          if (held.status == 'abandoned') return;
+          if (held.status != whileStatus) {
+            throw snakesRefusal('STATE_CHANGED');
+          }
+          _put(held.copyWith(status: 'abandoned', currentTurn: null));
+          return;
+        }
         final held = _member(caller, sessionId);
         if (held.isOver) return;
         _put(held.copyWith(status: 'abandoned', currentTurn: null));

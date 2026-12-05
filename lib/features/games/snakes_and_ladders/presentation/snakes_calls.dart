@@ -417,13 +417,16 @@ Future<SnakesRollOutcome> rollSnakesDie(
 
 /// Ends [sessionId] -- but only after reading, inside this call, that its
 /// status is still [status] ('invited' or 'active'). Null: the decline was
-/// sent and worked. A reading: the game as just read, which was not
-/// [status] (or was not found): nothing was sent. Throws what the read or
-/// the decline threw.
+/// sent and worked (or the game was already ended). A reading: the game as
+/// just read, which was not [status] (or was not found): nothing was sent;
+/// or the server refused the decline with STATE_CHANGED and this is the
+/// game read again. Throws what a read or the decline threw.
 ///
-/// The server's decline abandons a game in any state, so a decline sent
-/// from a stale screen would end a game in progress. What only the server
-/// can close: the partner's Join landing inside this one round trip.
+/// The read keeps a stale screen from sending anything. What only the
+/// server could close -- the partner's Join or winning roll landing between
+/// this read and the write -- is closed by the write itself: it carries
+/// [status], and the server ends the game under its row lock only while it
+/// is still in that state.
 ///
 /// It calls snakesWriteLanded for nothing: its callers do.
 Future<SnakesReading?> snakesDeclineWhile(
@@ -436,20 +439,30 @@ Future<SnakesReading?> snakesDeclineWhile(
     'A decline is drawn for an invitation or a game in play, not $status.',
   );
   final gateway = container.read(snakesGatewayProvider);
-  final viewer = container.read(snakesSignedInNowProvider)() ?? '';
-  final SnakesSession session;
-  try {
-    session = await gateway.getState(sessionId);
-  } on SnakesApiError catch (error) {
-    if (error.code == 'NOT_FOUND' || error.code == 'FORBIDDEN') {
-      return SnakesReading(session: null, viewerId: viewer);
+  // The game as the server holds it now; who asked is asked at each read.
+  Future<SnakesReading> readNow() async {
+    final viewer = container.read(snakesSignedInNowProvider)() ?? '';
+    try {
+      final session = await gateway.getState(sessionId);
+      return SnakesReading(session: session, viewerId: viewer);
+    } on SnakesApiError catch (error) {
+      if (error.code == 'NOT_FOUND' || error.code == 'FORBIDDEN') {
+        return SnakesReading(session: null, viewerId: viewer);
+      }
+      rethrow;
     }
-    rethrow;
   }
-  if (session.status != status) {
-    return SnakesReading(session: session, viewerId: viewer);
+
+  final checked = await readNow();
+  if (checked.session?.status != status) return checked;
+  try {
+    await gateway.declineSession(sessionId, whileStatus: status);
+  } on SnakesApiError catch (error) {
+    // The game moved on between the read and the write: news, not a
+    // failure. Drawn as it now is.
+    if (error.code != 'STATE_CHANGED') rethrow;
+    return readNow();
   }
-  await gateway.declineSession(sessionId);
   return null;
 }
 

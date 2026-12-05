@@ -673,6 +673,64 @@ void main() {
       expect(gateway.count('declineSession'), 1);
       expect(find.text(snakesHostOpener), findsOneWidget);
     });
+
+    testWidgets('Cancel invitation sent as the partner joins: the board, their '
+        'roll, and nothing ended', (tester) async {
+      await pump(tester, game: mine, fromAPage: true);
+      expect(gateway.calls, ['getState']);
+      // The check read says invited; the partner's Join and roll land as
+      // the decline is made, before the server takes it.
+      gateway.onCall = (name) {
+        if (name == 'declineSession') gateway.game = joinedAndRolled;
+      };
+
+      await tester.tap(find.text(SnakesStrings.cancelInvitation));
+      await tester.pumpAndSettle();
+      // The check, the decline (refused: STATE_CHANGED), the game read again.
+      expect(gateway.calls, ['getState', 'getState', 'declineSession', 'getState']);
+      expect(gateway.log[2].whileStatus, 'invited');
+      expect(gateway.games['s1']!.status, 'active');
+      // The game as it now is: in play, the partner's roll, the die mine.
+      expect(find.text(playStep), findsOneWidget);
+      expect(find.byType(SnakesInvitationScreen), findsNothing);
+      final held =
+          snakesHostContainer(tester).read(snakesReadingProvider('s1')).value!;
+      expect(held.session!.status, 'active');
+      expect(held.session!.turns, hasLength(1));
+      expect(snakesCanRoll(held), isTrue);
+      // No failure line, and it did not leave.
+      expect(find.text(notThrough), findsNothing);
+      expect(find.text(snakesHostOpener), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Not now sent as the inviter cancels: it ended before it was '
+        'played, and no failure line', (tester) async {
+      await pump(tester);
+      expect(gateway.calls, ['getState']);
+      // The check read says invited; their Cancel lands as Not now is made.
+      gateway.onCall = (name) {
+        if (name == 'declineSession') {
+          gateway.game = theirs.copyWith(status: 'abandoned');
+        }
+      };
+
+      await tester.tap(find.text(SnakesStrings.notNow));
+      await tester.pumpAndSettle();
+      // Already ended is done: nowhere to go back to, so it is read again.
+      expect(gateway.calls, ['getState', 'getState', 'declineSession', 'getState']);
+      expect(gateway.log[2].whileStatus, 'invited');
+      expect(find.text(endedStep), findsOneWidget);
+      expect(find.text(notThrough), findsNothing);
+      expect(find.text(joinFailed), findsNothing);
+      expect(tester.takeException(), isNull);
+      // The positive control of "no failure line": a refused Not now says it.
+      await repump(tester);
+      gateway.failNext('declineSession', snakesRefusal('FORBIDDEN'));
+      await tester.tap(find.text(SnakesStrings.notNow));
+      await tester.pumpAndSettle();
+      expect(find.text(notThrough), findsOneWidget);
+    });
   });
 
   group('one write at a time', () {
