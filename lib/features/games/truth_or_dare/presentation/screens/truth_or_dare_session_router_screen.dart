@@ -525,9 +525,6 @@ class _TruthOrDareSessionRouterScreenState
   Map<String, dynamic> _buildMostInterestingPick(
     List<TruthOrDareRound> rounds,
   ) => const TruthOrDareScoringService().mostInterestingPick(rounds);
-
-  String? _roundAnswer(TruthOrDareRound round) =>
-      const TruthOrDareScoringService().roundAnswer(round);
 }
 
 class _WaitingForRevealScreen extends StatelessWidget {

@@ -47,17 +47,6 @@ final partnerNameProvider = FutureProvider<String?>((ref) async {
       .getPartnerName(relationshipId, userId);
 });
 
-final activeThirtySixJourneyProvider =
-    FutureProvider<ThirtySixQuestionJourney?>((ref) async {
-      final relationshipId = await ref.read(
-        currentRelationshipIdProvider.future,
-      );
-      if (relationshipId == null) return null;
-      return ref
-          .read(thirtySixQuestionRepositoryProvider)
-          .getActiveJourney(relationshipId);
-    });
-
 final thirtySixJourneysProvider =
     FutureProvider<List<ThirtySixQuestionJourney>>((ref) async {
       final supabase = ref.read(supabaseClientProvider);
@@ -115,7 +104,6 @@ final inviteToChapterProvider = FutureProvider.family<
         locale: locale,
       );
 
-  ref.invalidate(activeThirtySixJourneyProvider);
   ref.invalidate(journeyChaptersProvider(params.journeyId));
   return chapter;
 });
@@ -136,56 +124,4 @@ final acceptChapterInvitationProvider =
         ref.invalidate(journeyChaptersProvider(chapter.journeyId));
       }
       return chapter;
-    });
-
-final chapterReflectionProvider = FutureProvider.family<
-  Map<String, dynamic>?,
-  ({String journeyId, int chapter})
->((ref, params) {
-  return ref
-      .read(thirtySixQuestionRepositoryProvider)
-      .getChapterReflection(
-        journeyId: params.journeyId,
-        chapter: params.chapter,
-      );
-});
-
-final journeyReflectionProvider =
-    FutureProvider.family<Map<String, dynamic>, String>((ref, journeyId) {
-      return ref
-          .read(thirtySixQuestionRepositoryProvider)
-          .getJourneyReflection(journeyId: journeyId);
-    });
-
-final generateChapterReflectionProvider = FutureProvider.family<
-  Map<String, dynamic>,
-  ({String journeyId, int chapter})
->((ref, params) {
-  return ref
-      .read(thirtySixQuestionRepositoryProvider)
-      .generateChapterReflection(
-        journeyId: params.journeyId,
-        chapter: params.chapter,
-      );
-});
-
-final generateJourneyReflectionProvider =
-    FutureProvider.family<Map<String, dynamic>, String>((ref, journeyId) {
-      return ref
-          .read(thirtySixQuestionRepositoryProvider)
-          .generateJourneyReflection(journeyId: journeyId);
-    });
-
-final isChapterActiveProvider =
-    FutureProvider.family<bool, ({String journeyId, int chapter})>((
-      ref,
-      params,
-    ) async {
-      final chapter = await ref
-          .read(thirtySixQuestionRepositoryProvider)
-          .getActiveChapterForJourney(
-            journeyId: params.journeyId,
-            chapter: params.chapter,
-          );
-      return chapter != null;
     });

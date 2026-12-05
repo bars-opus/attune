@@ -1,5 +1,7 @@
 # ATTUNE — WORD HUNT SPECIFICATION
 
+> **The screens described here were replaced in November 2026.** The server contract in this document stands. For the screens, the words and the rules of play as built, see `docs/superpowers/plans/2026-11-27-games-platform-phase-4a-word-hunt.md`
+
 **Status:** Implemented 2026-09-08. Not production-cleared — awaiting an
 external review pass and device QA. Audit:
 `docs/reviews/WORD_HUNT_CHECKLIST.md`.

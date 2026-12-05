@@ -57,25 +57,6 @@ final relationshipMembersProvider =
       return repository.getRelationshipMembers(relationshipId);
     });
 
-final partnerIdProvider = FutureProvider.family<String, String>((
-  ref,
-  sessionId,
-) async {
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) throw Exception('Not authenticated');
-
-  final session =
-      await ref
-          .read(supabaseClientProvider)
-          .from('game_sessions')
-          .select('relationship_id')
-          .eq('id', sessionId)
-          .single();
-
-  final repository = ref.read(truthOrDareRepositoryProvider);
-  return repository.getPartnerId(session['relationship_id'] as String, userId);
-});
-
 final createTruthOrDareSessionProvider =
     FutureProvider.family<GameSession, ({String relationshipId, String tone})>((
       ref,
@@ -192,12 +173,6 @@ final reportCustomTruthOrDareQuestionProvider =
       final repository = ref.read(truthOrDareRepositoryProvider);
       await repository.reportCustomQuestion(params.id, params.reason);
     });
-
-// Select random type
-final randomTypeProvider = Provider<String>((ref) {
-  final repository = ref.read(truthOrDareRepositoryProvider);
-  return repository.selectRandomType();
-});
 
 // Select question for round
 final selectQuestionForRoundProvider = FutureProvider.family<

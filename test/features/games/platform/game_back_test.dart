@@ -762,9 +762,4 @@ const List<({String file, String line, String reason})> _allowedPops = [
     line: 'Navigator.pop(context)',
     reason: 'the history page, pushed from the landing page, goes back to it',
   ),
-  (
-    file: 'thirty_six_journey_history_screen.dart',
-    line: 'Navigator.pop(context)',
-    reason: 'an old 36 Questions page no push opens (Task 19 removes it)',
-  ),
 ];

@@ -25,19 +25,21 @@ stale is the game list and the roadmap.
 
 | Game | Status | Note |
 |---|---|---|
-| This or That | shipped | Specced here in full (§6) |
-| Truth or Dare | shipped | §7 |
-| 36 Questions | shipped | §8; built as a three-chapter *journey*, see `CONTEXT.md` |
-| Mirror | **shipped** | §13 lists it as deferred. It is not. |
-| Sliding Scale | **shipped** | §13 lists it as deferred. It is not. |
-| Scenario | **shipped** | Not mentioned anywhere in this document |
-| Love Map | **shipped** | Not mentioned anywhere in this document |
-| Paint Ball | **shipped** | Not mentioned; Arcade tier, no disclosure |
-| Snakes and Ladders | **shipped** | Not mentioned; Arcade tier |
-| Word Hunt | **shipped** | Not mentioned; Arcade tier |
+| This or That | launch, on the games shell | Specced here in full (§6) |
+| Truth or Dare | launch, on the games shell | §7 |
+| 36 Questions | launch, on the games shell | §8; built as a three-chapter *journey*, see `CONTEXT.md` |
+| Mirror | coming soon: listed, not startable; a game in progress still opens | §13 lists it as deferred. It is not. |
+| Sliding Scale | coming soon: listed, not startable; a game in progress still opens | §13 lists it as deferred. It is not. |
+| Scenario | coming soon: listed, not startable; a game in progress still opens | Not mentioned anywhere in this document |
+| Love Map | coming soon: listed, not startable; a game in progress still opens | Not mentioned anywhere in this document |
+| Paint Ball | coming soon: listed, not startable; a game in progress still opens | Not mentioned; Arcade tier, no disclosure |
+| Snakes and Ladders | launch, on the games shell | Not mentioned; Arcade tier |
+| Word Hunt | launch, on the games shell | Not mentioned; Arcade tier |
 | Dots and Boxes | prototype | Pass-and-play, quarantined in the catalogue |
 | Constellation | prototype | Pass-and-play, quarantined in the catalogue |
 | Never Have I Ever | listed, unbuilt | Shows as "coming soon"; no route |
+
+The launch games are specified by the platform design (`docs/superpowers/specs/2026-11-19-games-platform-design.md`) and the phase plans under `docs/superpowers/plans/`; where this document and those differ, those are right.
 
 **The Arcade tier is not described here at all.** Paint Ball, Snakes and
 Ladders and Word Hunt ask nothing of the player and produce no disclosure

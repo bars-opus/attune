@@ -146,7 +146,6 @@ class SnakesSession {
   bool get isActive => status == 'active';
   bool get isInvited => status == 'invited';
   bool get isFinished => status == 'completed';
-  bool isInitiator(String? userId) => userId != null && initiatorId == userId;
   bool isMyTurn(String? userId) =>
       userId != null && currentTurnUserId == userId;
 
@@ -156,21 +155,6 @@ class SnakesSession {
 
   /// The turn a returning player has not watched yet, if any.
   SnakesTurn? get lastTurn => turns.isEmpty ? null : turns.last;
-
-  SnakesSession copyWith({int? positionA, int? positionB}) => SnakesSession(
-    sessionId: sessionId,
-    initiatorId: initiatorId,
-    status: status,
-    userA: userA,
-    userB: userB,
-    positionA: positionA ?? this.positionA,
-    positionB: positionB ?? this.positionB,
-    currentRound: currentRound,
-    currentTurnUserId: currentTurnUserId,
-    winnerUserId: winnerUserId,
-    board: board,
-    turns: turns,
-  );
 
   factory SnakesSession.fromJson(Map<String, dynamic> json) => SnakesSession(
     sessionId: '${json['session_id'] ?? ''}',
