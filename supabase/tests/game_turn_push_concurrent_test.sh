@@ -51,6 +51,12 @@
 #          called while the session is held give up with 55P03 after about
 #          their lock_timeout, and the caller's own lock_timeout is what it
 #          was afterwards.
+#  Case I: the result seen (20261201100070) while the session is held past
+#          the valve: game_result_seen, called by the recipient as the phone
+#          calls it, fails with 55P03 after about its lock_timeout and the
+#          'ended' row stays pending (the push is sent). A row already
+#          claimed by the worker ('processing') is not touched by the call;
+#          the same row pending again is cancelled by it (the control).
 #
 # A wait that must stay short (inside push code, under its lock_timeout) is
 # released by a gate: a connection holding an advisory lock that the paused
@@ -487,5 +493,55 @@ SQL
 if [ "$VERBOSE" = 1 ]; then echo "$H_OUT" | grep "NOTICE:  H:" || true; fi
 still_asleep h_holder || fail "case H: push code waited for the holder"
 wait $HH || fail "case H: the holder errored"
+
+# ---- Case I: the result seen while the session is held; a claimed row.
+read -r SES RND <<<"$(tod_fresh 0)"
+owner_as i_end "$A" "UPDATE public.game_sessions SET status = 'completed', completed_at = now() WHERE id = '$SES';" >/dev/null
+[ "$(pending "$SES" "$B")" = "1" ] || fail "case I: the end left $(pending "$SES" "$B") pending pushes for b, expected one"
+I_ROW=$(q "SELECT id FROM public.scheduled_notifications WHERE status = 'pending' AND metadata->>'type' = 'game_turn' AND metadata->>'kind' = 'ended' AND metadata->>'session_id' = '$SES' AND user_id = '$B'")
+[ -n "$I_ROW" ] || fail "case I: no ended row is pending for b"
+PGAPPNAME=i_holder psql -X -q -t -A -d "$DB" -v ON_ERROR_STOP=1 >"$OUT/i_holder" 2>&1 <<SQL & HI=$!
+BEGIN;
+SELECT 1 FROM public.game_sessions WHERE id = '$SES' FOR UPDATE;
+SELECT pg_sleep(3);
+COMMIT;
+SQL
+wait_for i_holder asleep || fail "case I: the holder never got under way"
+I_OUT=$(player i_seen "$B" "DO \$\$
+DECLARE
+  t0 timestamptz := clock_timestamp();
+  v_ms int;
+  v_state text;
+BEGIN
+  BEGIN
+    PERFORM public.game_result_seen('$SES');
+  EXCEPTION WHEN OTHERS THEN v_state := SQLSTATE;
+  END;
+  v_ms := extract(epoch FROM clock_timestamp() - t0) * 1000;
+  RAISE NOTICE 'I: result seen % after % ms', v_state, v_ms;
+  IF v_state IS DISTINCT FROM '55P03' THEN
+    RAISE EXCEPTION 'case I: the report did not give up with lock_not_available (%)', v_state;
+  END IF;
+  IF v_ms NOT BETWEEN 150 AND 700 THEN
+    RAISE EXCEPTION 'case I: the report waited % ms, not about its lock_timeout', v_ms;
+  END IF;
+END \$\$;" 2>&1) || fail "case I: $I_OUT"
+if [ "$VERBOSE" = 1 ]; then echo "$I_OUT" | grep "NOTICE:  I:" || true; fi
+still_asleep i_holder || fail "case I: the report waited for the holder"
+[ "$(q "SELECT status FROM public.scheduled_notifications WHERE id = '$I_ROW'")" = "pending" ] \
+  || fail "case I: a report that gave up still changed b's ended row"
+wait $HI || fail "case I: the holder errored"
+# Claimed by the worker: the report leaves it to the worker.
+q "UPDATE public.scheduled_notifications SET status = 'processing' WHERE id = '$I_ROW'" >/dev/null
+player i_seen "$B" "SELECT public.game_result_seen('$SES');" >"$OUT/i_seen" 2>&1 || fail "case I: the report on a claimed row failed"
+[ "$(q "SELECT status FROM public.scheduled_notifications WHERE id = '$I_ROW'")" = "processing" ] \
+  || fail "case I: the report touched a row the worker had claimed"
+# The control: the same row pending again is cancelled by the same report.
+q "UPDATE public.scheduled_notifications SET status = 'pending' WHERE id = '$I_ROW'" >/dev/null
+player i_seen "$B" "SELECT public.game_result_seen('$SES');" >"$OUT/i_seen" 2>&1 || fail "case I: the control report failed"
+[ "$(q "SELECT status FROM public.scheduled_notifications WHERE id = '$I_ROW'")" = "cancelled" ] \
+  || fail "case I (control): b's report did not cancel b's pending ended row"
+clean_out "case I"
+clear_out
 
 echo "game_turn_push_concurrent: PASS"

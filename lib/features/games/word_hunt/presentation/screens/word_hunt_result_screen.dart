@@ -151,6 +151,9 @@ class _WordHuntResultScreenState extends ConsumerState<WordHuntResultScreen>
       onBackToGames: () => backToGames(context),
       busy: _again.quiet,
       witness: widget.witness,
+      // The finished hunt's own id, never Play again's new one; only once
+      // the server reads it completed.
+      sessionId: session.status == 'completed' ? session.sessionId : null,
       summary: _Summary(
         session: session,
         partnerName: widget.partnerName,

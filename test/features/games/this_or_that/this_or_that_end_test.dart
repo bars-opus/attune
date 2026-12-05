@@ -5,6 +5,7 @@ import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
@@ -504,6 +505,7 @@ void main() {
       String userId = 'user-a',
       String? partnerName = 'Ama',
       ThisOrThatSession? Function()? sessionNow,
+      List<Override> more = const [],
     }) async {
       useSurface(tester, phone);
       await tester.pumpWidget(
@@ -530,7 +532,8 @@ void main() {
             userId: userId,
             partnerName: partnerName,
             sessionNow: sessionNow,
-          ),
+          ) +
+              more,
           routes: [
             GoRoute(
               path: '/router-under-test',
@@ -568,6 +571,30 @@ void main() {
       expect(find.byType(EndScreen), findsOneWidget);
       expect(find.text('You matched on 7 of 10.'), findsOneWidget);
       expect(find.text('You & Ama'), findsOneWidget);
+    });
+
+    testWidgets('a finished game tells the server its result is on screen, '
+        'for its own session; a game in play tells it nothing', (tester) async {
+      final seen = <String>[];
+      final record = gameResultSeenProvider.overrideWithValue((sessionId) {
+        seen.add(sessionId);
+        return Future<void>.value();
+      });
+
+      // The control: the last reveal of a game still in play.
+      await pumpRouter(
+        tester,
+        thisOrThatSession(tone: 'playful', status: 'active', currentRound: 10),
+        more: [record],
+      );
+      expect(find.byType(EndScreen), findsNothing);
+      expect(seen, isEmpty);
+
+      await tester.pumpWidget(const SizedBox());
+      await pumpRouter(tester, finished, more: [record]);
+
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(seen, ['s1']);
     });
 
     testWidgets('a finished game opened later is silent; played to its end '

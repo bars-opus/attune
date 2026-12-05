@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/game_test_support.dart';
@@ -353,6 +358,288 @@ void main() {
       // Taking too early spends nothing: the end still celebrates.
       playing.note(finished: true);
       expect(playing.takeCelebration(), isTrue);
+    });
+  });
+
+  group('the result seen', () {
+    /// What the screen told the server, in order, and the scheduler's phase
+    /// at each call.
+    late List<String> seen;
+    late List<SchedulerPhase> phases;
+
+    setUp(() {
+      seen = [];
+      phases = [];
+    });
+
+    Override recording({Future<void> Function(String)? answer}) =>
+        gameResultSeenProvider.overrideWithValue((sessionId) {
+          seen.add(sessionId);
+          phases.add(SchedulerBinding.instance.schedulerPhase);
+          return answer?.call(sessionId) ?? Future<void>.value();
+        });
+
+    Widget screen({String? sessionId, GameEndWitness? witness, Key? key}) =>
+        GameCompleteScreen(
+          key: key,
+          theme: theme,
+          headline: 'This or That',
+          word: 'COMPLETE',
+          onBackToGames: () {},
+          sessionId: sessionId,
+          witness: witness,
+        );
+
+    Future<void> pumpSeen(
+      WidgetTester tester,
+      Widget child, {
+      List<Override> overrides = const [],
+    }) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameHost(
+          child,
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          overrides: overrides,
+        ),
+      );
+      await tester.pump();
+    }
+
+    /// The app leaves the foreground, and comes back.
+    void lifecycle(WidgetTester tester, AppLifecycleState state) =>
+        tester.binding.handleAppLifecycleStateChanged(state);
+
+    testWidgets('reported once, after the first frame, and not on a rebuild', (
+      tester,
+    ) async {
+      await pumpSeen(
+        tester,
+        screen(sessionId: 's-done'),
+        overrides: [recording()],
+      );
+
+      expect(seen, ['s-done']);
+      expect(phases, [SchedulerPhase.postFrameCallbacks]);
+
+      // A rebuild with new content is not a second report.
+      await tester.pumpWidget(
+        gameHost(
+          screen(sessionId: 's-done'),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          overrides: [recording()],
+        ),
+      );
+      await tester.pump();
+      // And neither is the app coming back to the foreground.
+      lifecycle(tester, AppLifecycleState.inactive);
+      lifecycle(tester, AppLifecycleState.resumed);
+      await tester.pump();
+
+      expect(seen, ['s-done']);
+    });
+
+    testWidgets('with no session nothing is reported', (tester) async {
+      // The control is the test above, where the same screen reports.
+      await pumpSeen(tester, screen(), overrides: [recording()]);
+      lifecycle(tester, AppLifecycleState.inactive);
+      lifecycle(tester, AppLifecycleState.resumed);
+      await tester.pump();
+
+      expect(find.text('Back to games'), findsOneWidget);
+      expect(seen, isEmpty);
+    });
+
+    testWidgets('a session that arrives later is reported once, when it '
+        'does', (tester) async {
+      final key = GlobalKey();
+      await pumpSeen(tester, screen(key: key), overrides: [recording()]);
+      expect(seen, isEmpty);
+
+      await tester.pumpWidget(
+        gameHost(
+          screen(key: key, sessionId: 's-closed'),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          overrides: [recording()],
+        ),
+      );
+      await tester.pump();
+      expect(seen, ['s-closed']);
+
+      // Drawn again with the same session: nothing more.
+      await tester.pumpWidget(
+        gameHost(
+          screen(key: key, sessionId: 's-closed'),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+          overrides: [recording()],
+        ),
+      );
+      await tester.pump();
+      expect(seen, ['s-closed']);
+    });
+
+    testWidgets('covered when it arrives, it is reported only once it is in '
+        'front', (tester) async {
+      final navigator = GlobalKey<NavigatorState>();
+      await pumpSeen(
+        tester,
+        Navigator(
+          key: navigator,
+          onGenerateInitialRoutes:
+              (_, __) => [
+                MaterialPageRoute<void>(
+                  builder: (_) => screen(sessionId: 's-under'),
+                ),
+                MaterialPageRoute<void>(
+                  builder: (_) => const Scaffold(body: Text('over it')),
+                ),
+              ],
+        ),
+        overrides: [recording()],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('over it'), findsOneWidget);
+      // Built, under the page over it: the report waits for it.
+      expect(
+        find.byType(GameCompleteScreen, skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(seen, isEmpty);
+
+      navigator.currentState!.pop();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Back to games'), findsOneWidget);
+      expect(seen, ['s-under']);
+    });
+
+    testWidgets('with the app in the background, it is reported only when '
+        'the app comes back', (tester) async {
+      lifecycle(tester, AppLifecycleState.inactive);
+      addTearDown(() => lifecycle(tester, AppLifecycleState.resumed));
+      await pumpSeen(
+        tester,
+        screen(sessionId: 's-away'),
+        overrides: [recording()],
+      );
+      expect(find.text('Back to games'), findsOneWidget);
+      expect(seen, isEmpty);
+
+      lifecycle(tester, AppLifecycleState.resumed);
+      await tester.pump();
+
+      expect(seen, ['s-away']);
+    });
+
+    testWidgets('a report that fails leaves the screen standing and is tried '
+        'again at the next occasion, never twice at once', (tester) async {
+      final first = Completer<void>();
+      var calls = 0;
+      await pumpSeen(
+        tester,
+        screen(sessionId: 's-retry'),
+        overrides: [
+          recording(
+            answer: (_) {
+              calls++;
+              return calls == 1 ? first.future : Future<void>.value();
+            },
+          ),
+        ],
+      );
+      expect(seen, ['s-retry']);
+
+      // Still out: another occasion asks nothing more.
+      lifecycle(tester, AppLifecycleState.inactive);
+      lifecycle(tester, AppLifecycleState.resumed);
+      await tester.pump();
+      expect(seen, ['s-retry']);
+
+      first.completeError(StateError('offline'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Back to games'), findsOneWidget);
+      // Never on a timer.
+      await tester.pump(const Duration(minutes: 1));
+      expect(seen, ['s-retry']);
+
+      // The next occasion: asked again, and it goes through.
+      lifecycle(tester, AppLifecycleState.inactive);
+      lifecycle(tester, AppLifecycleState.resumed);
+      await tester.pump();
+      expect(seen, ['s-retry', 's-retry']);
+
+      // Told: no occasion asks again.
+      lifecycle(tester, AppLifecycleState.inactive);
+      lifecycle(tester, AppLifecycleState.resumed);
+      await tester.pump();
+      expect(seen, ['s-retry', 's-retry']);
+    });
+
+    testWidgets('a report that throws at once leaves the screen standing', (
+      tester,
+    ) async {
+      var calls = 0;
+      await pumpSeen(
+        tester,
+        screen(sessionId: 's-throws'),
+        overrides: [
+          gameResultSeenProvider.overrideWithValue((_) {
+            calls++;
+            throw StateError('no client');
+          }),
+        ],
+      );
+
+      expect(calls, 1);
+      expect(tester.takeException(), isNull);
+      expect(find.text('Back to games'), findsOneWidget);
+    });
+
+    testWidgets('with no client at all the screen stands, and plays its '
+        'sound', (tester) async {
+      // The default: the read of the client throws, as in a test with no
+      // Supabase.
+      useSurface(tester, phone);
+      final sound = FakeSoundService();
+      await tester.pumpWidget(
+        gameHost(
+          screen(sessionId: 's-no-client'),
+          prefs: await testPrefs(),
+          sound: sound,
+          reduceMotion: true,
+        ),
+      );
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Back to games'), findsOneWidget);
+      expect(sound.played, [AppSound.gameComplete]);
+    });
+
+    testWidgets('a silent result is still reported', (tester) async {
+      // An old result opened later from the hub: no sound, and its push is
+      // still cancelled when it is seen inside the minute.
+      final witness = GameEndWitness()..note(finished: true);
+      final sound = FakeSoundService();
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameHost(
+          screen(sessionId: 's-silent', witness: witness),
+          prefs: await testPrefs(),
+          sound: sound,
+          reduceMotion: true,
+          overrides: [recording()],
+        ),
+      );
+      await tester.pump();
+
+      expect(sound.played, isEmpty);
+      expect(seen, ['s-silent']);
     });
   });
 

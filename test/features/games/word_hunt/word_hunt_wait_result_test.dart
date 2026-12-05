@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
 import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
@@ -21,6 +22,7 @@ import 'package:attune/features/games/word_hunt/word_hunt_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -138,11 +140,15 @@ void main() {
     Size size = phone,
     double textScale = 1,
     ThemeData? theme,
+    List<Override> more = const [],
   }) async {
     gateway.hunt = hunt;
     await pumpWordHuntStep(
       tester,
-      overrides: wordHuntOverrides(gateway: gateway, signedIn: signedIn),
+      overrides: [
+        ...wordHuntOverrides(gateway: gateway, signedIn: signedIn),
+        ...more,
+      ],
       live: live,
       step: stepWith(partnerName),
       fromAPage: fromAPage,
@@ -1012,6 +1018,32 @@ void main() {
   });
 
   group('Play again', () {
+    testWidgets('the result tells the server it is on screen, for the '
+        'finished hunt, never for the hunt Play again made', (tester) async {
+      final seen = <String>[];
+      final record = gameResultSeenProvider.overrideWithValue((sessionId) {
+        seen.add(sessionId);
+        return Future<void>.value();
+      });
+
+      // The control: a hunt the sweep ended is not completed; nothing told.
+      await pump(tester, hunt: partnerAbsent, more: [record]);
+      expect(find.byType(WordHuntResultScreen), findsOneWidget);
+      expect(complete(tester).sessionId, isNull);
+      expect(seen, isEmpty);
+
+      await pump(tester, hunt: over(), fromAPage: true, more: [record]);
+      expect(complete(tester).sessionId, 's1');
+      expect(seen, ['s1']);
+
+      await tester.tap(playAgainButton());
+      await tester.pumpAndSettle();
+      // The new hunt ('s2') opened in the result's place; nothing told of it.
+      expect(gateway.log.last.sessionId, 's2');
+      expect(find.byType(WordHuntResultScreen), findsNothing);
+      expect(seen, ['s1']);
+    });
+
     testWidgets('Play again creates a hunt and opens it in the result\'s '
         'place', (tester) async {
       await pump(tester, hunt: over(), fromAPage: true);

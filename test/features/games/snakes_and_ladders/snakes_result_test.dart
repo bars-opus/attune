@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
@@ -16,6 +17,7 @@ import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/sn
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -116,6 +118,7 @@ void main() {
     Size size = phone,
     double textScale = 1,
     ThemeData? theme,
+    List<Override> more = const [],
   }) async {
     if (game != null) gateway.game = game;
     partnerName = name;
@@ -130,6 +133,7 @@ void main() {
         gameFeedbackProvider.overrideWith(
           (ref) => _RecordingFeedback(ref, events),
         ),
+        ...more,
       ],
       live: live,
       step: step,
@@ -547,6 +551,30 @@ void main() {
       expect(position.pixels, lessThan(before));
       semantics.dispose();
     });
+  });
+
+  testWidgets('the result tells the server it is on screen, for the '
+      'finished game, never for the game Play again made', (tester) async {
+    final seen = <String>[];
+    await pump(
+      tester,
+      fromAPage: true,
+      more: [
+        gameResultSeenProvider.overrideWithValue((sessionId) {
+          seen.add(sessionId);
+          return Future<void>.value();
+        }),
+      ],
+    );
+    expect(complete(tester).sessionId, 's1');
+    expect(seen, ['s1']);
+
+    await tester.tap(playAgainButton());
+    await tester.pumpAndSettle();
+    // The new game ('s2') opened in the result's place; nothing told of it.
+    expect(gateway.log.last.sessionId, 's2');
+    expect(find.byType(SnakesResultScreen), findsNothing);
+    expect(seen, ['s1']);
   });
 
   group('Play again', () {

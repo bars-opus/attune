@@ -6,6 +6,7 @@ import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/data/models/game_session.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
@@ -108,6 +109,7 @@ void main() {
     String? partnerName = 'Ama',
     String userId = 'user-a',
     String? relationshipId = 'rel-1',
+    List<Override> more = const [],
   }) async {
     useSurface(tester, phone);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -135,7 +137,8 @@ void main() {
           partnerName: partnerName,
           userId: userId,
           relationshipId: relationshipId,
-        ),
+        ) +
+            more,
         routes: [
           ...truthOrDareStandIns(),
           GoRoute(
@@ -774,6 +777,47 @@ void main() {
       );
       expect(find.text('You: 1 truth, 1 dare.'), findsOneWidget);
       expect(find.text('Ama: 2 truths, 1 dare.'), findsOneWidget);
+    });
+
+    testWidgets('a finished game tells the server its result is on screen, '
+        'for its own session; only once the server reads it completed', (
+      tester,
+    ) async {
+      final seen = <String>[];
+      final record = gameResultSeenProvider.overrideWithValue((sessionId) {
+        seen.add(sessionId);
+        return Future<void>.value();
+      });
+
+      // The control: a game in play tells nothing.
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(totalRounds: 5, currentRound: 3),
+        rounds: finishedGameRounds,
+        more: [record],
+      );
+      expect(find.byType(TruthOrDareEndScreen), findsNothing);
+      expect(seen, isEmpty);
+
+      // Past its last round, but not yet read completed: the end is drawn,
+      // and nothing is told yet.
+      await pumpRouter(
+        tester,
+        session: () => truthOrDareSession(totalRounds: 5, currentRound: 6),
+        rounds: finishedGameRounds,
+        more: [record],
+      );
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(seen, isEmpty);
+
+      await pumpRouter(
+        tester,
+        session: () => finished,
+        rounds: finishedGameRounds,
+        more: [record],
+      );
+      expect(find.byType(TruthOrDareEndScreen), findsOneWidget);
+      expect(seen, ['s1']);
     });
 
     testWidgets('a finished game opened later is silent; played to its end '

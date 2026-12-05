@@ -23,6 +23,7 @@ class EndScreen extends ConsumerWidget {
     required this.onTryAnotherGame,
     this.busy = false,
     this.witness,
+    this.sessionId,
   });
 
   final int matchCount;
@@ -38,6 +39,10 @@ class EndScreen extends ConsumerWidget {
   /// Handed on to [GameCompleteScreen.witness]: whether the completion
   /// sounds.
   final GameEndWitness? witness;
+
+  /// Handed on to [GameCompleteScreen.sessionId]: the finished game whose
+  /// result is on screen.
+  final String? sessionId;
 
   double get matchRatio => totalRounds == 0 ? 0 : matchCount / totalRounds;
 
@@ -56,6 +61,7 @@ class EndScreen extends ConsumerWidget {
       onBackToGames: onTryAnotherGame,
       busy: busy,
       witness: witness,
+      sessionId: sessionId,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

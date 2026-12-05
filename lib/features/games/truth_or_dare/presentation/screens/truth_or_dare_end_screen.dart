@@ -38,6 +38,10 @@ class TruthOrDareEndScreen extends StatelessWidget {
   /// sounds.
   final GameEndWitness? witness;
 
+  /// Handed on to [GameCompleteScreen.sessionId]: the finished game whose
+  /// result is on screen, once the server has said it is completed.
+  final String? sessionId;
+
   const TruthOrDareEndScreen({
     super.key,
     required this.userTruths,
@@ -51,6 +55,7 @@ class TruthOrDareEndScreen extends StatelessWidget {
     this.partnerName,
     this.busy = false,
     this.witness,
+    this.sessionId,
   });
 
   static String _count(int count, String one) =>
@@ -81,6 +86,7 @@ class TruthOrDareEndScreen extends StatelessWidget {
       onBackToGames: onTryAnotherGame,
       busy: busy,
       witness: witness,
+      sessionId: sessionId,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

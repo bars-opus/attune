@@ -149,6 +149,8 @@ class _SnakesResultScreenState extends ConsumerState<SnakesResultScreen>
       onBackToGames: () => backToGames(context),
       busy: _again.quiet,
       witness: widget.witness,
+      // The finished game's own id: never Play again's new one.
+      sessionId: reading.session!.sessionId,
       summary: _Summary(
         reading: reading,
         partnerName: widget.partnerName,

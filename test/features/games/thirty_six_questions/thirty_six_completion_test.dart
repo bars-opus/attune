@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/core/providers/locale_provider.dart';
 import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
@@ -1089,6 +1090,74 @@ void main() {
       await tester.pumpAndSettle();
       expect(closes.value, 0);
       expect(read, ['j1']);
+    });
+  });
+
+  group('the result seen', () {
+    late List<String> seen;
+    late Override record;
+
+    setUp(() {
+      seen = [];
+      record = gameResultSeenProvider.overrideWithValue((sessionId) {
+        seen.add(sessionId);
+        return Future<void>.value();
+      });
+    });
+
+    testWidgets('a chapter this phone closes is told seen only once its close '
+        'has come back', (tester) async {
+      final close = Completer<void>();
+      final closes = endOf(before: () => close.future);
+      await pumpApp(tester, extra: [record]);
+      await open(tester);
+      // Every round revealed, the close still out: nothing told.
+      expect(closes.value, 1);
+      expect(find.byType(GameCompleteScreen), findsNothing);
+      expect(seen, isEmpty);
+
+      close.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(complete(tester).sessionId, 's1');
+      expect(seen, ['s1']);
+    });
+
+    testWidgets('a chapter found completed is told seen at once, and once', (
+      tester,
+    ) async {
+      calls.snapshots['s1'] = thirtySixEndSnapshot(status: 'completed');
+      final closes = stubThirtySixClose(repository);
+      stubThirtySixJourneyNow(
+        repository,
+        journey: thirtySixJourney(completed: 2),
+      );
+      await pumpApp(tester, extra: [record]);
+      await open(tester);
+
+      expect(closes.value, 0);
+      expect(find.byType(GameCompleteScreen), findsOneWidget);
+      expect(seen, ['s1']);
+
+      // Read again (a live event): nothing more.
+      live.fire();
+      await tester.pumpAndSettle();
+      expect(seen, ['s1']);
+    });
+
+    testWidgets('the journey\'s end tells nothing', (tester) async {
+      // The control: the chapter's end above, which tells.
+      calls.snapshots['s1'] = thirtySixEndSnapshot(
+        chapter: 3,
+        status: 'completed',
+      );
+      await pumpApp(tester, extra: [record]);
+      await open(tester, openJourneyLabel);
+
+      expect(find.byType(ThirtySixJourneyCompletionScreen), findsOneWidget);
+      expect(complete(tester).sessionId, isNull);
+      expect(seen, isEmpty);
     });
   });
 

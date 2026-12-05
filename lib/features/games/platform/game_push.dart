@@ -38,6 +38,21 @@ final gamePushSessionReadProvider =
       };
     });
 
+/// Tells the server that the signed-in account has this finished game's
+/// result on screen, so its pending "Your game has finished" push is
+/// cancelled (`game_result_seen`, 20261201100070). The server does nothing
+/// for a game that is not completed or not this account's. Throws when the
+/// call fails: the caller ignores it, and the push is sent. Overridden in
+/// tests.
+final gameResultSeenProvider =
+    Provider<Future<void> Function(String sessionId)>((ref) {
+      return (sessionId) async {
+        await ref
+            .read(supabaseClientProvider)
+            .rpc('game_result_seen', params: {'p_session_id': sessionId});
+      };
+    });
+
 /// The session routes that carry their session in `extra`.
 const Set<String> _sessionInExtra = {
   'thisOrThatSessionRouter',

@@ -345,6 +345,9 @@ class _ThirtySixChapterCompletionScreenState
       busy: quiet,
       onBackToGames: () => backToGames(context),
       witness: widget.witness,
+      // Drawn only once the chapter is known closed (_journeyId above):
+      // found completed, or this screen's own close has come back.
+      sessionId: widget.sessionId,
       summary: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

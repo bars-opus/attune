@@ -28,7 +28,9 @@
 --                      lifecycle's relationship_cancel_pending_pushes reaches
 --                      it), session_id, game_type
 -- Queued a minute ahead, so the recipient's own move inside that minute
--- cancels it: nobody is pushed about a game they are playing. The words are
+-- cancels it: nobody is pushed about a game they are playing. An 'ended' row
+-- is also cancelled when its recipient's phone reports the result on screen
+-- (public.game_result_seen, 20261201100070). The words are
 -- fixed sentences with no partner name, score, tone, number or time:
 --   turn / reminder  'Your move' / '{Game} is waiting for you.'
 --   joined           '{Game}' / 'Your partner has joined. Open Attune to play.'

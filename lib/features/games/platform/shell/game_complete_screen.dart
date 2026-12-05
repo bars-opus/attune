@@ -1,11 +1,14 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
+import 'package:attune/features/games/platform/game_push.dart'
+    show gameResultSeenProvider;
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_backdrop.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
+import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -63,6 +66,7 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
     this.primaryIcon = Icons.replay_rounded,
     this.busy = false,
     this.witness,
+    this.sessionId,
   });
 
   final GameTheme theme;
@@ -97,14 +101,36 @@ class GameCompleteScreen extends ConsumerStatefulWidget {
   /// Given: it plays only when [GameEndWitness.takeCelebration] says so.
   final GameEndWitness? witness;
 
+  /// The finished session this result is of, once the server has said it is
+  /// completed; null reports nothing.
+  ///
+  /// Given, the screen tells the server it is on screen
+  /// ([gameResultSeenProvider]), so the "Your game has finished" push
+  /// queued for this account is not sent: once per session, after the
+  /// frame, only while this route is in front and the app is in the
+  /// foreground. Tried when the screen arrives, when the session arrives,
+  /// when the route is in front again and when the app comes back; a report
+  /// that fails is tried again at the next of those, never on a timer.
+  /// Best-effort: a report that never lands means the push is sent. Nothing
+  /// drawn depends on it, and it is not tied to [witness].
+  final String? sessionId;
+
   @override
   ConsumerState<GameCompleteScreen> createState() => _GameCompleteScreenState();
 }
 
-class _GameCompleteScreenState extends ConsumerState<GameCompleteScreen> {
+class _GameCompleteScreenState extends ConsumerState<GameCompleteScreen>
+    with GameRouteResume<GameCompleteScreen>, WidgetsBindingObserver {
+  /// The session the server has been told is on screen.
+  String? _seenReported;
+
+  /// A report is out: no second one starts meanwhile.
+  bool _seenReporting = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Once, when the screen arrives -- not on every rebuild.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -112,6 +138,54 @@ class _GameCompleteScreenState extends ConsumerState<GameCompleteScreen> {
         ref.read(gameFeedbackProvider).fire(GameEvent.complete);
       }
     });
+    // A call of its own, after the frame: not the celebration's.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _reportSeen());
+  }
+
+  @override
+  void didUpdateWidget(GameCompleteScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.sessionId != null && widget.sessionId != oldWidget.sessionId) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _reportSeen());
+    }
+  }
+
+  @override
+  void onRouteResumed() => _reportSeen();
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _reportSeen();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Tells the server this result is on screen, once per session: only
+  /// while mounted, in front, and in the foreground (or a lifecycle not
+  /// known yet). Caught whole, the read of the call included: a failure is
+  /// tried again at the next occasion, and the push is sent meanwhile.
+  Future<void> _reportSeen() async {
+    final sessionId = widget.sessionId;
+    if (!mounted || sessionId == null) return;
+    if (_seenReporting || _seenReported == sessionId) return;
+    if (!(ModalRoute.isCurrentOf(context) ?? true)) return;
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (lifecycle != null && lifecycle != AppLifecycleState.resumed) return;
+    _seenReporting = true;
+    try {
+      await ref.read(gameResultSeenProvider)(sessionId);
+      _seenReported = sessionId;
+    } catch (error) {
+      debugPrint(
+        'Games: the result seen was not reported (${error.runtimeType})',
+      );
+    } finally {
+      _seenReporting = false;
+    }
   }
 
   @override

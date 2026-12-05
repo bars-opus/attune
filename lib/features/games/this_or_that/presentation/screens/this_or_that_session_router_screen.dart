@@ -294,6 +294,7 @@ class _ThisOrThatSessionRouterScreenState
         totalRounds: session.totalRounds,
         mostInterestingPick: interestingPick,
         witness: _witness,
+        sessionId: session.id,
       );
     }
 
@@ -586,6 +587,7 @@ class _FinishedGame extends ConsumerStatefulWidget {
     required this.totalRounds,
     required this.mostInterestingPick,
     required this.witness,
+    required this.sessionId,
   });
 
   final String tone;
@@ -593,6 +595,9 @@ class _FinishedGame extends ConsumerStatefulWidget {
   final int totalRounds;
   final Map<String, dynamic> mostInterestingPick;
   final GameEndWitness witness;
+
+  /// The finished game: its result is on screen.
+  final String sessionId;
 
   @override
   ConsumerState<_FinishedGame> createState() => _FinishedGameState();
@@ -631,6 +636,7 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       onTryAnotherGame: () => backToGames(context),
       busy: _starting,
       witness: widget.witness,
+      sessionId: widget.sessionId,
     );
   }
 }

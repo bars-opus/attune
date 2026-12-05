@@ -9,13 +9,16 @@ import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart'
     show currentUserProvider;
 import 'package:attune/features/games/platform/game_push.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart'
+    show supabaseClientProvider;
 import 'package:attune/features/safety/presentation/safety_lock_controller.dart'
     show SafetyLockState, safetyLockSeedProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show User;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show PostgrestFilterBuilder, SupabaseClient, User;
 
 import 'support/game_test_support.dart';
 import 'support/route_recorder.dart';
@@ -666,4 +669,39 @@ void main() {
       expect(find.text('opened:snakesGame:r1?session=s1'), findsOneWidget);
     });
   });
+
+  group('the result seen', () {
+    test('the default asks the server game_result_seen with the session, '
+        'and a failure reaches the caller', () async {
+      final client = _RpcClient();
+      final container = ProviderContainer(
+        overrides: [supabaseClientProvider.overrideWithValue(client)],
+      );
+      addTearDown(container.dispose);
+
+      await expectLater(
+        container.read(gameResultSeenProvider)('s-finished'),
+        throwsA(isA<StateError>()),
+      );
+
+      expect(client.calls, hasLength(1));
+      expect(client.calls.single.fn, 'game_result_seen');
+      expect(client.calls.single.params, {'p_session_id': 's-finished'});
+    });
+  });
+}
+
+/// A client that records every rpc asked of it, and fails each one.
+class _RpcClient extends Fake implements SupabaseClient {
+  final List<({String fn, Map<String, dynamic>? params})> calls = [];
+
+  @override
+  PostgrestFilterBuilder<T> rpc<T>(
+    String fn, {
+    Map<String, dynamic>? params,
+    get = false,
+  }) {
+    calls.add((fn: fn, params: params));
+    throw StateError('offline: $fn');
+  }
 }

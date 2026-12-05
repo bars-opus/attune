@@ -377,6 +377,9 @@ class _TruthOrDareSessionRouterScreenState
         mostInterestingPick: _buildMostInterestingPick(rounds),
         partnerName: partnerName,
         witness: _witness,
+        // Drawn from the round count too: only a game the server reads
+        // completed is reported seen.
+        sessionId: session.status == 'completed' ? session.id : null,
       );
     }
 
@@ -571,6 +574,7 @@ class _FinishedGame extends ConsumerStatefulWidget {
     required this.mostInterestingPick,
     required this.partnerName,
     required this.witness,
+    required this.sessionId,
   });
 
   final String tone;
@@ -581,6 +585,9 @@ class _FinishedGame extends ConsumerStatefulWidget {
   final Map<String, dynamic> mostInterestingPick;
   final String partnerName;
   final GameEndWitness witness;
+
+  /// The finished game, once the server reads it completed; null before.
+  final String? sessionId;
 
   @override
   ConsumerState<_FinishedGame> createState() => _FinishedGameState();
@@ -623,6 +630,7 @@ class _FinishedGameState extends ConsumerState<_FinishedGame> {
       onTryAnotherGame: () => backToGames(context),
       busy: _starting,
       witness: widget.witness,
+      sessionId: widget.sessionId,
     );
   }
 }
