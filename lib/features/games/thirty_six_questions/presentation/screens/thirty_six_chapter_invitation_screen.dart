@@ -120,6 +120,9 @@ class _ThirtySixChapterInvitationScreenState
             // 'invite_expired', 'user_initiated'). The reason this button
             // used to send was refused, so no cancel ever went through.
             abandonReason: 'user_initiated',
+            // Only while it is still an invitation: a Cancel that lost the
+            // race to the partner's Join changes nothing.
+            whileStatus: 'invited',
           ),
       control: _Write.cancel,
     );

@@ -1244,6 +1244,7 @@ void main() {
         sessionId: any(named: 'sessionId'),
         status: any(named: 'status'),
         abandonReason: any(named: 'abandonReason'),
+        whileStatus: any(named: 'whileStatus'),
       ),
     ).thenAnswer((_) => cancelling.future);
     await pumpPage(tester, realRouter: true);

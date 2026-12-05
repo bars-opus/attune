@@ -226,10 +226,14 @@ class ThirtySixQuestionRepository {
     return ThirtySixQuestionChapter.fromJson(response);
   }
 
+  /// Sets a chapter's status. With [whileStatus], only while the chapter is
+  /// still in that state: a chapter that has moved on (an invitation
+  /// joined, a chapter already ended) is not touched.
   Future<void> updateChapterStatus({
     required String sessionId,
     required String status,
     String? abandonReason,
+    String? whileStatus,
   }) async {
     final updateData = <String, dynamic>{'status': status};
     if (abandonReason != null) updateData['abandon_reason'] = abandonReason;
@@ -240,10 +244,12 @@ class ThirtySixQuestionRepository {
       updateData['abandoned_at'] = DateTime.now().toIso8601String();
     }
 
-    await _supabase
+    var update = _supabase
         .from('game_sessions')
         .update(updateData)
         .eq('id', sessionId);
+    if (whileStatus != null) update = update.eq('status', whileStatus);
+    await update;
   }
 
   Future<({String journeyId, int chapter, bool journeyCompleted})>
@@ -586,6 +592,8 @@ class ThirtySixQuestionRepository {
         sessionId: session['id'] as String,
         status: 'abandoned',
         abandonReason: 'invite_expired',
+        // Selected as invited: still invited when it is written.
+        whileStatus: 'invited',
       );
     }
   }
@@ -604,6 +612,8 @@ class ThirtySixQuestionRepository {
         sessionId: session['id'] as String,
         status: 'abandoned',
         abandonReason: 'inactivity',
+        // Selected as active: still active when it is written.
+        whileStatus: 'active',
       );
     }
   }

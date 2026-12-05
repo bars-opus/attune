@@ -153,6 +153,7 @@ void main() {
         sessionId: any(named: 'sessionId'),
         status: any(named: 'status'),
         abandonReason: any(named: 'abandonReason'),
+        whileStatus: any(named: 'whileStatus'),
       ),
     ).thenAnswer((_) async {
       cancelCalls++;
@@ -171,6 +172,7 @@ void main() {
         sessionId: any(named: 'sessionId'),
         status: any(named: 'status'),
         abandonReason: any(named: 'abandonReason'),
+        whileStatus: any(named: 'whileStatus'),
       ),
     );
   }
@@ -555,6 +557,7 @@ void main() {
           sessionId: 's1',
           status: 'abandoned',
           abandonReason: 'user_initiated',
+          whileStatus: any(named: 'whileStatus'),
         ),
       ).called(1);
       verifyNever(
@@ -562,6 +565,7 @@ void main() {
           sessionId: any(named: 'sessionId'),
           status: any(named: 'status'),
           abandonReason: 'cancelled_by_initiator',
+          whileStatus: any(named: 'whileStatus'),
         ),
       );
       // Back where the player came from; nothing read again here.
@@ -1201,5 +1205,57 @@ void main() {
         });
       }
     }
+  });
+
+  group('Cancel invitation, only while invited', () {
+    testWidgets('Cancel invitation is sent only for a chapter still invited', (
+      tester,
+    ) async {
+      calls.snapshots['s1'] = thirtySixSentSnapshot();
+      cancelAnswers();
+      await pumpOpener(tester);
+      await openThirtySixChapter(tester, live: live);
+      expect(find.text(sentTitle), findsOneWidget);
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pumpAndSettle();
+      expect(cancelCalls, 1);
+      verify(
+        () => repository.updateChapterStatus(
+          sessionId: 's1',
+          status: 'abandoned',
+          abandonReason: 'user_initiated',
+          whileStatus: 'invited',
+        ),
+      ).called(1);
+      // The control: sent with no state, it would not be the call above.
+      verifyNever(
+        () => repository.updateChapterStatus(
+          sessionId: any(named: 'sessionId'),
+          status: any(named: 'status'),
+          abandonReason: any(named: 'abandonReason'),
+        ),
+      );
+      // Back where the player came from, as before.
+      expect(find.text('open the chapter'), findsOneWidget);
+    });
+
+    testWidgets('a Cancel that lost the race to Join changes nothing, and the '
+        'inviter goes back as before', (tester) async {
+      calls.snapshots['s1'] = thirtySixSentSnapshot();
+      // The server's filter found the chapter joined: no row written, no
+      // error -- the update of nothing.
+      cancelAnswers();
+      await pumpOpener(tester);
+      await openThirtySixChapter(tester, live: live);
+      final before = calls.reads.length;
+
+      await tester.tap(find.text('Cancel invitation'));
+      await tester.pumpAndSettle();
+      expect(cancelCalls, 1);
+      expect(find.text('open the chapter'), findsOneWidget);
+      expect(calls.reads, hasLength(before));
+      expect(tester.takeException(), isNull);
+    });
   });
 }
