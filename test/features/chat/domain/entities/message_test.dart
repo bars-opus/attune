@@ -194,4 +194,35 @@ void main() {
       },
     );
   });
+
+  // Games review M-1 (2026-12-06): a game card is the game's live record
+  // and its trail is a move. The long-press menu offered Edit (rewrote the
+  // card) and Delete (always failed) on your own card for five minutes.
+  group('Message.canEdit/canDelete — game cards and trails', () {
+    Message game(String mediaType) {
+      return Message.fromRow({
+        'id': 'g-$mediaType',
+        'client_message_id': 'cg-$mediaType',
+        'relationship_id': 'r1',
+        'sender_id': 'u1',
+        'content': 'Truth or Dare',
+        'media_type': mediaType,
+        if (mediaType == 'game') 'game_session_id': 's1',
+        'created_at':
+            DateTime.now()
+                .subtract(const Duration(minutes: 1))
+                .toIso8601String(),
+      }, currentUserId: 'u1');
+    }
+
+    for (final mediaType in ['game', 'game_trail']) {
+      test('my own $mediaType inside the 5-minute window: neither editable '
+          'nor deletable', () {
+        final message = game(mediaType);
+        final now = DateTime.now();
+        expect(message.canEdit(currentUserId: 'u1', now: now), isFalse);
+        expect(message.canDelete(currentUserId: 'u1', now: now), isFalse);
+      });
+    }
+  });
 }

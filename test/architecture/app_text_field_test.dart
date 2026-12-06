@@ -20,7 +20,9 @@ const _allowed = {
   // White on a story's photo.
   'lib/features/stories/presentation/screens/story_reel_screen.dart': 1,
   // Games and Opinions are not changed from here (owner's standing rule).
-  'lib/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart':
+  // The game shell's answer field (Truth or Dare's reveal moved onto it).
+  'lib/features/games/platform/shell/game_answer_field.dart': 1,
+  'lib/features/games/truth_or_dare/presentation/screens/custom_truth_or_dare_create_screen.dart':
       1,
   'lib/features/games/love_map/presentation/screens/love_map_question_screen.dart':
       1,

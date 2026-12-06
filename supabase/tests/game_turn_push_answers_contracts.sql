@@ -17,6 +17,21 @@
 -- Each block asserts a row exists before it asserts what the row holds.
 BEGIN;
 
+-- One open session per couple and game (20261214100200): a fixture that
+-- starts a new game of a type the couple already has open ends the earlier
+-- one first, as no caller (nobody is told), the way the app's create would
+-- find the couple.
+CREATE FUNCTION pg_temp.end_open(p_rel uuid, p_type text) RETURNS void
+LANGUAGE plpgsql AS $end_open$
+DECLARE v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now()
+   WHERE relationship_id = p_rel AND game_type = p_type
+     AND status IN ('invited', 'active');
+  PERFORM set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+END $end_open$;
+
 INSERT INTO auth.users(id) VALUES
   ('00000000-0000-0000-0000-0000000a5a01'),
   ('00000000-0000-0000-0000-0000000a5a02'),
@@ -166,6 +181,7 @@ BEGIN
     INSERT INTO public.thirty_six_question_journeys(relationship_id)
     VALUES ('00000000-0000-0000-0000-0000000a5ae1') RETURNING id INTO v_journey;
   END IF;
+  PERFORM pg_temp.end_open('00000000-0000-0000-0000-0000000a5ae1', '36_questions');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, status, journey_id, chapter,
     total_rounds, current_round)
@@ -201,6 +217,7 @@ LANGUAGE plpgsql AS $$
 DECLARE sid uuid;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open('00000000-0000-0000-0000-0000000a5ae1', 'truth_or_dare');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, tone, status, total_rounds, current_round)
   VALUES ('00000000-0000-0000-0000-0000000a5ae1', '00000000-0000-0000-0000-0000000a5a01',
@@ -714,6 +731,7 @@ DECLARE
   n int;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open(rel, 'mirror');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status, total_rounds, current_round)
   VALUES (rel, a, 'mirror', 'active', 3, 1) RETURNING id INTO sid;
   INSERT INTO public.game_session_rounds(session_id, round_number)
@@ -1000,6 +1018,7 @@ DECLARE
   n_all int;
 BEGIN
   PERFORM pg_temp.act(a);
+  PERFORM pg_temp.end_open(rel, 'truth_or_dare');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, tone, status, total_rounds, current_round)
   VALUES (rel, a, 'truth_or_dare', 'playful', 'invited', 3, 1)

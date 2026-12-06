@@ -22,6 +22,21 @@
 -- partner_answered); 'none' is no row.
 BEGIN;
 
+-- One open session per couple and game (20261214100200): a fixture that
+-- starts a new game of a type the couple already has open ends the earlier
+-- one first, as no caller (nobody is told), the way the app's create would
+-- find the couple.
+CREATE FUNCTION pg_temp.end_open(p_rel uuid, p_type text) RETURNS void
+LANGUAGE plpgsql AS $end_open$
+DECLARE v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now()
+   WHERE relationship_id = p_rel AND game_type = p_type
+     AND status IN ('invited', 'active');
+  PERFORM set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+END $end_open$;
+
 INSERT INTO auth.users(id) VALUES
   ('00000000-0000-0000-0000-0000000e5e01'),
   ('00000000-0000-0000-0000-0000000e5e02'),
@@ -267,6 +282,7 @@ LANGUAGE plpgsql AS $$
 DECLARE sid uuid;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open(p_rel, 'truth_or_dare');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, tone, status, total_rounds, current_round)
   VALUES (p_rel, p_initiator, 'truth_or_dare', 'playful', p_status, p_total, 1)
@@ -390,6 +406,7 @@ DECLARE
   rid uuid;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open(pg_temp.p(), '36_questions');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status, total_rounds, current_round)
   VALUES (pg_temp.p(), a, '36_questions', 'active', 12, 1) RETURNING id INTO sid;
   INSERT INTO public.game_session_rounds(session_id, round_number) VALUES (sid, 1) RETURNING id INTO rid;
@@ -417,6 +434,7 @@ DECLARE
   rid uuid;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open(pg_temp.p(), 'mirror');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (pg_temp.p(), a, 'mirror', 'active') RETURNING id INTO sid;
   INSERT INTO public.game_session_rounds(session_id, round_number, active_partner_id)
@@ -435,6 +453,7 @@ DECLARE
   sid uuid;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open(pg_temp.p(), 'sliding_scale');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (pg_temp.p(), a, 'sliding_scale', 'active') RETURNING id INTO sid;
   INSERT INTO public.game_session_rounds(session_id, round_number, answer_a, answer_a_submitted_at)
@@ -887,15 +906,26 @@ DECLARE
   s_tod uuid := (SELECT val FROM ctx WHERE key = 'closed_tod_answered');
   s_wh uuid := (SELECT val FROM ctx WHERE key = 'closed_wh');
   s_tot uuid := (SELECT val FROM ctx WHERE key = 'closed_tot_revealed');
+  v_kept jsonb;
 BEGIN
   IF s_tod IS NULL OR s_wh IS NULL OR s_tot IS NULL THEN
     RAISE EXCEPTION 'fixture [closed_chapter_silent]: a session of an earlier block is missing';
   END IF;
+  -- One open session per couple and game (20261214100200): a later block
+  -- started another Truth or Dare in Q, which ended this one. It is put
+  -- back in play by hand, as the table owner, after that one is ended.
+  PERFORM pg_temp.end_open(pg_temp.q(), 'truth_or_dare');
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions SET status = 'active', abandoned_at = NULL WHERE id = s_tod;
   -- Control.
   PERFORM pg_temp.both('closed_chapter_silent', s_tod, qa, '(f,t)', qb, '(t,f)');
   PERFORM pg_temp.expect('closed_chapter_silent', s_wh, qa, '(t,f)');
   PERFORM pg_temp.expect('closed_chapter_silent', s_wh, qb, '(f,f)');
   PERFORM pg_temp.both('closed_chapter_silent', s_tot, qb, '(f,t)', qa, '(t,f)');
+
+  -- The two games as they are, to put back below.
+  SELECT jsonb_object_agg(id::text, to_jsonb(s.*)) INTO v_kept
+    FROM public.game_sessions s WHERE id IN (s_tod, s_tot);
 
   -- Q ends; R begins, which archives Q.
   PERFORM set_config('request.jwt.claims', json_build_object('sub', qa, 'role', 'authenticated')::text, true);
@@ -908,6 +938,16 @@ BEGIN
   IF (SELECT status FROM public.relationships WHERE id = pg_temp.q()) <> 'archived' THEN
     RAISE EXCEPTION 'fixture [closed_chapter_silent]: Q should be archived';
   END IF;
+  -- Ending a couple now ends every open game (20261214100300). The Truth or
+  -- Dare and This or That sessions are put back in play by hand, as the
+  -- table owner, so the wrapper is still asked about games its real body
+  -- would answer (the point of this block).
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions g
+     SET status = v_kept->g.id::text->>'status',
+         abandoned_at = NULL, abandon_reason = NULL,
+         current_turn_user_id = (v_kept->g.id::text->>'current_turn_user_id')::uuid
+   WHERE id IN (s_tod, s_tot);
 
   PERFORM pg_temp.both('closed_chapter_silent', s_tod, qa, 'none', qb, 'none');
   PERFORM pg_temp.both('closed_chapter_silent', s_wh, qa, 'none', qb, 'none');
@@ -918,8 +958,8 @@ BEGIN
   -- wrapper's, because ending a relationship abandons its Word Hunt
   -- (abandon_word_hunt_on_relationship_change), so the real body is silent
   -- for it too. That the silence is the wrapper's is shown for the Truth or
-  -- Dare and This or That sessions, which the lifecycle leaves as they were:
-  -- the real body, which no client can call, still names who is waited on.
+  -- Dare and This or That sessions, put back in play above: the real body,
+  -- which no client can call, still names who is waited on.
   IF pg_temp.rs_ungated(s_tod, qa) <> '(f,t)' OR pg_temp.rs_ungated(s_tot, qb) <> '(f,t)' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED [closed_chapter_silent]: the real body no longer answers the closed games (tod %, tot %): the block proves nothing about the wrapper',
       pg_temp.rs_ungated(s_tod, qa), pg_temp.rs_ungated(s_tot, qb);

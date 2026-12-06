@@ -52,6 +52,7 @@ void main() {
   late ControlledLive live;
   late int acceptCalls;
   late int cancelCalls;
+  late bool cancelWrote;
 
   setUp(() {
     repository = MockThirtySixQuestionRepository();
@@ -59,6 +60,7 @@ void main() {
     live = ControlledLive();
     acceptCalls = 0;
     cancelCalls = 0;
+    cancelWrote = true;
   });
   tearDown(() => live.close());
 
@@ -146,7 +148,9 @@ void main() {
     });
   }
 
-  /// Cancel invitation: counted, then [answer] (which may throw).
+  /// Cancel invitation: counted, then [answer] (which may throw). Answers
+  /// [cancelWrote]: what the server's filter found, false when the chapter
+  /// had already moved on (the update of nothing).
   void cancelAnswers([FutureOr<void> Function()? answer]) {
     when(
       () => repository.updateChapterStatus(
@@ -158,6 +162,7 @@ void main() {
     ).thenAnswer((_) async {
       cancelCalls++;
       await answer?.call();
+      return cancelWrote;
     });
   }
 
@@ -1240,12 +1245,20 @@ void main() {
       expect(find.text('open the chapter'), findsOneWidget);
     });
 
-    testWidgets('a Cancel that lost the race to Join changes nothing, and the '
-        'inviter goes back as before', (tester) async {
+    // Games review M-3 (2026-12-06): a Cancel that lost the race to Join
+    // used to send the inviter back as if the invitation were cancelled;
+    // the card then read as a chapter in play and a "joined" push followed
+    // a minute later. Now the inviter is told plainly and stays, and the
+    // chapter is read again, so the game in play is what they see.
+    testWidgets('a Cancel that lost the race to Join says the chapter had '
+        'already started, and shows it', (tester) async {
       calls.snapshots['s1'] = thirtySixSentSnapshot();
       // The server's filter found the chapter joined: no row written, no
       // error -- the update of nothing.
-      cancelAnswers();
+      cancelWrote = false;
+      cancelAnswers(() {
+        calls.snapshots['s1'] = thirtySixSnapshot(chapter: 2);
+      });
       await pumpOpener(tester);
       await openThirtySixChapter(tester, live: live);
       final before = calls.reads.length;
@@ -1253,8 +1266,15 @@ void main() {
       await tester.tap(find.text('Cancel invitation'));
       await tester.pumpAndSettle();
       expect(cancelCalls, 1);
-      expect(find.text('open the chapter'), findsOneWidget);
-      expect(calls.reads, hasLength(before));
+      expect(
+        find.text('Ama had already joined. The chapter has started.'),
+        findsOneWidget,
+      );
+      // Not sent back as if it had been cancelled: the chapter is read
+      // again here, and drawn as it now is.
+      expect(find.text('open the chapter'), findsNothing);
+      expect(calls.reads, hasLength(before + 1));
+      expect(find.text(sentTitle), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });

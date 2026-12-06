@@ -322,8 +322,14 @@ async function finalizeJob(
 
 /// Sync audit M-5: a message deleted before the worker ran, or a system
 /// notice (it can carry a plan title, which Spec 1b keeps off lock
-/// screens), is never pushed.
+/// screens), is never pushed. Games review I-1 (2026-12-06): nor a game
+/// card or the trail a move leaves; the games push through their own rows
+/// (the database no longer queues these, 20261214100000; this covers a row
+/// queued before it).
 export function messagePushable(message: Record<string, unknown>): boolean {
+  if (message.media_type === "game" || message.media_type === "game_trail") {
+    return false;
+  }
   return !message.deleted_at && message.is_system_notice !== true;
 }
 

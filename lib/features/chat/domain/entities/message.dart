@@ -591,6 +591,9 @@ class Message {
     if (isAppreciation) return false;
     // Spec 8 (plan review I4): nor a pause or its reply.
     if (isPause || isPauseReply) return false;
+    // Games review M-1: a game card is the game's live record and its
+    // trail is a move; edit_message refuses both.
+    if (isGame || isGameTrail) return false;
     return _withinEditDeleteWindow(currentUserId: currentUserId, now: now);
   }
 
@@ -603,6 +606,9 @@ class Message {
   /// production.
   bool canDelete({required String currentUserId, required DateTime now}) {
     if (isSystemNotice) return false;
+    // Games review M-1: nor a game card or its trail (delete_message
+    // refuses both).
+    if (isGame || isGameTrail) return false;
     return _withinEditDeleteWindow(currentUserId: currentUserId, now: now);
   }
 

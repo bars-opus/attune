@@ -233,7 +233,13 @@ CREATE TEMP TABLE w9a_edge AS
   UNION
   SELECT DISTINCT w.a, t.tgfoid
     FROM w9a_write AS w JOIN pg_trigger AS t ON t.tgrelid = w.rel AND NOT t.tgisinternal
-   WHERE t.tgtype & CASE w.op WHEN 'i' THEN 4 WHEN 'u' THEN 16 ELSE 8 END <> 0;
+   WHERE t.tgtype & CASE w.op WHEN 'i' THEN 4 WHEN 'u' THEN 16 ELSE 8 END <> 0
+     -- Games' push trigger (2026-12-06): reached only because account
+     -- deletion and invite withdrawal abandon or cancel game sessions. On
+     -- that path it only cancels pushes; every branch that queues one needs
+     -- a signed-in player's game move (pinned by the games contracts:
+     -- game_turn_push / game_chat_fixes). Not a Dating push.
+     AND t.tgfoid::regproc::text <> 'game_push_on_session_change';
 CREATE TEMP TABLE w9a_dat AS
   SELECT fn.* FROM w9a_fn AS fn
    WHERE fn.proname ~ '(dating|moderation)' OR fn.src ~ '(public|private)\.dating_\w+'

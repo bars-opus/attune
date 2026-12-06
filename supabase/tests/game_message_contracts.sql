@@ -12,6 +12,21 @@
 
 BEGIN;
 
+-- One open session per couple and game (20261214100200): a fixture that
+-- starts a new game of a type the couple already has open ends the earlier
+-- one first, as no caller (nobody is told), the way the app's create would
+-- find the couple.
+CREATE FUNCTION pg_temp.end_open(p_rel uuid, p_type text) RETURNS void
+LANGUAGE plpgsql AS $end_open$
+DECLARE v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now()
+   WHERE relationship_id = p_rel AND game_type = p_type
+     AND status IN ('invited', 'active');
+  PERFORM set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+END $end_open$;
+
 INSERT INTO auth.users(id) VALUES
   ('00000000-0000-0000-0000-00000000ce01'),
   ('00000000-0000-0000-0000-00000000ce02') ON CONFLICT DO NOTHING;
@@ -34,6 +49,7 @@ BEGIN
   RETURNING id INTO v_rel;
 
   -- An invite posts exactly one card.
+  PERFORM pg_temp.end_open(v_rel, 'paint_ball');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, '00000000-0000-0000-0000-00000000ce01', 'paint_ball', 'invited')
   RETURNING id INTO v_sess;
@@ -169,6 +185,7 @@ BEGIN
          now() - (g || ' minutes')::interval
   FROM generate_series(1, 10) g;
 
+  PERFORM pg_temp.end_open(v_rel, 'mirror');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, '00000000-0000-0000-0000-00000000ce01', 'mirror', 'invited')
   RETURNING id INTO v_sess;
@@ -231,6 +248,7 @@ BEGIN
   SELECT id INTO v_rel FROM public.relationships
   WHERE user_a = '00000000-0000-0000-0000-00000000ce01' LIMIT 1;
 
+  PERFORM pg_temp.end_open(v_rel, 'scenario');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, '00000000-0000-0000-0000-00000000ce01', 'scenario', 'active')
   RETURNING id INTO v_session;
@@ -301,6 +319,7 @@ BEGIN
   SELECT id INTO v_rel FROM public.relationships
   WHERE user_a = a AND user_b = b LIMIT 1;
 
+  PERFORM pg_temp.end_open(v_rel, 'mirror');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, 'mirror', 'active') RETURNING id INTO v_session;
 
@@ -357,6 +376,7 @@ BEGIN
   SELECT id INTO v_rel FROM public.relationships
   WHERE user_a = a AND user_b = b LIMIT 1;
 
+  PERFORM pg_temp.end_open(v_rel, 'this_or_that');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, 'this_or_that', 'active') RETURNING id INTO v_session;
 
@@ -381,6 +401,7 @@ BEGIN
   -- A Mirror subject writes to a different table, so the round UPDATE
   -- never fires for them. Without its own trigger, answering as the
   -- subject moves nothing.
+  PERFORM pg_temp.end_open(v_rel, 'mirror');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, 'mirror', 'active') RETURNING id INTO v_session;
   INSERT INTO public.game_session_rounds(session_id, round_number, active_partner_id)
@@ -420,6 +441,7 @@ BEGIN
   SELECT id INTO v_rel FROM public.relationships
   WHERE user_a = a AND user_b = b LIMIT 1;
 
+  PERFORM pg_temp.end_open(v_rel, 'this_or_that');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, 'this_or_that', 'active') RETURNING id INTO v_session;
   INSERT INTO public.game_session_rounds(session_id, round_number)
@@ -496,6 +518,7 @@ BEGIN
   SELECT id INTO v_rel FROM public.relationships
   WHERE user_a = a AND user_b = b LIMIT 1;
 
+  PERFORM pg_temp.end_open(v_rel, 'truth_or_dare');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, 'truth_or_dare', 'active') RETURNING id INTO v_session;
 
@@ -569,6 +592,7 @@ BEGIN
   WHERE user_a = a AND user_b = b LIMIT 1;
 
   -- Answer-slot games.
+  PERFORM pg_temp.end_open(v_rel, 'sliding_scale');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, 'sliding_scale', 'active') RETURNING id INTO v_session;
   INSERT INTO public.game_session_rounds(session_id, round_number)
@@ -583,6 +607,7 @@ BEGIN
   END IF;
 
   -- 36 Questions, which answers into its own table.
+  PERFORM pg_temp.end_open(v_rel, '36_questions');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, '36_questions', 'active') RETURNING id INTO v_session;
   INSERT INTO public.game_session_rounds(session_id, round_number)
@@ -599,6 +624,7 @@ BEGIN
   -- Paint Ball tracks its turn on the session row itself, so its card
   -- reads current_turn_user_id directly and needs no round trigger. What
   -- must hold is that it still HAS a card.
+  PERFORM pg_temp.end_open(v_rel, 'paint_ball');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status)
   VALUES (v_rel, a, 'paint_ball', 'active') RETURNING id INTO v_session;
 

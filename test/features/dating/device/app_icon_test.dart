@@ -9,6 +9,8 @@
 // (R-80, outside Dating) are in test/features/settings/app_icon_settings_test.dart.
 import 'dart:io';
 
+import 'package:attune/features/reflection_journal/data/outbox/journal_outbox_backend.dart';
+import 'package:attune/features/reflection_journal/data/outbox/journal_outbox_store.dart';
 import 'package:attune/app/device_wipes.dart';
 import 'package:attune/app/documentations/user_manual/data/dating_mode_docs.dart';
 import 'package:attune/core/device/app_icon.dart';
@@ -389,6 +391,13 @@ void main() {
       () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_channel, null),
     );
+    // The journal outbox wipe reads the support folder through a plugin
+    // that never answers on the test's fake clock; held in memory here.
+    final journalOutbox = JournalOutboxStore.instance;
+    JournalOutboxStore.instance = JournalOutboxStore.forTesting(
+      MemoryJournalOutboxBackend(),
+    );
+    addTearDown(() => JournalOutboxStore.instance = journalOutbox);
     final registry = DeviceWipeRegistry();
     registerDeviceWipes(registry);
     await registry.run(WipeMoment.quickExit);

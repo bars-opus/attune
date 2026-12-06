@@ -785,6 +785,11 @@ BEGIN
 
   -- (b) A relationship that is not active: nothing.
   UPDATE public.relationships SET status = 'paused' WHERE id = rel;
+  -- Pausing now ends the game (20261214100300). Put back by hand as the
+  -- table owner, so this asks the helper's own relationship check about a
+  -- game still in play rather than about an ended game.
+  UPDATE public.game_sessions SET status = 'active', abandoned_at = NULL, abandon_reason = NULL
+   WHERE id = sid;
   PERFORM pg_temp.act(b);
   PERFORM public.game_queue_turn_push(sid, a, 'turn');
   SELECT count(*) INTO n FROM pg_temp.turn_rows(sid);
@@ -795,6 +800,9 @@ BEGIN
 
   -- (c) A chat that is archived: nothing.
   UPDATE public.relationships SET chat_archived_at = now() WHERE id = rel;
+  -- As above: archiving ends the game; put back by hand.
+  UPDATE public.game_sessions SET status = 'active', abandoned_at = NULL, abandon_reason = NULL
+   WHERE id = sid;
   PERFORM public.game_queue_turn_push(sid, a, 'turn');
   SELECT count(*) INTO n FROM pg_temp.turn_rows(sid);
   IF n <> 0 THEN

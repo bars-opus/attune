@@ -1238,7 +1238,7 @@ void main() {
     // The invitation's Cancel, landing once the router has gone, re-reads
     // only the chapter: the page learns of it from the session event.
     standAt(thirtySixSentSnapshot());
-    final cancelling = Completer<void>();
+    final cancelling = Completer<bool>();
     when(
       () => repository.updateChapterStatus(
         sessionId: any(named: 'sessionId'),
@@ -1274,7 +1274,7 @@ void main() {
       status: 'abandoned',
       abandonReason: 'user_initiated',
     );
-    cancelling.complete();
+    cancelling.complete(true);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     // Only the chapter was read again.

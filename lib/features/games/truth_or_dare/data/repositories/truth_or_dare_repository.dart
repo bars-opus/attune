@@ -165,18 +165,8 @@ class TruthOrDareRepository {
     required String tone,
     required String idempotencyKey,
   }) async {
-    final existingSession =
-        await _supabase
-            .from('game_sessions')
-            .select('*')
-            .eq('relationship_id', relationshipId)
-            .eq('game_type', 'truth_or_dare')
-            .inFilter('status', ['invited', 'active'])
-            .maybeSingle();
-
-    if (existingSession != null) {
-      return GameSession.fromJson(existingSession);
-    }
+    final existingSession = await getActiveSession(relationshipId);
+    if (existingSession != null) return existingSession;
 
     final existingKey =
         await _supabase
@@ -195,21 +185,31 @@ class TruthOrDareRepository {
       return GameSession.fromJson(sessionData);
     }
 
-    final response =
-        await _supabase
-            .from('game_sessions')
-            .insert({
-              'relationship_id': relationshipId,
-              'initiator_id': initiatorId,
-              'game_type': 'truth_or_dare',
-              'tone': tone,
-              'status': 'invited',
-              'total_rounds': 10,
-              'current_round': 1,
-              'intimate_consent_a': tone == 'intimate',
-            })
-            .select()
-            .single();
+    final Map<String, dynamic> response;
+    try {
+      response =
+          await _supabase
+              .from('game_sessions')
+              .insert({
+                'relationship_id': relationshipId,
+                'initiator_id': initiatorId,
+                'game_type': 'truth_or_dare',
+                'tone': tone,
+                'status': 'invited',
+                'total_rounds': 10,
+                'current_round': 1,
+                'intimate_consent_a': tone == 'intimate',
+              })
+              .select()
+              .single();
+    } on PostgrestException catch (error) {
+      // One open session per couple and game (20261214100200): the
+      // partner's Start won the same second. Theirs is the game.
+      if (error.code != '23505') rethrow;
+      final winner = await getActiveSession(relationshipId);
+      if (winner == null) rethrow;
+      return winner;
+    }
 
     await _supabase.from('session_idempotency_keys').insert({
       'key': idempotencyKey,
@@ -271,6 +271,10 @@ class TruthOrDareRepository {
             .eq('relationship_id', relationshipId)
             .eq('game_type', 'truth_or_dare')
             .inFilter('status', ['invited', 'active'])
+            // One row at most: the database keeps one open session per
+            // couple (20261214100200), and a read must never throw on two.
+            .order('created_at', ascending: false)
+            .limit(1)
             .maybeSingle();
     return response == null ? null : GameSession.fromJson(response);
   }

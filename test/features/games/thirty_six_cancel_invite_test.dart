@@ -80,7 +80,7 @@ void main() {
           'lib/features/games/thirty_six_questions/data/repositories/'
           'thirty_six_question_repository.dart',
         ).readAsStringSync();
-    final start = source.indexOf('Future<void> updateChapterStatus({');
+    final start = source.indexOf('Future<bool> updateChapterStatus({');
     expect(start, greaterThanOrEqualTo(0));
     final end = source.indexOf('\n  }\n', start);
     expect(end, greaterThan(start));

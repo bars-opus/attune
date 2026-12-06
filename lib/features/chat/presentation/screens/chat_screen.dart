@@ -4403,11 +4403,11 @@ class _MessageListState extends ConsumerState<_MessageList>
                           // spending a view; applying it is what stops a
                           // streak reopening past its budget.
                           onGameTap: (gameType, sessionId, autoAccept) {
-                            // Reuses the sheet's type -> destination map,
-                            // so a card and the picker open a game exactly
-                            // the same way. Unknown types (a game added
-                            // server-side before the app knows it) do
-                            // nothing rather than routing nowhere.
+                            // The games' own type -> destination map, so a
+                            // card opens a game the way the games hub and a
+                            // notification do. An unknown type (a game added
+                            // server-side before the app knows it) never
+                            // reaches here: its card takes no tap.
                             final destination = chatGameDestinationForType(
                               gameType,
                             );
