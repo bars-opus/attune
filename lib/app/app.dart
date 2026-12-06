@@ -1,3 +1,4 @@
+import 'package:attune/features/reflection_journal/presentation/providers/journal_sync.dart' show journalOutboxStarterProvider;
 import 'package:attune/app/feature_flag_refresher.dart';
 import 'dart:async';
 
@@ -65,6 +66,13 @@ class _AppState extends ConsumerState<App> {
     Future.microtask(() {
       if (!mounted) return;
       ref.read(storyOutboxTriggersProvider);
+    });
+    // Journal writing queued in an earlier run goes up (and gets its
+    // reflection, the crisis check) without the journal being opened; a
+    // no-op when nothing is queued (journal final review I2).
+    Future.microtask(() {
+      if (!mounted) return;
+      ref.read(journalOutboxStarterProvider);
     });
     // The home-screen distance widget: costs nothing unless opted in.
     Future.microtask(() {

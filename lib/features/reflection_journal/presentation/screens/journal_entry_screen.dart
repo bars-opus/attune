@@ -19,12 +19,21 @@ import 'package:attune/features/planning/presentation/widgets/planning_block_mot
 import 'package:attune/features/planning/presentation/widgets/planning_doc_scope.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_ribbon.dart';
 import 'package:attune/features/opinions/presentation/widgets/need_support_link.dart';
+import 'package:attune/features/planning/presentation/widgets/conflict_sheet.dart';
+import 'package:attune/core/flags/journal_offline_search_flag.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../data/models/journal_note.dart';
 import '../../data/repositories/reflection_journal_repository.dart';
+import '../../data/outbox/journal_ops.dart' show JournalConflict;
+import '../../domain/journal_text_split.dart';
+import '../providers/journal_sync.dart';
 import '../providers/reflection_journal_providers.dart';
+import '../widgets/journal_held_photo.dart';
 import '../widgets/journal_photo_block.dart';
+import '../widgets/journal_save_status.dart';
 import '../widgets/journal_support_card.dart';
 import '../widgets/journal_text_saver.dart';
 
@@ -69,6 +78,18 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
   JournalEntryDetail? _last;
   bool _promptDismissed = false;
 
+  /// journal_offline_search on: the outbox (null off or signed out).
+  JournalSync? _sync;
+  bool _conflictsChecked = false;
+
+  /// Photos that couldn't go up yet (audit M-4): held, leaving the entry
+  /// included, until Retry or Discard (journalHeldPhotosProvider).
+  List<Uint8List> get _held => ref.read(journalHeldPhotosProvider)[widget.entryId] ?? const [];
+  bool _retrying = false;
+
+  /// Going to the background saves what was just typed (final review I4).
+  AppLifecycleListener? _life;
+
   @override
   void initState() {
     super.initState();
@@ -76,10 +97,25 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
     _list = ref.read(journalListProvider.notifier);
     _offers = ref.read(journalSupportOffersProvider.notifier);
     _onAnalysis = journalAnalysisListener(ref);
+    if (ref.read(journalOfflineSearchOnProvider)) _sync = ref.read(journalSyncProvider);
+    // No reflection while the entry is open; the queued one runs on close.
+    _sync?.opened(widget.entryId);
+    // Through the outbox, the words being typed are kept the moment the app
+    // goes to the background (the system may close it there); journal only,
+    // the shared editor is unchanged.
+    if (_sync != null) {
+      _life = AppLifecycleListener(onInactive: _keepTyping, onHide: _keepTyping);
+    }
+  }
+
+  void _keepTyping() {
+    final active = _doc.active;
+    if (active != null) unawaited(active.flush().then((_) {}, onError: (Object _) {}));
   }
 
   @override
   void dispose() {
+    _life?.dispose();
     _doc.dispose();
     // The blocks (children) have already queued their last saves. Once those
     // land: one reflection if any text changed, then a fresher list.
@@ -88,9 +124,13 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
     final list = _list;
     final offers = _offers;
     final onAnalysis = _onAnalysis;
+    final sync = _sync;
     final id = widget.entryId;
     scheduleMicrotask(() async {
       await visit.settled();
+      // Through the outbox the reflection is queued with the writing and
+      // runs once it has all reached the server (audit I-6).
+      sync?.closed(id);
       // Spec 1 W9c: support_offered shows the writer's card and hides the
       // entry's reflection (this run only); any other answer puts it away.
       if (visit.textChanged) {
@@ -106,9 +146,85 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
   void _onPop(bool didPop) {
     if (!didPop || !widget.isNew) return;
     final d = _last;
-    if (d == null || _doc.anyText || !d.isUntouched) return;
+    if (d == null || _doc.anyText || !d.isUntouched || _held.isNotEmpty) return;
+    final sync = _sync;
     _list.forget(widget.entryId);
-    unawaited(_repo.purgeEntry(widget.entryId).then((_) {}, onError: (Object _) {}));
+    if (sync != null && sync.isLocalNew(widget.entryId)) {
+      sync.forgetNew(widget.entryId); // never reached the server (audit M-6)
+      return;
+    }
+    unawaited(() async {
+      await sync?.discard(widget.entryId);
+      await _repo.purgeEntry(widget.entryId);
+    }().then((_) {}, onError: (Object _) {}));
+  }
+
+  /// Mine goes back (final review I7, I8): a removed part's words as a new
+  /// part; long words in parts, as typing would; true once it is kept.
+  Future<bool> _keepMine(JournalSync sync, JournalConflict c) async {
+    final id = widget.entryId;
+    if (c.isTitle) return sync.saveTitle(id, c.theirsVersion, c.mineTitle);
+    final ops = c.mineOps;
+    if (ops == null) return true;
+    if (c.gone) {
+      try {
+        await _ctl.addBlock('text', payload: {'delta': ops});
+        return true;
+      } catch (_) {
+        if (mounted) context.showWarningSnackbar('That needs a connection. Your writing is kept.');
+        return false;
+      }
+    }
+    // A refused part goes on from what the server holds now.
+    final now = _last?.blocks.where((b) => b.id == c.blockId).firstOrNull?.version;
+    final base = c.kept ? (now ?? c.theirsVersion) : c.theirsVersion;
+    final chunks = journalSplitDelta(ops);
+    if (chunks.length > 1) {
+      return sync.split(id, c.blockId!, base, chunks, [for (var i = 1; i < chunks.length; i++) const Uuid().v4()]);
+    }
+    return sync.saveText(id, c.blockId!, base, ops);
+  }
+
+  /// Writing kept from an earlier visit that couldn't simply be saved:
+  /// each meets the conflict sheet once the entry shows. Dismissed, it
+  /// stays for next time.
+  Future<void> _showConflicts() async {
+    final sync = _sync;
+    if (sync == null) return;
+    final id = widget.entryId;
+    var changed = false;
+    for (final c in sync.conflictsFor(id)) {
+      if (!mounted) break;
+      final mine = c.isTitle ? (c.mineTitle ?? '') : deltaPlainText(c.mineOps ?? const []);
+      final choice = await showConflictSheet(
+        context,
+        theirs: c.theirsText,
+        mine: mine,
+        title: c.gone
+            ? 'This part was removed on another device'
+            : c.kept
+            ? "This part couldn't be saved"
+            : 'You changed this on another device',
+      );
+      if (choice == null) break;
+      var kept = true;
+      switch (choice) {
+        case ConflictChoice.keepMine:
+          kept = await _keepMine(sync, c);
+        case ConflictChoice.copyMine:
+          await Clipboard.setData(ClipboardData(text: mine));
+          if (mounted) context.showInfoSnackbar('Your text is copied.');
+        case ConflictChoice.useTheirs:
+          break;
+      }
+      // Not kept (no key, no signal): the conflict stays for next time.
+      if (!kept) break;
+      await sync.removeConflict(c.id);
+      changed = true;
+    }
+    if (!changed) return;
+    await sync.drain(quick: true);
+    if (mounted) ref.invalidate(journalEntryDetailProvider(id));
   }
 
   JournalEntryController get _ctl => ref.read(journalEntryDetailProvider(widget.entryId).notifier);
@@ -159,6 +275,8 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
       await f();
     } on JournalLimitReached {
       if (mounted) context.showWarningSnackbar('This entry is full (50 parts, 10 photos).');
+    } on JournalOffline {
+      if (mounted) context.showWarningSnackbar('That needs a connection. Your writing is kept.');
     } catch (_) {
       if (mounted) context.showErrorSnackbar("Couldn't do that. Please try again.");
     }
@@ -169,6 +287,20 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
   Future<void> _insert(PlanningBlockType type) async {
     Map<String, dynamic>? payload;
     if (type == PlanningBlockType.photo) {
+      // Full: said before a photo is picked, never after it went up (I-5).
+      final blocks = _last?.blocks ?? const <JournalBlock>[];
+      if (blocks.length >= 50 || blocks.where((b) => b.isPhoto).length + _held.length >= 10) {
+        context.showWarningSnackbar('This entry is full (50 parts, 10 photos).');
+        return;
+      }
+      // A photo needs the entry on the server (one written offline is
+      // created first).
+      final sync = _sync;
+      if (sync != null && !await sync.ensureOnServer(widget.entryId)) {
+        if (mounted) context.showWarningSnackbar('Photos need a connection.');
+        return;
+      }
+      if (!mounted) return;
       final source = await showPhotoSourceSheet(context);
       if (source == null || !mounted) return;
       final picked = await ref.read(planningPhotoPickerProvider)(source, 1);
@@ -192,13 +324,27 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
       await ref.read(journalMediaGatewayProvider).uploadJpeg(path, jpeg);
       return path;
     } catch (_) {
-      if (mounted) {
+      if (mounted && _sync != null) {
+        // Held on the entry until Retry or Discard (audit M-4).
+        ref.read(journalHeldPhotosProvider.notifier).hold(widget.entryId, jpeg);
+      } else if (mounted) {
         context.showErrorSnackbar("Couldn't add this photo — try again.", actionLabel: 'Retry', onAction: () async {
           final retried = await _upload(jpeg);
           if (retried != null) await _place('photo', {'path': retried});
         });
       }
       return null;
+    }
+  }
+
+  Future<void> _retryHeld(Uint8List jpeg) async {
+    ref.read(journalHeldPhotosProvider.notifier).release(widget.entryId, jpeg);
+    setState(() => _retrying = true);
+    try {
+      final path = await _upload(jpeg); // a failure holds it again
+      if (path != null && mounted) await _place('photo', {'path': path});
+    } finally {
+      if (mounted) setState(() => _retrying = false);
     }
   }
 
@@ -258,6 +404,12 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
   Widget build(BuildContext context) {
     final async = ref.watch(journalEntryDetailProvider(widget.entryId));
     _last = async.valueOrNull ?? _last;
+    if (async.hasValue && !_conflictsChecked && _sync != null) {
+      _conflictsChecked = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_showConflicts());
+      });
+    }
     return PopScope(
       onPopInvokedWithResult: (didPop, _) => _onPop(didPop),
       child: PlanningDocScope(
@@ -268,6 +420,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
           child: Scaffold(
             appBar: CircleAppBar(
               centerTitle: false,
+              title: _sync == null ? null : JournalSaveStatus(entryId: widget.entryId),
               actions: [
                 if (async.valueOrNull case final d?)
                   GlassMenuButton<_EntryMenu>(
@@ -310,6 +463,14 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   data: _page,
                 ),
               ),
+              for (final jpeg in ref.watch(journalHeldPhotosProvider)[widget.entryId] ?? const <Uint8List>[])
+                JournalHeldPhoto(
+                  key: ObjectKey(jpeg),
+                  jpeg: jpeg,
+                  busy: _retrying,
+                  onRetry: () => _retryHeld(jpeg),
+                  onDiscard: () => ref.read(journalHeldPhotosProvider.notifier).release(widget.entryId, jpeg),
+                ),
               if (async.hasValue)
                 PlanningRibbon(tools: journalBlockTools, onInsert: (t) => _insert(t)),
             ]),
@@ -471,6 +632,16 @@ class _TitleFieldState extends ConsumerState<_TitleField> {
   Future<void> _save() async {
     final t = _c.text.trim();
     if (t == (widget.detail.entry.title ?? '')) return;
+    final sync = ref.read(journalOfflineSearchOnProvider) ? ref.read(journalSyncProvider) : null;
+    if (sync != null && sync.available) {
+      // Kept on the phone and sent when it can be; never put back (M-3).
+      final ctl = ref.read(journalEntryDetailProvider(widget.entryId).notifier);
+      ctl.putTitle(t);
+      if (await sync.saveTitle(widget.entryId, widget.detail.entry.titleVersion, t.isEmpty ? null : t, snapshot: ctl.currentOrNull)) {
+        unawaited(sync.drain());
+        return;
+      }
+    }
     try {
       await ref.read(journalEntryDetailProvider(widget.entryId).notifier).rename(t.isEmpty ? null : t);
     } catch (_) {

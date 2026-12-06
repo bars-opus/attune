@@ -40,6 +40,14 @@ final class NoteConflict extends NoteSaveResult {
   final String plainText;
 }
 
+/// Text too long for one block, cut by the saver: this block keeps [kept];
+/// the rest goes on in block [continueIn] (the saver has already placed it).
+final class NoteSplit {
+  const NoteSplit({required this.kept, this.continueIn});
+  final List<Map<String, dynamic>> kept;
+  final String? continueIn;
+}
+
 /// Where a text block's words go — a couple's plan, or a private journal.
 /// The block itself only edits, debounces and resolves conflicts.
 abstract class NoteTextSaver {
@@ -62,6 +70,11 @@ abstract class NoteTextSaver {
 
   /// After a save went through (e.g. title a new note from its first line).
   Future<void> afterSave(String? plainText) async {}
+
+  /// Opt-in (the personal journal): text past one block's size is cut and
+  /// goes on in a new block instead of being refused. Null (the default,
+  /// Planning): saved as it is, under the limits above.
+  NoteSplit? splitIfLong(String blockId, int version, List<Map<String, dynamic>> ops) => null;
 
   void showError(BuildContext context, Object error);
 }
@@ -272,6 +285,11 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
 
   Future<bool> _saveOnce({required bool quiet}) async {
     final clean = _cleanDelta();
+    final split = _saver.splitIfLong(widget.blockId, _baseVersion, clean.ops);
+    if (split != null) {
+      _keep(split);
+      return true;
+    }
     // Two server limits apply: characters of text AND payload bytes. Non-Latin
     // text and emoji reach the byte cap first.
     if (_tooBig(clean)) {
@@ -319,6 +337,26 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
         _useTheirs(theirs);
         return true;
     }
+  }
+
+  /// The saver cut long text: show what this block kept; the cursor, if it
+  /// was in the part that moved, goes on in the new block.
+  void _keep(NoteSplit split) {
+    final old = _controller;
+    final at = old.selection.baseOffset;
+    _dictation.detach();
+    setState(() {
+      _controller = _load(split.kept);
+      _dirty = false;
+    });
+    final length = _controller.document.length;
+    _controller.updateSelection(TextSelection.collapsed(offset: at.clamp(0, length - 1)), ChangeSource.silent);
+    _register();
+    if (split.continueIn != null && at >= length - 1) {
+      _doc?.focusWhenShown(split.continueIn!);
+      _focus.unfocus();
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
   }
 
   void _useTheirs(NoteConflict theirs) {

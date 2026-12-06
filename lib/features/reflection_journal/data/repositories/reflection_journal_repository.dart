@@ -15,25 +15,42 @@ class JournalTooLong implements Exception {
   const JournalTooLong();
 }
 
+/// The step needs the server and this phone is offline (or the entry's
+/// writing hasn't reached it yet).
+class JournalOffline implements Exception {
+  const JournalOffline();
+}
+
 class ReflectionJournalRepository {
   ReflectionJournalRepository(this._supabase);
 
   final SupabaseClient _supabase;
 
+  /// The signed-in account (null signed out).
+  String? get currentUserId => _supabase.auth.currentUser?.id;
+
+  /// The latest entry only (what the Conversations row and J1 read), as a
+  /// summary: its snippet, never its full text (audit I-4: no entry's whole
+  /// writing is read, or cached on the phone, for a one-line row).
   Future<List<JournalEntry>> getEntries() async {
-    final userId = _supabase.auth.currentUser?.id;
+    final userId = currentUserId;
     if (userId == null) return [];
-
-    final response = await _supabase
-        .from('reflection_journal_entries')
-        .select('*')
-        .eq('user_id', userId)
-        .isFilter('deleted_at', null)
-        .order('created_at', ascending: false);
-
-    return (response as List)
-        .map((row) => JournalEntry.fromJson(row as Map<String, dynamic>))
-        .toList();
+    final page = await listEntries(limit: 1);
+    final rows = [...page.pinned, ...page.entries]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final r = rows.firstOrNull;
+    if (r == null) return [];
+    return [
+      JournalEntry(
+        id: r.id,
+        userId: userId,
+        content: r.snippet,
+        title: r.title,
+        tone: r.tone,
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+        pinnedAt: r.pinned ? r.updatedAt : null,
+      ),
+    ];
   }
 
   /// Hidden (soft delete) so Undo can bring it back; purged after.
@@ -81,8 +98,65 @@ class ReflectionJournalRepository {
     _map(await _rpc('list_journal_entries', {'p_before': before?.toUtc().toIso8601String(), 'p_limit': limit})),
   );
 
-  Future<JournalEntryDetail> createEntryV2({String? promptUsed}) async =>
-      JournalEntryDetail.fromJson(_map(await _rpc('create_journal_entry_v2', {'p_prompt_used': promptUsed})));
+  /// With [entryId]/[blockId] (made on the phone) the call is safe to repeat:
+  /// an entry already created comes back as it is. [createdAt]: when it was
+  /// written (offline), clamped by the server.
+  Future<JournalEntryDetail> createEntryV2({String? promptUsed, String? entryId, String? blockId, DateTime? createdAt}) async =>
+      JournalEntryDetail.fromJson(_map(await _rpc('create_journal_entry_v2', {
+        'p_prompt_used': promptUsed,
+        if (entryId != null) 'p_entry_id': entryId,
+        if (blockId != null) 'p_block_id': blockId,
+        if (createdAt != null) 'p_created_at': createdAt.toUtc().toIso8601String(),
+      })));
+
+  /// The title, version-checked: `saved`, `kept` ([ifUntitled] and a title
+  /// is already set) or `conflict` (the entry carries theirs).
+  Future<({String status, JournalEntry entry})> saveTitle(String entryId, int version, String? title, {bool ifUntitled = false}) async {
+    final r = _map(await _rpc('save_journal_title', {
+      'p_entry_id': entryId,
+      'p_version': version,
+      'p_title': title,
+      'p_if_untitled': ifUntitled,
+    }));
+    return (status: r['status'] as String, entry: JournalEntry.fromJson(_map(r['entry'])));
+  }
+
+  /// One step: the text block keeps [before], then an optional middle block,
+  /// then [after] as a new text block ([afterId]; safe to repeat).
+  Future<({String status, JournalEntryDetail? detail, JournalBlock? block})> splitBlock(
+    String blockId,
+    int version, {
+    required List<Map<String, dynamic>> before,
+    required List<Map<String, dynamic>> after,
+    required String afterId,
+    String? midKind,
+    Map<String, dynamic>? midPayload,
+    String? midId,
+  }) async {
+    final r = _map(await _rpc('split_journal_block', {
+      'p_block_id': blockId,
+      'p_version': version,
+      'p_before': before,
+      'p_after': after,
+      'p_after_id': afterId,
+      'p_mid_kind': midKind,
+      'p_mid_payload': midPayload,
+      'p_mid_id': midId,
+    }));
+    return (
+      status: r['status'] as String,
+      detail: r['detail'] == null ? null : JournalEntryDetail.fromJson(_map(r['detail'])),
+      block: r['block'] == null ? null : JournalBlock.fromJson(_map(r['block'])),
+    );
+  }
+
+  /// The owner's own entries matching [query] (title and text), newest first.
+  Future<JournalSearchPage> searchEntries(String query, {DateTime? before, int limit = 20}) async =>
+      JournalSearchPage.fromJson(_map(await _rpc('search_journal_entries', {
+        'p_query': query,
+        'p_before': before?.toUtc().toIso8601String(),
+        'p_limit': limit,
+      })));
 
   Future<JournalEntryDetail> getEntryDetail(String entryId) async =>
       JournalEntryDetail.fromJson(_map(await _rpc('get_journal_entry', {'p_entry_id': entryId})));

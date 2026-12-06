@@ -1,5 +1,6 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/notes/note_date_sections.dart';
+import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 
 import '../../data/models/journal_note.dart';
+import '../providers/journal_sync.dart';
 import '../providers/reflection_journal_providers.dart';
 
 enum _RowAction { pin, delete }
@@ -133,7 +135,10 @@ class JournalEntryRow extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.xs),
             // Title on top, one date underneath — as a note's row.
             title: entry.displayTitle,
-            subtitle: noteRowDate(entry.createdAt, now),
+            // Writing still on this phone (journal_offline_search).
+            subtitle: ref.watch(journalPendingEntriesProvider.select((p) => p.contains(entry.id)))
+                ? MyDateFormat.join([noteRowDate(entry.createdAt, now), 'Not saved yet'])
+                : noteRowDate(entry.createdAt, now),
             titleMaxLines: 1,
             subTitleMaxLines: 1,
             showDivider: !last,

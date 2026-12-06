@@ -11,6 +11,9 @@ import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/text/allow_large_text.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:attune/core/flags/journal_onboarding_flag.dart';
+import 'package:attune/core/flags/journal_offline_search_flag.dart';
+import 'package:attune/features/reflection_journal/presentation/providers/journal_sync.dart';
+import 'package:uuid/uuid.dart';
 import 'package:attune/features/reflection_journal/data/models/journal_note.dart';
 import 'package:attune/features/reflection_journal/presentation/providers/journal_onboarding_providers.dart';
 import 'package:attune/features/reflection_journal/presentation/providers/reflection_journal_providers.dart';
@@ -20,6 +23,7 @@ import 'package:attune/features/reflection_journal/presentation/widgets/journal_
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_starting_point_card.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_support_card.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_privacy_card.dart';
+import 'package:attune/features/reflection_journal/presentation/widgets/journal_search.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ReflectionJournalScreen extends ConsumerStatefulWidget {
@@ -127,7 +131,7 @@ class _ReflectionJournalScreenState
         actions: [
           CircleIconButton(
             icon: Icons.notes_rounded,
-            tooltip: 'Tags',
+            tooltip: 'Journal help',
             onPressed: () {
               BottomSheetUtils.showDocumentationBottomSheet(
                 context: context,
@@ -180,6 +184,19 @@ Future<void> openNewJournalEntry(BuildContext context, WidgetRef ref) async {
   // Journal onboarding Spec 3: the first entry's prompt fits the journal's
   // purpose; otherwise (and with the flag off) today's random prompt.
   final prompt = newJournalEntryPrompt(ref);
+  // journal_offline_search: the entry starts on this phone and reaches the
+  // server with its first words or title (no signal needed; one left empty
+  // never makes a row, audit M-6).
+  final sync = ref.read(journalOfflineSearchOnProvider) ? ref.read(journalSyncProvider) : null;
+  if (sync != null) await sync.start();
+  if (sync != null && sync.available) {
+    final id = const Uuid().v4();
+    sync.newLocal(entryId: id, blockId: const Uuid().v4(), prompt: prompt);
+    if (!context.mounted) return;
+    await context.pushNamed('journalEntry', extra: JournalEntryArgs(entryId: id, isNew: true, prompt: prompt));
+    await ref.read(journalListProvider.notifier).refresh();
+    return;
+  }
   try {
     final d = await ref.read(reflectionJournalRepositoryProvider).createEntryV2(promptUsed: prompt);
     if (!context.mounted) return;
@@ -203,8 +220,28 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
   /// rather than the whole tab swapping at once.
   bool _hadEntries = false;
 
+  /// journal_offline_search: what is typed in the search field.
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    // A tap outside the search field puts the keyboard away.
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      excludeFromSemantics: true,
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: _body(context),
+    );
+  }
+
+  Widget _body(BuildContext context) {
     final async = ref.watch(journalListProvider);
     return async.when(
       // Spec 1 W9c (D8, batch-8 re-review N-1): a reload is an account
@@ -301,7 +338,7 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
               ),
           ],
         );
-        return NotificationListener<ScrollNotification>(
+        final list = NotificationListener<ScrollNotification>(
           onNotification: (n) {
             if (n.metrics.extentAfter < 400) ref.read(journalListProvider.notifier).loadMore();
             return false;
@@ -319,6 +356,22 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
                   ),
                   sliver: SliverMainAxisGroup(
                     slivers: [
+                      if (s.offline)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(Spacing.md, Spacing.sm, Spacing.md, Spacing.xs),
+                            child: Row(children: [
+                              Icon(Icons.cloud_off_outlined, size: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                              const SizedBox(width: Spacing.sm),
+                              Expanded(
+                                child: Text(
+                                  "You're offline. Entries written on this phone are shown.",
+                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                                ),
+                              ),
+                            ]),
+                          ),
+                        ),
                       if (offered)
                         SliverToBoxAdapter(
                           child: Padding(
@@ -362,6 +415,17 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
           ),
           ),
         );
+        if (!ref.watch(journalOfflineSearchOnProvider)) return list;
+        // While a search is typed its results take the list's place;
+        // clearing it brings the list back.
+        return Column(children: [
+          JournalSearchField(controller: _search, onChanged: (q) => setState(() => _query = q)),
+          Expanded(
+            child: _query.trim().isEmpty
+                ? list
+                : JournalSearchResults(query: _query, onOpen: open),
+          ),
+        ]);
       },
     );
   }

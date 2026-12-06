@@ -13,6 +13,7 @@ import 'package:attune/features/auth/providers/auth_provider.dart'
 import 'package:attune/features/me/presentation/me_providers.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     show userQuizzesStatusProvider;
+import 'package:attune/features/chat/data/cache/chat_cache_cipher.dart';
 import 'package:attune/features/reflection_journal/data/cache/reflection_journal_cache.dart';
 import 'package:attune/features/reflection_journal/data/models/journal_entry.dart';
 import 'package:attune/features/reflection_journal/presentation/providers/reflection_journal_providers.dart';
@@ -85,6 +86,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       await ReflectionJournalCache(
         prefs,
+        cipher: () async => ChatCacheCipher.forTesting(),
       ).writeEntries('ama', [_entry('a1', 'ama', 'Ama entry')]);
       final repo = _PerAccount();
       final signedIn = StateProvider<User?>((ref) => _user('ama'));
@@ -93,9 +95,11 @@ void main() {
           currentUserProvider.overrideWith((ref) => ref.watch(signedIn)),
           reflectionJournalRepositoryProvider.overrideWithValue(repo),
           sharedPreferencesProvider.overrideWithValue(prefs),
+          journalCacheCipherProvider.overrideWithValue(() async => ChatCacheCipher.forTesting()),
         ],
       );
       addTearDown(c.dispose);
+      await c.read(reflectionJournalCacheProvider).ready(); // loaded at app start
       c.listen(journalEntriesProvider, (_, __) {});
       final cached = await c.read(journalEntriesProvider.future);
       expect(cached.single.title, 'Ama entry'); // the cache, refresh pending

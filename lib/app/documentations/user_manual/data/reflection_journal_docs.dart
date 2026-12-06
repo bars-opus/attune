@@ -43,6 +43,13 @@ class ReflectionJournalDocs implements DocumentationModule {
         documentationFlagsOf(context),
       );
 
+  /// Saving offline and search (plan 2026-12-05): only under its flag.
+  static bool _offlineSearch(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'journalOfflineSearch',
+        documentationFlagsOf(context),
+      );
+
   @override
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
@@ -66,7 +73,7 @@ class ReflectionJournalDocs implements DocumentationModule {
           title: 'Why use this instead of a dedicated journaling app?',
           numberPrefix: '2',
           content:
-              'A standalone journal app will usually beat Attune on raw journaling features — tags, search, exports, themes. What it can\'t offer is the connection to the rest of your relational picture. Your entries here are read for tone and communication patterns using the same NVC-informed lens Attune applies elsewhere, so what you write becomes part of understanding how you relate to others over time — never sent anywhere, never seen by anyone else, but not writing into a void either.',
+              '${_offlineSearch(context) ? 'A standalone journal app will usually beat Attune on raw journaling features — tags, exports, themes.' : 'A standalone journal app will usually beat Attune on raw journaling features — tags, search, exports, themes.'} What it can\'t offer is the connection to the rest of your relational picture. Your entries here are read for tone and communication patterns using the same NVC-informed lens Attune applies elsewhere, so what you write becomes part of understanding how you relate to others over time — never sent anywhere, never seen by anyone else, but not writing into a void either.',
           type: ManualContentType.text,
         ),
         ManualContent(
@@ -159,6 +166,14 @@ class ReflectionJournalDocs implements DocumentationModule {
                 'Attune doesn\'t record or keep anything you say. Your phone\'s own speech recognition turns it into text, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.',
           ),
         ],
+        if (_offlineSearch(context))
+          const ManualContent(
+            id: 'journal_saving_search',
+            title: 'Saving and search',
+            content:
+                'Your writing is kept on this phone, locked, until it reaches your journal. If you\'re offline, "Not saved yet" shows at the top; it saves by itself when you\'re back. If you changed the same part on another device, you\'ll be asked which to keep the next time you open the entry. Search your entries from the top of the Entries tab (it needs a connection). Nothing you write is ever shared.',
+            type: ManualContentType.text,
+          ),
       ],
     ),
     ManualSection(
@@ -265,7 +280,7 @@ class ReflectionJournalDocs implements DocumentationModule {
         question:
             'Why use this instead of a journaling app from the App Store or Play Store?',
         answer:
-            'A dedicated journaling app will usually have more features — tags, search, exports, themes. What it won\'t have is the connection to the rest of your relational picture: your entries here are read for tone and communication patterns using the same lens Attune applies elsewhere, so your writing becomes part of understanding how you relate to others over time, without ever leaving your account. If you just want a feature-rich standalone journal, a dedicated app may serve you better — Attune\'s journal is about that connection, not about out-featuring them.',
+            '${_offlineSearch(context) ? 'A dedicated journaling app will usually have more features — tags, exports, themes.' : 'A dedicated journaling app will usually have more features — tags, search, exports, themes.'} What it won\'t have is the connection to the rest of your relational picture: your entries here are read for tone and communication patterns using the same lens Attune applies elsewhere, so your writing becomes part of understanding how you relate to others over time, without ever leaving your account. If you just want a feature-rich standalone journal, a dedicated app may serve you better — Attune\'s journal is about that connection, not about out-featuring them.',
         category: 'Reflection Journal',
         order: 3,
       ),

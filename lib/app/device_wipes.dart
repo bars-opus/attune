@@ -11,6 +11,7 @@ import 'package:attune/features/onboarding/data/ask2_progress_store.dart';
 import 'package:attune/features/planning/data/planning_setup.dart'
     show PlanningSetupSeenStore;
 import 'package:attune/features/reflection_journal/data/journal_purpose_store.dart';
+import 'package:attune/features/reflection_journal/data/outbox/journal_outbox_store.dart';
 import 'package:attune/features/reflection_journal/presentation/providers/reflection_journal_providers.dart'
     show JournalSupportMemory;
 import 'package:attune/features/relationships/data/invite_device_store.dart';
@@ -147,6 +148,23 @@ List<DeviceWipeEntry> spec1DeviceWipes() => [
     id: 'spec1.journal_support_memory',
     moments: const {WipeMoment.signOut, WipeMoment.quickExit},
     run: JournalSupportMemory.clear,
+  ),
+  // Journal offline round (plan 2026-12-05-journal-offline-search): the
+  // journal's encrypted outbox (writing not yet on the server, conflicts kept
+  // for later), for every account on the phone, at sign-out and on quick
+  // exit: the next person here inherits none of it.
+  DeviceWipeEntry(
+    id: 'journal.outbox',
+    moments: const {WipeMoment.signOut, WipeMoment.quickExit},
+    keys: const {'attune_journal_outbox/<uid>.bin'},
+    run: () => JournalOutboxStore.instance.wipeAll(),
+  ),
+  // Audit M-9: the journal list's cached titles and first words.
+  DeviceWipeEntry(
+    id: 'journal.list_cache',
+    moments: const {WipeMoment.signOut, WipeMoment.quickExit},
+    keys: const {'reflection_journal_cache_<uid>_entries_enc'},
+    run: () => removePrefsKeys((key) => key.startsWith('reflection_journal_cache_')),
   ),
   // W9e (D8): Healing's support card state, held in memory only (the
   // offers and the hidden AI text), at sign-out and on quick exit (iOS

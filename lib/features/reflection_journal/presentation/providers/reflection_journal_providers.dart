@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/core/flags/journal_offline_search_flag.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart' show currentUserProvider;
 import 'package:attune/features/healing/presentation/providers/healing_providers.dart'
     show supabaseClientProvider;
@@ -9,6 +10,8 @@ import 'package:attune/features/reflection_journal/data/journal_media.dart';
 import 'package:attune/features/reflection_journal/data/models/journal_entry.dart';
 import 'package:attune/features/reflection_journal/data/models/journal_note.dart';
 import 'package:attune/features/reflection_journal/data/repositories/reflection_journal_repository.dart';
+import 'package:attune/features/planning/domain/delta_sanitizer.dart' show deltaPlainText;
+import 'package:attune/features/reflection_journal/presentation/providers/journal_sync.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -70,6 +73,9 @@ class JournalEntriesNotifier extends AsyncNotifier<List<JournalEntry>> {
 
     if (!_servedCache && userId != null) {
       _servedCache = true;
+      // The cache is encrypted (final review I9). Its key is loaded at app
+      // start (journalOutboxStarterProvider); until then there is no cache
+      // to paint, and the fresh read is never held for the keystore.
       final cached = cache.readEntries(userId);
       if (cached.isNotEmpty) {
         _refreshInBackground(cache, userId);
@@ -174,13 +180,21 @@ final journalPhotoUrlProvider = FutureProvider.autoDispose.family<String, String
 );
 
 class JournalListState {
-  const JournalListState({required this.pinned, required this.entries, required this.hasMore});
+  const JournalListState({required this.pinned, required this.entries, required this.hasMore, this.offline = false});
   final List<JournalEntrySummary> pinned;
   final List<JournalEntrySummary> entries;
   final bool hasMore;
 
-  JournalListState copyWith({List<JournalEntrySummary>? pinned, List<JournalEntrySummary>? entries, bool? hasMore}) =>
-      JournalListState(pinned: pinned ?? this.pinned, entries: entries ?? this.entries, hasMore: hasMore ?? this.hasMore);
+  /// The server couldn't be read: only entries written on this phone show.
+  final bool offline;
+
+  JournalListState copyWith({List<JournalEntrySummary>? pinned, List<JournalEntrySummary>? entries, bool? hasMore, bool? offline}) =>
+      JournalListState(
+        pinned: pinned ?? this.pinned,
+        entries: entries ?? this.entries,
+        hasMore: hasMore ?? this.hasMore,
+        offline: offline ?? this.offline,
+      );
 }
 
 /// The Entries tab: pinned first, then pages by the day written. Opening
@@ -207,12 +221,48 @@ class JournalListNotifier extends AsyncNotifier<JournalListState> {
       _swept = true;
       unawaited(_repo.purgeMyDeleted().then((_) {}, onError: (Object _) {}));
     }
-    final page = await _repo.listEntries();
-    return JournalListState(pinned: _keep(page.pinned), entries: _keep(page.entries), hasMore: page.hasMore);
+    // journal_offline_search: once writing reaches the server, the list
+    // reads it again (the row loses "Not saved yet"); new local entries show.
+    ref.listen<Set<String>>(journalPendingEntriesProvider, (prev, next) {
+      if (prev != null && prev.any((id) => !next.contains(id))) {
+        unawaited(refresh());
+      } else if (next.length > (prev?.length ?? 0)) {
+        final s = state.valueOrNull;
+        if (s != null) state = AsyncData(_withLocal(s, offline: s.offline));
+      }
+    });
+    try {
+      final page = await _repo.listEntries();
+      return _withLocal(JournalListState(pinned: _keep(page.pinned), entries: _keep(page.entries), hasMore: page.hasMore));
+    } catch (_) {
+      final local = _withLocal(const JournalListState(pinned: [], entries: [], hasMore: false), offline: true);
+      if (local.entries.isEmpty) rethrow;
+      return local;
+    }
   }
 
   List<JournalEntrySummary> _keep(List<JournalEntrySummary> rows) =>
       [for (final r in rows) if (!_discarded.contains(r.id)) r];
+
+  /// The outbox in use (flag on, signed in, key available), else null.
+  JournalSync? get _sync {
+    if (!ref.read(journalOfflineSearchOnProvider)) return null;
+    final sync = ref.read(journalSyncProvider);
+    return sync != null && sync.available ? sync : null;
+  }
+
+  /// [s] with the entries written on this phone that the server doesn't
+  /// have yet, newest first.
+  JournalListState _withLocal(JournalListState s, {bool offline = false}) {
+    final local = _sync?.localSummaries() ?? const <JournalEntrySummary>[];
+    final shown = {for (final r in [...s.pinned, ...s.entries]) r.id};
+    final add = [for (final r in local) if (!shown.contains(r.id) && !_discarded.contains(r.id)) r];
+    if (add.isEmpty) return offline == s.offline ? s : s.copyWith(offline: offline);
+    return s.copyWith(
+      entries: [...add, ...s.entries]..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+      offline: offline,
+    );
+  }
 
   Future<void> refresh() async {
     // The Conversations "latest reflection" line reads the other list.
@@ -222,8 +272,15 @@ class JournalListNotifier extends AsyncNotifier<JournalListState> {
       final page = await _repo.listEntries();
       // Another account by now (D8, batch-8 N-2): its own build has the list.
       if (ref.read(journalAccountProvider) != account) return;
-      state = AsyncData(JournalListState(pinned: _keep(page.pinned), entries: _keep(page.entries), hasMore: page.hasMore));
-    } catch (_) {} // keep what's on screen; the next visit retries
+      state = AsyncData(_withLocal(JournalListState(pinned: _keep(page.pinned), entries: _keep(page.entries), hasMore: page.hasMore)));
+    } catch (_) {
+      // Keep what's on screen (the next visit retries), with what was
+      // written on this phone meanwhile.
+      try {
+        final s = state.valueOrNull;
+        if (s != null && _sync != null) state = AsyncData(_withLocal(s, offline: true));
+      } catch (_) {} // the list has gone (signed out, closed)
+    }
   }
 
   bool _loadingMore = false;
@@ -265,10 +322,14 @@ class JournalListNotifier extends AsyncNotifier<JournalListState> {
     final before = state.valueOrNull;
     if (before == null) return;
     final moved = e.withPinned(!e.pinned);
+    // Unpinned, it goes back among the loaded entries only if it falls
+    // within them; older than the last one loaded (more pages to come), its
+    // own page brings it, and paging carries on from where it was (M-5).
+    final beyond = e.pinned && before.hasMore && before.entries.isNotEmpty && e.createdAt.isBefore(before.entries.last.createdAt);
     state = AsyncData(before.copyWith(
       pinned: e.pinned ? [for (final r in before.pinned) if (r.id != e.id) r] : [moved, ...before.pinned],
       entries: e.pinned
-          ? ([...before.entries, moved]..sort((a, b) => b.createdAt.compareTo(a.createdAt)))
+          ? (beyond ? before.entries : ([...before.entries, moved]..sort((a, b) => b.createdAt.compareTo(a.createdAt))))
           : [for (final r in before.entries) if (r.id != e.id) r],
     ));
     try {
@@ -325,7 +386,26 @@ class JournalEntryController extends AutoDisposeFamilyAsyncNotifier<JournalEntry
       final d = state.valueOrNull;
       if (d != null && hidden.contains(entryId)) _put(_visible(d));
     });
-    return _visible(await _repo.getEntryDetail(entryId));
+    final sync = ref.read(journalOfflineSearchOnProvider) ? ref.read(journalSyncProvider) : null;
+    if (sync == null) return _visible(await _repo.getEntryDetail(entryId));
+    await sync.start();
+    // A new entry not yet on the server: nothing to read there.
+    final fresh = sync.localNew(entryId);
+    if (fresh != null) return fresh;
+    try {
+      // What is queued goes first (briefly: no signal must not hold the
+      // page), then the server's copy with anything still queued on top.
+      // Only when this entry has something waiting (final review I6): never
+      // behind another entry's reflection call.
+      if (sync.hasPending(entryId)) {
+        await sync.drain(quick: true).timeout(const Duration(seconds: 3), onTimeout: () {});
+      }
+      return _visible(sync.overlay(await _repo.getEntryDetail(entryId)));
+    } catch (e) {
+      final local = sync.localDetail(entryId);
+      if (local == null || (e is JournalNotFound && !sync.hasPending(entryId))) rethrow;
+      return _visible(local);
+    }
   }
 
   /// [d] without its reflection when the crisis check answered
@@ -361,6 +441,58 @@ class JournalEntryController extends AutoDisposeFamilyAsyncNotifier<JournalEntry
     _put(_current.copyWith(entry: e));
   }
 
+  /// The entry as shown now (null while loading, or once closed).
+  JournalEntryDetail? get currentOrNull {
+    try {
+      return state.valueOrNull;
+    } catch (_) {
+      return null; // disposed (the entry closed)
+    }
+  }
+
+  /// Words kept on this phone (queued): shown as typed; [version] once the
+  /// server has them.
+  void putText(String blockId, List<Map<String, dynamic>> ops, {int? version}) {
+    final d = currentOrNull;
+    if (d == null) return;
+    _put(d.copyWith(blocks: [
+      for (final b in d.blocks)
+        b.id == blockId
+            ? JournalBlock(id: b.id, entryId: b.entryId, position: b.position, kind: b.kind, payload: {'delta': ops},
+                plainText: deltaPlainText(ops), version: version ?? b.version)
+            : b,
+    ]));
+  }
+
+  /// Long text cut by the saver: [blockId] keeps chunks[0], each tail block
+  /// (made on this phone) the next chunk.
+  void applySplit(String blockId, List<List<Map<String, dynamic>>> chunks, List<String> tailIds) {
+    final d = currentOrNull;
+    if (d == null) return;
+    final blocks = <JournalBlock>[];
+    for (final b in d.blocks) {
+      if (b.id != blockId) {
+        blocks.add(b);
+        continue;
+      }
+      blocks.add(JournalBlock(id: b.id, entryId: b.entryId, position: 0, kind: b.kind, payload: {'delta': chunks.first},
+          plainText: deltaPlainText(chunks.first), version: b.version));
+      for (var i = 0; i < tailIds.length; i++) {
+        blocks.add(JournalBlock(id: tailIds[i], entryId: arg, position: 0, kind: 'text', payload: {'delta': chunks[i + 1]},
+            plainText: deltaPlainText(chunks[i + 1]), version: 1));
+      }
+    }
+    _put(d.copyWith(blocks: [for (var i = 0; i < blocks.length; i++) blocks[i].withPosition(i)]));
+  }
+
+  /// The title as typed (queued).
+  void putTitle(String? title) {
+    final d = currentOrNull;
+    if (d == null) return;
+    final t = (title ?? '').trim();
+    _put(d.copyWith(entry: d.entry.copyWith(title: t.isEmpty ? null : t, clearTitle: t.isEmpty)));
+  }
+
   Future<void> setPinned(bool pinned) async {
     await _repo.setPinned(arg, pinned);
     await _reload();
@@ -373,13 +505,22 @@ class JournalEntryController extends AutoDisposeFamilyAsyncNotifier<JournalEntry
   };
 
   Future<JournalBlock> addBlock(String kind, {Map<String, dynamic>? payload, String? afterId}) async {
+    await _onServer();
     final b = await _repo.insertBlock(arg, afterId: afterId, kind: kind, payload: payload ?? _emptyText);
     await _reload();
     return b;
   }
 
+  /// The entry must be on the server for a step that needs it there (a new
+  /// entry written offline is created first); offline: [JournalOffline].
+  Future<void> _onServer() async {
+    final sync = ref.read(journalSyncProvider);
+    if (sync != null && !await sync.ensureOnServer(arg)) throw const JournalOffline();
+  }
+
   /// Mid-paragraph, as a word processor does: the text keeps what came
-  /// before the cursor, the new block goes next, the rest follows it.
+  /// before the cursor, the new block goes next, the rest follows it — in
+  /// one call (audit I-3: nothing is ever half done).
   Future<JournalBlock> insertAtCursor(
     String kind, {
     required String textBlockId,
@@ -388,12 +529,21 @@ class JournalEntryController extends AutoDisposeFamilyAsyncNotifier<JournalEntry
     required List<Map<String, dynamic>> after,
     Map<String, dynamic>? payload,
   }) async {
-    final cut = await saveText(textBlockId, version, before);
-    if (cut is! NoteSaved) throw const JournalNotFound();
-    final inserted = await _repo.insertBlock(arg, afterId: textBlockId, kind: kind, payload: payload ?? _emptyText);
-    await _repo.insertBlock(arg, afterId: inserted.id, kind: 'text', payload: {'delta': after});
-    await _reload();
-    return inserted;
+    final sync = ref.read(journalSyncProvider);
+    var base = version;
+    if (sync != null) {
+      await _onServer();
+      await sync.drain(quick: true);
+      if (sync.hasQueuedFor(textBlockId)) throw const JournalOffline();
+      base = sync.baseFor(textBlockId, version);
+    }
+    final midId = const Uuid().v4();
+    final r = await _repo.splitBlock(textBlockId, base,
+        before: before, after: after, afterId: const Uuid().v4(), midKind: kind, midPayload: payload ?? _emptyText, midId: midId);
+    final detail = r.detail;
+    if (r.status != 'saved' || detail == null) throw const JournalNotFound();
+    _put(_visible(sync?.overlay(detail) ?? detail));
+    return detail.blocks.firstWhere((b) => b.id == midId);
   }
 
   Future<void> deleteBlock(String blockId) async {
@@ -453,3 +603,29 @@ final journalEntryDetailProvider =
     AsyncNotifierProvider.autoDispose.family<JournalEntryController, JournalEntryDetail, String>(
       JournalEntryController.new,
     );
+
+/// Photos that couldn't go up yet, per entry (audit M-4, final review):
+/// held until Retry lands them or the writer discards them, leaving the
+/// entry included. In memory only (never on disk), this account's only;
+/// emptied at sign-out and quick exit with the journal's support memory.
+class JournalHeldPhotos extends Notifier<Map<String, List<Uint8List>>> {
+  @override
+  Map<String, List<Uint8List>> build() {
+    ref.watch(journalAccountProvider);
+    JournalSupportMemory.track(this, ref, () => state = const {});
+    return const {};
+  }
+
+  void hold(String entryId, Uint8List jpeg) => state = {
+    ...state,
+    entryId: [...?state[entryId], jpeg],
+  };
+
+  void release(String entryId, Uint8List jpeg) {
+    final left = [for (final p in state[entryId] ?? const <Uint8List>[]) if (!identical(p, jpeg)) p];
+    state = {...state}..[entryId] = left;
+    if (left.isEmpty) state = {...state}..remove(entryId);
+  }
+}
+
+final journalHeldPhotosProvider = NotifierProvider<JournalHeldPhotos, Map<String, List<Uint8List>>>(JournalHeldPhotos.new);

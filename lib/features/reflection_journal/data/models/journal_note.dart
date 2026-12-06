@@ -122,3 +122,26 @@ class JournalListPage {
   final List<JournalEntrySummary> entries;
   final bool hasMore;
 }
+
+/// One search hit: the entry's list summary and a few words around the match.
+class JournalSearchHit {
+  const JournalSearchHit({required this.summary, required this.excerpt});
+
+  factory JournalSearchHit.fromJson(Map<String, dynamic> j) =>
+      JournalSearchHit(summary: JournalEntrySummary.fromJson(j), excerpt: j['excerpt'] as String? ?? '');
+
+  final JournalEntrySummary summary;
+  final String excerpt;
+}
+
+class JournalSearchPage {
+  const JournalSearchPage({required this.results, required this.hasMore});
+
+  factory JournalSearchPage.fromJson(Map<String, dynamic> j) => JournalSearchPage(
+    results: [for (final x in (j['results'] as List? ?? const [])) JournalSearchHit.fromJson(Map<String, dynamic>.from(x as Map))],
+    hasMore: j['has_more'] as bool? ?? false,
+  );
+
+  final List<JournalSearchHit> results;
+  final bool hasMore;
+}

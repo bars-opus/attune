@@ -78,4 +78,27 @@ void main() {
     expect(text, contains('Remind me to write'));
     expect(text, isNot(contains('nagging')));
   });
+
+  // Journal offline + search (plan 2026-12-05): its passage only while
+  // journal_offline_search is on.
+  test('the saving and search passage needs journal_offline_search', () {
+    expect(DocumentationRegistry.passageVisible('journalOfflineSearch', const {}), isFalse);
+    expect(DocumentationRegistry.passageVisible('journalOfflineSearch', const {'journal_offline_search'}), isTrue);
+    expect(DocumentationRegistry.allRequiredFlags, contains('journal_offline_search'));
+  });
+
+  testWidgets('journal_offline_search off: no Not saved yet, search not offered', (tester) async {
+    final text = await _journalText(tester, const {});
+    expect(text, isNot(contains('Not saved yet')));
+    expect(text, isNot(contains('Search your entries')));
+    expect(text, contains('tags, search, exports'));
+  });
+
+  testWidgets('journal_offline_search on: saving and search explained', (tester) async {
+    final text = await _journalText(tester, const {'journal_offline_search'});
+    expect(text, contains('"Not saved yet"'));
+    expect(text, contains('Search your entries'));
+    expect(text, contains('Nothing you write is ever shared.'));
+    expect(text, isNot(contains('tags, search, exports')));
+  });
 }

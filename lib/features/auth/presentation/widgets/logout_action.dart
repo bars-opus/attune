@@ -11,6 +11,7 @@ import 'package:attune/core/providers/routing_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
+import 'package:attune/features/reflection_journal/presentation/journal_sign_out_guard.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Shared logout confirmation + sign-out flow, so every entry point (Settings,
@@ -32,6 +33,11 @@ class LogoutAction {
         onConfirm: () async {
           try {
             final ref = ProviderScope.containerOf(context, listen: false);
+
+            // Journal writing not yet on the server is sent first; if some
+            // still isn't, the person is asked before it is deleted (final
+            // review I3). Quick exit never asks.
+            if (!await journalReadyToSignOut(context, ref.read)) return;
 
             // signOut() clears the Supabase session + encrypted chat cache.
             await ref.read(authOperationsProvider).signOut();

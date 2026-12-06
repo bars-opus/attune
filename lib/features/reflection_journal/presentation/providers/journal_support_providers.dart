@@ -74,12 +74,16 @@ typedef JournalAnalysisListener =
 /// changed is dropped (D8). Takes the notifiers now: the entry screen calls
 /// this in initState, and the answer arrives after its dispose, when its ref
 /// is gone.
-JournalAnalysisListener journalAnalysisListener(WidgetRef ref) {
-  final offers = ref.read(journalSupportOffersProvider.notifier);
-  final hidden = ref.read(journalHiddenReflectionsProvider.notifier);
-  final patterns = ref.read(journalPatternsSupportDismissedProvider.notifier);
-  final epoch = ref.read(journalPatternsEpochProvider.notifier);
-  final account = ref.read(journalAccountProvider);
+JournalAnalysisListener journalAnalysisListener(WidgetRef ref) => journalAnalysisListenerOf(ref.read);
+
+/// [journalAnalysisListener] from any reader (the journal's outbox asks for
+/// a reflection after a sync, outside any widget).
+JournalAnalysisListener journalAnalysisListenerOf(T Function<T>(ProviderListenable<T> provider) read) {
+  final offers = read(journalSupportOffersProvider.notifier);
+  final hidden = read(journalHiddenReflectionsProvider.notifier);
+  final patterns = read(journalPatternsSupportDismissedProvider.notifier);
+  final epoch = read(journalPatternsEpochProvider.notifier);
+  final account = read(journalAccountProvider);
   return (entryId, ticket, answer) {
     if (offers.account != account) return;
     if (answer.isSupportOffered) {

@@ -96,6 +96,8 @@ class DocumentationRegistry {
     'opinionsSafety': ['opinions_safety_v1'],
     // Dictation (plan 2026-12-03).
     'dictation': ['dictation'],
+    // Journal: saving offline and search (plan 2026-12-05).
+    'journalOfflineSearch': ['journal_offline_search'],
     // Planning workspace Round 1: item details, Ask, hearts, reminders,
     // reordering; the activity switch also needs the server's push flag.
     'planningWorkspace': ['planning_workspace_r1'],

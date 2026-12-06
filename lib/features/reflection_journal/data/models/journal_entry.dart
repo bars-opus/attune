@@ -14,6 +14,9 @@ class JournalEntry extends Equatable {
   final String? title;
   final DateTime? pinnedAt;
 
+  /// The title's version (a rename elsewhere since is a conflict, as text is).
+  final int titleVersion;
+
   const JournalEntry({
     required this.id,
     required this.userId,
@@ -24,6 +27,7 @@ class JournalEntry extends Equatable {
     required this.updatedAt,
     this.title,
     this.pinnedAt,
+    this.titleVersion = 1,
   });
 
   factory JournalEntry.fromJson(Map<String, dynamic> json) {
@@ -37,6 +41,7 @@ class JournalEntry extends Equatable {
       updatedAt: DateTime.parse(json['updated_at'] as String),
       title: json['title'] as String?,
       pinnedAt: json['pinned_at'] == null ? null : DateTime.parse(json['pinned_at'] as String),
+      titleVersion: (json['title_version'] as num?)?.toInt() ?? 1,
     );
   }
 
@@ -51,6 +56,7 @@ class JournalEntry extends Equatable {
       'updated_at': updatedAt.toIso8601String(),
       'title': title,
       'pinned_at': pinnedAt?.toIso8601String(),
+      'title_version': titleVersion,
     };
   }
 
@@ -60,6 +66,7 @@ class JournalEntry extends Equatable {
     bool clearTitle = false,
     DateTime? pinnedAt,
     bool clearPinned = false,
+    int? titleVersion,
   }) => JournalEntry(
     id: id,
     userId: userId,
@@ -70,10 +77,11 @@ class JournalEntry extends Equatable {
     updatedAt: updatedAt,
     title: clearTitle ? null : (title ?? this.title),
     pinnedAt: clearPinned ? null : (pinnedAt ?? this.pinnedAt),
+    titleVersion: titleVersion ?? this.titleVersion,
   );
 
   @override
-  List<Object?> get props => [id, userId, content, tone, createdAt, updatedAt, title, pinnedAt];
+  List<Object?> get props => [id, userId, content, tone, createdAt, updatedAt, title, pinnedAt, titleVersion];
 }
 
 /// The first words of an entry, for lists and the cache: whitespace
