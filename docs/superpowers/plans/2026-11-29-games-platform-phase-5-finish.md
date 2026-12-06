@@ -2374,3 +2374,457 @@ order by 1, 2, 3;
 16. A relationship ended with games in play: on the former partners' phones no game of that chapter says whose move it is, opens, or lists.
 
 No feature flag guards Games (owner decision, 2026-11-23). With this phase the platform's five phases are built; what remains before a merge is the owner's device gate on the items above and the "Left for the owner" list.
+
+
+---
+
+## Phase notes (written 2026-12-06, after the final review)
+
+### Where the work stands
+
+- All 22 tasks (the plan's 21 and Task 13b, added during the build) are built, reviewed and committed on `feat/games-advance`, from `6c5dd29f` to `8abd4c3f`; a whole-phase Opus review ("ready after fixes": 0 Critical, 3 Important) was fixed in one wave (`c9d9e903`, `8abd4c3f`) and re-reviewed clean. Nothing was pushed, merged or deployed.
+- Verified by the controller at `8abd4c3f`: `flutter test test/features/games test/core/ui` → `+5612 ~14`, all passing (3971 when the phase began; Task 21's 1346-case fit test and every task's tests in, the old sheet's 12, the tone selector's 2 and one question-UI test out). Reported by the builders: chat / architecture / accessibility `+1847 −3` (the three healing-journal pictures; two old tile tests removed); app / notifications / location / onboarding / safety all passing; `flutter analyze lib/features/games test/features/games` 10 issues (23 when the phase began; 13 went with a deleted screen). Two outside tests depend on the clock and fail at certain hours, neither this phase's: `supabase/tests/quiet_hours_contracts.sql` (22:00–08:00) and `test/features/chat/chat_screen_list_anchor_test.dart` (about 00:00–01:00).
+- SQL, on the private local database `attune_games_p5` rebuilt from nothing: the six new contract files and five race scripts pass; the whole SQL suite matches its list; the privacy wrapper of the whose-move read is byte-identical.
+- Outside Games, only the files the owner approved on 2026-11-29 and the tests that pin them; `round_handoff.dart` and Paint Ball untouched.
+- Planned with Fable; built and reviewed with Opus 5.5; two design questions sent to Fable during the build (Task 13's account design; the final review's "game finished" push), as the owner asked on 2026-12-05. Paused by the owner after Task 7 (2026-11-29) and resumed on 2026-12-05.
+
+### What changed for a player
+
+1. A push when it becomes your move, when your partner joins, and when a game finishes — neutral words, about a minute after the move, not if you played in the meantime or already saw the result; none when a game is left, declined or lapses, nor to a person in a quiet state or with pushes off. Tapping one opens that game, once — never over quick exit's decoy.
+2. The hub row, the landing button and the chat card say "Your turn" or "Waiting for …" only when the server names one player; a failed card says so; no "Round 1 of 1".
+3. Ending a game can no longer end one that moved on: Snakes and Ladders and Word Hunt end only the game the screen was drawn for; a Word Hunt nobody has started can be ended; a 36 Questions cancel is sent only for an invitation; 36 Questions' completion and round mark answer only the chapter's couple.
+4. One way out of every game; "Back to games" returns to the hub already under it; settings open from one place, and the Leave row says what leaving does.
+5. Two accounts on one phone each see their own games, cards and partner's name.
+6. The card's turn has a sound; a result celebrates once, when reached by playing; Snakes and Ladders no longer bursts clicks.
+7. The header's title on one line; the tutorial's hand on screen; Word Hunt's Past games time on one line.
+8. The old picker sheet, the old This or That hub, both old tone screens, the old Truth or Dare lobby and unread code are gone; onboarding opens This or That's landing page.
+9. The user manual describes the five games as built.
+
+### Before the platform's next work
+
+Lessons this phase paid for:
+
+- **Push code inside a player's write is a lock inside that write.** A Truth or Dare answer and the partner's Leave deadlocked once push triggers took the session lock late; the Leave failed. Lock the session row first on every path; a short `lock_timeout` only narrows what nobody traced.
+- **Restating an old function under its old name changes the old app's contract.** Word Hunt's decline, widened for End hunt, would have let the old Cancel end a hunt the partner had just joined. Add a new function; leave the old one as it is.
+- **A screen that awaits a read and then navigates must re-ask the safety rules after the read.** A tapped push opened a game over quick exit's decoy.
+- **An account kept by one provider is kept by every game that copies it.** The hub's fix missed Truth or Dare's and This or That's own reads; one phone, two partners, found it.
+- **A phone writes nothing when it only watches.** The "game finished" push reached the partner who had just watched the end.
+- **A plan written before its reviews needs the reviews read into each later brief.** Several briefs here were amended at dispatch from the ledger's carries; the ledger is the only place that held them.
+
+### For the owner
+
+The notes below were written for the owner by Task 21 and corrected by the final review and its fix wave.
+
+This is the plan's "For the owner" and "Before this reaches users", rewritten to match what was built (HEAD `1870a51a`, plus Task 21's test commit). Where the build changed the plan, this file follows the build. Each change is in the ledger (`progress.md`, the `Ruling:`, `FOR THE OWNER`, `minor (deferred)` and `carry →` lines).
+
+With this phase, all five phases of the platform are built. Before a merge, two things are left: your device checks below, and the "Left for the owner" list.
+
+---
+
+## 1. Decisions to confirm
+
+Each decision stands as written until you reverse it. For each one, this says what a player would notice, and what reversing it costs.
+
+### Your standing rules, applied during the build
+
+- **No backward compatibility** (your rule of 2026-12-04, applied from Task 8 on). The app has not launched, so there are no older builds to support. The server and the app ship together. So:
+  - Snakes and Ladders' ends call `snakes_end_session`, with no fallback.
+  - Word Hunt's Cancel invitation, Not now and End hunt call the new `word_hunt_end_session`, with no fallback.
+  - The app reads only the new server's whose-move answers.
+  - The old functions stay in the database, unused by this app: `snakes_decline_session`, and `word_hunt_decline_session`, which is exactly as it was.
+  - *If wrong:* an older build would use the old declines, which still exist, and its This or That row would show no line at the start of a round. Both are harmless.
+- **Decision 45 reversed** (same ruling). At the start of a This or That round, the hub row and the landing button now say "Your turn", as every other game does. Before, the row showed no line and the button said "Open game". *Reversing it:* one condition in `game_session_status.dart`, which is only worth doing if an old server could still answer.
+
+### Your decisions 4–15, taken on the research's recommendation
+
+These are unchanged from the plan, and each can still be reversed:
+
+- **4.** Both phone-side sends are fixed (This or That's reminder; 36 Questions' chapter invitation now uses the server's own `game_invite` push).
+- **5.** Five new games an hour stays.
+- **6.** Word Hunt can be left after Join and before Start, after a question.
+- **7.** The old picker sheet is gone. Paint Ball's exit opens the hub. A finished Paint Ball game has no way in. The composer bar stays in the chat.
+- **8.** Six routes are removed. The 36 Questions doors stay.
+- **9.** "Back to games" goes to the hub (see the Task 6 ruling below).
+- **10.** 36 Questions' 48 hours: in the later plan.
+- **11.** The manual was rewritten in the worktree, last.
+- **12.** The card's flip sound is a generated placeholder.
+- **13.** The words and looks follow the plan's "The words".
+- **14.** The hub card does not grow into the landing page in this phase.
+- **15.** The push timing: about a minute ahead, cancelled if the recipient plays first.
+
+### This plan's own decisions that a player would notice
+
+- **17.** No notification when a partner joins Snakes and Ladders. The joiner's first roll brings "Your move" a minute later.
+- **18.** No "Your move" push before a game is `active`.
+- **19, widened by the build.** A write with no signed-in caller queues nothing, for every kind of push, not only `ended`. So a Word Hunt finished by the hourly sweep tells nobody. A sweep still cancels pending pushes; it never queues one. *If wrong:* a rule for which of two absent partners is told.
+- **22.** The reminder says "Your move" / "This or That is waiting for you.", without the sender's name.
+- **29.** A hunt that could not be ended says one sentence: "This hunt could not be ended. It may already have begun."
+- **30.** The journey's last screen is silent.
+- **31.** One step sound a frame.
+- **33.** This or That's "both of you" sentences stay as they are.
+- **44.** A Word Hunt player is never told that the partner has finished.
+
+### Decisions made during the build: what each costs if wrong
+
+**The push and its locks (Tasks 1–2)**
+
+- **Locks.** Push code locks the session row first, `FOR NO KEY UPDATE`. Every push function that can wait on a lock has its own `lock_timeout` of 250 ms.
+  - **The guarantee is the lock order:** the session row comes first on every path.
+  - **The timeout is not a guarantee.** It turns a deadlock nobody has traced into a lost push, as long as the other transaction had been waiting less than about (`deadlock_timeout` − the give-up time). On this Postgres, a 250 ms timeout fires at 350–400 ms and `deadlock_timeout` is 1 s.
+  - *If wrong:* under contention lasting longer than the timeout, a push or a cancel is lost (a late or missing "Your move"). A move never fails because of push code.
+  - **Measure the hosted project's timers** (query in section 4).
+- **Triggers the brief did not name.** These were added and accepted:
+  - two lock-only triggers: 36 Questions answers `BEFORE INSERT`, and Truth or Dare `game_session_rounds` `BEFORE UPDATE`;
+  - two cancel-only triggers: Word Hunt's Start, and Truth or Dare's card drawn (`BEFORE INSERT`).
+
+  Each takes one row lock, queues nothing and never fails a write. *If wrong:* four small triggers to drop.
+- **A reminder can fail under lock contention.** The player sees "The reminder could not be sent yet.", the stamp rolls back, and a second tap works. *If wrong:* a reminder fails once under contention.
+- **A Leave's cancel can be lost if a queue row is held longer than the timeout** (N1, not fixed). *If wrong:* a stale "Your move" for a game that was just left, in a rare overlap.
+- **Push failures show only in the server log.** A push lost to contention is a `WARNING` there and nothing else.
+- **One Truth or Dare answer can wait up to about 1 s** under contention: three push waits of 0.3–0.4 s each.
+
+**Snakes and Ladders' and Word Hunt's rules (Task 3)**
+
+- **Word Hunt.** `word_hunt_decline_session` is NOT restated. Restating it would have let the old Cancel end a hunt the partner had just joined. A NEW function, `word_hunt_end_session(uuid, text)`, ends a hunt only in the state the screen was drawn for. *If wrong:* one more function to deploy.
+- **The two end functions answer a finished game differently.** `word_hunt_end_session` answers `existing:true` for a completed hunt. `snakes_end_session` answers `STATE_CHANGED`. Both are harmless: a completed hunt is reached only from a stale screen, and the re-read shows the result.
+- **Generic invites.** A delegated generic invite for Snakes and Ladders or Word Hunt no longer stores `p_tone` or `intimate_consent_a`; the columns take their defaults. Neither game reads them.
+- **Phase 4b's notes were wrong.** They said "a winning roll between Leave game's check and its write marks a finished game ended". The server does not do that: the old decline's own guard answers `existing:true`. What the old decline really got wrong was ending an `active` game from an invitation screen. That is closed now.
+- **Migration files were edited in place during review.** Files A, B and C changed during review (D and E did not). This was accepted because nothing had been deployed. **Once you deploy, any change is a new file.**
+
+**The phone (Tasks 6–16)**
+
+- **"Back to games"** (Task 6 ruling) goes back to the hub wherever it sits under the game, closing the pages in between (the landing page included). If no hub is under the game, it replaces the game with the hub. So from a chat card, it leads to Games, and Back from there leads to the chat. *If wrong:* from a game, "Back to games" skips the landing page the player came through. Reversing it is one condition.
+- **This or That's 20-second hand-off** does nothing while a sheet or dialog is open over the wait. Before, it closed the sheet.
+- **A tapped game push opens nothing** in three cases (Task 8's safety fix):
+  - while quick exit's decoy is showing;
+  - while nobody is signed in;
+  - on a cold start, while sign-in is still loading.
+
+  *If wrong:* a tap that "does nothing" in those moments. That is the safe side.
+- **A twice-tapped Mirror or Paint Ball invite push** stacks a second copy of that screen, as a chat card does. Only the older invite push reaches those screens.
+- **The games follow the app's sign-in** (Task 13, designed by Fable; Task 13b for Truth or Dare's and This or That's own reads). The hub, the landing pages, the chat's game card and the partner's name all follow the account signed in. *If wrong:* every games provider depends on the auth state, and a change of user rebuilds them all once.
+- **Word Hunt's card is read again** after a give-up, a find that ends the attempt, and a time-up. So the hub row and the chat card switch to "Waiting for {name}". *If wrong:* one extra card read per finished attempt.
+- **The tutorial's hand** is kept whole inside the screen (Task 15 ruling), not inside the tutorial's narrower area.
+- **The header's title** is always one line. A title that fits is drawn exactly as before; a long one is drawn smaller.
+- **"End journey"** is also the Leave row on 36 Questions' Your journey screen (Task 14). Reversing it is one line.
+- **The completion sound** plays only when a result is reached by playing (Task 16). **A 36 Questions chapter opened with every round already revealed now ends silently.**
+
+---
+
+## 2. Left for the owner, not built
+
+Each item says what a player meets.
+
+**Research items**
+
+- **S6:** an invitation to 36 Questions made through the generic invite always makes Chapter 1. Its only caller is the unreachable composer, so no player meets it.
+- **S9:** five new games an hour stays (decision 5).
+- **S10–S12 and S14: the later plan "36 Questions server rules".**
+  - S10: an answer sent in the same second as the partner's skip can be filed under the new question.
+  - S11: an invitation lapses 48 hours after it was made.
+  - S12: a chapter with 1 to 11 rounds can never be closed.
+  - S14: two Play again taps in Truth or Dare make two invitations, and the swapped-away dare is kept in a JSON field.
+
+**Pushes**
+
+- **The invitation's own push** (`notify_game_invite`, decision 23) is untouched. It still goes to a person in a quiet state or with pushes off, with "A game is waiting" / "{Game} — your turn to play.". A declined or lapsed game cancels only its `game_turn` rows; its `game_invite` row is left, though it has almost always already been sent.
+- **Quiet states and pushes-off are checked only when a row is queued.** Someone who goes quiet within the minute, or before 08:00 for a deferred row, still gets the push. Every other push type in the project works the same way.
+- **The lifecycle race.** A move made in the same instant a relationship ends can queue a push that the lifecycle's cancel misses, and the worker never re-checks the relationship before sending. The lifecycle and the worker are outside Games.
+- **A statement timeout inside push code would abort the move.** `WHEN OTHERS` does not catch `query_canceled`. This is theoretical: every lookup is indexed.
+- **`GameEvent.turn` has no clip of its own** (decision 37). Giving it one needs one line in `lib/core/ui/feedback/sound_service.dart`.
+
+**Inside the chat (on `main`, outside the approved lines)**
+
+- `chat_screen.dart:610`, `:1629` and `:4078` read the partner's name themselves. After an account switch, the chat can show the first account's partner for one round trip. It is also unverified whether the chat's own message reads follow the account after a sign-out.
+- The card tap's comment at `chat_screen.dart:4379-4383` still describes the old picker sheet.
+- The composer bar's removal from the chat screen.
+
+**Stale text outside Games (no player sees it)**
+
+- `lib/app/text_scale_policy.dart:25-29` (the comment names the sheet and the tile) and its prefix `'/customQuestion'` at `:45`.
+- `lib/core/ui/neon/neon_tokens.dart:17` (names `GameHubTheme`).
+- `test/app/text_scale_policy_test.dart:144-149` (path strings of removed routes; it passes).
+- `relationship_lifecycle_docs.dart:61` still mentions Paint Ball (a manual page outside the approved files).
+
+**The manual (Task 20)**
+
+- The Games topic does not say that a quiet state stops game notifications. Quiet states are behind a flag, and a flag-gated sentence would need a third registry edit.
+- **Read the sentences listed in `task-20-review.md` before release.**
+- Earlier sentences that give numbers were left as they were: Truth or Dare's 50/50 and "about 15 minutes"; This or That's "10 rounds, around 5 minutes"; 36 Questions' "400 characters" and "about 20 minutes".
+
+**Words to read**
+
+- **"End this hunt?"** now says "This ends the hunt for you and {name}. A hunt can be ended only while neither of you has started looking." (final review I2; it replaced "It ends for you and {name}. Nobody has started looking.", which could be untrue: the app cannot see whether the partner has started). When the partner already started, the server refuses the end and the screen says "This hunt could not be ended. It may already have begun." The words are reversible in a line.
+- **The hub's "Play with {name}" line** is empty while no name is known (by design: "Play together" under it says what the section is). Task 21's unknown-partner test records this as the one screen that names the partner without saying "your partner".
+
+**Paint Ball**
+
+- A finished Paint Ball game has no way in until the game returns (decision 7). The old sheet's recap test was retired with no successor. `round_handoff.dart` is Paint Ball's and stays; the plan wrongly said it had no user.
+
+**Other later plans**
+
+- The hub card growing into the landing page (after the device gate).
+- The licensed sound pack (a purchase; files swap, no code change).
+
+### Small things for the final review
+
+None of these needs your decision.
+
+- No test pins that an outsider takes no lock in `complete_thirty_six_chapter`.
+- `backToGames` finds a holding page only through `PopScope` widgets.
+- The reminder test does not pin that the RPC is awaited before `return true`.
+- Task 11's Minors:
+  - the refusal line vanishes if the gear's Leave is tapped during the re-read (handed to Task 14, which cleared it only in `onAsk`);
+  - a stale `GAME_IN_PROGRESS` comment;
+  - raw non-breaking spaces where escapes would be clearer;
+  - no test that back mid-end throws nothing.
+- The hub's In play row is 71 px with a line and 68 px without one, under the app light theme. A loading row has the same gap.
+- `game_message_bubble.dart` draws a card's old value while it re-reads: one round trip after a sign-in link replaces the account.
+- `truthOrDareSessionHistoryProvider` still `ref.read`s the id. This is masked: the screen invalidates it on every open.
+- This or That's landing "Nudge" check uses a kept read.
+- The hand clamp's origin part is untested.
+- Word Hunt's witness is keyed on the account signed in now.
+- A "not found" reading counts as unfinished.
+- The replace-scan allowance matches by line text.
+- The onboarding re-point is checked by source only.
+- `supabase/tests/quiet_hours_contracts.sql` depends on the time of day. It fails when run between 22:00 and 08:00: its claim of the collapsed chat push is itself sent back to 08:00. It is not a Games file. Task 21 saw it fail at 22:58 GMT, with and without phase 5's only object on that table.
+- Word Hunt's lazy 10-minute deadline is not read by the whose-move function. A lapsed player who has not been swept reads "Your turn" until the hunt is next opened.
+
+---
+
+## 3. Before this reaches users
+
+### Deploy order
+
+**The eight migrations go out with the app, in one push.** This phase changes no edge function. File `…100050` and file `…100060` depend on none of the others, and none depends on them. File `…100070` depends on File A only.
+
+**`supabase db push` will refuse them as they are.** All eight (`20261201100000` to `20261201100070`) sort BEFORE migrations already applied on the hosted project (for example `20261201120000_app_feedback` and the `20261204…` Planning files). `db push` stops at a local file older than the remote's last applied migration. Choose one:
+
+1. **Push with `--include-all`.** The eight then run after `main`'s later files, not before them. That is safe today: none of `main`'s later migrations restates an object these eight touch. How it was checked (2026-12-05, `main` at `f2abe083`, read through `git show` from the worktree): every one of `main`'s 113 migration files named after `20261201100070` was searched for each function, trigger and index the eight create or restate (`game_cancel_turn_push`, `game_queue_turn_push`, `game_result_seen`, the eight `game_push_*` triggers and their functions, `idx_scheduled_notifications_pending_game_turn`, `request_this_or_that_reminder`, `snakes_end_session`, `word_hunt_end_session`, `game_invite_create`, `complete_thirty_six_chapter`, `mark_thirty_six_round_complete`, `replace_thirty_six_question`, `submit_truth_or_dare_answer`, `session_game_round_state__ungated`), for `game_type_display_name`, `user_is_quiet` and the quiet guard, and for any `ALTER`, trigger or write on the five tables the triggers sit on and on `scheduled_notifications`. No later file names any of the functions, triggers or the index. The only overlap: `20261207100300_planning_shop_fixes.sql` restates `scheduled_notifications_quiet_guard`, keeps its `quiet_hours_game_live` test, and changes nothing for a `game_turn` row; several Planning files insert their own rows into `scheduled_notifications`, and two call `user_is_quiet` without restating it. **This must be checked again at merge time,** against whatever `main` holds then (the same search over every `main` migration named after `20261201100070`).
+2. **Rename the eight past `main`'s last migration at merge** (today `main`'s last is `20261211100410_planning_r7_fixes_grants.sql`), keeping their order. Renaming is allowed: none of the eight has been deployed. Then a plain `supabase db push` takes them in order, and no re-check of order is needed (a later `main` file that restates one of these objects would still need a look).
+
+| # | File | Phase | What it does |
+|---|---|---|---|
+| 1 | `20261201100000_truth_or_dare_round_completes.sql` | 3a | A round completes when the turn player answers |
+| 2 | `20261201100010_thirty_six_skip_keeps_partner_answer.sql` | 3b | A skip no longer deletes a partner's answer |
+| 3 | `20261201100020_game_turn_push.sql` (File A) | 5 | The push helper, the cancel, and the session trigger |
+| 4 | `20261201100030_game_turn_push_answers.sql` (File B) | 5 | The answer-table, lock-only and cancel-only triggers; the reminder queues the push |
+| 5 | `20261201100040_snakes_word_hunt_rules.sql` (File C) | 5 | `snakes_end_session`, `word_hunt_end_session`, and `game_invite_create` refusing a game with no board or puzzle |
+| 6 | `20261201100050_thirty_six_caller_checks.sql` (File D) | 5 | A member check on `complete_thirty_six_chapter` and `mark_thirty_six_round_complete` |
+| 7 | `20261201100060_whose_move_between_moves.sql` (File E) | 5 | `session_game_round_state__ungated` says who is waited on between moves; the wrapper is untouched |
+| 8 | `20261201100070_game_result_seen.sql` | 5 (final review) | `game_result_seen`: the phone says a finished game's result is on screen, and that account's pending "Your game has finished" is cancelled. Held back, the phone's call fails, is ignored, and the push goes as before |
+
+There are no "old app, new server" or "new app, old server" columns, because there is no older build. **Files A, B and C were edited in place before any deploy.** After this push, any change is a new migration file.
+
+### After the push, on the hosted database
+
+Task 21 checked each expected answer on the private rebuilt database `attune_games_p5`.
+
+- **The grants:**
+
+  ```sql
+  select has_function_privilege('anon', 'public.game_queue_turn_push(uuid, uuid, text)', 'execute'),
+         has_function_privilege('authenticated', 'public.game_queue_turn_push(uuid, uuid, text)', 'execute'),
+         has_function_privilege('authenticated', 'public.snakes_end_session(uuid, text)', 'execute'),
+         has_function_privilege('anon', 'public.snakes_end_session(uuid, text)', 'execute'),
+         has_function_privilege('authenticated', 'public.word_hunt_end_session(uuid, text)', 'execute'),
+         has_function_privilege('anon', 'public.word_hunt_end_session(uuid, text)', 'execute'),
+         has_function_privilege('anon', 'public.complete_thirty_six_chapter(uuid)', 'execute'),
+         has_function_privilege('authenticated', 'public.complete_thirty_six_chapter(uuid)', 'execute'),
+         has_function_privilege('authenticated', 'public.game_result_seen(uuid)', 'execute'),
+         has_function_privilege('anon', 'public.game_result_seen(uuid)', 'execute');
+  ```
+
+  Expected: false, false, true, false, true, false, false, true, true, false.
+
+- **The wrapper is still the wrapper, and its body is still closed to clients:**
+
+  ```sql
+  select pg_get_functiondef('public.session_game_round_state(uuid)'::regprocedure) like '%chapter_rpc_open%',
+         has_function_privilege('authenticated', 'public.session_game_round_state(uuid)', 'execute'),
+         has_function_privilege('authenticated', 'public.session_game_round_state__ungated(uuid)', 'execute');
+  ```
+
+  Expected: true, true, false. **Any other answer means a closed chapter's games may be readable by its former members: stop the release.**
+
+- **The triggers:**
+
+  ```sql
+  select tgname, tgrelid::regclass from pg_trigger where tgname like 'game_push_%' order by 1;
+  ```
+
+  Expected: eight rows:
+  - `game_push_cancel_on_round_drawn` (`game_session_rounds`)
+  - `game_push_cancel_on_word_hunt_start` (`word_hunt_attempts`)
+  - `game_push_lock_on_round_answer` (`game_session_rounds`)
+  - `game_push_lock_on_thirty_six_answer` (`thirty_six_question_answers`)
+  - `game_push_on_round_complete` (`game_session_rounds`)
+  - `game_push_on_session_change` (`game_sessions`)
+  - `game_push_on_thirty_six_answer` (`thirty_six_question_answers`)
+  - `game_push_on_this_or_that_pick` (`this_or_that_round_answers`)
+
+  The plan expected four, with `game_push_on_%`. The build added four lock-only and cancel-only triggers.
+
+- **The timers** that the push code's 250 ms valve depends on:
+
+  ```sql
+  show lock_timeout;
+  show deadlock_timeout;
+  ```
+
+  The valve assumes `deadlock_timeout` is 1 s. If the hosted value is lower, the margin shrinks.
+
+- **The jobs:**
+
+  ```sql
+  select jobname, schedule, active from cron.job order by jobname;
+  ```
+
+  Expected among them, each active: `expire-snakes-sessions`, `expire-word-hunt-sessions`, the 36 Questions expiry, the session-games expiry, and the scheduled-notifications worker. The repository cannot show whether the hosted project runs them.
+
+- **The one query the research asks for: does a game card already ring as a "New message"?**
+
+  ```sql
+  select m.media_type, o.state, o.last_error_code, count(*)
+  from public.message_notification_outbox o
+  join public.messages m on m.id = o.message_id
+  where m.media_type in ('game', 'game_trail')
+  group by 1, 2, 3
+  order by 1, 2, 3;
+  ```
+
+  Rows in state `done` with no suppression code mean a card's move already rings as a chat push. With this phase, a move would then ring twice, once for each partner. The fix would be a chat-side change on `main` (leave `game` and `game_trail` messages out of the chat push), not this plan's.
+
+### Then, on two phones
+
+Use phones A and B, signed in as a couple. Delivery itself is the one thing no test here can show.
+
+**Notifications**
+
+1. A starts Snakes and Ladders. B joins from the card and rolls. A, with the app closed, gets "Your move" / "Snakes and Ladders is waiting for you." within about two minutes. A taps it: the board opens once, with B's move replayed, and the start route's redirect does not wipe it.
+2. A and B are both in the game, rolling in turn: neither gets a notification.
+3. B rolls, and A opens the game within the minute and rolls: A gets nothing.
+4. A plays the game to 100 with B's app closed. B gets "Snakes and Ladders" / "Your game has finished. Open Attune to see it.". Tapping it opens the result.
+   - B watches the win on the board, sees the result, then locks the phone: no notification.
+   - B's app closed: the notification at about a minute, as above.
+   - B opens the result from the hub or the chat card about thirty seconds after the end: no notification.
+   - B in flight mode from just before the end: it arrives (expected: the phone could not say the result was seen).
+5. A starts Word Hunt. B joins while A's app is closed. A gets "Word Hunt" / "Your partner has joined. Open Attune to play.". If A starts hunting within the minute, A gets nothing (the cancel on Start).
+6. This or That: A picks and waits two hours (or the row is backdated), then sends a reminder. B gets "Your move" / "This or That is waiting for you." at once. Under contention the reminder may say "The reminder could not be sent yet."; a second tap sends it.
+7. 36 Questions and Truth or Dare: one answer each way, with the other phone closed. A 36 Questions chapter invitation arrives as the server's invitation push and opens the chapter.
+8. B turns notifications off in Settings: A's move brings B nothing. B sets a quiet state: the same. Neither phone shows A anything about it.
+9. A move made at 22:30 local, with the game idle for more than 15 minutes: the notification arrives at 08:00. The same with both playing: it arrives.
+
+**Taps, the Safety lock and accounts**
+
+10. The Safety lock on B: a notification tapped while locked opens the game only after the PIN, and no banner shows over the lock.
+11. **Quick exit while a tap is being read** (above all on iOS): only the decoy shows. Nothing opens over it.
+12. **A cold start** with a notification tapped while sign-in is still loading: nothing opens. The tap is not replayed into a game.
+13. B signs out and another account signs in on the same phone. Tapping A's old notification opens Games (the hub), and nothing of A's.
+14. A tap for a game that has ended opens its result.
+15. A Mirror or Paint Ball invite tap opens what its chat card opens. Tapped twice, it opens a second copy, as a card does.
+16. A leaves a Snakes and Ladders game while B has a "Your move" pending: B gets nothing.
+17. The relationship is paused with a notification pending: it never arrives.
+
+**Banners**
+
+18. No "Your move" banner shows over the board of the game it is about, even with that game's settings sheet open. A banner about another game still shows, over a game and elsewhere. No banner shows over the lock or the decoy.
+
+**Whose move**
+
+19. Games, In play, on both phones at once:
+    - After A answers a Truth or Dare card, A reads "Waiting for {B}" and B reads "Your turn".
+    - After B taps Next, B reads "Your turn" and A reads "Waiting for {B}".
+    - The same pair after a This or That pick, and after its reveal (whoever picks the next deck reads "Your turn").
+    - **At the start of a This or That round, both read "Your turn"** (decision 45 reversed).
+    - When A finishes a Word Hunt first, A's row and A's chat card switch to "Waiting for {B}" on returning from the game, and B's row does not change.
+20. A landing button says "Open game" only where the server names nobody: for example, This or That's last round once both have picked (it is revealed, and no next card is chosen). After any earlier round's reveal it says "Your turn" to whoever chooses the next card and "Waiting" to the other. The hub row shows no line where the button says "Open game".
+21. **Account switch on one phone:** A opens Truth or Dare and This or That, signs out, and B signs in.
+    - B sees B's own turn, B's partner's name, and B's own custom questions, never A's.
+    - In the chat, B's partner name can be A's partner for one round trip (`chat_screen.dart`, outside Games).
+22. A 36 Questions chapter played to its end by the couple completes, as before (the caller check lets a member through).
+23. A relationship is ended with games in play: on the former partners' phones, no game of that chapter says whose move it is, opens, or lists.
+
+**Look and sound**
+
+24. The header's title is on one line on the narrowest phone ("Snakes and Ladders", drawn smaller). Check also with an iPhone's wider system font.
+25. "Back to games" from a game opened from a chat card leads to Games, and Back from there leads to the chat. From hub → landing page → game, "Back to games" returns to that same hub, with no second hub on the stack.
+26. The gear's Leave row in each game:
+    - "End this game" in Snakes and Ladders;
+    - "Stop looking" on the hunt, and "End this hunt" on Start, in Word Hunt;
+    - "End journey" in 36 Questions, Your journey included;
+    - "Leave game" in Truth or Dare.
+27. Word Hunt's "End this hunt?" body ("…A hunt can be ended only while neither of you has started looking."), against a partner who already started: the end is refused and "This hunt could not be ended. It may already have begun." shows above Start.
+28. The card's flip sound, against the truth and the dare that follow it. A result opened from Past games is silent. A 36 Questions chapter opened with every round already revealed is silent.
+29. Coming back to Snakes and Ladders mid-move: one step sound, not eight.
+30. The tutorial's hand on the smallest phone: whole, on the screen.
+
+No feature flag guards Games (your decision of 2026-11-23).
+
+### Appendix A: decisions made during the build
+
+Each was made by the controller on the owner's behalf and can be reversed. "If wrong" is what it costs.
+
+- **Build.** the research's other thirteen owner questions are answered with its recommended answers and written into the plan as decisions marked "owner may reverse" — as in phases 4a and 4b *If wrong:* each is named in the plan with what reversing costs.
+- **Build.** the plan's rewording of five This or That "both of you" sentences is taken OUT (the owner's guidance of 2026-10-15: sentences about each person are left alone, e.g. "until both of you answer") *If wrong:* five sentences to reword later.
+- **Build.** tests outside Games that pin moved or removed lines beyond the five the research named (text_scale_routes_test.dart, documentation_registry_related_modules_test.dart, and others the plan names) are covered by the owner's approval of "the tests outside Games that pin those lines"; any other file outside Games is raised first *If wrong:* a test file the owner did not expect in the diff.
+- **Task 1.** one tidy round — M1: block 14 calls the helper as b for recipient b and asserts no row ("never the actor" was pinned by nothing); M3: the helper AND the cancel take the session row's lock first (`… FROM public.game_sessions WHERE id = … FOR UPDATE`), so "at most one pending push" no longer rests on every caller already holding it — done here, in File A before it is ever deployed, so Task 2 need not restate Task 1's functions; the header states the lock order (session, then queue) *If wrong:* a move's write waits on its own session row, which it already holds.
+- **Task 1.** M2 (a recipient's own move that does not write game_sessions cancels nothing: Word Hunt's Start and guesses, Truth or Dare's card draw — an inviter who starts playing within the minute still gets "Your partner has joined") is a plan gap, closed in Task 2: cancel-only triggers for Word Hunt's attempt and Truth or Dare's new round (the spec: not to a player evidently in the game) *If wrong:* two small triggers more in File B.
+- **Task 1.** the controller read the tidy round's migration diff (the header's lock-order lines; one locking SELECT in the sql-language cancel; FOR UPDATE on the helper's existing read) and accepts it without the scoped look first planned: it is the reviewer's own recommendation, word for word, proven by a rebuild; Task 2's review exercises the lock under two connections *If wrong:* a lock taken in the wrong place shows as a deadlock in Task 2's race script.
+- **Task 2.** the lock stays a row lock on the session, taken FOR NO KEY UPDATE (File A edited in place at :99 and :138 — never deployed; File B's lock-only trigger at :229): push code still excludes other push code and every update of the session, but no longer waits behind an insert that only references it *If wrong:* none found; all three race scripts pass under it.
+- **Task 2.** C1 is fixed by ORDER as the reviewer proved — a BEFORE UPDATE lock trigger on game_session_rounds, Truth or Dare only, takes the session before the statement touches the card message — AND by a safety valve of the controller's on top: every push function that can wait on a lock (the helper, the cancel, each trigger function, each lock-only trigger) runs with a short lock_timeout of its own (`SET lock_timeout` on the function), so a wait inside push code ends in a caught 55P03 (a WARNING, the push lost, the write lands) long before the deadlock detector (1 s) fails the OTHER transaction. The order closes the pairs we know; the valve closes the ones nobody has traced — a future function that takes the card message before the session cannot be made to fail by push code. Proven by a two-connection test of C1 with the order trigger REMOVED: both the answer and the Leave land *If wrong:* under real contention longer than the timeout a push or a cancel is lost (a late or missing "Your move"), which is the trade the owner's rule implies: a push lost is a small thing, a move that fails is not.
+- **Task 2.** the lock-only triggers that were not in the brief (36 Questions' BEFORE INSERT; Truth or Dare's BEFORE UPDATE; the draw's cancel as BEFORE INSERT) are accepted without a question to the owner: they are inside the approved push, in the Games migration range, take one row lock each, queue nothing and never fail a write; the owner is told in the phase notes *If wrong:* two triggers to drop.
+- **Task 2.** I1, m1, m2 join the round — block 3 lets user_a pick last; a contract or race case for each lock rule (the round trigger's restriction to Truth or Dare and This or That; the lock-only trigger's exception handler; Task 1's lock on its own); the header's lock order and "five refusals" corrected; race cases added for a Truth or Dare answer against Leave and against the expiry sweep. m3 is closed by FOR NO KEY UPDATE.
+- **Task 2.** the valve's guarantee is worded as it is — "lock_timeout makes a wait inside push code give up after about 0.3–0.4 s; in a lock cycle it protects the other transaction only when that transaction had been waiting less than about (deadlock_timeout − that give-up, summed over the push triggers that wait); it narrows unknown deadlocks into lost pushes; it is not a guarantee. The guarantee for the known paths is the lock order: the session first." — in both headers (N2), and in the phase notes; the controller's own earlier wording ("long before the deadlock detector can fail the other transaction") was too strong *If wrong:* none, a comment.
+- **Task 2.** the reminder is left failing on a lock timeout (A(v)): "could not be sent yet", the stamp rolled back, sent again by a second tap *If wrong:* a reminder that fails once under contention.
+- **Task 2.** N1 is NOT fixed — on a Leave the session row is held, so no other push path of that session can be holding a queue row; the holders left are the worker's claim (commits at once) and the relationship lifecycle (which is cancelling the row anyway); exempting the abandon's cancel from the timeout means re-opening the valve's code for a case reproduced only by holding a row by hand *If wrong:* a stale "Your move" for a game that was just left, in a rare overlap; listed for the owner.
+- **Task 2.** the controller checked ba4a82de's migration diff holds no changed line that is not a `--` comment (counted: 0) and accepts the round *If wrong:* none (comments and a script's output).
+- **Task 3.** I-1 — a plan defect, fixed as the reviewer proposes: word_hunt_decline_session is NOT restated at all (File C drops it; the function stays exactly as wh1 left it, for the old app), and a NEW function word_hunt_end_session(p_session_id uuid, p_expected_status text) in the shape of snakes_end_session ends a hunt only in the state it was asked about: 'invited' → an invitation; 'active' → only while no attempt row exists (else GAME_IN_PROGRESS); another state → STATE_CHANGED; abandoned → ok, existing true. This amends the plan's Task 3 and what Task 11 calls *If wrong:* one more function to deploy; the old app is untouched either way.
+- **Task 3.** the Minors join the round — a block pinning the delegated block's place (after INVALID_INPUT); outsider, paused and archived through game_invite_create for the two games; "the same key again → the same game" for Snakes and Ladders too; race cases for Word Hunt (Cancel against Join; End hunt against Start) and for two ends at once.
+- **Task 3.** phase 4b's note ("if the partner's winning roll lands between Leave game's check and its write, the server would mark a finished game as ended") is WRONG of the server — the old decline's own guard answers existing:true for a completed game; phase 5's notes correct it *If wrong:* none (a note).
+- **Task 3.** Files A, B and C were each edited IN PLACE during their review rounds, against the plan's "a committed migration is never edited again" — accepted for this phase because none of them has been pushed or deployed (the rule protects a database that has already applied a file); from the moment the owner deploys, a change is a new file *If wrong:* none while nothing is deployed.
+- **Task 5.** one tidy round — M1: addition 1 gains `AND v_round <= v_total`; M3 + M5: addition 4's two OR EXISTS are each guarded by `v_type = 'this_or_that' AND v_status = 'active'`, so they cannot be true for another game's round or a session that is not in play (and the other types no longer pay the two probes), with a 36 Questions and a Mirror block run after a This or That pick exists; M4: the block's comment says what its Word Hunt part does and does not prove. M2 left: the app reads (f,f) as "Your turn" for Word Hunt and opening the hunt sweeps it *If wrong:* a lapsed player reads "Your turn" until the hunt is next read.
+- **Task 6.** concern 1 — "Back to games" goes back TO the hub when the hub is ANYWHERE under the game (popping the landing page with the game), and puts the hub in the game's place only when no hub is under it. The plan's decision 9 looked only directly under the game, but the main way into a game is hub → landing page → Play, and a second hub on the stack is nobody's intent *If wrong:* from a game, "Back to games" skips the landing page the player came through; owner may reverse (one condition).
+- **Task 6.** one fix round — the ruling on "Back to games" implemented as the reviewer probed it; I-1: the hand-off timer does nothing while its route is not the current one (a sheet or dialog is open over it), with a test; M-1: the scan also catches a route pop written as Navigator.pop / context.pop on a screen; M-2: a test holds 'gamesHub' to the router's name; M-3: the re-pointed tests' names and comments made true and one assertion each that the opener is under the hub; M-4: the Truth or Dare watching-screen Leave test; M-5: the pageless-route guard; M-7: the doc comment *If wrong:* a larger fix commit.
+- **Task 6.** the plan's pre-flight table and Task 6's interface still name gamesHubIsUnder; the code's names are `@visibleForTesting LocalKey? gamesHubBelow(GoRouter)` and `@visibleForTesting const gamesHubRouteName = 'gamesHub'` — later tasks are told in their dispatches, the plan's text is not edited mid-build (the phase notes record it) *If wrong:* a later implementer trusting the plan's name gets a compile error and reads its dispatch.
+- **Task 7.** one tidy round — M1: the characterisation test asserts WHERE each parameter travels (path, query or extra) for every destination; M2: the large-text test asserts the two game cards and the trail line are found before measuring; M3: the comment at games_untouched_test.dart:162-163; M4: the doc paragraph and the import's place. The literal 'gamesHub' stays (gamesHubRouteName is @visibleForTesting; a test holds the literal to the router) *If wrong:* a slightly larger commit.
+- **Task 7.** the controller read c6fc2d68's lib diff (a doc paragraph moved and reworded; one import line moved; no behaviour) and accepts the round on the two reported mutations — test and comment changes to an approved task *If wrong:* a test weaker than it reads; the final review looks at the routes again.
+- **Build.** the owner's rule of 2026-12-04 (memory no_backward_compat_prelaunch: "we haven't launched yet" — no older app builds exist; server and app ship together) applies to the rest of this phase. From Task 8 on, no task builds or tests a fallback for an OLDER SERVER or an OLDER APP: Task 10 calls snakes_end_session with no read-then-decline fallback; Task 11 calls word_hunt_end_session with no fallback to word_hunt_decline_session; Task 12's "an old server answers nothing" rows are dropped (the app reads the new server's answers); decision 45 (This or That's (false, false) treated as naming nobody because an old server answers it in every state) is REVERSED by its own condition ("owner may reverse once File E is deployed everywhere" — with server and app shipping together it always is): on the new server (false, false) at a round's start means nobody has picked, which the app reads as it reads every other game's (false, false). The old functions the SQL tasks deliberately kept (snakes_decline_session, word_hunt_decline_session) stay in the database: removing them is not this phase's and costs nothing to leave. Existing dev/test data is still migrated without loss *If wrong:* if an older build did exist, its Leave would use the old decline (still present) and its This or That card would be silent at a round's start; both acceptable.
+- **Task 8.** C1 is a defect with a clear fix and a precedent in the app (not a design question, so not sent to Fable): after the `mounted` check, openGameFromPush (and the hub fallback) returns without navigating when the Safety lock's own rule says the app must not show content — shouldSuppressForegroundPush(container.read(safetyLockProvider), the path of the router's top page) — and when nobody is signed in; both read through the container taken before the await; tests for both outcomes (the game, and null → hub) failing against the current code. M3: a test that game_invite and game_reminder about the game in front still show their banner. M2 accepted (it matches a chat card; reachable only from the older invite push) *If wrong:* a second copy of a non-launch game's screen on a double tap.
+- **Task 10.** one tidy round — M2: an account switch inside onCall('declineSession') in the Join race test, asserting the returned reading's viewerId is the account signed in at the re-read; M1: the three comments say "nothing was ended" (comments only in the two screen files) *If wrong:* none.
+- **Task 11.** the Minors are deferred, none affects a player beyond a moment: M1 (the refusal line vanishes if the gear's Leave game is tapped while the hunt is re-read after GAME_IN_PROGRESS; word_hunt_game_screen.dart:478) goes to Task 14, which edits that function; M2 (a 36 Questions test named for the Join race that cannot fail without whileStatus — the sibling and the source tests catch it), M3 (a stale GAME_IN_PROGRESS comment), M4 (raw non-breaking spaces instead of escapes), M5 (no test that back mid-end throws nothing; the code checks mounted after every await) → the final review. The 36 Questions landing page reading the chapter again on resume is phase 3b's unchanged controller (onResume) *If wrong:* none for a player.
+- **Task 12.** I1 fixed as the reviewer recommends (a defect with a clear smallest fix, not a design question): after a give-up, a find that ends the attempt, and a time-up that ends it, Word Hunt's game screen invalidates gameCardProvider(sessionId), so the hub row and the chat card re-read and say "Waiting for {name}"; a test per write; no SQL, no shared file. The landing-path premise accepted as noted (no state writes it). M1 → the owner's list; M2 → the final review *If wrong:* one extra card read per finished attempt.
+- **Task 12.** the controller read da2d2a90's lib diff (a 12-line helper, three calls, one ref.listen on the hunt's own reading that invalidates a DIFFERENT provider — the card — from a listener callback, never in build, only on the non-terminal → terminal edge while the clock reads zero) and accepts it without a re-review: it reworks nothing that existed, each path pinned by a test that fails alone *If wrong:* one extra card read per finished attempt.
+- **Task 13.** a DESIGN question (how the games' account follows the app's sign-in across the hub, the landing pages, the chat's game card and the partner's name) — sent to Fable for analysis and a recommendation before the fix round, per the owner's instruction of 2026-12-05.
+- **Task 13.** Fable's Option A adopted as written, including its eight-line remedy for the residual (a second account's failed first name read keeps the first account's partner name) if the design file's remedy stays inside Games; its successor table for the re-pointed Task 13 tests and its 13 pinning tests are the fix round's test list *If wrong:* every games provider now depends on the auth state; a change of user id rebuilds them all once.
+- **Task 13b.** a NEW task, added before the phase closes (the reviewer graded it Important; not a design question — the design of Task 13 applies as is): Truth or Dare's and This or That's own account-id providers follow the app's sign-in through the same authStateProvider body (with the same fallback), and everything in those two games that reads them follows; no signature changes; inside Games only *If wrong:* one more task; the plan's count becomes 22.
+- **Task 14.** "End journey" on Your journey too is accepted (the same leave and the same question; one label for one action) — owner may reverse in one line.
+- **Task 15.** (1) option B — the hand is kept whole inside the SCREEN (the coach's own coordinate space clamped to what is visible), not inside the tutorial's narrower area: the three tutorial pictures stay as they are, cut hands are still fixed, and the new tests already check "inside the screen"; this amends the brief's formula. (2) Yes: regenerate Word Hunt's past_games.phone.png — the change IS fix 3, intended; open it and say what is seen. The title deviation accepted (titles that fit unchanged, pixel for pixel) *If wrong:* none for a player.
+- **Task 17.** one tidy round — M2: the two tap-target guidelines added to the hub's accessibility test at the largest text size (a guarantee lost by the deletion; the owner treats accessibility as first-class); M1: the coming-soon tap aimed AT the card so it can fail; M4: the stale comments in Games test files (comments only). M3 recorded *If wrong:* none.
+- **Task 19.** the controller fixed the Minor itself (documents only, approved files): the two Note cells read "Built; held back from launch (coming soon)." and §13 "built; coming soon at launch" — commit below.
+- **Task 20.** one fix round, words only — I1: the two sentences say what the notifications really say (that it is your move, that your partner has joined, that a game finished — never what anyone answered, picked or rolled, and never a tone); M1: the reminder "is sent as a notification" without promising it reaches the partner; M2, M3, M5 corrected to the app as built; M4: the imports in order (helps the owner's merge). Facts only from the sources and the code *If wrong:* none.
+- **Task 20.** the controller read the round (words only, as ruled, each before/after in the report) and accepts it without a re-review *If wrong:* a sentence to adjust after the owner reads the list.
+- **Task 21.** Task 21 is test-only and adds no production code; its task review is folded into the whole-phase review, which is told to check it (the 1346-case test's lists and its controls; the count explanation; the SQL quiet_hours claim) *If wrong:* none, the final review reads it.
+- **Final.** I1 is a DESIGN question — sent to Fable for a recommendation before the fix wave (owner's instruction of 2026-12-05).
+- **Final.** Fable's Option 2 adopted as written; the extension of the owner's decision 1 ("you are not told a game has finished if its result has already been on your screen") is taken on the owner's behalf as within the spirit of decision 1 ("cancelled if the recipient plays") and of the push file's own rule — owner may reverse (drop the RPC call); an eighth migration (…100070) in the same push *If wrong:* a finished-game push not sent to someone whose result screen was shown but who did not look at it.
+- **Final.** the fix wave (one dispatch, a fresh Opus implementer): I1 per the design; I2 — "End this hunt?" body replaced by a true sentence, owner may reverse the words: "This ends the hunt for you and {name}. A hunt can be ended only while neither of you has started looking." (or the strings file's equivalent with the name rule); I3 — for-the-owner.md's deploy section: the eight files sort before migrations already deployed, so `supabase db push` refuses them without --include-all; both choices written out (push with --include-all — safe today, none of main's later files restates an object they touch — or rename them past main's last migration at merge), with the check that nothing later restates them; M2 — check 20's example corrected; M3 — the manual's "when a game finishes" sentence true for a Word Hunt finished by the hourly sweep; M1 (a 36 Questions Cancel that lost to Join closes silently) → the owner's list (product).
+
+### Appendix B: small findings left open
+
+Found by reviews and left on purpose. None blocks the device gate.
+
+- **Task 1.** a quiet state or pushes-off is checked only when the row is queued — a person who goes quiet within the minute (or before 08:00 for a deferred row) still gets the push; every other push type in the project works the same way — FOR THE OWNER
+- **Task 1.** a declined or lapsed game cancels only its game_turn rows; its game_invite row is left (decision 23; almost always already sent); a statement timeout inside the push code would still abort the move (theoretical: every lookup is indexed) — FOR THE OWNER
+- **Task 2.** a move made in the same instant a relationship ends can queue a push that the lifecycle's cancel misses, and the worker never re-checks the relationship before sending (Task 1's class; the lifecycle and the worker are outside Games) — FOR THE OWNER
+- **Task 2.** a Leave's cancel of pending pushes is dropped if a queue row is held longer than the push timeout — a stale "Your move" for an abandoned game, rare; one Truth or Dare answer can wait up to ~1 s under contention on its session's row (three push waits of 0.3–0.4 s); push WARNINGs in the server log now also mean a push lost to contention; the valve's margin depends on the server's timers (measure lock_timeout and deadlock_timeout on the hosted project) — FOR THE OWNER
+- **Task 4.** nothing pins that an outsider takes no lock in complete_thirty_six_chapter — a later edit moving the member check into an IF after the FOR UPDATE would pass all ten blocks (the current code is right: the check is inside the locking SELECT's WHERE); a two-connection test or a header line would pin it — for the final review
+- **Task 5.** Word Hunt's lazy 10-minute deadline is not read by the whose-move function — a player whose time ran out but whose attempt has not been swept still reads "Your turn" on the card until the hunt is next opened — for the final review / FOR THE OWNER
+- **Task 6.** backToGames finds a page that holds its pop only through PopScope widgets on pages kept built; no test pins that a holding page outside the pages between is ignored; the scan's file-wide allowances would let an identical new pop in that file through; the hold check walks the navigator's tree once per tap — for the final review
+- **Task 7.** the card tap's comment at chat_screen.dart:4379-4383 still describes the old picker sheet (the chat screen may change in only three places in this phase) — FOR THE OWNER / a chat-side cleanup on main
+- **Task 9.** the reminder test does not pin that the RPC is awaited before `return true` (a return moved above the call would pass and swallow refusals); the report miscounted the reminder's refusals (seven raises) — for the final review
+- **Task 12.** under the app light theme a hub In play row with a line is 71 px and one without 68 px (a loading row has the same gap today) — FOR THE OWNER
+- **Task 13.** game_message_bubble.dart draws a card's old value while it re-reads — a first account's label for one round trip only when a sign-in link replaces the account with a chat on screen — for the final review
+- **Task 13b.** Truth or Dare's truthOrDareSessionHistoryProvider (truth_or_dare_providers.dart:275) still ref.reads the id (masked: the history screen invalidates it on every open); This or That's landing nudge check (this_or_that_game.dart:135) uses the kept sessionRoundsProvider, so a second account may not be offered "Nudge" until it opens the game once (can only hide a nudge); no test that a write does not run again on an account change, nor for This or That's partnerNameProvider / partnerCustomQuestionsProvider across a switch — for the final review
+- **Task 15.** the origin part of the hand clamp is untested (every edge test has the coach at (0,0); dropping `- _origin` would pass while a padded tutorial's hand hung ~20 px off screen; one test with the coach inside EdgeInsets.only(left: 20, top: 20)); the hand is kept inside the screen, not the area left by the home indicator or the keyboard — for the final review
+- **Task 16.** Word Hunt's witness keyed on the account signed in now, not the reading's viewer (one frame after a switch could make an old result sound, rarely); a "not found" reading counts as unfinished in all five routers (a transient not-found then completed could sound an old result); no router-level test of the gate's error then Try again on a finished game — for the final review
+- **Task 18.** the replace-scan allowance matches file plus line text (a second identical replace in that file would pass — count and expect 1); the onboarding re-point is checked by source only (no widget test taps This or That in Ask2RevealStep under a real GoRouter and goes Back) — for the final review; old route strings in lib/app/text_scale_policy.dart:45 ('/customQuestion') and test/app/text_scale_policy_test.dart:144-149 (outside the approved files) — FOR THE OWNER
