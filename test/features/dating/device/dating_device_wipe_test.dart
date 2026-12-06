@@ -39,6 +39,8 @@ import 'package:attune/features/safety/domain/services/quick_exit_service.dart';
 import 'package:attune/features/safety/presentation/widgets/quick_exit_zone.dart';
 import 'package:attune/features/stories/data/story_device_wipe.dart';
 import 'package:attune/home/home_seams.dart';
+import 'package:attune/features/reflection_journal/data/outbox/journal_outbox_backend.dart';
+import 'package:attune/features/reflection_journal/data/outbox/journal_outbox_store.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -157,7 +159,15 @@ void main() {
     // Round 4 (Re-2-M1): the quiet window's stopwatch on the test's clock,
     // which pump advances (production: a monotonic Stopwatch).
     DatingSurface.stopwatch = () => clock.stopwatch();
+    // The journal outbox wipe (registered above) reads the support folder
+    // through a plugin that never answers on the test's fake clock; held in
+    // memory here, as the journal's own tests do.
+    final journalOutbox = JournalOutboxStore.instance;
+    JournalOutboxStore.instance = JournalOutboxStore.forTesting(
+      MemoryJournalOutboxBackend(),
+    );
     addTearDown(() {
+      JournalOutboxStore.instance = journalOutbox;
       DatingSurface.stopwatch = Stopwatch.new;
       QuickExitService.clearStories = clearStoryDeviceCaches;
       QuickExitService.exitOverride = null;
