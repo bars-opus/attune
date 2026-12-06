@@ -1,4 +1,4 @@
-import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The prototypes exist to be PLAYED, so their route out of the games
@@ -77,10 +77,7 @@ void main() {
     expect(chatGameDestinationForType('unknown_game'), isNull);
   });
 
-  // A widget test that renders the whole sheet was attempted and dropped:
-  // ChatGamesSheet sizes with ScreenUtil, which needs a frame to
-  // initialise before its child builds, and wiring that up proved more
-  // fragile than the thing it was checking. The four assertions above
-  // cover the wiring that can actually break -- the destinations exist,
-  // they carry no game_type, and no session row can route into them.
+  // The four assertions above cover the wiring that can actually break --
+  // the destinations exist, they carry no game_type, and no session row
+  // can route into them.
 }

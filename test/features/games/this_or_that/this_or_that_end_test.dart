@@ -5,6 +5,7 @@ import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/feel/game_letter_tiles.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
+import 'package:attune/features/games/platform/game_push.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
@@ -477,11 +478,14 @@ void main() {
       String? relationshipId = 'rel-1',
       String userId = 'user-a',
       String? partnerName = 'Ama',
+      ThisOrThatSession? Function()? sessionNow,
     }) => [
       thisOrThatRepositoryProvider.overrideWithValue(repository),
       currentUserIdProvider.overrideWithValue(userId),
       currentRelationshipIdProvider.overrideWith((ref) async => relationshipId),
-      sessionProvider.overrideWith((_, __) async => session),
+      sessionProvider.overrideWith(
+        (_, __) async => sessionNow != null ? sessionNow() : session,
+      ),
       sessionRoundsProvider.overrideWith((_, __) async => rounds),
       partnerNameProvider.overrideWith((_) async => partnerName),
       gamePartnerNameProvider.overrideWith((_) async => partnerName),
@@ -500,6 +504,8 @@ void main() {
       String? relationshipId = 'rel-1',
       String userId = 'user-a',
       String? partnerName = 'Ama',
+      ThisOrThatSession? Function()? sessionNow,
+      List<Override> more = const [],
     }) async {
       useSurface(tester, phone);
       await tester.pumpWidget(
@@ -525,7 +531,9 @@ void main() {
             relationshipId: relationshipId,
             userId: userId,
             partnerName: partnerName,
-          ),
+            sessionNow: sessionNow,
+          ) +
+              more,
           routes: [
             GoRoute(
               path: '/router-under-test',
@@ -563,6 +571,75 @@ void main() {
       expect(find.byType(EndScreen), findsOneWidget);
       expect(find.text('You matched on 7 of 10.'), findsOneWidget);
       expect(find.text('You & Ama'), findsOneWidget);
+    });
+
+    testWidgets('a finished game tells the server its result is on screen, '
+        'for its own session; a game in play tells it nothing', (tester) async {
+      final seen = <String>[];
+      final record = gameResultSeenProvider.overrideWithValue((sessionId) {
+        seen.add(sessionId);
+        return Future<void>.value();
+      });
+
+      // The control: the last reveal of a game still in play.
+      await pumpRouter(
+        tester,
+        thisOrThatSession(tone: 'playful', status: 'active', currentRound: 10),
+        more: [record],
+      );
+      expect(find.byType(EndScreen), findsNothing);
+      expect(seen, isEmpty);
+
+      await tester.pumpWidget(const SizedBox());
+      await pumpRouter(tester, finished, more: [record]);
+
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(seen, ['s1']);
+    });
+
+    testWidgets('a finished game opened later is silent; played to its end '
+        'with the route open, it sounds once', (tester) async {
+      int completions() =>
+          (ProviderScope.containerOf(
+                    tester.element(find.byType(ThisOrThatSessionRouterScreen)),
+                  ).read(soundServiceProvider)
+                  as FakeSoundService)
+              .played
+              .where((s) => s == AppSound.gameComplete)
+              .length;
+
+      // An old result: the route only ever read it finished.
+      await pumpRouter(tester, finished);
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(completions(), 0);
+
+      // Played to its end with the route open: the last reveal, then the
+      // game completes under it.
+      var current = thisOrThatSession(
+        tone: 'playful',
+        status: 'active',
+        currentRound: 10,
+      );
+      // A new app: nothing of the first one's is kept.
+      await tester.pumpWidget(const SizedBox());
+      await pumpRouter(tester, null, sessionNow: () => current);
+      expect(find.byType(EndScreen), findsNothing);
+      expect(completions(), 0);
+      current = finished;
+      ProviderScope.containerOf(
+        tester.element(find.byType(ThisOrThatSessionRouterScreen)),
+      ).invalidate(sessionProvider('s1'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(completions(), 1);
+
+      // Read again (a live event): no second sound.
+      ProviderScope.containerOf(
+        tester.element(find.byType(ThisOrThatSessionRouterScreen)),
+      ).invalidate(sessionProvider('s1'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EndScreen), findsOneWidget);
+      expect(completions(), 1);
     });
 
     testWidgets('each pick is coloured by the side its player chose, for '
@@ -679,6 +756,112 @@ void main() {
       );
     });
 
+    group('while Play again is starting', () {
+      // Made in each test, inside its fake time: a completer made in setUp
+      // belongs to the real zone, and what awaits it would never run.
+      late Completer<ThisOrThatSession> creating;
+
+      setUp(() {
+        when(
+          () => repository.createSession(
+            relationshipId: any(named: 'relationshipId'),
+            initiatorId: any(named: 'initiatorId'),
+            tone: any(named: 'tone'),
+            idempotencyKey: any(named: 'idempotencyKey'),
+          ),
+        ).thenAnswer((_) => creating.future);
+      });
+
+      GamePrimaryButton playAgain(WidgetTester tester) =>
+          tester.widget<GamePrimaryButton>(
+            find.widgetWithText(GamePrimaryButton, 'Play again'),
+          );
+
+      Finder ring() => find.descendant(
+        of: find.byType(GamePrimaryButton),
+        matching: find.byType(CircularProgressIndicator),
+      );
+
+      testWidgets('it shows it is working, and Back to games waits', (
+        tester,
+      ) async {
+        creating = Completer<ThisOrThatSession>();
+        await pumpRouter(tester, finished);
+        // The control: before the tap, nothing is running.
+        expect(playAgain(tester).busy, isFalse);
+        expect(ring(), findsNothing);
+
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+
+        expect(createdTones(repository), ['playful']);
+        expect(playAgain(tester).busy, isTrue);
+        expect(ring(), findsOneWidget);
+        await tester.tap(find.text('Back to games'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.byType(EndScreen), findsOneWidget);
+        expect(find.text('came from here'), findsNothing);
+
+        creating.complete(
+          thisOrThatSession(
+            id: 'new-session',
+            tone: 'playful',
+            status: 'invited',
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text('opened:thisOrThatSessionRouter:new-session'),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('when it fails, both buttons work again', (tester) async {
+        creating = Completer<ThisOrThatSession>();
+        await pumpRouter(tester, finished);
+
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+        expect(playAgain(tester).busy, isTrue);
+
+        creating.completeError(Exception('offline'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('The game could not start. Try again.'),
+          findsOneWidget,
+        );
+        expect(playAgain(tester).busy, isFalse);
+        expect(ring(), findsNothing);
+
+        // Play again answers a tap again...
+        creating = Completer<ThisOrThatSession>();
+        await tester.tap(find.text('Play again'));
+        await tester.pump();
+        await tester.pump();
+        expect(createdTones(repository), ['playful', 'playful']);
+        creating.completeError(Exception('offline'));
+        await tester.pumpAndSettle();
+        expect(playAgain(tester).busy, isFalse);
+
+        // ...and so does Back to games, once the messages are out of its way.
+        ScaffoldMessenger.of(
+          tester.element(find.byType(EndScreen)),
+        ).clearSnackBars();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Back to games'));
+        await tester.pumpAndSettle();
+        expect(find.text('opened:gamesHub:'), findsOneWidget);
+        // Back from the hub: where the player came from.
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.text('came from here'), findsOneWidget);
+      });
+    });
+
     testWidgets('Play again that cannot start stays on the end', (
       tester,
     ) async {
@@ -697,19 +880,23 @@ void main() {
       expect(find.textContaining('opened:'), findsNothing);
     });
 
-    testWidgets('Back to games returns to where the player came from', (
-      tester,
-    ) async {
+    testWidgets('Back to games puts the hub in the game\'s place, over where '
+        'the player came from', (tester) async {
       await pumpRouter(tester, finished);
 
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
 
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
+      // Back from the hub: where the player came from.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
     });
 
-    testWidgets('a game that is gone: Back to games returns there too', (
+    testWidgets('a game that is gone: Back to games puts the hub there too', (
       tester,
     ) async {
       await pumpRouter(tester, null);
@@ -718,11 +905,16 @@ void main() {
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
 
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
+      // Back from the hub: where the player came from.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
     });
 
-    testWidgets('an ended round: Back to games returns there too', (
+    testWidgets('an ended round: Back to games puts the hub there too', (
       tester,
     ) async {
       await pumpRouter(tester, thisOrThatSession(status: 'abandoned'));
@@ -731,8 +923,13 @@ void main() {
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
 
+      // Decision 9: the hub in the game's place, the opener under it.
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      expect(find.text('came from here'), findsNothing);
+      // Back from the hub: where the player came from.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(find.text('came from here'), findsOneWidget);
-      expect(find.textContaining('opened:'), findsNothing);
     });
 
     testWidgets('a cancelled invitation is ended, then returns there', (

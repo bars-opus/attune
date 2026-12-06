@@ -15,13 +15,20 @@ void main() {
           'thirty_six_chapter_invitation_screen.dart',
         ).readAsStringSync();
 
-    // Not asserted by searching for the old stub comment: the fix's own
-    // doc comment quotes it, so that check can never fail. What matters
-    // is that the button calls the handler rather than popping inline.
+    // The cancel then wrote a reason the database's CHECK refuses (it
+    // allows 'inactivity', 'invite_expired' and 'user_initiated'), so every
+    // cancel failed. The cancel is driven end to end by
+    // thirty_six_questions/thirty_six_invitation_test.dart; here, the reason
+    // it writes is one the database takes, and the refused one is gone.
     expect(
-      source.contains('onPressed: _cancelling ? null : _cancelInvitation'),
+      source.contains("abandonReason: 'user_initiated'"),
       isTrue,
-      reason: 'the cancel button must invoke the cancel handler',
+      reason: 'the cancel must give a reason the database accepts',
+    );
+    expect(
+      source.contains("'cancelled_by_initiator'"),
+      isFalse,
+      reason: 'the database refuses this reason: the cancel would fail',
     );
 
     // Asserted on the whole call, not just the method name: popping the
@@ -49,10 +56,85 @@ void main() {
         ).readAsStringSync();
 
     expect(bubble.contains("case 'abandoned':"), isTrue);
+    // An ended card opens for Word Hunt and Snakes and Ladders alone (each
+    // router says the game ended before it was played); every other
+    // game's, a cancelled 36 Questions invitation included, stays shut.
     expect(
-      bubble.contains("state.status != 'abandoned'"),
+      bubble.contains(
+        "if (status == 'abandoned') return _cardsOpenWhenOver.contains(gameType);",
+      ),
       isTrue,
       reason: 'a cancelled invite must not remain openable from the chat',
     );
+    final setLine = bubble
+        .split('\n')
+        .singleWhere((line) => line.contains('_cardsOpenWhenOver = {'));
+    expect(setLine, isNot(contains('36_questions')));
+    expect(setLine, isNot(contains('this_or_that')));
+  });
+
+  test('the repository filters a status change by the state it was asked '
+      'for', () {
+    final source =
+        File(
+          'lib/features/games/thirty_six_questions/data/repositories/'
+          'thirty_six_question_repository.dart',
+        ).readAsStringSync();
+    final start = source.indexOf('Future<void> updateChapterStatus({');
+    expect(start, greaterThanOrEqualTo(0));
+    final end = source.indexOf('\n  }\n', start);
+    expect(end, greaterThan(start));
+    final body = source.substring(start, end);
+    expect(body, contains('String? whileStatus'));
+    expect(body, contains('if (whileStatus != null)'));
+    expect(body, contains(".eq('status', whileStatus)"));
+    // Still filtered by the id first, and still returns nothing.
+    expect(body, contains(".eq('id', sessionId)"));
+  });
+
+  test('the two sweeps and the Cancel each say the state they act on; the '
+      'two abandons none', () {
+    final repository =
+        File(
+          'lib/features/games/thirty_six_questions/data/repositories/'
+          'thirty_six_question_repository.dart',
+        ).readAsStringSync();
+    String method(String name) {
+      final start = repository.indexOf('Future<void> $name(');
+      expect(start, greaterThanOrEqualTo(0), reason: name);
+      final end = repository.indexOf('\n  }\n', start);
+      expect(end, greaterThan(start), reason: name);
+      return repository.substring(start, end);
+    }
+
+    final sweeps = {
+      'expireInvitations': 'invited',
+      'expireInactiveChapters': 'active',
+    };
+    expect(sweeps, isNotEmpty);
+    for (final MapEntry(key: name, value: status) in sweeps.entries) {
+      final body = method(name);
+      // It selected its rows by that status, and writes only while it holds.
+      expect(body, contains(".eq('status', '$status')"), reason: name);
+      expect(body, contains("whileStatus: '$status'"), reason: name);
+    }
+    // An end of the player's: a chapter in either state.
+    for (final name in ['abandonChapter', 'abandonJourney']) {
+      final body = method(name);
+      expect(body, contains('updateChapterStatus('), reason: name);
+      expect(body, isNot(contains('whileStatus')), reason: name);
+    }
+
+    final screen =
+        File(
+          'lib/features/games/thirty_six_questions/presentation/screens/'
+          'thirty_six_chapter_invitation_screen.dart',
+        ).readAsStringSync();
+    final cancel = screen.substring(
+      screen.indexOf('Future<void> _cancel()'),
+      screen.indexOf('control: _Write.cancel'),
+    );
+    expect(cancel, contains('updateChapterStatus('));
+    expect(cancel, contains("whileStatus: 'invited'"));
   });
 }

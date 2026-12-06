@@ -1,6 +1,14 @@
-import 'dart:math' as math;
-
-import 'package:attune/core/ui/motion/reduce_motion.dart';
+import 'package:attune/features/games/platform/feel/game_motion.dart';
+import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
+import 'package:attune/features/games/platform/shell/game_material_theme.dart';
+import 'package:attune/features/games/platform/shell/game_scaffold.dart';
+import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
+import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 
 /// Truth or Dare's own palette.
@@ -11,14 +19,11 @@ import 'package:flutter/material.dart';
 /// lets a player know which half of the game they are in before reading
 /// a word.
 ///
-/// Tone tints the whole board on top of that. A Spicy session should not
-/// look like a Playful one, and the difference has to be visible without
-/// naming it, because naming it every screen would be nagging.
 /// Carries the session's tone down the tree.
 ///
 /// Without this every widget would need a `tone` parameter it does not
 /// use, purely to forward it to the one that does -- and any widget that
-/// forgot would silently render a Playful glow inside a Spicy session,
+/// forgot would silently render a Playful colour inside a Spicy session,
 /// which is exactly what happened before this existed.
 class TruthOrDareToneScope extends InheritedWidget {
   const TruthOrDareToneScope({
@@ -36,6 +41,13 @@ class TruthOrDareToneScope extends InheritedWidget {
   bool updateShouldNotify(TruthOrDareToneScope old) => old.tone != tone;
 }
 
+/// Truth or Dare's colours.
+///
+/// One palette, whatever the app theme is doing: every screen of the game
+/// sits on the games' dark ground, so a light app no longer gets light
+/// cards. Truth, dare and the five tones keep the colours they had in a
+/// dark app.
+@immutable
 class TruthOrDarePalette {
   const TruthOrDarePalette({
     required this.truth,
@@ -60,64 +72,45 @@ class TruthOrDarePalette {
   final Color mutedInk;
   final Color line;
 
-  /// The session's tone, carried through the board's ambient glow.
+  /// The session's tone.
   final Color toneAccent;
 
   static TruthOrDarePalette of(BuildContext context, {String? tone}) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    // Falls back to the scope, so a widget deep in the tree gets the
-    // session's tone without being handed it.
-    final accent = _toneAccent(
-      tone ?? TruthOrDareToneScope.of(context),
-      dark: dark,
+    return TruthOrDarePalette(
+      truth: const Color(0xFF6FD3E8),
+      dare: const Color(0xFFFF9E6B),
+      // Dark fills: the ink reads on both at well over 4.5:1.
+      truthSurface: const Color(0xFF16303A),
+      dareSurface: const Color(0xFF3A2618),
+      canvas: GameTheme.ground,
+      panel: GameTheme.raised,
+      ink: GameTheme.onGround,
+      mutedInk: GameTheme.mutedOnGround,
+      line: GameTheme.hairline,
+      // Falls back to the scope, so a widget deep in the tree gets the
+      // session's tone without being handed it.
+      toneAccent: _toneAccent(tone ?? TruthOrDareToneScope.of(context)),
     );
-
-    return dark
-        ? TruthOrDarePalette(
-          truth: const Color(0xFF6FD3E8),
-          dare: const Color(0xFFFF9E6B),
-          truthSurface: const Color(0xFF16303A),
-          dareSurface: const Color(0xFF3A2618),
-          canvas: const Color(0xFF0F1113),
-          panel: const Color(0xFF1A1D21),
-          ink: const Color(0xFFF7F6F3),
-          mutedInk: const Color(0xFFA6A9AF),
-          line: const Color(0xFF31343A),
-          toneAccent: accent,
-        )
-        : TruthOrDarePalette(
-          truth: const Color(0xFF1F7C93),
-          dare: const Color(0xFFD1622C),
-          truthSurface: const Color(0xFFDDF2F7),
-          dareSurface: const Color(0xFFFFEBE0),
-          canvas: const Color(0xFFF8F6F2),
-          panel: const Color(0xFFFFFFFF),
-          ink: const Color(0xFF1F2126),
-          mutedInk: const Color(0xFF6C6E76),
-          line: const Color(0xFFE4E1DB),
-          toneAccent: accent,
-        );
   }
 
-  /// Tone reads as temperature, not decoration. A player who chose Spicy
-  /// should feel it on the board without being told.
+  /// Tone reads as temperature, not decoration.
   ///
   /// All five server-side tones are covered. An unhandled tone would fall
   /// to the playful green, which would quietly tell an Intimate session
   /// it was something lighter.
-  static Color _toneAccent(String? tone, {required bool dark}) {
+  static Color _toneAccent(String? tone) {
     switch (tone) {
       case 'connecting':
-        return dark ? const Color(0xFF7FB2FF) : const Color(0xFF2F6BD0);
+        return const Color(0xFF7FB2FF);
       case 'romantic':
-        return dark ? const Color(0xFFFF9BB5) : const Color(0xFFCE4A70);
+        return const Color(0xFFFF9BB5);
       case 'intimate':
-        return dark ? const Color(0xFF9E7BFF) : const Color(0xFF6C4BD6);
+        return const Color(0xFF9E7BFF);
       case 'spicy':
-        return dark ? const Color(0xFFFF7A5C) : const Color(0xFFD24A26);
+        return const Color(0xFFFF7A5C);
       case 'playful':
       default:
-        return dark ? const Color(0xFF7BD88F) : const Color(0xFF2E9E58);
+        return const Color(0xFF7BD88F);
     }
   }
 
@@ -125,11 +118,36 @@ class TruthOrDarePalette {
   Color surfaceFor(String kind) => kind == 'dare' ? dareSurface : truthSurface;
 }
 
-/// The frame every Truth or Dare screen sits in.
+/// The game's dark theme over [child], for a dialog, sheet or menu a
+/// screen opens from its own context.
+///
+/// That context sits above the screen's GameBackdrop, so what it opens
+/// would otherwise take the app's theme: light, in a light app, over a dark
+/// game. A widget inside the screen's body is already under the backdrop's
+/// theme and does not need this.
+Widget truthOrDareDarkTheme(BuildContext context, {required Widget child}) {
+  return gameDarkTheme(context, truthOrDareTheme, child: child);
+}
+
+/// Leave game, for the screens of a game in play: the platform's scope.
+///
+/// The session router puts it around the flip, the partner up, the truth,
+/// the dare, watching and the result -- and nowhere else -- so the screens
+/// offer it without a constructor of theirs changing: [TruthOrDareScaffold]
+/// reads it when its gear is tapped.
+typedef TruthOrDareLeaveGame = GameLeaveScope;
+
+/// The frame every Truth or Dare screen sits in: the games shell, in the
+/// game's red.
+///
+/// With a round, the header reads the round over the screen's [title];
+/// without, the [title] alone. The gear opens the games' settings, with How
+/// to play in Support, and Leave game there while a game is in play (a
+/// [TruthOrDareLeaveGame] above). A screen that needs to ask before leaving
+/// for now does it through [onBack].
 ///
 /// One scaffold rather than seven hand-built ones, so the round counter,
-/// the tone glow and the safe-area handling cannot drift apart between
-/// screens -- which is exactly what had happened.
+/// the tone and the safe-area handling cannot drift apart between screens.
 class TruthOrDareScaffold extends StatelessWidget {
   const TruthOrDareScaffold({
     super.key,
@@ -138,8 +156,8 @@ class TruthOrDareScaffold extends StatelessWidget {
     this.roundNumber,
     this.totalRounds,
     this.tone,
-    this.leading,
-    this.actions,
+    this.onBack,
+    this.onHowToPlay,
     this.bottom,
     this.scrollable = false,
   });
@@ -149,181 +167,101 @@ class TruthOrDareScaffold extends StatelessWidget {
   final int? roundNumber;
   final int? totalRounds;
   final String? tone;
-  final Widget? leading;
-  final List<Widget>? actions;
+
+  /// Null pops the screen.
+  final VoidCallback? onBack;
+
+  /// Null opens the game's rules.
+  final VoidCallback? onHowToPlay;
+
+  /// Pinned under the body: the screen's main action.
   final Widget? bottom;
   final bool scrollable;
 
   @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context, tone: tone);
     final hasProgress = roundNumber != null && totalRounds != null;
-
-    final body = ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 620),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-        child: child,
-      ),
+    final content = Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+      child: child,
     );
 
     return TruthOrDareToneScope(
       tone: tone,
-      child: Scaffold(
-        backgroundColor: palette.canvas,
-        appBar: AppBar(
-          backgroundColor: palette.canvas,
-          surfaceTintColor: Colors.transparent,
-          foregroundColor: palette.ink,
-          elevation: 0,
-          leading: leading,
-          centerTitle: true,
-          title: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(title),
-              if (hasProgress)
-                Text(
-                  'ROUND $roundNumber OF $totalRounds',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: palette.mutedInk,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0,
-                  ),
-                ),
-            ],
-          ),
-          actions: actions,
-          bottom:
-              hasProgress
-                  ? PreferredSize(
-                    preferredSize: const Size.fromHeight(5),
-                    child: _TurnProgressTrack(
-                      value:
-                          totalRounds == 0
-                              ? 0
-                              : roundNumber!.clamp(0, totalRounds!) /
-                                  totalRounds!,
-                      color: palette.toneAccent,
-                      line: palette.line,
-                    ),
-                  )
-                  : null,
-        ),
-        body: Stack(
-          children: [
-            Positioned.fill(
-              child: IgnorePointer(
-                child: ExcludeSemantics(
-                  child: CustomPaint(painter: _ToneGlowPainter(palette)),
-                ),
-              ),
+      child: GameScaffold(
+        theme: truthOrDareTheme,
+        title:
+            hasProgress
+                ? GameStrings.roundOf(roundNumber!, totalRounds!)
+                : title,
+        subtitle: hasProgress ? title : null,
+        onBack: onBack,
+        onSettings:
+            () => openGameSettings(
+              context,
+              definition: truthOrDareGame,
+              onHowToPlay: onHowToPlay,
+              onLeaveGame: TruthOrDareLeaveGame.maybeOf(context)?.onLeave,
             ),
-            if (scrollable)
-              SafeArea(
-                top: false,
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.only(
-                    bottom: MediaQuery.paddingOf(context).bottom + 16,
-                  ),
-                  child: Center(child: body),
-                ),
-              )
-            else
-              SafeArea(top: false, child: Center(child: body)),
-          ],
-        ),
-        bottomNavigationBar:
+        bottom:
             bottom == null
                 ? null
-                : SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                    child: Center(
-                      heightFactor: 1,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 580),
-                        child: bottom,
-                      ),
-                    ),
-                  ),
+                : Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: bottom,
                 ),
+        body: Column(
+          children: [
+            if (hasProgress)
+              _TurnProgressTrack(
+                value:
+                    totalRounds == 0
+                        ? 0
+                        : roundNumber!.clamp(0, totalRounds!) / totalRounds!,
+              ),
+            Expanded(
+              child:
+                  scrollable
+                      ? SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: Center(child: content),
+                      )
+                      : Center(child: content),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
+/// The thin track under the header: how far through the game the couple
+/// is. It grows to its value rather than fading in, so it needs no Opacity
+/// widget.
 class _TurnProgressTrack extends StatelessWidget {
-  const _TurnProgressTrack({
-    required this.value,
-    required this.color,
-    required this.line,
-  });
+  const _TurnProgressTrack({required this.value});
 
   final double value;
-  final Color color;
-  final Color line;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 5,
-      child: Stack(
-        children: [
-          Positioned.fill(child: ColoredBox(color: line)),
-          FractionallySizedBox(
-            widthFactor: value.clamp(0, 1),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: 1),
-              duration:
-                  reduceMotionOf(context)
-                      ? Duration.zero
-                      : const Duration(milliseconds: 420),
-              curve: Curves.easeOutCubic,
-              builder:
-                  (context, t, _) =>
-                      Opacity(opacity: t, child: ColoredBox(color: color)),
-            ),
+    final palette = TruthOrDarePalette.of(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: value),
+      duration: GameMotion.of(context, GameMotion.enter),
+      curve: GameMotion.enterCurve,
+      builder:
+          (context, progress, _) => LinearProgressIndicator(
+            value: progress,
+            minHeight: 5,
+            // White on a dark track: it sits on the red, where a tone's
+            // colour would not show.
+            backgroundColor: palette.line,
+            valueColor: AlwaysStoppedAnimation<Color>(palette.ink),
           ),
-        ],
-      ),
     );
   }
-}
-
-/// A soft glow in the session's tone, low in the frame.
-///
-/// Ambient rather than decorative: it is the only place the chosen tone
-/// is visible once the selector is behind you, and a Spicy board that
-/// looked identical to a Playful one would make the choice feel like it
-/// did not matter.
-class _ToneGlowPainter extends CustomPainter {
-  const _ToneGlowPainter(this.palette);
-
-  final TruthOrDarePalette palette;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centre = Offset(size.width / 2, size.height * 0.82);
-    final radius = size.width * 0.9;
-    canvas.drawCircle(
-      centre,
-      radius,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            palette.toneAccent.withValues(alpha: 0.22),
-            palette.toneAccent.withValues(alpha: 0),
-          ],
-        ).createShader(Rect.fromCircle(center: centre, radius: radius)),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_ToneGlowPainter old) =>
-      old.palette.toneAccent != palette.toneAccent;
 }
 
 /// A small capitalised marker: "YOUR TURN", "TRUTH", "DARE".
@@ -365,8 +303,9 @@ class TruthOrDareStageLabel extends StatelessWidget {
   }
 }
 
-/// The prompt itself, on the card face it belongs to.
+/// The prompt itself, on a tile in the colour of the face it belongs to.
 ///
+/// One tile-shaped panel with a hard shadow, like every piece in the games.
 /// It ARRIVES rather than simply being present: a short rise and fade as
 /// the screen opens. Animating it here rather than per-screen means every
 /// surface that shows a prompt gets the same beat, and none of them can
@@ -394,13 +333,14 @@ class _TruthOrDarePromptCardState extends State<TruthOrDarePromptCard>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 480),
   );
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (reduceMotionOf(context)) {
+    final duration = GameMotion.of(context, GameMotion.enter);
+    _controller.duration = duration;
+    if (duration == Duration.zero) {
       _controller.value = 1;
     } else if (!_controller.isAnimating && _controller.value == 0) {
       _controller.forward();
@@ -420,53 +360,47 @@ class _TruthOrDarePromptCardState extends State<TruthOrDarePromptCard>
     final textTheme = Theme.of(context).textTheme;
     final compact = widget.compact;
 
-    final card = Container(
-      width: double.infinity,
+    final card = GameTile(
+      color: palette.surfaceFor(widget.kind),
+      radius: 22,
+      // The shadow sits 6 down and 3.6 to the right: flat, never blurred.
+      depth: 6,
       padding: EdgeInsets.all(compact ? 18 : 26),
-      decoration: BoxDecoration(
-        color: palette.surfaceFor(widget.kind),
-        borderRadius: BorderRadius.circular(compact ? 20 : 28),
-        border: Border.all(color: accent.withValues(alpha: 0.5), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withValues(alpha: 0.16),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TruthOrDareStageLabel(
-            text: widget.kind,
-            icon:
-                widget.kind == 'dare'
-                    ? Icons.local_fire_department_rounded
-                    : Icons.psychology_alt_rounded,
-            color: accent,
-          ),
-          SizedBox(height: compact ? 10 : 16),
-          Text(
-            widget.prompt,
-            style: (compact ? textTheme.titleMedium : textTheme.headlineSmall)
-                ?.copyWith(
-                  color: palette.ink,
-                  fontWeight: FontWeight.w600,
-                  height: 1.32,
-                ),
-          ),
-          if (widget.author != null) ...[
-            const SizedBox(height: 14),
-            Text(
-              'Written by ${widget.author}',
-              style: textTheme.bodySmall?.copyWith(
-                color: palette.mutedInk,
-                fontStyle: FontStyle.italic,
-              ),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TruthOrDareStageLabel(
+              text: widget.kind,
+              icon:
+                  widget.kind == 'dare'
+                      ? Icons.local_fire_department_rounded
+                      : Icons.psychology_alt_rounded,
+              color: accent,
             ),
+            SizedBox(height: compact ? 10 : 16),
+            Text(
+              widget.prompt,
+              style: (compact ? textTheme.titleMedium : textTheme.headlineSmall)
+                  ?.copyWith(
+                    color: palette.ink,
+                    fontWeight: FontWeight.w600,
+                    height: 1.32,
+                  ),
+            ),
+            if (widget.author != null) ...[
+              const SizedBox(height: 14),
+              Text(
+                'Written by ${widget.author}',
+                style: textTheme.bodySmall?.copyWith(
+                  color: palette.mutedInk,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
 
@@ -474,7 +408,7 @@ class _TruthOrDarePromptCardState extends State<TruthOrDarePromptCard>
       opacity: _controller,
       child: SlideTransition(
         position: Tween(begin: const Offset(0, 0.06), end: Offset.zero).animate(
-          CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
+          CurvedAnimation(parent: _controller, curve: GameMotion.enterCurve),
         ),
         child: card,
       ),
@@ -482,7 +416,12 @@ class _TruthOrDarePromptCardState extends State<TruthOrDarePromptCard>
   }
 }
 
-/// The game's primary action.
+/// The game's primary action: the games' white pill.
+///
+/// [busy] puts a progress ring in the icon's place, and the pill takes no
+/// taps until it clears. [kind] no longer picks a colour -- the pill is
+/// white for a truth and a dare alike -- and is kept so callers still
+/// compile.
 class TruthOrDarePrimaryAction extends StatelessWidget {
   const TruthOrDarePrimaryAction({
     super.key,
@@ -501,136 +440,29 @@ class TruthOrDarePrimaryAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context);
-    final accent = palette.accentFor(kind);
-    final enabled = onPressed != null && !busy;
-
     return SizedBox(
-      height: 56,
       width: double.infinity,
-      child: FilledButton(
-        onPressed: enabled ? onPressed : null,
-        style: FilledButton.styleFrom(
-          backgroundColor: accent,
-          disabledBackgroundColor: accent.withValues(alpha: 0.35),
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-          textStyle: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        child:
-            busy
-                ? const SizedBox(
-                  height: 22,
-                  width: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.4,
-                    valueColor: AlwaysStoppedAnimation(Colors.white),
-                  ),
-                )
-                : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (icon != null) ...[
-                      Icon(icon, size: 20),
-                      const SizedBox(width: 10),
-                    ],
-                    Text(label),
-                  ],
-                ),
+      child: GamePrimaryButton(
+        label: label,
+        icon: icon,
+        onTap: onPressed,
+        busy: busy,
       ),
     );
   }
 }
 
-/// A slow breathing mark for the waiting states.
-///
-/// Three dots that pulse in sequence. Deliberately unhurried: the player
-/// is waiting on a person, not a server, and a fast spinner would imply
-/// something is loading and stuck.
-class TruthOrDareWaitingMark extends StatefulWidget {
+/// A slow breathing mark for the waiting states: the games' waiting mark,
+/// in the session's tone unless [color] says otherwise.
+class TruthOrDareWaitingMark extends StatelessWidget {
   const TruthOrDareWaitingMark({super.key, this.color});
 
   final Color? color;
 
   @override
-  State<TruthOrDareWaitingMark> createState() => _TruthOrDareWaitingMarkState();
-}
-
-class _TruthOrDareWaitingMarkState extends State<TruthOrDareWaitingMark>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1800),
-  );
-
-  // didChangeDependencies, not initState: reduceMotionOf reads MediaQuery,
-  // and an inherited widget cannot be read before initState completes.
-  // Reading it here also means the mark stops if the setting changes
-  // mid-session rather than staying stuck however it started.
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (reduceMotionOf(context)) {
-      _controller.stop();
-    } else if (!_controller.isAnimating) {
-      _controller.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context);
-    final tint = widget.color ?? palette.toneAccent;
-
-    if (reduceMotionOf(context)) {
-      return Icon(Icons.more_horiz_rounded, color: tint, size: 28);
-    }
-
-    return AnimatedBuilder(
-      animation: _controller,
-      builder:
-          (context, _) => CustomPaint(
-            size: const Size(56, 14),
-            painter: _WaitingDotsPainter(_controller.value, tint),
-          ),
+    return GameWaitingMark(
+      color: color ?? TruthOrDarePalette.of(context).toneAccent,
     );
   }
-}
-
-class _WaitingDotsPainter extends CustomPainter {
-  const _WaitingDotsPainter(this.progress, this.color);
-
-  final double progress;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const count = 3;
-    final gap = size.width / (count + 1);
-    for (var i = 0; i < count; i++) {
-      // Offset per dot so they breathe in sequence rather than together.
-      final phase = (progress + (i / count)) % 1;
-      final swell = 0.5 + 0.5 * math.sin(phase * 2 * math.pi);
-      canvas.drawCircle(
-        Offset(gap * (i + 1), size.height / 2),
-        3 + swell * 2.4,
-        Paint()..color = color.withValues(alpha: 0.35 + swell * 0.55),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_WaitingDotsPainter old) =>
-      old.progress != progress || old.color != color;
 }

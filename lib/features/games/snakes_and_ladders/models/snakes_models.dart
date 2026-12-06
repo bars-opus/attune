@@ -139,13 +139,13 @@ class SnakesSession {
   final String? winnerUserId;
   final SnakesBoard board;
 
-  /// Most recent first from the server; the replay reads the last one.
+  /// The last twenty rolls, oldest first, as the server sends them
+  /// (`get_snakes_session_state`): the newest is the last one.
   final List<SnakesTurn> turns;
 
   bool get isActive => status == 'active';
   bool get isInvited => status == 'invited';
   bool get isFinished => status == 'completed';
-  bool isInitiator(String? userId) => userId != null && initiatorId == userId;
   bool isMyTurn(String? userId) =>
       userId != null && currentTurnUserId == userId;
 
@@ -155,21 +155,6 @@ class SnakesSession {
 
   /// The turn a returning player has not watched yet, if any.
   SnakesTurn? get lastTurn => turns.isEmpty ? null : turns.last;
-
-  SnakesSession copyWith({int? positionA, int? positionB}) => SnakesSession(
-    sessionId: sessionId,
-    initiatorId: initiatorId,
-    status: status,
-    userA: userA,
-    userB: userB,
-    positionA: positionA ?? this.positionA,
-    positionB: positionB ?? this.positionB,
-    currentRound: currentRound,
-    currentTurnUserId: currentTurnUserId,
-    winnerUserId: winnerUserId,
-    board: board,
-    turns: turns,
-  );
 
   factory SnakesSession.fromJson(Map<String, dynamic> json) => SnakesSession(
     sessionId: '${json['session_id'] ?? ''}',
@@ -195,6 +180,80 @@ class SnakesSession {
             .toList() ??
         const [],
   );
+}
+
+/// The server's whole answer to a roll (`snakes_roll_die`).
+///
+/// A new roll's reply carries both positions after it, whose turn it now
+/// is and who reached 100, if anyone. A repeated roll's (`existing`) carries
+/// the same roll with the session as it is now -- perhaps several rolls
+/// later.
+@immutable
+class SnakesRollReply {
+  const SnakesRollReply({
+    required this.turn,
+    required this.existing,
+    required this.positionA,
+    required this.positionB,
+    required this.currentTurnUserId,
+    required this.winnerUserId,
+  });
+
+  /// The roll itself; [SnakesTurn.playerId] is who asked.
+  final SnakesTurn turn;
+
+  /// The server had this roll already.
+  final bool existing;
+
+  /// As the session stands when it answered.
+  final int positionA;
+  final int positionB;
+  final String? currentTurnUserId;
+  final String? winnerUserId;
+
+  /// Throws FormatException when die_roll (1-6), moved_from, rolled_to,
+  /// moved_to, position_a or position_b (0-100) or round_number (1 or more)
+  /// is missing or out of range. `won` is not read: it is null on a
+  /// repeated roll.
+  factory SnakesRollReply.fromJson(
+    Map<String, dynamic> json, {
+    required String playerId,
+  }) {
+    int field(String key, int min, int max) {
+      final value = json[key];
+      final whole =
+          value is int
+              ? value
+              : (value is double && value == value.truncateToDouble()
+                  ? value.toInt()
+                  : null);
+      if (whole == null) {
+        throw FormatException('A roll\'s reply has no whole $key.', '$value');
+      }
+      if (whole < min || whole > max) {
+        throw FormatException('A roll\'s reply has $key out of range.', whole);
+      }
+      return whole;
+    }
+
+    return SnakesRollReply(
+      turn: SnakesTurn(
+        roundNumber: field('round_number', 1, 1 << 31),
+        playerId: playerId,
+        dieRoll: field('die_roll', 1, 6),
+        movedFrom: field('moved_from', 0, 100),
+        rolledTo: field('rolled_to', 0, 100),
+        movedTo: field('moved_to', 0, 100),
+        movement: SnakesMovement.fromWire(json['movement_kind'] as String?),
+        didBounce: json['did_bounce'] == true,
+      ),
+      existing: json['existing'] == true,
+      positionA: field('position_a', 0, 100),
+      positionB: field('position_b', 0, 100),
+      currentTurnUserId: json['current_turn_user_id'] as String?,
+      winnerUserId: json['winner_user_id'] as String?,
+    );
+  }
 }
 
 /// Server-side refusals, already carrying a user-facing message.

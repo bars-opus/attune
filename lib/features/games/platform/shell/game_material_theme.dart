@@ -18,3 +18,17 @@ ThemeData gameMaterialTheme(BuildContext context, GameTheme theme) {
     ),
   );
 }
+
+/// The game's dark theme over [child]: for a dialog, sheet or menu opened from above the backdrop.
+///
+/// That context sits above the screen's GameBackdrop, so what it opens
+/// would otherwise take the app's theme: light, in a light app, over a dark
+/// game. A widget inside the screen's body is already under the backdrop's
+/// theme and does not need this.
+Widget gameDarkTheme(
+  BuildContext context,
+  GameTheme theme, {
+  required Widget child,
+}) {
+  return Theme(data: gameMaterialTheme(context, theme), child: child);
+}

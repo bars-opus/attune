@@ -1,27 +1,36 @@
 import 'dart:async';
-import 'dart:math' as math;
 
-import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
-import 'package:attune/core/ui/motion/reduce_motion.dart';
-import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
-import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
-import 'package:attune/features/games/presentation/widgets/round_handoff.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
+import 'package:attune/features/games/platform/shell/game_route_resume.dart';
+import 'package:attune/features/games/platform/shell/game_session_gate.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_state.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:attune/features/games/snakes_and_ladders/models/snakes_models.dart';
-import 'package:attune/features/games/snakes_and_ladders/presentation/state/snakes_provider.dart';
-import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_board.dart';
-import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_die.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_invitation_screen.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_play_screen.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/screens/snakes_result_screen.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/snakes_calls.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/state/snakes_provider.dart'
+    show snakesGatewayProvider;
+import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_game_ui.dart';
+import 'package:attune/features/games/snakes_and_ladders/snakes_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-/// The whole game, and the only Snakes screen: a board, two tokens, and
-/// a die.
+/// One game of Snakes and Ladders: which one, read through the session
+/// gate, and the screen its step calls for ([snakesStepFor]).
 ///
-/// There used to be a lobby in front of this -- a screen that said "no
-/// talking required" over a button to press before the game would open.
-/// It was a toll gate. Every state it handled (start one, join theirs,
-/// wait for them, carry on) is a state the board can show while ALSO
-/// showing the board, so the board shows them and the lobby is gone.
+/// The app's `snakesGame` route builds it. With a session, that game; with
+/// none, the couple's open game is resumed, or the landing page takes this
+/// route's place. Nothing is ever created from here (decision 6).
+///
+/// Under an open board the last move is shown before the result
+/// ([snakesStepToDraw]): the board stays drawn for a game that finished
+/// while it was open, until the board says its last move has been shown.
 class SnakesGameScreen extends ConsumerStatefulWidget {
   const SnakesGameScreen({
     super.key,
@@ -29,54 +38,202 @@ class SnakesGameScreen extends ConsumerStatefulWidget {
     this.sessionId,
   });
 
-  /// Whose game. Needed to start one, and to find the game in progress
-  /// when the player arrived without a session in hand.
+  /// Whose game: where the open one is looked for when no session is given.
   final String relationshipId;
 
-  /// The session a chat card pointed at. Null when the player came from
-  /// the picker, in which case this screen finds or starts the game.
+  /// The game a chat card or the landing page pointed at. Null: the
+  /// couple's open game, if there is one.
   final String? sessionId;
 
   @override
   ConsumerState<SnakesGameScreen> createState() => _SnakesGameScreenState();
 }
 
+/// Whether Leave game is offered on [step]: a game in play alone
+/// (decision 1). On an invitation its own Cancel invitation / Not now does
+/// the job; once the game is over there is nothing to leave.
+@visibleForTesting
+bool snakesOffersLeave(SnakesStepKind step) => step == SnakesStepKind.play;
+
+/// The screen for [drawn] of [reading]. Back to games on the router's own
+/// screens is [onBack]; [onLeave], [leaving], [leaveFailed] and
+/// [onEndingShown] are the board's; [partnerNameSettled] and [witness] are
+/// the result's.
+///
+/// Each step's screen has a key of its own: a re-read keeps its State, and
+/// a new step is a new screen (the invitation's two faces are never one).
+/// A screen is handed only a reading it can stand on: one with no session,
+/// or not for a member, is the not-found screen; one whose step is not
+/// [drawn] (the board drawn for a result is the one exception) is drawn as
+/// its own step.
+@visibleForTesting
+Widget snakesStepScreen(
+  SnakesStepKind drawn,
+  SnakesReading reading, {
+  String? partnerName,
+  required bool partnerNameSettled,
+  required VoidCallback onBack,
+  required VoidCallback onLeave,
+  bool leaving = false,
+  bool leaveFailed = false,
+  VoidCallback? onEndingShown,
+  GameEndWitness? witness,
+}) {
+  final session = reading.session;
+  Widget status(
+    SnakesStepKind kind,
+    IconData icon,
+    String title, [
+    String? message,
+  ]) => SnakesStatusScreen(
+    key: ValueKey('snakes-$kind-${session?.sessionId}'),
+    icon: icon,
+    title: title,
+    message: message,
+    actionLabel: GameStrings.backToGames,
+    onAction: onBack,
+  );
+  Widget notFound() => status(
+    SnakesStepKind.notFound,
+    Icons.search_off_rounded,
+    SnakesStrings.notFoundTitle,
+  );
+
+  if (session == null || !snakesIsMember(session, reading.viewerId)) {
+    return notFound();
+  }
+  final step = snakesStepFor(reading);
+  final standsOn =
+      drawn == step ||
+      (drawn == SnakesStepKind.play && step == SnakesStepKind.result);
+  final kind = standsOn ? drawn : step;
+  final key = ValueKey('snakes-$kind-${session.sessionId}');
+  switch (kind) {
+    case SnakesStepKind.notFound:
+      return notFound();
+    case SnakesStepKind.endedUnplayed:
+      return status(
+        kind,
+        Icons.hourglass_disabled_outlined,
+        SnakesStrings.endedUnplayedTitle,
+        SnakesStrings.endedUnplayedBody,
+      );
+    case SnakesStepKind.ended:
+      final at = snakesPositions(session, reading.viewerId);
+      return status(
+        kind,
+        Icons.hourglass_disabled_outlined,
+        SnakesStrings.endedTitle,
+        SnakesStrings.endedBody(at.mine, at.theirs, partnerName),
+      );
+    case SnakesStepKind.invitation:
+    case SnakesStepKind.invitationSent:
+      return SnakesInvitationScreen(
+        key: key,
+        reading: reading,
+        sent: kind == SnakesStepKind.invitationSent,
+        partnerName: partnerName,
+      );
+    case SnakesStepKind.play:
+      // Made new each time from the reading the gate holds: its roll gate
+      // settles when it is drawn again from above.
+      return SnakesPlayScreen(
+        key: key,
+        reading: reading,
+        partnerName: partnerName,
+        onLeave: onLeave,
+        leaving: leaving,
+        leaveFailed: leaveFailed,
+        onEndingShown: onEndingShown,
+      );
+    case SnakesStepKind.result:
+      return SnakesResultScreen(
+        key: key,
+        reading: reading,
+        partnerName: partnerName,
+        partnerNameSettled: partnerNameSettled,
+        witness: witness,
+      );
+  }
+}
+
 class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
     with WidgetsBindingObserver {
-  /// Where the animating token is right now. Null when nothing is moving
-  /// and the board draws from the session's own positions.
-  int? _walkCell;
-  SnakesFeatureMotion? _featureMotion;
-  bool _walking = false;
+  /// With no session given: the open game found, once it is.
+  String? _found;
 
-  /// The session this screen settled on: the one it was given, the one it
-  /// found in progress, or the one it started.
-  String? _sessionId;
+  /// With no session given: looking for the open game, and whether that
+  /// failed.
+  bool _resolving = false;
+  bool _resolveFailed = false;
 
-  /// True while starting, finding, joining -- anything that changes which
-  /// session this is. Distinct from the notifier's isLoading, which is
-  /// about fetching a session's state.
-  bool _resolving = true;
+  String? get _sessionId => widget.sessionId ?? _found;
 
-  /// True once this player has taken their turn on this visit.
-  ///
-  /// Distinguishes "you just rolled, the board is theirs now" from
-  /// "you opened a board that was already theirs". Only the first should
-  /// hold the result and leave -- the second is a board the player came
-  /// to look at, and closing it under them would be the game walking out
-  /// of the room.
-  bool _rolledThisVisit = false;
+  /// Asks once and ends once: a second confirm cannot end twice, and a tap
+  /// while the question is open or an end runs asks nothing more. Made
+  /// anew after a question answered on a game that had moved on.
+  GameLeaveGate _leave = GameLeaveGate();
 
-  /// Set once the player has been offered the invitation and joined it,
-  /// so a rebuild cannot accept twice.
-  bool _joining = false;
-  String? _resolveError;
+  /// From the end being confirmed until it failed, or found the game had
+  /// moved on. Never cleared because a second Leave game was refused.
+  bool _leaving = false;
+  bool _leaveFailed = false;
+
+  /// The board has been drawn for a game in play, and has said its last
+  /// move has been shown.
+  bool _boardOpen = false;
+  bool _endingShown = false;
+
+  /// Where the board sits: one place per session and account, so the board
+  /// keeps its State when Leave game stops being offered around it (the
+  /// game finished under it and its last move is still being shown).
+  GlobalKey _boardSlot = GlobalKey();
+  String? _boardSlotFor;
+
+  /// Whether this route saw the game before it finished: the result
+  /// celebrates once, and only then. Made anew with the board's slot, per
+  /// session and account.
+  GameEndWitness _witness = GameEndWitness();
+
+  /// A reading made for another account was met: asked about after this
+  /// frame, once.
+  bool _foreignAsked = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_resolve()));
+    if (widget.sessionId == null) {
+      _resolving = true;
+      _resolveAfterFrame();
+    }
+  }
+
+  @override
+  void didUpdateWidget(SnakesGameScreen old) {
+    super.didUpdateWidget(old);
+    if (old.sessionId == widget.sessionId) return;
+    // Another session under the same element: nothing of the last one's is
+    // kept -- its question, its end, its failure line, its open board.
+    _leave = GameLeaveGate();
+    _leaving = false;
+    _leaveFailed = false;
+    _boardOpen = false;
+    _endingShown = false;
+    _boardSlot = GlobalKey();
+    _boardSlotFor = null;
+    _found = null;
+    _resolveFailed = false;
+    _resolving = widget.sessionId == null;
+    if (_resolving) _resolveAfterFrame();
+  }
+
+  void _resolveAfterFrame() {
+    // After the frame: the landing page may take this route's place, and a
+    // route cannot be replaced while it is being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.sessionId == null) unawaited(_resolve());
+    });
   }
 
   @override
@@ -85,645 +242,347 @@ class _SnakesGameScreenState extends ConsumerState<SnakesGameScreen>
     super.dispose();
   }
 
-  /// Works out which game this is, and opens it.
-  ///
-  /// Given a session, that is the game -- including one that is still an
-  /// unaccepted invitation, which is the whole point: tapping a card you
-  /// sent shows the board with the die put away rather than a screen
-  /// apologising for the wait.
-  ///
-  /// Given none, the couple's game in progress is the game, and if they
-  /// have none, one is started. Starting from the picker used to need a
-  /// button press on a lobby; the tap on the game in the picker already
-  /// said what the player wants.
-  Future<void> _resolve() async {
-    final notifier = ref.read(snakesProvider.notifier)..clearError();
+  // ---- Which game.
 
-    var sessionId = widget.sessionId;
-    if (sessionId == null) {
-      final existing = await notifier.findActive(widget.relationshipId);
+  /// The couple's open game is shown; none -- or the server's FORBIDDEN --
+  /// is the landing page in this route's place; anything else that fails,
+  /// Try again. Nothing is created.
+  Future<void> _resolve() async {
+    final gateway = ref.read(snakesGatewayProvider);
+    if (ref.read(snakesSignedInNowProvider)() == null) {
+      // Signed out: the sign-in screen, and nothing is asked.
+      setState(() => _resolving = false);
+      return;
+    }
+    // Try again: the failure stays drawn, busy, until this is answered.
+    if (!_resolving) setState(() => _resolving = true);
+    SnakesSession? open;
+    try {
+      open = await gateway.getActiveSession(widget.relationshipId);
+    } on SnakesApiError catch (error) {
       if (!mounted) return;
-      sessionId =
-          existing?.sessionId ??
-          await notifier.createSession(widget.relationshipId);
-      if (!mounted) return;
-      if (sessionId == null) {
-        setState(() {
-          _resolving = false;
-          _resolveError =
-              ref.read(snakesProvider).errorMessage ??
-              'Could not start a game.';
-        });
+      if (error.code != 'FORBIDDEN') {
+        _resolveFailedNow();
         return;
       }
+    } catch (_) {
+      if (!mounted) return;
+      _resolveFailedNow();
+      return;
     }
-
+    if (!mounted) return;
+    if (open == null) {
+      // Nothing waited on: a replaced route's future completes only on a
+      // pop. The landing page's Play creates and opens with a session, so
+      // this cannot loop.
+      context.pushReplacementNamed(
+        'gameLanding',
+        pathParameters: {'gameType': snakesGame.gameType},
+      );
+      return;
+    }
+    final found = open.sessionId;
     setState(() {
-      _sessionId = sessionId;
+      _found = found;
       _resolving = false;
+      _resolveFailed = false;
     });
-    await notifier.load(sessionId);
   }
 
-  /// Accepts the partner's invitation, then reloads so the board is live.
-  Future<void> _join(String sessionId) async {
-    if (_joining) return;
+  void _resolveFailedNow() {
     setState(() {
-      _joining = true;
-      _resolveError = null;
+      _resolving = false;
+      _resolveFailed = true;
     });
-    final ok = await ref.read(snakesProvider.notifier).acceptSession(sessionId);
-    if (!mounted) return;
-    setState(() => _joining = false);
-    if (!ok) return;
-    await ref.read(snakesProvider.notifier).load(sessionId);
   }
 
-  /// Cancels an invitation, or declines the partner's, and leaves. The
-  /// reason to be on this screen goes with it.
-  Future<void> _decline(String sessionId) async {
-    if (_joining) return;
-    setState(() {
-      _joining = true;
-      _resolveError = null;
-    });
-    final ok = await ref
-        .read(snakesProvider.notifier)
-        .declineSession(sessionId);
-    if (!mounted) return;
-    setState(() => _joining = false);
-    if (ok && mounted) Navigator.of(context).maybePop();
-  }
-
-  /// Starts the next game and swaps this screen onto it, so a rematch
-  /// is one tap and stays where the players already are.
-  Future<void> _playAgain() async {
-    if (_joining) return;
-    setState(() {
-      _joining = true;
-      _resolveError = null;
-    });
-    final next = await ref
-        .read(snakesProvider.notifier)
-        .createSession(widget.relationshipId);
-    if (!mounted) return;
-    setState(() {
-      _joining = false;
-      if (next != null) {
-        _sessionId = next;
-        // A new game is a new visit. Carrying the last game's flag over
-        // would arm the hand-off on a board this player has not rolled
-        // in yet, closing the rematch the moment it became the
-        // partner's turn.
-        _rolledThisVisit = false;
-      }
-    });
-    if (next != null) await ref.read(snakesProvider.notifier).load(next);
-  }
+  // ---- Coming back to the front.
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
     final sessionId = _sessionId;
-    if (state != AppLifecycleState.resumed || _walking || sessionId == null) {
+    if (sessionId == null || !mounted) return;
+    // Once (decision 35): a refresh the player did not cause, so one that
+    // fails keeps the screen; the live channel's reconnect covers it.
+    snakesReadAgain(
+      ProviderScope.containerOf(context, listen: false),
+      sessionId,
+    );
+  }
+
+  // ---- Leave game.
+
+  void _toGames() => backToGames(context);
+
+  /// Leave game, from the gear's row and the board's End this game. Asked
+  /// from this router's own context: the sheet the tap came from is closed
+  /// first, and the screen under it may have been replaced.
+  void _leaveGame() => unawaited(_leaveNow());
+
+  Future<void> _leaveNow() async {
+    final sessionId = _sessionId;
+    if (!mounted || sessionId == null) return;
+    // Read before the first await: the end is handed to the read even if
+    // this screen has gone by then.
+    final container = ProviderScope.containerOf(context, listen: false);
+    final read = snakesReadingProvider(sessionId);
+    SnakesReading? held() =>
+        container.exists(read) ? container.read(read).valueOrNull : null;
+    bool inPlay(SnakesReading? reading) =>
+        reading != null && snakesStepFor(reading) == SnakesStepKind.play;
+
+    final reading = held();
+    // The game is no longer in play (it ended or finished under the open
+    // sheet): what is open over the game is closed, and nothing is asked.
+    if (!inPlay(reading)) {
+      closeRoutesAbove(context);
       return;
     }
-    final game = ref.read(snakesProvider);
-    if (!game.isRolling && game.pendingTurn == null) {
-      unawaited(ref.read(snakesProvider.notifier).load(sessionId));
-    }
-  }
+    final session = reading!.session!;
+    final partnerName =
+        container
+            .read(
+              snakesPartnerNameProvider(
+                snakesPartnerId(session, reading.viewerId),
+              ),
+            )
+            .valueOrNull;
+    final gate = _leave;
+    // Asked again: the line of the last attempt goes.
+    if (_leaveFailed) setState(() => _leaveFailed = false);
+    // The question answered after the game moved on ends nothing.
+    var stale = false;
 
-  /// Walks a token cell by cell, then slides it if a snake or ladder
-  /// caught it.
-  ///
-  /// The walk is most of what makes a good roll feel good -- a token that
-  /// teleported would turn the game into a number changing.
-  Future<void> _animate(SnakesTurn turn) async {
-    if (_walking) return;
-    setState(() => _walking = true);
-
-    final sound = ref.read(soundServiceProvider);
-    final haptics = ref.read(hapticsProvider);
-    final reduceMotion = reduceMotionOf(context);
-
-    if (reduceMotion) {
-      // Same information, no movement: the token is simply there.
-      setState(() => _walkCell = turn.movedTo);
-    } else {
-      sound.play(AppSound.gameDice);
-
-      // The walk to where the die pointed. A bounce walks past 100 and
-      // comes back, which is why rolled_to is stored rather than derived.
-      final forward = turn.rolledTo >= turn.movedFrom;
-      final steps = <int>[];
-      // didBounce, not movement == bounce: a turn that bounced AND then
-      // hit a snake reports the snake, and reading only movement would
-      // skip the walk to 100 and back -- the most dramatic thing the
-      // game does.
-      if (turn.didBounce) {
-        for (var cell = turn.movedFrom + 1; cell <= 100; cell++) {
-          steps.add(cell);
-        }
-        for (var cell = 99; cell >= turn.rolledTo; cell--) {
-          steps.add(cell);
-        }
-      } else {
-        for (
-          var cell = turn.movedFrom + (forward ? 1 : -1);
-          forward ? cell <= turn.rolledTo : cell >= turn.rolledTo;
-          cell += forward ? 1 : -1
-        ) {
-          steps.add(cell);
-        }
-      }
-
-      for (final cell in steps) {
-        if (!mounted) return;
-        setState(() => _walkCell = cell);
-        sound.play(AppSound.gameStep);
-        await Future<void>.delayed(const Duration(milliseconds: 90));
-      }
-
-      if (turn.movement.isFeature) {
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-        if (!mounted) return;
-        final climbing = turn.movement == SnakesMovement.ladder;
-        sound.play(climbing ? AppSound.gameLadder : AppSound.gameSnake);
-        climbing ? haptics.light() : haptics.medium();
-
-        // Travels the feature rather than appearing at the far end. A
-        // token that teleported would leave the drawn snake decorative --
-        // the player would never see it used.
-        final span = (turn.movedTo - turn.rolledTo).abs();
-        final hops = math.min(span, 12);
-        for (var hop = 1; hop <= hops; hop++) {
-          if (!mounted) return;
-          setState(
-            () =>
-                _featureMotion = SnakesFeatureMotion(
-                  from: turn.rolledTo,
-                  to: turn.movedTo,
-                  progress: hop / hops,
-                  movement: turn.movement,
-                ),
+    GameLeaveResult result;
+    try {
+      result = await gate.run(
+        context,
+        theme: snakesTheme,
+        title: SnakesStrings.leaveTitle,
+        message: SnakesStrings.leaveBody(partnerName),
+        stayLabel: SnakesStrings.keepPlaying,
+        leaveLabel: SnakesStrings.endGame,
+        end: () async {
+          // Answered after the game moved on under the question (a live
+          // event landed): what is shown is already true.
+          if (!inPlay(held()) || !identical(gate, _leave)) {
+            stale = true;
+            return;
+          }
+          if (mounted) setState(() => _leaving = true);
+          // Sent only for a game still in play, read inside this call.
+          final now = await snakesDeclineWhile(
+            container,
+            sessionId,
+            status: 'active',
           );
-          await Future<void>.delayed(const Duration(milliseconds: 46));
-        }
-        if (!mounted) return;
-        setState(() {
-          _walkCell = turn.movedTo;
-          _featureMotion = null;
-        });
-        await Future<void>.delayed(const Duration(milliseconds: 240));
-      }
+          if (now != null) {
+            // It had finished or ended under the question: nothing was
+            // ended. The last step, synchronously: drawn from that read --
+            // the last move, then the result; or the ended screen.
+            stale = true;
+            if (mounted) setState(() => _leaving = false);
+            snakesWriteLanded(container, sessionId, reply: now);
+            return;
+          }
+          // Ended. Where the couple stands has changed: dropped first.
+          container.invalidate(snakesStandingProvider);
+          void reread() => snakesWriteLanded(container, sessionId);
+          if (!mounted) {
+            reread();
+            return;
+          }
+          // Back by the game's own route; with nowhere to go back to, the
+          // game is read again and shows that it ended.
+          leaveGameByItsRoute(context, reread: reread);
+        },
+      );
+    } catch (error) {
+      debugPrint('Snakes and Ladders: Leave game could not be asked: $error');
+      result = GameLeaveResult.stayed;
     }
-
-    // The result sits on screen before anything moves on. The walk ends
-    // and the board is immediately correct, but the player has had no
-    // moment to READ it -- the number they rolled, where they landed.
-    // Without this the screen left the instant the token stopped.
-    await Future<void>.delayed(const Duration(milliseconds: 1400));
-
     if (!mounted) return;
-    setState(() {
-      _walking = false;
-      _walkCell = null;
-      _featureMotion = null;
-      // Only YOUR roll ends your turn. A partner's roll replayed on
-      // arrival leaves the board with you, so it must not arm the exit.
-      if (turn.playerId == ref.read(snakesCurrentUserIdProvider)) {
-        _rolledThisVisit = true;
-      }
-    });
-    await ref.read(snakesProvider.notifier).settleTurn();
+    switch (result) {
+      case GameLeaveResult.left:
+        // Nothing was ended: a gate that asks again.
+        if (stale && identical(gate, _leave)) _leave = GameLeaveGate();
+        setState(() {});
+      case GameLeaveResult.failed:
+        // Said on the board; nothing is read again; it can be asked again.
+        if (!identical(gate, _leave)) return;
+        setState(() {
+          _leaving = false;
+          _leaveFailed = true;
+        });
+      case GameLeaveResult.stayed:
+        // Kept playing, or asked while an end runs: nothing changes (an end
+        // under way is still under way).
+        break;
+    }
   }
+
+  /// The board says the last move has been shown: the result may be drawn.
+  /// It may say so again (a board drawn anew on a finished game).
+  void _endingWasShown(String sessionId) {
+    if (!mounted || _endingShown || _sessionId != sessionId) return;
+    setState(() => _endingShown = true);
+  }
+
+  // ---- The screen.
 
   @override
   Widget build(BuildContext context) {
+    final account = ref.watch(snakesSignedInNowProvider)();
     final sessionId = _sessionId;
-
-    // Live, like every other game. Without this the screen loaded once
-    // and never again: a partner's roll would not appear until the
-    // player closed and reopened the game, on a board that still read
-    // "Their roll". It also carries the invitation the moment the
-    // partner accepts it, which turns the waiting board into a live one
-    // with nothing to press.
-    if (sessionId != null) {
-      ref.listen(gameSessionLiveProvider(sessionId), (_, _) {
-        final game = ref.read(snakesProvider);
-        if (!_walking && !game.isRolling && game.pendingTurn == null) {
-          unawaited(ref.read(snakesProvider.notifier).load(sessionId));
-        }
-      });
-      ref.watch(gameSessionLiveProvider(sessionId));
+    if (sessionId == null) {
+      if (account == null) return _signIn();
+      if (!_resolving && !_resolveFailed) {
+        // Signed in since it was signed out: the open game is looked for.
+        _resolving = true;
+        _resolveAfterFrame();
+      }
+      if (_resolveFailed) {
+        return SnakesStatusScreen(
+          icon: Icons.cloud_off_rounded,
+          title: GameStrings.somethingWentWrong,
+          actionLabel: GameStrings.tryAgain,
+          onAction: () {
+            // Two taps ask once.
+            if (!_resolving) unawaited(_resolve());
+          },
+          busy: _resolving,
+        );
+      }
+      return const SnakesLoadingScreen();
     }
 
-    final state = ref.watch(snakesProvider);
-    final userId = ref.watch(snakesCurrentUserIdProvider);
-    final session = state.session;
-    final textTheme = Theme.of(context).textTheme;
+    // The gate holds the rules of the reads: read again when this route
+    // opens (the read is kept for the app run), on every live event of the
+    // game, and by Try again; the last screen kept over a refresh the
+    // player did not cause; after a write of the player's, a re-read that
+    // fails is the error screen. Keyed by the account too: another account
+    // is another gate, with nothing of the last one's.
+    return GameSessionGate(
+      key: ValueKey('$sessionId:$account'),
+      sessionId: sessionId,
+      reads: [snakesReadingProvider(sessionId)],
+      // A failed read is kept for the rest of the app run: Try again drops
+      // the couple and the name read with it.
+      retryAlso: [snakesCoupleProvider, snakesPartnerNameProvider],
+      signedIn: account != null,
+      loading: (_) => const SnakesLoadingScreen(),
+      signIn: (_) => _signIn(),
+      error:
+          (_, retry, busy) => SnakesStatusScreen(
+            icon: Icons.cloud_off_rounded,
+            title: GameStrings.somethingWentWrong,
+            actionLabel: GameStrings.tryAgain,
+            onAction: retry,
+            busy: busy,
+          ),
+      builder:
+          (_, gate) => gate.when(
+            snakesReadingProvider(sessionId),
+            data: (reading) => _step(gate, reading, sessionId, account),
+          ),
+    );
+  }
 
-    // A queued turn animates on the next frame -- starting an animation
-    // during build is a framework error.
-    final pending = state.pendingTurn;
-    if (pending != null && !_walking) {
+  Widget _signIn() => const SnakesStatusScreen(
+    icon: Icons.lock_outline_rounded,
+    title: GameStrings.signInToContinue,
+  );
+
+  /// A reading made for another account than [account], or [account] no
+  /// longer the one signed in: drawn as loading, and after this frame
+  /// either built again (another account signed in: another gate) or read
+  /// again. Never invalidated inside the build.
+  Widget _notThisAccount(String sessionId, String? account) {
+    if (!_foreignAsked) {
+      _foreignAsked = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_animate(pending));
+        _foreignAsked = false;
+        if (!mounted || _sessionId != sessionId) return;
+        if (ref.read(snakesSignedInNowProvider)() != account) {
+          setState(() {});
+          return;
+        }
+        snakesReadAgain(
+          ProviderScope.containerOf(context, listen: false),
+          sessionId,
+        );
       });
     }
+    return const SnakesLoadingScreen();
+  }
 
-    if (_resolving || (state.isLoading && session == null)) {
-      return const Scaffold(
-        backgroundColor: SnakesPalette.field,
-        body: Center(child: CircularProgressIndicator()),
-      );
+  Widget _step(
+    GameGate gate,
+    SnakesReading reading,
+    String sessionId,
+    String? account,
+  ) {
+    if (reading.viewerId != account ||
+        ref.read(snakesSignedInNowProvider)() != account) {
+      return _notThisAccount(sessionId, account);
     }
-
-    if (session == null || sessionId == null) {
-      return Scaffold(
-        backgroundColor: SnakesPalette.field,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          title: const Text('Snakes and Ladders'),
-        ),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  _resolveError ??
-                      state.errorMessage ??
-                      'Could not open this game.',
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(color: Colors.white70),
-                ),
-                const SizedBox(height: 16),
-                OutlinedButton(
-                  onPressed: () {
-                    setState(() {
-                      _resolving = true;
-                      _resolveError = null;
-                    });
-                    unawaited(_resolve());
-                  },
-                  child: const Text('Try again'),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
+    // Another account under the same session (one phone shared by both):
+    // nothing of the last account's is kept either -- its question, its
+    // end, its failure line, its open board. Set in the build without a
+    // setState, and only when the account (or session) has changed.
+    final slotFor = '$sessionId:$account';
+    if (_boardSlotFor != slotFor) {
+      if (_boardSlotFor != null) {
+        _leave = GameLeaveGate();
+        _leaving = false;
+        _leaveFailed = false;
+        _boardOpen = false;
+        _endingShown = false;
+      }
+      _boardSlotFor = slotFor;
+      _boardSlot = GlobalKey();
+      _witness = GameEndWitness();
     }
-
-    final yours = session.positionFor(userId);
-    final theirs = session.partnerPositionFor(userId);
-    final isMine = session.isMyTurn(userId);
-    final animatingMine = pending?.playerId == userId;
-    final partnerName = partnerNameOr(ref);
-
-    // Your roll is in, the walk is over and the board is theirs: hold the
-    // result long enough to read, then leave. Only after a roll YOU took
-    // on this visit -- opening a board that was already the partner's is
-    // a board you came to look at, and closing it under you would be the
-    // game walking out of the room.
-    final handingOff =
-        _rolledThisVisit &&
-        session.isActive &&
-        !isMine &&
-        !_walking &&
-        !state.isRolling &&
-        state.pendingTurn == null;
-
-    final body = SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: SnakesBoardView(
-                  board: session.board,
-                  yourCell:
-                      _walkCell != null && animatingMine ? _walkCell! : yours,
-                  theirCell:
-                      _walkCell != null && !animatingMine ? _walkCell! : theirs,
-                  highlightCell: _walkCell,
-                  featureMotion: _featureMotion,
-                  movingYourToken: animatingMine,
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _Readout(yours: yours, theirs: theirs, partnerName: partnerName),
-            const SizedBox(height: 12),
-            if (session.isFinished)
-              _Finished(
-                youWon: session.winnerUserId == userId,
-                partnerName: partnerName,
-                textTheme: textTheme,
-                busy: _joining,
-                // The rematch starts here rather than being handed
-                // back to a caller: with the lobby gone there is no
-                // screen behind this one that knows how to start a
-                // game, and the player asked for one HERE.
-                onPlayAgain: _playAgain,
-              )
-            else if (session.isInvited)
-              // An invitation, seen from either end, over the real
-              // board. No die: there is no turn to take yet, and a die
-              // that cannot be rolled is a button that ignores you.
-              _Invitation(
-                mine: session.isInitiator(userId),
-                partnerName: partnerName,
-                busy: _joining,
-                textTheme: textTheme,
-                onJoin: () => _join(sessionId),
-                onDecline: () => _decline(sessionId),
-              )
-            else ...[
-              // §12.1: the exact-finish rule only frustrates when it is
-              // a surprise. Said out loud in the last stretch, it reads
-              // as the board being cheeky rather than the app refusing
-              // to let you finish.
-              if (yours >= 94)
-                Text(
-                  'Needs an exact roll to finish',
-                  style: textTheme.bodySmall?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.55),
-                  ),
-                ),
-              const SizedBox(height: 8),
-              // The die is only there on your turn. Waiting for the
-              // partner, what matters is the board and the last thing
-              // that happened on it -- an idle die just invites taps
-              // that do nothing.
-              if (isMine || _walking || state.isRolling)
-                SnakesDie(
-                  face: state.dieFace,
-                  rolling: state.isRolling,
-                  enabled: isMine && !_walking,
-                  onTap: () {
-                    ref.read(hapticsProvider).selection();
-                    unawaited(ref.read(snakesProvider.notifier).roll());
-                  },
-                ),
-              const SizedBox(height: 10),
-              // THE NUMBER, large, while the roll plays out. Pips on a
-              // die read at a glance only if you are looking at the
-              // die -- and during the walk the player is watching their
-              // token, not the corner of the screen. The digit says
-              // what happened without being read.
-              if (state.dieFace != null && !state.isRolling)
-                Text(
-                  '${state.dieFace}',
-                  style: textTheme.displaySmall?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    height: 1,
-                  ),
-                )
-              else
-                Text(
-                  _walking
-                      ? ''
-                      : isMine
-                      ? 'Your roll'
-                      : "$partnerName's turn",
-                  style: textTheme.labelLarge?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.7),
-                    letterSpacing: 1.2,
-                  ),
-                ),
-            ],
-            if (state.errorMessage != null) ...[
-              const SizedBox(height: 10),
-              Text(
-                state.errorMessage!,
-                textAlign: TextAlign.center,
-                style: textTheme.bodySmall?.copyWith(color: SnakesPalette.them),
-              ),
-            ],
-            const SizedBox(height: 16),
-          ],
-        ),
-      ),
+    final session = reading.session;
+    // Never waited for, never kept: no name yet is "your partner".
+    String? partnerName;
+    var nameSettled = true;
+    if (session != null && snakesIsMember(session, reading.viewerId)) {
+      final name = gate.watch(
+        snakesPartnerNameProvider(snakesPartnerId(session, reading.viewerId)),
+      );
+      partnerName = name.valueOrNull;
+      nameSettled = !name.isLoading;
+    }
+    final step = snakesStepFor(reading);
+    _witness.note(finished: step == SnakesStepKind.result);
+    if (step == SnakesStepKind.play) _boardOpen = true;
+    final drawn = snakesStepToDraw(
+      step,
+      boardOpen: _boardOpen,
+      endingShown: _endingShown,
     );
-
-    return Scaffold(
-      backgroundColor: SnakesPalette.field,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        title: const Text('Snakes and Ladders'),
-        centerTitle: true,
-      ),
-      body:
-          handingOff
-              ? RoundHandoff(
-                onLeave: () {
-                  if (mounted) Navigator.of(context).maybePop();
-                },
-                child: body,
-              )
-              : body,
+    final screen = snakesStepScreen(
+      drawn,
+      reading,
+      partnerName: partnerName,
+      partnerNameSettled: nameSettled,
+      onBack: _toGames,
+      onLeave: _leaveGame,
+      leaving: _leaving,
+      leaveFailed: _leaveFailed,
+      onEndingShown: () => _endingWasShown(sessionId),
+      witness: _witness,
     );
-  }
-}
-
-/// Where each token stands, in words.
-///
-/// A 10x10 grid on a phone makes "where am I" a squinting exercise; this
-/// is the reliable answer regardless of whether a numeral is visible.
-class _Readout extends StatelessWidget {
-  const _Readout({
-    required this.yours,
-    required this.theirs,
-    required this.partnerName,
-  });
-
-  /// What to call the other player. Their name, not "Them" -- the board
-  /// is showing two people who chose each other.
-  final String partnerName;
-
-  final int yours;
-  final int theirs;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    Widget entry(String label, int cell, Color color) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 9,
-          height: 9,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 7),
-        Text(
-          '$label  ${cell == 0 ? '–' : cell}',
-          style: textTheme.labelLarge?.copyWith(
-            color: Colors.white.withValues(alpha: 0.85),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
-    );
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        entry('You', yours, SnakesPalette.you),
-        entry(partnerName, theirs, SnakesPalette.them),
-      ],
-    );
-  }
-}
-
-/// The ending. Who arrived, and nothing else.
-///
-/// No confetti, no record, no forfeit: a die decided it, and dressing
-/// that up as an achievement would be the opposite of cooling off.
-class _Finished extends StatelessWidget {
-  const _Finished({
-    required this.youWon,
-    required this.partnerName,
-    required this.textTheme,
-    this.busy = false,
-    this.onPlayAgain,
-  });
-
-  final bool youWon;
-
-  /// Named, not "They": losing to someone you know reads differently
-  /// from losing to an anonymous opponent.
-  final String partnerName;
-  final TextTheme textTheme;
-  final bool busy;
-  final VoidCallback? onPlayAgain;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          youWon ? 'You got there first.' : '$partnerName got there first.',
-          style: textTheme.titleMedium?.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 14),
-        if (onPlayAgain != null) ...[
-          FilledButton(
-            onPressed: busy ? null : onPlayAgain,
-            style: FilledButton.styleFrom(
-              backgroundColor: SnakesPalette.you,
-              foregroundColor: SnakesPalette.field,
-            ),
-            child:
-                busy
-                    ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2.4),
-                    )
-                    : const Text('Play again'),
-          ),
-          const SizedBox(height: 10),
-        ],
-        OutlinedButton(
-          onPressed: () => Navigator.of(context).maybePop(),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: Colors.white,
-            side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
-          ),
-          child: const Text('Back to chat'),
-        ),
-      ],
-    );
-  }
-}
-
-/// An unaccepted invitation, shown under the real board.
-///
-/// Both ends see the same board; only the offer differs. The sender's
-/// side deliberately has no primary action -- there is nothing for them
-/// to do but wait, and a button would imply otherwise.
-class _Invitation extends StatelessWidget {
-  const _Invitation({
-    required this.mine,
-    required this.partnerName,
-    required this.busy,
-    required this.textTheme,
-    required this.onJoin,
-    required this.onDecline,
-  });
-
-  /// True when this player sent the invitation.
-  final bool mine;
-
-  final String partnerName;
-  final bool busy;
-  final TextTheme textTheme;
-  final VoidCallback onJoin;
-  final VoidCallback onDecline;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          mine ? "$partnerName's turn" : '$partnerName started a game',
-          style: textTheme.titleMedium?.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          mine
-              ? '$partnerName rolls first once they open it.'
-              : 'Roll whenever you like. There is no clock.',
-          textAlign: TextAlign.center,
-          style: textTheme.bodySmall?.copyWith(
-            color: Colors.white.withValues(alpha: 0.6),
-          ),
-        ),
-        const SizedBox(height: 14),
-        if (!mine) ...[
-          FilledButton(
-            onPressed: busy ? null : onJoin,
-            style: FilledButton.styleFrom(
-              backgroundColor: SnakesPalette.you,
-              foregroundColor: SnakesPalette.field,
-            ),
-            child:
-                busy
-                    ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2.4),
-                    )
-                    : const Text('Join the game'),
-          ),
-          const SizedBox(height: 10),
-        ],
-        OutlinedButton(
-          onPressed: busy ? null : onDecline,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: Colors.white,
-            side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
-          ),
-          child: Text(mine ? 'Cancel invitation' : 'Decline'),
-        ),
-      ],
+    if (drawn != SnakesStepKind.play) return screen;
+    final board = KeyedSubtree(key: _boardSlot, child: screen);
+    // Leave game only for a game in play, never while its ending shows.
+    if (!snakesOffersLeave(step)) return board;
+    return GameLeaveScope(
+      onLeave: _leaveGame,
+      label: SnakesStrings.endThisGame,
+      child: board,
     );
   }
 }

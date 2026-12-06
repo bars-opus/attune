@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/feel/game_motion.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/game_prefs.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
@@ -93,14 +95,21 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
     _handoff = Timer(_graceWindow, _leaveToChat);
   }
 
-  /// Leaves for the chat, unless the player is mid-edit.
+  /// Leaves the game the way its back arrow does: back to the page it was
+  /// opened from (the chat, for a chat card), or the app's home when
+  /// nothing is behind it. Not while the player is mid-edit, and not while
+  /// anything is open over the wait (the settings sheet, How to play, the
+  /// "Leave for now?" question): the player opened it, and it is not
+  /// closed under them. That hand-off is then skipped, not tried again:
+  /// the player is looking at the game, and leaves it themselves.
   ///
   /// Changing your pick is the one thing this screen is FOR beyond
   /// waiting, and closing it under someone's fingers would discard the
   /// change they were making.
   void _leaveToChat() {
     if (!mounted || _isEditing || _isUpdatingChoice) return;
-    Navigator.of(context).maybePop();
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    leaveGameScreen(context);
   }
 
   @override
@@ -131,8 +140,8 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
       _isUpdatingChoice = true;
       _isEditing = false;
     });
-    ref.read(hapticsProvider).selection();
-    ref.read(soundServiceProvider).play(AppSound.gameTap);
+    // Through the games' feedback, so the gear's switches are heard.
+    ref.read(gameFeedbackProvider).fire(GameEvent.tap);
 
     try {
       final request = (
@@ -162,7 +171,11 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
       ref.invalidate(sendReminderProvider(widget.sessionId));
       await ref.read(sendReminderProvider(widget.sessionId).future);
       if (!mounted) return;
-      ref.read(hapticsProvider).light();
+      // A tap felt and no sound: no game event is that alone, so the gear's
+      // Vibration switch is asked here.
+      if (ref.read(gamePrefsProvider).haptics) {
+        ref.read(hapticsProvider).light();
+      }
       final partner = thisOrThatPartnerLabel(widget.partnerName);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('A gentle nudge was sent to $partner.')),
@@ -379,6 +392,6 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
             ),
           ),
     );
-    if (exit == true && mounted) Navigator.of(context).maybePop();
+    if (exit == true && mounted) leaveGameScreen(context);
   }
 }

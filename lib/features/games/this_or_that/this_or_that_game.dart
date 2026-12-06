@@ -4,6 +4,7 @@ import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/features/games/platform/feel/game_tile.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
@@ -42,6 +43,18 @@ final GameDefinition thisOrThatGame = GameDefinition(
   controller: const ThisOrThatController(),
 );
 
+/// How long the server refuses a second nudge for the same game.
+const Duration _nudgeGap = Duration(hours: 4);
+
+/// When a nudge was last sent from the landing page, by session id.
+///
+/// In memory only: the server refuses a second nudge within [_nudgeGap],
+/// so offering one sooner would only end in "could not be sent" for
+/// something that worked.
+final _nudgeSentProvider = StateProvider.family<DateTime?, String>(
+  (ref, sessionId) => null,
+);
+
 /// Reads the couple's This or That game and gets a player into it.
 class ThisOrThatController extends GameController {
   const ThisOrThatController();
@@ -55,16 +68,18 @@ class ThisOrThatController extends GameController {
     });
 
     final active = ref.watch(activeThisOrThatSessionProvider);
-    // Kept through a refetch, so the page does not flash back to loading.
+    // A game the last read found keeps its state through a re-read (coming
+    // back, a partner's move), as the hub and the legacy games do: its
+    // button, round and rows stay drawn. Only a read in flight that knows
+    // of no game is loading, because only then are tone rows drawn, and a
+    // live one from an out-of-date read could start a second game.
+    if (active.isLoading && active.valueOrNull == null) {
+      return const GameLandingState(status: GameLandingStatus.loading);
+    }
     if (!active.hasValue) {
       // A failed read is a fresh start, not a dead button: the game's own
       // screens resume a session that is already open.
-      return GameLandingState(
-        status:
-            active.hasError
-                ? GameLandingStatus.fresh
-                : GameLandingStatus.loading,
-      );
+      return const GameLandingState(status: GameLandingStatus.fresh);
     }
 
     final session = active.value;
@@ -91,6 +106,7 @@ class ThisOrThatController extends GameController {
       status: live.status,
       sessionId: live.sessionId,
       partnerName: live.partnerName,
+      moveKnown: live.moveKnown,
       caption:
           total > 0
               ? GameStrings.roundOf(session.currentRound.clamp(1, total), total)
@@ -104,8 +120,13 @@ class ThisOrThatController extends GameController {
     );
   }
 
-  /// Whether the waiting screen would offer a nudge right now.
+  /// Whether the waiting screen would offer a nudge right now, and none
+  /// went from this page within the server's gap.
   bool _canRemind(WidgetRef ref, ThisOrThatSession session) {
+    final sent = ref.watch(_nudgeSentProvider(session.id));
+    if (sent != null && DateTime.now().difference(sent) < _nudgeGap) {
+      return false;
+    }
     final viewerId = ref.watch(currentUserIdProvider);
     final members =
         ref
@@ -164,10 +185,20 @@ class ThisOrThatController extends GameController {
     final messenger = ScaffoldMessenger.of(context);
     final name = state.partnerName?.trim();
     final partnerName = name == null || name.isEmpty ? 'your partner' : name;
+    // Read before the wait: the page, and its ref, may be gone after it.
+    final sent = ref.read(_nudgeSentProvider(sessionId).notifier);
     try {
       ref.invalidate(sendReminderProvider(sessionId));
       await ref.read(sendReminderProvider(sessionId).future);
-      ref.read(hapticsProvider).light();
+      sent.state = DateTime.now();
+      // Sent, whatever happens to the page: one that has gone reports
+      // nothing, rather than a failure.
+      if (!context.mounted) return;
+      // A tap felt and no sound: no game event is that alone, so the gear's
+      // Vibration switch is asked here.
+      if (ref.read(gamePrefsProvider).haptics) {
+        ref.read(hapticsProvider).light();
+      }
       messenger.showSnackBar(
         SnackBar(content: Text('A gentle nudge was sent to $partnerName.')),
       );
@@ -188,8 +219,14 @@ class ThisOrThatController extends GameController {
       GameLandingStatus.invited ||
       GameLandingStatus.yourTurn ||
       GameLandingStatus.waiting => true,
+      // A re-read of a game under way: it is still under way.
+      GameLandingStatus.loading => state.sessionId != null,
       _ => false,
     };
+    // Still reading where the couple stands: the tones are drawn where they
+    // will most likely be, so the list does not jump, but start nothing
+    // until the read says no game is on.
+    final reading = state.status == GameLandingStatus.loading;
     return [
       // A new game cannot start while one is under way.
       if (!inProgress)
@@ -200,7 +237,18 @@ class ThisOrThatController extends GameController {
             // The page's context, not the row's: a re-read while the game
             // is being created can take the tone rows away, and a game
             // started from a row that is gone must still open.
-            onTap: (_) => _startAndOpen(context, ref, tone: tone.id),
+            onTap:
+                reading
+                    ? null
+                    : (_) async {
+                      // Asked again at the tap: coming back to the page
+                      // starts a re-read only after the first frame has
+                      // drawn these rows from the last one.
+                      if (ref.read(activeThisOrThatSessionProvider).isLoading) {
+                        return;
+                      }
+                      await _startAndOpen(context, ref, tone: tone.id);
+                    },
           ),
       GameEntry(
         title: 'Your questions',

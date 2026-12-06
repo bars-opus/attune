@@ -1,5 +1,17 @@
 import 'package:flutter/widgets.dart';
 
+/// Closes whatever is open over [context]'s route: a settings sheet, a dialog.
+///
+/// For a screen that acts on something asked from a sheet still open over
+/// it: a question or a tutorial shown under the sheet would not be seen.
+/// With nothing open, nothing happens.
+void closeRoutesAbove(BuildContext context) {
+  final route = ModalRoute.of(context);
+  if (route != null && !route.isCurrent) {
+    Navigator.of(context).popUntil((other) => other == route);
+  }
+}
+
 /// Tells a page when its route is in front again after something covered
 /// it: a game, a landing page, a sheet.
 ///

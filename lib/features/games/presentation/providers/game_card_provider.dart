@@ -93,6 +93,9 @@ final gameCardProvider = StreamProvider.autoDispose
       ref.onDispose(() => expiry?.cancel());
 
       final supabase = ref.watch(supabaseClientProvider);
+      // Read for the account signed in: viewerAnswered and partnerAnswered
+      // are the viewer's, so another account gets its own card.
+      ref.watch(currentUserIdProvider);
 
       // Watches the ROUNDS as well as the session.
       //
@@ -156,6 +159,8 @@ final gameCardProvider = StreamProvider.autoDispose
         latestSession = rows;
         final next = await load(rows);
         if (!controller.isClosed) controller.add(next);
+      }, onError: (Object error, StackTrace stack) {
+        if (!controller.isClosed) controller.addError(error, stack);
       });
 
       final roundSub = roundRows.listen((_) async {
@@ -163,6 +168,8 @@ final gameCardProvider = StreamProvider.autoDispose
         if (rows == null) return;
         final next = await load(rows);
         if (!controller.isClosed) controller.add(next);
+      }, onError: (Object error, StackTrace stack) {
+        if (!controller.isClosed) controller.addError(error, stack);
       });
 
       ref.onDispose(() {

@@ -1,12 +1,24 @@
 // lib/features/games/truth_or_dare/presentation/screens/truth_reveal_screen.dart
 
-import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
-import 'package:attune/core/utils/exports/export_screens.dart';
-import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_answer_field.dart';
+import 'package:attune/features/games/platform/shell/game_write_gate.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/truth_or_dare_round_calls.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+/// The turn player's truth: the prompt, a field for the answer, and Send it.
+///
+/// The round stays in one place. Sending saves the answer, which closes the
+/// round on the server, and then reads the round and the session again: the
+/// session router above this screen shows the result in its place. Only
+/// when this screen was opened as its own route does it hand back to the
+/// router itself.
 class TruthRevealScreen extends ConsumerStatefulWidget {
   final String sessionId;
   final String roundId;
@@ -37,15 +49,29 @@ class TruthRevealScreen extends ConsumerStatefulWidget {
   ConsumerState<TruthRevealScreen> createState() => _TruthRevealScreenState();
 }
 
-class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
+class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen>
+    with GameWriteGates<TruthRevealScreen> {
   final TextEditingController _answerController = TextEditingController();
-  bool _isSubmitting = false;
+
+  /// The send. Once the answer went in, until the router has read the round
+  /// again and shown what is next, nothing here can be tapped: the screen
+  /// above is already out of date. Drawn again from above once it has, and
+  /// still this screen, the round did not move on: it is the player's
+  /// again.
+  late final GameWriteGate _send = writeGate(
+    rereading:
+        () => truthOrDareRoundRereading(
+          ProviderScope.containerOf(context, listen: false),
+          widget.sessionId,
+        ),
+  );
 
   @override
   void initState() {
     super.initState();
-    // The truth prompt lands — same reveal sound as the dare side.
-    ref.read(soundServiceProvider).play(AppSound.gameReveal);
+    // The truth lands. Once per prompt: a refresh of the round from above
+    // keeps this state, so it does not sound again.
+    ref.read(gameFeedbackProvider).fire(GameEvent.reveal);
   }
 
   @override
@@ -56,91 +82,80 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
 
   Future<void> _submitAnswer() async {
     final answer = _answerController.text.trim();
-    if (answer.isEmpty || _isSubmitting) return;
+    if (answer.isEmpty || _send.quiet) return;
+
+    // Read before the first await: once the answer is in, the router may
+    // put the result in this screen's place, and what follows still runs.
+    final container = ProviderScope.containerOf(context, listen: false);
+    final ownRoute = openedAsOwnTruthOrDareRoute(context);
 
     // Sending something you have just said out loud deserves to be felt.
-    ref.read(hapticsProvider).light();
-    setState(() => _isSubmitting = true);
+    ref.read(gameFeedbackProvider).fire(GameEvent.place);
 
-    try {
-      // One RPC, and it writes only this player's column.
-      //
-      // This used to be a direct table update that also set the PARTNER's
-      // answer column to a reveal sentinel -- so whoever answered
-      // second destroyed the first person's answer, in a game whose whole
-      // point is hearing what they said.
-      final result = await ref
-          .read(supabaseClientProvider)
-          .rpc(
-            'submit_truth_or_dare_answer',
-            params: {'p_round_id': widget.roundId, 'p_answer': answer},
-          );
-
-      final data = Map<String, dynamic>.from(result as Map);
+    // A failure is said here, and the button still works; nothing is read
+    // again.
+    final sent = await _send.run(() async {
+      // One RPC, and it writes only this player's column. A send of an
+      // answer already in (a round the old rule left open) comes back
+      // `existing` and closes the round: that is a success too.
+      final data = await container.read(truthOrDareSubmitAnswerProvider)(
+        roundId: widget.roundId,
+        answer: answer,
+      );
       if (data['error'] == true) {
         throw StateError(data['code']?.toString() ?? 'unknown');
       }
+    });
+    if (!sent) return;
 
-      // Mark question as seen (preset only)
-      if (!widget.isCustom) {
-        final relationshipId = await ref.read(
-          currentRelationshipIdProvider.future,
-        );
-        if (relationshipId != null) {
-          // Get the question ID from the round
-          final questionId = await ref
-              .read(supabaseClientProvider)
-              .from('game_session_rounds')
-              .select('question_id')
-              .eq('id', widget.roundId)
-              .single()
-              .then((data) => data['question_id'] as String);
-
-          await ref
-              .read(truthOrDareRepositoryProvider)
-              .markQuestionSeen(
-                relationshipId: relationshipId,
-                questionId: questionId,
-                isCustom: widget.isCustom,
-              );
-        }
-      }
-
-      if (mounted) {
-        context.pushReplacementNamed(
-          'truthOrDareSessionRouter',
-          extra: widget.sessionId,
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Failed to submit answer: $e')));
-      }
-    } finally {
-      if (mounted) setState(() => _isSubmitting = false);
+    // In. The button shows busy until the router shows what is next.
+    refreshTruthOrDareRound(container, widget.sessionId);
+    if (mounted && ownRoute) {
+      context.pushReplacementNamed(
+        'truthOrDareSessionRouter',
+        extra: widget.sessionId,
+      );
     }
+    await markTruthOrDarePromptSeen(
+      container,
+      roundId: widget.roundId,
+      isCustom: widget.isCustom,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context, tone: widget.tone);
     final textTheme = Theme.of(context).textTheme;
-    final canSubmit =
-        _answerController.text.trim().isNotEmpty && !_isSubmitting;
+    final quiet = _send.quiet;
+    final canSubmit = _answerController.text.trim().isNotEmpty && !quiet;
+    final partner = GameStrings.partnerLabel(widget.partnerName);
+    final partnerFirst = GameStrings.partnerLabel(
+      widget.partnerName,
+      sentenceStart: true,
+    );
 
     return TruthOrDareScaffold(
       roundNumber: widget.roundNumber,
       totalRounds: widget.totalRounds,
       tone: widget.tone,
       scrollable: true,
-      bottom: TruthOrDarePrimaryAction(
-        label: 'Send it',
-        kind: 'truth',
-        icon: Icons.send_rounded,
-        busy: _isSubmitting,
-        onPressed: canSubmit ? _submitAnswer : null,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_send.failed) ...[
+            const TruthOrDareRoundFailure(
+              text: 'Your answer could not be sent. Try again.',
+            ),
+            const SizedBox(height: 10),
+          ],
+          TruthOrDarePrimaryAction(
+            label: 'Send it',
+            icon: Icons.send_rounded,
+            busy: quiet,
+            onPressed: canSubmit ? _submitAnswer : null,
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -148,59 +163,43 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
           TruthOrDarePromptCard(
             kind: 'truth',
             prompt: widget.questionText,
-            author: widget.isCustom ? widget.partnerName : null,
+            author: widget.isCustom ? partner : null,
           ),
-          Gap(Spacing.xl.h),
+          const SizedBox(height: 24),
+          // White: this sits on the game's red.
           Text(
             'Your answer',
             style: textTheme.titleSmall?.copyWith(
-              color: palette.ink,
+              color: GameTheme.onGround,
               fontWeight: FontWeight.w700,
             ),
           ),
-          Gap(Spacing.sm.h),
-          // Rebuilds on every keystroke so the action enables the moment
-          // there is something to send, rather than after a blur.
-          TextField(
+          const SizedBox(height: 8),
+          GameAnswerField(
             controller: _answerController,
-            maxLines: 5,
-            minLines: 3,
+            readOnly: quiet,
+            hint: 'Say it how you would say it out loud...',
             maxLength: 200,
-            textCapitalization: TextCapitalization.sentences,
-            style: textTheme.bodyLarge?.copyWith(color: palette.ink),
+            // Rebuilds on every keystroke so the action enables the moment
+            // there is something to send, rather than after a blur.
             onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              hintText: 'Say it how you would say it out loud...',
-              hintStyle: textTheme.bodyLarge?.copyWith(color: palette.mutedInk),
-              filled: true,
-              fillColor: palette.panel,
-              counterStyle: textTheme.bodySmall?.copyWith(
-                color: palette.mutedInk,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(18),
-                borderSide: BorderSide(color: palette.line),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(18),
-                borderSide: BorderSide(color: palette.truth, width: 2),
-              ),
-              contentPadding: const EdgeInsets.all(18),
-            ),
           ),
-          Gap(Spacing.xs.h),
+          const SizedBox(height: 10),
           Row(
             children: [
-              Icon(
+              const Icon(
                 Icons.lock_outline_rounded,
-                size: 14,
-                color: palette.mutedInk,
+                size: 16,
+                color: GameTheme.onGround,
               ),
-              Gap(Spacing.xs.w),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  '${widget.partnerName} sees this once you send it.',
-                  style: textTheme.bodySmall?.copyWith(color: palette.mutedInk),
+                  '$partnerFirst sees this once you send it.',
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: GameTheme.onGround,
+                    height: 1.35,
+                  ),
                 ),
               ),
             ],
@@ -209,4 +208,15 @@ class _TruthRevealScreenState extends ConsumerState<TruthRevealScreen> {
       ),
     );
   }
+}
+
+/// A line under a round's screen saying something did not work, in plain
+/// words. Announced when it appears.
+class TruthOrDareRoundFailure extends StatelessWidget {
+  const TruthOrDareRoundFailure({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => GameFailureLine(text: text);
 }

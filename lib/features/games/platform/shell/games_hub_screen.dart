@@ -1,13 +1,16 @@
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/features/games/platform/game_account.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
 import 'package:attune/features/games/platform/legacy/legacy_game_opener.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_backdrop.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
@@ -36,9 +39,16 @@ class GamesHubScreen extends ConsumerStatefulWidget {
 class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
     with GameRouteResume<GamesHubScreen>, GameTapGuard<GamesHubScreen> {
   /// The hub is in front again after a game or a landing page: a game may
-  /// have started or ended there without an event the list heard.
+  /// have started or ended there without an event the list heard. A
+  /// relationship read that failed is tried again with it, or the list
+  /// would fail the same way. The partner's name is read again (a rename
+  /// shows now, not after a restart).
   @override
-  void onRouteResumed() => ref.invalidate(activeGamesProvider);
+  void onRouteResumed() {
+    retryFailedRelationshipRead(ref);
+    rereadGamePartnerName(ref);
+    ref.invalidate(activeGamesProvider);
+  }
 
   void _openLanding(GameDefinition definition) {
     runOnce(definition.gameType, () {
@@ -59,6 +69,17 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
       if (controller != null) {
         return controller.openSession(context, ref, sessionId: sessionId);
       }
+      if (chatGameDestinationForType(gameType) == null) {
+        // Nowhere to open it: its landing page says the game is not
+        // available, rather than the row doing nothing.
+        unawaited(
+          context.pushNamed(
+            'gameLanding',
+            pathParameters: {'gameType': gameType},
+          ),
+        );
+        return null;
+      }
       return ref.read(legacyGameOpenerProvider)(
         context,
         gameType,
@@ -75,7 +96,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
     });
 
     final registry = ref.watch(gameRegistryProvider);
-    final name = ref.watch(gamePartnerNameProvider).valueOrNull?.trim();
+    final name = gamePartnerNameIn(ref.watch(gamePartnerNameProvider))?.trim();
     // Kept through a refetch; a list that failed to load shows no section.
     final sessions = [
       for (final row
@@ -107,7 +128,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                     GameRoundButton(
                       icon: Icons.arrow_back_rounded,
                       semanticLabel: GameStrings.back,
-                      onTap: () => Navigator.of(context).maybePop(),
+                      onTap: () => leaveGameScreen(context),
                     ),
                   ],
                 ),
@@ -320,9 +341,12 @@ class _SessionRow extends ConsumerWidget {
       initiatorId: initiatorId,
     );
     // Nothing while the state is on its way: landingAction says Play for
-    // loading, which is wrong for a game already under way.
+    // loading, which is wrong for a game already under way. Nothing either
+    // when the server has not named whose move it is.
     final action =
-        state.status == GameLandingStatus.loading ? null : landingAction(state);
+        state.status == GameLandingStatus.loading || !state.moveKnown
+            ? null
+            : landingAction(state);
     final title = definition?.title ?? gameTypeDisplayName(gameType);
     final colour = definition?.theme.primary ?? GameColors.comingSoon;
     final icon = definition?.icon ?? gameGlyphFor(gameType);

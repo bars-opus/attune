@@ -1,7 +1,10 @@
 // lib/features/games/truth_or_dare/presentation/screens/truth_or_dare_history_screen.dart
 
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/features/games/truth_or_dare/domain/truth_or_dare_tones.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/providers/truth_or_dare_providers.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class TruthOrDareHistoryScreen extends ConsumerStatefulWidget {
@@ -17,79 +20,72 @@ class _TruthOrDareHistoryScreenState
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      ref.read(truthOrDareSessionHistoryProvider);
-    });
+    // Kept for the app run: read again each time this opens, so a game
+    // finished since shows, and a read that failed is asked again. Through
+    // the container: the screen's own ref cannot be used before initState
+    // has finished.
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).invalidate(truthOrDareSessionHistoryProvider);
   }
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final palette = TruthOrDarePalette.of(context);
     final textTheme = Theme.of(context).textTheme;
     final historyAsync = ref.watch(truthOrDareSessionHistoryProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Game history'),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: RefreshIndicator(
+    return TruthOrDareScaffold(
+      title: 'Past games',
+      child: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(truthOrDareSessionHistoryProvider);
           await ref.read(truthOrDareSessionHistoryProvider.future);
         },
         child: historyAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stack) => Center(child: Text('Error: $error')),
+          loading:
+              () => Center(
+                // Holds still under reduced motion, unlike a spinner.
+                child: TruthOrDareWaitingMark(color: palette.ink),
+              ),
+          error:
+              (_, __) => const _HistoryMessage(
+                icon: Icons.cloud_off_rounded,
+                title: 'Something went wrong. Go back and try again.',
+              ),
           data: (sessions) {
             if (sessions.isEmpty) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.history_outlined,
-                      size: 64,
-                      color: colorScheme.onSurface.withOpacity(0.3),
-                    ),
-                    Gap(Spacing.md.h),
-                    Text('No game history yet', style: textTheme.titleMedium),
-                    Gap(Spacing.sm.h),
-                    Text(
-                      'Play a game of Truth or Dare to see your history here.',
-                      textAlign: TextAlign.center,
-                      style: textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
+              return const _HistoryMessage(
+                icon: Icons.history_outlined,
+                title: 'No game history yet',
+                message:
+                    'Play a game of Truth or Dare to see your history here.',
               );
             }
 
-            return ListView.builder(
-              padding: EdgeInsets.all(Spacing.md.w),
+            return ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
+              padding: const EdgeInsets.only(bottom: 12),
               itemCount: sessions.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final session = sessions[index];
-                final date = DateTime.parse(session['created_at']);
+                final date =
+                    DateTime.parse(session['created_at'] as String).toLocal();
                 final tone = session['tone'] as String;
                 final truthsCount = session['truths_count'] ?? 0;
                 final daresCount = session['dares_count'] ?? 0;
                 final totalRounds = truthsCount + daresCount;
 
                 return Container(
-                  margin: EdgeInsets.only(bottom: Spacing.md.h),
-                  padding: EdgeInsets.all(Spacing.md.w),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: colorScheme.surface,
-                    borderRadius: BorderRadius.circular(
-                      BorderRadiusTokens.md.r,
-                    ),
-                    border: Border.all(
-                      color: colorScheme.outline.withOpacity(0.1),
-                    ),
+                    color: palette.panel,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: palette.line),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,63 +94,48 @@ class _TruthOrDareHistoryScreenState
                         children: [
                           // Game icon
                           const Text('🎲', style: TextStyle(fontSize: 16)),
-                          Gap(Spacing.sm.w),
-                          Text(
-                            'Truth or Dare',
-                            style: textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Truth or Dare',
+                              style: textTheme.titleSmall?.copyWith(
+                                color: palette.ink,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                          const Spacer(),
                           // Tone badge
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: Spacing.sm.w,
-                              vertical: Spacing.xs.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colorScheme.primary.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(
-                                BorderRadiusTokens.sm.r,
-                              ),
-                            ),
-                            child: Text(
-                              _getToneDisplay(tone),
-                              style: textTheme.labelSmall?.copyWith(
-                                color: colorScheme.primary,
-                              ),
-                            ),
+                          _Chip(
+                            label: truthOrDareToneLabel(tone),
+                            color:
+                                TruthOrDarePalette.of(
+                                  context,
+                                  tone: tone,
+                                ).toneAccent,
                           ),
                         ],
                       ),
-                      Gap(Spacing.sm.h),
-                      // Date
+                      const SizedBox(height: 8),
                       Text(
-                        '${date.day} ${_getMonth(date.month)} ${date.year}',
+                        MyDateFormat.toDate(date),
                         style: textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurface.withOpacity(0.5),
+                          color: palette.mutedInk,
                         ),
                       ),
-                      Gap(Spacing.md.h),
+                      const SizedBox(height: 14),
                       // Stats
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
                         children: [
-                          _buildStatChip(
-                            'Truths: $truthsCount',
-                            Colors.green,
-                            colorScheme,
+                          _Chip(
+                            label: 'Truths: $truthsCount',
+                            color: palette.truth,
                           ),
-                          Gap(Spacing.sm.w),
-                          _buildStatChip(
-                            'Dares: $daresCount',
-                            Colors.orange,
-                            colorScheme,
-                          ),
-                          Gap(Spacing.sm.w),
-                          _buildStatChip(
-                            'Rounds: $totalRounds',
-                            colorScheme.primary,
-                            colorScheme,
+                          _Chip(label: 'Dares: $daresCount', color: palette.dare),
+                          _Chip(
+                            label: 'Rounds: $totalRounds',
+                            color: palette.ink,
                           ),
                         ],
                       ),
@@ -168,60 +149,107 @@ class _TruthOrDareHistoryScreenState
       ),
     );
   }
+}
 
-  Widget _buildStatChip(String label, Color color, ColorScheme colorScheme) {
+/// A small label on a faint fill of [color], with a dot of it.
+///
+/// The words are white, not [color]: on the dark panel the faintest tone,
+/// Intimate's violet, fell under 4.5:1 at this size. The colour is still
+/// what tells the chips apart.
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: Spacing.sm.w,
-        vertical: Spacing.xs.h,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(BorderRadiusTokens.sm.r),
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w500,
-          color: color,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: TruthOrDarePalette.of(context).ink,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }
+}
 
-  String _getToneDisplay(String tone) {
-    switch (tone) {
-      case 'connecting':
-        return 'Connecting';
-      case 'romantic':
-        return 'Romantic';
-      case 'playful':
-        return 'Playful';
-      case 'spicy':
-        return 'Spicy';
-      case 'intimate':
-        return 'Intimate';
-      default:
-        return tone;
-    }
-  }
+/// The empty and failed states: an icon, a heading and a line under it,
+/// in white, as they sit on the game's red. Scrollable, so a pull still
+/// refreshes.
+class _HistoryMessage extends StatelessWidget {
+  const _HistoryMessage({required this.icon, required this.title, this.message});
 
-  String _getMonth(int month) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return months[month - 1];
+  final IconData icon;
+  final String title;
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = TruthOrDarePalette.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return LayoutBuilder(
+      builder:
+          (context, constraints) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 76,
+                      height: 76,
+                      decoration: BoxDecoration(
+                        color: palette.panel,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(icon, size: 34, color: palette.ink),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleMedium?.copyWith(
+                        color: palette.ink,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    if (message != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        message!,
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: palette.ink,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+    );
   }
 }

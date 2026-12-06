@@ -1,6 +1,9 @@
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'platform/support/whose_move_rows.dart';
 
 GameCardState _state({
   String status = 'active',
@@ -165,6 +168,75 @@ void main() {
     });
   });
 
+  group('a finished game with a winner', () {
+    GameCardState finished(String gameType, String winner) => GameCardState(
+      gameType: gameType,
+      status: 'completed',
+      currentTurnUserId: null,
+      winnerUserId: winner,
+      currentRound: null,
+      totalRounds: null,
+    );
+
+    test(
+      'a finished Snakes and Ladders card says who reached 100, and never won or lost',
+      () {
+        final mine = gameCardLabel(
+          state: finished('snakes_and_ladders', me),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        );
+        final named = gameCardLabel(
+          state: finished('snakes_and_ladders', them),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        );
+        // The bubble's fallback when the name has not loaded.
+        final unnamed = gameCardLabel(
+          state: finished('snakes_and_ladders', them),
+          viewerId: me,
+          viewerIsSender: false,
+        );
+
+        expect(mine, 'You reached\u00A0100');
+        expect(named, 'Ama reached\u00A0100');
+        expect(unnamed, 'Your partner reached\u00A0100');
+        // Word for word what the result's headline says.
+        expect(mine, SnakesStrings.headlineMine);
+        expect(named, SnakesStrings.headlineTheirs('Ama'));
+        expect(unnamed, SnakesStrings.headlineTheirs(null));
+        for (final label in [mine, named, unnamed]) {
+          expect(label.toLowerCase(), isNot(contains('won')));
+          expect(label.toLowerCase(), isNot(contains('lost')));
+          expect(label.toLowerCase(), isNot(contains('beat')));
+        }
+      },
+    );
+
+    test('another game with a winner still reads as it did', () {
+      expect(
+        gameCardLabel(
+          state: finished('paint_ball', me),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        ),
+        'You won!',
+      );
+      expect(
+        gameCardLabel(
+          state: finished('paint_ball', them),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        ),
+        'You lost',
+      );
+    });
+  });
+
   group('session games, which have no turn order', () {
     // Mirror, Sliding Scale and Scenario have both partners answer the
     // SAME round independently, so current_turn_user_id is always null.
@@ -234,6 +306,151 @@ void main() {
           viewerIsSender: true,
         ),
         'Round 3 of 6',
+      );
+    });
+  });
+
+  group('whose move on the card', () {
+    GameCardState cardOf({
+      required String gameType,
+      int? round,
+      int? total,
+      bool? viewerAnswered,
+      bool? partnerAnswered,
+    }) => GameCardState(
+      gameType: gameType,
+      status: 'active',
+      currentTurnUserId: null,
+      winnerUserId: null,
+      currentRound: round,
+      totalRounds: total,
+      viewerAnswered: viewerAnswered,
+      partnerAnswered: partnerAnswered,
+    );
+
+    test('a Word Hunt card in play does not say Round 1 of 1', () {
+      // A hunt is one round: still hunting, or no row.
+      for (final flags in const [(false, false), (null, null)]) {
+        expect(
+          gameCardLabel(
+            state: cardOf(
+              gameType: 'word_hunt',
+              round: 1,
+              total: 1,
+              viewerAnswered: flags.$1,
+              partnerAnswered: flags.$2,
+            ),
+            viewerId: me,
+            viewerIsSender: true,
+            partnerName: 'Ama',
+          ),
+          'Tap to play',
+          reason: '$flags',
+        );
+      }
+      // Finished, the partner still hunting.
+      expect(
+        gameCardLabel(
+          state: cardOf(
+            gameType: 'word_hunt',
+            round: 1,
+            total: 1,
+            viewerAnswered: true,
+            partnerAnswered: false,
+          ),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        ),
+        'Waiting for Ama',
+      );
+    });
+
+    test('a card says Your turn only on (false, true), and Waiting only on '
+        '(true, false)', () {
+      expect(whoseMoveRows, isNotEmpty);
+      final active = whoseMoveRows.where((r) => r.sessionStatus == 'active');
+      expect(active, isNotEmpty);
+      // Both readings are in the fixture.
+      expect(active.where((r) => r.viewer == true && r.partner == false), isNotEmpty);
+      expect(active.where((r) => r.viewer == false && r.partner == true), isNotEmpty);
+      for (final row in active) {
+        final label = gameCardLabel(
+          state: cardOf(
+            gameType: row.gameType,
+            round: 2,
+            total: 10,
+            viewerAnswered: row.viewer,
+            partnerAnswered: row.partner,
+          ),
+          viewerId: me,
+          viewerIsSender: true,
+          partnerName: 'Ama',
+        );
+        final why = '${row.block} (${row.viewer}, ${row.partner})';
+        expect(
+          label == 'Your turn',
+          row.viewer == false && row.partner == true,
+          reason: why,
+        );
+        expect(
+          label == 'Waiting for Ama',
+          row.viewer == true && row.partner == false,
+          reason: why,
+        );
+      }
+      // And for every pair, nulls included.
+      const flags = [null, false, true];
+      for (final viewer in flags) {
+        for (final partner in flags) {
+          final label = gameCardLabel(
+            state: cardOf(
+              gameType: 'this_or_that',
+              round: 2,
+              total: 10,
+              viewerAnswered: viewer,
+              partnerAnswered: partner,
+            ),
+            viewerId: me,
+            viewerIsSender: true,
+            partnerName: 'Ama',
+          );
+          expect(
+            label,
+            viewer == false && partner == true
+                ? 'Your turn'
+                : viewer == true && partner == false
+                ? 'Waiting for Ama'
+                : 'Round 2 of 10',
+            reason: '($viewer, $partner)',
+          );
+        }
+      }
+    });
+
+    test("another game's card with several rounds keeps its round label", () {
+      expect(
+        gameCardLabel(
+          state: cardOf(
+            gameType: 'this_or_that',
+            round: 2,
+            total: 10,
+            viewerAnswered: false,
+            partnerAnswered: false,
+          ),
+          viewerId: me,
+          viewerIsSender: true,
+        ),
+        'Round 2 of 10',
+      );
+      // Two rounds is several.
+      expect(
+        gameCardLabel(
+          state: cardOf(gameType: 'this_or_that', round: 1, total: 2),
+          viewerId: me,
+          viewerIsSender: true,
+        ),
+        'Round 1 of 2',
       );
     });
   });

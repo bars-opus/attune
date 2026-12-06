@@ -670,4 +670,126 @@ void main() {
       expect(find.text('Welcome to the game.'), findsOneWidget);
     });
   });
+
+  group('the pointing hand', () {
+    const small = Size(320, 568);
+
+    /// A tutorial filling a small phone, its one step pointing at a 64 px
+    /// tile placed by [place] inside it.
+    Future<void> pumpAt(
+      WidgetTester tester,
+      Widget Function(Widget tile) place,
+    ) async {
+      useSurface(tester, small);
+      await tester.pumpWidget(
+        gameHost(
+          Scaffold(
+            body: GameCoach(
+              gameType: 'demo',
+              steps: [GameCoachStep(text: 'Tap this tile.', target: target)],
+              child: Stack(
+                children: [place(SizedBox(key: target, width: 64, height: 64))],
+              ),
+            ),
+          ),
+          prefs: await testPrefs(),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    }
+
+    Rect hand(WidgetTester tester) {
+      final found = find.byIcon(Icons.touch_app_rounded);
+      expect(found, findsOneWidget);
+      return tester.getRect(found);
+    }
+
+    void expectOnScreen(Rect rect) {
+      final screen = Offset.zero & small;
+      expect(rect.left, greaterThanOrEqualTo(screen.left));
+      expect(rect.top, greaterThanOrEqualTo(screen.top));
+      expect(rect.right, lessThanOrEqualTo(screen.right));
+      expect(rect.bottom, lessThanOrEqualTo(screen.bottom));
+    }
+
+    testWidgets('the hand is whole on screen when its target sits at the '
+        'bottom edge', (tester) async {
+      await pumpAt(
+        tester,
+        (tile) => Positioned(left: 128, bottom: 6, child: tile),
+      );
+      final tile = tester.getRect(find.byKey(target));
+      expect(tile.bottom, small.height - 6, reason: 'where it was put');
+
+      final rect = hand(tester);
+      expect(rect.size, const Size(36, 36));
+      expectOnScreen(rect);
+      expect(rect.left, tile.right - 18, reason: 'only the edge it hit moves');
+    });
+
+    testWidgets('the hand is whole on screen when its target sits at the '
+        'right edge', (tester) async {
+      await pumpAt(tester, (tile) => Positioned(right: 6, top: 200, child: tile));
+      final tile = tester.getRect(find.byKey(target));
+      expect(tile.right, small.width - 6, reason: 'where it was put');
+
+      final rect = hand(tester);
+      expect(rect.size, const Size(36, 36));
+      expectOnScreen(rect);
+      expect(rect.top, tile.bottom - 18, reason: 'only the edge it hit moves');
+    });
+
+    testWidgets('in a padded area, the hand may hang past the area while it '
+        'is whole on screen', (tester) async {
+      // The games wrap the tutorial around a padded body: the screen, not
+      // the area, is what the hand is kept inside.
+      useSurface(tester, small);
+      await tester.pumpWidget(
+        gameHost(
+          Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(20),
+              child: GameCoach(
+                gameType: 'demo',
+                steps: [GameCoachStep(text: 'Tap this tile.', target: target)],
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: 0,
+                      top: 200,
+                      child: SizedBox(key: target, width: 64, height: 64),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          prefs: await testPrefs(),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      final area = tester.getRect(find.byType(GameCoach));
+      final tile = tester.getRect(find.byKey(target));
+      expect(tile.right, area.right, reason: 'where it was put');
+
+      final rect = hand(tester);
+      expect(rect, Rect.fromLTWH(tile.right - 18, tile.bottom - 18, 36, 36));
+      expect(rect.right, greaterThan(area.right), reason: 'past the area');
+      expectOnScreen(rect);
+    });
+
+    testWidgets('a target away from the edges keeps the hand 18 px inside '
+        'its corner', (tester) async {
+      await pumpAt(tester, (tile) => Center(child: tile));
+      final tile = tester.getRect(find.byKey(target));
+
+      expect(
+        hand(tester),
+        Rect.fromLTWH(tile.right - 18, tile.bottom - 18, 36, 36),
+      );
+    });
+  });
 }

@@ -174,6 +174,23 @@ class RecordingCanvas implements Canvas {
   }
 }
 
+/// Takes [shown] away inside the frame about to be drawn: from a post-frame
+/// callback added before that frame, so it runs ahead of every callback the
+/// frame itself adds, and with the tree rebuilt and finalized at once, so a
+/// widget that frame put in is gone before its own callbacks run.
+///
+/// For a guard against a State gone before its first frame ended: the app
+/// reaches the same state when a widget built in a frame is dropped during
+/// that frame's layout and finalized before the post-frame callbacks run.
+void goneBeforeTheFrameEnds(WidgetTester tester, ValueNotifier<bool> shown) {
+  tester.binding.addPostFrameCallback((_) {
+    shown.value = false;
+    final owner = tester.binding.buildOwner!;
+    owner.buildScope(tester.binding.rootElement!);
+    owner.finalizeTree();
+  });
+}
+
 /// WCAG contrast between two opaque colours.
 double contrast(Color a, Color b) {
   final la = a.computeLuminance();

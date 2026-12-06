@@ -1,13 +1,36 @@
-// lib/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart
-
 import 'dart:async';
+
 import 'package:attune/core/services/app_content_visibility.dart';
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/games/platform/feel/game_waiting_mark.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_material_theme.dart';
+import 'package:attune/features/games/thirty_six_questions/domain/thirty_six_chapter_state.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_round_mark.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_answers_so_far.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../providers/thirty_six_question_providers.dart';
 
+/// The wait: the player has answered this round and their partner has
+/// not.
+///
+/// Drawn by the session router, from the chapter as read: the question,
+/// the player's answer, and who is being waited for. It never navigates
+/// forward. The partner's answer is read nowhere here (it cannot be read
+/// before the round is answered by each): the poll and the watch only see
+/// the round answered by each, and the chapter is read again. The router
+/// then draws the reveal.
 class ThirtySixWaitingScreen extends ConsumerStatefulWidget {
+  /// The values below the session are what the older callers pass. The
+  /// screen draws from the chapter instead; [roundId] is the round waited
+  /// on.
   final String sessionId;
   final String roundId;
   final int roundNumber;
@@ -42,72 +65,130 @@ class ThirtySixWaitingScreen extends ConsumerStatefulWidget {
       _ThirtySixWaitingScreenState();
 }
 
-class _ThirtySixWaitingScreenState
-    extends ConsumerState<ThirtySixWaitingScreen> {
-  late Timer _pollTimer;
+class _ThirtySixWaitingScreenState extends ConsumerState<ThirtySixWaitingScreen>
+    with ThirtySixLegacyRoute<ThirtySixWaitingScreen> {
+  @override
+  String get legacySessionId => widget.sessionId;
+
+  Timer? _pollTimer;
   VoidCallback? _unwatchRound;
-  bool _isRevealReady = false;
+  bool _opened = false;
+
+  /// The poll or the watch has seen the round answered by each. From then
+  /// the round is not read again: each tick, and See the answers, ask for
+  /// the chapter instead, until the reveal replaces this.
+  bool _answeredByEach = false;
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_opened) return;
+    _opened = true;
+    // About to be replaced: the router that replaces it waits instead.
+    if (openedByLegacyRoute) return;
     _subscribeToReveal();
+    // A round both have answered can be left unmarked (an answer went in
+    // and its mark did not): asked once as the wait opens, and once on each
+    // return, so the poll below can see it.
+    unawaited(_markRound());
     // Kept mounted behind the privacy cover (stories Wave 3): the poll
     // reads nothing while Attune is not on screen, then reads once on return.
     ref.listenManual<bool>(appContentVisibleProvider, (prev, next) {
-      if (next && prev == false) unawaited(_pollRound());
+      if (!next || prev != false) return;
+      unawaited(_markRound());
+      unawaited(_pollRound());
+    });
+    // This visit is waiting on this round: when it is answered by each, the
+    // router shows its reveal, not the next round's wait. After the frame:
+    // the router is drawing this.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final visit = ref.read(thirtySixVisitProvider(widget.sessionId).notifier);
+      if (visit.state.lookingAtRoundId == widget.roundId) return;
+      visit.state = visit.state.lookingAt(widget.roundId);
     });
   }
 
   @override
   void dispose() {
-    _pollTimer.cancel();
+    _pollTimer?.cancel();
     _unwatchRound?.call();
     super.dispose();
   }
 
   void _subscribeToReveal() {
-    // Listen for reveal_triggered_at
     _pollTimer = Timer.periodic(
       const Duration(seconds: 2),
       (timer) => _pollRound(),
     );
 
-    // Also listen to real-time updates (fallback to polling)
-    _unwatchRound = (widget.watchRound ?? _watchRoundOnSupabase)(
-      widget.roundId,
-      () {
-        setState(() {
-          _isRevealReady = true;
-        });
-        Future.delayed(const Duration(milliseconds: 500), () {
-          if (mounted) _navigateToReveal();
-        });
-      },
-    );
+    // Also listen to real-time updates (fallback to polling). A watch that
+    // cannot be opened leaves the poll, and the router's own live update.
+    try {
+      _unwatchRound = (widget.watchRound ?? _watchRoundOnSupabase)(
+        widget.roundId,
+        _seenAnsweredByEach,
+      );
+    } catch (error) {
+      debugPrint('36 Questions: the round could not be watched: $error');
+    }
+  }
+
+  /// Asks the server to mark this round answered by each, if it is: the
+  /// function checks both answers itself. Best-effort and not a write of
+  /// the player's: one that fails is logged and changes nothing here.
+  Future<void> _markRound() async {
+    try {
+      await ref.read(thirtySixRoundMarkProvider)(widget.roundId);
+    } catch (error) {
+      debugPrint('36 Questions: the round could not be marked: $error');
+    }
   }
 
   Future<void> _pollRound() async {
     if (!ref.read(appContentVisibleProvider)) return;
-    final round = await (widget.readRound ?? _readRoundOnSupabase)(
-      widget.roundId,
-    );
+    // Seen already: a read that failed, or came back from before the round
+    // closed, is asked for again.
+    if (_answeredByEach) {
+      _readChapterAgain();
+      return;
+    }
+    final Map<String, dynamic> round;
+    try {
+      round = await (widget.readRound ?? _readRoundOnSupabase)(widget.roundId);
+    } catch (error) {
+      // Tried again on the next tick.
+      debugPrint('36 Questions: the waiting poll did not read: $error');
+      return;
+    }
     if (!mounted) return;
 
     if (round['both_answered'] == true &&
         round['reveal_triggered_at'] != null) {
-      setState(() {
-        _isRevealReady = true;
-      });
-      _pollTimer.cancel();
-
-      // Wait 500ms grace window before navigating to reveal
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) {
-          _navigateToReveal();
-        }
-      });
+      _seenAnsweredByEach();
     }
+  }
+
+  /// The first of the poll and the watch to see it has the chapter read
+  /// again. The other one seeing it too asks nothing more.
+  void _seenAnsweredByEach() {
+    if (_answeredByEach || !mounted) return;
+    setState(() => _answeredByEach = true);
+    _readChapterAgain();
+  }
+
+  /// The router draws the reveal from the chapter read again.
+  ///
+  /// Not a write (no refreshThirtySixChapter): a read that fails keeps the
+  /// wait, as a live update's does, and the next tick asks again. One read
+  /// at a time: one already on its way (the live update's, as the round
+  /// closed) is not asked for twice.
+  void _readChapterAgain() {
+    if (!mounted) return;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final chapter = thirtySixChapterSnapshotProvider(widget.sessionId);
+    if (container.read(chapter).isLoading) return;
+    container.invalidate(chapter);
   }
 
   Future<Map<String, dynamic>> _readRoundOnSupabase(String roundId) {
@@ -123,193 +204,169 @@ class _ThirtySixWaitingScreenState
     String roundId,
     VoidCallback onBothAnswered,
   ) {
-    final channel =
-        ref
-            .read(supabaseClientProvider)
-            .channel('36q_round_$roundId')
-            .onPostgresChanges(
-              event: PostgresChangeEvent.update,
-              schema: 'public',
-              table: 'game_session_rounds',
-              filter: PostgresChangeFilter(
-                type: PostgresChangeFilterType.eq,
-                column: 'id',
-                value: roundId,
-              ),
-              callback: (payload) {
-                final data = payload.newRecord;
-                if (data['both_answered'] == true) onBothAnswered();
-              },
-            )
-            .subscribe();
-    return () => Supabase.instance.client.removeChannel(channel);
-  }
-
-  void _navigateToReveal() {
-    context.pushReplacementNamed(
-      'thirtySixReveal',
-      extra: (
-        sessionId: widget.sessionId,
-        roundId: widget.roundId,
-        roundNumber: widget.roundNumber,
-        totalRounds: widget.totalRounds,
-        chapter: widget.chapter,
-        questionText: widget.questionText,
-        userAnswer: widget.answerText,
-      ),
-    );
+    final client = ref.read(supabaseClientProvider);
+    final channel = client.channel('36q_round_$roundId');
+    try {
+      channel
+          .onPostgresChanges(
+            event: PostgresChangeEvent.update,
+            schema: 'public',
+            table: 'game_session_rounds',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'id',
+              value: roundId,
+            ),
+            callback: (payload) {
+              final data = payload.newRecord;
+              if (data['both_answered'] == true) onBothAnswered();
+            },
+          )
+          .subscribe();
+    } catch (_) {
+      // Made and not subscribed: closed again before the failure is said.
+      unawaited(client.removeChannel(channel));
+      rethrow;
+    }
+    // The client it was opened on.
+    return () => unawaited(client.removeChannel(channel));
   }
 
   /// Leaves a wait that may last hours.
   ///
   /// Confirmed rather than immediate: the player is mid-game, and a
-  /// mis-tap on a close button should not drop them out of it. Mirrors
-  /// This or That's waiting screen, which already did this correctly.
+  /// mis-tap on Back should not drop them out of it. The answer is
+  /// already saved, so leaving loses nothing.
   void _confirmExit() {
+    // Taken now: by the time Leave is tapped the partner may have answered,
+    // and this wait been replaced by the reveal behind the dialog. The
+    // route's own context outlives this screen; the screen's, while it is
+    // there.
+    final routeContext = ModalRoute.of(context)?.subtreeContext;
     showDialog<void>(
       context: context,
+      // In the game's dark theme: this context is above the backdrop, so
+      // the dialog would otherwise be light in a light app.
       builder:
-          (dialogContext) => AlertDialog(
-            title: const Text('Leave for now?'),
-            content: const Text(
-              'Your progress is saved. The game stays in your chat, and you '
-              'can pick it up from there.',
+          (dialogContext) => gameDarkTheme(
+            dialogContext,
+            thirtySixTheme,
+            child: AlertDialog(
+              title: const Text('Leave for now?'),
+              content: const Text(
+                'Your progress is saved. The game stays in your chat, and you '
+                'can pick it up from there.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('Stay'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(dialogContext);
+                    final from = mounted ? context : routeContext;
+                    if (from != null) leaveGameScreen(from);
+                  },
+                  child: const Text('Leave'),
+                ),
+              ],
             ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('Stay'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(dialogContext);
-                  Navigator.pop(context);
-                },
-                child: const Text('Leave'),
-              ),
-            ],
           ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    // Opened by its older route: about to hand over to the session router,
+    // which shows whatever the chapter calls for.
+    if (openedByLegacyRoute) return const ThirtySixLoadingScreen();
+    final read = ref.watch(thirtySixChapterSnapshotProvider(widget.sessionId));
+    final chapter = read.valueOrNull;
+    final round = chapter?.round(widget.roundId);
+    if (chapter == null || round == null) {
+      return const ThirtySixLoadingScreen();
+    }
+    // Never waited for: no name is "your partner".
+    final partnerName = ref.watch(partnerNameProvider).valueOrNull;
+    final partner = GameStrings.partnerLabel(partnerName);
+    final partnerFirst = GameStrings.partnerLabel(
+      partnerName,
+      sentenceStart: true,
+    );
     final textTheme = Theme.of(context).textTheme;
-    final partnerName = ref.watch(partnerNameProvider).valueOrNull ?? 'Partner';
 
-    return Scaffold(
-      appBar: AppBar(
-        // 36 Questions is asynchronous: a partner may answer this one
-        // tomorrow. Without a way out, answering trapped the player on a
-        // polling screen until they force-quit -- and the answer is
-        // already saved, so there was never anything to lose by leaving.
-        leading: IconButton(
-          icon: const Icon(Icons.close_rounded),
-          onPressed: _confirmExit,
-        ),
-        title: Text(
-          'Chapter ${widget.chapter} · Q${widget.roundNumber}/${widget.totalRounds}',
-        ),
-        centerTitle: true,
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          children: [
-            // Question
-            Text(
-              widget.questionText,
-              style: textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.xl.h),
-            // Your answer
-            Container(
-              padding: EdgeInsets.all(Spacing.md.w),
-              decoration: BoxDecoration(
-                color: colorScheme.primary.withOpacity(0.05),
-                borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-                border: Border.all(color: colorScheme.primary.withOpacity(0.2)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return ThirtySixScaffold(
+      chapter: chapter.chapter,
+      question: round.number,
+      questions: thirtySixQuestionsPerChapter,
+      // 36 Questions is asynchronous: a partner may answer this one
+      // tomorrow, so the wait always has a way out, asked first.
+      onBack: _confirmExit,
+      bottom:
+          !_answeredByEach && !chapter.anyRevealed
+              ? null
+              : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    'Your answer:',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.primary,
+                  // Seen answered by each, and the chapter read again still
+                  // says otherwise: asked again from here. The one button
+                  // then: "See answers so far" beside it would read the same.
+                  if (_answeredByEach)
+                    GamePrimaryButton(
+                      label: 'See the answers',
+                      busy: read.isLoading,
+                      onTap: _readChapterAgain,
+                    )
+                  else if (chapter.anyRevealed)
+                    GameSecondaryButton(
+                      label: 'See answers so far',
+                      onTap:
+                          () => openThirtySixAnswersSoFar(
+                            context,
+                            sessionId: widget.sessionId,
+                            chapter: chapter.chapter,
+                          ),
                     ),
-                  ),
-                  Gap(Spacing.sm.h),
-                  Text(widget.answerText, style: textTheme.bodyLarge),
                 ],
               ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ThirtySixQuestionCard(question: round.question, compact: true),
+          const SizedBox(height: 16),
+          ThirtySixAnswerPanel(
+            label: 'Your answer',
+            text: round.myAnswer ?? '',
+          ),
+          const SizedBox(height: 32),
+          const Center(child: GameWaitingMark()),
+          const SizedBox(height: 14),
+          // White: the body sits on the game's colour. Once the round is
+          // seen answered by each, nobody is waited for any more.
+          Text(
+            _answeredByEach
+                ? '$partnerFirst has answered'
+                : GameStrings.waitingFor(partner),
+            textAlign: TextAlign.center,
+            style: textTheme.titleLarge?.copyWith(
+              color: GameTheme.onGround,
+              fontWeight: FontWeight.w800,
             ),
-            const Spacer(),
-            // Waiting animation
-            Container(
-              padding: EdgeInsets.all(Spacing.lg.w),
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-              ),
-              child: Column(
-                children: [
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0.0, end: 1.0),
-                    duration: const Duration(milliseconds: 1500),
-                    builder: (context, value, child) {
-                      return Transform.scale(
-                        scale: 0.8 + (value * 0.4),
-                        child: Container(
-                          width: 50,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colorScheme.primary.withOpacity(0.2),
-                          ),
-                          child: Center(
-                            child: Container(
-                              width: 25,
-                              height: 25,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: colorScheme.primary,
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  Gap(Spacing.md.h),
-                  Text(
-                    'Waiting for $partnerName...',
-                    style: textTheme.titleMedium,
-                  ),
-                  Gap(Spacing.sm.h),
-                  Text(
-                    '$partnerName will see your answer after they submit.',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurface.withOpacity(0.6),
-                    ),
-                  ),
-                ],
-              ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            _answeredByEach
+                ? 'Your answers are ready.'
+                : '$partnerFirst sees your answer once they have answered.',
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(
+              color: GameTheme.onGround,
+              height: 1.4,
             ),
-            Gap(Spacing.md.h),
-            // Manual reveal button (after polling timeout)
-            if (_isRevealReady)
-              AppButton(
-                label: 'Reveal ready — tap to continue 👀',
-                onPressed: _navigateToReveal,
-                size: ButtonSize.medium,
-              ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

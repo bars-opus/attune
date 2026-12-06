@@ -1,6 +1,7 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
 import 'package:attune/features/games/platform/shell/game_backdrop.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_content_width.dart';
@@ -60,7 +61,7 @@ class GameScaffold extends StatelessWidget {
                     GameRoundButton(
                       icon: Icons.arrow_back_rounded,
                       semanticLabel: GameStrings.back,
-                      onTap: onBack ?? () => Navigator.of(context).maybePop(),
+                      onTap: onBack ?? () => leaveGameScreen(context),
                     ),
                     Expanded(
                       child: Padding(
@@ -85,16 +86,36 @@ class GameScaffold extends StatelessWidget {
                               ),
                             Semantics(
                               header: true,
-                              child: Text(
-                                title,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: GameTheme.onGround,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w800,
-                                ),
+                              // One line, always: a title too long for its
+                              // space is drawn smaller, never wrapped or
+                              // cut. One that fits is laid out across the
+                              // whole space, as it always was, so it is
+                              // drawn exactly where and as it was.
+                              child: LayoutBuilder(
+                                builder:
+                                    (context, space) => FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          minWidth: space.maxWidth,
+                                        ),
+                                        // As wide as the space, or as the
+                                        // title on one line where that is
+                                        // wider.
+                                        child: IntrinsicWidth(
+                                          child: Text(
+                                            title,
+                                            maxLines: 1,
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              color: GameTheme.onGround,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                               ),
                             ),
                           ],

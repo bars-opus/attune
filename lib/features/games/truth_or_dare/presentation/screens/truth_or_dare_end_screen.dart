@@ -1,12 +1,20 @@
 // lib/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart
-import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/motion/reduce_motion.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/games/platform/feel/game_tile.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/game_theme.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
+import 'package:flutter/material.dart';
 
-class TruthOrDareEndScreen extends ConsumerStatefulWidget {
+/// Truth or Dare's end, on the shell's completion screen.
+///
+/// COMPLETE in tiles, the two players' names, what each of them told and
+/// did said in words, and the one that stayed with us on a tile. Counts,
+/// not scores: nobody wins Truth or Dare, and a winner would turn a game
+/// about being open into one about points. The win sound and buzz are the
+/// completion screen's, once, as it arrives.
+class TruthOrDareEndScreen extends StatelessWidget {
   final int userTruths;
   final int userDares;
   final int partnerTruths;
@@ -15,12 +23,24 @@ class TruthOrDareEndScreen extends ConsumerStatefulWidget {
   final VoidCallback onPlayAgain;
   final VoidCallback onTryAnotherGame;
 
-  /// Session tone, so the end screen keeps the board's colour rather than
-  /// dropping back to a neutral one at the moment worth remembering.
+  /// Session tone. The completion screen is in the game's own colour, so
+  /// it no longer tints anything here; kept so callers still compile.
   final String? tone;
 
-  /// Names, because "Partner" is nobody.
+  /// The partner's name; null or empty is "your partner".
   final String? partnerName;
+
+  /// Play again is starting a game: the completion screen shows it is
+  /// working and takes no other tap.
+  final bool busy;
+
+  /// Handed on to [GameCompleteScreen.witness]: whether the completion
+  /// sounds.
+  final GameEndWitness? witness;
+
+  /// Handed on to [GameCompleteScreen.sessionId]: the finished game whose
+  /// result is on screen, once the server has said it is completed.
+  final String? sessionId;
 
   const TruthOrDareEndScreen({
     super.key,
@@ -33,122 +53,62 @@ class TruthOrDareEndScreen extends ConsumerStatefulWidget {
     required this.onTryAnotherGame,
     this.tone,
     this.partnerName,
+    this.busy = false,
+    this.witness,
+    this.sessionId,
   });
 
-  @override
-  ConsumerState<TruthOrDareEndScreen> createState() =>
-      _TruthOrDareEndScreenState();
-}
+  static String _count(int count, String one) =>
+      '$count ${count == 1 ? one : '${one}s'}';
 
-class _TruthOrDareEndScreenState extends ConsumerState<TruthOrDareEndScreen> {
-  bool _announced = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_announced) return;
-    _announced = true;
-    // The game finishing deserves a sound. It was silent here, which made
-    // the end of a session feel like a screen you had wandered onto.
-    ref.read(soundServiceProvider).play(AppSound.gameComplete);
-    ref.read(hapticsProvider).medium();
-  }
+  static String _tally(String who, int truths, int dares) =>
+      '$who: ${_count(truths, 'truth')}, ${_count(dares, 'dare')}.';
 
   @override
   Widget build(BuildContext context) {
-    final palette = TruthOrDarePalette.of(context, tone: widget.tone);
-    final textTheme = Theme.of(context).textTheme;
-    // "Partner" rather than "Them" when the name has not loaded: both
-    // are placeholders, but one of them is a word you would use about a
-    // person you know.
-    final them = widget.partnerName ?? 'Partner';
-    final pickText = widget.mostInterestingPick['text']?.toString().trim();
-    final pickAnswer = widget.mostInterestingPick['answer']?.toString().trim();
+    final pickText = mostInterestingPick['text']?.toString().trim();
+    final pickAnswer = mostInterestingPick['answer']?.toString().trim();
+    // On the backdrop, which is still the game's red on a short screen:
+    // white, where nothing else reads.
+    const tallyStyle = TextStyle(
+      color: GameTheme.onGround,
+      fontSize: 18,
+      fontWeight: FontWeight.w800,
+      height: 1.3,
+    );
 
-    return TruthOrDareScaffold(
-      title: 'That was the game',
-      tone: widget.tone,
-      scrollable: true,
-      bottom: Column(
+    return GameCompleteScreen(
+      theme: truthOrDareTheme,
+      headline: 'That was the game',
+      word: 'COMPLETE',
+      names: ['You', GameStrings.partnerLabel(partnerName)],
+      onPlayAgain: onPlayAgain,
+      onBackToGames: onTryAnotherGame,
+      busy: busy,
+      witness: witness,
+      sessionId: sessionId,
+      summary: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          TruthOrDarePrimaryAction(
-            label: 'Play again',
-            icon: Icons.replay_rounded,
-            onPressed: widget.onPlayAgain,
-          ),
-          Gap(Spacing.sm.h),
-          TextButton(
-            onPressed: widget.onTryAnotherGame,
-            style: TextButton.styleFrom(foregroundColor: palette.mutedInk),
-            child: const Text('Try a different game'),
-          ),
-        ],
-      ),
-      child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Counts, not scores. Nobody wins Truth or Dare, and a winner
-          // would turn a game about being open into one about points.
-          Row(
-            children: [
-              Expanded(
-                child: _TallyCard(
-                  name: 'You',
-                  truths: widget.userTruths,
-                  dares: widget.userDares,
-                  palette: palette,
-                ),
-              ),
-              Gap(Spacing.md.w),
-              Expanded(
-                child: _TallyCard(
-                  name: them,
-                  truths: widget.partnerTruths,
-                  dares: widget.partnerDares,
-                  palette: palette,
-                ),
-              ),
-            ],
+          Text(
+            _tally('You', userTruths, userDares),
+            textAlign: TextAlign.center,
+            style: tallyStyle,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            _tally(
+              GameStrings.partnerLabel(partnerName, sentenceStart: true),
+              partnerTruths,
+              partnerDares,
+            ),
+            textAlign: TextAlign.center,
+            style: tallyStyle,
           ),
           if (pickText != null && pickText.isNotEmpty) ...[
-            Gap(Spacing.xl.h),
-            TruthOrDareStageLabel(
-              text: 'the one that stayed with us',
-              color: palette.toneAccent,
-            ),
-            Gap(Spacing.md.h),
-            Container(
-              padding: EdgeInsets.all(Spacing.lg.w),
-              decoration: BoxDecoration(
-                color: palette.panel,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: palette.line),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    pickText,
-                    style: textTheme.titleMedium?.copyWith(
-                      color: palette.ink,
-                      fontWeight: FontWeight.w600,
-                      height: 1.35,
-                    ),
-                  ),
-                  if (pickAnswer != null && pickAnswer.isNotEmpty) ...[
-                    Gap(Spacing.md.h),
-                    Text(
-                      pickAnswer,
-                      style: textTheme.bodyLarge?.copyWith(
-                        color: palette.mutedInk,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
+            const SizedBox(height: 24),
+            _PickTile(text: pickText, answer: pickAnswer),
           ],
         ],
       ),
@@ -156,91 +116,56 @@ class _TruthOrDareEndScreenState extends ConsumerState<TruthOrDareEndScreen> {
   }
 }
 
-/// One partner's tally of truths and dares.
-class _TallyCard extends StatelessWidget {
-  const _TallyCard({
-    required this.name,
-    required this.truths,
-    required this.dares,
-    required this.palette,
-  });
+/// The round most worth coming back to: its prompt, and the answer when
+/// there was one, on a white tile.
+class _PickTile extends StatelessWidget {
+  const _PickTile({required this.text, required this.answer});
 
-  final String name;
-  final int truths;
-  final int dares;
-  final TruthOrDarePalette palette;
+  final String text;
+  final String? answer;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      padding: EdgeInsets.all(Spacing.md.w),
-      decoration: BoxDecoration(
-        color: palette.panel,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: palette.line),
-      ),
+    final answer = this.answer;
+    return GameTile(
+      key: const ValueKey('truth-or-dare-end-pick'),
+      radius: 20,
+      depth: 6,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            name,
-            style: textTheme.titleSmall?.copyWith(
-              color: palette.ink,
-              fontWeight: FontWeight.w700,
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: TruthOrDareStageLabel(
+              text: 'the one that stayed with us',
+              icon: Icons.favorite_rounded,
+              color: GameTheme.tileInk,
             ),
           ),
-          Gap(Spacing.md.h),
-          _tallyRow(context, 'Truths', truths, palette.truth),
-          Gap(Spacing.xs.h),
-          _tallyRow(context, 'Dares', dares, palette.dare),
+          const SizedBox(height: 10),
+          Text(
+            text,
+            style: const TextStyle(
+              color: GameTheme.tileInk,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              height: 1.25,
+            ),
+          ),
+          if (answer != null && answer.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(
+              answer,
+              style: const TextStyle(
+                color: GameTheme.tileInk,
+                fontSize: 16,
+                height: 1.4,
+              ),
+            ),
+          ],
         ],
       ),
-    );
-  }
-
-  Widget _tallyRow(
-    BuildContext context,
-    String label,
-    int count,
-    Color accent,
-  ) {
-    final textTheme = Theme.of(context).textTheme;
-    return Row(
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-        ),
-        Gap(Spacing.sm.w),
-        Expanded(
-          child: Text(
-            label,
-            style: textTheme.bodySmall?.copyWith(color: palette.mutedInk),
-          ),
-        ),
-        // Counts up rather than appearing. A tally that ticks reads as a
-        // result being totted up; one that is simply there reads as a
-        // number that was always going to be that.
-        TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: count.toDouble()),
-          duration:
-              reduceMotionOf(context)
-                  ? Duration.zero
-                  : Duration(milliseconds: 420 + (count * 110)),
-          curve: Curves.easeOutCubic,
-          builder:
-              (context, value, _) => Text(
-                '${value.round()}',
-                style: textTheme.titleMedium?.copyWith(
-                  color: palette.ink,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-        ),
-      ],
     );
   }
 }

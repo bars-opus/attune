@@ -57,21 +57,26 @@ void main() {
     expect(block, contains('removeChannel'));
   });
 
-  test('the games sheet watches the events provider', () {
+  test('the hub listens to the events provider', () {
     // The StreamProvider is only created when something listens. A
-    // subscription nothing watches is a subscription that never opens, so
+    // subscription nothing listens to is a subscription that never opens, so
     // every other assertion here would hold while the lists stayed stale.
     //
-    // The consumer used to be the games hub screen. The hub is deleted and
-    // the chat sheet now carries both lists, so this follows it there.
-    final sheet =
+    // The consumer was the old picker sheet; it is gone, and the games hub
+    // carries the In play list. By behaviour: games_hub_test's "says whose
+    // turn it is, live" and "In play is not shown when nothing is in
+    // progress", whose control is a game arriving with its event.
+    final hub =
         File(
-          'lib/features/games/presentation/widgets/chat_games_sheet.dart',
+          'lib/features/games/platform/shell/games_hub_screen.dart',
         ).readAsStringSync();
 
+    final listen = RegExp(
+      r'ref\.listen(<[^(]*>)?\(\s*gameSessionEventsProvider',
+    );
     expect(
-      sheet,
-      contains('ref.watch(gameSessionEventsProvider)'),
+      listen.hasMatch(hub),
+      isTrue,
       reason: 'read() would not keep the subscription alive',
     );
   });

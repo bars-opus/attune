@@ -4,6 +4,7 @@ import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
+import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,8 +55,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('You won!'), findsOneWidget);
-    expect(find.text('You lost'), findsNothing);
+    expect(find.text(SnakesStrings.headlineMine), findsOneWidget);
+    expect(find.text(SnakesStrings.headlineTheirs(null)), findsNothing);
   });
 
   testWidgets('a session that fails to load says so instead of "…"', (
@@ -117,11 +118,11 @@ void main() {
     );
     controller.add(_won);
     await tester.pumpAndSettle();
-    expect(find.text('You won!'), findsOneWidget);
+    expect(find.text(SnakesStrings.headlineMine), findsOneWidget);
 
     controller.addError(Exception('socket dropped'));
     await tester.pumpAndSettle();
-    expect(find.text('You won!'), findsOneWidget);
+    expect(find.text(SnakesStrings.headlineMine), findsOneWidget);
     expect(find.text("Couldn't load right now"), findsNothing);
   });
 }

@@ -2,6 +2,8 @@
 
 import 'dart:async';
 
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show authStateProvider;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -10,7 +12,15 @@ final supabaseClientProvider = Provider<SupabaseClient>((ref) {
 });
 
 // Current user ID
+//
+// Follows the app's sign-in: another account signed in on this phone is a
+// new id, and every read made for an account watches it. A token refresh
+// is the same id, so nothing downstream is told.
 final currentUserIdProvider = Provider<String?>((ref) {
+  final signedIn = ref.watch(authStateProvider);
+  if (signedIn.hasValue && !signedIn.hasError) return signedIn.valueOrNull?.id;
+  // The app's sign-in has not answered (on its way, failed, or a host with
+  // none): the client is asked now.
   final supabase = ref.read(supabaseClientProvider);
   return supabase.auth.currentUser?.id;
 });
@@ -18,7 +28,7 @@ final currentUserIdProvider = Provider<String?>((ref) {
 // Current relationship ID
 final currentRelationshipIdProvider = FutureProvider<String?>((ref) async {
   final supabase = ref.read(supabaseClientProvider);
-  final userId = supabase.auth.currentUser?.id;
+  final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return null;
 
   final response =
@@ -126,6 +136,7 @@ String gameTypeDisplayName(String gameType) {
 final activeGamesProvider = FutureProvider<List<Map<String, dynamic>>>((
   ref,
 ) async {
+  ref.watch(currentUserIdProvider);
   final supabase = ref.read(supabaseClientProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
   if (relationshipId == null) return [];
@@ -150,6 +161,7 @@ final activeGamesProvider = FutureProvider<List<Map<String, dynamic>>>((
 final recentGamesProvider = FutureProvider<List<Map<String, dynamic>>>((
   ref,
 ) async {
+  ref.watch(currentUserIdProvider);
   final supabase = ref.read(supabaseClientProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
   if (relationshipId == null) return [];

@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:attune/features/chat/presentation/screens/chat_screen.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
-import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 typedef LegacyGameOpener =
@@ -25,13 +25,35 @@ typedef LegacyGameOpener =
 /// page holds its button busy until this completes, so awaiting the push
 /// would leave it spinning; the page hears the player is back through
 /// GameController.onResume instead.
+///
+/// A relationship that cannot be read, or that is not there, says so rather
+/// than doing nothing: the tap guard only reports what escapes it.
 final legacyGameOpenerProvider = Provider<LegacyGameOpener>((ref) {
   return (context, gameType, {sessionId}) async {
     final destination = chatGameDestinationForType(gameType);
     // A game with no screens (Never Have I Ever) has nowhere to go.
     if (destination == null) return;
-    final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-    if (relationshipId == null || !context.mounted) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final String? relationshipId;
+    try {
+      relationshipId = await ref.read(currentRelationshipIdProvider.future);
+    } catch (_) {
+      // The read is kept, error and all, for the rest of the app run unless
+      // it is dropped: every later tap would fail the same way.
+      ref.invalidate(currentRelationshipIdProvider);
+      if (!context.mounted) return;
+      messenger?.showSnackBar(
+        const SnackBar(content: Text(GameStrings.couldNotStart)),
+      );
+      return;
+    }
+    if (!context.mounted) return;
+    if (relationshipId == null) {
+      messenger?.showSnackBar(
+        const SnackBar(content: Text(GameStrings.needsRelationship)),
+      );
+      return;
+    }
     unawaited(
       openGameRoute(
         context,
@@ -42,3 +64,17 @@ final legacyGameOpenerProvider = Provider<LegacyGameOpener>((ref) {
     );
   };
 });
+
+/// Drops a relationship read that failed, so the next read tries again.
+///
+/// The read is not autoDispose and nothing else drops it: opened once with
+/// no network, the hub would show no game in progress, hear no session
+/// event and open no game for the rest of the app run. Called when the hub
+/// or a landing page is in front again. A read that worked, or one never
+/// made, is left alone.
+void retryFailedRelationshipRead(WidgetRef ref) {
+  if (!ref.exists(currentRelationshipIdProvider)) return;
+  if (ref.read(currentRelationshipIdProvider).hasError) {
+    ref.invalidate(currentRelationshipIdProvider);
+  }
+}

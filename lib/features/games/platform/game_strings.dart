@@ -13,10 +13,31 @@ abstract final class GameStrings {
   static const String waitingForPartner = 'Waiting for your partner';
   static String waitingFor(String name) => 'Waiting for $name';
   static const String remind = 'Send a reminder';
+  static const String openGame = 'Open game';
   static String entryNumber(int number, String title) => '$number. $title';
   static String roundOf(int round, int total) => 'Round $round of $total';
   static const String games = 'Games';
   static const String notAvailable = 'This game is not available.';
+  static const String couldNotStart = 'The game could not start. Try again.';
+  static const String needsRelationship =
+      'This game unlocks when a relationship is active.';
+
+  // The partner
+  /// False for null, empty and the repositories' 'Partner' placeholder:
+  /// "Partner" is the stand-in the routers and providers pass when they
+  /// found no name.
+  static bool partnerKnown(String? name) {
+    final trimmed = name?.trim();
+    return trimmed != null && trimmed.isNotEmpty && trimmed != 'Partner';
+  }
+
+  /// The name, or 'your partner' ('Your partner' at the start of a
+  /// sentence). Never "Partner", and never "both of you". A known name
+  /// comes back as given.
+  static String partnerLabel(String? name, {bool sentenceStart = false}) {
+    if (partnerKnown(name)) return name!;
+    return sentenceStart ? 'Your partner' : 'your partner';
+  }
 
   // Hub
   static const String inPlay = 'In play';
@@ -39,6 +60,7 @@ abstract final class GameStrings {
   static const String hapticsHint = 'A small tap you can feel';
   static const String reportProblem = 'Report a problem';
   static const String leaveGame = 'Leave game';
+  static const String stay = 'Stay';
 
   // Tutorial
   static const String next = 'Next';
@@ -47,4 +69,11 @@ abstract final class GameStrings {
 
   // Completion
   static const String backToGames = 'Back to games';
+
+  // A game's own screens: a read or a write that did not work
+  static const String somethingWentWrong = 'Something went wrong.';
+  static const String tryAgain = 'Try again';
+  static const String signInToContinue = 'Please sign in to continue.';
+  static const String notThrough = 'That did not go through. Try again.';
+  static const String working = 'Working';
 }

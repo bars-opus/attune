@@ -1,5 +1,7 @@
 # ATTUNE — SNAKES AND LADDERS SPECIFICATION
 
+> **The screens described here were replaced in November 2026.** The server contract in this document stands. For the screens, the words and the rules of play as built, see `docs/superpowers/plans/2026-11-28-games-platform-phase-4b-snakes-and-ladders.md`
+
 **Status:** Draft for review. Not implemented.
 
 **Reads with:** `PAINT_BALL_GAME_SPEC.md` (the game this borrows its

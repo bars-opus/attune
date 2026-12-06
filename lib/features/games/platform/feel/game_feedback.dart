@@ -26,6 +26,27 @@ enum GameEvent {
 
   /// The game finished.
   complete,
+
+  /// A card began to turn.
+  flip,
+
+  /// The card landed on a truth.
+  truth,
+
+  /// The card landed on a dare.
+  dare,
+
+  /// A die landed.
+  roll,
+
+  /// A token reached the next square.
+  step,
+
+  /// A token went up a ladder.
+  climb,
+
+  /// A token went down a snake.
+  slide,
 }
 
 class GameFeedback {
@@ -41,6 +62,13 @@ class GameFeedback {
     GameEvent.reveal: AppSound.gameReveal,
     GameEvent.turn: AppSound.gameAnswer,
     GameEvent.complete: AppSound.gameComplete,
+    GameEvent.flip: AppSound.gameCardFlip,
+    GameEvent.truth: AppSound.gameTruth,
+    GameEvent.dare: AppSound.gameDare,
+    GameEvent.roll: AppSound.gameDice,
+    GameEvent.step: AppSound.gameStep,
+    GameEvent.climb: AppSound.gameLadder,
+    GameEvent.slide: AppSound.gameSnake,
   };
 
   void fire(GameEvent event) {
@@ -54,15 +82,29 @@ class GameFeedback {
     final haptics = _ref.read(hapticsProvider);
     switch (event) {
       case GameEvent.tap:
+      case GameEvent.flip:
+      case GameEvent.step:
         haptics.selection();
       case GameEvent.place:
       case GameEvent.reveal:
       case GameEvent.turn:
+      case GameEvent.truth:
+      case GameEvent.climb:
         haptics.light();
       case GameEvent.match:
       case GameEvent.complete:
+      case GameEvent.dare:
+      case GameEvent.roll:
+      case GameEvent.slide:
         haptics.medium();
     }
+  }
+
+  /// One step of something continuous under a finger: a letter crossed, a
+  /// cell walked. Felt, never heard; follows the Vibration switch.
+  void tick() {
+    if (!_ref.read(gamePrefsProvider).haptics) return;
+    _ref.read(hapticsProvider).selection();
   }
 }
 

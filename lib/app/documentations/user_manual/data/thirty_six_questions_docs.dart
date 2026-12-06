@@ -83,11 +83,19 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
           type: ManualContentType.text,
         ),
         ManualContent(
+          id: 'tsq_waiting',
+          title: 'Waiting and the reveal',
+          content:
+              'After you answer, you wait for your partner. Once they\'ve answered, the wait says so and offers the answers: you see each other\'s answers once you have each answered, never before.',
+          numberPrefix: '2',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
           id: 'tsq_skip',
           title: 'Skipping a question',
           content:
-              'If a particular question doesn\'t feel right for you in the moment, you can skip it — there\'s no requirement to answer everything to move forward.',
-          numberPrefix: '2',
+              'Each chapter has two skips, shared by you and your partner. A question can\'t be skipped once your partner has answered it.',
+          numberPrefix: '3',
           type: ManualContentType.text,
         ),
         ManualContent(
@@ -95,7 +103,7 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
           title: 'Finishing a chapter',
           content:
               'Completing all 12 questions in a chapter shows a short completion moment, sometimes with a gentle observation about a theme that came up in your answers — always warm, never a verdict on your relationship.',
-          numberPrefix: '3',
+          numberPrefix: '4',
           type: ManualContentType.text,
         ),
       ],
@@ -112,7 +120,7 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
           id: 'tsq_mutual_optin',
           title: 'Fresh consent for every chapter',
           content:
-              'Finishing a chapter never automatically moves you into the next one. You\'ll both be asked explicitly whether to continue now or leave it for another day — and both of you have to agree before the next chapter opens, whether that\'s minutes or weeks later.',
+              'Finishing a chapter never moves you into the next one by itself. To go on, one of you invites the other to the next chapter — the app asks first — and the chapter begins when your partner joins.',
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -145,7 +153,40 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
           id: 'tsq_reflection_optional',
           title: '',
           content:
-              'This reflection only appears when there\'s genuinely enough material to say something meaningful and specific. If you skipped a lot of questions, you may not see one at all — that\'s intentional, so nothing gets said that isn\'t really grounded in what you wrote.',
+              'This reflection only appears when there\'s genuinely enough material to say something meaningful and specific. If there isn\'t, you may not see one at all — that\'s intentional, so nothing gets said that isn\'t really grounded in what you wrote.',
+          type: ManualContentType.important,
+        ),
+      ],
+    ),
+    ManualSection(
+      id: 'tsq_journey',
+      title: 'Your journey',
+      subtitle: 'The chapters, your answers, and ending it',
+      icon: Icons.route_outlined,
+      category: '36 Questions',
+      order: 5,
+      contents: [
+        ManualContent(
+          id: 'tsq_landing_rows',
+          title: 'The chapters as they stand',
+          content:
+              '36 Questions\' page shows the three chapters as they stand — Start here, In progress, Completed or Next — and Your journey once you\'ve begun. Its button says Play, Join, Your turn, or Waiting for followed by your partner\'s name (Waiting for your partner when the name isn\'t known).',
+          numberPrefix: '1',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'tsq_your_journey',
+          title: 'Your journey and the chapters\' answers',
+          content:
+              'Your journey lists the three chapters with what each offers. A chapter\'s answers can be read during and after it: your partner\'s answer shows only once you\'ve each answered, and you can remove your own answer after a confirmation.',
+          numberPrefix: '2',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'tsq_end_journey',
+          title: '',
+          content:
+              'End journey, in the settings of a chapter in play and on Your journey, asks first. It ends the journey for you and your partner, and the chapter in play with it. A new journey starts again from Chapter 1.',
           type: ManualContentType.important,
         ),
       ],
@@ -167,7 +208,7 @@ class ThirtySixQuestionsDocs implements DocumentationModule {
         id: 'faq_tsq_skip_penalty',
         question: 'What happens if I skip a question?',
         answer:
-            'Nothing bad — you simply move to the next one. Skipping is always available, and there\'s no penalty or note attached to it.',
+            'A new question takes its place, with no penalty or note attached. A chapter has two skips, shared by you and your partner, and a question your partner has already answered can\'t be skipped.',
         category: '36 Questions',
         order: 2,
       ),

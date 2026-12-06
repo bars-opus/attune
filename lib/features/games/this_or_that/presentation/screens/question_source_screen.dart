@@ -1,6 +1,5 @@
-import 'package:attune/core/ui/feedback/haptics.dart';
-import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
@@ -51,8 +50,8 @@ class _QuestionSourceScreenState extends ConsumerState<QuestionSourceScreen> {
       _selectedKey = selectionKey;
       _error = null;
     });
-    ref.read(hapticsProvider).selection();
-    ref.read(soundServiceProvider).play(AppSound.gameTap);
+    // Through the games' feedback, so the gear's switches are heard.
+    ref.read(gameFeedbackProvider).fire(GameEvent.tap);
 
     try {
       final request = (
@@ -235,6 +234,11 @@ class _QuestionSourceScreenState extends ConsumerState<QuestionSourceScreen> {
   }
 
   Widget _buildOwnerChoices(ThisOrThatPalette palette) {
+    // "Your partner's deck" when the name is not known, never "Partner's".
+    final partner = thisOrThatPartnerLabel(
+      widget.partnerName,
+      sentenceStart: true,
+    );
     return Column(
       key: const ValueKey('owner-choices'),
       children: [
@@ -262,7 +266,7 @@ class _QuestionSourceScreenState extends ConsumerState<QuestionSourceScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: _SourceCard(
-                  label: '${widget.partnerName}\'s deck',
+                  label: '$partner\'s deck',
                   description: 'Use one of their shared questions',
                   icon: Icons.favorite_rounded,
                   color: palette.thatColor,
@@ -293,13 +297,19 @@ class _QuestionSourceScreenState extends ConsumerState<QuestionSourceScreen> {
 
   Widget _buildWaiting(BuildContext context) {
     final palette = ThisOrThatPalette.of(context);
+    // The partner is choosing here: "Your partner" when the name is not
+    // known, never "Partner".
+    final chooser = thisOrThatPartnerLabel(
+      widget.chooserName,
+      sentenceStart: true,
+    );
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const ThisOrThatWaitingMark(size: 138),
         const SizedBox(height: 22),
         Text(
-          '${widget.chooserName} is picking the next deck',
+          '$chooser is picking the next deck',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
             color: palette.ink,

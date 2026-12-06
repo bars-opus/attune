@@ -66,8 +66,10 @@ ThisOrThatSession _finished({
   createdAt: on,
 );
 
-/// A round's reveal: you chose Stay in; Ama chose [partner].
-RevealScreen _reveal({required String partner}) => RevealScreen(
+/// A round's reveal: you chose Stay in; the partner, named [partnerName]
+/// (the router's stand-in when no name was found), chose [partner].
+RevealScreen _reveal({required String partner, String partnerName = 'Ama'}) =>
+    RevealScreen(
   questionText: 'Friday night: stay in or go out?',
   userChoice: 'a',
   userChoiceText: 'Stay in',
@@ -75,7 +77,7 @@ RevealScreen _reveal({required String partner}) => RevealScreen(
   partnerChoice: partner,
   partnerChoiceText: partner == 'a' ? 'Stay in' : 'Go out',
   partnerChoiceEmoji: partner == 'a' ? '🛋️' : '✨',
-  partnerName: 'Ama',
+  partnerName: partnerName,
   roundNumber: 3,
   totalRounds: 10,
   isMatch: partner == 'a',
@@ -84,9 +86,9 @@ RevealScreen _reveal({required String partner}) => RevealScreen(
   onNext: () {},
 );
 
-/// The end of a game with Ama: [matches] of 10, and the round worth
-/// talking about.
-ShellScreen _end({required int matches}) => (
+/// The end of a game with the partner named [partnerName] (null: no name
+/// found): [matches] of 10, and the round worth talking about.
+ShellScreen _end({required int matches, String? partnerName = 'Ama'}) => (
   build:
       () => EndScreen(
         matchCount: matches,
@@ -104,7 +106,7 @@ ShellScreen _end({required int matches}) => (
         onTryAnotherGame: () {},
       ),
   overrides:
-      () => [gamePartnerNameProvider.overrideWith((_) async => 'Ama')],
+      () => [gamePartnerNameProvider.overrideWith((_) async => partnerName)],
   then: null,
 );
 
@@ -114,7 +116,13 @@ ShellScreen _end({required int matches}) => (
 /// and on a difference, and the end on a high score and a low one. The
 /// reveal's burst and the end's tiles are animations; these are the
 /// settled screens, under reduced motion.
-Map<String, ShellScreen> thisOrThatShellScreens() => {
+///
+/// The partner is named [partnerName]; null is a partner with no name
+/// found, which the screens built here directly receive as the session
+/// router's stand-in, 'Partner'.
+Map<String, ShellScreen> thisOrThatShellScreens({
+  String? partnerName = 'Ama',
+}) => {
   'deck_list': (
     build: () => const ThisOrThatCustomListScreen(),
     overrides:
@@ -125,7 +133,7 @@ Map<String, ShellScreen> thisOrThatShellScreens() => {
           custom.partnerThisOrThatCustomQuestionsProvider.overrideWith(
             (_) async => const [],
           ),
-          custom.partnerNameProvider.overrideWith((_) async => 'Ama'),
+          custom.partnerNameProvider.overrideWith((_) async => partnerName),
         ],
     then: null,
   ),
@@ -165,7 +173,7 @@ Map<String, ShellScreen> thisOrThatShellScreens() => {
   ),
   'next_card': (
     build:
-        () => const QuestionSourceScreen(
+        () => QuestionSourceScreen(
           sessionId: 'session-1',
           nextRound: 4,
           totalRounds: 10,
@@ -173,7 +181,7 @@ Map<String, ShellScreen> thisOrThatShellScreens() => {
           chooserName: 'You',
           currentUserId: 'user-a',
           partnerUserId: 'user-b',
-          partnerName: 'Ama',
+          partnerName: partnerName ?? 'Partner',
         ),
     overrides:
         () => [
@@ -199,7 +207,7 @@ Map<String, ShellScreen> thisOrThatShellScreens() => {
               currentRound: 1,
             ),
           ),
-          partnerNameProvider.overrideWith((_) async => 'Ama'),
+          partnerNameProvider.overrideWith((_) async => partnerName),
           relationshipMembersProvider.overrideWith(
             (_, __) async => (userA: 'user-a', userB: 'user-b'),
           ),
@@ -211,7 +219,7 @@ Map<String, ShellScreen> thisOrThatShellScreens() => {
   ),
   'waiting': (
     build:
-        () => const WaitingScreen(
+        () => WaitingScreen(
           sessionId: 'session-1',
           roundId: 'round-3',
           questionText: 'Friday night: stay in or go out?',
@@ -225,7 +233,7 @@ Map<String, ShellScreen> thisOrThatShellScreens() => {
           roundNumber: 3,
           totalRounds: 10,
           isPartnerA: true,
-          partnerName: 'Ama',
+          partnerName: partnerName ?? 'Partner',
         ),
     overrides:
         () => [
@@ -237,29 +245,30 @@ Map<String, ShellScreen> thisOrThatShellScreens() => {
     then: null,
   ),
   'reveal_match': (
-    build: () => _reveal(partner: 'a'),
+    build: () => _reveal(partner: 'a', partnerName: partnerName ?? 'Partner'),
     overrides: () => const [],
     then: null,
   ),
   'reveal_differ': (
-    build: () => _reveal(partner: 'b'),
+    build: () => _reveal(partner: 'b', partnerName: partnerName ?? 'Partner'),
     overrides: () => const [],
     then: null,
   ),
-  'end': _end(matches: 7),
-  'end_low': _end(matches: 1),
+  'end': _end(matches: 7, partnerName: partnerName),
+  'end_low': _end(matches: 1, partnerName: partnerName),
 };
 
 /// The question screen's pictures: before a choice, with THIS chosen, and
 /// a first-time player's tutorial over it, on a phone and on the smallest
 /// one. [stored] is what the device remembers; every picture but the
-/// tutorial's has the tutorial seen.
+/// tutorial's has the tutorial seen. The partner is named [partnerName]
+/// (null: the session router's stand-in, 'Partner').
 Map<String, ({ShellScreen screen, Map<String, Object> stored, Size size})>
-thisOrThatQuestionScreens() {
+thisOrThatQuestionScreens({String? partnerName = 'Ama'}) {
   final seen = {GameCoachStore.key('this_or_that'): true};
   ShellScreen question({Future<void> Function(WidgetTester)? then}) => (
     build:
-        () => const QuestionScreen(
+        () => QuestionScreen(
           roundId: 'round-3',
           questionText: 'Friday night: stay in or go out?',
           optionA: 'Stay in',
@@ -270,7 +279,7 @@ thisOrThatQuestionScreens() {
           totalRounds: 10,
           tone: 'playful',
           isPartnerA: true,
-          partnerName: 'Ama',
+          partnerName: partnerName ?? 'Partner',
         ),
     overrides: () {
       final repository = MockThisOrThatRepository();

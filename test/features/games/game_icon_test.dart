@@ -1,4 +1,4 @@
-import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/presentation/widgets/game_palette.dart';
 import 'package:flutter/material.dart';
@@ -106,7 +106,7 @@ void main() {
   });
 
   test('the catalogue and the tile set agree on which games exist', () {
-    // If a game is in the sheet it needs a tile, and vice versa --
+    // If a game has a destination it needs a tile, and vice versa --
     // otherwise one of the two silently falls back.
     for (final gameType in shippedGames) {
       expect(

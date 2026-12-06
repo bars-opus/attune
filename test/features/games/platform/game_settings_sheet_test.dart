@@ -1,6 +1,13 @@
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_prefs.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
+import 'package:attune/features/games/platform/shell/game_leave.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
+import 'package:attune/features/games/snakes_and_ladders/presentation/widgets/snakes_game_ui.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/widgets/thirty_six_game_ui.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
+import 'package:attune/features/games/word_hunt/presentation/widgets/word_hunt_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -285,4 +292,235 @@ void main() {
     );
     expect(find.text('Leave game'), findsOneWidget);
   });
+
+  group('opened from a screen\'s gear (openGameSettings)', () {
+    /// The Support tab of a sheet opened from the gear of a screen drawn
+    /// while [shown] is true; another screen takes its place when it is
+    /// false. [above] puts something over the screen (a leave scope).
+    Future<void> openFromGear(
+      WidgetTester tester, {
+      ValueNotifier<bool>? shown,
+      Widget Function(Widget screen)? above,
+      VoidCallback? onHowToPlay,
+      VoidCallback? onLeaveGame,
+      String? leaveLabel,
+    }) async {
+      useSurface(tester, phone);
+      final screen = Builder(
+        builder:
+            (context) => TextButton(
+              onPressed:
+                  () => openGameSettings(
+                    context,
+                    definition: demoGame(),
+                    onHowToPlay: onHowToPlay,
+                    onLeaveGame: onLeaveGame,
+                    leaveLabel: leaveLabel,
+                  ),
+              child: const Text('gear'),
+            ),
+      );
+      await tester.pumpWidget(
+        gameHost(
+          Scaffold(
+            body: ValueListenableBuilder<bool>(
+              valueListenable: shown ?? ValueNotifier(true),
+              builder:
+                  (_, isShown, __) =>
+                      isShown
+                          ? (above?.call(screen) ?? screen)
+                          : const Text('another screen'),
+            ),
+          ),
+          prefs: await testPrefs(),
+          reduceMotion: true,
+        ),
+      );
+      await tester.tap(find.text('gear'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Support'));
+      await tester.pumpAndSettle();
+      expect(find.text(GameStrings.howToPlay), findsOneWidget);
+    }
+
+    const rule = '1. Tap a tile to pick it.';
+
+    testWidgets('the Leave row says Leave game unless it is told otherwise', (
+      tester,
+    ) async {
+      var left = 0;
+      await openFromGear(tester, onLeaveGame: () => left++);
+      expect(find.text(GameStrings.leaveGame), findsOneWidget);
+      await tester.tap(find.text(GameStrings.leaveGame));
+      expect(left, 1);
+    });
+
+    testWidgets('the Leave row says what the scope above the screen says', (
+      tester,
+    ) async {
+      var left = 0;
+      await openFromGear(
+        tester,
+        above:
+            (screen) => GameLeaveScope(
+              onLeave: () => left++,
+              label: 'End this hunt',
+              child: screen,
+            ),
+      );
+      expect(find.text('End this hunt'), findsOneWidget);
+      expect(find.text(GameStrings.leaveGame), findsNothing);
+      await tester.tap(find.text('End this hunt'));
+      expect(left, 1);
+    });
+
+    testWidgets('a leave and a label handed in are used in place of the '
+        'scope\'s', (tester) async {
+      final left = <String>[];
+      await openFromGear(
+        tester,
+        above:
+            (screen) => GameLeaveScope(
+              onLeave: () => left.add('scope'),
+              label: 'End this hunt',
+              child: screen,
+            ),
+        onLeaveGame: () => left.add('handed in'),
+        leaveLabel: 'Stop looking',
+      );
+      expect(find.text('End this hunt'), findsNothing);
+      await tester.tap(find.text('Stop looking'));
+      expect(left, ['handed in']);
+    });
+
+    testWidgets('no scope and nothing handed in: no Leave row', (tester) async {
+      await openFromGear(tester);
+      // The Support tab is showing (asserted in openFromGear); the control
+      // for the row's absence is the scope test above, where it is found.
+      expect(find.text(GameStrings.leaveGame), findsNothing);
+      expect(find.byIcon(Icons.logout_rounded), findsNothing);
+    });
+
+    testWidgets('How to play runs the screen\'s own handler while the screen '
+        'is there', (tester) async {
+      var own = 0;
+      await openFromGear(tester, onHowToPlay: () => own++);
+      await tester.tap(find.text(GameStrings.howToPlay));
+      await tester.pumpAndSettle();
+      expect(own, 1);
+      expect(find.text(rule), findsNothing);
+
+      // The control: with no handler of its own, the rules open.
+      await tester.pumpWidget(const SizedBox());
+      await openFromGear(tester);
+      await tester.tap(find.text(GameStrings.howToPlay));
+      await tester.pumpAndSettle();
+      expect(find.text(rule), findsOneWidget);
+    });
+
+    testWidgets('the sheet outliving its screen: How to play opens the rules, '
+        'and the screen\'s handler is not called', (tester) async {
+      final shown = ValueNotifier(true);
+      var own = 0;
+      await openFromGear(tester, shown: shown, onHowToPlay: () => own++);
+      // The screen under the sheet is replaced by another.
+      shown.value = false;
+      await tester.pumpAndSettle();
+      expect(find.text('gear'), findsNothing);
+      expect(find.text('another screen'), findsOneWidget);
+      expect(find.byType(GameSettingsSheet), findsOneWidget);
+
+      await tester.tap(find.text(GameStrings.howToPlay));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(own, 0);
+      // The rules sheet, over the settings sheet.
+      expect(find.byType(GameHowToPlaySheet), findsOneWidget);
+      expect(find.text(rule), findsOneWidget);
+    });
+
+    testWidgets('the sheet outliving its navigator: How to play does nothing '
+        'and throws nothing', (tester) async {
+      var own = 0;
+      await openFromGear(tester, onHowToPlay: () => own++);
+      final howToPlay =
+          tester
+              .widget<GameSettingsSheet>(find.byType(GameSettingsSheet))
+              .onHowToPlay!;
+      // The whole app goes, its navigator with it.
+      await tester.pumpWidget(const SizedBox());
+      expect(find.byType(Navigator), findsNothing);
+
+      howToPlay();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(own, 0);
+      expect(find.byType(GameHowToPlaySheet), findsNothing);
+    });
+
+    // The scaffolds that offer a leave. Each is const, so the host above it
+    // can change without building it again.
+    final scaffolds = <String, Widget>{
+      'Snakes and Ladders': const SnakesScaffold(child: _Builds()),
+      'Word Hunt': const WordHuntScaffold(child: _Builds()),
+      '36 Questions': const ThirtySixScaffold(child: _Builds()),
+      'Truth or Dare': const TruthOrDareScaffold(child: _Builds()),
+    };
+    test('there are scaffolds to read the scope from', () {
+      expect(scaffolds, isNotEmpty);
+    });
+    for (final scaffold in scaffolds.entries) {
+      testWidgets('the scope is read at the tap, not when the screen was '
+          'built: ${scaffold.key}', (tester) async {
+        useSurface(tester, phone);
+        _Builds.count = 0;
+        final label = ValueNotifier('When built');
+        final left = <String>[];
+        await tester.pumpWidget(
+          gameHost(
+            ValueListenableBuilder<String>(
+              valueListenable: label,
+              builder:
+                  (_, value, screen) => GameLeaveScope(
+                    onLeave: () => left.add(value),
+                    label: value,
+                    child: screen!,
+                  ),
+              child: scaffold.value,
+            ),
+            prefs: await testPrefs(),
+            reduceMotion: true,
+          ),
+        );
+        expect(_Builds.count, 1);
+        // The scope changes; the screen is not built again.
+        label.value = 'At the tap';
+        await tester.pumpAndSettle();
+        expect(_Builds.count, 1);
+
+        await tester.tap(find.bySemanticsLabel(GameStrings.settings));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.bySemanticsLabel('Support'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.bySemanticsLabel('Support'));
+        await tester.pumpAndSettle();
+        expect(find.text('When built'), findsNothing);
+        await tester.tap(find.text('At the tap'));
+        expect(left, ['At the tap']);
+      });
+    }
+  });
+}
+
+/// A screen's body that counts the times it is built.
+class _Builds extends StatelessWidget {
+  const _Builds();
+
+  static int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    count++;
+    return const SizedBox();
+  }
 }

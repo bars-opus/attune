@@ -43,9 +43,9 @@ void main() {
           'lib/features/games/presentation/providers/'
           'games_hub_providers.dart',
         ).readAsStringSync();
-    final sheet =
+    final destinations =
         File(
-          'lib/features/games/presentation/widgets/chat_games_sheet.dart',
+          'lib/features/games/platform/game_destinations.dart',
         ).readAsStringSync();
 
     for (final game in kInvitableGameTypes) {
@@ -55,7 +55,7 @@ void main() {
         reason: '$game would render as an id',
       );
       expect(
-        sheet.contains("'$game': ChatGameDestination"),
+        destinations.contains("'$game': ChatGameDestination"),
         isTrue,
         reason: 'a $game card could not be opened',
       );

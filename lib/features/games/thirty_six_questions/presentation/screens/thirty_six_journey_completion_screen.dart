@@ -1,12 +1,27 @@
 // lib/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_completion_screen.dart
 
-import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
+import 'package:attune/features/games/platform/shell/game_back.dart';
+import 'package:attune/features/games/platform/shell/game_complete_screen.dart';
+import 'package:attune/features/games/platform/shell/game_write_gate.dart';
+import 'package:attune/features/games/platform/shell/game_write_status.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_chapter_completion_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/start_thirty_six.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
+import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 
+/// The journey's end, on the shell's completion screen: all three chapters
+/// done, who showed up, and the journey's reflection when there is one.
+///
+/// Play again starts a new journey (asked first) and opens its first
+/// chapter in this screen's place. Nobody is scored. The win sound is the
+/// completion screen's, once, as it arrives.
 class ThirtySixJourneyCompletionScreen extends ConsumerStatefulWidget {
+  /// The last chapter's session: the journey is read from it.
   final String sessionId;
 
   const ThirtySixJourneyCompletionScreen({super.key, required this.sessionId});
@@ -17,174 +32,109 @@ class ThirtySixJourneyCompletionScreen extends ConsumerStatefulWidget {
 }
 
 class _ThirtySixJourneyCompletionScreenState
-    extends ConsumerState<ThirtySixJourneyCompletionScreen> {
-  bool _isLoading = true;
-  String? _journeyObservation;
-  bool _hasJourneyReflection = false;
+    extends ConsumerState<ThirtySixJourneyCompletionScreen>
+    with GameWriteGates<ThirtySixJourneyCompletionScreen> {
+  /// Play again. The screen leaves once it worked.
+  late final GameWriteGate _again = writeGate(rereading: () => true);
+
+  /// Never celebrates (decision 30): Chapter 3's completion, which leads
+  /// here, already did.
+  final GameEndWitness _witness = GameEndWitness();
+
+  /// The journey's reflection, once one has arrived.
+  String? _reflection;
 
   @override
   void initState() {
     super.initState();
-    _loadJourneyReflection();
+    _loadReflection();
   }
 
-  Future<void> _loadJourneyReflection() async {
-    final supabase = ref.read(supabaseClientProvider);
-
-    // Get journey ID
-    final session =
-        await supabase
-            .from('game_sessions')
-            .select('journey_id')
-            .eq('id', widget.sessionId)
-            .single();
-
-    final journeyId = session['journey_id'] as String;
-
-    // Check if journey reflection exists
+  /// The journey from the chapter, then its reflection; generated when
+  /// none is kept (one the player hid stays hidden). Best-effort: the
+  /// screen never waits for it, and a read that fails shows it without.
+  Future<void> _loadReflection() async {
+    final readChapter = ref.read(thirtySixChapterReaderProvider);
     final repository = ref.read(thirtySixQuestionRepositoryProvider);
-    final reflection = await repository.getJourneyReflection(
-      journeyId: journeyId,
-    );
-
-    if (mounted) {
-      setState(() {
-        _journeyObservation = reflection['observation'];
-        _hasJourneyReflection =
-            reflection['observation'] != null &&
-            reflection['observation'].isNotEmpty &&
-            reflection['is_hidden'] == false;
-        _isLoading = false;
-      });
-    }
-
-    // If no reflection exists, generate one
-    if (!_hasJourneyReflection && mounted) {
-      await _generateJourneyReflection(journeyId);
+    try {
+      final chapter = await readChapter(widget.sessionId);
+      final journeyId = chapter?.journeyId;
+      if (journeyId == null || journeyId.isEmpty) return;
+      final kept = await repository.getJourneyReflection(journeyId: journeyId);
+      if (kept['is_hidden'] == true) return;
+      var observation = kept['observation'];
+      if (observation is! String || observation.trim().isEmpty) {
+        final made = await repository.generateJourneyReflection(
+          journeyId: journeyId,
+        );
+        observation = made['observation'];
+      }
+      if (observation is! String || observation.trim().isEmpty) return;
+      if (mounted) setState(() => _reflection = observation.trim());
+    } catch (error) {
+      debugPrint('36 Questions: the journey reflection did not load: $error');
     }
   }
 
-  Future<void> _generateJourneyReflection(String journeyId) async {
-    final repository = ref.read(thirtySixQuestionRepositoryProvider);
-    final result = await repository.generateJourneyReflection(
-      journeyId: journeyId,
-    );
-
-    if (mounted) {
-      setState(() {
-        _journeyObservation = result['observation'];
-        _hasJourneyReflection =
-            result['observation'] != null && result['observation'].isNotEmpty;
-        _isLoading = false;
-      });
-    }
+  Future<void> _playAgain() async {
+    String? sessionId;
+    final started = await _again.run(() async {
+      sessionId = await startThirtySixJourney(
+        context,
+        ref,
+        confirmNewJourney: true,
+      );
+    });
+    // Failed: said in place, and the button works again. Declined: as it
+    // was.
+    if (!started || !mounted) return;
+    context.pushReplacementNamed('thirtySixSession', extra: sessionId);
   }
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    // Never waited for: no name is "your partner".
+    final partnerName = ref.watch(partnerNameProvider).valueOrNull;
+    final partner = GameStrings.partnerLabel(partnerName);
+    final failure =
+        _again.failed ? thirtySixStartFailureText(_again.error!) : null;
 
-    if (_isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('36 Questions Journey'),
-        centerTitle: true,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(Spacing.lg.w),
-        child: Column(
-          children: [
-            const Icon(Icons.emoji_events, size: 80),
-            Gap(Spacing.md.h),
-            Text(
-              '✨ Journey complete!',
-              style: textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.md.h),
-            Text(
-              '36 questions. 3 chapters.',
-              style: textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            Gap(Spacing.sm.h),
-            Text(
-              'You both showed up for all of it.',
-              style: textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            if (_hasJourneyReflection) ...[
-              Gap(Spacing.xl.h),
-              Container(
-                padding: EdgeInsets.all(Spacing.md.w),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      colorScheme.primary.withOpacity(0.05),
-                      colorScheme.primary.withOpacity(0.1),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),
-                  border: Border.all(
-                    color: colorScheme.primary.withOpacity(0.2),
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Your journey reflection:',
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colorScheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Gap(Spacing.md.h),
-                    Text(_journeyObservation!, style: textTheme.bodyLarge),
-                  ],
-                ),
-              ),
-            ],
-            const Spacer(),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton(
-                    label: 'Play again',
-                    onPressed: () {
-                      // Start a new journey
-                      // This will navigate to journey start flow
-                    },
-                    size: ButtonSize.medium,
-                    customColor: colorScheme.surfaceContainerHighest,
-                    textColor: colorScheme.onSurface,
-                  ),
-                ),
-                Gap(Spacing.md.w),
-                Expanded(
-                  child: AppButton(
-                    label: 'Done',
-                    onPressed: () {
-                      // The games hub is gone; games launch from the chat
-                      // composer now. goNamed replaces the stack, so this
-                      // has to name a route that still exists.
-                      context.goNamed('home');
-                    },
-                    size: ButtonSize.medium,
-                  ),
-                ),
-              ],
+    return GameCompleteScreen(
+      theme: thirtySixTheme,
+      headline: '36 Questions',
+      word: 'COMPLETE',
+      names: ['You', partner],
+      onPlayAgain: _playAgain,
+      busy: _again.quiet,
+      onBackToGames: () => backToGames(context),
+      witness: _witness,
+      summary: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            '36 questions. 3 chapters.',
+            textAlign: TextAlign.center,
+            style: thirtySixSummaryStyle,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'You and $partner showed up for all of it.',
+            textAlign: TextAlign.center,
+            style: thirtySixSummaryStyle,
+          ),
+          if (_reflection != null) ...[
+            const SizedBox(height: 24),
+            ThirtySixReflectionTile(
+              label: 'Your journey reflection',
+              text: _reflection!,
             ),
           ],
-        ),
+          if (failure != null) ...[
+            const SizedBox(height: 16),
+            GameFailureLine(text: failure),
+          ],
+        ],
       ),
     );
   }

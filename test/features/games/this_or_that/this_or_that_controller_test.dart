@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
+import 'package:attune/features/games/platform/game_prefs.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
@@ -12,8 +15,10 @@ import 'package:attune/features/games/this_or_that/data/models/this_or_that_sess
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/this_or_that_game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../platform/support/game_test_support.dart';
@@ -72,6 +77,12 @@ void main() {
   /// When true, the session read fails.
   late bool sessionFails;
 
+  /// When set, the session read waits on it instead of answering.
+  Completer<ThisOrThatSession?>? holdSession;
+
+  /// What the device remembers: the games' settings.
+  late Map<String, Object> stored;
+
   /// How many relationship reads fail before one answers.
   late int relationshipFailures;
   late int relationshipReads;
@@ -92,6 +103,8 @@ void main() {
     cards = {};
     rounds = [];
     sessionFails = false;
+    holdSession = null;
+    stored = {};
     relationshipFailures = 0;
     relationshipReads = 0;
   });
@@ -109,6 +122,11 @@ void main() {
     hub.currentUserIdProvider.overrideWithValue('user-a'),
     activeThisOrThatSessionProvider.overrideWith((ref) async {
       if (sessionFails) throw Exception('offline');
+      final hold = holdSession;
+      if (hold != null) {
+        reads++;
+        return hold.future;
+      }
       final answer =
           sessions[reads < sessions.length ? reads : sessions.length - 1];
       reads++;
@@ -139,7 +157,7 @@ void main() {
           probeContext = context;
           probeRef = ref;
         }),
-        prefs: await testPrefs(),
+        prefs: await testPrefs(stored),
         overrides: overrides(),
       ),
     );
@@ -155,7 +173,7 @@ void main() {
     await tester.pumpWidget(
       gameRouterHost(
         home: const GameLandingPage(gameType: 'this_or_that'),
-        prefs: await testPrefs(),
+        prefs: await testPrefs(stored),
         overrides: overrides(),
       ),
     );
@@ -292,13 +310,38 @@ void main() {
     expect(seen.status, GameLandingStatus.fresh);
   });
 
+  testWidgets('a game in progress whose card names nobody says Open game, '
+      'and one that names the viewer says Your turn', (tester) async {
+    // The card carries no flags: no row, or a failed read.
+    sessions = [thisOrThatSession()];
+    cards = {'s1': _card('active')};
+    await pumpProbe(tester);
+    expect(seen.status, GameLandingStatus.yourTurn);
+    expect(seen.moveKnown, isFalse);
+    expect(landingAction(seen).label, 'Open game');
+    expect(seen.caption, 'Round 3 of 10');
+
+    // The control: the server named the viewer.
+    await tester.pumpWidget(const SizedBox());
+    sessions = [thisOrThatSession()];
+    cards = {
+      's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+    };
+    await pumpProbe(tester);
+    expect(seen.status, GameLandingStatus.yourTurn);
+    expect(seen.moveKnown, isTrue);
+    expect(landingAction(seen).label, 'Your turn');
+  });
+
   testWidgets('coming back from the game re-reads where it stands', (
     tester,
   ) async {
     // Review Focus 3, through the real page. The session provider answers
     // 'none' the first time and an active session the second.
     sessions = [null, thisOrThatSession()];
-    cards = {'s1': _card('active')};
+    cards = {
+      's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+    };
     await pumpPage(tester);
     expect(reads, 1);
     expect(find.text('Play'), findsOneWidget);
@@ -403,6 +446,141 @@ void main() {
 
       verify(() => repository.sendReminder('s1', 'user-a')).called(1);
       expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+    });
+
+    testWidgets('a nudge that was sent is not offered again', (tester) async {
+      // The server refuses a second within four hours: offered again, it
+      // would only say it could not be sent.
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpProbe(tester);
+      // The control: before any send, it is offered.
+      expect(seen.canRemind, isTrue);
+
+      await thisOrThatController.onRemind(probeContext, probeRef, seen);
+      await tester.pump();
+
+      expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+      expect(seen.status, GameLandingStatus.waiting);
+      expect(seen.canRemind, isFalse);
+    });
+
+    testWidgets('on the page, a sent nudge takes its button away', (
+      tester,
+    ) async {
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpPage(tester);
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+
+      await tester.tap(find.text('Send a reminder'));
+      await tester.pumpAndSettle();
+
+      verify(() => repository.sendReminder('s1', 'user-a')).called(1);
+      expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+      // The control is the tap above, on the button this looks for.
+      expect(find.text('Send a reminder'), findsNothing);
+    });
+
+    testWidgets('a nudge that failed is still offered', (tester) async {
+      when(
+        () => repository.sendReminder(any(), any()),
+      ).thenThrow(Exception('offline'));
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpProbe(tester);
+      expect(seen.canRemind, isTrue);
+
+      await thisOrThatController.onRemind(probeContext, probeRef, seen);
+      await tester.pump();
+
+      expect(find.text('The reminder could not be sent yet.'), findsOneWidget);
+      expect(seen.canRemind, isTrue);
+    });
+
+    testWidgets('a nudge sent as the page closes is not reported as failed', (
+      tester,
+    ) async {
+      final sending = Completer<bool>();
+      when(
+        () => repository.sendReminder(any(), any()),
+      ).thenAnswer((_) => sending.future);
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = waitingRounds();
+      await pumpProbe(tester);
+      expect(seen.canRemind, isTrue);
+
+      final reminding = thisOrThatController.onRemind(
+        probeContext,
+        probeRef,
+        seen,
+      );
+      await tester.pump();
+      // The page goes while the nudge is on its way; the app stays.
+      GoRouter.of(probeContext).go('/games');
+      await tester.pumpAndSettle();
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      sending.complete(true);
+      await reminding;
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('The reminder could not be sent yet.'), findsNothing);
+    });
+
+    group('the nudge\'s buzz follows the game\'s Vibration switch', () {
+      Future<FakeHaptics> nudge(WidgetTester tester) async {
+        sessions = [thisOrThatSession()];
+        cards = {
+          's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+        };
+        rounds = waitingRounds();
+        await pumpProbe(tester);
+        final haptics =
+            ProviderScope.containerOf(probeContext).read(hapticsProvider)
+                as FakeHaptics;
+        final sound =
+            ProviderScope.containerOf(probeContext).read(soundServiceProvider)
+                as FakeSoundService;
+        await thisOrThatController.onRemind(probeContext, probeRef, seen);
+        await tester.pump();
+        expect(find.text('A gentle nudge was sent to Ama.'), findsOneWidget);
+        // It never made a sound.
+        expect(sound.played, isEmpty);
+        return haptics;
+      }
+
+      testWidgets('both on: one light tap', (tester) async {
+        // The control: what it did before.
+        final haptics = await nudge(tester);
+        expect(haptics.lightCount, 1);
+        expect(haptics.selectionCount + haptics.mediumCount, 0);
+      });
+
+      testWidgets('Vibration off: nothing felt', (tester) async {
+        stored = {GamePrefsNotifier.hapticsKey: false};
+        final haptics = await nudge(tester);
+        expect(haptics.lightCount, 0);
+        expect(haptics.selectionCount + haptics.mediumCount, 0);
+      });
+
+      testWidgets('Sound effects off: still one light tap', (tester) async {
+        stored = {GamePrefsNotifier.soundKey: false};
+        final haptics = await nudge(tester);
+        expect(haptics.lightCount, 1);
+      });
     });
 
     testWidgets('a nudge that fails says so', (tester) async {
@@ -537,6 +715,235 @@ void main() {
     });
   });
 
+  group('while the session is being read', () {
+    testWidgets('on first open the tone rows are there but start nothing', (
+      tester,
+    ) async {
+      holdSession = Completer<ThisOrThatSession?>();
+      await pumpPage(tester);
+      expect(reads, 1);
+      await scrollTo(tester, '3. Playful');
+
+      await tester.tap(find.text('3. Playful'));
+      await tester.pumpAndSettle();
+      verifyNoSessionCreated(repository);
+      expect(find.textContaining('opened:'), findsNothing);
+
+      // The control: once the read says there is no game, the same tap
+      // starts one.
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      expect(find.text('Play'), findsOneWidget);
+      await tester.tap(find.text('3. Playful'));
+      await tester.pumpAndSettle();
+      expect(createdTones(repository), ['playful']);
+    });
+
+    testWidgets('an inert tone row looks it and says so', (tester) async {
+      final handle = tester.ensureSemantics();
+      holdSession = Completer<ThisOrThatSession?>();
+      await pumpPage(tester);
+      await scrollTo(tester, '3. Playful');
+
+      // Read now: the node is the same object once the row comes alive.
+      final inert =
+          tester.getSemantics(find.text('3. Playful')).getSemanticsData();
+      final inertInk = tester.widget<Text>(find.text('3. Playful')).style;
+
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      final live =
+          tester.getSemantics(find.text('3. Playful')).getSemanticsData();
+      final liveInk = tester.widget<Text>(find.text('3. Playful')).style;
+
+      // The control is the same row once the read has answered.
+      expect(live.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+      expect(live.hasFlag(SemanticsFlag.isEnabled), isTrue);
+      expect(live.hasAction(SemanticsAction.tap), isTrue);
+      expect(inert.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+      expect(inert.hasFlag(SemanticsFlag.isEnabled), isFalse);
+      expect(inert.hasAction(SemanticsAction.tap), isFalse);
+      expect(inertInk?.color, isNotNull);
+      expect(inertInk?.color, isNot(liveInk?.color));
+      handle.dispose();
+    });
+
+    testWidgets('coming back with the re-read still out, no tone row is live '
+        'at any frame', (tester) async {
+      sessions = [null];
+      cards = {'new-session': _card('invited')};
+      await pumpPage(tester);
+      final tone = tester.getCenter(find.text('1. Connecting'));
+
+      await tester.tap(find.byType(GamePrimaryButton));
+      await tester.pumpAndSettle();
+      expect(createdTones(repository), ['connecting']);
+      expect(
+        find.text('opened:thisOrThatSessionRouter:new-session'),
+        findsOneWidget,
+      );
+
+      // The re-read on coming back stays out while the player taps where a
+      // tone row is, frame after frame.
+      holdSession = Completer<ThisOrThatSession?>();
+      await tester.tap(find.byType(BackButton));
+      for (var frame = 0; frame < 60; frame++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        await tester.tapAt(tone);
+      }
+      await tester.pump();
+      expect(reads, 2);
+      // One game: Play's, counted above. No tap since started a second.
+      verifyNoSessionCreated(repository);
+      expect(find.text('1. Connecting'), findsOneWidget);
+
+      holdSession!.complete(
+        thisOrThatSession(id: 'new-session', status: 'invited'),
+      );
+      holdSession = null;
+      await tester.pumpAndSettle();
+
+      verifyNoSessionCreated(repository);
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+    });
+
+    testWidgets('a re-read of a game in progress keeps its state', (
+      tester,
+    ) async {
+      sessions = [thisOrThatSession()];
+      cards = {'s1': _card('active')};
+      await pumpProbe(tester);
+      expect(seen.status, GameLandingStatus.yourTurn);
+
+      holdSession = Completer<ThisOrThatSession?>();
+      thisOrThatController.onResume(probeRef);
+      // The re-read starts, then the frame that draws it.
+      await tester.pump();
+      await tester.pump();
+
+      expect(reads, 2, reason: 'the re-read is out');
+      expect(seen.status, GameLandingStatus.yourTurn);
+      expect(seen.sessionId, 's1');
+      expect(seen.caption, 'Round 3 of 10');
+      expect(titles(), ['Your questions', 'Past games', 'From the community']);
+
+      // The control: once the read says there is no game, the tones come.
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      expect(seen.status, GameLandingStatus.fresh);
+      expect(titles(), contains('Connecting'));
+    });
+
+    testWidgets('a re-read with no game known is loading, its tones inert', (
+      tester,
+    ) async {
+      await pumpProbe(tester);
+      expect(seen.status, GameLandingStatus.fresh);
+      // The control: the tone rows are live before the re-read.
+      final before = thisOrThatController.entries(probeContext, probeRef, seen);
+      expect(before, isNotEmpty);
+      expect(before.first.title, 'Connecting');
+      expect(before.first.onTap, isNotNull);
+
+      holdSession = Completer<ThisOrThatSession?>();
+      thisOrThatController.onResume(probeRef);
+      await tester.pump();
+      await tester.pump();
+
+      expect(seen.status, GameLandingStatus.loading);
+      expect(seen.sessionId, isNull);
+      final during = thisOrThatController.entries(probeContext, probeRef, seen);
+      final tones = during.where((entry) => entry.subtitle != null).toList();
+      expect(tones, hasLength(5));
+      for (final tone in tones) {
+        expect(tone.onTap, isNull, reason: tone.title);
+      }
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('on the page, your turn and its round stay drawn while it '
+        're-reads', (tester) async {
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+      };
+      await pumpPage(tester);
+      expect(find.text('Your turn'), findsOneWidget);
+      expect(find.text('ROUND 3 OF 10'), findsOneWidget);
+
+      // A partner's move: the session is read again, and the read stalls.
+      holdSession = Completer<ThisOrThatSession?>();
+      events.add(null);
+      for (var frame = 0; frame < 4; frame++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(find.text('Your turn'), findsOneWidget, reason: 'frame $frame');
+        expect(find.text('ROUND 3 OF 10'), findsOneWidget);
+        expect(find.text('Play'), findsNothing);
+        expect(find.textContaining('Connecting'), findsNothing);
+      }
+      expect(reads, 2, reason: 'the re-read is out');
+      expect(
+        tester.widget<GamePrimaryButton>(find.byType(GamePrimaryButton)).onTap,
+        isNotNull,
+      );
+
+      // The control: a read that finds no game brings Play and the tones.
+      holdSession!.complete(null);
+      holdSession = null;
+      await tester.pumpAndSettle();
+      expect(find.text('Play'), findsOneWidget);
+      expect(find.text('ROUND 3 OF 10'), findsNothing);
+    });
+
+    testWidgets('on the page, a game waiting on Ama keeps its rows while it '
+        're-reads', (tester) async {
+      sessions = [thisOrThatSession()];
+      cards = {
+        's1': _card('active', viewerAnswered: true, partnerAnswered: false),
+      };
+      rounds = [
+        GameRound(
+          id: 'r3',
+          sessionId: 's1',
+          roundNumber: 3,
+          hasAnswerA: true,
+          hasAnswerB: false,
+          answerASubmittedAt: DateTime.now().subtract(const Duration(hours: 3)),
+          bothAnswered: false,
+        ),
+      ];
+      await pumpPage(tester);
+      // Before the re-read: what must still be there during it.
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+      expect(find.text('Send a reminder'), findsOneWidget);
+      expect(find.text('1. Open game'), findsOneWidget);
+
+      holdSession = Completer<ThisOrThatSession?>();
+      events.add(null);
+      for (var frame = 0; frame < 4; frame++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(find.text('Waiting for Ama'), findsOneWidget);
+        expect(find.text('Send a reminder'), findsOneWidget);
+        expect(find.text('1. Open game'), findsOneWidget);
+      }
+      expect(reads, 2, reason: 'the re-read is out');
+
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('opened:thisOrThatSessionRouter:s1'), findsOneWidget);
+
+      holdSession!.complete(thisOrThatSession());
+      holdSession = null;
+      await tester.pumpAndSettle();
+    });
+  });
+
   group('one start at a time, on the page', () {
     testWidgets('a tone row starts a game in that tone', (tester) async {
       // The control for the test below.
@@ -567,7 +974,9 @@ void main() {
         ),
       ).thenAnswer((_) => creating.future);
       sessions = [null, thisOrThatSession(id: 's1')];
-      cards = {'s1': _card('active')};
+      cards = {
+        's1': _card('active', viewerAnswered: false, partnerAnswered: true),
+      };
       await pumpPage(tester);
       // Romantic: where its row stood, the new list has a divider, so the
       // row itself is taken out of the page rather than reused for another.

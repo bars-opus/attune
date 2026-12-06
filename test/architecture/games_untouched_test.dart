@@ -23,8 +23,6 @@ const _gamesRoutes = <String, String>{
   'thirtySixReveal': '/thirtySixReveal',
   'thirtySixJourneyCompletion': '/thirtySixJourneyCompletion',
   'thirtySixChapterHistory': '/thirtySixChapterHistory',
-  'truthOrDareGame': '/truthOrDareGame',
-  'truthOrDareToneSelector': '/truthOrDareToneSelector',
   'truthOrDareSessionRouter': '/truthOrDareSessionRouter',
   'customTruthOrDareList': '/customTruthOrDareList',
   'customTruthOrDareCreate': '/customTruthOrDareCreate',
@@ -33,15 +31,12 @@ const _gamesRoutes = <String, String>{
   'dareReveal': '/dareReveal',
   'thirtySixQuestions': '/thirtySixQuestions',
   'thirtySixJourneyOverview': '/thirtySixJourneyOverview',
-  'thisOrThatGamesHub': '/thisOrThatGamesHub',
-  'thisOrThatToneSelector': '/thisOrThatToneSelector',
+  'thirtySixSession': '/thirtySixSession',
   'thisOrThatSessionRouter': '/thisOrThatSessionRouter',
   'mirrorGame': '/mirrorGame',
   'slidingScaleGame': '/slidingScaleGame',
   'scenarioGame': '/scenarioGame',
   'loveMap': '/loveMap',
-  'customQuestionList': '/customQuestionList',
-  'customQuestionCreate': '/customQuestionCreate',
   'thisOrThatSessionHistory': '/thisOrThatSessionHistory',
   'thisOrThatSessionDetail': '/thisOrThatSessionDetail',
   'thisOrThatCustomList': '/thisOrThatCustomList',
@@ -76,10 +71,6 @@ const _gamesRouteSource = <String, String>{
       '55641bdfb9fc5c8ab9a8b27af0cda784f804edc25f757ad9538e52820900bc92',
   'thirtySixChapterHistory':
       '6faa89cbb671ac04e6ca49df42dee745cec289c140ce00f5b85439ed353bb151',
-  'truthOrDareGame':
-      '76be5d20542bb9c7d30e91823a930e3241e157329eefc7eafdce3471e1ff0b2e',
-  'truthOrDareToneSelector':
-      'e8b11fba1282aed1797bf0966e2bd7dc2791b04724ae12608c4737f6e193d399',
   'truthOrDareSessionRouter':
       'fe8d729a52f1ac3a145d8fb8925025ff8681d31cb0a6d83d8457486d3a706531',
   'customTruthOrDareList':
@@ -93,13 +84,11 @@ const _gamesRouteSource = <String, String>{
   'dareReveal':
       'c33a89652fca6aa9d775f869186600ba2204e5ad3ac922183abe4cff0ea4a54d',
   'thirtySixQuestions':
-      '0bcd25cccc75f624b9acc230df39382bd64498d41f6278d3f4562069ee9be59d',
+      '8e1f3cfb9cabf7efcaca84752f9f97374d984c194ca764bf0a68b771ec3235d3',
   'thirtySixJourneyOverview':
       '76a741c345e498534b2c3f8f5eab5842d033c87538ef8666e7d180b4a6e7fc9d',
-  'thisOrThatGamesHub':
-      '3c6e15ee139f1e45b90389fe2fd69a810117518516acc1a24f6beee77c369096',
-  'thisOrThatToneSelector':
-      'ac2a35aef3f0b23b934285da9a7c73fe8fc169ef519c82b8a5170037766dd0bc',
+  'thirtySixSession':
+      'ea4d9bb0265d572798dfeaf0372b54828aaf63fe2e1d5f46c9ef9f3d89ed6b20',
   'thisOrThatSessionRouter':
       'a99935db28953f8371159173deecae12da0d843c535a0b95c936cd09ad328d69',
   'mirrorGame':
@@ -109,10 +98,6 @@ const _gamesRouteSource = <String, String>{
   'scenarioGame':
       '26f89e0c12aaea59cfdf8df84041da5e36467621d418ad974a3d576d8f85b06d',
   'loveMap': '0c445c2db0c91d734711b503cd615103b0348f8fcaa2a2358aeee4da586733a0',
-  'customQuestionList':
-      'b8289b828f19970b04242f312b8ca3c5a79853c2428d67f7999bf1bc517c84d2',
-  'customQuestionCreate':
-      'f08b54e5697de36dd69709049451d457a10a35c17eaf2168172a27c4b4b35b9c',
   'thisOrThatSessionHistory':
       'aa33f83d6a1f7ff121b5667526b90fa75ebb524ad13c61e0b6ea286177b3a094',
   'thisOrThatSessionDetail':
@@ -130,7 +115,7 @@ const _gamesRouteSource = <String, String>{
   'paintBallKnockout':
       '0a8bcd3e350234f4a150ae6e8a485518d0e9691a01b1249b1dcc8b9983534815',
   'snakesGame':
-      '67d3730e3fb694efdd7d2dce9e5afdf1b9827523ead6adbcda4e0efdbca31da7',
+      'a9182569b4ac717dc67abd741781219aa7f1c34e243af3098355ae1898a4de2a',
   'constellationPrototype':
       '1505763b07ead71898bafe408e956043d7f986ed7bd9740e3ba7bffe22fd90d2',
   'dotsBoxesPrototype':
@@ -145,30 +130,30 @@ const _gamesRouteSource = <String, String>{
 
 /// The chat screen's Games entry points (§1.5: chat_screen.dart:69-78).
 const _chatGamesImports = [
-  "import 'package:attune/features/games/paint_ball/models/paint_ball_models.dart';",
   "import 'package:attune/features/games/invites/presentation/game_composer_bar.dart';",
   "import 'package:attune/features/games/invites/state/game_invite_provider.dart';",
   "import 'package:attune/features/games/presentation/providers/game_card_provider.dart';",
   "import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';",
-  "import 'package:attune/features/games/presentation/widgets/chat_games_sheet.dart';",
+  "import 'package:attune/features/games/platform/game_destinations.dart';",
   "import 'package:attune/features/games/presentation/widgets/game_icon.dart';",
   "import 'package:attune/features/games/presentation/widgets/game_palette.dart';",
 ];
 
 /// Fix round 1 (review I#2): the Games use sites in the chat, as code
 /// (whitespace-insensitive, so a reflow alone doesn't trip it). Spec 1.5:
-/// chat_screen.dart's composer entry point (`showGames: true`, ~:2137) and
-/// sheet (~:5189), the staged game above the composer, the game card tap,
-/// ChatTextField's Games parameters, and message_bubble's game bubbles.
+/// chat_screen.dart's composer entry point (`showGames: true`, ~:2137),
+/// the staged game above the composer, the game card tap (routed through
+/// Games' game_destinations.dart), ChatTextField's Games parameters, and
+/// message_bubble's game bubbles.
 const _gamesUseSites = <String, List<String>>{
   'lib/features/chat/presentation/screens/chat_screen.dart': [
     'void _openGames() {',
-    'showChatGamesPicker(',
     'onOpenGames: _openGames,',
     'showGames: true,',
-    'widget: ChatGamesSheet(',
     'if (conversation.canSend && stagedGame != null) GameComposerBar(',
     'onGameTap: (gameType, sessionId, autoAccept) {',
+    'final destination = chatGameDestinationForType( gameType, );',
+    'openGameRoute(',
   ],
   'lib/features/chat/presentation/widgets/chat_text_field.dart': [
     'this.onOpenGames,',
@@ -276,7 +261,7 @@ void main() {
     for (final line in _chatGamesImports) {
       expect(chat, contains(line));
     }
-    expect(chat, contains('ChatGamesSheet'));
+    expect(chat, isNot(contains('ChatGamesSheet')));
   });
 
   test("the chat's Games use sites are still wired (I#2)", () {

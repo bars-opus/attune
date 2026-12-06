@@ -33,6 +33,7 @@ class GameLandingState {
     this.partnerName,
     this.caption,
     this.canRemind = false,
+    this.moveKnown = true,
   });
 
   final GameLandingStatus status;
@@ -48,6 +49,11 @@ class GameLandingState {
 
   /// Whether a reminder can be sent right now. Only read while waiting.
   final bool canRemind;
+
+  /// False when a game is in play and the server has not named who is waited on.
+  /// The status is then yourTurn, so nobody is shut out, but nothing may SAY
+  /// "Your turn": the hub row shows no line and the button says "Open game".
+  final bool moveKnown;
 }
 
 /// What the landing page's one button says and whether it can be pressed.
@@ -92,8 +98,8 @@ GameLandingAction landingAction(GameLandingState state) {
         icon: Icons.play_arrow_rounded,
       );
     case GameLandingStatus.yourTurn:
-      return const GameLandingAction(
-        label: GameStrings.yourTurn,
+      return GameLandingAction(
+        label: state.moveKnown ? GameStrings.yourTurn : GameStrings.openGame,
         enabled: true,
         icon: Icons.play_arrow_rounded,
       );

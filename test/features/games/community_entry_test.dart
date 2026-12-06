@@ -24,16 +24,22 @@ void main() {
     // This or That, Truth or Dare and 36 Questions all draw from question
     // pools, so each should surface what other couples are asking.
     for (final path in [
-      'lib/features/games/this_or_that/presentation/screens/this_or_that_games_hub_screen.dart',
-      'lib/features/games/truth_or_dare/presentation/screens/truth_or_dare_tone_selector_screen.dart',
-      'lib/features/games/thirty_six_questions/presentation/screens/thirty_six_journey_overview_screen.dart',
+      'lib/features/games/this_or_that/this_or_that_game.dart',
+      'lib/features/games/truth_or_dare/truth_or_dare_game.dart',
     ]) {
       expect(
         File(path).readAsStringSync(),
-        contains('CommunityQuestionsEntry'),
-        reason: '$path has no community questions entry',
+        contains("'communityFeed'"),
+        reason: '$path\'s landing page has no community questions entry',
       );
     }
+    expect(
+      File(
+        'lib/features/games/thirty_six_questions/thirty_six_game.dart',
+      ).readAsStringSync(),
+      contains("'communityFeed'"),
+      reason: '36 Questions\' landing page has no community questions entry',
+    );
   });
 
   test('36 Questions is routed directly, not via the games hub', () {
@@ -41,7 +47,7 @@ void main() {
     // the chat sheet and the journey.
     final src =
         File(
-          'lib/features/chat/presentation/screens/chat_screen.dart',
+          'lib/features/games/platform/game_destinations.dart',
         ).readAsStringSync();
 
     final block = src.substring(

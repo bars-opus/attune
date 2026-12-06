@@ -3,15 +3,20 @@ import 'dart:async';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_registry.dart';
+import 'package:attune/features/games/platform/game_session_status.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
 import 'package:attune/features/games/platform/shell/game_landing_page.dart';
+import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
+import 'package:attune/features/games/presentation/providers/game_partner_name_provider.dart';
+import 'package:attune/features/games/presentation/providers/games_hub_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'support/auth_switch.dart';
 import 'support/demo_game.dart';
 import 'support/game_test_support.dart';
 import 'support/ink_on_ground.dart';
@@ -94,12 +99,17 @@ class _FakeController extends GameController {
     GameLandingState state,
   ) => rows;
 
+  /// The sessions [openSession] was asked for, oldest first.
+  final List<String> openedSessions = [];
+
   @override
   Future<void> openSession(
     BuildContext context,
     WidgetRef ref, {
     required String sessionId,
-  }) async {}
+  }) async {
+    openedSessions.add(sessionId);
+  }
 }
 
 GameDefinition _otherGame({List<String> howToPlay = const []}) {
@@ -125,13 +135,17 @@ Future<void> _pumpPage(
   Size surface = phone,
   List<RouteBase> routes = const [],
   ThemeData? theme,
+  List<Override> overrides = const [],
 }) async {
   useSurface(tester, surface);
   await tester.pumpWidget(
     gameRouterHost(
       home: GameLandingPage(gameType: gameType),
       prefs: await testPrefs(),
-      overrides: [gameRegistryProvider.overrideWithValue(GameRegistry(games))],
+      overrides: [
+        gameRegistryProvider.overrideWithValue(GameRegistry(games)),
+        ...overrides,
+      ],
       routes: routes,
       theme: theme,
     ),
@@ -664,6 +678,56 @@ void main() {
       expect(controller.resumeCalls, 2);
     });
 
+    testWidgets('coming back reads a failed relationship read again', (
+      tester,
+    ) async {
+      // A game opened with no network failed to read the relationship; the
+      // read is kept, error and all, unless it is dropped.
+      var relationshipReads = 0;
+      var relationshipFails = true;
+      final controller = _FakeController(
+        const GameLandingState(status: GameLandingStatus.fresh),
+      );
+      controller.primaryBody = (context) async {
+        unawaited(context.pushNamed('gamesHub'));
+        controller.finishPrimary();
+      };
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [demoGame(controller: controller)],
+        overrides: [
+          currentRelationshipIdProvider.overrideWith((ref) async {
+            relationshipReads++;
+            if (relationshipFails) throw Exception('offline');
+            return 'rel-1';
+          }),
+        ],
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GameLandingPage)),
+      );
+      await expectLater(
+        container.read(currentRelationshipIdProvider.future),
+        throwsException,
+      );
+      expect(relationshipReads, 1);
+
+      relationshipFails = false;
+      await tester.tap(find.byType(GamePrimaryButton));
+      await _settleRoute(tester);
+      expect(find.text('opened:gamesHub:'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await _settleRoute(tester);
+
+      expect(controller.resumeCalls, 1);
+      expect(
+        await container.read(currentRelationshipIdProvider.future),
+        'rel-1',
+      );
+      expect(relationshipReads, 2);
+    });
+
     testWidgets('re-reading happens after the frame, not while building', (
       tester,
     ) async {
@@ -789,6 +853,117 @@ void main() {
     await tester.pump();
   });
 
+  group('waiting on the partner', () {
+    // The button is information while waiting, so a row is the way back
+    // into the game: changing a pick, a nudge, cancelling an invitation.
+    const waiting = GameLandingState(
+      status: GameLandingStatus.waiting,
+      sessionId: 's-1',
+      partnerName: 'Ama',
+    );
+    final rows = [
+      GameEntry(title: 'Your questions', onTap: (_) {}),
+      GameEntry(title: 'Past games', onTap: (_) {}),
+    ];
+
+    testWidgets('a game waiting on the partner can be opened from the first '
+        'row', (tester) async {
+      final controller = _FakeController(waiting, rows: rows);
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [demoGame(controller: controller)],
+      );
+
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+      expect(_button(tester).onTap, isNull, reason: 'the button stays as is');
+      expect(find.text('1. Open game'), findsOneWidget);
+      expect(find.text('2. Your questions'), findsOneWidget);
+      expect(find.text('3. Past games'), findsOneWidget);
+
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(controller.openedSessions, ['s-1']);
+      expect(controller.primaryCalls, 0);
+    });
+
+    testWidgets('two taps on Open game in the same frame open it once', (
+      tester,
+    ) async {
+      final controller = _FakeController(waiting, rows: rows);
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [demoGame(controller: controller)],
+      );
+
+      await tester.tap(find.text('1. Open game'));
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(controller.openedSessions, ['s-1']);
+    });
+
+    testWidgets('a game the player can act in has no Open game row', (
+      tester,
+    ) async {
+      // The control is the waiting test above, where the row is first.
+      final states = [
+        const GameLandingState(
+          status: GameLandingStatus.yourTurn,
+          sessionId: 's-1',
+        ),
+        const GameLandingState(status: GameLandingStatus.fresh),
+        // Waiting with no session to open: nothing to point the row at.
+        const GameLandingState(status: GameLandingStatus.waiting),
+      ];
+      expect(states, isNotEmpty);
+      for (final state in states) {
+        final controller = _FakeController(state, rows: rows);
+        await _pumpPage(
+          tester,
+          gameType: 'demo',
+          games: [demoGame(controller: controller)],
+        );
+        final reason = '${state.status} ${state.sessionId}';
+
+        expect(find.text('1. Your questions'), findsOneWidget, reason: reason);
+        expect(
+          find.textContaining('Open game'),
+          findsNothing,
+          reason: reason,
+        );
+      }
+    });
+
+    testWidgets('a coming-soon game waiting on the partner gets the row too', (
+      tester,
+    ) async {
+      final controller = _FakeController(waiting);
+      await _pumpPage(
+        tester,
+        gameType: 'demo',
+        games: [
+          demoGame(
+            availability: GameAvailability.comingSoon,
+            controller: controller,
+          ),
+        ],
+      );
+
+      expect(find.text('Waiting for Ama'), findsOneWidget);
+      expect(find.text('Coming soon'), findsNothing);
+      await tester.tap(find.text('1. Open game'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(controller.openedSessions, ['s-1']);
+    });
+  });
+
   testWidgets('the reminder reaches the game', (tester) async {
     final controller = _FakeController(
       const GameLandingState(
@@ -856,4 +1031,245 @@ void main() {
       expect(find.text('Waiting for Bartholomew-James'), findsOneWidget);
     });
   }
+
+  group('the account signed in', () {
+    // Both partners on one phone: 'a' (partner Bea) signs out and 'b'
+    // (partner Ama) signs in, through the app's sign-in. The game in
+    // progress is the couple's s1. The games' account id is the one that
+    // ships; the name and the card watch it, as the real ones do.
+    late AuthSwitch auth;
+    late Map<String, GameCardState> cardFor;
+    late Map<String, StreamController<GameCardState?>> heldCardFor;
+    late int cardReads;
+    late ValueNotifier<bool> pageShown;
+
+    setUp(() {
+      auth = AuthSwitch('a');
+      addTearDown(auth.close);
+      cardReads = 0;
+      cardFor = {};
+      heldCardFor = {};
+      pageShown = ValueNotifier(true);
+    });
+
+    GameCardState card({required bool viewer, required bool partner}) {
+      return GameCardState(
+        gameType: 'demo',
+        status: 'active',
+        currentTurnUserId: null,
+        winnerUserId: null,
+        currentRound: 1,
+        totalRounds: 10,
+        viewerAnswered: viewer,
+        partnerAnswered: partner,
+      );
+    }
+
+    Future<void> pumpLanding(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        gameRouterHost(
+          home: ValueListenableBuilder<bool>(
+            valueListenable: pageShown,
+            builder:
+                (context, shown, _) =>
+                    shown
+                        ? const GameLandingPage(gameType: 'demo')
+                        : const Scaffold(body: Text('signed out')),
+          ),
+          prefs: await testPrefs(),
+          overrides: [
+            gameRegistryProvider.overrideWithValue(
+              GameRegistry([demoGame(controller: const _SessionController())]),
+            ),
+            ...auth.overrides,
+            gamePartnerNameProvider.overrideWith((ref) async {
+              final account = ref.watch(currentUserIdProvider);
+              return account == null ? null : (account == 'a' ? 'Bea' : 'Ama');
+            }),
+            gameCardProvider.overrideWith((ref, id) {
+              // The real card holds its read for 30 seconds after its last
+              // watcher: a sign-out and a sign-in fit inside that.
+              ref.keepAlive();
+              final account = ref.watch(currentUserIdProvider);
+              cardReads++;
+              final held = heldCardFor[account];
+              if (held != null) return held.stream;
+              return Stream.value(cardFor[account]);
+            }),
+          ],
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+    }
+
+    /// The first account leaves the page, signs out, and the second signs in
+    /// and opens it on the same phone.
+    Future<void> switchAccount(WidgetTester tester) async {
+      pageShown.value = false;
+      await tester.pump();
+      expect(find.text('signed out'), findsOneWidget);
+      auth.signOut();
+      await tester.pump();
+      auth.signIn('b');
+      pageShown.value = true;
+      // The page's first frame, its check after it, then the card read for
+      // the second account and the frame that draws it.
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+    }
+
+    testWidgets('a landing page opened by a second account reads for that '
+        'account', (tester) async {
+      cardFor['a'] = card(viewer: false, partner: true);
+      cardFor['b'] = card(viewer: true, partner: false);
+      await pumpLanding(tester);
+      // The control: the first account's page.
+      expect(_button(tester).label, 'Your turn');
+      expect(cardReads, 1);
+
+      await switchAccount(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(cardReads, 2, reason: 'the card was read again for b');
+      expect(_button(tester).label, 'Waiting for Ama');
+      expect(find.text('Waiting for Bea'), findsNothing);
+    });
+
+    testWidgets("a card read for the first account as waiting does not shut "
+        'the second out of its turn', (tester) async {
+      cardFor['a'] = card(viewer: true, partner: false);
+      cardFor['b'] = card(viewer: false, partner: true);
+      await pumpLanding(tester);
+      // The control: the first account waits on its partner, disabled.
+      expect(_button(tester).label, 'Waiting for Bea');
+      expect(_button(tester).onTap, isNull);
+      expect(cardReads, 1);
+
+      await switchAccount(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(cardReads, 2, reason: 'the card was read again for b');
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+      expect(find.textContaining('Waiting'), findsNothing);
+    });
+
+    testWidgets('a card being read for another account is on its way: no '
+        'Waiting, then Open game after the wait, then its move', (
+      tester,
+    ) async {
+      cardFor['a'] = card(viewer: true, partner: false);
+      final held = StreamController<GameCardState?>();
+      addTearDown(() => unawaited(held.close()));
+      heldCardFor['b'] = held;
+      await pumpLanding(tester);
+      // The control: the first account waits on its partner, disabled.
+      expect(_button(tester).label, 'Waiting for Bea');
+      expect(_button(tester).onTap, isNull);
+
+      // Replaced while the page is on screen, as a sign-in link does.
+      auth.signIn('b');
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+      expect(cardReads, 2, reason: 'the card is being read for b');
+      expect(find.textContaining('Waiting'), findsNothing);
+      // On its way, as on a first open: Play, taking no tap yet.
+      expect(_button(tester).label, 'Play');
+      expect(_button(tester).onTap, isNull);
+
+      // Offline: the wait ends and the game can still be opened.
+      await tester.pump(sessionCardPatience);
+      await tester.pump();
+      expect(_button(tester).label, 'Open game');
+      expect(_button(tester).onTap, isNotNull);
+      expect(find.textContaining('Waiting'), findsNothing);
+
+      held.add(card(viewer: false, partner: true));
+      await tester.pump();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+    });
+
+    testWidgets('a card read again for the same account keeps its move drawn',
+        (tester) async {
+      cardFor['a'] = card(viewer: false, partner: true);
+      await pumpLanding(tester);
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+
+      // Word Hunt's re-read after an attempt: an invalidate, the same
+      // account, the second read held.
+      final held = StreamController<GameCardState?>();
+      addTearDown(() => unawaited(held.close()));
+      heldCardFor['a'] = held;
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GameLandingPage)),
+      );
+      container.invalidate(gameCardProvider('s1'));
+      await tester.pump();
+      await tester.pump();
+
+      final reading = container.read(gameCardProvider('s1'));
+      expect(cardReads, 2, reason: 'the re-read is in flight');
+      expect(reading.isRefreshing, isTrue);
+      expect(reading.isReloading, isFalse);
+      expect(_button(tester).label, 'Your turn');
+      expect(_button(tester).onTap, isNotNull);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('signed out with the page open: loading, nothing thrown', (
+      tester,
+    ) async {
+      cardFor['a'] = card(viewer: false, partner: true);
+      await pumpLanding(tester);
+      // The control: signed in, the first account's move.
+      expect(_button(tester).label, 'Your turn');
+
+      auth.signOut();
+      await tester.pump();
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GameLandingPage)),
+      );
+      expect(container.read(currentUserIdProvider), isNull);
+      // Loading: Play, and it takes no tap.
+      expect(_button(tester).label, 'Play');
+      expect(_button(tester).onTap, isNull);
+    });
+  });
+}
+
+/// A game whose landing state is the platform's live session read, as Truth
+/// or Dare's and This or That's are: the account, the card and the name.
+class _SessionController extends GameController {
+  const _SessionController();
+
+  @override
+  GameLandingState watchLanding(WidgetRef ref) =>
+      watchSessionLanding(ref, sessionId: 's1', initiatorId: 'a');
+
+  @override
+  Future<void> onPrimary(
+    BuildContext context,
+    WidgetRef ref,
+    GameLandingState state,
+  ) async {}
+
+  @override
+  Future<void> openSession(
+    BuildContext context,
+    WidgetRef ref, {
+    required String sessionId,
+  }) async {}
 }

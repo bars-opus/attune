@@ -5,6 +5,7 @@ import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/platform/shell/game_route_resume.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -193,6 +194,23 @@ class _CoachAction extends StatelessWidget {
   }
 }
 
+/// For a screen whose How to play replays its tutorial: hand [coachReplay] to
+/// GameCoach.replay and [replayCoach] to the settings sheet.
+mixin GameCoachReplay<T extends StatefulWidget> on State<T> {
+  int _coachReplay = 0;
+
+  int get coachReplay => _coachReplay;
+
+  /// Closes what is open over this screen, then shows the tutorial from step one.
+  ///
+  /// The settings sheet calls this while it is still open: a tutorial
+  /// replayed under the sheet would not be seen.
+  void replayCoach() {
+    closeRoutesAbove(context);
+    setState(() => _coachReplay++);
+  }
+}
+
 /// Walks a first-time player through a game, over the game itself.
 ///
 /// Wrap the game's body with it, not the whole screen: the bubble sits at
@@ -244,6 +262,11 @@ class _GameCoachState extends ConsumerState<GameCoach> {
   /// for a frame, somewhere it is about to leave -- often on the target.
   int? _measuredStep;
 
+  /// Where this widget's top-left sits on the screen, from the same layout
+  /// as [_targetRect]: the hand is kept whole inside the screen, which
+  /// this converts into this widget's coordinates.
+  Offset _origin = Offset.zero;
+
   @override
   void initState() {
     super.initState();
@@ -262,6 +285,7 @@ class _GameCoachState extends ConsumerState<GameCoach> {
       // The game under the tutorial is already laid out, so the first
       // step's target can be found now, for this frame.
       _targetRect = _find(0);
+      _origin = _stackOrigin();
       _measuredStep = 0;
       _watchTarget();
     }
@@ -305,9 +329,11 @@ class _GameCoachState extends ConsumerState<GameCoach> {
       // The next target is already on screen and laid out: found now,
       // the bubble is drawn where it belongs on the step's first frame.
       final rect = _find(index + 1);
+      final origin = _stackOrigin();
       setState(() {
         _index = index + 1;
         _targetRect = rect;
+        _origin = origin;
         _measuredStep = index + 1;
       });
     }
@@ -333,9 +359,11 @@ class _GameCoachState extends ConsumerState<GameCoach> {
     if (!mounted || index == null) return;
 
     final rect = _find(index);
-    if (rect != _targetRect || _measuredStep != index) {
+    final origin = _stackOrigin();
+    if (rect != _targetRect || origin != _origin || _measuredStep != index) {
       setState(() {
         _targetRect = rect;
+        _origin = origin;
         _measuredStep = index;
       });
     }
@@ -364,6 +392,16 @@ class _GameCoachState extends ConsumerState<GameCoach> {
     return topLeft & target.size;
   }
 
+  /// This widget's top-left on the screen, from the last layout; zero
+  /// before it has one.
+  Offset _stackOrigin() {
+    final stack = _stackKey.currentContext?.findRenderObject();
+    if (stack is! RenderBox || !stack.attached || !stack.hasSize) {
+      return Offset.zero;
+    }
+    return stack.localToGlobal(Offset.zero);
+  }
+
   @override
   Widget build(BuildContext context) {
     final index = _step;
@@ -375,6 +413,7 @@ class _GameCoachState extends ConsumerState<GameCoach> {
     final placed =
         index != null &&
         (widget.steps[index].target == null || _measuredStep == index);
+    final screen = MediaQuery.sizeOf(context);
 
     return Stack(
       key: _stackKey,
@@ -396,9 +435,19 @@ class _GameCoachState extends ConsumerState<GameCoach> {
             ),
           ),
         if (index != null && rect != null)
+          // On the target's bottom-right corner, kept whole on the screen:
+          // a target at an edge of a small phone would cut it off. The
+          // screen, not this widget's area: the hand may hang past a padded
+          // area, as the ring may.
           Positioned(
-            left: rect.right - 18,
-            top: rect.bottom - 18,
+            left: math.max(
+              -_origin.dx,
+              math.min(rect.right - 18, screen.width - _origin.dx - 36),
+            ),
+            top: math.max(
+              -_origin.dy,
+              math.min(rect.bottom - 18, screen.height - _origin.dy - 36),
+            ),
             child: const IgnorePointer(
               child: Icon(
                 Icons.touch_app_rounded,

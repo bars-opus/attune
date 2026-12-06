@@ -1,8 +1,13 @@
 import 'dart:io';
 
+import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/games/platform/feel/game_feedback.dart';
+import 'package:attune/features/games/truth_or_dare/presentation/screens/truth_or_dare_end_screen.dart';
 import 'package:attune/features/games/truth_or_dare/presentation/widgets/truth_or_dare_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'platform/support/game_test_support.dart';
 
 void main() {
   group('tone', () {
@@ -79,7 +84,24 @@ void main() {
       // hearing them.
       //
       // Answers now go through submit_truth_or_dare_answer, which derives
-      // the column from auth.uid() and cannot touch the other one.
+      // the column from auth.uid() and cannot touch the other one. The RPC
+      // is named in one place, the round's calls, and both reveal screens
+      // send through it.
+      const callsPath =
+          'lib/features/games/truth_or_dare/presentation/'
+          'truth_or_dare_round_calls.dart';
+      final calls = File(callsPath).readAsStringSync();
+      expect(
+        calls.contains('submit_truth_or_dare_answer'),
+        isTrue,
+        reason: '$callsPath does not submit through the server-side RPC',
+      );
+      // Its one write to a round row is the swap's, which sets no answer.
+      expect(
+        RegExp(r"'answer_[ab]'").hasMatch(calls),
+        isFalse,
+        reason: '$callsPath writes an answer column directly',
+      );
       for (final path in [
         'lib/features/games/truth_or_dare/presentation/screens/'
             'truth_reveal_screen.dart',
@@ -94,9 +116,20 @@ void main() {
           reason: '$path writes the reveal sentinel into an answer column',
         );
         expect(
-          source.contains('submit_truth_or_dare_answer'),
+          source.contains('truthOrDareSubmitAnswerProvider'),
           isTrue,
           reason: '$path does not submit through the server-side RPC',
+        );
+        // Nor does it write the round row's answers itself.
+        expect(
+          source.contains("'game_session_rounds'"),
+          isFalse,
+          reason: '$path writes game_session_rounds itself',
+        );
+        expect(
+          RegExp(r"'answer_[ab]'").hasMatch(source),
+          isFalse,
+          reason: '$path writes an answer column directly',
         );
       }
     });
@@ -126,26 +159,42 @@ void main() {
       // The flip landing is the most dramatic moment in the game. One
       // sound for both verdicts wastes it -- a player should know which
       // they got before the text resolves.
-      final source =
-          File(
-            'lib/features/games/truth_or_dare/presentation/screens/'
-            'card_flip_screen.dart',
-          ).readAsStringSync();
-
-      expect(source.contains('AppSound.gameTruth'), isTrue);
-      expect(source.contains('AppSound.gameDare'), isTrue);
+      //
+      // The card flip names its events and the games' feedback picks the
+      // clips; truth_or_dare/truth_or_dare_flip_test plays a flip to each
+      // and hears these.
+      expect(GameFeedback.sounds[GameEvent.truth], AppSound.gameTruth);
+      expect(GameFeedback.sounds[GameEvent.dare], AppSound.gameDare);
     });
 
-    test('the end of a session is not silent', () {
-      final source =
-          File(
-            'lib/features/games/truth_or_dare/presentation/screens/'
-            'truth_or_dare_end_screen.dart',
-          ).readAsStringSync();
+    testWidgets('the end of a session is not silent', (tester) async {
+      // The completion screen sounds the win, once; the end screen no
+      // longer plays its own. truth_or_dare/truth_or_dare_end_test hears
+      // it through the router too.
+      useSurface(tester, phone);
+      final sound = FakeSoundService();
+      await tester.pumpWidget(
+        gameHost(
+          TruthOrDareEndScreen(
+            userTruths: 3,
+            userDares: 2,
+            partnerTruths: 1,
+            partnerDares: 4,
+            mostInterestingPick: const {},
+            onPlayAgain: () {},
+            onTryAnotherGame: () {},
+            partnerName: 'Ama',
+          ),
+          prefs: await testPrefs(),
+          sound: sound,
+          reduceMotion: true,
+        ),
+      );
+      await tester.pumpAndSettle();
 
       expect(
-        source.contains('AppSound.gameComplete'),
-        isTrue,
+        sound.played,
+        [AppSound.gameComplete],
         reason: 'a finished game must sound finished',
       );
     });

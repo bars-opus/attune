@@ -1,17 +1,23 @@
+import 'package:attune/app/routing/app_router.dart';
+import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
+import 'package:attune/features/games/presentation/providers/game_session_live_provider.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
 import 'package:attune/features/games/this_or_that/presentation/providers/this_or_that_providers.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/session_history_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_create_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_custom_list_screen.dart';
+import 'package:attune/features/games/this_or_that/presentation/screens/this_or_that_session_router_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/screens/waiting_screen.dart';
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../platform/support/game_alone_host.dart';
 import '../platform/support/game_test_support.dart';
 import '../platform/support/ink_on_ground.dart';
 import 'support/shell_screens.dart';
@@ -215,6 +221,50 @@ void main() {
     expect(find.textContaining('There are no wrong answers.'), findsNothing);
   });
 
+  testWidgets('How to play from a settings sheet that outlived its screen '
+      'opens the rules', (tester) async {
+    useSurface(tester, phone);
+    final shown = ValueNotifier(true);
+    var own = 0;
+    await tester.pumpWidget(
+      await host(
+        ValueListenableBuilder<bool>(
+          valueListenable: shown,
+          builder:
+              (_, isShown, __) =>
+                  isShown
+                      ? ThisOrThatGameScaffold(
+                        key: const ValueKey('the screen'),
+                        onHowToPlay: () => own++,
+                        child: const Text('the screen'),
+                      )
+                      : const ThisOrThatGameScaffold(
+                        key: ValueKey('the next screen'),
+                        child: Text('the next screen'),
+                      ),
+        ),
+      ),
+    );
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Support'));
+    await tester.pumpAndSettle();
+    // The screen under the sheet is replaced by the next one.
+    shown.value = false;
+    await tester.pumpAndSettle();
+    expect(find.text('the screen'), findsNothing);
+    expect(find.text('the next screen'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsOneWidget);
+
+    await tester.tap(find.text('How to play'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    // Not the gone screen's handler: the rules sheet, over the settings.
+    expect(own, 0);
+    expect(find.textContaining('There are no wrong answers.'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNWidgets(2));
+  });
+
   testWidgets('the primary action shows progress while loading and takes no '
       'taps', (tester) async {
     useSurface(tester, phone);
@@ -307,6 +357,67 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(WaitingScreen), findsNothing);
     expect(find.text('host'), findsOneWidget);
+  });
+
+  group('the wait\'s hand-off after 20 seconds', () {
+    Future<void> openTheWait(WidgetTester tester) async {
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        await host(pushedOverHost(waiting()), overrides: waitingOverrides()),
+      );
+      await tester.tap(find.text('host'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsOneWidget);
+    }
+
+    testWidgets('with nothing open over it, the wait is left', (tester) async {
+      await openTheWait(tester);
+      await tester.pump(const Duration(seconds: 21));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsNothing);
+      expect(find.text('host'), findsOneWidget);
+    });
+
+    testWidgets('with the settings sheet open, the sheet stays open and the '
+        'game stays', (tester) async {
+      await openTheWait(tester);
+      await tester.tap(find.bySemanticsLabel(GameStrings.settings));
+      await tester.pumpAndSettle();
+      final sheet = find.byType(BottomSheet);
+      expect(sheet, findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 21));
+      await tester.pumpAndSettle();
+      expect(sheet, findsOneWidget);
+      expect(find.byType(WaitingScreen), findsOneWidget);
+      expect(find.text('host'), findsNothing);
+
+      // Not tried again once the sheet is closed: the player leaves.
+      Navigator.of(tester.element(sheet)).pop();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsOneWidget);
+    });
+
+    testWidgets('with "Leave for now?" open, the question stays', (
+      tester,
+    ) async {
+      await openTheWait(tester);
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Leave for now?'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 21));
+      await tester.pumpAndSettle();
+      expect(find.text('Leave for now?'), findsOneWidget);
+      expect(find.byType(WaitingScreen), findsOneWidget);
+
+      // The question still answers: Keep waiting keeps the wait.
+      await tester.tap(find.text('Keep waiting'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WaitingScreen), findsOneWidget);
+    });
   });
 
   testWidgets('"Leave for now?" is dark in a light app', (tester) async {
@@ -510,4 +621,51 @@ void main() {
       );
     });
   }
+
+  testWidgets('opened with nothing behind it, the header\'s back opens home '
+      'and Back to games opens the hub', (tester) async {
+    // A game that is gone: the router's own screen, with the header and
+    // Back to games.
+    Future<GoRouter> openAlone() async {
+      useSurface(tester, phone);
+      final router = await pumpGameAlone(
+        tester,
+        // The app's route for the session router; the only route it has.
+        game: GoRoute(
+          path: RouteNames.thisOrThatSessionRouter,
+          name: 'thisOrThatSessionRouter',
+          builder:
+              (context, state) =>
+                  const ThisOrThatSessionRouterScreen(sessionId: 'session-1'),
+        ),
+        location: RouteNames.thisOrThatSessionRouter,
+        prefs: await testPrefs(),
+        overrides: [
+          ...waitingOverrides(),
+          sessionProvider.overrideWith((_, __) async => null),
+          gameSessionLiveProvider.overrideWith(
+            (_, __) => const Stream<void>.empty(),
+          ),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('This game has ended'), findsOneWidget);
+      expect(routerPages(router), 1);
+      return router;
+    }
+
+    await openAlone();
+    await tester.tap(find.bySemanticsLabel(GameStrings.back));
+    await tester.pumpAndSettle();
+    expect(find.byType(ThisOrThatSessionRouterScreen), findsNothing);
+    expect(find.text(aloneHome), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    final router = await openAlone();
+    await tester.tap(find.text(GameStrings.backToGames));
+    await tester.pumpAndSettle();
+    expect(find.byType(ThisOrThatSessionRouterScreen), findsNothing);
+    expect(find.text(aloneHub), findsOneWidget);
+    expect(routerPages(router), 1);
+  });
 }

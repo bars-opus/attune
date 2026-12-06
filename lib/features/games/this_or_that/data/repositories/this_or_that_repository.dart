@@ -313,26 +313,10 @@ class ThisOrThatRepository {
   }
 
   Future<bool> sendReminder(String sessionId, String userId) async {
-    final raw = await _supabase.rpc(
+    await _supabase.rpc(
       'request_this_or_that_reminder',
       params: {'p_session_id': sessionId},
     );
-    final reminder = Map<String, dynamic>.from(raw as Map);
-    final playerId = reminder['player_id'] as String?;
-    final senderName = reminder['sender_name'] as String? ?? 'Your partner';
-
-    if (playerId != null && playerId.isNotEmpty) {
-      await _supabase.functions.invoke(
-        'send-notification',
-        body: {
-          'player_id': playerId,
-          'title': 'Your turn in This or That',
-          'body': '$senderName is waiting for your pick.',
-          'data': {'type': 'game_reminder', 'session_id': sessionId},
-        },
-      );
-    }
-
     return true;
   }
 

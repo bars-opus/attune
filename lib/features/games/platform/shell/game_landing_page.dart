@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:attune/features/games/platform/game_account.dart';
 import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_landing_state.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
+import 'package:attune/features/games/platform/legacy/legacy_game_opener.dart';
 import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
 import 'package:attune/features/games/platform/shell/game_landing_screen.dart';
 import 'package:attune/features/games/platform/shell/game_route_resume.dart';
@@ -36,9 +38,12 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
   void onTapHeldChanged() => setState(() {});
 
   /// The page is in front again after a game, a sheet or anything else
-  /// covered it: the game re-reads its state.
+  /// covered it: a relationship read that failed is tried again, the
+  /// partner's name is read again, and the game re-reads its state.
   @override
   void onRouteResumed() {
+    retryFailedRelationshipRead(ref);
+    rereadGamePartnerName(ref);
     ref
         .read(gameRegistryProvider)
         .byType(widget.gameType)
@@ -67,7 +72,23 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
       );
     }
 
+    final waitingOn = live.sessionId;
     final entries = [
+      // Waiting is information, not a button, so the game itself is a row:
+      // its own screen is where a pick is changed, a nudge sent or an
+      // invitation cancelled.
+      if (live.status == GameLandingStatus.waiting && waitingOn != null)
+        GameEntry(
+          title: GameStrings.openGame,
+          onTap:
+              (_) => _runOnce(
+                () => controller.openSession(
+                  context,
+                  ref,
+                  sessionId: waitingOn,
+                ),
+              ),
+        ),
       for (final entry in controller.entries(context, ref, live))
         GameEntry(
           title: entry.title,

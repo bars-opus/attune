@@ -1,11 +1,18 @@
+import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/services/app_content_visibility.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/providers/thirty_six_question_providers.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_question_screen.dart';
 import 'package:attune/features/games/thirty_six_questions/presentation/screens/thirty_six_waiting_screen.dart';
+import 'package:attune/features/games/thirty_six_questions/presentation/thirty_six_session_calls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'platform/support/game_test_support.dart';
+import 'platform/support/shell_screen.dart';
 
 /// 36 Questions screens stay mounted behind the privacy cover and during
 /// the Safety lock's return check (stories Wave 3). Before, leaving the
@@ -14,9 +21,19 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   late ProviderContainer container;
 
-  setUp(() {
+  setUp(() async {
+    // Task 8 (platform phase 3b) added what the question on the games shell
+    // reads: the preferences (sound switches, tutorial), the sound and
+    // haptics, and the chapter (none here: the seams give the round).
     container = ProviderContainer(
-      overrides: [partnerNameProvider.overrideWith((ref) async => 'Sam')],
+      overrides: [
+        partnerNameProvider.overrideWith((ref) async => 'Sam'),
+        sharedPreferencesProvider.overrideWithValue(await testPrefs()),
+        tutorialsSeen(),
+        soundServiceProvider.overrideWithValue(FakeSoundService()),
+        hapticsProvider.overrideWithValue(FakeHaptics()),
+        thirtySixChapterSnapshotProvider.overrideWith((ref, id) async => null),
+      ],
     );
   });
 
@@ -129,7 +146,11 @@ void main() {
       );
       await t.pump();
       expect(find.text('Would you like to be famous?'), findsOneWidget);
-      expect(find.text('Sam waiting'), findsOneWidget);
+      // Not known to have answered: nothing is said about Sam (false does
+      // not mean "has not answered"), and Skip is offered. Task 8 re-pointed
+      // this from 'Sam waiting', which said the opposite of what it meant.
+      expect(find.text('Sam has answered this one.'), findsNothing);
+      expect(find.text('Skip question'), findsOneWidget);
       expect(checks, 1);
 
       // Away for a while; the partner answers, and this phone's socket
@@ -145,7 +166,8 @@ void main() {
       await t.pump();
       await t.pump();
       expect(checks, 2);
-      expect(find.text('Sam answered'), findsOneWidget);
+      expect(find.text('Sam has answered this one.'), findsOneWidget);
+      expect(find.text('Skip question'), findsNothing);
 
       // A Control Centre pull catches up too.
       await lifecycle(t, [AppLifecycleState.inactive]);

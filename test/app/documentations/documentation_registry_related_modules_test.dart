@@ -3,12 +3,33 @@ import 'package:attune/app/documentations/user_manual/data/manual_documentation_
 
 void main() {
   group('DocumentationRegistry.getRelatedModuleIds', () {
-    test('returns the 3 games for "games"', () {
+    test('returns the five games for "games"', () {
       expect(
         DocumentationRegistry.getRelatedModuleIds('games'),
-        ['truthOrDare', 'thisOrThat', 'thirtySixQuestions'],
+        [
+          'thisOrThat',
+          'truthOrDare',
+          'thirtySixQuestions',
+          'wordHunt',
+          'snakesAndLadders',
+        ],
       );
     });
+
+    test(
+      'Word Hunt and Snakes and Ladders are topics, and Paint Ball is not listed while it is coming soon',
+      () {
+        final ids = [
+          for (final module in DocumentationRegistry.getAllModules()) module.id,
+        ];
+        // Positive control: the topic list is read, and holds the games topic.
+        expect(ids, isNotEmpty);
+        expect(ids, contains('games'));
+        expect(ids, contains('wordHunt'));
+        expect(ids, contains('snakesAndLadders'));
+        expect(ids, isNot(contains('paintBall')));
+      },
+    );
 
     test('returns empty for a module with no relations', () {
       expect(DocumentationRegistry.getRelatedModuleIds('healing'), isEmpty);

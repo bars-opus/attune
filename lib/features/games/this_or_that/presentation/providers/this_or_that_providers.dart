@@ -1,5 +1,7 @@
 // lib/features/games/this_or_that/presentation/providers/this_or_that_providers.dart
 
+import 'package:attune/features/auth/providers/auth_provider.dart'
+    show authStateProvider;
 import 'package:attune/features/games/this_or_that/data/models/custom_question.dart';
 import 'package:attune/features/games/this_or_that/data/models/game_round.dart';
 import 'package:attune/features/games/this_or_that/data/models/this_or_that_session.dart';
@@ -27,7 +29,15 @@ final scoringServiceProvider = Provider<ScoringService>((ref) {
 });
 
 // Current user ID
+//
+// Follows the app's sign-in: another account signed in on this phone is a
+// new id, and every read kept for an account watches it. A token refresh
+// is the same id, so nothing downstream is told.
 final currentUserIdProvider = Provider<String?>((ref) {
+  final signedIn = ref.watch(authStateProvider);
+  if (signedIn.hasValue && !signedIn.hasError) return signedIn.valueOrNull?.id;
+  // The app's sign-in has not answered (on its way, failed, or a host with
+  // none): the client is asked now.
   final supabase = ref.read(supabaseClientProvider);
   return supabase.auth.currentUser?.id;
 });
@@ -35,7 +45,7 @@ final currentUserIdProvider = Provider<String?>((ref) {
 // Current relationship ID
 final currentRelationshipIdProvider = FutureProvider<String?>((ref) async {
   final supabase = ref.read(supabaseClientProvider);
-  final userId = supabase.auth.currentUser?.id;
+  final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return null;
 
   final response =
@@ -109,6 +119,7 @@ final acceptThisOrThatSessionProvider = FutureProvider.autoDispose.family<
 final activeThisOrThatSessionProvider = FutureProvider<ThisOrThatSession?>((
   ref,
 ) async {
+  ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
   if (relationshipId == null) return null;
 
@@ -171,7 +182,7 @@ final myCustomQuestionsProvider = FutureProvider<List<CustomQuestion>>((
   ref,
 ) async {
   final repository = ref.read(thisOrThatRepositoryProvider);
-  final userId = ref.read(currentUserIdProvider);
+  final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
   return await repository.getMyCustomQuestions(userId);
 });
@@ -180,8 +191,8 @@ final partnerCustomQuestionsProvider = FutureProvider<List<CustomQuestion>>((
   ref,
 ) async {
   final repository = ref.read(thisOrThatRepositoryProvider);
+  final userId = ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-  final userId = ref.read(currentUserIdProvider);
   if (relationshipId == null || userId == null) return [];
 
   final partnerId = await repository.getPartnerId(relationshipId, userId);
@@ -236,8 +247,8 @@ final reportCustomQuestionProvider = FutureProvider.autoDispose
 
 final partnerNameProvider = FutureProvider<String?>((ref) async {
   final supabase = ref.read(supabaseClientProvider);
+  final userId = ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-  final userId = supabase.auth.currentUser?.id;
   if (relationshipId == null || userId == null) return null;
 
   final response =
@@ -266,8 +277,8 @@ final completedSessionsProvider = FutureProvider<List<ThisOrThatSession>>((
   ref,
 ) async {
   final repository = ref.read(thisOrThatRepositoryProvider);
+  final userId = ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-  final userId = ref.read(currentUserIdProvider);
   if (relationshipId == null || userId == null) return [];
 
   return await repository.getCompletedSessions(relationshipId, userId);
@@ -279,8 +290,8 @@ final completedSessionsCursorProvider = FutureProvider.family<
   String?
 >((ref, cursor) async {
   final repository = ref.read(thisOrThatRepositoryProvider);
+  final userId = ref.watch(currentUserIdProvider);
   final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-  final userId = ref.read(currentUserIdProvider);
   if (relationshipId == null || userId == null) return [];
 
   return await repository.getCompletedSessions(

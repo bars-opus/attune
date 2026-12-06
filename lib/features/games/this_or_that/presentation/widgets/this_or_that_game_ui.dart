@@ -4,7 +4,6 @@ import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:attune/features/games/platform/shell/game_buttons.dart';
-import 'package:attune/features/games/platform/shell/game_how_to_play_sheet.dart';
 import 'package:attune/features/games/platform/shell/game_material_theme.dart';
 import 'package:attune/features/games/platform/shell/game_scaffold.dart';
 import 'package:attune/features/games/platform/shell/game_settings_sheet.dart';
@@ -76,10 +75,7 @@ class ThisOrThatPalette {
 /// Whether [name] is the partner's real name: not missing, not blank, and
 /// not "Partner", the stand-in the router and providers pass when they
 /// found none.
-bool thisOrThatPartnerKnown(String? name) {
-  final trimmed = name?.trim();
-  return trimmed != null && trimmed.isNotEmpty && trimmed != 'Partner';
-}
+bool thisOrThatPartnerKnown(String? name) => GameStrings.partnerKnown(name);
 
 /// The partner as the game's words say them: their name when it is known,
 /// otherwise "your partner" ("Your partner" at the start of a sentence).
@@ -87,10 +83,8 @@ bool thisOrThatPartnerKnown(String? name) {
 ///
 /// The one rule for every This or That screen, so they cannot drift apart.
 /// A known name comes back as given.
-String thisOrThatPartnerLabel(String? name, {bool sentenceStart = false}) {
-  if (thisOrThatPartnerKnown(name)) return name!;
-  return sentenceStart ? 'Your partner' : 'your partner';
-}
+String thisOrThatPartnerLabel(String? name, {bool sentenceStart = false}) =>
+    GameStrings.partnerLabel(name, sentenceStart: sentenceStart);
 
 /// The game's dark theme over [child], for a dialog or sheet a screen opens
 /// from its own context.
@@ -152,12 +146,10 @@ class ThisOrThatGameScaffold extends StatelessWidget {
       subtitle: hasProgress ? title : null,
       onBack: onBack,
       onSettings:
-          () => showGameSettingsSheet(
+          () => openGameSettings(
             context,
             definition: thisOrThatGame,
-            onHowToPlay:
-                onHowToPlay ??
-                () => showGameHowToPlay(context, definition: thisOrThatGame),
+            onHowToPlay: onHowToPlay,
           ),
       bottom:
           bottom == null

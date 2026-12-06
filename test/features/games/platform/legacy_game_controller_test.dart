@@ -142,13 +142,15 @@ void main() {
 
   testWidgets('a game in progress reads from its live card', (tester) async {
     // Newest first, as the list is ordered: the first matching row is the one.
+    // Paint Ball's row is newest: a game the shell has not redrawn, which
+    // keeps its LegacyGameController.
     activeRows = [
-      row('w1', 'word_hunt'),
+      row('p1', 'paint_ball'),
       row('s1', 'truth_or_dare'),
       row('s0', 'truth_or_dare'),
     ];
     cards = {
-      'w1': card('active', turn: 'me'),
+      'p1': card('active', turn: 'me'),
       's1': card('active', turn: 'me'),
       's0': card('active', turn: 'partner'),
     };
@@ -162,15 +164,17 @@ void main() {
   testWidgets('another game\'s session is not mistaken for this one', (
     tester,
   ) async {
-    activeRows = [row('w1', 'word_hunt')];
-    cards = {'w1': card('active', turn: 'me')};
-    await pumpProbes(tester, gameTypes: const ['truth_or_dare', 'word_hunt']);
+    // Paint Ball: a game the shell has not redrawn, which keeps its
+    // LegacyGameController.
+    activeRows = [row('p1', 'paint_ball')];
+    cards = {'p1': card('active', turn: 'me')};
+    await pumpProbes(tester, gameTypes: const ['truth_or_dare', 'paint_ball']);
 
     expect(seen['truth_or_dare']!.status, GameLandingStatus.fresh);
     expect(seen['truth_or_dare']!.sessionId, isNull);
-    // Positive control: the row is there, and is word_hunt's.
-    expect(seen['word_hunt']!.status, GameLandingStatus.yourTurn);
-    expect(seen['word_hunt']!.sessionId, 'w1');
+    // Positive control: the row is there, and is paint_ball's.
+    expect(seen['paint_ball']!.status, GameLandingStatus.yourTurn);
+    expect(seen['paint_ball']!.sessionId, 'p1');
   });
 
   testWidgets(

@@ -63,18 +63,58 @@ class ThisOrThatDocs implements DocumentationModule {
       ],
     ),
     ManualSection(
+      id: 'tot_landing',
+      title: 'Starting a game',
+      subtitle: 'This or That\'s page',
+      icon: Icons.tune,
+      category: 'This or That',
+      order: 2,
+      contents: [
+        ManualContent(
+          id: 'tot_tones',
+          title: 'Five tones',
+          content:
+              'On This or That\'s page, pick a tone to start a game:',
+          numberPrefix: '1',
+          type: ManualContentType.bulletList,
+          bulletPoints: [
+            '**Connecting:** Easy questions that bring you closer.',
+            '**Romantic:** Soft, affectionate, and a little dreamy.',
+            '**Playful:** Silly choices and surprising debates.',
+            '**Spicy:** Flirty choices with extra heat.',
+            '**Intimate:** Deeper adult questions, with consent.',
+          ],
+        ),
+        ManualContent(
+          id: 'tot_intimate',
+          title: '',
+          content:
+              'Intimate first asks you to choose it together: the tone includes adult questions for committed couples, and your partner will also be asked before the game begins.',
+          type: ManualContentType.important,
+        ),
+        ManualContent(
+          id: 'tot_landing_rows',
+          title: 'Your questions and Past games',
+          content:
+              'Your questions holds the questions you write yourself. Past games lists your finished games.',
+          numberPrefix: '2',
+          type: ManualContentType.text,
+        ),
+      ],
+    ),
+    ManualSection(
       id: 'tot_choosing_source',
       title: 'Choosing what\'s next',
       subtitle: 'Preset questions or your own',
       icon: Icons.shuffle,
       category: 'This or That',
-      order: 2,
+      order: 3,
       contents: [
         ManualContent(
           id: 'tot_source_turn',
           title: 'Taking turns choosing',
           content:
-              'Between rounds, whoever\'s turn it is picks where the next question comes from: a random preset question, or a custom question — either your own or your partner\'s (if either of you has written and shared any).',
+              'After each reveal, one of you picks the next deck, and you take turns. The chooser sees "Your turn to choose" and picks the Preset deck or Our questions — something one of you wrote and shared. Meanwhile the other sees that their partner is picking the next deck.',
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -93,7 +133,7 @@ class ThisOrThatDocs implements DocumentationModule {
       subtitle: 'Make the game personal',
       icon: Icons.edit_note,
       category: 'This or That',
-      order: 3,
+      order: 4,
       contents: [
         ManualContent(
           id: 'tot_custom_what',
@@ -119,7 +159,7 @@ class ThisOrThatDocs implements DocumentationModule {
       subtitle: 'Your match count, and one moment worth remembering',
       icon: Icons.flag_outlined,
       category: 'This or That',
-      order: 4,
+      order: 5,
       contents: [
         ManualContent(
           id: 'tot_end_screen',
@@ -133,8 +173,33 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_one_active',
           title: '',
           content:
-              'You can only have one active This or That session with your partner at a time. If you try to start a new one while another is in progress, you\'ll be asked whether to resume the existing game or abandon it and start fresh.',
+              'You can have one This or That game with your partner at a time. While it\'s under way, This or That\'s page hides the tones, and its button opens the game in progress.',
           type: ManualContentType.important,
+        ),
+      ],
+    ),
+    ManualSection(
+      id: 'tot_reminder',
+      title: 'Send a reminder',
+      subtitle: 'A gentle nudge, only in This or That',
+      icon: Icons.notifications_none_outlined,
+      category: 'This or That',
+      order: 6,
+      contents: [
+        ManualContent(
+          id: 'tot_reminder_when',
+          title: 'When you can send one',
+          content:
+              'This or That is the only game with a reminder. When you\'ve picked and your partner hasn\'t, Send a reminder appears on This or That\'s page two hours after your pick; the waiting screen offers the same nudge. Once one is sent, it isn\'t offered again for four hours.',
+          numberPrefix: '1',
+          type: ManualContentType.text,
+        ),
+        ManualContent(
+          id: 'tot_reminder_words',
+          title: '',
+          content:
+              'The reminder is sent to your partner as a notification that says only "Your move" and "This or That is waiting for you." — not your name, not the question, not your pick.',
+          type: ManualContentType.tip,
         ),
       ],
     ),
@@ -179,7 +244,7 @@ class ThisOrThatDocs implements DocumentationModule {
         id: 'faq_tot_second_game',
         question: 'Can we play a second game while one is already going?',
         answer:
-            'Not for This or That specifically — only one session can be active with your partner at a time. You\'ll be offered the choice to resume the existing one or abandon it and start a new game.',
+            'Not for This or That — only one game can be under way with your partner at a time. While it is, This or That\'s page hides the tones, and its button opens the game in progress.',
         category: 'This or That',
         order: 5,
       ),
