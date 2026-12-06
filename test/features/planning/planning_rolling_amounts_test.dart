@@ -150,7 +150,7 @@ void main() {
     expect(find.byType(AnimatedRollingCounter), findsOneWidget);
     expect(
       find.text(
-        '${formatPlanningMoney(40000, 'GHS')} of ${formatPlanningMoney(100000, 'GHS')}',
+        '${formatPlanningMoney(40000, 'GHS')} / ${formatPlanningMoney(100000, 'GHS')}',
       ),
       findsOneWidget,
     );

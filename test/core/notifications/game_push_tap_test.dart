@@ -96,7 +96,7 @@ void _tap(_Tap tap, Map<String, dynamic> data) {
     AppNotification(
       id: 'n1',
       title: 'Your move',
-      body: 'Word Hunt is waiting for you.',
+      body: 'A game is waiting for you.',
       data: data,
       createdAt: DateTime.utc(2026, 12, 5, 20),
     ),

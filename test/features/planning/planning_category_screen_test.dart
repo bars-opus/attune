@@ -67,6 +67,9 @@ void main() {
     await tester.pump(); // enterText does not pump; Create enables on rebuild
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
+    // Trips asks its dates (2026-12-06): Not yet makes it as the template is.
+    await tester.tap(find.text('Not yet'));
+    await tester.pumpAndSettle();
     final call = g.callsTo('create_planning_entry').single;
     expect(call['p_title'], 'Bali');
     expect(call['p_use_template'], isTrue);

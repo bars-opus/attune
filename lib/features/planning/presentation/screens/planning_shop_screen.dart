@@ -4,6 +4,7 @@
 // (it reads the plan the change signal refreshes). Items ticked on this
 // trip stay in place, struck through, so a slip can be unticked; what the
 // partner adds after the trip began says "New". Done shopping ends the trip.
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
@@ -166,7 +167,16 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
     final detail = ref.watch(planningEntryProvider(widget.args)).valueOrNull;
     final block = detail?.blocks.where((b) => b.id == widget.blockId).firstOrNull;
     if (detail == null || block == null) {
-      return Scaffold(appBar: CircleAppBar(), body: const Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        appBar: CircleAppBar(),
+        body: const Padding(
+          padding: Spacing.allMd,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: PlanningRowsCardSkeleton(rows: [0.5, 0.65, 0.4, 0.55, 0.45], label: 'Loading list'),
+          ),
+        ),
+      );
     }
     final me = ref.watch(planningCurrentUserIdProvider) ?? '';
     final partner =

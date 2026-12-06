@@ -211,11 +211,12 @@ BEGIN
       'CONTRACT VIOLATED: the invite notified the wrong user';
   END IF;
 
-  -- Named, not raw: "mirror" in a push is a database value on a lock
-  -- screen.
-  IF v_meta->>'body' NOT LIKE 'Mirror%' THEN
+  -- Neither raw nor named: game pushes never name the game on a lock
+  -- screen (20261214100500); the type rides in the data for the tap.
+  IF v_meta->>'body' IS DISTINCT FROM 'Open Attune to play.'
+     OR (v_meta->>'title') || ' ' || (v_meta->>'body') ~* 'mirror' THEN
     RAISE EXCEPTION
-      'CONTRACT VIOLATED: the push names the raw game_type (body: %)',
+      'CONTRACT VIOLATED: the invite push names the game (body: %)',
       v_meta->>'body';
   END IF;
 

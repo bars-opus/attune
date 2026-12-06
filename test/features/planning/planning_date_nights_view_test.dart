@@ -1,5 +1,7 @@
 // Planning workspace Round 7, Task 9: Date nights — the ideas card, Surprise
 // us, the past date nights log, and the ideas bank's limits.
+import 'dart:async';
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_category_screen.dart';
@@ -179,6 +181,24 @@ void main() {
     await _tapShown(tester, find.text('See ideas'));
     expect(find.byType(PlanningEntryScreen), findsOneWidget);
     expect(g.callsTo('get_planning_entry').last['p_id'], 'bank');
+  });
+
+  testWidgets('Surprise us picking: a skeleton of the idea, not a spinner', (tester) async {
+    final g = _gateway(hasMatches: true, surprises: [_idea('i1', 'Picnic in the park')]);
+    final pick = Completer<Map<String, dynamic>>();
+    g.handlers['surprise_planning_date'] = (_) => pick.future;
+    await _pump(tester, g);
+    final button = find.widgetWithText(AppButton, 'Surprise us');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(SchimmerSkeleton), findsWidgets);
+    pick.complete({'idea': _idea('i1', 'Picnic in the park')});
+    await tester.pumpAndSettle();
+    expect(find.text('Picnic in the park'), findsOneWidget);
   });
 
   testWidgets('Surprise us shows a match; Another skips it', (tester) async {

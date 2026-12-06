@@ -6,8 +6,10 @@ import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_progress_bar.dart';
+import 'package:attune/features/planning/presentation/widgets/progress_block_view.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/features/planning/domain/planning_money.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +44,8 @@ Map<String, dynamic> _checklistGoal({
     'started_on': _ymd(_today.subtract(Duration(days: startedDaysAgo))),
   },
 };
+
+final _list = fakeBlockJson(id: 'k1', sortKey: 'z', payload: {'title': 'Packing'});
 
 Map<String, dynamic> _moneyGoal({
   required int current,
@@ -106,9 +110,6 @@ Future<FakePlanningGateway> _open(
   return g;
 }
 
-PlanningProgressBar _bar(WidgetTester t) =>
-    t.widget<PlanningProgressBar>(find.byType(PlanningProgressBar));
-
 void main() {
   test('the server\'s pace inputs reach the goal', () {
     final p =
@@ -120,47 +121,40 @@ void main() {
     expect(p.startedOn, _today.subtract(const Duration(days: 10)));
   });
 
-  testWidgets('a few steps: one segment each', (t) async {
+  testWidgets('no bar at the top of a goal (owner 2026-12-06); the line says how far, with the percent for screen readers', (t) async {
     await _open(t, [_checklistGoal(done: 2, total: 5, dueIn: 30)]);
-    expect(_bar(t).segments, 5);
-    expect(_bar(t).fraction, 2 / 5);
+    expect(find.byType(PlanningProgressBar), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('2 of 5 done, 40 percent')), findsOneWidget);
   });
 
-  testWidgets('many steps: one smooth bar', (t) async {
-    await _open(t, [_checklistGoal(done: 4, total: 20, dueIn: 30)]);
-    expect(_bar(t).segments, isNull);
+  testWidgets('the line reads 2/5, the percent at the other end, larger and bold (owner 2026-12-06)', (t) async {
+    await _open(t, [_checklistGoal(done: 2, total: 5, dueIn: 30)]);
+    final count = find.text('2/5');
+    final pct = find.text('40%');
+    expect(count, findsOneWidget);
+    expect(pct, findsOneWidget);
+    expect(find.textContaining('of 5 done'), findsNothing);
+    expect(t.getCenter(pct).dy, moreOrLessEquals(t.getCenter(count).dy, epsilon: 4), reason: 'one line');
+    final body = find.byType(ProgressBlockView);
+    expect(t.getTopRight(body).dx - t.getTopRight(pct).dx, lessThan(2), reason: 'at the far end');
+    final style = t.widget<Text>(pct).style!;
+    final countStyle = DefaultTextStyle.of(t.element(count)).style.merge(t.widget<Text>(count).style);
+    expect(style.fontWeight, FontWeight.w700);
+    expect(style.color, Theme.of(t.element(pct)).colorScheme.primary, reason: 'the app primary');
+    expect(style.fontSize!, greaterThan(countStyle.fontSize!));
   });
 
-  testWidgets('a money goal: a smooth bar with quarter marks', (t) async {
+  testWidgets('a medium gap above the checklist note', (t) async {
+    await _open(t, [_checklistGoal(done: 2, total: 5, dueIn: 30), _list]);
+    final note = find.byType(SemanticContainerWidget);
+    final count = find.text('2/5');
+    expect(t.getTopLeft(note).dy - t.getBottomLeft(count).dy, greaterThanOrEqualTo(Spacing.md));
+  });
+
+  testWidgets('no bar on a money goal either', (t) async {
     await _open(t, [_moneyGoal(current: 40000, target: 100000, dueIn: 60)]);
-    expect(_bar(t).segments, isNull);
-    expect(_bar(t).milestones, isTrue);
+    expect(find.byType(PlanningProgressBar), findsNothing);
   });
-
-  testWidgets(
-    'the bar fills in when the goal shows; at once with reduce motion',
-    (t) async {
-      final g = _gateway([_checklistGoal(done: 3, total: 4, dueIn: 30)]);
-      await t.pumpWidget(planningTestApp(g, _screen));
-      await t.pump();
-      await t.pump(const Duration(milliseconds: 100));
-      final state = t.state<PlanningProgressBarState>(
-        find.byType(PlanningProgressBar),
-      );
-      expect(state.shown, inExclusiveRange(0, 0.75), reason: 'filling');
-      await t.pumpAndSettle();
-      expect(state.shown, 0.75);
-      await _open(t, [
-        _checklistGoal(done: 3, total: 4, dueIn: 30),
-      ], reduce: true);
-      expect(
-        t
-            .state<PlanningProgressBarState>(find.byType(PlanningProgressBar))
-            .shown,
-        0.75,
-      );
-    },
-  );
 
   group('the pace line', () {
     testWidgets('on track', (t) async {
@@ -258,7 +252,7 @@ void main() {
     final line = find.textContaining('On track', findRichText: true);
     expect(line, findsOneWidget);
     expect(find.ancestor(of: line, matching: find.byType(CardInkWell)), findsNothing, reason: 'outside the card');
-    final card = find.ancestor(of: find.byType(PlanningProgressBar), matching: find.byType(CardInkWell));
+    final card = find.ancestor(of: find.byType(ProgressBlockView), matching: find.byType(CardInkWell)).first;
     expect(t.getBottomLeft(line).dy, lessThanOrEqualTo(t.getTopLeft(card).dy), reason: 'above it');
     final text = t.widget<Text>(find.ancestor(of: line, matching: find.byType(Text)).first);
     expect(text.style?.fontSize, Theme.of(t.element(line)).textTheme.bodyMedium?.fontSize);
@@ -269,7 +263,7 @@ void main() {
   testWidgets('a medium gap before By, and a divider under it', (t) async {
     await _open(t, [_targetDate, _checklistGoal(done: 2, total: 5, dueIn: 30)]);
     final by = find.widgetWithText(InfoRowWidget, 'By: Target date');
-    final count = find.textContaining('of 5 done');
+    final count = find.text('2/5');
     expect(t.getTopLeft(by).dy - t.getBottomLeft(count).dy, greaterThanOrEqualTo(Spacing.md));
     expect(t.widget<InfoRowWidget>(by).showDivider,
       isTrue,

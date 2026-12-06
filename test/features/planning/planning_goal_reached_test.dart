@@ -153,8 +153,8 @@ void main() {
         'amount_minor': 1,
       };
     };
-    await t.ensureVisible(find.text('Add to it'));
-    await t.tap(find.text('Add to it'));
+    await t.ensureVisible(find.byKey(const ValueKey('goal-add')));
+    await t.tap(find.byKey(const ValueKey('goal-add')));
     await t.pumpAndSettle();
     await t.enterText(
       find

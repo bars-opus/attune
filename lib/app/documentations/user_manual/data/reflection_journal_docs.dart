@@ -171,7 +171,7 @@ class ReflectionJournalDocs implements DocumentationModule {
             id: 'journal_saving_search',
             title: 'Saving and search',
             content:
-                'Your writing is kept on this phone, locked, until it reaches your journal. If you\'re offline, "Not saved yet" shows at the top; it saves by itself when you\'re back. If you changed the same part on another device, you\'ll be asked which to keep the next time you open the entry. Search your entries from the top of the Entries tab (it needs a connection). Nothing you write is ever shared.',
+                'Your writing is kept on this phone, locked, until it reaches your journal. If you\'re offline, "Not saved yet" shows at the top; it saves by itself when you\'re back. If you changed the same part on another device, you\'ll be asked which to keep the next time you open the entry. To search your entries, tap the search circle at the top right, beside help: the bar at the top becomes the search field and the results fill the page (it needs a connection). Opening a result and coming back keeps your search. Cancel, or going back, closes it. Nothing you write is ever shared.',
             type: ManualContentType.text,
           ),
       ],

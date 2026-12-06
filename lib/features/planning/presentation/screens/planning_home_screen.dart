@@ -32,6 +32,7 @@ import '../planning_ui.dart';
 import '../widgets/category_editor_sheet.dart';
 import '../widgets/planning_skeletons.dart';
 import '../widgets/planning_recent.dart';
+import '../widgets/planning_search.dart';
 import '../widgets/planning_todos_card.dart';
 import 'planning_category_screen.dart';
 import 'planning_entry_screen.dart';
@@ -67,6 +68,48 @@ class PlanningHomeScreen extends ConsumerStatefulWidget {
 
 class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
   bool _showHidden = false;
+
+  /// Search (owner 2026-12-06), as the personal journal's: the search
+  /// circle turns the app bar into the field and the page into results.
+  bool _searching = false;
+  final _search = TextEditingController();
+  String _query = '';
+
+  /// Bumped to search again at once: the Search key, back from a plan.
+  int _runNow = 0;
+
+  void _openSearch() => setState(() => _searching = true);
+
+  void _closeSearch() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _search.clear();
+    setState(() {
+      _searching = false;
+      _query = '';
+    });
+  }
+
+  Future<void> _openHit(PlanningRecentEntry recent) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Navigator.of(context).push(
+      planningRoute(
+        PlanningEntryScreen(
+          relationshipId: widget.relationshipId,
+          entryId: recent.entry.id,
+          categoryId: recent.categoryId,
+          categoryName: recent.categoryName,
+        ),
+      ),
+    );
+    // The plan may have changed: the same search, run again.
+    if (mounted && _searching) setState(() => _runNow++);
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   /// The order just asked for (a drag, or Move up/down), shown until the
   /// server's list comes back, so a dropped category never snaps back to
@@ -536,13 +579,33 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
       );
     }
 
-    return Scaffold(
+    final ready = gate != _SetupGate.loading && gate != _SetupGate.failed;
+    final searching = _searching && ready;
+    return PopScope(
+      // Back (gesture, button) closes search first, then the journal.
+      canPop: !searching,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _searching) _closeSearch();
+      },
+      child: Scaffold(
       appBar: CircleAppBar(
         centerTitle: false,
+        automaticallyImplyLeading: !searching,
         backgroundColor: Colors.transparent,
-        // The couple's journal, by their chosen name ("Couples journal"
-        // until they choose one).
-        title: Text(
+        // Searching, the bar is the field (as in the personal journal).
+        // Otherwise the couple's journal, by their chosen name ("Couples
+        // journal" until they choose one).
+        title: searching
+            ? PlanningSearchField(
+                controller: _search,
+                onChanged: (q) => setState(() => _query = q),
+                onSubmitted: (q) => setState(() {
+                  _query = q;
+                  _runNow++;
+                }),
+                onCancel: _closeSearch,
+              )
+            : Text(
           coupleJournalTitle(
             ref.watch(coupleNameProvider(widget.relationshipId)).valueOrNull,
           ),
@@ -552,7 +615,13 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           ),
         ),
 
-        actions: [
+        actions: searching ? null : [
+          if (ready)
+            CircleIconButton(
+              icon: Icons.search_rounded,
+              tooltip: 'Search plans',
+              onPressed: _openSearch,
+            ),
           CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'About the couples journal',
@@ -573,7 +642,13 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           ? const PlanningEntriesSkeleton(label: 'Loading categories')
           : gate == _SetupGate.failed
           ? PlanningErrorState(error: _setupGateError(), onRetry: _refresh)
-          : TabsWithContent(
+          : Stack(fit: StackFit.expand, children: [
+        // Kept, not rebuilt: Cancel comes back to the same tab and scroll.
+        Offstage(
+          offstage: searching,
+          child: TickerMode(
+            enabled: !searching,
+            child: TabsWithContent(
         tabs: [
           AppTabItem(
             label: 'Planning',
@@ -601,6 +676,27 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
         // Switching back to a tab shows it as it was (no reload); its data
         // keeps refreshing from change signals while it's hidden.
         keepTabsAlive: true,
+      ),
+          ),
+        ),
+        if (searching)
+          Positioned.fill(
+            // A tap outside the field puts the keyboard away.
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              excludeFromSemantics: true,
+              onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+              child: _query.trim().isEmpty
+                  ? const PlanningSearchPrompt()
+                  : PlanningSearchResults(
+                      relationshipId: widget.relationshipId,
+                      query: _query,
+                      runNow: _runNow,
+                      onOpen: _openHit,
+                    ),
+            ),
+          ),
+      ]),
       ),
     );
   }

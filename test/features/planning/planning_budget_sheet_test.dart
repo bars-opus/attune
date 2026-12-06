@@ -8,7 +8,6 @@ import 'package:attune/features/planning/presentation/screens/planning_entry_scr
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:attune/features/planning/presentation/widgets/planning_progress_bar.dart';
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 import '../../helpers/tap_in_reach.dart';
@@ -96,28 +95,5 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ArcGauge), findsNothing);
     expect(find.textContaining('No budget set'), findsOneWidget);
-  });
-
-  testWidgets("the progress block's bar uses the same light primary track", (tester) async {
-    await tester.pumpWidget(planningTestApp(
-        FakePlanningGateway({
-          'get_planning_entry': (_) => fakeEntryDetailJson(blocks: [
-                {
-                  ...fakeBlockJson(id: 'p', type: 'progress', payload: {'title': 'Savings', 'mode': 'numeric', 'unit': 'count'}),
-                  'target_minor': 10,
-                  'computed': {'mode': 'numeric', 'current': 4},
-                },
-              ]),
-        }),
-        _screen));
-    await tester.pumpAndSettle();
-    // The goal bar (PlanningProgressBar): the track is the same light primary.
-    final bar = find.byType(PlanningProgressBar);
-    final scheme = Theme.of(tester.element(bar)).colorScheme;
-    final colours = [
-      for (final e in find.descendant(of: bar, matching: find.byType(ColoredBox)).evaluate()) (e.widget as ColoredBox).color,
-    ];
-    expect(colours, contains(scheme.primary.withValues(alpha: 0.18)));
-    expect(colours, contains(scheme.primary));
   });
 }

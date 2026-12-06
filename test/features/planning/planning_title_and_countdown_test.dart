@@ -1,12 +1,11 @@
 // A category's screen names it with its icon; a countdown reads like the
-// couple's days-together count: a big number, "days" over "to go".
-import 'package:attune/core/widgets/animated_rolling_counter.dart';
-import 'package:attune/core/widgets/app_days_count.dart';
+// countdown is a panel whose chip says where it stands.
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_category_screen.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/countdown_block_view.dart';
+import 'package:attune/features/planning/presentation/widgets/countdown_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -90,28 +89,16 @@ void main() {
     expect(t.widget<AppBar>(find.byType(AppBar)).backgroundColor, Colors.transparent);
   });
 
-  testWidgets('a countdown: the number big, "days" over "to go", rolling in', (
-    t,
-  ) async {
+  // The panel (owner 2026-12-06): its chip says where it stands.
+  testWidgets('a countdown: its chip says the days to go', (t) async {
     await _openCountdown(t, 232);
-    expect(find.byType(AppDaysCount), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(AppDaysCount),
-        matching: find.byType(AnimatedRollingCounter),
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('232'), findsOneWidget);
-    expect(find.text('days'), findsOneWidget);
-    expect(find.text('to go'), findsOneWidget);
+    expect(find.byType(PlanningCountdownPanel), findsOneWidget);
+    expect(find.descendant(of: find.byType(PlanningCountdownPanel), matching: find.text('232 days to go')), findsOneWidget);
   });
 
-  testWidgets('one day: "day", not "days"', (t) async {
+  testWidgets('one day: Tomorrow', (t) async {
     await _openCountdown(t, 1);
-    expect(find.text('1'), findsOneWidget);
-    expect(find.text('day'), findsOneWidget);
-    expect(find.text('to go'), findsOneWidget);
+    expect(find.descendant(of: find.byType(PlanningCountdownPanel), matching: find.text('Tomorrow')), findsOneWidget);
   });
 
   testWidgets('on the day: Today', (t) async {
@@ -124,12 +111,10 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('to go'), findsNothing);
   });
 
   testWidgets('after the day: days ago', (t) async {
     await _openCountdown(t, -3);
-    expect(find.text('3'), findsOneWidget);
-    expect(find.text('ago'), findsOneWidget);
+    expect(find.descendant(of: find.byType(PlanningCountdownPanel), matching: find.text('3 days ago')), findsOneWidget);
   });
 }

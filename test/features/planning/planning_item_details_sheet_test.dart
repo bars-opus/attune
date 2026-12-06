@@ -2,6 +2,10 @@
 // (lib/features/planning/presentation/widgets/planning_item_details_sheet.dart).
 import 'package:attune/core/ui/glass/glass.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
+import 'package:attune/core/widgets/form_section_card.dart';
+import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/planning_item_details.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_item_details_sheet.dart';
@@ -141,13 +145,13 @@ void main() {
     await tester.tap(find.text('Kofi').first);
     await tester.pumpAndSettle();
     await _pick(tester, 'Repeat', 'Every week');
-    await _pick(tester, 'Reminder', 'On the day at…');
+    await _pick(tester, 'Reminder', 'On the day, at a set time');
     final step = find.widgetWithText(TextField, 'Add a step');
     await tester.ensureVisible(step);
     await tester.enterText(step, 'Check the date');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    final notes = find.widgetWithText(AppTextFormField, 'Notes');
+    final notes = find.widgetWithText(TextField, 'Anything worth remembering');
     await tester.ensureVisible(notes);
     await tester.enterText(notes, 'The blue carton');
     await _save(tester);
@@ -186,7 +190,7 @@ void main() {
   ) async {
     final results = await _open(tester, _item());
     await _pick(tester, 'Repeat', 'Every week');
-    expect(find.text('No date yet, so it starts today.'), findsOneWidget);
+    expect(find.text('No due date yet, so it starts today.'), findsOneWidget);
     await _save(tester);
     expect(results.single!.dueDate, DateUtils.dateOnly(DateTime.now()));
   });
@@ -199,7 +203,7 @@ void main() {
       await tester.ensureVisible(ask);
       await tester.tap(ask);
       await tester.pumpAndSettle();
-      expect(find.text('Kofi will be asked'), findsOneWidget);
+      expect(find.text('Kofi will be asked when you save'), findsOneWidget);
       expect(find.text('Ask Kofi'), findsNothing);
       await _save(tester);
       expect(results.single!.askPartner, isTrue);
@@ -239,7 +243,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text("Who's on it"), findsOneWidget);
-    expect(find.text('No due date'), findsOneWidget);
+    expect(find.text('Add a due date'), findsOneWidget);
     for (final gone in [
       'Quantity',
       'Unit',
@@ -268,6 +272,8 @@ void main() {
     await tester.tap(find.widgetWithText(AppTextFormField, 'Item'));
     await tester.pump();
     expect(tester.testTextInput.isVisible, isTrue);
+    await tester.ensureVisible(find.text("Who's on it"));
+    await tester.pumpAndSettle();
     await tester.tap(find.text("Who's on it"));
     await tester.pumpAndSettle();
     expect(tester.testTextInput.isVisible, isFalse);
@@ -342,12 +348,13 @@ void main() {
         },
       ),
     );
+    // The item's card first (on screen before scrolling down to When).
+    expect(find.bySemanticsLabel(RegExp('^Important')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Quantity')), findsWidgets);
     final monday = find.bySemanticsLabel('Monday, selected');
     await tester.ensureVisible(monday);
     expect(monday, findsOneWidget);
     expect(find.bySemanticsLabel('Tuesday'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('^Important')), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('^Quantity')), findsWidgets);
     handle.dispose();
   });
 
@@ -360,5 +367,104 @@ void main() {
       scrollable: _inSheet(find.byType(Scrollable)).first,
     );
     expect(footer, findsOneWidget);
+  });
+
+  testWidgets('related fields sit together on flat cards, each saying how it works', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await _open(tester, _item());
+    Finder card(String title) => find.ancestor(of: find.text(title), matching: find.byType(FormSectionCard));
+    Finder inCard(String title, Finder f) => find.descendant(of: card(title), matching: f);
+    // The item: what it is, how much, and Important.
+    expect(inCard('The item', find.widgetWithText(AppTextFormField, 'Item')), findsOneWidget);
+    expect(inCard('The item', find.text('Quantity')), findsOneWidget);
+    expect(inCard('The item', find.text('Important')), findsOneWidget);
+    // Where it goes in the list.
+    expect(inCard('Where it goes', find.widgetWithText(AppTextFormField, 'Section (optional)')), findsOneWidget);
+    // Who: the choice, Ask, and what each means, by name.
+    expect(inCard("Who's on it", find.text('Ask Kofi')), findsOneWidget);
+    expect(inCard("Who's on it", find.textContaining('Ask Kofi sends it to Kofi to accept or decline')), findsOneWidget);
+    // When: the due date, Repeat and the reminder together.
+    expect(inCard('When', find.text('Add a due date')), findsOneWidget);
+    expect(inCard('When', find.text('Repeat')), findsOneWidget);
+    expect(inCard('When', find.text('Reminder')), findsOneWidget);
+    expect(inCard('When', find.textContaining('Add a due date to get a reminder')), findsOneWidget);
+    expect(inCard('Steps', find.widgetWithText(TextField, 'Add a step')), findsOneWidget);
+    expect(inCard('Notes', find.widgetWithText(TextField, 'Anything worth remembering')), findsOneWidget);
+    // Flat: grouped, not floating.
+    for (final c in tester.widgetList<Card>(find.descendant(of: find.byType(FormSectionCard), matching: find.byType(Card)))) {
+      expect(c.elevation, 0);
+    }
+    // Save is the round pill, as every Done.
+    expect(_inSheet(find.widgetWithText(PillTextButton, 'Save')), findsOneWidget);
+  });
+
+  testWidgets('Quantity and Unit sit on one line: same label row, same box', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await _open(tester, _item());
+    Finder box(String label) => find.descendant(
+      of: find.widgetWithText(AppTextFormField, label),
+      // The drawn box (border and fill), not just the text inside it.
+      matching: find.byType(InputDecorator),
+    );
+    expect(tester.getTopLeft(find.text('Quantity')).dy, tester.getTopLeft(find.text('Unit')).dy);
+    expect(tester.getTopLeft(box('Quantity')).dy, tester.getTopLeft(box('Unit')).dy);
+    expect(tester.getSize(box('Quantity')).height, tester.getSize(box('Unit')).height);
+    // Still the app's select: it opens the glass menu and picks.
+    await _pick(tester, 'Unit', 'kg');
+    expect(find.descendant(of: box('Unit'), matching: find.text('kg')), findsOneWidget);
+  });
+
+  testWidgets('room to breathe: a gap under Save, one-line who choices, When spaced out', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await _open(tester, _item(), coupleName: 'The very long couple name');
+    // A small gap between the header (Save) and the first card.
+    final header = tester.getRect(find.byType(BottomSheetHeader));
+    final firstCard = tester.getRect(find.byType(FormSectionCard).first);
+    expect(firstCard.top - header.bottom, greaterThanOrEqualTo(8));
+    // Each who choice stays on one line, cut with an ellipsis.
+    for (final w in ['Me', 'Kofi', 'The very long couple name']) {
+      final t = tester.widget<Text>(find.descendant(of: find.byType(SegmentedButton<String>), matching: find.text(w)));
+      expect(t.maxLines, 1, reason: w);
+      expect(t.overflow, TextOverflow.ellipsis, reason: w);
+    }
+    // When: space between its heading row and the date, and between each choice.
+    final when = find.ancestor(of: find.text('When'), matching: find.byType(FormSectionCard));
+    final heading = tester.getRect(find.descendant(of: when, matching: find.byType(InfoRowWidget)).first);
+    final due = tester.getRect(find.ancestor(of: find.text('Add a due date'), matching: find.byType(InfoRowWidget)).first);
+    Rect select(String label) => tester.getRect(find.ancestor(of: find.text(label), matching: find.byWidgetPredicate((w) => w is GlassSelect)).first);
+    expect(due.top - heading.bottom, greaterThanOrEqualTo(12));
+    expect(select('Repeat').top - due.bottom, greaterThanOrEqualTo(16));
+    expect(select('Reminder').top - select('Repeat').bottom, greaterThanOrEqualTo(16));
+  });
+
+  testWidgets('a gap under Repeat before Take turns, and under Reminder before its time', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await _open(
+      tester,
+      _item(
+        due: '2026-12-10',
+        assignedTo: 'u-a',
+        extra: {
+          'repeat_rule': {'freq': 'weekly'},
+          'reminder': 'day_of',
+          'reminder_time': '20:15',
+        },
+      ),
+    );
+    Rect select(String label) => tester.getRect(find.ancestor(of: find.text(label), matching: find.byWidgetPredicate((w) => w is GlassSelect)).first);
+    final turns = find.byKey(const ValueKey('planning-item-take-turns'));
+    await tester.ensureVisible(turns);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(turns).top - select('Repeat').bottom, greaterThanOrEqualTo(8));
+    final time = find.ancestor(of: find.textContaining('Remind at '), matching: find.byType(InfoRowWidget)).first;
+    expect(tester.getRect(time).top - select('Reminder').bottom, greaterThanOrEqualTo(8));
   });
 }

@@ -138,7 +138,7 @@ void main() {
     'the sheet: Save needs a line and a feeling; a pasted newline is dropped',
     (t) async {
       final g = await _open(t, () => [_goal(on: true)]);
-      await t.ensureVisible(find.text('Add'));
+      await t.ensureVisible(find.widgetWithText(TextButton, 'Add').first);
       await t.tap(find.widgetWithText(TextButton, 'Add').first);
       await t.pumpAndSettle();
       expect(find.text(_prompt), findsWidgets);

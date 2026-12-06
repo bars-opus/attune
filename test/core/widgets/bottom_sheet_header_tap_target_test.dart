@@ -1,6 +1,7 @@
 // Spec 5 (R5-13, plan review I5): the sheet header's action is a 44 x 44 dp
 // target (WCAG 2.5.8 / platform guidance) without making the header taller.
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,14 +14,21 @@ void main() {
     await t.pumpWidget(ScreenUtilInit(
       designSize: const Size(390, 844),
       builder: (_, __) => const MaterialApp(
-        home: Scaffold(body: Column(children: [BottomSheetHeader(title: 'Plan')])),
+        home: Scaffold(body: Column(children: [
+          BottomSheetHeader(title: 'Plan'),
+          BottomSheetHeader(title: 'Plan', actionLabel: 'Save'),
+        ])),
       ),
     ));
-    final button = t.getSize(find.byType(TextButton));
-    final header = t.getSize(find.byType(BottomSheetHeader));
-    expect(button.height, greaterThanOrEqualTo(44));
-    expect(button.width, greaterThanOrEqualTo(44));
-    expect(header.height, lessThanOrEqualTo(kHeaderHeight));
+    // Every action is the round pill (owner 2026-12-06), Save too.
+    expect(find.byType(PillTextButton), findsNWidgets(2));
+    for (final button in t.widgetList(find.byType(PillTextButton)).map((w) => t.getSize(find.byWidget(w)))) {
+      expect(button.height, greaterThanOrEqualTo(44));
+      expect(button.width, greaterThanOrEqualTo(44));
+    }
+    for (final header in t.widgetList(find.byType(BottomSheetHeader))) {
+      expect(t.getSize(find.byWidget(header)).height, lessThanOrEqualTo(kHeaderHeight));
+    }
   });
 
   testWidgets('a wider phone: no taller than before (final review M-7)', (t) async {

@@ -180,10 +180,11 @@ class GamesDocs implements DocumentationModule {
           numberPrefix: '1',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'When it becomes your move: "Your move", with the game\'s name and "is waiting for you."',
-            'When your partner joins a game you started: "Your partner has joined." In Snakes and Ladders whoever joins rolls first, so you hear "Your move" after their roll instead.',
-            'When your partner finishes a game: "Your game has finished."',
-            'In This or That, when your partner sends you a reminder: "Your move" and "This or That is waiting for you."',
+            'When it becomes your move: "Your move" and "A game is waiting for you."',
+            'When your partner invites you: "A game is waiting".',
+            'When your partner joins a game you started: "Game started" and "Your partner has joined." In Snakes and Ladders whoever joins rolls first, so you hear "Your move" after their roll instead.',
+            'When your partner finishes a game: "Game finished".',
+            'In This or That, when your partner sends you a reminder: "Your move" and "A game is waiting for you."',
           ],
         ),
         ManualContent(
@@ -198,7 +199,7 @@ class GamesDocs implements DocumentationModule {
           id: 'games_push_private',
           title: '',
           content:
-              'A game\'s notification says the game\'s name and one short line: that it\'s your move, that your partner has joined, or that the game has finished. It never says what anyone answered, picked or rolled, and never names the game\'s tone.',
+              'A game\'s notification never names the game, so anyone who sees your lock screen can\'t tell what you\'re playing. It says one short line: that a game is waiting, that it\'s your move, that your partner has joined, or that the game has finished. It never says what anyone answered, picked or rolled. Inside Attune, the game\'s name shows as usual.',
           type: ManualContentType.important,
         ),
         ManualContent(

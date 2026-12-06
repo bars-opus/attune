@@ -1,10 +1,7 @@
 import 'package:attune/app/theme/design_tokens.dart';
-import 'package:attune/core/widgets/buttons/app_text_button.dart';
 import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-const double _minTap = 44;
 
 /// Half of what the 44 dp target adds over the label's own height.
 const double _tapSlack = 10;
@@ -18,18 +15,17 @@ class BottomSheetHeader extends StatelessWidget {
   /// The button's word: "Done" by default. A sheet whose button saves what
   /// was entered says "Save", so people know to tap it.
   final String actionLabel;
+
+  /// False for a sheet that closes when something is chosen (a list of
+  /// choices): no button, the header keeps its height.
+  final bool showAction;
   const BottomSheetHeader({
     super.key,
     required this.title,
     this.onPressed,
     this.actionLabel = 'Done',
-    this.pillAction = false,
+    this.showAction = true,
   });
-
-  /// The action as a white pill with a soft shadow, as the sign-in flow's
-  /// round back button (owner 2026-11-28). Off: the plain text button every
-  /// other sheet keeps.
-  final bool pillAction;
 
   @override
   Widget build(BuildContext context) {
@@ -53,17 +49,15 @@ class BottomSheetHeader extends StatelessWidget {
               ),
             ),
           ),
-          if (pillAction)
+          // Every action (Done, Save…) is the white pill with a soft shadow,
+          // as the round back button (owner 2026-12-06); 44 dp at least.
+          if (showAction)
             PillTextButton(
               label: actionLabel,
               onPressed: onPressed ?? () => Navigator.pop(context),
             )
           else
-            AppTextButton(
-              text: actionLabel,
-              onPressed: onPressed,
-              minimumSize: const Size(_minTap, _minTap),
-            ),
+            const SizedBox(height: 44),
         ],
       ),
     );

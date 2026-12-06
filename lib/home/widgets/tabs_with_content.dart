@@ -1,4 +1,5 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 
 /// Complete Tabs with Content Switcher
 /// Complete Tabs with Content Switcher - Now with NestedScrollView option
@@ -238,8 +239,9 @@ class _TabsWithContentState extends State<TabsWithContent>
                         widget.onClosePressed ?? () => Navigator.pop(context),
                   ),
                 if (widget.appBartext != null || widget.appBarOnPressed != null)
-                  AppTextButton(
-                    text: widget.appBartext ?? 'Done',
+                  // The round white pill, as every Done (owner 2026-12-06).
+                  PillTextButton(
+                    label: widget.appBartext ?? 'Done',
                     onPressed: widget.appBarOnPressed,
                   ),
               ],

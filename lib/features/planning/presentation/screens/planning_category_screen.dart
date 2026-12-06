@@ -25,6 +25,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../data/planning_models.dart';
 import '../../domain/code_point_limit.dart';
+import '../../domain/planning_starter_questions.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
@@ -32,6 +33,7 @@ import '../widgets/category_editor_sheet.dart';
 import '../widgets/date_surprise_sheet.dart';
 import '../widgets/planning_entry_actions.dart';
 import '../widgets/planning_skeletons.dart';
+import '../widgets/planning_starter_question_step.dart';
 import 'planning_entry_screen.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
@@ -112,12 +114,16 @@ class _PlanningCategoryScreenState
   }
 
   Future<void> _newEntry() async {
+    // One currency for the question's amounts and the plan.
+    final currency = planningDeviceCurrency();
     final draft =
-        await BottomSheetUtils.showDocumentationBottomSheet<({String title, bool useTemplate})>(
+        await BottomSheetUtils.showDocumentationBottomSheet<
+          ({String title, bool useTemplate, Map<String, dynamic>? answers})
+        >(
           context: context,
           // Neutral, so the title field stands out against it.
           backgroundColor: Theme.of(context).colorScheme.neutral,
-          widget: const _NewEntrySheet(),
+          widget: _NewEntrySheet(templateKey: _category.templateKey, currency: currency),
         );
     if (draft == null || !mounted) return;
     try {
@@ -128,7 +134,8 @@ class _PlanningCategoryScreenState
             categoryId: _category.id,
             title: draft.title,
             useTemplate: draft.useTemplate,
-            currency: planningDeviceCurrency(),
+            currency: currency,
+            answers: draft.answers,
           );
       ref.invalidate(planningEntriesProvider(_open));
       if (mounted) _openEntry(detail.entry.id);
@@ -359,7 +366,7 @@ class _PlanningCategoryScreenState
                       const SliverToBoxAdapter(
                         child: Padding(
                         padding: Spacing.allMd,
-                        child: Center(child: CircularProgressIndicator()),
+                        child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
                       ),
                       ),
                     if (s.loadMoreFailed)
@@ -553,7 +560,12 @@ class _EntryTile extends ConsumerWidget {
 }
 
 class _NewEntrySheet extends StatefulWidget {
-  const _NewEntrySheet();
+  const _NewEntrySheet({required this.templateKey, required this.currency});
+
+  /// Picks the question asked after Save with Use template on (owner
+  /// 2026-12-06); none for a category without one.
+  final String? templateKey;
+  final String currency;
 
   @override
   State<_NewEntrySheet> createState() => _NewEntrySheetState();
@@ -566,6 +578,9 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
 
   /// Set once Save is tapped with no title, so the field says so.
   bool _tried = false;
+
+  /// The template's question, shown after Save (null: the title step).
+  PlanningStarterQuestion? _asking;
 
   @override
   void dispose() {
@@ -583,14 +598,34 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
       setState(() => _tried = true);
       return;
     }
-    popPlanningSheet(context, (title: title, useTemplate: _useTemplate));
+    final question = _useTemplate ? planningStarterQuestion(widget.templateKey) : null;
+    if (question != null) {
+      FocusScope.of(context).unfocus();
+      setState(() => _asking = question);
+      return;
+    }
+    popPlanningSheet(context, (title: title, useTemplate: _useTemplate, answers: null));
   }
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) {
+    final asking = _asking;
+    if (asking != null) {
+      return PlanningStarterQuestionStep(
+        question: asking,
+        currency: widget.currency,
+        onBack: () => setState(() => _asking = null),
+        onDone: (answers) =>
+            popPlanningSheet(context, (title: _title.text.trim(), useTemplate: true, answers: answers)),
+      );
+    }
+    return _titleStep(context);
+  }
+
+  Widget _titleStep(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      BottomSheetHeader(title: 'New plan', actionLabel: 'Save', onPressed: _save, pillAction: true),
+      BottomSheetHeader(title: 'New plan', actionLabel: 'Save', onPressed: _save),
       AppTextFormField(
         controller: _title,
         dictation: true,
@@ -840,7 +875,7 @@ class _DateLogScreen extends ConsumerWidget {
                 );
                 return const Padding(
                   padding: Spacing.allMd,
-                  child: Center(child: CircularProgressIndicator()),
+                  child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
                 );
               }
               final r = s.rows[i];

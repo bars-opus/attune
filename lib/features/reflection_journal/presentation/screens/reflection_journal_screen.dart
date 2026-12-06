@@ -49,6 +49,36 @@ class _ReflectionJournalScreenState
   /// the same visit (deleting the last entry, an Undo).
   String? _settledFor;
 
+  /// journal_offline_search: search mode. The app bar becomes the field and
+  /// the results take the whole page; the tabs wait underneath, as they
+  /// were, until Cancel or back.
+  bool _searching = false;
+  final _search = TextEditingController();
+  String _query = '';
+
+  /// Bumped to search again at once (the Search key, back from an entry).
+  int _runNow = 0;
+
+  void _openSearch() => setState(() => _searching = true);
+
+  void _closeSearch() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _search.clear();
+    setState(() {
+      _searching = false;
+      _query = '';
+    });
+  }
+
+  Future<void> _openHit(String id) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await context.pushNamed('journalEntry', extra: JournalEntryArgs(entryId: id));
+    if (!mounted) return;
+    await ref.read(journalListProvider.notifier).refresh();
+    // The entry may have changed: the same search, run again.
+    if (mounted && _searching) setState(() => _runNow++);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -67,6 +97,7 @@ class _ReflectionJournalScreenState
   @override
   void dispose() {
     _tabController.dispose();
+    _search.dispose();
     super.dispose();
   }
 
@@ -109,16 +140,37 @@ class _ReflectionJournalScreenState
       ),
     ];
 
-    return _crossFade(Scaffold(
+    final searchOn = ref.watch(journalOfflineSearchOnProvider);
+    final searching = searchOn && _searching;
+
+    return _crossFade(PopScope(
       key: const ValueKey('journal'),
+      // Back (gesture, button) closes search first, then the journal.
+      canPop: !searching,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _searching) _closeSearch();
+      },
+      child: Scaffold(
       backgroundColor: colorScheme.neutral,
       appBar: CircleAppBar(
         centerTitle: false,
-        automaticallyImplyLeading: true,
+        automaticallyImplyLeading: !searching,
         backgroundColor: Colors.transparent,
-        // One line whatever the phone: it shrinks a little between the two
-        // circles rather than lose its end.
-        title: FittedBox(
+        // Searching, the bar is the field (as in Notes, Keep, Mail): the
+        // title, back and the circles step aside for it.
+        title: searching
+            ? JournalSearchField(
+                controller: _search,
+                onChanged: (q) => setState(() => _query = q),
+                onSubmitted: (q) => setState(() {
+                  _query = q;
+                  _runNow++;
+                }),
+                onCancel: _closeSearch,
+              )
+            // One line whatever the phone: it shrinks a little between the
+            // two circles rather than lose its end.
+            : FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
             'Personal reflection journal',
@@ -128,7 +180,15 @@ class _ReflectionJournalScreenState
             ),
           ),
         ),
-        actions: [
+        actions: searching ? null : [
+          // journal_offline_search: search sits behind this circle, beside
+          // help.
+          if (searchOn)
+            CircleIconButton(
+              icon: Icons.search_rounded,
+              tooltip: 'Search entries',
+              onPressed: _openSearch,
+            ),
           CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'Journal help',
@@ -145,15 +205,36 @@ class _ReflectionJournalScreenState
           ),
         ],
       ),
-      body: TabsWithContent(
-        tabs: tabs,
-        initialIndex: 0,
-        scrollable: false,
-        showContent: true,
-      ),
+      body: Stack(fit: StackFit.expand, children: [
+        // Kept, not rebuilt: Cancel comes back to the same tab and scroll.
+        Offstage(
+          offstage: searching,
+          child: TickerMode(
+            enabled: !searching,
+            child: TabsWithContent(
+              tabs: tabs,
+              initialIndex: 0,
+              scrollable: false,
+              showContent: true,
+            ),
+          ),
+        ),
+        if (searching)
+          Positioned.fill(
+            // A tap outside the field puts the keyboard away.
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              excludeFromSemantics: true,
+              onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+              child: _query.trim().isEmpty
+                  ? const JournalSearchPrompt()
+                  : JournalSearchResults(query: _query, runNow: _runNow, onOpen: _openHit),
+            ),
+          ),
+      ]),
       // Fix round 1 (M-2): no new entry until it is known whether the
-      // first-run question comes first.
-      floatingActionButton: firstRun == null ? null : Tooltip(
+      // first-run question comes first. Not while searching.
+      floatingActionButton: firstRun == null || searching ? null : Tooltip(
         message: 'New entry',
         child: AppFab(
           icon: Icons.edit_outlined,
@@ -161,7 +242,7 @@ class _ReflectionJournalScreenState
           onPressed: () => openNewJournalEntry(context, ref),
         ),
       ),
-    ));
+    )));
   }
 
   /// The purpose question and the journal cross-fade into each other
@@ -220,28 +301,8 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
   /// rather than the whole tab swapping at once.
   bool _hadEntries = false;
 
-  /// journal_offline_search: what is typed in the search field.
-  final _search = TextEditingController();
-  String _query = '';
-
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
-    // A tap outside the search field puts the keyboard away.
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      excludeFromSemantics: true,
-      onTap: () => FocusScope.of(context).unfocus(),
-      child: _body(context),
-    );
-  }
-
-  Widget _body(BuildContext context) {
     final async = ref.watch(journalListProvider);
     return async.when(
       // Spec 1 W9c (D8, batch-8 re-review N-1): a reload is an account
@@ -415,17 +476,7 @@ class _EntriesTabState extends ConsumerState<_EntriesTab> {
           ),
           ),
         );
-        if (!ref.watch(journalOfflineSearchOnProvider)) return list;
-        // While a search is typed its results take the list's place;
-        // clearing it brings the list back.
-        return Column(children: [
-          JournalSearchField(controller: _search, onChanged: (q) => setState(() => _query = q)),
-          Expanded(
-            child: _query.trim().isEmpty
-                ? list
-                : JournalSearchResults(query: _query, onOpen: open),
-          ),
-        ]);
+        return list;
       },
     );
   }
@@ -439,7 +490,13 @@ class _PatternsTab extends ConsumerWidget {
     final patternsAsync = ref.watch(journalPatternsProvider);
     final textTheme = Theme.of(context).textTheme;
     return patternsAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Padding(
+        padding: Spacing.allMd,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: PlanningRowsCardSkeleton(rows: [0.7, 0.5, 0.6], label: 'Loading patterns'),
+        ),
+      ),
       error: (error, stack) {
         debugPrint('reflection_journal error: $error');
         return const Center(

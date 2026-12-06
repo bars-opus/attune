@@ -97,6 +97,13 @@ class CouplesJournalDocs implements DocumentationModule {
           content:
               'A dot on a plan means your partner added or changed it since you last opened it. Its category shows a dot too, and so does the journal in Conversations. Open the plan and the dots go.',
         ),
+        ManualContent(
+          id: 'couples_journal_search',
+          title: 'Search your plans',
+          numberPrefix: '3',
+          content:
+              'To find a plan, tap the search circle at the top right, beside help: the bar at the top becomes the search field and the plans that match fill the page, newest first. It looks in titles, notes and list items, and needs a connection. A gift your partner claimed or a private idea is never searched. Opening a plan and coming back keeps your search; Cancel, or going back, closes it.',
+        ),
       ],
     ),
     ManualSection(

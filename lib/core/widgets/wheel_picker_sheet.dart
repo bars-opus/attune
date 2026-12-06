@@ -122,7 +122,6 @@ class _WheelPickerSheetState extends State<_WheelPickerSheet> {
         if (widget.onChanged == null)
           BottomSheetHeader(
             title: widget.title,
-            pillAction: true,
             onPressed: () => Navigator.of(context).pop(_value),
           ),
         SizedBox(

@@ -607,7 +607,8 @@ void main() {
     await t.tap(find.text('Edit details'));
     await t.pumpAndSettle();
     expect(find.byType(PlanningItemDetailsSheet), findsOneWidget);
-    final notes = find.widgetWithText(AppTextFormField, 'Notes');
+    // Notes are named by their card's title; the field shows its hint.
+    final notes = find.widgetWithText(TextField, 'Anything worth remembering');
     await t.ensureVisible(notes);
     await t.enterText(notes, 'Window seats');
     await t.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text('Save')));

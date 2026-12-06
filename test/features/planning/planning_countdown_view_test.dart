@@ -222,10 +222,8 @@ void main() {
       final call = g.callsTo('lock_planning_poll').single;
       expect(call['p_block_id'], 'pl');
       expect(call['p_item_id'], 'o1');
-      final count = tester.widget<AppDaysCount>(
-        _inCountdown(find.byType(AppDaysCount)),
-      );
-      expect((count.count, count.top, count.bottom), (4, 'days', 'to go'));
+      // Locked: the panel counts (owner 2026-12-06).
+      expect(_inCountdown(find.text('4 days to go')), findsOneWidget);
     },
   );
 
@@ -277,10 +275,7 @@ void main() {
       ],
     );
     await _pump(tester, g);
-    final count = tester.widget<AppDaysCount>(
-      _inCountdown(find.byType(AppDaysCount)),
-    );
-    expect((count.count, count.top, count.bottom), (1, 'day', 'ago'));
+    expect(_inCountdown(find.text('1 day ago')), findsOneWidget);
     expect(_inCountdown(find.text('Tuesday, March 9, 2027')), findsOneWidget);
     expect(_inCountdown(find.text('Together now')), findsNothing);
     expect(_inCountdown(find.textContaining('Pick')), findsNothing);

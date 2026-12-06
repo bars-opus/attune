@@ -1,11 +1,13 @@
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../planning_ui.dart';
-import 'package:attune/core/ui/text/large_text.dart';
 
 /// One choice in [pickPlanningLink].
 class PlanningLinkOption {
@@ -35,6 +37,10 @@ Future<String?> pickPlanningLink(
 }) => BottomSheetUtils.showDocumentationBottomSheet<String>(
   context: context,
   backgroundColor: Theme.of(context).colorScheme.neutral,
+  // Short: as tall as its rows (owner 2026-12-06); larger text grows it.
+  maxHeight: (185 +
+          options.fold<double>(0, (h, o) => h + (o.subtitle.isEmpty ? 56 : 76)))
+      .h,
   widget: _PlanningLinkSheet(
     key: sheetKey,
     title: title,
@@ -58,11 +64,27 @@ class _PlanningLinkSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return ScrollWhenScaledUp(
+    // Scrolls if its rows run long (a long name, a wrapped line).
+    return SingleChildScrollView(
       child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BottomSheetHeader(title: title),
+        // Choosing closes it: no Done (owner 2026-12-06).
+        BottomSheetHeader(title: title, showAction: false),
+        const SizedBox(height: Spacing.md),
+        // Every choice on one flat card, with the journal's Recent card's
+        // vertical padding (owner 2026-12-06).
+        CardInkWell(
+          elevation: 0,
+          semanticContainer: false,
+          margin: EdgeInsets.zero,
+          padding: const EdgeInsets.symmetric(
+            horizontal: Spacing.md,
+            vertical: Spacing.lg,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
         for (final (i, o) in options.indexed)
           InfoRowWidget(
             icon: o.icon,
@@ -83,6 +105,10 @@ class _PlanningLinkSheet extends StatelessWidget {
                     : const SizedBox.shrink(),
             onTap: () => popPlanningSheet(context, o.id),
           ),
+            ],
+          ),
+        ),
+        const SizedBox(height: Spacing.md),
       ],
     ),
     );

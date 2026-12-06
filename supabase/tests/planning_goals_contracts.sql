@@ -22,7 +22,8 @@ CREATE FUNCTION pg_temp.computed(p uuid) RETURNS jsonb LANGUAGE sql AS $$
 CREATE FUNCTION pg_temp.link(p uuid) RETURNS text LANGUAGE sql AS $$
   SELECT payload ->> 'date_block_id' FROM public.planning_blocks WHERE id = p $$;
 
--- 1. The Goals template: progress, Target date, a countdown, why, steps;
+-- 1. The Goals template: progress, Target date, a countdown, steps, why
+--    (why last since 20261214101000);
 --    in the template itself, progress and countdown follow Target date.
 DO $$
 DECLARE v_types text[];
@@ -30,7 +31,7 @@ BEGIN
   SELECT array_agg(b ->> 'type' ORDER BY n) INTO v_types
   FROM public.planning_starter_templates, jsonb_array_elements(blocks) WITH ORDINALITY AS t(b, n)
   WHERE seed_key = 'goals';
-  IF v_types <> ARRAY['progress', 'date', 'countdown', 'text', 'checklist'] THEN
+  IF v_types <> ARRAY['progress', 'date', 'countdown', 'checklist', 'text'] THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: Goals template %', v_types;
   END IF;
 END $$;

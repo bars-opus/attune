@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_date_range_picker.dart';
 import 'package:attune/core/widgets/feedback/placeholder_card.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -8,7 +9,7 @@ import 'package:attune/features/quiet_states/data/hidden_periods_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 Future<DateTimeRange?> _defaultPick(BuildContext context) =>
-    showDateRangePicker(
+    showAppDateRangePicker(
       context: context,
       firstDate: DateTime(2000),
       lastDate: DateTime.now().add(const Duration(days: 365)),

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/core/widgets/app_date_range_picker.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +22,7 @@ import '../../domain/planning_days.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
+import 'countdown_panel.dart';
 import 'planning_block_picker.dart';
 
 /// "12 days", "Tomorrow", "Today" — counted on this device's calendar.
@@ -36,28 +38,80 @@ String planningCountdownLabel(DateTime target, DateTime today) {
   };
 }
 
-class CountdownBlockView extends ConsumerWidget {
+class CountdownBlockView extends StatefulWidget {
   const CountdownBlockView({
     super.key,
     required this.args,
     required this.block,
     required this.detail,
+    this.menu,
   });
   final PlanningEntryArgs args;
   final PlanningBlock block;
   final PlanningEntryDetail detail;
 
-  /// Which Date block it counts to, from the app's sheet. The rest of the
-  /// payload (its title) is kept.
-  Future<void> _pickDate(
+  /// The block's options, on the heading line (the card has no right
+  /// padding, so the body below adds its own).
+  final Widget? menu;
+
+  @override
+  State<CountdownBlockView> createState() => _CountdownBlockViewState();
+}
+
+/// Holds the date being turned on the wheel (owner 2026-12-06): the
+/// countdown follows it live behind the sheet; only closing the sheet
+/// saves, and the saved block shows again after.
+class _CountdownBlockViewState extends State<CountdownBlockView> {
+  PlanningBlock? _preview;
+
+  @override
+  Widget build(BuildContext context) => _CountdownBody(
+    args: widget.args,
+    block: _preview ?? widget.block,
+    detail: widget.detail,
+    menu: widget.menu,
+    onPreview: (b) {
+      if (mounted) setState(() => _preview = b);
+    },
+  );
+}
+
+class _CountdownBody extends ConsumerWidget {
+  const _CountdownBody({
+    required this.args,
+    required this.block,
+    required this.detail,
+    required this.onPreview,
+    this.menu,
+  });
+  final PlanningEntryArgs args;
+  final PlanningBlock block;
+  final PlanningEntryDetail detail;
+  final Widget? menu;
+
+  /// A date to show while it's being picked; null shows the saved one.
+  final ValueChanged<PlanningBlock?> onPreview;
+
+  /// One line per day; the bar thins them, and fits what it can.
+  static const _everyDay = 1 << 20;
+
+  static const _single = '_single';
+  static const _range = '_range';
+
+  /// The date choices (owner 2026-12-06: the countdown and its date are one
+  /// item): the plan's Date blocks, a single date, or a start and an end.
+  /// A plan date is followed (its own cleared); its own date stops
+  /// following any Date block. The rest of the payload (its title) is kept.
+  Future<void> _chooseDate(
     BuildContext context,
     WidgetRef ref,
     List<PlanningBlock> dates,
   ) async {
+    final following = block.dateStart == null ? block.countdownDateBlockId : null;
     final picked = await pickPlanningLink(
       context,
       title: 'Count to',
-      current: block.countdownDateBlockId,
+      current: following,
       options: [
         for (final d in dates)
           PlanningLinkOption(
@@ -66,25 +120,133 @@ class CountdownBlockView extends ConsumerWidget {
             subtitle: formatPlanningRange(d.dateStart, d.dateEnd),
             icon: Icons.event_rounded,
           ),
+        const PlanningLinkOption(
+          id: _single,
+          title: 'A single date',
+          subtitle: '',
+          icon: Icons.today_rounded,
+        ),
+        const PlanningLinkOption(
+          id: _range,
+          title: 'A start and an end date',
+          subtitle: '',
+          icon: Icons.date_range_rounded,
+        ),
       ],
     );
-    if (picked == null ||
-        picked == block.countdownDateBlockId ||
-        !context.mounted)
+    if (picked == null || picked == following || !context.mounted) return;
+    final own = {...block.payload}..remove('date_block_id');
+    DateTime? start;
+    DateTime? end;
+    if (picked == _single) {
+      start = await pickPlanningDate(
+        context,
+        initial: block.dateStart ?? block.countdownTarget ?? ref.read(planningTodayProvider),
+        // The countdown follows the wheel live.
+        onChanged: (d) => onPreview(block.copyWith(
+          dates: (start: d, end: null),
+          computed: {...block.computed, 'target_date': planningYmd(d), 'date_block_id': null},
+        )),
+      );
+    } else if (picked == _range) {
+      final now = DateTime.now();
+      final r = await showAppDateRangePicker(
+        context: context,
+        firstDate: DateTime(now.year - 5),
+        lastDate: DateTime(now.year + 10),
+      );
+      if (r == null) return;
+      start = r.start;
+      end = DateUtils.isSameDay(r.start, r.end) ? null : r.end;
+    }
+    if (!context.mounted) {
+      onPreview(null);
       return;
+    }
     try {
-      await ref.read(planningEntryProvider(args).notifier).updateBlockPayload(
+      await ref.read(planningEntryProvider(args).notifier).setDate(
         block,
-        {...block.payload, 'date_block_id': picked},
+        start,
+        end,
+        payload: start == null ? {...block.payload, 'date_block_id': picked} : own,
       );
     } on PlanningStaleVersion {
-      if (context.mounted)
+      if (context.mounted) {
         context.showInfoSnackbar(
           'Your partner just changed the countdown. Showing theirs.',
         );
+      }
     } catch (e) {
       if (context.mounted) showPlanningError(context, e);
+    } finally {
+      // The saved block (or, if it failed, the one before) shows again.
+      onPreview(null);
     }
+  }
+
+  /// The panel for a countdown with a date (counting, together, past);
+  /// null while the date is still being picked. The date itself sits on the
+  /// heading line ([_dateLine]); the panel says it only when it says
+  /// something else ("Day 3 of 5").
+  Widget? _panel(WidgetRef ref, VoidCallback onTap) {
+    final today = ref.watch(planningTodayProvider);
+    final state = planningCountdownState(block, detail, today);
+    final title = block.title ?? 'Countdown';
+    PlanningCountdownPanel build(String chip, String line, int lit, int total, String days, {bool show = false}) =>
+        PlanningCountdownPanel(
+          title: title,
+          chip: chip,
+          line: show ? line : null,
+          onTap: onTap,
+          lit: lit,
+          total: total,
+          semanticsLabel: 'Countdown, $title. $chip, $line. $days',
+        );
+    switch (state) {
+      case PlanningCountdownCounting(:final days, :final target):
+        final l = planningCountdownLines(addedAt: block.createdAt, target: target, today: today, maxLines: _everyDay);
+        final chip = switch (days) { 0 => 'Today', 1 => 'Tomorrow', _ => '$days days to go' };
+        return build(chip, MyDateFormat.toDate(target), l.lit, l.total,
+            '${l.gone} of ${l.totalDays} ${l.totalDays == 1 ? 'day' : 'days'} gone.');
+      case PlanningCountdownTogether(:final dayNumber, :final totalDays):
+        return build('Together now', 'Day $dayNumber of $totalDays', dayNumber, totalDays,
+            '$dayNumber of $totalDays ${totalDays == 1 ? 'day' : 'days'} together.', show: true);
+      case PlanningCountdownPast(:final daysAgo, :final target):
+        // Counted from the last day, so a visit shows its whole range.
+        final end = detail.blocks.where((b) => b.id == block.countdownDateBlockId).firstOrNull?.dateEnd;
+        final l = planningCountdownLines(addedAt: block.createdAt, target: target, today: today, maxLines: _everyDay);
+        return build(
+          daysAgo == 1 ? '1 day ago' : '$daysAgo days ago',
+          end == null || DateUtils.isSameDay(end, target) ? MyDateFormat.toDate(target) : formatPlanningRange(target, end),
+          l.total,
+          l.total,
+          'All its days have gone.',
+        );
+      // No date yet: the panel, empty, with Pick a date (owner 2026-12-06).
+      case PlanningCountdownNoDate():
+        return PlanningCountdownPanel(
+          title: title,
+          chip: 'No date yet',
+          lit: 0,
+          total: 0,
+          onTap: onTap,
+          action: 'Pick a date',
+          semanticsLabel: 'Countdown, $title. No date yet. Pick a date.',
+        );
+      default:
+        return null;
+    }
+  }
+
+  /// The heading line: the date it counts to (a range for a trip), from
+  /// its Date block, else the computed target.
+  String? _dateLine(PlanningBlock? counted) {
+    final start = counted?.dateStart ?? block.countdownTarget;
+    if (start == null) return null;
+    final end = counted?.dateEnd;
+    return end == null || DateUtils.isSameDay(end, start)
+        ? MyDateFormat.toDate(start)
+        : formatPlanningRange(start, end);
   }
 
   @override
@@ -101,12 +263,76 @@ class CountdownBlockView extends ConsumerWidget {
     final waitingOnPoll = detail.blocks.any(
       (b) => b.type == PlanningBlockType.datePoll,
     );
-    return Column(
+    final r7 = ref.watch(planningWorkspaceR7OnProvider);
+    // Once there is a date, the panel (owner 2026-12-06): it carries the
+    // title itself.
+    void choose() => _chooseDate(context, ref, dates);
+    final panel = r7 ? _panel(ref, choose) : null;
+    // What it counts to; with more than one date, tap to choose another.
+    InfoRowWidget linkRow(String text) => InfoRowWidget(
+      // No icon (owner 2026-12-06): the words line up with the panel's
+      // tile below.
+      leadingWidget: const SizedBox.shrink(),
+      avatarRadius: 0,
+      iconSize: 0,
+      showAvatar: false,
+      title: text,
+      subtitle: '',
+      padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
+      showDivider: false,
+      showTrailingArrow: true,
+      onTap: choose,
+    );
+    final countsTo =
+        counted == null ? null : linkRow('Counts to: ${counted.title ?? 'Date'}');
+    final dateLine = _dateLine(counted);
+    final dateRow = dateLine == null ? null : linkRow(dateLine);
+    // Owner 2026-12-06: the date on the menu's line, left; the panel under
+    // both, the card's full width.
+    if (panel != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: Spacing.smMd),
+                  child: dateRow ?? const SizedBox.shrink(),
+                ),
+              ),
+              if (menu != null) menu!,
+            ],
+          ),
+          const Gap(Spacing.sm),
+          panel,
+        ],
+      );
+    }
+    // The card is tight for the panel; the plain states keep their room.
+    return Padding(
+      padding: const EdgeInsets.only(left: Spacing.md),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(block.title ?? 'Countdown', style: theme.textTheme.titleMedium),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                block.title ?? 'Countdown',
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            if (menu != null) menu!,
+          ],
+        ),
         const Gap(Spacing.md),
-        if (ref.watch(planningWorkspaceR7OnProvider))
+        Padding(
+          padding: const EdgeInsets.only(right: Spacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+        if (r7)
           _R7State(args: args, block: block, detail: detail)
         else if (target == null) ...[
           Text(
@@ -152,29 +378,15 @@ class CountdownBlockView extends ConsumerWidget {
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
         ],
-        // What it counts to; with more than one date, tap to choose another.
-        if (counted != null) ...[
-          const Gap(Spacing.sm),
-          InfoRowWidget(
-            icon: Icons.event_rounded,
-            showAvatar: false,
-            iconSize: 20,
-            iconColor: scheme.primary,
-            title: 'Counts to: ${counted.title ?? 'Date'}',
-            subtitle: '',
-            padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-            showDivider: false,
-            showTrailingArrow: dates.length > 1,
-            disableTrailing: dates.length < 2,
-            onTap:
-                dates.length > 1 ? () => _pickDate(context, ref, dates) : null,
+              if (countsTo != null) ...[const Gap(Spacing.sm), countsTo],
+            ],
           ),
-        ],
+        ),
       ],
+      ),
     );
   }
 }
-
 
 /// Round 7: what the countdown shows, by [planningCountdownState]. Before
 /// the poll locks it helps pick the dates; it never shows a vote count.

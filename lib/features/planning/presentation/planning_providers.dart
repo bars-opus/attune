@@ -1840,7 +1840,17 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   /// Adds a block after [afterId] (where the cursor is), or at the end.
   Future<PlanningBlock> addBlock(PlanningBlockType type, {Map<String, dynamic>? payload, String? afterId}) async {
     final blocks = _current.blocks;
-    final after = afterId ?? (blocks.isEmpty ? null : blocks.last.id);
+    // A countdown starts at the top (owner 2026-12-06); the couple can move
+    // it after. Everything else goes where it was added.
+    var after = type == PlanningBlockType.countdown
+        ? null
+        : afterId ?? (blocks.isEmpty ? null : blocks.last.id);
+    // A goal's "Why this matters to us" stays last (owner 2026-12-06): a
+    // block added after it, while it is last, goes just above it. Once the
+    // couple moves it up, blocks go where they're added.
+    if (after != null && blocks.isNotEmpty && blocks.last.id == after && planningIsWhyLine(blocks.last)) {
+      after = blocks.length < 2 ? null : blocks[blocks.length - 2].id;
+    }
     final block = await _repo.addBlock(
       id: _uuid.v4(),
       entryId: arg.entryId,
@@ -2225,10 +2235,12 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     }
   }
 
-  Future<void> setDate(PlanningBlock block, DateTime? start, DateTime? end) async {
+  /// [payload]: with the dates (a countdown that stops following a Date
+  /// block); the block's own otherwise.
+  Future<void> setDate(PlanningBlock block, DateTime? start, DateTime? end, {Map<String, dynamic>? payload}) async {
     try {
       final saved = await _repo.updateBlock(
-          id: block.id, version: block.version, payload: block.payload, dateStart: start, dateEnd: end);
+          id: block.id, version: block.version, payload: payload ?? block.payload, dateStart: start, dateEnd: end);
       _set(_withBlock(_current, saved));
     } on PlanningStaleVersion catch (e) {
       _set(_withBlock(_current, PlanningBlock.fromJson(e.current)));

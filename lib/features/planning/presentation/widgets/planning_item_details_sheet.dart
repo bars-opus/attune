@@ -12,6 +12,7 @@ import 'package:attune/core/ui/glass/glass.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/widgets/wheel_picker_sheet.dart';
 import 'package:flutter/material.dart';
@@ -328,11 +329,6 @@ class _PlanningItemDetailsSheetState
     }
   }
 
-  Widget _label(String text) => Padding(
-    padding: const EdgeInsets.only(top: Spacing.sm, bottom: Spacing.xs),
-    child: Text(text, style: Theme.of(context).textTheme.labelLarge),
-  );
-
   Widget _who(bool on) {
     final partner = _partner;
     final couple = coupleLabel(
@@ -348,13 +344,13 @@ class _PlanningItemDetailsSheetState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _label("Who's on it"),
         SegmentedButton<String>(
           segments: [
-            ButtonSegment(value: widget.meId, label: const Text('Me')),
+            // One line each, cut with an ellipsis (a long couple name).
+            ButtonSegment(value: widget.meId, label: _oneLine('Me')),
             if (partner != null)
-              ButtonSegment(value: partner.id, label: Text(partnerName)),
-            ButtonSegment(value: '', label: Text(couple)),
+              ButtonSegment(value: partner.id, label: _oneLine(partnerName)),
+            ButtonSegment(value: '', label: _oneLine(couple)),
           ],
           selected: {_assignee ?? ''},
           onSelectionChanged:
@@ -369,7 +365,7 @@ class _PlanningItemDetailsSheetState
           Padding(
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Text(
-              '$partnerName will be asked',
+              '$partnerName will be asked when you save',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -390,13 +386,32 @@ class _PlanningItemDetailsSheetState
     );
   }
 
+  Widget _oneLine(String text) =>
+      Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false);
+
+  /// What each choice under "Who's on it" means, by name.
+  String _whoHint(bool on) {
+    final partner = _partner;
+    final couple = coupleLabel(
+      ref.watch(coupleNameProvider(widget.relationshipId)).valueOrNull,
+    );
+    if (partner == null) {
+      return 'Choose "$couple" when it\'s for both of you.';
+    }
+    final name = _firstName(partner);
+    return [
+      'Pick who will do it, or "$couple" if either of you can.',
+      if (on && widget.asks) 'Ask $name sends it to $name to accept or decline.',
+    ].join(' ');
+  }
+
   Widget _dueRow() => InfoRowWidget(
     icon: Icons.event_rounded,
     showAvatar: false,
     iconSize: 20.h,
     iconColor: Theme.of(context).colorScheme.primary,
     title:
-        _due == null ? 'No due date' : 'Due ${formatPlanningRange(_due, null)}',
+        _due == null ? 'Add a due date' : 'Due ${formatPlanningRange(_due, null)}',
     subtitle: '',
     padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
     showDivider: false,
@@ -458,10 +473,12 @@ class _PlanningItemDetailsSheetState
 
   Widget _quantityAndUnit() {
     final units = <(String?, String)>[
-      (null, 'None'),
+      (null, 'No unit'),
       for (final u in _units) (u, u),
       if (_unit != null && !_units.contains(_unit)) (_unit, _unit!),
     ];
+    // Softened, as every field label here.
+    final labelColor = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -469,6 +486,7 @@ class _PlanningItemDetailsSheetState
           child: AppTextFormField(
             controller: _quantity,
             label: 'Quantity',
+            labelColor: labelColor,
             hintText: '2',
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [
@@ -482,10 +500,12 @@ class _PlanningItemDetailsSheetState
         ),
         const Gap(Spacing.md),
         Expanded(
+          // The text field look, so it lines up with Quantity.
           child: GlassSelect<String?>(
             value: _unit,
             items: units,
-            decoration: const InputDecoration(labelText: 'Unit'),
+            fieldLabel: 'Unit',
+            labelColor: labelColor,
             onChanged: (u) => setState(() => _unit = u),
           ),
         ),
@@ -596,13 +616,13 @@ class _PlanningItemDetailsSheetState
           Padding(
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Text(
-              'No date yet, so it starts today.',
+              'No due date yet, so it starts today.',
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
           ),
-        if (_showTurns) _turnsRow(),
+        if (_showTurns) ...[const Gap(Spacing.sm), _turnsRow()],
         if (_repeat == _RepeatKind.days)
           Padding(
             padding: const EdgeInsets.only(top: Spacing.sm),
@@ -650,9 +670,9 @@ class _PlanningItemDetailsSheetState
         GlassSelect<PlanningReminder>(
           value: _reminder,
           items: const [
-            (PlanningReminder.byDefault, 'Morning of the day'),
-            (PlanningReminder.dayOf, 'On the day at…'),
-            (PlanningReminder.dayBefore, 'The day before at…'),
+            (PlanningReminder.byDefault, 'On the day, in the morning'),
+            (PlanningReminder.dayOf, 'On the day, at a set time'),
+            (PlanningReminder.dayBefore, 'The day before, at a set time'),
             (PlanningReminder.none, 'No reminder'),
           ],
           decoration: InputDecoration(
@@ -660,11 +680,12 @@ class _PlanningItemDetailsSheetState
             prefixIcon: const Icon(Icons.notifications_none_rounded),
             helperText:
                 _due == null && _reminder != PlanningReminder.none
-                    ? 'Reminders need a due date.'
+                    ? 'Add a due date above to get this reminder.'
                     : null,
           ),
           onChanged: (r) => setState(() => _reminder = r),
         ),
+        if (timed) const Gap(Spacing.sm),
         if (timed)
           InfoRowWidget(
             icon: Icons.schedule_rounded,
@@ -672,7 +693,7 @@ class _PlanningItemDetailsSheetState
             iconSize: 20.h,
             iconColor: Theme.of(context).colorScheme.primary,
             title:
-                'At ${MyDateFormat.toTime(DateTime(2000, 1, 1, t.hour, t.minute))}',
+                'Remind at ${MyDateFormat.toTime(DateTime(2000, 1, 1, t.hour, t.minute))}',
             subtitle: '',
             padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
             showDivider: false,
@@ -688,7 +709,6 @@ class _PlanningItemDetailsSheetState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _label('Steps'),
         for (final (i, s) in _steps.indexed)
           Row(
             key: ValueKey('step-${s.id}'),
@@ -799,9 +819,10 @@ class _PlanningItemDetailsSheetState
             BottomSheetHeader(title: '', actionLabel: 'Save', onPressed: _save),
             Flexible(
               child: SingleChildScrollView(
+                // A small gap under Save before the first card.
                 padding: const EdgeInsets.fromLTRB(
                   Spacing.lg,
-                  0,
+                  Spacing.sm,
                   Spacing.lg,
                   Spacing.lg,
                 ),
@@ -809,58 +830,109 @@ class _PlanningItemDetailsSheetState
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    AppTextFormField(
-                      controller: _text,
-                      dictation: true,
-                      label: 'Item',
-                      hintText: 'Milk',
-                      labelColor: labelColor,
-                      errorText:
-                          _tried && _text.text.trim().isEmpty
-                              ? 'Type the item'
-                              : null,
-                      inputFormatters: [CodePointLengthFormatter(500)],
-                      buildCounter: codePointCounter(_text, 500),
-                      onChanged: (_) => setState(() {}),
+                    // Related fields together on flat cards, each saying
+                    // how it works (owner 2026-12-06).
+                    FormSectionCard(
+                      icon: Icons.edit_note_rounded,
+                      title: 'The item',
+                      hint: on
+                          ? 'What it is and how much you need. Turn on Important to keep it at the top of its section.'
+                          : null,
+                      children: [
+                        AppTextFormField(
+                          controller: _text,
+                          dictation: true,
+                          label: 'Item',
+                          hintText: 'Milk',
+                          labelColor: labelColor,
+                          errorText:
+                              _tried && _text.text.trim().isEmpty
+                                  ? 'Type the item'
+                                  : null,
+                          inputFormatters: [CodePointLengthFormatter(500)],
+                          buildCounter: codePointCounter(_text, 500),
+                          onChanged: (_) => setState(() {}),
+                        ),
+                        if (on) ...[
+                          _quantityAndUnit(),
+                          if (widget.currency != null) _priceField(),
+                          _importantRow(),
+                        ],
+                      ],
+                    ),
+                    FormSectionCard(
+                      icon: Icons.view_agenda_outlined,
+                      title: 'Where it goes',
+                      hint: widget.aisles != null
+                          ? 'Pick its aisle and your list follows the shop, so you can go round in order.'
+                          : 'Give it a section, like Dairy, and it sits with the other dairy items in your list.',
+                      children: [
+                        if (widget.aisles != null)
+                          _aisleField()
+                        else
+                          AppTextFormField(
+                            controller: _section,
+                            label: 'Section (optional)',
+                            hintText: 'Like Produce or Dairy',
+                            labelColor: labelColor,
+                            textInputAction: TextInputAction.done,
+                            inputFormatters: [CodePointLengthFormatter(40)],
+                            buildCounter: codePointCounter(_section, 40),
+                          ),
+                      ],
+                    ),
+                    FormSectionCard(
+                      icon: Icons.people_outline_rounded,
+                      title: "Who's on it",
+                      hint: _whoHint(on),
+                      children: [_who(on)],
+                    ),
+                    FormSectionCard(
+                      icon: Icons.event_rounded,
+                      title: 'When',
+                      hint: on
+                          ? 'Add a due date to get a reminder. Repeat brings it back each time it\'s ticked off.'
+                          : 'A due date shows when it needs doing.',
+                      children: [
+                        // Room between the heading row and the date, and
+                        // between each choice: the labels sit on the borders.
+                        const Gap(Spacing.sm),
+                        // The same row the Date block picks its dates from.
+                        _dueRow(),
+                        if (on) ...[
+                          const Gap(Spacing.lg),
+                          _repeatField(),
+                          const Gap(Spacing.lg),
+                          _reminderField(),
+                        ],
+                      ],
                     ),
                     if (on) ...[
-                      _quantityAndUnit(),
-                      if (widget.currency != null) _priceField(),
-                      _importantRow(),
-                    ],
-                    if (widget.aisles != null)
-                      _aisleField()
-                    else
-                    AppTextFormField(
-                      controller: _section,
-                      label: 'Section (optional)',
-                      hintText: 'Produce, Dairy…',
-                      labelColor: labelColor,
-                      textInputAction: TextInputAction.done,
-                      inputFormatters: [CodePointLengthFormatter(40)],
-                      buildCounter: codePointCounter(_section, 40),
-                    ),
-                    _who(on),
-                    // The same row the Date block picks its dates from.
-                    _dueRow(),
-                    if (on) ...[
-                      const Gap(Spacing.sm),
-                      _repeatField(),
-                      const Gap(Spacing.md),
-                      _reminderField(),
-                      _stepsField(),
-                      AppTextFormField(
-                        controller: _notes,
-                        dictation: true,
-                        label: 'Notes',
-                        hintText: 'Anything worth remembering',
-                        labelColor: labelColor,
-                        minLines: 2,
-                        maxLines: 6,
-                        keyboardType: TextInputType.multiline,
-                        textInputAction: TextInputAction.newline,
-                        inputFormatters: [CodePointLengthFormatter(2000)],
-                        buildCounter: codePointCounter(_notes, 2000),
+                      FormSectionCard(
+                        icon: Icons.checklist_rounded,
+                        title: 'Steps',
+                        hint: 'Break it into smaller steps and tick each off as you go.',
+                        children: [_stepsField()],
+                      ),
+                      FormSectionCard(
+                        icon: Icons.sticky_note_2_outlined,
+                        title: 'Notes',
+                        hint: 'Anything worth remembering: a brand, a size, a link.',
+                        children: [
+                          AppTextFormField(
+                            controller: _notes,
+                            dictation: true,
+                            // The card's title names it.
+                            label: '',
+                            hintText: 'Anything worth remembering',
+                            minLines: 2,
+                            maxLines: 6,
+                            keyboardType: TextInputType.multiline,
+                            textInputAction: TextInputAction.newline,
+                            inputFormatters: [CodePointLengthFormatter(2000)],
+                            buildCounter: codePointCounter(_notes, 2000),
+                          ),
+                        ],
                       ),
                     ],
                     if (footer != null) footer,

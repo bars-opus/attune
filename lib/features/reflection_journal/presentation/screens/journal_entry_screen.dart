@@ -1,4 +1,5 @@
 import 'package:attune/core/widgets/photo_source_sheet.dart';
+import 'package:attune/core/notes/note_entry_skeleton.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'dart:async';
@@ -452,7 +453,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               Expanded(
                 child: async.when(
                   skipLoadingOnReload: true,
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () => const NoteEntrySkeleton(label: 'Loading entry'),
                   error: (e, _) => Center(
                     child: ErrorStateWidget(
                       title: "Couldn't open this entry",

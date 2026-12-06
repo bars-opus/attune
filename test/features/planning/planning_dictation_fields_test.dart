@@ -116,7 +116,7 @@ void main() {
 
     testWidgets("a contribution's Note (and none in its Amount)", (tester) async {
       await _openEntry(tester, _entry([_progress]));
-      await tester.tap(find.text('Add to it'));
+      await tester.tap(find.byKey(const ValueKey('goal-add')));
       await tester.pumpAndSettle();
       expect(_micIn('Note (optional)'), findsOneWidget);
       expect(_micIn('Amount'), findsNothing);
@@ -229,6 +229,10 @@ void main() {
       await tester.pumpAndSettle();
       await dictate(tester, fake, 'Title', 'weekend away');
       await screenReaderTap(tester, 'Save');
+      // Trips asks its dates next (2026-12-06): skipped, the title still holds.
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Skip'));
+      await tester.pumpAndSettle();
       expect(g.callsTo('create_planning_entry').single['p_title'], 'Weekend away');
       handle.dispose();
     });
@@ -282,7 +286,7 @@ void main() {
       final g = _entry([_progress]);
       g.handlers['save_planning_rich_item'] = (p) => {...fakeItemJson(id: p['p_id'] as String), 'amount_minor': 2550};
       final fake = await _openEntry(tester, g);
-      await tester.tap(find.text('Add to it'));
+      await tester.tap(find.byKey(const ValueKey('goal-add')));
       await tester.pumpAndSettle();
       await tester.enterText(_field('Amount'), '25.50');
       await tester.pump();

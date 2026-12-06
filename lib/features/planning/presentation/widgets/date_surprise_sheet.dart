@@ -5,6 +5,7 @@
 /// until a plan is made.
 library;
 
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
@@ -143,7 +144,8 @@ class _DateSurpriseSheetState extends ConsumerState<_DateSurpriseSheet> {
       return const Padding(
         key: ValueKey('surprise-loading'),
         padding: Spacing.allMd,
-        child: Center(child: CircularProgressIndicator()),
+        // An idea's card on its way: its name and its note.
+        child: PlanningRowsCardSkeleton(rows: [0.6], label: 'Finding a date idea'),
       );
     }
     if (_error != null) {

@@ -364,6 +364,7 @@ class PlanningCategory {
     required this.templateEntryId,
     required this.entryCount,
     required this.hasNew,
+    this.templateKey,
     bool? deletable,
   }) : _deletable = deletable;
 
@@ -377,6 +378,10 @@ class PlanningCategory {
   final String? templateEntryId;
   final int entryCount;
   final bool hasNew;
+
+  /// The template it was made from: a starter's seed key, or the gallery key
+  /// of a category made from the gallery. Picks the New plan question.
+  final String? templateKey;
 
   bool get isStarter => seedKey != null;
 
@@ -398,6 +403,7 @@ class PlanningCategory {
         templateEntryId: j['template_entry_id'] as String?,
         entryCount: (j['entry_count'] as num?)?.toInt() ?? 0,
         hasNew: (j['has_new'] as bool?) ?? false,
+        templateKey: (j['template_key'] ?? j['seed_key'] ?? j['gallery_key']) as String?,
         deletable: j['deletable'] as bool?,
       );
 
@@ -406,7 +412,7 @@ class PlanningCategory {
         id: id, seedKey: seedKey, name: name ?? this.name, icon: icon ?? this.icon,
         color: color ?? this.color, sortKey: sortKey, hidden: hidden ?? this.hidden,
         templateEntryId: templateEntryId, entryCount: entryCount, hasNew: hasNew ?? this.hasNew,
-        deletable: _deletable,
+        templateKey: templateKey, deletable: _deletable,
       );
 }
 
@@ -767,9 +773,14 @@ class PlanningBlock {
     this.checkins = const [],
     this.checkinMineThisWeek,
     this.itemsMore = false,
+    this.createdAt,
   });
 
   final String id;
+
+  /// When it was added (the countdown's lines count from it); null for a
+  /// block just made on this phone, until the server's copy arrives.
+  final DateTime? createdAt;
   final PlanningBlockType type;
   final String rawType;
   final String sortKey;
@@ -922,6 +933,7 @@ class PlanningBlock {
         ],
         checkinMineThisWeek: j['checkin_mine_this_week'] as String?,
         itemsMore: j['items_more'] == true,
+        createdAt: _ts(j['created_at']),
       );
 
   PlanningBlock copyWith({
@@ -932,15 +944,20 @@ class PlanningBlock {
     List<PlanningWishNotice>? wishNotices,
     PlanningShopTrip? shopTrip,
     bool clearShopTrip = false,
+    // Both dates at once (null start and end clear them).
+    ({DateTime? start, DateTime? end})? dates,
   }) => PlanningBlock(
         id: id, type: type, rawType: rawType, sortKey: sortKey, payload: payload,
-        plainText: plainText, dateStart: dateStart, dateEnd: dateEnd,
+        plainText: plainText,
+        dateStart: dates == null ? dateStart : dates.start,
+        dateEnd: dates == null ? dateEnd : dates.end,
         version: version ?? this.version, items: items ?? this.items,
         targetMinor: targetMinor, targetCurrency: targetCurrency, computed: computed ?? this.computed,
         ideas: ideas ?? this.ideas, wishNotices: wishNotices ?? this.wishNotices,
         aisleMemory: aisleMemory,
         shopTrip: clearShopTrip ? null : (shopTrip ?? this.shopTrip),
         checkins: checkins, checkinMineThisWeek: checkinMineThisWeek, itemsMore: itemsMore,
+        createdAt: createdAt,
       );
 }
 
@@ -1364,6 +1381,34 @@ class PlanningRecentEntry {
 }
 
 /// One page of Recent, newest activity first.
+/// One plan search found (search_planning_entries): the plan as Recent
+/// shows it, and the words around the first match.
+class PlanningSearchHit {
+  const PlanningSearchHit({required this.recent, required this.excerpt});
+
+  final PlanningRecentEntry recent;
+  final String excerpt;
+
+  factory PlanningSearchHit.fromJson(Map<String, dynamic> j) =>
+      PlanningSearchHit(recent: PlanningRecentEntry.fromJson(j), excerpt: j['excerpt'] as String? ?? '');
+}
+
+/// A page of plan search results, newest activity first.
+class PlanningSearchPage {
+  const PlanningSearchPage({required this.results, required this.hasMore});
+
+  final List<PlanningSearchHit> results;
+  final bool hasMore;
+
+  factory PlanningSearchPage.fromJson(Map<String, dynamic> j) => PlanningSearchPage(
+        results: [
+          for (final r in (j['results'] as List? ?? const []))
+            PlanningSearchHit.fromJson(Map<String, dynamic>.from(r as Map)),
+        ],
+        hasMore: j['has_more'] == true,
+      );
+}
+
 class PlanningRecentPage {
   const PlanningRecentPage({
     required this.entries,
@@ -1548,3 +1593,8 @@ class PlanningTodos {
           todos: [...todos]..insert(at == null ? todos.length : at.clamp(0, todos.length), t),
           truncated: truncated);
 }
+
+/// The Goals template's "Why this matters to us" line (a Text block that
+/// starts with it): it stays last when blocks are added (owner 2026-12-06).
+bool planningIsWhyLine(PlanningBlock b) =>
+    b.type == PlanningBlockType.text && (b.plainText ?? '').trimLeft().startsWith('Why this matters to us');

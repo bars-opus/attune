@@ -585,7 +585,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(s1);
   IF r.user_id IS DISTINCT FROM pg_temp.ctx('ua') OR r.metadata->>'kind' IS DISTINCT FROM 'ended'
-     OR r.metadata->>'title' IS DISTINCT FROM '36 Questions'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game finished'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your game has finished. Open Attune to see it.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): the end push is wrong (for %): %', r.user_id, r.metadata;
   END IF;

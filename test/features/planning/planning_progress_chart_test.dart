@@ -86,6 +86,8 @@ void main() {
       reason: chart.semanticLabel,
     );
     expect(chart.semanticLabel.endsWith(', target 100'), isTrue);
+    // Taller than the chart's default (owner 2026-12-06).
+    expect(chart.height, 220);
   });
 
   testWidgets('a habit: twelve weekly bars, target 5', (t) async {
@@ -104,6 +106,7 @@ void main() {
     );
     final chart = t.widget<AppBarChart>(find.byType(AppBarChart));
     expect(chart.bars.length, 12);
+    expect(chart.height, 200);
     // Final review I2: short week labels ("30 Nov").
     expect(chart.bars.last.label, MyDateFormat.toDayMonth(DateTime(2026, 11, 30)));
     expect(chart.target, 5);
@@ -137,6 +140,10 @@ void main() {
   });
 
   testWidgets('the goal moves: the history is read again', (t) async {
+    // A phone's height: the taller chart pushes Add to it down.
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
     var blocks = [_numeric()];
     final g = await _open(t, () => blocks);
     g.handlers['save_planning_rich_item'] = (p) {
@@ -146,10 +153,11 @@ void main() {
         'amount_minor': 5,
       };
     };
-    await t.ensureVisible(find.text('Add to it'));
-    await t.tap(find.text('Add to it'));
+    await t.ensureVisible(find.byKey(const ValueKey('goal-add')));
     await t.pumpAndSettle();
-    await t.enterText(find.byType(TextField).first, '5');
+    await t.tap(find.byKey(const ValueKey('goal-add')));
+    await t.pumpAndSettle();
+    await t.enterText(find.descendant(of: find.byType(Dialog), matching: find.byType(TextField)).first, '5');
     await t.pump();
     await t.tap(find.widgetWithText(FilledButton, 'Add'));
     await t.pumpAndSettle();

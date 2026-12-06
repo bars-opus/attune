@@ -153,7 +153,7 @@ LANGUAGE sql AS $$
     user_id, notification_type, scheduled_for, status, metadata)
   SELECT p_user, 'immediate', now() + interval '60 seconds', 'pending',
     jsonb_build_object('type', 'game_turn', 'kind', 'turn', 'title', 'Your move',
-      'body', public.game_type_display_name(s.game_type) || ' is waiting for you.',
+      'body', 'A game is waiting for you.',
       'relationship_id', s.relationship_id, 'session_id', s.id, 'game_type', s.game_type)
     FROM public.game_sessions s WHERE s.id = p_session
   RETURNING id;
@@ -261,7 +261,7 @@ BEGIN
   END IF;
   IF r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'This or That is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR r.metadata->>'game_type' IS DISTINCT FROM 'this_or_that'
      OR r.metadata->>'relationship_id' IS DISTINCT FROM rel::text
      OR r.metadata->>'session_id' IS DISTINCT FROM sid::text
@@ -329,7 +329,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM v_chooser OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
-     OR r.metadata->>'body' IS DISTINCT FROM 'This or That is waiting for you.' THEN
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (2): the completed round''s push is for % (%), not the next card''s chooser',
       r.user_id, r.metadata;
   END IF;
@@ -481,7 +481,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'reminder'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'This or That is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR NOT pg_temp.keys_ok(r.metadata) THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (4): the reminder push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -592,7 +592,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'Truth or Dare is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR NOT pg_temp.keys_ok(r.metadata) THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (5): the answered card''s push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -666,7 +666,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM '36 Questions is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR NOT pg_temp.keys_ok(r.metadata) THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (6): the answer''s push is wrong (for %): %', r.user_id, r.metadata;
   END IF;

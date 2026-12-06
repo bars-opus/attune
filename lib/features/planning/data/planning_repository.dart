@@ -67,6 +67,8 @@ class PlanningRepository {
     'set_planning_item_like',
     // The rest (Round 7): the Date nights ideas bank, Surprise us, the log.
     'get_planning_date_nights', 'surprise_planning_date', 'list_planning_date_log',
+    // Search (owner 2026-12-06).
+    'search_planning_entries',
   };
 
   Future<Map<String, dynamic>> _call(String fn, Map<String, dynamic> params) async {
@@ -192,6 +194,18 @@ class PlanningRepository {
         'p_limit': limit,
       }));
 
+  /// The couple's plans whose title, writing or list items hold [query],
+  /// newest activity first, 20 a page; [after] is the last hit shown, for
+  /// the next page. Needs a connection; nothing searched is kept.
+  Future<PlanningSearchPage> searchEntries(String relationshipId, String query, {PlanningSearchHit? after}) async =>
+      PlanningSearchPage.fromJson(await _call('search_planning_entries', {
+        'p_relationship_id': relationshipId,
+        'p_query': query,
+        'p_before_at': after?.recent.entry.lastActivityAt.toUtc().toIso8601String(),
+        'p_before_id': after?.recent.entry.id,
+        'p_limit': 20,
+      }));
+
   /// Every open to-do across the couple's plans (the To-dos card and screen).
   Future<PlanningTodos> listTodos(String relationshipId) async =>
       PlanningTodos.fromJson(await _call('list_planning_todos', {'p_relationship_id': relationshipId}));
@@ -215,10 +229,13 @@ class PlanningRepository {
     required String title,
     required bool useTemplate,
     required String currency,
+    // The starter question's answer (planning_starter_questions.dart).
+    Map<String, dynamic>? answers,
   }) async =>
       PlanningEntryDetail.fromJson(await _call('create_planning_entry', {
         'p_id': id, 'p_category_id': categoryId, 'p_title': title,
         'p_use_template': useTemplate, 'p_currency': currency,
+        if (answers != null) 'p_answers': answers,
       }));
 
   Future<PlanningEntryDetail> duplicateEntry({

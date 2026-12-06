@@ -1,4 +1,6 @@
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/buttons/app_text_button.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,5 +47,18 @@ void main() {
     expect(find.text('Done'), findsOneWidget, reason: 'the default is unchanged');
     await tester.tap(find.text('Save'));
     expect(saved, 1);
+  });
+
+  testWidgets('every header action is the round white pill: Done, and Save too (owner 2026-12-06)', (tester) async {
+    await tester.pumpWidget(_app(Scaffold(
+      body: Column(children: [
+        BottomSheetHeader(title: 'Row 1', actionLabel: 'Save', onPressed: () {}),
+        const BottomSheetHeader(title: 'Poll'),
+      ]),
+    )));
+    expect(find.widgetWithText(PillTextButton, 'Done'), findsOneWidget);
+    expect(find.widgetWithText(AppTextButton, 'Done'), findsNothing);
+    expect(find.widgetWithText(PillTextButton, 'Save'), findsOneWidget);
+    expect(find.byType(AppTextButton), findsNothing);
   });
 }

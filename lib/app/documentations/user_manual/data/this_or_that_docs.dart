@@ -198,7 +198,7 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_reminder_words',
           title: '',
           content:
-              'The reminder is sent to your partner as a notification that says only "Your move" and "This or That is waiting for you." — not your name, not the question, not your pick.',
+              'The reminder is sent to your partner as a notification that says only "Your move" and "A game is waiting for you." — not the game, not your name, not the question, not your pick.',
           type: ManualContentType.tip,
         ),
       ],

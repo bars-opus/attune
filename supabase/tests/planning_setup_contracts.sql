@@ -188,7 +188,7 @@ BEGIN
   -- Templates applied: each plan carries its category template's blocks.
   v_e := pg_temp.plan(v_rel, 'Our wedding');
   PERFORM pg_temp.want('T2 wedding: template blocks, the day set',
-    pg_temp.blocks(v_e), 'date:The day@2027-06-12,countdown,budget,expenses,checklist:To book,table:Guests,link:Inspiration');
+    pg_temp.blocks(v_e), 'countdown,date:The day@2027-06-12,budget,expenses,checklist:To book,table:Guests,link:Inspiration');
   PERFORM pg_temp.want('T2 wedding countdown counts to the day',
     (SELECT public.planning_v2_countdown_target(b)::text FROM public.planning_blocks b
      WHERE b.entry_id = v_e AND b.block_type = 'countdown'), '2027-06-12');
@@ -238,7 +238,7 @@ BEGIN
   PERFORM pg_temp.want('T3b next visit plan', pg_temp.plans(v_rel), 'next_visit:Our next visit');
   PERFORM pg_temp.want('T3b next visit blocks',
     pg_temp.blocks(v_e),
-    'date:When@2027-01-20,countdown:Until we''re together,date_poll:When works?,dual_clock:Our time,expenses:Travel costs,checklist:Things to do together,checklist:Packing');
+    'countdown:Until we''re together,date:When@2027-01-20,date_poll:When works?,dual_clock:Our time,expenses:Travel costs,checklist:Things to do together,checklist:Packing');
   PERFORM pg_temp.want('T3b countdown linked to the date',
     (SELECT public.planning_v2_countdown_target(b)::text FROM public.planning_blocks b
      WHERE b.entry_id = v_e AND b.block_type = 'countdown'), '2027-01-20');
@@ -342,10 +342,10 @@ BEGIN
      WHERE relationship_id = v_rel AND seed_key IN ('wedding', 'baby')), 'baby,wedding');
   PERFORM pg_temp.want('T4a moving plan = gallery template',
     pg_temp.blocks(pg_temp.plan(v_rel, 'Our move')),
-    'date:Moving day,countdown,place:New home,checklist:Before the move,table:Rooms,budget,expenses');
+    'countdown,date:Moving day,place:New home,checklist:Before the move,table:Rooms,budget,expenses');
   PERFORM pg_temp.want('T4a saving plan = Goals template',
     pg_temp.blocks(pg_temp.plan(v_rel, 'Saving for something')),
-    'progress,date:Target date,countdown,text,checklist:Steps');
+    'countdown,progress,date:Target date,checklist:Steps,text');
   -- Becoming engaged later never adds a second Wedding.
   PERFORM pg_temp.profile(v_rel, 'engaged', NULL, 'expecting');
   PERFORM pg_temp.as_user(pg_temp.a(v_rel));

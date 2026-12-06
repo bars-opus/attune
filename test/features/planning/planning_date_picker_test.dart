@@ -45,9 +45,9 @@ void main() {
     await tester.tap(find.text('Tomatoes'));
     await tester.pumpAndSettle();
     // The details sheet is taller now (Round 1): bring the row into view.
-    await tester.ensureVisible(find.widgetWithText(InfoRowWidget, 'No due date'));
+    await tester.ensureVisible(find.widgetWithText(InfoRowWidget, 'Add a due date'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(InfoRowWidget, 'No due date'));
+    await tester.tap(find.widgetWithText(InfoRowWidget, 'Add a due date'));
     await tester.pumpAndSettle();
     await _pick(tester, DateTime(2026, 11, 20));
     expect(find.text('Due Nov 20, 2026'), findsOneWidget);

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/core/notes/note_entry_skeleton.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/dictation/widgets/dictation_field_mic.dart';
@@ -9,6 +10,8 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/ui/motion/settle_in.dart';
+import 'package:attune/core/widgets/info_pill.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -558,6 +561,10 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.link, // beside its address, so its preview spans the note
     PlanningBlockType.wishlist,
     PlanningBlockType.pickList,
+    // "Counts to" beside the menu, the panel full width under both.
+    PlanningBlockType.countdown,
+    // Its title beside the menu; the goal, its note and chart full width.
+    PlanningBlockType.progress,
   };
 
   /// Whether [b] places its own options menu, so its body takes the full width.
@@ -588,12 +595,13 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.expenses => ExpensesBlockView(args: _args, block: b, detail: d),
     PlanningBlockType.budget => BudgetBlockView(args: _args, block: b, defaultCurrency: d.entry.currency),
     PlanningBlockType.datePoll => DatePollBlockView(args: _args, block: b, members: d.members),
-    PlanningBlockType.countdown => CountdownBlockView(args: _args, block: b, detail: d),
+    PlanningBlockType.countdown => CountdownBlockView(args: _args, block: b, detail: d, menu: menu),
     PlanningBlockType.progress => ProgressBlockView(
       args: _args,
       block: b,
       defaultCurrency: d.entry.currency,
       members: d.members,
+      menu: menu,
     ),
     PlanningBlockType.dualClock => DualClockBlockView(args: _args, block: b),
     PlanningBlockType.wishlist => WishlistBlockView(args: _args, block: b, detail: d, menu: menu),
@@ -668,7 +676,7 @@ class _EntryBody extends ConsumerWidget {
             Expanded(
               child: async.when(
                 skipLoadingOnReload: true,
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const NoteEntrySkeleton(label: 'Loading plan'),
                 error:
                     (e, _) => PlanningErrorState(error: e, onRetry: () => ref.invalidate(planningEntryProvider(_args))),
                 data: (d) {
@@ -788,6 +796,8 @@ class _EntryBody extends ConsumerWidget {
                         // Tools (expenses, budget, countdown, checklist…) always do.
                         if (_readsAsNote(b)) {
                           final body = Padding(
+                            // Keyed so a pill under the title can bring it into view.
+                            key: doc.keyForBlock(b.id),
                             padding: const EdgeInsets.only(bottom: Spacing.sm),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -830,10 +840,22 @@ class _EntryBody extends ConsumerWidget {
                               child: Listener(
                                 // Insert goes after the block last tapped.
                                 onPointerDown: (_) => doc.select(b.id),
-                                child: _withPaceAbove(d, b, CardInkWell(
+                                // Keyed so a pill under the title can bring it into view.
+                                child: KeyedSubtree(key: doc.keyForBlock(b.id), child: _withPaceAbove(d, b, CardInkWell(
+                                  // Flat, as the whole workspace (owner 2026-12-06).
+                                  elevation: 0,
                                   margin: const EdgeInsets.only(bottom: Spacing.smMd),
+                                  // The countdown panel nearly fills its card (owner 2026-12-06).
+                                  padding: b.type == PlanningBlockType.countdown
+                                      ? const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: Spacing.md)
+                                      : null,
                                   child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(Spacing.md, Spacing.sm, 0, Spacing.sm),
+                                    padding: b.type == PlanningBlockType.countdown
+                                        ? const EdgeInsets.symmetric(vertical: Spacing.xs)
+                                        // A goal and a checklist span their card: only the card's own padding (owner 2026-12-06).
+                                        : b.type == PlanningBlockType.progress || b.type == PlanningBlockType.checklist
+                                            ? const EdgeInsets.symmetric(vertical: Spacing.sm)
+                                            : const EdgeInsets.fromLTRB(Spacing.md, Spacing.sm, 0, Spacing.sm),
                                     child: Row(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: _menuInBlock(b)
@@ -841,7 +863,7 @@ class _EntryBody extends ConsumerWidget {
                                           : [Expanded(child: _blockBody(d, b)), menu],
                                     ),
                                   ),
-                                )),
+                                ))),
                               ),
                             ),
                           ),
@@ -866,6 +888,22 @@ class _EntryBody extends ConsumerWidget {
   }
 }
 
+/// A pill coming in: a fade and a short rise, each a little after the one
+/// before ([order]); at rest under reduce motion (SettleIn).
+class _PillIn extends StatelessWidget {
+  const _PillIn({super.key, required this.order, required this.child});
+  final int order;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SettleIn(
+    beginOffset: const Offset(0, 0.35),
+    duration: Duration(milliseconds: 320 + 90 * order),
+    curve: Curves.easeOutCubic,
+    child: child,
+  );
+}
+
 class _Hero extends ConsumerWidget {
   const _Hero({required this.detail, required this.args});
   final PlanningEntryDetail detail;
@@ -874,16 +912,17 @@ class _Hero extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final date = detail.blocks.where((b) => b.type == PlanningBlockType.date && b.dateStart != null).firstOrNull;
-    final countdown =
-        detail.blocks
-            .where((b) => b.type == PlanningBlockType.countdown && b.countdownTarget != null)
-            .firstOrNull
-            ?.countdownTarget;
     final items = [
       for (final b in detail.blocks)
         if (b.type == PlanningBlockType.checklist) ...b.items,
     ];
     final done = items.where((i) => i.isChecked).length;
+    // Where the checklist pill goes: the first list with something open,
+    // else the first list.
+    final lists = detail.blocks.where((b) => b.type == PlanningBlockType.checklist && b.items.isNotEmpty);
+    final list = lists.where((b) => b.items.any((i) => !i.isChecked)).firstOrNull ?? lists.firstOrNull;
+    final doc = PlanningDocScope.read(context);
+    final reduce = MediaQuery.disableAnimationsOf(context);
     final outbox = ref.watch(planningOutboxProvider);
     final scheme = Theme.of(context).colorScheme;
     return Padding(
@@ -902,24 +941,55 @@ class _Hero extends ConsumerWidget {
           _TitleField(entry: detail.entry, args: args),
           const Gap(Spacing.sm),
           if (detail.entry.split case final split?) _SplitCard(detail: detail, split: split, args: args),
+          // The plan's facts as soft pills (owner 2026-12-06, after the
+          // "Coffee catch up" reference). No countdown pill: the countdown
+          // block sits first, just under it.
           Wrap(
             spacing: Spacing.sm,
-            runSpacing: Spacing.xs,
+            runSpacing: Spacing.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (date != null)
-                Chip(
-                  avatar: const Icon(Icons.event_rounded, size: 18),
-                  label: Text(formatPlanningRange(date.dateStart, date.dateEnd)),
+                // Each pill fades and rises in, one after another (owner
+                // 2026-12-06); keyed, so it plays once, and a pill that
+                // shows later (sync) comes in the same way.
+                _PillIn(
+                  key: const ValueKey('pill-in-date'),
+                  order: 0,
+                  child: InfoPill(
+                  icon: Icons.event_rounded,
+                  label: formatPlanningRange(date.dateStart, date.dateEnd),
+                  // Each pill takes you to its block (owner 2026-12-06).
+                  onTap: doc == null ? null : () => doc.revealBlock(date.id, reduceMotion: reduce),
+                  tapHint: 'Show the date',
                 ),
-              if (countdown != null && !countdown.isBefore(DateUtils.dateOnly(DateTime.now())))
-                Chip(
-                  avatar: const Icon(Icons.hourglass_bottom_rounded, size: 18),
-                  label: Text(planningCountdownLabel(countdown, DateTime.now())),
                 ),
               if (items.isNotEmpty)
-                Chip(
-                  avatar: const Icon(Icons.checklist_rounded, size: 18),
-                  label: Text('$done of ${items.length} done'),
+                _PillIn(
+                  key: const ValueKey('pill-in-checklist'),
+                  order: 1,
+                  child: InfoPill(
+                  // A ring for the share done, as the Today widget's; it
+                  // sweeps up to it, and glides when a tick changes it.
+                  leading: SizedBox.square(
+                    dimension: 16,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: done / items.length),
+                      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, v, _) => CircularProgressIndicator(
+                        value: v,
+                        strokeWidth: 2.5,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: scheme.outlineVariant,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ),
+                  label: '$done of ${items.length} done',
+                  onTap: doc == null || list == null ? null : () => doc.revealBlock(list.id, reduceMotion: reduce),
+                  tapHint: 'Show the checklist',
+                ),
                 ),
               ValueListenableBuilder<int>(
                 valueListenable: outbox.pendingCount,
@@ -931,9 +1001,13 @@ class _Hero extends ConsumerWidget {
                               crossAxisAlignment: WrapCrossAlignment.center,
                               spacing: Spacing.xs,
                               children: [
-                                Chip(
-                                  avatar: const Icon(Icons.cloud_upload_outlined, size: 18),
-                                  label: Text(n == 1 ? '1 change waiting to sync' : '$n changes waiting to sync'),
+                                _PillIn(
+                                  key: const ValueKey('pill-in-sync'),
+                                  order: 2,
+                                  child: InfoPill(
+                                  icon: Icons.cloud_upload_outlined,
+                                  label: n == 1 ? '1 change waiting to sync' : '$n changes waiting to sync',
+                                ),
                                 ),
                                 TextButton(
                                   onPressed:
@@ -953,11 +1027,15 @@ class _Hero extends ConsumerWidget {
                     (_, n, __) =>
                         n == 0
                             ? const SizedBox.shrink()
-                            : Chip(
-                              avatar: Icon(Icons.error_outline_rounded, size: 18, color: scheme.error),
-                              label: Text(n == 1 ? "1 change couldn't be saved" : "$n changes couldn't be saved"),
-                              deleteButtonTooltipMessage: 'Dismiss',
-                              onDeleted: outbox.acknowledgeDropped,
+                            : _PillIn(
+                              key: const ValueKey('pill-in-dropped'),
+                              order: 3,
+                              child: InfoPill(
+                              icon: Icons.error_outline_rounded,
+                              error: true,
+                              label: n == 1 ? "1 change couldn't be saved" : "$n changes couldn't be saved",
+                              onDismiss: outbox.acknowledgeDropped,
+                            ),
                             ),
               ),
             ],

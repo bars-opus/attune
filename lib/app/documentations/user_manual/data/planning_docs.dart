@@ -171,6 +171,13 @@ class PlanningDocs implements DocumentationModule {
               'Each category can have a template, so every new plan in it starts with the same blocks.',
           type: ManualContentType.tip,
         ),
+        ManualContent(
+          id: 'planning_template_question',
+          title: '',
+          content:
+              'Some templates ask one question when you start a plan: Goals asks what you\'re working toward, Trips and Next visit your dates, Wedding the day, Baby the due date, Diet how often you\'ll cook at home, and Groceries, Wishlist and Home & bills your budget. Your answer fills the plan so it\'s ready to use. Tap Skip to start from the template as it is.',
+          type: ManualContentType.tip,
+        ),
       ],
     ),
     ManualSection(
@@ -374,7 +381,7 @@ class PlanningDocs implements DocumentationModule {
             title: 'Edit details',
             numberPrefix: '1',
             content:
-                'Open a checklist item or a to-do and choose Edit details. Add a quantity and unit, star it as Important (it moves to the top of its section), pick its section, and say who\'s on it: you, your partner, or the two of you. Give it a due date, a repeat (every day, week, month or chosen days), a few steps (up to 20) and notes.',
+                'Open a checklist item or a to-do and choose Edit details. Add a quantity and unit, star it as Important (it moves to the top of its section), pick its section, and say who\'s on it: you, your partner, or the two of you. Give it a due date, a repeat (every day, week, month or chosen days), a few steps (up to 20) and notes. The details come in groups (The item, Where it goes, Who\'s on it, When, Steps and Notes), each with a line saying how it works.',
           ),
           const ManualContent(
             id: 'planning_details_seen',

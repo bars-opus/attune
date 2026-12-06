@@ -56,7 +56,7 @@ void main() {
   testWidgets('the field labels are softened to 60% of the text colour', (tester) async {
     await _open(tester, _gateway());
     final soft = Theme.of(tester.element(find.byType(BottomSheet))).colorScheme.onSurface.withValues(alpha: 0.6);
-    for (final label in ['Item', 'Section (optional)']) {
+    for (final label in ['Item', 'Quantity', 'Unit', 'Section (optional)']) {
       final text = find.descendant(of: find.widgetWithText(AppTextFormField, label), matching: find.text(label));
       expect(tester.widget<Text>(text).style?.color, soft, reason: label);
     }
@@ -67,6 +67,8 @@ void main() {
     await tester.tap(find.widgetWithText(AppTextFormField, 'Item'));
     await tester.pump();
     expect(tester.testTextInput.isVisible, isTrue);
+    await tester.ensureVisible(find.text("Who's on it"));
+    await tester.pumpAndSettle();
     await tester.tap(find.text("Who's on it"));
     await tester.pumpAndSettle();
     expect(tester.testTextInput.isVisible, isFalse);
@@ -74,7 +76,7 @@ void main() {
 
   testWidgets('the due date is picked from an InfoRowWidget row, like the Date block', (tester) async {
     await _open(tester, _gateway());
-    final row = find.widgetWithText(InfoRowWidget, 'No due date');
+    final row = find.widgetWithText(InfoRowWidget, 'Add a due date');
     expect(row, findsOneWidget);
     final info = tester.widget<InfoRowWidget>(row);
     expect(info.icon, Icons.event_rounded);
@@ -94,7 +96,7 @@ void main() {
     expect(find.descendant(of: set, matching: find.byTooltip('Clear due date')), findsOneWidget);
     await tester.tap(find.byTooltip('Clear due date'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(InfoRowWidget, 'No due date'), findsOneWidget);
+    expect(find.widgetWithText(InfoRowWidget, 'Add a due date'), findsOneWidget);
   });
 
   testWidgets('Ask Kofi: saves without reassigning, then asks with the new version', (tester) async {

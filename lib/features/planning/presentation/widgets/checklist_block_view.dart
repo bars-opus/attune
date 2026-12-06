@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:attune/core/dictation/dictation_machine.dart'
@@ -251,6 +252,18 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     _reorder(item, steps);
   }
 
+  /// How tall one line of an item's meta (bodySmall) is here.
+  double _metaLineHeight(BuildContext context) {
+    final painter = TextPainter(
+      text: TextSpan(text: 'Due', style: Theme.of(context).textTheme.bodySmall),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final h = painter.height;
+    painter.dispose();
+    return h;
+  }
+
   Widget _row(PlanningItem item, {({bool up, bool down})? reorder, Widget? trailing, String? currency}) {
     final assignee =
         widget.members.where((m) => m.id == item.assignedTo).firstOrNull;
@@ -264,6 +277,41 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     final shown = r1 ? '${planningQuantityPrefix(item.details)}${item.text}' : item.text;
     final priceLabel = planningItemPriceLabel(item, currency);
     void toggle(bool v) => _guard(() => _ctl.setChecked(widget.block.id, item, v));
+    final starred = r1 && item.details.important;
+    final hasMeta = r1 && PlanningItemMeta.shows(item, me);
+    final metaLine = _metaLineHeight(context);
+    final star = Padding(
+      padding: const EdgeInsetsDirectional.only(start: Spacing.sm, end: Spacing.sm),
+      child: Semantics(
+        label: 'Important',
+        child: Icon(Icons.star_rounded, size: 16, color: scheme.primary),
+      ),
+    );
+    // Who it's assigned to: the initial, right of the star (owner 2026-12-06).
+    final initial = assignee == null
+        ? null
+        : Semantics(
+          container: true,
+          label: 'Assigned to ${assignee.displayName}',
+          excludeSemantics: true,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(end: Spacing.sm),
+            child: CircleAvatar(
+              radius: 12,
+              child: Text(assignee.initial, style: const TextStyle(fontSize: 12)),
+            ),
+          ),
+        );
+    // The line the badges share: as tall as the taller of the details line
+    // and the initial.
+    final lineH = math.max(metaLine, initial == null ? 16.0 : 24.0);
+    // The star, then the initial, at the line's far right.
+    final badges = !starred && initial == null
+        ? null
+        : Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [if (starred) star, if (initial != null) initial],
+        );
     return Dismissible(
       key: ValueKey('item-${item.id}'),
       direction:
@@ -286,7 +334,18 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
       },
       child: Builder(builder: (rowContext) => Transform.translate(
         offset: Offset(0, _dragId == item.id ? _dragDy : 0),
-        child: _highlighted(item, Row(
+        // Each item on its own soft grey rounded box, a small gap between
+        // (owner 2026-12-06).
+        child: _highlighted(item, Padding(
+        padding: const EdgeInsets.only(bottom: Spacing.xs),
+        child: Container(
+        key: ValueKey('checklist-item-box-${item.id}'),
+        decoration: BoxDecoration(
+          color: scheme.onSurface.withValues(alpha: 0.05),
+          borderRadius: BorderRadiusTokens.mdAll,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Row(
         children: [
           Semantics(
             container: true,
@@ -305,10 +364,18 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
               if (reorder != null && reorder.down)
                 const CustomSemanticsAction(label: 'Move down'): () => _reorder(item, 1),
             },
-            child: Checkbox(
-              value: item.isChecked,
-              materialTapTargetSize: MaterialTapTargetSize.padded,
-              onChanged: withSelectionHaptic((v) => toggle(v ?? false)),
+            // A little smaller, corners rounded but not a circle (owner
+            // 2026-12-06); the tap target stays 48 dp.
+            child: Transform.scale(
+              scale: 0.85,
+              child: Checkbox(
+                value: item.isChecked,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                ),
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+                onChanged: withSelectionHaptic((v) => toggle(v ?? false)),
+              ),
             ),
           ),
           Expanded(
@@ -319,30 +386,45 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    PlanningItemLine(
-                      item: item,
-                      showQuantity: r1,
-                      currency: currency,
-                      leading: r1 && item.details.important
-                          ? Padding(
-                            padding: const EdgeInsetsDirectional.only(end: Spacing.xs),
-                            child: Semantics(
-                              label: 'Important',
-                              child: Icon(Icons.star_rounded, size: 16, color: scheme.primary),
-                            ),
-                          )
-                          : null,
-                    ),
-                    if (r1 && PlanningItemMeta.shows(item, me))
-                      PlanningItemMeta(
+                    // Important: a star at the far right of the line
+                    // with the due date and the rest, or of the text when
+                    // there is none (owner 2026-12-06); never before the
+                    // words, so every item's text lines up.
+                    () {
+                      final line = PlanningItemLine(
                         item: item,
-                        members: widget.members,
-                        meId: me,
-                        showTurns: ref.watch(planningWorkspaceR4OnProvider),
-                        onAnswer:
-                            (accept, note) => _guard(
-                              () => _ctl.answerAsk(widget.block.id, item, accept: accept, note: note),
+                        showQuantity: r1,
+                        currency: currency,
+                      );
+                      if (badges == null || hasMeta) return line;
+                      return Row(children: [Expanded(child: line), badges]);
+                    }(),
+                    if (hasMeta)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            // Nudged down so its first line's middle meets
+                            // the badges' middle.
+                            child: Padding(
+                            padding: EdgeInsets.only(top: (lineH - metaLine) / 2),
+                            child: PlanningItemMeta(
+                              item: item,
+                              members: widget.members,
+                              meId: me,
+                              showTurns: ref.watch(planningWorkspaceR4OnProvider),
+                              onAnswer:
+                                  (accept, note) => _guard(
+                                    () => _ctl.answerAsk(widget.block.id, item, accept: accept, note: note),
+                                  ),
                             ),
+                            ),
+                          ),
+                          // Centred on the first line (the due date), measured
+                          // so it holds at every text size.
+                          if (badges != null)
+                            SizedBox(height: lineH, child: Center(child: badges)),
+                        ],
                       ),
                     if (!r1 && item.dueDate != null)
                       Text(
@@ -361,22 +443,6 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
             PlanningCheerButton(
               sent: item.cheeredBy.contains(me),
               onCheer: (on) => _guard(() => _ctl.setCheer(widget.block.id, item, on)),
-            ),
-          if (assignee != null)
-            Semantics(
-              container: true,
-              label: 'Assigned to ${assignee.displayName}',
-              excludeSemantics: true,
-              child: Padding(
-                padding: const EdgeInsets.only(right: Spacing.sm),
-                child: CircleAvatar(
-                  radius: 12,
-                  child: Text(
-                    assignee.initial,
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                ),
-              ),
             ),
           if (reorder != null)
             ExcludeSemantics(
@@ -402,7 +468,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
               ),
             ),
         ],
-      )))),
+      )))))),
     );
   }
 
