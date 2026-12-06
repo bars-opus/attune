@@ -1658,6 +1658,24 @@ void main() {
       await tester.pump();
     }
 
+    test('End this hunt? says when a hunt can be ended, never that nobody '
+        'has started: the app cannot see the partner\'s attempt', () {
+      expect(
+        WordHuntStrings.endHuntBody('Ama'),
+        'This ends the hunt for you and Ama. A hunt can be ended only while '
+        'neither of you has started\u00A0looking.',
+      );
+      expect(
+        WordHuntStrings.endHuntBody(null),
+        'This ends the hunt for you and your partner. A hunt can be ended '
+        'only while neither of you has started\u00A0looking.',
+      );
+      expect(
+        WordHuntStrings.endHuntBody(' '),
+        startsWith('This ends the hunt for you and your partner.'),
+      );
+    });
+
     for (final name in ['Ama', null]) {
       testWidgets('Leave game on Start asks first, in a dialog readable in a '
           'light app, and names the partner (${name ?? 'no name'})', (

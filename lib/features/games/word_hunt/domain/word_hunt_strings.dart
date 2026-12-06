@@ -79,7 +79,8 @@ abstract final class WordHuntStrings {
   static const String endThisHunt = 'End this hunt';
   static const String endHuntTitle = 'End this hunt?';
   static String endHuntBody(String? name) =>
-      'It ends for you and ${_name(name)}. Nobody has started looking.';
+      'This ends the hunt for you and ${_name(name)}. A hunt can be ended '
+      'only while neither of you has started looking.';
   static const String keepHunt = 'Keep it';
   static const String endHunt = 'End hunt';
   static const String endRefused =

@@ -182,7 +182,7 @@ class GamesDocs implements DocumentationModule {
           bulletPoints: [
             'When it becomes your move: "Your move", with the game\'s name and "is waiting for you."',
             'When your partner joins a game you started: "Your partner has joined." In Snakes and Ladders whoever joins rolls first, so you hear "Your move" after their roll instead.',
-            'When a game finishes: "Your game has finished."',
+            'When your partner finishes a game: "Your game has finished."',
             'In This or That, when your partner sends you a reminder: "Your move" and "This or That is waiting for you."',
           ],
         ),
@@ -190,7 +190,7 @@ class GamesDocs implements DocumentationModule {
           id: 'games_push_timing',
           title: 'About a minute later',
           content:
-              'A move\'s notification comes about a minute after the move, and not at all if you\'ve played in the meantime. None is sent when a game is left, declined or runs out. Between 10 pm and 8 am your time, a game\'s notification waits until 8 am, unless the game is being played right now.',
+              'A move\'s notification comes about a minute after the move, and not at all if you\'ve played in the meantime. A finished game\'s is not sent if you\'ve already seen how it ended. None is sent when a game is left, declined or runs out. Between 10 pm and 8 am your time, a game\'s notification waits until 8 am, unless the game is being played right now.',
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
