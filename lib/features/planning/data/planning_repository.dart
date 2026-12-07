@@ -58,6 +58,8 @@ class PlanningRepository {
     // Wishlist and gifts (Round 2).
     'save_planning_wish', 'set_planning_wish_owner', 'delete_planning_wish', 'claim_planning_wish',
     'give_planning_wish', 'save_planning_wish_idea', 'delete_planning_wish_idea', 'dismiss_planning_wish_notice',
+    // "I got it" (owner 2026-12-07).
+    'set_planning_wish_got',
     // Groceries (Round 3): "I'm at the shop" and "Done shopping".
     'start_planning_shop_trip', 'end_planning_shop_trip', 'log_planning_shop_total',
     // Goals (Round 5): progress over time, the weekly check-in, celebrated once each.
@@ -428,6 +430,10 @@ class PlanningRepository {
 
   Future<PlanningItem> giveWish(String id) async =>
       PlanningItem.fromJson(await _call('give_planning_wish', {'p_id': id}));
+
+  /// "I got it" / "Not yet" on my own wish, or one still to sort.
+  Future<PlanningItem> setWishGot(String id, bool on) async =>
+      PlanningItem.fromJson(await _call('set_planning_wish_got', {'p_id': id, 'p_on': on}));
 
   // ---- groceries (Round 3) ----
 

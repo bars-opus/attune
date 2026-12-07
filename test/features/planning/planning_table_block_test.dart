@@ -77,10 +77,11 @@ void main() {
         tester.getSize(find.ancestor(of: find.text('Mon'), matching: find.byKey(const ValueKey('planning-table-row')))).height - 1);
   });
 
-  testWidgets('the table sits in the note, not in a card; its menu stays at the right', (tester) async {
+  // In a flat card since owner 2026-12-07, as the tools.
+  testWidgets('the table sits in a flat card; its menu stays at the right', (tester) async {
     await tester.pumpWidget(planningTestApp(_gateway(), _screen));
     await tester.pumpAndSettle();
-    expect(find.ancestor(of: find.byType(TableBlockView), matching: find.byType(CardInkWell)), findsNothing);
+    expect(find.ancestor(of: find.byType(TableBlockView), matching: find.byType(CardInkWell)), findsOneWidget);
     expect(find.byTooltip('Options for Itinerary'), findsOneWidget);
   });
 

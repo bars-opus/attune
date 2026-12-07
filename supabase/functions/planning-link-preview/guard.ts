@@ -216,7 +216,9 @@ function decodeChunked(raw: Uint8Array): Uint8Array {
 
 const ACCEPT = {
   html: "text/html,application/xhtml+xml",
-  image: "image/jpeg,image/png,image/gif,image/webp",
+  // Only what imagescript decodes: a CDN that picks the format from Accept
+  // would otherwise send WebP for a .jpg address (owner review 2026-12-07).
+  image: "image/jpeg,image/png,image/gif",
   json: "application/json",
 } as const;
 

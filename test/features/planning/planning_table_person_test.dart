@@ -1,17 +1,18 @@
+import 'package:attune/core/widgets/app_text_form_field.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/utils/date_formatter.dart';
 // A table's Person column (Me or the partner, chosen like Expenses' "Paid
 // by") and its date cells (the app's Cupertino date row, with a clear).
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
-import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/cupertino.dart' show CupertinoDatePicker;
 import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gap/gap.dart';
 
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
@@ -93,6 +94,9 @@ void main() {
       find.descendant(of: choice, matching: find.text('Kofi')),
       findsOneWidget,
     );
+    // The sheet scrolls: bring the choice up first.
+    await t.ensureVisible(choice);
+    await t.pumpAndSettle();
     await t.tap(find.descendant(of: choice, matching: find.text('Kofi')));
     await t.pumpAndSettle();
     await t.tap(find.text('Save'));
@@ -103,6 +107,8 @@ void main() {
   testWidgets('tapping the chosen person again clears it', (t) async {
     final g = _bills({'c4': 'u-a'});
     await _openRow(t, g);
+    await t.ensureVisible(find.byType(SegmentedButton<String>));
+    await t.pumpAndSettle();
     await t.tap(
       find.descendant(
         of: find.byType(SegmentedButton<String>),
@@ -134,7 +140,7 @@ void main() {
     await t.pumpAndSettle();
     final today = DateTime.now();
     expect(
-      find.text(formatPlanningRange(DateUtils.dateOnly(today), null)),
+      find.text(MyDateFormat.toDate(DateUtils.dateOnly(today))),
       findsOneWidget,
     );
     await t.tap(find.byTooltip('Clear Due date'));
@@ -147,7 +153,7 @@ void main() {
 
   testWidgets('a chosen date reads in the primary colour', (t) async {
     await _openRow(t, _bills({'c2': '2026-11-01'}));
-    final date = t.widget<Text>(find.text(formatPlanningRange(DateTime(2026, 11, 1), null)));
+    final date = t.widget<Text>(find.text(MyDateFormat.toDate(DateTime(2026, 11, 1))));
     final primary = Theme.of(t.element(find.byType(BottomSheetHeader))).colorScheme.primary;
     expect(date.style?.color, primary);
     // "No date" stays quiet.
@@ -158,7 +164,8 @@ void main() {
 
   testWidgets('dividers between the date, Paid and Paid by; Paid by\'s choice spans the width', (t) async {
     await _openRow(t, _bills({}));
-    final dividers = find.byType(AppDivider);
+    // The sheet's own, not the plan's divider above "How this plan works".
+    final dividers = find.descendant(of: find.byType(BottomSheet), matching: find.byType(AppDivider));
     expect(dividers, findsNWidgets(2));
     double y(Finder f) => t.getCenter(f).dy;
     final date = find.widgetWithText(InfoRowWidget, 'Due date');
@@ -170,12 +177,31 @@ void main() {
     expect(t.getSize(paidBy).width, moreOrLessEquals(t.getSize(date).width, epsilon: 1));
   });
 
-  testWidgets('Paid by ends with a medium gap under its choice', (t) async {
+  // In its card since owner 2026-12-07: the card's padding is the room
+  // under it, so no extra gap makes the card's bottom uneven.
+  testWidgets('Paid by ends on its choice; its card gives the room below', (t) async {
     await _openRow(t, _bills({}));
     final field = t.widget<Column>(
       find.ancestor(of: find.byType(SegmentedButton<String>), matching: find.byType(Column)).first,
     );
-    expect(field.children.last, isA<Gap>().having((g) => g.mainAxisExtent, 'size', Spacing.md));
+    expect(field.children.last, isA<SegmentedButton<String>>());
+    final card = t.widget<CardInkWell>(
+      find.ancestor(of: find.byType(SegmentedButton<String>), matching: find.byType(CardInkWell)),
+    );
+    expect(card.padding, const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.lg));
+  });
+
+  testWidgets('the row editor: the fields in one card, the rows in another', (t) async {
+    await _openRow(t, _bills({}));
+    final cards = find.descendant(of: find.byType(BottomSheet), matching: find.byType(CardInkWell));
+    expect(cards, findsNWidgets(2), reason: 'Bill | Due date, Paid, Paid by');
+    for (final c in t.widgetList<CardInkWell>(cards)) {
+      expect(c.elevation, 0);
+    }
+    Finder inCard(int i, Finder f) => find.descendant(of: cards.at(i), matching: f);
+    expect(inCard(0, find.widgetWithText(AppTextFormField, 'Bill')), findsOneWidget);
+    expect(inCard(1, find.widgetWithText(InfoRowWidget, 'Due date')), findsOneWidget);
+    expect(inCard(1, find.byType(SegmentedButton<String>)), findsOneWidget);
   });
 
   testWidgets('a picked date saves as a day', (t) async {
@@ -203,5 +229,16 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  // Owner 2026-12-07: the date at 14 in the app format, the icon centred.
+  testWidgets('the date row: its icon centred, its date at 14', (t) async {
+    await _openRow(t, _bills({}));
+    final row = find.widgetWithText(InfoRowWidget, 'Due date');
+    final icon = find.descendant(of: row, matching: find.byIcon(Icons.event_rounded));
+    final rowBox = t.getRect(row);
+    expect(t.getCenter(icon).dy, moreOrLessEquals(rowBox.center.dy, epsilon: 1.5));
+    final date = t.widget<Text>(find.descendant(of: row, matching: find.text('No date')));
+    expect(date.style?.fontSize, 14);
   });
 }

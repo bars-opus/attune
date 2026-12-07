@@ -230,6 +230,17 @@ void main() {
     addTearDown(t.view.reset);
   }
 
+  // Owner 2026-12-07: a passed day is filled in, with no glow around it.
+  testWidgets('today: every line lit, none glowing', (t) async {
+    await _pump(t, [_countdown('2027-03-10')]);
+    await t.pumpAndSettle();
+    final bars = t.widgetList<Container>(lines()).toList();
+    expect(bars, isNotEmpty);
+    for (final c in bars) {
+      expect((c.decoration! as BoxDecoration).boxShadow, isNull);
+    }
+  });
+
   testWidgets('"Counts to" has no icon; the panel sits close to the card edges', (t) async {
     phone(t);
     await _pump(t, [

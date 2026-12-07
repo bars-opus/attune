@@ -119,6 +119,24 @@ PlanningChart? planningExpenseChart(
   limit: limit,
 );
 
+/// The currency a [table]'s money reads in (owner 2026-12-07): the
+/// budget that counts it, else the plan's first budget, else the plan's.
+/// The server counts a linked table in that budget's currency too.
+String planningTableCurrency(
+  PlanningBlock table,
+  List<PlanningBlock> blocks, {
+  required String planCurrency,
+}) {
+  final budgets = [
+    for (final b in blocks)
+      if (b.type == PlanningBlockType.budget) b,
+  ];
+  final budget =
+      budgets.where((b) => b.budget?.sourceBlockId == table.id).firstOrNull ??
+      budgets.firstOrNull;
+  return budget?.targetCurrency ?? planCurrency;
+}
+
 /// A Budget's breakdown: the lines of what it counts — every Expenses
 /// block's, one Expenses block's, a shopping list's (its aisles' estimates),
 /// a Wishlist's (the viewer's own gifts and
@@ -153,24 +171,34 @@ PlanningChart? planningBudgetChart(
       lines.add((
         label: label is String && label.trim().isNotEmpty ? label : 'Row ${n + 1}',
         minor: minor,
-        currency: planCurrency,
+        // A table's money reads in its budget's currency (owner 2026-12-07).
+        currency: currency,
         kind: paid == null
             ? PlanningChartSlice.counted
             : (row.cells[paid.key] == true ? PlanningChartSlice.paid : PlanningChartSlice.unpaid),
       ));
     }
   } else if (source == PlanningBudgetSource.groceries) {
-    // One slice per aisle of what's still to buy and has a price.
+    // One slice per aisle of what's still to buy and has a price; all in
+    // one aisle, one slice per item instead (owner 2026-12-06), so a list
+    // of a few things still has a breakdown.
     final list = blocks.where((b) => b.id == computed?.sourceBlockId).firstOrNull;
     if (list == null) return null;
     final open = [for (final i in list.items) if (!i.isChecked && i.details.priceMinor != null) i];
-    for (final g in planningAisleGroups(open, list.aisleMemory)) {
-      lines.add((
-        label: g.aisle,
-        minor: g.items.fold(0, (sum, i) => sum + planningItemEstimate(i)),
-        currency: currency,
-        kind: PlanningChartSlice.counted,
-      ));
+    final aisles = planningAisleGroups(open, list.aisleMemory);
+    if (aisles.length == 1) {
+      for (final i in open) {
+        lines.add((label: i.text, minor: planningItemEstimate(i), currency: currency, kind: PlanningChartSlice.counted));
+      }
+    } else {
+      for (final g in aisles) {
+        lines.add((
+          label: g.aisle,
+          minor: g.items.fold(0, (sum, i) => sum + planningItemEstimate(i)),
+          currency: currency,
+          kind: PlanningChartSlice.counted,
+        ));
+      }
     }
   } else if (source == PlanningBudgetSource.wishlist) {
     // Only what the viewer has: wishes they are getting (paid once given)

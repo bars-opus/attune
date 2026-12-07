@@ -13,7 +13,6 @@ import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
-import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
 import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
@@ -342,37 +341,6 @@ class ProgressBlockView extends ConsumerWidget {
     }
   }
 
-  /// Which Date block it's due by, from the app's sheet. The rest of the
-  /// payload (mode, checklist) is kept.
-  Future<void> _pickDate(BuildContext context, WidgetRef ref, List<PlanningBlock> dates) async {
-    final current = block.progress!.dateBlockId;
-    final picked = await pickPlanningLink(
-      context,
-      title: 'Due by',
-      current: current,
-      options: [
-        for (final d in dates)
-          PlanningLinkOption(
-            id: d.id,
-            title: d.title ?? 'Date',
-            subtitle: d.dateStart == null ? 'No date yet' : formatPlanningRange(d.dateStart, d.dateEnd),
-            icon: Icons.event_rounded,
-          ),
-      ],
-    );
-    if (picked == null || picked == current || !context.mounted) return;
-    try {
-      await ref.read(planningEntryProvider(args).notifier).updateBlockPayload(block, {
-        ...block.payload,
-        'date_block_id': picked,
-      });
-    } on PlanningStaleVersion {
-      if (context.mounted) context.showInfoSnackbar('Your partner just changed the progress. Showing theirs.');
-    } catch (e) {
-      if (context.mounted) showPlanningError(context, e);
-    }
-  }
-
   Future<void> _delete(BuildContext context, WidgetRef ref, PlanningItem item) async {
     final ctl = ref.read(planningEntryProvider(args).notifier);
     final index = block.items.indexOf(item);
@@ -642,11 +610,6 @@ class ProgressBlockView extends ConsumerWidget {
         if (b.type == PlanningBlockType.checklist) b,
     ];
     final tracked = lists.where((l) => l.id == p.checklistBlockId).firstOrNull;
-    final dates = [
-      for (final b in ref.watch(planningEntryProvider(args)).valueOrNull?.blocks ?? const <PlanningBlock>[])
-        if (b.type == PlanningBlockType.date) b,
-    ];
-    final dueBy = dates.where((d) => d.id == p.dateBlockId).firstOrNull;
     final summary = p.isChecklist
         ? (p.total == 0 ? 'Add steps to a checklist in this plan' : '${p.done} of ${p.total} done')
         : (p.target == null ? '${_amount(p, p.current)} so far' : '${_amount(p, p.current)} of ${_amount(p, p.target!)}');
@@ -657,7 +620,8 @@ class ProgressBlockView extends ConsumerWidget {
       ]),
       // No bar at the top (owner 2026-12-06): the line says how far, and
       // carries the percent for screen readers.
-      const Gap(Spacing.xs),
+      // Room above and below how far (owner 2026-12-06).
+      const Gap(Spacing.md),
       Semantics(
         label: '$summary, ${(p.fraction * 100).round()} percent',
         excludeSemantics: true,
@@ -687,6 +651,7 @@ class ProgressBlockView extends ConsumerWidget {
           ],
         ]),
       ),
+      const Gap(Spacing.md),
       if (p.isComplete)
         Text('Reached 🎉', style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
       if (r5)
@@ -694,28 +659,16 @@ class ProgressBlockView extends ConsumerWidget {
           block: block,
           value: (v) => p.isChecklist ? '$v ${v == 1 ? 'step' : 'steps'}' : _amount(p, v),
         ),
-      // The date it's due by; with more than one, tap to choose another. Its
-      // pace line ("On track…") sits above the card (PlanningGoalPaceLine).
-      if (dueBy != null) ...[
-        const Gap(Spacing.md),
-        InfoRowWidget(
-          icon: Icons.event_rounded,
-          showAvatar: false,
-          iconSize: 20,
-          iconColor: scheme.primary,
-          title: 'By: ${dueBy.title ?? 'Date'}',
-          subtitle: dueBy.dateStart == null ? 'No date yet' : formatPlanningRange(dueBy.dateStart, null),
-          padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-          // Marks it off from Tracks (and contributions) under it.
-          showDivider: true,
-          showTrailingArrow: dates.length > 1,
-          disableTrailing: dates.length < 2,
-          onTap: dates.length > 1 ? () => _pickDate(context, ref, dates) : null,
-        ),
-      ],
+      // No "By: Target date" row (owner 2026-12-06): the pace line above
+      // the card and the plan's own date already say it.
       // Each contribution, newest last; swipe right to take one back.
+      // Room above and below the list (owner 2026-12-06).
       if (!p.isChecklist)
-        _contributions(context, ref, p, block.items, _today(ref), whoWhen: r5),
+        Padding(
+          key: const ValueKey('goal-contributions'),
+          padding: const EdgeInsets.only(top: Spacing.lg, bottom: Spacing.md),
+          child: _contributions(context, ref, p, block.items, _today(ref), whoWhen: r5),
+        ),
       // What it tracks; with more than one checklist, tap to choose another.
       // Which checklist this goal follows and what ticking it does, as an
       // info note (owner 2026-12-06: "Tracks: Packing" wasn't clear).

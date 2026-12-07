@@ -1,12 +1,16 @@
-// One question when a plan starts from a template (owner 2026-12-06): after
-// Save with Use template on, the New plan sheet asks the category's question;
-// Create sends the answer with the title, Skip sends none, Back returns to
-// the title. Start blank, and categories with no question, never ask.
+// The New plan sheet (owner 2026-12-06): pages that slide across. The title
+// page, then the template's question, then (Goals) the detail. The header
+// says Next until the last page, then Create; the sheet's height follows
+// the page. Skip sends no answer, Back goes a page back. Start blank, and
+// categories with no question, are one page.
+import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/core/widgets/circular_documentation_container.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/features/planning/domain/planning_starter_questions.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_category_screen.dart';
-import 'package:attune/features/planning/presentation/widgets/planning_starter_question_step.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,13 +31,14 @@ PlanningCategory _cat({String? seedKey, String? templateKey}) =>
       'template_key': templateKey ?? seedKey,
     });
 
-/// Opens New plan, types a title and taps Save.
-Future<FakePlanningGateway> _save(
+/// Opens New plan and types a title (page 1).
+Future<FakePlanningGateway> _open(
   WidgetTester t,
   PlanningCategory cat, {
   bool blank = false,
   double textScale = 1,
   double keyboard = 0,
+  bool reduceMotion = false,
 }) async {
   t.view.physicalSize = const Size(1170, 2532);
   t.view.devicePixelRatio = 3;
@@ -45,6 +50,7 @@ Future<FakePlanningGateway> _save(
         size: const Size(390, 844),
         textScaler: TextScaler.linear(textScale),
         viewInsets: EdgeInsets.only(bottom: keyboard),
+        disableAnimations: reduceMotion,
       ),
       child: planningTestApp(
         g,
@@ -61,201 +67,437 @@ Future<FakePlanningGateway> _save(
     await t.tap(find.text('Start blank'));
     await t.pump();
   }
-  await t.tap(find.text('Save'));
-  await t.pumpAndSettle();
   return g;
+}
+
+Future<void> _tap(WidgetTester t, String text) async {
+  await t.tap(find.text(text));
+  await t.pumpAndSettle();
 }
 
 Map<String, dynamic> _sent(FakePlanningGateway g) =>
     g.callsTo('create_planning_entry').single;
 
-Future<void> _create(WidgetTester t) async {
-  await t.tap(find.text('Create'));
-  await t.pumpAndSettle();
-}
+double _sheetHeight(WidgetTester t) =>
+    t.getSize(find.byType(CircularDocumentationContainer).last).height;
 
 void main() {
-  group('Goals', () {
-    testWidgets('an amount: the kind and the amount go with the title', (
-      t,
-    ) async {
-      final g = await _save(t, _cat(seedKey: 'goals'));
+  group('Goals: three pages', () {
+    testWidgets('an amount: kind, Next, the amount, Create', (t) async {
+      final g = await _open(t, _cat(seedKey: 'goals'));
+      expect(find.text('Next'), findsOneWidget);
+      await _tap(t, 'Next');
       expect(find.text('What are you working toward?'), findsOneWidget);
+      await _tap(t, 'Reach an amount');
       expect(
-        g.callsTo('create_planning_entry'),
-        isEmpty,
-        reason: 'nothing made yet',
+        find.text('Next'),
+        findsOneWidget,
+        reason: 'a detail page follows',
       );
-      await t.tap(find.text('Reach an amount'));
-      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('starter-amount')),
+        findsNothing,
+        reason: 'not under the choices',
+      );
+      await _tap(t, 'Next');
+      expect(find.text('How much are you saving toward?'), findsOneWidget);
+      expect(find.text('Create'), findsOneWidget);
       await t.enterText(find.byKey(const ValueKey('starter-amount')), '500');
       await t.pump();
-      await _create(t);
+      expect(g.callsTo('create_planning_entry'), isEmpty);
+      await _tap(t, 'Create');
       final call = _sent(g);
       expect(call['p_use_template'], isTrue);
       expect(call['p_title'], 'Our plan');
       expect(call['p_answers'], {
         'kind': 'money',
         'target': parsePlanningMoney('500', planningDeviceCurrency()),
+        // Three months out unless changed (2026-12-06).
+        'date': planningYmd(planningGoalDefaultDate(DateTime.now())),
       });
     });
 
-    testWidgets('a habit: times a week, 3 unless turned', (t) async {
-      final g = await _save(t, _cat(seedKey: 'goals'));
-      await t.tap(find.text('Build a habit'));
-      await t.pumpAndSettle();
+    testWidgets('target, so far, and the target date on one page', (t) async {
+      final g = await _open(t, _cat(seedKey: 'goals'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Reach an amount');
+      await _tap(t, 'Next');
+      final target = find.byKey(const ValueKey('starter-amount'));
+      final soFar = find.byKey(const ValueKey('starter-current'));
+      final date = find.byKey(const ValueKey('starter-date'));
+      expect(soFar, findsOneWidget);
+      expect(
+        t.getTopLeft(target).dy,
+        t.getTopLeft(soFar).dy, reason: 'one row');
+      expect(t.getCenter(target).dx, lessThan(t.getCenter(soFar).dx));
+      expect(
+        t.getTopLeft(date).dy,
+        greaterThan(t.getBottomLeft(target).dy),
+        reason: 'the date under them',
+      );
+      final card = find.byKey(const ValueKey('starter-goal-card'));
+      expect(find.descendant(of: card, matching: target), findsOneWidget);
+      expect(find.descendant(of: card, matching: soFar), findsOneWidget);
+      expect(find.descendant(of: card, matching: date), findsOneWidget);
+      expect(
+        find.descendant(of: card, matching: find.byType(CardInkWell)),
+        findsNothing,
+        reason: 'one card: the date has no card of its own',
+      );
+      expect(
+        find.descendant(of: date, matching: find.text('Target date')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: date,
+          matching: find.text(
+            MyDateFormat.toDate(planningGoalDefaultDate(DateTime.now())),
+          ),
+        ),
+        findsOneWidget,
+        reason: 'three months out, shown',
+      );
+      await t.enterText(target, '5000');
+      await t.enterText(soFar, '1200');
+      await t.pump();
+      await _tap(t, 'Create');
+      final money = planningDeviceCurrency();
+      expect(_sent(g)['p_answers'], {
+        'kind': 'money',
+        'target': parsePlanningMoney('5000', money),
+        'current': parsePlanningMoney('1200', money),
+        'date': planningYmd(planningGoalDefaultDate(DateTime.now())),
+      });
+    });
+
+    testWidgets('a number: target, done so far', (t) async {
+      final g = await _open(t, _cat(seedKey: 'goals'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Reach a number');
+      await _tap(t, 'Next');
+      expect(find.text('Done so far'), findsOneWidget);
+      await t.enterText(find.byKey(const ValueKey('starter-amount')), '24');
+      await t.enterText(find.byKey(const ValueKey('starter-current')), '3');
+      await t.pump();
+      await _tap(t, 'Create');
+      expect(_sent(g)['p_answers'], {
+        'kind': 'count',
+        'target': 24,
+        'current': 3,
+        'date': planningYmd(planningGoalDefaultDate(DateTime.now())),
+      });
+    });
+
+    testWidgets(
+      'large text: target and so far stack, the date row still under',
+      (t) async {
+        await _open(t, _cat(seedKey: 'goals'), textScale: 2);
+        await _tap(t, 'Next');
+        await _tap(t, 'Reach an amount');
+        await _tap(t, 'Next');
+        expect(t.takeException(), isNull);
+        final target = find.byKey(const ValueKey('starter-amount'));
+        final soFar = find.byKey(const ValueKey('starter-current'));
+        expect(
+          t.getTopLeft(soFar).dy,
+          greaterThan(t.getBottomLeft(target).dy - 1),
+          reason: 'stacked',
+        );
+      },
+    );
+
+    testWidgets('a habit: times a week on the next page, 3 unless turned', (
+      t,
+    ) async {
+      final g = await _open(t, _cat(seedKey: 'goals'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Build a habit');
+      await _tap(t, 'Next');
       expect(find.byKey(const ValueKey('starter-per-week')), findsOneWidget);
-      await _create(t);
+      await _tap(t, 'Create');
       expect(_sent(g)['p_answers'], {'kind': 'habit', 'target': 3});
     });
 
-    testWidgets('steps: no detail to give', (t) async {
-      final g = await _save(t, _cat(seedKey: 'goals'));
-      await t.tap(find.text('Finish steps'));
-      await t.pumpAndSettle();
+    testWidgets('steps: the target date on its own page', (t) async {
+      final g = await _open(t, _cat(seedKey: 'goals'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Finish steps');
+      await _tap(t, 'Next');
+      expect(find.text('When do you want it done?'), findsOneWidget);
+      expect(find.byKey(const ValueKey('starter-date')), findsOneWidget);
       expect(find.byKey(const ValueKey('starter-amount')), findsNothing);
-      await _create(t);
-      expect(_sent(g)['p_answers'], {'kind': 'steps', 'target': null});
+      await _tap(t, 'Create');
+      expect(_sent(g)['p_answers'], {
+        'kind': 'steps',
+        'target': null,
+        'date': planningYmd(planningGoalDefaultDate(DateTime.now())),
+      });
     });
 
-    testWidgets('Create before choosing: says to choose, makes nothing', (
-      t,
-    ) async {
-      final g = await _save(t, _cat(seedKey: 'goals'));
-      await _create(t);
-      expect(g.callsTo('create_planning_entry'), isEmpty);
-      expect(find.text('Choose one, or tap Skip'), findsOneWidget);
-    });
+    testWidgets(
+      'Next before choosing: says to choose, announced, makes nothing',
+      (t) async {
+        final g = await _open(t, _cat(seedKey: 'goals'));
+        await _tap(t, 'Next');
+        await _tap(t, 'Next');
+        expect(g.callsTo('create_planning_entry'), isEmpty);
+        expect(find.text('Choose one, or tap Skip'), findsOneWidget);
+        final live = find.ancestor(
+          of: find.text('Choose one, or tap Skip'),
+          matching: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.liveRegion == true,
+          ),
+        );
+        expect(live, findsOneWidget);
+      },
+    );
 
     testWidgets('Skip: the template as it is, no answer', (t) async {
-      final g = await _save(t, _cat(seedKey: 'goals'));
-      await t.tap(find.text('Skip'));
-      await t.pumpAndSettle();
+      final g = await _open(t, _cat(seedKey: 'goals'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Skip');
       expect(_sent(g).containsKey('p_answers'), isFalse);
       expect(_sent(g)['p_use_template'], isTrue);
     });
 
-    testWidgets('Back: the title again, as typed', (t) async {
-      final g = await _save(t, _cat(seedKey: 'goals'));
-      await t.tap(find.text('Back'));
-      await t.pumpAndSettle();
+    testWidgets('Back: a page back each time, the title as typed', (t) async {
+      final g = await _open(t, _cat(seedKey: 'goals'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Reach a number');
+      await _tap(t, 'Next');
+      expect(find.text('What number are you aiming for?'), findsOneWidget);
+      await _tap(t, 'Back');
+      expect(find.text('What are you working toward?'), findsOneWidget);
+      await _tap(t, 'Back');
       expect(find.text('What are you working toward?'), findsNothing);
       expect(find.text('Our plan'), findsOneWidget);
       expect(g.callsTo('create_planning_entry'), isEmpty);
     });
-  });
 
-  testWidgets('Groceries: the budget', (t) async {
-    final g = await _save(t, _cat(seedKey: 'groceries'));
-    expect(find.text("What's your budget for the shop?"), findsOneWidget);
-    await t.enterText(find.byKey(const ValueKey('starter-amount')), '200');
-    await t.pump();
-    await _create(t);
-    expect(_sent(g)['p_answers'], {
-      'budget': parsePlanningMoney('200', planningDeviceCurrency()),
-    });
-  });
-
-  testWidgets('a budget left empty: Create sends no answer', (t) async {
-    final g = await _save(t, _cat(seedKey: 'home_bills'));
-    await _create(t);
-    expect(_sent(g).containsKey('p_answers'), isFalse);
-  });
-
-  testWidgets('Trips, not yet: made at once, no answer', (t) async {
-    final g = await _save(t, _cat(seedKey: 'trips'));
-    expect(find.text('Do you know your dates?'), findsOneWidget);
-    await t.tap(find.text('Not yet'));
-    await t.pumpAndSettle();
-    expect(_sent(g).containsKey('p_answers'), isFalse);
-  });
-
-  testWidgets('Diet: times a week', (t) async {
-    final g = await _save(t, _cat(seedKey: 'diet'));
-    expect(
-      find.text('How many times a week do you want to cook at home?'),
-      findsOneWidget,
-    );
-    await _create(t);
-    expect(_sent(g)['p_answers'], {'per_week': 3});
-  });
-
-  testWidgets('a gallery-made Wedding asks for the day', (t) async {
-    await _save(t, _cat(templateKey: 'wedding'));
-    expect(find.text("When's the day?"), findsOneWidget);
-    expect(find.text('The day'), findsOneWidget);
-  });
-
-  testWidgets('Start blank: no question', (t) async {
-    final g = await _save(t, _cat(seedKey: 'goals'), blank: true);
-    expect(find.text('What are you working toward?'), findsNothing);
-    expect(_sent(g)['p_use_template'], isFalse);
-    expect(_sent(g).containsKey('p_answers'), isFalse);
-  });
-
-  testWidgets('no question for Notes-like or custom categories', (t) async {
-    final g = await _save(t, _cat(seedKey: 'todos'));
-    expect(_sent(g).containsKey('p_answers'), isFalse);
-  });
-
-  testWidgets('a custom category: no question', (t) async {
-    final g = await _save(t, _cat());
-    expect(g.callsTo('create_planning_entry'), hasLength(1));
-  });
-
-  testWidgets('large text: the goal step fits (it scrolls)', (t) async {
-    await _save(t, _cat(seedKey: 'goals'), textScale: 2);
-    await t.tap(find.text('Reach an amount'));
-    await t.pumpAndSettle();
-    expect(t.takeException(), isNull);
-    expect(find.byKey(const ValueKey('starter-amount')), findsOneWidget);
-  });
-
-  group('final review fixes', () {
     testWidgets(
-      'habit, then another kind, then habit again: sends what the wheel shows',
+      'habit, back, another kind, habit again: sends what the wheel shows',
       (t) async {
-        final g = await _save(t, _cat(seedKey: 'goals'));
-        await t.tap(find.text('Build a habit'));
-        await t.pumpAndSettle();
+        final g = await _open(t, _cat(seedKey: 'goals'));
+        await _tap(t, 'Next');
+        await _tap(t, 'Build a habit');
+        await _tap(t, 'Next');
         await t.drag(find.byType(CupertinoPicker), const Offset(0, -80));
         await t.pumpAndSettle();
-        await t.tap(find.text('Reach an amount'));
-        await t.pumpAndSettle();
-        await t.tap(find.text('Build a habit'));
-        await t.pumpAndSettle();
+        await _tap(t, 'Back');
+        await _tap(t, 'Reach an amount');
+        await _tap(t, 'Build a habit');
+        await _tap(t, 'Next');
         final shown =
             t
                 .widget<CupertinoPicker>(find.byType(CupertinoPicker))
                 .scrollController!
                 .selectedItem +
             1;
-        await _create(t);
+        await _tap(t, 'Create');
         expect(_sent(g)['p_answers'], {'kind': 'habit', 'target': shown});
       },
     );
+  });
 
-    testWidgets('the keyboard up: the question scrolls clear of it', (t) async {
-      await _save(t, _cat(seedKey: 'goals'), keyboard: 300);
-      final scroll = t.widget<SingleChildScrollView>(
-        find.descendant(
-          of: find.byType(PlanningStarterQuestionStep),
-          matching: find.byType(SingleChildScrollView),
-        ).first,
-      );
-      expect((scroll.padding as EdgeInsets?)?.bottom, 300);
+  group("the sheet takes each page's height", () {
+    testWidgets('short for the title, taller for the choices, back again', (
+      t,
+    ) async {
+      await _open(t, _cat(seedKey: 'goals'));
+      final title = _sheetHeight(t);
+      await _tap(t, 'Next');
+      final choices = _sheetHeight(t);
+      expect(choices, greaterThan(title + 100));
+      await _tap(t, 'Back');
+      expect(_sheetHeight(t), closeTo(title, 2));
     });
 
-    testWidgets('"Choose one" is announced (a live region)', (t) async {
-      await _save(t, _cat(seedKey: 'goals'));
-      await _create(t);
-      final live = find.ancestor(
-        of: find.text('Choose one, or tap Skip'),
-        matching: find.byWidgetPredicate(
-          (w) => w is Semantics && w.properties.liveRegion == true,
-        ),
-      );
-      expect(live, findsOneWidget);
+    testWidgets(
+      'the height moves with the page, from the first frame, never dipping',
+      (t) async {
+        await _open(t, _cat(seedKey: 'goals'));
+        final start = _sheetHeight(t);
+        await t.tap(find.text('Next'));
+        await t.pump();
+        final heights = <double>[];
+        for (var i = 0; i < 24; i++) {
+          await t.pump(const Duration(milliseconds: 16));
+          heights.add(_sheetHeight(t));
+        }
+        await t.pumpAndSettle();
+        final end = _sheetHeight(t);
+        expect(heights.first, greaterThan(start), reason: 'no frame of lag');
+        for (var i = 1; i < heights.length; i++) {
+          expect(
+            heights[i],
+            greaterThanOrEqualTo(heights[i - 1] - 0.5),
+            reason: 'frame $i dipped',
+          );
+        }
+        expect(heights.last, closeTo(end, 2), reason: 'no jump at the end');
+        // Only the arriving page is on stage once it has arrived.
+        expect(find.text('Our plan'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'the keyboard up: the sheet rises by it, the page clear of it',
+      (t) async {
+        await _open(t, _cat(seedKey: 'groceries'));
+        await _tap(t, 'Next');
+        final without = _sheetHeight(t);
+        await t.pumpWidget(const SizedBox());
+        await _open(t, _cat(seedKey: 'groceries'), keyboard: 300);
+        await _tap(t, 'Next');
+        expect(_sheetHeight(t), closeTo(without + 300, 2));
+        final scroll = t.widget<SingleChildScrollView>(
+          find
+              .ancestor(
+                of: find.byKey(const ValueKey('starter-amount')),
+                matching: find.byType(SingleChildScrollView),
+              )
+              .first,
+        );
+        expect((scroll.padding as EdgeInsets?)?.bottom, 300);
+      },
+    );
+
+    testWidgets('reduce motion: the page and height change at once', (t) async {
+      await _open(t, _cat(seedKey: 'goals'), reduceMotion: true);
+      final title = _sheetHeight(t);
+      await t.tap(find.text('Next'));
+      await t.pump();
+      await t.pump();
+      expect(find.text('What are you working toward?'), findsOneWidget);
+      expect(_sheetHeight(t), greaterThan(title + 100));
     });
+  });
+
+  testWidgets('Groceries: Next, the budget, Create', (t) async {
+    final g = await _open(t, _cat(seedKey: 'groceries'));
+    await _tap(t, 'Next');
+    expect(find.text("What's your budget for the shop?"), findsOneWidget);
+    expect(find.text('Create'), findsOneWidget);
+    await t.enterText(find.byKey(const ValueKey('starter-amount')), '200');
+    await t.pump();
+    await _tap(t, 'Create');
+    expect(_sent(g)['p_answers'], {
+      'budget': parsePlanningMoney('200', planningDeviceCurrency()),
+    });
+  });
+
+  testWidgets('a budget left empty: Create sends no answer', (t) async {
+    final g = await _open(t, _cat(seedKey: 'home_bills'));
+    await _tap(t, 'Next');
+    await _tap(t, 'Create');
+    expect(_sent(g).containsKey('p_answers'), isFalse);
+  });
+
+  testWidgets('Trips, not yet, nowhere yet: Next, Create, no answer', (t) async {
+    final g = await _open(t, _cat(seedKey: 'trips'));
+    await _tap(t, 'Next');
+    expect(find.text('Do you know your dates?'), findsOneWidget);
+    await _tap(t, 'Not yet');
+    // Where they're going comes next (owner 2026-12-06).
+    await _tap(t, 'Next');
+    expect(find.text('Where are you going?'), findsOneWidget);
+    expect(g.callsTo('create_planning_entry'), isEmpty);
+    await _tap(t, 'Create');
+    expect(_sent(g).containsKey('p_answers'), isFalse);
+  });
+
+  testWidgets('Trips: where they are going, as typed, rides along', (t) async {
+    final g = await _open(t, _cat(seedKey: 'trips'));
+    await _tap(t, 'Next');
+    await _tap(t, 'Not yet');
+    await _tap(t, 'Next');
+    await _tap(t, 'Destination');
+    await t.enterText(find.byType(TextField).last, 'Lisbon');
+    await t.pump(const Duration(milliseconds: 450));
+    await t.pumpAndSettle();
+    await _tap(t, 'Use "Lisbon"');
+    expect(find.text('Lisbon'), findsOneWidget, reason: 'the row shows it');
+    await _tap(t, 'Create');
+    expect(_sent(g)['p_answers'], {
+      'place': {'name': 'Lisbon'},
+    });
+  });
+
+  testWidgets('Trips: Back from where returns to the dates', (t) async {
+    await _open(t, _cat(seedKey: 'trips'));
+    await _tap(t, 'Next');
+    await _tap(t, 'Not yet');
+    await _tap(t, 'Next');
+    await _tap(t, 'Back');
+    expect(find.text('Do you know your dates?'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+  });
+
+  testWidgets('Next visit asks no where: dates is the last page', (t) async {
+    final g = await _open(t, _cat(seedKey: 'next_visit'));
+    await _tap(t, 'Next');
+    await _tap(t, 'Not yet');
+    expect(find.text('Create'), findsOneWidget);
+    await _tap(t, 'Create');
+    expect(_sent(g).containsKey('p_answers'), isFalse);
+  });
+
+  testWidgets('Diet: times a week', (t) async {
+    final g = await _open(t, _cat(seedKey: 'diet'));
+    await _tap(t, 'Next');
+    expect(
+      find.text('How many times a week do you want to cook at home?'),
+      findsOneWidget,
+    );
+    await _tap(t, 'Create');
+    expect(_sent(g)['p_answers'], {'per_week': 3});
+  });
+
+  testWidgets('a gallery-made Wedding asks for the day', (t) async {
+    await _open(t, _cat(templateKey: 'wedding'));
+    await _tap(t, 'Next');
+    expect(find.text("When's the day?"), findsOneWidget);
+    expect(find.text('The day'), findsOneWidget);
+  });
+
+  testWidgets('Start blank: one page, Create', (t) async {
+    final g = await _open(t, _cat(seedKey: 'goals'), blank: true);
+    expect(find.text('Next'), findsNothing);
+    await _tap(t, 'Create');
+    expect(_sent(g)['p_use_template'], isFalse);
+    expect(_sent(g).containsKey('p_answers'), isFalse);
+  });
+
+  testWidgets('no question (To-dos): one page, Create', (t) async {
+    final g = await _open(t, _cat(seedKey: 'todos'));
+    await _tap(t, 'Create');
+    expect(_sent(g).containsKey('p_answers'), isFalse);
+  });
+
+  testWidgets('a custom category: one page, Create', (t) async {
+    final g = await _open(t, _cat());
+    await _tap(t, 'Create');
+    expect(g.callsTo('create_planning_entry'), hasLength(1));
+  });
+
+  testWidgets('no title: stays on the title page and says so', (t) async {
+    final g = await _open(t, _cat(seedKey: 'goals'));
+    await t.enterText(find.byType(TextField), '');
+    await t.pump();
+    await _tap(t, 'Next');
+    expect(find.text('Give it a title'), findsOneWidget);
+    expect(find.text('What are you working toward?'), findsNothing);
+    expect(g.callsTo('create_planning_entry'), isEmpty);
+  });
+
+  testWidgets('large text: every Goals page fits (it scrolls)', (t) async {
+    await _open(t, _cat(seedKey: 'goals'), textScale: 2);
+    await _tap(t, 'Next');
+    expect(t.takeException(), isNull);
+    await _tap(t, 'Reach an amount');
+    await _tap(t, 'Next');
+    expect(t.takeException(), isNull);
+    expect(find.byKey(const ValueKey('starter-amount')), findsOneWidget);
   });
 }

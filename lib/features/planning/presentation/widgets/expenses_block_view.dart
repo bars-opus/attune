@@ -10,6 +10,7 @@ import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/app_divider.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:flutter/material.dart';
@@ -61,10 +62,15 @@ class ExpensesBlockView extends ConsumerWidget {
     required this.args,
     required this.block,
     required this.detail,
+    this.menu,
   });
   final PlanningEntryArgs args;
   final PlanningBlock block;
   final PlanningEntryDetail detail;
+
+  /// The block's options menu, beside the title, so the lines and totals
+  /// span the card (owner 2026-12-06).
+  final Widget? menu;
 
   /// The sheet stays open until the save succeeds, and a new line keeps one
   /// id for the whole sheet, so a retry after a dropped response can't
@@ -79,6 +85,8 @@ class ExpensesBlockView extends ConsumerWidget {
       context: context,
       // Neutral, so the fields stand out against it.
       backgroundColor: Theme.of(context).colorScheme.neutral,
+      // Narrower sides than the default, so the cards have room (owner 2026-12-06).
+      padding: Spacing.md,
       widget: ExpenseEditor(
         item: item,
         members: detail.members,
@@ -214,7 +222,10 @@ class ExpensesBlockView extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(block.title ?? 'Expenses', style: theme.textTheme.titleMedium),
+        Row(children: [
+          Expanded(child: Text(block.title ?? 'Expenses', style: theme.textTheme.titleMedium)),
+          if (menu != null) menu!,
+        ]),
         const Gap(Spacing.lg),
         if (rows.isEmpty)
           Padding(
@@ -229,6 +240,9 @@ class ExpensesBlockView extends ConsumerWidget {
         // Names the columns: Item over the names (past the initials), Price over
         // the amounts.
         if (rows.isNotEmpty) ...[
+          // A divider above Items and Prices too, room above it (owner 2026-12-06).
+          const AppDivider(),
+          const Gap(Spacing.sm),
           Padding(
             padding: const EdgeInsets.only(bottom: Spacing.xs),
             child: Row(
@@ -493,8 +507,10 @@ class ExpensesBlockView extends ConsumerWidget {
               amountColor: scheme.error,
               emphasis: true,
             ),
+            // Between the subtotals and the Total; with none, the divider
+            // above the totals is the only one (owner 2026-12-06).
+            AppDivider(),
           ],
-          AppDivider(),
           _TotalRow(
             icon: Icons.receipt_long_outlined,
             title: 'Total',
@@ -713,6 +729,15 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
     }
   });
 
+  /// A group of the sheet's fields: a flat card with room top and bottom.
+  Widget _card(Widget child) => CardInkWell(
+        elevation: 0,
+        semanticContainer: false,
+        margin: EdgeInsets.zero,
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.lg),
+        child: child,
+      );
+
   /// "Repeats every month": the whole row toggles (no ListTile in sheets).
   Widget _repeatRow(ColorScheme scheme) => MergeSemantics(
     child: InkWell(
@@ -803,10 +828,22 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
         if (_saving) const LinearProgressIndicator(),
         Flexible(
           child: SingleChildScrollView(
+            // The sheet doesn't shrink for the keyboard: room under the
+            // fields for it, so they still scroll into view (owner 2026-12-06).
+            padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // Room between Save and the first card (owner 2026-12-06).
+                const Gap(Spacing.lg),
+                // What for and Amount on one card; the due date and its
+                // repeat on another; flat, with room top and bottom
+                // (owner 2026-12-06).
+                _card(Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                 AppTextFormField(
                   controller: _label,
                   dictation: true,
@@ -845,6 +882,13 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     ),
                   ),
                 ),
+                  ],
+                )),
+                const Gap(Spacing.sm),
+                _card(Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                 // The same row the checklist picks a to-do's due date from.
                 InfoRowWidget(
                   icon: Icons.event_rounded,
@@ -881,10 +925,24 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     }
                   },
                 ),
-                if (widget.r6) _repeatRow(scheme),
+                if (widget.r6) ...[
+                  // The app's divider between the date and its repeat.
+                  const AppDivider(),
+                  _repeatRow(scheme),
+                ],
+                  ],
+                )),
+                // The same gap as between the other cards (owner 2026-12-06).
                 const Gap(Spacing.sm),
+                // Paid by on its own flat card too (owner 2026-12-06).
+                _card(Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                 Text(
                   'Paid by',
+                  // Centred over its choice (owner 2026-12-06).
+                  textAlign: TextAlign.center,
                   style: Theme.of(
                     context,
                   ).textTheme.labelLarge?.copyWith(color: labelColor),
@@ -912,6 +970,8 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     if (s.isNotEmpty) setState(() => _paidBy = s.first);
                   },
                 ),
+                  ],
+                )),
                 if (widget.splitOn && widget.r6) ...[
                   const Gap(Spacing.sm),
                   GlassSelect<_SplitMode>(

@@ -308,3 +308,54 @@ class PlanningCheerButton extends StatelessWidget {
 }
 
 enum _Ask { toMe, asked, returned }
+
+/// One item's box (owner 2026-12-06): a soft grey rounded box with a small
+/// gap below. The plan's list and the shop view both draw items in it
+/// (owner 2026-12-07: exactly alike). [boxKey] keys the box itself; with
+/// [onTap] the whole box is one tap target (the shop's tick).
+class PlanningItemBox extends StatelessWidget {
+  const PlanningItemBox({super.key, this.boxKey, this.onTap, required this.children});
+
+  final Key? boxKey;
+  final VoidCallback? onTap;
+
+  /// The row: the checkbox, the item (Expanded), then any trailing buttons.
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final row = Row(children: children);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Spacing.xs),
+      child: Container(
+        key: boxKey,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+          borderRadius: BorderRadiusTokens.mdAll,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: onTap == null ? row : Material(type: MaterialType.transparency, child: InkWell(onTap: onTap, child: row)),
+      ),
+    );
+  }
+}
+
+/// An item's checkbox (owner 2026-12-06): a little smaller, corners rounded
+/// but not a circle; the tap target stays 48 dp.
+class PlanningItemCheckbox extends StatelessWidget {
+  const PlanningItemCheckbox({super.key, required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool?>? onChanged;
+
+  @override
+  Widget build(BuildContext context) => Transform.scale(
+        scale: 0.85,
+        child: Checkbox(
+          value: value,
+          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(5))),
+          materialTapTargetSize: MaterialTapTargetSize.padded,
+          onChanged: onChanged,
+        ),
+      );
+}

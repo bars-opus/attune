@@ -1,5 +1,6 @@
 // Planning workspace Round 2, Task 8: the Wishlist block view. Ama (u-a)
 // is signed in; Kofi (u-b) is the partner.
+import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/material.dart';
@@ -61,6 +62,21 @@ void main() {
     expect(find.text('Perfume'), findsOneWidget);
     expect(find.text("Kofi removed 'Hat' — it's in your Ideas for Kofi."), findsOneWidget);
     expect(find.text('Your gifts for Kofi: ${formatPlanningMoney(5000, 'GHS')}'), findsOneWidget);
+  });
+
+  // Owner 2026-12-07: a divider above every wish, and below each section's
+  // last: lines before the first, between, and after the last.
+  testWidgets('dividers before the first wish, between, and after the last', (tester) async {
+    await _pump(tester, _gateway());
+    int lines(String key) => find
+        .descendant(of: find.byKey(ValueKey(key)), matching: find.byType(AppDivider))
+        .evaluate()
+        .length;
+    expect(lines('wish-w2'), 1, reason: "Watch: first in Kofi's wishes, a line above");
+    expect(lines('wish-w3'), 2, reason: 'Boots: last, a line above and below');
+    for (final only in ['wish-w0', 'wish-w1', 'idea-d1']) {
+      expect(lines(only), 2, reason: '$only: alone, above and below');
+    }
   });
 
   testWidgets('no total line when nothing is claimed or planned', (tester) async {

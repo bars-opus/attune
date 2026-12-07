@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/app_tabs.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
@@ -20,6 +21,7 @@ import '../../domain/planning_money.dart';
 import '../planning_providers.dart';
 import '../planning_workspace_flag.dart';
 import '../planning_ui.dart';
+import 'expenses_block_view.dart' show planningCommonCurrencies;
 import 'planning_block_picker.dart';
 import 'planning_rolling_amount.dart';
 import 'planning_spend_chart.dart';
@@ -41,28 +43,46 @@ class BudgetBlockView extends ConsumerWidget {
     required this.args,
     required this.block,
     required this.defaultCurrency,
+    this.menu,
   });
   final PlanningEntryArgs args;
   final PlanningBlock block;
   final String defaultCurrency;
 
+  /// The block's options menu, beside the title, so the gauge and tabs
+  /// span the card (owner 2026-12-06).
+  final Widget? menu;
+
   String get _currency => block.targetCurrency ?? defaultCurrency;
 
   Future<void> _setTarget(BuildContext context, WidgetRef ref) async {
-    final minor = await BottomSheetUtils.showDocumentationBottomSheet<int>(
+    final computed = block.budget;
+    final picked = await BottomSheetUtils.showDocumentationBottomSheet<
+      ({int minor, String currency})
+    >(
       context: context,
       // Neutral, so the field stands out against it.
       backgroundColor: Theme.of(context).colorScheme.neutral,
       widget: _BudgetSheet(
         currency: _currency,
+        planCurrency: defaultCurrency,
         initialMinor: block.targetMinor,
+        // What it counts now, per currency, for the hint on a switch. A
+        // table's money follows the budget's currency, so nothing is left
+        // out by a switch (owner 2026-12-07).
+        counted: computed?.source == PlanningBudgetSource.table ? const {} : {
+          if (computed != null && computed.spentMinor > 0)
+            _currency: computed.spentMinor,
+          for (final o in computed?.otherCurrencies ?? const <(String, int)>[])
+            if (o.$2 > 0) o.$1: o.$2,
+        },
       ),
     );
-    if (minor == null || !context.mounted) return;
+    if (picked == null || !context.mounted) return;
     try {
       await ref
           .read(planningEntryProvider(args).notifier)
-          .setTarget(block, minor, _currency);
+          .setTarget(block, picked.minor, picked.currency);
     } on PlanningStaleVersion {
       if (context.mounted) {
         context.showInfoSnackbar(
@@ -196,6 +216,8 @@ class BudgetBlockView extends ConsumerWidget {
             style: TextStyle(color: scheme.outline),
           )
         else ...[
+          // Room above the gauge, as below it (owner 2026-12-07).
+          const Gap(Spacing.lg),
           // What's left of the budget, as a gauge; red once it's over.
           Center(
             child: ArcGauge(
@@ -238,7 +260,10 @@ class BudgetBlockView extends ConsumerWidget {
               style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline),
             ),
           ),
-        const Gap(Spacing.md),
+        // Room, then a divider above Counts (owner 2026-12-07).
+        const Gap(Spacing.lg),
+        const AppDivider(),
+        const Gap(Spacing.sm),
         InfoRowWidget(
           icon: Icons.filter_list_rounded,
           showAvatar: false,
@@ -280,7 +305,10 @@ class BudgetBlockView extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(block.title ?? 'Budget', style: theme.textTheme.titleMedium),
+        Row(children: [
+          Expanded(child: Text(block.title ?? 'Budget', style: theme.textTheme.titleMedium)),
+          if (menu != null) menu!,
+        ]),
         const Gap(Spacing.sm),
         _BudgetTabs(budget: progress, breakdown: breakdown),
       ],
@@ -330,15 +358,27 @@ class _BudgetTabsState extends State<_BudgetTabs>
 }
 
 class _BudgetSheet extends StatefulWidget {
-  const _BudgetSheet({required this.currency, required this.initialMinor});
+  const _BudgetSheet({
+    required this.currency,
+    required this.planCurrency,
+    required this.initialMinor,
+    this.counted = const {},
+  });
   final String currency;
+  final String planCurrency;
   final int? initialMinor;
+
+  /// What the budget counts now, per currency (minor units).
+  final Map<String, int> counted;
 
   @override
   State<_BudgetSheet> createState() => _BudgetSheetState();
 }
 
 class _BudgetSheetState extends State<_BudgetSheet> {
+  // Changeable, as an expense's (owner 2026-12-07): a trip abroad budgets
+  // in the currency it spends.
+  late String _currency = widget.currency;
   late final _c = TextEditingController(
     text:
         widget.initialMinor == null
@@ -360,17 +400,29 @@ class _BudgetSheetState extends State<_BudgetSheet> {
 
   /// Done saves; an empty or unreadable amount keeps the sheet open.
   void _done() {
-    final parsed = parsePlanningMoney(_c.text, widget.currency);
+    final parsed = parsePlanningMoney(_c.text, _currency);
     if (parsed == null) {
       setState(() => _tried = true);
       return;
     }
-    popPlanningSheet(context, parsed);
+    popPlanningSheet(context, (minor: parsed, currency: _currency));
   }
 
   @override
   Widget build(BuildContext context) {
-    final parsed = parsePlanningMoney(_c.text, widget.currency);
+    final parsed = parsePlanningMoney(_c.text, _currency);
+    final currencies =
+        {_currency, widget.planCurrency, ...planningCommonCurrencies}.toList();
+    // Switching away from what's been counted leaves it out: say so, never
+    // a silent drop in the gauge (owner 2026-12-07).
+    final leftOut = [
+      for (final e in widget.counted.entries)
+        if (e.key != _currency) formatPlanningMoney(e.value, e.key),
+    ];
+    final hint =
+        _currency != widget.currency && leftOut.isNotEmpty
+            ? 'Only $_currency amounts will count. ${leftOut.join(' and ')} won\'t.'
+            : null;
     final error =
         (_c.text.isNotEmpty || _tried) && parsed == null
             ? 'Enter an amount like 500'
@@ -388,15 +440,34 @@ class _BudgetSheetState extends State<_BudgetSheet> {
             FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
           ],
           label: 'Budget',
-          hintText: planningMoneyHint(widget.currency, 500),
+          hintText: planningMoneyHint(_currency, 500),
           labelColor: Theme.of(
             context,
           ).colorScheme.onSurface.withValues(alpha: 0.6),
-          suffixText: widget.currency,
+          // The suffix holds the box at 48, so the currency sits centred
+          // in it, as in the expense sheet.
+          height: error == null ? kMinInteractiveDimension : null,
+          suffixIcon: Padding(
+            padding: const EdgeInsets.only(right: Spacing.sm),
+            child: GlassSelect<String>(
+              value: _currency,
+              items: [for (final c in currencies) (c, c)],
+              onChanged: (c) => setState(() => _currency = c),
+            ),
+          ),
           errorText: error,
           onChanged: (_) => setState(() {}),
           onFieldSubmitted: (_) => _done(),
         ),
+        if (hint != null) ...[
+          const Gap(Spacing.sm),
+          Text(
+            hint,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ],
     );
   }

@@ -134,11 +134,12 @@ void main() {
       if (n > 0) counts[f.path.split('/').last] = n;
     }
     expect(counts, {
-      'planning_category_screen.dart': 1, // New plan title
+      'planning_new_plan_sheet.dart': 1, // New plan title
       'planning_item_details_sheet.dart': 2, // the item details sheet's Item and Notes
       'table_block_view.dart': 1, // text cells only
       'expenses_block_view.dart': 1, // What for
       'planning_shop_screen.dart': 1, // the shop view's Add item
+      'checklist_block_view.dart': 1, // a checklist's Add item (owner 2026-12-07)
       'progress_block_view.dart': 1, // Note (optional)
       'wish_editor_sheet.dart': 2, // a wish's or idea's Name and Size, colour or notes
       'goal_checkin_sheet.dart': 1, // a goal's weekly check-in line (Round 5)
@@ -228,7 +229,7 @@ void main() {
       await tester.tap(find.byTooltip('New plan'));
       await tester.pumpAndSettle();
       await dictate(tester, fake, 'Title', 'weekend away');
-      await screenReaderTap(tester, 'Save');
+      await screenReaderTap(tester, 'Next');
       // Trips asks its dates next (2026-12-06): skipped, the title still holds.
       await tester.pumpAndSettle();
       await tester.tap(find.text('Skip'));

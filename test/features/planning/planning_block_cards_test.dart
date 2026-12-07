@@ -1,7 +1,8 @@
-// Which blocks sit in a card. Content blocks (date, table, photos, link,
+// Which blocks sit in a card. Content blocks (date, photos, link,
 // place) have one only while empty — once filled they read as part of the
 // note. Tools (expenses, budget, countdown, checklist, progress, date poll,
-// dual clock) always have one. Text never does.
+// dual clock) always have one, and so does a table (owner 2026-12-07).
+// Text never does.
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/material.dart';
@@ -56,20 +57,6 @@ void main() {
     for (final (name, empty, filled) in [
       ('a date', _b('date'), _b('date', dateStart: '2026-12-01')),
       (
-        'a table',
-        _b('table', payload: _cols),
-        _b(
-          'table',
-          payload: _cols,
-          items: [
-            {
-              ...fakeItemJson(id: 'r1'),
-              'cells': {'c0': 'Mon'},
-            },
-          ],
-        ),
-      ),
-      (
         'photos',
         _b('photo', payload: {'paths': []}),
         _b(
@@ -99,6 +86,28 @@ void main() {
         (t) async => expect(await _inCard(t, filled), isFalse),
       );
     }
+  });
+
+  // A table sits in its card filled or not (owner 2026-12-07); filled, the
+  // card has no swipe: its rows own it.
+  testWidgets('a table: a card while empty and once filled', (t) async {
+    expect(await _inCard(t, _b('table', payload: _cols)), isTrue);
+    expect(
+      await _inCard(
+        t,
+        _b(
+          'table',
+          payload: _cols,
+          items: [
+            {
+              ...fakeItemJson(id: 'r1'),
+              'cells': {'c0': 'Mon'},
+            },
+          ],
+        ),
+      ),
+      isTrue,
+    );
   });
 
   group('a tool always has its card, filled or not', () {

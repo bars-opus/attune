@@ -89,11 +89,54 @@ void main() {
       });
     });
 
+    test('with how far along and the target date (2026-12-06)', () {
+      expect(
+        planningGoalAnswer(
+          'money',
+          50000,
+          current: 12000,
+          date: DateTime(2027, 6, 30),
+        ),
+        {
+          'kind': 'money',
+          'target': 50000,
+          'current': 12000,
+          'date': '2027-06-30',
+        },
+      );
+      expect(
+        planningGoalAnswer('checklist', null, date: DateTime(2027, 2, 1)),
+        {'kind': 'steps', 'target': null, 'date': '2027-02-01'},
+      );
+      expect(
+        planningGoalAnswer('habit', 3, date: DateTime(2027, 2, 1)),
+        {'kind': 'habit', 'target': 3},
+        reason: 'a habit has no target date',
+      );
+    });
+
     test("the app's checklist kind is the answer's steps", () {
       expect(planningGoalAnswer('checklist', null), {
         'kind': 'steps',
         'target': null,
       });
+    });
+
+    test('a trip: dates, where, both or neither (101400)', () {
+      const lisbon = PlanningPlace(name: 'Lisbon', address: 'Lisbon, Portugal', lat: 38.72, lng: -9.14);
+      expect(planningTripAnswer(start: DateTime(2027, 3, 1), end: DateTime(2027, 3, 8)), {
+        'start': '2027-03-01',
+        'end': '2027-03-08',
+      });
+      expect(planningTripAnswer(place: const PlanningPlace(name: 'Zanzibar')), {
+        'place': {'name': 'Zanzibar'},
+      });
+      expect(planningTripAnswer(start: DateTime(2027, 3, 1), place: lisbon), {
+        'start': '2027-03-01',
+        'end': null,
+        'place': {'name': 'Lisbon', 'address': 'Lisbon, Portugal', 'lat': 38.72, 'lng': -9.14},
+      });
+      expect(planningTripAnswer(), isNull);
     });
 
     test('dates', () {
@@ -118,6 +161,20 @@ void main() {
       expect(planningBudgetAnswer(20000), {'budget': 20000});
     });
   });
+
+  test(
+    'the default target date: three months out, the month\'s last day when shorter',
+    () {
+      expect(
+        planningGoalDefaultDate(DateTime(2026, 12, 6, 15)),
+        DateTime(2027, 3, 6),
+      );
+      expect(
+        planningGoalDefaultDate(DateTime(2026, 11, 30)),
+        DateTime(2027, 2, 28),
+      );
+    },
+  );
 
   group('template key', () {
     test('read from the home', () {

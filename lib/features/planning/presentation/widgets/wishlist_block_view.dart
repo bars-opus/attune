@@ -8,8 +8,12 @@
 // out anything about the partner's claims.
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/glass/glass.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'package:attune/core/ui/motion/petal_bloom.dart';
+import 'package:attune/core/widgets/app_divider.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,7 +27,7 @@ import '../planning_workspace_flag.dart';
 import 'link_block_view.dart' show PlanningPreviewImage;
 import 'wish_editor_sheet.dart';
 
-enum _WishMenu { edit, delete, give, unclaim }
+enum _WishMenu { edit, delete, give, unclaim, notYet }
 
 enum _IdeaMenu { edit, delete }
 
@@ -62,6 +66,16 @@ class WishlistBlockView extends ConsumerWidget {
     );
     if (!ok || !context.mounted) return;
     await _run(context, () => _ctl(ref).giveWish(block.id, w));
+  }
+
+  /// "I got it" / "We got it" (owner 2026-12-07): a light tap and petals at
+  /// once (none while quiet or with reduce motion); "Not yet" undoes it.
+  Future<void> _got(BuildContext context, WidgetRef ref, PlanningItem w, bool on) async {
+    if (on) {
+      ref.read(hapticsProvider).light();
+      if (!ref.read(isQuietProvider)) showPetalBloom(context, origin: const Offset(0.5, 0.35));
+    }
+    await _run(context, () => _ctl(ref).setWishGot(block.id, w, on));
   }
 
   Future<void> _deleteWish(BuildContext context, WidgetRef ref, PlanningItem w) async {
@@ -131,20 +145,26 @@ class WishlistBlockView extends ConsumerWidget {
       );
     }
 
-    final toSort = [for (final w in block.items) if (w.wishOwner == null) w];
-    final mine = [for (final w in block.items) if (w.wishOwner != null && w.wishOwner == me) w];
-    final theirs = [for (final w in block.items) if (w.wishOwner != null && w.wishOwner != me) w];
+    // Got wishes (owner 2026-12-07) sit at the bottom of their section.
+    List<PlanningItem> gotLast(Iterable<PlanningItem> ws) =>
+        [...ws.where((w) => !w.wishGotSelf), ...ws.where((w) => w.wishGotSelf)];
+    final toSort = gotLast([for (final w in block.items) if (w.wishOwner == null) w]);
+    final mine = gotLast([for (final w in block.items) if (w.wishOwner != null && w.wishOwner == me) w]);
+    final theirs = gotLast([for (final w in block.items) if (w.wishOwner != null && w.wishOwner != me) w]);
 
     Widget wishMenu(PlanningItem w) => GlassMenuButton<_WishMenu>(
       tooltip: 'Wish options',
       onSelected: (m) => switch (m) {
         _WishMenu.edit => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
         _WishMenu.delete => _deleteWish(context, ref, w),
+        _WishMenu.notYet => _got(context, ref, w, false),
         _ => Future<void>.value(),
       },
-      itemBuilder: (_) => const [
-        GlassMenuItem(value: _WishMenu.edit, label: 'Edit'),
-        GlassMenuItem(value: _WishMenu.delete, label: 'Remove', destructive: true),
+      itemBuilder: (_) => [
+        const GlassMenuItem(value: _WishMenu.edit, label: 'Edit'),
+        // Only a wish we got ourselves can be undone; a gift stands.
+        if (w.wishGotSelf) const GlassMenuItem(value: _WishMenu.notYet, label: 'Not yet'),
+        const GlassMenuItem(value: _WishMenu.delete, label: 'Remove', destructive: true),
       ],
     );
 
@@ -160,10 +180,10 @@ class WishlistBlockView extends ConsumerWidget {
     List<Widget> rows(List<PlanningItem> list, Widget? Function(PlanningItem) actions,
             {Widget? Function(PlanningItem)? trailing, void Function(PlanningItem)? onTap}) =>
         [
-          for (final w in list)
+          for (final (i, w) in list.indexed)
             KeyedSubtree(
               key: ValueKey('wish-${w.id}'),
-              child: _WishRow(
+              child: _divided(last: i == list.length - 1, _WishRow(
                 name: w.text,
                 mostWanted: w.details.important,
                 priceMinor: w.amountMinor,
@@ -174,7 +194,7 @@ class WishlistBlockView extends ConsumerWidget {
                 actions: actions(w),
                 trailing: trailing?.call(w),
                 onTap: onTap == null ? null : () => onTap(w),
-              ),
+              )),
             ),
         ];
 
@@ -187,7 +207,9 @@ class WishlistBlockView extends ConsumerWidget {
           text: () {
             final who =
                 planningFirstName(detail.members.where((m) => m.id == n.wisher).firstOrNull?.displayName) ?? partner;
-            return "$who removed '${n.text}' — it's in your Ideas for $who.";
+            return n.got
+                ? "$who got '${n.text}' — no need to get it."
+                : "$who removed '${n.text}' — it's in your Ideas for $who.";
           }(),
           onDismiss: () => _run(context, () => _ctl(ref).dismissWishNotice(block.id, n.id)),
         ),
@@ -199,7 +221,17 @@ class WishlistBlockView extends ConsumerWidget {
             (w) => Wrap(
               spacing: Spacing.xs,
               children: [
-                if (w.wishGivenAt != null) status(Icons.check_circle_outline_rounded, 'Given'),
+                if (w.wishGivenAt != null)
+                  w.wishGotSelf
+                      ? status(Icons.check_circle_rounded, 'Got it')
+                      : status(Icons.check_circle_outline_rounded, 'Given')
+                else
+                  TextButton.icon(
+                    // An empty circle, as a radio button (owner 2026-12-07).
+                    icon: const Icon(Icons.radio_button_unchecked_rounded),
+                    label: const Text('We got it'),
+                    onPressed: () => _got(context, ref, w, true),
+                  ),
                 TextButton(
                   onPressed: me == null ? null : () => _run(context, () => _ctl(ref).setWishOwner(block.id, w, me)),
                   child: const Text('Move to my wishes'),
@@ -220,7 +252,17 @@ class WishlistBlockView extends ConsumerWidget {
       AnimatedKeyedColumn(
         children: rows(
           mine,
-          (w) => w.wishGivenAt == null ? null : status(Icons.redeem_rounded, 'Received'),
+          (w) {
+            if (w.wishGotSelf) return status(Icons.check_circle_rounded, 'Got it');
+            if (w.wishGivenAt != null) return status(Icons.redeem_rounded, 'Received');
+            // Bought it myself (owner 2026-12-07).
+            return TextButton.icon(
+              // An empty circle, as a radio button (owner 2026-12-07).
+              icon: const Icon(Icons.radio_button_unchecked_rounded),
+              label: const Text('I got it'),
+              onPressed: () => _got(context, ref, w, true),
+            );
+          },
           trailing: wishMenu,
           onTap: (w) => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
         ),
@@ -233,12 +275,19 @@ class WishlistBlockView extends ConsumerWidget {
           onPressed: () => showWishEditor(context, ref, args: args, block: block, currency: currency),
         ),
       ),
+      // A line under Add a wish, before what follows (owner 2026-12-07).
+      const Padding(
+        key: ValueKey('wish-add-divider'),
+        padding: EdgeInsets.symmetric(vertical: Spacing.xs),
+        child: AppDivider(),
+      ),
       if (theirs.isNotEmpty) ...[
         _SectionTitle(text: "$partner's wishes"),
         AnimatedKeyedColumn(
           children: rows(
             theirs,
             (w) {
+              if (w.wishGotSelf) return status(Icons.check_circle_rounded, '$partner got this');
               if (w.wishGivenAt != null) {
                 return status(Icons.redeem_rounded, w.claimedByMe ? 'You gave this' : 'Given');
               }
@@ -270,10 +319,10 @@ class WishlistBlockView extends ConsumerWidget {
       _SectionTitle(text: 'Ideas for $partner', icon: Icons.lock_outline_rounded, subtitle: 'Only you can see this.'),
       AnimatedKeyedColumn(
         children: [
-          for (final d in block.ideas)
+          for (final (i, d) in block.ideas.indexed)
             KeyedSubtree(
               key: ValueKey('idea-${d.id}'),
-              child: _WishRow(
+              child: _divided(last: i == block.ideas.length - 1, _WishRow(
                 name: d.text,
                 mostWanted: false,
                 priceMinor: d.amountMinor,
@@ -294,7 +343,7 @@ class WishlistBlockView extends ConsumerWidget {
                     GlassMenuItem(value: _IdeaMenu.delete, label: 'Remove', destructive: true),
                   ],
                 ),
-              ),
+              )),
             ),
         ],
       ),
@@ -318,6 +367,17 @@ class WishlistBlockView extends ConsumerWidget {
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
   }
+}
+
+/// A wish or idea row with a divider above it, and the section's last one
+/// a divider below too (owner 2026-12-07): lines above, between and below.
+/// Inside the row's keyed slot, so a line moves with its row.
+Widget _divided(Widget row, {required bool last}) {
+  const line = Padding(padding: EdgeInsets.symmetric(vertical: Spacing.xs), child: AppDivider());
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [line, row, if (last) line],
+  );
 }
 
 class _SectionTitle extends StatelessWidget {

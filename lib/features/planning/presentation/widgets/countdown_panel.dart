@@ -341,15 +341,9 @@ class _PlanningCountdownLinesBarState extends State<PlanningCountdownLinesBar> w
                         height: PlanningCountdownLinesBar.height * (0.15 + 0.85 * rise),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(radius),
+                          // A passed day is filled in, with no glow (owner
+                          // 2026-12-07).
                           color: glow >= 1 ? color : Color.lerp(rest, color, glow),
-                          boxShadow: glow > 0
-                              ? [
-                                BoxShadow(
-                                  color: color.withValues(alpha: 0.45 * glow),
-                                  blurRadius: line < 4 ? 3 : 6,
-                                ),
-                              ]
-                              : null,
                         ),
                       );
                     }),

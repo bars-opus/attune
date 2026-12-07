@@ -117,7 +117,8 @@ BEGIN
   PERFORM public.restore_planning_block('7f8e0000-0000-0000-0000-00000000000c');
 END $$;
 
--- 5. In another currency, the table's money is listed, not counted.
+-- 5. A table's money reads in the currency of the budget that counts it
+--    (owner 2026-12-07): a USD budget counts the table in USD.
 DO $$
 DECLARE v jsonb; v_ver int;
 BEGIN
@@ -125,8 +126,12 @@ BEGIN
   v_ver := (pg_temp.block('7f8d0000-0000-0000-0000-000000000001', '7f8e0000-0000-0000-0000-0000000000d3') ->> 'version')::int;
   PERFORM public.update_planning_block_target('7f8e0000-0000-0000-0000-0000000000d3', v_ver, 50000, 'USD');
   v := pg_temp.block('7f8d0000-0000-0000-0000-000000000001', '7f8e0000-0000-0000-0000-0000000000d3') -> 'computed';
-  IF (v ->> 'spent_minor')::bigint <> 0 OR v -> 'other_currencies' <> '[{"currency":"GHS","minor":1700}]'::jsonb THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: a USD budget on a GHS table %', v;
+  IF (v ->> 'spent_minor')::bigint <> 1700 OR v -> 'other_currencies' <> '[]'::jsonb THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a USD budget did not count its table in USD %', v;
+  END IF;
+  -- Another budget, on all expenses, keeps its own currency's count.
+  IF pg_temp.spent('7f8e0000-0000-0000-0000-0000000000d1') <> 3800 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: switching one budget moved another';
   END IF;
 END $$;
 

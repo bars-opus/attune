@@ -4,6 +4,7 @@ import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/screens/planning_shop_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_item_meta.dart' show PlanningItemLine;
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -112,11 +113,14 @@ void main() {
   ) async {
     await _pump(tester, _gateway());
     expect(find.text('2 × Milk'), findsOneWidget);
-    expect(find.text(formatPlanningMoney(300, 'GHS')), findsOneWidget);
     expect(
-      find.text('Estimated total: ${formatPlanningMoney(300, 'GHS')}'),
+      find.descendant(
+        of: find.byKey(const ValueKey('item-2')),
+        matching: find.text(formatPlanningMoney(300, 'GHS')),
+      ),
       findsOneWidget,
     );
+    expect(find.byKey(const ValueKey('groceries-total')), findsOneWidget);
     expect(
       find.bySemanticsLabel(
         RegExp(
@@ -180,6 +184,77 @@ void main() {
   testWidgets('my own trip says so', (tester) async {
     await _pump(tester, _gateway(trip: _trip('u-a')));
     expect(find.text("You're at the shop"), findsOneWidget);
+  });
+
+  // Owner 2026-12-07: the trip bar is the app's SemanticContainerWidget,
+  // in the tint it had.
+  testWidgets('the trip bar is the shared container, in its tint', (
+    tester,
+  ) async {
+    await _pump(tester, _gateway(trip: _trip('u-a')));
+    final bar = find.ancestor(
+      of: find.text("You're at the shop"),
+      matching: find.byType(SemanticContainerWidget),
+    );
+    expect(bar, findsOneWidget);
+    expect(
+      find.descendant(of: bar, matching: find.text('Open shop view')),
+      findsOneWidget,
+    );
+    final w = tester.widget<SemanticContainerWidget>(bar);
+    final scheme = Theme.of(tester.element(bar)).colorScheme;
+    expect(w.backgroundColor, scheme.primaryContainer.withValues(alpha: 0.45));
+    expect(w.iconColor, scheme.primary);
+  });
+
+  // Owner 2026-12-07: the list's own total, under its last item, so it
+  // isn't missed (the Estimated total card sits below as a budget).
+  testWidgets('the total sits under the last item, above Add item', (
+    tester,
+  ) async {
+    await _pump(tester, _gateway());
+    final total = find.byKey(const ValueKey('groceries-total'));
+    expect(
+      find.descendant(of: total, matching: find.text('Estimated total')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: total,
+        matching: find.text(formatPlanningMoney(300, 'GHS')),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: total,
+        matching: find.text('3 still to buy · 2 without a price'),
+      ),
+      findsOneWidget,
+      reason: 'the total leaves out what has no price: say so',
+    );
+    final top = tester.getTopLeft(total).dy;
+    expect(top, greaterThan(_y(tester, 'Bananas')));
+    expect(top, lessThan(tester.getTopLeft(find.text('Add item').last).dy));
+  });
+
+  testWidgets('every item priced: just how many are left', (tester) async {
+    await _pump(
+      tester,
+      _gateway(
+        items: [
+          _item('1', 'Milk', price: 150, qty: 2),
+          _item('2', 'Rice', price: 1000),
+        ],
+      ),
+    );
+    expect(find.text('2 still to buy'), findsOneWidget);
+    expect(find.text(formatPlanningMoney(1300, 'GHS')), findsOneWidget);
+  });
+
+  testWidgets('no prices yet: no total', (tester) async {
+    await _pump(tester, _gateway(items: [_item('1', 'Milk')]));
+    expect(find.byKey(const ValueKey('groceries-total')), findsNothing);
   });
 
   testWidgets('a template has no shop button', (tester) async {

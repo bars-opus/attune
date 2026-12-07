@@ -345,7 +345,7 @@ BEGIN
     'countdown,date:Moving day,place:New home,checklist:Before the move,table:Rooms,budget,expenses');
   PERFORM pg_temp.want('T4a saving plan = Goals template',
     pg_temp.blocks(pg_temp.plan(v_rel, 'Saving for something')),
-    'countdown,progress,date:Target date,checklist:Steps,text');
+    'countdown,progress,checklist:Steps,text');
   -- Becoming engaged later never adds a second Wedding.
   PERFORM pg_temp.profile(v_rel, 'engaged', NULL, 'expecting');
   PERFORM pg_temp.as_user(pg_temp.a(v_rel));

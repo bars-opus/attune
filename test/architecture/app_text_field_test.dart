@@ -12,9 +12,9 @@ const _allowed = {
   'lib/features/chat/presentation/widgets/chat_text_field.dart': 1,
   // The one-time code's digit boxes.
   'lib/features/auth/sign_up/presentation/widgets/one_time_code_field.dart': 1,
-  // Text on the page itself: a note's title and "Add item", a journal title.
+  // Text on the page itself: a note's title, a journal title. (Planning's
+  // "Add item" is the app's field since 2026-12-07.)
   'lib/features/planning/presentation/screens/planning_entry_screen.dart': 1,
-  'lib/features/planning/presentation/widgets/checklist_block_view.dart': 1,
   'lib/features/reflection_journal/presentation/screens/journal_entry_screen.dart':
       1,
   // White on a story's photo.

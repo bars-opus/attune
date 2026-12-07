@@ -1,6 +1,7 @@
 // Checklist items (owner 2026-12-06): each on its own soft grey rounded
 // box; the checkbox a small rounded square, not a circle.
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_item_meta.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,6 +36,13 @@ void main() {
     }
     expect(find.descendant(of: _box('i1'), matching: find.text('Passport')), findsOneWidget);
     expect(t.getRect(_box('i2')).top - t.getRect(_box('i1')).bottom, greaterThan(0), reason: 'a gap');
+  });
+
+  testWidgets('the list draws items with the shared box and checkbox', (t) async {
+    await t.pumpWidget(planningTestApp(_gateway(), _screen));
+    await t.pumpAndSettle();
+    expect(find.ancestor(of: _box('i1'), matching: find.byType(PlanningItemBox)), findsOneWidget);
+    expect(find.descendant(of: _box('i1'), matching: find.byType(PlanningItemCheckbox)), findsOneWidget);
   });
 
   testWidgets('the checkbox: rounded corners, not a circle, a little smaller', (t) async {

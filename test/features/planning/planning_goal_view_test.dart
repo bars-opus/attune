@@ -1,9 +1,7 @@
 // A goal on screen: a stepped bar that fills (one segment a step), a pace
 // line — will we make it? — and the date it is due by, choosable.
 import 'package:attune/core/widgets/card_inkwell.dart';
-import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
-import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/planning_progress_bar.dart';
 import 'package:attune/features/planning/presentation/widgets/progress_block_view.dart';
@@ -73,12 +71,6 @@ final _targetDate = fakeBlockJson(
   type: 'date',
   payload: {'title': 'Target date'},
   dateStart: '2027-01-01',
-);
-final _testDrive = fakeBlockJson(
-  id: 'd2',
-  type: 'date',
-  payload: {'title': 'Test drive'},
-  dateStart: '2026-11-20',
 );
 
 FakePlanningGateway _gateway(List<Map<String, dynamic>> blocks) =>
@@ -260,51 +252,9 @@ void main() {
     expect(t.getTopLeft(card).dy - t.getBottomLeft(line).dy, greaterThanOrEqualTo(Spacing.md));
   });
 
-  testWidgets('a medium gap before By, and a divider under it', (t) async {
-    await _open(t, [_targetDate, _checklistGoal(done: 2, total: 5, dueIn: 30)]);
-    final by = find.widgetWithText(InfoRowWidget, 'By: Target date');
-    final count = find.text('2/5');
-    expect(t.getTopLeft(by).dy - t.getBottomLeft(count).dy, greaterThanOrEqualTo(Spacing.md));
-    expect(t.widget<InfoRowWidget>(by).showDivider,
-      isTrue,
-      reason: 'it marks By off from Tracks under it',
-    );
-  });
-
-  testWidgets('a money goal: By has its divider, contributions follow', (t) async {
+  testWidgets('no By row under the goal (owner 2026-12-06)', (t) async {
     await _open(t, [_targetDate, _moneyGoal(current: 40000, target: 100000, dueIn: 60)]);
-    expect(t.widget<InfoRowWidget>(find.widgetWithText(InfoRowWidget, 'By: Target date')).showDivider, isTrue);
-  });
-
-  testWidgets('By: the date it is due by, and another can be chosen', (
-    t,
-  ) async {
-    final g = await _open(t, [
-      _targetDate,
-      _testDrive,
-      _checklistGoal(done: 2, total: 5, dueIn: 30),
-    ]);
-    final row = find.widgetWithText(InfoRowWidget, 'By: Target date');
-    await t.scrollUntilVisible(
-      row,
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    // Clear of the bar at the bottom of the plan.
-    await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
-    await t.pumpAndSettle();
-    await t.tap(row);
-    await t.pumpAndSettle();
-    final other = find.descendant(
-      of: find.byKey(const ValueKey('planning-block-picker-sheet')),
-      matching: find.widgetWithText(InfoRowWidget, 'Test drive'),
-    );
-    await t.tap(other);
-    await t.pumpAndSettle();
-    final payload =
-        g.callsTo('update_planning_block').single['p_payload'] as Map;
-    expect(payload['date_block_id'], 'd2');
-    expect(payload['mode'], 'checklist');
+    expect(find.textContaining('By: '), findsNothing);
   });
 }
 

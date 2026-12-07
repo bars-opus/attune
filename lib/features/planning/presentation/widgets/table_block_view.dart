@@ -14,6 +14,8 @@ import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/app_divider.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/widgets/app_filer_chip.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
@@ -141,6 +143,21 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
     super.dispose();
   }
 
+  /// The template the plan's category comes from, as the plan page reads
+  /// it: a starter's seed key, else a gallery category's key from home
+  /// (a Diet made from the gallery before Diet was a starter has no seed).
+  String? _templateKey(WidgetRef ref) {
+    final entry = ref.read(planningEntryProvider(args)).valueOrNull?.entry;
+    if (entry == null) return null;
+    return entry.categorySeedKey ??
+        ref
+            .read(planningHomeProvider(args.relationshipId))
+            .valueOrNull
+            ?.where((c) => c.id == entry.categoryId)
+            .firstOrNull
+            ?.templateKey;
+  }
+
   /// Opens the row editor. A new row can start with [prefill] cells and go
   /// after the row [after] (Round 7: "Add to this day").
   Future<void> _editRow(
@@ -174,6 +191,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
                   ref.read(planningEntryProvider(args)).valueOrNull?.members ??
                   const [],
               me: ref.read(planningCurrentUserIdProvider),
+              picks: planningRowPicks(block.columns, templateKey: _templateKey(ref)),
             ),
           ),
     );
@@ -445,6 +463,9 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
       return Container(
         key: ValueKey('day-add-$ymd'),
         width: full,
+        // Closes the day's rows, so their column lines don't hang open
+        // (owner 2026-12-07).
+        decoration: BoxDecoration(border: Border(top: line)),
         alignment: AlignmentDirectional.centerStart,
         padding: const EdgeInsets.symmetric(horizontal: Spacing.xs),
         child: TextButton.icon(
@@ -806,6 +827,25 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
   }
 }
 
+/// The days a Diet meal plan's Day is picked from.
+const planningWeekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+/// Text columns the row sheet offers as a pick instead of a field, by
+/// column key. Diet (owner 2026-12-07): its "Day" from the week, so the
+/// days stay consistent; the column stays text.
+Map<String, List<String>> planningRowPicks(
+  List<PlanningTableColumn> columns, {
+  required String? templateKey,
+}) =>
+    templateKey != 'diet'
+        ? const {}
+        : {
+          for (final c in columns)
+            if (c.type == PlanningColumnType.text &&
+                c.label.trim().toLowerCase() == 'day')
+              c.key: planningWeekDays,
+        };
+
 class _RowEditor extends StatefulWidget {
   const _RowEditor({
     required this.title,
@@ -814,6 +854,7 @@ class _RowEditor extends StatefulWidget {
     required this.currency,
     required this.members,
     required this.me,
+    this.picks = const {},
   });
   final String title;
   final List<PlanningTableColumn> columns;
@@ -821,6 +862,9 @@ class _RowEditor extends StatefulWidget {
   final String currency;
   final List<PlanningMember> members;
   final String? me;
+
+  /// Text columns picked from a list instead of typed ([planningRowPicks]).
+  final Map<String, List<String>> picks;
 
   @override
   State<_RowEditor> createState() => _RowEditorState();
@@ -867,8 +911,25 @@ class _RowEditorState extends State<_RowEditor> {
     super.dispose();
   }
 
-  /// Shown as a row rather than a text field.
-  static bool _isRow(PlanningTableColumn c) =>
+  /// [columns] split where rows give way to fields or back: each run is
+  /// one card in the editor.
+  List<List<PlanningTableColumn>> _runs(
+    List<PlanningTableColumn> columns,
+  ) {
+    final runs = <List<PlanningTableColumn>>[];
+    for (final c in columns) {
+      if (runs.isEmpty || _isRow(runs.last.last) != _isRow(c)) {
+        runs.add([c]);
+      } else {
+        runs.last.add(c);
+      }
+    }
+    return runs;
+  }
+
+  /// Shown as a row rather than a text field (a picked text column too).
+  bool _isRow(PlanningTableColumn c) =>
+      widget.picks.containsKey(c.key) ||
       c.type == PlanningColumnType.date ||
       c.type == PlanningColumnType.check ||
       c.type == PlanningColumnType.person ||
@@ -958,14 +1019,45 @@ class _RowEditorState extends State<_RowEditor> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final (i, c) in widget.columns.indexed) ...[
-                    // A divider between rows (date, yes/no, person) that sit
-                    // next to each other; fields just get room.
+                  // Each run of rows (date, yes/no, person, choice) and each
+                  // run of fields in its own flat card, as the expense sheet
+                  // (owner 2026-12-07).
+                  for (final (r, run) in _runs(widget.columns).indexed) ...[
+                    Gap(r == 0 ? Spacing.lg : Spacing.sm),
+                    CardInkWell(
+                      elevation: 0,
+                      semanticContainer: false,
+                      margin: EdgeInsets.zero,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Spacing.md,
+                        vertical: Spacing.lg,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                  for (final (i, c) in run.indexed) ...[
+                    // A divider between rows that sit next to each other;
+                    // fields just get room.
                     if (i > 0)
-                      _isRow(widget.columns[i - 1]) && _isRow(c)
-                          ? const AppDivider()
-                          : const Gap(Spacing.sm),
+                      _isRow(c) ? const AppDivider() : const Gap(Spacing.sm),
                     switch (c.type) {
+                      // Picked, not typed: the choice goes into the text
+                      // cell. A value typed before stays on offer.
+                      PlanningColumnType.text when widget.picks.containsKey(c.key) =>
+                        GlassSelect<String?>(
+                          key: ValueKey('planning-table-pick-${c.key}'),
+                          value: _text[c.key]!.text.trim().isEmpty ? null : _text[c.key]!.text,
+                          decoration: InputDecoration(labelText: c.label),
+                          items: [
+                            (null, 'No answer'),
+                            for (final o in widget.picks[c.key]!) (o, o),
+                            if (_text[c.key]!.text.trim().isNotEmpty &&
+                                !widget.picks[c.key]!.contains(_text[c.key]!.text))
+                              (_text[c.key]!.text, _text[c.key]!.text),
+                          ],
+                          onChanged: (v) => setState(() => _text[c.key]!.text = v ?? ''),
+                        ),
                       PlanningColumnType.text => AppTextFormField(
                         controller: _text[c.key],
                         dictation: true,
@@ -1031,15 +1123,20 @@ class _RowEditorState extends State<_RowEditor> {
                       PlanningColumnType.date => InfoRowWidget(
                         icon: Icons.event_rounded,
                         showAvatar: false,
+                        // The icon centred on both lines, and the date a
+                        // size up (owner 2026-12-07).
+                        pinAvatar: false,
+                        padAvatarTop: false,
+                        subTitleFontSize: 14,
                         iconSize: 20.h,
                         iconColor: Theme.of(context).colorScheme.primary,
                         title: c.label,
                         subtitle:
                             _values[c.key] == null
                                 ? 'No date'
-                                : formatPlanningRange(
+                                // The app's date format (owner 2026-12-07).
+                                : MyDateFormat.toDate(
                                   DateTime.parse(_values[c.key] as String),
-                                  null,
                                 ),
                         // A chosen date stands out; "No date" stays quiet.
                         subTitleFontColor:
@@ -1115,7 +1212,6 @@ class _RowEditorState extends State<_RowEditor> {
                                   () => _values[c.key] = s.firstOrNull,
                                 ),
                           ),
-                          const Gap(Spacing.md),
                         ],
                       ),
                       // Round 6 (with the flag on or off): one of the
@@ -1135,6 +1231,10 @@ class _RowEditorState extends State<_RowEditor> {
                         onChanged: (v) => setState(() => _values[c.key] = v),
                       ),
                     },
+                  ],
+                        ],
+                      ),
+                    ),
                   ],
                 ],
               ),

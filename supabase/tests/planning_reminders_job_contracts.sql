@@ -607,8 +607,9 @@ BEGIN
   UPDATE public.planning_block_items SET checked_at = now()
    WHERE id IN (SELECT id FROM public.planning_block_items WHERE block_id = v_steps AND deleted_at IS NULL
                  ORDER BY sort_key, id LIMIT p_done);
+  -- The goal's date is its countdown's own (20261214101300).
   UPDATE public.planning_blocks SET date_start = p_target
-   WHERE entry_id = p_entry AND block_type = 'date' AND deleted_at IS NULL;
+   WHERE entry_id = p_entry AND block_type = 'countdown' AND deleted_at IS NULL;
   UPDATE public.planning_entries SET created_at = p_made::timestamptz + interval '9 hours' WHERE id = p_entry;
 END $$;
 CREATE FUNCTION pg_temp.make_goal(p_entry uuid, p_title text) RETURNS void LANGUAGE plpgsql AS $$

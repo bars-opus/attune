@@ -19,6 +19,7 @@ Map<String, dynamic> wishJson({
   int? amount = 5000,
   String? url,
   int version = 1,
+  bool gotSelf = false,
 }) => {
   ...fakeItemJson(id: id, text: text, version: version),
   'amount_minor': amount,
@@ -28,6 +29,7 @@ Map<String, dynamic> wishJson({
   'wish_owner': owner,
   'wish_given_at': givenAt,
   'claimed_by_me': claimedByMe,
+  'wish_got_self': gotSelf,
 };
 
 Map<String, dynamic> wishlistBlockJson({
@@ -60,6 +62,25 @@ void main() {
       expect(i.wishOwner, 'u-b');
       expect(i.wishGivenAt, DateTime.parse('2026-12-05T10:00:00Z'));
       expect(i.claimedByMe, isTrue);
+    });
+
+    // "I got it" (owner 2026-12-07).
+    test('a wish the wisher got carries wish_got_self, through every copy', () {
+      final i = PlanningItem.fromJson(wishJson(givenAt: '2026-12-05T10:00:00Z', gotSelf: true));
+      expect(i.wishGotSelf, isTrue);
+      expect(i.withVotes(const []).wishGotSelf, isTrue);
+      expect(i.withLike(likedByMe: true, matched: false).wishGotSelf, isTrue);
+      expect(i.copyWith(text: 'x').wishGotSelf, isTrue);
+      final undone = i.copyWith(wishGotSelf: false, clearGiven: true);
+      expect(undone.wishGotSelf, isFalse);
+      expect(undone.wishGivenAt, isNull);
+      expect(PlanningItem.fromJson(fakeItemJson(id: 'i1')).wishGotSelf, isFalse);
+    });
+
+    test("a notice says why: removed, or got (old rows read as removed)", () {
+      expect(PlanningWishNotice.fromJson({'id': 'n', 'text': 'Hat', 'kind': 'got'}).got, isTrue);
+      expect(PlanningWishNotice.fromJson({'id': 'n', 'text': 'Hat', 'kind': 'removed'}).got, isFalse);
+      expect(PlanningWishNotice.fromJson({'id': 'n', 'text': 'Hat'}).got, isFalse);
     });
 
     test('missing wish fields default', () {
@@ -170,6 +191,31 @@ void main() {
       g.handlers['claim_planning_wish'] = (_) => wishJson(claimedByMe: true);
       await ctl.claimWish('wl', block().items.single, true);
       expect(block().items.single.claimedByMe, isTrue);
+    });
+
+    // "I got it" (owner 2026-12-07).
+    test('setWishGot sends the call, shows Got it at once, keeps the server row', () async {
+      final ctl = await ready();
+      g.handlers['set_planning_wish_got'] =
+          (p) => wishJson(givenAt: p['p_on'] == true ? '2026-12-07T10:00:00Z' : null, gotSelf: p['p_on'] == true);
+      final f = ctl.setWishGot('wl', block().items.single, true);
+      expect(block().items.single.wishGotSelf, isTrue, reason: 'optimistic');
+      expect(block().items.single.wishGivenAt, isNotNull);
+      await f;
+      expect(g.callsTo('set_planning_wish_got').single, {'p_id': 'w1', 'p_on': true});
+      await ctl.setWishGot('wl', block().items.single, false);
+      expect(block().items.single.wishGotSelf, isFalse);
+      expect(block().items.single.wishGivenAt, isNull);
+    });
+
+    test('setWishGot rolls back on refusal (a gift already given)', () async {
+      final ctl = await ready();
+      g.handlers['set_planning_wish_got'] =
+          (_) => throw const PostgrestException(message: 'planning:invalid_input', code: 'P0001');
+      final f = ctl.setWishGot('wl', block().items.single, true);
+      await expectLater(f, throwsA(anything));
+      expect(block().items.single.wishGotSelf, isFalse);
+      expect(block().items.single.wishGivenAt, isNull);
     });
 
     test('deleteWish removes the row', () async {

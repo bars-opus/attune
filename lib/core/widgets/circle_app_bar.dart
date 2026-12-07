@@ -21,6 +21,7 @@ class CircleAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.surfaceTintColor,
     this.elevation,
     this.bottom,
+    this.systemOverlayStyle,
   });
 
   final Widget? title;
@@ -37,6 +38,10 @@ class CircleAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? surfaceTintColor;
   final double? elevation;
   final PreferredSizeWidget? bottom;
+
+  /// The status bar's look; null: worked out from [backgroundColor]. A bar
+  /// over a photo passes [SystemUiOverlayStyle.light] for a white clock.
+  final SystemUiOverlayStyle? systemOverlayStyle;
 
   @override
   Size get preferredSize =>
@@ -79,14 +84,15 @@ class CircleAppBar extends StatelessWidget implements PreferredSizeWidget {
       bottom: bottom,
       // A see-through bar reads as a dark one, whose clock would be white.
       systemOverlayStyle:
-          backgroundColor.a == 0
+          systemOverlayStyle ??
+          (backgroundColor.a == 0
               ? SystemUiOverlayStyle(
                 statusBarColor: Colors.transparent,
                 statusBarBrightness: dark ? Brightness.dark : Brightness.light,
                 statusBarIconBrightness:
                     dark ? Brightness.light : Brightness.dark,
               )
-              : null,
+              : null),
       actions:
           last == null
               ? actions

@@ -1652,6 +1652,15 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   Future<void> giveWish(String blockId, PlanningItem item) =>
       _itemAction(blockId, item, item.copyWith(wishGivenAt: DateTime.now()), () => _repo.giveWish(item.id));
 
+  /// "I got it" (owner 2026-12-07) on my own wish or one to sort, or "Not
+  /// yet" to undo. Shows at once; a refusal (a gift already given) undoes it.
+  Future<void> setWishGot(String blockId, PlanningItem item, bool on) => _itemAction(
+        blockId,
+        item,
+        item.copyWith(wishGotSelf: on, wishGivenAt: on ? DateTime.now() : null, clearGiven: !on),
+        () => _repo.setWishGot(item.id, on),
+      );
+
   /// Adds ([existing] null) or edits one of my private ideas.
   Future<PlanningWishIdea> saveWishIdea(String blockId,
       {PlanningWishIdea? existing, String? id, required Map<String, dynamic> fields}) async {
@@ -2146,6 +2155,13 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     final path = '${arg.relationshipId}/${arg.entryId}/${_uuid.v4()}.jpg';
     await _media.uploadJpeg(path, jpeg);
     final saved = await _repo.addPhoto(blockId, path);
+    if (_alive && state.hasValue) _set(_withBlock(_current, saved));
+  }
+
+  /// A photo from a web address (owner 2026-12-07): the server fetches,
+  /// stores and adds it; the saved block replaces ours.
+  Future<void> addPhotoFromLink(String blockId, String url) async {
+    final saved = PlanningBlock.fromJson(await _media.addPhotoFromLink(blockId, url));
     if (_alive && state.hasValue) _set(_withBlock(_current, saved));
   }
 

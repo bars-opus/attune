@@ -23,6 +23,11 @@ class BottomSheetUtils {
     Widget? widget,
     Color? backgroundColor,
     double? padding,
+    // Optional: a sheet that changes its own height (the New plan sheet's
+    // pages, owner 2026-12-06) drives it through this controller, as a
+    // share of the sheet's full height. Without it nothing changes.
+    DraggableScrollableController? sheetController,
+    double initialChildSize = 1.0,
   }) async {
     assert(
       document != null || widget != null,
@@ -71,7 +76,8 @@ class BottomSheetUtils {
         final colorScheme = Theme.of(sheetContext).colorScheme;
 
         return DraggableScrollableSheet(
-          initialChildSize: 1.0,
+          controller: sheetController,
+          initialChildSize: initialChildSize,
           minChildSize: 0.3,
           maxChildSize: 1.0,
           expand: false,

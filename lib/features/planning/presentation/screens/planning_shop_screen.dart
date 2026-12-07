@@ -28,7 +28,7 @@ import '../../domain/planning_todos.dart' show planningFirstName;
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../widgets/done_shopping_sheet.dart';
-import '../widgets/planning_item_meta.dart' show PlanningItemLine, planningItemPriceLabel, planningQuantityPrefix;
+import '../widgets/planning_item_meta.dart' show PlanningItemBox, PlanningItemCheckbox, PlanningItemLine, planningItemPriceLabel, planningQuantityPrefix;
 
 /// The large, aisle-sorted tick view for one shopping list.
 class PlanningShopScreen extends ConsumerStatefulWidget {
@@ -124,39 +124,34 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
       label: [shown, if (price != null) price, if (isNew) 'new from $partner'].join(', '),
       excludeSemantics: true,
       onTap: toggle,
-      child: InkWell(
+      // The list's own item: the shared box, checkbox and line (owner
+      // 2026-12-07: exactly alike); the whole box ticks it.
+      child: PlanningItemBox(
         onTap: toggle,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 64),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
-            child: Row(
-              children: [
-                IgnorePointer(child: Checkbox(value: item.isChecked, onChanged: (_) {})),
-                const Gap(Spacing.xs),
-                Expanded(
-                  child: PlanningItemLine(
-                    item: item,
-                    currency: currency,
-                    large: true,
-                    chip:
-                        isNew
-                            ? Container(
-                              margin: const EdgeInsetsDirectional.only(start: Spacing.sm),
-                              padding: const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: Spacing.xs),
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.primaryContainer,
-                                borderRadius: BorderRadius.circular(BorderRadiusTokens.sm),
-                              ),
-                              child: Text('New', style: theme.textTheme.labelSmall),
-                            )
-                            : null,
-                  ),
-                ),
-              ],
+        children: [
+          PlanningItemCheckbox(value: item.isChecked, onChanged: (_) => toggle()),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Spacing.smMd),
+              child: PlanningItemLine(
+                item: item,
+                currency: currency,
+                chip:
+                    isNew
+                        ? Container(
+                          margin: const EdgeInsetsDirectional.only(start: Spacing.sm),
+                          padding: const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: Spacing.xs),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(BorderRadiusTokens.sm),
+                          ),
+                          child: Text('New', style: theme.textTheme.labelSmall),
+                        )
+                        : null,
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

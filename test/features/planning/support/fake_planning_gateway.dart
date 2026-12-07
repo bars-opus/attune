@@ -141,4 +141,17 @@ class FakePlanningMediaGateway implements PlanningMediaGateway {
 
   @override
   Future<void> requestWishPreview(String itemId) async => wishPreviewRequests.add(itemId);
+
+  /// Photo-from-link calls, and what each answers: the saved block's JSON,
+  /// or a [PlanningPhotoLinkFailed] to throw.
+  final List<(String, String)> photoLinks = [];
+  Object Function(String blockId, String url)? onPhotoLink;
+
+  @override
+  Future<Map<String, dynamic>> addPhotoFromLink(String blockId, String url) async {
+    photoLinks.add((blockId, url));
+    final r = onPhotoLink?.call(blockId, url) ?? const PlanningPhotoLinkFailed('failed');
+    if (r is PlanningPhotoLinkFailed) throw r;
+    return r as Map<String, dynamic>;
+  }
 }

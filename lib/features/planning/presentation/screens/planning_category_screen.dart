@@ -1,5 +1,3 @@
-import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
-import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -7,10 +5,6 @@ import 'package:attune/core/notes/note_section.dart';
 import 'package:attune/core/notes/note_sections.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
-import 'package:attune/core/widgets/bottom_sheet_header.dart';
-import 'package:attune/core/utils/bottom_sheet_utils.dart';
-import 'package:attune/app/theme/app_theme.dart';
-import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'dart:async';
 import 'package:gap/gap.dart';
 
@@ -24,8 +18,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../data/planning_models.dart';
-import '../../domain/code_point_limit.dart';
-import '../../domain/planning_starter_questions.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
@@ -33,7 +25,7 @@ import '../widgets/category_editor_sheet.dart';
 import '../widgets/date_surprise_sheet.dart';
 import '../widgets/planning_entry_actions.dart';
 import '../widgets/planning_skeletons.dart';
-import '../widgets/planning_starter_question_step.dart';
+import '../widgets/planning_new_plan_sheet.dart';
 import 'planning_entry_screen.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
@@ -116,15 +108,7 @@ class _PlanningCategoryScreenState
   Future<void> _newEntry() async {
     // One currency for the question's amounts and the plan.
     final currency = planningDeviceCurrency();
-    final draft =
-        await BottomSheetUtils.showDocumentationBottomSheet<
-          ({String title, bool useTemplate, Map<String, dynamic>? answers})
-        >(
-          context: context,
-          // Neutral, so the title field stands out against it.
-          backgroundColor: Theme.of(context).colorScheme.neutral,
-          widget: _NewEntrySheet(templateKey: _category.templateKey, currency: currency),
-        );
+    final draft = await showPlanningNewPlanSheet(context, templateKey: _category.templateKey, currency: currency);
     if (draft == null || !mounted) return;
     try {
       final detail = await ref
@@ -558,110 +542,6 @@ class _EntryTile extends ConsumerWidget {
     );
   }
 }
-
-class _NewEntrySheet extends StatefulWidget {
-  const _NewEntrySheet({required this.templateKey, required this.currency});
-
-  /// Picks the question asked after Save with Use template on (owner
-  /// 2026-12-06); none for a category without one.
-  final String? templateKey;
-  final String currency;
-
-  @override
-  State<_NewEntrySheet> createState() => _NewEntrySheetState();
-}
-
-class _NewEntrySheetState extends State<_NewEntrySheet> {
-  // A mic in the title (dictation, plan 2026-12-03).
-  final _title = DictationTextEditingController(maxCodePoints: 120);
-  bool _useTemplate = true;
-
-  /// Set once Save is tapped with no title, so the field says so.
-  bool _tried = false;
-
-  /// The template's question, shown after Save (null: the title step).
-  PlanningStarterQuestion? _asking;
-
-  @override
-  void dispose() {
-    _title.dispose();
-    super.dispose();
-  }
-
-  /// Save creates the plan; with no title the sheet stays open and says so.
-  void _save() {
-    // Any Save (a screen reader's too, with no touch): the words heard land
-    // first.
-    _title.keepDictatedWords(DictationStopReason.submitted);
-    final title = _title.text.trim();
-    if (title.isEmpty) {
-      setState(() => _tried = true);
-      return;
-    }
-    final question = _useTemplate ? planningStarterQuestion(widget.templateKey) : null;
-    if (question != null) {
-      FocusScope.of(context).unfocus();
-      setState(() => _asking = question);
-      return;
-    }
-    popPlanningSheet(context, (title: title, useTemplate: _useTemplate, answers: null));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final asking = _asking;
-    if (asking != null) {
-      return PlanningStarterQuestionStep(
-        question: asking,
-        currency: widget.currency,
-        onBack: () => setState(() => _asking = null),
-        onDone: (answers) =>
-            popPlanningSheet(context, (title: _title.text.trim(), useTemplate: true, answers: answers)),
-      );
-    }
-    return _titleStep(context);
-  }
-
-  Widget _titleStep(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      BottomSheetHeader(title: 'New plan', actionLabel: 'Save', onPressed: _save),
-      AppTextFormField(
-        controller: _title,
-        dictation: true,
-        autofocus: true,
-        label: 'Title',
-        hintText: 'Lisbon in May',
-        labelColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-        errorText: _tried && _title.text.trim().isEmpty ? 'Give it a title' : null,
-        textInputAction: TextInputAction.done,
-        inputFormatters: [CodePointLengthFormatter(120)],
-        buildCounter: codePointCounter(_title, 120),
-        textCapitalization: TextCapitalization.sentences,
-        onChanged: (_) => setState(() {}),
-        onFieldSubmitted: (_) => _save(),
-      ),
-      const Gap(Spacing.sm),
-      SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(
-            value: true,
-            label: Text('Use template'),
-            icon: Icon(Icons.auto_awesome_rounded),
-          ),
-          ButtonSegment(
-            value: false,
-            label: Text('Start blank'),
-            icon: Icon(Icons.note_add_outlined),
-          ),
-        ],
-        selected: {_useTemplate},
-        onSelectionChanged: (s) => setState(() => _useTemplate = s.first),
-      ),
-    ],
-  );
-}
-
 
 /// Round 7, Date nights: the ideas card (private likes, Surprise us, See
 /// ideas) and the way into past date nights. No counts anywhere.

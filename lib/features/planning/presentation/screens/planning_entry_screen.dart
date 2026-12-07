@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/notes/note_entry_skeleton.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
@@ -13,6 +14,7 @@ import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/ui/motion/settle_in.dart';
 import 'package:attune/core/widgets/info_pill.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -24,6 +26,7 @@ import '../planning_ui.dart';
 import '../../data/planning_error.dart';
 import '../../domain/planning_money.dart';
 import '../widgets/block_tool_tray.dart';
+import '../widgets/planning_feature_notes_section.dart';
 import '../widgets/budget_block_view.dart';
 import '../widgets/checklist_block_view.dart';
 import '../widgets/countdown_block_view.dart';
@@ -36,6 +39,7 @@ import '../widgets/expenses_block_view.dart';
 import '../../domain/expense_view.dart';
 import '../widgets/link_block_view.dart';
 import '../widgets/photo_block_view.dart';
+import '../widgets/trip_cover_hero.dart';
 import '../widgets/place_block_view.dart';
 import '../widgets/table_block_view.dart';
 import '../widgets/pick_list_block_view.dart';
@@ -324,6 +328,15 @@ class _EntryBody extends ConsumerWidget {
 
   PlanningEntryArgs get _args => (relationshipId: relationshipId, entryId: entryId);
 
+  /// The template the plan's category comes from: a starter's seed key, else
+  /// (a gallery category) the home's template key once home has loaded;
+  /// null for a couple's own category.
+  /// Watches only that key, so a home refetch doesn't rebuild the plan.
+  String? _templateKey(WidgetRef ref, PlanningEntry entry) =>
+      entry.categorySeedKey ??
+      ref.watch(planningHomeProvider(relationshipId).select((home) =>
+          home.valueOrNull?.where((c) => c.id == entry.categoryId).firstOrNull?.templateKey));
+
   /// The partner's first name for the activity row ("your partner" when
   /// unknown, blank or a phone number).
   String _partnerFirst(WidgetRef ref, PlanningEntryDetail d) {
@@ -565,6 +578,18 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.countdown,
     // Its title beside the menu; the goal, its note and chart full width.
     PlanningBlockType.progress,
+    // Title beside the menu; lines, totals, gauge and tabs full width
+    // (owner 2026-12-06).
+    PlanningBlockType.expenses,
+    PlanningBlockType.budget,
+  };
+
+  /// Blocks whose body spans their card, with only the card's own padding.
+  static const _spansCard = {
+    PlanningBlockType.progress,
+    PlanningBlockType.checklist,
+    PlanningBlockType.expenses,
+    PlanningBlockType.budget,
   };
 
   /// Whether [b] places its own options menu, so its body takes the full width.
@@ -588,12 +613,17 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.checklist =>
       ChecklistBlockView(args: _args, block: b, members: d.members, menu: menu, highlightItemId: highlightItemId),
     PlanningBlockType.date => DateBlockView(args: _args, block: b),
-    PlanningBlockType.table => TableBlockView(args: _args, block: b, currency: d.entry.currency, menu: menu),
+    // Its money in its budget's currency (owner 2026-12-07).
+    PlanningBlockType.table => TableBlockView(
+        args: _args,
+        block: b,
+        currency: planningTableCurrency(b, d.blocks, planCurrency: d.entry.currency),
+        menu: menu),
     PlanningBlockType.photo => PhotoBlockView(args: _args, block: b, menu: menu),
     PlanningBlockType.link => LinkBlockView(args: _args, block: b, menu: menu),
     PlanningBlockType.place => PlaceBlockView(args: _args, block: b),
-    PlanningBlockType.expenses => ExpensesBlockView(args: _args, block: b, detail: d),
-    PlanningBlockType.budget => BudgetBlockView(args: _args, block: b, defaultCurrency: d.entry.currency),
+    PlanningBlockType.expenses => ExpensesBlockView(args: _args, block: b, detail: d, menu: menu),
+    PlanningBlockType.budget => BudgetBlockView(args: _args, block: b, defaultCurrency: d.entry.currency, menu: menu),
     PlanningBlockType.datePoll => DatePollBlockView(args: _args, block: b, members: d.members),
     PlanningBlockType.countdown => CountdownBlockView(args: _args, block: b, detail: d, menu: menu),
     PlanningBlockType.progress => ProgressBlockView(
@@ -621,18 +651,43 @@ class _EntryBody extends ConsumerWidget {
     final entry = async.valueOrNull?.entry;
     final titleId = categoryId ?? entry?.categoryId;
     final titleName = categoryName ?? entry?.categoryName;
+    // Every Trips page (plans and templates) opens on its cover, edge to
+    // edge, under the app bar's buttons (owner 2026-12-07).
+    final cover = switch (async.valueOrNull) {
+      final d? => planningTripCover(d, templateKey: _templateKey(ref, d.entry)),
+      null => null,
+    };
+    final categoryTitle =
+        titleId == null || titleName == null ? null : PlanningCategoryTitle(categoryId: titleId, name: titleName);
     // Tapping the page away from text, buttons and blocks hides the
     // keyboard (and so saves the text, which saves when it loses focus).
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        appBar: CircleAppBar(
+        // Over a cover the page starts at the very top, behind the bar.
+        extendBodyBehindAppBar: cover != null,
+        // Over a cover: see-through with a white title and clock until the
+        // sheet scrolls up to it, then solid (owner 2026-12-07).
+        appBar: TripCoverAppBar(
+          scroll: doc.scroll,
+          enabled: cover != null,
+          builder: (overCover) => CircleAppBar(
           centerTitle: false,
-          // Transparent, like the category's screen.
-          backgroundColor: Colors.transparent,
-          title:
-              titleId == null || titleName == null ? null : PlanningCategoryTitle(categoryId: titleId, name: titleName),
+          // Transparent, like the category's screen; solid once a cover's
+          // sheet has scrolled under it.
+          backgroundColor:
+              cover != null && !overCover ? Theme.of(context).colorScheme.neutral : Colors.transparent,
+          systemOverlayStyle:
+              overCover ? SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent) : null,
+          title: !overCover || categoryTitle == null
+              ? categoryTitle
+              : Theme(
+                  data: Theme.of(context).copyWith(
+                    colorScheme: Theme.of(context).colorScheme.copyWith(onSurface: Colors.white),
+                  ),
+                  child: categoryTitle,
+                ),
           actions: [
             if (async.valueOrNull case final d?)
               if (d.entry.isDateBank && ref.watch(planningWorkspaceR7OnProvider) case final bank)
@@ -671,6 +726,7 @@ class _EntryBody extends ConsumerWidget {
               ),
           ],
         ),
+        ),
         body: Column(
           children: [
             Expanded(
@@ -692,13 +748,33 @@ class _EntryBody extends ConsumerWidget {
                     doc.revealItem(item, reduceMotion: MediaQuery.disableAnimationsOf(context));
                   }
                   return RefreshIndicator(
+                    // Over a cover the list starts behind the bar: the
+                    // spinner comes down below it.
+                    edgeOffset: cover != null ? MediaQuery.paddingOf(context).top : 0.0,
                     onRefresh: () => ref.refresh(planningEntryProvider(_args).future),
                     child: ReorderableListView.builder(
                       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
                       scrollController: doc.scroll,
                       buildDefaultDragHandles: false,
                       padding: AppContentWidth.padded(context, Spacing.horizontalMd),
-                      header: Column(
+                      header: cover != null
+                          // Trips: the cover, then the title and pills on its
+                          // curved sheet (owner 2026-12-07).
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                TripCoverHero(
+                                  args: _args,
+                                  block: cover.block,
+                                  readOnly: cover.readOnly,
+                                  place: planningTripPlace(d),
+                                  scroll: doc.scroll,
+                                  sheet: _Hero(detail: d, args: _args),
+                                ),
+                                GoalReachedHost(args: _args),
+                              ],
+                            )
+                          : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           _Hero(detail: d, args: _args),
@@ -706,7 +782,16 @@ class _EntryBody extends ConsumerWidget {
                           GoalReachedHost(args: _args),
                         ],
                       ),
-                      footer: const SizedBox(height: Spacing.xxl * 2),
+                      // "How this plan works" (owner 2026-12-06): only in a
+                      // template's category, never on the template itself.
+                      footer: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (!d.entry.isTemplate && _templateKey(ref, d.entry) != null)
+                            PlanningFeatureNotesSection(blocks: d.blocks),
+                          const SizedBox(height: Spacing.xxl * 2),
+                        ],
+                      ),
                       itemCount: d.blocks.length,
                       onReorder:
                           (from, to) => _guard(
@@ -717,6 +802,10 @@ class _EntryBody extends ConsumerWidget {
                           ),
                       itemBuilder: (context, i) {
                         final b = d.blocks[i];
+                        // The cover's photos are in the hero above: not twice.
+                        if (b.id == cover?.block?.id) {
+                          return KeyedSubtree(key: ValueKey('block-${b.id}'), child: const SizedBox.shrink());
+                        }
                         final name = b.title ?? planningBlockLabel(b.type);
                         final ctl = ref.read(planningEntryProvider(_args).notifier);
                         final r5On = ref.watch(planningWorkspaceR5OnProvider);
@@ -795,16 +884,27 @@ class _EntryBody extends ConsumerWidget {
                         // a card only while empty, so there is something to tap.
                         // Tools (expenses, budget, countdown, checklist…) always do.
                         if (_readsAsNote(b)) {
+                          final content = Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: _menuInBlock(b)
+                                ? [Expanded(child: _blockBody(d, b, menu: menu))]
+                                : [Expanded(child: _blockBody(d, b)), menu],
+                          );
+                          // A table with rows sits in a flat card too, as the tools
+                          // (owner 2026-12-07); still no card swipe: its rows own it.
+                          final table = b.type == PlanningBlockType.table;
                           final body = Padding(
                             // Keyed so a pill under the title can bring it into view.
                             key: doc.keyForBlock(b.id),
-                            padding: const EdgeInsets.only(bottom: Spacing.sm),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: _menuInBlock(b)
-                                  ? [Expanded(child: _blockBody(d, b, menu: menu))]
-                                  : [Expanded(child: _blockBody(d, b)), menu],
-                            ),
+                            padding: EdgeInsets.only(bottom: table ? Spacing.smMd : Spacing.sm),
+                            child: table
+                                ? CardInkWell(
+                                    elevation: 0,
+                                    semanticContainer: false,
+                                    margin: EdgeInsets.zero,
+                                    child: content,
+                                  )
+                                : content,
                           );
                           return KeyedSubtree(
                             key: ValueKey('block-${b.id}'),
@@ -848,12 +948,20 @@ class _EntryBody extends ConsumerWidget {
                                   // The countdown panel nearly fills its card (owner 2026-12-06).
                                   padding: b.type == PlanningBlockType.countdown
                                       ? const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: Spacing.md)
+                                      // Under Set budget, the same gap as between it and the
+                                      // divider above (owner 2026-12-07).
+                                      : b.type == PlanningBlockType.budget
+                                      ? const EdgeInsets.fromLTRB(Spacing.lg, Spacing.lg, Spacing.lg, Spacing.sm)
                                       : null,
                                   child: Padding(
                                     padding: b.type == PlanningBlockType.countdown
                                         ? const EdgeInsets.symmetric(vertical: Spacing.xs)
-                                        // A goal and a checklist span their card: only the card's own padding (owner 2026-12-06).
-                                        : b.type == PlanningBlockType.progress || b.type == PlanningBlockType.checklist
+                                        // A goal, a checklist, expenses and a budget span their card:
+                                        // only the card's own padding (owner 2026-12-06).
+                                        // Less room above the title row (owner 2026-12-07).
+                                        : b.type == PlanningBlockType.budget
+                                            ? EdgeInsets.zero
+                                        : _spansCard.contains(b.type)
                                             ? const EdgeInsets.symmetric(vertical: Spacing.sm)
                                             : const EdgeInsets.fromLTRB(Spacing.md, Spacing.sm, 0, Spacing.sm),
                                     child: Row(

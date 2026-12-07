@@ -465,6 +465,13 @@ class PlanningDocs implements DocumentationModule {
             content:
                 'Ideas for your partner are only for you: they never see them. A budget can follow a Wishlist; it then counts only your own gifts and ideas, so each of you sees your own.',
           ),
+          ManualContent(
+            id: 'planning_wish_got',
+            title: 'When you get it yourself',
+            numberPrefix: '4',
+            content:
+                'Bought one of your own wishes? Choose I got it. It moves to the bottom as Got it, and your partner sees you got it, so nobody buys it twice. If they were getting it, only they are told, with a short note. Changed your mind? Choose Not yet in the wish\'s menu. On things you listed together, either of you can choose We got it.',
+          ),
         ],
       ),
     if (_groceries(context))

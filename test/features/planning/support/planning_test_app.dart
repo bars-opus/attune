@@ -106,11 +106,12 @@ Widget planningTestApp(
   bool workspaceR5 = true,
   bool workspaceR6 = true,
   bool workspaceR7 = true,
+  FakePlanningMediaGateway? media,
   List<Override> overrides = const [],
 }) =>
     ProviderScope(
       overrides: [
-        ...planningOverrides(gateway, store: store, coupleName: coupleName, mapEnabled: mapEnabled,
+        ...planningOverrides(gateway, store: store, media: media, coupleName: coupleName, mapEnabled: mapEnabled,
             journalOnboarding: journalOnboarding, workspaceR1: workspaceR1, workspaceR2: workspaceR2, workspaceR3: workspaceR3, workspaceR4: workspaceR4, workspaceR5: workspaceR5, workspaceR6: workspaceR6, workspaceR7: workspaceR7),
         ...overrides,
       ],

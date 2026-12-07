@@ -468,6 +468,7 @@ class PlanningItem {
     this.wishOwner,
     this.wishGivenAt,
     this.claimedByMe = false,
+    this.wishGotSelf = false,
     this.countsFor,
     this.splitPct,
     this.likedByMe = false,
@@ -535,6 +536,10 @@ class PlanningItem {
   final DateTime? wishGivenAt;
   final bool claimedByMe;
 
+  /// "I got it" (owner 2026-12-07): the wisher got it themselves; it reads
+  /// as Given ([wishGivenAt] set) to both of you.
+  final bool wishGotSelf;
+
   /// A habit mark (Round 5): the day it counts for.
   final DateTime? countsFor;
 
@@ -591,6 +596,7 @@ class PlanningItem {
         wishOwner: j['wish_owner'] as String?,
         wishGivenAt: _ts(j['wish_given_at']),
         claimedByMe: j['claimed_by_me'] == true,
+        wishGotSelf: j['wish_got_self'] == true,
         countsFor: _date(j['counts_for']),
         splitPct: (j['split_pct'] as num?)?.toInt(),
         likedByMe: j['liked_by_me'] == true,
@@ -605,6 +611,7 @@ class PlanningItem {
         votes: votes, createdAt: createdAt, createdBy: createdBy, details: details, askedBy: askedBy,
         askState: askState, askNote: askNote, cheeredBy: cheeredBy, lastDone: lastDone,
         url: url, linkPreview: linkPreview, wishOwner: wishOwner, wishGivenAt: wishGivenAt, claimedByMe: claimedByMe,
+        wishGotSelf: wishGotSelf,
         countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched, matchedAt: matchedAt,
       );
 
@@ -616,6 +623,7 @@ class PlanningItem {
         votes: votes, createdAt: createdAt, createdBy: createdBy, details: details, askedBy: askedBy,
         askState: askState, askNote: askNote, cheeredBy: cheeredBy, lastDone: lastDone,
         url: url, linkPreview: linkPreview, wishOwner: wishOwner, wishGivenAt: wishGivenAt, claimedByMe: claimedByMe,
+        wishGotSelf: wishGotSelf,
         countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched,
         matchedAt: matched ? matchedAt : null,
       );
@@ -640,6 +648,8 @@ class PlanningItem {
     List<String>? cheeredBy,
     bool? claimedByMe,
     DateTime? wishGivenAt,
+    bool clearGiven = false,
+    bool? wishGotSelf,
   }) =>
       PlanningItem(
         id: id,
@@ -670,8 +680,9 @@ class PlanningItem {
         url: url,
         linkPreview: linkPreview,
         wishOwner: wishOwner,
-        wishGivenAt: wishGivenAt ?? this.wishGivenAt,
+        wishGivenAt: clearGiven ? null : (wishGivenAt ?? this.wishGivenAt),
         claimedByMe: claimedByMe ?? this.claimedByMe,
+        wishGotSelf: wishGotSelf ?? this.wishGotSelf,
         countsFor: countsFor,
         splitPct: splitPct,
         likedByMe: likedByMe,
@@ -720,16 +731,21 @@ class PlanningWishIdea {
 /// The caller's private note that the partner removed a wish they were
 /// getting (it moved to their Ideas).
 class PlanningWishNotice {
-  const PlanningWishNotice({required this.id, required this.text, this.wisher});
+  const PlanningWishNotice({required this.id, required this.text, this.wisher, this.got = false});
 
   final String id;
   final String text;
   final String? wisher;
 
+  /// Why (owner 2026-12-07): the wisher got it themselves; otherwise they
+  /// removed it (and it moved to the claimer's Ideas).
+  final bool got;
+
   factory PlanningWishNotice.fromJson(Map<String, dynamic> j) => PlanningWishNotice(
         id: j['id'] as String,
         text: (j['text'] as String?) ?? '',
         wisher: j['wisher'] as String?,
+        got: j['kind'] == 'got',
       );
 }
 

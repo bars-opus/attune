@@ -44,15 +44,24 @@ BEGIN
   v_p := pg_temp.blk(v_e, 'progress');
   IF v_p.payload ->> 'mode' <> 'numeric' OR v_p.payload ->> 'unit' <> 'money'
      OR v_p.target_minor IS DISTINCT FROM 50000 OR v_p.target_currency IS DISTINCT FROM 'GHS'
-     OR v_p.payload ? 'checklist_block_id' OR NOT v_p.payload ? 'date_block_id' THEN
+     OR v_p.payload ? 'checklist_block_id' OR v_p.payload ? 'date_block_id' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: money goal not set: % % %', v_p.payload, v_p.target_minor, v_p.target_currency;
   END IF;
-  v_d := pg_temp.blk(v_e, 'date');
-  IF v_d.date_start IS DISTINCT FROM (v_today + interval '3 months')::date THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: target date not three months out: %', v_d.date_start;
+  -- No Date block (20261214101300): the countdown holds the date, and the
+  -- goal's pace runs to it.
+  IF EXISTS (SELECT 1 FROM public.planning_blocks WHERE entry_id = v_e AND block_type = 'date' AND deleted_at IS NULL) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the goal still has a Date block';
   END IF;
-  IF public.planning_v2_countdown_target(pg_temp.blk(v_e, 'countdown')) IS DISTINCT FROM v_d.date_start THEN
+  v_d := pg_temp.blk(v_e, 'countdown');
+  IF v_d.date_start IS DISTINCT FROM (v_today + interval '3 months')::date OR v_d.payload ? 'date_block_id' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: target date not three months out: % %', v_d.date_start, v_d.payload;
+  END IF;
+  IF public.planning_v2_countdown_target(v_d) IS DISTINCT FROM v_d.date_start THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: the countdown does not count to the target date';
+  END IF;
+  IF (public.planning_v2_progress_pace(pg_temp.blk(v_e, 'progress')) ->> 'target_date')::date IS DISTINCT FROM v_d.date_start THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the pace does not run to the countdown date: %',
+      public.planning_v2_progress_pace(pg_temp.blk(v_e, 'progress'));
   END IF;
   SELECT count(*) INTO v_n FROM public.planning_block_items
   WHERE block_id = (pg_temp.blk(v_e, 'checklist')).id AND deleted_at IS NULL;
@@ -99,7 +108,7 @@ BEGIN
   IF v_p.payload ->> 'mode' <> 'habit' OR v_p.target_minor IS DISTINCT FROM 4 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: habit goal not set: % %', v_p.payload, v_p.target_minor;
   END IF;
-  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000002', 'date')).date_start IS NOT NULL THEN
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000002', 'countdown')).date_start IS NOT NULL THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: a habit got a target date';
   END IF;
 
@@ -115,7 +124,7 @@ BEGIN
                                        '{"kind":"steps","target":null}');
   v_p := pg_temp.blk('7c6d0000-0000-0000-0000-000000000004', 'progress');
   IF v_p.payload ->> 'mode' <> 'checklist' OR v_p.target_minor IS NOT NULL
-     OR (pg_temp.blk('7c6d0000-0000-0000-0000-000000000004', 'date')).date_start IS DISTINCT FROM (v_today + interval '3 months')::date THEN
+     OR (pg_temp.blk('7c6d0000-0000-0000-0000-000000000004', 'countdown')).date_start IS DISTINCT FROM (v_today + interval '3 months')::date THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: steps goal not set: %', v_p.payload;
   END IF;
 
@@ -128,7 +137,70 @@ BEGIN
   END IF;
 END $$;
 
--- Trips: the countdown's own dates; the date poll left alone.
+-- Goals with a target date and how far along they are (20261214101200):
+-- the date they picked; "so far" is the goal's first contribution.
+DO $$
+DECLARE v_p public.planning_blocks; v_item public.planning_block_items;
+BEGIN
+  PERFORM pg_temp.as_ama();
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000041', pg_temp.cat('goals'), 'Car', true, 'GHS',
+    '{"kind":"money","target":500000,"current":120000,"date":"2027-06-30"}');
+  v_p := pg_temp.blk('7c6d0000-0000-0000-0000-000000000041', 'progress');
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000041', 'countdown')).date_start IS DISTINCT FROM '2027-06-30'::date THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the picked target date not set';
+  END IF;
+  IF (public.planning_v2_block_computed(v_p) ->> 'current')::bigint IS DISTINCT FROM 120000 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: saved so far not counted: %', public.planning_v2_block_computed(v_p);
+  END IF;
+  SELECT * INTO v_item FROM public.planning_block_items WHERE block_id = v_p.id AND deleted_at IS NULL;
+  IF v_item.text IS DISTINCT FROM 'Already saved' OR v_item.amount_minor IS DISTINCT FROM 120000 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the first contribution is wrong: % %', v_item.text, v_item.amount_minor;
+  END IF;
+
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000042', pg_temp.cat('goals'), 'Books', true, 'GHS',
+    '{"kind":"count","target":24,"current":3,"date":null}');
+  v_p := pg_temp.blk('7c6d0000-0000-0000-0000-000000000042', 'progress');
+  IF NOT EXISTS (SELECT 1 FROM public.planning_block_items WHERE block_id = v_p.id AND text = 'Done so far' AND amount_minor = 3)
+     OR (pg_temp.blk('7c6d0000-0000-0000-0000-000000000042', 'countdown')).date_start IS DISTINCT FROM
+        (public.planning_v2_local_today('7c6a0000-0000-0000-0000-0000000000a1') + interval '3 months')::date THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: count so far / default date';
+  END IF;
+
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000043', pg_temp.cat('goals'), 'Kitchen', true, 'GHS',
+    '{"kind":"steps","target":null,"date":"2027-02-01"}');
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000043', 'countdown')).date_start IS DISTINCT FROM '2027-02-01'::date THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: steps target date not set';
+  END IF;
+END $$;
+
+-- Refused: a habit with a date, so far on steps, zero so far, a day that
+-- doesn't exist, a date past the window.
+DO $$
+DECLARE v_case text; v_n int := 0;
+BEGIN
+  PERFORM pg_temp.as_ama();
+  FOREACH v_case IN ARRAY ARRAY[
+      '{"kind":"habit","target":3,"date":"2027-02-01"}',
+      '{"kind":"steps","target":null,"current":2}',
+      '{"kind":"money","target":100,"current":0}',
+      '{"kind":"money","target":100,"date":"2027-02-30"}',
+      '{"kind":"money","target":100,"date":"2050-01-01"}',
+      '{"kind":"money","target":100,"date":20270101}'] LOOP
+    v_n := v_n + 1;
+    BEGIN
+      PERFORM public.create_planning_entry(('7c6d0000-0000-0000-0000-0000000002' || lpad(v_n::text, 2, '0'))::uuid,
+        pg_temp.cat('goals'), 'Bad', true, 'GHS', v_case::jsonb);
+      RAISE EXCEPTION 'CONTRACT VIOLATED: accepted %', v_case;
+    EXCEPTION WHEN others THEN
+      IF SQLERRM LIKE 'CONTRACT VIOLATED%' THEN RAISE; END IF;
+      IF SQLERRM <> 'planning:invalid_input' THEN
+        RAISE EXCEPTION 'CONTRACT VIOLATED: % failed with %', v_case, SQLERRM;
+      END IF;
+    END;
+  END LOOP;
+END $$;
+
+-- Trips: the countdown's own dates; known dates leave the poll out (101400).
 -- Diet: times a week. Groceries / Wishlist / Home & bills: the budget.
 DO $$
 DECLARE v_c public.planning_blocks;
@@ -141,8 +213,13 @@ BEGIN
      OR v_c.payload ? 'date_block_id' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: trip countdown dates not set: % % %', v_c.date_start, v_c.date_end, v_c.payload;
   END IF;
-  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000011', 'date_poll')).id IS NULL THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: the date poll went';
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000011', 'date_poll')).id IS NOT NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: dates known, the poll stayed';
+  END IF;
+  -- Not yet: no answer, the poll stays to pick them together.
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000019', pg_temp.cat('trips'), 'Someday', true, 'EUR');
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000019', 'date_poll')).id IS NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: no dates, yet the poll went';
   END IF;
   PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000012', pg_temp.cat('trips'), 'Accra', true, 'EUR',
                                        '{"start":"2027-04-02","end":null}');
@@ -296,4 +373,66 @@ BEGIN
     RAISE EXCEPTION 'CONTRACT VIOLATED: the old five-argument create_planning_entry is still there';
   END IF;
 END $$;
+-- Trips: where it's going (101400) lands on the Destination, its title kept;
+-- a typed name alone is fine. Refused: no name, a stray key, a bad pin, a
+-- place on Next visit.
+DO $$
+DECLARE v_p public.planning_blocks; v_case text;
+BEGIN
+  PERFORM pg_temp.as_ama();
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000051', pg_temp.cat('trips'), 'Lisbon', true, 'EUR',
+    '{"start":"2027-03-01","end":"2027-03-08","place":{"name":"Lisbon","address":"Lisbon, Portugal","lat":38.72,"lng":-9.14}}');
+  v_p := pg_temp.blk('7c6d0000-0000-0000-0000-000000000051', 'place');
+  IF v_p.payload IS DISTINCT FROM
+     '{"title":"Destination","name":"Lisbon","address":"Lisbon, Portugal","lat":38.72,"lng":-9.14}'::jsonb THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: destination not saved: %', v_p.payload;
+  END IF;
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000052', pg_temp.cat('trips'), 'Cape Coast', true, 'EUR',
+    '{"start":"2027-05-01","end":null,"place":{"name":"Cape Coast"}}');
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000052', 'place')).payload IS DISTINCT FROM
+     '{"title":"Destination","name":"Cape Coast"}'::jsonb THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: typed destination not saved';
+  END IF;
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000053', pg_temp.cat('trips'), 'Kumasi', true, 'EUR',
+    '{"start":"2027-05-01","end":null,"place":null}');
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000053', 'place')).payload IS DISTINCT FROM '{"title":"Destination"}'::jsonb THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a skipped destination changed the place';
+  END IF;
+
+  -- Dates not known yet, the place known: the poll stays, the place is set.
+  PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000054', pg_temp.cat('trips'), 'Zanzibar', true, 'EUR',
+    '{"place":{"name":"Zanzibar"}}');
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000054', 'place')).payload IS DISTINCT FROM
+     '{"title":"Destination","name":"Zanzibar"}'::jsonb
+     OR (pg_temp.blk('7c6d0000-0000-0000-0000-000000000054', 'date_poll')).id IS NULL
+     OR (pg_temp.blk('7c6d0000-0000-0000-0000-000000000054', 'countdown')).date_start IS NOT NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a place without dates';
+  END IF;
+
+  FOREACH v_case IN ARRAY ARRAY[
+      '{"place":null}',
+      '{}',
+      '{"end":null,"place":{"name":"A"}}',
+      '{"start":"2027-05-01","end":null,"place":{"address":"x"}}',
+      '{"start":"2027-05-01","end":null,"place":{"name":""}}',
+      '{"start":"2027-05-01","end":null,"place":{"name":"A","title":"B"}}',
+      '{"start":"2027-05-01","end":null,"place":{"name":"A","lat":91,"lng":0}}',
+      '{"start":"2027-05-01","end":null,"place":"Lisbon"}'] LOOP
+    BEGIN
+      PERFORM public.planning_v2_check_starter_answers('trips', v_case::jsonb, '7c6a0000-0000-0000-0000-0000000000a1');
+      RAISE EXCEPTION 'CONTRACT VIOLATED: accepted %', v_case;
+    EXCEPTION WHEN others THEN
+      IF SQLERRM LIKE 'CONTRACT VIOLATED%' THEN RAISE; END IF;
+      IF SQLERRM <> 'planning:invalid_input' THEN RAISE EXCEPTION 'CONTRACT VIOLATED: % failed with %', v_case, SQLERRM; END IF;
+    END;
+  END LOOP;
+  BEGIN
+    PERFORM public.planning_v2_check_starter_answers('next_visit',
+      '{"start":"2027-05-01","end":null,"place":{"name":"Accra"}}', '7c6a0000-0000-0000-0000-0000000000a1');
+    RAISE EXCEPTION 'CONTRACT VIOLATED: Next visit took a place';
+  EXCEPTION WHEN others THEN
+    IF SQLERRM LIKE 'CONTRACT VIOLATED%' THEN RAISE; END IF;
+  END;
+END $$;
+
 ROLLBACK;

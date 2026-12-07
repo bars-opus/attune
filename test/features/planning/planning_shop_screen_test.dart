@@ -5,7 +5,7 @@ import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/domain/planning_outbox.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart';
 import 'package:attune/features/planning/presentation/screens/planning_shop_screen.dart';
-import 'package:attune/features/planning/presentation/widgets/planning_item_meta.dart' show PlanningItemLine;
+import 'package:attune/features/planning/presentation/widgets/planning_item_meta.dart' show PlanningItemBox, PlanningItemCheckbox, PlanningItemLine;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -358,11 +358,27 @@ void main() {
     semantics.dispose();
   });
 
-  // Final review I5: the shop row is the shared item line, made large.
-  testWidgets('rows are the shared PlanningItemLine, large', (tester) async {
+  // Owner 2026-12-07: the shop's items look exactly like the list's: the
+  // same box, checkbox and line (shared widgets, not a second version).
+  testWidgets('rows are the list\'s item: shared box, checkbox and line', (tester) async {
     await _pump(tester, _gateway());
+    final row = find.byKey(const ValueKey('shop-1'));
+    expect(find.descendant(of: row, matching: find.byType(PlanningItemBox)), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.byType(PlanningItemCheckbox)), findsOneWidget);
     final line = tester.widget<PlanningItemLine>(find.widgetWithText(PlanningItemLine, '6 × Bananas'));
-    expect(line.large, isTrue);
+    expect(line.large, isFalse, reason: 'the list\'s size');
     expect(find.widgetWithText(PlanningItemLine, 'New'), findsOneWidget, reason: 'the chip rides in the line');
+  });
+
+  testWidgets('tapping anywhere on a row ticks it', (tester) async {
+    final g = _gateway();
+    await _pump(tester, g);
+    await tester.tap(find.text('6 × Bananas'));
+    await tester.pumpAndSettle();
+    expect(g.callsTo('set_planning_block_item_checked').single['p_checked'], true);
+    g.calls.clear();
+    await tester.tap(find.descendant(of: find.byKey(const ValueKey('shop-5')), matching: find.byType(Checkbox)));
+    await tester.pumpAndSettle();
+    expect(g.callsTo('set_planning_block_item_checked').single['p_id'], '5');
   });
 }

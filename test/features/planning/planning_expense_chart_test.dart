@@ -6,6 +6,7 @@ import 'package:attune/features/planning/domain/expense_view.dart';
 import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_feature_notes_section.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/info_row_value.dart';
@@ -108,7 +109,7 @@ void main() {
     // The block's own dividers, not the ones between expense lines, by
     // their rendered positions (both are the same const widget).
     final ys = [
-      for (final e in find.byType(AppDivider).evaluate())
+      for (final e in _blockDividers())
         if (find
             .ancestor(
                 of: find.byElementPredicate((x) => x == e),
@@ -117,14 +118,17 @@ void main() {
             .isEmpty)
           (e.renderObject! as RenderBox).localToGlobal(Offset.zero).dy,
     ]..sort();
-    // No chart here any more (it is the Budget's Breakdown): under the
-    // Items/Prices header, above the totals, above the Total row, and
-    // between the totals and Add expense.
+    // No chart here any more (it is the Budget's Breakdown). Above the
+    // Items/Prices header (owner 2026-12-06), under it, one above the totals
+    // (none extra above the Total row when nothing is paid), and between the
+    // totals and Add expense.
     expect(ys, hasLength(4));
-    expect(ys[0], greaterThan(y(find.text('Items'))), reason: 'under the header');
-    expect(ys[0], lessThan(y(find.text('Hotel').last)), reason: 'above the expenses');
-    expect(ys[1], lessThan(y(find.text('Total'))), reason: 'above the totals');
-    expect(ys[2], lessThan(y(find.text('Total'))), reason: 'above the Total row');
+    expect(ys[0], lessThan(y(find.text('Items'))), reason: 'above the header');
+    expect(ys[0], greaterThan(y(find.text('Expenses'))), reason: 'under the title');
+    expect(ys[1], greaterThan(y(find.text('Items'))), reason: 'under the header');
+    expect(ys[1], lessThan(y(find.text('Hotel').last)), reason: 'above the expenses');
+    expect(ys[2], greaterThan(y(find.text('Taxi').last)), reason: 'after the last expense');
+    expect(ys[2], lessThan(y(find.text('Total'))), reason: 'one divider above the totals');
     expect(ys[3], greaterThan(y(find.text('Total'))), reason: 'below the total');
     expect(ys[3], lessThan(y(find.text('Add expense'))), reason: 'above Add expense');
   });
@@ -136,7 +140,8 @@ void main() {
         }),
         _screen));
     await tester.pumpAndSettle();
-    expect(find.byType(AppDivider), findsNothing);
+    // The plan's own "How this plan works" divider aside.
+    expect(_blockDividers(), isEmpty);
   });
 
   FakePlanningGateway three() => FakePlanningGateway({
@@ -163,7 +168,7 @@ void main() {
     expect(rows.first.trailing, isA<Text>(), reason: 'the amount sits at the end of the row');
     double y(String t) => tester.getTopLeft(find.text(t).last).dy;
     final between = [
-      for (final e in find.byType(AppDivider).evaluate())
+      for (final e in _blockDividers())
         (e.renderObject! as RenderBox).localToGlobal(Offset.zero).dy,
     ].where((d) => d > y('Hotel') && d < y('Food')).toList();
     expect(between, hasLength(2), reason: 'one under Hotel, one under Taxi, none after Food');
@@ -200,3 +205,9 @@ void main() {
     expect(infoRowTrailingText(tester, 'Total')?.style?.fontWeight, FontWeight.bold);
   });
 }
+
+/// The AppDividers of the blocks, not the one above "How this plan works".
+Iterable<Element> _blockDividers() => find.byType(AppDivider).evaluate().where((e) => find
+    .ancestor(of: find.byElementPredicate((x) => x == e), matching: find.byType(PlanningFeatureNotesSection))
+    .evaluate()
+    .isEmpty);

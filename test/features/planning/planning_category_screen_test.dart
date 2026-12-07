@@ -65,10 +65,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Bali');
     await tester.pump(); // enterText does not pump; Create enables on rebuild
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     // Trips asks its dates (2026-12-06): Not yet makes it as the template is.
     await tester.tap(find.text('Not yet'));
+    await tester.pumpAndSettle();
+    // Then where they're going (2026-12-06); nothing picked, it's Create.
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create'));
     await tester.pumpAndSettle();
     final call = g.callsTo('create_planning_entry').single;
     expect(call['p_title'], 'Bali');
@@ -87,12 +92,14 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Weekend');
     await tester.pump();
     await tester.tap(find.text('Start blank'));
-    await tester.tap(find.text('Save'));
+    await tester.pump();
+    // One page: Create (owner 2026-12-06).
+    await tester.tap(find.text('Create'));
     await tester.pumpAndSettle();
     expect(g.callsTo('create_planning_entry').single['p_use_template'], isFalse);
   });
 
-  testWidgets("the new-plan sheet is the app's sheet: New plan header, Save, neutral background", (tester) async {
+  testWidgets("the new-plan sheet is the app's sheet: New plan header, Next, neutral background", (tester) async {
     final g = _gateway();
     await tester.pumpWidget(planningTestApp(g, PlanningCategoryScreen(relationshipId: 'r1', category: _cat())));
     await tester.pumpAndSettle();
@@ -102,10 +109,11 @@ void main() {
     expect(find.byType(DraggableScrollableSheet), findsOneWidget, reason: 'BottomSheetUtils');
     final sheet = tester.widget<CircularDocumentationContainer>(find.byType(CircularDocumentationContainer));
     expect(sheet.color, Theme.of(tester.element(find.byType(BottomSheetHeader))).colorScheme.neutral);
-    expect(find.text('Create'), findsNothing, reason: 'the header saves');
-    // Save is the app's pill, as the pickers' Done (owner 2026-12-04).
-    expect(find.widgetWithText(PillTextButton, 'Save'), findsOneWidget);
-    await tester.tap(find.text('Save'));
+    // Trips asks its dates next, so Next until the last page (2026-12-06).
+    expect(find.text('Create'), findsNothing);
+    // The app's pill, as the pickers' Done (owner 2026-12-04).
+    expect(find.widgetWithText(PillTextButton, 'Next'), findsOneWidget);
+    await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('Give it a title'), findsOneWidget, reason: 'an empty title keeps the sheet open');
     expect(g.callsTo('create_planning_entry'), isEmpty);
