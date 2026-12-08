@@ -5,6 +5,12 @@ import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
+import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'dart:async';
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -101,7 +107,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(g.callsTo('set_planning_item_like').single, {'p_id': 'n3', 'p_on': true});
     expect(tester.widget<IconButton>(find.byKey(const ValueKey('pick-heart-n3'))).isSelected, isTrue);
-    expect(_dy(tester, 'Ama') - _dy(tester, 'Kwame'), before, reason: 'still in the list, in place');
+    // Close to: the list may scroll a fraction to bring the heart into view.
+    expect(_dy(tester, 'Ama') - _dy(tester, 'Kwame'), closeTo(before, 0.001), reason: 'still in the list, in place');
     expect(find.byType(SnackBar), findsNothing);
   });
 
@@ -197,6 +204,94 @@ void main() {
     expect(find.text('You both liked this'), findsOneWidget);
     expect(find.text('Add an idea'), findsOneWidget);
     expect(find.text('Your likes are private. An idea shows as liked only when you both like it.'), findsOneWidget);
+  });
+
+  // Owner 2026-12-07: "You both liked this" and its rows sit in one grey
+  // container (the checklist item box's grey); the rest stay plain.
+  testWidgets('the matches share one grey container', (tester) async {
+    await _pump(tester, _gateway(kind: 'ideas', items: [_pick('a', 'Sushi', matched: true), _pick('b', 'Picnic', matched: true), _pick('c', 'Walk')]));
+    Color? fill(Key k) => ((tester.widget<Container>(find.byKey(k)).decoration) as BoxDecoration?)?.color;
+    final grey = Theme.of(tester.element(find.text('Sushi'))).colorScheme.onSurface.withValues(alpha: 0.05);
+    expect(fill(const ValueKey('pick-match-box-heading')), grey);
+    expect(fill(const ValueKey('pick-match-box-a')), grey);
+    expect(fill(const ValueKey('pick-match-box-b')), grey);
+    expect(find.byKey(const ValueKey('pick-match-box-c')), findsNothing);
+    // The rest sit in their own grey container (owner 2026-12-07), a gap
+    // after the matches, rounded at both ends when alone.
+    expect(fill(const ValueKey('pick-rest-box-c')), grey);
+    final rest = tester.getRect(find.byKey(const ValueKey('pick-rest-box-c')));
+    final matchesBottom = [
+      tester.getRect(find.byKey(const ValueKey('pick-match-box-a'))).bottom,
+      tester.getRect(find.byKey(const ValueKey('pick-match-box-b'))).bottom,
+    ].reduce((x, y) => x > y ? x : y);
+    expect(rest.top - matchesBottom, closeTo(Spacing.sm, 0.001));
+    final restRadius = ((tester.widget<Container>(find.byKey(const ValueKey('pick-rest-box-c'))).decoration) as BoxDecoration)
+        .borderRadius as BorderRadius;
+    expect(restRadius.topLeft, isNot(Radius.zero));
+    expect(restRadius.bottomLeft, isNot(Radius.zero));
+    // One container: no gap between the heading and the rows, rounded only
+    // at its ends.
+    final heading = tester.getRect(find.byKey(const ValueKey('pick-match-box-heading')));
+    final a = tester.getRect(find.byKey(const ValueKey('pick-match-box-a')));
+    final b = tester.getRect(find.byKey(const ValueKey('pick-match-box-b')));
+    // Matched newest first: Picnic (b) then Sushi (a).
+    final (first, last) = a.top < b.top ? (a, b) : (b, a);
+    expect(first.top, closeTo(heading.bottom, 0.001));
+    expect(last.top, closeTo(first.bottom, 0.001));
+    expect(heading.width, closeTo(first.width, 0.001), reason: 'the heading spans the container');
+    BorderRadius? r(Key k) => ((tester.widget<Container>(find.byKey(k)).decoration) as BoxDecoration).borderRadius as BorderRadius?;
+    expect(r(const ValueKey('pick-match-box-heading'))!.bottomLeft, Radius.zero);
+    final firstKey = a.top < b.top ? const ValueKey('pick-match-box-a') : const ValueKey('pick-match-box-b');
+    final lastKey = a.top < b.top ? const ValueKey('pick-match-box-b') : const ValueKey('pick-match-box-a');
+    expect(r(firstKey) ?? BorderRadius.zero, BorderRadius.zero);
+    expect(r(lastKey)!.topLeft, Radius.zero);
+    expect(r(lastKey)!.bottomLeft, isNot(Radius.zero));
+  });
+
+  // Owner 2026-12-07: the note, the chip and the rows settle in one after
+  // another, as a table's and the bills' rows.
+  testWidgets('the list cascades in as tables and expenses do', (tester) async {
+    await _pump(tester, _gateway(kind: 'ideas'));
+    final col = tester.widget<AnimatedKeyedColumn>(find.byType(AnimatedKeyedColumn).first);
+    expect(col.cascadeIn, isTrue);
+    expect(col.cascadeDelay, const Duration(milliseconds: 150));
+    expect(col.cascadeStep, const Duration(milliseconds: 90));
+    expect(find.descendant(of: find.byType(AnimatedKeyedColumn).first, matching: find.byType(SemanticContainerWidget)),
+        findsOneWidget, reason: 'the privacy note cascades too');
+    expect(tester.getSize(find.byType(SemanticContainerWidget)).width,
+        closeTo(tester.getSize(find.byKey(const ValueKey('pick-rest-box-n3'))).width, 0.001),
+        reason: 'the note spans the card, as the rows');
+  });
+
+  // Owner 2026-12-07: after a restart the flag answers late; the plain
+  // flag-off list must not flash first. A skeleton holds its place.
+  testWidgets('while the flag loads: a skeleton, never the plain list', (tester) async {
+    final flag = Completer<bool>();
+    await tester.pumpWidget(planningTestApp(_gateway(kind: 'ideas'), _screen, workspaceR6Flag: flag.future));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('Esi'), findsNothing, reason: 'no plain row before the flag is known');
+    expect(find.byType(SchimmerSkeletonLines), findsOneWidget);
+    flag.complete(true);
+    await tester.pumpAndSettle();
+    expect(find.byType(SchimmerSkeletonLines), findsNothing);
+    expect(find.byType(SemanticContainerWidget), findsOneWidget);
+    expect(find.text('Esi'), findsOneWidget);
+  });
+
+  // Owner 2026-12-07: no info button beside the menu; the privacy note sits
+  // in the app's info box, and tapping it opens how hearts work.
+  testWidgets('the privacy note is an info box that opens the manual', (tester) async {
+    await _pump(tester, _gateway(kind: 'ideas'));
+    expect(find.byTooltip('How hearts work'), findsNothing);
+    final note = find.ancestor(
+      of: find.text('Your likes are private. An idea shows as liked only when you both like it.'),
+      matching: find.byType(SemanticContainerWidget),
+    );
+    expect(note, findsOneWidget);
+    await tester.tap(note);
+    await tester.pumpAndSettle();
+    expect(find.byType(DocumentationTabView), findsOneWidget);
   });
 
   testWidgets('row sheet: names show no adder; Save sends label and note; Delete has Undo', (tester) async {

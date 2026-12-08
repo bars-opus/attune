@@ -147,8 +147,24 @@ void main() {
           items: [_expense('4', 'Snacks', 500)],
         ),
       ]);
+      // One line with room left in the budget is worth a chart: what it
+      // takes of the budget (owner 2026-12-08).
       final c = planningBudgetChart(blocks.first, blocks, planCurrency: 'GHS');
-      expect(c, isNull, reason: 'one line is not worth a chart');
+      expect([for (final s in c!.slices) s.label], ['Dinner', 'Left in budget']);
+      // Without a budget (nothing left to show), one line is still not.
+      final none = _blocks([
+        _budget(source: 'expenses', sourceId: 'z', target: null),
+        fakeBlockJson(
+          id: 'z',
+          type: 'expenses',
+          items: [_expense('4', 'Snacks', 500)],
+        ),
+      ]);
+      expect(
+        planningBudgetChart(none.first, none, planCurrency: 'GHS'),
+        isNull,
+        reason: 'one line and no budget is not worth a chart',
+      );
       final two = _blocks([
         _budget(source: 'expenses', sourceId: 'x'),
         _costs,
@@ -299,9 +315,10 @@ void main() {
     );
   });
 
+  // One amount and no budget set: nothing to weigh it against.
   testWidgets('too little to chart: Breakdown says so', (t) async {
     await _open(t, [
-      _budget(),
+      _budget(target: null),
       fakeBlockJson(
         id: 'x',
         type: 'expenses',

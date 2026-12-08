@@ -13,6 +13,7 @@ import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.d
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/flow_harness.dart';
@@ -60,9 +61,9 @@ void main() {
 
       expect(find.byType(BottomSheet), findsOneWidget);
       expect(find.text(title), findsOneWidget);
-      // The sheet shows its plain close button only when showButtons is
-      // false (legal_documentation_modal_sheet.dart).
-      expect(find.byType(AppTextButton), findsOneWidget);
+      // Reading only: the round close in the sheet's header (owner
+      // 2026-12-07, legal_documentation_modal_sheet.dart).
+      expect(find.byType(BottomSheetHeader), findsOneWidget);
       expect(find.text('I Agree'), findsNothing);
       expect(find.text('Decline'), findsNothing);
     });

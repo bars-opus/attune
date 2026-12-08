@@ -21,13 +21,18 @@ final class DatesQuestion extends PlanningStarterQuestion {
   const DatesQuestion() : super('Do you know your dates?');
 }
 
-/// Wedding, Baby: one date.
+/// Baby, Date nights: one date.
 final class DateQuestion extends PlanningStarterQuestion {
   const DateQuestion({required String prompt, required this.label})
     : super(prompt);
 
   /// The row's name before a date is picked ("The day", "Due date").
   final String label;
+}
+
+/// Events (owner 2026-12-08): the kind of day, then its date if known.
+final class EventQuestion extends PlanningStarterQuestion {
+  const EventQuestion() : super('What are you celebrating?');
 }
 
 /// Diet: 1 to 7.
@@ -47,7 +52,12 @@ PlanningStarterQuestion? planningStarterQuestion(
 ) => switch (templateKey) {
   'goals' => const GoalQuestion(),
   'trips' || 'next_visit' => const DatesQuestion(),
-  'wedding' => const DateQuestion(prompt: "When's the day?", label: 'The day'),
+  'events' => const EventQuestion(),
+  // Date nights v2 (plan 2026-12-07-date-nights-v2): fills When.
+  'date_nights' => const DateQuestion(
+    prompt: "When's the date?",
+    label: 'The date',
+  ),
   'baby' => const DateQuestion(
     prompt: "When's the due date?",
     label: 'Due date',
@@ -105,6 +115,12 @@ bool planningAsksWhere(String? templateKey) => templateKey == 'trips';
 
 Map<String, dynamic> planningDateAnswer(DateTime date) => {
   'date': planningYmd(date),
+};
+
+/// An event: its kind, and its day when known.
+Map<String, dynamic> planningEventAnswer(String type, DateTime? date) => {
+  'event_type': type,
+  'date': date == null ? null : planningYmd(date),
 };
 
 Map<String, dynamic> planningTimesAWeekAnswer(int perWeek) => {

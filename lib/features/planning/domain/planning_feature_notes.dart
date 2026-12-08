@@ -162,8 +162,10 @@ PlanningFeatureNote planningFeatureNote(PlanningFeature f) {
     ),
     PlanningFeature.wishlist => (
       'Gifts stay a surprise',
-      "Tap I'll get this on your partner's wish; they won't know it's coming until it's marked given. "
-          'Your Ideas for them are only for you.',
+      // I got it and what Ideas are for (owner 2026-12-08).
+      "Tap I'll get this on your partner's wish (a surprise until it's marked given), "
+          "or I got it on your own wish once you've bought it yourself. "
+          "Ideas for your partner are gifts you're thinking of getting them, and only you can see them.",
     ),
     PlanningFeature.pickList => (
       'Hearts stay private',

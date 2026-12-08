@@ -7,9 +7,10 @@
 #  Case 2: About us changes, then both partners open Planning at once -> the
 #          new starters are added once and the unedited To-dos is rebuilt
 #          exactly once (one soft-deleted block, one live block, 5 items).
-#  Case 3: one partner adds Wedding from the gallery while the other opens
-#          Planning as an engaged couple -> exactly one Wedding (the seeding
-#          waits for the gallery add's lock, then sees it as had).
+#  Case 3: one partner adds Baby from the gallery while the other opens
+#          Planning as an expecting couple -> exactly one Baby (the seeding
+#          waits for the gallery add's lock, then sees it as had). Was
+#          Wedding; since 20261214103000 Events is every couple's starter.
 # Runs in a throwaway clone of $ATTUNE_SRC_DB (default attune_spec3a, which
 # must already have 20261203400000/400010 applied); the clone is dropped on
 # exit. createdb -T needs no other sessions on the source database.
@@ -29,7 +30,7 @@ B="c0f20000-0000-0000-0000-0000000000b1"
 REL3="c0f20000-0000-0000-0000-000000000003"
 A3="c0f20000-0000-0000-0000-0000000003a1"
 B3="c0f20000-0000-0000-0000-0000000003b1"
-WED="c0f20000-0000-0000-0000-00000000ed01"
+BABY="c0f20000-0000-0000-0000-00000000ba01"
 
 psql -q -d "$DB" -v ON_ERROR_STOP=1 <<SQL
 INSERT INTO auth.users (id) VALUES ('$A'),('$B'),('$A3'),('$B3');
@@ -64,7 +65,7 @@ SET1=$(q "SELECT string_agg(seed_key, ',' ORDER BY sort_key) FROM public.plannin
 TBLK=$(q "SELECT count(*) FROM public.planning_blocks WHERE entry_id=$TODOS_TPL")
 TITM=$(q "SELECT count(*) FROM public.planning_block_items i JOIN public.planning_blocks b ON b.id=i.block_id WHERE b.entry_id=$TODOS_TPL AND i.deleted_at IS NULL")
 [ "$CATS" = "12" ] && [ "$TPLS" = "12" ] && [ "$TBLK" = "1" ] && [ "$TITM" = "5" ] \
-  && [ "$SET1" = "notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,wedding,baby,everyday" ] \
+  && [ "$SET1" = "notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,events,baby,everyday" ] \
   || { echo "FAIL case 1: $CATS categories, $TPLS templates, todos $TBLK blocks/$TITM items, set $SET1"; exit 1; }
 
 # Case 2
@@ -82,15 +83,15 @@ ITEMS=$(q "SELECT string_agg(i.text, '|' ORDER BY i.sort_key) FROM public.planni
   || { echo "FAIL case 2: $CATS categories, todos live=$LIVE rebuilt=$GONE items=$ITEMS"; exit 1; }
 
 # Case 3: the gallery add takes the per-couple lock first and holds it; the
-# home read (engaged by then) waits, then must see the gallery Wedding.
-q "UPDATE public.couple_profiles SET stage='engaged' WHERE relationship_id='$REL3'" >/dev/null
+# home read (expecting by then) waits, then must see the gallery Baby.
+q "UPDATE public.couple_profiles SET children='expecting' WHERE relationship_id='$REL3'" >/dev/null
 OUT=$(mktemp -d)
-( as_user "$A3" "SELECT public.create_planning_category_from_gallery('$WED', '$REL3', 'wedding') IS NOT NULL;" >"$OUT/a" 2>&1 ) & P1=$!
+( as_user "$A3" "SELECT public.create_planning_category_from_gallery('$BABY', '$REL3', 'baby') IS NOT NULL;" >"$OUT/a" 2>&1 ) & P1=$!
 ( sleep 0.3; as_user "$B3" "SELECT public.get_planning_home('$REL3') IS NOT NULL;" >"$OUT/b" 2>&1 ) & P2=$!
 wait $P1 || { echo "FAIL case 3: gallery add errored"; cat "$OUT/a"; exit 1; }
 wait $P2 || { echo "FAIL case 3: home read errored"; cat "$OUT/b"; exit 1; }
-WEDS=$(q "SELECT count(*) FROM public.planning_categories WHERE relationship_id='$REL3' AND deleted_at IS NULL AND (seed_key='wedding' OR gallery_key='wedding' OR name='Wedding')")
+BABIES=$(q "SELECT count(*) FROM public.planning_categories WHERE relationship_id='$REL3' AND deleted_at IS NULL AND (seed_key='baby' OR gallery_key='baby' OR name='Baby')")
 OTHERS=$(q "SELECT count(*) FROM public.planning_categories WHERE relationship_id='$REL3' AND seed_key IS NOT NULL")
-[ "$WEDS" = "1" ] && [ "$OTHERS" = "10" ] || { echo "FAIL case 3: $WEDS Weddings, $OTHERS starters"; exit 1; }
+[ "$BABIES" = "1" ] && [ "$OTHERS" = "11" ] || { echo "FAIL case 3: $BABIES Babies, $OTHERS starters"; exit 1; }
 
 echo "planning_personalised_starters_concurrency: PASS"

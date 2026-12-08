@@ -59,7 +59,7 @@ void main() {
       expect(i.askNote, 'Can you?');
       expect(i.cheeredBy, [_u2]);
       expect(i.details.repeat, PlanningRepeat.weekdays({1, 3}));
-      expect(i.lastDone, (by: _u2, at: DateTime.parse('2026-12-02T10:00:00Z'), dueDate: null, paidBy: null));
+      expect(i.lastDone, (by: _u2, at: DateTime.parse('2026-12-02T10:00:00Z'), dueDate: null, paidBy: null, amountMinor: null));
       expect(i.details.reminder, PlanningReminder.dayBefore);
       expect(i.details.reminderTime, const TimeOfDay(hour: 7, minute: 5));
     });
@@ -131,7 +131,10 @@ void main() {
         PlanningRepeat.weekdays({2, 4}),
       );
       expect(PlanningRepeat.fromJson(null), isNull);
-      expect(PlanningRepeat.fromJson({'freq': 'yearly'}), isNull);
+      expect(PlanningRepeat.fromJson({'freq': 'fortnightly'}), isNull);
+      // Bills v2: every 3 months and every year are known now.
+      expect(PlanningRepeat.fromJson({'freq': 'yearly'}), isA<PlanningRepeatYearly>());
+      expect(PlanningRepeat.fromJson({'freq': 'quarterly'}), isA<PlanningRepeatQuarterly>());
     });
   });
 

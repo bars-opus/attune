@@ -6244,7 +6244,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get planningSetup_weddingQuestion => 'When\'s the wedding?';
 
   @override
-  String get planningSetup_weddingHint => 'It goes in your wedding plan, with a countdown.';
+  String get planningSetup_weddingHint => 'It goes in Events, with a countdown to the day.';
 
   @override
   String get planningSetup_weddingRow => 'The day';

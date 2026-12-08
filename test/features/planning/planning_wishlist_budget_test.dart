@@ -88,6 +88,24 @@ void main() {
     expect([for (final s in chart.slices) s.value], [200.0, 30.0]);
   });
 
+  // Owner 2026-12-08: a Gift budget with one gift and room left showed
+  // "Add at least two amounts" under Breakdown while Budget showed the gauge.
+  test('one gift and room left in the Gift budget: a breakdown', () {
+    final blocks = [
+      PlanningBlock.fromJson(wishlistBlockJson(
+        items: [wishJson(id: 'w1', text: 'Boots', owner: 'u-b', claimedByMe: true, amount: 30000)],
+        gifts: 30000,
+      )),
+      PlanningBlock.fromJson({
+        ..._budget(source: 'wishlist', sourceId: 'wl'),
+        'computed': {'spent_minor': 30000, 'other_currencies': [], 'source': 'wishlist', 'source_block_id': 'wl'},
+      }),
+    ];
+    final chart = planningBudgetChart(blocks.last, blocks, planCurrency: 'GHS')!;
+    expect([for (final s in chart.slices) s.label], ['Boots', 'Left in budget']);
+    expect([for (final s in chart.slices) s.value], [300.0, 200.0]);
+  });
+
   test('a given gift is paid; a planned one is not', () {
     final given = wishlistBlockJson(items: [
       wishJson(id: 'w1', text: 'Boots', owner: 'u-b', claimedByMe: true, amount: 20000, givenAt: '2026-12-05T10:00:00Z'),

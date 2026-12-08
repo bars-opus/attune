@@ -1,5 +1,4 @@
 import 'package:attune/core/utils/exports/export_screens.dart';
-import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart';
 
@@ -42,13 +41,13 @@ class AllLegalDocumentationsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: const CircleAppBar(
-        automaticallyImplyLeading: false,
-        // The sheets' white pill (owner 2026-12-02).
-        actions: [PillTextButton()],
+        // Reading only: the round close on the left, as every sheet with
+        // nothing to finish (owner 2026-12-07).
+        leading: CircleCloseButton(),
       ),
       body: ListView(
         children: [
-          // Room under Done (owner 2026-12-02).
+          // Room under the close (owner 2026-12-02).
           Gap(Spacing.lg.h),
           _row(
             context,

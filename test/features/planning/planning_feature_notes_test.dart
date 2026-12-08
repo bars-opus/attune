@@ -138,4 +138,13 @@ void main() {
     expect(body, contains('like'));
     expect(body, isNot(contains('You both love this')));
   });
+
+  // Owner 2026-12-08: the Wishlist note says a wisher can mark their own
+  // wish got, and what Ideas are for.
+  test('the Wishlist note covers I got it and Ideas', () {
+    final body = planningFeatureNote(PlanningFeature.wishlist).body;
+    expect(body, contains('I got it'));
+    expect(body, contains("I'll get this"));
+    expect(body, contains("gifts you're thinking of getting them"));
+  });
 }

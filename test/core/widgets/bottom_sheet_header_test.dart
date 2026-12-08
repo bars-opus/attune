@@ -18,7 +18,7 @@ void main() {
     expect(done, 1);
   });
 
-  testWidgets('without an action, Done still closes the sheet', (tester) async {
+  testWidgets('without an action, a round close on the left closes the sheet (owner 2026-12-07)', (tester) async {
     await tester.pumpWidget(_app(
       Builder(
         builder: (context) => TextButton(
@@ -30,7 +30,10 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.text('Poll'), findsOneWidget);
-    await tester.tap(find.text('Done'));
+    expect(find.text('Done'), findsNothing, reason: 'nothing to finish, so no Done');
+    final close = find.byTooltip('Close');
+    expect(tester.getCenter(close).dx, lessThan(tester.getCenter(find.text('Poll')).dx), reason: 'before the title');
+    await tester.tap(close);
     await tester.pumpAndSettle();
     expect(find.text('Poll'), findsNothing);
   });
@@ -44,7 +47,8 @@ void main() {
       ]),
     )));
     expect(find.text('Save'), findsOneWidget);
-    expect(find.text('Done'), findsOneWidget, reason: 'the default is unchanged');
+    expect(find.text('Done'), findsNothing, reason: 'a plain header closes with the round close');
+    expect(find.byTooltip('Close'), findsOneWidget);
     await tester.tap(find.text('Save'));
     expect(saved, 1);
   });
@@ -53,12 +57,42 @@ void main() {
     await tester.pumpWidget(_app(Scaffold(
       body: Column(children: [
         BottomSheetHeader(title: 'Row 1', actionLabel: 'Save', onPressed: () {}),
-        const BottomSheetHeader(title: 'Poll'),
+        BottomSheetHeader(title: 'Poll', onPressed: () {}),
       ]),
     )));
     expect(find.widgetWithText(PillTextButton, 'Done'), findsOneWidget);
     expect(find.widgetWithText(AppTextButton, 'Done'), findsNothing);
     expect(find.widgetWithText(PillTextButton, 'Save'), findsOneWidget);
     expect(find.byType(AppTextButton), findsNothing);
+  });
+
+  testWidgets('close: true makes any header a close that runs its action', (tester) async {
+    var closed = 0;
+    await tester.pumpWidget(_app(Scaffold(body: BottomSheetHeader(title: 'Surprise us', close: true, onPressed: () => closed++))));
+    expect(find.byType(PillTextButton), findsNothing);
+    await tester.tap(find.byTooltip('Close'));
+    expect(closed, 1);
+  });
+
+  testWidgets('no button at all stays no button (a list of choices)', (tester) async {
+    await tester.pumpWidget(_app(const Scaffold(body: BottomSheetHeader(title: 'Pick', showAction: false))));
+    expect(find.byTooltip('Close'), findsNothing);
+    expect(find.byType(PillTextButton), findsNothing);
+  });
+
+  testWidgets('the close sits on the edge, in line with the content under it', (tester) async {
+    await tester.pumpWidget(_app(const Scaffold(
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          BottomSheetHeader(title: 'Idea'),
+          SizedBox(key: ValueKey('content'), height: 20),
+        ]),
+      ),
+    )));
+    expect(
+      tester.getTopLeft(find.byTooltip('Close')).dx,
+      tester.getTopLeft(find.byKey(const ValueKey('content'))).dx,
+    );
   });
 }

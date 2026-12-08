@@ -1,5 +1,6 @@
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/buttons/pill_text_button.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -19,13 +20,24 @@ class BottomSheetHeader extends StatelessWidget {
   /// False for a sheet that closes when something is chosen (a list of
   /// choices): no button, the header keeps its height.
   final bool showAction;
+
+  /// A round close (✕) on the left, before the title, in place of the
+  /// word (owner 2026-12-07): "Done" only where something is done. Null
+  /// decides it: a plain "Done" that only closes the sheet becomes the
+  /// close. True forces it ([onPressed] then closes, as the sheet needs).
+  final bool? close;
   const BottomSheetHeader({
     super.key,
     required this.title,
     this.onPressed,
     this.actionLabel = 'Done',
     this.showAction = true,
+    this.close,
   });
+
+  /// Whether the header shows the close in place of its word.
+  bool get closes =>
+      showAction && (close ?? (onPressed == null && actionLabel == 'Done'));
 
   @override
   Widget build(BuildContext context) {
@@ -34,13 +46,29 @@ class BottomSheetHeader extends StatelessWidget {
     // Spec 5 (R5-13, plan review I5): the action is a 44 x 44 dp target
     // (AppTextButton stays shrink-wrapped everywhere else); the vertical
     // padding gives back the difference so the header is no taller.
+    final vertical = (Spacing.md.w - _tapSlack).clamp(0.0, double.infinity);
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: Spacing.md.w,
-        vertical: (Spacing.md.w - _tapSlack).clamp(0, double.infinity),
+      // The close sits on the sheet's own edge, in line with the content
+      // under it (owner 2026-12-07); a word keeps its inset.
+      padding: EdgeInsetsDirectional.fromSTEB(
+        closes ? 0 : Spacing.md.w,
+        vertical,
+        Spacing.md.w,
+        vertical,
       ),
       child: Row(
         children: [
+          if (closes) ...[
+            // The app bar's round close, at the 44 dp target so the header
+            // is no taller.
+            CircleIconButton(
+              icon: Icons.close,
+              size: 44,
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              onPressed: onPressed ?? () => Navigator.maybePop(context),
+            ),
+            SizedBox(width: Spacing.sm.w),
+          ],
           Expanded(
             child: Text(
               title,
@@ -51,7 +79,10 @@ class BottomSheetHeader extends StatelessWidget {
           ),
           // Every action (Done, Save…) is the white pill with a soft shadow,
           // as the round back button (owner 2026-12-06); 44 dp at least.
-          if (showAction)
+          // The close keeps the header's height on its own.
+          if (closes)
+            const SizedBox(height: 44)
+          else if (showAction)
             PillTextButton(
               label: actionLabel,
               onPressed: onPressed ?? () => Navigator.pop(context),

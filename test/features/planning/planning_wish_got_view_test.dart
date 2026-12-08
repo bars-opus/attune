@@ -5,12 +5,16 @@
 // bottom of their section. Ama (u-a) is signed in; Kofi (u-b) is the
 // partner.
 import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
+import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'planning_wishlist_model_test.dart' show wishJson, wishlistBlockJson;
+import 'planning_wishlist_model_test.dart'
+    show ideaJson, wishJson, wishlistBlockJson;
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 
@@ -20,11 +24,14 @@ const _bloom = ValueKey('petal-bloom');
 FakePlanningGateway _gateway(
   List<Map<String, dynamic>> wishes, {
   List<Map<String, dynamic>> notices = const [],
+  int gifts = 0,
 }) => FakePlanningGateway({
   'get_planning_entry':
       (_) => fakeEntryDetailJson(
         seedKey: 'wishlist',
-        blocks: [wishlistBlockJson(items: wishes, notices: notices)],
+        blocks: [
+          wishlistBlockJson(items: wishes, notices: notices, gifts: gifts),
+        ],
       ),
   'set_planning_wish_got': (p) {
     final w = wishes.firstWhere((w) => w['id'] == p['p_id']);
@@ -251,5 +258,116 @@ void main() {
     final y = t.getTopLeft(line).dy;
     expect(y, greaterThan(_dy(t, 'Add a wish')));
     expect(y, lessThan(_dy(t, 'Ideas for Kofi')));
+  });
+
+  // Owner 2026-12-08: Ideas' private header is the app's semantic container.
+  testWidgets('Ideas for Kofi sits in a semantic container, private', (
+    t,
+  ) async {
+    await _pump(t, _gateway([wishJson(id: 'w1', text: 'Lamp', owner: 'u-a')]));
+    final box = find.ancestor(
+      of: find.text('Ideas for Kofi'),
+      matching: find.byType(SemanticContainerWidget),
+    );
+    expect(box, findsOneWidget);
+    expect(
+      find.descendant(of: box, matching: find.text('Only you can see this.')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a divider under Add an idea, before Your gifts for Kofi', (
+    t,
+  ) async {
+    await _pump(
+      t,
+      _gateway([wishJson(id: 'w1', text: 'Lamp', owner: 'u-a')], gifts: 5000),
+    );
+    final line = find.byKey(const ValueKey('wish-gifts-divider'));
+    expect(line, findsOneWidget);
+    final y = t.getTopLeft(line).dy;
+    expect(y, greaterThan(_dy(t, 'Add an idea')));
+    expect(
+      y,
+      lessThan(t.getTopLeft(find.textContaining('Your gifts for Kofi')).dy),
+    );
+  });
+
+  testWidgets('no gifts yet: no line at the foot', (t) async {
+    await _pump(t, _gateway([wishJson(id: 'w1', text: 'Lamp', owner: 'u-a')]));
+    expect(find.byKey(const ValueKey('wish-gifts-divider')), findsNothing);
+  });
+
+  // Owner 2026-12-08: the link and I got it share one line, at both ends,
+  // and that line runs under the wish's menu, the card's full width.
+  testWidgets('link and I got it on one line, at both ends, full width', (
+    t,
+  ) async {
+    await _pump(
+      t,
+      _gateway([
+        wishJson(
+          id: 'w1',
+          text: 'Lamp',
+          owner: 'u-a',
+          url: 'https://shop.example/lamp',
+        ),
+      ]),
+    );
+    final link = find.text('shop.example');
+    final got = find.ancestor(
+      of: find.text('I got it'),
+      matching: find.byWidgetPredicate((w) => w is TextButton),
+    );
+    final menu = find.byTooltip('Wish options');
+    expect(
+      (t.getCenter(link).dy - t.getCenter(got).dy).abs(),
+      lessThan(4),
+      reason: 'same line',
+    );
+    expect(t.getTopLeft(link).dx, lessThan(t.getTopLeft(got).dx));
+    expect(
+      t.getTopRight(got).dx,
+      greaterThan(t.getTopLeft(menu).dx),
+      reason: 'runs under the menu, to the end',
+    );
+  });
+
+  testWidgets('more room between Add a wish and Ideas', (t) async {
+    await _pump(t, _gateway([wishJson(id: 'w1', text: 'Lamp', owner: 'u-a')]));
+    final line = t.getBottomLeft(
+      find.byKey(const ValueKey('wish-add-divider')),
+    );
+    final box = t.getTopLeft(find.byKey(const ValueKey('wish-ideas-header')));
+    expect(box.dy - line.dy, greaterThanOrEqualTo(Spacing.lg));
+  });
+
+  // Owner 2026-12-08: no line right under the Ideas box; lines between
+  // ideas and after the last stay.
+  testWidgets('no divider right under Ideas for Kofi', (t) async {
+    await _pump(
+      t,
+      FakePlanningGateway({
+        'get_planning_entry':
+            (_) => fakeEntryDetailJson(
+              seedKey: 'wishlist',
+              blocks: [
+                wishlistBlockJson(
+                  ideas: [ideaJson(id: 'd1'), ideaJson(id: 'd2', text: 'Hat')],
+                ),
+              ],
+            ),
+      }),
+    );
+    int lines(String id) =>
+        find
+            .descendant(
+              of: find.byKey(ValueKey('idea-$id')),
+              matching: find.byType(AppDivider),
+            )
+            .evaluate()
+            .length;
+    expect(lines('d1'), 0, reason: 'first idea: no line above');
+    expect(lines('d2'), 2, reason: 'between, and after the last');
   });
 }

@@ -1,0 +1,200 @@
+// A date's hero (owner 2026-12-08): the idea's icon in a big circle of its
+// colour, hearts floating up once, the name under it
+// (tap to rename), then the pills centred. After the date, its first
+// Memories photo fills the circle. No category name by back.
+import 'package:attune/features/planning/data/planning_models.dart';
+import 'package:attune/features/planning/domain/planning_idea_icon.dart';
+import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/features/planning/presentation/widgets/date_night_hero.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/fake_planning_gateway.dart';
+import 'support/planning_test_app.dart';
+
+const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
+
+String _ymd(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+Map<String, dynamic> _detail({
+  String title = 'Beach day',
+  String seedKey = 'date_nights',
+  String? purpose,
+  bool isTemplate = false,
+  String? day = '2099-12-18',
+  List<String> memories = const [],
+}) => fakeEntryDetailJson(
+  title: title,
+  seedKey: seedKey,
+  purpose: purpose,
+  isTemplate: isTemplate,
+  categoryName: 'Date nights',
+  blocks: [
+    fakeBlockJson(
+      id: 'd1',
+      type: 'date',
+      payload: {'title': 'When'},
+      dateStart: day,
+    ),
+    fakeBlockJson(
+      id: 'p1',
+      type: 'photo',
+      payload: {'title': 'Memories', 'paths': memories},
+    ),
+  ],
+);
+
+FakePlanningGateway _gateway({
+  String title = 'Beach day',
+  String seedKey = 'date_nights',
+  String? purpose,
+  bool isTemplate = false,
+  String? day = '2099-12-18',
+  List<String> memories = const [],
+}) {
+  Map<String, dynamic> d() => _detail(
+    title: title,
+    seedKey: seedKey,
+    purpose: purpose,
+    isTemplate: isTemplate,
+    day: day,
+    memories: memories,
+  );
+  return FakePlanningGateway({
+    'get_planning_entry': (_) => d(),
+    'update_planning_entry':
+        (p) => {
+          'entry': {...d()['entry'] as Map, 'title': p['p_title']},
+        },
+  });
+}
+
+Future<void> _open(WidgetTester t, FakePlanningGateway g) async {
+  t.view.physicalSize = const Size(1170, 2532);
+  t.view.devicePixelRatio = 3;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(planningTestApp(g, _screen));
+  await t.pumpAndSettle();
+}
+
+Finder get _hero => find.byType(DateNightHero);
+final _circle = find.byKey(const ValueKey('date-hero-circle'));
+
+void main() {
+  test('the look: the idea\'s icon and colour; their own date, a night out in rose', () {
+    expect(planningDateLook('Beach day').icon, planningIdeaIcon('Beach day'));
+    expect(planningDateLook('Beach day').color, planningIdeaColor('Beach day'));
+    expect(planningDateLook('Our surprise').icon, Icons.nightlife_rounded);
+    expect(planningDateLook('Our surprise').color, 'rose');
+  });
+
+  test('the memory photo: only once the date is over, the first in Memories', () {
+    final today = DateTime(2026, 12, 8);
+    PlanningEntryDetail d(String day, List<String> paths) =>
+        PlanningEntryDetail.fromJson(_detail(day: day, memories: paths));
+    expect(planningDateMemoryPhoto(d('2026-12-07', ['a.jpg', 'b.jpg']), today: today), 'a.jpg');
+    expect(planningDateMemoryPhoto(d('2026-12-07', ['v.mp4']), today: today), 'v.jpg',
+        reason: "a video's poster");
+    expect(planningDateMemoryPhoto(d('2026-12-08', ['a.jpg']), today: today), isNull,
+        reason: 'not on the day itself');
+    expect(planningDateMemoryPhoto(d('2026-12-07', []), today: today), isNull);
+  });
+
+  testWidgets('a date opens on its hero: the icon, the name, the pills centred', (t) async {
+    await _open(t, _gateway());
+    expect(_hero, findsOneWidget);
+    expect(t.getSize(_circle).width, dateHeroCircle);
+    expect(find.byKey(const ValueKey('date-hero-glow')), findsNothing, reason: 'no glow');
+    expect(
+      find.descendant(of: _circle, matching: find.byIcon(planningIdeaIcon('Beach day'))),
+      findsOneWidget,
+    );
+    expect(find.text('Date nights'), findsNothing, reason: 'no category name by back');
+    expect(find.text('Beach day'), findsOneWidget, reason: 'the name once, on the hero');
+    final mid = t.view.physicalSize.width / t.view.devicePixelRatio / 2;
+    expect(t.getCenter(_circle).dx, moreOrLessEquals(mid, epsilon: 1));
+    expect(t.getCenter(find.byKey(const ValueKey('date-hero-title'))).dx, moreOrLessEquals(mid, epsilon: 1));
+    final pill = find.byKey(const ValueKey('pill-in-date'));
+    expect(t.getCenter(pill).dx, moreOrLessEquals(mid, epsilon: 1), reason: 'the only pill, centred');
+    expect(t.getTopLeft(pill).dy, greaterThan(t.getBottomLeft(find.byKey(const ValueKey('date-hero-title'))).dy));
+  });
+
+  testWidgets('the page runs up behind a clear bar, the hero just under it', (t) async {
+    await _open(t, _gateway());
+    final scaffold = t.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(scaffold.extendBodyBehindAppBar, isTrue, reason: 'hearts rise into the bar');
+    final bar = t.getRect(find.byType(AppBar).first);
+    expect(t.getTopLeft(_circle).dy, greaterThan(bar.bottom), reason: 'the circle starts under the bar');
+    expect(t.getSize(_circle).width, 80);
+  });
+
+  testWidgets('hearts float up once, then everything rests', (t) async {
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(planningTestApp(_gateway(), _screen));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 900));
+    expect(find.byKey(const ValueKey('date-hero-hearts')), findsOneWidget);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('date-hero-hearts')), findsNothing);
+    expect(t.binding.hasScheduledFrame, isFalse);
+  });
+
+  testWidgets('after the date: its Memories photo fills the circle', (t) async {
+    await _open(t, _gateway(day: '2020-01-04', memories: ['m/1.jpg']));
+    expect(find.byKey(const ValueKey('date-hero-photo')), findsOneWidget);
+    expect(find.descendant(of: _circle, matching: find.byType(Icon)), findsNothing);
+  });
+
+  testWidgets('tapping the name renames the date', (t) async {
+    final g = _gateway();
+    await _open(t, g);
+    await t.tap(find.byKey(const ValueKey('date-hero-title')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).last, 'Beach day in Kokrobite');
+    await t.pump();
+    await t.tap(find.text('Save').last);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 500));
+    expect(g.callsTo('update_planning_entry').single['p_title'], 'Beach day in Kokrobite');
+  });
+
+  testWidgets('the ideas list, the template and other categories: no hero', (t) async {
+    await _open(t, _gateway(purpose: 'date_ideas', title: 'Date ideas'));
+    expect(_hero, findsNothing);
+    await _open(t, _gateway(isTemplate: true, title: 'Date night'));
+    expect(_hero, findsNothing);
+    await _open(t, _gateway(seedKey: 'groceries', title: 'Saturday shop'));
+    expect(_hero, findsNothing);
+  });
+
+  testWidgets('on the day itself: more hearts, still resting after', (t) async {
+    await _open(t, _gateway(day: _ymd(DateTime.now())));
+    expect(_hero, findsOneWidget);
+    expect(t.binding.hasScheduledFrame, isFalse);
+  });
+
+  testWidgets('reduce motion: still, no hearts', (t) async {
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(planningTestApp(_gateway(), _screen));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('date-hero-hearts')), findsNothing);
+    expect(t.getSize(_circle).width, dateHeroCircle);
+  });
+
+  testWidgets('large text: nothing spills', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await _open(t, _gateway(title: 'Our long anniversary surprise by the sea at sunset'));
+    expect(t.takeException(), isNull);
+    expect(_hero, findsOneWidget);
+  });
+}

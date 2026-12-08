@@ -2,6 +2,7 @@
 
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_category_picker_sheet.dart';
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
 import 'package:attune/features/reminders/presentation/screens/add_edit_reminder_screen.dart';
 import 'package:attune/features/timeline/presentation/screens/log_moment_details_screen.dart';
@@ -10,10 +11,13 @@ import 'package:attune/features/together/presentation/widgets/couple_event_sheet
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
-enum AddChoice { event, moment, reminder }
+/// [event]: a time on the shared calendar; [plan]: a plan in Planning
+/// (owner 2026-12-08: "Plan something" became these two).
+enum AddChoice { event, plan, moment, reminder }
 
-/// What can be added on [day]: a plan from today on, a moment up to today,
-/// a reminder on any day. With no day (the + button), all three.
+/// What can be added on [day]: a time on the calendar from today on, a
+/// moment up to today, a reminder on any day. With no day (the + button),
+/// all four: a plan isn't tied to one day, so it's only offered there.
 Set<AddChoice> addChoicesFor(DateTime? day, {DateTime? now}) {
   if (day == null) return AddChoice.values.toSet();
   final t = now ?? DateTime.now();
@@ -46,6 +50,10 @@ Future<void> openAddFlow(
         relationshipId: relationshipId,
         day: day,
       );
+    case AddChoice.plan:
+      // Which kind of plan, then that category's New plan sheet: made
+      // exactly as from Planning.
+      await startPlanningPlan(context, relationshipId: relationshipId);
     case AddChoice.moment:
       final saved = await showMomentSheet(context, day: day);
       if (saved == true && context.mounted) {
@@ -57,11 +65,13 @@ Future<void> openAddFlow(
   }
   // Refetch now rather than waiting on the live signal, which can lag or
   // drop (the moment's own month was refreshed when it saved).
-  if (choice != AddChoice.event) container.invalidate(togetherRangeProvider);
+  if (choice != AddChoice.event && choice != AddChoice.plan) {
+    container.invalidate(togetherRangeProvider);
+  }
 }
 
-/// The chooser: plan something, log a moment, add a reminder — only the
-/// ones that fit [day], under its date.
+/// The chooser: add to the calendar, start a plan, log a moment, add a
+/// reminder — only the ones that fit [day], under its date.
 class AddMomentOrReminderSheet {
   static Future<AddChoice?> show(BuildContext context, {DateTime? day}) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -71,9 +81,16 @@ class AddMomentOrReminderSheet {
       if (choices.contains(AddChoice.event))
         (
           AddChoice.event,
-          'Plan something together',
-          'A date, a trip, anything with a time',
+          'Add to the calendar',
+          'A time to keep: dinner at 7, the dentist, a busy afternoon',
           Icons.event_rounded,
+        ),
+      if (choices.contains(AddChoice.plan))
+        (
+          AddChoice.plan,
+          'Start a plan',
+          'Lists, a budget and a countdown, in Planning',
+          Icons.checklist_rounded,
         ),
       if (choices.contains(AddChoice.moment))
         (

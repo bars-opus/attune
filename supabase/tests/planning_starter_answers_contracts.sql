@@ -263,14 +263,15 @@ BEGIN
   END IF;
 END $$;
 
--- Review focus 5: a gallery-made Wedding and Baby ask and fill like a starter.
+-- Review focus 5: a gallery-made Events and Baby ask and fill like a starter
+-- (Events asks the kind of day and, optionally, its date: 20261214103000).
 DO $$
 BEGIN
   PERFORM pg_temp.as_ama();
   PERFORM public.create_planning_category_from_gallery('7c6c0000-0000-0000-0000-000000000001',
-    '7c6b0000-0000-0000-0000-000000000001', 'wedding');
+    '7c6b0000-0000-0000-0000-000000000001', 'events');
   PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000021', '7c6c0000-0000-0000-0000-000000000001',
-    'Our wedding', true, 'GHS', '{"date":"2027-08-14"}');
+    'Our wedding', true, 'GHS', '{"event_type":"wedding","date":"2027-08-14"}');
   IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000021', 'date')).date_start IS DISTINCT FROM '2027-08-14'::date THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: the wedding day not set';
   END IF;
@@ -278,6 +279,18 @@ BEGIN
      IS DISTINCT FROM '2027-08-14'::date THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: the wedding countdown does not follow the day';
   END IF;
+  IF (SELECT event_type FROM public.planning_entries WHERE id = '7c6d0000-0000-0000-0000-000000000021')
+     IS DISTINCT FROM 'wedding' THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the gallery Events plan has no kind';
+  END IF;
+  -- An Events plan without its kind is refused, gallery-made too.
+  BEGIN
+    PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000023', '7c6c0000-0000-0000-0000-000000000001',
+      'No kind', true, 'GHS', '{"date":"2027-08-14"}');
+    RAISE EXCEPTION 'CONTRACT VIOLATED: an Events plan without event_type was made';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'planning:invalid_input' THEN RAISE; END IF;
+  END;
 
   PERFORM public.create_planning_category_from_gallery('7c6c0000-0000-0000-0000-000000000002',
     '7c6b0000-0000-0000-0000-000000000001', 'baby');
@@ -289,7 +302,7 @@ BEGIN
 
   IF NOT EXISTS (SELECT 1 FROM jsonb_array_elements(
                    public.get_planning_home('7c6b0000-0000-0000-0000-000000000001') -> 'categories') c
-                 WHERE c ->> 'template_key' = 'wedding' AND c ->> 'seed_key' IS NULL)
+                 WHERE c ->> 'template_key' = 'events' AND c ->> 'seed_key' IS NULL)
      OR NOT EXISTS (SELECT 1 FROM jsonb_array_elements(
                    public.get_planning_home('7c6b0000-0000-0000-0000-000000000001') -> 'categories') c
                  WHERE c ->> 'template_key' = 'goals' AND c ->> 'seed_key' = 'goals') THEN

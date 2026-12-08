@@ -24,9 +24,21 @@ void main() {
       }
     });
 
-    test('Wedding: the day; Baby: the due date', () {
-      expect(planningStarterQuestion('wedding'), isA<DateQuestion>());
-      expect(planningStarterQuestion('wedding')!.prompt, "When's the day?");
+    test('Events: what you are celebrating; Baby: the due date', () {
+      expect(planningStarterQuestion('events'), isA<EventQuestion>());
+      expect(
+        planningStarterQuestion('events')!.prompt,
+        'What are you celebrating?',
+      );
+      expect(planningStarterQuestion('wedding'), isNull, reason: 'gone');
+      expect(planningEventAnswer('birthday', null), {
+        'event_type': 'birthday',
+        'date': null,
+      });
+      expect(planningEventAnswer('wedding', DateTime(2027, 6, 12)), {
+        'event_type': 'wedding',
+        'date': '2027-06-12',
+      });
       expect(planningStarterQuestion('baby'), isA<DateQuestion>());
       expect(planningStarterQuestion('baby')!.prompt, "When's the due date?");
     });
@@ -67,7 +79,6 @@ void main() {
         'todos',
         'everyday',
         'family',
-        'date_nights',
         'moving_house',
         null,
       ]) {
@@ -180,10 +191,10 @@ void main() {
     test('read from the home', () {
       final c = PlanningCategory.fromJson({
         ...fakeCategoryJson(id: 'c1'),
-        'template_key': 'wedding',
+        'template_key': 'events',
       });
       expect(c.seedKey, isNull);
-      expect(c.templateKey, 'wedding');
+      expect(c.templateKey, 'events');
     });
 
     test('a raw row: the gallery key, else the seed key', () {
@@ -209,9 +220,9 @@ void main() {
     test('kept by copyWith', () {
       final c = PlanningCategory.fromJson({
         ...fakeCategoryJson(id: 'c1'),
-        'template_key': 'wedding',
+        'template_key': 'events',
       });
-      expect(c.copyWith(name: 'Ours').templateKey, 'wedding');
+      expect(c.copyWith(name: 'Ours').templateKey, 'events');
     });
   });
 

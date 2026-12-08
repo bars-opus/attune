@@ -6,6 +6,12 @@ import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:attune/features/planning/domain/planning_event_type.dart';
+import 'package:attune/features/planning/presentation/planning_ui.dart'
+    show planningIcon, planningTone;
+import 'package:attune/features/planning/presentation/widgets/date_night_hero.dart'
+    show planningDateLook;
+
 import '../../domain/together_item.dart';
 
 String togetherWhoLabel(
@@ -25,6 +31,40 @@ String togetherWhoLabel(
 ({int title, int subtitle}) togetherRowLines(BuildContext context) {
   final large = MediaQuery.textScalerOf(context).scale(10) / 10 > 1.3;
   return large ? (title: 2, subtitle: 3) : (title: 1, subtitle: 1);
+}
+
+/// A plan's look on the Agenda (owner 2026-12-08), as Planning shows it:
+/// a date night its idea's icon, an event its kind's, any other plan its
+/// category's, each in its colour, named by its category (or the event's
+/// kind). From the feed's category fields (20261214103300); null for a row
+/// without them, which keeps the plain look.
+({IconData icon, String color, String label})? togetherPlanLook(
+  TogetherItem item,
+) {
+  final ref = item.sourceRef;
+  final name = ref['category_name'] as String?;
+  final color = ref['category_color'] as String?;
+  if (name == null || color == null) return null;
+  switch (ref['category_key']) {
+    case 'date_nights':
+      final look = planningDateLook(item.title);
+      return (icon: look.icon, color: look.color, label: 'Date night');
+    case 'events':
+      final type = PlanningEventType.of(ref['event_type'] as String?);
+      final look = planningEventLook(type?.key);
+      return (
+        icon: look.icon,
+        color: look.color,
+        label: type == null || type == PlanningEventType.other
+            ? name
+            : type.label,
+      );
+  }
+  return (
+    icon: planningIcon(ref['category_icon'] as String? ?? ''),
+    color: color,
+    label: name,
+  );
 }
 
 /// One thing on the Agenda: what, when and whose, in the app's row style.
@@ -56,6 +96,13 @@ class TogetherItemRow extends StatelessWidget {
 
   bool get _masked => item.isMaskedFor(me);
 
+  /// A plan's date, to-do or bill: its plan's look (null: the plain one).
+  ({IconData icon, String color, String label})? get _plan =>
+      item.kind == TogetherItemKind.planningDate ||
+              item.kind == TogetherItemKind.planningItem
+          ? togetherPlanLook(item)
+          : null;
+
   IconData get _icon {
     if (_masked) return Icons.do_not_disturb_on_outlined;
     switch (item.kind) {
@@ -70,7 +117,7 @@ class TogetherItemRow extends StatelessWidget {
         // Its occasion, in the circle and again at the end of the row.
         return reminderCircleIcon(item.sourceRef['reminder_type'] as String?);
       case TogetherItemKind.planningDate:
-        return Icons.checklist_rounded;
+        return _plan?.icon ?? Icons.checklist_rounded;
       case TogetherItemKind.planningItem:
         if (_isBill) return Icons.payments_outlined;
         return item.sourceRef['is_complete'] == true
@@ -89,7 +136,7 @@ class TogetherItemRow extends StatelessWidget {
     if (item.allDay || s == null) {
       return switch (item.kind) {
         TogetherItemKind.reminder => 'Reminder',
-        TogetherItemKind.planningDate => 'Plan',
+        TogetherItemKind.planningDate => _plan?.label ?? 'Plan',
         TogetherItemKind.planningItem => _isBill ? 'Bill' : 'To-do',
         TogetherItemKind.moment => 'Moment',
         TogetherItemKind.event => 'All day',
@@ -115,6 +162,9 @@ class TogetherItemRow extends StatelessWidget {
       if (item.kind == TogetherItemKind.event && who != null && !_masked)
         togetherWhoLabel(who, partnerName, coupleName: coupleName),
     ];
+    // A plan's rows wear its colour; everything else, whose it is.
+    final plan = _plan;
+    final tone = plan == null ? null : planningTone(context, plan.color);
     final done =
         item.kind == TogetherItemKind.planningItem &&
         item.sourceRef['is_complete'] == true;
@@ -125,8 +175,8 @@ class TogetherItemRow extends StatelessWidget {
         vertical: Spacing.xs,
       ),
       icon: _icon,
-      iconColor: whoColor,
-      backgroundColor: whoColor.withValues(alpha: 0.12),
+      iconColor: tone?.onContainer ?? whoColor,
+      backgroundColor: tone?.container ?? whoColor.withValues(alpha: 0.12),
       title: item.title.isEmpty ? 'Untitled' : item.title,
       titleStyle:
           done

@@ -15,6 +15,7 @@ import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/tap_in_reach.dart';
 
@@ -598,7 +599,9 @@ void main() {
       );
     });
 
-  testWidgets('date and repeat are rows with their own dividers; types never wrap', (tester) async {
+  // Date and repeat share the When card (owner 2026-12-08), each with its
+  // divider.
+  testWidgets('date and repeat are rows in one card; types never wrap', (tester) async {
     tester.view.physicalSize = const Size(1200, 3000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -607,6 +610,8 @@ void main() {
     expect(date.showDivider, isTrue);
     final repeat = tester.widget<InfoRowWidget>(find.widgetWithText(InfoRowWidget, 'Repeats every year'));
     expect(repeat.showDivider, isTrue);
+    expect(find.ancestor(of: find.byKey(const Key('healingSelfReportDateRow')), matching: find.byType(FormSectionCard)),
+        findsOneWidget);
     for (final label in ['Anniversary', 'Birthday', 'Other']) {
       final text = tester.widget<Text>(
         find.descendant(of: find.byType(SegmentedButton<String>), matching: find.text(label)),

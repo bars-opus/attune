@@ -35,16 +35,16 @@ BEGIN
     (v_rel, v_a, v_b, 'active'), (v_rel2, v_c, v_d, 'active')
   ON CONFLICT DO NOTHING;
 
-  -- Contract 1: a new couple sees Notes FIRST, then the five other visible starters.
+  -- Contract 1: a new couple sees Notes FIRST, then the other visible starters (Events since 20261214103000).
   PERFORM set_config('request.jwt.claims', format('{"sub":"%s"}', v_a), true);
   v_home := public.get_planning_home(v_rel);
   IF (SELECT array_agg(c ->> 'seed_key' ORDER BY ord)
         FROM jsonb_array_elements(v_home -> 'categories') WITH ORDINALITY t(c, ord))
-     IS DISTINCT FROM ARRAY['notes','goals','todos','trips','date_nights','home_bills','groceries','wishlist','diet'] THEN
+     IS DISTINCT FROM ARRAY['notes','goals','todos','trips','date_nights','home_bills','groceries','wishlist','diet','events'] THEN
     RAISE EXCEPTION 'EXPLOIT: Notes not first: %', v_home;
   END IF;
   SELECT count(*) INTO v_n FROM public.planning_categories WHERE relationship_id = v_rel;
-  IF v_n <> 10 THEN RAISE EXCEPTION 'EXPLOIT: expected 10 starters, got %', v_n; END IF;
+  IF v_n <> 11 THEN RAISE EXCEPTION 'EXPLOIT: expected 11 starters, got %', v_n; END IF;
 
   -- Contract 2: the Notes template is one empty text block (a blank sheet).
   SELECT id INTO v_notes FROM public.planning_categories WHERE relationship_id = v_rel AND seed_key = 'notes';

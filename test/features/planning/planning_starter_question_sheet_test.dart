@@ -454,11 +454,86 @@ void main() {
     expect(_sent(g)['p_answers'], {'per_week': 3});
   });
 
-  testWidgets('a gallery-made Wedding asks for the day', (t) async {
-    await _open(t, _cat(templateKey: 'wedding'));
-    await _tap(t, 'Next');
-    expect(find.text("When's the day?"), findsOneWidget);
-    expect(find.text('The day'), findsOneWidget);
+  group('Events: what you are celebrating, then when (owner 2026-12-08)', () {
+    testWidgets('a kind, Next, no day yet: Create sends the kind', (t) async {
+      final g = await _open(t, _cat(seedKey: 'events'));
+      await _tap(t, 'Next');
+      expect(find.text('What are you celebrating?'), findsOneWidget);
+      expect(find.byKey(const ValueKey('event-type-wedding')), findsOneWidget);
+      expect(find.byKey(const ValueKey('event-type-other')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('event-type-birthday')));
+      await t.pumpAndSettle();
+      expect(find.text('Next'), findsOneWidget, reason: 'when comes next');
+      await _tap(t, 'Next');
+      expect(find.text("When's the birthday?"), findsOneWidget);
+      expect(find.text('The day'), findsOneWidget);
+      expect(find.byKey(const ValueKey('new-plan-when-later')), findsOneWidget);
+      await _tap(t, 'Create');
+      expect(_sent(g)['p_answers'], {'event_type': 'birthday', 'date': null});
+    });
+
+    testWidgets('the day picked rides along', (t) async {
+      final g = await _open(t, _cat(seedKey: 'events'));
+      await _tap(t, 'Next');
+      await t.tap(find.byKey(const ValueKey('event-type-wedding')));
+      await t.pumpAndSettle();
+      await _tap(t, 'Next');
+      expect(find.text("When's the wedding?"), findsOneWidget);
+      await _tap(t, 'The day');
+      // The wheel saves as it turns: closed on today.
+      await t.tapAt(const Offset(20, 40));
+      await t.pumpAndSettle();
+      await _tap(t, 'Create');
+      expect(_sent(g)['p_answers'], {
+        'event_type': 'wedding',
+        'date': planningYmd(DateTime.now()),
+      });
+    });
+
+    testWidgets('Next before choosing a kind: says to choose', (t) async {
+      final g = await _open(t, _cat(seedKey: 'events'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Next');
+      expect(find.text('Choose one, or tap Skip'), findsOneWidget);
+      expect(find.text('What are you celebrating?'), findsOneWidget);
+      expect(g.callsTo('create_planning_entry'), isEmpty);
+    });
+
+    testWidgets('Skip on when keeps the kind', (t) async {
+      final g = await _open(t, _cat(seedKey: 'events'));
+      await _tap(t, 'Next');
+      await t.tap(find.byKey(const ValueKey('event-type-party')));
+      await t.pumpAndSettle();
+      await _tap(t, 'Next');
+      await _tap(t, 'Skip');
+      expect(_sent(g)['p_answers'], {'event_type': 'party', 'date': null});
+    });
+
+    testWidgets('Skip on the kind: the template as it is', (t) async {
+      final g = await _open(t, _cat(seedKey: 'events'));
+      await _tap(t, 'Next');
+      await _tap(t, 'Skip');
+      expect(_sent(g).containsKey('p_answers'), isFalse);
+    });
+
+    testWidgets('a gallery-made Events asks the same', (t) async {
+      await _open(t, _cat(templateKey: 'events'));
+      await _tap(t, 'Next');
+      expect(find.text('What are you celebrating?'), findsOneWidget);
+    });
+
+    testWidgets('large text: the kinds two across, nothing spills', (t) async {
+      await _open(t, _cat(seedKey: 'events'), textScale: 2);
+      await _tap(t, 'Next');
+      expect(t.takeException(), isNull);
+      final wedding = t.getRect(find.byKey(const ValueKey('event-type-wedding')));
+      final birthday = t.getRect(find.byKey(const ValueKey('event-type-birthday')));
+      final anniversary = t.getRect(
+        find.byKey(const ValueKey('event-type-anniversary')),
+      );
+      expect(birthday.top, wedding.top);
+      expect(anniversary.top, greaterThan(wedding.top));
+    });
   });
 
   testWidgets('Start blank: one page, Create', (t) async {

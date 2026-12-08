@@ -42,6 +42,28 @@ void main() {
     expect(g.callsTo('update_planning_block_item').single['p_text'], 'Cherry tomatoes');
   });
 
+  testWidgets('Delete at the foot of the sheet: closes it, removes the item, offers Undo', (tester) async {
+    final g = _gateway();
+    g.handlers['delete_planning_block_item'] = (_) => <String, dynamic>{};
+    await _open(tester, g);
+    final delete = find.byKey(const ValueKey('item-details-delete'));
+    await tester.ensureVisible(delete);
+    await tester.pumpAndSettle();
+    // Under Notes, the last thing on the sheet.
+    expect(tester.getTopLeft(delete).dy, greaterThan(tester.getTopLeft(find.text('Notes')).dy));
+    // Above who added it.
+    final added = find.textContaining('Added');
+    if (added.evaluate().isNotEmpty) {
+      expect(tester.getTopLeft(delete).dy, lessThan(tester.getTopLeft(added.first).dy));
+    }
+    await tester.tap(delete);
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(g.callsTo('delete_planning_block_item').single['p_id'], 'i1');
+    expect(g.callsTo('update_planning_block_item'), isEmpty, reason: 'not saved on the way out');
+    expect(find.text('Undo'), findsOneWidget);
+  });
+
   testWidgets('Done with the item emptied keeps the sheet and says why', (tester) async {
     final g = _gateway();
     await _open(tester, g);

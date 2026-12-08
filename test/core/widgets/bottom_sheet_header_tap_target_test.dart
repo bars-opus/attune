@@ -20,8 +20,12 @@ void main() {
         ])),
       ),
     ));
-    // Every action is the round pill (owner 2026-12-06), Save too.
-    expect(find.byType(PillTextButton), findsNWidgets(2));
+    // An action is the round pill (owner 2026-12-06); a plain header's
+    // button is the round close (owner 2026-12-07), at 44 dp too.
+    expect(find.byType(PillTextButton), findsOneWidget);
+    final close = t.getSize(find.byTooltip('Close'));
+    expect(close.height, greaterThanOrEqualTo(44));
+    expect(close.width, greaterThanOrEqualTo(44));
     for (final button in t.widgetList(find.byType(PillTextButton)).map((w) => t.getSize(find.byWidget(w)))) {
       expect(button.height, greaterThanOrEqualTo(44));
       expect(button.width, greaterThanOrEqualTo(44));

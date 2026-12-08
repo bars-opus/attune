@@ -175,12 +175,12 @@ BEGIN
                         ARRAY['baby', 'trip', 'todos']);
   PERFORM pg_temp.want('T2 result', (v - 'entry_ids')::text,
     '{"by_me": true, "state": "completed", "already": false, "by_name": "Ama", "needs_setup": false}');
-  PERFORM pg_temp.want('T2 seeded with the profile (no Home & bills for long distance; Wedding, Baby, Next visit)',
+  PERFORM pg_temp.want('T2 seeded with the profile (no Home & bills for long distance; Events, Baby, Next visit)',
     (SELECT string_agg(seed_key, ',' ORDER BY sort_key) FROM public.planning_categories
      WHERE relationship_id = v_rel AND seed_key IS NOT NULL),
-    'notes,goals,todos,trips,date_nights,wishlist,wedding,baby,next_visit,everyday');
+    'notes,goals,todos,trips,date_nights,wishlist,events,baby,next_visit,everyday');
   PERFORM pg_temp.want('T2 plans, Recent order', pg_temp.plans(v_rel),
-    'wedding:Our wedding,baby:Our baby,trips:Our next trip,todos:This week');
+    'events:Our wedding,baby:Our baby,trips:Our next trip,todos:This week');
   PERFORM pg_temp.want('T2 entry_ids in Recent order',
     (SELECT string_agg(e.title, ',' ORDER BY x.n) FROM jsonb_array_elements_text(v -> 'entry_ids') WITH ORDINALITY x(id, n)
      JOIN public.planning_entries e ON e.id = x.id::uuid),
@@ -192,9 +192,20 @@ BEGIN
   PERFORM pg_temp.want('T2 wedding countdown counts to the day',
     (SELECT public.planning_v2_countdown_target(b)::text FROM public.planning_blocks b
      WHERE b.entry_id = v_e AND b.block_type = 'countdown'), '2027-06-12');
-  PERFORM pg_temp.want('T2 wedding personalised items (engaged: customary rites)',
+  PERFORM pg_temp.want('T2 Our wedding is an Events plan of the wedding kind',
+    (SELECT event_type FROM public.planning_entries WHERE id = v_e), 'wedding');
+  PERFORM pg_temp.want('T2 wedding pack (engaged: customary rites last)',
     pg_temp.items(v_e, 'checklist', 'To book'),
     'Venue|Photographer|Catering|Music|Flowers|Rings|Knocking ceremony|The list from the family|Customary rites venue');
+  PERFORM pg_temp.want('T2 customary rites read as a section',
+    (SELECT string_agg(coalesce(i.section, '-'), '|' ORDER BY i.sort_key) FROM public.planning_block_items i
+     JOIN public.planning_blocks b ON b.id = i.block_id
+     WHERE b.entry_id = v_e AND b.block_type = 'checklist' AND b.deleted_at IS NULL AND i.deleted_at IS NULL),
+    '-|-|-|-|-|-|Customary rites|Customary rites|Customary rites');
+  PERFORM pg_temp.want('T2 the Events template keeps its general items',
+    pg_temp.items((SELECT e.id FROM public.planning_entries e JOIN public.planning_categories c ON c.id = e.category_id
+                   WHERE c.relationship_id = v_rel AND c.seed_key = 'events' AND e.is_template), 'checklist'),
+    'Venue|Food and drinks|Invites');
   PERFORM pg_temp.want('T2 todos plan = the personalised To-dos template',
     pg_temp.items(pg_temp.plan(v_rel, 'This week'), 'checklist', 'To do'),
     'Agree a wedding budget|Meet both families|Book the next visit|Set our call times|Book the next scan');
@@ -226,9 +237,13 @@ BEGIN
   v_rel := pg_temp.couple('t3a');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'none');
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{"wedding_date": null}', '{}');
-  PERFORM pg_temp.want('T3a wedding not sure', pg_temp.plans(v_rel), 'wedding:Our wedding');
+  PERFORM pg_temp.want('T3a wedding not sure', pg_temp.plans(v_rel), 'events:Our wedding');
   PERFORM pg_temp.want('T3a no date', (SELECT count(*) FROM public.planning_blocks
     WHERE entry_id = pg_temp.plan(v_rel, 'Our wedding') AND date_start IS NOT NULL)::text, '0');
+  PERFORM pg_temp.want('T3a wedding kind', (SELECT event_type FROM public.planning_entries
+    WHERE id = pg_temp.plan(v_rel, 'Our wedding')), 'wedding');
+  PERFORM pg_temp.want('T3a engaged: customary rites', pg_temp.items(pg_temp.plan(v_rel, 'Our wedding'), 'checklist', 'To book'),
+    'Venue|Photographer|Catering|Music|Flowers|Rings|Knocking ceremony|The list from the family|Customary rites venue');
 
   -- T3b next visit with a date: a "When" date block first, the countdown follows it.
   v_rel := pg_temp.couple('t3b');
@@ -326,50 +341,58 @@ END $$;
 DO $$
 DECLARE v_rel uuid; v_n int;
 BEGIN
-  -- T4a all six for a couple with nothing in About us: Moving house, Wedding
-  -- and Baby are made like the gallery makes them (gallery_key, ledger).
+  -- T4a all six for a couple with nothing in About us: Moving house and
+  -- Baby are made like the gallery makes them (gallery_key, ledger); the
+  -- wedding pick is a wedding-kind plan in the Events starter (every couple).
   v_rel := pg_temp.couple('t4a');
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), NULL,
     ARRAY['trip', 'saving', 'moving', 'wedding', 'baby', 'todos']);
   PERFORM pg_temp.want('T4a every pick', pg_temp.plans(v_rel),
-    'trips:Our next trip,goals:Saving for something,moving_house:Our move,wedding:Our wedding,baby:Our baby,todos:This week');
+    'trips:Our next trip,goals:Saving for something,moving_house:Our move,events:Our wedding,baby:Our baby,todos:This week');
   PERFORM pg_temp.want('T4a gallery categories (made once, by the caller)',
     (SELECT string_agg(gallery_key || '/' || name || '/' || (created_by = pg_temp.a(v_rel))::text, ',' ORDER BY gallery_key)
      FROM public.planning_categories WHERE relationship_id = v_rel AND gallery_key IS NOT NULL),
-    'baby/Baby/true,moving_house/Moving house/true,wedding/Wedding/true');
-  PERFORM pg_temp.want('T4a offers ledger keeps the Wedding/Baby starters from seeding later',
+    'baby/Baby/true,moving_house/Moving house/true');
+  PERFORM pg_temp.want('T4a offers ledger keeps the Events/Baby starters from seeding later',
     (SELECT string_agg(seed_key, ',' ORDER BY seed_key) FROM public.planning_starter_offers
-     WHERE relationship_id = v_rel AND seed_key IN ('wedding', 'baby')), 'baby,wedding');
+     WHERE relationship_id = v_rel AND seed_key IN ('events', 'baby')), 'baby,events');
+  PERFORM pg_temp.want('T4a no profile: wedding pack without customary rites',
+    pg_temp.items(pg_temp.plan(v_rel, 'Our wedding'), 'checklist', 'To book'),
+    'Venue|Photographer|Catering|Music|Flowers|Rings');
+  PERFORM pg_temp.want('T4a wedding pick kind', (SELECT event_type FROM public.planning_entries
+    WHERE id = pg_temp.plan(v_rel, 'Our wedding')), 'wedding');
   PERFORM pg_temp.want('T4a moving plan = gallery template',
     pg_temp.blocks(pg_temp.plan(v_rel, 'Our move')),
     'countdown,date:Moving day,place:New home,checklist:Before the move,table:Rooms,budget,expenses');
   PERFORM pg_temp.want('T4a saving plan = Goals template',
     pg_temp.blocks(pg_temp.plan(v_rel, 'Saving for something')),
     'countdown,progress,checklist:Steps,text');
-  -- Becoming engaged later never adds a second Wedding.
+  -- Becoming engaged later never adds a second Events or Baby.
   PERFORM pg_temp.profile(v_rel, 'engaged', NULL, 'expecting');
   PERFORM pg_temp.as_user(pg_temp.a(v_rel));
   PERFORM public.get_planning_home(v_rel);
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.want('T4a no second Wedding/Baby',
+  PERFORM pg_temp.want('T4a no second Events/Baby',
     (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel
-     AND (seed_key IN ('wedding', 'baby') OR gallery_key IN ('wedding', 'baby')))::text, '2');
+     AND (seed_key IN ('events', 'baby') OR gallery_key IN ('events', 'baby')))::text, '2');
 
   -- T4b wedding answered on step 2 and picked again: one Wedding plan.
   v_rel := pg_temp.couple('t4b');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'none');
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{"wedding_date": "2027-03-01"}', ARRAY['wedding', 'trip']);
-  PERFORM pg_temp.want('T4b one wedding plan', pg_temp.plans(v_rel), 'wedding:Our wedding,trips:Our next trip');
-  -- T4c an engaged couple's wedding pick uses the seeded Wedding starter.
+  PERFORM pg_temp.want('T4b one wedding plan', pg_temp.plans(v_rel), 'events:Our wedding,trips:Our next trip');
+  -- T4c an engaged couple's wedding pick uses the seeded Events starter.
   v_rel := pg_temp.couple('t4c');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'none');
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{}', ARRAY['wedding']);
-  PERFORM pg_temp.want('T4c starter Wedding used',
-    (SELECT c.seed_key || '/' || coalesce(c.gallery_key, '-') FROM public.planning_entries e
+  PERFORM pg_temp.want('T4c starter Events used',
+    (SELECT c.seed_key || '/' || coalesce(c.gallery_key, '-') || '/' || e.event_type FROM public.planning_entries e
      JOIN public.planning_categories c ON c.id = e.category_id
-     WHERE e.id = pg_temp.plan(v_rel, 'Our wedding')), 'wedding/-');
-  SELECT count(*) INTO v_n FROM public.planning_categories WHERE relationship_id = v_rel AND name = 'Wedding';
-  PERFORM pg_temp.want('T4c one Wedding category', v_n::text, '1');
+     WHERE e.id = pg_temp.plan(v_rel, 'Our wedding')), 'events/-/wedding');
+  SELECT count(*) INTO v_n FROM public.planning_categories WHERE relationship_id = v_rel AND name IN ('Events', 'Wedding');
+  PERFORM pg_temp.want('T4c one Events category', v_n::text, '1');
+  PERFORM pg_temp.want('T4c engaged: customary rites', pg_temp.items(pg_temp.plan(v_rel, 'Our wedding'), 'checklist', 'To book'),
+    'Venue|Photographer|Catering|Music|Flowers|Rings|Knocking ceremony|The list from the family|Customary rites venue');
   -- T4d duplicate picks make one plan each; NULL picks = none.
   v_rel := pg_temp.couple('t4d');
   PERFORM pg_temp.complete(v_rel, pg_temp.a(v_rel), '{}', ARRAY['moving', 'moving', 'todos']);

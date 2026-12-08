@@ -3,8 +3,10 @@
 -- personalised-starters, Phase 1). Starters fit About us (stage, living,
 -- children, ceremonies); add-only on change; unedited templates
 -- re-personalise, edited never; To-dos items capped at 5 with a fallback;
--- customary Wedding items; per-couple gallery (had ideas hidden, fitting
--- ideas suggested first); gallery-made categories block the starter; grants.
+-- Events for every couple (20261214103000: its customary rites are per
+-- plan now, planning_events_contracts.sql); per-couple gallery (had ideas
+-- hidden, fitting ideas suggested first); gallery-made categories block the
+-- starter; grants.
 -- Backfill: planning_personalised_starters_backfill.sh. Concurrency:
 -- planning_personalised_starters_concurrency.sh. One BEGIN ... ROLLBACK.
 -- Run only on attune_spec3a (or a clone), after 20261203400010.
@@ -88,10 +90,11 @@ CREATE FUNCTION pg_temp.gal(p jsonb) RETURNS text LANGUAGE sql AS $$
 DO $$
 DECLARE v_rel uuid; v_tpl public.planning_entries;
 BEGIN
-  -- S1a no couple_profiles row at all: today's set + To-dos; fallback items.
+  -- S1a no couple_profiles row at all: today's set + To-dos + Events (every
+  -- couple, 20261214103000); fallback items.
   v_rel := pg_temp.couple('s1a');
   PERFORM pg_temp.want('S1a set', pg_temp.home(v_rel),
-    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,everyday');
+    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,events,everyday');
   PERFORM pg_temp.want('S1a todos', pg_temp.items(v_rel, 'todos'),
     'Plan our next date|Restock the basics|Call family this week');
   v_tpl := pg_temp.tpl(v_rel, 'todos');
@@ -112,36 +115,40 @@ BEGIN
   v_rel := pg_temp.couple('s1b');
   PERFORM pg_temp.profile(v_rel, NULL, NULL, NULL);
   PERFORM pg_temp.want('S1b set', pg_temp.home(v_rel),
-    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,everyday');
+    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,events,everyday');
   PERFORM pg_temp.want('S1b todos', pg_temp.items(v_rel, 'todos'),
     'Plan our next date|Restock the basics|Call family this week');
 
   -- S1c dating, apart nearby, no children: no Home & bills/Groceries/Diet.
   v_rel := pg_temp.couple('s1c');
   PERFORM pg_temp.profile(v_rel, 'dating', 'apart_nearby', 'none');
-  PERFORM pg_temp.want('S1c set', pg_temp.home(v_rel), 'notes,goals,todos,trips,date_nights,wishlist,everyday');
+  PERFORM pg_temp.want('S1c set', pg_temp.home(v_rel), 'notes,goals,todos,trips,date_nights,wishlist,events,everyday');
   PERFORM pg_temp.want('S1c todos', pg_temp.items(v_rel, 'todos'),
     'Plan our next date|Book a weekend away|Plan a weekend together');
   PERFORM pg_temp.want('S1c variant', (pg_temp.tpl(v_rel, 'todos')).seed_variant,
     'stage=dating;living=apart_nearby;children=');
 
-  -- S1d engaged, together, children unanswered: + Wedding; no Family/Baby.
+  -- S1d engaged, together, children unanswered: Events like everyone (no
+  -- stage-only starter any more); no Family/Baby. The Events template keeps
+  -- only general bookings: an engaged couple's customary rites go on a
+  -- wedding plan when it is made (planning_events_contracts.sql).
   v_rel := pg_temp.couple('s1d');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'together', NULL);
   PERFORM pg_temp.want('S1d set', pg_temp.home(v_rel),
-    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,wedding,everyday');
+    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,events,everyday');
   PERFORM pg_temp.want('S1d todos', pg_temp.items(v_rel, 'todos'),
     'Agree a wedding budget|Meet both families|Restock the basics|Pay the rent');
-  PERFORM pg_temp.want('S1d engaged wedding: general items, then the customary ones last', pg_temp.items(v_rel, 'wedding'),
-    'Venue|Photographer|Catering|Music|Flowers|Rings|Knocking ceremony|The list from the family|Customary rites venue');
-  PERFORM pg_temp.want('S1d customary items read as optional (section)',
-    (SELECT string_agg(coalesce(i.section, '-'), '|' ORDER BY i.sort_key)
-     FROM public.planning_block_items i JOIN public.planning_blocks b ON b.id = i.block_id
-     WHERE b.entry_id = (pg_temp.tpl(v_rel, 'wedding')).id AND b.deleted_at IS NULL AND i.deleted_at IS NULL),
-    '-|-|-|-|-|-|Customary rites|Customary rites|Customary rites');
-  PERFORM pg_temp.want('S1d wedding style',
-    (SELECT icon || '/' || color FROM public.planning_categories WHERE id = pg_temp.cat(v_rel, 'wedding')), 'ring/violet');
-  PERFORM pg_temp.want('S1d wedding variant', (pg_temp.tpl(v_rel, 'wedding')).seed_variant, 'stage=engaged');
+  PERFORM pg_temp.want('S1d engaged events template: general items only', pg_temp.items(v_rel, 'events'),
+    'Venue|Food and drinks|Decorations|Photography|Music or DJ|Outfits|Venue|Food and drinks|Invites');
+  PERFORM pg_temp.want('S1d events template has no sectioned items',
+    (SELECT count(*) FROM public.planning_block_items i JOIN public.planning_blocks b ON b.id = i.block_id
+     WHERE b.entry_id = (pg_temp.tpl(v_rel, 'events')).id AND b.deleted_at IS NULL AND i.deleted_at IS NULL
+       AND i.section IS NOT NULL)::text, '0');
+  PERFORM pg_temp.want('S1d events style',
+    (SELECT icon || '/' || color || '/' || name FROM public.planning_categories WHERE id = pg_temp.cat(v_rel, 'events')),
+    'party/violet/Events');
+  PERFORM pg_temp.want('S1d events title', (pg_temp.tpl(v_rel, 'events')).title, 'Event');
+  PERFORM pg_temp.want('S1d events variant (no fit items)', (pg_temp.tpl(v_rel, 'events')).seed_variant, NULL);
 
   -- S1e married (customary), long distance, children yes: + Family, Next
   -- visit; To-dos capped at 5 in table order (School fees cut).
@@ -149,7 +156,7 @@ BEGIN
   PERFORM pg_temp.profile(v_rel, 'married', 'long_distance', 'yes',
                           '[{"year": 2020, "label": "customary"}, {"year": 2021, "label": "church"}]');
   PERFORM pg_temp.want('S1e set', pg_temp.home(v_rel),
-    'notes,goals,todos,trips,date_nights,wishlist,family,next_visit,everyday');
+    'notes,goals,todos,trips,date_nights,wishlist,family,events,next_visit,everyday');
   PERFORM pg_temp.want('S1e todos cap+order', pg_temp.items(v_rel, 'todos'),
     'Review our budget together|Plan our anniversary|Book the next visit|Set our call times|Book the kids'' check-ups');
   PERFORM pg_temp.want('S1e family items', pg_temp.items(v_rel, 'family'),
@@ -172,7 +179,7 @@ BEGIN
   v_rel := pg_temp.couple('s1f');
   PERFORM pg_temp.profile(v_rel, 'other', NULL, 'expecting');
   PERFORM pg_temp.want('S1f set', pg_temp.home(v_rel),
-    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,baby,everyday');
+    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,events,baby,everyday');
   PERFORM pg_temp.want('S1f todos topped up to 3', pg_temp.items(v_rel, 'todos'),
     'Book the next scan|Plan our next date|Restock the basics');
 
@@ -221,14 +228,15 @@ BEGIN
   SELECT string_agg(id || '@' || sort_key, ',' ORDER BY id) INTO v_sort
   FROM public.planning_categories WHERE relationship_id = v_rel;
 
-  -- engaged + long distance + expecting: Wedding, Next visit, Baby added at
-  -- the end (rank order); Groceries etc. not (living is answered, apart).
+  -- engaged + long distance + expecting: Baby, Next visit added at the end
+  -- (rank order); Groceries etc. not (living is answered, apart). Events was
+  -- there from the first read (every couple).
   PERFORM pg_temp.profile(v_rel, 'engaged', 'long_distance', 'expecting');
   PERFORM pg_temp.want('S2 added', pg_temp.home(v_rel),
-    'notes,goals,todos,trips,date_nights,wishlist,everyday,wedding,baby,next_visit');
+    'notes,goals,todos,trips,date_nights,wishlist,events,everyday,baby,next_visit');
   PERFORM pg_temp.want('S2 old rows untouched (id@sort_key)',
     (SELECT string_agg(id || '@' || sort_key, ',' ORDER BY id) FROM public.planning_categories
-     WHERE relationship_id = v_rel AND seed_key NOT IN ('wedding', 'baby', 'next_visit')), v_sort);
+     WHERE relationship_id = v_rel AND seed_key NOT IN ('baby', 'next_visit')), v_sort);
   PERFORM pg_temp.want('S2 trips still hidden, one row',
     (SELECT count(*) || ':' || bool_and(hidden_at IS NOT NULL) FROM public.planning_categories
      WHERE relationship_id = v_rel AND seed_key = 'trips'), '1:true');
@@ -250,7 +258,7 @@ BEGIN
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.profile(v_rel, 'married', 'apart_nearby', 'none');
   PERFORM pg_temp.want('S2b living -> apart keeps home starters', pg_temp.home(v_rel),
-    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,everyday');
+    'notes,goals,todos,trips,date_nights,home_bills,groceries,wishlist,diet,events,everyday');
   PERFORM pg_temp.want('S2b none hidden',
     (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel AND hidden_at IS NOT NULL)::text, '0');
 
@@ -260,69 +268,74 @@ BEGIN
   DELETE FROM public.planning_categories WHERE relationship_id = v_rel AND seed_key = 'todos';
   DELETE FROM public.planning_starter_offers WHERE relationship_id = v_rel AND seed_key = 'todos';
   PERFORM pg_temp.want('S2c To-dos added last for an existing couple', pg_temp.home(v_rel),
-    'notes,goals,trips,date_nights,home_bills,groceries,wishlist,diet,everyday,todos');
+    'notes,goals,trips,date_nights,home_bills,groceries,wishlist,diet,events,everyday,todos');
 
   -- An everyone-starter can still not be deleted; a hidden one stays (re-read twice).
   PERFORM pg_temp.as_user(pg_temp.id('s2-a'));
   BEGIN PERFORM public.delete_planning_category(pg_temp.cat(pg_temp.id('s2'), 'goals'));
     RAISE EXCEPTION 'CONTRACT VIOLATED: S2 Goals starter deleted';
   EXCEPTION WHEN raise_exception THEN IF SQLERRM <> 'planning:invalid_input' THEN RAISE; END IF; END;
-  PERFORM public.set_planning_category_hidden(pg_temp.cat(pg_temp.id('s2'), 'wedding'), true);
+  PERFORM public.set_planning_category_hidden(pg_temp.cat(pg_temp.id('s2'), 'baby'), true);
+  PERFORM public.set_planning_category_hidden(pg_temp.cat(pg_temp.id('s2'), 'events'), true);
   PERFORM pg_temp.no_user();
   PERFORM pg_temp.profile(pg_temp.id('s2'), 'engaged', 'long_distance', 'expecting');
   PERFORM pg_temp.home(pg_temp.id('s2')); PERFORM pg_temp.home(pg_temp.id('s2'));
-  PERFORM pg_temp.want('S2 hidden Wedding never re-added',
+  PERFORM pg_temp.want('S2 hidden Baby never re-added',
     (SELECT count(*) || ':' || bool_and(hidden_at IS NOT NULL) FROM public.planning_categories
-     WHERE relationship_id = pg_temp.id('s2') AND (seed_key = 'wedding' OR name = 'Wedding')), '1:true');
+     WHERE relationship_id = pg_temp.id('s2') AND (seed_key = 'baby' OR name = 'Baby')), '1:true');
+  PERFORM pg_temp.want('S2 hidden Events never re-added',
+    (SELECT count(*) || ':' || bool_and(hidden_at IS NOT NULL) FROM public.planning_categories
+     WHERE relationship_id = pg_temp.id('s2') AND (seed_key = 'events' OR name = 'Events')), '1:true');
 END $$;
 
 -- ---------------------------------------------------------------------------
--- S3: had ideas block starters. A gallery-made Wedding (live or deleted) and
+-- S3: had ideas block starters. A gallery-made Baby (live or deleted) and
 -- a same-named custom category stop the starter; gallery-made categories
--- stay deletable (not starters).
+-- stay deletable (not starters). A gallery-made Events before the first home
+-- read stops the Events starter too.
 DO $$
 DECLARE v_rel uuid; v_r jsonb;
 BEGIN
-  -- Live gallery-made Wedding, then engaged: no second Wedding.
+  -- Live gallery-made Baby, then expecting: no second Baby.
   v_rel := pg_temp.couple('s3a');
-  PERFORM pg_temp.profile(v_rel, 'dating', 'together', 'none');
+  PERFORM pg_temp.profile(v_rel, 'married', 'together', 'none');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.as_user(pg_temp.id('s3a-a'));
-  v_r := public.create_planning_category_from_gallery(pg_temp.id('s3a-w'), v_rel, 'wedding');
-  PERFORM pg_temp.want('S3a gallery_key returned', v_r ->> 'gallery_key', 'wedding');
+  v_r := public.create_planning_category_from_gallery(pg_temp.id('s3a-w'), v_rel, 'baby');
+  PERFORM pg_temp.want('S3a gallery_key returned', v_r ->> 'gallery_key', 'baby');
   PERFORM pg_temp.want('S3a not a starter', v_r ->> 'seed_key', NULL);
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'none');
+  PERFORM pg_temp.profile(v_rel, 'married', 'together', 'expecting');
   PERFORM pg_temp.home(v_rel);
-  PERFORM pg_temp.want('S3a one Wedding',
+  PERFORM pg_temp.want('S3a one Baby',
     (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel AND deleted_at IS NULL
-     AND (seed_key = 'wedding' OR gallery_key = 'wedding'))::text, '1');
-  PERFORM pg_temp.want('S3a no Wedding starter', pg_temp.cat(v_rel, 'wedding')::text, NULL);
+     AND (seed_key = 'baby' OR gallery_key = 'baby'))::text, '1');
+  PERFORM pg_temp.want('S3a no Baby starter', pg_temp.cat(v_rel, 'baby')::text, NULL);
   -- Belt and braces: renamed (no name match) and with the ledger row gone,
   -- gallery_key alone still blocks the starter; the skip rewrites the row.
   PERFORM pg_temp.as_user(pg_temp.id('s3a-a'));
-  PERFORM public.update_planning_category(pg_temp.id('s3a-w'), 'Our big day', 'ring', 'violet');
+  PERFORM public.update_planning_category(pg_temp.id('s3a-w'), 'Our little one', 'baby', 'rose');
   PERFORM pg_temp.no_user();
-  DELETE FROM public.planning_starter_offers WHERE relationship_id = v_rel AND seed_key = 'wedding';
+  DELETE FROM public.planning_starter_offers WHERE relationship_id = v_rel AND seed_key = 'baby';
   PERFORM pg_temp.home(v_rel);
-  PERFORM pg_temp.want('S3a gallery_key alone blocks the starter', pg_temp.cat(v_rel, 'wedding')::text, NULL);
+  PERFORM pg_temp.want('S3a gallery_key alone blocks the starter', pg_temp.cat(v_rel, 'baby')::text, NULL);
   PERFORM pg_temp.want('S3a skip rewrote the ledger',
-    (SELECT count(*) FROM public.planning_starter_offers WHERE relationship_id = v_rel AND seed_key = 'wedding')::text, '1');
+    (SELECT count(*) FROM public.planning_starter_offers WHERE relationship_id = v_rel AND seed_key = 'baby')::text, '1');
 
-  -- Deleted gallery-made Wedding: still had for seeding (never re-added),
-  -- but offered again in the gallery (suggested while engaged).
+  -- Deleted gallery-made Baby: still had for seeding (never re-added),
+  -- but offered again in the gallery (suggested while expecting).
   v_rel := pg_temp.couple('s3b');
-  PERFORM pg_temp.profile(v_rel, 'dating', 'together', 'none');
+  PERFORM pg_temp.profile(v_rel, 'married', 'together', 'none');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.as_user(pg_temp.id('s3b-a'));
-  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s3b-w'), v_rel, 'wedding');
+  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s3b-w'), v_rel, 'baby');
   v_r := public.delete_planning_category(pg_temp.id('s3b-w'));   -- gallery categories stay deletable
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'none');
+  PERFORM pg_temp.profile(v_rel, 'married', 'together', 'expecting');
   PERFORM pg_temp.home(v_rel);
-  PERFORM pg_temp.want('S3b deleted gallery Wedding not re-added as starter', pg_temp.cat(v_rel, 'wedding')::text, NULL);
-  PERFORM pg_temp.want('S3b gallery offers Wedding again, suggested first',
-    pg_temp.gal(pg_temp.gallery(v_rel)), 'wedding:true,next_visit:false,moving_house:false,baby:false');
+  PERFORM pg_temp.want('S3b deleted gallery Baby not re-added as starter', pg_temp.cat(v_rel, 'baby')::text, NULL);
+  PERFORM pg_temp.want('S3b gallery offers Baby again, suggested first',
+    pg_temp.gal(pg_temp.gallery(v_rel)), 'baby:true,next_visit:false,moving_house:false');
 
   -- Same-named custom category (any case) blocks the starter.
   v_rel := pg_temp.couple('s3c');
@@ -335,31 +348,45 @@ BEGIN
   PERFORM pg_temp.want('S3c custom "baby" blocks Baby starter', pg_temp.cat(v_rel, 'baby')::text, NULL);
   PERFORM pg_temp.want('S3c gallery hides Baby by name',
     (SELECT count(*) FROM jsonb_array_elements(pg_temp.gallery(v_rel)) x WHERE x ->> 'key' = 'baby')::text, '0');
+
+  -- Gallery-made Events before the first home read: the read seeds no
+  -- second Events (the unconditional starter is blocked the same way).
+  v_rel := pg_temp.couple('s3d');
+  PERFORM pg_temp.as_user(pg_temp.id('s3d-a'));
+  v_r := public.create_planning_category_from_gallery(pg_temp.id('s3d-e'), v_rel, 'events');
+  PERFORM pg_temp.no_user();
+  PERFORM pg_temp.want('S3d gallery events style', (v_r ->> 'icon') || '/' || (v_r ->> 'color') || '/' || (v_r ->> 'name'),
+    'party/violet/Events');
+  PERFORM pg_temp.home(v_rel);
+  PERFORM pg_temp.want('S3d one Events',
+    (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel AND deleted_at IS NULL
+     AND (seed_key = 'events' OR gallery_key = 'events'))::text, '1');
+  PERFORM pg_temp.want('S3d no Events starter', pg_temp.cat(v_rel, 'events')::text, NULL);
 END $$;
 
 -- ---------------------------------------------------------------------------
 -- S4: an unedited template re-personalises when its inputs change; an edited
 -- one never; a change its blocks don't reference rebuilds nothing; reset
--- personalises; customary Wedding items.
+-- personalises. Events (no fit) is never rebuilt by a profile change.
 DO $$
-DECLARE v_rel uuid; v_blk uuid; v_trips text; v_todos text; v_wed text;
+DECLARE v_rel uuid; v_blk uuid; v_trips text; v_todos text; v_ev text;
 BEGIN
   v_rel := pg_temp.couple('s4');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'none');
   PERFORM pg_temp.home(v_rel);
   v_trips := pg_temp.blocks(v_rel, 'trips');
   v_todos := pg_temp.blocks(v_rel, 'todos');
-  v_wed := pg_temp.blocks(v_rel, 'wedding');
+  v_ev := pg_temp.blocks(v_rel, 'events');
 
   -- children none -> yes: To-dos rebuilt (Book the kids' check-ups is 5th);
-  -- Wedding (stage only) and Trips (no fit) untouched.
+  -- Events and Trips (no fit) untouched.
   PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'yes');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.want('S4 unedited todos rebuilt', pg_temp.items(v_rel, 'todos'),
     'Agree a wedding budget|Meet both families|Restock the basics|Pay the rent|Book the kids'' check-ups');
   IF pg_temp.blocks(v_rel, 'todos') = v_todos THEN RAISE EXCEPTION 'CONTRACT VIOLATED: S4 todos not rebuilt'; END IF;
   PERFORM pg_temp.want('S4 trips not rebuilt', pg_temp.blocks(v_rel, 'trips'), v_trips);
-  PERFORM pg_temp.want('S4 wedding not rebuilt (inputs unchanged)', pg_temp.blocks(v_rel, 'wedding'), v_wed);
+  PERFORM pg_temp.want('S4 events not rebuilt (no fit)', pg_temp.blocks(v_rel, 'events'), v_ev);
   PERFORM pg_temp.want('S4 one live todos block',
     (SELECT count(*) FROM public.planning_blocks WHERE entry_id = (pg_temp.tpl(v_rel, 'todos')).id AND deleted_at IS NULL)::text, '1');
   PERFORM pg_temp.want('S4 old todos items soft-deleted',
@@ -377,19 +404,19 @@ BEGIN
   PERFORM pg_temp.want('S4 edit marks template', (pg_temp.tpl(v_rel, 'todos')).seed_version::text, NULL);
   v_todos := pg_temp.items(v_rel, 'todos');
 
-  -- married (customary ceremony recorded): the unedited Wedding drops the
-  -- engaged-only customary items; ceremonies no longer drive anything.
-  PERFORM pg_temp.want('S4 engaged wedding had customary items', pg_temp.items(v_rel, 'wedding'),
-    'Venue|Photographer|Catering|Music|Flowers|Rings|Knocking ceremony|The list from the family|Customary rites venue');
+  -- married (customary ceremony recorded): the edited To-dos is untouched;
+  -- the Events template keeps its general items (no stage-driven items any
+  -- more; customary rites are per wedding plan) and is not rebuilt.
+  PERFORM pg_temp.want('S4 engaged events template: general items', pg_temp.items(v_rel, 'events'),
+    'Venue|Food and drinks|Decorations|Photography|Music or DJ|Outfits|Venue|Food and drinks|Invites');
   PERFORM pg_temp.profile(v_rel, 'married', 'together', 'yes', '[{"year": 2026, "label": "customary"}]');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.want('S4 edited todos untouched', pg_temp.items(v_rel, 'todos'), v_todos);
-  PERFORM pg_temp.want('S4 married wedding: no customary items', pg_temp.items(v_rel, 'wedding'),
-    'Venue|Photographer|Catering|Music|Flowers|Rings');
-  PERFORM pg_temp.want('S4 wedding variant', (pg_temp.tpl(v_rel, 'wedding')).seed_variant, 'stage=');
-  v_wed := pg_temp.blocks(v_rel, 'wedding');
-  PERFORM pg_temp.want('S4 wedding still present after stage left engaged',
-    (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel AND seed_key = 'wedding')::text, '1');
+  PERFORM pg_temp.want('S4 married events template unchanged', pg_temp.items(v_rel, 'events'),
+    'Venue|Food and drinks|Decorations|Photography|Music or DJ|Outfits|Venue|Food and drinks|Invites');
+  PERFORM pg_temp.want('S4 events not rebuilt by a stage change', pg_temp.blocks(v_rel, 'events'), v_ev);
+  PERFORM pg_temp.want('S4 events still present after stage left engaged',
+    (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel AND seed_key = 'events')::text, '1');
 
   -- Reset template re-personalises the edited To-dos for today's profile.
   PERFORM pg_temp.as_user(pg_temp.id('s4-a'));
@@ -407,7 +434,7 @@ BEGIN
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.want('S4 family upgraded', (pg_temp.tpl(v_rel, 'family')).seed_version::text,
     (SELECT version::text FROM public.planning_starter_templates WHERE seed_key = 'family'));
-  PERFORM pg_temp.want('S4 a ceremonies change rebuilds no Wedding', pg_temp.blocks(v_rel, 'wedding'), v_wed);
+  PERFORM pg_temp.want('S4 a ceremonies change rebuilds no Events', pg_temp.blocks(v_rel, 'events'), v_ev);
 END $$;
 
 -- ---------------------------------------------------------------------------
@@ -459,59 +486,61 @@ END $$;
 DO $$
 DECLARE v_rel uuid; v jsonb;
 BEGIN
-  -- No About us: all four, none suggested, rank order.
+  -- No About us, seeded: Events is had (every couple's starter); the other
+  -- three, none suggested, rank order.
   PERFORM pg_temp.want('S6 no profile', pg_temp.gal(pg_temp.gallery(pg_temp.id('s1a'))),
-    'next_visit:false,moving_house:false,wedding:false,baby:false');
+    'next_visit:false,moving_house:false,baby:false');
   -- Dating, apart nearby: Moving house suggested first.
   PERFORM pg_temp.want('S6 dating apart', pg_temp.gal(pg_temp.gallery(pg_temp.id('s1c'))),
-    'moving_house:true,next_visit:false,wedding:false,baby:false');
-  -- Engaged + apart nearby too (the stage list allows engaged).
+    'moving_house:true,next_visit:false,baby:false');
+  -- Engaged + apart nearby too (the stage list allows engaged). Before the
+  -- first home read Events is offered (no fit, so never suggested); after it, had.
   v_rel := pg_temp.couple('s6e');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'apart_nearby', NULL);
-  PERFORM pg_temp.want('S6 engaged apart, before home read: Wedding and Moving house suggested',
-    pg_temp.gal(pg_temp.gallery(v_rel)), 'moving_house:true,wedding:true,next_visit:false,baby:false');
+  PERFORM pg_temp.want('S6 engaged apart, before home read: Moving house suggested, Events offered',
+    pg_temp.gal(pg_temp.gallery(v_rel)), 'moving_house:true,next_visit:false,events:false,baby:false');
   PERFORM pg_temp.home(v_rel);
-  PERFORM pg_temp.want('S6 engaged apart, Wedding starter now had',
+  PERFORM pg_temp.want('S6 engaged apart, Events starter now had',
     pg_temp.gal(pg_temp.gallery(v_rel)), 'moving_house:true,next_visit:false,baby:false');
   -- Married, apart nearby: Moving house not suggested (dating/engaged only).
   v_rel := pg_temp.couple('s6m');
   PERFORM pg_temp.profile(v_rel, 'married', 'apart_nearby', NULL);
   PERFORM pg_temp.want('S6 married apart', pg_temp.gal(pg_temp.gallery(v_rel)),
-    'next_visit:false,moving_house:false,wedding:false,baby:false');
+    'next_visit:false,moving_house:false,events:false,baby:false');
   -- Long distance + expecting: Next visit and Baby are starters (had).
   v_rel := pg_temp.couple('s6l');
   PERFORM pg_temp.profile(v_rel, 'married', 'long_distance', 'expecting');
   PERFORM pg_temp.want('S6 long distance expecting, before home', pg_temp.gal(pg_temp.gallery(v_rel)),
-    'next_visit:true,baby:true,moving_house:false,wedding:false');
+    'next_visit:true,baby:true,moving_house:false,events:false');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.as_user(pg_temp.id('s6l-a'));
   PERFORM public.set_planning_category_hidden(pg_temp.cat(v_rel, 'next_visit'), true);
   PERFORM pg_temp.no_user();
   PERFORM pg_temp.want('S6 hidden starter still had', pg_temp.gal(pg_temp.gallery(v_rel)),
-    'moving_house:false,wedding:false');
+    'moving_house:false');
   -- Gallery-added Moving house is had.
   PERFORM pg_temp.as_user(pg_temp.id('s6l-a'));
   PERFORM public.create_planning_category_from_gallery(pg_temp.id('s6l-m'), v_rel, 'moving_house');
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.want('S6 gallery-added hidden', pg_temp.gal(pg_temp.gallery(v_rel)), 'wedding:false');
+  PERFORM pg_temp.want('S6 gallery-added hidden (nothing left to offer)', pg_temp.gal(pg_temp.gallery(v_rel)), '');
   -- Old no-arg list: unchanged shape and order, no per-couple filtering.
   PERFORM pg_temp.as_user(pg_temp.id('s6l-a'));
   v := public.list_planning_gallery();
   PERFORM pg_temp.no_user();
   PERFORM pg_temp.want('S6 old list keys', (SELECT string_agg(x ->> 'key', ',' ORDER BY n)
-    FROM jsonb_array_elements(v) WITH ORDINALITY t(x, n)), 'next_visit,moving_house,wedding,baby');
+    FROM jsonb_array_elements(v) WITH ORDINALITY t(x, n)), 'next_visit,moving_house,events,baby');
   PERFORM pg_temp.want('S6 old list has no suggested', (SELECT bool_or(x ? 'suggested') FROM jsonb_array_elements(v) x)::text, 'false');
   PERFORM pg_temp.want('S6 old list fields', (SELECT string_agg(k, ',' ORDER BY k) FROM jsonb_object_keys(v -> 0) k),
     'block_types,color,description,icon,key,name');
-  -- New list carries the same fields + suggested.
-  PERFORM pg_temp.want('S6 new list fields', (SELECT string_agg(k, ',' ORDER BY k) FROM jsonb_object_keys(pg_temp.gallery(v_rel) -> 0) k),
+  -- New list carries the same fields + suggested (s6l has every idea now).
+  PERFORM pg_temp.want('S6 new list fields', (SELECT string_agg(k, ',' ORDER BY k) FROM jsonb_object_keys(pg_temp.gallery(pg_temp.id('s6m')) -> 0) k),
     'block_types,color,description,icon,key,name,suggested');
 END $$;
 
 -- ---------------------------------------------------------------------------
--- S7: gallery-made Wedding is personalised (customary first for a married
--- customary couple; not otherwise) and Wedding blocks stay identical to the
--- starter's.
+-- S7: a gallery-made Events has the template's general bookings whatever
+-- the couple's About us (customary rites are per wedding plan now), and the
+-- Events gallery blocks stay identical to the starter's; gallery Moving house.
 DO $$
 DECLARE v_rel uuid;
 BEGIN
@@ -519,40 +548,40 @@ BEGIN
   PERFORM pg_temp.profile(v_rel, 'married', 'together', 'none', '[{"year": 2019, "label": "customary"}]');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.as_user(pg_temp.id('s7-a'));
-  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7-w'), v_rel, 'wedding');
+  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7-w'), v_rel, 'events');
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.want('S7 married (customary ceremony) gallery wedding: no customary items',
-    pg_temp.items_of(pg_temp.id('s7-w')), 'Venue|Photographer|Catering|Music|Flowers|Rings');
+  PERFORM pg_temp.want('S7 married (customary ceremony) gallery events: general items',
+    pg_temp.items_of(pg_temp.id('s7-w')), 'Venue|Food and drinks|Decorations|Photography|Music or DJ|Outfits|Venue|Food and drinks|Invites');
   v_rel := pg_temp.couple('s7e');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'apart_nearby', NULL);
   PERFORM pg_temp.as_user(pg_temp.id('s7e-a'));
-  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7e-w'), v_rel, 'wedding');
+  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7e-w'), v_rel, 'events');
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.want('S7e engaged gallery wedding: customary items last', pg_temp.items_of(pg_temp.id('s7e-w')),
-    'Venue|Photographer|Catering|Music|Flowers|Rings|Knocking ceremony|The list from the family|Customary rites venue');
+  PERFORM pg_temp.want('S7e engaged gallery events: no customary items in the template', pg_temp.items_of(pg_temp.id('s7e-w')),
+    'Venue|Food and drinks|Decorations|Photography|Music or DJ|Outfits|Venue|Food and drinks|Invites');
   v_rel := pg_temp.couple('s7b');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.as_user(pg_temp.id('s7b-a'));
-  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7b-w'), v_rel, 'wedding');
+  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7b-w'), v_rel, 'events');
   PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7b-m'), v_rel, 'moving_house');
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.want('S7b gallery wedding no customary', pg_temp.items_of(pg_temp.id('s7b-w')),
-    'Venue|Photographer|Catering|Music|Flowers|Rings');
+  PERFORM pg_temp.want('S7b gallery events items', pg_temp.items_of(pg_temp.id('s7b-w')),
+    'Venue|Food and drinks|Decorations|Photography|Music or DJ|Outfits|Venue|Food and drinks|Invites');
   PERFORM pg_temp.want('S7b moving house items', pg_temp.items_of(pg_temp.id('s7b-m')),
     'Boxes and tape|Change our address|Move the internet|Final meter readings');
-  PERFORM pg_temp.want('S7 starter wedding blocks = gallery blocks',
-    ((SELECT blocks FROM public.planning_starter_templates WHERE seed_key = 'wedding')
-      = (SELECT blocks FROM public.planning_gallery_templates WHERE key = 'wedding'))::text, 'true');
+  PERFORM pg_temp.want('S7 starter events blocks = gallery blocks',
+    ((SELECT blocks FROM public.planning_starter_templates WHERE seed_key = 'events')
+      = (SELECT blocks FROM public.planning_gallery_templates WHERE key = 'events'))::text, 'true');
   -- Idempotent retry returns the category, no second template.
   PERFORM pg_temp.as_user(pg_temp.id('s7b-a'));
-  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7b-w'), v_rel, 'wedding');
+  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s7b-w'), v_rel, 'events');
   PERFORM pg_temp.no_user();
   PERFORM pg_temp.want('S7b retry one template',
     (SELECT count(*) FROM public.planning_entries WHERE category_id = pg_temp.id('s7b-w') AND is_template)::text, '1');
   PERFORM pg_temp.want('S7b retry no duplicate blocks',
     (SELECT count(*) FROM public.planning_blocks b JOIN public.planning_entries e ON e.id = b.entry_id
      WHERE e.category_id = pg_temp.id('s7b-w') AND b.deleted_at IS NULL)::text,
-    (SELECT jsonb_array_length(blocks)::text FROM public.planning_gallery_templates WHERE key = 'wedding'));
+    (SELECT jsonb_array_length(blocks)::text FROM public.planning_gallery_templates WHERE key = 'events'));
   -- To-dos and Family icons are accepted by restyle (allow-list).
   PERFORM pg_temp.as_user(pg_temp.id('s7b-a'));
   PERFORM public.update_planning_category(pg_temp.cat(v_rel, 'todos'), 'To-dos', 'check', 'green');
@@ -615,16 +644,16 @@ END $$;
 DO $$
 DECLARE v_rel uuid; v_r jsonb;
 BEGIN
-  -- S9a gallery Wedding deleted, then purged for real (planning_v2_purge).
+  -- S9a gallery Baby deleted, then purged for real (planning_v2_purge).
   v_rel := pg_temp.couple('s9a');
-  PERFORM pg_temp.profile(v_rel, 'dating', 'together', 'none');
+  PERFORM pg_temp.profile(v_rel, 'married', 'together', 'none');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.as_user(pg_temp.id('s9a-a'));
-  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s9a-w'), v_rel, 'wedding');
+  PERFORM public.create_planning_category_from_gallery(pg_temp.id('s9a-w'), v_rel, 'baby');
   PERFORM public.delete_planning_category(pg_temp.id('s9a-w'));
   PERFORM pg_temp.no_user();
   PERFORM pg_temp.want('S9a gallery add writes the ledger',
-    (SELECT count(*) FROM public.planning_starter_offers WHERE relationship_id = v_rel AND seed_key = 'wedding')::text, '1');
+    (SELECT count(*) FROM public.planning_starter_offers WHERE relationship_id = v_rel AND seed_key = 'baby')::text, '1');
   UPDATE public.planning_block_items SET deleted_at = now() - interval '31 days'
    WHERE block_id IN (SELECT b.id FROM public.planning_blocks b JOIN public.planning_entries e ON e.id = b.entry_id
                       WHERE e.category_id = pg_temp.id('s9a-w'));
@@ -635,9 +664,9 @@ BEGIN
   PERFORM public.planning_v2_purge();
   PERFORM pg_temp.want('S9a purge removed the category',
     (SELECT count(*) FROM public.planning_categories WHERE id = pg_temp.id('s9a-w'))::text, '0');
-  PERFORM pg_temp.profile(v_rel, 'engaged', 'together', 'none');
+  PERFORM pg_temp.profile(v_rel, 'married', 'together', 'expecting');
   PERFORM pg_temp.home(v_rel);
-  PERFORM pg_temp.want('S9a purged gallery Wedding never becomes a starter', pg_temp.cat(v_rel, 'wedding')::text, NULL);
+  PERFORM pg_temp.want('S9a purged gallery Baby never becomes a starter', pg_temp.cat(v_rel, 'baby')::text, NULL);
 
   -- S9b same-named category skipped, then renamed: still no starter.
   v_rel := pg_temp.couple('s9b');
@@ -674,7 +703,7 @@ BEGIN
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.want('S9c purge spawns no Baby starter', pg_temp.cat(v_rel, 'baby')::text, NULL);
   PERFORM pg_temp.want('S9c Baby offered in the gallery again (deleted is not had)',
-    pg_temp.gal(pg_temp.gallery(v_rel)), 'baby:true,next_visit:false,moving_house:false,wedding:false');
+    pg_temp.gal(pg_temp.gallery(v_rel)), 'baby:true,next_visit:false,moving_house:false');
 
   -- S9f a same-named category deleted BEFORE the starter ever fitted (so
   -- never skipped, no ledger row) still blocks it: deleted counts as had.
@@ -713,9 +742,9 @@ DO $$
 DECLARE v_rel uuid; v_i int;
 BEGIN
   v_rel := pg_temp.couple('s10');
-  PERFORM pg_temp.home(v_rel);                                  -- 10 starters
+  PERFORM pg_temp.home(v_rel);                                  -- 11 starters (Events included)
   PERFORM pg_temp.as_user(pg_temp.id('s10-a'));
-  FOR v_i IN 1..40 LOOP
+  FOR v_i IN 1..39 LOOP
     PERFORM public.create_planning_category(pg_temp.id('s10-c' || v_i), v_rel, 'C' || v_i, 'star', 'teal');
   END LOOP;
   PERFORM pg_temp.no_user();
@@ -725,19 +754,19 @@ BEGIN
     (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel AND deleted_at IS NULL)::text, '50');
   PERFORM pg_temp.want('S10 capped starter not remembered as offered',
     (SELECT count(*) FROM public.planning_starter_offers WHERE relationship_id = v_rel
-     AND seed_key IN ('wedding','baby','next_visit'))::text, '0');
+     AND seed_key IN ('baby','next_visit'))::text, '0');
   PERFORM pg_temp.as_user(pg_temp.id('s10-a'));
   PERFORM public.delete_planning_category(pg_temp.id('s10-c1'));
   PERFORM pg_temp.no_user();
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.want('S10 below the limit: the first fitting starter is added, up to 50',
-    (SELECT count(*) || ':' || string_agg(seed_key, ',') FILTER (WHERE seed_key IN ('wedding','baby','next_visit'))
-     FROM public.planning_categories WHERE relationship_id = v_rel AND deleted_at IS NULL), '50:wedding');
+    (SELECT count(*) || ':' || string_agg(seed_key, ',') FILTER (WHERE seed_key IN ('baby','next_visit'))
+     FROM public.planning_categories WHERE relationship_id = v_rel AND deleted_at IS NULL), '50:baby');
 END $$;
 
 -- ---------------------------------------------------------------------------
--- S11: conditional starters (Wedding, Baby, Family, Next visit) can be
--- deleted (final fix pass I2); the others cannot; a deleted one is never
+-- S11: conditional starters (Baby, Family, Next visit) and Events (every
+-- couple's, 20261214103000) can be deleted (final fix pass I2); the others cannot; a deleted one is never
 -- seeded again, also after the real 30-day purge. get_planning_home says
 -- which categories can be deleted.
 DO $$
@@ -745,7 +774,7 @@ DECLARE v_rel uuid; v_home jsonb; v_k text;
 BEGIN
   PERFORM pg_temp.want('S11 deletable keys',
     (SELECT string_agg(seed_key, ',' ORDER BY seed_key) FROM public.planning_starter_templates WHERE deletable),
-    'baby,family,next_visit,wedding');
+    'baby,events,family,next_visit');
   v_rel := pg_temp.couple('s11');
   PERFORM pg_temp.profile(v_rel, 'engaged', 'long_distance', 'yes');
   PERFORM pg_temp.home(v_rel);
@@ -755,13 +784,13 @@ BEGIN
   v_home := public.get_planning_home(v_rel);
   PERFORM pg_temp.want('S11 home: deletable per category',
     (SELECT string_agg((c ->> 'seed_key') || '=' || (c ->> 'deletable'), ',' ORDER BY c ->> 'seed_key')
-     FROM jsonb_array_elements(v_home -> 'categories') c WHERE c ->> 'seed_key' IN ('wedding','baby','family','next_visit','goals','todos')),
-    'baby=true,family=true,goals=false,next_visit=true,todos=false,wedding=true');
+     FROM jsonb_array_elements(v_home -> 'categories') c WHERE c ->> 'seed_key' IN ('events','baby','family','next_visit','goals','todos')),
+    'baby=true,events=true,family=true,goals=false,next_visit=true,todos=false');
   PERFORM public.create_planning_category(pg_temp.id('s11-c'), v_rel, 'Ours', 'star', 'teal');
   v_home := public.get_planning_home(v_rel);
   PERFORM pg_temp.want('S11 home: custom deletable',
     (SELECT c ->> 'deletable' FROM jsonb_array_elements(v_home -> 'categories') c WHERE c ->> 'id' = pg_temp.id('s11-c')::text), 'true');
-  FOREACH v_k IN ARRAY ARRAY['wedding','baby','family','next_visit'] LOOP
+  FOREACH v_k IN ARRAY ARRAY['events','baby','family','next_visit'] LOOP
     PERFORM public.delete_planning_category(pg_temp.cat(v_rel, v_k));
   END LOOP;
   FOREACH v_k IN ARRAY ARRAY['notes','goals','todos','trips','date_nights','wishlist','everyday'] LOOP
@@ -773,9 +802,9 @@ BEGIN
   PERFORM pg_temp.home(v_rel); PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.want('S11 deleted conditional starters stay deleted',
     (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel AND deleted_at IS NULL
-     AND seed_key IN ('wedding','baby','family','next_visit'))::text, '0');
+     AND seed_key IN ('events','baby','family','next_visit'))::text, '0');
   PERFORM pg_temp.want('S11 gallery offers the deleted ideas again',
-    (SELECT count(*) FROM jsonb_array_elements((pg_temp.gallery(v_rel))) x WHERE x ->> 'key' IN ('wedding','baby','next_visit'))::text, '3');
+    (SELECT count(*) FROM jsonb_array_elements((pg_temp.gallery(v_rel))) x WHERE x ->> 'key' IN ('events','baby','next_visit'))::text, '3');
   -- Age everything past 30 days and run the real purge: still never re-seeded.
   UPDATE public.planning_block_items SET deleted_at = now() - interval '31 days'
    WHERE relationship_id = v_rel AND deleted_at IS NOT NULL;
@@ -788,11 +817,11 @@ BEGIN
   PERFORM public.planning_v2_purge();
   PERFORM pg_temp.want('S11 purge removed the rows',
     (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel
-     AND seed_key IN ('wedding','baby','family','next_visit'))::text, '0');
+     AND seed_key IN ('events','baby','family','next_visit'))::text, '0');
   PERFORM pg_temp.home(v_rel);
   PERFORM pg_temp.want('S11 never re-seeded after purge',
     (SELECT count(*) FROM public.planning_categories WHERE relationship_id = v_rel
-     AND seed_key IN ('wedding','baby','family','next_visit'))::text, '0');
+     AND seed_key IN ('events','baby','family','next_visit'))::text, '0');
   -- The CHECK agrees with the column: an everyone-starter can't be soft-deleted directly.
   BEGIN
     UPDATE public.planning_categories SET deleted_at = now() WHERE id = pg_temp.cat(v_rel, 'goals');

@@ -213,16 +213,17 @@ BEGIN
 END $$;
 
 -- Date nights starter v3: the "Ideas" link block is gone, every other block kept;
--- an existing plan keeps its link.
+-- an existing plan keeps its link. v5 (102600): one empty "Idea link" for
+-- this plan's idea, never the old "Ideas" list link.
 DO $$
 DECLARE s public.planning_starter_templates; v_rel uuid := pg_temp.couple('di3'); v_a uuid; v_cat uuid;
         v_tpl uuid := pg_temp.id('di3 tpl'); v_new uuid := gen_random_uuid(); v_old uuid;
 BEGIN
   SELECT * INTO s FROM public.planning_starter_templates WHERE seed_key = 'date_nights';
-  PERFORM pg_temp.want('date nights v3', s.version::text, '3');
+  PERFORM pg_temp.want('date nights v3', s.version::text, '6');  -- 102600: idea link + Memories; 102900: countdown + expense lines
   PERFORM pg_temp.want('types', (SELECT string_agg(b ->> 'type', ',' ORDER BY o) FROM jsonb_array_elements(s.blocks) WITH ORDINALITY x(b, o)),
-    'date,place,text,budget,text');
-  PERFORM pg_temp.want('no Ideas link', (SELECT count(*) FROM jsonb_array_elements(s.blocks) b WHERE b ->> 'type' = 'link')::text, '0');
+    'date,countdown,place,text,link,budget,expenses,text,photo');
+  PERFORM pg_temp.want('no Ideas link', (SELECT string_agg(b -> 'payload' ->> 'label', ',') FROM jsonb_array_elements(s.blocks) b WHERE b ->> 'type' = 'link'), 'Idea link');
   v_a := pg_temp.a(v_rel);
   v_cat := pg_temp.cat(v_rel, 'di3 cat', 'date_nights');
   -- An existing plan made from the old template keeps its link.
@@ -231,11 +232,11 @@ BEGIN
   INSERT INTO public.planning_entries (id, relationship_id, category_id, is_template, seed_version, title)
   VALUES (v_tpl, v_rel, v_cat, true, 2, 'Date night');
   PERFORM public.planning_v2_ensure_starters(v_rel);
-  PERFORM pg_temp.want('template reseeded', (SELECT seed_version::text FROM public.planning_entries WHERE id = v_tpl), '3');
+  PERFORM pg_temp.want('template reseeded', (SELECT seed_version::text FROM public.planning_entries WHERE id = v_tpl), '6');
   PERFORM pg_temp.as_user(v_a);
   PERFORM public.create_planning_entry(v_new, v_cat, 'Saturday', true, 'GHS');
   PERFORM pg_temp.no_user();
-  PERFORM pg_temp.want('new plan has no link', (SELECT count(*) FROM public.planning_blocks WHERE entry_id = v_new AND block_type = 'link' AND deleted_at IS NULL)::text, '0');
+  PERFORM pg_temp.want('new plan has the empty idea link', (SELECT count(*)::text || ':' || coalesce(max(payload ->> 'url'), 'none') FROM public.planning_blocks WHERE entry_id = v_new AND block_type = 'link' AND deleted_at IS NULL), '1:none');
   PERFORM pg_temp.want('new plan has When', (SELECT count(*) FROM public.planning_blocks WHERE entry_id = v_new AND block_type = 'date' AND deleted_at IS NULL)::text, '1');
   PERFORM pg_temp.want('old plan keeps link', (SELECT count(*) FROM public.planning_blocks WHERE entry_id = v_old AND block_type = 'link' AND deleted_at IS NULL)::text, '1');
 END $$;

@@ -107,6 +107,9 @@ class _CountdownBody extends ConsumerWidget {
     WidgetRef ref,
     List<PlanningBlock> dates,
   ) async {
+    // Its When (owner 2026-12-07): the date is set here, on that Date block.
+    final merged = planningCountdownMergedDate(block, detail);
+    if (merged != null) return _setMergedDate(context, ref, merged);
     final following = block.dateStart == null ? block.countdownDateBlockId : null;
     final picked = await pickPlanningLink(
       context,
@@ -180,6 +183,82 @@ class _CountdownBody extends ConsumerWidget {
       if (context.mounted) showPlanningError(context, e);
     } finally {
       // The saved block (or, if it failed, the one before) shows again.
+      onPreview(null);
+    }
+  }
+
+  static const _remove = '_remove';
+
+  /// The countdown stands in for [date] (the plan's When): a single date,
+  /// a start and an end, or none, saved on that Date block; the countdown
+  /// keeps following it.
+  Future<void> _setMergedDate(
+    BuildContext context,
+    WidgetRef ref,
+    PlanningBlock date,
+  ) async {
+    final picked = await pickPlanningLink(
+      context,
+      title: date.title ?? 'Date',
+      current: null,
+      options: [
+        const PlanningLinkOption(
+          id: _single,
+          title: 'A single date',
+          subtitle: '',
+          icon: Icons.today_rounded,
+        ),
+        const PlanningLinkOption(
+          id: _range,
+          title: 'A start and an end date',
+          subtitle: '',
+          icon: Icons.date_range_rounded,
+        ),
+        if (date.dateStart != null)
+          const PlanningLinkOption(
+            id: _remove,
+            title: 'Remove the date',
+            subtitle: '',
+            icon: Icons.event_busy_rounded,
+          ),
+      ],
+    );
+    if (picked == null || !context.mounted) return;
+    DateTime? start;
+    DateTime? end;
+    if (picked == _single) {
+      start = await pickPlanningDate(
+        context,
+        initial: date.dateStart ?? ref.read(planningTodayProvider),
+        // The countdown follows the wheel live.
+        onChanged: (d) => onPreview(block.copyWith(
+          computed: {...block.computed, 'target_date': planningYmd(d), 'date_block_id': date.id},
+        )),
+      );
+    } else if (picked == _range) {
+      final now = DateTime.now();
+      final r = await showAppDateRangePicker(
+        context: context,
+        firstDate: DateTime(now.year - 5),
+        lastDate: DateTime(now.year + 10),
+      );
+      if (r == null) return;
+      start = r.start;
+      end = DateUtils.isSameDay(r.start, r.end) ? null : r.end;
+    }
+    if (!context.mounted) {
+      onPreview(null);
+      return;
+    }
+    try {
+      await ref.read(planningEntryProvider(args).notifier).setDate(date, start, end);
+    } on PlanningStaleVersion {
+      if (context.mounted) {
+        context.showInfoSnackbar('Your partner just changed this date. Showing theirs.');
+      }
+    } catch (e) {
+      if (context.mounted) showPlanningError(context, e);
+    } finally {
       onPreview(null);
     }
   }
@@ -283,8 +362,10 @@ class _CountdownBody extends ConsumerWidget {
       showTrailingArrow: true,
       onTap: choose,
     );
-    final countsTo =
-        counted == null ? null : linkRow('Counts to: ${counted.title ?? 'Date'}');
+    // Its own When (hidden as a block) needs no "Counts to" (owner 2026-12-07).
+    final countsTo = counted == null || (r7 && planningCountdownMergedDate(block, detail) != null)
+        ? null
+        : linkRow('Counts to: ${counted.title ?? 'Date'}');
     final dateLine = _dateLine(counted);
     final dateRow = dateLine == null ? null : linkRow(dateLine);
     // Owner 2026-12-06: the date on the menu's line, left; the panel under

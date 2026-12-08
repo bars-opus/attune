@@ -56,16 +56,11 @@ void main() {
     expect(find.text('No country found'), findsOneWidget);
   });
 
-  testWidgets('Done is a pill that closes the sheet', (tester) async {
+  testWidgets('a round close on the left closes the sheet (owner 2026-12-07)', (tester) async {
     await open(tester);
-    final pill = find.ancestor(
-      of: find.text('Done'),
-      matching: find.byWidgetPredicate(
-        (w) => w is Material && w.shape is StadiumBorder,
-      ),
-    );
-    expect(pill, findsOneWidget);
-    await tester.tap(find.text('Done'));
+    // Picking a country closes it; there is nothing to finish, so no Done.
+    expect(find.text('Done'), findsNothing);
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(find.byType(PhoneCountryPickerSheet), findsNothing);
   });

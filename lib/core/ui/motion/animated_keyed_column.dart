@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import 'motion_tokens.dart';
 import 'reduce_motion.dart';
+import 'settle_in.dart';
 
 /// A column whose children animate as the list changes: a new child grows
 /// open and fades in, a removed one fades out while its space closes, and
@@ -25,6 +26,9 @@ class AnimatedKeyedColumn extends StatefulWidget {
     required this.children,
     this.crossAxisAlignment = CrossAxisAlignment.stretch,
     this.appear = false,
+    this.cascadeIn = false,
+    this.cascadeDelay = Duration.zero,
+    this.cascadeStep,
     this.onEmptied,
   });
 
@@ -34,6 +38,17 @@ class AnimatedKeyedColumn extends StatefulWidget {
   /// The children it first opens with grow in too (a section that appears
   /// in a list already on screen). Off: they are simply there.
   final bool appear;
+
+  /// The children it first opens with settle in one after another (a fade
+  /// and a small rise, as [Stagger]), without growing: a list arriving on
+  /// screen. Children added later open as usual. Off: they are simply there.
+  final bool cascadeIn;
+
+  /// With [cascadeIn]: a pause before the first row moves, and (when set)
+  /// how long after one row the next starts, so they arrive strictly one
+  /// after another. Unset: all start together, each a little longer.
+  final Duration cascadeDelay;
+  final Duration? cascadeStep;
 
   /// Runs once it has nothing left to show: every child gone, after its
   /// close (at once with reduce motion), or none to begin with. A list that
@@ -63,6 +78,13 @@ class _Entry {
   final AnimationController move;
   Offset from = Offset.zero;
   bool leaving = false;
+
+  /// Settles in over this long (one of the rows the column opened with,
+  /// under [AnimatedKeyedColumn.cascadeIn]); null: no settle.
+  Duration? cascade;
+
+  /// How long its settle waits first (cascadeStep).
+  Duration cascadeWait = Duration.zero;
 
   /// Measures the child at its full height (inside the size transition).
   final GlobalKey measure = GlobalKey();
@@ -104,7 +126,20 @@ class _Entry {
 }
 
 class _AnimatedKeyedColumnState extends State<AnimatedKeyedColumn> with TickerProviderStateMixin {
-  late List<_Entry> _entries = [for (final c in widget.children) _create(c, shown: !widget.appear)];
+  late List<_Entry> _entries = [
+    for (final (i, c) in widget.children.indexed)
+      _create(c, shown: !widget.appear)
+        // As [Stagger]: each a little longer, capped so a long list
+        // doesn't keep arriving.
+        ..cascade = !widget.cascadeIn
+            ? null
+            : widget.cascadeStep != null
+                ? const Duration(milliseconds: 320)
+                : const Duration(milliseconds: 260) + const Duration(milliseconds: 50) * (i < 8 ? i : 8)
+        ..cascadeWait = widget.cascadeIn && widget.cascadeStep != null
+            ? widget.cascadeDelay + widget.cascadeStep! * (i < 8 ? i : 8)
+            : (widget.cascadeIn ? widget.cascadeDelay : Duration.zero),
+  ];
 
   /// The [AnimatedKeyedTravel] above, if any (looked up once).
   _TravelRegistry? _travel;
@@ -295,7 +330,12 @@ class _AnimatedKeyedColumnState extends State<AnimatedKeyedColumn> with TickerPr
   /// [e]'s child as it sits in the column; under a travel scope, hidden
   /// while it (or its twin) is flying, with the flying copy in the overlay.
   Widget _slot(_Entry e) {
-    final child = KeyedSubtree(key: e.measure, child: e.widget);
+    final cascade = e.cascade;
+    final child = KeyedSubtree(
+      key: e.measure,
+      // Kept round it after it has settled, so its state stays put.
+      child: cascade == null ? e.widget : SettleIn(duration: cascade, delay: e.cascadeWait, child: e.widget),
+    );
     final travel = _travel;
     if (travel == null) return child;
     // Only where it is now: a leaving or departed copy must not take the

@@ -4,10 +4,12 @@ import 'dart:ui';
 
 import 'package:attune/core/providers/profile_image_provider.dart';
 import 'package:attune/core/widgets/buttons/app_icon_button.dart';
+import 'package:attune/core/widgets/photo_source_sheet.dart';
 import 'package:attune/core/widgets/profile_avatar_placeholder.dart';
 import 'package:attune/features/auth/utility/auth_exports.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 class EditableProfileAvatar extends ConsumerWidget {
   final String? currentAvatarUrl;
@@ -51,13 +53,19 @@ class EditableProfileAvatar extends ConsumerWidget {
         alignment: FractionalOffset.center,
         children: [
           _maybeHero(
-            child: GestureDetector(
-              onTap: () {
-                BottomSheetUtils.showDocumentationBottomSheet(
-                  context: context,
-                  maxHeight: 200.h,
-                  widget: _showImageSourceDialog(context, ref),
+            // The app's photo source menu, grown from the avatar (owner
+            // 2026-12-07: a glass menu, not a sheet).
+            child: Builder(
+              builder: (b) => GestureDetector(
+              onTap: () async {
+                final loc = AppLocalizations.of(b)!;
+                final source = await showPhotoSourceSheet(
+                  b,
+                  libraryLabel: loc.editableProfileAvatarChooseGallery,
+                  cameraLabel: loc.editableProfileAvatarTakePhoto,
                 );
+                if (source == null || !b.mounted) return;
+                await _handlePick(ref, source == ImageSource.camera);
               },
               child: CircleAvatar(
                 radius: size / 2,
@@ -68,6 +76,7 @@ class EditableProfileAvatar extends ConsumerWidget {
                         ? ProfileAvatarPlaceholder(isEdtting: true, size: size)
                         : null,
               ),
+            ),
             ),
           ),
 
@@ -112,14 +121,9 @@ class EditableProfileAvatar extends ConsumerWidget {
     return Hero(tag: currentUserId, child: child);
   }
 
-  Future<void> _handlePick(
-    BuildContext context,
-    WidgetRef ref,
-    bool fromCamera,
-  ) async {
-    Navigator.pop(context);
+  Future<void> _handlePick(WidgetRef ref, bool fromCamera) async {
     // iOS silently drops PHPickerViewController / ImageCropper presentation while
-    // the bottom sheet is still animating. Wait for the animation to finish.
+    // the menu is still closing. Wait for the animation to finish.
     await Future.delayed(const Duration(milliseconds: 350));
     if (onImagePicked != null) {
       final file = await ref
@@ -131,35 +135,5 @@ class EditableProfileAvatar extends ConsumerWidget {
           .read(profileImageProvider.notifier)
           .pickAndUploadImage(fromCamera: fromCamera);
     }
-  }
-
-  Widget _showImageSourceDialog(BuildContext context, WidgetRef ref) {
-    final loc = AppLocalizations.of(context)!;
-    return SafeArea(
-      child: Wrap(
-        children: [
-          InfoRowWidget(
-            subtitle: '',
-            title: loc.editableProfileAvatarTakePhoto,
-            icon: Icons.camera_alt,
-            avatarRadius: 30.h,
-            onTap: () => _handlePick(context, ref, true),
-            disableTrailing: true,
-            showAvatar: false,
-            showTrailingArrow: false,
-          ),
-          InfoRowWidget(
-            subtitle: '',
-            title: loc.editableProfileAvatarChooseGallery,
-            icon: Icons.photo_library,
-            avatarRadius: 30.h,
-            onTap: () => _handlePick(context, ref, false),
-            disableTrailing: true,
-            showAvatar: false,
-            showTrailingArrow: false,
-          ),
-        ],
-      ),
-    );
   }
 }

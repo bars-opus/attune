@@ -60,7 +60,16 @@ END $$;
 
 DO $$
 BEGIN
-  PERFORM pg_temp.want('baby v2', (SELECT version::text FROM public.planning_starter_templates WHERE seed_key = 'baby'), '2');
+  -- v3 (20261214103100): the Hospital bag and Nursery start filled.
+  PERFORM pg_temp.want('baby v3', (SELECT version::text FROM public.planning_starter_templates WHERE seed_key = 'baby'), '3');
+  PERFORM pg_temp.want('baby hospital bag, in three parts', (SELECT string_agg(DISTINCT i ->> 'section', '|')
+    FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) b, jsonb_array_elements(b -> 'items') i
+    WHERE t.seed_key = 'baby' AND b -> 'payload' ->> 'title' = 'Hospital bag'),
+    'For baby|For mum|For the birth partner');
+  PERFORM pg_temp.want('baby list sizes', (SELECT string_agg((b -> 'payload' ->> 'title') || ':' || jsonb_array_length(b -> 'items'), ',' ORDER BY o)
+    FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) WITH ORDINALITY x(b, o)
+    WHERE t.seed_key = 'baby' AND b ->> 'type' = 'checklist'),
+    'Hospital bag:15,Nursery:10');
   PERFORM pg_temp.want('baby blocks', (SELECT string_agg(b ->> 'type', ',' ORDER BY o)
     FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) WITH ORDINALITY x(b, o) WHERE t.seed_key = 'baby'),
     'date,countdown,checklist,checklist,pick_list,budget,text');

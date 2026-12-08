@@ -4,7 +4,9 @@ import 'planning_groceries.dart';
 import 'planning_money.dart';
 
 /// How an Expenses block's lines are ordered on this device.
-enum PlanningExpenseSort { added, lowest, highest }
+/// [due] (Bills v2): unpaid lines by due date, soonest (most overdue)
+/// first, then the rest in the order added.
+enum PlanningExpenseSort { added, lowest, highest, due }
 
 /// Which partner's payments an Expenses block shows; null id is everyone.
 class PlanningExpensePayer {
@@ -21,8 +23,11 @@ class PlanningExpensePayer {
 /// One viewer's way of looking at an Expenses block. It changes only what
 /// this person sees, never the expenses themselves.
 class PlanningExpenseView {
-  const PlanningExpenseView({this.sort = PlanningExpenseSort.added, this.paidBy});
-  final PlanningExpenseSort sort;
+  const PlanningExpenseView({this.sort, this.paidBy});
+
+  /// As chosen from the menu; null: the block's default (due order for a
+  /// block with bills under Bills v2, else the order added).
+  final PlanningExpenseSort? sort;
 
   /// Show only what this member paid; null shows everyone's.
   final String? paidBy;
@@ -34,9 +39,28 @@ class PlanningExpenseView {
 /// [items] as [view] shows them. Amounts compare in whole currency units,
 /// so ¥1,000 is not "more" than GH₵50 just for having no cents; a line
 /// with no amount goes last either way. Ties keep the order added.
-List<PlanningItem> planningExpenseRows(List<PlanningItem> items, PlanningExpenseView view) {
+///
+/// [PlanningExpenseSort.due] reads paid-now against [today] (required for it).
+List<PlanningItem> planningExpenseRows(List<PlanningItem> items, PlanningExpenseView view, {DateTime? today}) {
   final rows = [for (final i in items) if (view.paidBy == null || i.paidBy == view.paidBy) i];
-  if (view.sort == PlanningExpenseSort.added) return rows;
+  final sort = view.sort ?? PlanningExpenseSort.added;
+  if (sort == PlanningExpenseSort.added) return rows;
+  if (sort == PlanningExpenseSort.due) {
+    final day = today ?? DateTime.now();
+    DateTime? dueOf(PlanningItem i) => i.dueDate == null || planningBillDueSettled(i) ? null : i.dueDate;
+    final indexed = [for (var n = 0; n < rows.length; n++) (n, rows[n], dueOf(rows[n]))];
+    indexed.sort((a, b) {
+      final (an, _, ad) = a;
+      final (bn, _, bd) = b;
+      if (ad == null || bd == null) {
+        if (ad == null && bd == null) return an.compareTo(bn);
+        return ad == null ? 1 : -1;
+      }
+      final byDue = ad.compareTo(bd);
+      return byDue != 0 ? byDue : an.compareTo(bn);
+    });
+    return [for (final (_, item, _) in indexed) item];
+  }
   double? whole(PlanningItem i) {
     if (i.amountMinor == null) return null;
     var divisor = 1;
@@ -54,7 +78,7 @@ List<PlanningItem> planningExpenseRows(List<PlanningItem> items, PlanningExpense
       if (av == null && bv == null) return an.compareTo(bn);
       return av == null ? 1 : -1;
     }
-    final byAmount = view.sort == PlanningExpenseSort.lowest ? av.compareTo(bv) : bv.compareTo(av);
+    final byAmount = sort == PlanningExpenseSort.lowest ? av.compareTo(bv) : bv.compareTo(av);
     return byAmount != 0 ? byAmount : an.compareTo(bn);
   });
   return [for (final (_, item, _) in indexed) item];
@@ -67,7 +91,8 @@ List<PlanningItem> planningExpenseRows(List<PlanningItem> items, PlanningExpense
 Map<String, ({int total, int paid})> planningExpenseTotals(List<PlanningItem> items, {DateTime? today}) {
   final out = <String, ({int total, int paid})>{};
   for (final i in items) {
-    if (i.amountMinor == null || i.currency == null) continue;
+    // A top-up's amount is its last top-up, not a sum owed (Bills v2).
+    if (i.amountMinor == null || i.currency == null || i.topup) continue;
     final t = out[i.currency!] ?? (total: 0, paid: 0);
     final paid = today == null ? i.isChecked : planningBillPaidThisMonth(i, today);
     out[i.currency!] = (total: t.total + i.amountMinor!, paid: t.paid + (paid ? i.amountMinor! : 0));
@@ -223,7 +248,8 @@ PlanningChart? planningBudgetChart(
       if (b.type != PlanningBlockType.expenses) continue;
       if (source == PlanningBudgetSource.expenses && b.id != computed?.sourceBlockId) continue;
       for (final i in b.items) {
-        if (i.amountMinor == null || i.currency == null) continue;
+        // A top-up's amount is its last top-up, never counted (as the server).
+        if (i.amountMinor == null || i.currency == null || i.topup) continue;
         lines.add((
           label: i.text,
           minor: i.amountMinor!,
@@ -241,6 +267,14 @@ PlanningChart? planningBudgetChart(
     limit: limit,
   );
 }
+
+/// Bills v2's Spent tab: what went on each bill in a period as a chart,
+/// biggest first, in the currency with the most spent.
+/// [currency] (the total's first) when given, so the two agree.
+PlanningChart? planningSpendChartFrom(
+  List<PlanningChartLine> lines, {
+  String? currency,
+}) => _chart(lines, currency: currency);
 
 PlanningChart? _chart(
   List<PlanningChartLine> lines, {
@@ -262,14 +296,17 @@ PlanningChart? _chart(
     for (final l in lines)
       if (l.currency == shown && l.minor > 0) (label: l.label, value: l.minor / divisor, kind: l.kind),
   ];
-  if (kept.length < 2) return null;
+  final hasLeft = budgetLeft != null && budgetLeft.currency == shown && budgetLeft.minor > 0;
+  // Two slices at least: one amount and what's left of the budget will do,
+  // so a budget with one gift still shows its share (owner 2026-12-08).
+  if (kept.isEmpty || kept.length + (hasLeft ? 1 : 0) < 2) return null;
   final indexed = [for (final (n, l) in kept.indexed) (n, l)]
     ..sort((a, b) {
       final byValue = b.$2.value.compareTo(a.$2.value);
       return byValue != 0 ? byValue : a.$1.compareTo(b.$1);
     });
   var slices = [for (final (_, l) in indexed) l];
-  final left = budgetLeft != null && budgetLeft.currency == shown && budgetLeft.minor > 0
+  final left = hasLeft
       ? (label: 'Left in budget', value: budgetLeft.minor / divisor, kind: PlanningChartSlice.left)
       : null;
   final room = left == null ? limit : limit - 1;

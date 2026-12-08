@@ -183,12 +183,13 @@ void main() {
   });
 
   testWidgets('the date choices: a short sheet, every choice on one flat card, no Done, gaps above and below', (t) async {
-    await _pump(t, [_trip, _countdown(target: '2027-03-20', linked: 'd1')]);
+    // Two dates, so it lists them (one When is set in the countdown itself).
+    await _pump(t, [_trip, _bookBy, _countdown(target: '2027-03-20', linked: 'd1')]);
     await _tapPanel(t);
     final sheet = find.byKey(const ValueKey('planning-block-picker-sheet'));
     final cards = find.descendant(of: sheet, matching: find.byType(CardInkWell));
     expect(cards, findsOneWidget);
-    for (final label in ['Trip dates', 'A single date', 'A start and an end date']) {
+    for (final label in ['Trip dates', 'Book by', 'A single date', 'A start and an end date']) {
       expect(find.descendant(of: cards, matching: find.text(label)), findsOneWidget, reason: label);
     }
     final c = t.widget<CardInkWell>(cards);

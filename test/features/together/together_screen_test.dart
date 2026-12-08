@@ -205,7 +205,7 @@ void main() {
       '${embedded ? ' (Planning\'s Calendar tab)' : ' (empty app bar)'}',
       (t) async {
         await _pump(t, embedded: embedded);
-        expect(find.text('Together'), findsOneWidget);
+        expect(find.text('A journey together'), findsOneWidget);
         expect(togetherTagline, 'Your plans, rituals and moments, side by side. A journey through time.');
         expect(find.text(togetherTagline), findsOneWidget);
         final settings = find.byTooltip('Together settings');
@@ -222,7 +222,7 @@ void main() {
         );
         expect(t.getBottomLeft(settings).dy, lessThanOrEqualTo(t.getTopLeft(find.text('Agenda')).dy));
         // Nothing left in the app bar.
-        expect(find.descendant(of: find.byType(AppBar), matching: find.text('Together')), findsNothing);
+        expect(find.descendant(of: find.byType(AppBar), matching: find.text('A journey together')), findsNothing);
         expect(find.descendant(of: find.byType(AppBar), matching: family), findsNothing);
       },
     );
@@ -320,7 +320,7 @@ void main() {
       ],
       past: [_row('beach', '2026-10-20', kind: 'moment', title: 'Beach day')],
     );
-    expect(find.text('Together'), findsOneWidget);
+    expect(find.text('A journey together'), findsOneWidget);
     expect(find.text('Today'), findsOneWidget);
     expect(find.text('Rent'), findsOneWidget);
     expect(find.text('This week'), findsOneWidget);
@@ -445,7 +445,7 @@ void main() {
     await _pump(t, upcoming: [_row('rent', '2026-11-02', title: 'Rent')]);
     await t.tap(find.text('Rent'));
     await t.pumpAndSettle();
-    expect(find.text('Edit event'), findsOneWidget);
+    expect(find.text('Edit'), findsOneWidget);
   });
 
   testWidgets('this week: dividers run between every row, across days', (
@@ -1095,7 +1095,7 @@ void main() {
       DateTime.now(),
     );
     await t.pumpAndSettle();
-    expect(find.text('New event'), findsOneWidget);
+    expect(find.text('Add to the calendar'), findsOneWidget);
     expect(c.read(pendingShareProvider), isNull);
   });
 
@@ -1109,7 +1109,7 @@ void main() {
       DateTime.now(),
     );
     await t.pumpAndSettle();
-    expect(find.text('New event'), findsNothing);
+    expect(find.text('Add to the calendar'), findsNothing);
     expect(c.read(pendingShareProvider)?.text, 'Picnic Sun');
   });
 
@@ -1121,7 +1121,7 @@ void main() {
       DateTime.now().subtract(const Duration(minutes: 11)),
     );
     await t.pumpAndSettle();
-    expect(find.text('New event'), findsNothing);
+    expect(find.text('Add to the calendar'), findsNothing);
     expect(c.read(pendingShareProvider), isNull);
   });
 

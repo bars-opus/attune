@@ -3578,7 +3578,7 @@
   "@planningSetup_skip": {"description": "Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: leaves the setup on every screen; the journal opens as it always has."},
   "planningSetup_weddingQuestion": "When's the wedding?",
   "@planningSetup_weddingQuestion": {"description": "Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 for an engaged couple."},
-  "planningSetup_weddingHint": "It goes in your wedding plan, with a countdown.",
+  "planningSetup_weddingHint": "It goes in Events, with a countdown to the day.",
   "@planningSetup_weddingHint": {"description": "Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 (engaged) hint."},
   "planningSetup_weddingRow": "The day",
   "@planningSetup_weddingRow": {"description": "Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: the wedding date row."},

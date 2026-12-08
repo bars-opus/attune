@@ -106,3 +106,30 @@ String storiesGeoJson(List<StoryScenePin> pins) => jsonEncode({
       },
   ],
 });
+
+/// A date night (its Where) or a trip (its Destination), owner 2026-12-07:
+/// a pin with its category's icon that opens the plan. [kind] is the
+/// category seed key (`date_nights`, `trips`).
+@immutable
+class PlanScenePin {
+  const PlanScenePin({required this.entryId, required this.at, required this.kind});
+  final String entryId;
+  final MapPoint at;
+  final String kind;
+}
+
+/// Plan pins as GeoJSON points; each carries its plan's id and kind.
+String plansGeoJson(List<PlanScenePin> pins) => jsonEncode({
+  'type': 'FeatureCollection',
+  'features': [
+    for (final p in pins)
+      {
+        'type': 'Feature',
+        'properties': {'entry': p.entryId, 'kind': p.kind},
+        'geometry': {
+          'type': 'Point',
+          'coordinates': [p.at.lng, p.at.lat],
+        },
+      },
+  ],
+});

@@ -74,9 +74,11 @@ void main() {
         .length;
     expect(lines('wish-w2'), 1, reason: "Watch: first in Kofi's wishes, a line above");
     expect(lines('wish-w3'), 2, reason: 'Boots: last, a line above and below');
-    for (final only in ['wish-w0', 'wish-w1', 'idea-d1']) {
+    for (final only in ['wish-w0', 'wish-w1']) {
       expect(lines(only), 2, reason: '$only: alone, above and below');
     }
+    // Right under the Ideas box: no line above (owner 2026-12-08).
+    expect(lines('idea-d1'), 1, reason: 'idea-d1: alone, a line below only');
   });
 
   testWidgets('no total line when nothing is claimed or planned', (tester) async {

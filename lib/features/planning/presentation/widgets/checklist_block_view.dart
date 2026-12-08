@@ -149,6 +149,8 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
       aisle: _groceries ? _groupOf(item) : null,
       currency:
           _groceries ? ref.read(planningEntryProvider(widget.args)).valueOrNull?.entry.currency ?? 'USD' : null,
+      // Delete at the foot of the sheet (owner 2026-12-08), with Undo.
+      onDelete: () => _delete(item),
     );
     if (result == null) return;
     try {
@@ -594,7 +596,13 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         ),
         const Gap(Spacing.md),
         _shopBar(context, currency),
-        AnimatedKeyedColumn(children: rows),
+        AnimatedKeyedColumn(
+          cascadeIn: true,
+          // A short pause, then one after another, as expenses (owner 2026-12-07).
+          cascadeDelay: const Duration(milliseconds: 150),
+          cascadeStep: const Duration(milliseconds: 90),
+          children: rows,
+        ),
         // The list's own total, under its last item (owner 2026-12-07), once
         // something has a price. What has none is left out: it says so.
         if (total > 0) ...[
@@ -648,6 +656,11 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
             ),
           ),
         AnimatedKeyedColumn(
+          // Settles in as the plan opens (owner 2026-12-08).
+          cascadeIn: true,
+          // A short pause, then one after another, as expenses (owner 2026-12-07).
+          cascadeDelay: const Duration(milliseconds: 150),
+          cascadeStep: const Duration(milliseconds: 90),
           children: [
             if (_showDone)
               for (final i in shownBought)
@@ -764,7 +777,13 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         ),
         const Gap(Spacing.md),
         // Items grow in, fold away when ticked or deleted, and glide back on Undo.
-        AnimatedKeyedColumn(children: rows),
+        AnimatedKeyedColumn(
+          cascadeIn: true,
+          // A short pause, then one after another, as expenses (owner 2026-12-07).
+          cascadeDelay: const Duration(milliseconds: 150),
+          cascadeStep: const Duration(milliseconds: 90),
+          children: rows,
+        ),
         const Gap(Spacing.md),
         _addField(),
         if (done.isNotEmpty)

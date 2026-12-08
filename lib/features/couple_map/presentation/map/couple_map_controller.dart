@@ -27,6 +27,10 @@ abstract class CoupleMapController {
   /// Story pins (couple map Phase 2): [images] keyed by story id; a pin
   /// without an image yet is skipped until one arrives.
   Future<void> setStories(List<StoryScenePin> pins, Map<String, RawPin> images);
+
+  /// Date-night and trip pins (owner 2026-12-07), each drawn with its
+  /// kind's image in [icons]; empty clears them.
+  Future<void> setPlans(List<PlanScenePin> pins, Map<String, RawPin> icons);
 }
 
 typedef CoupleMapViewBuilder =
@@ -38,4 +42,5 @@ typedef CoupleMapViewBuilder =
       required double ornamentBottom,
       required double ornamentTop,
       required ValueChanged<List<String>> onStoriesTapped,
+      required ValueChanged<String> onPlanTapped,
     });

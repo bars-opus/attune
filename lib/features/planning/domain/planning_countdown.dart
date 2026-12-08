@@ -173,3 +173,37 @@ PlanningCountdownLines planningCountdownLines({
     lit: lit,
   );
 }
+
+/// The Date block a countdown stands in for (owner 2026-12-07: a template's
+/// countdown and its When are one thing, not shown twice). A countdown with
+/// no date of its own follows the plan's one Date block (a template's When),
+/// or will once it has a date. Null when the countdown has its own date or
+/// the plan has more than one Date.
+PlanningBlock? planningCountdownMergedDate(
+  PlanningBlock countdown,
+  PlanningEntryDetail d,
+) {
+  if (countdown.type != PlanningBlockType.countdown ||
+      countdown.dateStart != null) {
+    return null;
+  }
+  final dates = [
+    for (final b in d.blocks)
+      if (b.type == PlanningBlockType.date) b,
+  ];
+  // With more than one date the countdown chooses which (Count to), so
+  // each Date stays a block of its own.
+  if (dates.length != 1) return null;
+  final only = dates.single;
+  // The server follows it once it has a date; before, it will.
+  return only.dateStart == null || only.id == countdown.countdownDateBlockId
+      ? only
+      : null;
+}
+
+/// The Date blocks the plan's countdowns stand in for: shown and edited in
+/// the countdown, so hidden as blocks of their own.
+Set<String> planningCountdownMergedDateIds(PlanningEntryDetail d) => {
+  for (final b in d.blocks)
+    if (planningCountdownMergedDate(b, d) case final date?) date.id,
+};

@@ -12,6 +12,7 @@ import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/motion/petal_bloom.dart';
 import 'package:attune/core/widgets/app_divider.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -216,6 +217,8 @@ class WishlistBlockView extends ConsumerWidget {
       if (toSort.isNotEmpty) ...[
         const _SectionTitle(text: 'Ours — to sort'),
         AnimatedKeyedColumn(
+          // Settles in as the plan opens (owner 2026-12-08).
+          cascadeIn: true,
           children: rows(
             toSort,
             (w) => Wrap(
@@ -250,6 +253,8 @@ class WishlistBlockView extends ConsumerWidget {
       ],
       const _SectionTitle(text: 'My wishes'),
       AnimatedKeyedColumn(
+        // Settles in as the plan opens (owner 2026-12-08).
+        cascadeIn: true,
         children: rows(
           mine,
           (w) {
@@ -284,6 +289,8 @@ class WishlistBlockView extends ConsumerWidget {
       if (theirs.isNotEmpty) ...[
         _SectionTitle(text: "$partner's wishes"),
         AnimatedKeyedColumn(
+          // Settles in as the plan opens (owner 2026-12-08).
+          cascadeIn: true,
           children: rows(
             theirs,
             (w) {
@@ -316,13 +323,34 @@ class WishlistBlockView extends ConsumerWidget {
           ),
         ),
       ],
-      _SectionTitle(text: 'Ideas for $partner', icon: Icons.lock_outline_rounded, subtitle: 'Only you can see this.'),
+      // Private, so it reads as a note: the app's semantic container, grey
+      // as the plan's how-it-works notes (owner 2026-12-08).
+      Padding(
+        // More room above it (owner 2026-12-08).
+        padding: const EdgeInsets.only(top: Spacing.lg, bottom: Spacing.xs),
+        child: Semantics(
+          header: true,
+          child: SemanticContainerWidget(
+            key: const ValueKey('wish-ideas-header'),
+            title: 'Ideas for $partner',
+            content: 'Only you can see this.',
+            icon: Icons.lock_outline_rounded,
+            iconColor: scheme.onSurfaceVariant,
+            backgroundColor: Colors.grey.withValues(alpha: 0.1),
+            borderColor: Colors.grey,
+            textTheme: theme.textTheme,
+          ),
+        ),
+      ),
       AnimatedKeyedColumn(
+        // Settles in as the plan opens (owner 2026-12-08).
+        cascadeIn: true,
         children: [
           for (final (i, d) in block.ideas.indexed)
             KeyedSubtree(
               key: ValueKey('idea-${d.id}'),
-              child: _divided(last: i == block.ideas.length - 1, _WishRow(
+              // No line right under the Ideas box (owner 2026-12-08).
+              child: _divided(first: i > 0, last: i == block.ideas.length - 1, _WishRow(
                 name: d.text,
                 mostWanted: false,
                 priceMinor: d.amountMinor,
@@ -356,6 +384,13 @@ class WishlistBlockView extends ConsumerWidget {
               showWishIdeaEditor(context, ref, args: args, block: block, currency: currency, partner: partner),
         ),
       ),
+      // A line under Add an idea, before the gifts total (owner 2026-12-08).
+      if (block.giftsMinor > 0)
+        const Padding(
+          key: ValueKey('wish-gifts-divider'),
+          padding: EdgeInsets.symmetric(vertical: Spacing.xs),
+          child: AppDivider(),
+        ),
       if (block.giftsMinor > 0)
         Padding(
           padding: const EdgeInsets.only(top: Spacing.xs),
@@ -372,41 +407,26 @@ class WishlistBlockView extends ConsumerWidget {
 /// A wish or idea row with a divider above it, and the section's last one
 /// a divider below too (owner 2026-12-07): lines above, between and below.
 /// Inside the row's keyed slot, so a line moves with its row.
-Widget _divided(Widget row, {required bool last}) {
+/// [first] false drops the line above (a row right under a boxed header).
+Widget _divided(Widget row, {required bool last, bool first = true}) {
   const line = Padding(padding: EdgeInsets.symmetric(vertical: Spacing.xs), child: AppDivider());
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [line, row, if (last) line],
+    children: [if (first) line, row, if (last) line],
   );
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.text, this.icon, this.subtitle});
+  const _SectionTitle({required this.text});
   final String text;
-  final IconData? icon;
-  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     return Padding(
       padding: const EdgeInsets.only(top: Spacing.md, bottom: Spacing.xs),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            header: true,
-            child: Row(
-              children: [
-                if (icon != null) ...[Icon(icon, size: 16, color: scheme.onSurfaceVariant), const Gap(Spacing.xs)],
-                Flexible(child: Text(text, style: theme.textTheme.titleSmall)),
-              ],
-            ),
-          ),
-          if (subtitle != null)
-            Text(subtitle!, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-        ],
+      child: Semantics(
+        header: true,
+        child: Text(text, style: Theme.of(context).textTheme.titleSmall),
       ),
     );
   }
@@ -470,54 +490,77 @@ class _WishRow extends StatelessWidget {
     final scheme = theme.colorScheme;
     final image = preview != null && preview!.isOk ? preview!.imagePath : null;
     final host = url == null ? null : (preview?.isOk == true ? preview!.host : null) ?? Uri.tryParse(url!)?.host;
+    final hasLink = host != null && host.isNotEmpty;
     return InkWell(
       borderRadius: BorderRadiusTokens.smAll,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (image != null) ...[
-              SizedBox(width: 48, height: 48, child: PlanningPreviewImage(path: image, aspectRatio: 1)),
-              const Gap(Spacing.sm),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (image != null) ...[
+                  SizedBox(width: 48, height: 48, child: PlanningPreviewImage(path: image, aspectRatio: 1)),
+                  const Gap(Spacing.sm),
+                ],
+                Expanded(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(child: Text(name, style: theme.textTheme.bodyLarge)),
-                      if (mostWanted) ...[
-                        const Gap(Spacing.xs),
-                        Icon(Icons.star_rounded, size: 18, color: scheme.tertiary, semanticLabel: 'Most wanted'),
-                      ],
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Flexible(child: Text(name, style: theme.textTheme.bodyLarge)),
+                          if (mostWanted) ...[
+                            const Gap(Spacing.xs),
+                            Icon(Icons.star_rounded, size: 18, color: scheme.tertiary, semanticLabel: 'Most wanted'),
+                          ],
+                        ],
+                      ),
+                      if (priceMinor != null)
+                        Text(formatPlanningMoney(priceMinor!, currency),
+                            style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                      if (notes != null && notes!.isNotEmpty)
+                        Text(notes!, maxLines: 2, overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
                     ],
                   ),
-                  if (priceMinor != null)
-                    Text(formatPlanningMoney(priceMinor!, currency),
-                        style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-                  if (notes != null && notes!.isNotEmpty)
-                    Text(notes!, maxLines: 2, overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-                  if (host != null && host.isNotEmpty)
-                    Row(
-                      children: [
-                        Icon(Icons.link_rounded, size: 14, color: scheme.primary),
-                        const Gap(Spacing.xs),
-                        Flexible(
-                          child: Text(host, maxLines: 1, overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary)),
-                        ),
-                      ],
+                ),
+                if (trailing != null) trailing!,
+              ],
+            ),
+            // The link and the action share one line, at both ends, the
+            // card's full width under the menu too (owner 2026-12-08).
+            if (hasLink || actions != null)
+              Row(
+                children: [
+                  if (hasLink)
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Icon(Icons.link_rounded, size: 14, color: scheme.primary),
+                          const Gap(Spacing.xs),
+                          Flexible(
+                            child: Text(host, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary)),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    const Spacer(),
+                  if (actions != null) ...[
+                    const Gap(Spacing.sm),
+                    // Wraps at large text rather than running off the card.
+                    Flexible(
+                      child: Align(alignment: AlignmentDirectional.centerEnd, child: actions!),
                     ),
-                  if (actions != null) actions!,
+                  ],
                 ],
               ),
-            ),
-            if (trailing != null) trailing!,
           ],
         ),
       ),

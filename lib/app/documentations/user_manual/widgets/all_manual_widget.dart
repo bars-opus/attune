@@ -8,7 +8,6 @@ import 'package:attune/app/documentations/user_manual/data/documentation_flags.d
 import 'package:attune/app/documentations/user_manual/data/documentation_groups.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/widgets/drawer_section.dart';
-import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -30,10 +29,11 @@ class DocumentationScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        // The sheets' white pill (owner 2026-12-02).
-        actions: const [PillTextButton()],
+        // Reading only: the round close on the left, as every sheet with
+        // nothing to finish (owner 2026-12-07).
+        leading: const CircleCloseButton(),
       ),
-      // Room under Done (owner 2026-12-02).
+      // Room under the close (owner 2026-12-02).
       body: const Padding(
         padding: EdgeInsets.only(top: Spacing.md),
         child: DocumentationList(),

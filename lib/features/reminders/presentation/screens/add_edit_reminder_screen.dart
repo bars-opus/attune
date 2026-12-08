@@ -1,5 +1,6 @@
 // lib/features/reminders/presentation/screens/add_edit_reminder_screen.dart
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
+import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/providers/run_write.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/couple_profile/presentation/about_us_entry.dart';
@@ -58,6 +59,9 @@ Future<void> _openReminderForm(
   final message = await BottomSheetUtils.showDocumentationBottomSheet<String>(
     context: context,
     backgroundColor: Theme.of(context).colorScheme.neutral,
+    // A narrow frame so the cards run wide (owner 2026-12-08); the sheet's
+    // default is 32 on every side.
+    padding: Spacing.md,
     widget: AddEditReminderScreen(
       reminder: reminder,
       initialDate: initialDate,
@@ -259,7 +263,9 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
       var message = 'Reminder added.';
       try {
         await _offerTimelineLink(reminder.id);
-      } catch (_) {
+      } catch (e, st) {
+        // Logged so a failure here can be traced (owner 2026-12-08).
+        debugPrint('Reminder → Timeline failed: $e\n$st');
         message = "Reminder added. It couldn't be added to your Timeline.";
       }
       if (!mounted) return;
@@ -362,200 +368,216 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final labelColor = colorScheme.onSurface.withValues(alpha: 0.6);
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        body: ListView(
+        backgroundColor: Colors.transparent,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // The app's sheet header, Save as its text button. Always
             // wired: with no handler the header's button closes the sheet,
             // which would throw away what was typed; Save says what's
-            // missing instead.
+            // missing instead. Stays put while the cards scroll.
             BottomSheetHeader(
               title: _isEditing ? 'Edit reminder' : 'Add reminder',
               actionLabel: 'Save',
               onPressed: _isSaving ? () {} : _save,
             ),
-            AppDivider(),
-            if (_locked)
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  Spacing.md.w,
-                  Spacing.md,
-                  Spacing.md.w,
-                  0,
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(
+                  top: Spacing.sm,
+                  bottom: Spacing.xl,
                 ),
-                child: Text(
-                  AppLocalizations.of(context)!.aboutUs_reminderLocked,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                  if (_locked)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: Spacing.md),
+                      child: Text(
+                        AppLocalizations.of(context)!.aboutUs_reminderLocked,
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
+                      ),
+                    ),
+                  // Related fields together on flat cards, each saying how
+                  // it works under its fields, no icon (owner 2026-12-08).
+                  FormSectionCard(
+                    headingBelow: true,
+                    title: 'The reminder',
+                    hint:
+                        'Give it a name you\'ll both recognise. Birthdays and anniversaries come back every year on their own.',
+                    children: [
+                      AppTextFormField(
+                        controller: _titleController,
+                        label: 'Title',
+                        labelColor: labelColor,
+                        hintText: 'Our anniversary, Emma\'s birthday...',
+                        autofocus: !_locked,
+                        readOnly: _locked,
+                        maxLength: 80, // the database's limit
+                      ),
+                      const Gap(Spacing.xs),
+                      _typePicker(),
+                      const Gap(Spacing.sm),
+                    ],
                   ),
+                  FormSectionCard(
+                    headingBelow: true,
+                    title: 'When',
+                    hint:
+                        _locked
+                            ? 'This date comes from About us, so change it there.'
+                            : 'Pick the day. Turn off Repeats if it only happens once.',
+                    children: [
+                      InfoRowWidget(
+                        key: const Key('healingSelfReportDateRow'),
+                        subtitle: 'Date',
+                        title: MyDateFormat.toDate(_remindAt),
+                        icon: Icons.calendar_month,
+                        iconSize: 20.h,
+                        iconColor: colorScheme.primary,
+                        padding: const EdgeInsets.symmetric(
+                          vertical: Spacing.xs,
+                        ),
+                        showDivider: !_locked,
+                        // W5 final review I-2: About us's date, never
+                        // changed here.
+                        onTap: _locked ? null : _pickDate,
+                        disableTrailing: true,
+                        showAvatar: false,
+                        showTrailingArrow: false,
+                      ),
+                      if (!_locked)
+                        InfoRowWidget(
+                          title: 'Repeats every year',
+                          subtitle: '',
+                          icon: FontAwesomeIcons.repeat,
+                          iconSize: 18.h,
+                          iconColor: colorScheme.primary,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: Spacing.xs,
+                          ),
+                          showDivider: true,
+                          showAvatar: false,
+                          isToggleItem: true,
+                          toggleValue: _isYearly,
+                          onToggleChanged:
+                              (value) => setState(() {
+                                _isYearly = value;
+                                _yearlyTouched = true;
+                              }),
+                        ),
+                    ],
+                  ),
+                  FormSectionCard(
+                    headingBelow: true,
+                    title: 'Remind us',
+                    hint:
+                        'Choose when you\'ll both get a notification. Pick as many as you like; at least one stays on.',
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: Spacing.sm),
+                        child: Wrap(
+                          spacing: Spacing.xs,
+                          runSpacing: Spacing.xs,
+                          children: [
+                            for (final entry in _leadTimes.entries)
+                              FilterChip(
+                                label: Text(entry.value),
+                                selected: _daysBefore.contains(entry.key),
+                                // The last one stays: a reminder has to go
+                                // off.
+                                onSelected:
+                                    (on) => setState(() {
+                                      if (on) {
+                                        _daysBefore.add(entry.key);
+                                      } else if (_daysBefore.length > 1) {
+                                        _daysBefore.remove(entry.key);
+                                      }
+                                    }),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  FormSectionCard(
+                    headingBelow: true,
+                    title: 'Note',
+                    hint:
+                        'Add anything that helps, like a gift idea or a place to go.',
+                    children: [
+                      AppTextFormField(
+                        controller: _noteController,
+                        label: 'Note (optional)',
+                        labelColor: labelColor,
+                        maxLines: 3,
+                        maxLength: 300,
+                      ),
+                    ],
+                  ),
+                  if (_isEditing && !_locked) ...[
+                    const Gap(Spacing.sm),
+                    // The app's outlined button, in the error colour (as
+                    // Planning's item sheet).
+                    AppButton(
+                      key: const ValueKey('reminder-delete'),
+                      label: 'Delete reminder',
+                      variant: ButtonVariant.outline,
+                      prefixIcon: Icons.delete_outline_rounded,
+                      prefixIconColor: colorScheme.error,
+                      outlineColor: colorScheme.error,
+                      textColor: colorScheme.error,
+                      onPressed: _delete,
+                    ),
+                  ],
+                ],
                 ),
               ),
-            Gap(Spacing.lg.h),
-            AppTextFormField(
-              controller: _titleController,
-              label: 'Title',
-              hintText: 'Our anniversary, Emma\'s birthday...',
-              autofocus: !_locked,
-              readOnly: _locked,
-              maxLength: 80, // the database's limit
             ),
-
-            AppTextFormField(
-              controller: _noteController,
-              label: 'Note (optional)',
-              maxLines: 3,
-              maxLength: 300,
-            ),
-            Gap(Spacing.md),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-              child: SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: const [
-                  // One line each, however narrow the screen.
-                  ButtonSegment(
-                    value: 'anniversary',
-                    label: Text(
-                      'Anniversary',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  ButtonSegment(
-                    value: 'birthday',
-                    label: Text(
-                      'Birthday',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  ButtonSegment(
-                    value: 'custom',
-                    label: Text(
-                      'Other',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-                emptySelectionAllowed: true,
-                selected: {if (_reminderType != null) _reminderType!},
-                onSelectionChanged:
-                    _locked
-                        ? null
-                        : (s) => setState(() {
-                          if (s.isEmpty) return;
-                          _reminderType = s.first;
-                          _keptType = null;
-                          // Birthdays and anniversaries come round every
-                          // year; anything else is a one-off by default.
-                          if (!_yearlyTouched) {
-                            _isYearly = s.first != 'custom';
-                          }
-                        }),
-              ),
-            ),
-            Gap(Spacing.md),
-            AppDivider(),
-            InfoRowWidget(
-              key: const Key('healingSelfReportDateRow'),
-              subtitle: 'Date',
-              title: MyDateFormat.toDate(_remindAt),
-              icon: Icons.calendar_month,
-              showDivider: true,
-              avatarRadius: 25.h,
-              // W5 final review I-2: About us's date, never changed here.
-              onTap: _locked ? null : _pickDate,
-              disableTrailing: true,
-              showAvatar: false,
-              showTrailingArrow: false,
-            ),
-            if (!_locked)
-              InfoRowWidget(
-                title: 'Repeats every year',
-                subtitle: '',
-                icon: FontAwesomeIcons.repeat,
-                showDivider: true,
-                showAvatar: false,
-                isToggleItem: true,
-                toggleValue: _isYearly,
-                onToggleChanged:
-                    (value) => setState(() {
-                      _isYearly = value;
-                      _yearlyTouched = true;
-                    }),
-              ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                Spacing.md.w,
-                Spacing.md,
-                Spacing.md.w,
-                0,
-              ),
-              child: Text(
-                'Remind us',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ),
-            Padding(
-              padding: Spacing.allMd,
-              child: Wrap(
-                spacing: Spacing.xs,
-                runSpacing: Spacing.xs,
-                children: [
-                  for (final entry in _leadTimes.entries)
-                    FilterChip(
-                      label: Text(entry.value),
-                      selected: _daysBefore.contains(entry.key),
-                      // The last one stays: a reminder has to go off.
-                      onSelected:
-                          (on) => setState(() {
-                            if (on) {
-                              _daysBefore.add(entry.key);
-                            } else if (_daysBefore.length > 1) {
-                              _daysBefore.remove(entry.key);
-                            }
-                          }),
-                    ),
-                ],
-              ),
-            ),
-            AppDivider(),
-            if (_isEditing && !_locked) ...[
-              InfoRowWidget(
-                title: 'Delete reminder',
-                subtitle: '',
-                icon: Icons.delete_outline_rounded,
-                iconColor: colorScheme.error,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap: _delete,
-              ),
-            ],
-
-            //  AppButton(
-            //         elevation: 0,
-            //         label_isSaving ? 'Saving...' : 'Save',
-            //         onPressed: onAgree,
-            //         textColor: colorScheme.surface,
-            //         size: ButtonSize.small,
-            //         width: double.infinity,
-            //         padding: Spacing.horizontalMd,
-            //         height: 40.h,
-            //       ),
-            // AppButton(
-            //   label: _isSaving ? 'Saving...' : 'Save',
-            //   onPressed: _isSaving ? null : _save,
-            //   size: ButtonSize.large,
-            //   width: double.infinity,
-            // ),
           ],
         ),
       ),
     );
   }
+
+  /// What it's for: Anniversary, Birthday or Other.
+  Widget _typePicker() => SegmentedButton<String>(
+    showSelectedIcon: false,
+    segments: const [
+      // One line each, however narrow the screen.
+      ButtonSegment(
+        value: 'anniversary',
+        label: Text('Anniversary', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+      ButtonSegment(
+        value: 'birthday',
+        label: Text('Birthday', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+      ButtonSegment(
+        value: 'custom',
+        label: Text('Other', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+    ],
+    emptySelectionAllowed: true,
+    selected: {if (_reminderType != null) _reminderType!},
+    onSelectionChanged:
+        _locked
+            ? null
+            : (s) => setState(() {
+              if (s.isEmpty) return;
+              _reminderType = s.first;
+              _keptType = null;
+              // Birthdays and anniversaries come round every year;
+              // anything else is a one-off by default.
+              if (!_yearlyTouched) {
+                _isYearly = s.first != 'custom';
+              }
+            }),
+  );
 }

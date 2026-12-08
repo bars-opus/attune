@@ -51,6 +51,7 @@ void main() {
       [
         'planning_starters_fit',
         'planning_starters_todos',
+        'planning_starters_events',
         'planning_starters_changes',
         'planning_starters_ideas',
       ],
@@ -60,7 +61,9 @@ void main() {
     for (final phrase in [
       'About us',
       'To-dos',
-      'Wedding',
+      'Every couple gets Events',
+      'what you\'re celebrating',
+      'customary rites',
       'Baby',
       'Next visit',
       'Family',
@@ -73,7 +76,7 @@ void main() {
     for (final phrase in [
       'when it fits what you shared',
       "isn't added if your journal already has one like it",
-      'Wedding, Baby, Family and Next visit can be deleted',
+      'Events, Baby, Family and Next visit can be deleted',
       "they won't come back",
       'even without an owner or a date',
     ]) {

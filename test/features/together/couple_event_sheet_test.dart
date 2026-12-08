@@ -179,13 +179,13 @@ String _when(DateTime d) =>
 
 Future<void> _tapDelete(WidgetTester t) async {
   await t.scrollUntilVisible(
-    find.text('Delete event'),
+    find.byKey(const ValueKey('event-delete')),
     200,
     scrollable: find.byType(Scrollable).first,
   );
-  await t.ensureVisible(find.text('Delete event'));
+  await t.ensureVisible(find.byKey(const ValueKey('event-delete')));
   await t.pumpAndSettle();
-  await t.tap(find.text('Delete event'));
+  await t.tap(find.byKey(const ValueKey('event-delete')));
   await t.pumpAndSettle();
 }
 
@@ -375,7 +375,7 @@ void main() {
       await t.tap(find.text('Cancel'));
       await t.pumpAndSettle();
       expect(g.calls.where((c) => c.$1 != 'list_together_items'), isEmpty);
-      expect(find.text('Edit event'), findsOneWidget);
+      expect(find.text('Edit'), findsOneWidget);
     });
 
     testWidgets('Delete asks; This one only skips that date', (t) async {
@@ -401,7 +401,7 @@ void main() {
       expect(g.calls.where((c) => c.$1 != 'list_together_items'), isEmpty);
       // The header is scrolled out of the list; the row still there says
       // the sheet is still open.
-      expect(find.text('Delete event'), findsOneWidget);
+      expect(find.byKey(const ValueKey('event-delete')), findsOneWidget);
       await _tapDelete(t);
       await t.tap(find.text('All repeats'));
       await t.pumpAndSettle();
@@ -426,7 +426,7 @@ void main() {
     'a new event for both of us is created and confirmed behind the sheet',
     (t) async {
       final g = await _open(t);
-      expect(find.text('New event'), findsOneWidget);
+      expect(find.text('Add to the calendar'), findsOneWidget);
       await t.enterText(find.byType(TextField).first, 'Dinner at Buka');
       await t.tap(find.text('Save'));
       await t.pumpAndSettle();
@@ -434,7 +434,7 @@ void main() {
       expect(payload['title'], 'Dinner at Buka');
       expect(payload['participant_ids'], ['ama', 'kofi']);
       expect(payload['tz'], 'Africa/Accra');
-      expect(find.text('New event'), findsNothing);
+      expect(find.text('Add to the calendar'), findsNothing);
       expect(find.text('Added.'), findsOneWidget);
     },
   );
@@ -447,13 +447,13 @@ void main() {
       await t.pumpAndSettle();
       expect(g.calls, isEmpty);
       expect(find.text('Give it a title'), findsOneWidget);
-      expect(find.text('New event'), findsOneWidget);
+      expect(find.text('Add to the calendar'), findsOneWidget);
     },
   );
 
   testWidgets('editing my event saves an update; delete asks first', (t) async {
     final g = await _open(t, item: _item());
-    expect(find.text('Edit event'), findsOneWidget);
+    expect(find.text('Edit'), findsOneWidget);
     await t.tap(find.text('Save'));
     await t.pumpAndSettle();
     // No "this one or all repeats?" for an event that doesn't repeat.
@@ -464,13 +464,14 @@ void main() {
     await t.tap(find.text('open'));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(
-      find.text('Delete event'),
+      find.byKey(const ValueKey('event-delete')),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tapInReach(t, find.text('Delete event'));
+    await tapInReach(t, find.byKey(const ValueKey('event-delete')));
     await t.pumpAndSettle();
-    await t.tap(find.widgetWithText(AppButton, 'Delete'));
+    // The sheet's own Delete is an AppButton too: the dialog's is the last.
+    await t.tap(find.widgetWithText(AppButton, 'Delete').last);
     await t.pumpAndSettle();
     expect(g.calls.last.$1, 'delete_couple_event');
   });
@@ -478,11 +479,11 @@ void main() {
   testWidgets("my partner's event that includes me can be left", (t) async {
     final g = await _open(t, item: _item(createdBy: 'kofi'));
     await t.scrollUntilVisible(
-      find.text('Leave event'),
+      find.text('I can’t make it'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await t.tap(find.text('Leave event'));
+    await t.tap(find.text('I can’t make it'));
     await t.pumpAndSettle();
     expect(g.calls.single.$1, 'leave_couple_event');
   });
@@ -499,8 +500,8 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Delete event'), findsNothing);
-      expect(find.text('Leave event'), findsNothing);
+      expect(find.byKey(const ValueKey('event-delete')), findsNothing);
+      expect(find.text('I can’t make it'), findsNothing);
       await tapInReach(t, find.text('Skip this week'));
       await t.pumpAndSettle();
       await t.tap(find.widgetWithText(AppButton, 'Skip it'));
@@ -527,15 +528,15 @@ void main() {
     final exporter = _FakeExporter();
     await _open(t, item: _item(), exporter: exporter);
     await t.scrollUntilVisible(
-      find.text('Add to my calendar'),
+      find.text('Save to my phone’s calendar'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
     // The 200-point steps can stop with the button just past the sheet's
     // edge: bring it fully into view before tapping.
-    await t.ensureVisible(find.text('Add to my calendar'));
+    await t.ensureVisible(find.text('Save to my phone’s calendar'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Add to my calendar'));
+    await t.tap(find.text('Save to my phone’s calendar'));
     await t.pumpAndSettle();
     expect(exporter.added.single.title, 'Dinner');
   });
@@ -546,7 +547,7 @@ void main() {
       item: _item(createdBy: 'kofi', visibility: TogetherVisibility.busyOnly),
       exporter: _FakeExporter(),
     );
-    expect(find.text('Add to my calendar'), findsNothing);
+    expect(find.text('Save to my phone’s calendar'), findsNothing);
   });
 
   testWidgets('a free window opens as a suggestion for that time', (t) async {
@@ -762,12 +763,12 @@ void main() {
       );
       expect(vis.onSelectionChanged, isNull);
       await t.scrollUntilVisible(
-        find.text('Delete event'),
+        find.byKey(const ValueKey('event-delete')),
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Leave event'), findsOneWidget);
-      expect(find.text('Delete event'), findsOneWidget);
+      expect(find.text('I can’t make it'), findsOneWidget);
+      expect(find.byKey(const ValueKey('event-delete')), findsOneWidget);
     },
   );
 
@@ -776,7 +777,7 @@ void main() {
     (t) async {
       final g = await _open(t);
       final container = ProviderScope.containerOf(
-        t.element(find.text('New event')),
+        t.element(find.text('Add to the calendar')),
       );
       final args = (
         relationshipId: 'r1',
@@ -956,6 +957,8 @@ void main() {
       });
       final g = await _open(t, item: mine);
       g.handlers['propose_owner_handoff'] = (_) => null;
+      await t.ensureVisible(find.byKey(const Key('owner-picker')));
+      await t.pumpAndSettle();
       await t.tap(
         find.descendant(
           of: find.byKey(const Key('owner-picker')),
@@ -979,6 +982,12 @@ void main() {
       final g = await _open(t);
       g.handlers['propose_owner_handoff'] = (_) => throw Exception('offline');
       await t.enterText(find.byType(TextField).first, 'Book the plumber');
+      // Put the keyboard away first: a focused title scrolls itself back
+      // into view, taking the picker (now further down) off screen.
+      FocusManager.instance.primaryFocus?.unfocus();
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const Key('owner-picker')));
+      await t.pumpAndSettle();
       await t.tap(
         find.descendant(
           of: find.byKey(const Key('owner-picker')),
@@ -989,7 +998,7 @@ void main() {
       await t.tap(find.text('Save'));
       await t.pumpAndSettle();
       expect(g.calls.where((c) => c.$1 == 'create_couple_event'), hasLength(1));
-      expect(find.text('New event'), findsNothing);
+      expect(find.text('Add to the calendar'), findsNothing);
       expect(find.text("Added, but couldn't ask Kofi."), findsOneWidget);
     },
   );
@@ -1137,13 +1146,13 @@ void main() {
       item: _item(visibility: TogetherVisibility.private, who: const ['ama']),
     );
     await t.scrollUntilVisible(
-      find.text('Delete event'),
+      find.byKey(const ValueKey('event-delete')),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await t.ensureVisible(find.text('Delete event'));
+    await t.ensureVisible(find.byKey(const ValueKey('event-delete')));
     await t.pumpAndSettle();
-    await t.tap(find.text('Delete event'));
+    await t.tap(find.byKey(const ValueKey('event-delete')));
     await t.pumpAndSettle();
     expect(find.text('It will be removed for both of you.'), findsNothing);
     expect(find.text('It will be deleted.'), findsOneWidget);
@@ -1214,7 +1223,7 @@ void main() {
     await t.enterText(find.byType(TextField).first, 'Dinner');
     await t.tap(find.text('Save'));
     await t.pump();
-    Navigator.of(t.element(find.text('New event'))).pop();
+    Navigator.of(t.element(find.text('Add to the calendar'))).pop();
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
   });
@@ -1245,13 +1254,13 @@ void main() {
       await tapInReach(t, find.text('Just me'));
       await t.pumpAndSettle();
       await t.scrollUntilVisible(
-        find.text('Delete event'),
+        find.byKey(const ValueKey('event-delete')),
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      await t.ensureVisible(find.text('Delete event'));
+      await t.ensureVisible(find.byKey(const ValueKey('event-delete')));
       await t.pumpAndSettle();
-      await t.tap(find.text('Delete event'));
+      await t.tap(find.byKey(const ValueKey('event-delete')));
       await t.pumpAndSettle();
       expect(find.text('It will be removed for both of you.'), findsOneWidget);
     },

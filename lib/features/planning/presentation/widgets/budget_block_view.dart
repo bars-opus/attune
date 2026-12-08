@@ -25,6 +25,7 @@ import 'expenses_block_view.dart' show planningCommonCurrencies;
 import 'planning_block_picker.dart';
 import 'planning_rolling_amount.dart';
 import 'planning_spend_chart.dart';
+import 'planning_two_tabs.dart';
 
 /// How a budget names what it counts, in its Counts row.
 String planningBudgetSourceLabel(PlanningBlock source) => switch (source.type) {
@@ -310,51 +311,17 @@ class BudgetBlockView extends ConsumerWidget {
           if (menu != null) menu!,
         ]),
         const Gap(Spacing.sm),
-        _BudgetTabs(budget: progress, breakdown: breakdown),
+        PlanningTwoTabs(
+          tabs: const [
+            AppTabItem(label: 'Budget', icon: Icons.donut_large_rounded),
+            AppTabItem(label: 'Breakdown', icon: Icons.pie_chart_outline_rounded),
+          ],
+          first: progress,
+          second: breakdown,
+        ),
       ],
     );
   }
-}
-
-/// Budget | Breakdown, switched in place (the plan scrolls, so no pager).
-class _BudgetTabs extends StatefulWidget {
-  const _BudgetTabs({required this.budget, required this.breakdown});
-  final Widget budget;
-  final Widget breakdown;
-
-  @override
-  State<_BudgetTabs> createState() => _BudgetTabsState();
-}
-
-class _BudgetTabsState extends State<_BudgetTabs>
-    with SingleTickerProviderStateMixin {
-  late final _tabs = TabController(length: 2, vsync: this)
-    ..addListener(() {
-      if (mounted) setState(() {});
-    });
-
-  @override
-  void dispose() {
-    _tabs.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      SimpleTabs(
-        controller: _tabs,
-        scrollable: false,
-        tabs: const [
-          AppTabItem(label: 'Budget', icon: Icons.donut_large_rounded),
-          AppTabItem(label: 'Breakdown', icon: Icons.pie_chart_outline_rounded),
-        ],
-      ),
-      const Gap(Spacing.lg),
-      _tabs.index == 0 ? widget.budget : widget.breakdown,
-    ],
-  );
 }
 
 class _BudgetSheet extends StatefulWidget {

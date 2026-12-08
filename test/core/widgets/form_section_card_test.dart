@@ -83,4 +83,26 @@ void main() {
     expect(row.subtitle, 'A due date puts it on your calendar.');
     expect(row.showDivider, isFalse);
   });
+
+  testWidgets('headingBelow: only the hint, as plain text after the fields', (t) async {
+    await t.pumpWidget(_app(const FormSectionCard(
+      icon: Icons.event_rounded,
+      title: 'When',
+      hint: 'Pick the day.',
+      headingBelow: true,
+      children: [Text('Friday')],
+    )));
+    expect(t.getTopLeft(find.text('Pick the day.')).dy, greaterThan(t.getTopLeft(find.text('Friday')).dy));
+    expect(find.text('When'), findsNothing);
+    expect(find.byType(InfoRowWidget), findsNothing);
+    expect(find.byIcon(Icons.event_rounded), findsNothing);
+  });
+
+  testWidgets('by default the heading sits above the fields', (t) async {
+    await t.pumpWidget(_app(const FormSectionCard(
+      title: 'When',
+      children: [Text('Friday')],
+    )));
+    expect(t.getTopLeft(find.text('When')).dy, lessThan(t.getTopLeft(find.text('Friday')).dy));
+  });
 }

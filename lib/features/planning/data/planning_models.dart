@@ -469,6 +469,7 @@ class PlanningItem {
     this.wishGivenAt,
     this.claimedByMe = false,
     this.wishGotSelf = false,
+    this.topup = false,
     this.countsFor,
     this.splitPct,
     this.likedByMe = false,
@@ -504,7 +505,8 @@ class PlanningItem {
   /// date that completion was for (a bill's "Paid for December").
   /// The last month done: who ticked it ([by]), when, the due date it was
   /// for, and (an Expenses bill) who paid it ([paidBy], Round 6).
-  final ({String by, DateTime at, DateTime? dueDate, String? paidBy})? lastDone;
+  /// Bills v2: [amountMinor] is what that payment or top-up was.
+  final ({String by, DateTime at, DateTime? dueDate, String? paidBy, int? amountMinor})? lastDone;
 
   /// Expense line fields (integer minor units + ISO code).
   final int? amountMinor;
@@ -539,6 +541,10 @@ class PlanningItem {
   /// "I got it" (owner 2026-12-07): the wisher got it themselves; it reads
   /// as Given ([wishGivenAt] set) to both of you.
   final bool wishGotSelf;
+
+  /// Bills v2: a prepaid line (electricity units, data): no due date, never
+  /// paid off; each top-up goes into its history.
+  final bool topup;
 
   /// A habit mark (Round 5): the day it counts for.
   final DateTime? countsFor;
@@ -579,6 +585,7 @@ class PlanningItem {
                 at: DateTime.parse((j['last_done'] as Map)['at'] as String),
                 dueDate: _date((j['last_done'] as Map)['due_date']),
                 paidBy: (j['last_done'] as Map)['paid_by'] as String?,
+                amountMinor: ((j['last_done'] as Map)['amount_minor'] as num?)?.toInt(),
               )
             : null,
         amountMinor: (j['amount_minor'] as num?)?.toInt(),
@@ -597,6 +604,7 @@ class PlanningItem {
         wishGivenAt: _ts(j['wish_given_at']),
         claimedByMe: j['claimed_by_me'] == true,
         wishGotSelf: j['wish_got_self'] == true,
+        topup: j['topup'] == true,
         countsFor: _date(j['counts_for']),
         splitPct: (j['split_pct'] as num?)?.toInt(),
         likedByMe: j['liked_by_me'] == true,
@@ -611,7 +619,7 @@ class PlanningItem {
         votes: votes, createdAt: createdAt, createdBy: createdBy, details: details, askedBy: askedBy,
         askState: askState, askNote: askNote, cheeredBy: cheeredBy, lastDone: lastDone,
         url: url, linkPreview: linkPreview, wishOwner: wishOwner, wishGivenAt: wishGivenAt, claimedByMe: claimedByMe,
-        wishGotSelf: wishGotSelf,
+        wishGotSelf: wishGotSelf, topup: topup,
         countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched, matchedAt: matchedAt,
       );
 
@@ -623,7 +631,7 @@ class PlanningItem {
         votes: votes, createdAt: createdAt, createdBy: createdBy, details: details, askedBy: askedBy,
         askState: askState, askNote: askNote, cheeredBy: cheeredBy, lastDone: lastDone,
         url: url, linkPreview: linkPreview, wishOwner: wishOwner, wishGivenAt: wishGivenAt, claimedByMe: claimedByMe,
-        wishGotSelf: wishGotSelf,
+        wishGotSelf: wishGotSelf, topup: topup,
         countsFor: countsFor, splitPct: splitPct, likedByMe: likedByMe, matched: matched,
         matchedAt: matched ? matchedAt : null,
       );
@@ -650,6 +658,7 @@ class PlanningItem {
     DateTime? wishGivenAt,
     bool clearGiven = false,
     bool? wishGotSelf,
+    int? amountMinor,
   }) =>
       PlanningItem(
         id: id,
@@ -669,7 +678,7 @@ class PlanningItem {
         askNote: clearAsk ? null : (askNote ?? this.askNote),
         cheeredBy: cheeredBy ?? this.cheeredBy,
         lastDone: lastDone,
-        amountMinor: amountMinor,
+        amountMinor: amountMinor ?? this.amountMinor,
         currency: currency,
         paidBy: paidBy,
         splitShareMinor: splitShareMinor,
@@ -683,6 +692,7 @@ class PlanningItem {
         wishGivenAt: clearGiven ? null : (wishGivenAt ?? this.wishGivenAt),
         claimedByMe: claimedByMe ?? this.claimedByMe,
         wishGotSelf: wishGotSelf ?? this.wishGotSelf,
+        topup: topup,
         countsFor: countsFor,
         splitPct: splitPct,
         likedByMe: likedByMe,
@@ -851,6 +861,13 @@ class PlanningBlock {
       ];
 
   List<String> get photoPaths => [for (final p in (payload['paths'] as List? ?? const [])) p as String];
+
+  /// A video's details (Memories videos, 102700); null for a photo.
+  PlanningVideoMeta? videoMeta(String path) {
+    final v = payload['videos'];
+    if (!planningIsVideoPath(path) || v is! Map || v[path] is! Map) return null;
+    return PlanningVideoMeta.fromJson(Map<String, dynamic>.from(v[path] as Map));
+  }
 
   String? get linkUrl => payload['url'] as String?;
   String? get linkLabel => payload['label'] as String?;
@@ -1061,6 +1078,7 @@ class PlanningEntry {
     this.celebratedAt,
     this.celebrationSeen = true,
     this.purpose,
+    this.eventType,
   });
 
   final String id;
@@ -1091,6 +1109,10 @@ class PlanningEntry {
   /// never deleted, finished or copied from its menus.
   bool get isDateBank => purpose == 'date_ideas';
 
+  /// Events (20261214103000): the kind of day (wedding, birthday, …); null
+  /// outside Events.
+  final String? eventType;
+
   factory PlanningEntry.fromJson(Map<String, dynamic> j) => PlanningEntry(
         id: j['id'] as String,
         categoryId: j['category_id'] as String,
@@ -1106,6 +1128,7 @@ class PlanningEntry {
         celebratedAt: _ts(j['celebrated_at']),
         celebrationSeen: j['celebration_seen'] != false,
         purpose: j['purpose'] as String?,
+        eventType: j['event_type'] as String?,
       );
 }
 
@@ -1165,6 +1188,7 @@ class PlanningEntrySummary {
     this.pinned = false,
     this.hasNew = false,
     this.purpose,
+    this.eventType,
   });
 
   final String id;
@@ -1184,10 +1208,14 @@ class PlanningEntrySummary {
   final String? purpose;
   bool get isDateBank => purpose == 'date_ideas';
 
+  /// Events: the kind of day; null outside Events.
+  final String? eventType;
+
   PlanningEntrySummary copyWith({bool? pinned, bool? hasNew}) => PlanningEntrySummary(
         id: id, title: title, status: status, lastActivityAt: lastActivityAt, dateStart: dateStart,
         dateEnd: dateEnd, checklistDone: checklistDone, checklistTotal: checklistTotal,
         pinned: pinned ?? this.pinned, hasNew: hasNew ?? this.hasNew, purpose: purpose,
+        eventType: eventType,
       );
 
   factory PlanningEntrySummary.fromJson(Map<String, dynamic> j) => PlanningEntrySummary(
@@ -1202,6 +1230,7 @@ class PlanningEntrySummary {
         pinned: (j['pinned'] as bool?) ?? false,
         hasNew: (j['has_new'] as bool?) ?? false,
         purpose: j['purpose'] as String?,
+        eventType: j['event_type'] as String?,
       );
 }
 
@@ -1234,6 +1263,7 @@ class PlanningDateLogRow {
     this.dateEnd,
     this.placeName,
     this.loved,
+    this.photoPath,
   });
 
   final String entryId;
@@ -1246,6 +1276,9 @@ class PlanningDateLogRow {
   /// The plan's "What we loved" text, without its heading.
   final String? loved;
 
+  /// Date nights v2: the plan's first photo (a storage path), if any.
+  final String? photoPath;
+
   factory PlanningDateLogRow.fromJson(Map<String, dynamic> j) => PlanningDateLogRow(
         entryId: j['entry_id'] as String,
         title: j['title'] as String,
@@ -1254,6 +1287,7 @@ class PlanningDateLogRow {
         dateEnd: _date(j['date_end']),
         placeName: j['place_name'] as String?,
         loved: j['loved'] as String?,
+        photoPath: j['photo_path'] as String?,
       );
 }
 
@@ -1326,6 +1360,7 @@ class PlanningCalendarEntry {
     required this.date,
     required this.title,
     required this.isComplete,
+    this.categoryKey,
   });
 
   final PlanningCalendarKind kind;
@@ -1335,6 +1370,10 @@ class PlanningCalendarEntry {
   final String title;
   final bool isComplete;
 
+  /// The plan's category seed key (102800): a date night is `date_nights`.
+  final String? categoryKey;
+
+
   factory PlanningCalendarEntry.fromJson(Map<String, dynamic> j) => PlanningCalendarEntry(
         kind: j['entry_kind'] == 'date' ? PlanningCalendarKind.date : PlanningCalendarKind.item,
         entryId: j['entry_id'] as String,
@@ -1342,6 +1381,7 @@ class PlanningCalendarEntry {
         date: DateTime.parse(j['entry_date'] as String),
         title: j['title'] as String,
         isComplete: (j['is_complete'] as bool?) ?? false,
+        categoryKey: j['category_key'] as String?,
       );
 }
 
@@ -1614,3 +1654,57 @@ class PlanningTodos {
 /// starts with it): it stays last when blocks are added (owner 2026-12-06).
 bool planningIsWhyLine(PlanningBlock b) =>
     b.type == PlanningBlockType.text && (b.plainText ?? '').trimLeft().startsWith('Why this matters to us');
+
+/// Memories videos (102700): a photo block lists a video's .mp4; its JPEG
+/// poster sits beside it at the same name.
+bool planningIsVideoPath(String path) => path.endsWith('.mp4');
+
+/// What to show for [path] where a picture goes: a video's poster, else the photo.
+String planningPosterPath(String path) =>
+    planningIsVideoPath(path) ? '${path.substring(0, path.length - 4)}.jpg' : path;
+
+class PlanningVideoMeta {
+  const PlanningVideoMeta({required this.durationMs, required this.width, required this.height});
+  final int durationMs;
+  final int width;
+  final int height;
+
+  factory PlanningVideoMeta.fromJson(Map<String, dynamic> j) => PlanningVideoMeta(
+        durationMs: (j['duration_ms'] as num?)?.toInt() ?? 0,
+        width: (j['width'] as num?)?.toInt() ?? 0,
+        height: (j['height'] as num?)?.toInt() ?? 0,
+      );
+}
+
+/// A date night (its Where) or a trip (its Destination) with a placed
+/// Place block (102800), for the couple map.
+class PlanningMapPlace {
+  const PlanningMapPlace({
+    required this.entryId,
+    required this.title,
+    required this.dateStart,
+    required this.lat,
+    required this.lng,
+    required this.placeName,
+    required this.categoryKey,
+  });
+  final String entryId;
+  final String title;
+  final DateTime? dateStart;
+  final double lat;
+  final double lng;
+  final String? placeName;
+
+  /// `date_nights` or `trips`.
+  final String categoryKey;
+
+  factory PlanningMapPlace.fromJson(Map<String, dynamic> j) => PlanningMapPlace(
+        entryId: j['entry_id'] as String,
+        title: j['title'] as String? ?? '',
+        dateStart: j['date_start'] == null ? null : DateTime.parse(j['date_start'] as String),
+        lat: (j['lat'] as num).toDouble(),
+        lng: (j['lng'] as num).toDouble(),
+        placeName: j['place_name'] as String?,
+        categoryKey: j['category_key'] as String? ?? 'date_nights',
+      );
+}

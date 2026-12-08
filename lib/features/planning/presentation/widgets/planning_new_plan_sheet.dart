@@ -5,7 +5,8 @@
 //   2. The template's question (docs/superpowers/specs/
 //      2026-12-06-plan-starter-questions-design.md), when it has one.
 //   3. Goals only: the detail for the kind chosen (an amount, a number,
-//      times a week).
+//      times a week). Trips: where. Events: when's the day (owner
+//      2026-12-08), after "What are you celebrating?".
 //
 // The header's button says Next until the last page, then Create. Back and
 // Skip sit under the question; Skip makes the plan from the template as it
@@ -32,21 +33,33 @@ import 'package:gap/gap.dart';
 
 import '../../data/planning_models.dart';
 import '../../domain/code_point_limit.dart';
+import '../../domain/date_idea_library.dart';
+import '../../domain/planning_event_type.dart';
 import '../../domain/planning_money.dart';
 import '../../domain/planning_starter_questions.dart';
 import '../planning_ui.dart';
 import 'planning_block_picker.dart';
+import 'planning_event_type_grid.dart';
 import 'place_block_view.dart' show showPlanningPlacePicker;
 import 'progress_block_view.dart' show planningGoalKinds;
 
 /// What the sheet resolves to; null when dismissed.
+/// [idea]: a library date idea picked from the title's suggestions (Date
+/// nights); its description and things to do go into the plan.
 typedef PlanningNewPlanDraft =
-    ({String title, bool useTemplate, Map<String, dynamic>? answers});
+    ({
+      String title,
+      bool useTemplate,
+      Map<String, dynamic>? answers,
+      DateIdea? idea,
+    });
 
 Future<PlanningNewPlanDraft?> showPlanningNewPlanSheet(
   BuildContext context, {
   required String? templateKey,
   required String currency,
+  bool dateIdeas = false,
+  VoidCallback? onBrowseIdeas,
 }) {
   // Not disposed here: the sheet may still be animating away, attached to
   // it, when the result arrives. It holds no resources of its own.
@@ -63,6 +76,8 @@ Future<PlanningNewPlanDraft?> showPlanningNewPlanSheet(
       templateKey: templateKey,
       currency: currency,
       sheetController: sheet,
+      dateIdeas: dateIdeas,
+      onBrowseIdeas: onBrowseIdeas,
     ),
   );
 }
@@ -73,7 +88,15 @@ class PlanningNewPlanSheet extends StatefulWidget {
     required this.templateKey,
     required this.currency,
     required this.sheetController,
+    this.dateIdeas = false,
+    this.onBrowseIdeas,
   });
+
+  /// Date nights (owner 2026-12-07): the title suggests library ideas.
+  final bool dateIdeas;
+
+  /// "Need an idea? Browse ideas": the sheet closes, then this runs.
+  final VoidCallback? onBrowseIdeas;
 
   /// Picks the question (none for a category without one).
   final String? templateKey;
@@ -137,8 +160,15 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
   DateTimeRange? _range;
   bool _notYet = false;
 
+  /// Events: the kind of day (its day is [_date]).
+  PlanningEventType? _eventType;
+
   /// Where a trip goes (Trips' third page), when they've picked it.
   PlanningPlace? _place;
+
+  /// The library idea picked from the title's suggestions; cleared when
+  /// the title no longer is its name.
+  DateIdea? _idea;
 
   @override
   void dispose() {
@@ -165,8 +195,13 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
   bool get _asksWhere =>
       _question is DatesQuestion && planningAsksWhere(widget.templateKey);
 
+  /// Events' third page: when's the day.
+  bool get _asksWhen => _question is EventQuestion;
+
   int get _lastPage =>
-      !_asks ? 0 : (_question is GoalQuestion || _asksWhere ? 2 : 1);
+      !_asks
+          ? 0
+          : (_question is GoalQuestion || _asksWhere || _asksWhen ? 2 : 1);
 
   bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
 
@@ -217,6 +252,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
         title: _title.text.trim(),
         useTemplate: _useTemplate,
         answers: _asks ? answers : null,
+        idea: _useTemplate ? _idea : null,
       ));
 
   /// The header's Next / Create.
@@ -244,6 +280,11 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
           case DateQuestion():
             if (_date == null) return setState(() => _triedChoice = true);
             _pop(planningDateAnswer(_date!));
+          case EventQuestion():
+            if (_eventType == null) {
+              return setState(() => _triedChoice = true);
+            }
+            _go(2);
           case TimesAWeekQuestion():
             _pop(planningTimesAWeekAnswer(_perWeek));
           case BudgetQuestion():
@@ -253,6 +294,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
         }
       default:
         if (_asksWhere) return _pop(_tripAnswer(withPlace: true));
+        // Not sure of the day yet: made without it.
+        if (_asksWhen) return _pop(planningEventAnswer(_eventType!.key, _date));
         _pop(
           planningGoalAnswer(
             _kind!,
@@ -379,6 +422,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
       if (_asks) _questionPage(context),
       if (_asks && _hasDetail) _detailPage(context),
       if (_asks && _asksWhere) _wherePage(context),
+      if (_asks && _asksWhen) _whenPage(context),
     ];
     // The sheet's height is set through its scroll controller, which needs
     // exactly one scroll view of its own: this one, exactly as tall as the
@@ -392,7 +436,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   BottomSheetHeader(
-                    title: 'New plan',
+                    // No title (owner 2026-12-07): the field says it.
+                    title: '',
                     actionLabel: _page < _lastPage ? 'Next' : 'Create',
                     onPressed: _next,
                   ),
@@ -463,7 +508,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
         dictation: true,
         autofocus: true,
         label: 'Title',
-        hintText: 'Lisbon in May',
+        hintText:
+            widget.templateKey == 'events' ? "Ama's 30th" : 'Lisbon in May',
         labelColor: Theme.of(
           context,
         ).colorScheme.onSurface.withValues(alpha: 0.6),
@@ -475,9 +521,17 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
         inputFormatters: [CodePointLengthFormatter(120)],
         buildCounter: codePointCounter(_title, 120),
         textCapitalization: TextCapitalization.sentences,
-        onChanged: (_) => setState(() {}),
+        onChanged:
+            (_) => setState(() {
+              final idea = _idea;
+              if (idea != null &&
+                  dateIdeaNameKey(_title.text) != dateIdeaNameKey(idea.title)) {
+                _idea = null;
+              }
+            }),
         onFieldSubmitted: (_) => _next(),
       ),
+      if (widget.dateIdeas) ..._ideaHelp(context),
       const Gap(Spacing.sm),
       SegmentedButton<bool>(
         segments: const [
@@ -498,6 +552,80 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
       const Gap(Spacing.md),
     ],
   );
+
+  /// Date nights: library ideas matching the title, and a way to browse
+  /// them all (owner 2026-12-07).
+  List<Widget> _ideaHelp(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final picked = _idea;
+    final ideas = picked == null ? dateIdeaSuggestions(_title.text) : const <DateIdea>[];
+    return [
+      if (picked != null) ...[
+        const Gap(Spacing.xs),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            "We'll add what ${picked.title.toLowerCase()} is about and things to try to the plan.",
+            key: const ValueKey('new-plan-idea-picked'),
+            style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+      ] else if (ideas.isNotEmpty) ...[
+        const Gap(Spacing.sm),
+        CardInkWell(
+          key: const ValueKey('new-plan-idea-suggestions'),
+          elevation: 0,
+          semanticContainer: false,
+          margin: EdgeInsets.zero,
+          padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.sm),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final (i, idea) in ideas.indexed)
+                InfoRowWidget(
+                  key: ValueKey('new-plan-idea-${idea.key}'),
+                  icon: idea.section.icon,
+                  showAvatar: false,
+                  iconSize: 20,
+                  iconColor: planningTextTone(idea.section.color, theme.brightness),
+                  title: idea.title,
+                  subtitle: idea.section.label,
+                  showDivider: i < ideas.length - 1,
+                  disableTrailing: true,
+                  onTap: () => _pickIdea(idea),
+                ),
+            ],
+          ),
+        ),
+      ],
+      if (widget.onBrowseIdeas != null)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: const ValueKey('new-plan-browse-ideas'),
+            icon: const Icon(Icons.lightbulb_outline_rounded),
+            label: const Text('Need an idea? Browse ideas'),
+            onPressed: _browseIdeas,
+          ),
+        ),
+    ];
+  }
+
+  void _pickIdea(DateIdea idea) {
+    _title.text = idea.title;
+    _title.selection = TextSelection.collapsed(offset: idea.title.length);
+    setState(() {
+      _idea = idea;
+      _triedTitle = false;
+    });
+  }
+
+  void _browseIdeas() {
+    final browse = widget.onBrowseIdeas!;
+    popPlanningSheet<PlanningNewPlanDraft>(context);
+    browse();
+  }
 
   Widget _questionPage(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -562,6 +690,16 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
               onTap: _pickDate,
             ),
           ]),
+        ],
+        EventQuestion() => [
+          PlanningEventTypeGrid(
+            selected: _eventType,
+            onSelected:
+                (t) => setState(() {
+                  _eventType = t;
+                  _triedChoice = false;
+                }),
+          ),
         ],
         TimesAWeekQuestion() => [_timesAWeek(scheme)],
         BudgetQuestion() => [
@@ -672,6 +810,41 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
     );
   }
 
+  /// Events' third page: the day, when they know it. Optional: Create
+  /// without it makes the event with no date yet.
+  Widget _whenPage(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final type = _eventType;
+    return _questionFrame(
+      context,
+      prompt: type?.whenPrompt ?? "When's the day?",
+      children: [
+        _choices(scheme, [
+          (
+            option: PlanningLinkOption(
+              id: 'day',
+              title: 'The day',
+              subtitle:
+                  _date == null ? 'Pick the date' : MyDateFormat.toDate(_date!),
+              icon: type?.icon ?? Icons.event_rounded,
+            ),
+            selected: _date != null,
+            onTap: _pickDate,
+          ),
+        ]),
+        const Gap(Spacing.sm),
+        Text(
+          'Not sure yet? Create it now and add the day later.',
+          key: const ValueKey('new-plan-when-later'),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+
   Future<void> _pickPlace() async {
     FocusScope.of(context).unfocus();
     final p = await showPlanningPlacePicker(
@@ -762,10 +935,13 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
                 label: 'Skip',
                 variant: ButtonVariant.outline,
                 // On where they're going, Skip keeps the dates given.
+                // On when's the day, Skip keeps the kind chosen.
                 onPressed:
                     () => _pop(
                       _asksWhere && _page == 2
                           ? _tripAnswer(withPlace: false)
+                          : _asksWhen && _page == 2
+                          ? planningEventAnswer(_eventType!.key, null)
                           : null,
                     ),
               ),

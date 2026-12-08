@@ -44,7 +44,7 @@ INSERT INTO public.pulse_private_scores (user_id, relationship_id, week_ending, 
 -- Planning personalised starters: the per-couple offers ledger goes with the
 -- relationship (FK cascade), so it is never a deletion leak.
 INSERT INTO public.planning_starter_offers (relationship_id, seed_key)
-VALUES (pg_temp.r(1), 'wedding'), (pg_temp.r(2), 'wedding');
+VALUES (pg_temp.r(1), 'events'), (pg_temp.r(2), 'events');
 INSERT INTO public.message_media_upload_intents (relationship_id, requester_id, storage_key, media_type, mime_type, expires_at)
 VALUES (pg_temp.r(1), pg_temp.u(1), 'chat-media/9e-intent.jpg', 'image', 'image/jpeg', now());
 INSERT INTO storage.objects (bucket_id, name) VALUES

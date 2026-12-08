@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -9,6 +10,9 @@ abstract class PlanningMediaGateway {
   /// Uploads a prepared JPEG to the private planning-media bucket. Storage
   /// policies admit only the couple's own `{relationship}/{entry}/` folder.
   Future<void> uploadJpeg(String path, Uint8List bytes);
+
+  /// Uploads a compressed MP4 (Memories videos, 102700) to the same folder.
+  Future<void> uploadVideo(String path, File file);
 
   /// A short-lived URL for showing a stored photo.
   Future<String> signedUrl(String path);
@@ -25,6 +29,23 @@ abstract class PlanningMediaGateway {
   /// adds it to the photo block. Returns the saved block's JSON; throws
   /// [PlanningPhotoLinkFailed] when no picture could be added.
   Future<Map<String, dynamic>> addPhotoFromLink(String blockId, String url);
+}
+
+/// A video ready to add (Memories videos, 102700): compressed MP4 on the
+/// phone, its poster already a JPEG (EXIF stripped), and its details.
+class PlanningPreparedVideo {
+  const PlanningPreparedVideo({
+    required this.file,
+    required this.poster,
+    required this.durationMs,
+    required this.width,
+    required this.height,
+  });
+  final File file;
+  final Uint8List poster;
+  final int durationMs;
+  final int width;
+  final int height;
 }
 
 /// Why a photo from a link wasn't added: `limit_reached` (10 already),
@@ -53,6 +74,13 @@ class SupabasePlanningMediaGateway implements PlanningMediaGateway {
       .from(bucket)
       .uploadBinary(path, bytes, fileOptions: const FileOptions(contentType: 'image/jpeg', upsert: false))
       .timeout(const Duration(seconds: 60));
+
+  @override
+  Future<void> uploadVideo(String path, File file) => _supabase.storage
+      .from(bucket)
+      .upload(path, file, fileOptions: const FileOptions(contentType: 'video/mp4', upsert: false))
+      // Up to 25 MB on a phone connection.
+      .timeout(const Duration(minutes: 5));
 
   @override
   Future<String> signedUrl(String path) => _supabase.storage

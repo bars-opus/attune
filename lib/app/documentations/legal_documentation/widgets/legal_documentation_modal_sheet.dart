@@ -28,7 +28,8 @@ class LegalDocumentationModalSheet extends StatelessWidget {
         // mainAxisSize: MainAxisSize.min,
         children: [
           // Header with close button
-          if (!showButtons) AppTextButton(),
+          // Reading only: the round close on the left (owner 2026-12-07).
+          if (!showButtons) const BottomSheetHeader(title: ''),
           Gap(Spacing.xxl.h + 20.h),
           Icon(
             document.icon,

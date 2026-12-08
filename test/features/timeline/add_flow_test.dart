@@ -9,10 +9,11 @@ void main() {
 
   test('what can be added depends on the day', () {
     expect(addChoicesFor(null, now: now), AddChoice.values.toSet());
-    expect(addChoicesFor(DateTime(2026, 11, 8), now: now), AddChoice.values.toSet());
+    // A plan isn't tied to one day (owner 2026-12-08): only from the + button.
+    expect(addChoicesFor(DateTime(2026, 11, 8), now: now), {AddChoice.event, AddChoice.moment, AddChoice.reminder});
     // A day gone: remember it or set a reminder, not plan it.
     expect(addChoicesFor(DateTime(2026, 11, 1), now: now), {AddChoice.moment, AddChoice.reminder});
-    // A day ahead: plan it or be reminded, not log a moment yet.
+    // A day ahead: put it on the calendar or be reminded, not log a moment yet.
     expect(addChoicesFor(DateTime(2026, 11, 20), now: now), {AddChoice.event, AddChoice.reminder});
   });
 
@@ -36,9 +37,14 @@ void main() {
     await t.pumpAndSettle();
   }
 
-  testWidgets('from the + button: all three, each with its own icon', (t) async {
+  // Four clear ways in (owner 2026-12-08): a time on the calendar, a plan in
+  // Planning, a moment, a reminder. No "Plan something" any more.
+  testWidgets('from the + button: all four, each with its own icon', (t) async {
     await open(t);
-    expect(find.text('Plan something together'), findsOneWidget);
+    expect(find.text('Plan something together'), findsNothing);
+    expect(find.text('Add to the calendar'), findsOneWidget);
+    expect(find.text('Start a plan'), findsOneWidget);
+    expect(find.byIcon(Icons.checklist_rounded), findsOneWidget);
     expect(find.text('Log a moment'), findsOneWidget);
     expect(find.text('Add a reminder'), findsOneWidget);
     expect(find.byIcon(Icons.event_rounded), findsOneWidget);
@@ -52,6 +58,7 @@ void main() {
     await open(t, day: date);
     expect(find.text('Add to ${MyDateFormat.toDate(date)}'), findsOneWidget);
     expect(find.text('Log a moment'), findsNothing);
-    expect(find.text('Plan something together'), findsOneWidget);
+    expect(find.text('Add to the calendar'), findsOneWidget);
+    expect(find.text('Start a plan'), findsNothing);
   });
 }

@@ -5,6 +5,7 @@ import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/couple_map/presentation/providers/story_places_providers.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
+import 'package:attune/features/couple_map/domain/couple_map_scene.dart';
 import 'package:attune/features/couple_map/presentation/providers/couple_map_providers.dart';
 import 'package:attune/features/couple_map/presentation/screens/couple_map_tab.dart';
 import 'package:attune/features/location/data/presence_sampler.dart';
@@ -68,6 +69,10 @@ class TabHarness {
     'list_story_places': (_) => places,
   });
   final local = MemoryCoupleMapLocalStore();
+
+  /// Date nights with a Where (owner 2026-12-07), and the plans opened.
+  List<PlanScenePin> plans = const [];
+  final openedPlans = <(String, String)>[];
   final reads = FakeStoryReadGateway();
 
   /// Re-pumps after changing a field (theme, motion) on the same harness.
@@ -112,6 +117,10 @@ class TabHarness {
         ),
       ),
       storyReadGatewayProvider.overrideWithValue(reads),
+      coupleMapPlansProvider.overrideWith((ref, rel) async => plans),
+      coupleMapOpenPlanProvider.overrideWithValue(
+        (_, rel, id) => openedPlans.add((rel, id)),
+      ),
     ],
     child: ScreenUtilInit(
       designSize: const Size(390, 844),

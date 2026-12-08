@@ -14,6 +14,7 @@ import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/ui/motion/settle_in.dart';
 import 'package:attune/core/widgets/info_pill.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,10 +37,15 @@ import '../widgets/goal_reached_card.dart';
 import '../widgets/progress_block_view.dart';
 import '../widgets/date_block_view.dart';
 import '../widgets/expenses_block_view.dart';
+import '../../domain/planning_bills.dart';
 import '../../domain/expense_view.dart';
 import '../widgets/link_block_view.dart';
 import '../widgets/photo_block_view.dart';
+import '../widgets/date_idea_library_view.dart' show DateIdeaSearchField, planningIdeaSearchProvider;
 import '../widgets/trip_cover_hero.dart';
+import '../widgets/date_night_hero.dart';
+import '../widgets/planning_event_cover.dart';
+import '../../domain/planning_countdown.dart';
 import '../widgets/place_block_view.dart';
 import '../widgets/table_block_view.dart';
 import '../widgets/pick_list_block_view.dart';
@@ -590,6 +596,10 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.checklist,
     PlanningBlockType.expenses,
     PlanningBlockType.budget,
+    // As a checklist (owner 2026-12-07).
+    PlanningBlockType.pickList,
+    // A date night's Memories, and every photo block with it (owner 2026-12-07).
+    PlanningBlockType.photo,
   };
 
   /// Whether [b] places its own options menu, so its body takes the full width.
@@ -657,8 +667,25 @@ class _EntryBody extends ConsumerWidget {
       final d? => planningTripCover(d, templateKey: _templateKey(ref, d.entry)),
       null => null,
     };
-    final categoryTitle =
-        titleId == null || titleName == null ? null : PlanningCategoryTitle(categoryId: titleId, name: titleName);
+    // Every Events plan opens on its painted cover (owner 2026-12-08).
+    final eventCover = switch (async.valueOrNull) {
+      final d? => planningHasEventCover(d, templateKey: _templateKey(ref, d.entry)),
+      null => false,
+    };
+    final hasCover = cover != null || eventCover;
+    // Every date opens on its hero: the idea's icon, its name (owner
+    // 2026-12-08); no category name by back.
+    final dateHero = switch (async.valueOrNull) {
+      final d? => planningHasDateHero(d, templateKey: _templateKey(ref, d.entry)),
+      null => false,
+    };
+    final ideaSearching = ref.watch(planningIdeaSearchProvider(entryId)) != null;
+    // The ideas page (Browse ideas) carries no category name (owner 2026-12-07).
+    final ideasPage = (async.valueOrNull?.entry.isDateBank ?? false) && ref.watch(planningWorkspaceR7OnProvider);
+    // Nor an event's cover: the cover says it (owner 2026-12-08).
+    final categoryTitle = ideasPage || eventCover || dateHero || titleId == null || titleName == null
+        ? null
+        : PlanningCategoryTitle(categoryId: titleId, name: titleName);
     // Tapping the page away from text, buttons and blocks hides the
     // keyboard (and so saves the text, which saves when it loses focus).
     return GestureDetector(
@@ -666,21 +693,35 @@ class _EntryBody extends ConsumerWidget {
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
         // Over a cover the page starts at the very top, behind the bar.
-        extendBodyBehindAppBar: cover != null,
+        // A date's page runs up behind the bar too, so its hearts can rise
+        // into it (owner 2026-12-08).
+        extendBodyBehindAppBar: hasCover || dateHero,
         // Over a cover: see-through with a white title and clock until the
         // sheet scrolls up to it, then solid (owner 2026-12-07).
         appBar: TripCoverAppBar(
           scroll: doc.scroll,
-          enabled: cover != null,
+          enabled: hasCover || dateHero,
+          // A date's bar turns solid as soon as the page scrolls under it.
+          coverHeight: eventCover
+              ? eventCoverHeight
+              : dateHero
+              ? (c) => MediaQuery.paddingOf(c).top + kToolbarHeight + tripCoverSheetRadius + 1
+              : tripCoverHeight,
           builder: (overCover) => CircleAppBar(
           centerTitle: false,
+          // Searching the Date ideas bank, the bar is the field (as the
+          // personal journal): back and the circles step aside.
+          automaticallyImplyLeading: !ideaSearching,
           // Transparent, like the category's screen; solid once a cover's
           // sheet has scrolled under it.
           backgroundColor:
-              cover != null && !overCover ? Theme.of(context).colorScheme.neutral : Colors.transparent,
+              (hasCover || dateHero) && !overCover ? Theme.of(context).colorScheme.neutral : Colors.transparent,
+          // White clock and title only over a painted or photo cover.
           systemOverlayStyle:
-              overCover ? SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent) : null,
-          title: !overCover || categoryTitle == null
+              overCover && hasCover ? SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent) : null,
+          title: ideaSearching
+              ? DateIdeaSearchField(entryId: entryId)
+              : !overCover || !hasCover || categoryTitle == null
               ? categoryTitle
               : Theme(
                   data: Theme.of(context).copyWith(
@@ -688,7 +729,16 @@ class _EntryBody extends ConsumerWidget {
                   ),
                   child: categoryTitle,
                 ),
-          actions: [
+          actions: ideaSearching ? null : [
+            if (async.valueOrNull case final d?)
+              if (d.entry.isDateBank && ref.watch(planningWorkspaceR7OnProvider) && !d.entry.isTemplate)
+                // Search the ideas, beside the menu (owner 2026-12-07).
+                CircleIconButton(
+                  key: const ValueKey('date-idea-search-open'),
+                  icon: Icons.search_rounded,
+                  tooltip: 'Search ideas',
+                  onPressed: () => ref.read(planningIdeaSearchProvider(entryId).notifier).state = '',
+                ),
             if (async.valueOrNull case final d?)
               if (d.entry.isDateBank && ref.watch(planningWorkspaceR7OnProvider) case final bank)
               GlassMenuButton<_EntryMenu>(
@@ -750,14 +800,42 @@ class _EntryBody extends ConsumerWidget {
                   return RefreshIndicator(
                     // Over a cover the list starts behind the bar: the
                     // spinner comes down below it.
-                    edgeOffset: cover != null ? MediaQuery.paddingOf(context).top : 0.0,
+                    edgeOffset: hasCover || dateHero ? MediaQuery.paddingOf(context).top : 0.0,
                     onRefresh: () => ref.refresh(planningEntryProvider(_args).future),
                     child: ReorderableListView.builder(
                       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
                       scrollController: doc.scroll,
                       buildDefaultDragHandles: false,
                       padding: AppContentWidth.padded(context, Spacing.horizontalMd),
-                      header: cover != null
+                      header: dateHero
+                          // Date nights: the hero, then the pills, centred.
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                DateNightHero(
+                                  args: _args,
+                                  detail: d,
+                                  pills: _Hero(detail: d, args: _args, showTitle: false, centered: true),
+                                ),
+                                GoalReachedHost(args: _args),
+                              ],
+                            )
+                          : eventCover
+                          // Events: the painted cover, the name and kind on
+                          // it, the pills on its sheet (owner 2026-12-08).
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                PlanningEventCover(
+                                  args: _args,
+                                  entry: d.entry,
+                                  scroll: doc.scroll,
+                                  sheet: _Hero(detail: d, args: _args, showTitle: false),
+                                ),
+                                GoalReachedHost(args: _args),
+                              ],
+                            )
+                          : cover != null
                           // Trips: the cover, then the title and pills on its
                           // curved sheet (owner 2026-12-07).
                           ? Column(
@@ -803,13 +881,21 @@ class _EntryBody extends ConsumerWidget {
                       itemBuilder: (context, i) {
                         final b = d.blocks[i];
                         // The cover's photos are in the hero above: not twice.
-                        if (b.id == cover?.block?.id) {
+                        // A countdown's When is shown and set in the
+                        // countdown (owner 2026-12-07): not twice either.
+                        if (b.id == cover?.block?.id ||
+                            (ref.watch(planningWorkspaceR7OnProvider) &&
+                                planningCountdownMergedDateIds(d).contains(b.id))) {
                           return KeyedSubtree(key: ValueKey('block-${b.id}'), child: const SizedBox.shrink());
                         }
                         final name = b.title ?? planningBlockLabel(b.type);
                         final ctl = ref.read(planningEntryProvider(_args).notifier);
                         final r5On = ref.watch(planningWorkspaceR5OnProvider);
-                        final expenseView = b.type == PlanningBlockType.expenses ? ref.watch(planningExpenseViewProvider(b.id)) : null;
+                        // Its order as in effect (Bills v2: due order for a block with bills).
+                        final billsV2 = ref.watch(planningBillsV2OnProvider);
+                        final expenseView = b.type == PlanningBlockType.expenses
+                            ? planningExpenseViewFor(ref.watch(planningExpenseViewProvider(b.id)), b, billsV2: billsV2)
+                            : null;
                         final menu = GlassMenuButton<Object>(
                           tooltip: 'Options for $name',
                           onSelected:
@@ -848,7 +934,8 @@ class _EntryBody extends ConsumerWidget {
                                   const GlassMenuItem(value: _BlockMenu.down, label: 'Move down'),
                                 const GlassMenuItem(value: _BlockMenu.delete, label: 'Delete', destructive: true),
                                 if (expenseView != null) ...[
-                                  for (final (n, (sort, label)) in const [
+                                  for (final (n, (sort, label)) in [
+                                    if (billsV2 && planningBlockHasBills(b)) (PlanningExpenseSort.due, 'Due soonest'),
                                     (PlanningExpenseSort.added, 'Order added'),
                                     (PlanningExpenseSort.lowest, 'Lowest to highest'),
                                     (PlanningExpenseSort.highest, 'Highest to lowest'),
@@ -941,7 +1028,13 @@ class _EntryBody extends ConsumerWidget {
                                 // Insert goes after the block last tapped.
                                 onPointerDown: (_) => doc.select(b.id),
                                 // Keyed so a pill under the title can bring it into view.
-                                child: KeyedSubtree(key: doc.keyForBlock(b.id), child: _withPaceAbove(d, b, CardInkWell(
+                                child: KeyedSubtree(key: doc.keyForBlock(b.id), child: _withPaceAbove(d, b, planningBankDrawsOwnCards(ref, d, b)
+                                  // The ideas bank draws its own two cards (owner 2026-12-07).
+                                  ? Padding(
+                                      padding: const EdgeInsets.only(bottom: Spacing.smMd),
+                                      child: _blockBody(d, b, menu: menu),
+                                    )
+                                  : CardInkWell(
                                   // Flat, as the whole workspace (owner 2026-12-06).
                                   elevation: 0,
                                   margin: const EdgeInsets.only(bottom: Spacing.smMd),
@@ -1013,9 +1106,15 @@ class _PillIn extends StatelessWidget {
 }
 
 class _Hero extends ConsumerWidget {
-  const _Hero({required this.detail, required this.args});
+  const _Hero({required this.detail, required this.args, this.showTitle = true, this.centered = false});
   final PlanningEntryDetail detail;
   final PlanningEntryArgs args;
+
+  /// False under a cover or a date's hero, which carry the name itself.
+  final bool showTitle;
+
+  /// Under a date's hero: the pills centred (owner 2026-12-08).
+  final bool centered;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1033,72 +1132,7 @@ class _Hero extends ConsumerWidget {
     final reduce = MediaQuery.disableAnimationsOf(context);
     final outbox = ref.watch(planningOutboxProvider);
     final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(top: Spacing.sm, bottom: Spacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (detail.entry.isTemplate)
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.only(bottom: Spacing.smMd),
-              padding: Spacing.allSm,
-              decoration: BoxDecoration(color: scheme.tertiaryContainer, borderRadius: BorderRadiusTokens.smAll),
-              child: Text('Template. New plans start from this.', style: TextStyle(color: scheme.onTertiaryContainer)),
-            ),
-          _TitleField(entry: detail.entry, args: args),
-          const Gap(Spacing.sm),
-          if (detail.entry.split case final split?) _SplitCard(detail: detail, split: split, args: args),
-          // The plan's facts as soft pills (owner 2026-12-06, after the
-          // "Coffee catch up" reference). No countdown pill: the countdown
-          // block sits first, just under it.
-          Wrap(
-            spacing: Spacing.sm,
-            runSpacing: Spacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (date != null)
-                // Each pill fades and rises in, one after another (owner
-                // 2026-12-06); keyed, so it plays once, and a pill that
-                // shows later (sync) comes in the same way.
-                _PillIn(
-                  key: const ValueKey('pill-in-date'),
-                  order: 0,
-                  child: InfoPill(
-                  icon: Icons.event_rounded,
-                  label: formatPlanningRange(date.dateStart, date.dateEnd),
-                  // Each pill takes you to its block (owner 2026-12-06).
-                  onTap: doc == null ? null : () => doc.revealBlock(date.id, reduceMotion: reduce),
-                  tapHint: 'Show the date',
-                ),
-                ),
-              if (items.isNotEmpty)
-                _PillIn(
-                  key: const ValueKey('pill-in-checklist'),
-                  order: 1,
-                  child: InfoPill(
-                  // A ring for the share done, as the Today widget's; it
-                  // sweeps up to it, and glides when a tick changes it.
-                  leading: SizedBox.square(
-                    dimension: 16,
-                    child: TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: done / items.length),
-                      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
-                      curve: Curves.easeOutCubic,
-                      builder: (context, v, _) => CircularProgressIndicator(
-                        value: v,
-                        strokeWidth: 2.5,
-                        strokeCap: StrokeCap.round,
-                        backgroundColor: scheme.outlineVariant,
-                        color: scheme.primary,
-                      ),
-                    ),
-                  ),
-                  label: '$done of ${items.length} done',
-                  onTap: doc == null || list == null ? null : () => doc.revealBlock(list.id, reduceMotion: reduce),
-                  tapHint: 'Show the checklist',
-                ),
-                ),
+    final syncNotices = <Widget>[
               ValueListenableBuilder<int>(
                 valueListenable: outbox.pendingCount,
                 builder:
@@ -1146,8 +1180,125 @@ class _Hero extends ConsumerWidget {
                             ),
                             ),
               ),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: Spacing.sm, bottom: Spacing.md),
+      child: Column(
+        crossAxisAlignment: centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        children: [
+          if (detail.entry.isTemplate)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: Spacing.smMd),
+              padding: Spacing.allSm,
+              decoration: BoxDecoration(color: scheme.tertiaryContainer, borderRadius: BorderRadiusTokens.smAll),
+              child: Text('Template. New plans start from this.', style: TextStyle(color: scheme.onTertiaryContainer)),
+            ),
+          // Searching the Date ideas bank, its title steps aside for the
+          // results (owner 2026-12-07).
+          if (showTitle && (!detail.entry.isDateBank || ref.watch(planningIdeaSearchProvider(detail.entry.id)) == null)) ...[
+            _TitleField(entry: detail.entry, args: args),
+            const Gap(Spacing.sm),
+          ],
+          // Opens in at the top when costs are split, closes away when
+          // stopped (owner 2026-12-07); none with reduce motion.
+          AnimatedSwitcher(
+            duration: reduce ? Duration.zero : const Duration(milliseconds: 280),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (child, a) => FadeTransition(
+              opacity: a,
+              child: SizeTransition(sizeFactor: a, axisAlignment: -1, child: child),
+            ),
+            layoutBuilder: (current, previous) => Stack(
+              alignment: Alignment.topCenter,
+              children: [...previous, if (current != null) current],
+            ),
+            child: switch (detail.entry.split) {
+              final split? => _SplitCard(key: const ValueKey('planning-split-card'), detail: detail, split: split, args: args),
+              null => const SizedBox(key: ValueKey('planning-split-none'), width: double.infinity),
+            },
+          ),
+          // The plan's facts as soft pills (owner 2026-12-06, after the
+          // "Coffee catch up" reference). No countdown pill: the countdown
+          // block sits first, just under it.
+          Wrap(
+            spacing: Spacing.sm,
+            runSpacing: Spacing.sm,
+            alignment: centered ? WrapAlignment.center : WrapAlignment.start,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (date != null)
+                // Each pill fades and rises in, one after another (owner
+                // 2026-12-06); keyed, so it plays once, and a pill that
+                // shows later (sync) comes in the same way.
+                _PillIn(
+                  key: const ValueKey('pill-in-date'),
+                  order: 0,
+                  child: InfoPill(
+                  icon: Icons.event_rounded,
+                  label: formatPlanningRange(date.dateStart, date.dateEnd),
+                  // Each pill takes you to its block (owner 2026-12-06).
+                  // A When the countdown stands in for: the countdown.
+                  onTap: doc == null
+                      ? null
+                      : () => doc.revealBlock(
+                            detail.blocks
+                                    .where((b) => planningCountdownMergedDate(b, detail)?.id == date.id)
+                                    .firstOrNull
+                                    ?.id ??
+                                date.id,
+                            reduceMotion: reduce),
+                  tapHint: 'Show the date',
+                ),
+                ),
+              if (items.isNotEmpty)
+                _PillIn(
+                  key: const ValueKey('pill-in-checklist'),
+                  order: 1,
+                  child: InfoPill(
+                  // A ring for the share done, as the Today widget's; it
+                  // sweeps up to it, and glides when a tick changes it.
+                  leading: SizedBox.square(
+                    dimension: 16,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: done / items.length),
+                      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, v, _) => CircularProgressIndicator(
+                        value: v,
+                        strokeWidth: 2.5,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: scheme.outlineVariant,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ),
+                  label: '$done of ${items.length} done',
+                  onTap: doc == null || list == null ? null : () => doc.revealBlock(list.id, reduceMotion: reduce),
+                  tapHint: 'Show the checklist',
+                ),
+                ),
+              // Sync notices: in the row; under it when centred, where a
+              // hidden one's spacing would pull the pills off centre.
+              if (!centered) ...syncNotices,
             ],
           ),
+          if (centered) ...[
+            for (final n in syncNotices) n,
+          ],
+          // The Date ideas bank's privacy note sits above its card, the
+          // hero's md under it (owner 2026-12-07); not while searching.
+          if (detail.entry.isDateBank &&
+              !detail.entry.isTemplate &&
+              ref.watch(planningWorkspaceR6OnProvider) &&
+              ref.watch(planningWorkspaceR7OnProvider) &&
+              ref.watch(planningIdeaSearchProvider(detail.entry.id)) == null)
+            const Padding(
+              key: ValueKey('pick-note'),
+              padding: EdgeInsets.only(top: Spacing.sm),
+              child: PlanningPickNote(text: planningIdeasPrivacyNote),
+            ),
         ],
       ),
     );
@@ -1156,7 +1307,7 @@ class _Hero extends ConsumerWidget {
 
 /// Who evens out with whom, per currency, inside this plan only (spec D6).
 class _SplitCard extends ConsumerWidget {
-  const _SplitCard({required this.detail, required this.split, required this.args});
+  const _SplitCard({super.key, required this.detail, required this.split, required this.args});
   final PlanningEntryDetail detail;
   final PlanningSplit split;
   final PlanningEntryArgs args;

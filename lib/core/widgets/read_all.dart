@@ -10,7 +10,8 @@ class ReadAll extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return ListView(
       children: [
-        AppTextButton(),
+        // Reading only: the round close on the left (owner 2026-12-07).
+        const BottomSheetHeader(title: ''),
         Gap(20.h),
         Text(
           body,

@@ -12,6 +12,7 @@ import '../../data/planning_models.dart';
 import '../../domain/youtube_link.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
+import 'planning_info_note.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
 /// Asks for the link's address in the app's sheet and saves it. Used by the
@@ -67,6 +68,13 @@ class LinkBlockView extends ConsumerWidget {
           ),
           if (menu != null) menu!,
         ]),
+        // A date's Idea link, still empty: what it is for (owner 2026-12-07).
+        if (block.linkLabel == planningIdeaLinkLabel)
+          const Padding(
+            key: ValueKey('planning-idea-link-note'),
+            padding: EdgeInsets.only(top: Spacing.sm),
+            child: PlanningInfoNote(text: planningIdeaLinkNote),
+          ),
       ]);
     }
     final url = block.linkUrl ?? '';

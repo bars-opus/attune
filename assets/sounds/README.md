@@ -67,3 +67,10 @@ audio cues play only after the recorder has closed.
 |------|--------|
 | `voice_send.wav` | a valid voice note has stopped and enters the chat outbox |
 | `voice_delete.wav` | the captured take has been discarded |
+
+## Planning
+
+Date nights' Surprise us (2026-12-08) reuses two game clips: `game_step.wav`
+ticks each step of the shuffle (about 10, slowing to rest) and
+`game_reveal.wav` plays once when the idea lands. Include both moments in
+the same final sound review.

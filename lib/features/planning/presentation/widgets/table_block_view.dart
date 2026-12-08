@@ -524,6 +524,11 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
             // Rows grow in, fold away when deleted, and glide back on Undo. Start-
             // aligned: the grid scrolls sideways, so it has no width to stretch to.
             AnimatedKeyedColumn(
+              // Settles in as the plan opens (owner 2026-12-08).
+              cascadeIn: true,
+              // A short pause, then one after another, as expenses (owner 2026-12-07).
+              cascadeDelay: const Duration(milliseconds: 150),
+              cascadeStep: const Duration(milliseconds: 90),
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (groups == null)
@@ -611,8 +616,9 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
 
   /// The count chips (Round 6): tapping one filters to it, again clears.
   Widget _counts(BuildContext context, List<PlanningTableCount> counts) {
+    // Room under the title row and above the table (owner 2026-12-08).
     return Padding(
-      padding: const EdgeInsets.only(bottom: Spacing.sm),
+      padding: const EdgeInsets.only(top: Spacing.sm, bottom: Spacing.md),
       child: Wrap(
         key: const ValueKey('planning-table-counts'),
         spacing: Spacing.xs,
@@ -628,7 +634,9 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
               child: AppFilterChip(
                 label: '${c.label} ${c.count}',
                 selected: _same(_chip, c),
-                materialTapTargetSize: MaterialTapTargetSize.padded,
+                // Rows close together (owner 2026-12-08): the chip's own
+                // height, not a padded 48pt band each.
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 onSelected:
                     (_) => setState(() {
                       _chip = _same(_chip, c) ? null : c;

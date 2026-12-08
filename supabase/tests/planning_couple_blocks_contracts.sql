@@ -214,7 +214,7 @@ BEGIN
 
   -- Contract 11: gallery templates make a ready category.
   IF NOT (SELECT bool_and(k IN (SELECT g ->> 'key' FROM jsonb_array_elements(public.list_planning_gallery()) g))
-          FROM unnest(ARRAY['next_visit','moving_house','wedding','baby']) k) THEN
+          FROM unnest(ARRAY['next_visit','moving_house','events','baby']) k) THEN
     RAISE EXCEPTION 'EXPLOIT: gallery incomplete: %', public.list_planning_gallery();
   END IF;
   -- Wishlist and Diet are starters now, so the gallery no longer offers them.

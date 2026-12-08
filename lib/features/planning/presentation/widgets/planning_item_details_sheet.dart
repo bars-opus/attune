@@ -2,6 +2,8 @@
 // docs/superpowers/plans/2026-12-04-planning-workspace-round1.md, Task 8):
 // the checklist's tap and the To-dos list's "Edit details" both open it.
 // With `planning_workspace_r1` off it shows only today's four fields.
+import 'dart:math' as math;
+
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/dictation/dictation_machine.dart'
@@ -12,6 +14,7 @@ import 'package:attune/core/ui/glass/glass.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/widgets/wheel_picker_sheet.dart';
@@ -69,21 +72,28 @@ Future<PlanningItemEdit?> showPlanningItemDetails(
   List<String>? aisles,
   String? aisle,
   String? currency,
+  VoidCallback? onDelete,
 }) => showModalBottomSheet<PlanningItemEdit>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
   backgroundColor: Theme.of(context).colorScheme.neutral,
+  // Tall but not full screen (owner 2026-12-08): 700, or 90% of a
+  // shorter screen.
   builder:
-      (_) => PlanningItemDetailsSheet(
-        relationshipId: relationshipId,
-        item: item,
-        members: members,
-        meId: meId,
-        asks: asks,
-        aisles: aisles,
-        aisle: aisle,
-        currency: currency,
+      (sheetContext) => SizedBox(
+        height: math.min(700, MediaQuery.sizeOf(sheetContext).height * 0.9),
+        child: PlanningItemDetailsSheet(
+          relationshipId: relationshipId,
+          item: item,
+          members: members,
+          meId: meId,
+          asks: asks,
+          aisles: aisles,
+          aisle: aisle,
+          currency: currency,
+          onDelete: onDelete,
+        ),
       ),
 );
 
@@ -112,6 +122,7 @@ class PlanningItemDetailsSheet extends ConsumerStatefulWidget {
     this.aisles,
     this.aisle,
     this.currency,
+    this.onDelete,
   });
 
   final String relationshipId;
@@ -127,6 +138,10 @@ class PlanningItemDetailsSheet extends ConsumerStatefulWidget {
 
   /// Round 3, a shopping list: the plan's currency; non-null shows Price.
   final String? currency;
+
+  /// Delete, at the foot of the sheet (owner 2026-12-08): the sheet closes,
+  /// then this removes the item (with the list's Undo). Null hides it.
+  final VoidCallback? onDelete;
 
   @override
   ConsumerState<PlanningItemDetailsSheet> createState() =>
@@ -191,6 +206,8 @@ class _PlanningItemDetailsSheetState
     PlanningRepeatDaily() => _RepeatKind.daily,
     PlanningRepeatWeekly() => _RepeatKind.weekly,
     PlanningRepeatMonthly() => _RepeatKind.monthly,
+    // A bill's longer repeats live on expense lines, never in this sheet.
+    PlanningRepeatQuarterly() || PlanningRepeatYearly() => _RepeatKind.monthly,
     PlanningRepeatWeekdays() => _RepeatKind.days,
   };
 
@@ -290,6 +307,26 @@ class _PlanningItemDetailsSheetState
       details: _details(on),
       askPartner: on && _askPartner,
     ));
+  }
+
+  /// Delete, under Notes: closes the sheet unsaved, then removes the item.
+  Widget _deleteButton(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    // The app's outlined button, in the error colour.
+    return AppButton(
+      key: const ValueKey('item-details-delete'),
+      label: 'Delete',
+      variant: ButtonVariant.outline,
+      prefixIcon: Icons.delete_outline_rounded,
+      prefixIconColor: scheme.error,
+      outlineColor: scheme.error,
+      textColor: scheme.error,
+      onPressed: () {
+        final delete = widget.onDelete!;
+        popPlanningSheet<PlanningItemEdit>(context);
+        delete();
+      },
+    );
   }
 
   void _setRepeat(_RepeatKind k) => setState(() {
@@ -934,6 +971,11 @@ class _PlanningItemDetailsSheetState
                           ),
                         ],
                       ),
+                    ],
+                    // Delete under Notes, above who added it (owner 2026-12-08).
+                    if (widget.onDelete != null) ...[
+                      const Gap(Spacing.md),
+                      _deleteButton(context),
                     ],
                     if (footer != null) footer,
                   ],

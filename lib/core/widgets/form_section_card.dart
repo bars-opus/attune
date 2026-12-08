@@ -15,6 +15,7 @@ class FormSectionCard extends StatelessWidget {
     required this.children,
     this.icon,
     this.hint,
+    this.headingBelow = false,
   });
 
   final String title;
@@ -24,27 +25,18 @@ class FormSectionCard extends StatelessWidget {
   final String? hint;
   final List<Widget> children;
 
+  /// Only the hint, as plain text under the fields (owner 2026-12-08, the
+  /// reminder sheet); [title] is then not shown. Default: icon, title and
+  /// hint above the fields.
+  final bool headingBelow;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return CardInkWell(
-      elevation: 0,
-      // Each field its own screen-reader node.
-      semanticContainer: false,
-      margin: const EdgeInsets.only(bottom: Spacing.md),
-      padding: const EdgeInsets.fromLTRB(
-        Spacing.md,
-        Spacing.md,
-        Spacing.md,
-        Spacing.sm,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // The icon, the title (a heading screen readers can jump to)
-          // and how this part works: the app's row.
-          Semantics(
+    // The icon, the title (a heading screen readers can jump to) and how
+    // this part works: the app's row.
+    final heading = Semantics(
             container: true,
             child: InfoRowWidget(
               icon: icon,
@@ -70,10 +62,36 @@ class FormSectionCard extends StatelessWidget {
               showDivider: false,
               disableTrailing: true,
             ),
-          ),
-          const SizedBox(height: Spacing.sm),
+          );
+    return CardInkWell(
+      elevation: 0,
+      // Each field its own screen-reader node.
+      semanticContainer: false,
+      margin: const EdgeInsets.only(bottom: Spacing.md),
+      padding: EdgeInsets.fromLTRB(
+        Spacing.md,
+        // Hint below: the sheet cards' usual Spacing.lg top and bottom.
+        headingBelow ? Spacing.lg : Spacing.md,
+        Spacing.md,
+        headingBelow ? Spacing.lg : Spacing.sm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!headingBelow) ...[heading, const SizedBox(height: Spacing.sm)],
           // Each field its own screen-reader node, as outside a card.
           for (final c in children) Semantics(container: true, child: c),
+          // Below the fields it's just the line on how it works, as plain
+          // text: no title (owner 2026-12-08).
+          if (headingBelow && hint != null) ...[
+            const SizedBox(height: Spacing.sm),
+            Text(
+              hint!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ],
       ),
     );

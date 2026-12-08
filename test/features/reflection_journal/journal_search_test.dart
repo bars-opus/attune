@@ -56,7 +56,7 @@ void main() {
   setUp(() {
     repo = FakeJournalRepository(now: DateTime.now());
     final now = DateTime.now();
-    repo.addEntry(title: 'Sunday', text: 'A long Walk by the river', createdAt: now.subtract(const Duration(days: 2)));
+    repo.addEntry(title: 'Riverside', text: 'A long Walk by the river', createdAt: now.subtract(const Duration(days: 2)));
     repo.addEntry(title: 'Work', text: 'Meetings all day', createdAt: now.subtract(const Duration(days: 3)));
   });
 
@@ -65,10 +65,10 @@ void main() {
     expect(find.text('Work'), findsOneWidget);
     await _search(t, 'walk');
     expect(repo.searches.last.$1, 'walk');
-    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Sunday')), findsOneWidget);
+    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Riverside')), findsOneWidget);
     expect(find.text('Work'), findsNothing);
     expect(_bold(t), ['Walk']); // as written, case kept
-    await t.tap(find.text('Sunday'));
+    await t.tap(find.text('Riverside'));
     await t.pumpAndSettle();
     expect(find.byType(JournalEntryScreen), findsOneWidget);
   });
@@ -97,7 +97,7 @@ void main() {
     await t.tap(find.text('Try again'));
     await t.pumpAndSettle();
     expect(find.text('Search needs a connection.'), findsNothing);
-    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Sunday')), findsOneWidget);
+    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Riverside')), findsOneWidget);
   });
 
   testWidgets('25 hits: 20, then Show more', (t) async {
@@ -177,7 +177,7 @@ void main() {
     // Well inside the 300 ms typing pause: the Search key did not wait.
     await t.pump();
     await t.pump(const Duration(milliseconds: 50));
-    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Sunday')), findsOneWidget);
+    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Riverside')), findsOneWidget);
     await t.pumpAndSettle();
   });
 
@@ -186,7 +186,7 @@ void main() {
     await t.tap(find.text('Patterns').first);
     await t.pumpAndSettle();
     await _search(t, 'walk');
-    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Sunday')), findsOneWidget);
+    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Riverside')), findsOneWidget);
     await t.tap(find.text('Cancel'));
     await t.pumpAndSettle();
     final tabs = DefaultTabController.maybeOf(t.element(find.text('Patterns').first)) ??
@@ -197,13 +197,13 @@ void main() {
   testWidgets('opening a hit and coming back keeps the search', (t) async {
     await pumpJournal(t, repo: repo, overrides: OfflineJournal().overrides);
     await _search(t, 'walk');
-    await t.tap(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Sunday')));
+    await t.tap(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Riverside')));
     await t.pumpAndSettle();
     expect(find.byType(JournalEntryScreen), findsOneWidget);
     t.state<NavigatorState>(find.byType(Navigator).first).pop();
     await t.pumpAndSettle();
     expect(t.widget<TextField>(_field).controller!.text, 'walk');
-    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Sunday')), findsOneWidget);
+    expect(find.descendant(of: find.byType(JournalSearchResults), matching: find.text('Riverside')), findsOneWidget);
   });
 
   testWidgets('a tap outside the field puts the keyboard away', (t) async {
@@ -220,7 +220,7 @@ void main() {
     await pumpJournal(t, repo: repo, overrides: OfflineJournal().overrides);
     await _search(t, 'walk');
     final label = t.getSemantics(find.byType(JournalSearchHitRow)).label;
-    expect(label, contains('Sunday'));
+    expect(label, contains('Riverside'));
     expect(label, contains('A long Walk by the river'));
     expect(label.split(', ').length, greaterThanOrEqualTo(3));
     handle.dispose();

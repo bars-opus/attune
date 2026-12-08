@@ -105,7 +105,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('New plan'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(BottomSheetHeader, 'New plan'), findsOneWidget);
+    expect(find.byType(BottomSheetHeader), findsOneWidget);
+    expect(find.text('New plan'), findsNothing, reason: 'no title (owner 2026-12-07)');
     expect(find.byType(DraggableScrollableSheet), findsOneWidget, reason: 'BottomSheetUtils');
     final sheet = tester.widget<CircularDocumentationContainer>(find.byType(CircularDocumentationContainer));
     expect(sheet.color, Theme.of(tester.element(find.byType(BottomSheetHeader))).colorScheme.neutral);

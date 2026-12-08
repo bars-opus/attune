@@ -1,4 +1,5 @@
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/core/ui/motion/settle_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,8 +8,18 @@ import 'support/planning_test_app.dart';
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
 
-double _opacity(WidgetTester tester, String text) =>
-    tester.widget<FadeTransition>(find.ancestor(of: find.text(text), matching: find.byType(FadeTransition)).first).opacity.value;
+// The list's own fade, not a row's settle-in on opening (owner 2026-12-08).
+double _opacity(WidgetTester tester, String text) => tester
+    .widget<FadeTransition>(find
+        .ancestor(
+          of: find.text(text),
+          matching: find.byWidgetPredicate(
+            (w) => w is FadeTransition && find.ancestor(of: find.byWidget(w), matching: find.byType(SettleIn)).evaluate().isEmpty,
+          ),
+        )
+        .first)
+    .opacity
+    .value;
 
 void main() {
   FakePlanningGateway checklist() => FakePlanningGateway({

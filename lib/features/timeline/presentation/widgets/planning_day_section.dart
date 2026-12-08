@@ -29,12 +29,22 @@ class PlanningDaySection extends StatelessWidget {
         for (final entry in entries)
           ListTile(
             dense: true,
-            leading: Icon(
-              entry.kind == PlanningCalendarKind.date
-                  ? Icons.event_outlined
-                  : Icons.check_box_outlined,
-              color: colorScheme.onSurfaceVariant,
-            ),
+            // A date night or a trip shows as itself: its category's icon in
+            // its colour (owner 2026-12-07).
+            leading: switch (entry.kind == PlanningCalendarKind.date
+                ? planningPlanMark(entry.categoryKey)
+                : null) {
+              final mark? => Icon(
+                planningIcon(mark.icon),
+                color: planningTone(context, mark.color).onContainer,
+              ),
+              null => Icon(
+                  entry.kind == PlanningCalendarKind.date
+                      ? Icons.event_outlined
+                      : Icons.check_box_outlined,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+            },
             title: Text(
               entry.title,
               style:

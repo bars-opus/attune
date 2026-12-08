@@ -7,6 +7,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/glass/glass_buttons.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/utils/location/map_launcher_helper.dart';
+import 'package:attune/core/widgets/photo_source_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,8 +35,11 @@ PlanningTripCover? planningTripCover(
   required String? templateKey,
 }) {
   if (templateKey != 'trips') return null;
+  // The block titled Cover, else the first photo block (review fix
+  // 2026-12-07: another photo block moved above it isn't the cover).
+  final photos = d.blocks.where((b) => b.type == PlanningBlockType.photo);
   return (
-    block: d.blocks.where((b) => b.type == PlanningBlockType.photo).firstOrNull,
+    block: photos.where((b) => b.title == 'Cover').firstOrNull ?? photos.firstOrNull,
     readOnly: d.entry.isTemplate,
   );
 }
@@ -136,6 +140,8 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
     }
   }
 
+  final _cameraKey = GlobalKey();
+
   Future<void> _menu(_CoverMenu m) async {
     final paths = widget.block?.photoPaths ?? const <String>[];
     switch (m) {
@@ -150,6 +156,8 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
             widget.args,
             block,
             onBusy: (_, __) => busy(),
+            // The source menu grows from the same camera button.
+            anchor: _cameraKey.currentContext == null ? null : globalRectOf(_cameraKey.currentContext!),
           );
         });
       case _CoverMenu.link:
@@ -199,7 +207,7 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              _Stretch(
+              PlanningCoverStretch(
                 scroll: widget.scroll,
                 top: 0,
                 height: height,
@@ -233,8 +241,9 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
                                         widget.block!,
                                         i,
                                       ),
+                                  // A video's poster, never the file (102700).
                                   child: PlanningStoredImage(
-                                    path: paths[i],
+                                    path: planningPosterPath(paths[i]),
                                     borderRadius: BorderRadius.zero,
                                   ),
                                 ),
@@ -243,7 +252,7 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
               ),
               // A soft shade at the top: the time and the floating buttons
               // stay readable on a bright photo.
-              _Stretch(
+              PlanningCoverStretch(
                 scroll: widget.scroll,
                 top: 0,
                 height: media.padding.top + kToolbarHeight + Spacing.xl,
@@ -337,6 +346,7 @@ class _TripCoverHeroState extends ConsumerState<TripCoverHero> {
                             duration: const Duration(milliseconds: 150),
                             opacity: _busy ? 0.5 : 1,
                             child: GlassMenuButton<_CoverMenu>(
+                              key: _cameraKey,
                               tooltip: 'Edit cover',
                               circleIcon: Icons.photo_camera_outlined,
                               onSelected: _menu,
@@ -463,8 +473,10 @@ class RenderPlanningFullBleed extends RenderProxyBox {
 
 /// A layer pinned to the cover's top: while the list is pulled down past its
 /// top, it rides up to the screen's top and (with [grow]) grows to fill.
-class _Stretch extends StatelessWidget {
-  const _Stretch({
+/// Shared by the Trips and Date nights covers.
+class PlanningCoverStretch extends StatelessWidget {
+  const PlanningCoverStretch({
+    super.key,
     required this.scroll,
     required this.top,
     required this.height,
@@ -519,7 +531,11 @@ class TripCoverAppBar extends StatefulWidget implements PreferredSizeWidget {
     required this.scroll,
     required this.enabled,
     required this.builder,
+    this.coverHeight = tripCoverHeight,
   });
+
+  /// The cover's height (Trips' by default; a Date nights cover is shorter).
+  final double Function(BuildContext) coverHeight;
 
   final ScrollController scroll;
 
@@ -565,7 +581,7 @@ class _TripCoverAppBarState extends State<TripCoverAppBar> {
     if (!s.hasClients || s.positions.length != 1) return;
     // Solid once the sheet's top reaches the bar's foot.
     final under =
-        tripCoverHeight(context) -
+        widget.coverHeight(context) -
         tripCoverSheetRadius -
         MediaQuery.paddingOf(context).top -
         kToolbarHeight;
