@@ -1,31 +1,33 @@
 // lib/features/timeline/presentation/screens/timeline_screen.dart
 
-import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
-import 'package:attune/features/reminders/presentation/screens/family_members_screen.dart';
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
+import 'package:attune/features/together/presentation/widgets/together_item_list.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart'
     as planning_providers;
-import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
-    as quiz_providers;
 import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart'
     as reminders_providers;
-import 'package:attune/features/reminders/presentation/screens/add_edit_reminder_screen.dart';
-import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
+import 'package:attune/features/timeline/presentation/widgets/upcoming_reminders_section.dart'
+    show remindersByDateInMonth;
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart';
 import 'package:attune/features/timeline/presentation/widgets/add_moment_or_reminder_sheet.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_strip.dart';
-import 'package:attune/features/timeline/presentation/widgets/moments_list.dart';
-import 'package:attune/features/timeline/presentation/widgets/planning_day_section.dart';
 import 'package:attune/features/timeline/presentation/screens/calendar_all_months_screen.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_day_sheet.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_month_data.dart';
-import 'package:attune/features/timeline/presentation/widgets/upcoming_reminders_section.dart';
 import 'package:attune/features/together/domain/together_item.dart';
 import 'package:attune/features/together/presentation/together_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:attune/features/stories/data/story_read_repository.dart'
+    show StoryDayCount;
+import 'package:attune/features/stories/presentation/providers/story_providers.dart'
+    show StoryDayRangeKey, storyDayCountsProvider;
+import 'package:attune/features/timeline/presentation/widgets/story_day_row.dart';
 
 class TimelineScreen extends ConsumerStatefulWidget {
   const TimelineScreen({
@@ -43,7 +45,7 @@ class TimelineScreen extends ConsumerStatefulWidget {
   /// true. Embedded as a tab under a host screen that already supplies an
   /// `AppBar` (Planning's Calendar tab), this is false so the two do not
   /// stack — while the standalone `/couples-calendar` route keeps its own
-  /// bar, and with it the only entry point to the Family screen.
+  /// bar.
   final bool showOwnAppBar;
 
   @override
@@ -54,6 +56,9 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
     with AutomaticKeepAliveClientMixin {
   DateTime _focusedMonth = timelineMonthKey(DateTime.now());
   DateTime? _selectedDate;
+
+  /// The week chip picked under the calendar (1–5); null: all of them.
+  int? _week;
   final ScrollController _scrollController = ScrollController();
 
   // Keeps this tab's state (focused month, selected date, scroll position)
@@ -75,18 +80,12 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
   /// tappable row, plus the moments and scheduled items on it.
   void _openDaySheet({
     required DateTime date,
-    required List<TimelineEventModel> events,
-    required List<dynamic> reminders,
-    required List<dynamic> planningEntries,
     required String? relationshipId,
   }) {
     showCalendarDaySheet(
       context: context,
       relationshipId: relationshipId,
       date: date,
-      events: events,
-      reminders: reminders,
-      planningEntries: planningEntries,
     );
   }
 
@@ -102,8 +101,6 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
     List<ReminderModel> reminders,
   ) => remindersByDateInMonth(reminders, _focusedMonth);
 
-  bool _isSameDay(DateTime a, DateTime b) =>
-      a.year == b.year && a.month == b.month && a.day == b.day;
 
   /// Planning dates and to-dos plus this month's Together events, by day:
   /// the calendar's "scheduled" rings and the day sheet's Scheduled list.
@@ -112,13 +109,196 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
     List<TogetherItem> together,
   ) => scheduledByDay(entries, together);
 
+  /// The focused month's items in Agenda rows, a card a week (soonest
+  /// first), with chips to show all weeks or one.
+  Widget _monthItems(
+    AsyncValue<List<TogetherItem>> async,
+    String relationshipId,
+  ) {
+    final loaded = async.valueOrNull;
+    if (loaded == null) {
+      if (async.hasError) {
+        return Padding(
+          padding: Spacing.allMd,
+          child: ErrorStateWidget.from(async.error!),
+        );
+      }
+      return const SizedBox(
+        height: 200,
+        child: PlanningEntriesSkeleton(label: 'Loading this month'),
+      );
+    }
+    // A reminder's logged memory on its day shows once, as the reminder.
+    final items = withoutLinkedMoments(loaded);
+    // The month's stories, one row a day (owner 2026-12-08): they're on
+    // the calendar too, so they list here, always today or before.
+    // Expired ones included, as the calendar keeps them.
+    final counts =
+        ref
+            .watch(
+              storyDayCountsProvider(
+                StoryDayRangeKey.month(
+                  relationshipId: relationshipId,
+                  day: _focusedMonth,
+                ),
+              ),
+            )
+            .valueOrNull ??
+        const <StoryDayCount>[];
+    final storyDays = <DateTime, int>{
+      for (final c in counts)
+        if (c.dayItemCount > 0)
+          DateTime(c.occurredOn.year, c.occurredOn.month, c.occurredOn.day):
+              c.dayItemCount,
+    };
+    // Each day's newest thumbnail: the RPC lists its newest-posting
+    // author first, so the first one seen for a day.
+    final storyThumbs = <DateTime, String?>{};
+    for (final c in counts) {
+      final d = DateTime(c.occurredOn.year, c.occurredOn.month, c.occurredOn.day);
+      storyThumbs.putIfAbsent(d, () => c.newestThumbnailKey);
+    }
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final month = _focusedMonth;
+    final thisMonth = month.year == now.year && month.month == now.month;
+    final monthName = DateFormat.MMMM().format(month);
+    int byTime(TogetherItem a, TogetherItem b) {
+      final d = a.day.compareTo(b.day);
+      if (d != 0) return d;
+      return (a.startsAt ?? a.day).compareTo(b.startsAt ?? b.day);
+    }
+
+    String dayLead(DateTime day) {
+      final diff = day.difference(today).inDays;
+      if (diff == 0) return 'Today';
+      if (diff == 1) return 'Tomorrow';
+      return DateFormat('EEE d MMM').format(day);
+    }
+
+    CalendarExtraRow storyRow(DateTime day, int count) => (
+      key: 'stories-${day.toIso8601String()}',
+      day: day,
+      build:
+          (last) => StoryDayRow(
+            relationshipId: relationshipId,
+            occurredOn: day,
+            itemCount: count,
+            thumbnailKey: storyThumbs[day],
+            lead: dayLead(day),
+            last: last,
+          ),
+    );
+    if (items.isEmpty && storyDays.isEmpty) {
+      return Padding(
+        padding: Spacing.allMd,
+        child: EmptyStateWidget(
+          icon: Icons.calendar_today_outlined,
+          title: 'Nothing in $monthName yet.',
+          subtitle: 'Tap + to add a moment, a reminder or a plan.',
+        ),
+      );
+    }
+    // The month by week (owner 2026-12-08): days 1–7 are week 1, 8–14
+    // week 2, and so on; a 5th only when the month runs past the 28th.
+    final lastDay = DateTime(month.year, month.month + 1, 0).day;
+    final weekCount = (lastDay / 7).ceil();
+    int weekOf(DateTime day) => ((day.day - 1) ~/ 7) + 1;
+    final week = _week != null && _week! <= weekCount ? _week : null;
+    final shortMonth = DateFormat.MMM().format(month);
+    String weekTitle(int w) {
+      final first = (w - 1) * 7 + 1;
+      final last = w * 7 > lastDay ? lastDay : w * 7;
+      final range = '$first–$last $shortMonth';
+      final current = thisMonth && weekOf(today) == w;
+      return current ? 'This week · $range' : 'Week $w · $range';
+    }
+
+    final weeks = [
+      for (var w = 1; w <= weekCount; w++)
+        if (week == null || week == w)
+          (
+            week: w,
+            items: [
+              for (final i in items)
+                if (i.day.month == month.month && weekOf(i.day) == w) i,
+            ]..sort(byTime),
+            stories: [
+              for (final e in storyDays.entries)
+                if (weekOf(e.key) == w) storyRow(e.key, e.value),
+            ],
+          ),
+    ];
+    final shown = [
+      for (final w in weeks)
+        if (w.items.isNotEmpty || w.stories.isNotEmpty) w,
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // All, or one week: sorting chips (owner 2026-12-08).
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(
+            Spacing.md,
+            Spacing.md,
+            Spacing.md,
+            0,
+          ),
+          child: Row(
+            children: [
+              for (final w in [null, for (var n = 1; n <= weekCount; n++) n])
+                Padding(
+                  padding: const EdgeInsets.only(right: Spacing.xs),
+                  child: AppFilterChip(
+                    key: ValueKey('week-chip-${w ?? 'all'}'),
+                    label: w == null ? 'All' : 'Week $w',
+                    selected: week == w,
+                    // Lighter than the neutral page behind it.
+                    backgroundColor: Theme.of(context).colorScheme.surface,
+                    materialTapTargetSize: MaterialTapTargetSize.padded,
+                    onSelected: (_) => setState(() => _week = w),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        // Week cards open and close as items come and go, or as the
+        // chip changes, as on the Agenda.
+        AnimatedKeyedColumn(
+          children: [
+            for (final w in shown)
+              TogetherItemSection(
+                key: ValueKey('month-week-${w.week}'),
+                title: weekTitle(w.week),
+                items: w.items,
+                extras: w.stories,
+                relationshipId: relationshipId,
+                lead: (i) => dayLead(i.day),
+              ),
+            if (shown.isEmpty)
+              Padding(
+                key: ValueKey('week-empty-$week'),
+                padding: const EdgeInsets.all(Spacing.lg),
+                child: Text(
+                  'Nothing in week $week.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context); // AutomaticKeepAliveClientMixin requirement
     final eventsAsync = ref.watch(timelineEventsProvider(_focusedMonth));
-    final currentUserId = ref.watch(currentUserIdProvider);
-    final partnerName =
-        ref.watch(quiz_providers.partnerNameProvider).valueOrNull ?? 'Partner';
     final relationshipIdAsync = ref.watch(currentRelationshipIdProvider);
     final remindersAsync = ref.watch(reminders_providers.remindersListProvider);
     // Range is exactly the focused month's first-to-last day — the ONLY
@@ -166,19 +346,20 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
               widget.showAppBar && widget.showOwnAppBar
                   ? CircleAppBar(
                     backgroundColor: Colors.transparent,
-                    actions: [
-                      CircleIconButton(
-                        icon: Icons.people_outline,
-                        tooltip: 'Family',
-                        onPressed: () => showFamilySheet(context),
-                      ),
-                    ],
                   )
                   : null,
-          floatingActionButton: AppFab(
-            icon: Icons.add,
-            onPressed:
-                () => openAddFlow(context, relationshipId: relationshipId),
+          floatingActionButton: Builder(
+            // The glass menu grows out of the + button.
+            builder:
+                (fab) => AppFab(
+                  icon: Icons.add,
+                  onPressed:
+                      () => openAddFlow(
+                        context,
+                        relationshipId: relationshipId,
+                        anchor: globalRectOf(fab),
+                      ),
+                ),
           ),
 
           body: RefreshIndicator(
@@ -211,28 +392,6 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                       context,
                     ),
                   ),
-                SliverToBoxAdapter(
-                  child: remindersAsync.when(
-                    data: (reminders) {
-                      if (upcomingReminders(reminders).isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return UpcomingRemindersSection(
-                        reminders: reminders,
-                        onReminderTap: (reminder) async {
-                          await showReminderSheet(context, reminder: reminder);
-                          if (mounted) {
-                            ref.invalidate(
-                              reminders_providers.remindersListProvider,
-                            );
-                          }
-                        },
-                      );
-                    },
-                    loading: () => const SizedBox.shrink(),
-                    error: (error, stack) => const SizedBox.shrink(),
-                  ),
-                ),
                 // Calendar strip as SliverToBoxAdapter
                 SliverToBoxAdapter(
                   child: eventsAsync.when(
@@ -265,25 +424,13 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                             _selectDate(date);
                             _openDaySheet(
                               date: date,
-                              events: eventsByDate[date] ?? const [],
-                              reminders:
-                                  _remindersByDate(
-                                    remindersAsync.valueOrNull ?? const [],
-                                  )[date] ??
-                                  const [],
-                              planningEntries:
-                                  _scheduledByDate(
-                                    planningEntriesAsync.valueOrNull ??
-                                        const [],
-                                    togetherEvents,
-                                  )[date] ??
-                                  const [],
                               relationshipId: relationshipId,
                             );
                           },
                           onMonthChanged: (month) {
                             setState(() {
                               _focusedMonth = timelineMonthKey(month);
+                              _week = null;
                             });
                             ref.invalidate(
                               timelineEventsProvider(timelineMonthKey(month)),
@@ -313,6 +460,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                             onMonthChanged: (month) {
                               setState(() {
                                 _focusedMonth = timelineMonthKey(month);
+                              _week = null;
                               });
                               ref.invalidate(
                                 timelineEventsProvider(timelineMonthKey(month)),
@@ -330,83 +478,12 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen>
                         ),
                   ),
                 ),
-                // A selected day's stories and past moments now live in
-                // the day sheet that tapping a date opens
-                // (calendar_day_sheet.dart) — the inline sections below
-                // the calendar carry UPCOMING items only, so the screen
-                // answers "what is coming" without having to scroll past
-                // a day that already happened.
-                if (_selectedDate != null)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-                      child: PlanningDaySection(
-                        relationshipId: relationshipId,
-                        entries:
-                            planningEntriesAsync.valueOrNull
-                                ?.where(
-                                  (e) =>
-                                      _isSameDay(e.date, _selectedDate!) &&
-                                      !e.date.isBefore(
-                                        DateTime(
-                                          DateTime.now().year,
-                                          DateTime.now().month,
-                                          DateTime.now().day,
-                                        ),
-                                      ),
-                                )
-                                .toList() ??
-                            const [],
-                      ),
-                    ),
-                  ),
-                // Moments list as SliverList
-                SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-                  sliver: eventsAsync.when(
-                    data: (events) {
-                      final excludedIds = linkedTimelineEventIds(
-                        upcomingReminders(
-                          remindersAsync.valueOrNull ?? const [],
-                        ),
-                      );
-                      final visibleEvents =
-                          events
-                              .where((event) => !excludedIds.contains(event.id))
-                              .toList();
-
-                      if (visibleEvents.isEmpty) {
-                        return SliverToBoxAdapter(
-                          child: MomentsList(
-                            events: const [],
-                            currentUserId: currentUserId ?? '',
-                            currentMonth: _focusedMonth,
-                            partnerName: partnerName,
-                            onDateSelected: (date) {},
-                          ),
-                        );
-                      }
-                      return SliverToBoxAdapter(
-                        child: MomentsList(
-                          events: visibleEvents,
-                          currentUserId: currentUserId ?? '',
-                          currentMonth: _focusedMonth,
-                          partnerName: partnerName,
-                          onDateSelected: _selectDate,
-                        ),
-                      );
-                    },
-                    loading:
-                        () => const SliverToBoxAdapter(
-                          child: Center(child: CircularLoadingIndicator()),
-                        ),
-                    error:
-                        (error, stack) => SliverToBoxAdapter(
-                          child: Center(
-                            child: ErrorStateWidget.from(error),
-                          ),
-                        ),
-                  ),
+                // The month's items, as the Agenda shows them (owner
+                // 2026-12-08): the same rows on the same cards, still to
+                // come first, then what's been. A tapped day's own list is
+                // its day sheet.
+                SliverToBoxAdapter(
+                  child: _monthItems(togetherEventsAsync, relationshipId),
                 ),
                 // Bottom padding
                 const SliverToBoxAdapter(child: SizedBox(height: 32)),

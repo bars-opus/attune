@@ -674,10 +674,11 @@ BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM public.scheduled_notifications
      WHERE metadata->>'game_type' = 'snakes_and_ladders'
-       AND metadata->>'body' =
-           'Snakes and Ladders ' || U&'\2014' || ' your turn to play.'
+       AND metadata->>'title' = 'A game is waiting'
+       AND metadata->>'body' = 'Open Attune to play.'
   ) THEN
-    RAISE EXCEPTION 'Snakes invite push has the wrong display name';
+    -- Game pushes never name the game (20261214100500).
+    RAISE EXCEPTION 'Snakes invite push has the wrong copy';
   END IF;
 END $$;
 

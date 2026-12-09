@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_date_range_picker.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -46,7 +47,7 @@ class DateBlockView extends ConsumerWidget {
 
   Future<void> _pickRange(BuildContext context, WidgetRef ref) async {
     final now = DateTime.now();
-    final r = await showDateRangePicker(
+    final r = await showAppDateRangePicker(
       context: context,
       firstDate: DateTime(now.year - 5),
       lastDate: DateTime(now.year + 10),

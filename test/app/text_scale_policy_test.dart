@@ -182,7 +182,6 @@ void main() {
         '/starred-messages',
         '/chat-message-search',
         '/ephemeral-camera',
-        '/couples-calendar/family',
         '/anonymousProfile',
         '/opinionEngagement',
         '/opinionLoader',

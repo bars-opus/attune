@@ -27,7 +27,7 @@ void main() {
         isFalse,
       );
       final odd = PlanningItemDetails.fromJson({
-        'repeat_rule': {'freq': 'yearly', 'turns': true},
+        'repeat_rule': {'freq': 'fortnightly', 'turns': true},
       });
       expect(odd.repeat, isNull);
       expect(odd.takeTurns, isFalse);

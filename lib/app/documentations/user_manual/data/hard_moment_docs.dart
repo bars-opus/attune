@@ -45,7 +45,7 @@ class HardMomentDocs implements DocumentationModule {
           title: 'Where to find it',
           numberPrefix: '1',
           content:
-              'In Chat, tap the attach button and choose "In a hard moment". You get four tools: Take a pause, Repair, Help me apologise and Start a conversation. You can also long-press the send button to open Repair straight away.',
+              'In Chat, tap the heart at the top to open Quick actions and choose "In a hard moment". You get four tools: Take a pause, Repair, Help me apologise and Start a conversation. You can also long-press the send button to open Repair straight away.',
         ),
         ManualContent(
           id: 'hard_moment_never_sends',

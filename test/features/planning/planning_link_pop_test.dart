@@ -1,5 +1,6 @@
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,7 +105,7 @@ void main() {
   testWidgets('Done firing twice in one frame (double tap, or keyboard + header) still closes only the sheet',
       (tester) async {
     final g = await openLinkSheet(tester);
-    final done = tester.widget<TextButton>(find.widgetWithText(TextButton, 'Save'));
+    final done = tester.widget<PillTextButton>(find.widgetWithText(PillTextButton, 'Save'));
     done.onPressed!();
     done.onPressed!();
     await tester.pumpAndSettle();

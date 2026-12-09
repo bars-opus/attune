@@ -1,13 +1,8 @@
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:attune/features/wins/domain/win_card.dart';
-import 'package:attune/features/wins/presentation/share_win_sheet.dart';
 import 'package:attune/features/wins/presentation/win_providers.dart';
-import 'package:attune/features/appreciation/data/appreciation_service.dart';
-import 'package:attune/features/appreciation/data/thankful_phrasing_preference.dart';
-import 'package:attune/features/appreciation/presentation/appreciation_jar_screen.dart';
-import 'package:attune/features/appreciation/presentation/appreciation_sheet.dart';
-import 'package:attune/features/reminders/presentation/screens/family_members_screen.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/features/couple_profile/data/couple_profile_service.dart';
 import 'package:attune/features/couple_profile/presentation/about_us_entry.dart';
@@ -178,8 +173,9 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     }
   }
 
-  Future<void> _add(String relationshipId) =>
-      openAddFlow(context, relationshipId: relationshipId);
+  /// [anchor]: the + button, for the glass menu to grow from.
+  Future<void> _add(String relationshipId, {Rect? anchor}) =>
+      openAddFlow(context, relationshipId: relationshipId, anchor: anchor);
 
   void _open(TogetherItem item, String relationshipId) => openTogetherItem(
     context,
@@ -503,6 +499,10 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     return DateFormat('EEEE d MMM').format(day);
   }
 
+  /// A row keyed for the Agenda's list motion (AnimatedKeyedColumn).
+  Widget _k(String key, Widget child) =>
+      KeyedSubtree(key: ValueKey(key), child: child);
+
   List<Widget> _rows(
     List<TogetherItem> items,
     String relationshipId,
@@ -512,6 +512,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
   }) => [
     for (var i = 0; i < items.length; i++)
       TogetherItemRow(
+        // Keyed, so a row added or deleted opens or closes (as Planning).
+        key: ValueKey('item-${items[i].kind.name}-${items[i].id}'),
         item: items[i],
         me: me,
         partnerName: partnerName,
@@ -562,51 +564,6 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       ),
     );
   }
-
-  /// Spec 7 (B1, B2): write an "I noticed…" note, open the jar, share a win.
-  Widget _goodThingsSection(
-    String relationshipId, {
-    required bool appreciation,
-    required bool wins,
-  }) => NoteSection(
-    title: 'Good things',
-    children: [
-      if (appreciation) ...[
-        InfoRowWidget(
-          title: 'Notice something',
-          subtitle: 'Specific beats sweeping.',
-          icon: Icons.eco_outlined,
-          showAvatar: false,
-          showTrailingArrow: true,
-          onTap:
-              () => showAppreciationSheet(
-                context,
-                relationshipId: relationshipId,
-                offerThankful: ref.read(thankfulPhrasingProvider),
-              ),
-        ),
-        InfoRowWidget(
-          title: 'Your appreciation jar',
-          subtitle: '',
-          icon: Icons.inventory_2_outlined,
-          showAvatar: false,
-          showDivider: wins,
-          showTrailingArrow: true,
-          onTap: () => context.push(AppreciationJarScreen.routeName),
-        ),
-      ],
-      if (wins)
-        InfoRowWidget(
-          title: 'Share a win',
-          subtitle: 'Good news, big or small',
-          icon: Icons.emoji_events_outlined,
-          showAvatar: false,
-          showDivider: false,
-          showTrailingArrow: true,
-          onTap: () => showShareWinSheet(context, relationshipId: relationshipId),
-        ),
-    ],
-  );
 
   /// My partner shared a win (Spec 7, B2): ask about it. Fixed copy and a
   /// fixed draft; never a push. Tapping or "Not now" puts it aside.
@@ -673,11 +630,9 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     final strips =
         ref.watch(togetherBusyStripsProvider(relationshipId)).valueOrNull ??
         const <BusyStrip>[];
-    // Spec 7 (B1): "I noticed…" and the jar, while the feature is on.
-    final appreciationOn =
-        ref.watch(appreciationEnabledProvider).valueOrNull ?? false;
-    // Spec 7 (B2): the partner's wins to ask about, and sharing one.
-    final winsOn = ref.watch(winsEnabledProvider).valueOrNull ?? false;
+    // Spec 7 (B1): "I noticed…" and Share a win are in the + menu, and the
+    // jar on the Conversations home (owner 2026-12-08); the Agenda keeps
+    // the partner's wins to ask about.
     final winCards =
         (ref.watch(winCardsProvider(relationshipId)).valueOrNull ??
                 const <WinCard>[])
@@ -805,8 +760,15 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                             ),
                           ]
                           : [
+                            // Items and sections open as they're added and
+                            // close as they're deleted, as in Planning
+                            // (owner 2026-12-08).
+                            AnimatedKeyedColumn(
+                              children: [
                             if (needs.isNotEmpty)
                               NoteSection(
+                                key: const ValueKey('agenda-needs'),
+                                animated: true,
                                 title: 'Needs you',
                                 children: [
                                   for (
@@ -814,16 +776,20 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                     i < needs.length && i < 3;
                                     i++
                                   )
-                                    _needRow(
-                                      needs[i],
-                                      relationshipId,
-                                      partnerName,
-                                      last:
-                                          needs.length <= 3 &&
-                                          i == needs.length - 1,
+                                    _k(
+                                      'need-${needs[i].kind.name}-${needs[i].itemId}',
+                                      _needRow(
+                                        needs[i],
+                                        relationshipId,
+                                        partnerName,
+                                        last:
+                                            needs.length <= 3 &&
+                                            i == needs.length - 1,
+                                      ),
                                     ),
                                   if (needs.length > 3)
                                     InfoRowWidget(
+                                      key: const ValueKey('needs-more'),
                                       title: 'More',
                                       subtitle: '',
                                       icon: Icons.expand_more_rounded,
@@ -840,27 +806,36 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                 ],
                               ),
                             NoteSection(
+                              key: const ValueKey('agenda-today'),
+                              animated: true,
                               title: 'Today',
                               children: [
-                                for (final w in winCards)
-                                  _winRow(w, partnerName),
-                                for (final c in agenda.careCards)
-                                  _careRow(c, partnerName),
+                                for (final (i, w) in winCards.indexed)
+                                  _k('win-$i', _winRow(w, partnerName)),
+                                for (final (i, c) in agenda.careCards.indexed)
+                                  _k('care-$i', _careRow(c, partnerName)),
                                 if (prompt != null)
-                                  _memoryPromptRow(
-                                    prompt,
-                                    now,
-                                    divider: agenda.today.isNotEmpty,
+                                  _k(
+                                    'memory-prompt',
+                                    _memoryPromptRow(
+                                      prompt,
+                                      now,
+                                      divider: agenda.today.isNotEmpty,
+                                    ),
                                   ),
                                 for (final w in todayWindows)
-                                  _freeWindowRow(
-                                    w,
-                                    relationshipId,
-                                    partnerName,
-                                    today: true,
+                                  _k(
+                                    'window-${w.start.toIso8601String()}',
+                                    _freeWindowRow(
+                                      w,
+                                      relationshipId,
+                                      partnerName,
+                                      today: true,
+                                    ),
                                   ),
                                 if (partnerStripsToday.isNotEmpty)
                                   Padding(
+                                    key: const ValueKey('partner-busy'),
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: Spacing.md,
                                       vertical: Spacing.xs,
@@ -883,6 +858,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                     prompt == null &&
                                     todayWindows.isEmpty)
                                   Padding(
+                                    key: const ValueKey('nothing-today'),
                                     padding: const EdgeInsets.all(Spacing.md),
                                     child: Text(
                                       'Nothing planned today.',
@@ -906,6 +882,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                             ),
                             if (agenda.week.isNotEmpty)
                               NoteSection(
+                                key: const ValueKey('agenda-week'),
+                                animated: true,
                                 title: 'This week',
                                 children: [
                                   // One run of rows across the days, so dividers
@@ -921,27 +899,38 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                               ),
                             if (laterWindows.isNotEmpty)
                               NoteSection(
+                                key: const ValueKey('agenda-free'),
+                                animated: true,
                                 title: 'Free together',
                                 children: [
                                   for (final w in laterWindows)
-                                    _freeWindowRow(
-                                      w,
-                                      relationshipId,
-                                      partnerName,
+                                    _k(
+                                      'window-${w.start.toIso8601String()}',
+                                      _freeWindowRow(
+                                        w,
+                                        relationshipId,
+                                        partnerName,
+                                      ),
                                     ),
                                 ],
                               ),
                             NoteSection(
+                              key: const ValueKey('agenda-rituals'),
+                              animated: true,
                               title: 'Rituals',
                               children: [
                                 for (final r in rituals)
-                                  _ritualRow(
-                                    r,
-                                    relationshipId,
-                                    me,
-                                    partnerName,
+                                  _k(
+                                    'ritual-${r.id}',
+                                    _ritualRow(
+                                      r,
+                                      relationshipId,
+                                      me,
+                                      partnerName,
+                                    ),
                                   ),
                                 InfoRowWidget(
+                                  key: const ValueKey('add-ritual'),
                                   title: 'Add a ritual',
                                   subtitle:
                                       rituals.isEmpty
@@ -961,6 +950,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                             ),
                             if (agenda.comingUp.isNotEmpty)
                               NoteSection(
+                                key: const ValueKey('agenda-coming'),
+                                animated: true,
                                 title: 'Coming up',
                                 children: _rows(
                                   agenda.comingUp,
@@ -975,9 +966,12 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                             if (agenda.recentMoments.isNotEmpty ||
                                 onThisDay.isNotEmpty)
                               NoteSection(
+                                key: const ValueKey('agenda-story'),
+                                animated: true,
                                 title: 'Our story',
                                 children: [
-                                  for (final i in onThisDay) _onThisDayRow(i),
+                                  for (final (n, i) in onThisDay.indexed)
+                                    _k('on-this-day-$n', _onThisDayRow(i)),
                                   ..._rows(
                                     agenda.recentMoments,
                                     relationshipId,
@@ -987,6 +981,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                         (i) => DateFormat.MMMd().format(i.day),
                                   ),
                                   InfoRowWidget(
+                                    key: const ValueKey('all-memories'),
                                     title: 'All memories',
                                     subtitle: '',
                                     icon: Icons.photo_album_outlined,
@@ -997,15 +992,9 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                                   ),
                                 ],
                               ),
+                              ],
+                            ),
                           ]),
-                    // Spec 7 (B1): shown whether or not there is anything
-                    // on the agenda yet.
-                    if (appreciationOn || winsOn)
-                      _goodThingsSection(
-                        relationshipId,
-                        appreciation: appreciationOn,
-                        wins: winsOn,
-                      ),
                   ],
                 ),
               ),
@@ -1078,8 +1067,14 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
         }
       },
     );
+    // Room above and below the Agenda/Month tabs (owner 2026-12-08).
     final toggle = Padding(
-      padding: EdgeInsets.fromLTRB(Spacing.md.w, Spacing.sm, Spacing.xs.w, 0),
+      padding: EdgeInsets.fromLTRB(
+        Spacing.md.w,
+        Spacing.md,
+        Spacing.xs.w,
+        Spacing.sm,
+      ),
       child: Row(
         children: [
           Expanded(
@@ -1110,7 +1105,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       ),
     );
     // The hub's own heading, the same on its own screen and in Planning's
-    // Calendar tab: name and a line of welcome, settings and family.
+    // Calendar tab: name and a line of welcome, and settings.
     final header = _TogetherHeader(
       onSettings:
           relationshipId == null
@@ -1176,10 +1171,17 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       floatingActionButton:
           relationshipId == null || _view == _View.month
               ? null
-              : AppFab(
-                heroTag: 'together-add',
-                icon: Icons.add_rounded,
-                onPressed: () => _add(relationshipId),
+              : Builder(
+                builder:
+                    (fab) => AppFab(
+                      heroTag: 'together-add',
+                      icon: Icons.add_rounded,
+                      onPressed:
+                          () => _add(
+                            relationshipId,
+                            anchor: globalRectOf(fab),
+                          ),
+                    ),
               ),
       body: body,
     );
@@ -1225,8 +1227,8 @@ class _Tuckable extends StatelessWidget {
 const togetherTagline =
     'Your plans, rituals and moments, side by side. A journey through time.';
 
-/// "Together" with its line of welcome on the left; family, then settings
-/// at the far end, on the right. Sits above the Agenda/Month tabs.
+/// "Together" with its line of welcome on the left; settings at the far
+/// end, on the right. Sits above the Agenda/Month tabs.
 class _TogetherHeader extends StatelessWidget {
   const _TogetherHeader({required this.onSettings});
 
@@ -1249,7 +1251,7 @@ class _TogetherHeader extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Together',
+                    'A journey together',
                     style: textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -1268,14 +1270,8 @@ class _TogetherHeader extends StatelessWidget {
           ),
           const Gap(Spacing.md), // room between the words and the icons
           AppIconButton(
-            icon: Icons.people_outline,
-            tooltip: 'Family',
-            onPressed: () => showFamilySheet(context),
-          ),
-          const Gap(Spacing.xs),
-          AppIconButton(
             icon: Icons.tune_rounded,
-            tooltip: 'Together settings',
+            tooltip: 'Calendar preferences',
             onPressed: onSettings,
           ),
         ],

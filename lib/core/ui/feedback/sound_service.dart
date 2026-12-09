@@ -35,6 +35,8 @@ enum AppSound {
   gameMiss, // Paint Ball miss/opening reveal
   gameKnockout, // Paint Ball final life
   gamePenaltyReveal, // Paint Ball loser sees the persisted prompt
+  // Our time together
+  togetherHearts, // the two hearts become one; little hearts burst and rise
 }
 
 /// Back-compat alias for the original chat-only names. Existing chat call sites
@@ -120,6 +122,7 @@ class AudioPlayerSoundService implements SoundService {
     AppSound.gameMiss: 'sounds/game_miss.wav',
     AppSound.gameKnockout: 'sounds/game_knockout.wav',
     AppSound.gamePenaltyReveal: 'sounds/game_penalty_reveal.wav',
+    AppSound.togetherHearts: 'sounds/together_hearts.wav',
   };
 
   final Map<AppSound, AudioPlayer> _players = {};

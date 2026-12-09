@@ -1,3 +1,4 @@
+import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/cupertino.dart';
@@ -45,9 +46,9 @@ void main() {
     await tester.tap(find.text('Tomatoes'));
     await tester.pumpAndSettle();
     // The details sheet is taller now (Round 1): bring the row into view.
-    await tester.ensureVisible(find.widgetWithText(InfoRowWidget, 'No due date'));
+    await tester.ensureVisible(find.widgetWithText(InfoRowWidget, 'Add a due date'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(InfoRowWidget, 'No due date'));
+    await tester.tap(find.widgetWithText(InfoRowWidget, 'Add a due date'));
     await tester.pumpAndSettle();
     await _pick(tester, DateTime(2026, 11, 20));
     expect(find.text('Due Nov 20, 2026'), findsOneWidget);
@@ -70,7 +71,7 @@ void main() {
     await tester.tap(find.text('No date'));
     await tester.pumpAndSettle();
     await _pick(tester, DateTime(2026, 11, 20));
-    expect(find.text('Nov 20, 2026'), findsOneWidget);
+    expect(find.text(MyDateFormat.toDate(DateTime(2026, 11, 20))), findsOneWidget);
   });
 
   testWidgets("a checklist item's due date shows in the primary colour", (tester) async {

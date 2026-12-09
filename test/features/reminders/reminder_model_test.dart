@@ -44,7 +44,7 @@ void main() {
 
     expect(reminder.isRecurring, isTrue);
     expect(reminder.isBirthday, isTrue);
-    expect(reminder.familyMemberId, 'fam-1');
+    // A row cached before the Family feature went still reads.
     expect(reminder.note, 'Loves dinosaurs');
   });
 

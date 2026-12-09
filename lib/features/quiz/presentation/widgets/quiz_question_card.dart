@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/features/quiz/presentation/widgets/number_badge.dart';
 import 'package:attune/features/quiz/presentation/widgets/quiz_likert_scale.dart';
 
@@ -239,8 +240,7 @@ class _QuizQuestionDetailState extends State<_QuizQuestionDetail> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppTextButton(
-                          text: 'Done',
+                        PillTextButton(
                           onPressed: () => Navigator.of(context).pop(),
                         ),
                         Gap(Spacing.lg.h),

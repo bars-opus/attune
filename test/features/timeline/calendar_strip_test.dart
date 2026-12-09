@@ -2,7 +2,9 @@ import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_strip.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -34,9 +36,14 @@ ReminderModel _reminder(DateTime remindAt, {String type = 'anniversary'}) {
 }
 
 void main() {
+  late FakeHaptics haptics;
+  setUp(() => haptics = FakeHaptics());
+
   Future<void> pump(WidgetTester tester, Widget child) {
     return tester.pumpWidget(
-      ScreenUtilInit(
+      ProviderScope(
+        overrides: [hapticsProvider.overrideWithValue(haptics)],
+        child: ScreenUtilInit(
         designSize: const Size(375, 812),
         builder: (context, child) {
           return MaterialApp(
@@ -46,6 +53,7 @@ void main() {
           );
         },
         child: child,
+      ),
       ),
     );
   }
@@ -168,6 +176,8 @@ void main() {
 
     await tester.tap(find.text('10'));
     expect(tapped, DateTime(2026, 8, 10));
+    // A light click as the day opens.
+    expect(haptics.selectionCount, 1);
   });
 
   testWidgets('a birthday shows its cake on the day and in the key; plans keep the dot', (tester) async {

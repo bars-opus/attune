@@ -1,6 +1,7 @@
 // lib/features/healing/presentation/screens/healing_reflection_screen.dart
 
 import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -169,9 +170,14 @@ class _HealingReflectionScreenState
           ),
           centerTitle: false,
           actions: [
-            AppTextButton(
-              text: 'Save',
-              onPressed: _isSaving ? null : _saveProgress,
+            // The round white pill, as every Save (owner 2026-12-06);
+            // a second tap while saving does nothing.
+            Padding(
+              padding: EdgeInsets.only(right: Spacing.md.w),
+              child: PillTextButton(
+                label: 'Save',
+                onPressed: _isSaving ? () {} : _saveProgress,
+              ),
             ),
           ],
         ),

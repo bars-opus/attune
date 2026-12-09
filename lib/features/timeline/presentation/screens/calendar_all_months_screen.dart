@@ -158,9 +158,6 @@ class _MonthSection extends ConsumerWidget {
             context: context,
             relationshipId: relationshipId,
             date: date,
-            events: moments[date] ?? const [],
-            reminders: reminders[date] ?? const [],
-            planningEntries: scheduled[date] ?? const [],
           ),
     );
   }

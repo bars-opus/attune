@@ -1,6 +1,8 @@
 import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/circular_documentation_container.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/core/ui/glass/glass_select.dart';
@@ -86,6 +88,9 @@ void main() {
     expect(find.descendant(of: picker, matching: find.text('Kofi')), findsOneWidget);
     expect(tester.widget<SegmentedButton<String>>(picker).selected, {'u-a'}, reason: 'me by default');
 
+    // The fields sit on cards now (2026-12-06): Paid by may be below the fold.
+    await tester.ensureVisible(find.descendant(of: picker, matching: find.text('Kofi')));
+    await tester.pumpAndSettle();
     await tester.tap(find.descendant(of: picker, matching: find.text('Kofi')));
     await tester.pump();
     await tester.enterText(find.widgetWithText(AppTextFormField, 'What for'), 'Taxi');
@@ -93,5 +98,55 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(g.callsTo('save_planning_rich_item').single['p_fields']['paid_by'], 'u-b');
+  });
+
+  testWidgets('What for and Amount on one flat card, the due date and repeat on another, Paid by on a third (owner 2026-12-06)',
+      (tester) async {
+    await _open(tester, _gateway());
+    final sheet = find.byType(BottomSheet);
+    final cards = find.descendant(of: sheet, matching: find.byType(CardInkWell));
+    expect(cards, findsNWidgets(3));
+    Finder on(int i, Finder f) => find.descendant(of: cards.at(i), matching: f);
+    expect(on(0, find.widgetWithText(AppTextFormField, 'What for')), findsOneWidget);
+    expect(on(0, find.widgetWithText(AppTextFormField, 'Amount')), findsOneWidget);
+    expect(on(1, find.text('No due date')), findsOneWidget);
+    expect(on(1, find.text('Repeats every month')), findsOneWidget);
+    expect(on(2, find.text('Paid by')), findsOneWidget);
+    expect(on(2, find.byType(SegmentedButton<String>)), findsOneWidget);
+    for (final c in tester.widgetList<CardInkWell>(cards)) {
+      expect(c.elevation, 0, reason: 'flat');
+    }
+    // Room before Paid by.
+    // One gap between all three.
+    final gap1 = tester.getTopLeft(cards.at(1)).dy - tester.getBottomLeft(cards.at(0)).dy;
+    final gap2 = tester.getTopLeft(cards.at(2)).dy - tester.getBottomLeft(cards.at(1)).dy;
+    expect(gap2, moreOrLessEquals(gap1, epsilon: 0.5));
+  });
+
+  testWidgets('with the keyboard up the fields still scroll into view (owner 2026-12-06)', (tester) async {
+    await _open(tester, _gateway());
+    // A keyboard over the lower part of the screen.
+    tester.view.viewInsets = FakeViewPadding(bottom: tester.view.physicalSize.height * 0.45);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpAndSettle();
+    final scroll = find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first;
+    expect(tester.state<ScrollableState>(scroll).position.maxScrollExtent, greaterThan(0));
+    // Paid by can be brought up above the keyboard.
+    final paidBy = find.byType(SegmentedButton<String>);
+    await tester.ensureVisible(paidBy);
+    await tester.pumpAndSettle();
+    final keyboardTop = tester.view.physicalSize.height / tester.view.devicePixelRatio * 0.55;
+    expect(tester.getBottomLeft(paidBy).dy, lessThanOrEqualTo(keyboardTop + 1));
+  });
+
+  testWidgets('Paid by is centred; a divider between the due date and its repeat', (tester) async {
+    await _open(tester, _gateway());
+    final label = tester.widget<Text>(find.text('Paid by').last);
+    expect(label.textAlign, TextAlign.center);
+    final card = find.ancestor(of: find.text('Repeats every month'), matching: find.byType(CardInkWell));
+    final divider = find.descendant(of: card, matching: find.byType(AppDivider));
+    expect(divider, findsOneWidget);
+    expect(tester.getTopLeft(divider).dy, greaterThan(tester.getBottomLeft(find.text('No due date')).dy - 1));
+    expect(tester.getBottomLeft(divider).dy, lessThan(tester.getTopLeft(find.text('Repeats every month')).dy));
   });
 }

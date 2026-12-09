@@ -7,6 +7,7 @@ import 'package:attune/features/planning/domain/planning_money.dart';
 import 'package:attune/features/planning/presentation/screens/planning_category_screen.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/table_block_view.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_planning_gateway.dart';
@@ -155,7 +156,7 @@ void main() {
     ]);
     await t.tap(find.text('Tomatoes'));
     await t.pumpAndSettle();
-    expect(_hint('Section (optional)', 'Produce, Dairy…'), findsOneWidget);
+    expect(_hint('Section (optional)', 'Like Produce or Dairy'), findsOneWidget);
     await t.enterText(find.widgetWithText(AppTextFormField, 'Item'), '');
     await t.pump();
     expect(_hint('Item', 'Milk'), findsOneWidget);
@@ -172,7 +173,7 @@ void main() {
         'computed': {'mode': 'numeric', 'current': 0},
       },
     ]);
-    await t.tap(find.text('Add to it'));
+    await t.tap(find.byKey(const ValueKey('goal-add')));
     await t.pumpAndSettle();
     expect(_hint('Amount', '50.00'), findsOneWidget);
     expect(_hint('Note (optional)', 'Birthday money'), findsOneWidget);

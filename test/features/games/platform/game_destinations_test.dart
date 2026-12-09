@@ -467,7 +467,8 @@ void main() {
         File(
           'lib/features/chat/presentation/screens/chat_screen.dart',
         ).readAsStringSync();
-    expect(chat.trimRight(), endsWith("  'Dec',\n];"));
+    // (The file used to end at its month list; that went with the header
+    // drawer, owner 2026-12-09. The checks below are what matter.)
     expect(chat, isNot(contains('showChatGamesPicker')));
     expect(chat, isNot(contains('ChatGamesSheet')));
     expect(chat, isNot(contains('Future<void> openGameRoute')));

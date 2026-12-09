@@ -152,4 +152,24 @@ void main() {
     expect([for (final s in chart.slices) s.label], ['Dairy', 'Produce']);
     expect([for (final s in chart.slices) s.value], [12.0, 3.0]);
   });
+
+  test('all in one aisle: one slice per item instead (owner 2026-12-06)', () {
+    final oneAisle = fakeBlockJson(
+      id: 'gl',
+      payload: {'title': 'Saturday shop', 'mode': 'groceries'},
+      items: [
+        _item('1', 'Milk', price: 150, qty: 2),
+        _item('2', 'Cheese', price: 900),
+        _item('3', 'Eggs', price: 500),
+      ],
+    );
+    final blocks = [
+      PlanningBlock.fromJson(oneAisle),
+      PlanningBlock.fromJson(_budget(source: 'groceries', sourceId: 'gl', target: null)),
+    ];
+    final chart = planningBudgetChart(blocks.last, blocks, planCurrency: 'GHS');
+    expect(chart, isNotNull, reason: 'three priced items have a breakdown');
+    expect([for (final s in chart!.slices) s.label], ['Cheese', 'Eggs', 'Milk']);
+    expect([for (final s in chart.slices) s.value], [9.0, 5.0, 3.0]);
+  });
 }

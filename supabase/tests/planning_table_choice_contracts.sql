@@ -1,8 +1,9 @@
 -- supabase/tests/planning_table_choice_contracts.sql
 -- Round 6 Task 3 (docs/superpowers/plans/2026-12-05-planning-workspace-round6.md):
--- a table column can be a choice (1-12 options); Wedding starter v2's
--- Guests have Name / RSVP / Meal / Plus one; existing Guests tables move
--- their Invited/Coming ticks into RSVP without loss. Tables hold 500 rows.
+-- a table column can be a choice (1-12 options); the Events starter's
+-- (was Wedding v2, 20261214103000) Guests have Name / RSVP / Meal / Plus
+-- one; historic Wedding Guests tables move their Invited/Coming ticks into
+-- RSVP without loss. Tables hold 500 rows.
 -- One BEGIN ... ROLLBACK. attune_spec3a only.
 \set ON_ERROR_STOP on
 BEGIN;
@@ -76,13 +77,25 @@ BEGIN
   PERFORM pg_temp.want('501st refused', (v_r LIKE '%limit_reached%' AND v_r LIKE '%table_rows%')::text, 'true');
 END $$;
 
--- move_keeps_every_answer.
+-- move_keeps_every_answer. planning_v2_move_wedding_guests is the one-off
+-- historic helper (round 6); it still matches seed_key/gallery_key 'wedding'.
+-- Since 20261214103000 seed_key 'wedding' is refused by the CHECK and every
+-- such key became 'events', so the fixture is a pre-rename gallery-made
+-- Wedding (gallery_key has no allow-list), and an Events table is untouched.
 DO $$
 DECLARE v_rel uuid := pg_temp.couple('tc2'); v_a uuid; v_e uuid; v_blk uuid; v_cols text; v_n int;
         v_both uuid; v_inv uuid; v_com uuid; v_none uuid; v_empty uuid; v_ren uuid; v_oth uuid; v_v int;
+        v_ev uuid; v_cat uuid;
 BEGIN
   v_a := pg_temp.a(v_rel);
-  v_e := pg_temp.entry(v_rel, pg_temp.cat(v_rel, 'tc2 wed', 'wedding'), 'tc2 plan');
+  BEGIN
+    PERFORM pg_temp.cat(v_rel, 'tc2 old seed', 'wedding');
+    RAISE EXCEPTION 'CONTRACT VIOLATED: seed_key wedding accepted';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+  v_cat := pg_temp.cat(v_rel, 'tc2 wed');
+  UPDATE public.planning_categories SET gallery_key = 'wedding' WHERE id = v_cat;
+  v_e := pg_temp.entry(v_rel, v_cat, 'tc2 plan');
   v_blk := pg_temp.block(v_rel, v_e, 'tc2 guests', 'table',
     '{"title":"Guests","columns":[{"key":"c0","label":"Name","type":"text","hint":"Ama Owusu"},{"key":"c1","label":"Invited","type":"check"},{"key":"c2","label":"Coming","type":"check"},{"key":"c3","label":"Plus one","type":"check"},{"key":"c6","label":"Table no.","type":"number"}]}');
   v_both := pg_temp.item(v_rel, v_blk, 'tc2 both');
@@ -99,6 +112,8 @@ BEGIN
   v_ren := pg_temp.block(v_rel, v_e, 'tc2 renamed', 'table',
     '{"title":"Guests","columns":[{"key":"c0","label":"Name","type":"text"},{"key":"c1","label":"Coming?","type":"check"},{"key":"c2","label":"Invited","type":"check"}]}');
   v_oth := pg_temp.block(v_rel, pg_temp.entry(v_rel, pg_temp.cat(v_rel, 'tc2 other'), 'tc2 other plan'), 'tc2 oth', 'table',
+    '{"title":"Guests","columns":[{"key":"c0","label":"Name","type":"text"},{"key":"c1","label":"Invited","type":"check"},{"key":"c2","label":"Coming","type":"check"}]}');
+  v_ev := pg_temp.block(v_rel, pg_temp.entry(v_rel, pg_temp.cat(v_rel, 'tc2 events', 'events'), 'tc2 events plan'), 'tc2 ev', 'table',
     '{"title":"Guests","columns":[{"key":"c0","label":"Name","type":"text"},{"key":"c1","label":"Invited","type":"check"},{"key":"c2","label":"Coming","type":"check"}]}');
   v_v := (SELECT version FROM public.planning_blocks WHERE id = v_blk);
   PERFORM public.planning_v2_move_wedding_guests();
@@ -124,6 +139,8 @@ BEGIN
   PERFORM pg_temp.want('row count', (SELECT count(*)::text FROM public.planning_block_items WHERE block_id = v_blk AND deleted_at IS NULL), '5');
   PERFORM pg_temp.want('renamed untouched', (SELECT jsonb_array_length(payload -> 'columns')::text FROM public.planning_blocks WHERE id = v_ren), '3');
   PERFORM pg_temp.want('other untouched', (SELECT payload -> 'columns' -> 1 ->> 'label' FROM public.planning_blocks WHERE id = v_oth), 'Invited');
+  PERFORM pg_temp.want('events table untouched (the helper is historic)',
+    (SELECT payload -> 'columns' -> 1 ->> 'label' FROM public.planning_blocks WHERE id = v_ev), 'Invited');
   PERFORM pg_temp.want('second run', public.planning_v2_move_wedding_guests()::text, '0');
   -- The budget's table source adds only money cells.
   v_oth := pg_temp.block(v_rel, v_e, 'tc2 budget', 'budget', jsonb_build_object('source_block_id', v_blk));
@@ -131,18 +148,19 @@ BEGIN
     FROM public.planning_blocks b WHERE b.id = v_oth), '0');
 END $$;
 
--- The starter.
+-- The starter: Events (was Wedding v2) keeps the RSVP / Meal guests table.
 DO $$
 DECLARE v_rel uuid := pg_temp.couple('tc3'); v_cols text;
 BEGIN
-  PERFORM pg_temp.want('wedding v2', (SELECT version::text FROM public.planning_starter_templates WHERE seed_key = 'wedding'), '2');
+  PERFORM pg_temp.want('events v3', (SELECT version::text FROM public.planning_starter_templates WHERE seed_key = 'events'), '3');
+  PERFORM pg_temp.want('no wedding starter', (SELECT count(*)::text FROM public.planning_starter_templates WHERE seed_key = 'wedding'), '0');
   SELECT string_agg(c ->> 'key' || ':' || (c ->> 'label'), ',' ORDER BY o) INTO v_cols
     FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) b,
          jsonb_array_elements(b -> 'payload' -> 'columns') WITH ORDINALITY x(c, o)
-   WHERE t.seed_key = 'wedding' AND b ->> 'type' = 'table';
+   WHERE t.seed_key = 'events' AND b ->> 'type' = 'table';
   PERFORM pg_temp.want('starter guests', v_cols, 'c0:Name,c4:RSVP,c5:Meal,c3:Plus one');
   PERFORM pg_temp.want('starter other blocks', (SELECT string_agg(b ->> 'type', ',' ORDER BY o)
-    FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) WITH ORDINALITY x(b, o) WHERE t.seed_key = 'wedding'),
+    FROM public.planning_starter_templates t, jsonb_array_elements(t.blocks) WITH ORDINALITY x(b, o) WHERE t.seed_key = 'events'),
     'date,countdown,budget,expenses,checklist,table,link');
 END $$;
 

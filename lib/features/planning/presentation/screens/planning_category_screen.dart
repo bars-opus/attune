@@ -1,5 +1,3 @@
-import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
-import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/utils/date_formatter.dart';
@@ -7,10 +5,6 @@ import 'package:attune/core/notes/note_section.dart';
 import 'package:attune/core/notes/note_sections.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
-import 'package:attune/core/widgets/bottom_sheet_header.dart';
-import 'package:attune/core/utils/bottom_sheet_utils.dart';
-import 'package:attune/app/theme/app_theme.dart';
-import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'dart:async';
 import 'package:gap/gap.dart';
 
@@ -19,12 +13,16 @@ import 'package:attune/core/widgets/buttons/app_fab.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../data/planning_models.dart';
-import '../../domain/code_point_limit.dart';
+import '../../data/planning_repository.dart' show PlanningRepository;
+import '../../domain/planning_date_nights.dart';
+import '../../domain/date_idea_library.dart';
+import '../widgets/link_block_view.dart' show PlanningPreviewImage;
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
@@ -32,6 +30,7 @@ import '../widgets/category_editor_sheet.dart';
 import '../widgets/date_surprise_sheet.dart';
 import '../widgets/planning_entry_actions.dart';
 import '../widgets/planning_skeletons.dart';
+import '../widgets/planning_new_plan_sheet.dart';
 import 'planning_entry_screen.dart';
 import 'package:attune/core/ui/text/large_text.dart';
 
@@ -42,9 +41,15 @@ class PlanningCategoryScreen extends ConsumerStatefulWidget {
     super.key,
     required this.relationshipId,
     required this.category,
+    this.startNew = false,
   });
   final String relationshipId;
   final PlanningCategory category;
+
+  /// Opened from the calendar's "Start a plan" (owner 2026-12-08): the New
+  /// plan sheet (or a new note, in Notes) opens straight away, as if + was
+  /// tapped here.
+  final bool startNew;
 
   @override
   ConsumerState<PlanningCategoryScreen> createState() =>
@@ -70,6 +75,42 @@ class _PlanningCategoryScreenState
   // opening a plan (get_planning_entry) is what clears them.
 
   bool get _isNotes => _category.seedKey == 'notes';
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.startNew) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _startNewOnArrival());
+    }
+  }
+
+  /// The New plan sheet waits for this screen to finish sliding in, then a
+  /// short beat, so the two moves don't run over each other (owner
+  /// 2026-12-08: it glitched when they did).
+  Future<void> _startNewOnArrival() async {
+    if (!mounted) return;
+    final animation = ModalRoute.of(context)?.animation;
+    if (animation != null && animation.status != AnimationStatus.completed) {
+      final arrived = Completer<void>();
+      void listener(AnimationStatus status) {
+        if (status == AnimationStatus.completed ||
+            status == AnimationStatus.dismissed) {
+          animation.removeStatusListener(listener);
+          if (!arrived.isCompleted) arrived.complete();
+        }
+      }
+
+      animation.addStatusListener(listener);
+      await arrived.future;
+    }
+    if (!mounted) return;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    }
+    // Left already (back tapped while it slid in): nothing to open.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    _isNotes ? _newNote() : _newEntry();
+  }
 
   void _openEntry(String entryId, {bool openEditor = false}) =>
       Navigator.of(context).push(
@@ -112,29 +153,56 @@ class _PlanningCategoryScreenState
   }
 
   Future<void> _newEntry() async {
-    final draft =
-        await BottomSheetUtils.showDocumentationBottomSheet<({String title, bool useTemplate})>(
-          context: context,
-          // Neutral, so the title field stands out against it.
-          backgroundColor: Theme.of(context).colorScheme.neutral,
-          widget: const _NewEntrySheet(),
-        );
+    // One currency for the question's amounts and the plan.
+    final currency = planningDeviceCurrency();
+    // Date nights (owner 2026-12-07): the title suggests library ideas, and
+    // "Need an idea?" opens the ideas instead.
+    final dateNights = ref.read(planningWorkspaceR7OnProvider) && _category.seedKey == 'date_nights';
+    final bank = dateNights
+        ? ref.read(planningDateNightsProvider((relationshipId: widget.relationshipId, categoryId: _category.id)))
+            .valueOrNull
+            ?.ideasEntryId
+        : null;
+    final draft = await showPlanningNewPlanSheet(
+      context,
+      templateKey: _category.templateKey,
+      currency: currency,
+      dateIdeas: dateNights,
+      onBrowseIdeas: bank == null ? null : () => _openEntry(bank),
+    );
     if (draft == null || !mounted) return;
     try {
-      final detail = await ref
-          .read(planningRepositoryProvider)
-          .createEntry(
+      final repo = ref.read(planningRepositoryProvider);
+      final detail = await repo.createEntry(
             id: const Uuid().v4(),
             categoryId: _category.id,
             title: draft.title,
             useTemplate: draft.useTemplate,
-            currency: planningDeviceCurrency(),
+            currency: currency,
+            answers: draft.answers,
           );
+      if (draft.idea case final idea?) await _addIdeaToPlan(repo, detail, idea);
       ref.invalidate(planningEntriesProvider(_open));
       if (mounted) _openEntry(detail.entry.id);
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     }
+  }
+
+  /// A picked library idea into the new plan's "The plan": what it is and
+  /// things to try. The plan stands without it if this fails.
+  Future<void> _addIdeaToPlan(PlanningRepository repo, PlanningEntryDetail detail, DateIdea idea) async {
+    final text = detail.blocks
+        .where((b) => b.type == PlanningBlockType.text && (b.plainText ?? '').trimLeft().startsWith('The plan'))
+        .firstOrNull;
+    if (text == null) return;
+    try {
+      await repo.updateBlock(
+        id: text.id,
+        version: text.version,
+        payload: {...text.payload, 'delta': dateIdeaPlanDelta(text.payload['delta'] as List? ?? const [], idea)},
+      );
+    } catch (_) {}
   }
 
   Future<void> _menu(_Menu action) async {
@@ -359,7 +427,7 @@ class _PlanningCategoryScreenState
                       const SliverToBoxAdapter(
                         child: Padding(
                         padding: Spacing.allMd,
-                        child: Center(child: CircularProgressIndicator()),
+                        child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
                       ),
                       ),
                     if (s.loadMoreFailed)
@@ -552,82 +620,6 @@ class _EntryTile extends ConsumerWidget {
   }
 }
 
-class _NewEntrySheet extends StatefulWidget {
-  const _NewEntrySheet();
-
-  @override
-  State<_NewEntrySheet> createState() => _NewEntrySheetState();
-}
-
-class _NewEntrySheetState extends State<_NewEntrySheet> {
-  // A mic in the title (dictation, plan 2026-12-03).
-  final _title = DictationTextEditingController(maxCodePoints: 120);
-  bool _useTemplate = true;
-
-  /// Set once Save is tapped with no title, so the field says so.
-  bool _tried = false;
-
-  @override
-  void dispose() {
-    _title.dispose();
-    super.dispose();
-  }
-
-  /// Save creates the plan; with no title the sheet stays open and says so.
-  void _save() {
-    // Any Save (a screen reader's too, with no touch): the words heard land
-    // first.
-    _title.keepDictatedWords(DictationStopReason.submitted);
-    final title = _title.text.trim();
-    if (title.isEmpty) {
-      setState(() => _tried = true);
-      return;
-    }
-    popPlanningSheet(context, (title: title, useTemplate: _useTemplate));
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      BottomSheetHeader(title: 'New plan', actionLabel: 'Save', onPressed: _save, pillAction: true),
-      AppTextFormField(
-        controller: _title,
-        dictation: true,
-        autofocus: true,
-        label: 'Title',
-        hintText: 'Lisbon in May',
-        labelColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-        errorText: _tried && _title.text.trim().isEmpty ? 'Give it a title' : null,
-        textInputAction: TextInputAction.done,
-        inputFormatters: [CodePointLengthFormatter(120)],
-        buildCounter: codePointCounter(_title, 120),
-        textCapitalization: TextCapitalization.sentences,
-        onChanged: (_) => setState(() {}),
-        onFieldSubmitted: (_) => _save(),
-      ),
-      const Gap(Spacing.sm),
-      SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(
-            value: true,
-            label: Text('Use template'),
-            icon: Icon(Icons.auto_awesome_rounded),
-          ),
-          ButtonSegment(
-            value: false,
-            label: Text('Start blank'),
-            icon: Icon(Icons.note_add_outlined),
-          ),
-        ],
-        selected: {_useTemplate},
-        onSelectionChanged: (s) => setState(() => _useTemplate = s.first),
-      ),
-    ],
-  );
-}
-
-
 /// Round 7, Date nights: the ideas card (private likes, Surprise us, See
 /// ideas) and the way into past date nights. No counts anywhere.
 class _DateNightsHeader extends ConsumerWidget {
@@ -646,28 +638,32 @@ class _DateNightsHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Spacing.md,
-        vertical: Spacing.sm,
+      // Room above the first card (owner 2026-12-07).
+      padding: const EdgeInsets.fromLTRB(
+        Spacing.md,
+        Spacing.xl,
+        Spacing.md,
+        Spacing.sm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _LovedNudge(args: _args, onOpen: onOpen),
           _DateIdeasCard(
             relationshipId: relationshipId,
             category: category,
             onOpen: onOpen,
           ),
-          const Gap(Spacing.sm),
+          const Gap(Spacing.md),
           CardInkWell(
             margin: EdgeInsets.zero,
             child: InfoRowWidget(
               key: const ValueKey('planning-date-log-row'),
               icon: Icons.history_rounded,
               showAvatar: false,
-              iconSize: 20,
+              iconSize: 24,
               iconColor: Theme.of(context).colorScheme.primary,
-              title: 'Past date nights',
+              title: 'Previous dates',
               subtitle: '',
               padding: const EdgeInsets.symmetric(
                 horizontal: Spacing.md,
@@ -683,6 +679,90 @@ class _DateNightsHeader extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Date nights v2: "How was {title}? Add what you loved." for the newest
+/// date 1 to 3 days past with nothing written yet. Tapping opens it; "Not
+/// now" hides it for that date on this phone. Nothing while the log loads
+/// or fails.
+class _LovedNudge extends ConsumerStatefulWidget {
+  const _LovedNudge({required this.args, required this.onOpen});
+  final PlanningDateNightsArgs args;
+  final void Function(String) onOpen;
+
+  @override
+  ConsumerState<_LovedNudge> createState() => _LovedNudgeState();
+}
+
+class _LovedNudgeState extends ConsumerState<_LovedNudge> {
+  Set<String>? _dismissed;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      if (mounted) {
+        setState(() => _dismissed = {...?p.getStringList(planningLovedNudgeDismissedKey)});
+      }
+    });
+  }
+
+  Future<void> _notNow(String entryId) async {
+    setState(() => _dismissed = {...?_dismissed, entryId});
+    final prefs = await SharedPreferences.getInstance();
+    final kept = {...?prefs.getStringList(planningLovedNudgeDismissedKey), entryId};
+    // Only recent dates can show, so the newest few are all worth keeping.
+    await prefs.setStringList(planningLovedNudgeDismissedKey, kept.toList().reversed.take(50).toList().reversed.toList());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dismissed = _dismissed;
+    final rows = ref.watch(planningDateLogProvider(widget.args)).valueOrNull?.rows;
+    if (dismissed == null || rows == null) return const SizedBox.shrink();
+    final now = ref.watch(planningClockProvider)();
+    PlanningDateLogRow? row;
+    for (final r in rows) {
+      if (!dismissed.contains(r.entryId) && planningLovedNudge(r, now)) {
+        row = r;
+        break;
+      }
+    }
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: row == null
+          ? const SizedBox(width: double.infinity)
+          : Padding(
+              padding: const EdgeInsets.only(bottom: Spacing.sm),
+              child: CardInkWell(
+                key: const ValueKey('planning-loved-nudge'),
+                margin: EdgeInsets.zero,
+                padding: const EdgeInsetsDirectional.fromSTEB(Spacing.md, Spacing.sm, Spacing.xs, Spacing.sm),
+                onTap: () => widget.onOpen(row!.entryId),
+                child: Row(
+                  children: [
+                    Icon(Icons.favorite_outline_rounded, color: scheme.primary, size: 20),
+                    const Gap(Spacing.sm),
+                    Expanded(
+                      child: Text(
+                        'How was ${row.title}? Add what you loved.',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => _notNow(row!.entryId),
+                      child: const Text('Not now'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
     );
   }
 }
@@ -711,61 +791,79 @@ class _DateIdeasCard extends ConsumerWidget {
     }
     final data = nights.valueOrNull;
     final hasMatches = data?.hasMatches ?? false;
+    final surprise = AppButton(
+      label: 'Surprise us',
+      iconData: Icons.casino_outlined,
+      // Any idea, liked or not (owner 2026-12-08).
+      onPressed:
+          data == null
+              ? null
+              : () => showDateSurpriseSheet(
+                context,
+                ref,
+                relationshipId: relationshipId,
+                categoryId: category.id,
+                ideasEntryId: data.ideasEntryId,
+                ideasBlockId: data.ideasBlockId,
+                categoryName: category.name,
+              ),
+    );
+    final browse = AppButton(
+      label: 'Browse ideas',
+      variant: ButtonVariant.outline,
+      onPressed: data == null ? null : () => onOpen(data.ideasEntryId),
+    );
+    // Owner 2026-12-07: an invitation to plan a date, with the two ways in:
+    // browse the ideas, or let Surprise us pick one.
     return CardInkWell(
       key: const ValueKey('planning-date-ideas-card'),
       margin: EdgeInsets.zero,
-      padding: Spacing.allMd,
+      // Roomy: the screen's first card (owner 2026-12-07).
+      padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.xl),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            child: Text('Date ideas', style: theme.textTheme.titleMedium),
-          ),
-          const Gap(Spacing.xs),
-          Text(
-            'Like ideas privately. Only the ones you both like show as matches.',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
+          InfoRowWidget(
+            // Not a heart: the app bar has one (owner 2026-12-07).
+            icon: Icons.nightlife_rounded,
+            iconColor: scheme.primary,
+            title: 'Ready for a date night?',
+            titleBuilder: (title) => Semantics(header: true, child: title),
+            subtitle:
+                "Browse ideas and plan one you'll both love, or tap Surprise us and we'll pick one for you.",
+            subTitleMaxLines: 4,
+            padding: EdgeInsets.zero,
+            showDivider: false,
+            disableTrailing: true,
           ),
           if (data == null)
             // A quiet retry; the plans below still show.
-            TextButton(
-              onPressed: () => ref.invalidate(planningDateNightsProvider(args)),
-              child: const Text('Could not load ideas. Try again'),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => ref.invalidate(planningDateNightsProvider(args)),
+                child: const Text('Could not load ideas. Try again'),
+              ),
             )
           else ...[
             const Gap(Spacing.md),
-            Wrap(
-              spacing: Spacing.sm,
-              runSpacing: Spacing.sm,
-              children: [
-                AppButton(
-                  label: 'Surprise us',
-                  iconData: Icons.casino_outlined,
-                  onPressed:
-                      hasMatches
-                          ? () => showDateSurpriseSheet(
-                            context,
-                            ref,
-                            relationshipId: relationshipId,
-                            categoryId: category.id,
-                            categoryName: category.name,
-                          )
-                          : null,
-                ),
-                AppButton(
-                  label: 'See ideas',
-                  variant: ButtonVariant.outline,
-                  onPressed: () => onOpen(data.ideasEntryId),
-                ),
-              ],
-            ),
+            // Side by side; stacked when the text is large.
+            if (isTextScaledUp(context)) ...[
+              surprise,
+              const Gap(Spacing.sm),
+              browse,
+            ] else
+              Row(
+                children: [
+                  Expanded(child: surprise),
+                  const Gap(Spacing.sm),
+                  Expanded(child: browse),
+                ],
+              ),
             if (!hasMatches) ...[
               const Gap(Spacing.sm),
               Text(
-                'When you both like an idea, Surprise us can pick one.',
+                'Like ideas as you browse. Your likes stay private until you both like the same one.',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: scheme.outline,
                 ),
@@ -791,7 +889,7 @@ class _DateLogScreen extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final log = ref.watch(planningDateLogProvider(args));
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Past date nights')),
+      appBar: CircleAppBar(title: const Text('Previous dates')),
       body: log.when(
         skipLoadingOnReload: true,
         loading: () => const PlanningEntriesSkeleton(label: 'Loading'),
@@ -840,14 +938,27 @@ class _DateLogScreen extends ConsumerWidget {
                 );
                 return const Padding(
                   padding: Spacing.allMd,
-                  child: Center(child: CircularProgressIndicator()),
+                  child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
                 );
               }
               final r = s.rows[i];
               final loved = r.loved?.trim();
+              final photo = r.photoPath;
               return InfoRowWidget(
                 key: ValueKey('date-log-${r.entryId}'),
-                leadingWidget: const SizedBox.shrink(),
+                // Date nights v2: the night's first photo beside it.
+                leadingWidget: photo == null
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsetsDirectional.only(end: Spacing.sm),
+                        child: SizedBox(
+                          key: ValueKey('date-log-photo-${r.entryId}'),
+                          width: 40,
+                          height: 40,
+                          // A video's poster (102700).
+                          child: PlanningPreviewImage(path: planningPosterPath(photo), aspectRatio: 1),
+                        ),
+                      ),
                 avatarRadius: 0,
                 iconSize: 0,
                 padding: const EdgeInsets.symmetric(vertical: Spacing.xs),

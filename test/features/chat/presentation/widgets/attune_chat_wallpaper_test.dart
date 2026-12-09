@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:attune/features/chat/domain/chat_pattern.dart';
 import 'package:attune/features/chat/presentation/widgets/attune_chat_wallpaper.dart';
 import 'package:attune/app/theme/chat_color_scheme.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ void main() {
   test('wallpaper artwork is a dense transparent portrait asset', () {
     final bytes =
         File(
-          'assets/images/attune_chat_wallpaper_tile_refined.png',
+          'assets/images/attune_chat_pattern.png',
         ).readAsBytesSync();
     final tile = img.decodePng(bytes);
 
@@ -84,7 +85,7 @@ void main() {
               (image) =>
                   image.image ==
                   const AssetImage(
-                    'assets/images/attune_chat_wallpaper_tile_refined.png',
+                    'assets/images/attune_chat_pattern.png',
                   ),
             )
             .toList();
@@ -157,7 +158,7 @@ void main() {
               (image) =>
                   image.image ==
                   const AssetImage(
-                    'assets/images/attune_chat_wallpaper_tile_refined.png',
+                    'assets/images/attune_chat_pattern.png',
                   ),
             )
             .toList();
@@ -278,5 +279,87 @@ void main() {
       ),
       findsNothing,
     );
+  });
+
+  // The "Show pattern" setting off (owner 2026-12-09): the same background,
+  // no drawings, in light and in dark.
+  for (final brightness in Brightness.values) {
+    testWidgets('pattern off: plain background, no artwork ($brightness)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: brightness),
+          home: const Scaffold(
+            body: AttuneChatWallpaper(
+              showPattern: false,
+              child: Text('Conversation content'),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Conversation content'), findsOneWidget);
+      final artwork = tester
+          .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+          .map((widget) => widget.decoration)
+          .whereType<BoxDecoration>()
+          .where((decoration) => decoration.image != null);
+      expect(artwork, isEmpty);
+    });
+  }
+
+  // Seasonal chat patterns (owner 2026-12-09): a day pattern replaces the
+  // standard tile; it never draws both.
+  testWidgets('a day pattern paints its own tile, not the standard one', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AttuneChatWallpaper(
+            patternAsset: ChatPatternKey.anniversary.asset,
+            child: const Text('Conversation content'),
+          ),
+        ),
+      ),
+    );
+    final images = tester
+        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+        .map((widget) => widget.decoration)
+        .whereType<BoxDecoration>()
+        .map((decoration) => decoration.image?.image)
+        .whereType<AssetImage>()
+        .map((image) => image.assetName)
+        .toList();
+    expect(images, [ChatPatternKey.anniversary.asset]);
+  });
+
+  // A day pattern arriving while the chat is open: the old tile stays until
+  // the new one is ready, so the background never goes blank between them.
+  testWidgets('a new pattern swaps in only once it has loaded', (tester) async {
+    List<String> painted() => tester
+        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+        .map((widget) => widget.decoration)
+        .whereType<BoxDecoration>()
+        .map((decoration) => decoration.image?.image)
+        .whereType<AssetImage>()
+        .map((image) => image.assetName)
+        .toList();
+    Widget app(String asset) => MaterialApp(
+      home: Scaffold(
+        body: AttuneChatWallpaper(
+          patternAsset: asset,
+          child: const Text('Conversation content'),
+        ),
+      ),
+    );
+    await tester.pumpWidget(app(ChatPatternKey.standard.asset));
+    await tester.pumpWidget(app(ChatPatternKey.anniversary.asset));
+    expect(painted(), [ChatPatternKey.standard.asset]);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pump();
+    expect(painted(), [ChatPatternKey.anniversary.asset]);
   });
 }

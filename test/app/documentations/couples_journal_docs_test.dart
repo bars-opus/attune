@@ -136,4 +136,18 @@ void main() {
     await _scrollTo(t, _link('Pausing, ending and your space'));
     expect(_link('Your map'), findsNothing);
   });
+
+  testWidgets('it says how to search your plans', (t) async {
+    late BuildContext context;
+    await t.pumpWidget(MaterialApp(home: Builder(builder: (c) {
+      context = c;
+      return const SizedBox();
+    })));
+    final text = [
+      for (final s in CouplesJournalDocs().getSections(context))
+        for (final c in s.contents) c.content,
+    ].join(' ');
+    expect(text, contains('tap the search circle'));
+    expect(text, contains("never searched"));
+  });
 }

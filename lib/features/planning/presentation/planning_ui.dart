@@ -53,6 +53,8 @@ const List<String> planningIconKeys = [
   'note',
   'check',
   'family',
+  'party',
+  'cake',
 ];
 const List<String> planningColorKeys = [
   'rose',
@@ -85,9 +87,20 @@ const Map<String, IconData> _icons = {
   'note': Icons.sticky_note_2_rounded,
   'check': Icons.checklist_rounded,
   'family': Icons.family_restroom_rounded,
+  'party': Icons.celebration_rounded,
+  'cake': Icons.cake_rounded,
 };
 
 IconData planningIcon(String key) => _icons[key] ?? Icons.folder_rounded;
+
+/// How a date night or a trip shows on the calendar and the couple map
+/// (owner 2026-12-07): its category's starter icon and colour. Null for
+/// other plans, which keep the plain calendar icon and no map pin.
+({String icon, String color})? planningPlanMark(String? categoryKey) => switch (categoryKey) {
+      'date_nights' => (icon: 'heart', color: 'violet'),
+      'trips' => (icon: 'plane', color: 'teal'),
+      _ => null,
+    };
 
 /// Category and rich-text colour tokens are seeded from the app's own
 /// palette (lib/app/theme/app_colors.dart) — never free-standing hex — and

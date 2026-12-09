@@ -4,6 +4,7 @@
 // (it reads the plan the change signal refreshes). Items ticked on this
 // trip stay in place, struck through, so a slip can be unticked; what the
 // partner adds after the trip began says "New". Done shopping ends the trip.
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
@@ -27,7 +28,7 @@ import '../../domain/planning_todos.dart' show planningFirstName;
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../widgets/done_shopping_sheet.dart';
-import '../widgets/planning_item_meta.dart' show PlanningItemLine, planningItemPriceLabel, planningQuantityPrefix;
+import '../widgets/planning_item_meta.dart' show PlanningItemBox, PlanningItemCheckbox, PlanningItemLine, planningItemPriceLabel, planningQuantityPrefix;
 
 /// The large, aisle-sorted tick view for one shopping list.
 class PlanningShopScreen extends ConsumerStatefulWidget {
@@ -123,39 +124,34 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
       label: [shown, if (price != null) price, if (isNew) 'new from $partner'].join(', '),
       excludeSemantics: true,
       onTap: toggle,
-      child: InkWell(
+      // The list's own item: the shared box, checkbox and line (owner
+      // 2026-12-07: exactly alike); the whole box ticks it.
+      child: PlanningItemBox(
         onTap: toggle,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 64),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
-            child: Row(
-              children: [
-                IgnorePointer(child: Checkbox(value: item.isChecked, onChanged: (_) {})),
-                const Gap(Spacing.xs),
-                Expanded(
-                  child: PlanningItemLine(
-                    item: item,
-                    currency: currency,
-                    large: true,
-                    chip:
-                        isNew
-                            ? Container(
-                              margin: const EdgeInsetsDirectional.only(start: Spacing.sm),
-                              padding: const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: Spacing.xs),
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.primaryContainer,
-                                borderRadius: BorderRadius.circular(BorderRadiusTokens.sm),
-                              ),
-                              child: Text('New', style: theme.textTheme.labelSmall),
-                            )
-                            : null,
-                  ),
-                ),
-              ],
+        children: [
+          PlanningItemCheckbox(value: item.isChecked, onChanged: (_) => toggle()),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Spacing.smMd),
+              child: PlanningItemLine(
+                item: item,
+                currency: currency,
+                chip:
+                    isNew
+                        ? Container(
+                          margin: const EdgeInsetsDirectional.only(start: Spacing.sm),
+                          padding: const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: Spacing.xs),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(BorderRadiusTokens.sm),
+                          ),
+                          child: Text('New', style: theme.textTheme.labelSmall),
+                        )
+                        : null,
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -166,7 +162,16 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
     final detail = ref.watch(planningEntryProvider(widget.args)).valueOrNull;
     final block = detail?.blocks.where((b) => b.id == widget.blockId).firstOrNull;
     if (detail == null || block == null) {
-      return Scaffold(appBar: CircleAppBar(), body: const Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        appBar: CircleAppBar(),
+        body: const Padding(
+          padding: Spacing.allMd,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: PlanningRowsCardSkeleton(rows: [0.5, 0.65, 0.4, 0.55, 0.45], label: 'Loading list'),
+          ),
+        ),
+      );
     }
     final me = ref.watch(planningCurrentUserIdProvider) ?? '';
     final partner =

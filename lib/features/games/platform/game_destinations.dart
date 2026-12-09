@@ -144,10 +144,11 @@ Future<void> openGameRoute(
   /// Null to open the game's landing page.
   String? sessionId,
 
-  /// Accept [sessionId] before opening, so tapping an invitation someone
-  /// sent you lands on the board rather than a screen asking whether you
-  /// meant it. Only ever true from a card, and only for an invitation the
-  /// viewer did not send -- see GameMessageBubble.
+  /// Not acted on: nothing is accepted here. Each game's session route
+  /// draws its own accept step ("X invited you to play"), which is where an
+  /// invitation is accepted. The card still passes whether the tap is on an
+  /// invitation the viewer did not send; kept only because the chat's tap
+  /// callback carries it.
   bool autoAccept = false,
 }) async {
   switch (destination) {

@@ -8,8 +8,13 @@
 // out anything about the partner's claims.
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/glass/glass.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'package:attune/core/ui/motion/petal_bloom.dart';
+import 'package:attune/core/widgets/app_divider.dart';
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,7 +28,7 @@ import '../planning_workspace_flag.dart';
 import 'link_block_view.dart' show PlanningPreviewImage;
 import 'wish_editor_sheet.dart';
 
-enum _WishMenu { edit, delete, give, unclaim }
+enum _WishMenu { edit, delete, give, unclaim, notYet }
 
 enum _IdeaMenu { edit, delete }
 
@@ -62,6 +67,16 @@ class WishlistBlockView extends ConsumerWidget {
     );
     if (!ok || !context.mounted) return;
     await _run(context, () => _ctl(ref).giveWish(block.id, w));
+  }
+
+  /// "I got it" / "We got it" (owner 2026-12-07): a light tap and petals at
+  /// once (none while quiet or with reduce motion); "Not yet" undoes it.
+  Future<void> _got(BuildContext context, WidgetRef ref, PlanningItem w, bool on) async {
+    if (on) {
+      ref.read(hapticsProvider).light();
+      if (!ref.read(isQuietProvider)) showPetalBloom(context, origin: const Offset(0.5, 0.35));
+    }
+    await _run(context, () => _ctl(ref).setWishGot(block.id, w, on));
   }
 
   Future<void> _deleteWish(BuildContext context, WidgetRef ref, PlanningItem w) async {
@@ -131,20 +146,26 @@ class WishlistBlockView extends ConsumerWidget {
       );
     }
 
-    final toSort = [for (final w in block.items) if (w.wishOwner == null) w];
-    final mine = [for (final w in block.items) if (w.wishOwner != null && w.wishOwner == me) w];
-    final theirs = [for (final w in block.items) if (w.wishOwner != null && w.wishOwner != me) w];
+    // Got wishes (owner 2026-12-07) sit at the bottom of their section.
+    List<PlanningItem> gotLast(Iterable<PlanningItem> ws) =>
+        [...ws.where((w) => !w.wishGotSelf), ...ws.where((w) => w.wishGotSelf)];
+    final toSort = gotLast([for (final w in block.items) if (w.wishOwner == null) w]);
+    final mine = gotLast([for (final w in block.items) if (w.wishOwner != null && w.wishOwner == me) w]);
+    final theirs = gotLast([for (final w in block.items) if (w.wishOwner != null && w.wishOwner != me) w]);
 
     Widget wishMenu(PlanningItem w) => GlassMenuButton<_WishMenu>(
       tooltip: 'Wish options',
       onSelected: (m) => switch (m) {
         _WishMenu.edit => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
         _WishMenu.delete => _deleteWish(context, ref, w),
+        _WishMenu.notYet => _got(context, ref, w, false),
         _ => Future<void>.value(),
       },
-      itemBuilder: (_) => const [
-        GlassMenuItem(value: _WishMenu.edit, label: 'Edit'),
-        GlassMenuItem(value: _WishMenu.delete, label: 'Remove', destructive: true),
+      itemBuilder: (_) => [
+        const GlassMenuItem(value: _WishMenu.edit, label: 'Edit'),
+        // Only a wish we got ourselves can be undone; a gift stands.
+        if (w.wishGotSelf) const GlassMenuItem(value: _WishMenu.notYet, label: 'Not yet'),
+        const GlassMenuItem(value: _WishMenu.delete, label: 'Remove', destructive: true),
       ],
     );
 
@@ -160,10 +181,10 @@ class WishlistBlockView extends ConsumerWidget {
     List<Widget> rows(List<PlanningItem> list, Widget? Function(PlanningItem) actions,
             {Widget? Function(PlanningItem)? trailing, void Function(PlanningItem)? onTap}) =>
         [
-          for (final w in list)
+          for (final (i, w) in list.indexed)
             KeyedSubtree(
               key: ValueKey('wish-${w.id}'),
-              child: _WishRow(
+              child: _divided(last: i == list.length - 1, _WishRow(
                 name: w.text,
                 mostWanted: w.details.important,
                 priceMinor: w.amountMinor,
@@ -174,7 +195,7 @@ class WishlistBlockView extends ConsumerWidget {
                 actions: actions(w),
                 trailing: trailing?.call(w),
                 onTap: onTap == null ? null : () => onTap(w),
-              ),
+              )),
             ),
         ];
 
@@ -187,19 +208,33 @@ class WishlistBlockView extends ConsumerWidget {
           text: () {
             final who =
                 planningFirstName(detail.members.where((m) => m.id == n.wisher).firstOrNull?.displayName) ?? partner;
-            return "$who removed '${n.text}' — it's in your Ideas for $who.";
+            return n.got
+                ? "$who got '${n.text}' — no need to get it."
+                : "$who removed '${n.text}' — it's in your Ideas for $who.";
           }(),
           onDismiss: () => _run(context, () => _ctl(ref).dismissWishNotice(block.id, n.id)),
         ),
       if (toSort.isNotEmpty) ...[
         const _SectionTitle(text: 'Ours — to sort'),
         AnimatedKeyedColumn(
+          // Settles in as the plan opens (owner 2026-12-08).
+          cascadeIn: true,
           children: rows(
             toSort,
             (w) => Wrap(
               spacing: Spacing.xs,
               children: [
-                if (w.wishGivenAt != null) status(Icons.check_circle_outline_rounded, 'Given'),
+                if (w.wishGivenAt != null)
+                  w.wishGotSelf
+                      ? status(Icons.check_circle_rounded, 'Got it')
+                      : status(Icons.check_circle_outline_rounded, 'Given')
+                else
+                  TextButton.icon(
+                    // An empty circle, as a radio button (owner 2026-12-07).
+                    icon: const Icon(Icons.radio_button_unchecked_rounded),
+                    label: const Text('We got it'),
+                    onPressed: () => _got(context, ref, w, true),
+                  ),
                 TextButton(
                   onPressed: me == null ? null : () => _run(context, () => _ctl(ref).setWishOwner(block.id, w, me)),
                   child: const Text('Move to my wishes'),
@@ -218,9 +253,21 @@ class WishlistBlockView extends ConsumerWidget {
       ],
       const _SectionTitle(text: 'My wishes'),
       AnimatedKeyedColumn(
+        // Settles in as the plan opens (owner 2026-12-08).
+        cascadeIn: true,
         children: rows(
           mine,
-          (w) => w.wishGivenAt == null ? null : status(Icons.redeem_rounded, 'Received'),
+          (w) {
+            if (w.wishGotSelf) return status(Icons.check_circle_rounded, 'Got it');
+            if (w.wishGivenAt != null) return status(Icons.redeem_rounded, 'Received');
+            // Bought it myself (owner 2026-12-07).
+            return TextButton.icon(
+              // An empty circle, as a radio button (owner 2026-12-07).
+              icon: const Icon(Icons.radio_button_unchecked_rounded),
+              label: const Text('I got it'),
+              onPressed: () => _got(context, ref, w, true),
+            );
+          },
           trailing: wishMenu,
           onTap: (w) => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
         ),
@@ -233,12 +280,21 @@ class WishlistBlockView extends ConsumerWidget {
           onPressed: () => showWishEditor(context, ref, args: args, block: block, currency: currency),
         ),
       ),
+      // A line under Add a wish, before what follows (owner 2026-12-07).
+      const Padding(
+        key: ValueKey('wish-add-divider'),
+        padding: EdgeInsets.symmetric(vertical: Spacing.xs),
+        child: AppDivider(),
+      ),
       if (theirs.isNotEmpty) ...[
         _SectionTitle(text: "$partner's wishes"),
         AnimatedKeyedColumn(
+          // Settles in as the plan opens (owner 2026-12-08).
+          cascadeIn: true,
           children: rows(
             theirs,
             (w) {
+              if (w.wishGotSelf) return status(Icons.check_circle_rounded, '$partner got this');
               if (w.wishGivenAt != null) {
                 return status(Icons.redeem_rounded, w.claimedByMe ? 'You gave this' : 'Given');
               }
@@ -267,13 +323,34 @@ class WishlistBlockView extends ConsumerWidget {
           ),
         ),
       ],
-      _SectionTitle(text: 'Ideas for $partner', icon: Icons.lock_outline_rounded, subtitle: 'Only you can see this.'),
+      // Private, so it reads as a note: the app's semantic container, grey
+      // as the plan's how-it-works notes (owner 2026-12-08).
+      Padding(
+        // More room above it (owner 2026-12-08).
+        padding: const EdgeInsets.only(top: Spacing.lg, bottom: Spacing.xs),
+        child: Semantics(
+          header: true,
+          child: SemanticContainerWidget(
+            key: const ValueKey('wish-ideas-header'),
+            title: 'Ideas for $partner',
+            content: 'Only you can see this.',
+            icon: Icons.lock_outline_rounded,
+            iconColor: scheme.onSurfaceVariant,
+            backgroundColor: Colors.grey.withValues(alpha: 0.1),
+            borderColor: Colors.grey,
+            textTheme: theme.textTheme,
+          ),
+        ),
+      ),
       AnimatedKeyedColumn(
+        // Settles in as the plan opens (owner 2026-12-08).
+        cascadeIn: true,
         children: [
-          for (final d in block.ideas)
+          for (final (i, d) in block.ideas.indexed)
             KeyedSubtree(
               key: ValueKey('idea-${d.id}'),
-              child: _WishRow(
+              // No line right under the Ideas box (owner 2026-12-08).
+              child: _divided(first: i > 0, last: i == block.ideas.length - 1, _WishRow(
                 name: d.text,
                 mostWanted: false,
                 priceMinor: d.amountMinor,
@@ -294,7 +371,7 @@ class WishlistBlockView extends ConsumerWidget {
                     GlassMenuItem(value: _IdeaMenu.delete, label: 'Remove', destructive: true),
                   ],
                 ),
-              ),
+              )),
             ),
         ],
       ),
@@ -307,6 +384,13 @@ class WishlistBlockView extends ConsumerWidget {
               showWishIdeaEditor(context, ref, args: args, block: block, currency: currency, partner: partner),
         ),
       ),
+      // A line under Add an idea, before the gifts total (owner 2026-12-08).
+      if (block.giftsMinor > 0)
+        const Padding(
+          key: ValueKey('wish-gifts-divider'),
+          padding: EdgeInsets.symmetric(vertical: Spacing.xs),
+          child: AppDivider(),
+        ),
       if (block.giftsMinor > 0)
         Padding(
           padding: const EdgeInsets.only(top: Spacing.xs),
@@ -320,33 +404,29 @@ class WishlistBlockView extends ConsumerWidget {
   }
 }
 
+/// A wish or idea row with a divider above it, and the section's last one
+/// a divider below too (owner 2026-12-07): lines above, between and below.
+/// Inside the row's keyed slot, so a line moves with its row.
+/// [first] false drops the line above (a row right under a boxed header).
+Widget _divided(Widget row, {required bool last, bool first = true}) {
+  const line = Padding(padding: EdgeInsets.symmetric(vertical: Spacing.xs), child: AppDivider());
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [if (first) line, row, if (last) line],
+  );
+}
+
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.text, this.icon, this.subtitle});
+  const _SectionTitle({required this.text});
   final String text;
-  final IconData? icon;
-  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     return Padding(
       padding: const EdgeInsets.only(top: Spacing.md, bottom: Spacing.xs),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            header: true,
-            child: Row(
-              children: [
-                if (icon != null) ...[Icon(icon, size: 16, color: scheme.onSurfaceVariant), const Gap(Spacing.xs)],
-                Flexible(child: Text(text, style: theme.textTheme.titleSmall)),
-              ],
-            ),
-          ),
-          if (subtitle != null)
-            Text(subtitle!, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-        ],
+      child: Semantics(
+        header: true,
+        child: Text(text, style: Theme.of(context).textTheme.titleSmall),
       ),
     );
   }
@@ -410,54 +490,77 @@ class _WishRow extends StatelessWidget {
     final scheme = theme.colorScheme;
     final image = preview != null && preview!.isOk ? preview!.imagePath : null;
     final host = url == null ? null : (preview?.isOk == true ? preview!.host : null) ?? Uri.tryParse(url!)?.host;
+    final hasLink = host != null && host.isNotEmpty;
     return InkWell(
       borderRadius: BorderRadiusTokens.smAll,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (image != null) ...[
-              SizedBox(width: 48, height: 48, child: PlanningPreviewImage(path: image, aspectRatio: 1)),
-              const Gap(Spacing.sm),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (image != null) ...[
+                  SizedBox(width: 48, height: 48, child: PlanningPreviewImage(path: image, aspectRatio: 1)),
+                  const Gap(Spacing.sm),
+                ],
+                Expanded(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(child: Text(name, style: theme.textTheme.bodyLarge)),
-                      if (mostWanted) ...[
-                        const Gap(Spacing.xs),
-                        Icon(Icons.star_rounded, size: 18, color: scheme.tertiary, semanticLabel: 'Most wanted'),
-                      ],
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Flexible(child: Text(name, style: theme.textTheme.bodyLarge)),
+                          if (mostWanted) ...[
+                            const Gap(Spacing.xs),
+                            Icon(Icons.star_rounded, size: 18, color: scheme.tertiary, semanticLabel: 'Most wanted'),
+                          ],
+                        ],
+                      ),
+                      if (priceMinor != null)
+                        Text(formatPlanningMoney(priceMinor!, currency),
+                            style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                      if (notes != null && notes!.isNotEmpty)
+                        Text(notes!, maxLines: 2, overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
                     ],
                   ),
-                  if (priceMinor != null)
-                    Text(formatPlanningMoney(priceMinor!, currency),
-                        style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-                  if (notes != null && notes!.isNotEmpty)
-                    Text(notes!, maxLines: 2, overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-                  if (host != null && host.isNotEmpty)
-                    Row(
-                      children: [
-                        Icon(Icons.link_rounded, size: 14, color: scheme.primary),
-                        const Gap(Spacing.xs),
-                        Flexible(
-                          child: Text(host, maxLines: 1, overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary)),
-                        ),
-                      ],
+                ),
+                if (trailing != null) trailing!,
+              ],
+            ),
+            // The link and the action share one line, at both ends, the
+            // card's full width under the menu too (owner 2026-12-08).
+            if (hasLink || actions != null)
+              Row(
+                children: [
+                  if (hasLink)
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Icon(Icons.link_rounded, size: 14, color: scheme.primary),
+                          const Gap(Spacing.xs),
+                          Flexible(
+                            child: Text(host, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary)),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    const Spacer(),
+                  if (actions != null) ...[
+                    const Gap(Spacing.sm),
+                    // Wraps at large text rather than running off the card.
+                    Flexible(
+                      child: Align(alignment: AlignmentDirectional.centerEnd, child: actions!),
                     ),
-                  if (actions != null) actions!,
+                  ],
                 ],
               ),
-            ),
-            if (trailing != null) trailing!,
           ],
         ),
       ),

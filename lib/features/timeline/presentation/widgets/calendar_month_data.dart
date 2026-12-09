@@ -32,13 +32,31 @@ Map<DateTime, List<Object>> scheduledByDay(
   List<TogetherItem> together,
 ) {
   final grouped = <DateTime, List<Object>>{};
+  // The Together feed's plan dates and to-dos carry their category (its
+  // colour for the dot); a Planning row it already has isn't added twice.
+  final fed = <String>{};
+  for (final item in together) {
+    switch (item.kind) {
+      case TogetherItemKind.event:
+        break;
+      case TogetherItemKind.planningDate:
+        fed.add('date-${item.id}');
+      case TogetherItemKind.planningItem:
+        fed.add('item-${item.id}');
+      case TogetherItemKind.moment:
+      case TogetherItemKind.reminder:
+        continue;
+    }
+    grouped.putIfAbsent(item.day, () => []).add(item);
+  }
   for (final entry in entries) {
+    final key =
+        entry.kind == PlanningCalendarKind.date
+            ? 'date-${entry.entryId}'
+            : 'item-${entry.itemId}';
+    if (fed.contains(key)) continue;
     final date = DateTime(entry.date.year, entry.date.month, entry.date.day);
     grouped.putIfAbsent(date, () => []).add(entry);
-  }
-  for (final item in together) {
-    if (item.kind != TogetherItemKind.event) continue;
-    grouped.putIfAbsent(item.day, () => []).add(item);
   }
   return grouped;
 }

@@ -126,7 +126,6 @@ const _todayPaths = <String>[
   '/planning/entry',
   '/opinionLoader',
   '/couples-calendar/add',
-  '/couples-calendar/family',
   '/chatInsights',
   '/chatImport',
   '/weeklyCheckin',

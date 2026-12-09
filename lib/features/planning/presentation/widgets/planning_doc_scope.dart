@@ -127,13 +127,30 @@ class PlanningDocController extends ChangeNotifier {
   /// Bounded to 8 frames; an unknown id just leaves the page where it is.
   void revealItem(String itemId, {required bool reduceMotion}) {
     if (!_revealed.add(itemId)) return;
+    _reveal(keyForItem(itemId), alignment: 0.3, reduceMotion: reduceMotion, maxFrames: 8);
+  }
+
+  final Map<String, GlobalKey> _blockKeys = {};
+
+  /// The key a block's card is built under; stable for the life of this
+  /// page.
+  GlobalKey keyForBlock(String blockId) => _blockKeys.putIfAbsent(blockId, GlobalKey.new);
+
+  /// Scrolls a block to the top of the screen, every time it's asked (the
+  /// pills under the title, owner 2026-12-06). Lazy-list safe, as
+  /// [revealItem]; a plan can be long, so up to 60 frames (a block that's
+  /// gone stops at the end of the page).
+  void revealBlock(String blockId, {required bool reduceMotion}) =>
+      _reveal(keyForBlock(blockId), alignment: 0.05, reduceMotion: reduceMotion, maxFrames: 60);
+
+  void _reveal(GlobalKey key, {required double alignment, required bool reduceMotion, required int maxFrames}) {
     var frames = 0;
     void step(Duration _) {
-      if (_disposed || frames++ >= 8) return;
-      final ctx = keyForItem(itemId).currentContext;
+      if (_disposed || frames++ >= maxFrames) return;
+      final ctx = key.currentContext;
       if (ctx != null) {
         Scrollable.ensureVisible(ctx,
-            alignment: 0.3,
+            alignment: alignment,
             duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
             curve: Curves.easeOutCubic);
         return;
@@ -147,6 +164,7 @@ class PlanningDocController extends ChangeNotifier {
     }
 
     SchedulerBinding.instance.addPostFrameCallback(step);
+    SchedulerBinding.instance.scheduleFrame();
   }
 
   bool _disposed = false;

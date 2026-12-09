@@ -62,6 +62,9 @@ sealed class PlanningRepeat {
       'daily' => daily,
       'weekly' => weekly,
       'monthly' => PlanningRepeatMonthly((j['anchor_day'] as num?)?.toInt()),
+      // Bills v2 (2026-12-08): expense lines only.
+      'quarterly' => PlanningRepeatQuarterly((j['anchor_day'] as num?)?.toInt()),
+      'yearly' => PlanningRepeatYearly((j['anchor_day'] as num?)?.toInt()),
       'weekdays' => PlanningRepeatWeekdays({
         for (final d in (j['days'] as List? ?? const [])) (d as num).toInt(),
       }),
@@ -114,6 +117,44 @@ class PlanningRepeatMonthly extends PlanningRepeat {
 
   @override
   int get hashCode => 3;
+}
+
+/// Every 3 months, on the anchor day (Bills v2: expense lines only).
+class PlanningRepeatQuarterly extends PlanningRepeat {
+  const PlanningRepeatQuarterly([this.anchorDay]);
+
+  final int? anchorDay;
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'freq': 'quarterly',
+    if (anchorDay != null) 'anchor_day': anchorDay,
+  };
+
+  @override
+  bool operator ==(Object other) => other is PlanningRepeatQuarterly;
+
+  @override
+  int get hashCode => 5;
+}
+
+/// Every year, on the anchor day (Bills v2: expense lines only).
+class PlanningRepeatYearly extends PlanningRepeat {
+  const PlanningRepeatYearly([this.anchorDay]);
+
+  final int? anchorDay;
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'freq': 'yearly',
+    if (anchorDay != null) 'anchor_day': anchorDay,
+  };
+
+  @override
+  bool operator ==(Object other) => other is PlanningRepeatYearly;
+
+  @override
+  int get hashCode => 6;
 }
 
 class PlanningRepeatWeekdays extends PlanningRepeat {

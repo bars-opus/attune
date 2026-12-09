@@ -4,9 +4,11 @@ import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
+import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
+import 'package:attune/features/chat/presentation/screens/chat_insights_screen.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:attune/features/chat/presentation/widgets/chat_settings_static_rows.dart';
-import 'package:attune/features/timeline/presentation/screens/timeline_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'pulse_identity_row.dart';
 import 'pulse_screen.dart';
@@ -38,40 +40,100 @@ import 'pulse_screen.dart';
 /// TimelineScreen's own build methods for the inner half of that pairing).
 /// The tab bar is the only header sliver now — neither pinned nor
 /// floating, so it scrolls away with the rest exactly as before.
+/// Chat details' tabs, in order (owner 2026-12-09).
+enum ChatDetailsTab { settings, pulse, insights }
+
+/// Chat details: what tapping the chat's name opens (owner 2026-12-09).
+/// Things to read and set about the two of you: Settings first, then
+/// Pulse, then Insights where its flag is on. Actions live in the chat's
+/// Quick actions instead.
 class PulseTab extends ConsumerStatefulWidget {
-  const PulseTab({super.key});
+  const PulseTab({super.key, this.initialTab = ChatDetailsTab.settings});
+
+  /// The tab it opens on (a Pulse link opens on Pulse). Not shown (the
+  /// Insights flag off), it opens on Settings.
+  final ChatDetailsTab initialTab;
 
   @override
   ConsumerState<PulseTab> createState() => _PulseTabState();
 }
 
 class _PulseTabState extends ConsumerState<PulseTab>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController = TabController(
-    length: _tabs.length,
-    vsync: this,
-  );
+    with TickerProviderStateMixin {
+  TabController? _tabController;
+  List<ChatDetailsTab> _shown = const [];
 
-  static const _tabs = [
-    AppTabItem(label: 'Pulse', icon: Icons.monitor_heart_outlined),
-    // AppTabItem(label: 'Timeline', icon: Icons.timeline),
-    AppTabItem(label: 'Settings', icon: Icons.settings_outlined),
-  ];
+  /// Once the person picks a tab, a late-arriving Insights tab never
+  /// moves them.
+  bool _picked = false;
+
+  static const _items = {
+    ChatDetailsTab.settings: AppTabItem(
+      label: 'Settings',
+      icon: Icons.settings_outlined,
+    ),
+    ChatDetailsTab.pulse: AppTabItem(
+      label: 'Pulse',
+      icon: Icons.monitor_heart_outlined,
+    ),
+    ChatDetailsTab.insights: AppTabItem(
+      label: 'Insights',
+      icon: Icons.lightbulb_outline,
+    ),
+  };
+
+  ChatDetailsTab get _current =>
+      _tabController == null ? widget.initialTab : _shown[_tabController!.index];
+
+  void _syncTabs(List<ChatDetailsTab> tabs) {
+    if (listEquals(tabs, _shown)) return;
+    final want = _picked ? _current : widget.initialTab;
+    final index = tabs.indexOf(want);
+    final old = _tabController;
+    _tabController = TabController(
+      length: tabs.length,
+      vsync: this,
+      initialIndex: index < 0 ? 0 : index,
+    )..addListener(_onTabChanged);
+    _shown = tabs;
+    if (old != null) {
+      old.removeListener(_onTabChanged);
+      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    }
+  }
+
+  void _onTabChanged() {
+    if (_tabController!.indexIsChanging) _picked = true;
+    // The Insights tab marks insights read only while it's showing.
+    if (!_tabController!.indexIsChanging) setState(() {});
+  }
 
   @override
   void dispose() {
-    _tabController.dispose();
+    _tabController?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final conversationAsync = ref.watch(primaryConversationProvider);
+    // Insights keep the flag they've always had (never switched on for
+    // everyone).
+    final insightsOn =
+        ref.watch(chatExpandedHeaderDrawerEnabledProvider).valueOrNull ==
+        true;
+    _syncTabs([
+      ChatDetailsTab.settings,
+      ChatDetailsTab.pulse,
+      if (insightsOn) ChatDetailsTab.insights,
+    ]);
+    final relationshipId = conversationAsync.valueOrNull?.relationshipId;
 
     return Scaffold(
       appBar: CircleAppBar(
+        title: const Text('Chat details'),
         backgroundColor: Colors.transparent,
-        centerTitle: false,
+        centerTitle: true,
         actions: [
           CircleIconButton(
             icon: Icons.notes_rounded,
@@ -112,8 +174,8 @@ class _PulseTabState extends ConsumerState<PulseTab>
                       // the scrollable default's left-aligned, content-sized
                       // tabs.
                       SimpleTabs(
-                        tabs: _tabs,
-                        controller: _tabController,
+                        tabs: [for (final tab in _shown) _items[tab]!],
+                        controller: _tabController!,
                         scrollable: false,
                       ),
                     ],
@@ -125,9 +187,21 @@ class _PulseTabState extends ConsumerState<PulseTab>
           body: TabBarView(
             controller: _tabController,
             children: [
-              const PulseScreen(),
-              // const TimelineScreen(),
-              _ChatSettingsRowsTab(conversationAsync: conversationAsync),
+              for (final tab in _shown)
+                switch (tab) {
+                  ChatDetailsTab.settings => _ChatSettingsRowsTab(
+                    conversationAsync: conversationAsync,
+                  ),
+                  ChatDetailsTab.pulse => const PulseScreen(),
+                  ChatDetailsTab.insights =>
+                    relationshipId == null
+                        ? const SizedBox.shrink()
+                        : ChatInsightsView(
+                          relationshipId: relationshipId,
+                          active: _current == ChatDetailsTab.insights,
+                          inNestedScroll: true,
+                        ),
+                },
             ],
           ),
         ),

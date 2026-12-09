@@ -1491,10 +1491,10 @@ void main() {
     );
     final wheel = await _sinceWheel(tester);
     expect(wheel.initialDateTime, DateTime(2019, 10, 14));
-    // No Done and no title on the live sheet.
+    // The live sheet has a Done (owner 2026-12-08: every date wheel does).
     await tapInReach(tester, find.byKey(const ValueKey('about-us-since-pick')));
     await tester.pumpAndSettle();
-    expect(find.text('Done'), findsNothing);
+    expect(find.text('Done'), findsOneWidget);
     tester
         .widget<CupertinoDatePicker>(find.byType(CupertinoDatePicker))
         .onDateTimeChanged(DateTime(2018, 5, 2));

@@ -119,10 +119,6 @@ Future<void> _pump(
   VoidCallback? onAttachImage,
   VoidCallback? onAttachVideo,
   VoidCallback? onAttachFile,
-  VoidCallback? onAppreciation,
-  VoidCallback? onShareWin,
-  VoidCallback? onAskSupport,
-  VoidCallback? onHardMoment,
   VoidCallback? onSendLongPress,
   VoidCallback? onCaptureVideo,
   VoidCallback? onOpenGames,
@@ -142,10 +138,6 @@ Future<void> _pump(
     onAttachImage: onAttachImage,
     onAttachVideo: onAttachVideo,
     onAttachFile: onAttachFile,
-    onAppreciation: onAppreciation,
-    onShareWin: onShareWin,
-    onAskSupport: onAskSupport,
-    onHardMoment: onHardMoment,
     onSendLongPress: onSendLongPress,
     onCaptureVideo: onCaptureVideo,
     onOpenGames: onOpenGames,
@@ -411,35 +403,29 @@ void main() {
     },
   );
 
-  testWidgets('Spec 7: I noticed…, Share a win and Ask for support appear only when given', (tester) async {
-    final taps = <String>[];
+  // The couple's moments moved to Chat details (owner 2026-12-09): the
+  // attachment sheet keeps only things to send.
+  testWidgets('the attachment sheet holds only things to send', (tester) async {
     await _pump(
       tester,
       controller: TextEditingController(),
       showAttachImage: true,
       onAttachImage: () {},
-      onAppreciation: () => taps.add('noticed'),
-      onShareWin: () => taps.add('win'),
-      onAskSupport: () => taps.add('support'),
     );
     await tester.tap(find.byIcon(Icons.attach_file_rounded));
     await tester.pumpAndSettle();
-    expect(find.text('I noticed…'), findsOneWidget);
-    expect(find.text('Share a win'), findsOneWidget);
-    await tester.tap(find.text('Ask for support'));
-    await tester.pumpAndSettle();
-    expect(taps, ['support']);
-
-    await tester.pumpWidget(const SizedBox());
-    await _pump(tester, controller: TextEditingController(), showAttachImage: true, onAttachImage: () {});
-    await tester.tap(find.byIcon(Icons.attach_file_rounded));
-    await tester.pumpAndSettle();
-    expect(find.text('I noticed…'), findsNothing);
-    expect(find.text('Share a win'), findsNothing);
-    expect(find.text('Ask for support'), findsNothing);
+    expect(find.text('Photos'), findsOneWidget);
+    for (final moment in [
+      'I noticed…',
+      'Share a win',
+      'Ask for support',
+      'In a hard moment',
+    ]) {
+      expect(find.text(moment), findsNothing, reason: moment);
+    }
   });
 
-  testWidgets('Spec 8: one "In a hard moment" entry; long-press send opens repair, never sends', (tester) async {
+  testWidgets('Spec 8: long-press send opens repair, never sends', (tester) async {
     final taps = <String>[];
     final controller = TextEditingController(text: 'draft');
     await _pump(
@@ -448,7 +434,6 @@ void main() {
       showAttachImage: true,
       onAttachImage: () {},
       onSend: () => taps.add('send'),
-      onHardMoment: () => taps.add('hard'),
       onSendLongPress: () => taps.add('repair'),
     );
     await tester.pump();
@@ -456,19 +441,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(taps, ['repair']);
     expect(controller.text, 'draft');
-    controller.clear();
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.attach_file_rounded));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('In a hard moment'));
-    await tester.pumpAndSettle();
-    expect(taps, ['repair', 'hard']);
-
-    await tester.pumpWidget(const SizedBox());
-    await _pump(tester, controller: TextEditingController(), showAttachImage: true, onAttachImage: () {});
-    await tester.tap(find.byIcon(Icons.attach_file_rounded));
-    await tester.pumpAndSettle();
-    expect(find.text('In a hard moment'), findsNothing);
   });
 
   testWidgets(

@@ -61,6 +61,12 @@ class PlanningPickDuplicate extends PlanningInvalidInput {
   const PlanningPickDuplicate() : super('label');
 }
 
+/// An amount goal can't go below zero (20261214101000): a take-out larger
+/// than it holds, or taking back money a take-out already used.
+class PlanningGoalBelowZero extends PlanningInvalidInput {
+  const PlanningGoalBelowZero() : super('amount_minor');
+}
+
 /// Transient: offline, timeout, 5xx. Safe to retry.
 class PlanningNetwork extends PlanningError {
   const PlanningNetwork(this.cause);
@@ -97,6 +103,9 @@ PlanningError mapPlanningError(Object error) {
           }
           if (detail['field'] == 'label' && detail['reason'] == 'duplicate') {
             return const PlanningPickDuplicate();
+          }
+          if (detail['field'] == 'amount_minor' && detail['reason'] == 'below_zero') {
+            return const PlanningGoalBelowZero();
           }
           return PlanningInvalidInput(detail['field'] as String? ?? 'unknown');
       }
@@ -137,6 +146,7 @@ String planningErrorMessage(PlanningError error) => switch (error) {
       PlanningLimitReached(limit: 'contributions') => 'This goal is full (5,000 entries). Start a new one to keep going.',
       PlanningHabitDayTaken() => 'Already counted for that day.',
       PlanningPickDuplicate() => "That's already on the list.",
+      PlanningGoalBelowZero() => 'That would take this goal below zero. Take back a "Deducted" line first.',
       PlanningLimitReached(limit: 'photos_per_block') => 'A photo block holds 10 photos. Add another photo block.',
       PlanningLimitReached() => 'That is over the limit. Make it shorter and try again.',
       PlanningInvalidInput(field: 'title') => 'Give it a title (up to 120 characters).',

@@ -18,6 +18,7 @@ class FakeCoupleMapController implements CoupleMapController {
   final fits = <(List<MapPoint>, bool)>[];
   final zooms = <(double, bool)>[];
   final stories = <(List<StoryScenePin>, Map<String, RawPin>)>[];
+  final plans = <(List<PlanScenePin>, Map<String, RawPin>)>[];
 
   List<SceneArea> get lastAreas => presences.last.$1;
 
@@ -47,6 +48,12 @@ class FakeCoupleMapController implements CoupleMapController {
     List<StoryScenePin> pins,
     Map<String, RawPin> images,
   ) async => stories.add((pins, images));
+
+  @override
+  Future<void> setPlans(
+    List<PlanScenePin> pins,
+    Map<String, RawPin> icons,
+  ) async => plans.add((pins, icons));
 }
 
 class FakeCoupleMapView {
@@ -60,6 +67,10 @@ class FakeCoupleMapView {
 
   /// Simulates a tap on story pins (one pin, or a whole cluster).
   void tapStories(List<String> ids) => _tap?.call(ids);
+  ValueChanged<String>? _tapPlan;
+
+  /// Simulates a tap on a date-night pin.
+  void tapPlan(String entryId) => _tapPlan?.call(entryId);
   VoidCallback? _fail;
 
   void failLoad() => _fail?.call();
@@ -72,8 +83,10 @@ class FakeCoupleMapView {
     required double ornamentBottom,
     required double ornamentTop,
     required ValueChanged<List<String>> onStoriesTapped,
+    required ValueChanged<String> onPlanTapped,
   }) {
     built++;
+    _tapPlan = onPlanTapped;
     builtOrnamentTop = ornamentTop;
     _tap = onStoriesTapped;
     builtStyle = style;
@@ -125,6 +138,14 @@ class FakePinImageRenderer extends PinImageRenderer {
       _kept.contains(spec)
           ? Future.value(RawPin(rgba: Uint8List(4), width: 1, height: 1))
           : null;
+
+  final iconRendered = <IconPinSpec>[];
+
+  @override
+  Future<RawPin> renderIconRaw(IconPinSpec spec) async {
+    iconRendered.add(spec);
+    return RawPin(rgba: Uint8List(4), width: 1, height: 1);
+  }
 
   @override
   Future<RawPin> renderRaw(PinSpec spec) async {

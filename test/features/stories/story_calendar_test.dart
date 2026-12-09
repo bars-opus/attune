@@ -256,7 +256,10 @@ void main() {
             currentUserProvider.overrideWithValue(_signedInUser),
             storyReadGatewayProvider.overrideWithValue(gateway),
           ],
-          child: MaterialApp(
+          // The row is the Agenda's (InfoRowWidget, sized by ScreenUtil).
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (_, __) => MaterialApp(
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayRow(
@@ -265,6 +268,7 @@ void main() {
                 itemCount: 3,
               ),
             ),
+          ),
           ),
         ),
       );
@@ -299,7 +303,10 @@ void main() {
             currentUserProvider.overrideWithValue(_signedInUser),
             storyReadGatewayProvider.overrideWithValue(gateway),
           ],
-          child: MaterialApp(
+          // The row is the Agenda's (InfoRowWidget, sized by ScreenUtil).
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (_, __) => MaterialApp(
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayCountRow(
@@ -307,6 +314,7 @@ void main() {
                 occurredOn: day,
               ),
             ),
+          ),
           ),
         ),
       );
@@ -333,7 +341,10 @@ void main() {
             currentUserProvider.overrideWithValue(_signedInUser),
             storyReadGatewayProvider.overrideWithValue(gateway),
           ],
-          child: MaterialApp(
+          // The row is the Agenda's (InfoRowWidget, sized by ScreenUtil).
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder: (_, __) => MaterialApp(
             theme: AppTheme.lightTheme,
             home: Scaffold(
               body: StoryDayCountRow(
@@ -341,6 +352,7 @@ void main() {
                 occurredOn: day,
               ),
             ),
+          ),
           ),
         ),
       );

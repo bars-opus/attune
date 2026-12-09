@@ -115,6 +115,8 @@ class DocumentationRegistry {
     'planningMoneyR6': ['planning_workspace_r6'],
     // Planning workspace Round 7: date ideas, trip days, pick your dates.
     'planningRestR7': ['planning_workspace_r7'],
+    // Home & bills v2: due order, longer repeats, top-ups, Spent.
+    'planningBillsV2': ['planning_workspace_r6', 'planning_bills_v2'],
   };
 
   static bool passageVisible(String passageId, Set<String> enabledFlags) =>

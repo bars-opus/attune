@@ -12,8 +12,11 @@ import 'package:attune/features/stories/presentation/providers/story_providers.d
 import 'package:attune/features/stories/presentation/screens/story_reel_screen.dart';
 import 'package:attune/features/stories/presentation/widgets/story_ring.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_day_sheet.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart'
+    show PlanningRowsCardSkeleton;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../stories/support/ring_test_kit.dart';
@@ -38,7 +41,9 @@ Future<void> _openSheet(WidgetTester tester, RingGateway gateway) async {
         chatImageCacheProvider.overrideWithValue(NoopImageCache()),
         partnerNameProvider.overrideWith((ref) async => 'Kofi'),
       ],
-      child: MaterialApp(
+      child: ScreenUtilInit(
+        designSize: const Size(390, 844),
+        builder: (_, __) => MaterialApp(
         home: Scaffold(
           body: Builder(
             builder:
@@ -48,14 +53,12 @@ Future<void> _openSheet(WidgetTester tester, RingGateway gateway) async {
                         context: context,
                         relationshipId: ringRel,
                         date: _day,
-                        events: const [],
-                        reminders: const [],
-                        planningEntries: const [],
                       ),
                   child: const Text('open'),
                 ),
           ),
         ),
+      ),
       ),
     ),
   );
@@ -134,13 +137,64 @@ void main() {
           ..dayCountsGate = Completer<void>()
           ..dayItemsGate = Completer<void>();
     await _openSheet(tester, gateway);
-    expect(find.bySemanticsLabel('Loading stories'), findsOneWidget);
+    expect(find.bySemanticsLabel('Loading this day'), findsOneWidget);
+    // Nothing drawn in its place: no grey circle reading as an empty ring.
+    expect(
+      find.descendant(
+        of: find.byType(CalendarDaySheet),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.decoration is BoxDecoration &&
+              (w.decoration! as BoxDecoration).shape == BoxShape.circle,
+        ),
+      ),
+      findsNothing,
+    );
     gateway.dayCountsGate!.complete();
     gateway.dayItemsGate!.complete();
     await tester.pump();
     await tester.pump();
-    expect(find.bySemanticsLabel('Loading stories'), findsNothing);
+    expect(find.bySemanticsLabel('Loading this day'), findsNothing);
     handle.dispose();
+  });
+
+  testWidgets('the sheet keeps one height while the day loads and after', (
+    tester,
+  ) async {
+    final gateway =
+        RingGateway()
+          ..dayCounts = [_count(ringMe, 2, 3), _count(ringPartner, 1, 3)]
+          ..dayCountsGate = Completer<void>()
+          ..dayItemsGate = Completer<void>();
+    await _openSheet(tester, gateway);
+    final loading = tester.getSize(find.byType(CalendarDaySheet)).height;
+    gateway.dayCountsGate!.complete();
+    gateway.dayItemsGate!.complete();
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('3 stories'), findsOneWidget);
+    expect(tester.getSize(find.byType(CalendarDaySheet)).height, loading);
+  });
+
+  testWidgets('a day loading shows the skeleton, then the day at once', (
+    tester,
+  ) async {
+    final gateway =
+        RingGateway()
+          ..dayCounts = const []
+          ..dayCountsGate = Completer<void>()
+          ..dayItemsGate = Completer<void>();
+    await _openSheet(tester, gateway);
+    expect(find.byType(PlanningRowsCardSkeleton), findsOneWidget);
+    expect(find.text('No moments or plans on this day.'), findsNothing);
+    gateway.dayCountsGate!.complete();
+    gateway.dayItemsGate!.complete();
+    await tester.pump();
+    await tester.pump();
+    // No stories that day: nothing was held for them, so nothing moves up.
+    expect(find.byType(PlanningRowsCardSkeleton), findsNothing);
+    expect(find.text('No moments or plans on this day.'), findsOneWidget);
   });
 
   // Fix round 1, M-3: with the month's counts cached and the day's items
@@ -177,7 +231,7 @@ void main() {
     for (final w in ring.evaluate()) {
       expect((w.widget as StoryRing).unviewedCount, isNot(0));
     }
-    expect(find.bySemanticsLabel('Loading stories'), findsOneWidget);
+    expect(find.bySemanticsLabel('Loading this day'), findsOneWidget);
     gateway.dayItemsGate!.complete();
     await tester.pump();
     await tester.pump();

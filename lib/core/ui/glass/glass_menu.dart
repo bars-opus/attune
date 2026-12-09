@@ -6,6 +6,7 @@
 import 'dart:math' as math;
 
 import 'package:attune/core/ui/glass/liquid_glass.dart';
+import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,11 +22,16 @@ class GlassMenuItem<T> {
     this.enabled = true,
     this.checked,
     this.dividerAbove = false,
+    this.subtitle,
   });
 
   final T value;
   final String label;
   final IconData? icon;
+
+  /// A second, quieter line under the label (owner 2026-12-08: the
+  /// calendar's + menu keeps its explanations); the row grows to fit.
+  final String? subtitle;
 
   /// Shown in the error colour (Delete, Remove, Leave).
   final bool destructive;
@@ -41,6 +47,12 @@ class GlassMenuItem<T> {
 
 const double _dividerHeight = 13;
 
+/// The room for a row divider (the app's own [AppDivider]).
+const double _rowDividerHeight = 1;
+
+/// A row with a subtitle: room for the label and two short lines.
+const double _subtitleRowHeight = 76;
+
 /// Opens a glass menu grown from [anchorRect] (global coordinates); returns
 /// the chosen item's value, or null when dismissed.
 Future<T?> showGlassMenu<T>({
@@ -48,6 +60,8 @@ Future<T?> showGlassMenu<T>({
   required Rect anchorRect,
   required List<GlassMenuItem<T>> items,
   double width = 248,
+  bool rowDividers = false,
+  GlassVariant variant = GlassVariant.thick,
 }) {
   HapticFeedback.selectionClick();
   return Navigator.of(context).push<T>(
@@ -55,6 +69,8 @@ Future<T?> showGlassMenu<T>({
       anchorRect: anchorRect,
       items: items,
       width: width,
+      rowDividers: rowDividers,
+      variant: variant,
       capturedThemes: InheritedTheme.capture(
         from: context,
         to: Navigator.of(context).context,
@@ -144,6 +160,8 @@ class _GlassMenuRoute<T> extends PopupRoute<T> {
     required this.anchorRect,
     required this.items,
     required this.width,
+    this.rowDividers = false,
+    this.variant = GlassVariant.thick,
     required this.capturedThemes,
     required this.barrierLabel,
   });
@@ -151,6 +169,8 @@ class _GlassMenuRoute<T> extends PopupRoute<T> {
   final Rect anchorRect;
   final List<GlassMenuItem<T>> items;
   final double width;
+  final bool rowDividers;
+  final GlassVariant variant;
   final CapturedThemes capturedThemes;
 
   @override
@@ -176,6 +196,8 @@ class _GlassMenuRoute<T> extends PopupRoute<T> {
         anchorRect: anchorRect,
         items: items,
         width: width,
+        rowDividers: rowDividers,
+        variant: variant,
       ),
     );
   }
@@ -198,12 +220,20 @@ class _GlassMenuBody<T> extends StatelessWidget {
     required this.anchorRect,
     required this.items,
     required this.width,
+    this.rowDividers = false,
+    this.variant = GlassVariant.thick,
   });
+
+  /// How solid the glass is.
+  final GlassVariant variant;
 
   final Animation<double> animation;
   final Rect anchorRect;
   final List<GlassMenuItem<T>> items;
   final double width;
+
+  /// The app's thin line between every two rows (none under the last).
+  final bool rowDividers;
 
   static const double _rowHeight = 48;
   static const double _pad = 6;
@@ -214,12 +244,15 @@ class _GlassMenuBody<T> extends StatelessWidget {
     final media = MediaQuery.of(context);
     final textScale = media.textScaler.scale(16) / 16;
     final rowHeight = _rowHeight * math.max(1.0, textScale);
+    final tallRow = _subtitleRowHeight * math.max(1.0, textScale);
+    double heightOf(GlassMenuItem<T> i) => i.subtitle == null ? rowHeight : tallRow;
     final screen = media.size;
     final safe = media.padding;
     final menuWidth = math.min(width * math.max(1.0, textScale * 0.9), screen.width - 32);
     final menuHeight = math.min(
-      items.length * rowHeight +
+      items.fold<double>(0, (sum, i) => sum + heightOf(i)) +
           items.where((i) => i.dividerAbove).length * _dividerHeight +
+          (rowDividers ? (items.length - 1) * _rowDividerHeight : 0) +
           _pad * 2,
       screen.height - safe.top - safe.bottom - 32,
     );
@@ -247,7 +280,8 @@ class _GlassMenuBody<T> extends StatelessWidget {
     final ticked = items.indexWhere((i) => i.checked == true);
     if (ticked > 0) {
       double at(int n) =>
-          n * rowHeight + items.take(n + 1).where((i) => i.dividerAbove).length * _dividerHeight;
+          items.take(n).fold<double>(0, (sum, i) => sum + heightOf(i)) +
+          items.take(n + 1).where((i) => i.dividerAbove).length * _dividerHeight;
       final content = at(items.length) + _pad * 2;
       scrollTo = (_pad + at(ticked) - (menuHeight - rowHeight) / 2)
           .clamp(0.0, math.max(0.0, content - menuHeight));
@@ -283,7 +317,7 @@ class _GlassMenuBody<T> extends StatelessWidget {
             Positioned.fromRect(
               rect: rect,
               child: LiquidGlass(
-                variant: GlassVariant.thick,
+                variant: variant,
                 borderRadius: BorderRadius.circular(radius),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(radius),
@@ -298,7 +332,13 @@ class _GlassMenuBody<T> extends StatelessWidget {
                     maxHeight: target.height,
                     child: Opacity(
                       opacity: contentOpacity,
-                      child: _MenuRows<T>(items: items, rowHeight: rowHeight, scrollTo: scrollTo),
+                      child: _MenuRows<T>(
+                        items: items,
+                        rowHeight: rowHeight,
+                        tallRowHeight: tallRow,
+                        rowDividers: rowDividers,
+                        scrollTo: scrollTo,
+                      ),
                     ),
                   ),
                 ),
@@ -314,10 +354,21 @@ class _GlassMenuBody<T> extends StatelessWidget {
 }
 
 class _MenuRows<T> extends StatefulWidget {
-  const _MenuRows({required this.items, required this.rowHeight, this.scrollTo = 0});
+  const _MenuRows({
+    required this.items,
+    required this.rowHeight,
+    required this.tallRowHeight,
+    this.rowDividers = false,
+    this.scrollTo = 0,
+  });
+
+  final bool rowDividers;
 
   final List<GlassMenuItem<T>> items;
   final double rowHeight;
+
+  /// A row with a subtitle.
+  final double tallRowHeight;
 
   /// Where the list opens (the ticked row), set once.
   final double scrollTo;
@@ -356,7 +407,12 @@ class _MenuRowsState<T> extends State<_MenuRows<T>> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final item in items) ...[
+            for (final (n, item) in items.indexed) ...[
+              if (widget.rowDividers && n > 0)
+                const SizedBox(
+                  height: _rowDividerHeight,
+                  child: Center(child: AppDivider(indent: 14, endIndent: 14)),
+                ),
               if (item.dividerAbove)
                 SizedBox(
                   height: _dividerHeight,
@@ -370,7 +426,12 @@ class _MenuRowsState<T> extends State<_MenuRows<T>> {
                     ),
                   ),
                 ),
-              _MenuRow<T>(item: item, height: rowHeight, scheme: scheme, theme: theme),
+              _MenuRow<T>(
+                item: item,
+                height: item.subtitle == null ? rowHeight : widget.tallRowHeight,
+                scheme: scheme,
+                theme: theme,
+              ),
             ],
           ],
         ),
@@ -424,10 +485,33 @@ class _MenuRow<T> extends StatelessWidget {
                 const SizedBox(width: 14),
               ],
               Expanded(
-                child: Text(
-                  item.label,
-                  style: theme.textTheme.bodyLarge?.copyWith(color: fg),
-                ),
+                child: item.subtitle == null
+                    ? Text(
+                        item.label,
+                        style: theme.textTheme.bodyLarge?.copyWith(color: fg),
+                      )
+                    : Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.label,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color: fg,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            item.subtitle!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: fg.withValues(alpha: item.enabled ? 0.7 : 0.38),
+                            ),
+                          ),
+                        ],
+                      ),
               ),
             ],
           ),

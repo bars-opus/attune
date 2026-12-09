@@ -47,6 +47,23 @@ class PinSpec {
   int get hashCode => Object.hash(_key, initials, ring, fill, onFill, sizePx);
 }
 
+/// An icon in a ring (a date night's heart, owner 2026-12-07).
+@immutable
+class IconPinSpec {
+  const IconPinSpec({
+    required this.icon,
+    required this.ring,
+    required this.fill,
+    required this.onFill,
+    required this.sizePx,
+  });
+  final IconData icon;
+  final Color ring;
+  final Color fill;
+  final Color onFill;
+  final int sizePx;
+}
+
 /// A pin as premultiplied RGBA, for a Mapbox style image (MbxImage).
 @immutable
 class RawPin {
@@ -106,6 +123,37 @@ class PinImageRenderer {
     p.image.dispose();
     return (value: raw, photoFailed: p.photoFailed);
   });
+
+  /// [spec]'s icon in its ring, as raw RGBA for a style image.
+  Future<RawPin> renderIconRaw(IconPinSpec spec) async {
+    final size = spec.sizePx.toDouble();
+    final r = size / 2;
+    final centre = Offset(r, r);
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    canvas.drawCircle(centre, r, Paint()..color = spec.ring);
+    canvas.drawCircle(centre, r - size * 0.08, Paint()..color = spec.fill);
+    final tp = TextPainter(
+      text: TextSpan(
+        text: String.fromCharCode(spec.icon.codePoint),
+        style: TextStyle(
+          color: spec.onFill,
+          fontSize: size * 0.5,
+          fontFamily: spec.icon.fontFamily,
+          package: spec.icon.fontPackage,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, centre - Offset(tp.width / 2, tp.height / 2));
+    final picture = recorder.endRecording();
+    final image = await picture.toImage(spec.sizePx, spec.sizePx);
+    picture.dispose();
+    final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    final raw = RawPin(rgba: data!.buffer.asUint8List(), width: image.width, height: image.height);
+    image.dispose();
+    return raw;
+  }
 
   Future<T> _cached<T>(
     Map<PinSpec, Future<T>> cache,

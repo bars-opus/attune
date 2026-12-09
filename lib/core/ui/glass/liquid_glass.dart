@@ -19,7 +19,12 @@ enum GlassVariant {
   regular(0.70, 24),
 
   /// Menus: rows of text to read.
-  thick(0.45, 6);
+  thick(0.45, 6),
+
+  /// A menu with a second line on every row (the calendar's +, owner
+  /// 2026-12-08): a little more solid and more softly blurred, so the
+  /// small lines read over a busy screen.
+  dense(0.58, 10);
 
   const GlassVariant(this.opacity, this.blur);
 

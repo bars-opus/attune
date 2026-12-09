@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:attune/features/planning/data/planning_media.dart';
@@ -90,6 +91,7 @@ Map<String, dynamic> fakeEntryDetailJson({
   String? pinnedAt,
   bool activityMuted = false,
   String? purpose,
+  String? eventType,
 }) =>
     {
       'activity_muted': activityMuted,
@@ -100,6 +102,7 @@ Map<String, dynamic> fakeEntryDetailJson({
         'last_activity_at': '2026-10-12T09:00:00Z',
         'created_at': '2026-10-12T09:00:00Z', 'updated_at': '2026-10-12T09:00:00Z',
         'purpose': purpose,
+        'event_type': eventType,
       },
       'members': [
         {'id': 'u-a', 'display_name': 'Ama'},
@@ -133,6 +136,11 @@ class FakePlanningMediaGateway implements PlanningMediaGateway {
   @override
   Future<void> uploadJpeg(String path, Uint8List bytes) async => uploads.add((path, bytes));
 
+  final List<(String, File)> videoUploads = [];
+
+  @override
+  Future<void> uploadVideo(String path, File file) async => videoUploads.add((path, file));
+
   @override
   Future<String> signedUrl(String path) async => 'https://storage.test/$path';
 
@@ -141,4 +149,17 @@ class FakePlanningMediaGateway implements PlanningMediaGateway {
 
   @override
   Future<void> requestWishPreview(String itemId) async => wishPreviewRequests.add(itemId);
+
+  /// Photo-from-link calls, and what each answers: the saved block's JSON,
+  /// or a [PlanningPhotoLinkFailed] to throw.
+  final List<(String, String)> photoLinks = [];
+  Object Function(String blockId, String url)? onPhotoLink;
+
+  @override
+  Future<Map<String, dynamic>> addPhotoFromLink(String blockId, String url) async {
+    photoLinks.add((blockId, url));
+    final r = onPhotoLink?.call(blockId, url) ?? const PlanningPhotoLinkFailed('failed');
+    if (r is PlanningPhotoLinkFailed) throw r;
+    return r as Map<String, dynamic>;
+  }
 }

@@ -13,7 +13,8 @@ import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
-import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -116,6 +117,9 @@ const _goalKinds = [
       id: 'habit', title: 'Build a habit', subtitle: 'A few times a week, fresh every Monday', icon: Icons.repeat_rounded),
 ];
 
+/// The same four, for the New plan question (planning_starter_question_step).
+const planningGoalKinds = _goalKinds;
+
 /// A goal's kind id (money, count, checklist, habit).
 String planningGoalKindOf(PlanningProgress p) =>
     p.isHabit ? 'habit' : (p.isChecklist ? 'checklist' : (p.isMoney ? 'money' : 'count'));
@@ -210,8 +214,13 @@ class ProgressBlockView extends ConsumerWidget {
     required this.defaultCurrency,
     this.members = const [],
     this.meId,
+    this.menu,
   });
   final PlanningEntryArgs args;
+
+  /// The block's options menu, at the end of the title row, so the goal
+  /// takes the card's full width (owner 2026-12-06).
+  final Widget? menu;
   final PlanningBlock block;
   final String defaultCurrency;
 
@@ -247,7 +256,7 @@ class ProgressBlockView extends ConsumerWidget {
     final fields = await showDialog<Map<String, dynamic>>(
       context: context,
       builder: (_) => _AmountDialog(
-          title: 'Add to it', label: 'Amount', action: 'Add', withNote: true, example: 50,
+          title: 'Add to the goal', label: 'Amount', action: 'Add', withNote: true, example: 50,
           currency: p.isMoney ? (p.currency ?? defaultCurrency) : null),
     );
     if (fields == null || !context.mounted) return;
@@ -258,11 +267,36 @@ class ProgressBlockView extends ConsumerWidget {
     }
   }
 
-  Future<void> _setTarget(BuildContext context, WidgetRef ref, PlanningProgress p) async {
+  /// Money (or a count) taken back out (owner 2026-12-06): saved below
+  /// zero, never more than the goal holds.
+  Future<void> _takeOut(BuildContext context, WidgetRef ref, PlanningProgress p) async {
     final currency = p.isMoney ? (p.currency ?? defaultCurrency) : null;
     final fields = await showDialog<Map<String, dynamic>>(
       context: context,
-      builder: (_) => _AmountDialog(title: 'Set the target', label: 'Target', action: 'Save', currency: currency, example: 1000),
+      builder: (_) => _AmountDialog(
+          title: 'Deduct from the goal', label: 'Amount', action: 'Deduct', withNote: true, example: 20,
+          noteHint: 'What it was for',
+          helper: '${_amount(p, p.current)} in this goal',
+          max: p.current, currency: currency),
+    );
+    if (fields == null || !context.mounted) return;
+    try {
+      await ref.read(planningEntryProvider(args).notifier).saveRichItem(block.id,
+          fields: {...fields, 'amount_minor': -(fields['amount_minor'] as int)});
+    } catch (e) {
+      if (context.mounted) showPlanningError(context, e);
+    }
+  }
+
+  Future<void> _setTarget(BuildContext context, WidgetRef ref, PlanningProgress p) async {
+    final currency = p.isMoney ? (p.currency ?? defaultCurrency) : null;
+    final change = p.target != null;
+    final fields = await showDialog<Map<String, dynamic>>(
+      context: context,
+      builder: (_) => _AmountDialog(
+          // With a target set, it opens filled in (owner 2026-12-06).
+          title: change ? 'Change the target' : 'Set the target', label: 'Target', action: 'Save',
+          currency: currency, example: 1000, initial: p.target),
     );
     if (fields == null || !context.mounted) return;
     try {
@@ -299,37 +333,6 @@ class ProgressBlockView extends ConsumerWidget {
       await ref.read(planningEntryProvider(args).notifier).updateBlockPayload(block, {
         ...block.payload,
         'checklist_block_id': picked,
-      });
-    } on PlanningStaleVersion {
-      if (context.mounted) context.showInfoSnackbar('Your partner just changed the progress. Showing theirs.');
-    } catch (e) {
-      if (context.mounted) showPlanningError(context, e);
-    }
-  }
-
-  /// Which Date block it's due by, from the app's sheet. The rest of the
-  /// payload (mode, checklist) is kept.
-  Future<void> _pickDate(BuildContext context, WidgetRef ref, List<PlanningBlock> dates) async {
-    final current = block.progress!.dateBlockId;
-    final picked = await pickPlanningLink(
-      context,
-      title: 'Due by',
-      current: current,
-      options: [
-        for (final d in dates)
-          PlanningLinkOption(
-            id: d.id,
-            title: d.title ?? 'Date',
-            subtitle: d.dateStart == null ? 'No date yet' : formatPlanningRange(d.dateStart, d.dateEnd),
-            icon: Icons.event_rounded,
-          ),
-      ],
-    );
-    if (picked == null || picked == current || !context.mounted) return;
-    try {
-      await ref.read(planningEntryProvider(args).notifier).updateBlockPayload(block, {
-        ...block.payload,
-        'date_block_id': picked,
       });
     } on PlanningStaleVersion {
       if (context.mounted) context.showInfoSnackbar('Your partner just changed the progress. Showing theirs.');
@@ -450,7 +453,10 @@ class ProgressBlockView extends ConsumerWidget {
         if (i.countsFor != null && !i.countsFor!.isBefore(weekStart)) i,
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(block.title ?? 'Progress', style: theme.textTheme.titleMedium),
+      Row(children: [
+        Expanded(child: Text(block.title ?? 'Progress', style: theme.textTheme.titleMedium)),
+        if (menu != null) menu!,
+      ]),
       const Gap(Spacing.sm),
       Semantics(
         label: summary,
@@ -550,9 +556,12 @@ class ProgressBlockView extends ConsumerWidget {
       {required bool whoWhen, required String? me}) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final label = Text(item.text.isEmpty ? (p.isHabit ? 'Counted' : 'Added') : item.text,
+    final minor = item.amountMinor ?? 0;
+    // Below zero: deducted (owner 2026-12-06), with a true minus sign.
+    final out = minor < 0;
+    final label = Text(item.text.isEmpty ? (p.isHabit ? 'Counted' : out ? 'Deducted' : 'Added') : item.text,
         style: TextStyle(color: item.text.isEmpty ? scheme.outline : null));
-    final amount = '+${_amount(p, item.amountMinor ?? 0)}';
+    final amount = out ? '−${_amount(p, -minor)}' : '+${_amount(p, minor)}';
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 44),
       child: Row(children: [
@@ -570,13 +579,20 @@ class ProgressBlockView extends ConsumerWidget {
         if (!p.isHabit)
           Flexible(
             flex: isTextScaledUp(context) ? 1 : 0,
-            child: Text(amount, textAlign: TextAlign.end, style: theme.textTheme.bodyLarge),
+            // Deducted in grey (owner 2026-12-06); the minus says it.
+            child: Text(amount,
+                textAlign: TextAlign.end,
+                style: theme.textTheme.bodyLarge?.copyWith(color: out ? scheme.onSurfaceVariant : null)),
           ),
       ]),
     );
     if (!whoWhen) return row;
     return Semantics(
-      label: '${p.isHabit ? 'Counted' : amount}, added by ${_who(item.createdBy, me)}, ${_when(item, today)}',
+      label: p.isHabit
+          ? 'Counted, added by ${_who(item.createdBy, me)}, ${_when(item, today)}'
+          : out
+              ? '${_amount(p, -minor)} deducted by ${_who(item.createdBy, me)}, ${_when(item, today)}'
+              : '$amount, added by ${_who(item.createdBy, me)}, ${_when(item, today)}',
       excludeSemantics: true,
       child: row,
     );
@@ -594,102 +610,133 @@ class ProgressBlockView extends ConsumerWidget {
         if (b.type == PlanningBlockType.checklist) b,
     ];
     final tracked = lists.where((l) => l.id == p.checklistBlockId).firstOrNull;
-    final dates = [
-      for (final b in ref.watch(planningEntryProvider(args)).valueOrNull?.blocks ?? const <PlanningBlock>[])
-        if (b.type == PlanningBlockType.date) b,
-    ];
-    final dueBy = dates.where((d) => d.id == p.dateBlockId).firstOrNull;
     final summary = p.isChecklist
         ? (p.total == 0 ? 'Add steps to a checklist in this plan' : '${p.done} of ${p.total} done')
         : (p.target == null ? '${_amount(p, p.current)} so far' : '${_amount(p, p.current)} of ${_amount(p, p.target!)}');
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(block.title ?? 'Progress', style: theme.textTheme.titleMedium),
-      const Gap(Spacing.sm),
+      Row(children: [
+        Expanded(child: Text(block.title ?? 'Progress', style: theme.textTheme.titleMedium)),
+        if (menu != null) menu!,
+      ]),
+      // No bar at the top (owner 2026-12-06): the line says how far, and
+      // carries the percent for screen readers.
+      // Room above and below how far (owner 2026-12-06).
+      const Gap(Spacing.md),
       Semantics(
         label: '$summary, ${(p.fraction * 100).round()} percent',
         excludeSemantics: true,
-        // A few steps: a segment each. Many, or an amount: one smooth bar
-        // (an amount with quarter marks).
-        child: PlanningProgressBar(
-          fraction: p.fraction,
-          segments: p.isChecklist && p.total >= 2 && p.total <= 12 ? p.total : null,
-          milestones: p.isMoney,
-        ),
-      ),
-      const Gap(Spacing.xs),
-      Row(children: [
-        // The figure so far rolls up as the block shows; the rest of the line
-        // is its tail ("of GHS 1,000.00", "of 12 done").
-        Expanded(
-          child: Align(
-            alignment: Alignment.centerLeft,
+        // How far, as 3/7, and the percent at the other end, larger and
+        // bold (owner 2026-12-06). No percent without a target.
+        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Flexible(
             child: p.isChecklist
-                ? (p.total == 0 ? Text(summary) : PlanningRollingCount(count: p.done, suffix: ' of ${p.total} done'))
+                ? (p.total == 0 ? Text(summary) : PlanningRollingCount(count: p.done, suffix: '/${p.total}'))
                 : p.isMoney
                     ? PlanningRollingMoney(
                         minor: p.current,
                         currency: p.currency ?? defaultCurrency,
-                        suffix: p.target == null ? ' so far' : ' of ${_amount(p, p.target!)}',
+                        suffix: p.target == null ? ' so far' : ' / ${_amount(p, p.target!)}',
                       )
                     : PlanningRollingCount(
                         count: p.current,
-                        suffix: p.target == null ? ' so far' : ' of ${_amount(p, p.target!)}',
+                        suffix: p.target == null ? ' so far' : '/${_amount(p, p.target!)}',
                       ),
           ),
-        ),
-        if (p.isComplete)
-          Text('Reached 🎉', style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
-      ]),
+          if (p.isChecklist ? p.total > 0 : p.target != null) ...[
+            const Gap(Spacing.sm),
+            Text(
+              '${(p.fraction * 100).round()}%',
+              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: scheme.primary),
+            ),
+          ],
+        ]),
+      ),
+      const Gap(Spacing.md),
+      if (p.isComplete)
+        Text('Reached 🎉', style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
       if (r5)
         _ProgressChart(
           block: block,
           value: (v) => p.isChecklist ? '$v ${v == 1 ? 'step' : 'steps'}' : _amount(p, v),
         ),
-      // The date it's due by; with more than one, tap to choose another. Its
-      // pace line ("On track…") sits above the card (PlanningGoalPaceLine).
-      if (dueBy != null) ...[
-        const Gap(Spacing.md),
-        InfoRowWidget(
-          icon: Icons.event_rounded,
-          showAvatar: false,
-          iconSize: 20,
-          iconColor: scheme.primary,
-          title: 'By: ${dueBy.title ?? 'Date'}',
-          subtitle: dueBy.dateStart == null ? 'No date yet' : formatPlanningRange(dueBy.dateStart, null),
-          padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-          // Marks it off from Tracks (and contributions) under it.
-          showDivider: true,
-          showTrailingArrow: dates.length > 1,
-          disableTrailing: dates.length < 2,
-          onTap: dates.length > 1 ? () => _pickDate(context, ref, dates) : null,
-        ),
-      ],
+      // No "By: Target date" row (owner 2026-12-06): the pace line above
+      // the card and the plan's own date already say it.
       // Each contribution, newest last; swipe right to take one back.
+      // Room above and below the list (owner 2026-12-06).
       if (!p.isChecklist)
-        _contributions(context, ref, p, block.items, _today(ref), whoWhen: r5),
-      // What it tracks; with more than one checklist, tap to choose another.
-      if (p.isChecklist && tracked != null) ...[
-        const Gap(Spacing.sm),
-        InfoRowWidget(
-          icon: Icons.checklist_rounded,
-          showAvatar: false,
-          iconSize: 20,
-          iconColor: scheme.primary,
-          title: 'Tracks: ${tracked.title ?? 'Checklist'}',
-          subtitle: '',
-          padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
-          showDivider: false,
-          showTrailingArrow: lists.length > 1,
-          disableTrailing: lists.length < 2,
-          onTap: lists.length > 1 ? () => _pickChecklist(context, ref, lists) : null,
+        Padding(
+          key: const ValueKey('goal-contributions'),
+          padding: const EdgeInsets.only(top: Spacing.lg, bottom: Spacing.md),
+          child: _contributions(context, ref, p, block.items, _today(ref), whoWhen: r5),
         ),
+      // What it tracks; with more than one checklist, tap to choose another.
+      // Which checklist this goal follows and what ticking it does, as an
+      // info note (owner 2026-12-06: "Tracks: Packing" wasn't clear).
+      if (p.isChecklist && tracked != null) ...[
+        const Gap(Spacing.md),
+        Builder(builder: (context) {
+          final name = tracked.title ?? 'Checklist';
+          final choose = lists.length > 1;
+          final title = 'Follows your $name checklist';
+          final body = 'Each item you tick on $name counts as one step toward this goal.'
+              '${choose ? ' Tap to follow a different checklist.' : ''}';
+          final onTap = choose ? () => _pickChecklist(context, ref, lists) : null;
+          return Semantics(
+            container: true,
+            button: choose,
+            label: '$title. $body',
+            onTap: onTap,
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: SemanticContainerWidget(
+                title: title,
+                content: body,
+                icon: Icons.checklist_rounded,
+                prefixIcon: choose ? Icons.chevron_right_rounded : null,
+                iconColor: scheme.info,
+                backgroundColor: scheme.info.withValues(alpha: 0.1),
+                borderColor: scheme.info,
+                textTheme: theme.textTheme,
+              ),
+            ),
+          );
+        }),
       ],
+      // Add, Deduct and the target on one line (owner 2026-12-06); at large
+      // text they wrap.
       if (!p.isChecklist)
-        Wrap(spacing: Spacing.sm, children: [
-          TextButton.icon(
-              icon: const Icon(Icons.add_rounded), label: const Text('Add to it'), onPressed: () => _add(context, ref, p)),
-          TextButton(onPressed: () => _setTarget(context, ref, p), child: const Text('Set target')),
-        ]),
+        Builder(builder: (context) {
+          final buttons = [
+            TextButton.icon(
+                key: const ValueKey('goal-add'),
+                icon: const Icon(Icons.add_rounded),
+                label: const Text('Add'),
+                onPressed: () => _add(context, ref, p)),
+            // Only with something in it to deduct.
+            if (p.current > 0)
+              TextButton.icon(
+                  key: const ValueKey('goal-deduct'),
+                  // Grey, not red: deducting is ordinary, not a mistake
+                  // (owner 2026-12-06).
+                  style: TextButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
+                  icon: const Icon(Icons.remove_rounded),
+                  label: const Text('Deduct'),
+                  onPressed: () => _takeOut(context, ref, p)),
+            TextButton(
+                key: const ValueKey('goal-target'),
+                onPressed: () => _setTarget(context, ref, p),
+                child: Text(p.target == null ? 'Set target' : 'Change target')),
+          ];
+          if (isTextScaledUp(context)) return Wrap(spacing: Spacing.sm, children: buttons);
+          // Add and Deduct at their size; the target gets the rest, so
+          // "Change target" stays on one line (owner 2026-12-06).
+          return Row(children: [
+            ...buttons.take(buttons.length - 1),
+            Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: buttons.last)),
+          ]);
+        }),
       if (r5) ..._checkin(ref, p, meId ?? ref.watch(planningCurrentUserIdProvider)),
     ]);
   }
@@ -705,8 +752,18 @@ class _AmountDialog extends StatefulWidget {
     this.withNote = false,
     this.example = 0,
     this.max,
+    this.initial,
+    this.noteHint = 'Birthday money',
+    this.helper,
   });
   final String title;
+
+  /// Filled in to start (a target being changed).
+  final int? initial;
+  final String noteHint;
+
+  /// A line under the amount ("GHS 70.00 in this goal").
+  final String? helper;
   final String label;
   final String action;
   final String? currency; // null = a whole-number count
@@ -723,7 +780,15 @@ class _AmountDialog extends StatefulWidget {
 }
 
 class _AmountDialogState extends State<_AmountDialog> {
-  final _amount = TextEditingController();
+  late final _amount = TextEditingController(text: _initialText());
+
+  String _initialText() {
+    final v = widget.initial;
+    if (v == null) return '';
+    final c = widget.currency;
+    // The figure without its currency (the field shows that): "1,000.00".
+    return c == null ? '$v' : formatPlanningMoney(v, c).replaceAll(RegExp(r'[^0-9.,]'), '');
+  }
   // A mic in the note (dictation, plan 2026-12-03); none in the amount.
   final _note = DictationTextEditingController(maxCodePoints: 120);
 
@@ -761,6 +826,7 @@ class _AmountDialogState extends State<_AmountDialog> {
               ? '${widget.example}'
               : planningMoneyHint(widget.currency!, widget.example),
           suffixText: widget.currency,
+          helperText: widget.helper,
           onChanged: (_) => setState(() {}),
         ),
         if (widget.withNote)
@@ -768,7 +834,7 @@ class _AmountDialogState extends State<_AmountDialog> {
             controller: _note,
             dictation: true,
             label: 'Note (optional)',
-            hintText: 'Birthday money',
+            hintText: widget.noteHint,
             textInputAction: TextInputAction.done,
             inputFormatters: [CodePointLengthFormatter(120)],
           ),
@@ -874,12 +940,14 @@ class _ProgressChart extends ConsumerWidget {
           ]),
         );
     if (h == null) {
-      return async.isLoading ? section(const SchimmerSkeleton(height: 160)) : const SizedBox.shrink();
+      return async.isLoading ? section(const SchimmerSkeleton(height: 220)) : const SizedBox.shrink();
     }
     final summary = planningHistorySummary(h, value: value, date: MyDateFormat.toDateShort);
     if (h.isHabit) {
       if (h.weeks.isEmpty) return const SizedBox.shrink();
+      // Taller than the default (owner 2026-12-06).
       return section(AppBarChart(
+        height: 200,
         bars: [for (final w in h.weeks) (label: MyDateFormat.toDayMonth(w.weekStart), value: w.count.toDouble())],
         semanticLabel: summary,
         target: h.perWeek?.toDouble(),
@@ -889,6 +957,7 @@ class _ProgressChart extends ConsumerWidget {
     if (h.points.length < 2 || series.length < 2) return const SizedBox.shrink();
     final total = h.points.last.total;
     return section(AppLineChart(
+      height: 220,
       points: series,
       semanticLabel: summary,
       target: total?.toDouble(),

@@ -1,4 +1,5 @@
 import 'package:attune/core/widgets/photo_source_sheet.dart';
+import 'package:attune/core/notes/note_entry_skeleton.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'dart:async';
@@ -284,6 +285,8 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
 
   /// Insert, as in a word processor: where the cursor is (splitting the
   /// paragraph mid-way), else after the block last tapped, else at the end.
+  final _ribbonKey = GlobalKey();
+
   Future<void> _insert(PlanningBlockType type) async {
     Map<String, dynamic>? payload;
     if (type == PlanningBlockType.photo) {
@@ -301,7 +304,9 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
         return;
       }
       if (!mounted) return;
-      final source = await showPhotoSourceSheet(context);
+      // The source menu grows from the ribbon (its tools give no rect).
+      final ribbon = _ribbonKey.currentContext;
+      final source = await showPhotoSourceSheet(context, anchor: ribbon == null || !ribbon.mounted ? null : globalRectOf(ribbon));
       if (source == null || !mounted) return;
       final picked = await ref.read(planningPhotoPickerProvider)(source, 1);
       if (!mounted) return;
@@ -452,7 +457,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
               Expanded(
                 child: async.when(
                   skipLoadingOnReload: true,
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () => const NoteEntrySkeleton(label: 'Loading entry'),
                   error: (e, _) => Center(
                     child: ErrorStateWidget(
                       title: "Couldn't open this entry",
@@ -472,7 +477,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   onDiscard: () => ref.read(journalHeldPhotosProvider.notifier).release(widget.entryId, jpeg),
                 ),
               if (async.hasValue)
-                PlanningRibbon(tools: journalBlockTools, onInsert: (t) => _insert(t)),
+                PlanningRibbon(key: _ribbonKey, tools: journalBlockTools, onInsert: (t) => _insert(t)),
             ]),
           ),
         ),

@@ -12,9 +12,9 @@ enum WheelPickerMode { time, date, monthYear, year }
 /// or a year alone. Only [minimum] to [maximum] is offered, so nothing out
 /// of range can be picked. Done answers the choice; put away, null.
 ///
-/// With [onChanged] the sheet is live (owner 2026-12-02): no title and no
-/// Done; every turn of the wheel, and the date it opens on, goes straight
-/// to [onChanged], and the sheet is simply put away when done.
+/// With [onChanged] the sheet is live (owner 2026-12-02): every turn of the
+/// wheel, and the date it opens on, goes straight to [onChanged]; Done (owner
+/// 2026-12-08) just puts it away.
 Future<DateTime?> showWheelPickerSheet(
   BuildContext context, {
   String title = '',
@@ -119,12 +119,12 @@ class _WheelPickerSheetState extends State<_WheelPickerSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (widget.onChanged == null)
-          BottomSheetHeader(
-            title: widget.title,
-            pillAction: true,
-            onPressed: () => Navigator.of(context).pop(_value),
-          ),
+        // Live or not, a Done pill (owner 2026-12-08: every date wheel has
+        // one). Live, the wheel has already saved as it turned.
+        BottomSheetHeader(
+          title: widget.title,
+          onPressed: () => Navigator.of(context).pop(_value),
+        ),
         SizedBox(
           height: 216,
           // The wheel keeps its own size: Flutter's overflows a phone at 2.0.

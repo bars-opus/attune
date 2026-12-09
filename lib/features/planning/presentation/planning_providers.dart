@@ -11,6 +11,7 @@ import '../data/planning_error.dart';
 import '../data/planning_media.dart';
 import '../data/planning_models.dart';
 import '../data/planning_repository.dart';
+import '../domain/bill_spend.dart';
 import '../domain/goal_history.dart';
 import '../domain/planning_groceries.dart';
 import '../domain/planning_item_details.dart';
@@ -127,6 +128,14 @@ final planningSignedUrlProvider = FutureProvider.autoDispose.family<String, Stri
 final planningDeviceTimezoneProvider = FutureProvider<String?>((ref) => TimezoneUtils.getDeviceTimezone());
 
 /// Minutes ahead of UTC for a zone, refreshed hourly (DST changes).
+/// Bills v2's Spent tab: one period of a block's bill spend. [stamp]
+/// changes whenever the block's lines do (a payment, a top-up), so the
+/// figures follow without a manual refresh.
+final planningBillSpendProvider = FutureProvider.autoDispose
+    .family<PlanningBillSpend, ({String blockId, DateTime from, DateTime to, int stamp})>(
+  (ref, k) => ref.read(planningRepositoryProvider).billSpend(k.blockId, from: k.from, to: k.to),
+);
+
 final planningTimezoneOffsetProvider = FutureProvider.autoDispose.family<int?, String>((ref, tz) async {
   final offset = await ref.watch(planningRepositoryProvider).timezoneOffsetMinutes(tz);
   final link = ref.keepAlive();
@@ -176,7 +185,8 @@ final planningOutboxProvider = Provider<PlanningOutbox>((ref) {
                   id: op.itemId,
                   checked: op.checked,
                   opId: op.opId,
-                  dueDate: op.dueDate == null ? null : DateTime.parse(op.dueDate!)))
+                  dueDate: op.dueDate == null ? null : DateTime.parse(op.dueDate!),
+                  amountMinor: op.amountMinor))
               .item;
           own[op.itemId] = saved.version;
         case AddItemOp():
@@ -1350,6 +1360,7 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
               repeat: PlanningRepeat.fromJson(f['repeat']), clearRepeat: f['repeat'] == null),
       lastDone: existing?.lastDone,
       cells: existing?.cells ?? const {},
+      topup: pick<bool>('topup', existing?.topup) ?? false,
     );
   }
 
@@ -1389,20 +1400,24 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     return TickOutcome.queued;
   }
 
-  Future<TickOutcome> setChecked(String blockId, PlanningItem item, bool checked) async {
+  /// [amountMinor] (Bills v2): paying a repeating bill with this time's
+  /// amount; the line shows it at once.
+  Future<TickOutcome> setChecked(String blockId, PlanningItem item, bool checked, {int? amountMinor}) async {
     final me = ref.read(planningCurrentUserIdProvider);
+    final shown = amountMinor == null ? item : item.copyWith(amountMinor: amountMinor);
     _set(_withItem(_current, blockId,
-        checked ? item.copyWith(checkedAt: DateTime.now(), checkedBy: me) : item.copyWith(clearChecked: true)));
+        checked ? shown.copyWith(checkedAt: DateTime.now(), checkedBy: me) : item.copyWith(clearChecked: true)));
     final opId = _uuid.v4();
     // A repeating tick names the occurrence it was shown (see _send in To-dos).
     final due = checked && item.details.repeat != null && item.dueDate != null ? item.dueDate : null;
     final op = CheckItemOp(
         opId: opId, relationshipId: arg.relationshipId, entryId: arg.entryId, itemId: item.id, checked: checked,
-        dueDate: due == null ? null : planningYmd(due));
+        dueDate: due == null ? null : planningYmd(due), amountMinor: checked ? amountMinor : null);
     void revert() => _set(_withItem(_current, blockId, item));
     if (await _outbox.hasPendingFor(arg.entryId)) return _queue(op, revert);
     try {
-      final r = await _repo.checkItem(id: item.id, checked: checked, opId: opId, dueDate: due);
+      final r = await _repo.checkItem(
+          id: item.id, checked: checked, opId: opId, dueDate: due, amountMinor: checked ? amountMinor : null);
       if (state.hasValue) _set(_withItem(_current, blockId, r.item));
       _refreshProgress();
       // A tick changes a shopping list's Estimated total.
@@ -1623,6 +1638,30 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     }
   }
 
+  /// Bills v2: tops up a prepaid line. Online only (a payment is a fact
+  /// worth confirming); the line shows the server's answer.
+  ///
+  /// When an answer never came (no connection), the same top-up tried again
+  /// reuses its op id, so the server keeps it once (review minor 5).
+  Future<void> addTopup(String blockId, PlanningItem item, {required int amountMinor, required String? paidBy}) async {
+    final last = _topupRetry[item.id];
+    final opId = last != null && last.amount == amountMinor && last.paidBy == paidBy ? last.opId : _uuid.v4();
+    _topupRetry[item.id] = (amount: amountMinor, paidBy: paidBy, opId: opId);
+    try {
+      await _itemAction(blockId, item, item,
+          () => _repo.addTopup(id: item.id, amountMinor: amountMinor, paidBy: paidBy, opId: opId));
+      _topupRetry.remove(item.id);
+    } on PlanningNetwork {
+      rethrow; // kept: it may have landed
+    } catch (_) {
+      _topupRetry.remove(item.id);
+      rethrow;
+    }
+  }
+
+  /// Top-ups sent with no answer, by line: what was sent and its op id.
+  final _topupRetry = <String, ({int amount, String? paidBy, String opId})>{};
+
   /// "Move to my wishes / {partner}'s wishes" for a wish still to sort.
   Future<void> setWishOwner(String blockId, PlanningItem item, String owner) =>
       _itemAction(blockId, item, item, () => _repo.setWishOwner(item.id, item.version, owner));
@@ -1651,6 +1690,15 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
 
   Future<void> giveWish(String blockId, PlanningItem item) =>
       _itemAction(blockId, item, item.copyWith(wishGivenAt: DateTime.now()), () => _repo.giveWish(item.id));
+
+  /// "I got it" (owner 2026-12-07) on my own wish or one to sort, or "Not
+  /// yet" to undo. Shows at once; a refusal (a gift already given) undoes it.
+  Future<void> setWishGot(String blockId, PlanningItem item, bool on) => _itemAction(
+        blockId,
+        item,
+        item.copyWith(wishGotSelf: on, wishGivenAt: on ? DateTime.now() : null, clearGiven: !on),
+        () => _repo.setWishGot(item.id, on),
+      );
 
   /// Adds ([existing] null) or edits one of my private ideas.
   Future<PlanningWishIdea> saveWishIdea(String blockId,
@@ -1840,7 +1888,17 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   /// Adds a block after [afterId] (where the cursor is), or at the end.
   Future<PlanningBlock> addBlock(PlanningBlockType type, {Map<String, dynamic>? payload, String? afterId}) async {
     final blocks = _current.blocks;
-    final after = afterId ?? (blocks.isEmpty ? null : blocks.last.id);
+    // A countdown starts at the top (owner 2026-12-06); the couple can move
+    // it after. Everything else goes where it was added.
+    var after = type == PlanningBlockType.countdown
+        ? null
+        : afterId ?? (blocks.isEmpty ? null : blocks.last.id);
+    // A goal's "Why this matters to us" stays last (owner 2026-12-06): a
+    // block added after it, while it is last, goes just above it. Once the
+    // couple moves it up, blocks go where they're added.
+    if (after != null && blocks.isNotEmpty && blocks.last.id == after && planningIsWhyLine(blocks.last)) {
+      after = blocks.length < 2 ? null : blocks[blocks.length - 2].id;
+    }
     final block = await _repo.addBlock(
       id: _uuid.v4(),
       entryId: arg.entryId,
@@ -2122,12 +2180,21 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
 
   /// Adds ([existing] null) or edits a pick list row. Pass the same [id]
   /// when retrying an add. A label already there throws [PlanningPickDuplicate].
+  /// [url] (Date nights v2, an idea's link): '' clears it; a new link
+  /// asks for its preview, as a wish's does.
   Future<PlanningItem> savePick(String blockId,
-          {PlanningItem? existing, String? id, required String label, String? note}) =>
-      saveRichItem(blockId, existing: existing, id: id, fields: {
-        'label': label,
-        if (note != null) 'note': note,
-      });
+      {PlanningItem? existing, String? id, required String label, String? note, String? url}) async {
+    final saved = await saveRichItem(blockId, existing: existing, id: id, fields: {
+      'label': label,
+      if (note != null) 'note': note,
+      if (url != null) 'url': url.isEmpty ? null : url,
+    });
+    final link = saved.url;
+    if (url != null && link != null && (existing?.url != link || !(saved.linkPreview?.isOk ?? false))) {
+      unawaited(_media.requestWishPreview(saved.id).then((_) {}, onError: (Object _) {}));
+    }
+    return saved;
+  }
 
   // ---- photos ----
 
@@ -2136,6 +2203,32 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     final path = '${arg.relationshipId}/${arg.entryId}/${_uuid.v4()}.jpg';
     await _media.uploadJpeg(path, jpeg);
     final saved = await _repo.addPhoto(blockId, path);
+    if (_alive && state.hasValue) _set(_withBlock(_current, saved));
+  }
+
+  /// A video (102700): its poster first, then the video, then the block
+  /// lists it, so no one ever sees a video without its picture.
+  Future<void> addVideo(String blockId, PlanningPreparedVideo video) async {
+    final stem = '${arg.relationshipId}/${arg.entryId}/${_uuid.v4()}';
+    try {
+      await _media.uploadJpeg('$stem.jpg', video.poster);
+      await _media.uploadVideo('$stem.mp4', video.file);
+    } finally {
+      // The compressed copy (up to 25 MB) is the phone's own temp file; an
+      // unlink, so done at once.
+      try {
+        video.file.deleteSync();
+      } catch (_) {}
+    }
+    final saved = await _repo.addVideo(blockId, '$stem.mp4',
+        durationMs: video.durationMs, width: video.width, height: video.height);
+    if (_alive && state.hasValue) _set(_withBlock(_current, saved));
+  }
+
+  /// A photo from a web address (owner 2026-12-07): the server fetches,
+  /// stores and adds it; the saved block replaces ours.
+  Future<void> addPhotoFromLink(String blockId, String url) async {
+    final saved = PlanningBlock.fromJson(await _media.addPhotoFromLink(blockId, url));
     if (_alive && state.hasValue) _set(_withBlock(_current, saved));
   }
 
@@ -2225,11 +2318,17 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
     }
   }
 
-  Future<void> setDate(PlanningBlock block, DateTime? start, DateTime? end) async {
+  /// [payload]: with the dates (a countdown that stops following a Date
+  /// block); the block's own otherwise.
+  Future<void> setDate(PlanningBlock block, DateTime? start, DateTime? end, {Map<String, dynamic>? payload}) async {
     try {
       final saved = await _repo.updateBlock(
-          id: block.id, version: block.version, payload: block.payload, dateStart: start, dateEnd: end);
+          id: block.id, version: block.version, payload: payload ?? block.payload, dateStart: start, dateEnd: end);
       _set(_withBlock(_current, saved));
+      // A countdown following this date counts to it now (worked out on the server).
+      if (block.type == PlanningBlockType.date && _current.blocks.any((b) => b.type == PlanningBlockType.countdown)) {
+        await _refreshComputedQuietly();
+      }
     } on PlanningStaleVersion catch (e) {
       _set(_withBlock(_current, PlanningBlock.fromJson(e.current)));
       rethrow;
@@ -2256,6 +2355,12 @@ class PlanningEntryController extends AutoDisposeFamilyAsyncNotifier<PlanningEnt
   Future<void> rename(String title) async {
     final e = await _repo.updateEntry(id: arg.entryId, title: title, status: _current.entry.status);
     _set(_current.copyWith(entry: e));
+  }
+
+  /// Events: the kind of day (the cover's look follows it).
+  Future<void> setEventType(String type) async {
+    final d = await _repo.setEventType(arg.entryId, type);
+    _set(_current.copyWith(entry: d.entry));
   }
 
   Future<void> setStatus(String status) async {
@@ -2346,6 +2451,12 @@ class PlanningDateLogController
     }
   }
 }
+
+/// Date nights v2: "Last time" per idea in a bank's ideas list (block id).
+final planningIdeaLastDatesProvider =
+    FutureProvider.autoDispose.family<Map<String, DateTime>, String>(
+  (ref, blockId) => ref.watch(planningRepositoryProvider).ideaLastDates(blockId),
+);
 
 final planningDateLogProvider = AsyncNotifierProvider.autoDispose
     .family<PlanningDateLogController, PlanningDateLogState, PlanningDateNightsArgs>(PlanningDateLogController.new);

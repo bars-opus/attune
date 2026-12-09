@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
-import 'package:attune/core/widgets/app_days_count.dart';
 import 'package:attune/features/planning/presentation/widgets/countdown_block_view.dart';
 import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
@@ -73,13 +72,13 @@ void main() {
     });
     await tester.pumpWidget(_app(g, _screen));
     await tester.pumpAndSettle();
-    // The plan's key facts keep the short label; each block reads like the
-    // couple's days-together count: the number, "days" over "to go".
-    expect(find.text('12 days'), findsOneWidget, reason: 'the plan\'s key facts');
-    AppDaysCount count(int n) => tester.widgetList<AppDaysCount>(find.byType(AppDaysCount)).firstWhere((c) => c.count == n);
-    expect((count(12).top, count(12).bottom), ('days', 'to go'));
-    await tester.scrollUntilVisible(find.text('day'), 200, scrollable: _list);
-    expect((count(1).top, count(1).bottom), ('day', 'to go'), reason: 'tomorrow');
+    // No countdown pill under the title: the countdown block sits first,
+    // just under it (owner 2026-12-06); each block is the panel, its chip
+    // saying where it stands.
+    expect(find.text('12 days'), findsNothing, reason: 'no countdown pill in the plan\'s key facts');
+    expect(find.text('12 days to go'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Tomorrow'), 200, scrollable: _list);
+    expect(find.descendant(of: find.byType(CountdownBlockView), matching: find.text('Tomorrow')), findsOneWidget, reason: 'tomorrow');
     await tester.scrollUntilVisible(
         find.descendant(of: find.byType(CountdownBlockView), matching: find.text('Today')), 200, scrollable: _list);
     expect(find.descendant(of: find.byType(CountdownBlockView), matching: find.text('Today')), findsOneWidget);
@@ -102,9 +101,10 @@ void main() {
         (p) => {...fakeItemJson(id: p['p_id'] as String), 'amount_minor': 2550};
     await tester.pumpWidget(_app(g, _screen));
     await tester.pumpAndSettle();
-    expect(find.text('${formatPlanningMoney(60000, 'GHS')} of ${formatPlanningMoney(100000, 'GHS')}'), findsOneWidget);
-    expect(find.text('1 of 2 done'), findsWidgets);
-    await tester.tap(find.text('Add to it'));
+    expect(find.text('${formatPlanningMoney(60000, 'GHS')} / ${formatPlanningMoney(100000, 'GHS')}'), findsOneWidget);
+    expect(find.text('60%'), findsOneWidget);
+    expect(find.text('1/2'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('goal-add')));
     await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(AppTextFormField, 'Amount'), '25.50');
     await tester.pump();

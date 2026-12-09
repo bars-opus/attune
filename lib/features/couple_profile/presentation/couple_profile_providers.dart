@@ -253,6 +253,28 @@ final coupleProfileProvider = AsyncNotifierProvider.autoDispose
       CoupleProfileNotifier.new,
     );
 
+/// The couple's "Together since", for other features (the chat's days
+/// count, its day patterns): only the date and whether it can be changed,
+/// never the About us model itself.
+class AboutUsTogetherSince {
+  const AboutUsTogetherSince({this.since, this.readOnly = false});
+
+  final TogetherSince? since;
+  final bool readOnly;
+}
+
+final aboutUsTogetherSinceProvider = Provider.autoDispose
+    .family<AsyncValue<AboutUsTogetherSince>, String>(
+      (ref, relationshipId) => ref
+          .watch(coupleProfileProvider(AboutUsTarget.shared(relationshipId)))
+          .whenData(
+            (p) => AboutUsTogetherSince(
+              since: p.togetherSince,
+              readOnly: p.readOnly,
+            ),
+          ),
+    );
+
 /// The draft before linking (spec §5.3): the same notifier, the draft
 /// target.
 final coupleProfileDraftProvider = coupleProfileProvider(

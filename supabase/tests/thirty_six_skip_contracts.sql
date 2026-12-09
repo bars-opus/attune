@@ -13,6 +13,21 @@
 -- "deleted".
 BEGIN;
 
+-- One open session per couple and game (20261214100200): a fixture that
+-- starts a new game of a type the couple already has open ends the earlier
+-- one first, as no caller (nobody is told), the way the app's create would
+-- find the couple.
+CREATE FUNCTION pg_temp.end_open(p_rel uuid, p_type text) RETURNS void
+LANGUAGE plpgsql AS $end_open$
+DECLARE v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now()
+   WHERE relationship_id = p_rel AND game_type = p_type
+     AND status IN ('invited', 'active');
+  PERFORM set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+END $end_open$;
+
 INSERT INTO auth.users(id) VALUES
   ('00000000-0000-0000-0000-00000036a001'),
   ('00000000-0000-0000-0000-00000036a002'),
@@ -94,6 +109,7 @@ BEGIN
   INSERT INTO public.thirty_six_question_journeys(relationship_id)
   VALUES (v_rel) RETURNING id INTO v_journey;
 
+  PERFORM pg_temp.end_open(v_rel, '36_questions');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, status, journey_id, chapter,
     total_rounds, current_round
@@ -225,6 +241,7 @@ BEGIN
   -- Before that, an outsider (in no relationship, or a member of a different
   -- couple) and a call with no user get the refusal a missing session gets,
   -- and change nothing.
+  PERFORM pg_temp.end_open(v_rel, '36_questions');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, status, journey_id, chapter,
     total_rounds, current_round

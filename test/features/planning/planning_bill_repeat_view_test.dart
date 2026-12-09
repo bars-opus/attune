@@ -44,6 +44,9 @@ Widget _app(FakePlanningGateway g, {bool r6 = true}) => planningTestApp(g, _scre
 Future<void> _add(WidgetTester tester, FakePlanningGateway g, {bool r6 = true}) async {
   await tester.pumpWidget(_app(g, r6: r6));
   await tester.pumpAndSettle();
+  // A Trips plan opens on its cover: the block can be below the fold.
+  await Scrollable.ensureVisible(tester.element(find.text('Add expense')), alignment: 0.5);
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Add expense'));
   await tester.pumpAndSettle();
   await tester.enterText(find.widgetWithText(AppTextFormField, 'What for'), 'Rent');

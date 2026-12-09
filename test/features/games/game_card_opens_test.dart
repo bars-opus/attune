@@ -1,4 +1,5 @@
 import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/platform/games_catalogue.dart';
 import 'package:attune/features/games/presentation/providers/game_card_provider.dart';
 import 'package:attune/features/games/presentation/widgets/game_message_bubble.dart';
@@ -27,10 +28,13 @@ void main() {
     const opensWhenOver = {'word_hunt', 'snakes_and_ladders'};
 
     for (final type in types) {
+      // Games review M-4: a game in play opens only when the app has
+      // somewhere to take it (Never Have I Ever has no screens).
+      final hasDestination = chatGameDestinationForType(type) != null;
       for (final status in ['invited', 'active']) {
         expect(
           gameCardOpens(gameType: type, status: status),
-          isTrue,
+          hasDestination,
           reason: '$type $status',
         );
       }
@@ -53,6 +57,89 @@ void main() {
         reason: '$type not read yet',
       );
     }
+  });
+
+  test('a card of a game this app does not know takes no tap', () {
+    for (final status in ['invited', 'active']) {
+      expect(
+        gameCardOpens(gameType: 'retired_game', status: status),
+        isFalse,
+        reason: status,
+      );
+    }
+  });
+
+  group('a card with nothing to open (games review M-4)', () {
+    late List<(String, String, bool)> taps;
+
+    Future<void> pumpCard(
+      WidgetTester tester,
+      Stream<GameCardState?> Function() stream,
+    ) async {
+      taps = [];
+      useSurface(tester, phone);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [gameCardProvider.overrideWith((ref, id) => stream())],
+          child: ScreenUtilInit(
+            designSize: const Size(390, 844),
+            builder:
+                (context, _) => MaterialApp(
+                  theme: AppTheme.lightTheme,
+                  home: Scaffold(
+                    body: Center(
+                      child: GameMessageBubble(
+                        sessionId: 's1',
+                        viewerId: 'me',
+                        viewerIsSender: false,
+                        fallbackLabel: 'Retired Game',
+                        onTap:
+                            (type, sessionId, autoAccept) =>
+                                taps.add((type, sessionId, autoAccept)),
+                      ),
+                    ),
+                  ),
+                ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('an unknown game in play: no arrow, no tap, said quietly', (
+      tester,
+    ) async {
+      await pumpCard(
+        tester,
+        () => Stream.value(_finished('retired_game', status: 'active')),
+      );
+
+      expect(find.text('Not available'), findsOneWidget);
+      expect(find.text('Tap to play'), findsNothing);
+      expect(find.byIcon(Icons.chevron_right), findsNothing);
+      await tester.tap(find.byType(GameMessageBubble), warnIfMissed: false);
+      await tester.pump();
+      expect(taps, isEmpty);
+    });
+
+    testWidgets('a session that is gone reads as no longer available, not '
+        'as loading', (tester) async {
+      await pumpCard(tester, () => Stream<GameCardState?>.value(null));
+
+      expect(find.text('No longer available'), findsOneWidget);
+      expect(find.text('…'), findsNothing);
+      expect(find.byIcon(Icons.chevron_right), findsNothing);
+      await tester.tap(find.byType(GameMessageBubble), warnIfMissed: false);
+      await tester.pump();
+      expect(taps, isEmpty);
+    });
+
+    testWidgets('a card still loading says so', (tester) async {
+      await pumpCard(tester, () => const Stream<GameCardState?>.empty());
+
+      expect(find.text('…'), findsOneWidget);
+      expect(find.text('No longer available'), findsNothing);
+    });
   });
 
   group('a finished card', () {

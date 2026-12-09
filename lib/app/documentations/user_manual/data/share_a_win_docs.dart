@@ -42,7 +42,7 @@ class ShareAWinDocs implements DocumentationModule {
           title: 'Where to find it',
           numberPrefix: '1',
           content:
-              'In Chat, tap the attach button and choose "Share a win", or find it under Good things in Planning → Calendar. Write what happened in a few words and, if you like, add a note.',
+              'In Chat, tap the heart at the top to open Quick actions and choose "Share a win", or tap + in Planning → Calendar and choose "Share a win". Write what happened in a few words and, if you like, add a note.',
         ),
         ManualContent(
           id: 'win_partner',

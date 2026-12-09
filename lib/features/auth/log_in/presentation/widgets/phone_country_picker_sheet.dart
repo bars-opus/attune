@@ -65,7 +65,7 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
               Gap(Spacing.md.h),
               // Done as a pill, like the flow's round back button (owner
               // 2026-11-28).
-              const BottomSheetHeader(title: '', pillAction: true),
+              const BottomSheetHeader(title: ''),
               // Room between Done and the search (owner 2026-11-28).
               Gap(Spacing.sm.h),
               // The app's search, as the guides' (owner 2026-11-28).

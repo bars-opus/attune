@@ -7,7 +7,13 @@ import 'package:attune/features/chat/domain/seen_receipts.dart';
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/settings/data/streak_replay_preference.dart';
+import 'package:attune/features/settings/data/chat_pattern_preference.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_seasons_sheet.dart';
+import 'package:attune/features/couple_profile/presentation/about_us_entry.dart'
+    show aboutUsLocation;
 import 'package:attune/features/location/presentation/providers/presence_providers.dart';
+import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart'
+    show coupleProfileEnabledProvider;
 import 'package:attune/features/relationships/presentation/widgets/end_relationship_action.dart';
 
 /// The three CardInkWell sections that used to sit in the (now deleted)
@@ -49,6 +55,10 @@ class ChatSettingsStaticRows extends ConsumerWidget {
       chatHistoricalImportEnabledProvider,
     );
     final conversation = this.conversation;
+    // About us, first (owner 2026-12-09): behind couple_profile like every
+    // other About us entry, and only once the couple is known.
+    final showAboutUs =
+        relationshipId != null && ref.watch(coupleProfileEnabledProvider);
 
     final allowStreakReplays = ref.watch(streakReplayPreferenceProvider);
     // Off while loading or on error, like the location toggle above it.
@@ -65,6 +75,18 @@ class ChatSettingsStaticRows extends ConsumerWidget {
           CardInkWell(
             child: Column(
               children: [
+                if (showAboutUs)
+                  InfoRowWidget(
+                    key: const ValueKey('chat_details_about_us'),
+                    title: AppLocalizations.of(context)!.aboutUs_title,
+                    subtitle: 'About your relationship',
+                    icon: Icons.people_alt_outlined,
+                    showAvatar: false,
+                    showTrailingArrow: true,
+                    showDivider: true,
+                    iconColor: Colors.grey,
+                    onTap: () => context.push(aboutUsLocation(relationshipId)),
+                  ),
                 // This toggle used to be hardcoded on and persist
                 // nowhere -- the worst shape for a privacy control, since
                 // it told every user their location was being shared when
@@ -301,6 +323,42 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                           },
                 ),
 
+                // Yours, on this phone; your partner keeps their own
+                // (owner 2026-12-09).
+                InfoRowWidget(
+                  key: const ValueKey('chat_pattern_toggle'),
+                  title: 'Show pattern',
+                  subtitle: 'Turn off for a plain background',
+                  icon: Icons.wallpaper_rounded,
+                  isToggleItem: true,
+                  showAvatar: false,
+                  showTrailingArrow: false,
+                  showDivider: true,
+                  toggleValue: chatPatternShown(
+                    ref.watch(chatPatternPreferenceProvider),
+                    highContrast: MediaQuery.highContrastOf(context),
+                  ),
+                  iconColor: Colors.grey,
+                  onToggleChanged:
+                      (value) => unawaited(
+                        ref
+                            .read(chatPatternPreferenceProvider.notifier)
+                            .setShown(value),
+                      ),
+                ),
+                // Which days change the pattern (owner 2026-12-09): yours,
+                // on this phone.
+                InfoRowWidget(
+                  key: const ValueKey('chat_seasons_row'),
+                  title: 'Seasonal patterns',
+                  subtitle: 'Your anniversary, and the seasons you celebrate',
+                  icon: Icons.celebration_rounded,
+                  iconColor: Colors.grey,
+                  showAvatar: false,
+                  showTrailingArrow: true,
+                  showDivider: true,
+                  onTap: () => showChatSeasonsSheet(context),
+                ),
                 InfoRowWidget(
                   title: 'Previous relationships',
                   showTrailingArrow: true,
@@ -308,7 +366,7 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                   icon: Icons.history,
                   iconColor: Colors.grey,
                   showAvatar: false,
-                  showDivider: false,
+                  showDivider: true,
                   onTap: () => context.pushNamed('previousRelationships'),
                 ),
                 if (conversation != null)

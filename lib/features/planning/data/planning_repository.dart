@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/planning_item_details.dart';
 import 'planning_error.dart';
+import '../domain/bill_spend.dart';
 import '../domain/goal_history.dart';
 import 'planning_models.dart';
 import 'planning_partner_ticks.dart';
@@ -35,6 +36,7 @@ class PlanningRepository {
     'set_planning_category_hidden', 'delete_planning_category', 'move_planning_category',
     'mark_planning_category_seen', 'list_planning_entries', 'create_planning_entry',
     'duplicate_planning_entry', 'update_planning_entry', 'delete_planning_entry',
+    'set_planning_event_type',
     'get_planning_entry', 'reset_planning_template', 'add_planning_block',
     'update_planning_block', 'delete_planning_block', 'restore_planning_block',
     'move_planning_block', 'add_planning_block_item', 'update_planning_block_item',
@@ -42,7 +44,7 @@ class PlanningRepository {
     'restore_planning_block_item', 'move_planning_block_item', 'pin_planning_entry',
     'restore_planning_entry', 'list_planning_calendar_entries', 'get_planning_summary',
     'save_planning_rich_item', 'update_planning_block_target', 'set_planning_entry_split',
-    'settle_planning_split', 'add_planning_photo', 'remove_planning_photo',
+    'settle_planning_split', 'add_planning_photo', 'remove_planning_photo', 'add_planning_video', 'list_planning_map_places',
     'vote_planning_poll', 'lock_planning_poll', 'set_planning_timezone', 'list_planning_gallery',
     'create_planning_category_from_gallery', 'planning_timezone_offset_minutes',
     'list_planning_recent', 'put_planning_entry_away', 'list_planning_todos',
@@ -58,6 +60,8 @@ class PlanningRepository {
     // Wishlist and gifts (Round 2).
     'save_planning_wish', 'set_planning_wish_owner', 'delete_planning_wish', 'claim_planning_wish',
     'give_planning_wish', 'save_planning_wish_idea', 'delete_planning_wish_idea', 'dismiss_planning_wish_notice',
+    // "I got it" (owner 2026-12-07).
+    'set_planning_wish_got',
     // Groceries (Round 3): "I'm at the shop" and "Done shopping".
     'start_planning_shop_trip', 'end_planning_shop_trip', 'log_planning_shop_total',
     // Goals (Round 5): progress over time, the weekly check-in, celebrated once each.
@@ -67,6 +71,14 @@ class PlanningRepository {
     'set_planning_item_like',
     // The rest (Round 7): the Date nights ideas bank, Surprise us, the log.
     'get_planning_date_nights', 'surprise_planning_date', 'list_planning_date_log',
+    // Search (owner 2026-12-06).
+    'search_planning_entries',
+    // Home & bills v2 (plan 2026-12-08-home-bills): prepaid top-ups.
+    'add_planning_topup',
+    // ... and the Spent tab.
+    'get_planning_bill_spend',
+    // Date nights v2: Plan this date carries the idea; "Last time".
+    'plan_planning_date_idea', 'list_planning_idea_last_dates',
   };
 
   Future<Map<String, dynamic>> _call(String fn, Map<String, dynamic> params) async {
@@ -192,6 +204,18 @@ class PlanningRepository {
         'p_limit': limit,
       }));
 
+  /// The couple's plans whose title, writing or list items hold [query],
+  /// newest activity first, 20 a page; [after] is the last hit shown, for
+  /// the next page. Needs a connection; nothing searched is kept.
+  Future<PlanningSearchPage> searchEntries(String relationshipId, String query, {PlanningSearchHit? after}) async =>
+      PlanningSearchPage.fromJson(await _call('search_planning_entries', {
+        'p_relationship_id': relationshipId,
+        'p_query': query,
+        'p_before_at': after?.recent.entry.lastActivityAt.toUtc().toIso8601String(),
+        'p_before_id': after?.recent.entry.id,
+        'p_limit': 20,
+      }));
+
   /// Every open to-do across the couple's plans (the To-dos card and screen).
   Future<PlanningTodos> listTodos(String relationshipId) async =>
       PlanningTodos.fromJson(await _call('list_planning_todos', {'p_relationship_id': relationshipId}));
@@ -215,10 +239,13 @@ class PlanningRepository {
     required String title,
     required bool useTemplate,
     required String currency,
+    // The starter question's answer (planning_starter_questions.dart).
+    Map<String, dynamic>? answers,
   }) async =>
       PlanningEntryDetail.fromJson(await _call('create_planning_entry', {
         'p_id': id, 'p_category_id': categoryId, 'p_title': title,
         'p_use_template': useTemplate, 'p_currency': currency,
+        if (answers != null) 'p_answers': answers,
       }));
 
   Future<PlanningEntryDetail> duplicateEntry({
@@ -233,6 +260,10 @@ class PlanningRepository {
     final r = await _call('update_planning_entry', {'p_id': id, 'p_title': title, 'p_status': status});
     return PlanningEntry.fromJson(Map<String, dynamic>.from(r['entry'] as Map));
   }
+
+  /// Events: what kind of day the plan is (20261214103000).
+  Future<PlanningEntryDetail> setEventType(String id, String type) async =>
+      PlanningEntryDetail.fromJson(await _call('set_planning_event_type', {'p_id': id, 'p_type': type}));
 
   Future<void> deleteEntry(String id) => _call('delete_planning_entry', {'p_id': id});
 
@@ -365,16 +396,33 @@ class PlanningRepository {
   /// A tick that names the occurrence it was shown ([dueDate], repeating
   /// items only). [noop] is true when the server ignored it: that
   /// occurrence was already done, or (Undo) a later tick came after it.
+  ///
+  /// [amountMinor] (Bills v2): paying a repeating bill names this time's
+  /// amount ("How much this time?").
   Future<({PlanningItem item, bool noop})> checkItem(
-      {required String id, required bool checked, required String opId, DateTime? dueDate}) async {
+      {required String id, required bool checked, required String opId, DateTime? dueDate, int? amountMinor}) async {
     final j = await _call('set_planning_block_item_checked', {
       'p_id': id,
       'p_checked': checked,
       'p_op_id': opId,
       if (dueDate != null) 'p_due_date': planningYmd(dueDate),
+      if (amountMinor != null) 'p_amount_minor': amountMinor,
     });
     return (item: PlanningItem.fromJson(j), noop: j['noop'] == true);
   }
+
+  /// Bills v2: one top-up of a prepaid line ([amountMinor], who paid);
+  /// idempotent per [opId]. Returns the line with its new last top-up.
+  Future<PlanningItem> addTopup(
+          {required String id, required int amountMinor, required String? paidBy, required String opId}) async =>
+      PlanningItem.fromJson(await _call('add_planning_topup',
+          {'p_id': id, 'p_amount_minor': amountMinor, 'p_paid_by': paidBy, 'p_op_id': opId}));
+
+  /// Bills v2's Spent tab: what an Expenses block's bills took in
+  /// [from]..[to] (calendar days, both included).
+  Future<PlanningBillSpend> billSpend(String blockId, {required DateTime from, required DateTime to}) async =>
+      PlanningBillSpend.fromJson(await _call('get_planning_bill_spend',
+          {'p_block_id': blockId, 'p_from': planningYmd(from), 'p_to': planningYmd(to)}));
 
   Future<void> deleteItem(String id) => _call('delete_planning_block_item', {'p_id': id});
 
@@ -411,6 +459,10 @@ class PlanningRepository {
 
   Future<PlanningItem> giveWish(String id) async =>
       PlanningItem.fromJson(await _call('give_planning_wish', {'p_id': id}));
+
+  /// "I got it" / "Not yet" on my own wish, or one still to sort.
+  Future<PlanningItem> setWishGot(String id, bool on) async =>
+      PlanningItem.fromJson(await _call('set_planning_wish_got', {'p_id': id, 'p_on': on}));
 
   // ---- groceries (Round 3) ----
 
@@ -497,6 +549,31 @@ class PlanningRepository {
         'p_limit': limit,
       }));
 
+  /// Date nights v2: the plan from the template, with the idea's note,
+  /// link and (when known) date. Retrying with the same [id] returns it.
+  Future<PlanningEntryDetail> planDateIdea({
+    required String id,
+    required String ideaId,
+    DateTime? date,
+    required String currency,
+  }) async =>
+      PlanningEntryDetail.fromJson(await _call('plan_planning_date_idea', {
+        'p_id': id,
+        'p_idea_id': ideaId,
+        'p_date': date == null ? null : planningYmd(date),
+        'p_currency': currency,
+      }));
+
+  /// Date nights v2: per idea in [blockId], the latest past date planned.
+  Future<Map<String, DateTime>> ideaLastDates(String blockId) async {
+    final r = await _call('list_planning_idea_last_dates', {'p_block_id': blockId});
+    return {
+      for (final e in r.entries)
+        if (e.value is String && DateTime.tryParse(e.value as String) != null)
+          e.key: DateTime.parse(e.value as String),
+    };
+  }
+
   Future<PlanningLikeState> setLike(String id, bool on) async =>
       PlanningLikeState.fromJson(await _call('set_planning_item_like', {'p_id': id, 'p_on': on}));
 
@@ -508,13 +585,19 @@ class PlanningRepository {
     int? version,
     required String label,
     String? note,
+    // Date nights v2: an idea's link ('' clears it).
+    String? url,
     String? afterId,
   }) =>
       saveRichItem(
         id: id,
         blockId: blockId,
         version: version,
-        fields: {'label': label, if (note != null) 'note': note},
+        fields: {
+          'label': label,
+          if (note != null) 'note': note,
+          if (url != null) 'url': url.isEmpty ? null : url,
+        },
         afterId: afterId,
       );
 
@@ -560,6 +643,24 @@ class PlanningRepository {
   /// [path] must already be uploaded to planning-media (PlanningMediaGateway).
   Future<PlanningBlock> addPhoto(String blockId, String path) async =>
       PlanningBlock.fromJson(await _call('add_planning_photo', {'p_block_id': blockId, 'p_path': path}));
+
+  /// Date nights with a placed Where, for the couple map (102800).
+  Future<List<PlanningMapPlace>> listMapPlaces(String relationshipId) async {
+    return [
+      for (final r in await _callRows('list_planning_map_places', {'p_relationship_id': relationshipId}))
+        PlanningMapPlace.fromJson(r),
+    ];
+  }
+
+  /// A video already uploaded with its poster (102700).
+  Future<PlanningBlock> addVideo(String blockId, String path, {required int durationMs, required int width, required int height}) async =>
+      PlanningBlock.fromJson(await _call('add_planning_video', {
+        'p_block_id': blockId,
+        'p_path': path,
+        'p_duration_ms': durationMs,
+        'p_width': width,
+        'p_height': height,
+      }));
 
   Future<PlanningBlock> removePhoto(String blockId, String path) async =>
       PlanningBlock.fromJson(await _call('remove_planning_photo', {'p_block_id': blockId, 'p_path': path}));

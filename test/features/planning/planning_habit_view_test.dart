@@ -249,7 +249,7 @@ void main() {
 
   testWidgets('Round 5 off: a habit shows the number layout', (t) async {
     await _open(t, () => [_habit(marked: three)], r5: false);
-    expect(find.textContaining('of 5'), findsOneWidget);
+    expect(find.textContaining('/5'), findsOneWidget);
     expect(find.textContaining('this week'), findsNothing);
     expect(find.text('Did it today'), findsNothing);
   });

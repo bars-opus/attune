@@ -17,6 +17,21 @@
 -- Each block asserts a row exists before it asserts what the row holds.
 BEGIN;
 
+-- One open session per couple and game (20261214100200): a fixture that
+-- starts a new game of a type the couple already has open ends the earlier
+-- one first, as no caller (nobody is told), the way the app's create would
+-- find the couple.
+CREATE FUNCTION pg_temp.end_open(p_rel uuid, p_type text) RETURNS void
+LANGUAGE plpgsql AS $end_open$
+DECLARE v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now()
+   WHERE relationship_id = p_rel AND game_type = p_type
+     AND status IN ('invited', 'active');
+  PERFORM set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+END $end_open$;
+
 INSERT INTO auth.users(id) VALUES
   ('00000000-0000-0000-0000-0000000a5a01'),
   ('00000000-0000-0000-0000-0000000a5a02'),
@@ -138,7 +153,7 @@ LANGUAGE sql AS $$
     user_id, notification_type, scheduled_for, status, metadata)
   SELECT p_user, 'immediate', now() + interval '60 seconds', 'pending',
     jsonb_build_object('type', 'game_turn', 'kind', 'turn', 'title', 'Your move',
-      'body', public.game_type_display_name(s.game_type) || ' is waiting for you.',
+      'body', 'A game is waiting for you.',
       'relationship_id', s.relationship_id, 'session_id', s.id, 'game_type', s.game_type)
     FROM public.game_sessions s WHERE s.id = p_session
   RETURNING id;
@@ -166,6 +181,7 @@ BEGIN
     INSERT INTO public.thirty_six_question_journeys(relationship_id)
     VALUES ('00000000-0000-0000-0000-0000000a5ae1') RETURNING id INTO v_journey;
   END IF;
+  PERFORM pg_temp.end_open('00000000-0000-0000-0000-0000000a5ae1', '36_questions');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, status, journey_id, chapter,
     total_rounds, current_round)
@@ -201,6 +217,7 @@ LANGUAGE plpgsql AS $$
 DECLARE sid uuid;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open('00000000-0000-0000-0000-0000000a5ae1', 'truth_or_dare');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, tone, status, total_rounds, current_round)
   VALUES ('00000000-0000-0000-0000-0000000a5ae1', '00000000-0000-0000-0000-0000000a5a01',
@@ -244,7 +261,7 @@ BEGIN
   END IF;
   IF r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'This or That is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR r.metadata->>'game_type' IS DISTINCT FROM 'this_or_that'
      OR r.metadata->>'relationship_id' IS DISTINCT FROM rel::text
      OR r.metadata->>'session_id' IS DISTINCT FROM sid::text
@@ -312,7 +329,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM v_chooser OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
-     OR r.metadata->>'body' IS DISTINCT FROM 'This or That is waiting for you.' THEN
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (2): the completed round''s push is for % (%), not the next card''s chooser',
       r.user_id, r.metadata;
   END IF;
@@ -464,7 +481,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'reminder'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'This or That is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR NOT pg_temp.keys_ok(r.metadata) THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (4): the reminder push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -575,7 +592,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'Truth or Dare is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR NOT pg_temp.keys_ok(r.metadata) THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (5): the answered card''s push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -649,7 +666,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM '36 Questions is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR NOT pg_temp.keys_ok(r.metadata) THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (6): the answer''s push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -714,6 +731,7 @@ DECLARE
   n int;
 BEGIN
   PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.end_open(rel, 'mirror');
   INSERT INTO public.game_sessions(relationship_id, initiator_id, game_type, status, total_rounds, current_round)
   VALUES (rel, a, 'mirror', 'active', 3, 1) RETURNING id INTO sid;
   INSERT INTO public.game_session_rounds(session_id, round_number)
@@ -1000,6 +1018,7 @@ DECLARE
   n_all int;
 BEGIN
   PERFORM pg_temp.act(a);
+  PERFORM pg_temp.end_open(rel, 'truth_or_dare');
   INSERT INTO public.game_sessions(
     relationship_id, initiator_id, game_type, tone, status, total_rounds, current_round)
   VALUES (rel, a, 'truth_or_dare', 'playful', 'invited', 3, 1)

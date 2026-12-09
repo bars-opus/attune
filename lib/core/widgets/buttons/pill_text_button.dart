@@ -17,7 +17,12 @@ class PillTextButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return DecoratedBox(
+    // Its own button node, so a screen reader finds it by its word and
+    // never runs it into a header's title.
+    return Semantics(
+      container: true,
+      button: true,
+      child: DecoratedBox(
       // The round back button's soft shadow.
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(BorderRadiusTokens.full),
@@ -55,6 +60,7 @@ class PillTextButton extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

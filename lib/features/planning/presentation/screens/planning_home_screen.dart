@@ -11,7 +11,6 @@ import 'package:attune/core/ui/motion/petal_bloom.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:flutter/semantics.dart';
-import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/app_tabs.dart';
@@ -30,8 +29,10 @@ import '../../data/planning_setup.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../widgets/category_editor_sheet.dart';
+import '../widgets/planning_category_tile.dart';
 import '../widgets/planning_skeletons.dart';
 import '../widgets/planning_recent.dart';
+import '../widgets/planning_search.dart';
 import '../widgets/planning_todos_card.dart';
 import 'planning_category_screen.dart';
 import 'planning_entry_screen.dart';
@@ -67,6 +68,48 @@ class PlanningHomeScreen extends ConsumerStatefulWidget {
 
 class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
   bool _showHidden = false;
+
+  /// Search (owner 2026-12-06), as the personal journal's: the search
+  /// circle turns the app bar into the field and the page into results.
+  bool _searching = false;
+  final _search = TextEditingController();
+  String _query = '';
+
+  /// Bumped to search again at once: the Search key, back from a plan.
+  int _runNow = 0;
+
+  void _openSearch() => setState(() => _searching = true);
+
+  void _closeSearch() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _search.clear();
+    setState(() {
+      _searching = false;
+      _query = '';
+    });
+  }
+
+  Future<void> _openHit(PlanningRecentEntry recent) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Navigator.of(context).push(
+      planningRoute(
+        PlanningEntryScreen(
+          relationshipId: widget.relationshipId,
+          entryId: recent.entry.id,
+          categoryId: recent.categoryId,
+          categoryName: recent.categoryName,
+        ),
+      ),
+    );
+    // The plan may have changed: the same search, run again.
+    if (mounted && _searching) setState(() => _runNow++);
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   /// The order just asked for (a drag, or Move up/down), shown until the
   /// server's list comes back, so a dropped category never snaps back to
@@ -536,13 +579,33 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
       );
     }
 
-    return Scaffold(
+    final ready = gate != _SetupGate.loading && gate != _SetupGate.failed;
+    final searching = _searching && ready;
+    return PopScope(
+      // Back (gesture, button) closes search first, then the journal.
+      canPop: !searching,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _searching) _closeSearch();
+      },
+      child: Scaffold(
       appBar: CircleAppBar(
         centerTitle: false,
+        automaticallyImplyLeading: !searching,
         backgroundColor: Colors.transparent,
-        // The couple's journal, by their chosen name ("Couples journal"
-        // until they choose one).
-        title: Text(
+        // Searching, the bar is the field (as in the personal journal).
+        // Otherwise the couple's journal, by their chosen name ("Couples
+        // journal" until they choose one).
+        title: searching
+            ? PlanningSearchField(
+                controller: _search,
+                onChanged: (q) => setState(() => _query = q),
+                onSubmitted: (q) => setState(() {
+                  _query = q;
+                  _runNow++;
+                }),
+                onCancel: _closeSearch,
+              )
+            : Text(
           coupleJournalTitle(
             ref.watch(coupleNameProvider(widget.relationshipId)).valueOrNull,
           ),
@@ -552,7 +615,14 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           ),
         ),
 
-        actions: [
+        actions: searching ? null : [
+          // Always there, so the bar never changes as the journal loads
+          // (owner 2026-12-08); it works once the journal has.
+          CircleIconButton(
+            icon: Icons.search_rounded,
+            tooltip: 'Search plans',
+            onPressed: ready ? _openSearch : null,
+          ),
           CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'About the couples journal',
@@ -569,29 +639,36 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           ),
         ],
       ),
-      body: gate == _SetupGate.loading
-          ? const PlanningEntriesSkeleton(label: 'Loading categories')
-          : gate == _SetupGate.failed
-          ? PlanningErrorState(error: _setupGateError(), onRetry: _refresh)
-          : TabsWithContent(
+      // The bar and the tabs are there from the first frame (owner
+      // 2026-12-08); only what's under the tabs waits, in the skeleton.
+      body: Stack(fit: StackFit.expand, children: [
+        // Kept, not rebuilt: Cancel comes back to the same tab and scroll.
+        Offstage(
+          offstage: searching,
+          child: TickerMode(
+            enabled: !searching,
+            child: TabsWithContent(
         tabs: [
           AppTabItem(
             label: 'Planning',
             icon: Icons.checklist_rounded,
-            content: _categories(context),
+            content: _untilReady(gate, _categories),
           ),
-          const AppTabItem(
+          AppTabItem(
             label: 'Calendar',
             icon: Icons.calendar_month_rounded,
             // The couple's Together hub (Together plan 1b R1).
-            content: TogetherScreen(embedded: true),
+            content: _untilReady(
+              gate,
+              (_) => const TogetherScreen(embedded: true),
+            ),
           ),
           if (mapEnabled)
             AppTabItem(
               label: 'Map',
               icon: Icons.map_outlined,
               // Seen only mid-swipe: the map opens as the swipe settles.
-              content: const _MapPeek(),
+              content: _untilReady(gate, (_) => const _MapPeek()),
             ),
         ],
         initialIndex: 0,
@@ -602,7 +679,41 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
         // keeps refreshing from change signals while it's hidden.
         keepTabsAlive: true,
       ),
+          ),
+        ),
+        if (searching)
+          Positioned.fill(
+            // A tap outside the field puts the keyboard away.
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              excludeFromSemantics: true,
+              onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+              child: _query.trim().isEmpty
+                  ? const PlanningSearchPrompt()
+                  : PlanningSearchResults(
+                      relationshipId: widget.relationshipId,
+                      query: _query,
+                      runNow: _runNow,
+                      onOpen: _openHit,
+                    ),
+            ),
+          ),
+      ]),
+      ),
     );
+  }
+
+  /// A tab's content once the journal's setup is known: until then the
+  /// skeleton, and if it couldn't be read the calm error with Retry. The
+  /// tabs above never wait.
+  Widget _untilReady(_SetupGate gate, Widget Function(BuildContext) content) {
+    if (gate == _SetupGate.loading) {
+      return const PlanningEntriesSkeleton(label: 'Loading categories');
+    }
+    if (gate == _SetupGate.failed) {
+      return PlanningErrorState(error: _setupGateError(), onRetry: _refresh);
+    }
+    return Builder(builder: content);
   }
 
   Widget _categories(BuildContext context) {
@@ -725,7 +836,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                           : null,
                   children: [
                     if (!closing)
-                      _CategoryTile(
+                      PlanningCategoryTile(
                         key: ValueKey('category-${c.id}'),
                         category: c,
                         onOpen: () => _open(c),
@@ -773,7 +884,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                     children: [
                   if (_showHidden)
                     for (final c in hidden)
-                      _CategoryTile(
+                      PlanningCategoryTile(
                         key: ValueKey('hidden-${c.id}'),
                         category: c,
                         onOpen: () => _open(c),
@@ -856,100 +967,6 @@ class _SetupNote extends StatelessWidget {
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurface,
           ),
-        ),
-      ),
-    );
-  }
-}
-
-enum _CategoryAction { open, up, down, hide, unhide }
-
-class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({
-    super.key,
-    required this.category,
-    required this.onOpen,
-    this.onMoveUp,
-    this.onMoveDown,
-    this.onHide,
-    this.onUnhide,
-  });
-
-  final PlanningCategory category;
-  final VoidCallback onOpen;
-  final VoidCallback? onMoveUp;
-  final VoidCallback? onMoveDown;
-  final VoidCallback? onHide;
-  final VoidCallback? onUnhide;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final n = category.entryCount;
-    return CardInkWell(
-      padding: const EdgeInsets.all(Spacing.sm),
-      margin: EdgeInsets.only(bottom: .5.h),
-      elevation: ElevationTokens.xs,
-      child: InfoRowWidget(
-        padding: _rowPadding,
-        icon: planningIcon(category.icon),
-        iconColor: colorScheme.background,
-        backgroundColor: planningCategoryFill(context, category.color),
-        // No Hero here (owner, 2026-10-16): with Recent at the top, the name
-        // flying into the category screen looked wrong.
-        title: category.name,
-        subtitle: n == 1 ? '1 plan' : '$n plans',
-        showDivider: false,
-        onTap: onOpen,
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (category.hasNew) const PlanningNewDot(),
-            GlassMenuButton<_CategoryAction>(
-              tooltip: 'More for ${category.name}',
-              // PopupMenuButton's own icon and colour.
-              icon: Icon(
-                Icons.adaptive.more,
-                color: IconTheme.of(context).color,
-              ),
-              onSelected:
-                  (a) => switch (a) {
-                    _CategoryAction.open => onOpen(),
-                    _CategoryAction.up => onMoveUp?.call(),
-                    _CategoryAction.down => onMoveDown?.call(),
-                    _CategoryAction.hide => onHide?.call(),
-                    _CategoryAction.unhide => onUnhide?.call(),
-                  },
-              itemBuilder:
-                  (_) => [
-                    const GlassMenuItem(
-                      value: _CategoryAction.open,
-                      label: 'Open',
-                    ),
-                    if (onMoveUp != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.up,
-                        label: 'Move up',
-                      ),
-                    if (onMoveDown != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.down,
-                        label: 'Move down',
-                      ),
-                    if (onHide != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.hide,
-                        label: 'Hide',
-                      ),
-                    if (onUnhide != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.unhide,
-                        label: 'Show again',
-                      ),
-                  ],
-            ),
-          ],
         ),
       ),
     );

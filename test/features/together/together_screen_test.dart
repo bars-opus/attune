@@ -1,3 +1,4 @@
+import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'dart:async';
 
@@ -9,7 +10,6 @@ import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart'
     as timeline;
 import 'package:attune/core/providers/couple_name_provider.dart';
-import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/features/together/data/together_repository.dart';
 import 'package:attune/features/together/presentation/screens/together_screen.dart';
 import 'package:attune/features/together/presentation/together_providers.dart';
@@ -127,7 +127,6 @@ Future<FakeTogetherGateway> _pump(
         togetherDeviceTimezoneProvider.overrideWith((ref) async => 'UTC'),
         quiz.partnerNameProvider.overrideWith((ref) async => 'Kofi'),
         coupleNameProvider.overrideWith((ref, id) async => coupleName),
-        familyMembersListProvider.overrideWith((ref) async => const []),
         timeline.currentRelationshipIdProvider.overrideWith(
           (ref) async => relationshipId,
         ),
@@ -201,29 +200,26 @@ const _titlesOn = <String, Object>{
 void main() {
   for (final embedded in [false, true])
     testWidgets(
-      'the header above the tabs: Together, a welcome line, settings and family'
+      'the header above the tabs: Together, a welcome line and settings'
       '${embedded ? ' (Planning\'s Calendar tab)' : ' (empty app bar)'}',
       (t) async {
         await _pump(t, embedded: embedded);
-        expect(find.text('Together'), findsOneWidget);
+        expect(find.text('A journey together'), findsOneWidget);
         expect(togetherTagline, 'Your plans, rituals and moments, side by side. A journey through time.');
         expect(find.text(togetherTagline), findsOneWidget);
-        final settings = find.byTooltip('Together settings');
-        final family = find.byTooltip('Family');
+        final settings = find.byTooltip('Calendar preferences');
         expect(settings, findsOneWidget);
-        expect(family, findsOneWidget);
-        // Side by side, settings at the far end, both above the Agenda/Month tabs.
-        expect(t.getCenter(settings).dy, closeTo(t.getCenter(family).dy, 1));
-        expect(t.getCenter(family).dx, lessThan(t.getCenter(settings).dx));
-        // Room between the words and the icons.
+        // Family is gone (owner 2026-12-08): birthdays are reminders.
+        expect(find.byTooltip('Family'), findsNothing);
+        // Room between the words and the icon.
         expect(
-          t.getTopLeft(family).dx - t.getTopRight(find.text(togetherTagline)).dx,
+          t.getTopLeft(settings).dx - t.getTopRight(find.text(togetherTagline)).dx,
           greaterThanOrEqualTo(16),
         );
         expect(t.getBottomLeft(settings).dy, lessThanOrEqualTo(t.getTopLeft(find.text('Agenda')).dy));
         // Nothing left in the app bar.
-        expect(find.descendant(of: find.byType(AppBar), matching: find.text('Together')), findsNothing);
-        expect(find.descendant(of: find.byType(AppBar), matching: family), findsNothing);
+        expect(find.descendant(of: find.byType(AppBar), matching: find.text('A journey together')), findsNothing);
+        expect(find.descendant(of: find.byType(AppBar), matching: settings), findsNothing);
       },
     );
 
@@ -246,7 +242,7 @@ void main() {
     // The list takes the room; the header and tabs can't be tapped.
     expect(t.getTopLeft(agendaList()).dy, lessThan(top - 60));
     expect(find.text('Agenda').hitTestable(), findsNothing);
-    expect(find.byTooltip('Together settings').hitTestable(), findsNothing);
+    expect(find.byTooltip('Calendar preferences').hitTestable(), findsNothing);
 
     // A small pull back up is enough.
     await t.drag(agendaList(), const Offset(0, 40));
@@ -286,14 +282,6 @@ void main() {
     expect(fetches(), greaterThan(before));
   });
 
-  testWidgets('Family opens as a sheet over Together, not a new screen', (t) async {
-    await _pump(t);
-    await t.tap(find.byTooltip('Family'));
-    await t.pumpAndSettle();
-    expect(find.text('Add family member'), findsOneWidget);
-    expect(find.byType(TogetherScreen), findsOneWidget); // still underneath
-  });
-
   testWidgets('switching Agenda and Month keeps the Agenda loaded (no refetch)', (t) async {
     final g = await _pump(t, upcoming: [_row('rent', '2026-11-02', title: 'Rent')]);
     // The Agenda's own reads (upcoming and past); Month fetches its month.
@@ -320,7 +308,7 @@ void main() {
       ],
       past: [_row('beach', '2026-10-20', kind: 'moment', title: 'Beach day')],
     );
-    expect(find.text('Together'), findsOneWidget);
+    expect(find.text('A journey together'), findsOneWidget);
     expect(find.text('Today'), findsOneWidget);
     expect(find.text('Rent'), findsOneWidget);
     expect(find.text('This week'), findsOneWidget);
@@ -335,14 +323,12 @@ void main() {
     expect(find.text('Our story'), findsOneWidget);
   });
 
-  testWidgets('appreciation: write a note, open the jar — only while it is on (Spec 7, B1)', (t) async {
+  testWidgets('the Agenda has no Good things block: the note and the win '
+      'are in the + menu, the jar on Conversations (owner 2026-12-08)', (t) async {
     await _pump(t, appreciation: true);
-    await t.scrollUntilVisible(find.text('Notice something'), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.text('Notice something'), findsOneWidget);
-    expect(find.text('Your appreciation jar'), findsOneWidget);
-    await t.pumpWidget(const SizedBox());
-    await _pump(t);
+    expect(find.text('Good things'), findsNothing);
     expect(find.text('Notice something'), findsNothing);
+    expect(find.text('Your appreciation jar'), findsNothing);
   });
 
   testWidgets('a partner\'s win: an in-app card to ask about it, put aside on dismiss (Spec 7, B2)', (t) async {
@@ -445,7 +431,7 @@ void main() {
     await _pump(t, upcoming: [_row('rent', '2026-11-02', title: 'Rent')]);
     await t.tap(find.text('Rent'));
     await t.pumpAndSettle();
-    expect(find.text('Edit event'), findsOneWidget);
+    expect(find.text('Edit'), findsOneWidget);
   });
 
   testWidgets('this week: dividers run between every row, across days', (
@@ -620,11 +606,18 @@ void main() {
       expect(find.text('Date night'), findsOneWidget);
       await tapInReach(t, find.text('Add a ritual'));
       await t.pumpAndSettle();
-      expect(find.text('A ritual for couples'), findsOneWidget); // no name chosen yet
-      // A divider sits right under the sheet's title.
-      final title = t.getBottomLeft(find.text('A ritual for couples')).dy;
-      final dividers = t.widgetList(find.byType(AppDivider)).map((w) => t.getTopLeft(find.byWidget(w)).dy);
-      expect(dividers.any((y) => y >= title && y - title < 40), isTrue);
+      expect(find.text('A ritual for couples', skipOffstage: false), findsOneWidget); // no name chosen yet
+      // Straight into the editor (owner 2026-12-08): the kind is a choice
+      // on it, starting at Date night; the info note sits under the cards.
+      expect(find.text('New ritual'), findsOneWidget);
+      final kind = find.byKey(const ValueKey('ritual-kind'));
+      expect(find.descendant(of: kind, matching: find.text('Date night')), findsOneWidget);
+      final introAll = find.byKey(const ValueKey('ritual-intro'), skipOffstage: false);
+      expect(find.descendant(of: introAll, matching: find.text('A ritual for couples', skipOffstage: false)), findsOneWidget);
+      expect(find.descendant(of: introAll, matching: find.textContaining('something to look forward to', skipOffstage: false)), findsOneWidget);
+      // What a ritual is sits under the Kind card (owner 2026-12-08).
+      expect(find.textContaining('something small you do together', skipOffstage: false), findsOneWidget);
+      expect(t.getTopLeft(introAll).dy, greaterThan(t.getBottomLeft(kind).dy));
     },
   );
 
@@ -654,7 +647,7 @@ void main() {
     await t.scrollUntilVisible(find.text('Add a ritual'), 200, scrollable: find.byType(Scrollable).first);
     await tapInReach(t, find.text('Add a ritual'));
     await t.pumpAndSettle();
-    expect(find.text('A ritual for The Harolds'), findsOneWidget);
+    expect(find.text('A ritual for The Harolds', skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('my unanswered ritual suggestion opens to withdraw it', (
@@ -687,7 +680,9 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await t.tap(find.text('Date night'));
-    await t.pumpAndSettle();
+    // The waiting sheet's hourglass keeps turning: it never settles.
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
     expect(find.text('Withdraw'), findsOneWidget);
   });
 
@@ -926,6 +921,47 @@ void main() {
     },
   );
 
+  testWidgets('an Agenda row added or deleted opens or closes, as in Planning', (
+    t,
+  ) async {
+    final rows = [
+      _row('a', '2026-11-02', title: 'Rent'),
+      _row('b', '2026-11-02', title: 'Gym'),
+    ];
+    await _pump(t, upcoming: rows);
+    await t.pumpAndSettle();
+    final c = ProviderScope.containerOf(t.element(find.byType(TogetherScreen)));
+    double height(String title) => t
+        .getSize(find.ancestor(of: find.text(title), matching: find.byType(TogetherItemRow)))
+        .height;
+    final full = height('Gym');
+
+    // Deleted: it closes rather than vanishing.
+    rows.removeAt(1);
+    c.invalidate(togetherRangeProvider);
+    await t.pump();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 60));
+    expect(find.text('Gym'), findsOneWidget);
+    await t.pumpAndSettle();
+    expect(find.text('Gym'), findsNothing);
+
+    // Added: it opens.
+    rows.add(_row('c', '2026-11-02', title: 'Dinner'));
+    c.invalidate(togetherRangeProvider);
+    await t.pump();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 60));
+    final clip = find.ancestor(
+      of: find.text('Dinner'),
+      matching: find.byType(ClipRect),
+    );
+    expect(clip, findsWidgets);
+    expect(t.getSize(clip.first).height, lessThan(full));
+    await t.pumpAndSettle();
+    expect(find.text('Dinner'), findsOneWidget);
+  });
+
   testWidgets('a renamed plan updates the lock-screen plan on the next load', (
     t,
   ) async {
@@ -1095,7 +1131,7 @@ void main() {
       DateTime.now(),
     );
     await t.pumpAndSettle();
-    expect(find.text('New event'), findsOneWidget);
+    expect(find.text('Add to the calendar'), findsOneWidget);
     expect(c.read(pendingShareProvider), isNull);
   });
 
@@ -1109,7 +1145,7 @@ void main() {
       DateTime.now(),
     );
     await t.pumpAndSettle();
-    expect(find.text('New event'), findsNothing);
+    expect(find.text('Add to the calendar'), findsNothing);
     expect(c.read(pendingShareProvider)?.text, 'Picnic Sun');
   });
 
@@ -1121,7 +1157,7 @@ void main() {
       DateTime.now().subtract(const Duration(minutes: 11)),
     );
     await t.pumpAndSettle();
-    expect(find.text('New event'), findsNothing);
+    expect(find.text('Add to the calendar'), findsNothing);
     expect(c.read(pendingShareProvider), isNull);
   });
 

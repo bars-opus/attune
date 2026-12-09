@@ -53,6 +53,12 @@ class FakeJournalRepository implements ReflectionJournalRepository {
 
   /// When set, text saves wait for it (a slow network).
   Completer<void>? saveGate;
+
+  /// When set, a search, an entry's opening and Patterns wait for it (a
+  /// slow network: their loading looks).
+  Completer<void>? searchGate;
+  Completer<void>? detailGate;
+  Completer<void>? patternsGate;
   JournalAnalysis? analysisFor;
   var _n = 0;
   String _id(String p) => '$p-${++_n}';
@@ -170,6 +176,7 @@ class FakeJournalRepository implements ReflectionJournalRepository {
 
   @override
   Future<JournalSearchPage> searchEntries(String query, {DateTime? before, int limit = 20}) async {
+    if (searchGate != null) await searchGate!.future;
     _call('search_journal_entries');
     searches.add((query, before));
     final q = query.trim().toLowerCase();
@@ -186,6 +193,7 @@ class FakeJournalRepository implements ReflectionJournalRepository {
 
   @override
   Future<JournalEntryDetail> getEntryDetail(String entryId) async {
+    if (detailGate != null) await detailGate!.future;
     _call('getEntryDetail');
     if (!entries.containsKey(entryId) || softDeleted.contains(entryId)) throw const JournalNotFound();
     return JournalEntryDetail(entry: entries[entryId]!, blocks: List.of(blocks[entryId]!), analysis: analysisFor);
@@ -301,8 +309,10 @@ class FakeJournalRepository implements ReflectionJournalRepository {
   Future<List<JournalEntry>> getEntries() async => _live.toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
   @override
-  Future<({String status, String? summary, int entryCount})> getPatterns() async =>
-      (status: 'insufficient_evidence', summary: null, entryCount: entries.length);
+  Future<({String status, String? summary, int entryCount})> getPatterns() async {
+    if (patternsGate != null) await patternsGate!.future;
+    return (status: 'insufficient_evidence', summary: null, entryCount: entries.length);
+  }
 }
 
 class FakeJournalMedia implements JournalMediaGateway {

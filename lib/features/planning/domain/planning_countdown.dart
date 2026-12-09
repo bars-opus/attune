@@ -90,8 +90,9 @@ PlanningCountdownState planningCountdownState(
   final start = DateUtils.dateOnly(target);
   final linked =
       d.blocks.where((b) => b.id == countdown.countdownDateBlockId).firstOrNull;
-  final rawEnd =
-      linked?.dateEnd == null ? start : DateUtils.dateOnly(linked!.dateEnd!);
+  // A linked Date block's end; else the countdown's own (owner 2026-12-06).
+  final endDate = linked != null ? linked.dateEnd : countdown.dateEnd;
+  final rawEnd = endDate == null ? start : DateUtils.dateOnly(endDate);
   final end = rawEnd.isBefore(start) ? start : rawEnd;
   if (now.isBefore(start)) {
     return PlanningCountdownCounting(
@@ -105,9 +106,104 @@ PlanningCountdownState planningCountdownState(
       totalDays: planningDayDiff(end, start) + 1,
     );
   }
-  if (now == start) return PlanningCountdownCounting(days: 0, target: start);
+  // The day itself (a calendar day, whatever the date's time zone).
+  if (DateUtils.isSameDay(now, start)) {
+    return PlanningCountdownCounting(days: 0, target: start);
+  }
   return PlanningCountdownPast(
     daysAgo: planningDayDiff(now, end),
     target: start,
   );
 }
+
+/// The countdown's lines (owner 2026-12-06): [gone] days since it was
+/// added, [left] days to the date, of [totalDays]. Drawn as [total] lines,
+/// [lit] of them lit: one line a day up to [maxLines], then shared out
+/// across [maxLines]. While a day is left one line stays dark; once a day
+/// has gone one is lit.
+class PlanningCountdownLines {
+  const PlanningCountdownLines({
+    required this.gone,
+    required this.left,
+    required this.totalDays,
+    required this.total,
+    required this.lit,
+  });
+  final int gone;
+  final int left;
+  final int totalDays;
+  final int total;
+  final int lit;
+}
+
+/// [addedAt]: when the countdown was added; null (just made here) or later
+/// than [today] counts from [today].
+PlanningCountdownLines planningCountdownLines({
+  required DateTime? addedAt,
+  required DateTime target,
+  required DateTime today,
+  int maxLines = 20,
+}) {
+  final now = DateUtils.dateOnly(today);
+  final end = DateUtils.dateOnly(target);
+  var start = addedAt == null ? now : DateUtils.dateOnly(addedAt.toLocal());
+  if (start.isAfter(now)) start = now;
+  final totalDays = planningDayDiff(end, start);
+  if (totalDays <= 0 || !now.isBefore(end)) {
+    final lines = totalDays <= 0 ? 1 : (totalDays < maxLines ? totalDays : maxLines);
+    return PlanningCountdownLines(
+      gone: totalDays < 0 ? 0 : totalDays,
+      left: 0,
+      totalDays: totalDays < 0 ? 0 : totalDays,
+      total: lines,
+      lit: lines,
+    );
+  }
+  final gone = planningDayDiff(now, start).clamp(0, totalDays);
+  final left = totalDays - gone;
+  final total = totalDays < maxLines ? totalDays : maxLines;
+  var lit = (gone * total / totalDays).round();
+  if (gone > 0 && lit == 0) lit = 1;
+  if (left > 0 && lit >= total) lit = total - 1;
+  return PlanningCountdownLines(
+    gone: gone,
+    left: left,
+    totalDays: totalDays,
+    total: total,
+    lit: lit,
+  );
+}
+
+/// The Date block a countdown stands in for (owner 2026-12-07: a template's
+/// countdown and its When are one thing, not shown twice). A countdown with
+/// no date of its own follows the plan's one Date block (a template's When),
+/// or will once it has a date. Null when the countdown has its own date or
+/// the plan has more than one Date.
+PlanningBlock? planningCountdownMergedDate(
+  PlanningBlock countdown,
+  PlanningEntryDetail d,
+) {
+  if (countdown.type != PlanningBlockType.countdown ||
+      countdown.dateStart != null) {
+    return null;
+  }
+  final dates = [
+    for (final b in d.blocks)
+      if (b.type == PlanningBlockType.date) b,
+  ];
+  // With more than one date the countdown chooses which (Count to), so
+  // each Date stays a block of its own.
+  if (dates.length != 1) return null;
+  final only = dates.single;
+  // The server follows it once it has a date; before, it will.
+  return only.dateStart == null || only.id == countdown.countdownDateBlockId
+      ? only
+      : null;
+}
+
+/// The Date blocks the plan's countdowns stand in for: shown and edited in
+/// the countdown, so hidden as blocks of their own.
+Set<String> planningCountdownMergedDateIds(PlanningEntryDetail d) => {
+  for (final b in d.blocks)
+    if (planningCountdownMergedDate(b, d) case final date?) date.id,
+};

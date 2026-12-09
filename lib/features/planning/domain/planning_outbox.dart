@@ -30,7 +30,8 @@ sealed class OutboxOp {
         'check' => CheckItemOp(
             opId: j['op_id'] as String, relationshipId: j['relationship_id'] as String,
             entryId: j['entry_id'] as String, itemId: j['item_id'] as String,
-            checked: j['checked'] as bool, dueDate: j['due_date'] as String?),
+            checked: j['checked'] as bool, dueDate: j['due_date'] as String?,
+            amountMinor: (j['amount_minor'] as num?)?.toInt()),
         'add' => AddItemOp(
             opId: j['op_id'] as String, relationshipId: j['relationship_id'] as String,
             entryId: j['entry_id'] as String, itemId: j['item_id'] as String,
@@ -74,10 +75,14 @@ class CheckItemOp extends OutboxOp {
     required this.itemId,
     required this.checked,
     this.dueDate,
+    this.amountMinor,
   });
 
   final String itemId;
   final bool checked;
+
+  /// Bills v2: this time's amount, paying a repeating bill.
+  final int? amountMinor;
 
   /// The occurrence the tick was shown (yyyy-mm-dd), repeating items only:
   /// a replay of an occurrence that has moved on does nothing.
@@ -88,6 +93,7 @@ class CheckItemOp extends OutboxOp {
         'kind': 'check', 'op_id': opId, 'relationship_id': relationshipId,
         'entry_id': entryId, 'item_id': itemId, 'checked': checked,
         if (dueDate != null) 'due_date': dueDate,
+        if (amountMinor != null) 'amount_minor': amountMinor,
       };
 }
 

@@ -237,8 +237,9 @@ BEGIN
   INSERT INTO public.game_sessions (id, relationship_id, initiator_id, game_type, status) VALUES
     ('8c300000-0000-0000-0000-000000000001', '8c200000-0000-0000-0000-000000000001',
      '8c100000-0000-0000-0000-0000000000a1', 'mirror', 'active'),
+    -- A different game: one open session per couple and game (20261214100200).
     ('8c300000-0000-0000-0000-000000000002', '8c200000-0000-0000-0000-000000000001',
-     '8c100000-0000-0000-0000-0000000000a1', 'mirror', 'active');
+     '8c100000-0000-0000-0000-0000000000a1', 'sliding_scale', 'active');
   -- Session 1 had a move a minute ago; session 2's last move was yesterday.
   INSERT INTO public.game_session_rounds (session_id, round_number, answer_a_submitted_at, created_at) VALUES
     ('8c300000-0000-0000-0000-000000000001', 1, now() - interval '1 minute', now() - interval '20 minutes'),

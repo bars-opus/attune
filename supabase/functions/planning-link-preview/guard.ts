@@ -216,7 +216,9 @@ function decodeChunked(raw: Uint8Array): Uint8Array {
 
 const ACCEPT = {
   html: "text/html,application/xhtml+xml",
-  image: "image/jpeg,image/png,image/gif,image/webp",
+  // Only what imagescript decodes: a CDN that picks the format from Accept
+  // would otherwise send WebP for a .jpg address (owner review 2026-12-07).
+  image: "image/jpeg,image/png,image/gif",
   json: "application/json",
 } as const;
 
@@ -245,7 +247,17 @@ async function exchange(conn: Conn, u: URL, opts: FetchOptions, deadline: number
   let buf: Uint8Array = new Uint8Array();
   const chunk = new Uint8Array(16384);
   const readMore = async (): Promise<boolean> => {
-    const n = await withDeadline(conn.read(chunk), deadline - Date.now());
+    let n: number | null;
+    try {
+      n = await withDeadline(conn.read(chunk), deadline - Date.now());
+    } catch (e) {
+      // Google's servers (YouTube's oEmbed) close TLS without close_notify;
+      // Deno reports that as UnexpectedEof. It is the end of the response,
+      // as browsers treat it; framing (Content-Length, chunks) still decides
+      // what the body is.
+      if (e instanceof Error && e.name === "UnexpectedEof") return false;
+      throw e;
+    }
     if (n === null) return false;
     buf = concat(buf, chunk.subarray(0, n));
     return true;

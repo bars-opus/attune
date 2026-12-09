@@ -1,5 +1,16 @@
+import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:attune/features/planning/presentation/widgets/date_surprise_sheet.dart';
+import 'dart:math';
+import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/features/planning/domain/date_idea_library.dart';
+import 'package:attune/features/planning/presentation/widgets/date_surprise_reveal.dart';
+import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/widgets/info_row_widget.dart';
 // Planning workspace Round 7, Task 9: Date nights — the ideas card, Surprise
 // us, the past date nights log, and the ideas bank's limits.
+import 'dart:async';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_category_screen.dart';
@@ -97,20 +108,54 @@ FakePlanningGateway _gateway({
             p['p_before_id'] == null
                 ? {'rows': log, 'next_cursor': nextCursor}
                 : {'rows': moreLog, 'next_cursor': null},
-    'create_planning_entry':
+    // Date nights v2: Plan this date makes the plan from the idea.
+    'plan_planning_date_idea':
         (p) => fakeEntryDetailJson(
           id: p['p_id'] as String,
-          title: p['p_title'] as String,
+          title: 'Picnic in the park',
           seedKey: 'date_nights',
         ),
+    // Surprise us (owner 2026-12-08) reads their own ideas from the bank.
     'get_planning_entry':
-        (p) => fakeEntryDetailJson(
-          id: p['p_id'] as String,
-          seedKey: 'date_nights',
-          title: 'Opened plan',
-        ),
+        (p) => p['p_id'] == 'bank'
+            ? fakeEntryDetailJson(
+                id: 'bank',
+                seedKey: 'date_nights',
+                title: 'Date ideas',
+                purpose: 'date_ideas',
+                blocks: [
+                  fakeBlockJson(
+                    id: 'pk',
+                    type: 'pick_list',
+                    payload: {'title': 'Date ideas', 'kind': 'ideas'},
+                    items: [for (final i in surprises) if (i != null) i],
+                  ),
+                ],
+              )
+            : fakeEntryDetailJson(
+                id: p['p_id'] as String,
+                seedKey: 'date_nights',
+                title: 'Opened plan',
+              ),
+    'list_planning_idea_last_dates': (_) => <String, dynamic>{},
+    'save_planning_rich_item':
+        (p) => _idea(p['p_id'] as String, (p['p_fields'] as Map)['label'] as String),
   });
 }
+
+/// Surprise us always takes the first idea not shown yet: their own ideas
+/// in order, then the library A to Z by its own order.
+class _First implements Random {
+  @override
+  int nextInt(int max) => 0;
+  @override
+  double nextDouble() => 0;
+  @override
+  bool nextBool() => false;
+}
+
+late FakeSoundService _sounds;
+late FakeHaptics _haptics;
 
 Future<void> _pump(
   WidgetTester tester,
@@ -123,6 +168,11 @@ Future<void> _pump(
       g,
       PlanningCategoryScreen(relationshipId: 'r1', category: _cat(seedKey)),
       workspaceR7: r7,
+      overrides: [
+        dateSurpriseRandomProvider.overrideWithValue(_First()),
+        soundServiceProvider.overrideWithValue(_sounds),
+        hapticsProvider.overrideWithValue(_haptics),
+      ],
     ),
   );
   await tester.pumpAndSettle();
@@ -138,32 +188,80 @@ Future<void> _tapShown(WidgetTester tester, Finder f) async {
 Finder get _card => find.byKey(const ValueKey('planning-date-ideas-card'));
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    _sounds = FakeSoundService();
+    _haptics = FakeHaptics();
+  });
+
+  testWidgets('the shuffle ticks with each step, slowing; the landing chimes (owner 2026-12-08)', (tester) async {
+    final g = _gateway(surprises: [_idea('i1', 'Bowling')]);
+    await _pump(tester, g);
+    final button = find.widgetWithText(AppButton, 'Surprise us');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pump();
+    // The first steps come quickly.
+    await tester.pump(dateSurpriseSteps.first + const Duration(milliseconds: 1));
+    await tester.pump();
+    expect(_sounds.played.where((s) => s == AppSound.gameStep), hasLength(1));
+    expect(_haptics.selectionCount, 1);
+    await tester.pumpAndSettle();
+    final ticks = _sounds.played.where((s) => s == AppSound.gameStep).length;
+    expect(ticks, greaterThanOrEqualTo(dateSurpriseSteps.length - 1), reason: 'a tick a step');
+    expect(_haptics.selectionCount, ticks);
+    expect(_sounds.played.last, AppSound.gameReveal, reason: 'it lands with a chime');
+    expect(_sounds.played.where((s) => s == AppSound.gameReveal), hasLength(1));
+    expect(_haptics.lightCount, 1);
+    // The steps slow down.
+    for (var i = 1; i < dateSurpriseSteps.length; i++) {
+      expect(dateSurpriseSteps[i], greaterThan(dateSurpriseSteps[i - 1]));
+    }
+    // Another: the shuffle ticks again, and one more chime.
+    await _tapShown(tester, find.text('Another'));
+    expect(_sounds.played.where((s) => s == AppSound.gameReveal), hasLength(2));
+    expect(_sounds.played.where((s) => s == AppSound.gameStep).length, greaterThan(ticks));
+  });
 
   testWidgets(
-    'no matches: the card, Surprise us off with its hint, no bank row',
+    'no matches: the card, Surprise us on (any idea), the privacy hint, no bank row',
     (tester) async {
       await _pump(tester, _gateway());
       expect(_card, findsOneWidget);
-      expect(find.text('Date ideas'), findsOneWidget);
+      expect(find.widgetWithText(InfoRowWidget, 'Ready for a date night?'), findsOneWidget);
+      final card = tester.widget<CardInkWell>(_card);
+      expect((card.padding! as EdgeInsets).vertical, Spacing.xl * 2, reason: 'roomy vertical padding');
+      expect(find.descendant(of: _card, matching: find.byIcon(Icons.nightlife_rounded)), findsOneWidget);
+      expect(find.descendant(of: _card, matching: find.byIcon(Icons.favorite_rounded)), findsNothing, reason: 'the app bar has the heart');
+      final log = find.byKey(const ValueKey('planning-date-log-row'));
+      await tester.ensureVisible(log);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.ancestor(of: log, matching: find.byType(CardInkWell)).first).dy - tester.getBottomLeft(_card).dy,
+        Spacing.md,
+        reason: 'md before Previous dates',
+      );
       expect(
         find.text(
-          'Like ideas privately. Only the ones you both like show as matches.',
+          "Browse ideas and plan one you'll both love, or tap Surprise us and we'll pick one for you.",
         ),
         findsOneWidget,
       );
       final surprise = tester.widget<AppButton>(
         find.widgetWithText(AppButton, 'Surprise us'),
       );
-      expect(surprise.onPressed, isNull);
+      expect(surprise.onPressed, isNotNull, reason: 'any idea, liked or not (owner 2026-12-08)');
       expect(
-        find.text('When you both like an idea, Surprise us can pick one.'),
+        find.text(
+          'Like ideas as you browse. Your likes stay private until you both like the same one.',
+        ),
         findsOneWidget,
       );
-      // Only the card says "Date ideas": the bank isn't a row.
-    expect(find.text('Date ideas'), findsOneWidget);
+      // The bank isn't a row: the card is its way in.
+      expect(find.text('Date ideas'), findsNothing);
       expect(find.text('Friday dinner'), findsOneWidget);
-      expect(find.text('Past date nights'), findsOneWidget);
+      expect(find.text('Previous dates'), findsOneWidget);
       // No digits on the card.
       for (final t in tester.widgetList<Text>(
         find.descendant(of: _card, matching: find.byType(Text)),
@@ -173,15 +271,78 @@ void main() {
     },
   );
 
-  testWidgets('See ideas opens the bank', (tester) async {
+  testWidgets('Browse ideas opens the bank', (tester) async {
     final g = _gateway();
     await _pump(tester, g);
-    await _tapShown(tester, find.text('See ideas'));
+    await _tapShown(tester, find.text('Browse ideas'));
     expect(find.byType(PlanningEntryScreen), findsOneWidget);
     expect(g.callsTo('get_planning_entry').last['p_id'], 'bank');
   });
 
-  testWidgets('Surprise us shows a match; Another skips it', (tester) async {
+  testWidgets('Surprise us picking: the kinds of date shuffle, not a spinner (owner 2026-12-07)', (tester) async {
+    final g = _gateway(hasMatches: true, surprises: [_idea('i1', 'Picnic in the park')]);
+    final pick = Completer<Map<String, dynamic>>();
+    final bank = g.handlers['get_planning_entry']!;
+    g.handlers['get_planning_entry'] = (p) => p['p_id'] == 'bank' ? pick.future : bank(p);
+    await _pump(tester, g);
+    final button = find.widgetWithText(AppButton, 'Surprise us');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(DateSurpriseShuffle), findsOneWidget);
+    expect(find.text('Picking a date for you…'), findsOneWidget);
+    // Centred, where the idea lands (owner 2026-12-07).
+    final sheetMid = tester.getCenter(find.byType(DateSurpriseShuffle)).dx;
+    expect(tester.getCenter(find.text('Picking a date for you…')).dx, moreOrLessEquals(sheetMid, epsilon: 1));
+    expect(sheetMid, moreOrLessEquals(tester.getCenter(find.byType(MaterialApp)).dx, epsilon: 1));
+    expect(find.bySemanticsLabel('Finding a date idea'), findsOneWidget);
+    pick.complete(await bank({'p_id': 'bank'}) as Map<String, dynamic>);
+    await tester.pumpAndSettle();
+    expect(find.text('Picnic in the park'), findsOneWidget);
+  });
+
+  testWidgets('the idea lands with its icon, You both liked this, what it is and things to try', (tester) async {
+    final g = _gateway(hasMatches: true, surprises: [_idea('i1', 'Bowling')]);
+    await _pump(tester, g);
+    await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
+    final reveal = find.byKey(const ValueKey('surprise-reveal'));
+    expect(reveal, findsOneWidget);
+    expect(find.descendant(of: reveal, matching: find.byKey(const ValueKey('surprise-icon'))), findsOneWidget);
+    expect(find.descendant(of: reveal, matching: find.text('Bowling')), findsOneWidget);
+    expect(find.descendant(of: find.byType(BottomSheetHeader), matching: find.text('Surprise us')), findsNothing, reason: 'just the close');
+    expect(find.descendant(of: reveal, matching: find.text('You both liked this')), findsOneWidget);
+    final bowling = dateIdeaNamed('Bowling')!;
+    expect(find.text(bowling.about), findsOneWidget, reason: 'a library idea says what it is');
+    expect(find.byKey(const ValueKey('surprise-tries')), findsOneWidget);
+    for (final a in bowling.activities.take(3)) {
+      expect(find.text(a), findsOneWidget);
+    }
+  });
+
+  testWidgets('their own idea: its note, no things to try', (tester) async {
+    final g = _gateway(hasMatches: true, surprises: [_idea('i1', 'Dinner at Nobu', note: 'Book the window table')]);
+    await _pump(tester, g);
+    await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
+    expect(find.text('Book the window table'), findsOneWidget);
+    expect(find.byKey(const ValueKey('surprise-tries')), findsNothing);
+  });
+
+  testWidgets('reduce motion: no shuffle animation, the idea shows at once', (tester) async {
+    final g = _gateway(hasMatches: true, surprises: [_idea('i1', 'Bowling')]);
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await _pump(tester, g);
+    await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
+    expect(find.byKey(const ValueKey('surprise-reveal')), findsOneWidget);
+    expect(find.text('Bowling'), findsOneWidget);
+    expect(_sounds.played, [AppSound.gameReveal], reason: 'no turning, no ticks; one chime');
+    expect(_haptics.selectionCount, 0);
+  });
+
+  testWidgets('Surprise us shows one; Another shows a different one', (tester) async {
     final g = _gateway(
       hasMatches: true,
       surprises: [
@@ -193,9 +354,8 @@ void main() {
     await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
     expect(find.text('Picnic in the park'), findsOneWidget);
     expect(find.text('Bring the blue blanket'), findsOneWidget);
-    expect(g.callsTo('surprise_planning_date').single['p_skip'], isNull);
     await _tapShown(tester, find.text('Another'));
-    expect(g.callsTo('surprise_planning_date').last['p_skip'], 'i1');
+    expect(g.callsTo('get_planning_entry').where((c) => c['p_id'] == 'bank'), hasLength(1), reason: 'read once');
     expect(find.text('Cook something new'), findsOneWidget);
     expect(find.text('Picnic in the park'), findsNothing);
   });
@@ -210,23 +370,45 @@ void main() {
     await _pump(tester, g);
     await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
     await _tapShown(tester, find.text('Plan this date'));
-    final call = g.callsTo('create_planning_entry').single;
-    expect(call['p_title'], 'Picnic in the park');
-    expect(call['p_use_template'], isTrue);
-    expect(call['p_category_id'], 'c1');
+    // Date nights v2: "When's the date?" first.
+    await _tapShown(tester, find.text('Not yet'));
+    final call = g.callsTo('plan_planning_date_idea').single;
+    expect(call['p_idea_id'], 'i1');
+    expect(call['p_date'], isNull);
     expect(find.byType(PlanningEntryScreen), findsOneWidget);
   });
 
-  testWidgets('a null reply: No matches right now, and only Close', (
+  testWidgets('no ideas of their own: a library idea, its kind; Plan this date adds it, then plans it', (
     tester,
   ) async {
-    final g = _gateway(hasMatches: true, surprises: [null]);
+    final g = _gateway();
     await _pump(tester, g);
     await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
-    expect(find.text('No matches right now.'), findsOneWidget);
-    expect(find.text('Another'), findsNothing);
-    expect(find.text('Plan this date'), findsNothing);
-    expect(find.text('Close'), findsOneWidget);
+    final first = dateIdeaLibrary.first;
+    final reveal = find.byKey(const ValueKey('surprise-reveal'));
+    expect(find.descendant(of: reveal, matching: find.text(first.title)), findsOneWidget);
+    expect(find.descendant(of: reveal, matching: find.text(first.section.label)), findsOneWidget);
+    expect(find.text('You both liked this'), findsNothing, reason: 'not one they liked');
+    await _tapShown(tester, find.text('Plan this date'));
+    await _tapShown(tester, find.text('Not yet'));
+    final added = g.callsTo('save_planning_rich_item').single;
+    expect(added['p_block_id'], 'pk');
+    expect((added['p_fields'] as Map)['label'], first.title);
+    expect(g.callsTo('plan_planning_date_idea').single['p_idea_id'], added['p_id']);
+    expect(find.byType(PlanningEntryScreen), findsOneWidget);
+  });
+
+  testWidgets('their list could not be read: the library still surprises', (
+    tester,
+  ) async {
+    final g = _gateway(surprises: [_idea('i1', 'Picnic in the park')]);
+    final read = g.handlers['get_planning_entry']!;
+    g.handlers['get_planning_entry'] = (p) => p['p_id'] == 'bank' ? throw Exception('offline') : read(p);
+    await _pump(tester, g);
+    await _tapShown(tester, find.widgetWithText(AppButton, 'Surprise us'));
+    expect(find.text(dateIdeaLibrary.first.title), findsWidgets);
+    expect(find.text('Plan this date'), findsOneWidget);
+    expect(find.byTooltip('Close'), findsOneWidget); // the round close (owner 2026-12-07)
   });
 
   testWidgets('the log: rows with date and place, the loved line, paging', (
@@ -247,7 +429,7 @@ void main() {
       moreLog: [_logRow('p3', 'Beach walk', '2026-01-03')],
     );
     await _pump(tester, g);
-    await _tapShown(tester, find.text('Past date nights'));
+    await _tapShown(tester, find.text('Previous dates'));
     expect(find.text('Night market'), findsOneWidget);
     expect(
       find.text(
@@ -276,7 +458,7 @@ void main() {
 
   testWidgets('the log empty state', (tester) async {
     await _pump(tester, _gateway());
-    await _tapShown(tester, find.text('Past date nights'));
+    await _tapShown(tester, find.text('Previous dates'));
     expect(find.text("Date nights you've had will show here."), findsOneWidget);
   });
 
@@ -285,7 +467,7 @@ void main() {
   ) async {
     await _pump(tester, _gateway(), r7: false);
     expect(_card, findsNothing);
-    expect(find.text('Past date nights'), findsNothing);
+    expect(find.text('Previous dates'), findsNothing);
     expect(find.text('Date ideas'), findsOneWidget);
   });
 
@@ -304,7 +486,7 @@ void main() {
   testWidgets('Trips: no card', (tester) async {
     await _pump(tester, _gateway(), seedKey: 'trips');
     expect(_card, findsNothing);
-    expect(find.text('Past date nights'), findsNothing);
+    expect(find.text('Previous dates'), findsNothing);
   });
 
   group('the bank plan', () {
@@ -332,11 +514,8 @@ void main() {
                   ),
                 ],
               ),
-          'create_planning_entry':
-              (p) => fakeEntryDetailJson(
-                id: p['p_id'] as String,
-                title: p['p_title'] as String,
-              ),
+          'plan_planning_date_idea':
+              (p) => fakeEntryDetailJson(id: p['p_id'] as String, title: 'Picnic in the park'),
         });
 
     Future<void> open(
@@ -376,11 +555,13 @@ void main() {
     ) async {
       final g = bank();
       await open(tester, g);
+      // Each category reads A to Z (owner 2026-12-07): its section shows it
+      // past the first four.
+      await _tapShown(tester, find.byKey(const ValueKey('date-idea-section-outdoors')));
       await _tapShown(tester, find.text('Picnic in the park'));
       await _tapShown(tester, find.text('Plan this date'));
-      final call = g.callsTo('create_planning_entry').single;
-      expect(call['p_title'], 'Picnic in the park');
-      expect(call['p_use_template'], isTrue);
+      await _tapShown(tester, find.text('Not yet'));
+      expect(g.callsTo('plan_planning_date_idea').single['p_idea_id'], 'i1');
     });
 
     testWidgets('an ordinary ideas list has no Plan this date', (tester) async {
@@ -429,8 +610,8 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(find.text('Plan this date'));
     expect(find.text('Plan this date').hitTestable(), findsOneWidget);
-    await _tapShown(tester, find.text('Close'));
-    await _tapShown(tester, find.text('Past date nights'));
+    await _tapShown(tester, find.byTooltip('Close'));
+    await _tapShown(tester, find.text('Previous dates'));
     expect(tester.takeException(), isNull);
     expect(find.text('Night market'), findsOneWidget);
   });

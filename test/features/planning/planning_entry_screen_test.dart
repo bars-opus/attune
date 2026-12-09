@@ -149,7 +149,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tomatoes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('No due date'));
+    await tester.ensureVisible(find.text('Add a due date'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add a due date'));
     await tester.pumpAndSettle();
     await tester.tapAt(const Offset(20, 20)); // close the wheel without turning it: today
     await tester.pumpAndSettle();
@@ -247,5 +249,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(g.callsTo('put_planning_entry_away').single, {'p_entry_id': 'e1'});
     expect(find.text('Put away. It\'s in Done & archived.'), findsOneWidget);
+  });
+
+  testWidgets('the workspace is flat: no block card has a shadow', (tester) async {
+    await tester.pumpWidget(planningTestApp(_gateway(), _screen));
+    await tester.pumpAndSettle();
+    final cards = find.byType(CardInkWell);
+    expect(cards, findsWidgets);
+    for (final c in tester.widgetList<Card>(find.descendant(of: cards, matching: find.byType(Card)))) {
+      expect(c.elevation, 0);
+    }
   });
 }

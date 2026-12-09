@@ -142,7 +142,7 @@ void main() {
       await _checkMic(t, _fieldMic('What for'), 'Expenses');
       await _close(t);
 
-      await _openSheet(t, find.text('Add to it'));
+      await _openSheet(t, find.byKey(const ValueKey('goal-add'))); // the goal's Add (2026-12-06)
       await _checkMic(t, _fieldMic('Note (optional)'), 'the progress dialog');
       await _close(t);
       semantics.dispose();
@@ -192,12 +192,13 @@ void main() {
     await t.pumpAndSettle();
     check('Add item', _micIn(_addItem));
     for (final (opener, label) in [
-      ('Tomatoes', 'Item'),
-      ('Mon', 'Day'),
-      ('Add expense', 'What for'),
-      ('Add to it', 'Note (optional)'),
+      (find.text('Tomatoes'), 'Item'),
+      (find.text('Mon'), 'Day'),
+      (find.text('Add expense'), 'What for'),
+      // The goal's Add (renamed from "Add to it", 2026-12-06).
+      (find.byKey(const ValueKey('goal-add')), 'Note (optional)'),
     ]) {
-      await _openSheet(t, find.text(opener));
+      await _openSheet(t, opener);
       check(label, _fieldMic(label));
       await _close(t);
     }

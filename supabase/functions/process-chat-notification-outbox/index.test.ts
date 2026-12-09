@@ -9,6 +9,16 @@ Deno.test("only live, ordinary messages are pushed", () => {
   assertEquals(messagePushable({ deleted_at: null, is_system_notice: true }), false);
 });
 
+// Games review I-1 (2026-12-06): a game card and the trail a move leaves
+// push through the games' own rows; a row queued for one is never pushed
+// as "New message".
+Deno.test("a game card or a game trail is never pushed as a chat message", () => {
+  assertEquals(messagePushable({ deleted_at: null, is_system_notice: false, media_type: "game" }), false);
+  assertEquals(messagePushable({ deleted_at: null, is_system_notice: false, media_type: "game_trail" }), false);
+  assertEquals(messagePushable({ deleted_at: null, is_system_notice: false, media_type: "image" }), true);
+  assertEquals(messagePushable({ deleted_at: null, is_system_notice: false, media_type: null }), true);
+});
+
 Deno.test("the worker checks it before any push", async () => {
   const src = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
   const body = src.slice(src.indexOf('.from("messages")'));

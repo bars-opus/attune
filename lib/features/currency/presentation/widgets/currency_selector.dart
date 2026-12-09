@@ -157,22 +157,9 @@ class _CurrencyPickerSheetState extends State<CurrencyPickerSheet> {
           ),
 
           // Title
-          Padding(
-            padding: EdgeInsets.all(Spacing.md.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  loc.currencySelectorTitle,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: colorScheme.onBackground,
-                  ),
-                ),
-                AppTextButton(),
-              ],
-            ),
-          ),
+          // Picking a currency closes the sheet: the round close on the
+          // left, not Done (owner 2026-12-07).
+          BottomSheetHeader(title: loc.currencySelectorTitle),
           SearchFormField(
 
             controller: _searchController,

@@ -110,16 +110,22 @@ class SessionGameRepository {
     required String gameType,
     required String partnerId,
   }) async {
-    final existingSession =
-        await _safeClient
-            .from('game_sessions')
-            .select('id, status, total_rounds')
-            .eq('relationship_id', relationshipId)
-            .eq('game_type', gameType)
-            .inFilter('status', ['invited', 'active'])
-            .maybeSingle();
-
-    if (existingSession != null) {
+    // The couple's open session of this game, opened; null when none.
+    Future<String?> openExisting() async {
+      final existingSession =
+          await _safeClient
+              .from('game_sessions')
+              .select('id, status, total_rounds')
+              .eq('relationship_id', relationshipId)
+              .eq('game_type', gameType)
+              .inFilter('status', ['invited', 'active'])
+              // One row at most: the database keeps one open session per
+              // couple and game (20261214100200); a read never throws on
+              // two.
+              .order('created_at', ascending: false)
+              .limit(1)
+              .maybeSingle();
+      if (existingSession == null) return null;
       final sessionId = existingSession['id'] as String;
 
       // An invitation sent from the composer is a session row and
@@ -137,6 +143,9 @@ class SessionGameRepository {
       return sessionId;
     }
 
+    final existingId = await openExisting();
+    if (existingId != null) return existingId;
+
     const requestedRounds = 8;
 
     final questions = await fetchQuestions(
@@ -148,19 +157,30 @@ class SessionGameRepository {
       throw StateError('No questions available for $gameType');
     }
 
-    final session =
-        await _safeClient
-            .from('game_sessions')
-            .insert({
-              'relationship_id': relationshipId,
-              'initiator_id': initiatorId,
-              'game_type': gameType,
-              'tone': 'connecting',
-              'status': 'active',
-              'total_rounds': questions.length,
-            })
-            .select('id')
-            .single();
+    final Map<String, dynamic> session;
+    try {
+      session =
+          await _safeClient
+              .from('game_sessions')
+              .insert({
+                'relationship_id': relationshipId,
+                'initiator_id': initiatorId,
+                'game_type': gameType,
+                'tone': 'connecting',
+                'status': 'active',
+                'total_rounds': questions.length,
+              })
+              .select('id')
+              .single();
+    } on PostgrestException catch (error) {
+      // One open session per couple and game (20261214100200): the
+      // partner's Start won the same second. Theirs is the game; it is
+      // opened the way an existing session is opened above.
+      if (error.code != '23505') rethrow;
+      final winnerId = await openExisting();
+      if (winnerId == null) rethrow;
+      return winnerId;
+    }
 
     final sessionId = session['id'] as String;
 

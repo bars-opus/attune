@@ -1,9 +1,10 @@
 // Planning workspace Round 7, Task 7: a table grouped by day (a trip's
 // itinerary), the "Group by day" switch, and table payload writes that keep
 // every key.
-import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
+import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -82,7 +83,8 @@ Future<void> _pump(
 }
 
 Future<void> _tapShown(WidgetTester tester, Finder f) async {
-  await tester.ensureVisible(f);
+  // Centred: a Trips plan's bar floats over the top of the list.
+  await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
   await tester.pumpAndSettle();
   await tester.tap(f);
   await tester.pumpAndSettle();
@@ -139,7 +141,7 @@ void main() {
         find.byKey(const ValueKey('planning-day-add-2026-03-15')),
       );
       expect(
-        find.text(formatPlanningRange(DateTime(2026, 3, 15), null)),
+        find.text(MyDateFormat.toDate(DateTime(2026, 3, 15))),
         findsOneWidget,
       );
       await tester.enterText(
@@ -266,7 +268,7 @@ void main() {
       of: find.byType(SearchFormField),
       matching: find.byType(TextField),
     );
-    await tester.ensureVisible(search);
+    await Scrollable.ensureVisible(tester.element(search), alignment: 0.5);
     await tester.enterText(search, 'beach');
     await tester.pumpAndSettle();
     expect(
@@ -313,9 +315,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     final add = find.byKey(const ValueKey('planning-day-add-2026-03-15'));
-    await tester.ensureVisible(add);
+    // Below the Trips cover at 200%: scrolled to, then centred.
+    await tester.scrollUntilVisible(add, 200, scrollable: find.byType(Scrollable).first);
+    await Scrollable.ensureVisible(tester.element(add), alignment: 0.5);
     await tester.pumpAndSettle();
     expect(add.hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  // Owner 2026-12-07: a table with rows sits in a flat card, and each day's
+  // rows are closed by a line above its "Add to this day".
+  testWidgets('a table with rows sits in a flat card', (tester) async {
+    await _pump(tester, _gateway());
+    final card = find.ancestor(
+      of: find.byKey(const ValueKey('planning-table-grid')),
+      matching: find.byType(CardInkWell),
+    );
+    expect(card, findsOneWidget);
+    expect(tester.widget<CardInkWell>(card).elevation, 0);
+    expect(
+      find.ancestor(of: card, matching: find.byType(Dismissible)),
+      findsNothing,
+      reason: 'its rows own the swipe, not the card',
+    );
+  });
+
+  testWidgets("a line closes each day's rows above Add to this day", (tester) async {
+    await _pump(tester, _gateway());
+    final add = tester.widget<Container>(find.byKey(const ValueKey('day-add-2026-03-14')));
+    final border = (add.decoration! as BoxDecoration).border! as Border;
+    expect(border.top.style, BorderStyle.solid);
+    expect(border.top.width, greaterThan(0));
   });
 }

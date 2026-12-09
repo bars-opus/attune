@@ -22,6 +22,7 @@ import 'package:attune/features/couple_map/presentation/widgets/sharing_chip.dar
 import 'package:attune/features/couple_map/presentation/widgets/sharing_sheet.dart';
 import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:attune/features/location/domain/location_access.dart';
+import 'package:attune/features/planning/presentation/planning_ui.dart' show planningIcon, planningPlanMark, planningTone;
 import 'package:attune/features/location/presentation/providers/presence_providers.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart'
     show storyReadGatewayProvider;
@@ -206,6 +207,32 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
         ref.read(coupleMapPresenceProvider(widget.relationshipId)).valueOrNull;
     if (p != null) unawaited(_push(p));
     if (_allPlaces.isNotEmpty) unawaited(_pushStories(_filtered(_allPlaces)));
+    final plans = ref.read(coupleMapPlansProvider(widget.relationshipId)).valueOrNull;
+    if (plans != null) unawaited(_pushPlans(plans));
+  }
+
+  /// Plan pins: each kind's category icon in its colour, in a white ring
+  /// like a story pin; one image per kind.
+  Future<void> _pushPlans(List<PlanScenePin> pins) async {
+    final c = _controller;
+    if (c == null || !mounted) return;
+    final px = (CoupleMapConfig.storyPinSize * MediaQuery.devicePixelRatioOf(context)).round();
+    final renderer = ref.read(pinImageRendererProvider);
+    final icons = <String, RawPin>{};
+    for (final kind in {for (final p in pins) p.kind}) {
+      final mark = planningPlanMark(kind);
+      if (mark == null) continue;
+      final tone = planningTone(context, mark.color);
+      icons[kind] = await renderer.renderIconRaw(IconPinSpec(
+        icon: planningIcon(mark.icon),
+        ring: Colors.white,
+        fill: tone.container,
+        onFill: tone.onContainer,
+        sizePx: px,
+      ));
+      if (!mounted || _controller != c) return;
+    }
+    await c.setPlans([for (final p in pins) if (icons.containsKey(p.kind)) p], icons);
   }
 
   Future<void> _push(CoupleMapPresence p) async {
@@ -310,6 +337,11 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
     ref.listen(coupleMapPresenceProvider(rel), (_, next) {
       final p = next.valueOrNull;
       if (p != null) unawaited(_push(p));
+    });
+    // Date nights and trips with a place (owner 2026-12-07).
+    ref.listen(coupleMapPlansProvider(rel), (_, next) {
+      final v = next.valueOrNull;
+      if (v != null) unawaited(_pushPlans(v));
     });
     final placesKey = StoryPlacesKey(rel);
     ref.listen(storyPlacesProvider(placesKey), (_, next) {
@@ -469,6 +501,8 @@ class _CoupleMapTabState extends ConsumerState<CoupleMapTab> {
                 CoupleMapConfig.rightColumnBottom(stories: showStories) +
                 topInset,
             onStoriesTapped: _openStories,
+            onPlanTapped:
+                (id) => ref.read(coupleMapOpenPlanProvider)(context, rel, id),
             ornamentBottom:
                 bottomInset + CoupleMapConfig.cardMaxHeight + Spacing.sm,
             onLoadError: () {

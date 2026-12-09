@@ -187,7 +187,7 @@ BEGIN
   PERFORM pg_temp.want('Ama log order', (SELECT string_agg(r ->> 'title', ',' ORDER BY o) FROM jsonb_array_elements(v_r -> 'rows') WITH ORDINALITY x(r, o)),
     'lg1 yesterday,lg1 ten,lg1 done');
   PERFORM pg_temp.want('row keys', (SELECT string_agg(k, ',' ORDER BY k) FROM jsonb_object_keys(v_r -> 'rows' -> 0) k),
-    'date_end,date_start,entry_id,loved,place_name,status,title');
+    'date_end,date_start,entry_id,loved,photo_path,place_name,status,title');
   PERFORM pg_temp.want('yesterday row', (v_r -> 'rows' -> 0 ->> 'place_name') || '|' || (v_r -> 'rows' -> 0 ->> 'loved'),
     E'Osu Night Market|The jollof\nand the music');
   PERFORM pg_temp.want('renamed heading → no loved', v_r -> 'rows' -> 1 ->> 'loved', NULL);

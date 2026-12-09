@@ -1,13 +1,9 @@
 import 'package:attune/features/planning/data/planning_models.dart';
-import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_strip.dart';
-import 'package:attune/features/timeline/presentation/widgets/planning_day_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../planning/support/fake_planning_gateway.dart';
-import '../planning/support/planning_test_app.dart';
 
 PlanningCalendarEntry _item({bool complete = false}) => PlanningCalendarEntry(
       kind: PlanningCalendarKind.item, entryId: 'e1', itemId: 'i1',
@@ -54,45 +50,5 @@ void main() {
     );
     expect(dayCellHasDot(tester, '15'), isTrue);
     expect(dayCellHasDot(tester, '16'), isFalse);
-  });
-
-  testWidgets('a ticked to-do is struck through; an open one is not', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(body: PlanningDaySection(relationshipId: 'r1', entries: [_item(complete: true)])),
-    ));
-    expect(tester.widget<Text>(find.text('Water the plants')).style?.decoration, TextDecoration.lineThrough);
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(body: PlanningDaySection(relationshipId: 'r1', entries: [_item()])),
-    ));
-    expect(tester.widget<Text>(find.text('Water the plants')).style?.decoration, isNot(TextDecoration.lineThrough));
-  });
-
-  testWidgets('a date shows with the event icon', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: PlanningDaySection(relationshipId: 'r1', entries: [
-          PlanningCalendarEntry(kind: PlanningCalendarKind.date, entryId: 'e9', itemId: null,
-              date: DateTime(2026, 6, 15), title: 'Bali', isComplete: false),
-        ]),
-      ),
-    ));
-    expect(find.byIcon(Icons.event_outlined), findsOneWidget);
-  });
-
-  testWidgets('tapping a calendar row opens its plan', (tester) async {
-    final g = FakePlanningGateway({'get_planning_entry': (p) => fakeEntryDetailJson(id: p['p_id'] as String)});
-    await tester.pumpWidget(planningTestApp(
-        g, Scaffold(body: PlanningDaySection(relationshipId: 'r1', entries: [_item()]))));
-    await tester.tap(find.text('Water the plants'));
-    await tester.pumpAndSettle();
-    expect(find.byType(PlanningEntryScreen), findsOneWidget);
-    expect(g.callsTo('get_planning_entry').single, {'p_id': 'e1'});
-  });
-
-  testWidgets('renders nothing for an empty day', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-      home: Scaffold(body: PlanningDaySection(relationshipId: 'r1', entries: [])),
-    ));
-    expect(find.byType(ListTile), findsNothing);
   });
 }

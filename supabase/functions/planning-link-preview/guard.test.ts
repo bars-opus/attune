@@ -190,3 +190,37 @@ Deno.test("it says who it is, in the form sites expect from a link previewer", a
   await guardedFetch("https://villa.example/", { maxBytes: 1024, accept: "html", ...net });
   assert(net.connects[0].request.includes("\r\nUser-Agent: Mozilla/5.0 (compatible; AttuneLinkPreview/1.0)\r\n"));
 });
+
+// YouTube's oEmbed (Google servers) closes TLS without close_notify: Deno
+// throws UnexpectedEof at the end of an otherwise whole response. That is
+// the end of the body, as browsers treat it (owner report 2026-12-07).
+Deno.test("a TLS close without close_notify ends the body, it is not an error", async () => {
+  const body = '{"title":"Song","thumbnail_url":"https://i.ytimg.com/vi/x/hqdefault.jpg"}';
+  const raw = new TextEncoder().encode(
+    `HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\n\r\n` +
+      `${body.length.toString(16)}\r\n${body}\r\n0\r\n\r\n`,
+  );
+  let offset = 0;
+  const connector = (): Promise<Conn> => Promise.resolve({
+    write: (p: Uint8Array) => Promise.resolve(p.length),
+    read(p: Uint8Array) {
+      if (offset >= raw.length) {
+        const e = new Error("peer closed connection without sending TLS close_notify");
+        e.name = "UnexpectedEof";
+        return Promise.reject(e);
+      }
+      const n = Math.min(p.length, raw.length - offset);
+      p.set(raw.subarray(offset, offset + n));
+      offset += n;
+      return Promise.resolve(n);
+    },
+    close() {},
+  });
+  const res = await guardedFetch("https://www.youtube.com/oembed?format=json", {
+    maxBytes: 65536,
+    accept: "json",
+    resolver: () => Promise.resolve(["142.250.180.14"]),
+    connector,
+  });
+  assertEquals(new TextDecoder().decode(res.body), body);
+});

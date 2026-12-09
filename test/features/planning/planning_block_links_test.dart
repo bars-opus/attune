@@ -5,6 +5,8 @@ import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/presentation/planning_providers.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
+import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
+import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -117,7 +119,8 @@ void main() {
       final g = _gateway([_tripDates, _bookBy, _countdown()]);
       await t.pumpWidget(planningTestApp(g, _screen));
       await t.pumpAndSettle();
-      final row = find.widgetWithText(InfoRowWidget, 'Counts to: Trip dates');
+      // The date it counts to, on the heading line (owner 2026-12-06).
+      final row = find.widgetWithText(InfoRowWidget, 'Tuesday, December 1, 2026');
       await _scrollTo(t, row);
       await t.tap(row);
       await t.pumpAndSettle();
@@ -130,8 +133,9 @@ void main() {
                 ),
               )
               .toList();
-      expect([for (final r in rows) r.title], ['Trip dates', 'Book by']);
-      expect([for (final r in rows) r.showDivider], [true, false]);
+      // The plan's dates, then its own date (owner 2026-12-06).
+      expect([for (final r in rows) r.title], ['Trip dates', 'Book by', 'A single date', 'A start and an end date']);
+      expect([for (final r in rows) r.showDivider], [true, true, true, false]);
       expect(
         find.descendant(
           of: _sheet(),
@@ -155,7 +159,7 @@ void main() {
         reason: 'the rest of the payload is kept',
       );
       expect(
-        find.widgetWithText(InfoRowWidget, 'Counts to: Book by'),
+        find.widgetWithText(InfoRowWidget, 'Thursday, November 5, 2026'),
         findsOneWidget,
       );
     },
@@ -192,8 +196,21 @@ void main() {
       final g = _gateway([_packing, _beforeWeGo, _progress()]);
       await t.pumpWidget(planningTestApp(g, _screen));
       await t.pumpAndSettle();
-      final row = find.widgetWithText(InfoRowWidget, 'Tracks: Packing');
+      // An info note (owner 2026-12-06): which checklist, and what ticking
+      // it does to the goal, in plain words.
+      final row = find.widgetWithText(SemanticContainerWidget, 'Follows your Packing checklist');
       await _scrollTo(t, row);
+      expect(
+        find.text('Each item you tick on Packing counts as one step toward this goal. Tap to follow a different checklist.'),
+        findsOneWidget,
+      );
+      final note = t.widget<SemanticContainerWidget>(row);
+      expect(note.iconColor, Theme.of(t.element(row)).colorScheme.info, reason: 'the info type');
+      expect(
+        find.bySemanticsLabel(RegExp('Follows your Packing checklist. Each item you tick on Packing counts as one step')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Tracks:'), findsNothing);
       await t.tap(row);
       await t.pumpAndSettle();
       await t.tap(
@@ -208,7 +225,7 @@ void main() {
       expect(payload['checklist_block_id'], 'k2');
       expect(payload['mode'], 'checklist');
       expect(
-        find.widgetWithText(InfoRowWidget, 'Tracks: Before we go'),
+        find.widgetWithText(SemanticContainerWidget, 'Follows your Before we go checklist'),
         findsOneWidget,
       );
     },

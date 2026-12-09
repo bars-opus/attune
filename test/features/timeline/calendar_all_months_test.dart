@@ -18,6 +18,10 @@ import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/core/providers/couple_name_provider.dart';
+import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
+    show partnerNameProvider;
+import 'package:attune/features/together/domain/together_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import '../../helpers/tap_in_reach.dart';
@@ -81,7 +85,39 @@ Widget _app(
     currentUserIdProvider.overrideWithValue('ama'),
     remindersListProvider.overrideWith(() => _Reminders(reminders)),
     planning_providers.planningCalendarEntriesProvider.overrideWith((ref, a) async => []),
-    togetherRangeProvider.overrideWith((ref, a) async => []),
+    // The day sheet lists what the month read gives: the same reminders
+    // and moments, as Together items.
+    togetherRangeProvider.overrideWith(
+      (ref, a) async => [
+        for (final r in reminders)
+          TogetherItem(
+            kind: TogetherItemKind.reminder,
+            id: r.id,
+            date: DateTime(r.remindAt.year, r.remindAt.month, r.remindAt.day),
+            allDay: true,
+            title: r.title,
+            participantIds: const ['ama'],
+            createdBy: 'ama',
+            sourceRef: {
+              'reminder_type': r.reminderType,
+              'linked_timeline_event_id': r.linkedTimelineEventId,
+            },
+          ),
+        for (final m in moments)
+          TogetherItem(
+            kind: TogetherItemKind.moment,
+            id: m.id,
+            date: DateTime(m.occurredAt.year, m.occurredAt.month, m.occurredAt.day),
+            allDay: true,
+            title: m.title,
+            participantIds: const ['ama'],
+            createdBy: 'ama',
+            sourceRef: {'event_type': m.eventType},
+          ),
+      ],
+    ),
+    partnerNameProvider.overrideWith((ref) async => 'Kofi'),
+    coupleNameProvider.overrideWith((ref, id) async => null),
     storyDayCountsProvider.overrideWith((ref, key) async => []),
     togetherMeProvider.overrideWithValue('ama'),
     currentUserProvider.overrideWithValue(null),
@@ -182,8 +218,9 @@ void main() {
     expect(find.byIcon(Icons.favorite), findsNothing);
     await t.tap(find.text('$day').first);
     await t.pumpAndSettle();
+    // One row: the reminder stands for the memory it logged.
     expect(find.text("Ama's birthday"), findsOneWidget);
-    expect(find.text('Moments'), findsNothing);
+    expect(find.byIcon(Icons.auto_awesome_outlined), findsNothing);
   });
 
   testWidgets('a memory whose reminder now falls on another day still shows', (t) async {
@@ -202,7 +239,8 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('${at.day}').first);
     await t.pumpAndSettle();
-    expect(find.text('Moments'), findsOneWidget);
+    // The memory still shows, as a moment row.
+    expect(find.byIcon(Icons.auto_awesome_outlined), findsOneWidget);
   });
 
   testWidgets("the key names our reminders' occasions, above the months", (t) async {

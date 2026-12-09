@@ -1,5 +1,4 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../models/family_member_model.dart';
 import '../models/reminder_model.dart';
 
 class RemindersRepository {
@@ -26,7 +25,6 @@ class RemindersRepository {
     String? note,
     required DateTime remindAt,
     required String recurrence,
-    String? familyMemberId,
     List<int> remindDaysBefore = const [0, 3],
   }) async {
     final response =
@@ -40,7 +38,6 @@ class RemindersRepository {
               'note': note,
               'remind_at': reminderDateString(remindAt),
               'recurrence': recurrence,
-              'family_member_id': familyMemberId,
               'remind_days_before': remindDaysBefore,
             })
             .select()
@@ -56,7 +53,6 @@ class RemindersRepository {
     bool clearNote = false,
     DateTime? remindAt,
     String? recurrence,
-    String? familyMemberId,
     List<int>? remindDaysBefore,
   }) async {
     final updates = <String, dynamic>{};
@@ -65,7 +61,6 @@ class RemindersRepository {
     if (note != null || clearNote) updates['note'] = note;
     if (remindAt != null) updates['remind_at'] = reminderDateString(remindAt);
     if (recurrence != null) updates['recurrence'] = recurrence;
-    if (familyMemberId != null) updates['family_member_id'] = familyMemberId;
     if (remindDaysBefore != null) {
       updates['remind_days_before'] = remindDaysBefore;
     }
@@ -82,42 +77,6 @@ class RemindersRepository {
 
   Future<void> deleteReminder(String id) async {
     await _supabase.from('reminders').delete().eq('id', id);
-  }
-
-  Future<List<FamilyMemberModel>> listFamilyMembers(
-    String relationshipId,
-  ) async {
-    final response = await _supabase
-        .from('couple_family_members')
-        .select()
-        .eq('relationship_id', relationshipId)
-        .order('name');
-    return (response as List)
-        .map(
-          (row) => FamilyMemberModel.fromJson(Map<String, dynamic>.from(row)),
-        )
-        .toList(growable: false);
-  }
-
-  Future<String> upsertFamilyMember({
-    String? id,
-    required String name,
-    DateTime? birthday,
-  }) async {
-    final response = await _supabase.rpc(
-      'upsert_family_member',
-      params: {
-        'p_id': id,
-        'p_name': name,
-        'p_birthday':
-            birthday != null ? birthday.toIso8601String().split('T')[0] : null,
-      },
-    );
-    return response as String;
-  }
-
-  Future<void> deleteFamilyMember(String id) async {
-    await _supabase.from('couple_family_members').delete().eq('id', id);
   }
 
   Future<void> linkReminderToTimelineEvent({

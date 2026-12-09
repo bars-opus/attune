@@ -45,9 +45,6 @@ void main() {
                   body: CalendarDaySheet(
                     relationshipId: 'rel-1',
                     date: DateTime(2026, 10, 14),
-                    events: const [],
-                    reminders: const [],
-                    planningEntries: const [],
                   ),
                 ),
               ),

@@ -111,6 +111,11 @@ class AppTextFormField extends StatefulWidget {
   /// or validation indicators. Provides full customization for trailing controls.
   final Widget? suffixIcon;
 
+  /// The suffix icon's size limits. Null keeps Flutter's 48dp minimum; a
+  /// select's chevron (GlassSelect) sets a smaller one so its box is as
+  /// tall as a plain field's.
+  final BoxConstraints? suffixIconConstraints;
+
   /// Type of keyboard to display for this field.
   ///
   /// Defaults to `TextInputType.text`. Use specialized types like `emailAddress`,
@@ -349,6 +354,7 @@ class AppTextFormField extends StatefulWidget {
     this.hintText,
     this.prefixIcon,
     this.suffixIcon,
+    this.suffixIconConstraints,
     this.keyboardType = TextInputType.text,
     this.textInputAction = TextInputAction.next,
     this.obscureText = false,
@@ -805,6 +811,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
                 : null,
         suffixIcon:
             mic != null || reserveMic ? _micSuffix(mic) : widget.suffixIcon,
+        suffixIconConstraints: widget.suffixIconConstraints,
         suffixText: widget.suffixText,
         helperText: widget.helperText,
         helperStyle: theme.textTheme.bodySmall?.copyWith(fontSize: 12.safeSp),

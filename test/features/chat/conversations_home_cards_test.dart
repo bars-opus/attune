@@ -15,7 +15,18 @@ import 'package:attune/features/together/presentation/widgets/together_item_row.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/features/appreciation/data/appreciation_service.dart'
+    show appreciationEnabledProvider;
+import 'package:attune/home/home_seams.dart' show homeAuthProvider;
+import 'package:attune/features/couple_profile/data/couple_profile_service.dart';
+import 'package:attune/features/couple_profile/presentation/screens/about_us_question_flow.dart';
+import 'package:attune/features/couple_profile/presentation/screens/together_since_screen.dart';
+import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/fake_couple_profile.dart';
+import '../../helpers/home_harness.dart' show FakeHomeAuth, testUser;
 import 'package:go_router/go_router.dart';
 import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
@@ -94,6 +105,9 @@ Future<void> _pump(
   List<PlanningCategory> home = const [],
   void Function()? onHomeRead,
   List<TogetherItem> together = const [],
+  bool appreciation = false,
+  bool aboutUs = false,
+  FakeCoupleProfileServer? aboutUsServer,
 }) async {
   await t.pumpWidget(
     ProviderScope(
@@ -111,10 +125,19 @@ Future<void> _pump(
         togetherRangeProvider.overrideWith((ref, a) async => together),
         togetherMeProvider.overrideWithValue('ama'),
         quiz.partnerNameProvider.overrideWith((ref) async => 'Kofi'),
+        appreciationEnabledProvider.overrideWith((ref) async => appreciation),
+        // About us (the days together) is off unless a test turns it on.
+        coupleProfileEnabledProvider.overrideWithValue(aboutUs),
+        coupleProfileRpcProvider.overrideWithValue((aboutUsServer ?? FakeCoupleProfileServer()).rpc),
+        if (aboutUs) homeAuthProvider.overrideWithValue(FakeHomeAuth(testUser('ama'))),
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp(home: Scaffold(body: SingleChildScrollView(child: child))),
+        builder: (_, __) => MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: SingleChildScrollView(child: child)),
+        ),
       ),
     ),
   );
@@ -187,6 +210,22 @@ void main() {
       expect(find.byType(PlanningNewDot), findsNothing);
     });
 
+    // Moved from the Agenda's Good things (owner 2026-12-08).
+    testWidgets('with appreciation on, the jar is last, under the couples journal', (t) async {
+      await _pump(t, const JournalsCard(), journal: [_entry], appreciation: true);
+      final jar = find.widgetWithText(InfoRowWidget, 'Your appreciation jar');
+      final couples = find.widgetWithText(InfoRowWidget, 'Start planning together');
+      expect(jar, findsOneWidget);
+      expect(t.getTopLeft(couples).dy, lessThan(t.getTopLeft(jar).dy));
+      expect(t.widget<InfoRowWidget>(couples).showDivider, isTrue);
+      expect(t.widget<InfoRowWidget>(jar).showDivider, isFalse);
+    });
+
+    testWidgets('with appreciation off, no jar row', (t) async {
+      await _pump(t, const JournalsCard(), journal: [_entry]);
+      expect(find.text('Your appreciation jar'), findsNothing);
+    });
+
     testWidgets('without a couple, just the reflection journal', (t) async {
       await _pump(t, const JournalsCard(), relationshipId: null, journal: [_entry]);
       expect(find.text('Sunday thoughts'), findsOneWidget);
@@ -204,8 +243,7 @@ void main() {
 
     testWidgets('the big number, with "days" over "together" small at its right; Calendar on the right', (t) async {
       await _pump(t, const TogetherCard());
-      final days = daysTogether(DateTime.now());
-      final number = find.text('$days');
+      final number = find.text('0');
       final daysWord = find.text('days');
       final together = find.text('together');
       expect(number, findsOneWidget);
@@ -254,10 +292,54 @@ void main() {
     });
 
     test('the days count up from the start date, one a day', () {
-      final since = togetherSincePlaceholder;
-      expect(daysTogether(DateTime(since.year, since.month, since.day)), 0);
-      expect(daysTogether(DateTime(since.year, since.month, since.day + 1, 23)), 1);
-      expect(daysTogether(DateTime(since.year, since.month, since.day + 400)), 400);
+      final since = DateTime(2025, 2, 14);
+      expect(daysTogether(DateTime(2025, 2, 14), since: since), 0);
+      expect(daysTogether(DateTime(2025, 2, 15, 23), since: since), 1);
+      expect(daysTogether(DateTime(2025, 2, 14 + 400), since: since), 400);
+      // Never a made-up date: not given yet is 0, and so is a future one.
+      expect(daysTogether(DateTime(2026, 1, 1)), 0);
+      expect(daysTogether(DateTime(2025, 2, 1), since: since), 0);
+    });
+
+    // Owner 2026-12-08: the count is the couple's own, from About us.
+    testWidgets('the count is About us\'s "Together since"', (t) async {
+      final since = DateTime.now().subtract(const Duration(days: 400));
+      final server = FakeCoupleProfileServer(profiles: {
+        'rel-1': aboutUsJson(
+          togetherSince: '${since.year.toString().padLeft(4, '0')}-${since.month.toString().padLeft(2, '0')}-${since.day.toString().padLeft(2, '0')}',
+          precision: 'day',
+        ),
+      });
+      await _pump(t, const TogetherCard(), aboutUs: true, aboutUsServer: server);
+      expect(find.text('400'), findsOneWidget);
+    });
+
+    testWidgets('given: the count opens your time together', (t) async {
+      final since = DateTime.now().subtract(const Duration(days: 400));
+      final server = FakeCoupleProfileServer(profiles: {
+        'rel-1': aboutUsJson(
+          togetherSince: '${since.year.toString().padLeft(4, '0')}-${since.month.toString().padLeft(2, '0')}-${since.day.toString().padLeft(2, '0')}',
+          precision: 'day',
+        ),
+      });
+      await _pump(t, const TogetherCard(), aboutUs: true, aboutUsServer: server);
+      await t.tap(find.byKey(const ValueKey('days-together')));
+      await t.pumpAndSettle();
+      expect(find.byType(TogetherSinceScreen), findsOneWidget);
+      expect(find.text('Our time together'), findsNothing);
+    });
+
+    testWidgets('not given yet: 0 days, and the count asks for it', (t) async {
+      await _pump(t, const TogetherCard(), aboutUs: true);
+      expect(find.text('0'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('days-together')));
+      await t.pumpAndSettle();
+      expect(find.byType(AboutUsQuestionFlow), findsOneWidget);
+    });
+
+    testWidgets('About us off: 0 days, never a placeholder date', (t) async {
+      await _pump(t, const TogetherCard());
+      expect(find.text('0'), findsOneWidget);
     });
 
     testWidgets('without a couple, no together card', (t) async {

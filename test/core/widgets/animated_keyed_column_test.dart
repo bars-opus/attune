@@ -1,4 +1,5 @@
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'package:attune/core/ui/motion/settle_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -101,5 +102,93 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('b'), findsOneWidget);
     expect(_y(tester, 'b'), moreOrLessEquals(bStart));
+  });
+
+  // cascadeIn (owner 2026-12-08): the rows it first opens with settle in
+  // one after another (fade and a small rise), with no change in height.
+  group('cascadeIn', () {
+    Widget app(List<String> ids, {bool on = true, bool reduce = false}) => MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: reduce),
+            child: Scaffold(
+              body: AnimatedKeyedColumn(cascadeIn: on, children: [for (final id in ids) _row(id)]),
+            ),
+          ),
+        );
+    double opacity(WidgetTester t, String id) => t
+        .widget<FadeTransition>(find
+            .ancestor(of: find.text(id), matching: find.byType(FadeTransition))
+            .first)
+        .opacity
+        .value;
+
+    testWidgets('first rows settle in, the later ones a little after, heights untouched', (t) async {
+      await t.pumpWidget(app(['a', 'b', 'c']));
+      expect(find.byType(SettleIn), findsNWidgets(3));
+      expect(t.getSize(find.byKey(const ValueKey('c'))).height, 40, reason: 'no growing');
+      await t.pump(const Duration(milliseconds: 120));
+      expect(opacity(t, 'a'), greaterThan(opacity(t, 'c')), reason: 'one after another');
+      await t.pumpAndSettle();
+      expect(opacity(t, 'c'), 1);
+    });
+
+    // cascadeStep (owner 2026-12-07, expenses): a short pause, then each
+    // row starts only after the one before it has begun.
+    testWidgets('with a step: a pause, then strictly one after another', (t) async {
+      await t.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: AnimatedKeyedColumn(
+            cascadeIn: true,
+            cascadeDelay: const Duration(milliseconds: 150),
+            cascadeStep: const Duration(milliseconds: 90),
+            children: [for (final id in ['a', 'b', 'c']) _row(id)],
+          ),
+        ),
+      ));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(opacity(t, 'a'), 0, reason: 'still the pause');
+      await t.pump(const Duration(milliseconds: 100)); // 200ms
+      expect(opacity(t, 'a'), greaterThan(0));
+      expect(opacity(t, 'b'), 0, reason: 'b starts at 240ms');
+      expect(opacity(t, 'c'), 0, reason: 'c starts at 330ms');
+      await t.pumpAndSettle();
+      expect(opacity(t, 'c'), 1);
+    });
+
+    testWidgets('with a step under reduce motion: at rest at once', (t) async {
+      await t.pumpWidget(MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Scaffold(
+            body: AnimatedKeyedColumn(
+              cascadeIn: true,
+              cascadeDelay: const Duration(milliseconds: 150),
+              cascadeStep: const Duration(milliseconds: 90),
+              children: [for (final id in ['a', 'b']) _row(id)],
+            ),
+          ),
+        ),
+      ));
+      await t.pump();
+      expect(opacity(t, 'b'), 1);
+    });
+
+    testWidgets('a row added later grows open as before, no settle', (t) async {
+      await t.pumpWidget(app(['a']));
+      await t.pumpAndSettle();
+      await t.pumpWidget(app(['a', 'b']));
+      expect(find.ancestor(of: find.text('b'), matching: find.byType(SettleIn)), findsNothing);
+    });
+
+    testWidgets('off by default', (t) async {
+      await t.pumpWidget(_app(['a', 'b']));
+      expect(find.byType(SettleIn), findsNothing);
+    });
+
+    testWidgets('reduce motion: everything at rest at once', (t) async {
+      await t.pumpWidget(app(['a', 'b'], reduce: true));
+      await t.pump();
+      expect(opacity(t, 'b'), 1);
+    });
   });
 }

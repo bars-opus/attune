@@ -83,23 +83,43 @@ class ThirtySixQuestionRepository {
       throw Exception('Not enough questions available for Chapter $chapter.');
     }
 
-    final sessionResponse =
-        await _supabase
-            .from('game_sessions')
-            .insert({
-              'relationship_id': relationshipId,
-              'initiator_id': initiatorId,
-              'game_type': '36_questions',
-              'tone': 'connecting',
-              'status': 'invited',
-              'total_rounds': 12,
-              'current_round': 1,
-              'journey_id': journeyId,
-              'chapter': chapter,
-              'skips_used': 0,
-            })
-            .select()
-            .single();
+    final Map<String, dynamic> sessionResponse;
+    try {
+      sessionResponse =
+          await _supabase
+              .from('game_sessions')
+              .insert({
+                'relationship_id': relationshipId,
+                'initiator_id': initiatorId,
+                'game_type': '36_questions',
+                'tone': 'connecting',
+                'status': 'invited',
+                'total_rounds': 12,
+                'current_round': 1,
+                'journey_id': journeyId,
+                'chapter': chapter,
+                'skips_used': 0,
+              })
+              .select()
+              .single();
+    } on PostgrestException catch (error) {
+      // One open session per couple and game (20261214100200): the
+      // partner's invitation won the same second. Theirs is the chapter,
+      // and it already has its questions.
+      if (error.code != '23505') rethrow;
+      final winner =
+          await _supabase
+              .from('game_sessions')
+              .select('*')
+              .eq('relationship_id', relationshipId)
+              .eq('game_type', '36_questions')
+              .inFilter('status', ['invited', 'active'])
+              .order('created_at', ascending: false)
+              .limit(1)
+              .maybeSingle();
+      if (winner == null) rethrow;
+      return ThirtySixQuestionChapter.fromJson(winner);
+    }
 
     final sessionId = sessionResponse['id'] as String;
     for (var i = 0; i < 12; i++) {
@@ -229,7 +249,11 @@ class ThirtySixQuestionRepository {
   /// Sets a chapter's status. With [whileStatus], only while the chapter is
   /// still in that state: a chapter that has moved on (an invitation
   /// joined, a chapter already ended) is not touched.
-  Future<void> updateChapterStatus({
+  ///
+  /// True when the chapter was written. With [whileStatus], false when it
+  /// had already moved on and nothing was written (games review M-3: a
+  /// Cancel that lost the race to Join must not read as a cancel).
+  Future<bool> updateChapterStatus({
     required String sessionId,
     required String status,
     String? abandonReason,
@@ -248,8 +272,13 @@ class ThirtySixQuestionRepository {
         .from('game_sessions')
         .update(updateData)
         .eq('id', sessionId);
-    if (whileStatus != null) update = update.eq('status', whileStatus);
+    if (whileStatus != null) {
+      update = update.eq('status', whileStatus);
+      final written = await update.select('id');
+      return written.isNotEmpty;
+    }
     await update;
+    return true;
   }
 
   Future<({String journeyId, int chapter, bool journeyCompleted})>

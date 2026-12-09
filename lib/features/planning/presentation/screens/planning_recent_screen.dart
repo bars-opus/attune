@@ -122,7 +122,7 @@ class PlanningRecentScreen extends ConsumerWidget {
                               const SliverToBoxAdapter(
                                 child: Padding(
                                   padding: EdgeInsets.all(Spacing.md),
-                                  child: Center(child: CircularProgressIndicator()),
+                                  child: PlanningRowsCardSkeleton(rows: [0.55, 0.4], label: 'Loading more'),
                                 ),
                               ),
                           ],

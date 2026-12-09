@@ -192,6 +192,17 @@ class RecordingEvictor implements StoryMediaEvictor {
       evicted.addAll(storageKeys);
 }
 
+/// The overrides [ringContainer] uses, for a widget test's ProviderScope.
+List<Override> ringContainerOverrides(RingGateway gateway) => [
+  currentUserProvider.overrideWithValue(ringUser),
+  storyReadGatewayProvider.overrideWithValue(gateway),
+  chatImageCacheProvider.overrideWithValue(NoopImageCache()),
+  appContentVisibleProvider.overrideWith(FixedVisibility.new),
+  storyRingLastKnownStoreProvider.overrideWithValue(
+    MemoryStoryRingLastKnownStore(),
+  ),
+];
+
 ProviderContainer ringContainer(
   RingGateway gateway, {
   NoopImageCache? images,

@@ -166,3 +166,26 @@ final planningWorkspaceR7Provider = FutureProvider<bool>((ref) async {
 final planningWorkspaceR7OnProvider = Provider<bool>(
   (ref) => ref.watch(planningWorkspaceR7Provider).valueOrNull ?? false,
 );
+
+/// Home & bills v2 (plan docs/superpowers/plans/2026-12-08-home-bills.md):
+/// bills by due date with tags, every 3 months / every year, "How much
+/// this time?", prepaid top-ups and the Spent tab. Off: bills as in
+/// Round 6. The server works either way.
+const kPlanningBillsV2Flag = 'planning_bills_v2';
+
+final planningBillsV2Provider = FutureProvider<bool>((ref) async {
+  final row = await Supabase.instance.client
+      .from('feature_flags')
+      .select('enabled')
+      .eq('key', kPlanningBillsV2Flag)
+      .maybeSingle()
+      .timeout(const Duration(seconds: 10));
+  return row == null
+      ? ChatFeatureFlags.defaultFor(kPlanningBillsV2Flag)
+      : row['enabled'] == true;
+});
+
+/// Bills v2's flag as a plain bool for UI: off until it is known.
+final planningBillsV2OnProvider = Provider<bool>(
+  (ref) => ref.watch(planningBillsV2Provider).valueOrNull ?? false,
+);

@@ -41,6 +41,10 @@ List<Override> planningOverrides(
   bool workspaceR5 = true,
   bool workspaceR6 = true,
   bool workspaceR7 = true,
+  bool billsV2 = false,
+  Future<bool>? billsV2Flag,
+  // The Round 6 flag's answer, to hold it loading (null: workspaceR6 now).
+  Future<bool>? workspaceR6Flag,
 }) =>
     [
       // Planning workspace Round 1 UI (seeded on).
@@ -54,9 +58,12 @@ List<Override> planningOverrides(
       // Round 5: Goals (seeded on).
       planningWorkspaceR5Provider.overrideWith((ref) async => workspaceR5),
       // Round 6: Money and big days (seeded on).
-      planningWorkspaceR6Provider.overrideWith((ref) async => workspaceR6),
+      planningWorkspaceR6Provider.overrideWith((ref) => workspaceR6Flag ?? Future.value(workspaceR6)),
       // Round 7: the rest (seeded on).
       planningWorkspaceR7Provider.overrideWith((ref) async => workspaceR7),
+      // Home & bills v2 (2026-12-08): off unless a test asks, so the older
+      // bill tests read the flag-off app.
+      planningBillsV2Provider.overrideWith((ref) => billsV2Flag ?? Future.value(billsV2)),
       // Journal onboarding (Spec 2's setup before the first home read): off
       // unless a test asks, so the journal opens as it always has. Null:
       // the real flag provider (the test overrides its reader).
@@ -106,12 +113,17 @@ Widget planningTestApp(
   bool workspaceR5 = true,
   bool workspaceR6 = true,
   bool workspaceR7 = true,
+  bool billsV2 = false,
+  Future<bool>? billsV2Flag,
+  // The Round 6 flag's answer, to hold it loading (null: workspaceR6 now).
+  Future<bool>? workspaceR6Flag,
+  FakePlanningMediaGateway? media,
   List<Override> overrides = const [],
 }) =>
     ProviderScope(
       overrides: [
-        ...planningOverrides(gateway, store: store, coupleName: coupleName, mapEnabled: mapEnabled,
-            journalOnboarding: journalOnboarding, workspaceR1: workspaceR1, workspaceR2: workspaceR2, workspaceR3: workspaceR3, workspaceR4: workspaceR4, workspaceR5: workspaceR5, workspaceR6: workspaceR6, workspaceR7: workspaceR7),
+        ...planningOverrides(gateway, store: store, media: media, coupleName: coupleName, mapEnabled: mapEnabled,
+            journalOnboarding: journalOnboarding, workspaceR1: workspaceR1, workspaceR2: workspaceR2, workspaceR3: workspaceR3, workspaceR4: workspaceR4, workspaceR5: workspaceR5, workspaceR6: workspaceR6, workspaceR7: workspaceR7, billsV2: billsV2, billsV2Flag: billsV2Flag, workspaceR6Flag: workspaceR6Flag),
         ...overrides,
       ],
       // The app's shared widgets (ErrorStateWidget, CardInkWell, AppButton...)

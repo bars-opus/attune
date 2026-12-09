@@ -1,6 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
+import 'package:attune/core/ui/glass/glass_menu.dart';
+import 'package:attune/core/ui/glass/liquid_glass.dart';
+import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz_providers;
@@ -16,11 +21,18 @@ import '../together_providers.dart';
 const _lengths = {20: '20 min', 45: '45 min', 60: '1 hour', 120: '2 hours'};
 const _short = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-Future<void> _sheet(BuildContext context, Widget child) async {
+Future<void> _sheet(
+  BuildContext context,
+  Widget child, {
+  double? padding,
+  double? maxHeight,
+}) async {
   final message = await BottomSheetUtils.showDocumentationBottomSheet<String>(
     context: context,
     backgroundColor: Theme.of(context).colorScheme.neutral,
     widget: child,
+    padding: padding,
+    maxHeight: maxHeight,
   );
   if (message != null && context.mounted) context.showSuccessSnackbar(message);
 }
@@ -48,10 +60,17 @@ Future<void> _run(
   }
 }
 
+/// "Add a ritual": straight into the editor (owner 2026-12-08: every kind
+/// asks the same things), starting from Date night; the kind is a choice
+/// on the editor itself.
 Future<void> showRitualTemplatesSheet(
   BuildContext context,
   String relationshipId,
-) => _sheet(context, _TemplatesSheet(relationshipId: relationshipId));
+) => showRitualEditor(
+  context,
+  relationshipId,
+  template: ritualTemplates.first,
+);
 
 Future<void> showRitualEditor(
   BuildContext context,
@@ -65,6 +84,8 @@ Future<void> showRitualEditor(
     template: template,
     ritual: ritual,
   ),
+  // Less room either side (owner 2026-12-08): the cards run wider.
+  padding: Spacing.md,
 );
 
 Future<void> showRitualSheet(
@@ -81,7 +102,13 @@ Future<void> showRitualProposalSheet(BuildContext context, TogetherNeed need) =>
 
 /// My suggestion, still waiting on my partner: withdrawable.
 Future<void> showSentRitualSheet(BuildContext context, TogetherRitual ritual) =>
-    _sheet(context, _SentRitualSheet(ritual: ritual));
+    _sheet(
+      context,
+      _SentRitualSheet(ritual: ritual),
+      padding: Spacing.md,
+      // As tall as what it shows, not the whole screen.
+      maxHeight: 640,
+    );
 
 /// "Skip this week?" — one light check so a mis-tap doesn't drop a date
 /// (a skipped week can't be brought back). True when confirmed.
@@ -95,48 +122,6 @@ Future<bool> confirmRitualSkip(BuildContext context) async {
       cancelText: 'Keep it',
     );
   return ok == true;
-}
-
-class _TemplatesSheet extends ConsumerWidget {
-  const _TemplatesSheet({required this.relationshipId});
-  final String relationshipId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    backgroundColor: Colors.transparent,
-    body: ListView(
-      children: [
-        // For the couple, by the name they chose ("couples" until then).
-        BottomSheetHeader(
-          title:
-              'A ritual for ${coupleInSentence(ref.watch(coupleNameProvider(relationshipId)).valueOrNull)}',
-        ),
-        AppDivider(),
-        for (var i = 0; i < ritualTemplates.length; i++) ...[
-          InfoRowWidget(
-            title: ritualTemplates[i].title,
-            subtitle: ritualTemplates[i].blurb,
-            icon: ritualTemplates[i].icon,
-            showAvatar: false,
-            showDivider: false,
-            showTrailingArrow: true,
-            onTap: () {
-              final navigator = Navigator.of(context);
-              final host = navigator.context;
-              navigator.pop();
-              showRitualEditor(
-                host,
-                relationshipId,
-                template: ritualTemplates[i],
-              );
-            },
-          ),
-          if (i < ritualTemplates.length - 1) AppDivider(),
-        ],
-        Gap(Spacing.xl),
-      ],
-    ),
-  );
 }
 
 class _RitualEditor extends ConsumerStatefulWidget {
@@ -218,98 +203,267 @@ class _RitualEditorState extends ConsumerState<_RitualEditor> {
     if (mounted) setState(() => _busy = false);
   }
 
+  RitualTemplate get _template => ritualTemplates.firstWhere(
+    (t) => t.id == _templateId,
+    orElse: () => ritualTemplates.last,
+  );
+
+  /// Another kind: its day, time and length fill in, and its name too
+  /// unless they've named it themselves.
+  void _applyTemplate(RitualTemplate t) {
+    final named = _title.text.trim();
+    setState(() {
+      if (named.isEmpty || named == _template.title) {
+        _title.text = t.id == 'custom' ? '' : t.title;
+      }
+      _templateId = t.id;
+      _cadence = t.cadence;
+      _weekday = t.weekday;
+      _hour = t.hour;
+      _minute = t.minute;
+      _length = t.durationMin;
+    });
+  }
+
+  /// The kinds, in the app's glass menu grown from the row tapped.
+  Future<void> _pickKind(BuildContext row) async {
+    final box = row.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return;
+    FocusScope.of(context).unfocus();
+    final id = await showGlassMenu<String>(
+      context: row,
+      anchorRect: box.localToGlobal(Offset.zero) & box.size,
+      width: 320,
+      rowDividers: true,
+      variant: GlassVariant.dense,
+      items: [
+        for (final t in ritualTemplates)
+          GlassMenuItem(
+            value: t.id,
+            label: t.title,
+            subtitle: t.blurb,
+            icon: t.icon,
+          ),
+      ],
+    );
+    if (id == null || !mounted) return;
+    _applyTemplate(ritualTemplates.firstWhere((t) => t.id == id));
+  }
+
   @override
   Widget build(BuildContext context) {
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
         'your partner';
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final labelColor = scheme.onSurface.withValues(alpha: 0.6);
     final time = DateFormat.jm().format(DateTime(2000, 1, 1, _hour, _minute));
+    final template = _template;
+    final isNew = widget.ritual == null;
+    final info = scheme.info;
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        body: ListView(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             BottomSheetHeader(
-              title: widget.ritual == null ? 'New ritual' : 'Change ritual',
-              actionLabel: widget.ritual == null ? 'Suggest' : 'Save',
+              title: isNew ? 'New ritual' : 'Change ritual',
+              actionLabel: isNew ? 'Send to $partner' : 'Save',
               onPressed: _busy ? null : () => _save(partner),
             ),
-            AppTextFormField(
-              controller: _title,
-              label: 'Name',
-              textCapitalization: TextCapitalization.sentences,
-            ),
-            Padding(
-              padding: Spacing.allMd,
-              child: SegmentedButton<RitualCadence>(
-                showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(
-                    value: RitualCadence.weekly,
-                    label: Text('Every week'),
-                  ),
-                  ButtonSegment(
-                    value: RitualCadence.fortnightly,
-                    label: Text('Every other week'),
-                  ),
-                ],
-                selected: {_cadence},
-                onSelectionChanged: (s) => setState(() => _cadence = s.first),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-              child: Wrap(
-                spacing: Spacing.xs,
-                children: [
-                  for (var d = 1; d <= 7; d++)
-                    ChoiceChip(
-                      label: Text(_short[d - 1]),
-                      selected: _weekday == d,
-                      onSelected: withSelectionHaptic((_) => setState(() => _weekday = d)),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(
+                  top: Spacing.sm,
+                  bottom: Spacing.xl,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // The kind: a choice here, not a sheet of its own (owner
+                    // 2026-12-08).
+                    FormSectionCard(
+                      key: const ValueKey('ritual-kind-card'),
+                      headingBelow: true,
+                      title: 'Kind',
+                      hint:
+                          'A ritual is something small you do together on a set day, like a weekly date night or a Sunday check-in. Tap above to change the type of ritual you\'re creating.',
+                      children: [
+                        Builder(
+                          builder:
+                              (row) => InfoRowWidget(
+                                key: const ValueKey('ritual-kind'),
+                                icon: template.icon,
+                                // Centred on the row, like the time.
+                                padAvatarTop: false,
+                                iconSize: 20.h,
+                                iconColor: scheme.primary,
+                                showAvatar: false,
+                                title: template.title,
+                                subtitle: template.blurb,
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: Spacing.xs,
+                                ),
+                                showDivider: false,
+                                trailing: Icon(
+                                  Icons.unfold_more_rounded,
+                                  size: 20,
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                                onTap: () => _pickKind(row),
+                              ),
+                        ),
+                        // A line between the kind and the note under it.
+                        const AppDivider(padding: EdgeInsets.only(top: Spacing.xs)),
+                      ],
                     ),
-                ],
-              ),
-            ),
-            Gap(Spacing.sm),
-            AppDivider(),
-            InfoRowWidget(
-              title: time,
-              subtitle: 'Time',
-              icon: Icons.schedule_rounded,
-              showAvatar: false,
-              showDivider: false,
-              disableTrailing: true,
-              onTap:
-                  () => showCupertinoDateTimeSheet(
-                    context: context,
-                    mode: CupertinoDatePickerMode.time,
-                    initialDateTime: DateTime(2000, 1, 1, _hour, _minute),
-                    sheetHeight: 350.h,
-                    onChanged:
-                        (v) => setState(() {
-                          _hour = v.hour;
-                          _minute = v.minute;
-                        }),
-                  ),
-            ),
-            AppDivider(),
-            Padding(
-              padding: Spacing.allMd,
-              child: Wrap(
-                spacing: Spacing.xs,
-                children: [
-                  for (final e in _lengths.entries)
-                    ChoiceChip(
-                      label: Text(e.value),
-                      selected: _length == e.key,
-                      onSelected: withSelectionHaptic((_) => setState(() => _length = e.key)),
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'Name',
+                      hint: "What you'll both call it on the calendar.",
+                      children: [
+                        AppTextFormField(
+                          controller: _title,
+                          label: 'Name',
+                          labelColor: labelColor,
+                          hintText: 'Sunday walk, Pancake morning...',
+                          textCapitalization: TextCapitalization.sentences,
+                        ),
+                      ],
                     ),
-                ],
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'When',
+                      hint:
+                          'It comes back on this day and time. Every 2 weeks works if weekly feels like a lot.',
+                      children: [
+                        SegmentedButton<RitualCadence>(
+                          showSelectedIcon: false,
+                          segments: const [
+                            ButtonSegment(
+                              value: RitualCadence.weekly,
+                              label: Text('Every week'),
+                            ),
+                            ButtonSegment(
+                              value: RitualCadence.fortnightly,
+                              label: Text('Every 2 weeks'),
+                            ),
+                          ],
+                          selected: {_cadence},
+                          onSelectionChanged:
+                              (s) => setState(() => _cadence = s.first),
+                        ),
+                        Gap(Spacing.sm),
+                        Wrap(
+                          spacing: Spacing.xs,
+                          children: [
+                            for (var d = 1; d <= 7; d++)
+                              ChoiceChip(
+                                label: Text(_short[d - 1]),
+                                selected: _weekday == d,
+                                onSelected: withSelectionHaptic(
+                                  (_) => setState(() => _weekday = d),
+                                ),
+                              ),
+                          ],
+                        ),
+                        // A line between the day chips and the time.
+                        const AppDivider(padding: EdgeInsets.only(top: Spacing.xs)),
+                        InfoRowWidget(
+                          key: const ValueKey('ritual-time'),
+                          // The time rolls over when a kind changes it.
+                          titleBuilder:
+                              (t) => AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 220),
+                                layoutBuilder:
+                                    (current, previous) => Stack(
+                                      alignment: AlignmentDirectional.centerStart,
+                                      children: [...previous, if (current != null) current],
+                                    ),
+                                child: KeyedSubtree(
+                                  key: ValueKey(time),
+                                  child: t,
+                                ),
+                              ),
+                          title: time,
+                          subtitle: 'Time',
+                          icon: Icons.schedule_rounded,
+                          // Centred on the row, not nudged down to the title.
+                          padAvatarTop: false,
+                          iconSize: 20.h,
+                          iconColor: scheme.primary,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: Spacing.xs,
+                          ),
+                          showAvatar: false,
+                          showDivider: true,
+                          disableTrailing: true,
+                          onTap:
+                              () => showCupertinoDateTimeSheet(
+                                context: context,
+                                mode: CupertinoDatePickerMode.time,
+                                initialDateTime: DateTime(
+                                  2000,
+                                  1,
+                                  1,
+                                  _hour,
+                                  _minute,
+                                ),
+                                sheetHeight: 350.h,
+                                onChanged:
+                                    (v) => setState(() {
+                                      _hour = v.hour;
+                                      _minute = v.minute;
+                                    }),
+                              ),
+                        ),
+                      ],
+                    ),
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'How long',
+                      hint:
+                          'Long enough to enjoy, short enough to keep doing every time.',
+                      children: [
+                        Wrap(
+                          spacing: Spacing.xs,
+                          children: [
+                            for (final e in _lengths.entries)
+                              ChoiceChip(
+                                label: Text(e.value),
+                                selected: _length == e.key,
+                                onSelected: withSelectionHaptic(
+                                  (_) => setState(() => _length = e.key),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    // What a ritual is and why it helps (new ones), for the
+                    // couple by the name they chose ("couples" until then).
+                    if (isNew)
+                      SemanticContainerWidget(
+                        key: const ValueKey('ritual-intro'),
+                        icon: Icons.info_outline_rounded,
+                        title:
+                            'A ritual for ${coupleInSentence(ref.watch(coupleNameProvider(widget.relationshipId)).valueOrNull)}',
+                        content:
+                            'It gives you both something to look forward to, and keeps '
+                            'you close when life gets busy. $partner gets it to say yes '
+                            'to first.',
+                        backgroundColor: info.withValues(alpha: 0.1),
+                        borderColor: info,
+                        iconColor: info,
+                        textTheme: theme.textTheme,
+                      ),
+                  ],
+                ),
               ),
             ),
-            Gap(Spacing.xl),
           ],
         ),
       ),
@@ -554,49 +708,307 @@ class _RitualProposalSheet extends ConsumerWidget {
   }
 }
 
-class _SentRitualSheet extends ConsumerWidget {
+/// My suggestion, waiting on my partner (owner 2026-12-08: more fun): the
+/// ritual's icon breathing, an hourglass that turns over, its week at a
+/// glance, and a plain way to take it back.
+class _SentRitualSheet extends ConsumerStatefulWidget {
   const _SentRitualSheet({required this.ritual});
   final TogetherRitual ritual;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_SentRitualSheet> createState() => _SentRitualSheetState();
+}
+
+class _SentRitualSheetState extends ConsumerState<_SentRitualSheet>
+    with TickerProviderStateMixin {
+  // Three breaths, then still: alive without fidgeting forever.
+  static const _breaths = 3;
+  late final AnimationController _wait = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2400 * _breaths),
+  );
+  // The hourglass keeps turning over while it waits (owner 2026-12-08):
+  // a pause, then half a turn, again and again.
+  late final AnimationController _turn = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2000),
+  );
+  bool _busy = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _wait.value = 1;
+      _turn.stop();
+    } else {
+      if (!_wait.isAnimating && _wait.value == 0) _wait.forward();
+      if (!_turn.isAnimating) _turn.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _wait.dispose();
+    _turn.dispose();
+    super.dispose();
+  }
+
+  Future<void> _withdraw() async {
+    setState(() => _busy = true);
+    await _run(
+      context,
+      ref,
+      () => ref
+          .read(togetherRepositoryProvider)
+          .setRitualStatus(widget.ritual.id, 'ended'),
+      'Withdrawn.',
+    );
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ritual = widget.ritual;
     final partner =
         ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
         'your partner';
     final deviceTz = ref.watch(togetherDeviceTimezoneProvider).valueOrNull;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = scheme.primary;
+    final icon =
+        ritualTemplates
+            .firstWhere(
+              (t) => t.id == ritual.template,
+              orElse: () => ritualTemplates.last,
+            )
+            .icon;
+    final time = DateFormat.jm().format(
+      DateTime(2000, 1, 1, ritual.hour, ritual.minute),
+    );
+    final often =
+        ritual.cadence == RitualCadence.weekly ? 'Every week' : 'Every 2 weeks';
+    // Whose 19:00, when they live apart.
+    final zone =
+        deviceTz == null || deviceTz == ritual.tz
+            ? ''
+            : ' · ${ritual.tz.split('/').last.replaceAll('_', ' ')} time';
+
+    Widget fact(String value, String label) => Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const Gap(2),
+          Text(
+            label,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: ListView(
-        children: [
-          BottomSheetHeader(title: ritual.title),
-          InfoRowWidget(
-            title: 'Waiting for $partner',
-            subtitle: ritual.whenFor(deviceTz),
-            icon: Icons.hourglass_empty_rounded,
-            showAvatar: false,
-            showDivider: false,
-            disableTrailing: true,
-          ),
-          AppDivider(),
-          InfoRowWidget(
-            title: 'Withdraw',
-            subtitle: '',
-            icon: Icons.undo_rounded,
-            showAvatar: false,
-            showDivider: false,
-            disableTrailing: true,
-            onTap:
-                () => _run(
-                  context,
-                  ref,
-                  () => ref
-                      .read(togetherRepositoryProvider)
-                      .setRitualStatus(ritual.id, 'ended'),
-                  'Withdrawn.',
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const BottomSheetHeader(title: ''),
+            Gap(Spacing.sm),
+            // The ritual's icon, breathing while it waits.
+            Center(
+              child: AnimatedBuilder(
+                animation: _wait,
+                builder: (context, _) {
+                  final phase = (_wait.value * _breaths) % 1;
+                  final pulse = Curves.easeOut.transform(phase);
+                  return SizedBox.square(
+                    dimension: 120,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Transform.scale(
+                          scale: 1 + 0.45 * pulse,
+                          child: Container(
+                            width: 84,
+                            height: 84,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: accent.withValues(
+                                alpha: _wait.isAnimating
+                                    ? 0.22 * (1 - pulse)
+                                    : 0,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          width: 84,
+                          height: 84,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color.alphaBlend(
+                              accent.withValues(alpha: 0.14),
+                              scheme.neutral,
+                            ),
+                          ),
+                          child: Icon(icon, size: 40, color: accent),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+            Gap(Spacing.sm),
+            Text(
+              ritual.title,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            Gap(Spacing.sm),
+            // "Waiting for Harold", the hourglass turning over and over.
+            Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Spacing.md,
+                  vertical: Spacing.xs,
                 ),
-          ),
-          Gap(Spacing.xl),
-        ],
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedBuilder(
+                      animation: _turn,
+                      builder: (context, child) {
+                        final phase = _turn.value;
+                        final flip =
+                            phase < 0.6
+                                ? 0.0
+                                : Curves.easeInOutBack.transform(
+                                  (phase - 0.6) / 0.4,
+                                );
+                        // Half a turn; the glass looks the same either way
+                        // up, so each turn runs on from the last.
+                        return Transform.rotate(
+                          angle: flip * math.pi,
+                          child: child,
+                        );
+                      },
+                      child: Icon(
+                        Icons.hourglass_empty_rounded,
+                        size: 18,
+                        color: accent,
+                      ),
+                    ),
+                    Gap(Spacing.xs),
+                    // A long name ends in … rather than spilling out.
+                    Flexible(
+                      child: Text(
+                        'Waiting for $partner',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: accent,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Gap(Spacing.lg),
+            // Its week at a glance.
+            CardInkWell(
+              key: const ValueKey('sent-ritual-card'),
+              margin: EdgeInsets.zero,
+              semanticContainer: false,
+              padding: const EdgeInsets.symmetric(
+                horizontal: Spacing.md,
+                vertical: Spacing.md,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  IntrinsicHeight(
+                    child: Row(
+                      children: [
+                        fact(_short[ritual.weekday - 1], 'Day'),
+                        const VerticalDivider(width: 1),
+                        fact(time, 'Time'),
+                        const VerticalDivider(width: 1),
+                        fact(
+                          _lengths[ritual.durationMin] ??
+                              '${ritual.durationMin} min',
+                          'How long',
+                        ),
+                      ],
+                    ),
+                  ),
+                  const AppDivider(
+                    padding: EdgeInsets.symmetric(vertical: Spacing.sm),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.event_repeat_rounded,
+                        size: 18,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                      Gap(Spacing.xs),
+                      Flexible(
+                        child: Text(
+                          '$often$zone',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Gap(Spacing.md),
+            // What happens next, as an info note (owner 2026-12-08).
+            SemanticContainerWidget(
+              key: const ValueKey('sent-ritual-info'),
+              icon: Icons.info_outline_rounded,
+              title: 'What happens next',
+              content:
+                  '$partner sees it under Needs you. Once they say yes, it goes on both your calendars.',
+              backgroundColor: scheme.info.withValues(alpha: 0.1),
+              borderColor: scheme.info,
+              iconColor: scheme.info,
+              textTheme: theme.textTheme,
+            ),
+            Gap(Spacing.lg),
+            AppButton(
+              label: 'Withdraw',
+              variant: ButtonVariant.outline,
+              width: double.infinity,
+              isLoading: _busy,
+              onPressed: _busy ? null : _withdraw,
+            ),
+            Gap(Spacing.xl),
+          ],
+        ),
       ),
     );
   }

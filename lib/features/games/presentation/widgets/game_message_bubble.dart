@@ -8,6 +8,7 @@ import 'package:attune/features/games/presentation/providers/games_hub_providers
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/features/games/platform/game_destinations.dart';
 import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/snakes_and_ladders/domain/snakes_strings.dart';
 
@@ -94,13 +95,25 @@ const Set<String> _cardsOpenWhenOver = {'word_hunt', 'snakes_and_ladders'};
 /// (the partner who did not finish it has not seen it), and an ended one
 /// opens what its router draws (how far the game got, or that it ended
 /// before it was played). An opened ended card accepts nothing. One not
-/// read yet never opens.
+/// read yet never opens, and neither does a game this app has nowhere to
+/// take (an unknown or retired game_type: games review M-4), nor a status
+/// it does not know.
 bool gameCardOpens({required String gameType, required String? status}) {
   if (status == null) return false;
+  if (chatGameDestinationForType(gameType) == null) return false;
   if (status == 'abandoned') return _cardsOpenWhenOver.contains(gameType);
   if (status == 'completed') return _cardsOpenWhenOver.contains(gameType);
-  return true;
+  return status == 'invited' || status == 'active';
 }
+
+/// What a card says when its session is gone (hard-deleted, or no longer
+/// readable once the chat's read window closed): calm, and never the
+/// loading ellipsis forever.
+const String gameCardGoneLabel = 'No longer available';
+
+/// What a card of a game this app has nowhere to take says in place of its
+/// status (games review M-4): quietly, with no arrow.
+const String gameCardUnknownLabel = 'Not available';
 
 /// A game invite rendered inside the conversation.
 ///
@@ -123,14 +136,10 @@ class GameMessageBubble extends ConsumerWidget {
   final String viewerId;
   final bool viewerIsSender;
 
-  /// Called with the game_type, so the caller owns routing.
-  /// Given the game type, the session, and whether tapping should ACCEPT
-  /// rather than merely open.
-  ///
-  /// The picker cannot auto-accept -- choosing "Snakes" from the hub must
-  /// not accept an invitation the player has not seen -- so the decision
-  /// is made here, where the card knows whose invite it is and what state
-  /// it is in, and passed on rather than re-derived downstream.
+  /// Called with the game type and the session, so the caller owns
+  /// routing; and with whether the tap is on an invitation the viewer did
+  /// not send. Nothing accepts on that flag: each game's session route
+  /// draws its own accept step (see openGameRoute).
   final void Function(String gameType, String sessionId, bool autoAccept) onTap;
 
   /// Shown while the session is still loading -- the game's name, already
@@ -174,7 +183,12 @@ class GameMessageBubble extends ConsumerWidget {
             // that still carries the previous value keeps showing it.
             ? "Couldn't load right now"
             : state == null
-            ? '…'
+            // Loaded as no row: the session is gone. Still loading: the
+            // ellipsis (games review M-4).
+            ? (session.hasValue ? gameCardGoneLabel : '…')
+            : (state.status == 'invited' || state.status == 'active') &&
+                chatGameDestinationForType(gameType) == null
+            ? gameCardUnknownLabel
             : gameCardLabel(
               state: state,
               viewerId: viewerId,
@@ -187,12 +201,9 @@ class GameMessageBubble extends ConsumerWidget {
     // gameCardOpens says which open.
     final isOpenable = gameCardOpens(gameType: gameType, status: state?.status);
 
-    // Tapping an invitation SOMEBODY ELSE sent accepts it and drops you
-    // into the game -- one tap from "they invited me" to playing.
-    //
-    // Never for your own invitation: that tap goes to the lobby, where
-    // the useful action is cancelling. And never for an active game,
-    // which is already accepted.
+    // Whether this is an invitation SOMEBODY ELSE sent. Passed on, not
+    // acted on: the game's own session route asks "X invited you to play"
+    // and accepts there.
     final autoAccept = state?.status == 'invited' && !viewerIsSender;
 
     return Semantics(

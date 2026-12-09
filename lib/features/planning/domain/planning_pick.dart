@@ -3,6 +3,8 @@
 /// heart and whether we both hearted a row ever reach the app.
 library;
 
+import 'package:attune/core/utils/date_formatter.dart';
+
 import '../data/planning_models.dart';
 import 'planning_table_counts.dart' show planningFoldText;
 
@@ -45,3 +47,7 @@ String planningPickMatchLabel(PlanningPickKind k) => switch (k) {
   PlanningPickKind.names => 'You both love this',
   PlanningPickKind.ideas => 'You both liked this',
 };
+
+/// Date nights v2: when an idea was last done, by month ("Last time:
+/// November 2026"). Never a count (Round 7: no scorecards).
+String planningLastTimeLabel(DateTime d) => 'Last time: ${MyDateFormat.toMonthYear(d)}';

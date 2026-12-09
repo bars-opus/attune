@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/app_date_range_picker.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/ui/selection_haptic.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -28,7 +29,7 @@ class DatePollBlockView extends ConsumerWidget {
 
   Future<void> _suggest(BuildContext context, WidgetRef ref) async {
     final now = DateTime.now();
-    final r = await showDateRangePicker(
+    final r = await showAppDateRangePicker(
         context: context, firstDate: DateTime(now.year - 1), lastDate: DateTime(now.year + 5), helpText: 'Suggest dates');
     if (r == null || !context.mounted) return;
     await _guard(context, () => ref.read(planningEntryProvider(args).notifier).addPollOption(block.id, r.start, r.end));

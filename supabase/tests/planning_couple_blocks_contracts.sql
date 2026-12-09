@@ -41,18 +41,19 @@ BEGIN
   SELECT id INTO v_trips FROM public.planning_categories WHERE relationship_id = v_rel AND seed_key = 'trips';
   SELECT id INTO v_goals FROM public.planning_categories WHERE relationship_id = v_rel AND seed_key = 'goals';
 
-  -- Contract 1: the starters carry their full block lists (spec §4.1).
+  -- Contract 1: the starters carry their full block lists (spec §4.1),
+  -- a countdown first (owner 2026-12-06).
   SELECT array_to_string(array_agg(b.block_type ORDER BY b.sort_key), ',') INTO v_t
   FROM public.planning_blocks b JOIN public.planning_entries e ON e.id = b.entry_id
   WHERE e.category_id = v_trips AND e.is_template AND b.deleted_at IS NULL;
-  IF v_t <> 'photo,date_poll,countdown,place,budget,expenses,link,table,checklist,text' THEN
+  IF v_t <> 'countdown,photo,date_poll,place,budget,expenses,link,table,checklist,text' THEN
     RAISE EXCEPTION 'EXPLOIT: trips template is %', v_t;
   END IF;
   SELECT array_to_string(array_agg(b.block_type ORDER BY b.sort_key), ',') INTO v_t
   FROM public.planning_blocks b JOIN public.planning_entries e ON e.id = b.entry_id
   WHERE e.category_id = v_goals AND e.is_template AND b.deleted_at IS NULL;
-  -- Goals v3 (2026-10-18): a countdown to the Target date.
-  IF v_t <> 'progress,date,countdown,text,checklist' THEN RAISE EXCEPTION 'EXPLOIT: goals template is %', v_t; END IF;
+  -- Goals v3 (2026-10-18): a countdown; its own date since 20261214101300.
+  IF v_t <> 'countdown,progress,checklist,text' THEN RAISE EXCEPTION 'EXPLOIT: goals template is %', v_t; END IF;
 
   -- Blank plans to work in.
   PERFORM public.create_planning_entry(v_trip, v_trips, 'Bali', false, 'IDR');
@@ -213,7 +214,7 @@ BEGIN
 
   -- Contract 11: gallery templates make a ready category.
   IF NOT (SELECT bool_and(k IN (SELECT g ->> 'key' FROM jsonb_array_elements(public.list_planning_gallery()) g))
-          FROM unnest(ARRAY['next_visit','moving_house','wedding','baby']) k) THEN
+          FROM unnest(ARRAY['next_visit','moving_house','events','baby']) k) THEN
     RAISE EXCEPTION 'EXPLOIT: gallery incomplete: %', public.list_planning_gallery();
   END IF;
   -- Wishlist and Diet are starters now, so the gallery no longer offers them.

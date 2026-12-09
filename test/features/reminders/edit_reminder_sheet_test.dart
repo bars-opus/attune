@@ -4,7 +4,6 @@ import 'package:attune/features/reminders/data/repositories/reminders_repository
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
 import 'package:attune/features/reminders/presentation/screens/add_edit_reminder_screen.dart';
 import 'package:attune/core/utils/date_formatter.dart';
-import 'package:attune/core/utils/exports/export_screens.dart' show AppTextButton;
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
@@ -12,9 +11,11 @@ import 'package:attune/features/timeline/data/repositories/timeline_repository.d
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart'
     show timelineRepositoryProvider, currentUserIdProvider;
 import 'package:flutter/cupertino.dart';
+import 'package:attune/core/widgets/buttons/pill_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/tap_in_reach.dart';
 
@@ -34,7 +35,6 @@ class _FakeRepo implements RemindersRepository {
     bool clearNote = false,
     DateTime? remindAt,
     String? recurrence,
-    String? familyMemberId,
     List<int>? remindDaysBefore,
   }) async {
     if (failUpdates > 0) {
@@ -308,13 +308,13 @@ void main() {
     expect(find.byType(AddEditReminderScreen), findsOneWidget);
   });
 
-  testWidgets('the sheet header is the app\'s, with Save as a text button', (tester) async {
+  testWidgets('the sheet header is the app\'s, with Save as the round pill', (tester) async {
     await _open(tester, _FakeRepo(), null);
     final header = tester.widget<BottomSheetHeader>(find.byType(BottomSheetHeader));
     expect(header.title, 'Add reminder');
     expect(header.actionLabel, 'Save');
     expect(header.onPressed, isNotNull, reason: 'never null: that would close the sheet');
-    expect(find.widgetWithText(AppTextButton, 'Save'), findsOneWidget);
+    expect(find.widgetWithText(PillTextButton, 'Save'), findsOneWidget);
     expect(find.byIcon(Icons.close), findsNothing);
   });
 
@@ -504,7 +504,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'Dentist');
     await tester.tap(find.text('Other'));
     await tester.pumpAndSettle();
-    final save = tester.widget<AppTextButton>(find.widgetWithText(AppTextButton, 'Save'));
+    final save = tester.widget<PillTextButton>(find.widgetWithText(PillTextButton, 'Save'));
     save.onPressed!();
     save.onPressed!();
     await tester.pumpAndSettle();
@@ -598,7 +598,9 @@ void main() {
       );
     });
 
-  testWidgets('date and repeat are rows with their own dividers; types never wrap', (tester) async {
+  // Date and repeat share the When card (owner 2026-12-08), each with its
+  // divider.
+  testWidgets('date and repeat are rows in one card; types never wrap', (tester) async {
     tester.view.physicalSize = const Size(1200, 3000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -607,6 +609,8 @@ void main() {
     expect(date.showDivider, isTrue);
     final repeat = tester.widget<InfoRowWidget>(find.widgetWithText(InfoRowWidget, 'Repeats every year'));
     expect(repeat.showDivider, isTrue);
+    expect(find.ancestor(of: find.byKey(const Key('healingSelfReportDateRow')), matching: find.byType(FormSectionCard)),
+        findsOneWidget);
     for (final label in ['Anniversary', 'Birthday', 'Other']) {
       final text = tester.widget<Text>(
         find.descendant(of: find.byType(SegmentedButton<String>), matching: find.text(label)),

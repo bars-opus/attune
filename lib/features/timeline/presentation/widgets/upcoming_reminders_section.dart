@@ -1,6 +1,6 @@
-import 'package:attune/core/utils/date_formatter.dart';
-import 'package:attune/features/reminders/presentation/reminder_icons.dart';
-import 'package:attune/core/utils/exports/export_screens.dart';
+// Reminder date helpers the calendar uses (its dots and its day lists).
+// The old Upcoming reminders list is gone (owner 2026-12-08): the Month
+// tab lists reminders as the Agenda does.
 import 'package:attune/features/reminders/data/models/reminder_model.dart';
 
 /// The last valid day of [month] in [year] — Dart's DateTime constructor
@@ -79,19 +79,6 @@ Map<DateTime, List<ReminderModel>> remindersByDateInMonth(
   return grouped;
 }
 
-String _countdownLabel(DateTime occurrence, {DateTime? now}) {
-  final today = now ?? DateTime.now();
-  final days =
-      DateTime(
-        occurrence.year,
-        occurrence.month,
-        occurrence.day,
-      ).difference(DateTime(today.year, today.month, today.day)).inDays;
-  if (days == 0) return 'Today';
-  if (days == 1) return 'Tomorrow';
-  return 'In $days days';
-}
-
 /// Timeline event ids that already have a reminder representing them —
 /// a reminder created via AddEditReminderScreen's "Add to Timeline too?"
 /// flow produces both a ReminderModel and a linked TimelineEventModel for
@@ -104,117 +91,4 @@ Set<String> linkedTimelineEventIds(List<ReminderModel> reminders) {
       .map((reminder) => reminder.linkedTimelineEventId)
       .whereType<String>()
       .toSet();
-}
-
-/// The "what's coming up" half of the merged Timeline screen — a sorted
-/// list of upcoming reminders (soonest first), rendered above the existing
-/// past-moments log. Ported from CouplesCalendarScreen._buildList's
-/// reminder rows.
-class UpcomingRemindersSection extends StatelessWidget {
-  const UpcomingRemindersSection({
-    super.key,
-    required this.reminders,
-    required this.onReminderTap,
-  });
-
-  final List<ReminderModel> reminders;
-  final void Function(ReminderModel reminder)? onReminderTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final filtered = upcomingReminders(reminders);
-    if (filtered.isEmpty) return const SizedBox.shrink();
-
-    final sorted = [...filtered]
-      ..sort((a, b) => nextOccurrence(a).compareTo(nextOccurrence(b)));
-
-    final theme = Theme.of(context);
-    // Laid out like Planning's lists: a section title, then one card
-    // holding the rows, divided between rows but not under the last.
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            Spacing.lg,
-            Spacing.md,
-            Spacing.lg,
-            0,
-          ),
-          child: Text(
-            'Upcoming',
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: colorScheme.onSurface.withValues(alpha: 0.8),
-            ),
-          ),
-        ),
-        Padding(
-          padding: Spacing.allMd,
-          child: CardInkWell(
-            margin: EdgeInsets.zero,
-            child: Column(
-              children: [
-                for (var i = 0; i < sorted.length; i++)
-                  _row(context, sorted[i], last: i == sorted.length - 1),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _row(
-    BuildContext context,
-    ReminderModel reminder, {
-    required bool last,
-  }) => ReminderUpcomingRow(
-    reminder: reminder,
-    last: last,
-    onTap: onReminderTap == null ? null : () => onReminderTap!(reminder),
-  );
-}
-
-/// One upcoming reminder, as the Agenda shows it: the occasion in a
-/// coloured circle, the countdown then "Reminder", and the occasion again
-/// at the end in its own colour. Used above the calendar and in the day
-/// sheet, so a tapped day shows the same row.
-class ReminderUpcomingRow extends StatelessWidget {
-  const ReminderUpcomingRow({
-    super.key,
-    required this.reminder,
-    this.onTap,
-    this.last = false,
-  });
-  final ReminderModel reminder;
-  final VoidCallback? onTap;
-  final bool last;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return InfoRowWidget(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Spacing.md,
-        vertical: Spacing.xs,
-      ),
-      icon: reminderCircleIcon(reminder.reminderType),
-      iconColor: colorScheme.primary,
-      backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
-      title: reminder.title,
-      subtitle: MyDateFormat.join([
-        _countdownLabel(nextOccurrence(reminder)),
-        'Reminder',
-      ]),
-      titleMaxLines: 1,
-      subTitleMaxLines: 1,
-      onTap: onTap,
-      showDivider: !last,
-      showTrailingArrow: false,
-      trailing: ReminderOccasionIcon(type: reminder.reminderType),
-    );
-  }
 }

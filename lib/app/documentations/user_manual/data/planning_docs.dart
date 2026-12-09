@@ -97,6 +97,15 @@ class PlanningDocs implements DocumentationModule {
         documentationFlagsOf(context),
       );
 
+  /// Home & bills v2: what's due first, bills every 3 months or year, the
+  /// amount each time, top-ups and Spent exist only under
+  /// `planning_bills_v2` (with Round 6).
+  static bool _billsV2(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'planningBillsV2',
+        documentationFlagsOf(context),
+      );
+
   @override
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
@@ -169,6 +178,13 @@ class PlanningDocs implements DocumentationModule {
           title: '',
           content:
               'Each category can have a template, so every new plan in it starts with the same blocks.',
+          type: ManualContentType.tip,
+        ),
+        ManualContent(
+          id: 'planning_template_question',
+          title: '',
+          content:
+              'Some templates ask one question when you start a plan: Goals asks what you\'re working toward, Trips and Next visit your dates, Events what you\'re celebrating and when, Baby the due date, Diet how often you\'ll cook at home, and Groceries, Wishlist and Home & bills your budget. Your answer fills the plan so it\'s ready to use. Tap Skip to start from the template as it is.',
           type: ManualContentType.tip,
         ),
       ],
@@ -335,7 +351,7 @@ class PlanningDocs implements DocumentationModule {
           title: 'Fitted to About us',
           numberPrefix: '1',
           content:
-              'Planning adds categories when it fits what you shared in About us: your relationship, how you live, and whether there are children in your life together. Engaged couples get Wedding, expecting couples get Baby, long-distance couples get Next visit, and couples with children get Family. Home & bills, Groceries and Diet are added unless you\'ve said you live apart, and journals that have them keep them. A category isn\'t added if your journal already has one like it.',
+              'Planning adds categories when it fits what you shared in About us: your relationship, how you live, and whether there are children in your life together. Every couple gets Events, expecting couples get Baby, long-distance couples get Next visit, and couples with children get Family. Home & bills, Groceries and Diet are added unless you\'ve said you live apart, and journals that have them keep them. A category isn\'t added if your journal already has one like it.',
         ),
         ManualContent(
           id: 'planning_starters_todos',
@@ -345,11 +361,18 @@ class PlanningDocs implements DocumentationModule {
               'Your journal gets a To-dos category. Its template, This week, starts with three to five to-dos picked for where you are, like a wedding budget, the next visit, or the kids\' check-ups. Anything open in a To-dos plan shows in the To-dos list at the top of Planning, even without an owner or a date.',
         ),
         ManualContent(
-          id: 'planning_starters_changes',
-          title: 'When your answers change',
+          id: 'planning_starters_events',
+          title: 'Events',
           numberPrefix: '3',
           content:
-              'A category that newly fits appears the next time you open Planning. Nothing is ever removed, hidden or moved for you. If life changes, Wedding, Baby, Family and Next visit can be deleted, and they won\'t come back. A template nobody has edited updates to fit; one you\'ve edited stays as you left it.',
+              'Events holds your big days: a wedding, a birthday, an anniversary, an engagement, a baby shower, a graduation, a party or something else. When you start one, pick what you\'re celebrating and, if you know it, the day. The plan opens on a cover in that event\'s colour, with a countdown, a budget, the usual costs for that kind of day ready for your amounts, and a list of what to book. A wedding\'s list includes the customary rites for engaged couples. Tap the name on the cover to rename it, or the kind under it to change it.',
+        ),
+        ManualContent(
+          id: 'planning_starters_changes',
+          title: 'When your answers change',
+          numberPrefix: '4',
+          content:
+              'A category that newly fits appears the next time you open Planning. Nothing is ever removed, hidden or moved for you. If life changes, Events, Baby, Family and Next visit can be deleted, and they won\'t come back. A template nobody has edited updates to fit; one you\'ve edited stays as you left it.',
         ),
         ManualContent(
           id: 'planning_starters_ideas',
@@ -374,7 +397,7 @@ class PlanningDocs implements DocumentationModule {
             title: 'Edit details',
             numberPrefix: '1',
             content:
-                'Open a checklist item or a to-do and choose Edit details. Add a quantity and unit, star it as Important (it moves to the top of its section), pick its section, and say who\'s on it: you, your partner, or the two of you. Give it a due date, a repeat (every day, week, month or chosen days), a few steps (up to 20) and notes.',
+                'Open a checklist item or a to-do and choose Edit details. Add a quantity and unit, star it as Important (it moves to the top of its section), pick its section, and say who\'s on it: you, your partner, or the two of you. Give it a due date, a repeat (every day, week, month or chosen days), a few steps (up to 20) and notes. The details come in groups (The item, Where it goes, Who\'s on it, When, Steps and Notes), each with a line saying how it works.',
           ),
           const ManualContent(
             id: 'planning_details_seen',
@@ -457,6 +480,13 @@ class PlanningDocs implements DocumentationModule {
             numberPrefix: '3',
             content:
                 'Ideas for your partner are only for you: they never see them. A budget can follow a Wishlist; it then counts only your own gifts and ideas, so each of you sees your own.',
+          ),
+          ManualContent(
+            id: 'planning_wish_got',
+            title: 'When you get it yourself',
+            numberPrefix: '4',
+            content:
+                'Bought one of your own wishes? Choose I got it. It moves to the bottom as Got it, and your partner sees you got it, so nobody buys it twice. If they were getting it, only they are told, with a short note. Changed your mind? Choose Not yet in the wish\'s menu. On things you listed together, either of you can choose We got it.',
           ),
         ],
       ),
@@ -587,7 +617,7 @@ class PlanningDocs implements DocumentationModule {
             title: 'The guest list',
             numberPrefix: '3',
             content:
-                'A wedding\'s guest list holds up to 500 guests, each with an RSVP and a meal. The answers are counted above the list: tap one to see just those guests, and tap it again to see everyone. With a long list you can search too. Any table can have a choice column like these.',
+                'An event\'s guest list holds up to 500 guests, each with an RSVP and a meal. The answers are counted above the list: tap one to see just those guests, and tap it again to see everyone. With a long list you can search too. Any table can have a choice column like these.',
           ),
           ManualContent(
             id: 'planning_private_hearts',
@@ -614,10 +644,19 @@ class PlanningDocs implements DocumentationModule {
             content: '',
             type: ManualContentType.bulletList,
             bulletPoints: [
-              '**Ideas:** Date nights starts with a few everyday ideas, plus any you picked when you set up Planning. Either of you can add, change or remove them; See ideas opens the list.',
+              '**Ideas:** Date nights starts with a few everyday ideas, plus any you picked when you set up Planning. Either of you can add, change or remove them. Browse ideas opens the list, and Surprise us picks one for you.',
+              '**By kind:** under "You both liked this", your ideas and over a hundred more sit in their kinds: outdoors, active, games, at home, creative, food, culture, relax and outings (your own wording first, as Your own ideas). Show all opens every idea of a kind. Filter by Free, At home, Daytime, Evening or Rainy day, or search with the magnifier at the top. Tap one to see what it is and things to do; like it or add it and it joins your ideas.',
               '**Likes are private:** nothing in Attune shows your like to your partner. Only an idea you both like shows, as "You both liked this". A like sends no notification, and your own likes are in Download my data.',
-              '**Surprise us:** picks one of the ideas you both like, at random, on your phone only. Another picks again. Plan this date turns it into a plan you both see.',
-              '**Past date nights:** the date nights you\'ve had, newest first, with where you went and what you loved. Tap one to open it.',
+              '**A link on an idea:** add a link (a post, a venue\'s page) and it shows a preview, as a wish does.',
+              '**Surprise us:** picks a date idea at random from every kind, the library\'s and your own, on your phone only. If it\'s one you both liked, it says so. It leaves out ideas you planned in the last 30 days. Another picks again, without repeating until it has shown them all.',
+              '**Plan this date:** asks "When\'s the date?" (or Not yet), then makes a plan you both see, with the idea\'s note under "The plan" and its address in the Idea link. A new Date nights plan asks the same.',
+              '**New plan (+):** as you type the title, matching ideas from the library show up. Pick one and what it is about, with things to try, goes into The plan. Not sure yet? Tap "Need an idea? Browse ideas" to look through them first.',
+              '**Last time:** an idea you\'ve done shows the month you last did it. No counts.',
+              '**Each plan:** a countdown to the date, When, Where, The plan, an Idea link, a Budget with its Expenses (Food, Drinks and Transport to start), What we loved and Memories (photos and videos you took together, or the link if you already posted them; videos up to 3 minutes).',
+              '**On your calendar and map:** a date night shows on its day in the calendar, and on the map at its Where with a heart pin. A trip shows on its days, and at its Destination with a plane pin. Tap any of them to open the plan.',
+              '**A date\'s page:** opens on the idea\'s icon in its own colour, with the date\'s name under it. Tap the name to rename it. Once the date is over, the first photo in its Memories takes the icon\'s place.',
+              '**Previous dates:** the date nights you\'ve had, newest first, with where you went, what you loved and your first memory photo. Tap one to open it.',
+              '**What we loved:** for a few days after a date, Date nights asks "How was it?" until you write what you loved. Not now hides it on your phone. It never sends a notification.',
             ],
           ),
           ManualContent(
@@ -633,6 +672,43 @@ class PlanningDocs implements DocumentationModule {
             numberPrefix: '3',
             content:
                 'Before your dates are locked, a visit\'s countdown helps you pick them: suggest a few dates in the poll, mark the ones that work for you, and when you both chose the same dates, Lock it in. Then it counts down. During the visit it shows the day you\'re on, and afterwards how long ago it was.',
+          ),
+        ],
+      ),
+    if (_billsV2(context))
+      const ManualSection(
+        id: 'planning_bills_spent',
+        title: 'Bills and what you spent',
+        subtitle: 'What\'s due, top-ups, and where the money went',
+        icon: Icons.receipt_long_outlined,
+        category: 'Planning',
+        order: 12,
+        contents: [
+          ManualContent(
+            id: 'planning_bills_due',
+            title: 'What\'s due first',
+            numberPrefix: '1',
+            content:
+                'In a block with bills, what\'s overdue comes first, then what\'s due soonest, then the rest. A bill due within a week says so: Overdue, Due today, or Due in a few days. Another order is in the block\'s menu.',
+          ),
+          ManualContent(
+            id: 'planning_bills_kinds',
+            title: 'Bills, top-ups and one-offs',
+            numberPrefix: '2',
+            content: '',
+            type: ManualContentType.bulletList,
+            bulletPoints: [
+              '**Bill:** repeats every month, every 3 months or every year. When you mark it paid, you\'re asked how much it was this time; that amount is kept, and next time starts from it.',
+              '**Top-up:** for prepaid electricity, data and the like. It has no due date. Swipe it and tap Top up to say how much and who paid; the line shows your last top-up.',
+              '**One-off:** paid once, then struck through.',
+            ],
+          ),
+          ManualContent(
+            id: 'planning_bills_spent_tab',
+            title: 'What you spent',
+            numberPrefix: '3',
+            content:
+                'Spent shows what your bills and top-ups came to this month, this quarter or this year, and Previous goes back further. You see the total, each bill from the most to the least, and how it compares with the period before. With split on, it shows who paid what.',
           ),
         ],
       ),

@@ -151,6 +151,39 @@ void main() {
     expect(find.text('All even'), findsOneWidget);
   });
 
+  // Owner 2026-12-07: the split card opens in at the top and closes away.
+  testWidgets('the split card animates in when turned on and out when turned off', (tester) async {
+    final g = FakePlanningGateway({'get_planning_entry': (_) => _entry()});
+    g.handlers['set_planning_entry_split'] = (p) => {
+          'entry': _entry(split: p['p_enabled'] == true ? {'settled_at': null, 'balances': []} : null)['entry'],
+        };
+    await tester.pumpWidget(planningTestApp(g, _screen));
+    await tester.pumpAndSettle();
+    double open() => tester
+        .widget<SizeTransition>(find.ancestor(of: find.text('All even'), matching: find.byType(SizeTransition)).first)
+        .sizeFactor
+        .value;
+    await tester.tap(find.byTooltip('Plan options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Split costs'));
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(open(), inExclusiveRange(0.0, 1.0), reason: 'opening');
+    await tester.pumpAndSettle();
+    expect(open(), 1.0);
+    await tester.tap(find.byTooltip('Plan options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stop splitting costs'));
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(find.text('All even'), findsOneWidget, reason: 'closing, still on screen');
+    expect(open(), inExclusiveRange(0.0, 1.0));
+    await tester.pumpAndSettle();
+    expect(find.text('All even'), findsNothing);
+  });
+
   testWidgets('the tool tray offers the rich blocks; a link asks for its address first', (tester) async {
     final g = FakePlanningGateway({'get_planning_entry': (_) => _entry(blocks: [])});
     g.handlers['add_planning_block'] = (p) => fakeBlockJson(

@@ -70,8 +70,8 @@ Future<FakeTogetherGateway> _open(
 void main() {
   testWidgets('the sheet reads as one: a divider under its title, choices sized like the other rows', (t) async {
     await _open(t, FakeBusySource());
-    // A divider right under "Together settings".
-    final title = t.getBottomLeft(find.text('Together settings')).dy;
+    // A divider right under "Calendar preferences".
+    final title = t.getBottomLeft(find.text('Calendar preferences')).dy;
     final dividers = t.widgetList(find.byType(AppDivider)).map((w) => t.getTopLeft(find.byWidget(w)).dy);
     expect(dividers.any((y) => y >= title && y - title < 40), isTrue);
     // The Free time together choices use the same type as the other rows.

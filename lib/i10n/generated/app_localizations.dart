@@ -11494,7 +11494,7 @@ abstract class AppLocalizations {
   /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: screen 2 (engaged) hint.
   ///
   /// In en, this message translates to:
-  /// **'It goes in your wedding plan, with a countdown.'**
+  /// **'It goes in Events, with a countdown to the day.'**
   String get planningSetup_weddingHint;
 
   /// Journal onboarding Spec 2 (plan 2026-12-03-journal-onboarding): the couples journal setup: the wedding date row.

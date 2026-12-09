@@ -19,7 +19,6 @@ ReminderModel _reminder(String id, {String title = 'Anniversary dinner'}) {
     remindAt: DateTime.utc(2026, 9, 12),
     recurrence: 'yearly',
     sent: false,
-    familyMemberId: null,
     linkedTimelineEventId: 'evt-1',
     createdAt: DateTime.utc(2026, 8, 1, 9),
     updatedAt: DateTime.utc(2026, 8, 1, 9),
@@ -60,7 +59,7 @@ void main() {
       expect(restored.updatedAt, original.updatedAt);
     });
 
-    test('handles null note/familyMemberId/linkedTimelineEventId', () async {
+    test('handles null note/linkedTimelineEventId', () async {
       final cache = await _makeCache();
       final bare = ReminderModel(
         id: 'r2',
@@ -72,7 +71,6 @@ void main() {
         remindAt: DateTime.utc(2026, 8, 20),
         recurrence: 'weekly',
         sent: false,
-        familyMemberId: null,
         linkedTimelineEventId: null,
         createdAt: DateTime.utc(2026, 8, 1),
         updatedAt: DateTime.utc(2026, 8, 1),
@@ -82,7 +80,6 @@ void main() {
       final restored = cache.readReminders(_userA).single;
 
       expect(restored.note, isNull);
-      expect(restored.familyMemberId, isNull);
       expect(restored.linkedTimelineEventId, isNull);
     });
 

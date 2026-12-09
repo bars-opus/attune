@@ -105,6 +105,21 @@ void main() {
     expect(s.contains('widget.onStoriesTapped'), isTrue);
   });
 
+  // Review fixes (2026-12-07): stories under the finger win over a plan pin;
+  // a plan layer that failed to add is added on the next draw.
+  test('a tap opens stories first, a plan pin only when no story is hit', () {
+    final s = _src();
+    final tap = s.substring(s.indexOf('Future<void> _onTap('));
+    final stories = tap.indexOf('widget.onStoriesTapped');
+    final plan = tap.indexOf('widget.onPlanTapped');
+    expect(stories, greaterThan(0));
+    expect(plan, greaterThan(stories));
+  });
+
+  test('the plan layer is checked on its own, not only its source', () {
+    expect(_src().contains('styleLayerExists(_planPins)'), isTrue);
+  });
+
   test('story pins never use a dot layer either', () {
     expect(_src().contains('CircleLayer('), isFalse);
   });

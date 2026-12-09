@@ -140,6 +140,10 @@ class CardInkWell extends StatelessWidget {
   /// when the card is used primarily for visual structure rather than interaction.
   final bool enableFeedback;
 
+  /// Whether the card reads as one screen-reader node (Card's default). A
+  /// card that groups form fields turns it off so each field keeps its own.
+  final bool semanticContainer;
+
   /// Creates a tappable card container with Material Design feedback.
   ///
   /// [child] is required and represents the content inside the card.
@@ -157,6 +161,7 @@ class CardInkWell extends StatelessWidget {
     this.borderWidth,
     this.color,
     this.enableFeedback = true,
+    this.semanticContainer = true,
   });
 
   @override
@@ -165,6 +170,7 @@ class CardInkWell extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
+      semanticContainer: semanticContainer,
       // External spacing - defaults to bottom margin for stacked layouts
       margin: margin ?? EdgeInsets.only(bottom: Spacing.md.h),
       // Subtle elevation for depth without overwhelming shadows

@@ -194,7 +194,7 @@ BEGIN
   IF r.metadata->>'type' IS DISTINCT FROM 'game_turn'
      OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'Snakes and Ladders is waiting for you.'
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.'
      OR r.metadata->>'relationship_id' IS DISTINCT FROM rel::text
      OR r.metadata->>'session_id' IS DISTINCT FROM sid::text
      OR r.metadata->>'game_type' IS DISTINCT FROM 'snakes_and_ladders' THEN
@@ -298,7 +298,7 @@ BEGIN
     RAISE EXCEPTION 'CONTRACT VIOLATED (5): the end''s push is kind % for %, expected ended for the partner',
       r.metadata->>'kind', r.user_id;
   END IF;
-  IF r.metadata->>'title' IS DISTINCT FROM 'Snakes and Ladders'
+  IF r.metadata->>'title' IS DISTINCT FROM 'Game finished'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your game has finished. Open Attune to see it.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (5): the end says more than the fixed sentence: % / %',
       r.metadata->>'title', r.metadata->>'body';
@@ -423,7 +423,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM a
      OR r.metadata->>'kind' IS DISTINCT FROM 'joined'
-     OR r.metadata->>'title' IS DISTINCT FROM 'Word Hunt'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game started'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your partner has joined. Open Attune to play.'
      OR r.metadata->>'game_type' IS DISTINCT FROM 'word_hunt'
      OR NOT pg_temp.keys_ok(r.metadata) THEN
@@ -447,7 +447,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'ended'
-     OR r.metadata->>'title' IS DISTINCT FROM 'Word Hunt'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game finished'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your game has finished. Open Attune to see it.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (7): the hunt''s end push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -531,7 +531,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'joined'
-     OR r.metadata->>'title' IS DISTINCT FROM 'This or That'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game started'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your partner has joined. Open Attune to play.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): the This or That Join push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -564,7 +564,7 @@ BEGIN
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'turn'
      OR r.metadata->>'title' IS DISTINCT FROM 'Your move'
-     OR r.metadata->>'body' IS DISTINCT FROM 'This or That is waiting for you.' THEN
+     OR r.metadata->>'body' IS DISTINCT FROM 'A game is waiting for you.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): the next card''s push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
   IF position('spicy' IN lower(r.metadata::text)) > 0 THEN
@@ -598,7 +598,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'ended'
-     OR r.metadata->>'title' IS DISTINCT FROM 'This or That'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game finished'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your game has finished. Open Attune to see it.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (8): the end push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -640,7 +640,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'joined'
-     OR r.metadata->>'title' IS DISTINCT FROM 'Truth or Dare'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game started'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your partner has joined. Open Attune to play.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (9): the Join push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -650,7 +650,7 @@ BEGIN
     user_id, notification_type, scheduled_for, status, metadata)
   VALUES (b, 'immediate', now() + interval '60 seconds', 'pending',
     jsonb_build_object('type', 'game_turn', 'kind', 'turn', 'title', 'Your move',
-      'body', 'Truth or Dare is waiting for you.', 'relationship_id', rel,
+      'body', 'A game is waiting for you.', 'relationship_id', rel,
       'session_id', sid, 'game_type', 'truth_or_dare'))
   RETURNING id INTO v_hand;
   SELECT count(*) INTO n_all FROM pg_temp.turn_rows(sid);
@@ -683,7 +683,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'ended'
-     OR r.metadata->>'title' IS DISTINCT FROM 'Truth or Dare'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game finished'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your game has finished. Open Attune to see it.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (9): the end push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -727,7 +727,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM a OR r.metadata->>'kind' IS DISTINCT FROM 'joined'
-     OR r.metadata->>'title' IS DISTINCT FROM '36 Questions'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game started'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your partner has joined. Open Attune to play.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (10): the Join push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -747,7 +747,7 @@ BEGIN
   END IF;
   SELECT * INTO r FROM pg_temp.pending(sid);
   IF r.user_id IS DISTINCT FROM b OR r.metadata->>'kind' IS DISTINCT FROM 'ended'
-     OR r.metadata->>'title' IS DISTINCT FROM '36 Questions'
+     OR r.metadata->>'title' IS DISTINCT FROM 'Game finished'
      OR r.metadata->>'body' IS DISTINCT FROM 'Your game has finished. Open Attune to see it.' THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (10): the end push is wrong (for %): %', r.user_id, r.metadata;
   END IF;
@@ -785,6 +785,11 @@ BEGIN
 
   -- (b) A relationship that is not active: nothing.
   UPDATE public.relationships SET status = 'paused' WHERE id = rel;
+  -- Pausing now ends the game (20261214100300). Put back by hand as the
+  -- table owner, so this asks the helper's own relationship check about a
+  -- game still in play rather than about an ended game.
+  UPDATE public.game_sessions SET status = 'active', abandoned_at = NULL, abandon_reason = NULL
+   WHERE id = sid;
   PERFORM pg_temp.act(b);
   PERFORM public.game_queue_turn_push(sid, a, 'turn');
   SELECT count(*) INTO n FROM pg_temp.turn_rows(sid);
@@ -795,6 +800,9 @@ BEGIN
 
   -- (c) A chat that is archived: nothing.
   UPDATE public.relationships SET chat_archived_at = now() WHERE id = rel;
+  -- As above: archiving ends the game; put back by hand.
+  UPDATE public.game_sessions SET status = 'active', abandoned_at = NULL, abandon_reason = NULL
+   WHERE id = sid;
   PERFORM public.game_queue_turn_push(sid, a, 'turn');
   SELECT count(*) INTO n FROM pg_temp.turn_rows(sid);
   IF n <> 0 THEN
@@ -1096,6 +1104,7 @@ BEGIN
    WHERE metadata->>'session_id' = sid::text
      AND metadata->>'type' = 'game_invite'
      AND metadata->>'title' = 'A game is waiting'
+     AND metadata->>'body' = 'Open Attune to play.'
      AND user_id = b;
   IF n <> 1 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED (17): a game created queued % invitation push(es), expected one', n;

@@ -10,6 +10,8 @@ import 'package:gap/gap.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/app_divider.dart';
+import 'package:attune/core/widgets/app_tabs.dart';
+import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +30,9 @@ import '../../domain/planning_money.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../planning_workspace_flag.dart';
+import 'bill_amount_sheet.dart';
+import 'bill_spend_view.dart';
+import 'planning_two_tabs.dart';
 import 'planning_rolling_amount.dart';
 
 /// Currencies offered first in the expense editor; the plan's own currency
@@ -61,10 +66,15 @@ class ExpensesBlockView extends ConsumerWidget {
     required this.args,
     required this.block,
     required this.detail,
+    this.menu,
   });
   final PlanningEntryArgs args;
   final PlanningBlock block;
   final PlanningEntryDetail detail;
+
+  /// The block's options menu, beside the title, so the lines and totals
+  /// span the card (owner 2026-12-06).
+  final Widget? menu;
 
   /// The sheet stays open until the save succeeds, and a new line keeps one
   /// id for the whole sheet, so a retry after a dropped response can't
@@ -79,6 +89,8 @@ class ExpensesBlockView extends ConsumerWidget {
       context: context,
       // Neutral, so the fields stand out against it.
       backgroundColor: Theme.of(context).colorScheme.neutral,
+      // Narrower sides than the default, so the cards have room (owner 2026-12-06).
+      padding: Spacing.md,
       widget: ExpenseEditor(
         item: item,
         members: detail.members,
@@ -88,6 +100,7 @@ class ExpensesBlockView extends ConsumerWidget {
         r6: ref.read(planningWorkspaceR6OnProvider),
         inBills: detail.entry.categorySeedKey == 'home_bills',
         today: ref.read(planningTodayProvider),
+        billsV2: ref.read(planningBillsV2OnProvider),
         save: (fields, id) async {
           try {
             await ctl.saveRichItem(
@@ -122,12 +135,31 @@ class ExpensesBlockView extends ConsumerWidget {
   ) async {
     final ctl = ref.read(planningEntryProvider(args).notifier);
     final bill = ref.read(planningWorkspaceR6OnProvider) && planningIsRepeatingBill(item);
+    // Bills v2: a bill paid for this period is unpaid only within Undo;
+    // after that, swiping pays its next due date early (review minor 8).
     final paid =
         bill
-            ? planningBillPaidThisMonth(item, ref.read(planningTodayProvider))
+            ? (ref.read(planningBillsV2OnProvider)
+                ? planningBillUndoable(item,
+                    me: ref.read(planningCurrentUserIdProvider),
+                    now: ref.read(planningClockProvider)())
+                : planningBillPaidThisMonth(item, ref.read(planningTodayProvider)))
             : item.isChecked;
+    // Bills v2: paying a bill asks "How much this time?" first, pre-filled
+    // with the last amount; dismissing it pays nothing.
+    int? amount;
+    if (bill && !paid && ref.read(planningBillsV2OnProvider)) {
+      final picked = await showPlanningBillAmountSheet(
+        context,
+        title: 'How much this time?',
+        lastMinor: item.amountMinor,
+        currency: item.currency ?? detail.entry.currency,
+      );
+      if (picked == null || !context.mounted) return;
+      amount = picked.minor;
+    }
     try {
-      final outcome = await ctl.setChecked(block.id, item, !paid);
+      final outcome = await ctl.setChecked(block.id, item, !paid, amountMinor: amount);
       if (!bill || !context.mounted) return;
       if (outcome == TickOutcome.ignored) {
         ref.invalidate(planningEntryProvider(args));
@@ -165,6 +197,34 @@ class ExpensesBlockView extends ConsumerWidget {
     }
   }
 
+  /// Bills v2: a prepaid line's action. The amount (pre-filled with the
+  /// last top-up) and who paid (the last payer); dismissing tops up nothing.
+  Future<void> _topUp(
+    BuildContext context,
+    WidgetRef ref,
+    PlanningItem item,
+  ) async {
+    final picked = await showPlanningBillAmountSheet(
+      context,
+      title: 'Top up',
+      lastMinor: item.lastDone?.amountMinor ?? item.amountMinor,
+      currency: item.currency ?? detail.entry.currency,
+      members: detail.members,
+      paidBy:
+          item.lastDone?.paidBy ??
+          item.paidBy ??
+          ref.read(planningCurrentUserIdProvider),
+    );
+    if (picked == null || !context.mounted) return;
+    try {
+      await ref
+          .read(planningEntryProvider(args).notifier)
+          .addTopup(block.id, item, amountMinor: picked.minor, paidBy: picked.paidBy);
+    } catch (e) {
+      if (context.mounted) showPlanningError(context, e);
+    }
+  }
+
   Future<void> _delete(
     BuildContext context,
     WidgetRef ref,
@@ -190,14 +250,30 @@ class ExpensesBlockView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final view = ref.watch(planningExpenseViewProvider(block.id));
-    final rows = planningExpenseRows(block.items, view);
     final r6 = ref.watch(planningWorkspaceR6OnProvider);
     final today = ref.watch(planningTodayProvider);
+    // Bills v2: a block with bills lists what's due first, unless another
+    // order was chosen from its menu.
+    final billsV2 = ref.watch(planningBillsV2OnProvider);
+    final view = planningExpenseViewFor(
+      ref.watch(planningExpenseViewProvider(block.id)),
+      block,
+      billsV2: billsV2,
+    );
+    final rows = planningExpenseRows(block.items, view, today: today);
     final me = ref.watch(planningCurrentUserIdProvider);
+    final clock = ref.watch(planningClockProvider);
+    // What the swipe does: unpay, or pay. Bills v2: a repeating bill
+    // unpays only within Undo, else pays its next one (review minor 8).
+    bool unpays(PlanningItem i, bool paid) =>
+        billsV2 && r6 && planningIsRepeatingBill(i)
+            ? planningBillUndoable(i, me: me, now: clock())
+            : paid;
     // Round 6: a bill that repeats reads as paid while this month's is.
+    // A top-up (Bills v2) is never paid off.
     bool isPaid(PlanningItem i) =>
-        r6 ? planningBillPaidThisMonth(i, today) : i.isChecked;
+        !(billsV2 && i.topup) &&
+        (r6 ? planningBillPaidThisMonth(i, today) : i.isChecked);
     final totals = planningExpenseTotals(rows, today: r6 ? today : null);
     String money(int Function(({int total, int paid}) t) pick) => totals.entries
         .map((e) => formatPlanningMoney(pick(e.value), e.key))
@@ -211,11 +287,10 @@ class ExpensesBlockView extends ConsumerWidget {
     final anyPaid = totals.values.any((t) => t.paid > 0);
     final allPaid =
         totals.isNotEmpty && totals.values.every((t) => t.paid == t.total);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(block.title ?? 'Expenses', style: theme.textTheme.titleMedium),
-        const Gap(Spacing.lg),
+    // Bills v2: a block with bills gets Bills | Spent, as a Budget's
+    // Budget | Breakdown.
+    final tabs = billsV2 && planningBlockHasBills(block);
+    final body = <Widget>[
         if (rows.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
@@ -229,6 +304,9 @@ class ExpensesBlockView extends ConsumerWidget {
         // Names the columns: Item over the names (past the initials), Price over
         // the amounts.
         if (rows.isNotEmpty) ...[
+          // A divider above Items and Prices too, room above it (owner 2026-12-06);
+          // under Bills | Spent the tabs already mark the edge (owner 2026-12-07).
+          if (!tabs) ...[const AppDivider(), const Gap(Spacing.sm)],
           Padding(
             padding: const EdgeInsets.only(bottom: Spacing.xs),
             child: Row(
@@ -256,11 +334,18 @@ class ExpensesBlockView extends ConsumerWidget {
           const AppDivider(),
         ],
         // Lines grow in, fade out and glide to their new place when added,
-        // removed, put back, sorted or filtered.
+        // removed, put back, sorted or filtered; they settle in one after
+        // another as the plan opens (owner 2026-12-07).
         AnimatedKeyedColumn(
+          cascadeIn: true,
+          // A short pause, then one line after another (owner 2026-12-07).
+          cascadeDelay: const Duration(milliseconds: 150),
+          cascadeStep: const Duration(milliseconds: 90),
           children: [
             for (final item in rows)
               for (final paid in [isPaid(item)])
+              for (final topup in [billsV2 && item.topup])
+              for (final unpay in [unpays(item, paid)])
               // A line and the divider under it move together; none under the last.
               KeyedSubtree(
                 key: ValueKey('expense-line-${item.id}'),
@@ -284,7 +369,7 @@ class ExpensesBlockView extends ConsumerWidget {
                         alignment: Alignment.centerRight,
                         padding: Spacing.horizontalMd,
                         color:
-                            paid
+                            unpay
                                 ? scheme.surfaceContainerHighest
                                 : scheme.primaryContainer,
                         child: Row(
@@ -292,12 +377,14 @@ class ExpensesBlockView extends ConsumerWidget {
                           children: [
                             Flexible(
                               child: Text(
-                              paid
+                              topup
+                                  ? 'Top up'
+                                  : unpay
                                   ? 'Mark as unpaid'
                                   : 'Mark as paid',
                               style: TextStyle(
                                 color:
-                                    paid
+                                    unpay
                                         ? scheme.onSurfaceVariant
                                         : scheme.onPrimaryContainer,
                               ),
@@ -305,11 +392,13 @@ class ExpensesBlockView extends ConsumerWidget {
                             ),
                             const Gap(Spacing.sm),
                             Icon(
-                              paid
+                              topup
+                                  ? Icons.add_circle_outline_rounded
+                                  : unpay
                                   ? Icons.undo_rounded
                                   : Icons.check_circle_outline_rounded,
                               color:
-                                  paid
+                                  unpay
                                       ? scheme.onSurfaceVariant
                                       : scheme.onPrimaryContainer,
                             ),
@@ -320,7 +409,9 @@ class ExpensesBlockView extends ConsumerWidget {
                       // so the swipe never leaves a dismissed widget in the tree.
                       confirmDismiss: (direction) async {
                         if (direction == DismissDirection.endToStart) {
-                          await _togglePaid(context, ref, item);
+                          await (topup
+                              ? _topUp(context, ref, item)
+                              : _togglePaid(context, ref, item));
                         } else {
                           await _delete(context, ref, item);
                         }
@@ -333,11 +424,15 @@ class ExpensesBlockView extends ConsumerWidget {
                           customSemanticsActions: {
                             CustomSemanticsAction(
                                   label:
-                                      paid
+                                      topup
+                                          ? 'Top up'
+                                          : unpay
                                           ? 'Mark as unpaid'
                                           : 'Mark as paid',
                                 ):
-                                () => _togglePaid(context, ref, item),
+                                () => topup
+                                    ? _topUp(context, ref, item)
+                                    : _togglePaid(context, ref, item),
                             const CustomSemanticsAction(label: 'Delete'):
                                 () => _delete(context, ref, item),
                           },
@@ -354,6 +449,10 @@ class ExpensesBlockView extends ConsumerWidget {
                             subtitle: [
                               if (item.dueDate != null)
                                 'Due ${formatPlanningRange(item.dueDate, null)}',
+                              // "Last top-up 3 days ago - GH₵200.00".
+                              if (topup)
+                                for (final l in [planningTopupLabel(item, today)])
+                                  if (l != null) l,
                               // "Paid for December - Kofi" (Round 6): who
                               // paid that month, never who ticked it.
                               if (r6 &&
@@ -374,7 +473,8 @@ class ExpensesBlockView extends ConsumerWidget {
                                 ),
                             ].join('\n'),
                             subTitleMaxLines: 2,
-                            // A bill that repeats carries the checklist's glyph.
+                            // A bill that repeats carries the checklist's glyph;
+                                // Bills v2: then what's due, in a tag.
                             titleBuilder:
                                 r6 && planningIsRepeatingBill(item)
                                     ? (title) => Row(
@@ -382,7 +482,11 @@ class ExpensesBlockView extends ConsumerWidget {
                                         Flexible(child: title),
                                         const Gap(Spacing.xs),
                                         Semantics(
-                                          label: 'Repeats monthly',
+                                          label: switch (planningBillMonths(item)) {
+                                            3 => 'Repeats every 3 months',
+                                            12 => 'Repeats every year',
+                                            _ => 'Repeats monthly',
+                                          },
                                           child: Icon(
                                             Icons.repeat_rounded,
                                             key: ValueKey(
@@ -392,9 +496,33 @@ class ExpensesBlockView extends ConsumerWidget {
                                             color: scheme.primary,
                                           ),
                                         ),
+                                        if (billsV2)
+                                          for (final tag in [planningBillDueTag(item, today)])
+                                            if (tag != null) ...[
+                                              const Gap(Spacing.xs),
+                                              Flexible(
+                                                child: _DueTag(
+                                                  key: ValueKey('expense-due-tag-${item.id}'),
+                                                  text: tag,
+                                                ),
+                                              ),
+                                            ],
                                       ],
                                     )
-                                    : null,
+                                    : (billsV2 && planningBillDueTag(item, today) != null
+                                        ? (title) => Row(
+                                          children: [
+                                            Flexible(child: title),
+                                            const Gap(Spacing.xs),
+                                            Flexible(
+                                              child: _DueTag(
+                                                key: ValueKey('expense-due-tag-${item.id}'),
+                                                text: planningBillDueTag(item, today)!,
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                        : null),
 
                             titleMaxLines: 2,
                             showDivider: false,
@@ -493,8 +621,10 @@ class ExpensesBlockView extends ConsumerWidget {
               amountColor: scheme.error,
               emphasis: true,
             ),
+            // Between the subtotals and the Total; with none, the divider
+            // above the totals is the only one (owner 2026-12-06).
+            AppDivider(),
           ],
-          AppDivider(),
           _TotalRow(
             icon: Icons.receipt_long_outlined,
             title: 'Total',
@@ -517,7 +647,69 @@ class ExpensesBlockView extends ConsumerWidget {
             onPressed: () => _edit(context, ref, null),
           ),
         ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: [
+          Expanded(child: Text(block.title ?? 'Expenses', style: theme.textTheme.titleMedium)),
+          if (menu != null) menu!,
+        ]),
+        Gap(tabs ? Spacing.sm : Spacing.lg),
+        // Always this widget, so the list keeps its place (and plays its
+        // motion once) when the flag loads after the plan (owner 2026-12-07).
+        PlanningTwoTabs(
+            showTabs: tabs,
+            tabs: const [
+              AppTabItem(label: 'Bills', icon: Icons.receipt_long_outlined),
+              AppTabItem(label: 'Spent', icon: Icons.pie_chart_outline_rounded),
+            ],
+            first: Column(crossAxisAlignment: CrossAxisAlignment.start, children: body),
+            second: BillSpendView(block: block, detail: detail),
+          ),
       ],
+    );
+  }
+}
+
+/// A view with its order resolved: as chosen, else due order for a block
+/// with bills under Bills v2, else the order added.
+PlanningExpenseView planningExpenseViewFor(
+  PlanningExpenseView view,
+  PlanningBlock block, {
+  required bool billsV2,
+}) {
+  if (view.sort != null) return view;
+  return view.withSort(
+    billsV2 && planningBlockHasBills(block) ? PlanningExpenseSort.due : PlanningExpenseSort.added,
+  );
+}
+
+/// "Overdue" in the error colour; "Due today" / "Due in N days" in the
+/// theme's tertiary: small, beside a bill's name.
+class _DueTag extends StatelessWidget {
+  const _DueTag({super.key, required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final overdue = text == 'Overdue';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Spacing.xs + 2, vertical: 1),
+      decoration: BoxDecoration(
+        color: (overdue ? scheme.errorContainer : scheme.tertiaryContainer),
+        borderRadius: BorderRadiusTokens.smAll,
+      ),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: overdue ? scheme.onErrorContainer : scheme.onTertiaryContainer,
+        ),
+      ),
     );
   }
 }
@@ -536,6 +728,7 @@ class ExpenseEditor extends StatefulWidget {
     this.r6 = false,
     this.inBills = false,
     this.today,
+    this.billsV2 = false,
   });
   final Future<String?> Function(Map<String, dynamic> fields, String id) save;
   final PlanningItem? item;
@@ -554,9 +747,16 @@ class ExpenseEditor extends StatefulWidget {
   /// The device's today, for a repeat turned on with no due date.
   final DateTime? today;
 
+  /// Bills v2: "Repeats" picks Never / Every month / Every 3 months /
+  /// Every year in place of the monthly switch.
+  final bool billsV2;
+
   @override
   State<ExpenseEditor> createState() => _ExpenseEditorState();
 }
+
+/// Bills v2: the kinds of expense line.
+enum _Kind { bill, topup, oneOff }
 
 class _ExpenseEditorState extends State<ExpenseEditor> {
   // A mic in What for (dictation, plan 2026-12-03); none in amounts.
@@ -591,6 +791,18 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
       widget.item != null && planningIsRepeatingBill(widget.item!);
   late bool _repeat = _repeatBefore;
   bool _repeatTouched = false;
+
+  /// Bills v2: the repeat's wire freq ('monthly', 'quarterly', 'yearly'),
+  /// as it was and as set now; null for none.
+  late final String? _freqBefore =
+      widget.item?.details.repeat?.toJson()['freq'] as String?;
+  late String? _freq = _repeatBefore ? _freqBefore : null;
+
+  /// Bills v2: Bill (repeats), Top-up (prepaid: no due date, no repeat) or
+  /// One-off, as it was and as set now.
+  late final bool _topupBefore = widget.item?.topup ?? false;
+  late _Kind _kind =
+      _topupBefore ? _Kind.topup : (_repeatBefore ? _Kind.bill : _Kind.oneOff);
 
   /// A bill's due date: optional, shown on the calendar.
   late DateTime? _due = widget.item?.dueDate;
@@ -639,7 +851,14 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
         }
       }
       // Sent only when it changed, so an edit doesn't resend the rule.
-      if (_repeat != _repeatBefore) {
+      if (widget.billsV2) {
+        if (_freq != (_repeatBefore ? _freqBefore : null)) {
+          fields['repeat'] = _freq == null ? null : {'freq': _freq};
+        }
+        if ((_kind == _Kind.topup) != _topupBefore) {
+          fields['topup'] = _kind == _Kind.topup;
+        }
+      } else if (_repeat != _repeatBefore) {
         fields['repeat'] = _repeat ? {'freq': 'monthly'} : null;
       }
     }
@@ -698,6 +917,8 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
           _due == null &&
           d != null) {
         _repeat = true;
+        _freq ??= 'monthly';
+        if (_kind == _Kind.oneOff) _kind = _Kind.bill;
       }
       _due = d;
     });
@@ -712,6 +933,61 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
       _due = DateTime(t.year, t.month, t.day);
     }
   });
+
+  /// A group of the sheet's fields: a flat card with room top and bottom.
+  Widget _card(Widget child) => CardInkWell(
+        elevation: 0,
+        semanticContainer: false,
+        margin: EdgeInsets.zero,
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.lg),
+        child: child,
+      );
+
+  /// Bills v2: what kind of line. A bill repeats (every month by default);
+  /// a top-up has no due date and no repeat; a one-off neither repeats.
+  Widget _kindPick() => GlassSelect<_Kind>(
+    key: const ValueKey('expense-kind-pick'),
+    value: _kind,
+    decoration: const InputDecoration(labelText: 'Kind'),
+    items: const [
+      (_Kind.bill, 'Bill'),
+      (_Kind.topup, 'Top-up'),
+      (_Kind.oneOff, 'One-off'),
+    ],
+    onChanged: (k) {
+      if (k == _kind) return;
+      _kind = k;
+      switch (k) {
+        case _Kind.bill:
+          _freq ??= 'monthly';
+          _setRepeat(true);
+        case _Kind.topup:
+          _freq = null;
+          _setRepeat(false);
+          setState(() => _due = null);
+        case _Kind.oneOff:
+          _freq = null;
+          _setRepeat(false);
+      }
+    },
+  );
+
+  /// Bills v2: how often a bill repeats (a repeat needs a due date, as the
+  /// switch's). Never is the Kind "One-off".
+  Widget _repeatPick() => GlassSelect<String?>(
+    key: const ValueKey('expense-repeat-pick'),
+    value: _freq,
+    decoration: const InputDecoration(labelText: 'Repeats'),
+    items: const [
+      ('monthly', 'Every month'),
+      ('quarterly', 'Every 3 months'),
+      ('yearly', 'Every year'),
+    ],
+    onChanged: (v) {
+      _freq = v;
+      _setRepeat(v != null);
+    },
+  );
 
   /// "Repeats every month": the whole row toggles (no ListTile in sheets).
   Widget _repeatRow(ColorScheme scheme) => MergeSemantics(
@@ -803,10 +1079,22 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
         if (_saving) const LinearProgressIndicator(),
         Flexible(
           child: SingleChildScrollView(
+            // The sheet doesn't shrink for the keyboard: room under the
+            // fields for it, so they still scroll into view (owner 2026-12-06).
+            padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // Room between Save and the first card (owner 2026-12-06).
+                const Gap(Spacing.lg),
+                // What for and Amount on one card; the due date and its
+                // repeat on another; flat, with room top and bottom
+                // (owner 2026-12-06).
+                _card(Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                 AppTextFormField(
                   controller: _label,
                   dictation: true,
@@ -845,7 +1133,20 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     ),
                   ),
                 ),
+                  ],
+                )),
+                const Gap(Spacing.sm),
+                _card(Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                if (widget.r6 && widget.billsV2) ...[
+                  _kindPick(),
+                  // Room, not a line, above the due date (owner 2026-12-07).
+                  if (_kind != _Kind.topup) const Gap(Spacing.md),
+                ],
                 // The same row the checklist picks a to-do's due date from.
+                if (!(widget.r6 && widget.billsV2 && _kind == _Kind.topup))
                 InfoRowWidget(
                   icon: Icons.event_rounded,
                   showAvatar: false,
@@ -881,10 +1182,28 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     }
                   },
                 ),
-                if (widget.r6) _repeatRow(scheme),
+                if (widget.r6 && !widget.billsV2) ...[
+                  // The app's divider between the date and its repeat.
+                  const AppDivider(),
+                  _repeatRow(scheme),
+                ],
+                if (widget.r6 && widget.billsV2 && _kind == _Kind.bill) ...[
+                  const AppDivider(),
+                  _repeatPick(),
+                ],
+                  ],
+                )),
+                // The same gap as between the other cards (owner 2026-12-06).
                 const Gap(Spacing.sm),
+                // Paid by on its own flat card too (owner 2026-12-06).
+                _card(Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                 Text(
                   'Paid by',
+                  // Centred over its choice (owner 2026-12-06).
+                  textAlign: TextAlign.center,
                   style: Theme.of(
                     context,
                   ).textTheme.labelLarge?.copyWith(color: labelColor),
@@ -912,6 +1231,8 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                     if (s.isNotEmpty) setState(() => _paidBy = s.first);
                   },
                 ),
+                  ],
+                )),
                 if (widget.splitOn && widget.r6) ...[
                   const Gap(Spacing.sm),
                   GlassSelect<_SplitMode>(

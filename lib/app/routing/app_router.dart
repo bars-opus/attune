@@ -76,7 +76,6 @@ import 'package:attune/features/pulse/presentation/screens/checkin_complete_scre
 import 'package:attune/features/pulse/presentation/screens/pulse_tab.dart';
 import 'package:attune/features/pulse/presentation/screens/weekly_checkin_screen.dart';
 import 'package:attune/features/reminders/presentation/screens/add_edit_reminder_screen.dart';
-import 'package:attune/features/reminders/presentation/screens/family_members_screen.dart';
 import 'package:attune/features/timeline/presentation/screens/log_moment_details_screen.dart';
 import 'package:attune/features/timeline/presentation/screens/log_moment_type_screen.dart';
 import 'package:attune/features/together/presentation/screens/together_screen.dart';
@@ -305,7 +304,6 @@ class RouteNames {
   static const String planningTodos = '/planning/todos';
   static const String opinionLoader = '/opinionLoader';
   static const String addEditReminder = '/couples-calendar/add';
-  static const String familyMembers = '/couples-calendar/family';
   static const String chatInsights = '/chatInsights';
   static const String chatImport = '/chatImport';
   static const String weeklyCheckin = '/weeklyCheckin';
@@ -772,7 +770,12 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
       GoRoute(
         path: RouteNames.pulse,
         name: 'pulse',
-        builder: (context, state) => const PulseTab(),
+        // Chat details (owner 2026-12-09); extra picks the tab it opens on.
+        builder:
+            (context, state) => PulseTab(
+              initialTab:
+                  routeExtra<ChatDetailsTab>(state) ?? ChatDetailsTab.settings,
+            ),
       ),
       GoRoute(
         path: RouteNames.timeline,
@@ -850,11 +853,6 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         path: RouteNames.addEditReminder,
         name: 'addEditReminder',
         builder: (context, state) => const AddEditReminderScreen(),
-      ),
-      GoRoute(
-        path: RouteNames.familyMembers,
-        name: 'familyMembers',
-        builder: (context, state) => const FamilyMembersScreen(),
       ),
       GoRoute(
         path: RouteNames.chatInsights,

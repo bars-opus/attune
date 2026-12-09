@@ -16,6 +16,7 @@ import 'package:attune/features/stories/presentation/providers/story_providers.d
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/ring_test_kit.dart';
@@ -29,10 +30,51 @@ Widget _calendarHost(RingGateway gateway, Widget child) => ProviderScope(
     storyReadGatewayProvider.overrideWithValue(gateway),
     chatImageCacheProvider.overrideWithValue(NoopImageCache()),
   ],
-  child: MaterialApp(home: Scaffold(body: child)),
+  // The app's ScreenUtil, as main.dart sets it (the day sheet's skeleton
+  // sizes by it).
+  child: ScreenUtilInit(
+    designSize: const Size(390, 844),
+    builder: (_, __) => MaterialApp(home: Scaffold(body: child)),
+  ),
 );
 
 void main() {
+  testWidgets('while its picture loads, the ring has no grey centre', (
+    tester,
+  ) async {
+    debugStoryCachedThumbnail = (_) => Completer<File?>().future;
+    addTearDown(() => debugStoryCachedThumbnail = storyCachedThumbnailOnDisk);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: StoryRing(
+              isMine: false,
+              hasStories: true,
+              segmentCount: 2,
+              unviewedCount: 1,
+              thumbnailCacheKey: 'story-media/k.jpg',
+              onTap: () {},
+              semanticLabel: 'Kofi',
+            ),
+          ),
+        ),
+      ),
+    );
+    final grey =
+        Theme.of(tester.element(find.byType(StoryRing))).colorScheme
+            .surfaceContainerHighest;
+    expect(
+      find.descendant(
+        of: find.byType(StoryRing),
+        matching: find.byWidgetPredicate(
+          (w) => w is ColoredBox && w.color == grey,
+        ),
+      ),
+      findsNothing,
+    );
+  });
+
   tearDown(() => debugStoryCachedThumbnail = storyCachedThumbnailOnDisk);
 
   testWidgets(
@@ -100,7 +142,6 @@ void main() {
           date: _day,
           eventTypes: const [],
           reminderTypes: const [],
-          hasUpcoming: false,
         ),
       ),
     );
@@ -147,9 +188,6 @@ void main() {
         CalendarDaySheet(
           relationshipId: ringRel,
           date: _day,
-          events: const [],
-          reminders: const [],
-          planningEntries: const [],
         ),
       ),
     );

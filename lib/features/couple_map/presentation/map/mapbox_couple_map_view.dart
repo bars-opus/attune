@@ -18,6 +18,7 @@ Widget mapboxCoupleMapViewBuilder({
   required double ornamentBottom,
   required double ornamentTop,
   required ValueChanged<List<String>> onStoriesTapped,
+  required ValueChanged<String> onPlanTapped,
 }) => MapboxCoupleMapView(
   style: style,
   dark: dark,
@@ -26,6 +27,7 @@ Widget mapboxCoupleMapViewBuilder({
   ornamentBottom: ornamentBottom,
   ornamentTop: ornamentTop,
   onStoriesTapped: onStoriesTapped,
+  onPlanTapped: onPlanTapped,
 );
 
 class MapboxCoupleMapView extends StatefulWidget {
@@ -38,6 +40,7 @@ class MapboxCoupleMapView extends StatefulWidget {
     required this.ornamentBottom,
     required this.ornamentTop,
     required this.onStoriesTapped,
+    required this.onPlanTapped,
   });
   final CoupleMapStyle style;
   final bool dark;
@@ -54,6 +57,9 @@ class MapboxCoupleMapView extends StatefulWidget {
 
   /// Story ids under a tapped pin, or every story in a tapped cluster.
   final ValueChanged<List<String>> onStoriesTapped;
+
+  /// The plan under a tapped date-night or trip pin (owner 2026-12-07).
+  final ValueChanged<String> onPlanTapped;
 
   @override
   State<MapboxCoupleMapView> createState() => _MapboxCoupleMapViewState();
@@ -76,6 +82,11 @@ class _MapboxCoupleMapViewState extends State<MapboxCoupleMapView>
   static const _storySource = 'couple-stories';
   static const _storyPins = 'couple-stories-pins';
   static const _storyClusters = 'couple-stories-clusters';
+  static const _planSource = 'couple-plans';
+  static const _planPins = 'couple-plans-pins';
+
+  /// The last plan pins and their images, re-applied after a style change.
+  ({List<PlanScenePin> pins, Map<String, RawPin> icons})? _lastPlans;
 
   MapboxMap? _map;
   PointAnnotationManager? _pins;
@@ -209,6 +220,8 @@ class _MapboxCoupleMapViewState extends State<MapboxCoupleMapView>
     if (last != null) await _apply(last);
     final stories = _lastStories;
     if (stories != null) await _applyStories(stories);
+    final plans = _lastPlans;
+    if (plans != null) await _applyPlans(plans);
   }
 
   @override
@@ -550,6 +563,55 @@ class _MapboxCoupleMapViewState extends State<MapboxCoupleMapView>
     return _queue;
   }
 
+  @override
+  Future<void> setPlans(List<PlanScenePin> pins, Map<String, RawPin> icons) {
+    _storyScale = MediaQuery.devicePixelRatioOf(context);
+    final d = (pins: pins, icons: icons);
+    _lastPlans = d;
+    return _applyPlans(d);
+  }
+
+  /// One image per kind (`plan-date_nights`, `plan-trips`); never clustered:
+  /// a couple has few date nights and trips, each its own place.
+  Future<void> _applyPlans(({List<PlanScenePin> pins, Map<String, RawPin> icons}) d) {
+    _queue = _queue.then((_) async {
+      if (!identical(d, _lastPlans)) return;
+      final map = _map;
+      if (map == null || !_styleReady) return;
+      try {
+        final style = map.style;
+        if (d.pins.isEmpty) {
+          if (await style.styleLayerExists(_planPins)) await style.removeStyleLayer(_planPins);
+          if (await style.styleSourceExists(_planSource)) await style.removeStyleSource(_planSource);
+          return;
+        }
+        for (final e in d.icons.entries) {
+          await style.addStyleImage('plan-${e.key}', _storyScale,
+              MbxImage(width: e.value.width, height: e.value.height, data: e.value.rgba), false, [], [], null);
+        }
+        final data = plansGeoJson(d.pins);
+        if (await style.styleSourceExists(_planSource)) {
+          final source = await style.getSource(_planSource);
+          if (source is GeoJsonSource) await source.updateGeoJSON(data);
+        } else {
+          await style.addSource(GeoJsonSource(id: _planSource, data: data));
+        }
+        // Checked on its own: a layer that failed to add comes back here.
+        if (await style.styleLayerExists(_planPins)) return;
+        await style.addLayer(SymbolLayer(
+          id: _planPins,
+          sourceId: _planSource,
+          slot: 'top',
+          iconImageExpression: ['concat', 'plan-', ['get', 'kind']],
+          iconAllowOverlap: true,
+        ));
+      } catch (_) {
+        // A style swapped mid-draw: _styleLoaded re-applies.
+      }
+    });
+    return _queue;
+  }
+
   Future<void> _onTap(MapContentGestureContext ctx) async {
     final map = _map;
     if (map == null) return;
@@ -583,7 +645,25 @@ class _MapboxCoupleMapViewState extends State<MapboxCoupleMapView>
           ids.add(id);
         }
       }
-      if (ids.isNotEmpty) widget.onStoriesTapped(ids.toList());
+      if (ids.isNotEmpty) {
+        widget.onStoriesTapped(ids.toList());
+        return;
+      }
+    } catch (_) {}
+    // No story under the finger: a date-night or trip pin opens its plan
+    // (owner 2026-12-07).
+    try {
+      final plans = await map.queryRenderedFeatures(
+        RenderedQueryGeometry.fromScreenCoordinate(ctx.touchPosition),
+        RenderedQueryOptions(layerIds: [_planPins]),
+      );
+      for (final hit in plans.whereType<QueriedRenderedFeature>()) {
+        final props = hit.queriedFeature.feature['properties'] as Map? ?? const {};
+        if (props['entry'] case final String id) {
+          widget.onPlanTapped(id);
+          return;
+        }
+      }
     } catch (_) {}
   }
 }

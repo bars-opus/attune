@@ -253,13 +253,13 @@ BEGIN
   v := pg_temp.tick(v_a, v_it, true);
   PERFORM pg_temp.want('item object keys unchanged',
     (SELECT string_agg(k, ',' ORDER BY k) FROM jsonb_object_keys(v) k),
-    'amount_minor,ask_note,ask_state,asked_by,assigned_to,cells,checked_at,checked_by,cheered_by,claimed_by_me,counts_for,created_at,created_by,currency,date_end,date_start,due_date,id,important,last_done,liked_by_me,link_preview,matched,matched_at,notes,paid_by,quantity,reminder,reminder_time,repeat_rule,section,sort_key,split_pct,split_share_minor,subitems,text,unit,url,version,wish_given_at,wish_owner');
-  PERFORM pg_temp.want('last_done is {at, by, due_date, paid_by}',
-    (SELECT string_agg(k, ',' ORDER BY k) FROM jsonb_object_keys(v -> 'last_done') k), 'at,by,due_date,paid_by');
+    'amount_minor,ask_note,ask_state,asked_by,assigned_to,cells,checked_at,checked_by,cheered_by,claimed_by_me,counts_for,created_at,created_by,currency,date_end,date_start,due_date,id,important,last_done,liked_by_me,link_preview,matched,matched_at,notes,paid_by,quantity,reminder,reminder_time,repeat_rule,section,sort_key,split_pct,split_share_minor,subitems,text,topup,unit,url,version,wish_given_at,wish_got_self,wish_owner');
+  PERFORM pg_temp.want('last_done is {amount_minor, at, by, due_date, paid_by}',
+    (SELECT string_agg(k, ',' ORDER BY k) FROM jsonb_object_keys(v -> 'last_done') k), 'amount_minor,at,by,due_date,paid_by');
   PERFORM pg_temp.want('anon cannot tick',
-    has_function_privilege('anon', 'public.set_planning_block_item_checked(uuid,boolean,uuid,date)', 'EXECUTE')::text, 'false');
+    has_function_privilege('anon', 'public.set_planning_block_item_checked(uuid,boolean,uuid,date,bigint)', 'EXECUTE')::text, 'false');
   PERFORM pg_temp.want('authenticated can tick',
-    has_function_privilege('authenticated', 'public.set_planning_block_item_checked(uuid,boolean,uuid,date)', 'EXECUTE')::text, 'true');
+    has_function_privilege('authenticated', 'public.set_planning_block_item_checked(uuid,boolean,uuid,date,bigint)', 'EXECUTE')::text, 'true');
 END $$;
 
 ROLLBACK;

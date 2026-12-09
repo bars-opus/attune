@@ -56,10 +56,6 @@ class ChatTextField extends StatefulWidget {
     this.onCaptureVideo,
     this.onAttachFile,
     this.onSharePlace,
-    this.onAppreciation,
-    this.onShareWin,
-    this.onAskSupport,
-    this.onHardMoment,
     this.onSendLongPress,
     this.onOpenGames,
     this.showAttachImage = false,
@@ -102,14 +98,8 @@ class ChatTextField extends StatefulWidget {
   /// Opens the share-a-place sheet. Null hides the Location entry.
   final VoidCallback? onSharePlace;
 
-  /// Spec 7: "I noticed…", "Share a win" and "Ask for support"; each shown
-  /// only when its callback is given (the feature is on).
-  final VoidCallback? onAppreciation;
-  final VoidCallback? onShareWin;
-  final VoidCallback? onAskSupport;
-
-  /// Spec 8 (B3; plan review M8): the conflict toolkit, one attach entry.
-  final VoidCallback? onHardMoment;
+  // Spec 7's moments and Spec 8's "In a hard moment" moved to Chat details
+  // (owner 2026-12-09): the attachment sheet keeps only things to send.
 
   /// Spec 8 (B3 (b)): long-press on send opens the repair tray; it never
   /// sends.
@@ -970,30 +960,6 @@ class _ChatTextFieldState extends State<ChatTextField>
         // picker. Now shares a place the user describes themselves.
         onTap: widget.onSharePlace,
       ),
-      if (widget.onAppreciation != null)
-        _ChatAttachAction(
-          title: 'I noticed…',
-          icon: Icons.eco_outlined,
-          onTap: widget.onAppreciation,
-        ),
-      if (widget.onShareWin != null)
-        _ChatAttachAction(
-          title: 'Share a win',
-          icon: Icons.emoji_events_outlined,
-          onTap: widget.onShareWin,
-        ),
-      if (widget.onAskSupport != null)
-        _ChatAttachAction(
-          title: 'Ask for support',
-          icon: Icons.volunteer_activism_outlined,
-          onTap: widget.onAskSupport,
-        ),
-      if (widget.onHardMoment != null)
-        _ChatAttachAction(
-          title: 'In a hard moment',
-          icon: Icons.self_improvement_outlined,
-          onTap: widget.onHardMoment,
-        ),
     ];
   }
 

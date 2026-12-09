@@ -5,9 +5,10 @@ import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_day_indicators.dart';
 import 'package:attune/features/timeline/presentation/widgets/story_month_load_error.dart';
+import 'package:attune/core/ui/feedback/haptics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:attune/core/ui/text/large_text.dart';
 
 class CalendarStrip extends StatelessWidget {
   final DateTime focusedMonth;
@@ -170,12 +171,21 @@ class CalendarStrip extends StatelessWidget {
               final eventTypes =
                   eventsOnDate.map((e) => e.eventType).toSet().toList();
               final reminderTypes = _occasions(remindersOnDate);
-              final hasUpcoming =
-                  planningOnDate.isNotEmpty ||
-                  remindersOnDate.any((r) => r is! ReminderModel);
+              // A dot per plan or event, in its colour (owner 2026-12-08).
+              final upcoming = <Object>[
+                ...planningOnDate.whereType<Object>(),
+                ...remindersOnDate.where((r) => r is! ReminderModel).whereType<Object>(),
+              ];
 
               return GestureDetector(
-                onTap: () => onDaySelected(date),
+                onTap: () {
+                  // A light click as the day opens (owner 2026-12-08).
+                  ProviderScope.containerOf(
+                    context,
+                    listen: false,
+                  ).read(hapticsProvider).selection();
+                  onDaySelected(date);
+                },
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
@@ -193,9 +203,12 @@ class CalendarStrip extends StatelessWidget {
                             )
                             : null,
                   ),
-                  child: ScaleDownToFit(
-                    alignment: Alignment.center,
+                  // A busy day (marks and a row of dots) shrinks to fit
+                  // its circle, as large text does, rather than overflow.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
                     child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
@@ -214,7 +227,7 @@ class CalendarStrip extends StatelessWidget {
                         date: date,
                         eventTypes: eventTypes,
                         reminderTypes: reminderTypes,
-                        hasUpcoming: hasUpcoming,
+                        upcoming: upcoming,
                       ),
                     ],
                   ),

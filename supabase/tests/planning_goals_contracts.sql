@@ -22,53 +22,83 @@ CREATE FUNCTION pg_temp.computed(p uuid) RETURNS jsonb LANGUAGE sql AS $$
 CREATE FUNCTION pg_temp.link(p uuid) RETURNS text LANGUAGE sql AS $$
   SELECT payload ->> 'date_block_id' FROM public.planning_blocks WHERE id = p $$;
 
--- 1. The Goals template: progress, Target date, a countdown, why, steps;
---    in the template itself, progress and countdown follow Target date.
+-- 1. The Goals template: progress, a countdown, steps, why (why last since
+--    20261214101000); no Target date block since 20261214101300 — the
+--    countdown holds the goal's date.
 DO $$
 DECLARE v_types text[];
 BEGIN
   SELECT array_agg(b ->> 'type' ORDER BY n) INTO v_types
   FROM public.planning_starter_templates, jsonb_array_elements(blocks) WITH ORDINALITY AS t(b, n)
   WHERE seed_key = 'goals';
-  IF v_types <> ARRAY['progress', 'date', 'countdown', 'text', 'checklist'] THEN
+  IF v_types <> ARRAY['progress', 'countdown', 'checklist', 'text'] THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: Goals template %', v_types;
   END IF;
 END $$;
 
--- 2. A new goal from the template: its countdown and progress follow its
---    own Target date, which then drives the pace.
+-- 2. A new goal from the template runs to its countdown's date (101300);
+--    a Date block added later never takes the goal away from it.
 DO $$
-DECLARE v_cat uuid; v_goal jsonb; v_date uuid; v_cd uuid; v_pr uuid; v jsonb;
+DECLARE v_cat uuid; v_goal jsonb; v_cd uuid; v_pr uuid; v jsonb;
 BEGIN
   PERFORM pg_temp.as_user('7fda0000-0000-0000-0000-0000000000a1');
   PERFORM public.get_planning_home('7fdb0000-0000-0000-0000-000000000001');
   SELECT id INTO v_cat FROM public.planning_categories
   WHERE relationship_id = '7fdb0000-0000-0000-0000-000000000001' AND seed_key = 'goals';
   v_goal := public.create_planning_entry('7fdd0000-0000-0000-0000-000000000001', v_cat, 'Save for a car', true, 'GHS');
-  SELECT id INTO v_date FROM public.planning_blocks WHERE entry_id = '7fdd0000-0000-0000-0000-000000000001' AND block_type = 'date';
+  IF EXISTS (SELECT 1 FROM public.planning_blocks WHERE entry_id = '7fdd0000-0000-0000-0000-000000000001'
+             AND block_type = 'date' AND deleted_at IS NULL) THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a new goal has a Date block';
+  END IF;
   SELECT id INTO v_cd FROM public.planning_blocks WHERE entry_id = '7fdd0000-0000-0000-0000-000000000001' AND block_type = 'countdown';
   SELECT id INTO v_pr FROM public.planning_blocks WHERE entry_id = '7fdd0000-0000-0000-0000-000000000001' AND block_type = 'progress';
-  IF v_cd IS NULL OR pg_temp.link(v_cd) IS DISTINCT FROM v_date::text OR pg_temp.link(v_pr) IS DISTINCT FROM v_date::text THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: the new goal''s countdown/progress do not follow its Target date (% % %)',
-      v_date, pg_temp.link(v_cd), pg_temp.link(v_pr);
+  IF v_cd IS NULL OR pg_temp.link(v_cd) IS NOT NULL OR pg_temp.link(v_pr) IS NOT NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the new goal''s blocks link a date (% %)', pg_temp.link(v_cd), pg_temp.link(v_pr);
   END IF;
-  UPDATE public.planning_blocks SET date_start = current_date + 60 WHERE id = v_date;
+  -- No date yet: no due date.
+  IF pg_temp.computed(v_pr) ->> 'target_date' IS NOT NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: an undated goal has a due date %', pg_temp.computed(v_pr);
+  END IF;
+  UPDATE public.planning_blocks SET date_start = current_date + 60 WHERE id = v_cd;
   v := pg_temp.computed(v_pr);
   IF (v ->> 'target_date')::date IS DISTINCT FROM current_date + 60
-     OR v ->> 'date_block_id' IS DISTINCT FROM v_date::text
+     OR v ->> 'date_block_id' IS NOT NULL
      OR (v ->> 'started_on')::date IS DISTINCT FROM current_date THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: progress pace inputs %', v;
   END IF;
-  -- Another date added above never pulls them away.
+  -- Another date added never pulls it away.
   PERFORM public.add_planning_block(gen_random_uuid(), '7fdd0000-0000-0000-0000-000000000001', 'date',
     '{"title":"Test drive"}', current_date + 5, NULL, NULL);
-  IF pg_temp.link(v_cd) IS DISTINCT FROM v_date::text OR pg_temp.link(v_pr) IS DISTINCT FROM v_date::text THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: a second date moved the goal''s links';
+  IF pg_temp.link(v_cd) IS NOT NULL OR pg_temp.link(v_pr) IS NOT NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: a later date linked the goal (% %)', pg_temp.link(v_cd), pg_temp.link(v_pr);
   END IF;
   IF (pg_temp.computed(v_pr) ->> 'target_date')::date IS DISTINCT FROM current_date + 60 THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: the pace follows another date %', pg_temp.computed(v_pr);
   END IF;
-  -- Its Target date cleared: no due date, never the other date.
+  -- The countdown counts to it as well.
+  IF (pg_temp.computed(v_cd) ->> 'target_date')::date IS DISTINCT FROM current_date + 60 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the countdown moved %', pg_temp.computed(v_cd);
+  END IF;
+END $$;
+
+-- 2b. A goal that follows a Date block (made before 101300, or linked by
+--     the couple) keeps it; cleared, it has no due date, never another.
+DO $$
+DECLARE v_cat uuid; v_date uuid := gen_random_uuid(); v_pr uuid;
+BEGIN
+  PERFORM pg_temp.as_user('7fda0000-0000-0000-0000-0000000000a1');
+  SELECT id INTO v_cat FROM public.planning_categories
+  WHERE relationship_id = '7fdb0000-0000-0000-0000-000000000001' AND seed_key = 'goals';
+  PERFORM public.create_planning_entry('7fdd0000-0000-0000-0000-000000000003', v_cat, 'Old goal', true, 'GHS');
+  SELECT id INTO v_pr FROM public.planning_blocks WHERE entry_id = '7fdd0000-0000-0000-0000-000000000003' AND block_type = 'progress';
+  PERFORM public.add_planning_block(v_date, '7fdd0000-0000-0000-0000-000000000003', 'date',
+    '{"title":"Target date"}', current_date + 30, NULL, NULL);
+  IF pg_temp.link(v_pr) IS DISTINCT FROM v_date::text
+     OR (pg_temp.computed(v_pr) ->> 'target_date')::date IS DISTINCT FROM current_date + 30 THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: an undated goal did not follow its first date %', pg_temp.computed(v_pr);
+  END IF;
+  PERFORM public.add_planning_block(gen_random_uuid(), '7fdd0000-0000-0000-0000-000000000003', 'date',
+    '{"title":"Other"}', current_date + 5, NULL, NULL);
   UPDATE public.planning_blocks SET date_start = NULL WHERE id = v_date;
   IF pg_temp.computed(v_pr) ->> 'target_date' IS NOT NULL THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: an unset Target date borrowed another date %', pg_temp.computed(v_pr);

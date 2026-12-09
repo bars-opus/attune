@@ -1,3 +1,4 @@
+import 'package:attune/core/widgets/form_section_card.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/providers/couple_name_provider.dart';
@@ -33,6 +34,8 @@ Future<void> showCoupleEventSheet(
   final message = await BottomSheetUtils.showDocumentationBottomSheet<String>(
     context: context,
     backgroundColor: Theme.of(context).colorScheme.neutral,
+    // A narrow frame so the cards run wide, as the reminder sheet.
+    padding: Spacing.md,
     widget: _CoupleEventSheet(
       relationshipId: relationshipId,
       item: item,
@@ -69,7 +72,7 @@ const _repeatLabels = {
 const _weekdayShort = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 String _errorCopy(String code) => switch (code) {
-  'not_found' => 'This event is no longer here.',
+  'not_found' => 'This is no longer on your calendar.',
   'owner_handoff' => 'Ask your partner to take it on instead.',
   'forbidden' => 'Only the person who made it can change who sees it.',
   _ => 'Could not save that. Please try again.',
@@ -642,7 +645,7 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
     final ok = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.destructive,
-      title: 'Delete this event?',
+      title: 'Delete this from your calendar?',
       message: both
                   ? 'It will be removed for both of you.'
                   : 'It will be deleted.',
@@ -792,423 +795,545 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
         item.participantIds.length > 1;
     final shared = _visibility == TogetherVisibility.shared;
 
+    final rowPadding = const EdgeInsets.symmetric(vertical: Spacing.xs);
+    final rowIconColor = colorScheme.primary;
+    final labelStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
+      color: colorScheme.onSurface.withValues(alpha: 0.6),
+    );
+    // A small label over a picker inside a card.
+    Widget label(String text) => Padding(
+      padding: const EdgeInsets.only(top: Spacing.sm, bottom: Spacing.sm),
+      child: Text(text, style: labelStyle),
+    );
+    final hasActions =
+        canLeave || export != null || memorable || ritualWeek;
+
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        body: ListView(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Stays put while the cards scroll. Not "event" (owner
+            // 2026-12-08): Planning has an Events category of its own.
             BottomSheetHeader(
-              title: _editing ? 'Edit event' : 'New event',
+              title: _editing ? 'Edit' : 'Add to the calendar',
               actionLabel: 'Save',
               onPressed: _busy ? null : _save,
             ),
-            if (aiOn) ...[
-              AppTextFormField(
-                controller: _describe,
-                label: 'Describe it',
-                hintText: 'e.g. dinner with Kofi Sat 7pm',
-                maxLength: 300,
-              ),
-              // Full-width field above, the action under it: at 320pt a
-              // side-by-side button squeezed the field to a sliver.
-              Align(
-                alignment: Alignment.centerRight,
-                child: Padding(
-                  padding: EdgeInsets.only(right: Spacing.sm.w),
-                  child:
-                      _reading
-                          ? const Padding(
-                            padding: EdgeInsets.all(Spacing.sm),
-                            child: SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            ),
-                          )
-                          : TextButton.icon(
-                            onPressed: _fillIn,
-                            icon: const Icon(
-                              Icons.auto_awesome_rounded,
-                              size: 18,
-                            ),
-                            label: const Text('Fill in'),
-                          ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(
+                  top: Spacing.sm,
+                  bottom: Spacing.xl,
                 ),
-              ),
-            ],
-            AppTextFormField(
-              controller: _title,
-              label: 'Title',
-              hintText: 'Dinner, a trip, the dentist…',
-              autofocus: !_editing,
-              textCapitalization: TextCapitalization.sentences,
-            ),
-            Gap(Spacing.sm),
-            AppDivider(),
-            InfoRowWidget(
-              title: 'All day',
-              subtitle: '',
-              icon: Icons.wb_sunny_outlined,
-              showAvatar: false,
-              showDivider: true,
-              isToggleItem: true,
-              toggleValue: _allDay,
-              onToggleChanged:
-                  (v) => setState(() {
-                    _allDay = v;
-                    // An evening hour that runs past midnight isn't a
-                    // two-day plan: all day, it's just its start day.
-                    final e = _end;
-                    if (v && e != null && e.difference(_start).inHours < 24) {
-                      _endBeforeAllDay = e;
-                      _end = null;
-                    } else if (!v && _end == null && _endBeforeAllDay != null) {
-                      _end = _endBeforeAllDay;
-                      _endBeforeAllDay = null;
-                    }
-                  }),
-            ),
-            if (!_proposing) ...[
-              InfoRowWidget(
-                title: _format(_start),
-                subtitle: 'Starts',
-                icon: Icons.schedule_rounded,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap: () => _pick(end: false),
-              ),
-              InfoRowWidget(
-                title: _end == null ? 'Add an end' : _format(_end!),
-                subtitle: 'Ends',
-                icon: Icons.schedule_outlined,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap: () => _pick(end: true),
-              ),
-            ],
-            InfoRowWidget(
-              title: _repeatLabels[_repeat]!,
-              subtitle: 'Repeats',
-              icon: Icons.repeat_rounded,
-              showAvatar: false,
-              showDivider: true,
-              disableTrailing: true,
-              onTap:
-                  _proposing
-                      ? null
-                      : () async {
-                        final r = await _choose('Repeats', _repeatLabels);
-                        if (r != null) {
-                          setState(() {
-                            _repeat = r;
-                            if (r == TogetherRepeat.weekly &&
-                                _weekdays.isEmpty) {
-                              _weekdays = {_start.weekday};
-                            }
-                          });
-                        }
-                      },
-            ),
-            if (_repeat == TogetherRepeat.weekly)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-                child: Wrap(
-                  spacing: Spacing.xs,
+                // Related fields together on flat cards, each with a line
+                // under it on how it works (owner 2026-12-08, as the
+                // reminder sheet).
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (var d = 1; d <= 7; d++)
-                      FilterChip(
-                        label: Text(_weekdayShort[d - 1]),
-                        selected: _weekdays.contains(d),
-                        // The last day stays: a weekly repeat needs one.
-                        onSelected:
-                            (on) => setState(() {
-                              if (on) {
-                                _weekdays.add(d);
-                              } else if (_weekdays.length > 1) {
-                                _weekdays.remove(d);
-                              }
-                            }),
+                    if (aiOn)
+                      FormSectionCard(
+                        headingBelow: true,
+                        title: 'Describe it',
+                        hint:
+                            'Type it the way you\'d say it, then tap Fill in and check what it filled.',
+                        children: [
+                          AppTextFormField(
+                            controller: _describe,
+                            label: 'Describe it',
+                            hintText: 'e.g. dinner with Kofi Sat 7pm',
+                            maxLength: 300,
+                          ),
+                          // Full-width field above, the action under it: at
+                          // 320pt a side-by-side button squeezed the field.
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child:
+                                _reading
+                                    ? const Padding(
+                                      padding: EdgeInsets.all(Spacing.sm),
+                                      child: SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
+                                    )
+                                    : TextButton.icon(
+                                      onPressed: _fillIn,
+                                      icon: const Icon(
+                                        Icons.auto_awesome_rounded,
+                                        size: 18,
+                                      ),
+                                      label: const Text('Fill in'),
+                                    ),
+                          ),
+                        ],
                       ),
-                  ],
-                ),
-              ),
-            if (_repeat == TogetherRepeat.weekly) AppDivider(),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                Spacing.md.w,
-                Spacing.md,
-                Spacing.md.w,
-                0,
-              ),
-              child: Text(
-                'Who it’s for',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ),
-            Padding(
-              padding: Spacing.allMd,
-              child: SegmentedButton<_Who>(
-                showSelectedIcon: false,
-                segments: [
-                  // The couple by their chosen name ("Couples" until then).
-                  ButtonSegment(
-                    value: _Who.both,
-                    label: Text(
-                      coupleName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'What',
+                      hint: 'Give it a name you\'ll both recognise, and a place if it has one.',
+                      children: [
+                        AppTextFormField(
+                          controller: _title,
+                          label: 'Title',
+                          hintText: 'Dinner, a trip, the dentist…',
+                          autofocus: !_editing,
+                          textCapitalization: TextCapitalization.sentences,
+                        ),
+                        AppTextFormField(
+                          controller: _location,
+                          label: 'Where (optional)',
+                          maxLength: 120,
+                        ),
+                      ],
                     ),
-                  ),
-                  const ButtonSegment(value: _Who.me, label: Text('Me')),
-                  ButtonSegment(value: _Who.partner, label: Text(partnerName)),
-                ],
-                selected: {shared ? _who : _Who.me},
-                onSelectionChanged:
-                    shared ? (s) => setState(() => _who = s.first) : null,
-              ),
-            ),
-            if (shared && _who == _Who.me && !_proposing) ...[
-              AppDivider(),
-              InfoRowWidget(
-                title: 'A big day for me',
-                subtitle: '$partnerName will be reminded to wish you luck',
-                icon: Icons.star_outline_rounded,
-                showAvatar: false,
-                showDivider: true,
-                isToggleItem: true,
-                toggleValue: _kind == 'big_day',
-                onToggleChanged:
-                    (v) => setState(() => _kind = v ? 'big_day' : 'event'),
-              ),
-            ],
-            if (widget.item == null && shared && _who != _Who.me) ...[
-              AppDivider(),
-              InfoRowWidget(
-                title: 'Ask $partnerName to pick',
-                subtitle: 'Offer up to three times',
-                icon: Icons.how_to_vote_outlined,
-                showAvatar: false,
-                showDivider: true,
-                isToggleItem: true,
-                toggleValue: _propose,
-                onToggleChanged:
-                    (v) => setState(() {
-                      _propose = v;
-                      if (v) {
-                        _repeat = TogetherRepeat.none;
-                        if (_times.isEmpty) {
-                          _times = [(start: _start, end: _end)];
-                        }
-                      }
-                    }),
-              ),
-              if (_proposing) ...[
-                for (var i = 0; i < _times.length; i++)
-                  InfoRowWidget(
-                    title: _format(_times[i].start),
-                    subtitle: 'Option ${i + 1}',
-                    icon: Icons.schedule_rounded,
-                    showAvatar: false,
-                    showDivider: true,
-                    disableTrailing: true,
-                    onTap: () => _pickTime(i),
-                  ),
-                if (_times.length < 3)
-                  InfoRowWidget(
-                    title: 'Add another time',
-                    subtitle: '',
-                    icon: Icons.add_rounded,
-                    showAvatar: false,
-                    showDivider: true,
-                    disableTrailing: true,
-                    onTap:
-                        () => setState(() {
-                          final last = _times.last;
-                          _times = [
-                            ..._times,
-                            (
-                              start: last.start.add(const Duration(days: 1)),
-                              end: last.end?.add(const Duration(days: 1)),
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'When',
+                      hint:
+                          _proposing
+                              ? 'You\'ll offer the times below for $partnerName to choose from.'
+                              : 'Set when it starts. Turn on All day for a trip or a day off.',
+                      children: [
+                        InfoRowWidget(
+                          title: 'All day',
+                          subtitle: '',
+                          icon: Icons.wb_sunny_outlined,
+                          iconColor: rowIconColor,
+                          padding: rowPadding,
+                          showAvatar: false,
+                          showDivider: true,
+                          isToggleItem: true,
+                          toggleValue: _allDay,
+                          onToggleChanged:
+                              (v) => setState(() {
+                                _allDay = v;
+                                // An evening hour that runs past midnight
+                                // isn't a two-day plan: all day, it's just
+                                // its start day.
+                                final e = _end;
+                                if (v &&
+                                    e != null &&
+                                    e.difference(_start).inHours < 24) {
+                                  _endBeforeAllDay = e;
+                                  _end = null;
+                                } else if (!v &&
+                                    _end == null &&
+                                    _endBeforeAllDay != null) {
+                                  _end = _endBeforeAllDay;
+                                  _endBeforeAllDay = null;
+                                }
+                              }),
+                        ),
+                        if (!_proposing) ...[
+                          InfoRowWidget(
+                            title: _format(_start),
+                            subtitle: 'Starts',
+                            icon: Icons.schedule_rounded,
+                            iconColor: rowIconColor,
+                            padding: rowPadding,
+                            showAvatar: false,
+                            showDivider: true,
+                            disableTrailing: true,
+                            onTap: () => _pick(end: false),
+                          ),
+                          InfoRowWidget(
+                            title: _end == null ? 'Add an end' : _format(_end!),
+                            subtitle: 'Ends',
+                            icon: Icons.schedule_outlined,
+                            iconColor: rowIconColor,
+                            padding: rowPadding,
+                            showAvatar: false,
+                            showDivider: true,
+                            disableTrailing: true,
+                            onTap: () => _pick(end: true),
+                          ),
+                        ],
+                        InfoRowWidget(
+                          title: _repeatLabels[_repeat]!,
+                          subtitle: 'Repeats',
+                          icon: Icons.repeat_rounded,
+                          iconColor: rowIconColor,
+                          padding: rowPadding,
+                          showAvatar: false,
+                          showDivider: true,
+                          disableTrailing: true,
+                          onTap:
+                              _proposing
+                                  ? null
+                                  : () async {
+                                    final r = await _choose(
+                                      'Repeats',
+                                      _repeatLabels,
+                                    );
+                                    if (r != null) {
+                                      setState(() {
+                                        _repeat = r;
+                                        if (r == TogetherRepeat.weekly &&
+                                            _weekdays.isEmpty) {
+                                          _weekdays = {_start.weekday};
+                                        }
+                                      });
+                                    }
+                                  },
+                        ),
+                        if (_repeat == TogetherRepeat.weekly)
+                          Padding(
+                            padding: const EdgeInsets.only(top: Spacing.sm),
+                            child: Wrap(
+                              spacing: Spacing.xs,
+                              runSpacing: Spacing.xs,
+                              children: [
+                                for (var d = 1; d <= 7; d++)
+                                  FilterChip(
+                                    label: Text(_weekdayShort[d - 1]),
+                                    selected: _weekdays.contains(d),
+                                    // The last day stays: a weekly repeat
+                                    // needs one.
+                                    onSelected:
+                                        (on) => setState(() {
+                                          if (on) {
+                                            _weekdays.add(d);
+                                          } else if (_weekdays.length > 1) {
+                                            _weekdays.remove(d);
+                                          }
+                                        }),
+                                  ),
+                              ],
                             ),
-                          ];
-                        }),
-                  ),
-              ],
-            ],
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-              child: Text(
-                'Who can see it',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ),
-            Padding(
-              padding: Spacing.allMd,
-              child: SegmentedButton<TogetherVisibility>(
-                showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(
-                    value: TogetherVisibility.shared,
-                    label: Text('Both'),
-                  ),
-                  ButtonSegment(
-                    value: TogetherVisibility.busyOnly,
-                    label: Text('Busy only'),
-                  ),
-                  ButtonSegment(
-                    value: TogetherVisibility.private,
-                    label: Text('Just me'),
-                  ),
-                ],
-                selected: {_visibility},
-                onSelectionChanged:
-                    mine ? (s) => setState(() => _visibility = s.first) : null,
-              ),
-            ),
-            if (shared) ...[
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-                child: Text(
-                  "Who's holding it",
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-              ),
-              Padding(
-                padding: Spacing.allMd,
-                child: SegmentedButton<String>(
-                  key: const Key('owner-picker'),
-                  showSelectedIcon: false,
-                  segments: [
-                    const ButtonSegment(value: 'nobody', label: Text('Nobody')),
-                    const ButtonSegment(value: 'me', label: Text('Me')),
-                    ButtonSegment(value: 'partner', label: Text(partnerName)),
+                          ),
+                      ],
+                    ),
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'Who it’s for',
+                      hint:
+                          widget.item == null && shared && _who != _Who.me
+                              ? 'Choose who it\'s for. Not sure of the time? Ask $partnerName to pick from up to three.'
+                              : 'Choose who it\'s for.',
+                      children: [
+                        label('Who it’s for'),
+                        SegmentedButton<_Who>(
+                          showSelectedIcon: false,
+                          segments: [
+                            // The couple by their chosen name ("Couples"
+                            // until then).
+                            ButtonSegment(
+                              value: _Who.both,
+                              label: Text(
+                                coupleName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const ButtonSegment(
+                              value: _Who.me,
+                              label: Text('Me'),
+                            ),
+                            ButtonSegment(
+                              value: _Who.partner,
+                              label: Text(partnerName),
+                            ),
+                          ],
+                          selected: {shared ? _who : _Who.me},
+                          onSelectionChanged:
+                              shared
+                                  ? (s) => setState(() => _who = s.first)
+                                  : null,
+                        ),
+                        if (shared && _who == _Who.me && !_proposing) ...[
+                          const Gap(Spacing.sm),
+                          InfoRowWidget(
+                            title: 'A big day for me',
+                            subtitle:
+                                '$partnerName will be reminded to wish you luck',
+                            icon: Icons.star_outline_rounded,
+                            iconColor: rowIconColor,
+                            padding: rowPadding,
+                            showAvatar: false,
+                            showDivider: true,
+                            isToggleItem: true,
+                            toggleValue: _kind == 'big_day',
+                            onToggleChanged:
+                                (v) => setState(
+                                  () => _kind = v ? 'big_day' : 'event',
+                                ),
+                          ),
+                        ],
+                        if (widget.item == null &&
+                            shared &&
+                            _who != _Who.me) ...[
+                          const Gap(Spacing.sm),
+                          InfoRowWidget(
+                            title: 'Ask $partnerName to pick',
+                            subtitle: 'Offer up to three times',
+                            icon: Icons.how_to_vote_outlined,
+                            iconColor: rowIconColor,
+                            padding: rowPadding,
+                            showAvatar: false,
+                            showDivider: true,
+                            isToggleItem: true,
+                            toggleValue: _propose,
+                            onToggleChanged:
+                                (v) => setState(() {
+                                  _propose = v;
+                                  if (v) {
+                                    _repeat = TogetherRepeat.none;
+                                    if (_times.isEmpty) {
+                                      _times = [(start: _start, end: _end)];
+                                    }
+                                  }
+                                }),
+                          ),
+                          if (_proposing) ...[
+                            for (var i = 0; i < _times.length; i++)
+                              InfoRowWidget(
+                                title: _format(_times[i].start),
+                                subtitle: 'Option ${i + 1}',
+                                icon: Icons.schedule_rounded,
+                                iconColor: rowIconColor,
+                                padding: rowPadding,
+                                showAvatar: false,
+                                showDivider: true,
+                                disableTrailing: true,
+                                onTap: () => _pickTime(i),
+                              ),
+                            if (_times.length < 3)
+                              InfoRowWidget(
+                                title: 'Add another time',
+                                subtitle: '',
+                                icon: Icons.add_rounded,
+                                iconColor: rowIconColor,
+                                padding: rowPadding,
+                                showAvatar: false,
+                                showDivider: true,
+                                disableTrailing: true,
+                                onTap:
+                                    () => setState(() {
+                                      final last = _times.last;
+                                      _times = [
+                                        ..._times,
+                                        (
+                                          start: last.start.add(
+                                            const Duration(days: 1),
+                                          ),
+                                          end: last.end?.add(
+                                            const Duration(days: 1),
+                                          ),
+                                        ),
+                                      ];
+                                    }),
+                              ),
+                          ],
+                        ],
+                      ],
+                    ),
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'Who can see it',
+                      hint:
+                          shared
+                              ? 'Busy only shows $partnerName you\'re busy, without the details. Whoever holds it makes sure it happens.'
+                              : 'Busy only shows $partnerName you\'re busy, without the details. Just me keeps it to yourself.',
+                      children: [
+                        label('Who can see it'),
+                        SegmentedButton<TogetherVisibility>(
+                          showSelectedIcon: false,
+                          segments: const [
+                            ButtonSegment(
+                              value: TogetherVisibility.shared,
+                              label: Text('Both'),
+                            ),
+                            ButtonSegment(
+                              value: TogetherVisibility.busyOnly,
+                              label: Text('Busy only'),
+                            ),
+                            ButtonSegment(
+                              value: TogetherVisibility.private,
+                              label: Text('Just me'),
+                            ),
+                          ],
+                          selected: {_visibility},
+                          onSelectionChanged:
+                              mine
+                                  ? (s) => setState(() => _visibility = s.first)
+                                  : null,
+                        ),
+                        if (shared) ...[
+                          label("Who's holding it"),
+                          SegmentedButton<String>(
+                            key: const Key('owner-picker'),
+                            showSelectedIcon: false,
+                            segments: [
+                              const ButtonSegment(
+                                value: 'nobody',
+                                label: Text('Nobody'),
+                              ),
+                              const ButtonSegment(
+                                value: 'me',
+                                label: Text('Me'),
+                              ),
+                              ButtonSegment(
+                                value: 'partner',
+                                label: Text(partnerName),
+                              ),
+                            ],
+                            selected: {_holder},
+                            onSelectionChanged:
+                                (s) => setState(() => _holder = s.first),
+                          ),
+                        ],
+                      ],
+                    ),
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'Remind',
+                      hint: 'Get a notification before it starts.',
+                      children: [
+                        InfoRowWidget(
+                          title: _remindChoices[_remind] ?? 'No reminder',
+                          subtitle: 'Remind',
+                          icon: Icons.notifications_none_rounded,
+                          iconColor: rowIconColor,
+                          padding: rowPadding,
+                          showAvatar: false,
+                          showDivider: true,
+                          disableTrailing: true,
+                          onTap: () async {
+                            final picked = await _choose('Remind', {
+                              for (final e in _remindChoices.entries)
+                                (e.key ?? -1): e.value,
+                            });
+                            if (picked != null) {
+                              setState(
+                                () => _remind = picked == -1 ? null : picked,
+                              );
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                    FormSectionCard(
+                      headingBelow: true,
+                      title: 'Note',
+                      hint: 'Add anything that helps, like what to bring.',
+                      children: [
+                        AppTextFormField(
+                          controller: _note,
+                          label: 'Note (optional)',
+                          maxLines: 3,
+                          maxLength: 500,
+                        ),
+                      ],
+                    ),
+                    if (hasActions)
+                      FormSectionCard(
+                        headingBelow: true,
+                        title: 'More',
+                        children: [
+                          if (canLeave)
+                            InfoRowWidget(
+                              title: 'I can’t make it',
+                              subtitle: 'Takes you off it',
+                              icon: Icons.logout_rounded,
+                              iconColor: rowIconColor,
+                              padding: rowPadding,
+                              showAvatar: false,
+                              showDivider: true,
+                              disableTrailing: true,
+                              onTap: _busy ? null : _leave,
+                            ),
+                          if (export != null)
+                            InfoRowWidget(
+                              title: 'Save to my phone’s calendar',
+                              subtitle:
+                                  export.onlyThisTime
+                                      ? 'This time only: your calendar can’t repeat it the same way'
+                                      : 'Opens your calendar app, ready to save',
+                              icon: Icons.event_available_rounded,
+                              iconColor: rowIconColor,
+                              padding: rowPadding,
+                              showAvatar: false,
+                              showDivider: true,
+                              disableTrailing: true,
+                              onTap: () async {
+                                try {
+                                  await ref
+                                      .read(calendarExporterProvider)
+                                      .add(export);
+                                } catch (_) {
+                                  if (context.mounted) {
+                                    context.showErrorSnackbar(
+                                      'Your calendar app could not be opened.',
+                                    );
+                                  }
+                                }
+                              },
+                            ),
+                          if (memorable)
+                            InfoRowWidget(
+                              title: 'Add a memory',
+                              subtitle: 'A line about how it went',
+                              icon: Icons.edit_note_rounded,
+                              iconColor: rowIconColor,
+                              padding: rowPadding,
+                              showAvatar: false,
+                              showDivider: true,
+                              disableTrailing: true,
+                              onTap:
+                                  _busy
+                                      ? null
+                                      : () {
+                                        final navigator = Navigator.of(context);
+                                        final host = navigator.context;
+                                        navigator.pop();
+                                        showAddMemorySheet(
+                                          host,
+                                          eventId: item.id,
+                                          title: item.title,
+                                        );
+                                      },
+                            ),
+                          if (ritualWeek)
+                            InfoRowWidget(
+                              title: 'Skip this week',
+                              subtitle:
+                                  'No problem — it’ll be back the week after',
+                              icon: Icons.redo_rounded,
+                              iconColor: rowIconColor,
+                              padding: rowPadding,
+                              showAvatar: false,
+                              showDivider: true,
+                              disableTrailing: true,
+                              onTap: _busy ? null : _skipWeek,
+                            ),
+                        ],
+                      ),
+                    if (canDelete) ...[
+                      const Gap(Spacing.sm),
+                      // The app's outlined button, in the error colour (as
+                      // the reminder sheet).
+                      AppButton(
+                        key: const ValueKey('event-delete'),
+                        label: 'Delete',
+                        variant: ButtonVariant.outline,
+                        prefixIcon: Icons.delete_outline_rounded,
+                        prefixIconColor: colorScheme.error,
+                        outlineColor: colorScheme.error,
+                        textColor: colorScheme.error,
+                        onPressed: _busy ? null : _delete,
+                      ),
+                    ],
                   ],
-                  selected: {_holder},
-                  onSelectionChanged: (s) => setState(() => _holder = s.first),
                 ),
               ),
-            ],
-            AppDivider(),
-            InfoRowWidget(
-              title: _remindChoices[_remind] ?? 'No reminder',
-              subtitle: 'Remind',
-              icon: Icons.notifications_none_rounded,
-              showAvatar: false,
-              showDivider: true,
-              disableTrailing: true,
-              onTap: () async {
-                final picked = await _choose('Remind', {
-                  for (final e in _remindChoices.entries)
-                    (e.key ?? -1): e.value,
-                });
-                if (picked != null) {
-                  setState(() => _remind = picked == -1 ? null : picked);
-                }
-              },
             ),
-            AppTextFormField(
-              controller: _location,
-              label: 'Where (optional)',
-              maxLength: 120,
-            ),
-            AppTextFormField(
-              controller: _note,
-              label: 'Note (optional)',
-              maxLines: 3,
-              maxLength: 500,
-            ),
-            // One line above the actions; each then carries its own.
-            if (canLeave ||
-                export != null ||
-                memorable ||
-                ritualWeek ||
-                canDelete)
-              AppDivider(),
-            if (canLeave) ...[
-              InfoRowWidget(
-                title: 'Leave event',
-                subtitle: '',
-                icon: Icons.logout_rounded,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap: _busy ? null : _leave,
-              ),
-            ],
-            if (export != null) ...[
-              InfoRowWidget(
-                title: 'Add to my calendar',
-                subtitle:
-                    export.onlyThisTime
-                        ? 'This time only: your calendar can’t repeat it the same way'
-                        : 'Opens your calendar app, ready to save',
-                icon: Icons.event_available_rounded,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap: () async {
-                  try {
-                    await ref.read(calendarExporterProvider).add(export);
-                  } catch (_) {
-                    if (context.mounted) {
-                      context.showErrorSnackbar(
-                        'Your calendar app could not be opened.',
-                      );
-                    }
-                  }
-                },
-              ),
-            ],
-            if (memorable) ...[
-              InfoRowWidget(
-                title: 'Add a memory',
-                subtitle: 'A line about how it went',
-                icon: Icons.edit_note_rounded,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap:
-                    _busy
-                        ? null
-                        : () {
-                          final navigator = Navigator.of(context);
-                          final host = navigator.context;
-                          navigator.pop();
-                          showAddMemorySheet(
-                            host,
-                            eventId: item.id,
-                            title: item.title,
-                          );
-                        },
-              ),
-            ],
-            if (ritualWeek) ...[
-              InfoRowWidget(
-                title: 'Skip this week',
-                subtitle: 'No problem — it’ll be back the week after',
-                icon: Icons.redo_rounded,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap: _busy ? null : _skipWeek,
-              ),
-            ],
-            if (canDelete) ...[
-              InfoRowWidget(
-                title: 'Delete event',
-                subtitle: '',
-                icon: Icons.delete_outline_rounded,
-                iconColor: colorScheme.error,
-                showAvatar: false,
-                showDivider: true,
-                disableTrailing: true,
-                onTap: _busy ? null : _delete,
-              ),
-            ],
-            Gap(Spacing.xl),
           ],
         ),
       ),

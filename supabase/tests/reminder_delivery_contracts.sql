@@ -1,5 +1,5 @@
 -- Reminder delivery contracts (2026-10-15): each partner's local morning,
--- same-day and edited reminders, ended couples, family birthdays, and
+-- same-day and edited reminders, ended couples, and
 -- moments kept to their own active relationship.
 BEGIN;
 SET LOCAL TIME ZONE 'UTC';
@@ -162,69 +162,6 @@ BEGIN
     RAISE EXCEPTION 'CONTRACT VIOLATED: reminder job is not every 15 minutes';
   END IF;
 END $$;
-
--- 8. Family birthdays follow the member: renamed, cleared, deleted.
-DO $$
-DECLARE v_member uuid; v_title text; v_n int;
-BEGIN
-  PERFORM pg_temp.as_user('7e300000-0000-0000-0000-0000000000a1');
-  v_member := public.upsert_family_member(NULL, 'Abena', '2019-05-04');
-  PERFORM public.upsert_family_member(v_member, 'Abby', '2019-05-04');
-  SELECT title INTO v_title FROM public.reminders WHERE family_member_id = v_member;
-  IF v_title IS DISTINCT FROM 'Abby''s birthday' THEN RAISE EXCEPTION 'CONTRACT VIOLATED: rename left %', v_title; END IF;
-  PERFORM public.upsert_family_member(v_member, 'Abby', NULL);
-  SELECT count(*) INTO v_n FROM public.reminders WHERE family_member_id = v_member;
-  IF v_n <> 0 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: clearing the birthday kept its reminder'; END IF;
-  PERFORM public.upsert_family_member(v_member, 'Abby', '2019-05-04');
-  DELETE FROM public.couple_family_members WHERE id = v_member;
-  SELECT count(*) INTO v_n FROM public.reminders WHERE title = 'Abby''s birthday';
-  IF v_n <> 0 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: deleting the member kept its birthday reminder'; END IF;
-  PERFORM set_config('request.jwt.claims', '', true);
-END $$;
-
--- 9. A renamed member keeps a reminder title the couple wrote themselves.
-DO $$
-DECLARE v_member uuid; v_title text;
-BEGIN
-  PERFORM pg_temp.as_user('7e300000-0000-0000-0000-0000000000a1');
-  v_member := public.upsert_family_member(NULL, 'Yaw', '2018-01-02');
-  UPDATE public.reminders SET title = 'Yaw turns another year!' WHERE family_member_id = v_member;
-  PERFORM public.upsert_family_member(v_member, 'Yaw K.', '2018-01-02');
-  SELECT title INTO v_title FROM public.reminders WHERE family_member_id = v_member;
-  IF v_title IS DISTINCT FROM 'Yaw turns another year!' THEN RAISE EXCEPTION 'CONTRACT VIOLATED: custom title overwritten: %', v_title; END IF;
-  PERFORM set_config('request.jwt.claims', '', true);
-END $$;
-
--- 9b. Deleting a member takes only their birthday reminder; anything else
---     linked to them stays. Renames go through the app's path only.
-DO $$
-DECLARE v_member uuid; v_n int;
-BEGIN
-  PERFORM pg_temp.as_user('7e300000-0000-0000-0000-0000000000a1');
-  v_member := public.upsert_family_member(NULL, 'Kwame', '2017-03-03');
-  INSERT INTO public.reminders (relationship_id, created_by, reminder_type, title, remind_at, recurrence, family_member_id)
-  VALUES ('7e400000-0000-0000-0000-000000000001', '7e300000-0000-0000-0000-0000000000a1', 'custom', 'Kwame''s school play', '2026-12-01', 'none', v_member);
-  DELETE FROM public.couple_family_members WHERE id = v_member;
-  SELECT count(*) INTO v_n FROM public.reminders WHERE title = 'Kwame''s birthday';
-  IF v_n <> 0 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: the birthday reminder outlived its member'; END IF;
-  SELECT count(*) INTO v_n FROM public.reminders WHERE title = 'Kwame''s school play' AND family_member_id IS NULL;
-  IF v_n <> 1 THEN RAISE EXCEPTION 'CONTRACT VIOLATED: deleting a member took a reminder that wasn''t their birthday'; END IF;
-  PERFORM set_config('request.jwt.claims', '', true);
-END $$;
-
-SET LOCAL ROLE authenticated;
-SELECT pg_temp.as_user('7e300000-0000-0000-0000-0000000000a1');
-DO $$
-DECLARE v_member uuid;
-BEGIN
-  v_member := public.upsert_family_member(NULL, 'Akos', '2016-04-04');
-  BEGIN
-    UPDATE public.couple_family_members SET name = 'Akosua' WHERE id = v_member;
-    RAISE EXCEPTION 'CONTRACT VIOLATED: a member was renamed around the app';
-  EXCEPTION WHEN insufficient_privilege THEN NULL;
-  END;
-END $$;
-RESET ROLE;
 
 -- 10. Moments stay in their own relationship, and none go into an ended one.
 SET LOCAL ROLE authenticated;

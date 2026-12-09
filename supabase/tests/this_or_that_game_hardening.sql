@@ -2,6 +2,21 @@
 
 BEGIN;
 
+-- One open session per couple and game (20261214100200): a fixture that
+-- starts a new game of a type the couple already has open ends the earlier
+-- one first, as no caller (nobody is told), the way the app's create would
+-- find the couple.
+CREATE FUNCTION pg_temp.end_open(p_rel uuid, p_type text) RETURNS void
+LANGUAGE plpgsql AS $end_open$
+DECLARE v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  UPDATE public.game_sessions SET status = 'abandoned', abandoned_at = now()
+   WHERE relationship_id = p_rel AND game_type = p_type
+     AND status IN ('invited', 'active');
+  PERFORM set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+END $end_open$;
+
 DO $$
 DECLARE
   a uuid := '00000000-0000-0000-0000-00000000a701';
@@ -631,43 +646,32 @@ END $$;
 
 -- Invitations and stalled rounds use This or That's shorter lifecycle
 -- windows. A fresh active session must survive the same sweep.
+--
+-- One open session per couple and game (20261214100200): the three
+-- sessions are made one at a time, each after the one before it is no
+-- longer open, and the sweep is run after each (the couple's game from the
+-- blocks above is ended first).
 DO $$
 DECLARE
+  rel uuid := '10000000-0000-0000-0000-00000000a701';
   stale_invite uuid := '20000000-0000-0000-0000-00000000a721';
   stale_active uuid := '20000000-0000-0000-0000-00000000a722';
   fresh_active uuid := '20000000-0000-0000-0000-00000000a723';
   swept integer;
 BEGIN
+  PERFORM pg_temp.end_open(rel, 'this_or_that');
+
   INSERT INTO public.game_sessions(
     id, relationship_id, initiator_id, game_type, tone, status,
     total_rounds, current_round, started_at, created_at
-  ) VALUES
-    (
-      stale_invite,
-      '10000000-0000-0000-0000-00000000a701',
-      '00000000-0000-0000-0000-00000000a701',
-      'this_or_that', 'connecting', 'invited', 10, 0, NULL,
-      now() - interval '49 hours'
-    ),
-    (
-      stale_active,
-      '10000000-0000-0000-0000-00000000a701',
-      '00000000-0000-0000-0000-00000000a701',
-      'this_or_that', 'connecting', 'active', 10, 1,
-      now() - interval '25 hours', now() - interval '25 hours'
-    ),
-    (
-      fresh_active,
-      '10000000-0000-0000-0000-00000000a701',
-      '00000000-0000-0000-0000-00000000a701',
-      'this_or_that', 'connecting', 'active', 10, 1,
-      now(), now()
-    );
-
+  ) VALUES (
+    stale_invite, rel, '00000000-0000-0000-0000-00000000a701',
+    'this_or_that', 'connecting', 'invited', 10, 0, NULL,
+    now() - interval '49 hours'
+  );
   swept := public.expire_stale_session_games();
-
-  IF swept < 2 THEN
-    RAISE EXCEPTION 'stale-session sweep reported only % rows', swept;
+  IF swept < 1 THEN
+    RAISE EXCEPTION 'stale-session sweep reported only % rows (invitation)', swept;
   END IF;
   IF NOT EXISTS (
     SELECT 1 FROM public.game_sessions
@@ -677,6 +681,19 @@ BEGIN
   ) THEN
     RAISE EXCEPTION '49-hour This or That invitation was not expired';
   END IF;
+
+  INSERT INTO public.game_sessions(
+    id, relationship_id, initiator_id, game_type, tone, status,
+    total_rounds, current_round, started_at, created_at
+  ) VALUES (
+    stale_active, rel, '00000000-0000-0000-0000-00000000a701',
+    'this_or_that', 'connecting', 'active', 10, 1,
+    now() - interval '25 hours', now() - interval '25 hours'
+  );
+  swept := public.expire_stale_session_games();
+  IF swept < 1 THEN
+    RAISE EXCEPTION 'stale-session sweep reported only % rows (stalled round)', swept;
+  END IF;
   IF NOT EXISTS (
     SELECT 1 FROM public.game_sessions
     WHERE id = stale_active
@@ -685,6 +702,16 @@ BEGIN
   ) THEN
     RAISE EXCEPTION '25-hour stalled This or That round was not abandoned';
   END IF;
+
+  INSERT INTO public.game_sessions(
+    id, relationship_id, initiator_id, game_type, tone, status,
+    total_rounds, current_round, started_at, created_at
+  ) VALUES (
+    fresh_active, rel, '00000000-0000-0000-0000-00000000a701',
+    'this_or_that', 'connecting', 'active', 10, 1,
+    now(), now()
+  );
+  PERFORM public.expire_stale_session_games();
   IF NOT EXISTS (
     SELECT 1 FROM public.game_sessions
     WHERE id = fresh_active AND status = 'active'

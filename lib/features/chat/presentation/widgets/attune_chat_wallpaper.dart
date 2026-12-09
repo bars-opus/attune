@@ -8,16 +8,27 @@ class AttuneChatWallpaper extends StatefulWidget {
     super.key,
     required this.child,
     this.scrollController,
+    this.showPattern = true,
+    this.patternAsset = standardPatternAsset,
   });
 
-  static const _assetPath =
-      'assets/images/attune_chat_wallpaper_tile_refined.png';
+  /// The everyday tile (ChatPatternKey.standard.asset).
+  static const standardPatternAsset =
+      'assets/images/attune_chat_pattern.png';
   static const _showDarkGradient = true;
   // Restore the background accent independently of the pattern tint/glow.
   static const _showPatternGlow = false;
 
   final Widget child;
   final ScrollController? scrollController;
+
+  /// The drawn pattern over the background; off, a plain background (the
+  /// "Show pattern" chat setting, owner 2026-12-09).
+  final bool showPattern;
+
+  /// The tile drawn: the standard one, or today's day pattern (seasonal
+  /// chat patterns, owner 2026-12-09).
+  final String patternAsset;
 
   @override
   State<AttuneChatWallpaper> createState() => _AttuneChatWallpaperState();
@@ -33,6 +44,10 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
   /// mode never reads it, so scrolling there must not rebuild anything.
   bool _tracksScroll = false;
 
+  /// The tile on screen. A new pattern replaces it only once decoded, so
+  /// the background never goes blank between the two (day patterns).
+  late String _shownAsset = widget.patternAsset;
+
   @override
   void initState() {
     super.initState();
@@ -40,9 +55,20 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
     _syncProgress();
   }
 
+  void _loadPattern(String asset) {
+    precacheImage(AssetImage(asset), context, onError: (_, __) {}).then((_) {
+      if (mounted && widget.patternAsset == asset && _shownAsset != asset) {
+        setState(() => _shownAsset = asset);
+      }
+    });
+  }
+
   @override
   void didUpdateWidget(covariant AttuneChatWallpaper oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.patternAsset != widget.patternAsset) {
+      _loadPattern(widget.patternAsset);
+    }
     if (oldWidget.scrollController != widget.scrollController) {
       oldWidget.scrollController?.removeListener(_onScroll);
       widget.scrollController?.addListener(_onScroll);
@@ -98,7 +124,8 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
     final isDark =
         Theme.of(context).brightness == Brightness.dark &&
         AttuneChatWallpaper._showDarkGradient;
-    final showPatternGlow = isDark && AttuneChatWallpaper._showPatternGlow;
+    final showPatternGlow =
+        isDark && AttuneChatWallpaper._showPatternGlow && widget.showPattern;
     final chatColors = Theme.of(context).chatColors;
     final topLeftAccentOpacity = scrollProgress;
     final bottomRightAccentOpacity = 1 - scrollProgress;
@@ -163,7 +190,7 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
                             ],
                             stops: const [0, 0.46, 1],
                           ).createShader(bounds),
-                      child: const _WallpaperTile(),
+                      child: _WallpaperTile(_shownAsset),
                     ),
                   ),
                 ),
@@ -210,13 +237,14 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
                             ],
                             stops: const [0, 0.46, 1],
                           ).createShader(bounds),
-                      child: const _WallpaperTile(),
+                      child: _WallpaperTile(_shownAsset),
                     ),
                   ),
                 ),
               ),
             ),
           ),
+        if (widget.showPattern)
         ExcludeSemantics(
           child: IgnorePointer(
             child: RepaintBoundary(
@@ -250,7 +278,7 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
                                 ],
                                 stops: const [0, 0.44, 1],
                               ).createShader(bounds),
-                          child: const _WallpaperTile(),
+                          child: _WallpaperTile(_shownAsset),
                         )
                         : ColorFiltered(
                           colorFilter: ColorFilter.mode(
@@ -259,7 +287,7 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
                             ),
                             BlendMode.srcIn,
                           ),
-                          child: const _WallpaperTile(),
+                          child: _WallpaperTile(_shownAsset),
                         ),
               ),
             ),
@@ -303,7 +331,7 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
                             ],
                             stops: const [0, 0.44, 1],
                           ).createShader(bounds),
-                      child: const _WallpaperTile(),
+                      child: _WallpaperTile(_shownAsset),
                     ),
                   ),
                 ),
@@ -369,7 +397,9 @@ class _WallpaperGradientLayer extends StatelessWidget {
 }
 
 class _WallpaperTile extends StatelessWidget {
-  const _WallpaperTile();
+  const _WallpaperTile(this.asset);
+
+  final String asset;
 
   @override
   Widget build(BuildContext context) {
@@ -377,7 +407,7 @@ class _WallpaperTile extends StatelessWidget {
       builder: (context, constraints) => DecoratedBox(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: const AssetImage(AttuneChatWallpaper._assetPath),
+            image: AssetImage(asset),
             // The 1024px artwork occupies 85% of the chat width. Scaling the
             // whole composition tightens gaps along with the existing shapes.
             scale: 1024 / (constraints.maxWidth * 0.85),

@@ -89,6 +89,8 @@ void main() {
           'planning_workspace_r6',
           // Planning workspace Round 7.
           'planning_workspace_r7',
+          // Home & bills v2 (plan 2026-12-08-home-bills).
+          'planning_bills_v2',
           // Journal: never lose writing, and find it again.
           'journal_offline_search',
         }),

@@ -748,13 +748,12 @@ void main() {
     );
     await tester.tap(find.text('Choose a country'));
     await tester.pumpAndSettle();
-    final sheetText =
-        find
-            .descendant(
-              of: find.byType(PhoneCountryPickerSheet),
-              matching: find.byType(RichText),
-            )
-            .first;
+    // The search's own words: the header's first glyph is now its round
+    // close (owner 2026-12-07), an icon, which never scales with text.
+    final sheetText = find.descendant(
+      of: find.byType(PhoneCountryPickerSheet),
+      matching: find.text('Country or code'),
+    );
     expect(renderedScale(tester, sheetText), 2.0);
     expect(tester.takeException(), isNull);
   });

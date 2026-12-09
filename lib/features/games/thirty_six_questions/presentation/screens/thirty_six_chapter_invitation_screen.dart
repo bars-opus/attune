@@ -109,9 +109,15 @@ class _ThirtySixChapterInvitationScreenState
 
   Future<void> _cancel() async {
     final container = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final partner = GameStrings.partnerLabel(
+      ref.read(partnerNameProvider).valueOrNull,
+      sentenceStart: true,
+    );
     final sessionId = widget.sessionId;
-    final cancelled = await _write.run(
-      () => container
+    var wrote = true;
+    final cancelled = await _write.run(() async {
+      wrote = await container
           .read(thirtySixQuestionRepositoryProvider)
           .updateChapterStatus(
             sessionId: sessionId,
@@ -123,11 +129,24 @@ class _ThirtySixChapterInvitationScreenState
             // Only while it is still an invitation: a Cancel that lost the
             // race to the partner's Join changes nothing.
             whileStatus: 'invited',
-          ),
-      control: _Write.cancel,
-    );
+          );
+    }, control: _Write.cancel);
     // Failed: said in place, and nothing is read again.
     if (!cancelled) return;
+    if (!wrote) {
+      // Games review M-3: the partner's Join won. Said plainly, and the
+      // chapter is read again here, so the game in play is what is drawn
+      // (never a return as if the invitation had been cancelled).
+      messenger?.showSnackBar(
+        SnackBar(
+          content: Text(
+            '$partner had already joined. The chapter has started.',
+          ),
+        ),
+      );
+      refreshThirtySixChapter(container, sessionId);
+      return;
+    }
     if (!mounted) {
       refreshThirtySixChapter(container, sessionId);
       return;

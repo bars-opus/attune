@@ -1,12 +1,14 @@
 // lib/core/widgets/cupertino_date_time_sheet.dart
 
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
+import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 /// Shows a bottom-sheet Cupertino wheel picker (date, time, or both) and
-/// auto-saves as the wheel scrolls via [onChanged] — there is no Cancel/Done
-/// bar, matching the pattern this was extracted from
+/// auto-saves as the wheel scrolls via [onChanged]. A Done pill on top puts
+/// it away (owner 2026-12-08: every date wheel has one); the value is
+/// already saved by then. Originally there was no Cancel/Done bar, matching the pattern this was extracted from
 /// (HealingSelfReportSheet's original _pickDate): a single value with an
 /// always-reachable "reopen and change it again" undo has no real cost to
 /// skipping a confirm gesture, and it removes the failure mode where a user
@@ -39,12 +41,22 @@ Future<void> showCupertinoDateTimeSheet({
     return BottomSheetUtils.showDocumentationBottomSheet<void>(
       context: context,
       maxHeight: sheetHeight,
-      widget: CupertinoDatePicker(
-        mode: mode,
-        initialDateTime: initialDateTime,
-        minimumDate: minimumDate,
-        maximumDate: maximumDate,
-        onDateTimeChanged: onChanged,
+      widget: Builder(
+        builder:
+            (sheetContext) => Column(
+              children: [
+                _DoneHeader(sheetContext),
+                Expanded(
+                  child: CupertinoDatePicker(
+                    mode: mode,
+                    initialDateTime: initialDateTime,
+                    minimumDate: minimumDate,
+                    maximumDate: maximumDate,
+                    onDateTimeChanged: onChanged,
+                  ),
+                ),
+              ],
+            ),
       ),
     );
   }
@@ -57,17 +69,37 @@ Future<void> showCupertinoDateTimeSheet({
     builder: (sheetContext) {
       return SafeArea(
         top: false,
-        child: SizedBox(
-          height: 216,
-          child: CupertinoDatePicker(
-            mode: mode,
-            initialDateTime: initialDateTime,
-            minimumDate: minimumDate,
-            maximumDate: maximumDate,
-            onDateTimeChanged: onChanged,
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _DoneHeader(sheetContext),
+            SizedBox(
+              height: 216,
+              child: CupertinoDatePicker(
+                mode: mode,
+                initialDateTime: initialDateTime,
+                minimumDate: minimumDate,
+                maximumDate: maximumDate,
+                onDateTimeChanged: onChanged,
+              ),
+            ),
+          ],
         ),
       );
     },
+  );
+}
+
+/// The wheel's Done pill: it only puts the sheet away (the wheel has saved
+/// as it turned). Given on purpose, so the header shows "Done", not a ✕.
+class _DoneHeader extends StatelessWidget {
+  const _DoneHeader(this.sheetContext);
+
+  final BuildContext sheetContext;
+
+  @override
+  Widget build(BuildContext context) => BottomSheetHeader(
+    title: '',
+    onPressed: () => Navigator.of(sheetContext).pop(),
   );
 }
