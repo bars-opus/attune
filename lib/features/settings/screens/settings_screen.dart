@@ -1,4 +1,5 @@
 // lib/features/settings/screens/settings_screen.dart
+import 'package:attune/features/subscriptions/presentation/plan_screen.dart' show planSetting;
 import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
 import 'package:attune/features/opinions/presentation/providers/opinion_providers.dart'
@@ -225,6 +226,7 @@ class SettingsScreen extends ConsumerWidget {
       journalReminder:
           currentUserId.isEmpty ? null : journalReminderSetting(context, ref),
       howYouUse: currentUserId.isEmpty ? null : howYouUseSetting(context, ref),
+      plan: currentUserId.isEmpty ? null : planSetting(context, ref),
       aboutUs: currentUserId.isEmpty ? null : aboutUsSetting(context, ref),
       birthDate:
           currentUserId.isEmpty ? null : birthDateSetting(context, ref),

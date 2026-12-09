@@ -90,6 +90,22 @@ BEGIN
     RAISE EXCEPTION 'CONTRACT VIOLATED: payer state %', s;
   END IF;
 
+  -- state_names (phase 2): the covered partner learns who covers them and
+  -- the relationship; the payer and the unlinked get no name.
+  s := pg_temp.state_of(B);
+  IF s->>'coverer_name' IS DISTINCT FROM 'A' OR s->>'relationship_id' IS DISTINCT FROM R::text THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: state_names (B) %', s;
+  END IF;
+  s := pg_temp.state_of(A);
+  IF s->>'coverer_name' IS NOT NULL OR s->>'relationship_id' IS DISTINCT FROM R::text
+     OR NOT (s ? 'coverer_name') THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: state_names (A) %', s;
+  END IF;
+  s := pg_temp.state_of(C);
+  IF s->>'relationship_id' IS NOT NULL OR NOT (s ? 'relationship_id') OR s->>'coverer_name' IS NOT NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: state_names (C) %', s;
+  END IF;
+
   -- solo_is_personal
   DELETE FROM public.subscription_entitlements WHERE user_id IN (A, B);
   PERFORM pg_temp.give(A, 'solo', now() - interval '1 day', now() + interval '29 days');

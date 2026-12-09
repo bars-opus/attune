@@ -77,3 +77,7 @@ verify_jwt = false
 # handler.ts checks the Authorization header (REVENUECAT_WEBHOOK_AUTH) first.
 [functions.revenuecat-webhook]
 verify_jwt = false
+
+# Subscriptions phase 2: the signed-in caller re-syncs only themselves.
+[functions.subscription-refresh]
+verify_jwt = true

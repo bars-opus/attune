@@ -1,3 +1,4 @@
+import 'package:attune/features/subscriptions/data/purchases_identity.dart';
 import 'package:attune/features/reflection_journal/presentation/providers/journal_sync.dart' show journalOutboxStarterProvider;
 import 'package:attune/app/feature_flag_refresher.dart';
 import 'dart:async';
@@ -54,6 +55,8 @@ class _AppState extends ConsumerState<App> {
     Future.microtask(() {
       if (!mounted) return;
       ref.read(oneSignalServiceProvider).initialize();
+      // Subscriptions Phase 2: RevenueCat follows the signed-in person.
+      ref.read(purchasesIdentityProvider);
     });
     // Sends what was typed offline for chats that are not open, on resume and
     // when connectivity returns (chat W1a #1).

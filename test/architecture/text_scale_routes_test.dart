@@ -113,6 +113,7 @@ const _audited = {
   'hiddenPeriods',
   'home',
   'howYouUseAttune',
+  'planSettings',
   'imageCaption',
   'imageViewer',
   'invite',

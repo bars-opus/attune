@@ -553,3 +553,6 @@ DROP TABLE pg_temp.harness_stubs;
 
 -- Subscriptions phase 1: RevenueCat sync.
 \i supabase/migrations/20270110100070_subscription_sync_grants.sql
+
+-- Subscriptions phase 2: state names.
+\i supabase/migrations/20270110100110_subscription_state_names_grants.sql

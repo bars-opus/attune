@@ -1,3 +1,4 @@
+import 'package:attune/features/subscriptions/presentation/plan_screen.dart';
 import 'package:attune/features/help/presentation/feedback_screen.dart';
 import 'package:attune/features/help/presentation/help_center_screen.dart';
 import 'package:attune/core/notifications/presentation/screens/notification_settings_screen.dart';
@@ -190,6 +191,8 @@ class RouteNames {
 
   /// Spec 1 W3c (§3.12).
   static const String howYouUseAttune = '/settings/how-you-use-attune';
+  // Subscriptions phase 2: the person's plan.
+  static const String planSettings = '/settings/plan';
 
   /// Spec 1 W6b (§3.15): your age and the one correction.
   static const String birthDateSettings = '/settings/date-of-birth';
@@ -1740,6 +1743,12 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
         path: RouteNames.howYouUseAttune,
         name: 'howYouUseAttune',
         builder: (context, state) => const HowYouUseAttuneScreen(),
+      ),
+      // Subscriptions phase 2: shown from Settings only while subscriptions are on.
+      GoRoute(
+        path: RouteNames.planSettings,
+        name: 'planSettings',
+        builder: (context, state) => const PlanScreen(),
       ),
       // Spec 1 W6b (§3.15): signed-in only.
       GoRoute(

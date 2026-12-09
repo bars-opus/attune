@@ -48,6 +48,18 @@ class Environment {
           ? null
           : String.fromEnvironment('ONESIGNAL_APP_ID');
 
+  /// RevenueCat public SDK keys (Subscriptions Phase 2). Empty ⇒ null: the
+  /// SDK is never configured and plans say they aren't available.
+  static const String? revenueCatIosKey =
+      String.fromEnvironment('REVENUECAT_IOS_KEY') == ''
+          ? null
+          : String.fromEnvironment('REVENUECAT_IOS_KEY');
+
+  static const String? revenueCatAndroidKey =
+      String.fromEnvironment('REVENUECAT_ANDROID_KEY') == ''
+          ? null
+          : String.fromEnvironment('REVENUECAT_ANDROID_KEY');
+
   static const String linkBaseDomain = String.fromEnvironment(
     'LINK_BASE_DOMAIN',
     defaultValue: 'aura-in.app',

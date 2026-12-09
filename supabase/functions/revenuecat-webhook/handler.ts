@@ -6,6 +6,7 @@
 // out-of-order event can only re-sync the truth. Logs carry the event type
 // and counts only: never tokens, receipts, prices or ids.
 import { constantTimeEqual } from "../_shared/attune_auth.ts";
+import { syncFromRevenueCat } from "./sync.ts";
 
 export interface NormalisedEntitlement {
   entitlement: "solo" | "couples";
@@ -116,13 +117,7 @@ export async function handleRevenueCatWebhook(req: Request, deps: WebhookDeps): 
   if (users.length < ids.size) console.log("revenuecat_webhook_skipped_ids", eventType, ids.size - users.length);
 
   try {
-    for (const user of users) {
-      const readStarted = new Date().toISOString();
-      const body = await deps.fetchSubscriber(user);
-      const ms = obj(body)?.request_date_ms;
-      const snapshotAt = typeof ms === "number" && Number.isFinite(ms) ? new Date(ms).toISOString() : readStarted;
-      await deps.syncUser(user, normaliseSubscriber(body, snapshotAt), eventId, snapshotAt);
-    }
+    for (const user of users) await syncFromRevenueCat(user, deps, eventId);
     const fresh = await deps.recordEvent(eventId, eventType, appUserId);
     console.log("revenuecat_webhook_synced", eventType, users.length, fresh ? "new" : "replay");
     return reply({ ok: true });

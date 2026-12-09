@@ -109,6 +109,8 @@ abstract final class TextScalePolicy {
     '/settings',
     '/settings/safety-pin',
     '/settings/how-you-use-attune',
+    // Subscriptions phase 2: large text tested (plan_screen_test).
+    '/settings/plan',
     '/settings/date-of-birth',
     '/settings/report-child-concern',
     '/settings/signed-in-devices',
