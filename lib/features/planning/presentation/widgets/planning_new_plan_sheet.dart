@@ -1,5 +1,6 @@
-// The New plan sheet (owner 2026-12-06): pages that slide across, the
-// sheet's height following each page as it slides.
+// The New plan sheet (owner 2026-12-06), on the app's stepped sheet
+// (owner 2026-12-08: the same look as Log a moment): steps that slide
+// across, the sheet's height moving with each slide.
 //
 //   1. The title, and Use template / Start blank.
 //   2. The template's question (docs/superpowers/specs/
@@ -8,24 +9,21 @@
 //      times a week). Trips: where. Events: when's the day (owner
 //      2026-12-08), after "What are you celebrating?".
 //
-// The header's button says Next until the last page, then Create. Back and
-// Skip sit under the question; Skip makes the plan from the template as it
-// is. The server fills the plan from the answer in the same create call.
-import 'dart:ui' show lerpDouble;
-
-import 'package:attune/app/theme/app_theme.dart';
+// The header's button says Next until the last step, then Create; its
+// back arrow goes a step back. Skip sits under the question and makes the
+// plan from the template as it is. The server fills the plan from the
+// answer in the same create call.
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/dictation/dictation_machine.dart'
     show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
-import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/app_date_range_picker.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
-import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/core/widgets/stepped_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -60,34 +58,22 @@ Future<PlanningNewPlanDraft?> showPlanningNewPlanSheet(
   required String currency,
   bool dateIdeas = false,
   VoidCallback? onBrowseIdeas,
-}) {
-  // Not disposed here: the sheet may still be animating away, attached to
-  // it, when the result arrives. It holds no resources of its own.
-  final sheet = DraggableScrollableController();
-  return BottomSheetUtils.showDocumentationBottomSheet<PlanningNewPlanDraft>(
-    context: context,
-    // Neutral, so the title field stands out against it.
-    backgroundColor: Theme.of(context).colorScheme.neutral,
-    sheetController: sheet,
-    // About the title page; it settles to its exact height on the first
-    // frame.
-    initialChildSize: 0.45,
-    widget: PlanningNewPlanSheet(
-      templateKey: templateKey,
-      currency: currency,
-      sheetController: sheet,
-      dateIdeas: dateIdeas,
-      onBrowseIdeas: onBrowseIdeas,
-    ),
-  );
-}
+}) => showSteppedSheet<PlanningNewPlanDraft>(
+  context,
+  builder:
+      (_) => PlanningNewPlanSheet(
+        templateKey: templateKey,
+        currency: currency,
+        dateIdeas: dateIdeas,
+        onBrowseIdeas: onBrowseIdeas,
+      ),
+);
 
 class PlanningNewPlanSheet extends StatefulWidget {
   const PlanningNewPlanSheet({
     super.key,
     required this.templateKey,
     required this.currency,
-    required this.sheetController,
     this.dateIdeas = false,
     this.onBrowseIdeas,
   });
@@ -104,43 +90,22 @@ class PlanningNewPlanSheet extends StatefulWidget {
   /// The plan's currency: amounts are in it.
   final String currency;
 
-  /// The sheet's height, as a share of its full height.
-  final DraggableScrollableController sheetController;
-
   @override
   State<PlanningNewPlanSheet> createState() => _PlanningNewPlanSheetState();
 }
 
-class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
-    with SingleTickerProviderStateMixin {
+class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
   // A mic in the title (dictation, plan 2026-12-03).
   final _title = DictationTextEditingController(maxCodePoints: 120);
   final _amount = TextEditingController();
   // A goal's "so far" (2026-12-06).
   final _current = TextEditingController();
   final _amountFocus = FocusNode();
-  // One animation moves the page and the sheet's height together, in the
-  // same frame (no lag, no dip as the keyboard goes).
-  late final AnimationController _slide = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 320),
-    value: 1,
-  )..addListener(_onSlide);
-  static const _curve = Curves.easeOutCubic;
-  final _viewport = GlobalKey();
-  final _measures = [GlobalKey(), GlobalKey(), GlobalKey()];
+  final _steps = SteppedSheetController();
   late final PlanningStarterQuestion? _question = planningStarterQuestion(
     widget.templateKey,
   );
 
-  int _page = 0;
-
-  /// The page being left while [_slide] runs.
-  int _from = 0;
-
-  /// The sheet's height (px) when a move starts, and where it ends.
-  double _startHeight = 0;
-  double _endHeight = 0;
   bool _useTemplate = true;
 
   /// Next was tapped with no title (page 1) or nothing chosen (page 2).
@@ -176,7 +141,6 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
     _amount.dispose();
     _current.dispose();
     _amountFocus.dispose();
-    _slide.dispose();
     _wheel.dispose();
     super.dispose();
   }
@@ -198,47 +162,6 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
   /// Events' third page: when's the day.
   bool get _asksWhen => _question is EventQuestion;
 
-  int get _lastPage =>
-      !_asks
-          ? 0
-          : (_question is GoalQuestion || _asksWhere || _asksWhen ? 2 : 1);
-
-  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
-
-  /// Where the pages are: 0, 1 or 2, fractional while one slides in.
-  double get _position =>
-      _from + (_page - _from) * _curve.transform(_slide.value);
-
-  Future<void> _go(int page) async {
-    FocusScope.of(context).unfocus();
-    final sheet = widget.sheetController;
-    final view = _viewportHeight();
-    final to = _contentHeight(page);
-    // From the sheet's height now (the keyboard's share included) straight
-    // to the next page's, which has no keyboard up as it arrives.
-    final canSize = sheet.isAttached && view != null && to != null;
-    if (canSize) {
-      _startHeight = sheet.pixels;
-      _endHeight = sheet.pixels - view + to;
-    }
-    setState(() {
-      _from = canSize ? _page : page;
-      _page = page;
-      _triedChoice = false;
-    });
-    if (_reduceMotion || !canSize) {
-      _slide.value = 1;
-      if (!canSize) _fitSoon();
-    } else {
-      await _slide.forward(from: 0);
-      // Settled: from here the height follows the page (and the keyboard).
-      _fitSoon();
-    }
-    if (mounted && page == 2 && (_kind == 'money' || _kind == 'count')) {
-      _amountFocus.requestFocus();
-    }
-  }
-
   /// The dates when known, and (Trips' last page) where it goes.
   Map<String, dynamic>? _tripAnswer({required bool withPlace}) =>
       planningTripAnswer(
@@ -255,102 +178,66 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
         idea: _useTemplate ? _idea : null,
       ));
 
-  /// The header's Next / Create.
-  void _next() {
-    switch (_page) {
-      case 0:
-        // Any Next (a screen reader's too): the words heard land first.
-        _title.keepDictatedWords(DictationStopReason.submitted);
-        if (_title.text.trim().isEmpty) {
-          setState(() => _triedTitle = true);
-          return;
-        }
-        _asks ? _go(1) : _pop(null);
-      case 1:
-        final q = _question!;
-        switch (q) {
-          case GoalQuestion():
-            if (_kind == null) return setState(() => _triedChoice = true);
-            _go(2);
-          case DatesQuestion():
-            if (_range == null && !_notYet) {
-              return setState(() => _triedChoice = true);
-            }
-            _asksWhere ? _go(2) : _pop(_tripAnswer(withPlace: false));
-          case DateQuestion():
-            if (_date == null) return setState(() => _triedChoice = true);
-            _pop(planningDateAnswer(_date!));
-          case EventQuestion():
-            if (_eventType == null) {
-              return setState(() => _triedChoice = true);
-            }
-            _go(2);
-          case TimesAWeekQuestion():
-            _pop(planningTimesAWeekAnswer(_perWeek));
-          case BudgetQuestion():
-            // An empty budget: made as it is.
-            final v = _amountValue();
-            _pop(v == null ? null : planningBudgetAnswer(v));
-        }
-      default:
-        if (_asksWhere) return _pop(_tripAnswer(withPlace: true));
-        // Not sure of the day yet: made without it.
-        if (_asksWhen) return _pop(planningEventAnswer(_eventType!.key, _date));
-        _pop(
-          planningGoalAnswer(
-            _kind!,
-            _kind == 'habit' ? _perWeek : _amountValue(),
-            current: _amountValue(_current),
-            date: _goalDate,
-          ),
-        );
+  // ---- each step's Next / Create (false: stay on the step) ----
+
+  bool _titleNext() {
+    // Any Next (a screen reader's too): the words heard land first.
+    _title.keepDictatedWords(DictationStopReason.submitted);
+    if (_title.text.trim().isEmpty) {
+      setState(() => _triedTitle = true);
+      return false;
     }
+    if (_asks) return true;
+    _pop(null);
+    return false;
   }
 
-  // ---- the sheet's height follows the page ----
+  bool _questionNext() {
+    bool choose() {
+      setState(() => _triedChoice = true);
+      return false;
+    }
 
-  double? _viewportHeight() {
-    final box = _viewport.currentContext?.findRenderObject() as RenderBox?;
-    return box != null && box.hasSize ? box.size.height : null;
+    switch (_question!) {
+      case GoalQuestion():
+        return _kind == null ? choose() : true;
+      case DatesQuestion():
+        if (_range == null && !_notYet) return choose();
+        if (_asksWhere) return true;
+        _pop(_tripAnswer(withPlace: false));
+      case DateQuestion():
+        if (_date == null) return choose();
+        _pop(planningDateAnswer(_date!));
+      case EventQuestion():
+        return _eventType == null ? choose() : true;
+      case TimesAWeekQuestion():
+        _pop(planningTimesAWeekAnswer(_perWeek));
+      case BudgetQuestion():
+        // An empty budget: made as it is.
+        final v = _amountValue();
+        _pop(v == null ? null : planningBudgetAnswer(v));
+    }
+    return false;
   }
 
-  /// A page's natural height. Every page is laid out (off screen ones
-  /// hidden), so the next page's is known before it moves in.
-  double? _contentHeight(int i) {
-    final box = _measures[i].currentContext?.findRenderObject() as RenderBox?;
-    return box != null && box.hasSize ? box.size.height : null;
-  }
-
-  void _setSheet(double pixels) {
-    final sheet = widget.sheetController;
-    if (!sheet.isAttached || sheet.size <= 0) return;
-    final full = sheet.pixels / sheet.size;
-    // Over the sheet's smallest size, so it never reads as a drag away.
-    final target = (pixels / full).clamp(0.32, 1.0);
-    if ((target - sheet.size).abs() > 0.001) sheet.jumpTo(target);
-  }
-
-  /// Each frame of a move: the height eased with the page.
-  void _onSlide() {
-    if (_from == _page) return;
-    _setSheet(
-      lerpDouble(_startHeight, _endHeight, _curve.transform(_slide.value))!,
-    );
-  }
-
-  void _fitSoon() =>
-      WidgetsBinding.instance.addPostFrameCallback((_) => _fit());
-
-  /// At rest: the sheet as tall as the page shown, plus the keyboard, so the
-  /// page sits above it.
-  void _fit() {
-    final sheet = widget.sheetController;
-    if (!mounted || _slide.isAnimating || !sheet.isAttached) return;
-    final view = _viewportHeight();
-    final content = _contentHeight(_page);
-    if (view == null || content == null) return;
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-    _setSheet(sheet.pixels - view + content + keyboard);
+  /// The third step's Create.
+  bool _lastNext() {
+    if (_asksWhere) {
+      _pop(_tripAnswer(withPlace: true));
+    } else if (_asksWhen) {
+      // Not sure of the day yet: made without it.
+      _pop(planningEventAnswer(_eventType!.key, _date));
+    } else {
+      _pop(
+        planningGoalAnswer(
+          _kind!,
+          _kind == 'habit' ? _perWeek : _amountValue(),
+          current: _amountValue(_current),
+          date: _goalDate,
+        ),
+      );
+    }
+    return false;
   }
 
   // ---- the answer's pieces ----
@@ -416,88 +303,75 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
 
   @override
   Widget build(BuildContext context) {
-    _fitSoon();
-    final pages = [
-      _titlePage(context),
-      if (_asks) _questionPage(context),
-      if (_asks && _hasDetail) _detailPage(context),
-      if (_asks && _asksWhere) _wherePage(context),
-      if (_asks && _asksWhen) _whenPage(context),
+    final q = _question;
+    // Arriving on a step: no "choose one" left from before.
+    void fresh() {
+      if (_triedChoice) setState(() => _triedChoice = false);
+    }
+
+    final steps = <SheetStep>[
+      SheetStep(
+        id: 'title',
+        title: 'New plan',
+        tall: true,
+        onNext: _titleNext,
+        child: _titlePage(context),
+      ),
+      if (_asks)
+        SheetStep(
+          id: 'question',
+          title: q!.prompt,
+          tall: q is BudgetQuestion,
+          onNext: _questionNext,
+          onArrive: fresh,
+          child: _questionPage(context),
+        ),
+      if (_asks && _hasDetail)
+        SheetStep(
+          id: 'detail',
+          title: _detailPrompt,
+          tall: _kind == 'money' || _kind == 'count',
+          onNext: _lastNext,
+          onArrive: fresh,
+          child: _detailPage(context),
+        ),
+      if (_asks && _asksWhere)
+        SheetStep(
+          id: 'where',
+          title: 'Where are you going?',
+          onNext: _lastNext,
+          onArrive: fresh,
+          child: _wherePage(context),
+        ),
+      if (_asks && _asksWhen)
+        SheetStep(
+          id: 'when',
+          title: _eventType?.whenPrompt ?? "When's the day?",
+          onNext: _lastNext,
+          onArrive: fresh,
+          child: _whenPage(context),
+        ),
     ];
-    // The sheet's height is set through its scroll controller, which needs
-    // exactly one scroll view of its own: this one, exactly as tall as the
-    // sheet (the pages scroll on their own).
-    return LayoutBuilder(
-      builder:
-          (context, box) => SingleChildScrollView(
-            child: SizedBox(
-              height: box.maxHeight,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  BottomSheetHeader(
-                    // No title (owner 2026-12-07): the field says it.
-                    title: '',
-                    actionLabel: _page < _lastPage ? 'Next' : 'Create',
-                    onPressed: _next,
-                  ),
-                  Expanded(
-                    child: KeyedSubtree(key: _viewport, child: _pager(pages)),
-                  ),
-                ],
-              ),
-            ),
+    // Goals' detail step comes once a kind is chosen: until then the
+    // question still says Next.
+    final waitsForKind = _asks && q is GoalQuestion && _kind == null;
+    final last = steps.length - 1;
+    return SteppedSheet(
+      controller: _steps,
+      steps: [
+        for (final (i, st) in steps.indexed)
+          SheetStep(
+            id: st.id,
+            title: st.title,
+            tall: st.tall,
+            onNext: st.onNext,
+            onArrive: st.onArrive,
+            actionLabel: i == last && !waitsForKind ? 'Create' : 'Next',
+            child: st.child,
           ),
+      ],
     );
   }
-
-  /// The pages side by side, moved by [_slide]. Every page is laid out so
-  /// its height is known; only the one shown (and the one leaving, during a
-  /// move) is on stage, and only the one shown takes taps, focus and the
-  /// screen reader.
-  Widget _pager(List<Widget> pages) => ClipRect(
-    child: LayoutBuilder(
-      builder:
-          (context, box) => AnimatedBuilder(
-            animation: _slide,
-            builder: (context, _) {
-              final at = _position;
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  for (final (i, p) in pages.indexed)
-                    Offstage(
-                      key: ValueKey('new-plan-page-$i'),
-                      offstage: (i - at).abs() >= 1,
-                      child: Transform.translate(
-                        offset: Offset((i - at) * box.maxWidth, 0),
-                        child: IgnorePointer(
-                          ignoring: i != _page,
-                          child: ExcludeFocus(
-                            excluding: i != _page,
-                            child: ExcludeSemantics(
-                              excluding: i != _page,
-                              child: _pageBox(i, p),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-    ),
-  );
-
-  /// One page: its own scroll, its natural height measured for the sheet,
-  /// clear of the keyboard.
-  Widget _pageBox(int i, Widget content) => SingleChildScrollView(
-    // Not the sheet's own scroll controller (see build).
-    primary: false,
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: KeyedSubtree(key: _measures[i], child: content),
-  );
 
   Widget _titlePage(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
@@ -529,7 +403,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
                 _idea = null;
               }
             }),
-        onFieldSubmitted: (_) => _next(),
+        onFieldSubmitted: (_) => _steps.next(),
       ),
       if (widget.dateIdeas) ..._ideaHelp(context),
       const Gap(Spacing.sm),
@@ -632,7 +506,6 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
     final q = _question!;
     return _questionFrame(
       context,
-      prompt: q.prompt,
       children: switch (q) {
         GoalQuestion() => [
           _choices(scheme, [
@@ -712,19 +585,19 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
     );
   }
 
+  /// Goals' detail step, asked in the header.
+  String get _detailPrompt => switch (_kind) {
+    'money' => 'How much are you saving toward?',
+    'count' => 'What number are you aiming for?',
+    'checklist' => 'When do you want it done?',
+    _ => 'How many times a week?',
+  };
+
   Widget _detailPage(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final money = _kind == 'money';
     return _questionFrame(
       context,
-      prompt: switch (_kind) {
-        'money' => 'How much are you saving toward?',
-        'count' => 'What number are you aiming for?',
-        'checklist' => 'When do you want it done?',
-        _ => 'How many times a week?',
-      },
-      // More room under the question (owner 2026-12-06).
-      promptGap: Spacing.lg,
       children: [
         if (_kind == 'habit')
           _timesAWeek(scheme)
@@ -792,7 +665,6 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
     final scheme = Theme.of(context).colorScheme;
     return _questionFrame(
       context,
-      prompt: 'Where are you going?',
       children: [
         _choices(scheme, [
           (
@@ -818,7 +690,6 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
     final type = _eventType;
     return _questionFrame(
       context,
-      prompt: type?.whenPrompt ?? "When's the day?",
       children: [
         _choices(scheme, [
           (
@@ -881,12 +752,11 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
     if (mounted) setState(() => _goalDate = d);
   }
 
-  /// A question page: the prompt as a heading, the choices, Back and Skip.
+  /// A question step (the question itself is the sheet's title): the
+  /// choices, then Skip.
   Widget _questionFrame(
     BuildContext context, {
-    required String prompt,
     required List<Widget> children,
-    double promptGap = Spacing.md,
   }) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -894,18 +764,6 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Room between Create and the question (owner 2026-12-06).
-        const Gap(Spacing.lg),
-        Semantics(
-          header: true,
-          child: Text(
-            prompt,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        Gap(promptGap),
         ...children,
         if (_triedChoice) ...[
           const Gap(Spacing.sm),
@@ -919,36 +777,22 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
           ),
         ],
         const Gap(Spacing.lg),
-        // Two outlined buttons, side by side (owner 2026-12-06).
-        Row(
-          children: [
-            Expanded(
-              child: AppButton(
-                label: 'Back',
-                variant: ButtonVariant.outline,
-                onPressed: () => _go(_page - 1),
-              ),
-            ),
-            const Gap(Spacing.sm),
-            Expanded(
-              child: AppButton(
-                label: 'Skip',
-                variant: ButtonVariant.outline,
-                // On where they're going, Skip keeps the dates given.
-                // On when's the day, Skip keeps the kind chosen.
-                onPressed:
-                    () => _pop(
-                      _asksWhere && _page == 2
-                          ? _tripAnswer(withPlace: false)
-                          : _asksWhen && _page == 2
-                          ? planningEventAnswer(_eventType!.key, null)
-                          : null,
-                    ),
-              ),
-            ),
-          ],
+        AppButton(
+          label: 'Skip',
+          variant: ButtonVariant.outline,
+          // On where they're going, Skip keeps the dates given.
+          // On when's the day, Skip keeps the kind chosen.
+          onPressed: () {
+            final third = _steps.index == 2;
+            _pop(
+              _asksWhere && third
+                  ? _tripAnswer(withPlace: false)
+                  : _asksWhen && third
+                  ? planningEventAnswer(_eventType!.key, null)
+                  : null,
+            );
+          },
         ),
-        const Gap(Spacing.md),
       ],
     );
   }
@@ -1016,7 +860,7 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet>
       ),
     ],
     textInputAction: TextInputAction.done,
-    onFieldSubmitted: (_) => _next(),
+    onFieldSubmitted: (_) => _steps.next(),
   );
 
   /// 1 to 7, on a wheel.

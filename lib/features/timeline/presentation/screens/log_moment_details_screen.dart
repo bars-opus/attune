@@ -1,7 +1,12 @@
 // lib/features/timeline/presentation/screens/log_moment_details_screen.dart
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/core/widgets/app_choice_card.dart';
-import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/widgets/animated_rolling_counter.dart';
+import 'package:attune/core/ui/readable_color.dart';
+import 'package:attune/core/widgets/form_section_card.dart';
+import 'package:attune/core/widgets/rise_in_list.dart';
+import 'package:attune/core/widgets/stepped_sheet.dart';
 import 'package:attune/core/providers/run_write.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -13,27 +18,29 @@ import 'package:attune/features/timeline/presentation/widgets/calendar_day_indic
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
 
-/// Log a moment in one sheet: the kind of moment is picked at the top,
-/// then the details. With [day], it starts on that date. True once saved.
+/// Log a moment in a stepped sheet (owner 2026-12-08): what kind, what
+/// happened, when, how it felt; the sheet's height moves with each step.
+/// With [day], it starts on that date. True once saved.
 ///
-/// To edit, pass the moment's [eventType], [editEventId] and [initialData].
+/// To edit, pass the moment's [eventType], [editEventId] and [initialData]
+/// (the kind is known, so that step is left out).
 Future<bool?> showMomentSheet(
   BuildContext context, {
   DateTime? day,
   String? eventType,
   String? editEventId,
   Map<String, dynamic>? initialData,
-}) => BottomSheetUtils.showDocumentationBottomSheet<bool>(
-  context: context,
-  backgroundColor: Theme.of(context).colorScheme.neutral,
-  widget: LogMomentDetailsScreen(
-    eventType: eventType,
-    editEventId: editEventId,
-    initialData: initialData ?? (day == null ? null : {'occurred_at': day}),
-    inSheet: true,
-  ),
+}) => showSteppedSheet<bool>(
+  context,
+  builder:
+      (_) => LogMomentDetailsScreen(
+        eventType: eventType,
+        editEventId: editEventId,
+        initialData:
+            initialData ?? (day == null ? null : {'occurred_at': day}),
+        inSheet: true,
+      ),
 );
 
 class LogMomentDetailsScreen extends ConsumerStatefulWidget {
@@ -73,6 +80,14 @@ class _LogMomentDetailsScreenState
 
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
+  final FocusNode _titleFocus = FocusNode();
+  final SteppedSheetController _steps = SteppedSheetController();
+
+  // What's missing, said on the step itself (a snackbar would sit behind
+  // the sheet).
+  String? _titleError;
+  bool _kindMissing = false;
+  int _kindArrivals = 0;
   DateTime _selectedDate = DateTime.now();
   int? _moodScore;
   bool _isSubmitting = false;
@@ -107,6 +122,7 @@ class _LogMomentDetailsScreenState
   void dispose() {
     _titleController.dispose();
     _noteController.dispose();
+    _titleFocus.dispose();
     super.dispose();
   }
 
@@ -129,22 +145,14 @@ class _LogMomentDetailsScreenState
     }
   }
 
+  /// The kind's colour, as the calendar shows it (owner 2026-12-08: one
+  /// colour a kind, everywhere).
   Color _getEventTypeColor() {
-    switch (_type) {
-      case 'milestone':
-        return Theme.of(context).colorScheme.primary;
-      case 'conflict':
-        return Colors.red;
-      case 'highlight':
-        return Colors.amber;
-      case 'first':
-        return Colors.purple;
-      case 'anniversary':
-        return Colors.pink;
-      default:
-        return Theme.of(context).colorScheme.primary;
-    }
+    final scheme = Theme.of(context).colorScheme;
+    final type = _type;
+    return type == null ? scheme.primary : calendarEventTypeColor(type, scheme);
   }
+
 
   /// Only conflicts carry a visibility choice; others stay as they are.
   String? get _visibility =>
@@ -239,7 +247,6 @@ class _LogMomentDetailsScreenState
           note: null,
           remindAt: createdEvent.occurredAt,
           recurrence: 'yearly',
-          familyMemberId: null,
           remindDaysBefore: const [0, 3],
         )),
       );
@@ -278,152 +285,332 @@ class _LogMomentDetailsScreenState
     );
   }
 
+  /// The kind, picked: shown chosen for a beat, then on to what happened.
+  void _pickType(String type) {
+    setState(() {
+      _type = type;
+      _kindMissing = false;
+    });
+    Future.delayed(const Duration(milliseconds: 220), () {
+      if (mounted && _steps.index == 0) _steps.next();
+    });
+  }
+
+  bool _hasTitle() {
+    if (_titleController.text.trim().isNotEmpty) return true;
+    setState(() => _titleError = 'Give it a title.');
+    _titleFocus.requestFocus();
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final eventColor = _getEventTypeColor();
-    final label = textTheme.labelLarge;
+    final editing = widget.editEventId != null;
+    final sheet = SteppedSheet(
+      controller: _steps,
+      accent: _getEventTypeColor(),
+      expand: !widget.inSheet,
+      steps: [
+        if (widget.eventType == null)
+          SheetStep(
+            id: 'kind',
+            title: 'What kind of moment?',
+            // Choosing one moves on by itself: Next only shows once one is
+            // chosen (coming back to change it).
+            showAction: _type != null,
+            onNext: () {
+              if (_type != null) return true;
+              setState(() => _kindMissing = true);
+              return false;
+            },
+            // The kinds rise in again each time the step comes back.
+            onArrive: () => setState(() => _kindArrivals++),
+            child: _kindStep(),
+          ),
+        SheetStep(
+          id: 'what',
+          title: editing ? 'Edit ${_getEventTypeDisplay()}' : 'What happened?',
+          tall: true,
+          onNext: _hasTitle,
+          child: _whatStep(),
+        ),
+        SheetStep(id: 'when', title: 'When was it?', child: _whenStep()),
+        SheetStep(
+          id: 'felt',
+          title: 'How did it feel?',
+          actionLabel: 'Save',
+          onNext: () async {
+            if (!_hasTitle()) return false;
+            await _saveMoment();
+            // Saved, the sheet has closed; not saved, stay here.
+            return false;
+          },
+          child: _feltStep(),
+        ),
+      ],
+    );
+    if (widget.inSheet) return sheet;
+    // On its own route (Pulse's way in): the same steps, filling the page.
+    return Scaffold(body: SafeArea(child: sheet));
+  }
 
-    // Laid out like the app's other sheets (a note's add sheets, the
-    // reminder sheet): the header with Save, fields, rows with dividers.
-    return Scaffold(
-      // On its own route (Pulse's way in) there's only the way back above.
-      appBar: widget.inSheet ? null : CircleAppBar(),
-      body: ListView(
+  /// The kinds as a plain radio list (no card), rising in one after
+  /// another as the survey's answers do.
+  Widget _kindStep() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      RiseInList(
+        key: ValueKey(_kindArrivals),
+        gap: 0,
         children: [
-          BottomSheetHeader(
-            title:
-                widget.editEventId != null
-                    ? 'Edit ${_getEventTypeDisplay()}'
-                    : _getEventTypeDisplay(),
-            actionLabel: 'Save',
-            // Always wired: with no handler the header's button closes the
-            // sheet, which would throw away what was typed.
-            onPressed: _isSubmitting ? () {} : _saveMoment,
-          ),
-          AppDivider(),
-          // The kind, when it's chosen here: a plain radio list, styled
-          // like the app's other radio rows (Together settings).
-          if (widget.eventType == null) ...[
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                Spacing.md.w,
-                Spacing.md,
-                Spacing.md.w,
-                0,
+          for (final type in _types)
+            AppChoiceCard(
+              label: calendarEventTypeLabel(type),
+              labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w500,
               ),
-              child: Text('What kind of moment?', style: label),
+              selected: _type == type,
+              // The calendar's icon for it, in its colour (owner
+              // 2026-12-08).
+              leading: _kindIcon(type),
+              // Roomier cards (owner 2026-12-08): the card's own taller size.
+              large: true,
+              pill: true,
+              onTap: () => _pickType(type),
             ),
-            for (final type in _types)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: Spacing.md.w),
-                child: AppChoiceCard(
-                  label: calendarEventTypeLabel(type),
- labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
- fontSize: 14.sp,
- fontWeight: FontWeight.w500,
- ),
-                  selected: _type == type,
-                  onTap: () => setState(() => _type = type),
-                ),
-              ),
-            AppDivider(),
-          ],
-          AppTextFormField(
-            controller: _titleController,
-            label: 'Title',
-            hintText: _getTitleHint(),
-            maxLength: 80,
-            // The title hint and Save read the field: keep them current.
-            onChanged: (_) => setState(() {}),
-          ),
-          AppTextFormField(
-            controller: _noteController,
-            label: 'Note (optional)',
-            hintText: 'What happened? How did it feel?',
-            maxLines: 3,
-            maxLength: 300,
-          ),
-          Gap(Spacing.md),
-          AppDivider(),
-          InfoRowWidget(
-            key: const Key('momentDateRow'),
-            subtitle: 'Date',
-            title: MyDateFormat.toDate(_selectedDate),
-            icon: Icons.calendar_month,
-            showDivider: true,
-            showAvatar: false,
-            showTrailingArrow: false,
-            disableTrailing: true,
-            onTap: _pickDate,
-          ),
-          if (_type == 'conflict')
-            InfoRowWidget(
-              title: 'Just for me',
-              subtitle:
-                  "Kept off your partner's timeline. It still helps you look back.",
-              icon: Icons.lock_outline_rounded,
-              showAvatar: false,
-              showDivider: true,
-              isToggleItem: true,
-              toggleValue: _private,
-              onToggleChanged: (v) => setState(() => _private = v),
-            ),
-          // How it felt (optional).
-          Padding(
-            padding: Spacing.allMd,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('How did this feel? (optional)', style: label),
-                Row(
-                  children: [
-                    Text('1', style: textTheme.bodySmall),
-                    Expanded(
-                      child: Slider(
-                        value: (_moodScore ?? 5).toDouble(),
-                        min: 1,
-                        max: 10,
-                        divisions: 9,
-                        activeColor: eventColor,
-                        onChanged:
-                            (value) =>
-                                setState(() => _moodScore = value.round()),
-                      ),
-                    ),
-                    Text('10', style: textTheme.bodySmall),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(
-                      child: Text('Difficult', style: textTheme.bodySmall),
-                    ),
-                    Flexible(
-                      child: Text(
-                        'Amazing',
-                        style: textTheme.bodySmall,
-                        textAlign: TextAlign.end,
-                      ),
-                    ),
-                  ],
-                ),
-                if (_moodScore != null)
-                  Padding(
-                    padding: EdgeInsets.only(top: Spacing.xs.h),
-                    child: Text(
-                      'Selected: $_moodScore/10',
-                      style: textTheme.bodySmall?.copyWith(color: eventColor),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Gap(Spacing.xl.h),
         ],
       ),
+      if (_kindMissing)
+        Padding(
+          padding: const EdgeInsets.only(top: Spacing.xs),
+          child: Text(
+            'Choose what kind of moment it is.',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        ),
+    ],
+  );
+
+  Widget _kindIcon(String type) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = calendarEventTypeColor(type, scheme);
+    return Container(
+      key: ValueKey('moment-kind-icon-$type'),
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(
+        calendarEventTypeIcon(type),
+        size: 20,
+        // Darkened just enough to show on its tint (a highlight's yellow).
+        color: readableOn(color, scheme.surface, minimum: 3),
+      ),
+    );
+  }
+
+  Widget _whatStep() {
+    final theme = Theme.of(context);
+    final labelColor = theme.colorScheme.onSurface.withValues(alpha: 0.6);
+    // The fields take the kind's colour when focused (owner 2026-12-08):
+    // the border, the cursor and the selection, darkened to show (3:1).
+    final kind = readableOn(
+      _getEventTypeColor(),
+      theme.colorScheme.neutral,
+      minimum: 3,
+    );
+    return Theme(
+      data: theme.copyWith(
+        colorScheme: theme.colorScheme.copyWith(primary: kind),
+        textSelectionTheme: theme.textSelectionTheme.copyWith(
+          cursorColor: kind,
+          selectionColor: kind.withValues(alpha: 0.3),
+          selectionHandleColor: kind,
+        ),
+      ),
+      child: _whatFields(labelColor),
+    );
+  }
+
+  Widget _whatFields(Color labelColor) {
+    return FormSectionCard(
+      headingBelow: true,
+      title: 'What happened',
+      hint: 'A short title you\'ll both recognise. The note is just for detail.',
+      children: [
+        AppTextFormField(
+          controller: _titleController,
+          focusNode: _titleFocus,
+          label: 'Title',
+          labelColor: labelColor,
+          hintText: _getTitleHint(),
+          errorText: _titleError,
+          onChanged: (_) {
+            if (_titleError != null) setState(() => _titleError = null);
+          },
+          maxLength: 80,
+          textInputAction: TextInputAction.next,
+          textCapitalization: TextCapitalization.sentences,
+        ),
+        AppTextFormField(
+          controller: _noteController,
+          label: 'Note (optional)',
+          labelColor: labelColor,
+          hintText: 'What happened? How did it feel?',
+          maxLines: 4,
+          maxLength: 300,
+          textCapitalization: TextCapitalization.sentences,
+        ),
+      ],
+    );
+  }
+
+  Widget _whenStep() {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FormSectionCard(
+          headingBelow: true,
+          title: 'When',
+          hint: 'The day it happened. It can be years back.',
+          children: [
+            InfoRowWidget(
+              key: const Key('momentDateRow'),
+              subtitle: 'Date',
+              title: MyDateFormat.toDate(_selectedDate),
+              icon: Icons.calendar_month,
+              iconSize: 20.h,
+              iconColor: colorScheme.primary,
+              padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
+              showDivider: true,
+              showAvatar: false,
+              showTrailingArrow: false,
+              disableTrailing: true,
+              onTap: _pickDate,
+            ),
+          ],
+        ),
+        if (_type == 'conflict')
+          FormSectionCard(
+            headingBelow: true,
+            title: 'Who sees it',
+            hint:
+                "Just for me keeps it off your partner's timeline. It still helps you look back.",
+            children: [
+              InfoRowWidget(
+                title: 'Just for me',
+                subtitle: '',
+                icon: Icons.lock_outline_rounded,
+                iconSize: 20.h,
+                iconColor: colorScheme.primary,
+                padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
+                showAvatar: false,
+                showDivider: true,
+                isToggleItem: true,
+                toggleValue: _private,
+                onToggleChanged: (v) => setState(() => _private = v),
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+
+  Widget _feltStep() {
+    final textTheme = Theme.of(context).textTheme;
+    final neutral = Theme.of(context).colorScheme.neutral;
+    // A highlight's yellow, darkened so the slider shows (3:1) and the
+    // score reads (4.5:1) on the sheet.
+    final eventColor = readableOn(_getEventTypeColor(), neutral, minimum: 3);
+    final scoreColor = readableOn(_getEventTypeColor(), neutral);
+    final score = _moodScore;
+    return FormSectionCard(
+      headingBelow: true,
+      title: 'How it felt',
+      hint: 'Optional. Leave it if you\'d rather not say.',
+      children: [
+        // The score, large, rolling as the slider moves.
+        SizedBox(
+          height: 56,
+          child: Center(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              transitionBuilder:
+                  (child, a) => FadeTransition(
+                    opacity: a,
+                    child: ScaleTransition(
+                      scale: Tween(begin: 0.8, end: 1.0).animate(a),
+                      child: child,
+                    ),
+                  ),
+              // Not set, then the number: its digits roll as the slider
+              // moves (the app's rolling counter, owner 2026-12-08).
+              child:
+                  score == null
+                      ? Text(
+                        'Not set',
+                        key: const ValueKey('felt-not-set'),
+                        style: textTheme.titleMedium?.copyWith(
+                          color: textTheme.bodySmall?.color,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      )
+                      : AnimatedRollingCounter(
+                        key: const ValueKey('felt-score'),
+                        count: score,
+                        suffix: '/10',
+                        duration: const Duration(milliseconds: 260),
+                        curve: Curves.easeOutCubic,
+                        style: textTheme.headlineMedium?.copyWith(
+                          color: scoreColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+            ),
+          ),
+        ),
+        SliderTheme(
+          // A larger thumb (owner 2026-12-08): 12 across the radius, from 10.
+          data: SliderTheme.of(context).copyWith(
+            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
+          ),
+          child: Slider(
+          value: (score ?? 5).toDouble(),
+          min: 1,
+          max: 10,
+          divisions: 9,
+          activeColor: eventColor,
+          label: score?.toString(),
+          onChanged: (value) {
+            // A tap at every notch, the app's touch for choosing.
+            if (value.round() != _moodScore) selectionHaptic();
+            setState(() => _moodScore = value.round());
+          },
+        ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
+          child: Row(
+            children: [
+              Expanded(child: Text('Difficult', style: textTheme.bodySmall)),
+              Expanded(
+                child: Text(
+                  'Amazing',
+                  style: textTheme.bodySmall,
+                  textAlign: TextAlign.end,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

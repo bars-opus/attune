@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 
 import 'package:attune/features/planning/domain/planning_event_type.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart'
-    show planningIcon, planningTone;
+    show planningCategoryFill, planningIcon, planningTone;
 import 'package:attune/features/planning/presentation/widgets/date_night_hero.dart'
     show planningDateLook;
 
@@ -65,6 +65,25 @@ String togetherWhoLabel(
     color: color,
     label: name,
   );
+}
+
+/// The colour an item wears: a plan's category colour (as Planning fills
+/// its icons), anything else whose it is. The calendar's dots use it, so
+/// a dot matches its row (owner 2026-12-08).
+Color togetherItemColor(BuildContext context, TogetherItem item, String? me) {
+  final plan =
+      item.kind == TogetherItemKind.planningDate ||
+              item.kind == TogetherItemKind.planningItem
+          ? togetherPlanLook(item)
+          : null;
+  if (plan != null) return planningCategoryFill(context, plan.color);
+  final colorScheme = Theme.of(context).colorScheme;
+  if (item.isMaskedFor(me)) return colorScheme.outline;
+  return switch (me == null ? null : item.whoFor(me)) {
+    TogetherWho.me => colorScheme.tertiary,
+    TogetherWho.partner => colorScheme.secondary,
+    _ => colorScheme.primary,
+  };
 }
 
 /// One thing on the Agenda: what, when and whose, in the app's row style.

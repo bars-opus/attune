@@ -213,7 +213,7 @@ class _TogetherSettingsSheetState
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
-          const BottomSheetHeader(title: 'Together settings'),
+          const BottomSheetHeader(title: 'Calendar preferences'),
           AppDivider(),
           if (prefs == null)
             // Morning summary and big days, while they load.
@@ -283,6 +283,9 @@ class _TogetherSettingsSheetState
             data:
                 (level) => Column(
                   children: [
+                    // Room between the note and the choices (owner
+                    // 2026-12-08).
+                    const Gap(Spacing.md),
                     for (final (value, title) in [
                       (OverlayLevel.off, 'Off'),
                       (OverlayLevel.freeWindows, "Show when we're both free"),

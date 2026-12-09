@@ -41,7 +41,7 @@ VALUES (pg_temp.r2(), pg_temp.a(), pg_temp.c(), 'pending', 'CANARY-R2', now() + 
 
 -- R1's chapter: a game with rounds and answers, a Love map round with a
 -- mirror truth, a 36-question journey with a reflection, Pulse, patterns,
--- timeline, a reminder, a family member, the Ask-2 state, the
+-- timeline, a reminder, the Ask-2 state, the
 -- compatibility card, seen-questions, a mirror score, a penalty.
 SET LOCAL session_replication_role = replica;
 INSERT INTO public.game_sessions (id, relationship_id, initiator_id, game_type, journey_id)
@@ -68,7 +68,6 @@ INSERT INTO public.timeline_events (relationship_id, logged_by, event_type, titl
 VALUES (pg_temp.r1(), pg_temp.a(), 'milestone', 'First trip', CURRENT_DATE);
 INSERT INTO public.reminders (relationship_id, created_by, reminder_type, title, remind_at)
 VALUES (pg_temp.r1(), pg_temp.a(), 'anniversary', 'Our day', now() + interval '10 days');
-INSERT INTO public.couple_family_members (relationship_id, name, created_by) VALUES (pg_temp.r1(), 'Mum', pg_temp.a());
 INSERT INTO public.ask2_state (relationship_id) VALUES (pg_temp.r1());
 INSERT INTO public.attachment_compatibility_cache (relationship_id, type_a, type_b, pairing_name, pairing_description, natural_strength, watch_area)
 VALUES (pg_temp.r1(), 'secure', 'secure', 'x', 'x', 'x', 'x');

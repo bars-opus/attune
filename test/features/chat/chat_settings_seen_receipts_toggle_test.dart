@@ -7,6 +7,7 @@ import 'package:attune/features/chat/presentation/providers/chat_experience_prov
 import 'package:attune/features/chat/presentation/widgets/chat_settings_static_rows.dart';
 import 'package:attune/features/location/data/presence_sampler.dart';
 import 'package:attune/features/location/presentation/providers/presence_providers.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_seasons_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -186,5 +187,41 @@ void main() {
     await t.tap(find.text('End relationship'));
     await t.pumpAndSettle();
     expect(find.text('End your shared space?'), findsOneWidget);
+  });
+
+  // Show pattern (owner 2026-12-09): yours, on this phone; on by default.
+  testWidgets('Show pattern: on by default, off on a tap', (t) async {
+    t.view.physicalSize = const Size(1200, 4000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await _pump(t, _conversation());
+    InfoRowWidget row() => t.widget<InfoRowWidget>(
+      find.byKey(const ValueKey('chat_pattern_toggle')),
+    );
+    expect(row().title, 'Show pattern');
+    expect(row().subtitle, 'Turn off for a plain background');
+    expect(row().toggleValue, isTrue);
+    row().onToggleChanged!(false);
+    await t.pumpAndSettle();
+    expect(row().toggleValue, isFalse);
+  });
+
+  // Seasonal patterns (owner 2026-12-09): a row under Show pattern that
+  // opens the seasons sheet.
+  testWidgets('Seasonal patterns: a row that opens its sheet', (t) async {
+    t.view.physicalSize = const Size(1200, 4000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await _pump(t, _conversation());
+    final row = t.widget<InfoRowWidget>(
+      find.byKey(const ValueKey('chat_seasons_row')),
+    );
+    expect(row.title, 'Seasonal patterns');
+    expect(row.subtitle, 'Your anniversary, and the seasons you celebrate');
+    expect(row.showTrailingArrow, isTrue);
+    expect(row.showDivider, isTrue);
+    row.onTap!();
+    await t.pumpAndSettle();
+    expect(find.byType(ChatSeasonsSheet), findsOneWidget);
   });
 }

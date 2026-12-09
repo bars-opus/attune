@@ -1,12 +1,10 @@
 // lib/features/timeline/presentation/widgets/moment_card.dart
 
-import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
-import 'package:attune/core/providers/run_write.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart';
-import 'package:attune/features/timeline/presentation/screens/log_moment_details_screen.dart';
+import 'package:attune/features/together/presentation/widgets/together_item_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -37,60 +35,25 @@ class _MomentCardState extends ConsumerState<MomentCard> {
 
   bool get _isOwnEvent => widget.event.loggedBy == widget.currentUserId;
 
-  /// Edits in the same sheet a moment is logged in.
+  /// Edits in the same sheet a moment is logged in (shared with the
+  /// calendar's moment rows).
   Future<void> _editMoment() async {
-    final saved = await showMomentSheet(
-      context,
-      eventType: widget.event.eventType,
-      editEventId: widget.event.id,
-      initialData: {
-        'title': widget.event.title,
-        'note': widget.event.note,
-        'occurred_at': widget.event.occurredAt,
-        'mood_score': widget.event.moodScore,
-        'visibility': widget.event.visibility,
-      },
-    );
+    final saved = await editMoment(context, widget.event);
     if (saved == true && mounted) {
       ref.invalidate(timelineEventsProvider(widget.currentMonth));
     }
   }
 
   Future<void> _showDeleteConfirmation() async {
-    final delete = await ConfirmationDialog.show(
-      context: context,
-      type: ConfirmationType.destructive,
-      title: 'Delete this moment?',
-      message: 'This cannot be undone.',
-      confirmText: 'Delete',
+    final deleted = await deleteMoment(
+      context,
+      ref,
+      widget.event.id,
+      onStart: () => setState(() => _isDeleting = true),
     );
-    if (!delete || !mounted) return;
-    setState(() => _isDeleting = true);
-
-                try {
-                  await runWrite(
-                    ref,
-                    deleteTimelineEventProvider(widget.event.id),
-                  );
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Moment deleted')),
-                    );
-                    ref.invalidate(timelineEventsProvider(widget.currentMonth));
-                  }
-                } catch (_) {
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          "Couldn't delete that moment. Please try again.",
-                        ),
-                      ),
-                    );
-                  }
-                } finally {
-                  if (mounted) setState(() => _isDeleting = false);
-                }
+    if (!mounted) return;
+    setState(() => _isDeleting = false);
+    if (deleted) ref.invalidate(timelineEventsProvider(widget.currentMonth));
   }
 
   @override

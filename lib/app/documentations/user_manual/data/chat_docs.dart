@@ -331,6 +331,22 @@ class ChatDocs implements DocumentationModule {
         category: 'Chat',
         order: 9,
       ),
+      FAQModel(
+        id: 'faq_chat_pattern',
+        question: 'Can I have a plain chat background?',
+        answer:
+            'Yes. Open the chat\'s settings and turn off Show pattern. The drawings go and the background colour stays. It\'s your choice on your phone only; your partner\'s chat keeps its own. If your phone has Increase Contrast on, the pattern starts off.',
+        category: 'Chat',
+        order: 10,
+      ),
+      FAQModel(
+        id: 'faq_chat_seasons',
+        question: 'Does the chat pattern change for special days?',
+        answer:
+            'On your anniversary and on milestone days (day 100, day 500, then every 1,000 days) your chat shows a pattern for the day. You can also pick seasons you celebrate in the chat\'s settings, under Seasonal patterns. Those choices are yours alone and stay on your phone. Nothing celebratory shows while your shared space is paused or ended, or while you\'re in a quiet time.',
+        category: 'Chat',
+        order: 11,
+      ),
     ];
   }
 }

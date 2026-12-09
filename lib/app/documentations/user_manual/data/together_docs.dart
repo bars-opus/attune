@@ -92,7 +92,7 @@ class TogetherDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'together_settings',
-      title: 'Together settings',
+      title: 'Calendar preferences',
       subtitle: 'Everything is off until you turn it on',
       icon: Icons.tune_outlined,
       category: 'Together',

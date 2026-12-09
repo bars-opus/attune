@@ -24,7 +24,6 @@ class ReminderModel {
   final DateTime remindAt;
   final String recurrence; // none | weekly | monthly | yearly
   final bool sent;
-  final String? familyMemberId;
   final String? linkedTimelineEventId;
 
   /// When the couple hears: days before the date (0 = on the day), from
@@ -43,7 +42,6 @@ class ReminderModel {
     required this.remindAt,
     required this.recurrence,
     required this.sent,
-    this.familyMemberId,
     this.linkedTimelineEventId,
     this.remindDaysBefore = const [0, 3],
     required this.createdAt,
@@ -61,7 +59,6 @@ class ReminderModel {
       remindAt: _reminderDate(json['remind_at'] as String),
       recurrence: json['recurrence'] as String,
       sent: json['sent'] as bool,
-      familyMemberId: json['family_member_id'] as String?,
       linkedTimelineEventId: json['linked_timeline_event_id'] as String?,
       // Rows (and cached copies) from before the choice existed: as then.
       remindDaysBefore: [
@@ -84,7 +81,6 @@ class ReminderModel {
       'remind_at': reminderDateString(remindAt),
       'recurrence': recurrence,
       'sent': sent,
-      'family_member_id': familyMemberId,
       'linked_timeline_event_id': linkedTimelineEventId,
       'remind_days_before': remindDaysBefore,
       'created_at': createdAt.toIso8601String(),

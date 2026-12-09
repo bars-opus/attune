@@ -8,7 +8,7 @@ import 'package:attune/features/chat/presentation/providers/chat_experience_prov
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class ChatInsightsScreen extends ConsumerStatefulWidget {
+class ChatInsightsScreen extends StatelessWidget {
   const ChatInsightsScreen({
     super.key,
     required this.relationshipId,
@@ -19,10 +19,37 @@ class ChatInsightsScreen extends ConsumerStatefulWidget {
   final String partnerName;
 
   @override
-  ConsumerState<ChatInsightsScreen> createState() => _ChatInsightsScreenState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CircleAppBar(title: Text('$partnerName insights')),
+      body: ChatInsightsView(relationshipId: relationshipId, active: true),
+    );
+  }
 }
 
-class _ChatInsightsScreenState extends ConsumerState<ChatInsightsScreen> {
+/// The insights list on its own: the page above, or the Insights tab in
+/// Chat details (owner 2026-12-09). Unread insights are marked read only
+/// while [active] (the tab actually showing), never just because a tab
+/// view built it.
+class ChatInsightsView extends ConsumerStatefulWidget {
+  const ChatInsightsView({
+    super.key,
+    required this.relationshipId,
+    required this.active,
+    this.inNestedScroll = false,
+  });
+
+  final String relationshipId;
+  final bool active;
+
+  /// Inside Chat details' NestedScrollView: starts below its tab bar.
+  final bool inNestedScroll;
+
+  @override
+  ConsumerState<ChatInsightsView> createState() => _ChatInsightsViewState();
+}
+
+class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
   bool _markedViewed = false;
   ProviderSubscription<AsyncValue<List<ChatInsightItem>>>? _subscription;
 
@@ -31,28 +58,35 @@ class _ChatInsightsScreenState extends ConsumerState<ChatInsightsScreen> {
     super.initState();
     _subscription = ref.listenManual<AsyncValue<List<ChatInsightItem>>>(
       chatInsightsProvider(widget.relationshipId),
-      (_, next) {
-        final insights = next.valueOrNull;
-        if (_markedViewed || insights == null) return;
-        final unreadIds =
-            insights
-                .where((item) => item.isUnread)
-                .map((item) => item.id)
-                .toList();
-        if (unreadIds.isEmpty) return;
-        _markedViewed = true;
-        unawaited(() async {
-          await ref
-              .read(chatContextRepositoryProvider)
-              .markInsightsViewed(unreadIds);
-          ref.invalidate(chatHeaderSnapshotProvider(widget.relationshipId));
-          ref.invalidate(chatInsightsProvider(widget.relationshipId));
-        }());
-      },
+      (_, next) => _markViewed(next.valueOrNull),
+      fireImmediately: true,
     );
   }
 
-@override
+  @override
+  void didUpdateWidget(covariant ChatInsightsView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active && !oldWidget.active) {
+      _markViewed(
+        ref.read(chatInsightsProvider(widget.relationshipId)).valueOrNull,
+      );
+    }
+  }
+
+  void _markViewed(List<ChatInsightItem>? insights) {
+    if (!widget.active || _markedViewed || insights == null) return;
+    final unreadIds =
+        insights.where((item) => item.isUnread).map((item) => item.id).toList();
+    if (unreadIds.isEmpty) return;
+    _markedViewed = true;
+    unawaited(() async {
+      await ref.read(chatContextRepositoryProvider).markInsightsViewed(unreadIds);
+      ref.invalidate(chatHeaderSnapshotProvider(widget.relationshipId));
+      ref.invalidate(chatInsightsProvider(widget.relationshipId));
+    }());
+  }
+
+  @override
   void dispose() {
     _subscription?.close();
     super.dispose();
@@ -64,71 +98,49 @@ class _ChatInsightsScreenState extends ConsumerState<ChatInsightsScreen> {
       chatInsightsProvider(widget.relationshipId),
     );
 
-    return Scaffold(
-      appBar: CircleAppBar(title: Text('${widget.partnerName} insights')),
-      body: insightsAsync.when(
-        data: (insights) {
-          if (insights.isEmpty) {
-            return const Center(
-              child: EmptyStateWidget(
-                type: EmptyStateType.custom,
-                icon: Icons.lightbulb_outline,
-                title: 'No shared-pattern insights are ready yet.',
-                subtitle:
-                    'As more relationship data settles, Attune will surface private reflections here.',
-                compact: false,
-              ),
-            );
-          }
-
-          return ListView.separated(
-            padding: const EdgeInsets.all(16),
-            itemCount: insights.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final insight = insights[index];
-              return CardInkWell(
-      margin: EdgeInsets.zero,
-      enableFeedback: false,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            insight.isUnread
-                                ? Icons.mark_chat_unread_outlined
-                                : Icons.lightbulb_outline,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              _labelForType(insight.type),
-                              style: Theme.of(context).textTheme.titleSmall,
-                            ),
-                          ),
-                          Text(
-                            _formatDate(insight.createdAt),
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        insight.body,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ],
-                  ),
+    Widget filling(Widget child) => SliverFillRemaining(
+      hasScrollBody: false,
+      child: Center(child: child),
     );
-            },
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error:
-            (_, __) => Center(
-              child: ErrorStateWidget(
+
+    return CustomScrollView(
+      slivers: [
+        if (widget.inNestedScroll)
+          SliverOverlapInjector(
+            handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+          ),
+        ...insightsAsync.when(
+          data: (insights) {
+            if (insights.isEmpty) {
+              return [
+                filling(
+                  const EmptyStateWidget(
+                    type: EmptyStateType.custom,
+                    icon: Icons.lightbulb_outline,
+                    title: 'No shared-pattern insights are ready yet.',
+                    subtitle:
+                        'As more relationship data settles, Attune will surface private reflections here.',
+                    compact: false,
+                  ),
+                ),
+              ];
+            }
+            return [
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverList.separated(
+                  itemCount: insights.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) =>
+                      _insightCard(context, insights[index]),
+                ),
+              ),
+            ];
+          },
+          loading: () => [filling(const CircularProgressIndicator())],
+          error: (_, __) => [
+            filling(
+              ErrorStateWidget(
                 title: 'Insights are unavailable right now.',
                 subtitle: 'Please try again shortly.',
                 onPrimaryAction:
@@ -137,6 +149,43 @@ class _ChatInsightsScreenState extends ConsumerState<ChatInsightsScreen> {
                     ),
               ),
             ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _insightCard(BuildContext context, ChatInsightItem insight) {
+    return CardInkWell(
+      margin: EdgeInsets.zero,
+      enableFeedback: false,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                insight.isUnread
+                    ? Icons.mark_chat_unread_outlined
+                    : Icons.lightbulb_outline,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  _labelForType(insight.type),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+              Text(
+                _formatDate(insight.createdAt),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(insight.body, style: Theme.of(context).textTheme.bodyMedium),
+        ],
       ),
     );
   }

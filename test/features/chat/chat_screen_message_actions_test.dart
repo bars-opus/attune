@@ -1123,7 +1123,7 @@ void main() {
     });
 
     testWidgets(
-      'the composer AI button appears and opens exactly one '
+      'Ask Attune in Quick actions opens exactly one '
       'AiSessionSheet (RULING 24 through the real screen)',
       (tester) async {
         final repo = FakeChatRepository(currentUserId: 'user-a');
@@ -1147,16 +1147,19 @@ void main() {
           ],
         );
 
-        final aiButton = find.byIcon(Icons.auto_awesome);
+        // Ask Attune lives in Quick actions now (owner 2026-12-09), not
+        // beside the composer.
+        expect(find.byIcon(Icons.auto_awesome), findsNothing);
+        await tester.tap(find.byTooltip('Quick actions'));
+        await tester.pump(const Duration(milliseconds: 600));
+        final askAttune = find.byKey(const ValueKey('chat-moment-ask_attune'));
         expect(
-          aiButton,
+          askAttune,
           findsOneWidget,
-          reason:
-              'with .assist on, onAiButtonTap is non-null and '
-              'ChatTextField draws the satellite',
+          reason: 'with .assist on, Quick actions offers Ask Attune',
         );
 
-        await tester.tap(aiButton);
+        await tester.tap(askAttune);
         await tester.pumpAndSettle();
         expect(find.byType(AiSessionSheet), findsOneWidget);
 

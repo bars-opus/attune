@@ -6,11 +6,9 @@ import 'package:attune/features/timeline/presentation/widgets/calendar_day_sheet
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:attune/features/auth/providers/auth_provider.dart';
-import 'package:attune/features/stories/data/story_read_repository.dart';
-import 'package:attune/features/stories/presentation/providers/story_providers.dart';
-import 'package:attune/features/together/presentation/together_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../timeline/support/day_sheet_kit.dart';
 
 void main() {
   testWidgets('the day sheet lists a Together event by its title', (t) async {
@@ -24,24 +22,22 @@ void main() {
     );
     await t.pumpWidget(
       ProviderScope(
-        overrides: [togetherMeProvider.overrideWithValue('ama')],
+        overrides: daySheetOverrides([item]),
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
               (_, __) => MaterialApp(
                 home: Scaffold(
                   body: CalendarDaySheet(
-                    relationshipId: null,
+                    relationshipId: daySheetRel,
                     date: DateTime(2026, 11, 6),
-                    events: const [],
-                    reminders: const [],
-                    planningEntries: [item],
                   ),
                 ),
               ),
         ),
       ),
     );
+    await t.pumpAndSettle();
     expect(find.text('Dinner at Buka'), findsOneWidget);
   });
 
@@ -88,28 +84,22 @@ void main() {
     );
     await t.pumpWidget(
       ProviderScope(
-        overrides: [
-          togetherMeProvider.overrideWithValue('ama'),
-          currentUserProvider.overrideWithValue(null),
-          storyReadGatewayProvider.overrideWithValue(_EmptyStoryGateway()),
-        ],
+        overrides: daySheetOverrides([busy]),
         child: ScreenUtilInit(
           designSize: const Size(375, 812),
           builder:
               (_, __) => MaterialApp(
                 home: Scaffold(
                   body: CalendarDaySheet(
-                    relationshipId: 'r1',
+                    relationshipId: daySheetRel,
                     date: DateTime(2026, 11, 6),
-                    events: const [],
-                    reminders: const [],
-                    planningEntries: [busy],
                   ),
                 ),
               ),
         ),
       ),
     );
+    await t.pumpAndSettle();
     // Shown as the Agenda's row, with nothing to open.
     final row = t.widget<InfoRowWidget>(
       find
@@ -118,26 +108,4 @@ void main() {
     );
     expect(row.onTap, isNull);
   });
-}
-
-/// A day with no stories.
-class _EmptyStoryGateway implements StoryReadGateway {
-  @override
-  Future<StoryItemPage> listDayItems({
-    required String relationshipId,
-    required DateTime occurredOn,
-    StoryPageCursor? after,
-    int limit = 50,
-    String? authorId,
-  }) async => const StoryItemPage(items: [], nextCursor: null);
-
-  @override
-  Stream<void> watchChangeSignal({required String relationshipId}) =>
-      const Stream.empty();
-
-  @override
-  void disposeChannel(String relationshipId) {}
-
-  @override
-  noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

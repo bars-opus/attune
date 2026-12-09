@@ -17,16 +17,11 @@ import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/core/widgets/circle_icon_button.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/timeline/presentation/widgets/add_moment_or_reminder_sheet.dart';
-import 'package:attune/features/planning/data/planning_models.dart';
-import 'package:attune/features/planning/presentation/planning_ui.dart';
-import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
-import 'package:attune/features/reminders/data/models/reminder_model.dart';
-import 'package:attune/features/reminders/presentation/screens/add_edit_reminder_screen.dart';
 import 'package:attune/features/together/domain/together_item.dart';
 import 'package:attune/features/together/presentation/together_providers.dart';
-import 'package:attune/features/together/presentation/widgets/couple_event_sheet.dart';
 import 'package:attune/features/stories/data/story_read_repository.dart'
     show StoryDayCount;
 import 'package:attune/features/stories/domain/story_day_rings.dart';
@@ -34,23 +29,25 @@ import 'package:attune/features/stories/domain/story_ring_copy.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:attune/features/stories/presentation/screens/story_reel_screen.dart';
 import 'package:attune/features/stories/presentation/widgets/story_ring.dart';
-import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
-import 'package:attune/features/timeline/presentation/widgets/calendar_day_indicators.dart';
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart'
+    show PlanningRowsCardSkeleton;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:attune/features/timeline/presentation/widgets/upcoming_reminders_section.dart';
-import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
+import 'package:attune/features/together/presentation/widgets/together_item_list.dart';
+import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz_providers;
 
 /// Opens the day sheet for [date].
+/// The day sheet's height, as a share of the screen: the same for every
+/// day, loading or loaded.
+const double kCalendarDaySheetHeightFactor = 0.6;
+
 Future<void> showCalendarDaySheet({
   required BuildContext context,
   required String? relationshipId,
   required DateTime date,
-  required List<TimelineEventModel> events,
-  required List<dynamic> reminders,
-  required List<dynamic> planningEntries,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -60,9 +57,6 @@ Future<void> showCalendarDaySheet({
         (sheetContext) => CalendarDaySheet(
           relationshipId: relationshipId,
           date: date,
-          events: events,
-          reminders: reminders,
-          planningEntries: planningEntries,
           // The day closes first, so what's added shows on the calendar
           // rather than under a sheet that won't update.
           onAdd:
@@ -85,17 +79,11 @@ class CalendarDaySheet extends ConsumerWidget {
     super.key,
     required this.relationshipId,
     required this.date,
-    required this.events,
-    required this.reminders,
-    required this.planningEntries,
     this.onAdd,
   });
 
   final String? relationshipId;
   final DateTime date;
-  final List<TimelineEventModel> events;
-  final List<dynamic> reminders;
-  final List<dynamic> planningEntries;
 
   /// "Add to this day"; hidden when null.
   final VoidCallback? onAdd;
@@ -104,19 +92,42 @@ class CalendarDaySheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-    // Only a day with Together events needs to know who is looking.
-    final me =
-        planningEntries.any((e) => e is TogetherItem)
-            ? ref.watch(togetherMeProvider)
-            : null;
+    final rel = relationshipId;
+    // The day's items, from the same month read the calendar uses (so it's
+    // usually there already), live: one deleted or added here shows.
+    final monthItems =
+        rel == null
+            ? const AsyncValue<List<TogetherItem>>.data([])
+            : ref.watch(
+              togetherRangeProvider((
+                relationshipId: rel,
+                start: DateTime(date.year, date.month, 1),
+                end: DateTime(date.year, date.month + 1, 0),
+              )),
+            );
+    final day = DateTime(date.year, date.month, date.day);
+    final items = withoutLinkedMoments([
+      for (final i in monthItems.valueOrNull ?? const <TogetherItem>[])
+        if (i.day == day) i,
+    ])..sort(
+      (a, b) => (a.startsAt ?? a.day).compareTo(b.startsAt ?? b.day),
+    );
+    final loading = monthItems.valueOrNull == null && !monthItems.hasError;
+    // Until both the day's items and its stories are known, the skeleton;
+    // then everything at once.
+    final settled =
+        !loading && (rel == null || !_dayStoriesLoading(ref, rel, date));
+    // Read from the first frame, so the rings name the partner the moment
+    // the day lands (not "Your partner" first).
+    ref.watch(quiz_providers.partnerNameProvider);
 
     return SafeArea(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(context).size.height * 0.75,
-        ),
+      // One height whatever the day holds (owner 2026-12-08): the sheet
+      // doesn't jump as its stories and items load; a full day scrolls.
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * kCalendarDaySheetHeightFactor,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          padding: const EdgeInsets.only(bottom: 24),
           // Always the full width: while a day's stories are still loading
           // there's only short text here, and the sheet would otherwise
           // shrink around it until the stories arrive.
@@ -126,51 +137,59 @@ class CalendarDaySheet extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        MyDateFormat.toDate(date),
-                        style: textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              MyDateFormat.toDate(date),
+                              style: textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          if (onAdd != null)
+                            // The app's circle button, as in its bars
+                            // (owner 2026-12-09).
+                            CircleIconButton(
+                              icon: Icons.add_rounded,
+                              tooltip: 'Add to this day',
+                              onPressed: onAdd,
+                            ),
+                        ],
                       ),
-                    ),
-                    if (onAdd != null)
-                      IconButton(
-                        icon: const Icon(Icons.add_rounded),
-                        tooltip: 'Add to this day',
-                        onPressed: onAdd,
-                      ),
-                  ],
+                      const SizedBox(height: 16),
+                      if (rel != null && settled)
+                        _StoriesSection(relationshipId: rel, date: date),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 16),
-                if (relationshipId != null)
-                  _StoriesSection(relationshipId: relationshipId!, date: date),
-                if (events.isNotEmpty) ...[
-                  Text('Moments', style: textTheme.labelLarge),
-                  const SizedBox(height: 8),
-                  for (final event in events)
-                    _EventTile(event: event, colorScheme: colorScheme),
-                  const SizedBox(height: 16),
-                ],
-                if (reminders.isNotEmpty || planningEntries.isNotEmpty) ...[
-                  Text('Scheduled', style: textTheme.labelLarge),
-                  const SizedBox(height: 8),
-                  for (final (i, entry)
-                      in [...reminders, ...planningEntries].indexed)
-                    _ScheduledTile(
-                      entry: entry,
-                      relationshipId: relationshipId,
-                      me: me,
-                      last: i == reminders.length + planningEntries.length - 1,
-                    ),
-                ],
-                if (events.isEmpty &&
-                    reminders.isEmpty &&
-                    planningEntries.isEmpty)
+                // The day's plans, reminders and moments as the Agenda
+                // shows them (owner 2026-12-08).
+                if (!settled) const _DaySkeleton(),
+                if (rel != null && settled)
+                  AnimatedKeyedColumn(
+                    children: [
+                      if (items.isNotEmpty)
+                        TogetherItemSection(
+                          key: const ValueKey('day-items'),
+                          title: "What's on",
+                          items: items,
+                          relationshipId: rel,
+                          closeFirst: true,
+                        ),
+                    ],
+                  ),
+                if (items.isEmpty && settled)
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 24,
+                    ),
                     child: Text(
                       'No moments or plans on this day.',
                       style: textTheme.bodyMedium?.copyWith(
@@ -245,27 +264,24 @@ class _StoriesSection extends ConsumerWidget {
     // the counts. The day's items are still read with Wave 5 counts: on a
     // day of 50 stories or fewer they are the fresher read and win over a
     // month cached before a view (storyDayAuthorRings).
-    final countsKnowUnviewed =
-        day.rings.isNotEmpty &&
-        (countsAsync.valueOrNull ?? const <StoryDayCount>[])
-            .where(
-              (c) =>
-                  c.occurredOn.year == date.year &&
-                  c.occurredOn.month == date.month &&
-                  c.occurredOn.day == date.day &&
-                  c.authorId != myId,
-            )
-            .every((c) => c.unviewedCount != null);
-    if (!itemsAsync.hasValue && !itemsAsync.hasError && !countsKnowUnviewed) {
+    final countsKnowUnviewed = _countsKnowUnviewed(
+      day,
+      countsAsync.valueOrNull,
+      date,
+      myId,
+    );
+    if (_storiesStillLoading(
+      day: day,
+      countsAsync: countsAsync,
+      itemsAsync: itemsAsync,
+      countsKnowUnviewed: countsKnowUnviewed,
+    )) {
       return const _StoriesLoading();
     }
 
     if (day.rings.isEmpty) {
       final known = countsAsync.hasValue || itemsAsync.hasValue;
       if (known) return const SizedBox.shrink();
-      if (countsAsync.isLoading || itemsAsync.isLoading) {
-        return const _StoriesLoading();
-      }
       return _StoriesLoadError(
         onRetry: () {
           ref.invalidate(storyDayCountsProvider(monthKey));
@@ -347,30 +363,115 @@ class _AuthorDayRing extends ConsumerWidget {
   }
 }
 
+/// Whether a day's stories are still on their way: nothing to draw yet,
+/// and no failure to say. The section holds its place by it, and the sheet
+/// shows its skeleton by it.
+bool _storiesStillLoading({
+  required ({int total, List<StoryDayAuthorRing> rings}) day,
+  required AsyncValue<List<StoryDayCount>> countsAsync,
+  required AsyncValue<Object?> itemsAsync,
+  required bool countsKnowUnviewed,
+}) {
+  if (!itemsAsync.hasValue && !itemsAsync.hasError && !countsKnowUnviewed) {
+    return true;
+  }
+  return day.rings.isEmpty &&
+      !(countsAsync.hasValue || itemsAsync.hasValue) &&
+      (countsAsync.isLoading || itemsAsync.isLoading);
+}
+
+/// [date]'s stories, read as [_StoriesSection] reads them: still loading?
+bool _dayStoriesLoading(WidgetRef ref, String relationshipId, DateTime date) {
+  final myId = ref.watch(currentUserProvider)?.id;
+  final itemsAsync = ref.watch(
+    storyDayItemsProvider(
+      StoryDayKey(relationshipId: relationshipId, occurredOn: date),
+    ),
+  );
+  final countsAsync = ref.watch(
+    storyDayCountsProvider(
+      StoryDayRangeKey.month(relationshipId: relationshipId, day: date),
+    ),
+  );
+  final day = storyDayAuthorRings(
+    day: date,
+    counts: countsAsync.valueOrNull,
+    items: itemsAsync.valueOrNull,
+    myId: myId,
+  );
+  final countsKnowUnviewed = _countsKnowUnviewed(
+    day,
+    countsAsync.valueOrNull,
+    date,
+    myId,
+  );
+  return _storiesStillLoading(
+    day: day,
+    countsAsync: countsAsync,
+    itemsAsync: itemsAsync,
+    countsKnowUnviewed: countsKnowUnviewed,
+  );
+}
+
+/// The month's counts carry the partner's unviewed count (a Wave 5
+/// server), so the rings can draw right before the day's items land.
+bool _countsKnowUnviewed(
+  ({int total, List<StoryDayAuthorRing> rings}) day,
+  List<StoryDayCount>? counts,
+  DateTime date,
+  String? myId,
+) =>
+    day.rings.isNotEmpty &&
+    (counts ?? const <StoryDayCount>[])
+        .where(
+          (c) =>
+              c.occurredOn.year == date.year &&
+              c.occurredOn.month == date.month &&
+              c.occurredOn.day == date.day &&
+              c.authorId != myId,
+        )
+        .every((c) => c.unviewedCount != null);
+
+/// The whole day on its way (owner 2026-12-08): the app's skeleton in the
+/// shape of the day's card, then the day at once — nothing grows, shrinks
+/// or moves as its parts arrive.
+class _DaySkeleton extends StatelessWidget {
+  const _DaySkeleton();
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Loading this day',
+    child: const ExcludeSemantics(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: Spacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SchimmerSkeletonBar(widthFactor: 0.22),
+            SizedBox(height: Spacing.sm),
+            PlanningRowsCardSkeleton(rows: [0.6, 0.45, 0.7]),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 /// A read in flight: one neutral ring in the place the rings will take.
 class _StoriesLoading extends StatelessWidget {
   const _StoriesLoading();
 
+  // Nothing drawn while the day's stories load (owner 2026-12-08: the grey
+  // circle read as an empty ring), but the rings' space is kept so what's
+  // below doesn't move when they arrive. A screen reader still hears it.
   @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Semantics(
-      label: 'Loading stories',
-      child: ExcludeSemantics(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 20),
-          child: Container(
-            width: kStoryRingOuterDiameter,
-            height: kStoryRingOuterDiameter,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colorScheme.surfaceContainerHighest,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Semantics(
+    label: 'Loading stories',
+    child: const Padding(
+      padding: EdgeInsets.only(bottom: 20),
+      child: SizedBox.square(dimension: kStoryRingOuterDiameter),
+    ),
+  );
 }
 
 /// The day's stories could not be read (04 #5): say so, offer Retry.
@@ -411,167 +512,6 @@ class _StoriesLoadError extends StatelessWidget {
               style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
               child: const Text('Retry'),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _EventTile extends StatelessWidget {
-  const _EventTile({required this.event, required this.colorScheme});
-
-  final TimelineEventModel event;
-  final ColorScheme colorScheme;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final color = calendarEventTypeColor(event.eventType, colorScheme);
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 20,
-            height: 20,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-            alignment: Alignment.center,
-            child: Icon(
-              calendarEventTypeIcon(event.eventType),
-              size: 12,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(event.title, style: textTheme.bodyMedium),
-                if (event.note != null && event.note!.isNotEmpty)
-                  Text(
-                    event.note!,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ScheduledTile extends ConsumerWidget {
-  const _ScheduledTile({
-    required this.entry,
-    required this.relationshipId,
-    this.me,
-    this.last = false,
-  });
-
-  final Object entry;
-  final String? relationshipId;
-
-  /// The last row: no divider under it.
-  final bool last;
-
-  /// The viewer, so a partner's busy block stays closed.
-  final String? me;
-
-  /// A Planning row opens its plan; a reminder or Together event opens its editor.
-  VoidCallback? _onTap(BuildContext context) => switch (entry) {
-    PlanningCalendarEntry(:final entryId) when relationshipId != null => () {
-      final navigator = Navigator.of(context);
-      navigator.pop(); // close the day sheet first
-      navigator.push(
-        planningRoute(
-          PlanningEntryScreen(
-            relationshipId: relationshipId!,
-            entryId: entryId,
-          ),
-        ),
-      );
-    },
-    TogetherItem item
-        when relationshipId != null &&
-            item.kind == TogetherItemKind.event &&
-            !item.isMaskedFor(me) =>
-      () {
-        final navigator = Navigator.of(context);
-        final host = navigator.context;
-        navigator.pop(); // close the day sheet first
-        showCoupleEventSheet(host, relationshipId: relationshipId!, item: item);
-      },
-    ReminderModel reminder => () {
-      final navigator = Navigator.of(context);
-      final host = navigator.context;
-      navigator.pop(); // close the day sheet first
-      showReminderSheet(host, reminder: reminder);
-    },
-    _ => null,
-  };
-
-  /// The concrete types that reach here — a reminder, a Planning calendar
-  /// entry and a Together event — all carry a real `String title`. They arrive as
-  /// `Object` only because `CalendarStrip` already groups them as
-  /// `List<dynamic>` upstream; matched on type rather than read
-  /// through `dynamic` so a third type added later fails visibly here
-  /// instead of silently rendering a generic label forever.
-  String get _title => switch (entry) {
-    ReminderModel(:final title) => title,
-    PlanningCalendarEntry(:final title) => title,
-    TogetherItem(:final title) => title,
-    _ => 'Scheduled item',
-  };
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    // The same rows as above the calendar and in the Agenda: a reminder as
-    // its Upcoming row (countdown included), a Together event as its row.
-    switch (entry) {
-      case ReminderModel reminder:
-        return ReminderUpcomingRow(
-          reminder: reminder,
-          onTap: _onTap(context),
-          last: last,
-        );
-      case TogetherItem item:
-        return TogetherItemRow(
-          item: item,
-          me: me,
-          partnerName:
-              ref.watch(quiz_providers.partnerNameProvider).valueOrNull ??
-              'Partner',
-          last: last,
-          onTap: _onTap(context),
-        );
-    }
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return InkWell(
-      onTap: _onTap(context),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          children: [
-            Container(
-              width: 12,
-              height: 12,
-              // Upcoming: the calendar's solid primary dot.
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: colorScheme.primary,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(_title, style: textTheme.bodyMedium)),
           ],
         ),
       ),

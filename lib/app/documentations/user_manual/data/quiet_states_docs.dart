@@ -88,7 +88,7 @@ class QuietStatesDocs implements DocumentationModule {
           title: 'A few ready lines',
           numberPrefix: '1',
           content:
-              'In Chat, tap the attach button and choose "Ask for support". Pick what would help — for example "I need to vent. Can you just listen for a bit?" — and it is added to your message for you to edit or send.',
+              'In Chat, tap the heart at the top to open Quick actions and choose "Ask for support". Pick what would help — for example "I need to vent. Can you just listen for a bit?" — and it is added to your message for you to edit or send.',
         ),
       ],
     ),

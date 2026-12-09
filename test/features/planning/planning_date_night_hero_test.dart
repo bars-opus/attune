@@ -6,6 +6,7 @@ import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/planning/domain/planning_idea_icon.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:attune/features/planning/presentation/widgets/date_night_hero.dart';
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -127,6 +128,35 @@ void main() {
     final bar = t.getRect(find.byType(AppBar).first);
     expect(t.getTopLeft(_circle).dy, greaterThan(bar.bottom), reason: 'the circle starts under the bar');
     expect(t.getSize(_circle).width, 80);
+  });
+
+  testWidgets('the bar stays clear as the page scrolls under it', (t) async {
+    await _open(t, _gateway());
+    final list = find.byType(Scrollable).first;
+    await t.drag(list, const Offset(0, -400));
+    await t.pumpAndSettle();
+    expect(t.widget<AppBar>(find.byType(AppBar).first).backgroundColor, Colors.transparent);
+  });
+
+  testWidgets('pulling down at the top: the circle grows with the pull, its '
+      'top in place, and settles back on letting go', (t) async {
+    await _open(t, _gateway());
+    final rest = t.getRect(_circle);
+    final g = await t.startGesture(t.getCenter(find.text('Beach day')) + const Offset(0, 200));
+    await g.moveBy(const Offset(0, kTouchSlop + 1));
+    await g.moveBy(const Offset(0, 40));
+    await t.pump();
+    final some = t.getRect(_circle);
+    expect(some.width, greaterThan(rest.width));
+    await g.moveBy(const Offset(0, 80));
+    await t.pump();
+    final more = t.getRect(_circle);
+    expect(more.width, greaterThan(some.width));
+    expect(more.center.dx, moreOrLessEquals(rest.center.dx, epsilon: 0.5));
+    expect(more.top, moreOrLessEquals(rest.top, epsilon: 0.5), reason: 'never up into the bar');
+    await g.up();
+    await t.pumpAndSettle();
+    expect(t.getRect(_circle), rest);
   });
 
   testWidgets('hearts float up once, then everything rests', (t) async {

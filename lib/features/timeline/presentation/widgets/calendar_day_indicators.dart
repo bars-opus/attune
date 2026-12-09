@@ -19,22 +19,35 @@ import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:attune/features/stories/data/story_read_repository.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:attune/features/stories/presentation/widgets/story_ring.dart';
+import 'package:attune/features/together/domain/together_item.dart';
+import 'package:attune/features/together/presentation/together_providers.dart';
+import 'package:attune/features/together/presentation/widgets/together_item_row.dart'
+    show togetherItemColor;
+import 'package:attune/core/ui/motion/motion_tokens.dart';
+import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Diameter of one story thumbnail avatar in a date cell. Small enough
 /// that two sit side by side inside a ~40dp grid cell under the day
 /// number without overflowing.
-const double kCalendarStoryAvatarDiameter = 14;
+const double kCalendarStoryAvatarDiameter = 16;
 
 /// Diameter of one event avatar. Matches the story avatar so a date with
 /// both reads as one consistent row of circles rather than two scales.
-const double kCalendarEventAvatarDiameter = 14;
+const double kCalendarEventAvatarDiameter = 16;
 
 /// At most this many indicator circles per cell before the rest collapse
 /// into a "+N" tile — two partners' stories plus a couple of events is
 /// already the practical ceiling for a cell this size.
 const int kCalendarMaxIndicators = 3;
+
+/// One plan or event ahead: a dot this wide, one per item (owner
+/// 2026-12-08), in its category's colour, on its own line.
+const double kCalendarUpcomingDotDiameter = 9;
+
+/// At most this many dots; past it the last place says "+N".
+const int kCalendarMaxUpcomingDots = 5;
 
 /// The canonical event-type -> color mapping, shared by the date cells
 /// and the legend below the calendar so the two can never drift.
@@ -103,7 +116,7 @@ class CalendarDayIndicators extends ConsumerWidget {
     required this.date,
     required this.eventTypes,
     this.reminderTypes = const [],
-    required this.hasUpcoming,
+    this.upcoming = const [],
   });
 
   final String? relationshipId;
@@ -117,18 +130,26 @@ class CalendarDayIndicators extends ConsumerWidget {
   /// that ends its row in the Upcoming list; the day sheet lists the rest.
   final List<String?> reminderTypes;
 
-  /// Whether this date carries a Planning task/event or Together plan — the
-  /// "not yet happened" signal with no occasion, drawn as a small solid
-  /// primary dot (no glyph, smaller than a moment's avatar).
-  final bool hasUpcoming;
+  /// This date's plans and events (Together items, or Planning rows the
+  /// feed hasn't got): a dot each, in its category's colour (a Together
+  /// item's, as its row; anything else the primary colour).
+  final List<Object> upcoming;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final storyAuthors = _storyAuthorsFor(ref);
+    final me = upcoming.any((u) => u is TogetherItem)
+        ? ref.watch(togetherMeProvider)
+        : null;
+    final primary = Theme.of(context).colorScheme.primary;
+    final dotColors = [
+      for (final u in upcoming)
+        u is TogetherItem ? togetherItemColor(context, u, me) : primary,
+    ];
 
     final indicators = <Widget>[
       for (final author in storyAuthors.take(kCalendarMaxIndicators))
-        _StoryAvatar(
+        CalendarStoryThumbnail(
           key: ValueKey('cal-story-${author.authorId ?? 'unknown'}'),
           thumbnailKey: author.newestThumbnailKey,
         ),
@@ -137,43 +158,59 @@ class CalendarDayIndicators extends ConsumerWidget {
     final remaining = kCalendarMaxIndicators - indicators.length;
     if (remaining > 0) {
       for (final type in eventTypes.take(remaining)) {
-        indicators.add(_EventAvatar(eventType: type));
+        indicators.add(
+          _EventAvatar(key: ValueKey('cal-event-$type'), eventType: type),
+        );
       }
     }
 
     final hiddenCount =
         (storyAuthors.length + eventTypes.length) - indicators.length;
 
-    if (indicators.isEmpty && reminderTypes.isEmpty && !hasUpcoming) {
+    if (indicators.isEmpty && reminderTypes.isEmpty && dotColors.isEmpty) {
       return const SizedBox.shrink();
     }
 
+    final marks = indicators.isNotEmpty || hiddenCount > 0 ||
+        reminderTypes.isNotEmpty;
     return Padding(
       padding: const EdgeInsets.only(top: 2),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (marks)
+          Row(
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final indicator in indicators)
+          for (final (n, indicator) in indicators.indexed)
             Padding(
+              key: ValueKey(('pop', indicator.key)),
               padding: const EdgeInsets.symmetric(horizontal: 0.5),
-              child: indicator,
+              child: _PopIn(order: n, child: indicator),
             ),
           if (hiddenCount > 0)
             Padding(
+              key: const ValueKey('cal-more'),
               padding: const EdgeInsets.symmetric(horizontal: 0.5),
-              child: _OverflowTile(count: hiddenCount),
+              child: _PopIn(
+                order: indicators.length,
+                child: _OverflowTile(count: hiddenCount),
+              ),
             ),
           if (reminderTypes.isNotEmpty)
             Padding(
+              key: ValueKey('cal-occasion-${reminderTypes.first}'),
               padding: const EdgeInsets.symmetric(horizontal: 0.5),
-              child: _OccasionMark(type: reminderTypes.first),
+              child: _PopIn(
+                order: indicators.length + 1,
+                child: _OccasionMark(type: reminderTypes.first),
+              ),
             ),
-          if (hasUpcoming)
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 0.5),
-              child: _UpcomingRing(),
-            ),
+        ],
+      ),
+          if (marks && dotColors.isNotEmpty) const SizedBox(height: 1),
+          if (dotColors.isNotEmpty) _UpcomingDots(colors: dotColors),
         ],
       ),
     );
@@ -215,10 +252,16 @@ class CalendarDayIndicators extends ConsumerWidget {
 
 /// One author's newest story thumbnail for the day, clipped to a circle
 /// with a thin ring so it reads as story media rather than a plain dot.
-class _StoryAvatar extends ConsumerWidget {
-  const _StoryAvatar({super.key, required this.thumbnailKey});
+/// The calendar's cells use it small; the month list's story rows large.
+class CalendarStoryThumbnail extends ConsumerWidget {
+  const CalendarStoryThumbnail({
+    super.key,
+    required this.thumbnailKey,
+    this.diameter = kCalendarStoryAvatarDiameter,
+  });
 
   final String? thumbnailKey;
+  final double diameter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -231,16 +274,20 @@ class _StoryAvatar extends ConsumerWidget {
             ? null
             : ref.watch(storyMediaSignedUrlProvider(key)).valueOrNull;
     final decodeWidth = storyThumbnailDecodeWidth(
-      kCalendarStoryAvatarDiameter,
+      diameter,
       MediaQuery.maybeDevicePixelRatioOf(context) ?? 3,
     );
 
     return Container(
-      width: kCalendarStoryAvatarDiameter,
-      height: kCalendarStoryAvatarDiameter,
+      width: diameter,
+      height: diameter,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: colorScheme.primary, width: 1.2),
+        // Thicker on a big thumbnail, so the ring still reads.
+        border: Border.all(
+          color: colorScheme.primary,
+          width: diameter > 24 ? 2 : 1.2,
+        ),
       ),
       child: ClipOval(
         child:
@@ -265,7 +312,7 @@ class _StoryAvatar extends ConsumerWidget {
 /// A logged moment: a filled, color-keyed circle carrying the type's own
 /// glyph so the type survives a colorblind reading.
 class _EventAvatar extends StatelessWidget {
-  const _EventAvatar({required this.eventType});
+  const _EventAvatar({super.key, required this.eventType});
 
   final String eventType;
 
@@ -293,7 +340,7 @@ class _EventAvatar extends StatelessWidget {
 
 /// Size of a reminder's occasion icon in a date cell: legible, and no
 /// taller than a moment's avatar.
-const double kCalendarOccasionIconSize = 12;
+const double kCalendarOccasionIconSize = 14;
 
 /// A reminder's occasion — the cake, the champagne glasses… — bare, in its
 /// occasion colour, so it matches its row above the calendar and reads
@@ -314,23 +361,54 @@ class _OccasionMark extends StatelessWidget {
   );
 }
 
-/// "A plan ahead here" — a solid dot in the primary colour, for what has
-/// no occasion of its own (stories keep their outline).
-class _UpcomingRing extends StatelessWidget {
-  const _UpcomingRing();
+/// The day's plans and events ahead: a solid dot each in its colour (so
+/// three plans show three), up to [kCalendarMaxUpcomingDots]; past that the
+/// last place counts the rest.
+class _UpcomingDots extends StatelessWidget {
+  const _UpcomingDots({required this.colors});
+
+  final List<Color> colors;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final over = colors.length > kCalendarMaxUpcomingDots;
+    final shown =
+        over ? colors.take(kCalendarMaxUpcomingDots - 1).toList() : colors;
+    Widget dot(Color c) => Container(
+      width: kCalendarUpcomingDotDiameter,
+      height: kCalendarUpcomingDotDiameter,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: c),
+    );
     return Semantics(
-      label: 'Upcoming',
-      child: Container(
-        width: kCalendarEventAvatarDiameter * 0.55,
-        height: kCalendarEventAvatarDiameter * 0.55,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: colorScheme.primary,
-        ),
+      label: colors.length == 1 ? 'Upcoming' : '${colors.length} upcoming',
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Keyed by place: a new item's dot pops in at the end; the rest
+          // stay put.
+          for (final (n, c) in shown.indexed)
+            Padding(
+              key: ValueKey('cal-dot-$n'),
+              padding: const EdgeInsets.symmetric(horizontal: 0.75),
+              child: _PopIn(order: n, child: dot(c)),
+            ),
+          if (over)
+            Padding(
+              key: const ValueKey('cal-dot-more'),
+              padding: const EdgeInsets.only(left: 1),
+              // The label already says how many; "+3" would repeat it.
+              child: ExcludeSemantics(child: Text(
+                '+${colors.length - shown.length}',
+                style: TextStyle(
+                  fontSize: kCalendarUpcomingDotDiameter,
+                  height: 1,
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              )),
+            ),
+        ],
       ),
     );
   }
@@ -477,6 +555,42 @@ class _LegendEntry extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [swatch, const SizedBox(width: 4), Text(label)],
+    );
+  }
+}
+
+/// A calendar mark arriving (owner 2026-12-08): it grows from nothing with
+/// a little overshoot and fades in, once, when it first appears — [order]
+/// staggers a row so its dots land one after another. A mark already on a
+/// day doesn't replay when the calendar rebuilds. Reduce motion: there at
+/// once.
+class _PopIn extends StatelessWidget {
+  const _PopIn({required this.order, required this.child});
+
+  final int order;
+  final Widget child;
+
+  static const _stagger = Duration(milliseconds: 45);
+
+  @override
+  Widget build(BuildContext context) {
+    if (reduceMotionOf(context)) return child;
+    final delay = _stagger * order;
+    final total = kSettleDuration + delay;
+    final start = delay.inMicroseconds / total.inMicroseconds;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: total,
+      curve: Interval(start, 1),
+      builder:
+          (context, t, child) => Opacity(
+            opacity: t.clamp(0.0, 1.0),
+            child: Transform.scale(
+              scale: kSettleCurve.transform(t.clamp(0.0, 1.0)),
+              child: child,
+            ),
+          ),
+      child: child,
     );
   }
 }

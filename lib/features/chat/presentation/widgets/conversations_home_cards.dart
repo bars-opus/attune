@@ -16,10 +16,49 @@ import 'package:attune/features/together/domain/together_item.dart';
 import 'package:attune/features/together/presentation/open_together_item.dart';
 import 'package:attune/features/together/presentation/together_providers.dart';
 import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
+import 'package:attune/features/appreciation/data/appreciation_service.dart'
+    show appreciationEnabledProvider;
+import 'package:attune/features/appreciation/presentation/appreciation_jar_screen.dart';
+import 'package:attune/core/widgets/schimmer_skeleton.dart';
+import 'package:attune/features/couple_profile/data/couple_profile_service.dart'
+    show AboutUsTarget;
+import 'package:attune/features/couple_profile/presentation/screens/about_us_question_flow.dart'
+    show AboutUsQuestion;
+import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart'
+    show coupleProfileEnabledProvider;
+import 'package:attune/features/couple_profile/presentation/about_us_entry.dart'
+    show openAboutUsQuestion;
+import 'package:attune/features/couple_profile/presentation/couple_profile_providers.dart'
+    show aboutUsTogetherSinceProvider;
+import 'package:attune/features/couple_profile/domain/together_time.dart'
+    show daysTogetherCount;
+import 'package:attune/features/couple_profile/presentation/screens/together_since_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// How many things the Upcoming card lists.
 const conversationsUpcomingShown = 3;
+
+/// The appreciation jar: the "I noticed…" notes kept from the partner.
+class _JarRow extends StatelessWidget {
+  const _JarRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return InfoRowWidget(
+      title: 'Your appreciation jar',
+      subtitle: 'The notes you kept',
+      icon: Icons.inventory_2_outlined,
+      iconColor: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+      subTitleMaxLines: 1,
+      titleMaxLines: 1,
+      showDivider: false,
+      showAvatar: false,
+      showTrailingArrow: true,
+      onTap: () => context.push(AppreciationJarScreen.routeName),
+    );
+  }
+}
 
 /// The two journals, each with its latest: the reflection journal on top,
 /// then (for a couple) the couples journal with the plan last worked on —
@@ -31,6 +70,11 @@ class JournalsCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final relationshipId =
         ref.watch(timeline.currentRelationshipIdProvider).valueOrNull;
+    // Spec 7 (B1): the notes kept from the partner, read again here (owner
+    // 2026-12-08: moved from the Agenda's Good things).
+    final jar =
+        relationshipId != null &&
+        (ref.watch(appreciationEnabledProvider).valueOrNull ?? false);
     return CardInkWell(
       borderRadius: BorderRadiusTokens.floatingNavAll,
       child: Column(
@@ -38,7 +82,8 @@ class JournalsCard extends ConsumerWidget {
           Gap(Spacing.sm.h),
           _ReflectionRow(divider: relationshipId != null),
           if (relationshipId != null)
-            _CouplesJournalRow(relationshipId: relationshipId),
+            _CouplesJournalRow(relationshipId: relationshipId, divider: jar),
+          if (jar) const _JarRow(),
           Gap(Spacing.sm.h),
         ],
       ),
@@ -74,8 +119,9 @@ class _ReflectionRow extends ConsumerWidget {
 }
 
 class _CouplesJournalRow extends ConsumerWidget {
-  const _CouplesJournalRow({required this.relationshipId});
+  const _CouplesJournalRow({required this.relationshipId, this.divider = false});
   final String relationshipId;
+  final bool divider;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -113,7 +159,7 @@ class _CouplesJournalRow extends ConsumerWidget {
       iconColor: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
       subTitleMaxLines: 1,
       titleMaxLines: 1,
-      showDivider: false,
+      showDivider: divider,
       showAvatar: false,
       showTrailingArrow: true,
       trailing:
@@ -145,22 +191,13 @@ class _CouplesJournalRow extends ConsumerWidget {
   }
 }
 
-/// When the couple got together. A placeholder until the app asks for the
-/// real date (it isn't collected yet), so the count still moves a day at a
-/// time.
-// TODO(together-since): replace with the couple's own start date once it
-// is collected.
-final togetherSincePlaceholder = DateTime(2025, 2, 14);
-
-/// Whole days together on [now]'s calendar day (counted in UTC dates, so a
-/// clock change can't skip or repeat one).
+/// Whole days together on [now]'s calendar day, from [since] — About us's
+/// "Together since" (owner 2026-12-08: never a made-up date). Not given
+/// yet: 0. Counted in UTC dates, so a clock change can't skip or repeat a
+/// day; never below 0.
 int daysTogether(DateTime now, {DateTime? since}) {
-  final s = since ?? togetherSincePlaceholder;
-  return DateTime.utc(
-    now.year,
-    now.month,
-    now.day,
-  ).difference(DateTime.utc(s.year, s.month, s.day)).inDays;
+  if (since == null) return 0;
+  return daysTogetherCount(since, now);
 }
 
 /// Together: how many days they've been together (the card opens the
@@ -199,7 +236,26 @@ class TogetherCard extends ConsumerWidget {
         ref.watch(quiz.partnerNameProvider).valueOrNull ?? 'Partner';
     final coupleName =
         ref.watch(coupleNameProvider(relationshipId)).valueOrNull;
-    final days = daysTogether(now);
+    // The couple's own "Together since", from About us (shared by both).
+    final aboutUsOn = ref.watch(coupleProfileEnabledProvider);
+    final profile =
+        aboutUsOn
+            ? ref.watch(aboutUsTogetherSinceProvider(relationshipId))
+            : null;
+    final since = profile?.valueOrNull?.since?.date;
+    // Held in the skeleton until known, so 0 never flashes before the
+    // real count.
+    final countLoading =
+        profile != null && profile.valueOrNull == null && !profile.hasError;
+    final days = daysTogether(now, since: since);
+    // Not given yet: the count asks for it (About us → Together since);
+    // read-only (paused, an ending) or About us off, it opens the calendar
+    // like the rest of the card.
+    final askSince =
+        aboutUsOn &&
+        since == null &&
+        profile?.valueOrNull != null &&
+        !profile!.valueOrNull!.readOnly;
     return CardInkWell(
       borderRadius: BorderRadiusTokens.floatingNavAll,
       // Anywhere but an event row (which opens that event) opens the
@@ -221,11 +277,51 @@ class TogetherCard extends ConsumerWidget {
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: AppDaysCount(
-                      count: days,
-                      top: 'days',
-                      bottom: 'together',
-                    ),
+                    child:
+                        countLoading
+                            ? const SchimmerSkeleton(
+                              width: 96,
+                              height: 36,
+                              raduis: 8,
+                            )
+                            : Semantics(
+                              button: askSince || since != null,
+                              hint:
+                                  askSince
+                                      ? 'Add when you got together'
+                                      : since != null
+                                      ? 'Your time together'
+                                      : null,
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap:
+                                    askSince
+                                        ? () => openAboutUsQuestion(
+                                          context,
+                                          AboutUsTarget.shared(relationshipId),
+                                          AboutUsQuestion.together,
+                                        )
+                                        // Given: the count opens your time
+                                        // together (owner 2026-12-08).
+                                        : since != null
+                                        ? () => Navigator.of(context).push(
+                                          MaterialPageRoute<void>(
+                                            builder:
+                                                (_) => TogetherSinceScreen(
+                                                  relationshipId:
+                                                      relationshipId,
+                                                ),
+                                          ),
+                                        )
+                                        : null,
+                                child: AppDaysCount(
+                                  key: const ValueKey('days-together'),
+                                  count: days,
+                                  top: 'days',
+                                  bottom: 'together',
+                                ),
+                              ),
+                            ),
                   ),
                 ),
                 TextButton(

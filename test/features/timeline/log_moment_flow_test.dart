@@ -45,6 +45,15 @@ GoRouter _router({DateTime? day, required void Function(Object?) onResult}) => G
   ],
 );
 
+
+/// Next through the steps (stepped sheet, owner 2026-12-08) until Save.
+Future<void> _toSave(WidgetTester t) async {
+  for (var i = 0; i < 4 && find.text('Save').evaluate().isEmpty; i++) {
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+  }
+}
+
 void main() {
   testWidgets('logged from a day, the moment starts on that day', (t) async {
     t.view.physicalSize = const Size(1200, 4000);
@@ -63,6 +72,10 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Highlight'));
     await t.pumpAndSettle();
+    await t.enterText(find.byType(TextFormField).first, 'Date night');
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+    expect(find.text('When was it?'), findsOneWidget);
     expect(find.text(MyDateFormat.toDate(day)), findsOneWidget);
   });
 
@@ -133,6 +146,7 @@ void main() {
     await t.pumpAndSettle();
     await t.enterText(find.byType(TextFormField).first, 'Date night');
     await t.pump();
+    await _toSave(t);
     await t.tap(find.text('Save'));
     await t.pumpAndSettle();
     expect(find.byType(LogMomentTypeScreen), findsNothing);

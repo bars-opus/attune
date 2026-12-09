@@ -271,6 +271,8 @@ flutter:
     # Not covered by assets/images/ above: Flutter's directory entries are
     # shallow, so a nested folder needs its own line.
     - assets/images/game_icons/
+    # Seasonal chat patterns (the day tiles; the standard one is above).
+    - assets/images/chat_patterns/
     - assets/geo/
     - assets/config/
     # Spec 1 W7a: the support catalogue, for offline (the server's source).

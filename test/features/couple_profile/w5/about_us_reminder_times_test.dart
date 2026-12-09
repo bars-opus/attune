@@ -50,7 +50,6 @@ class _Repo implements RemindersRepository {
     bool clearNote = false,
     DateTime? remindAt,
     String? recurrence,
-    String? familyMemberId,
     List<int>? remindDaysBefore,
   }) async {
     updates.add({
@@ -61,7 +60,6 @@ class _Repo implements RemindersRepository {
       'clearNote': clearNote,
       'remindAt': remindAt,
       'recurrence': recurrence,
-      'familyMemberId': familyMemberId,
       'remindDaysBefore': remindDaysBefore,
     });
     return _reminder();

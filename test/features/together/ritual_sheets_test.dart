@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz;
@@ -38,6 +40,7 @@ Future<FakeTogetherGateway> _host(
   WidgetTester t,
   Future<void> Function(BuildContext) open, {
   List<Map<String, dynamic>> memories = const [],
+  bool settle = true,
 }) async {
   t.view.physicalSize = const Size(1170, 4200);
   t.view.devicePixelRatio = 3;
@@ -78,36 +81,83 @@ Future<FakeTogetherGateway> _host(
     ),
   );
   await t.tap(find.text('open'));
-  await t.pumpAndSettle();
+  // The waiting sheet's hourglass never stops, so it can't settle.
+  if (settle) {
+    await t.pumpAndSettle();
+  } else {
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+  }
   return g;
 }
 
 void main() {
   testWidgets(
-    'picking Date night proposes it to my partner with its defaults',
+    'Add a ritual opens the editor on Date night; Suggest sends its defaults',
     (t) async {
       final g = await _host(t, (c) => showRitualTemplatesSheet(c, 'r1'));
-      expect(find.text('State of the Union'), findsOneWidget);
-      await t.tap(find.text('Date night'));
-      await t.pumpAndSettle();
-      expect(find.text('Suggest'), findsOneWidget);
-      await t.tap(find.text('Suggest'));
+      // No sheet of kinds first (owner 2026-12-08).
+      expect(find.text('New ritual'), findsOneWidget);
+      expect(find.text('Date night'), findsWidgets);
+      await t.tap(find.text('Send to Kofi'));
       await t.pumpAndSettle();
       final p = _writes(g).single.$2['p_ritual'] as Map;
       expect(
         [
           p['template'],
+          p['title'],
           p['cadence'],
           p['weekday'],
           p['local_time'],
           p['duration_min'],
           p['tz'],
         ],
-        ['date_night', 'weekly', 5, '19:00', 120, 'Africa/Accra'],
+        ['date_night', 'Date night', 'weekly', 5, '19:00', 120, 'Africa/Accra'],
       );
       expect(find.text('Sent to Kofi.'), findsOneWidget);
     },
   );
+
+  testWidgets('the kind is a dropdown; another kind fills in its defaults', (
+    t,
+  ) async {
+    final g = await _host(t, (c) => showRitualTemplatesSheet(c, 'r1'));
+    await t.tap(find.byKey(const ValueKey('ritual-kind')));
+    await t.pumpAndSettle();
+    // Every kind, in the glass menu.
+    for (final k in ritualTemplates) {
+      expect(find.text(k.title), findsWidgets);
+    }
+    await t.tap(find.text('After-bedtime check-in').last);
+    await t.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('ritual-kind')),
+        matching: find.text('After-bedtime check-in'),
+      ),
+      findsOneWidget,
+    );
+    await t.tap(find.text('Send to Kofi'));
+    await t.pumpAndSettle();
+    final p = _writes(g).single.$2['p_ritual'] as Map;
+    expect(
+      [p['template'], p['title'], p['weekday'], p['local_time'], p['duration_min']],
+      ['bedtime_check_in', 'After-bedtime check-in', 3, '21:00', 20],
+    );
+  });
+
+  testWidgets('a name they typed stays when the kind changes', (t) async {
+    final g = await _host(t, (c) => showRitualTemplatesSheet(c, 'r1'));
+    await t.enterText(find.byType(TextFormField).first, 'Pizza Friday');
+    await t.tap(find.byKey(const ValueKey('ritual-kind')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Something of our own').last);
+    await t.pumpAndSettle();
+    await t.tap(find.text('Send to Kofi'));
+    await t.pumpAndSettle();
+    final p = _writes(g).single.$2['p_ritual'] as Map;
+    expect([p['template'], p['title']], ['custom', 'Pizza Friday']);
+  });
 
   testWidgets('skipping a week asks once, with no guilt', (t) async {
     final g = await _host(t, (c) => showRitualSheet(c, 'r1', _ritual));
@@ -172,8 +222,39 @@ void main() {
       'created_by': 'ama',
       'proposed_to': 'kofi',
     });
-    final g = await _host(t, (c) => showSentRitualSheet(c, mine));
+    final g = await _host(
+      t,
+      (c) => showSentRitualSheet(c, mine),
+      settle: false,
+    );
     expect(find.text('Waiting for Kofi'), findsOneWidget);
+    // The hourglass is still turning well after the icon's breaths stop
+    // (owner 2026-12-08).
+    await t.pump(const Duration(seconds: 20));
+    final glass = find.byIcon(Icons.hourglass_empty_rounded);
+    double angle() =>
+        t
+            .widget<Transform>(
+              find.ancestor(of: glass, matching: find.byType(Transform)).first,
+            )
+            .transform
+            .getRotation()
+            .entry(1, 0);
+    // Over one turn's time it tips over at some point.
+    var most = 0.0;
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 200));
+      most = math.max(most, angle().abs());
+    }
+    expect(most, greaterThan(0.5));
+    // Its week at a glance (owner 2026-12-08).
+    final card = find.byKey(const ValueKey('sent-ritual-card'));
+    for (final v in ['Fri', '7:00', '2 hours', 'Every week']) {
+      expect(
+        find.descendant(of: card, matching: find.textContaining(v)),
+        findsOneWidget,
+      );
+    }
     await t.tap(find.text('Withdraw'));
     await t.pumpAndSettle();
     expect(_writes(g).single.$2, {'p_ritual_id': 'rit-4', 'p_status': 'ended'});

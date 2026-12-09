@@ -57,7 +57,6 @@ const _notYetAudited = {
   'starredMessages',
   'chatMessageSearch',
   'ephemeralCamera',
-  'familyMembers',
   'anonymousProfile',
   'opinionEngagement',
   'opinionLoader',

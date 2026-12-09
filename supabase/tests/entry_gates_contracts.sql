@@ -140,8 +140,7 @@ BEGIN
   -- update policy exists.
   FOREACH v_t IN ARRAY ARRAY['opinions', 'opinion_comments', 'opinion_reactions', 'opinion_reposts',
                              'opinion_follows', 'comment_likes', 'forum_reports', 'reminders',
-                             'weekly_checkins', 'quiz_shares', 'timeline_events', 'place_updates',
-                             'couple_family_members'] LOOP
+                             'weekly_checkins', 'quiz_shares', 'timeline_events', 'place_updates'] LOOP
     IF NOT EXISTS (SELECT 1 FROM pg_policies AS p
                     WHERE p.schemaname = 'public' AND p.tablename = v_t
                       AND p.policyname = 'account_ready_insert' AND p.permissive = 'RESTRICTIVE'
@@ -152,7 +151,7 @@ BEGIN
   END LOOP;
   FOREACH v_t IN ARRAY ARRAY['opinions', 'opinion_comments', 'opinion_reactions', 'opinion_reposts',
                              'opinion_follows', 'comment_likes', 'reminders', 'weekly_checkins',
-                             'quiz_shares', 'timeline_events', 'couple_family_members'] LOOP
+                             'quiz_shares', 'timeline_events'] LOOP
     IF NOT EXISTS (SELECT 1 FROM pg_policies AS p
                     WHERE p.schemaname = 'public' AND p.tablename = v_t
                       AND p.policyname = 'account_ready_update' AND p.permissive = 'RESTRICTIVE'
@@ -540,10 +539,11 @@ END $$;
 DO $$
 DECLARE
   v_tables constant text[] := ARRAY[
-    -- the 13 tables 20261127100060 gates
+    -- the tables 20261127100060 gates (less the Family table, dropped
+    -- 20261214103500)
     'opinions', 'opinion_comments', 'opinion_reactions', 'opinion_reposts', 'opinion_follows',
     'comment_likes', 'forum_reports', 'reminders', 'weekly_checkins', 'quiz_shares',
-    'timeline_events', 'place_updates', 'couple_family_members',
+    'timeline_events', 'place_updates',
     -- the rest of Opinions
     'post_polls', 'poll_votes', 'poll_options', 'opinion_tags', 'tag_follows',
     'opinion_saves', 'opinion_hides', 'opinion_mutes'];
@@ -572,7 +572,6 @@ DECLARE
     'public.follow_opinion_author(text)', 'public.repost_opinion(uuid)',
     'public.edit_opinion(uuid,text)', 'public.edit_opinion_comment(uuid,text)',
     'public.cast_poll_vote(uuid)', 'public.attach_opinion_tags(uuid,text[])',
-    'public.upsert_family_member(uuid,text,date)',
     'public.post_place_update(uuid,text,text,numeric,numeric,text,text)',
     'public.add_event_memory(uuid,text)', 'public.share_a_win(uuid,text,text,date)',
     'public.increment_opinion_like_count(uuid)', 'public.increment_opinion_dislike_count(uuid)',
@@ -674,7 +673,6 @@ DO $$
 DECLARE
   v_msg text;
   v_n text;
-  v_member uuid;
   v_op uuid := gen_random_uuid();
   v_handle text;
   v jsonb;
@@ -690,22 +688,6 @@ BEGIN
   VALUES (pg_temp.rel('61'), pg_temp.id('61'), pg_temp.id('62'), 'active', current_date, now());
   INSERT INTO public.opinions (id, user_id, content) VALUES (v_op, pg_temp.id('65'), 'Entry gate contract: the author');
   v_handle := public.opinion_author_handle(pg_temp.id('65'));
-
-  -- A couple-content RPC: upsert_family_member (a family member and the
-  -- birthday reminder it makes).
-  PERFORM pg_temp.as_user(pg_temp.id('62'));
-  v_msg := pg_temp.error_of($q$SELECT public.upsert_family_member(NULL, 'Auntie Esi', DATE '1970-05-01')$q$);
-  PERFORM pg_temp.as_owner();
-  IF v_msg IS DISTINCT FROM 'account_not_ready'
-     OR EXISTS (SELECT 1 FROM public.couple_family_members WHERE relationship_id = pg_temp.rel('61')) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: upsert_family_member for a partner without a DOB (got %)', coalesce(v_msg, 'no error');
-  END IF;
-  PERFORM pg_temp.as_user(pg_temp.id('61'));
-  v_member := public.upsert_family_member(NULL, 'Auntie Esi', DATE '1970-05-01');
-  PERFORM pg_temp.as_owner();
-  IF v_member IS NULL OR NOT EXISTS (SELECT 1 FROM public.reminders WHERE family_member_id = v_member) THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: upsert_family_member for a complete partner';
-  END IF;
 
   -- Opinions RPCs: repost, follow, a public count.
   FOREACH v_n IN ARRAY ARRAY['63', '66'] LOOP

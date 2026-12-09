@@ -55,7 +55,7 @@ class PulseIdentityRow extends ConsumerWidget {
 
 /// The avatar/name editor, shown as the app's shared bottom sheet
 /// (BottomSheetUtils.showDocumentationBottomSheet — same sheet chrome used
-/// throughout the app, e.g. FamilyMemberEditSheet, rather than a one-off
+/// throughout the app, rather than a one-off
 /// showModalBottomSheet here) via [show]. Centered column layout (avatar
 /// above the name field).
 ///

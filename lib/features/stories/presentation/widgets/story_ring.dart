@@ -158,9 +158,9 @@ class StoryRing extends StatelessWidget {
   /// every segment bright.
   final int unviewedCount;
 
-  /// Signed URL for the newest item's thumbnail. Null/empty paints a
-  /// neutral fill instead (used for the outbox pending state, where the
-  /// server has not produced a thumbnail yet).
+  /// Signed URL for the newest item's thumbnail. Null/empty leaves the
+  /// centre clear (the outbox pending state, where the server has not
+  /// produced a thumbnail yet, or a picture still loading).
   final String? thumbnailUrl;
 
   /// The thumbnail's storage key: what its bytes are cached under, so a
@@ -346,7 +346,10 @@ class _Thumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final neutral = ColoredBox(color: colorScheme.surfaceContainerHighest);
+    // No picture yet (or none to be had): the centre stays clear, so the
+    // ring reads as itself rather than an empty grey disc, and the picture
+    // fades in when it lands (owner 2026-12-08).
+    const neutral = SizedBox.expand();
     // Decoded at the size shown, not the 400 px file (03 L5).
     final decodeWidth = storyThumbnailDecodeWidth(
       diameter,

@@ -255,7 +255,6 @@ class _AddEditReminderScreenState extends ConsumerState<AddEditReminderScreen> {
           remindAt: _remindAt,
           recurrence: _isYearly ? 'yearly' : 'none',
           remindDaysBefore: _daysBefore.toList()..sort(),
-          familyMemberId: null,
         )),
       );
       // The reminder is saved: from here the sheet closes whatever happens,

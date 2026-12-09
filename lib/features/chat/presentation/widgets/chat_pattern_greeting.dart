@@ -1,0 +1,142 @@
+import 'package:attune/core/providers/shared_prefs_provider.dart';
+import 'package:attune/features/chat/domain/chat_pattern.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_date_chip.dart';
+import 'package:attune/features/couple_profile/presentation/screens/together_since_screen.dart';
+import 'package:attune/features/settings/data/chat_pattern_preference.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// The small line a day pattern brings ("Happy anniversary 💛"), in the
+/// chat's own date pill (seasonal chat patterns, owner 2026-12-09). It
+/// shows on the first visit of each occasion only, on this phone, and not
+/// at all with the pattern turned off. The anniversary one opens your time
+/// together.
+const _kGreetedPrefix = 'chat_pattern_greeted_';
+
+/// Forgets which greetings this phone has shown (an ended or changed shared
+/// space): the records name the couple's days, so they don't outlive it.
+Future<void> clearChatPatternGreetings() async {
+  final prefs = await SharedPreferences.getInstance();
+  for (final key in prefs.getKeys().toList()) {
+    if (key.startsWith(_kGreetedPrefix)) await prefs.remove(key);
+  }
+}
+
+class ChatPatternGreeting extends ConsumerStatefulWidget {
+  const ChatPatternGreeting({
+    super.key,
+    required this.choice,
+    required this.relationshipId,
+  });
+
+  final ChatPatternChoice choice;
+  final String relationshipId;
+
+  @override
+  ConsumerState<ChatPatternGreeting> createState() =>
+      _ChatPatternGreetingState();
+}
+
+class _ChatPatternGreetingState extends ConsumerState<ChatPatternGreeting> {
+  /// The occasion already decided on, and whether its greeting shows.
+  String? _decidedFor;
+  bool _show = false;
+
+  SharedPreferences? get _prefs {
+    try {
+      return ref.read(sharedPreferencesProvider);
+    } catch (_) {
+      return null; // No stored preferences: shown once per visit.
+    }
+  }
+
+  void _decide() {
+    final choice = widget.choice;
+    if (_decidedFor == choice.windowId) return;
+    _decidedFor = choice.windowId;
+    _show = false;
+    if (choice.greeting == null) return;
+    // Per relationship: a new couple's day 100 is their own.
+    final key = '$_kGreetedPrefix${widget.relationshipId}_${choice.windowId}';
+    final prefs = _prefs;
+    if (prefs?.getBool(key) ?? false) return;
+    _show = true;
+    // Recorded after this frame, not while building.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => prefs?.setBool(key, true),
+    );
+  }
+
+  void _openTogether() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder:
+          (_) => TogetherSinceScreen(relationshipId: widget.relationshipId),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    // It arrives once the day is known: the list below eases down rather
+    // than jumping (at once with reduce motion).
+    return AnimatedSize(
+      duration:
+          MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 240),
+      curve: Curves.easeOut,
+      alignment: Alignment.topCenter,
+      child: _content(context),
+    );
+  }
+
+  Widget _content(BuildContext context) {
+    final patternShown = chatPatternShown(
+      ref.watch(chatPatternPreferenceProvider),
+      highContrast: MediaQuery.highContrastOf(context),
+    );
+    // Pattern off: nothing, and the greeting isn't used up.
+    if (!patternShown) return const SizedBox.shrink();
+    _decide();
+    if (!_show) return const SizedBox.shrink();
+
+    final label = widget.choice.greeting!;
+    final isAnniversary = widget.choice.key == ChatPatternKey.anniversary;
+    // Read without the emoji, and announced as it arrives.
+    Widget chip = Semantics(
+      liveRegion: true,
+      button: isAnniversary,
+      label: label.replaceAll('💛', '').trim(),
+      hint: isAnniversary ? 'Opens your time together' : null,
+      excludeSemantics: true,
+      child: ChatDateChip(label: label),
+    );
+    if (isAnniversary) {
+      chip = Semantics(
+        container: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: _openTogether,
+            child: chip,
+          ),
+        ),
+      );
+    }
+    chip = Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Center(child: chip),
+    );
+    if (MediaQuery.disableAnimationsOf(context)) return chip;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOut,
+      builder:
+          (_, t, child) =>
+              FadeTransition(opacity: AlwaysStoppedAnimation(t), child: child),
+      child: chip,
+    );
+  }
+}

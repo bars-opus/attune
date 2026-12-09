@@ -11,7 +11,6 @@ import 'package:attune/core/ui/motion/petal_bloom.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:flutter/semantics.dart';
-import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/app_tabs.dart';
@@ -30,6 +29,7 @@ import '../../data/planning_setup.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../widgets/category_editor_sheet.dart';
+import '../widgets/planning_category_tile.dart';
 import '../widgets/planning_skeletons.dart';
 import '../widgets/planning_recent.dart';
 import '../widgets/planning_search.dart';
@@ -616,12 +616,13 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
         ),
 
         actions: searching ? null : [
-          if (ready)
-            CircleIconButton(
-              icon: Icons.search_rounded,
-              tooltip: 'Search plans',
-              onPressed: _openSearch,
-            ),
+          // Always there, so the bar never changes as the journal loads
+          // (owner 2026-12-08); it works once the journal has.
+          CircleIconButton(
+            icon: Icons.search_rounded,
+            tooltip: 'Search plans',
+            onPressed: ready ? _openSearch : null,
+          ),
           CircleIconButton(
             icon: Icons.notes_rounded,
             tooltip: 'About the couples journal',
@@ -638,11 +639,9 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           ),
         ],
       ),
-      body: gate == _SetupGate.loading
-          ? const PlanningEntriesSkeleton(label: 'Loading categories')
-          : gate == _SetupGate.failed
-          ? PlanningErrorState(error: _setupGateError(), onRetry: _refresh)
-          : Stack(fit: StackFit.expand, children: [
+      // The bar and the tabs are there from the first frame (owner
+      // 2026-12-08); only what's under the tabs waits, in the skeleton.
+      body: Stack(fit: StackFit.expand, children: [
         // Kept, not rebuilt: Cancel comes back to the same tab and scroll.
         Offstage(
           offstage: searching,
@@ -653,20 +652,23 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
           AppTabItem(
             label: 'Planning',
             icon: Icons.checklist_rounded,
-            content: _categories(context),
+            content: _untilReady(gate, _categories),
           ),
-          const AppTabItem(
+          AppTabItem(
             label: 'Calendar',
             icon: Icons.calendar_month_rounded,
             // The couple's Together hub (Together plan 1b R1).
-            content: TogetherScreen(embedded: true),
+            content: _untilReady(
+              gate,
+              (_) => const TogetherScreen(embedded: true),
+            ),
           ),
           if (mapEnabled)
             AppTabItem(
               label: 'Map',
               icon: Icons.map_outlined,
               // Seen only mid-swipe: the map opens as the swipe settles.
-              content: const _MapPeek(),
+              content: _untilReady(gate, (_) => const _MapPeek()),
             ),
         ],
         initialIndex: 0,
@@ -699,6 +701,19 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
       ]),
       ),
     );
+  }
+
+  /// A tab's content once the journal's setup is known: until then the
+  /// skeleton, and if it couldn't be read the calm error with Retry. The
+  /// tabs above never wait.
+  Widget _untilReady(_SetupGate gate, Widget Function(BuildContext) content) {
+    if (gate == _SetupGate.loading) {
+      return const PlanningEntriesSkeleton(label: 'Loading categories');
+    }
+    if (gate == _SetupGate.failed) {
+      return PlanningErrorState(error: _setupGateError(), onRetry: _refresh);
+    }
+    return Builder(builder: content);
   }
 
   Widget _categories(BuildContext context) {
@@ -821,7 +836,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                           : null,
                   children: [
                     if (!closing)
-                      _CategoryTile(
+                      PlanningCategoryTile(
                         key: ValueKey('category-${c.id}'),
                         category: c,
                         onOpen: () => _open(c),
@@ -869,7 +884,7 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
                     children: [
                   if (_showHidden)
                     for (final c in hidden)
-                      _CategoryTile(
+                      PlanningCategoryTile(
                         key: ValueKey('hidden-${c.id}'),
                         category: c,
                         onOpen: () => _open(c),
@@ -952,100 +967,6 @@ class _SetupNote extends StatelessWidget {
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurface,
           ),
-        ),
-      ),
-    );
-  }
-}
-
-enum _CategoryAction { open, up, down, hide, unhide }
-
-class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({
-    super.key,
-    required this.category,
-    required this.onOpen,
-    this.onMoveUp,
-    this.onMoveDown,
-    this.onHide,
-    this.onUnhide,
-  });
-
-  final PlanningCategory category;
-  final VoidCallback onOpen;
-  final VoidCallback? onMoveUp;
-  final VoidCallback? onMoveDown;
-  final VoidCallback? onHide;
-  final VoidCallback? onUnhide;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final n = category.entryCount;
-    return CardInkWell(
-      padding: const EdgeInsets.all(Spacing.sm),
-      margin: EdgeInsets.only(bottom: .5.h),
-      elevation: ElevationTokens.xs,
-      child: InfoRowWidget(
-        padding: _rowPadding,
-        icon: planningIcon(category.icon),
-        iconColor: colorScheme.background,
-        backgroundColor: planningCategoryFill(context, category.color),
-        // No Hero here (owner, 2026-10-16): with Recent at the top, the name
-        // flying into the category screen looked wrong.
-        title: category.name,
-        subtitle: n == 1 ? '1 plan' : '$n plans',
-        showDivider: false,
-        onTap: onOpen,
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (category.hasNew) const PlanningNewDot(),
-            GlassMenuButton<_CategoryAction>(
-              tooltip: 'More for ${category.name}',
-              // PopupMenuButton's own icon and colour.
-              icon: Icon(
-                Icons.adaptive.more,
-                color: IconTheme.of(context).color,
-              ),
-              onSelected:
-                  (a) => switch (a) {
-                    _CategoryAction.open => onOpen(),
-                    _CategoryAction.up => onMoveUp?.call(),
-                    _CategoryAction.down => onMoveDown?.call(),
-                    _CategoryAction.hide => onHide?.call(),
-                    _CategoryAction.unhide => onUnhide?.call(),
-                  },
-              itemBuilder:
-                  (_) => [
-                    const GlassMenuItem(
-                      value: _CategoryAction.open,
-                      label: 'Open',
-                    ),
-                    if (onMoveUp != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.up,
-                        label: 'Move up',
-                      ),
-                    if (onMoveDown != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.down,
-                        label: 'Move down',
-                      ),
-                    if (onHide != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.hide,
-                        label: 'Hide',
-                      ),
-                    if (onUnhide != null)
-                      const GlassMenuItem(
-                        value: _CategoryAction.unhide,
-                        label: 'Show again',
-                      ),
-                  ],
-            ),
-          ],
         ),
       ),
     );

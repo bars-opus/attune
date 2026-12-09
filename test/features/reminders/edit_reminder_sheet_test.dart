@@ -35,7 +35,6 @@ class _FakeRepo implements RemindersRepository {
     bool clearNote = false,
     DateTime? remindAt,
     String? recurrence,
-    String? familyMemberId,
     List<int>? remindDaysBefore,
   }) async {
     if (failUpdates > 0) {

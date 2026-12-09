@@ -5,8 +5,6 @@
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
-import 'package:attune/core/widgets/card_inkwell.dart';
-import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,6 +12,7 @@ import '../../data/planning_models.dart';
 import '../planning_providers.dart';
 import '../planning_ui.dart';
 import '../screens/planning_category_screen.dart';
+import 'planning_category_tile.dart';
 import 'planning_skeletons.dart';
 
 /// Asks which kind of plan, then opens that category straight into its New
@@ -116,19 +115,13 @@ class PlanningCategoryPickerSheet extends ConsumerWidget {
                 ),
                 children: [
                   for (final c in shown)
-                    CardInkWell(
+                    // Exactly Planning's own category card (owner
+                    // 2026-12-08), without its ••• menu.
+                    PlanningCategoryTile(
                       key: ValueKey('start-plan-${c.id}'),
-                      padding: const EdgeInsets.all(Spacing.sm),
-                      margin: const EdgeInsets.only(bottom: Spacing.xs),
-                      child: InfoRowWidget(
-                        icon: planningIcon(c.icon),
-                        iconColor: theme.colorScheme.surface,
-                        backgroundColor: planningCategoryFill(context, c.color),
-                        title: c.name,
-                        subtitle: '',
-                        showDivider: false,
-                        onTap: () => Navigator.of(context).pop(c),
-                      ),
+                      category: c,
+                      showMenu: false,
+                      onOpen: () => Navigator.of(context).pop(c),
                     ),
                 ],
               );

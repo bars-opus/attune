@@ -18,6 +18,7 @@ import 'package:attune/features/onboarding/presentation/providers/flow_flags.dar
 import 'package:attune/features/planning/presentation/screens/planning_home_screen.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/home/home_seams.dart';
+import 'package:attune/features/planning/presentation/widgets/planning_skeletons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1022,6 +1023,22 @@ void main() {
         expectNothingSent(g);
       },
     );
+  });
+
+  testWidgets('while setup is being read, the bar and tabs are already '
+      'there; only the content waits', (tester) async {
+    final hold = Completer<Map<String, dynamic>>();
+    final g = FakePlanningGateway({'get_planning_setup': (_) => hold.future});
+    await _pump(tester, g);
+    // Static from the first frame: the tabs and the search circle.
+    expect(find.text('Planning'), findsOneWidget);
+    expect(find.text('Calendar'), findsOneWidget);
+    expect(find.byTooltip('Search plans'), findsOneWidget);
+    // Only what's under the tabs is the skeleton.
+    expect(find.byType(PlanningEntriesSkeleton), findsWidgets);
+    expect(find.text('Goals'), findsNothing);
+    hold.complete(_status(state: 'skipped', byName: 'Kofi', byMe: true));
+    await tester.pumpAndSettle();
   });
 
   group('Skip setup that fails is said', () {

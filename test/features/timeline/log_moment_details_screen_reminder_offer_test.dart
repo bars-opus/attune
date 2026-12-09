@@ -45,6 +45,15 @@ ReminderModel _reminder({String id = 'rem-1'}) {
   );
 }
 
+
+/// Next through the steps (stepped sheet, owner 2026-12-08) until Save.
+Future<void> _toSave(WidgetTester t) async {
+  for (var i = 0; i < 4 && find.text('Save').evaluate().isEmpty; i++) {
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+  }
+}
+
 void main() {
   group('LogMomentDetailsScreen dialog eligibility', () {
     testWidgets('milestone and anniversary are eligible event types', (
@@ -144,6 +153,7 @@ void main() {
 
       await tester.enterText(find.byType(TextFormField).first, 'First trip together');
       await tester.pumpAndSettle();
+      await _toSave(tester);
       await tester.tap(find.text('Save'));
       // Not pumpAndSettle here: AppButton's isLoading spinner
       // (CircularProgressIndicator) animates indefinitely for as long as
@@ -234,7 +244,8 @@ void main() {
           'Updated title',
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Save'));
+        await _toSave(tester);
+      await tester.tap(find.text('Save'));
         await tester.pumpAndSettle();
 
         expect(
@@ -379,7 +390,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Save'));
+        await _toSave(tester);
+      await tester.tap(find.text('Save'));
         // See pumpScreen's comment above: pumpAndSettle can't converge
         // while the Save button's spinner is active during the dialog's
         // await, so pump explicitly instead.

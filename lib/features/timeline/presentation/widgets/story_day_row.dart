@@ -1,8 +1,8 @@
 /// The calendar's third source (Plan C, Task 5; spec §5.3;
 /// task-5-brief.md). Stories are never copied into `timeline_events` —
-/// this row is composed at read time from [storyDayCountsProvider], the
-/// same way [MomentsList]/[UpcomingRemindersSection] are composed
-/// alongside events and reminders in `timeline_screen.dart` (spec §3.1).
+/// this row is composed at read time from [storyDayCountsProvider] and
+/// sits among the month's items in `timeline_screen.dart`, looking like
+/// the Agenda's rows (owner 2026-12-08; spec §3.1).
 ///
 /// **The one thing this widget must never do is filter by expiry.**
 /// `storyDayCountsProvider`/`storyDayItemsProvider` already call
@@ -21,9 +21,15 @@
 library;
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/features/together/presentation/widgets/together_item_row.dart'
+    show togetherRowLines;
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:attune/features/stories/presentation/screens/story_reel_screen.dart';
+import 'package:attune/features/timeline/presentation/widgets/calendar_day_indicators.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// One row per calendar day that has at least one story
@@ -37,10 +43,24 @@ class StoryDayRow extends ConsumerWidget {
     required this.relationshipId,
     required this.occurredOn,
     required this.itemCount,
+    this.lead,
+    this.last = false,
+    this.thumbnailKey,
   });
 
   final String relationshipId;
   final DateTime occurredOn;
+
+  /// A leading phrase for the subtitle ("Today", "Fri 5 Dec"), as the
+  /// Agenda's rows have.
+  final String? lead;
+
+  /// The last row in its card: no divider under it.
+  final bool last;
+
+  /// The day's newest story thumbnail, shown as the calendar shows it
+  /// (owner 2026-12-08); null keeps the camera icon.
+  final String? thumbnailKey;
 
   /// From `list_story_day_counts` — includes expired, non-deleted items
   /// only (a deleted item's `deleted_at` is not null, so it is excluded
@@ -64,52 +84,36 @@ class StoryDayRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
     final label = itemCount == 1 ? '1 story' : '$itemCount stories';
-
+    final lines = togetherRowLines(context);
+    // The Agenda's row (TogetherItemRow's look): a tinted circle, the
+    // count, and the day.
     return Semantics(
       button: true,
       label: 'Stories from this day, $label',
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => _openDay(context),
-          borderRadius: BorderRadius.circular(12),
-          child: ConstrainedBox(
-            // 44-48dp minimum tap target, matching the reel's own close/
-            // delete affordances.
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Spacing.md,
-                vertical: Spacing.sm,
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.photo_camera_outlined,
-                    size: 20,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: Spacing.sm),
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    Icons.chevron_right,
-                    size: 20,
-                    color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-                  ),
-                ],
-              ),
-            ),
-          ),
+      excludeSemantics: true,
+      child: InfoRowWidget(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Spacing.md,
+          vertical: Spacing.xs,
         ),
+        icon: Icons.photo_camera_outlined,
+        leadingWidget:
+            thumbnailKey == null
+                ? null
+                : CalendarStoryThumbnail(
+                  thumbnailKey: thumbnailKey,
+                  diameter: 40.h,
+                ),
+        iconColor: colorScheme.primary,
+        backgroundColor: colorScheme.primary.withValues(alpha: 0.12),
+        title: label,
+        subtitle: MyDateFormat.join([if (lead != null) lead!, 'Stories']),
+        titleMaxLines: lines.title,
+        subTitleMaxLines: lines.subtitle,
+        showDivider: !last,
+        disableTrailing: true,
+        onTap: () => _openDay(context),
       ),
     );
   }

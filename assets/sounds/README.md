@@ -74,3 +74,14 @@ Date nights' Surprise us (2026-12-08) reuses two game clips: `game_step.wav`
 ticks each step of the shuffle (about 10, slowing to rest) and
 `game_reveal.wav` plays once when the idea lands. Include both moments in
 the same final sound review.
+
+## Our time together
+
+Generated with `dart run tool/generate_together_sounds.dart` (2026-12-08).
+
+| File | Moment |
+|------|--------|
+| `together_hearts.wav` | the two hearts become one; the little hearts burst and rise (each play of the hero) |
+
+A soft C major 7 chord (C4–B5), rolled slowly, each note fading in, about 2.6s,
+a little quieter than the streak sounds. Same cultural/clinical review before launch.

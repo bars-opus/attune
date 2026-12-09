@@ -25,6 +25,7 @@ import 'package:attune/features/couple_profile/data/couple_profile_service.dart'
 import 'package:attune/features/couple_profile/domain/couple_profile.dart';
 import 'package:attune/features/couple_profile/presentation/about_us_copy.dart';
 import 'package:attune/features/couple_profile/presentation/couple_profile_providers.dart';
+import 'package:attune/features/couple_profile/presentation/widgets/time_together_summary.dart';
 import 'package:attune/core/widgets/app_choice_card.dart';
 import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart'
     show coupleProfileEnabledProvider;
@@ -1929,42 +1930,7 @@ class _TogetherStepState extends ConsumerState<_TogetherStep> {
         // the wheel as it turns.
         if (_shown case final since?) ...[
           const SizedBox(height: Spacing.lg),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              timeTogetherText(loc, since.date, widget.step.today),
-              key: const ValueKey('about-us-since-span'),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          // A warm line for how long (owner 2026-12-02); none while
-          // celebrations are paused.
-          if (!ref.watch(isQuietProvider)) ...[
-            const SizedBox(height: Spacing.xs),
-            Text(
-              timeTogetherCheer(loc, since.date, widget.step.today),
-              key: const ValueKey('about-us-since-cheer'),
-              textAlign: TextAlign.center,
-              // A size down (owner 2026-12-02).
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-          // How long until the next anniversary (owner 2026-12-02).
-          const SizedBox(height: Spacing.sm),
-          Text(
-            anniversaryCountdownText(loc, since.date, widget.step.today),
-            key: const ValueKey('about-us-since-countdown'),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
+          TimeTogetherSummary(since: since.date, today: widget.step.today),
           const SizedBox(height: Spacing.md),
         ],
         const SizedBox(height: Spacing.sm),

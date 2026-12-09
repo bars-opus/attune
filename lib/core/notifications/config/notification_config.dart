@@ -7,6 +7,7 @@
 //
 // See NOTIFICATION_ENGINE.md for the full integration guide.
 
+import 'package:attune/features/pulse/presentation/screens/pulse_tab.dart' show ChatDetailsTab;
 import 'dart:async';
 
 import 'package:flutter/widgets.dart' show WidgetsBinding;
@@ -144,7 +145,11 @@ NotificationConfig buildNanoEmbryoNotificationConfig() {
           return;
 
         case 'pulse_updated':
-          GoRouter.of(context).go(RouteNames.pulse);
+          // Chat details opens on Settings by default; this one is Pulse.
+          GoRouter.of(context).go(
+            RouteNames.pulse,
+            extra: ChatDetailsTab.pulse,
+          );
           return;
 
         case 'moment_logged':

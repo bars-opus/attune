@@ -1,9 +1,9 @@
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart' show planningTone;
 import 'package:attune/features/planning/presentation/widgets/date_night_hero.dart' show planningDateLook;
 import 'package:attune/features/together/domain/together_item.dart';
 import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
+import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -149,15 +149,15 @@ void main() {
       ),
     );
     // The circle and the end both say birthday.
-    expect(find.byIcon(Icons.cake_outlined), findsOneWidget);
-    expect(find.byIcon(FontAwesomeIcons.birthdayCake), findsOneWidget);
+    expect(find.byIcon(Icons.cake), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is ReminderOccasionIcon && w.type == 'birthday'), findsOneWidget);
     expect(find.text('In 12 days - Reminder'), findsOneWidget);
   });
 
   testWidgets('an event keeps its plain row (no trailing icon)', (t) async {
     await _pump(t, TogetherItemRow(item: _event(), me: 'ama', partnerName: 'Kofi'));
-    expect(find.byIcon(FontAwesomeIcons.birthdayCake), findsNothing);
-    expect(find.byIcon(Icons.notifications_none_rounded), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is ReminderOccasionIcon && w.type == 'birthday'), findsNothing);
+    expect(find.byIcon(Icons.notifications_rounded), findsNothing);
   });
 
   test('who labels', () {
@@ -271,5 +271,29 @@ void main() {
       expect(t.takeException(), isNull);
       expect(find.textContaining('New'), findsOneWidget);
     });
+  });
+
+  testWidgets('a reminder: the circle filled, the end in outline', (t) async {
+    await _pump(
+      t,
+      TogetherItemRow(
+        item: TogetherItem(
+          kind: TogetherItemKind.reminder,
+          id: 'r1',
+          date: DateTime(2026, 11, 14),
+          allDay: true,
+          title: 'Our anniversary',
+          participantIds: const ['ama', 'kofi'],
+          sourceRef: const {'reminder_type': 'anniversary'},
+        ),
+        me: 'ama',
+        partnerName: 'Kofi',
+      ),
+    );
+    expect(find.byIcon(Icons.celebration), findsOneWidget);
+    final end = t.widget<Text>(
+      find.descendant(of: find.byType(ReminderOccasionIcon), matching: find.byType(Text)),
+    );
+    expect(end.style!.foreground!.style, PaintingStyle.stroke);
   });
 }

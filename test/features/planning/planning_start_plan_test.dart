@@ -66,12 +66,36 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Trips'));
     await t.pumpAndSettle();
+    // The short beat after the slide (a timer, not a frame).
+    await t.pump(const Duration(milliseconds: 200));
+    await t.pumpAndSettle();
     final screen = t.widget<PlanningCategoryScreen>(
       find.byType(PlanningCategoryScreen),
     );
     expect(screen.category.id, 'c1');
     expect(screen.startNew, isTrue);
     // The New plan sheet's title page is up, ready for a name.
+    expect(find.text('Next'), findsOneWidget);
+  });
+
+  testWidgets('the New plan sheet waits until the screen has slid in', (
+    t,
+  ) async {
+    await t.pumpWidget(planningTestApp(_gateway(), _host()));
+    await t.tap(find.text('start'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Trips'));
+    // Mid-slide: the screen is coming in, the sheet isn't (owner
+    // 2026-12-08: the two together glitched).
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 150));
+    expect(find.byType(PlanningCategoryScreen), findsOneWidget);
+    expect(find.text('Next'), findsNothing);
+    await t.pumpAndSettle();
+    // Slid in; then the beat, then the sheet.
+    expect(find.text('Next'), findsNothing);
+    await t.pump(const Duration(milliseconds: 200));
+    await t.pumpAndSettle();
     expect(find.text('Next'), findsOneWidget);
   });
 

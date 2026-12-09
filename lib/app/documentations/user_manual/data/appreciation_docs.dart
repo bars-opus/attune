@@ -42,7 +42,7 @@ class AppreciationDocs implements DocumentationModule {
           title: 'Where to find it',
           numberPrefix: '1',
           content:
-              'In Chat, tap the attach button and choose "I noticed…". It is also under Good things in Planning → Calendar.',
+              'In Chat, tap the heart at the top to open Quick actions and choose "I noticed…". You can also tap + in Planning → Calendar and choose "I noticed…".',
         ),
         ManualContent(
           id: 'appreciation_form',
@@ -80,7 +80,7 @@ class AppreciationDocs implements DocumentationModule {
           title: 'Keep the ones that matter',
           numberPrefix: '1',
           content:
-              'Long-press a note you received and choose "Save to my jar". Open your jar from Good things to read them again. You can remove any note from your jar.',
+              'Long-press a note you received and choose "Save to my jar". Open "Your appreciation jar" on the Conversations home to read them again. You can remove any note from your jar.',
         ),
         ManualContent(
           id: 'appreciation_jar_private',

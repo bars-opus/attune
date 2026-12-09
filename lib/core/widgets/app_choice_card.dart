@@ -23,6 +23,8 @@ class AppChoiceCard extends StatelessWidget {
     this.multiple = false,
     this.large = false,
     this.centered = false,
+    this.leading,
+    this.pill = false,
   });
 
   final String label;
@@ -45,6 +47,13 @@ class AppChoiceCard extends StatelessWidget {
   /// The words in the card's middle (owner 2026-12-02); the radio stays
   /// at the end, balanced by a space as wide at the start.
   final bool centered;
+
+  /// Before the words (e.g. an icon in a tinted circle). Null: none, as
+  /// before.
+  final Widget? leading;
+
+  /// Fully rounded ends (owner 2026-12-08), instead of the card's corners.
+  final bool pill;
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +85,10 @@ class AppChoiceCard extends StatelessWidget {
               onTap: enabled ? tap : null,
               margin: EdgeInsets.zero,
               elevation: 0.5,
-              borderRadius: BorderRadiusTokens.xlAll,
+              borderRadius:
+                  pill
+                      ? BorderRadius.circular(BorderRadiusTokens.full)
+                      : BorderRadiusTokens.xlAll,
               borderColor: Colors.transparent,
               color: selected ? scheme.primaryContainer : scheme.surface,
               padding: EdgeInsets.symmetric(
@@ -87,7 +99,10 @@ class AppChoiceCard extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: 24),
                 child: Row(
                   children: [
-                    if (centered)
+                    if (leading != null) ...[
+                      leading!,
+                      const SizedBox(width: Spacing.smMd),
+                    ] else if (centered)
                       SizedBox(width: (multiple ? 22 : 18) + Spacing.sm),
                     Expanded(
                       // A tick box is smaller than the radio, so its text

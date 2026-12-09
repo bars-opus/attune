@@ -62,6 +62,15 @@ Future<List<String?>> _pumpForm(
   return sent;
 }
 
+
+/// Next through the steps (stepped sheet, owner 2026-12-08) until Save.
+Future<void> _toSave(WidgetTester t) async {
+  for (var i = 0; i < 4 && find.text('Save').evaluate().isEmpty; i++) {
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+  }
+}
+
 void main() {
   test('a moment row maps its visibility; old rows are shared', () {
     expect(TimelineEventModel.fromJson(_row()).isPrivate, isFalse);
@@ -74,8 +83,12 @@ void main() {
   testWidgets('a conflict can be kept just for me', (t) async {
     final sent = await _pumpForm(t, type: 'conflict');
     await t.enterText(find.byType(TextFormField).first, 'Money talk');
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+    // On the When step, next to the date.
     await t.tap(find.byType(AppToggleSwitch));
     await t.pumpAndSettle();
+    await _toSave(t);
     await t.tap(find.text('Save'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
@@ -84,6 +97,10 @@ void main() {
 
   testWidgets('other moments have no privacy switch', (t) async {
     await _pumpForm(t, type: 'highlight');
+    await t.enterText(find.byType(TextFormField).first, 'Dinner');
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+    expect(find.text('When was it?'), findsOneWidget);
     expect(find.text('Just for me'), findsNothing);
   });
 
@@ -98,6 +115,7 @@ void main() {
         'visibility': 'private',
       },
     );
+    await _toSave(t);
     await t.tap(find.text('Save'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));

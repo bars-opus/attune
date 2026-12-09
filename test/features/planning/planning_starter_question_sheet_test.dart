@@ -4,7 +4,7 @@
 // the page. Skip sends no answer, Back goes a page back. Start blank, and
 // categories with no question, are one page.
 import 'package:attune/core/utils/date_formatter.dart';
-import 'package:attune/core/widgets/circular_documentation_container.dart';
+import 'package:attune/core/widgets/stepped_sheet.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/features/planning/domain/planning_starter_questions.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
@@ -65,7 +65,8 @@ Future<FakePlanningGateway> _open(
   await t.pump();
   if (blank) {
     await t.tap(find.text('Start blank'));
-    await t.pump();
+    // The header's Next crossfades to Create.
+    await t.pumpAndSettle();
   }
   return g;
 }
@@ -75,11 +76,17 @@ Future<void> _tap(WidgetTester t, String text) async {
   await t.pumpAndSettle();
 }
 
+/// The stepped sheet's back arrow (owner 2026-12-08: Back left the page).
+Future<void> _back(WidgetTester t) async {
+  await t.tap(find.byTooltip('Back'));
+  await t.pumpAndSettle();
+}
+
 Map<String, dynamic> _sent(FakePlanningGateway g) =>
     g.callsTo('create_planning_entry').single;
 
 double _sheetHeight(WidgetTester t) =>
-    t.getSize(find.byType(CircularDocumentationContainer).last).height;
+    t.getSize(find.byType(SteppedSheet)).height;
 
 void main() {
   group('Goals: three pages', () {
@@ -267,9 +274,9 @@ void main() {
       await _tap(t, 'Reach a number');
       await _tap(t, 'Next');
       expect(find.text('What number are you aiming for?'), findsOneWidget);
-      await _tap(t, 'Back');
+      await _back(t);
       expect(find.text('What are you working toward?'), findsOneWidget);
-      await _tap(t, 'Back');
+      await _back(t);
       expect(find.text('What are you working toward?'), findsNothing);
       expect(find.text('Our plan'), findsOneWidget);
       expect(g.callsTo('create_planning_entry'), isEmpty);
@@ -284,7 +291,7 @@ void main() {
         await _tap(t, 'Next');
         await t.drag(find.byType(CupertinoPicker), const Offset(0, -80));
         await t.pumpAndSettle();
-        await _tap(t, 'Back');
+        await _back(t);
         await _tap(t, 'Reach an amount');
         await _tap(t, 'Build a habit');
         await _tap(t, 'Next');
@@ -300,68 +307,65 @@ void main() {
     );
   });
 
-  group("the sheet takes each page's height", () {
-    testWidgets('short for the title, taller for the choices, back again', (
+  group("the sheet takes each step's height", () {
+    testWidgets('the title (a field) is the tall step; the choices fit theirs', (
       t,
     ) async {
       await _open(t, _cat(seedKey: 'goals'));
       final title = _sheetHeight(t);
       await _tap(t, 'Next');
       final choices = _sheetHeight(t);
-      expect(choices, greaterThan(title + 100));
-      await _tap(t, 'Back');
+      expect(choices, lessThan(title - 50));
+      await _back(t);
       expect(_sheetHeight(t), closeTo(title, 2));
     });
 
-    testWidgets(
-      'the height moves with the page, from the first frame, never dipping',
-      (t) async {
-        await _open(t, _cat(seedKey: 'goals'));
-        final start = _sheetHeight(t);
-        await t.tap(find.text('Next'));
-        await t.pump();
-        final heights = <double>[];
-        for (var i = 0; i < 24; i++) {
-          await t.pump(const Duration(milliseconds: 16));
-          heights.add(_sheetHeight(t));
-        }
-        await t.pumpAndSettle();
-        final end = _sheetHeight(t);
-        expect(heights.first, greaterThan(start), reason: 'no frame of lag');
-        for (var i = 1; i < heights.length; i++) {
-          expect(
-            heights[i],
-            greaterThanOrEqualTo(heights[i - 1] - 0.5),
-            reason: 'frame $i dipped',
-          );
-        }
-        expect(heights.last, closeTo(end, 2), reason: 'no jump at the end');
-        // Only the arriving page is on stage once it has arrived.
-        expect(find.text('Our plan'), findsNothing);
-      },
-    );
-
-    testWidgets(
-      'the keyboard up: the sheet rises by it, the page clear of it',
-      (t) async {
-        await _open(t, _cat(seedKey: 'groceries'));
-        await _tap(t, 'Next');
-        final without = _sheetHeight(t);
-        await t.pumpWidget(const SizedBox());
-        await _open(t, _cat(seedKey: 'groceries'), keyboard: 300);
-        await _tap(t, 'Next');
-        expect(_sheetHeight(t), closeTo(without + 300, 2));
-        final scroll = t.widget<SingleChildScrollView>(
-          find
-              .ancestor(
-                of: find.byKey(const ValueKey('starter-amount')),
-                matching: find.byType(SingleChildScrollView),
-              )
-              .first,
+    testWidgets('the height moves with the page, from the first frame, smoothly', (
+      t,
+    ) async {
+      await _open(t, _cat(seedKey: 'goals'));
+      final start = _sheetHeight(t);
+      await t.tap(find.text('Next'));
+      await t.pump();
+      final heights = <double>[];
+      for (var i = 0; i < 40; i++) {
+        await t.pump(const Duration(milliseconds: 16));
+        heights.add(_sheetHeight(t));
+      }
+      await t.pumpAndSettle();
+      final end = _sheetHeight(t);
+      expect(heights.first, lessThan(start), reason: 'no frame of lag');
+      for (var i = 1; i < heights.length; i++) {
+        expect(
+          heights[i],
+          lessThanOrEqualTo(heights[i - 1] + 0.5),
+          reason: 'frame $i bounced',
         );
-        expect((scroll.padding as EdgeInsets?)?.bottom, 300);
-      },
-    );
+      }
+      expect(heights.last, closeTo(end, 2), reason: 'no jump at the end');
+      expect(find.text('Our plan'), findsNothing);
+    });
+
+    testWidgets('the keyboard up: the sheet stays put, the page scrolls clear', (
+      t,
+    ) async {
+      await _open(t, _cat(seedKey: 'groceries'));
+      await _tap(t, 'Next');
+      final without = _sheetHeight(t);
+      await t.pumpWidget(const SizedBox());
+      await _open(t, _cat(seedKey: 'groceries'), keyboard: 300);
+      await _tap(t, 'Next');
+      expect(_sheetHeight(t), closeTo(without, 2));
+      final scroll = t.widget<SingleChildScrollView>(
+        find
+            .ancestor(
+              of: find.byKey(const ValueKey('starter-amount')),
+              matching: find.byType(SingleChildScrollView),
+            )
+            .first,
+      );
+      expect((scroll.padding as EdgeInsets?)?.bottom, greaterThanOrEqualTo(300));
+    });
 
     testWidgets('reduce motion: the page and height change at once', (t) async {
       await _open(t, _cat(seedKey: 'goals'), reduceMotion: true);
@@ -370,7 +374,7 @@ void main() {
       await t.pump();
       await t.pump();
       expect(find.text('What are you working toward?'), findsOneWidget);
-      expect(_sheetHeight(t), greaterThan(title + 100));
+      expect(_sheetHeight(t), lessThan(title - 50));
     });
   });
 
@@ -429,7 +433,7 @@ void main() {
     await _tap(t, 'Next');
     await _tap(t, 'Not yet');
     await _tap(t, 'Next');
-    await _tap(t, 'Back');
+    await _back(t);
     expect(find.text('Do you know your dates?'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
   });

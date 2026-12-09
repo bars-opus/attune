@@ -7,7 +7,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/data/repositories/timeline_repository.dart';
 import '../../data/cache/reminders_cache.dart';
-import '../../data/models/family_member_model.dart';
 import '../../data/models/reminder_model.dart';
 import '../../data/repositories/reminders_repository.dart';
 
@@ -96,16 +95,6 @@ class RemindersListNotifier extends AsyncNotifier<List<ReminderModel>> {
   }
 }
 
-final familyMembersListProvider = FutureProvider<List<FamilyMemberModel>>((
-  ref,
-) async {
-  final relationshipId = await ref.read(currentRelationshipIdProvider.future);
-  if (relationshipId == null) return const [];
-  return ref
-      .read(remindersRepositoryProvider)
-      .listFamilyMembers(relationshipId);
-});
-
 final createReminderProvider = FutureProvider.family<
   ReminderModel,
   ({
@@ -114,7 +103,6 @@ final createReminderProvider = FutureProvider.family<
     String? note,
     DateTime remindAt,
     String recurrence,
-    String? familyMemberId,
     List<int> remindDaysBefore,
   })
 >((ref, params) async {
@@ -134,7 +122,6 @@ final createReminderProvider = FutureProvider.family<
         note: params.note,
         remindAt: params.remindAt,
         recurrence: params.recurrence,
-        familyMemberId: params.familyMemberId,
         remindDaysBefore: params.remindDaysBefore,
       );
   ref.invalidate(remindersListProvider);
@@ -194,31 +181,6 @@ final deleteReminderProvider = FutureProvider.family<void, String>((
   id,
 ) async {
   await ref.read(remindersRepositoryProvider).deleteReminder(id);
-  ref.invalidate(remindersListProvider);
-});
-
-final upsertFamilyMemberProvider = FutureProvider.family<
-  String,
-  ({String? id, String name, DateTime? birthday})
->((ref, params) async {
-  final memberId = await ref
-      .read(remindersRepositoryProvider)
-      .upsertFamilyMember(
-        id: params.id,
-        name: params.name,
-        birthday: params.birthday,
-      );
-  ref.invalidate(familyMembersListProvider);
-  ref.invalidate(remindersListProvider);
-  return memberId;
-});
-
-final deleteFamilyMemberProvider = FutureProvider.family<void, String>((
-  ref,
-  id,
-) async {
-  await ref.read(remindersRepositoryProvider).deleteFamilyMember(id);
-  ref.invalidate(familyMembersListProvider);
   ref.invalidate(remindersListProvider);
 });
 

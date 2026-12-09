@@ -1,5 +1,14 @@
 # ATTUNE — COUPLES CALENDAR & REMINDERS SPECIFICATION
 
+> **2026-12-08:** the Family feature (family members screen, edit sheet,
+> FamilyMemberModel, its providers and the `/couples-calendar/family` route)
+> was removed from the app — a birthday is now just a yearly Birthday
+> reminder. Migration `20261214103500_drop_family_members` drops the
+> `couple_family_members` table, `upsert_family_member` RPC,
+> `reminders.family_member_id` and `couple_events.about_member_id`; existing
+> birthday reminders stay as ordinary yearly reminders. The Family sections
+> below are history.
+
 **Version:** 1.0
 **Created:** August 2026
 **Status:** Ready for implementation

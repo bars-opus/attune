@@ -58,6 +58,11 @@ import 'package:attune/features/chat/presentation/state/typing_controller.dart';
 import 'package:attune/features/chat/presentation/state/voice_playback_controller.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/features/chat/presentation/widgets/attune_chat_wallpaper.dart';
+import 'package:attune/features/settings/data/chat_pattern_preference.dart';
+import 'package:attune/features/chat/presentation/providers/chat_pattern_providers.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_pattern_greeting.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_moments_row.dart';
+import 'package:attune/features/chat/domain/chat_pattern.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart';
 import 'package:attune/features/chat/presentation/widgets/rune_length_limiting_formatter.dart';
 import 'package:attune/features/chat/presentation/widgets/emoji_message_content.dart';
@@ -229,6 +234,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     // message list has drawn (Spec 6.4).
     WidgetsBinding.instance.addPostFrameCallback((_) => _syncViewActive());
   }
+
+  ChatPatternChoice _patternChoice() {
+    final relationshipId = widget.conversation.relationshipId;
+    if (relationshipId.isEmpty) return ChatPatternChoice.standard;
+    return ref.watch(chatPatternChoiceProvider(relationshipId));
+  }
+
+  // The wallpaper warms a new pattern itself before showing it.
+  String _patternAsset(BuildContext context) => _patternChoice().key.asset;
 
   @override
   void didChangeDependencies() {
@@ -1485,6 +1499,69 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   /// The root navigator, matching `_buildAskAttuneOpener`'s own choice,
   /// so the session covers the chat rather than nesting inside a
   /// sub-navigator the composer might be in.
+  /// The couple's moments, at the top of Chat details (owner 2026-12-09):
+  /// each only while its feature is on, in the order they're reached for.
+  /// Picking one closes the details first.
+  List<ChatMoment> _chatMoments({
+    required bool aiOn,
+    required bool toolkitOn,
+  }) {
+    final relationshipId = widget.conversation.relationshipId;
+    VoidCallback closingFirst(VoidCallback action) => () {
+      _closeHeaderExpanded();
+      action();
+    };
+    return [
+      if (aiOn)
+        ChatMoment(
+          id: 'ask_attune',
+          title: 'Ask Attune',
+          icon: Icons.auto_awesome,
+          onTap: _openAiSession,
+        ),
+      // Spec 7 (B1).
+      if (ref.watch(appreciationEnabledProvider).valueOrNull ?? false)
+        ChatMoment(
+          id: 'noticed',
+          title: 'I noticed…',
+          icon: Icons.eco_outlined,
+          onTap: closingFirst(
+            () => showAppreciationSheet(
+              context,
+              relationshipId: relationshipId,
+              offerThankful: ref.read(thankfulPhrasingProvider),
+            ),
+          ),
+        ),
+      // Spec 7 (B2).
+      if (ref.watch(winsEnabledProvider).valueOrNull ?? false)
+        ChatMoment(
+          id: 'win',
+          title: 'Share a win',
+          icon: Icons.emoji_events_outlined,
+          onTap: closingFirst(
+            () => showShareWinSheet(context, relationshipId: relationshipId),
+          ),
+        ),
+      // Spec 7 (B9 (b)): a fixed, editable line; never sent by itself.
+      if (ref.watch(quietStatesEnabledProvider).valueOrNull ?? false)
+        ChatMoment(
+          id: 'support',
+          title: 'Ask for support',
+          icon: Icons.volunteer_activism_outlined,
+          onTap: closingFirst(() => unawaited(_askForSupport())),
+        ),
+      // Spec 8 (B3; plan review I5, M8).
+      if (toolkitOn)
+        ChatMoment(
+          id: 'hard_moment',
+          title: 'In a hard moment',
+          icon: Icons.self_improvement_outlined,
+          onTap: closingFirst(() => unawaited(_openHardMoment())),
+        ),
+    ];
+  }
+
   void _openAiSession() {
     FocusScope.of(context).unfocus();
     _closeHeaderExpanded();
@@ -1492,7 +1569,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       container: ProviderScope.containerOf(context, listen: false),
       navigator: Navigator.of(context, rootNavigator: true),
       relationshipId: widget.conversation.relationshipId,
-      // Ideas, because the composer button is the generic entry: it
+      // Ideas, because Chat details' Ask Attune is the generic entry: it
       // names no place and no target message. Nearby is still
       // reachable from the sheet's own kind choice when
       // `sessionsNearby` allows it — `initialKind` is the kind the
@@ -1583,21 +1660,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     });
   }
 
-  Future<void> _openPulse() async {
+  /// Chat details (owner 2026-12-09): Settings, Pulse and Insights.
+  Future<void> _openChatDetails() async {
     _syncViewActive();
     await context.pushNamed('pulse');
-    _syncViewActive();
-  }
-
-  Future<void> _openInsights() async {
-    _syncViewActive();
-    await context.pushNamed(
-      'chatInsights',
-      extra: (
-        relationshipId: widget.conversation.relationshipId,
-        partnerName: widget.conversation.partnerName,
-      ),
-    );
     _syncViewActive();
   }
 
@@ -1679,13 +1745,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     // contract.
     final aiAssistEnabled =
         ref.watch(aiSessionCapabilitiesProvider).valueOrNull?.assist == true;
-    final headerDrawerEnabled = ref.watch(
-      chatExpandedHeaderDrawerEnabledProvider,
+    final chatMoments = _chatMoments(
+      aiOn: aiAssistEnabled,
+      toolkitOn: toolkitOn,
     );
+    // The heart opens Quick actions whenever one is on: a hard moment is
+    // never out of reach. Pulse and insights live in Chat details.
+    final quickActionsAvailable = chatMoments.isNotEmpty;
     final isOnline = ref.watch(chatConnectivityProvider).valueOrNull ?? true;
-    final headerSnapshot = ref.watch(
-      chatHeaderSnapshotProvider(conversation.relationshipId),
-    );
 
     final initialJumpId = widget.initialJumpToMessageId;
     if (initialJumpId != null &&
@@ -1729,6 +1796,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                 Positioned.fill(
                   child: AttuneChatWallpaper(
                     scrollController: _scrollController,
+                    // Your "Show pattern" choice, this phone only.
+                    showPattern: chatPatternShown(
+                      ref.watch(chatPatternPreferenceProvider),
+                      highContrast: MediaQuery.highContrastOf(context),
+                    ),
+                    // Today's pattern: your anniversary, a milestone or a
+                    // season you celebrate, else the standard one.
+                    patternAsset: _patternAsset(context),
                     child: const SizedBox.expand(),
                   ),
                 ),
@@ -1772,6 +1847,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                             isOnline: isOnline,
                           ),
                           onRetry: () => notifier.loadMessages(),
+                        ),
+                        // Today's day-pattern greeting, first visit only.
+                        ChatPatternGreeting(
+                          choice: _patternChoice(),
+                          relationshipId: widget.conversation.relationshipId,
                         ),
                         Expanded(
                           // A hand on the list takes it back from a jump in
@@ -1824,12 +1904,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                         child: _ConversationHeaderCard(
                           conversation: conversation,
                           isExpanded: _headerExpanded,
-                          expandedEnabled:
-                              headerDrawerEnabled.valueOrNull == true,
+                          expandedEnabled: quickActionsAvailable,
                           onToggleExpanded: _toggleHeaderExpanded,
                           isOnline: isOnline,
                           lastSyncedAt: state.lastSyncedAt,
-                          onTapHeader: () => unawaited(_openPulse()),
+                          onTapHeader: () => unawaited(_openChatDetails()),
                           onBack: () => Navigator.of(context).pop(),
                         ),
                       ),
@@ -2072,55 +2151,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                     : null,
                             onAttachFile: _attachFile,
                             onSharePlace: _sharePlace,
-                            // Spec 7 (B1): only while the feature is on.
-                            onAppreciation:
-                                (ref.watch(appreciationEnabledProvider).valueOrNull ??
-                                        false)
-                                    ? () => showAppreciationSheet(
-                                      context,
-                                      relationshipId:
-                                          widget.conversation.relationshipId,
-                                      offerThankful: ref.read(thankfulPhrasingProvider),
-                                    )
-                                    : null,
-                            // Spec 7 (B2): only while the feature is on.
-                            onShareWin:
-                                (ref.watch(winsEnabledProvider).valueOrNull ??
-                                        false)
-                                    ? () => showShareWinSheet(
-                                      context,
-                                      relationshipId:
-                                          widget.conversation.relationshipId,
-                                    )
-                                    : null,
-                            // Spec 7 (B9 (b)): a fixed, editable line; never
-                            // sent by itself.
-                            onAskSupport:
-                                (ref.watch(quietStatesEnabledProvider).valueOrNull ??
-                                        false)
-                                    ? _askForSupport
-                                    : null,
-                            // Spec 8 (B3; plan review I5, M8): both flags.
-                            onHardMoment:
-                                toolkitOn
-                                    ? () => unawaited(_openHardMoment())
-                                    : null,
                             onSendLongPress:
                                 toolkitOn
                                     ? () => unawaited(_openRepairTray())
                                     : null,
                             onOpenGames: _openGames,
-                            // Null hides the entry point, and that IS
-                            // the capability gate (ChatTextField's own
-                            // contract). Nothing else about the
-                            // composer changes: `aiMode` is NOT passed,
-                            // so it stays at its `false` default and
-                            // every control the composer draws today
-                            // keeps drawing. Entering AI mode is a
-                            // later task's work; this task only opens
-                            // the door.
-                            onAiButtonTap:
-                                aiAssistEnabled ? _openAiSession : null,
+                            // Ask Attune moved to Chat details (owner
+                            // 2026-12-09); the composer keeps no AI button.
+
                             showAttachImage:
                                 imageSharingEnabled.valueOrNull == true,
                             showAttachVideo: videoAttachEnabled,
@@ -2171,20 +2209,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
               ],
             ),
           ),
-          if (headerDrawerEnabled.valueOrNull == true && _headerOverlayMounted)
+          if (quickActionsAvailable && _headerOverlayMounted)
             Positioned.fill(
               child: _ConversationHeaderOverlay(
-                snapshot: headerSnapshot,
+                moments: chatMoments,
                 closing: !_headerExpanded,
                 onDismiss: _closeHeaderExpanded,
-                onOpenPulse: () {
-                  _closeHeaderExpanded();
-                  unawaited(_openPulse());
-                },
-                onOpenInsights: () {
-                  _closeHeaderExpanded();
-                  unawaited(_openInsights());
-                },
               ),
             ),
       ],
@@ -2610,13 +2640,15 @@ class _ConversationHeaderCard extends ConsumerWidget {
                 width: ComposerSatellite.size,
                 height: ComposerSatellite.size,
               ),
+              // A heart, in the app's colour (owner 2026-12-09): it opens
+              // the couple's moments, so it should look worth a tap, not
+              // like a plain menu arrow.
               icon: Icon(
-                isExpanded
-                    ? Icons.expand_less_rounded
-                    : Icons.expand_more_rounded,
+                isExpanded ? Icons.close_rounded : Icons.favorite_rounded,
+                color: isExpanded ? null : colorScheme.primary,
               ),
               onPressed: onToggleExpanded,
-              tooltip: isExpanded ? 'Hide chat details' : 'Show chat details',
+              tooltip: isExpanded ? 'Hide quick actions' : 'Quick actions',
             ),
           ),
         ],
@@ -2661,69 +2693,18 @@ class _HeaderPill extends StatelessWidget {
   }
 }
 
-class _ConversationHeaderExpandedSection extends StatelessWidget {
-  const _ConversationHeaderExpandedSection({
-    required this.snapshot,
-    required this.onOpenPulse,
-    required this.onOpenInsights,
-  });
-
-  final AsyncValue<ChatHeaderSnapshot> snapshot;
-  final VoidCallback onOpenPulse;
-  final VoidCallback onOpenInsights;
-
-  @override
-  Widget build(BuildContext context) {
-    final pulse = snapshot.valueOrNull?.pulse;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-      child: Column(
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: _PulseBadge(pulse: pulse),
-          ),
-          const SizedBox(height: 12),
-          snapshot.when(
-            data:
-                (value) => _HeaderDrawerContent(
-                  snapshot: value,
-                  onOpenPulse: onOpenPulse,
-                  onOpenInsights: onOpenInsights,
-                ),
-            loading:
-                () => const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-            error:
-                (_, __) => const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    'Extra relationship context is unavailable right now.',
-                  ),
-                ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _ConversationHeaderOverlay extends StatelessWidget {
   const _ConversationHeaderOverlay({
-    required this.snapshot,
+    required this.moments,
     required this.closing,
     required this.onDismiss,
-    required this.onOpenPulse,
-    required this.onOpenInsights,
   });
 
-  final AsyncValue<ChatHeaderSnapshot> snapshot;
+  /// Quick actions (owner 2026-12-09; name to be revisited): actions only.
+  /// Pulse and insights are read in Chat details.
+  final List<ChatMoment> moments;
   final bool closing;
   final VoidCallback onDismiss;
-  final VoidCallback onOpenPulse;
-  final VoidCallback onOpenInsights;
 
   @override
   Widget build(BuildContext context) {
@@ -2799,7 +2780,7 @@ class _ConversationHeaderOverlay extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'Chat details',
+                              'Quick actions',
                               style: textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -2808,15 +2789,18 @@ class _ConversationHeaderOverlay extends StatelessWidget {
                           IconButton(
                             onPressed: onDismiss,
                             icon: const Icon(Icons.close_rounded),
-                            tooltip: 'Close chat details',
+                            tooltip: 'Close quick actions',
                           ),
                         ],
                       ),
-                      _ConversationHeaderExpandedSection(
-                        snapshot: snapshot,
-                        onOpenPulse: onOpenPulse,
-                        onOpenInsights: onOpenInsights,
-                      ),
+                      if (moments.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            top: Spacing.xs,
+                            bottom: Spacing.sm,
+                          ),
+                          child: ChatMomentsRow(moments: moments),
+                        ),
                     ],
                   ),
                 ),
@@ -2824,160 +2808,6 @@ class _ConversationHeaderOverlay extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PulseBadge extends StatelessWidget {
-  const _PulseBadge({required this.pulse});
-
-  final PulseSummary? pulse;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = pulse == null ? 'No pulse yet' : 'Pulse ${pulse!.score}';
-    final delta = pulse?.delta;
-    final deltaLabel =
-        delta == null
-            ? null
-            : delta == 0
-            ? 'No change'
-            : delta > 0
-            ? '+$delta'
-            : '$delta';
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(
-            label,
-            style: Theme.of(
-              context,
-            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          if (deltaLabel != null)
-            Text(deltaLabel, style: Theme.of(context).textTheme.bodySmall),
-        ],
-      ),
-    );
-  }
-}
-
-class _HeaderDrawerContent extends StatelessWidget {
-  const _HeaderDrawerContent({
-    required this.snapshot,
-    required this.onOpenPulse,
-    required this.onOpenInsights,
-  });
-
-  final ChatHeaderSnapshot snapshot;
-  final VoidCallback onOpenPulse;
-  final VoidCallback onOpenInsights;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: _DrawerCard(
-                title: 'Latest insight',
-                body:
-                    snapshot.latestUnreadInsight?.body ??
-                    'No unread private insight is ready right now.',
-                icon: Icons.lightbulb_outline,
-                actionLabel: 'Open insights',
-                onAction: onOpenInsights,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _DrawerCard(
-                title: 'Next reminder',
-                body:
-                    snapshot.nextReminder == null
-                        ? 'No upcoming relationship reminder is scheduled.'
-                        : '${_reminderLabel(snapshot.nextReminder!)} ${_formatReminderTime(snapshot.nextReminder!.scheduledFor)}',
-                icon: Icons.schedule_outlined,
-                actionLabel: 'Open Pulse',
-                onAction: onOpenPulse,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  static String _reminderLabel(ChatReminderSummary reminder) {
-    switch (reminder.type) {
-      case 'checkin_reminder':
-        return 'Check-in reminder';
-      default:
-        return 'Reminder';
-    }
-  }
-
-  static String _formatReminderTime(DateTime value) {
-    final hour = value.hour % 12 == 0 ? 12 : value.hour % 12;
-    final minute = value.minute.toString().padLeft(2, '0');
-    final suffix = value.hour >= 12 ? 'PM' : 'AM';
-    return 'on ${_monthNames[value.month - 1]} ${value.day} at $hour:$minute $suffix';
-  }
-}
-
-class _DrawerCard extends StatelessWidget {
-  const _DrawerCard({
-    required this.title,
-    required this.body,
-    required this.icon,
-    required this.actionLabel,
-    required this.onAction,
-  });
-
-  final String title;
-  final String body;
-  final IconData icon;
-  final String actionLabel;
-  final VoidCallback onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18),
-          const SizedBox(height: 10),
-          Text(
-            title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            body,
-            maxLines: 4,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 12),
-          TextButton(onPressed: onAction, child: Text(actionLabel)),
-        ],
       ),
     );
   }
@@ -5154,18 +4984,3 @@ String _relativeSyncLabel(DateTime value) {
   if (delta.inHours < 1) return '${delta.inMinutes}m ago';
   return '${delta.inHours}h ago';
 }
-
-const _monthNames = <String>[
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];

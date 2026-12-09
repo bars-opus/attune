@@ -18,11 +18,17 @@ import 'package:attune/features/reminders/presentation/reminder_icons.dart';
 import 'package:attune/features/stories/data/story_read_repository.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
 import 'package:attune/features/stories/presentation/widgets/story_ring.dart';
-import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_day_indicators.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_day_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/core/providers/couple_name_provider.dart';
+import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
+    show partnerNameProvider;
+import 'package:attune/features/together/domain/together_item.dart';
+import 'package:attune/features/together/presentation/together_providers.dart';
+import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
@@ -152,13 +158,25 @@ class _FakeGateway implements StoryReadGateway {
   void disposeAllChannels() {}
 }
 
-Widget _wrap(Widget child, _FakeGateway gateway) {
+Widget _wrap(
+  Widget child,
+  _FakeGateway gateway, {
+  List<TogetherItem> items = const [],
+}) {
   return ProviderScope(
     overrides: [
       storyReadGatewayProvider.overrideWithValue(gateway),
       currentUserProvider.overrideWithValue(_signedInUser),
+      // The day's items, as the calendar's month read gives them.
+      togetherRangeProvider.overrideWith((ref, a) async => items),
+      togetherMeProvider.overrideWithValue(_myId),
+      partnerNameProvider.overrideWith((ref) async => 'Kofi'),
+      coupleNameProvider.overrideWith((ref, id) async => null),
     ],
-    child: MaterialApp(home: Scaffold(body: child)),
+    child: ScreenUtilInit(
+      designSize: const Size(390, 844),
+      builder: (_, __) => MaterialApp(home: Scaffold(body: child)),
+    ),
   );
 }
 
@@ -175,7 +193,7 @@ void main() {
     testWidgets('a day with something upcoming shows a solid primary dot', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          CalendarDayIndicators(relationshipId: _relationshipId, date: _day, eventTypes: const [], hasUpcoming: true),
+          CalendarDayIndicators(relationshipId: _relationshipId, date: _day, eventTypes: const [], upcoming: const ['plan']),
           _FakeGateway(dayCounts: const []),
         ),
       );
@@ -200,6 +218,108 @@ void main() {
     });
   });
 
+  group('a dot per item, in its colour (owner 2026-12-08)', () {
+    TogetherItem plan(String id, String color) => TogetherItem(
+      kind: TogetherItemKind.planningDate,
+      id: id,
+      date: _day,
+      allDay: true,
+      title: 'Plan $id',
+      participantIds: const [_myId, _partnerId],
+      createdBy: _myId,
+      sourceRef: {
+        'category_name': 'Trips',
+        'category_color': color,
+        'category_icon': 'flight',
+        'category_key': 'trips',
+      },
+    );
+
+    List<Color> dotColors(WidgetTester tester) => [
+      for (final c in tester.widgetList<Container>(
+        find.descendant(
+          of: find.byWidgetPredicate(
+            (w) => w is Semantics && (w.properties.label ?? '').contains('pcoming'),
+          ),
+          matching: find.byType(Container),
+        ),
+      ))
+        (c.decoration! as BoxDecoration).color!,
+    ];
+
+    testWidgets('three plans draw three dots, each its category colour', (tester) async {
+      final items = [plan('a', 'blue'), plan('b', 'green'), plan('c', 'pink')];
+      await tester.pumpWidget(
+        _wrap(
+          CalendarDayIndicators(relationshipId: null, date: _day, eventTypes: const [], upcoming: items),
+          _FakeGateway(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final context = tester.element(find.byType(CalendarDayIndicators));
+      expect(find.bySemanticsLabel('3 upcoming'), findsOneWidget);
+      expect(dotColors(tester), [
+        for (final i in items) togetherItemColor(context, i, _myId),
+      ]);
+      // Distinct categories, distinct dots — not one green circle.
+      expect(dotColors(tester).toSet().length, 3);
+    });
+
+    testWidgets('more than five shows four dots and a +count', (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          CalendarDayIndicators(
+            relationshipId: null,
+            date: _day,
+            eventTypes: const [],
+            upcoming: [for (var i = 0; i < 7; i++) plan('$i', 'blue')],
+          ),
+          _FakeGateway(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('7 upcoming'), findsOneWidget);
+      expect(dotColors(tester), hasLength(kCalendarMaxUpcomingDots - 1));
+      expect(find.text('+3'), findsOneWidget);
+    });
+  });
+
+  group('marks pop in when they arrive (owner 2026-12-08)', () {
+    double dotScale(WidgetTester tester) {
+      final scale = find.descendant(
+        of: find.byType(CalendarDayIndicators),
+        matching: find.byType(Transform),
+      );
+      if (scale.evaluate().isEmpty) return 1; // reduce motion: no wrapper
+      return tester.widget<Transform>(scale.first).transform.storage[0]; // x scale
+    }
+
+    testWidgets('a new dot grows in, then rests at full size', (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          CalendarDayIndicators(relationshipId: null, date: _day, eventTypes: const [], upcoming: const ['plan']),
+          _FakeGateway(),
+        ),
+      );
+      expect(dotScale(tester), lessThan(0.5));
+      await tester.pumpAndSettle();
+      expect(dotScale(tester), closeTo(1, 0.001));
+    });
+
+    testWidgets('with reduce motion the dot is there at once', (tester) async {
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: _wrap(
+            CalendarDayIndicators(relationshipId: null, date: _day, eventTypes: const [], upcoming: const ['plan']),
+            _FakeGateway(),
+          ),
+        ),
+      );
+      expect(dotScale(tester), 1);
+    });
+  });
+
   group('reminders show their occasion, as in the Upcoming row', () {
     testWidgets('a birthday draws the pink cake, not the plain dot', (tester) async {
       await tester.pumpWidget(
@@ -209,7 +329,6 @@ void main() {
             date: _day,
             eventTypes: const [],
             reminderTypes: const ['birthday'],
-            hasUpcoming: false,
           ),
           _FakeGateway(),
         ),
@@ -229,7 +348,7 @@ void main() {
             date: _day,
             eventTypes: const [],
             reminderTypes: const ['anniversary', 'birthday'],
-            hasUpcoming: true,
+            upcoming: const ['plan'],
           ),
           _FakeGateway(),
         ),
@@ -277,7 +396,6 @@ void main() {
               relationshipId: _relationshipId,
               date: _day,
               eventTypes: const [],
-              hasUpcoming: false,
             ),
             gateway,
           ),
@@ -312,7 +430,6 @@ void main() {
             relationshipId: _relationshipId,
             date: _day,
             eventTypes: const [],
-            hasUpcoming: false,
           ),
           gateway,
         ),
@@ -337,7 +454,6 @@ void main() {
             relationshipId: _relationshipId,
             date: _day,
             eventTypes: const [],
-            hasUpcoming: false,
           ),
           gateway,
         ),
@@ -361,7 +477,6 @@ void main() {
               relationshipId: null,
               date: _day,
               eventTypes: const ['milestone'],
-              hasUpcoming: false,
             ),
             gateway,
           ),
@@ -385,7 +500,6 @@ void main() {
               relationshipId: null,
               date: _day,
               eventTypes: const ['conflict'],
-              hasUpcoming: false,
             ),
             _FakeGateway(),
           ),
@@ -405,7 +519,6 @@ void main() {
             relationshipId: null,
             date: _day,
             eventTypes: const [],
-            hasUpcoming: false,
           ),
           _FakeGateway(),
         ),
@@ -480,9 +593,6 @@ void main() {
             CalendarDaySheet(
               relationshipId: _relationshipId,
               date: _day,
-              events: const [],
-              reminders: const [],
-              planningEntries: const [],
             ),
             gateway,
           ),
@@ -538,9 +648,6 @@ void main() {
             CalendarDaySheet(
               relationshipId: _relationshipId,
               date: _day,
-              events: const [],
-              reminders: const [],
-              planningEntries: const [],
             ),
             gateway,
           ),
@@ -573,9 +680,6 @@ void main() {
             CalendarDaySheet(
               relationshipId: _relationshipId,
               date: _day,
-              events: const [],
-              reminders: const [],
-              planningEntries: const [],
             ),
             gateway,
           ),
@@ -609,9 +713,6 @@ void main() {
           CalendarDaySheet(
             relationshipId: _relationshipId,
             date: _day,
-            events: const [],
-            reminders: const [],
-            planningEntries: const [],
           ),
           _FakeGateway(),
         ),
@@ -622,7 +723,7 @@ void main() {
       expect(find.bySemanticsLabel('Story from this day'), findsNothing);
     });
 
-    testWidgets("lists the day's moments with their own type glyph", (
+    testWidgets("lists the day's moments as the Agenda's rows", (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -630,29 +731,31 @@ void main() {
           CalendarDaySheet(
             relationshipId: _relationshipId,
             date: _day,
-            events: [
-              TimelineEventModel(
-                id: 'e1',
-                relationshipId: _relationshipId,
-                loggedBy: _myId,
-                eventType: 'anniversary',
-                title: 'Our first trip',
-                note: 'Lisbon',
-                occurredAt: _day,
-                createdAt: _day,
-              ),
-            ],
-            reminders: const [],
-            planningEntries: const [],
           ),
           _FakeGateway(),
+          items: [
+            TogetherItem(
+              kind: TogetherItemKind.moment,
+              id: 'm1',
+              date: _day,
+              allDay: true,
+              title: 'Our first trip',
+              participantIds: const [_myId],
+              createdBy: _myId,
+              sourceRef: const {'event_type': 'milestone', 'note': 'Lisbon'},
+            ),
+          ],
         ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Our first trip'), findsOneWidget);
-      expect(find.text('Lisbon'), findsOneWidget);
-      expect(find.byIcon(Icons.favorite), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.text('Our first trip'),
+          matching: find.byType(TogetherItemRow),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('my ring on a past day draws no + (a capture would post today)', (
@@ -665,9 +768,6 @@ void main() {
           CalendarDaySheet(
             relationshipId: _relationshipId,
             date: _day,
-            events: const [],
-            reminders: const [],
-            planningEntries: const [],
           ),
           gateway,
         ),

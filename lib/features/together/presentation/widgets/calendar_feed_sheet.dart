@@ -75,7 +75,7 @@ class _CalendarFeedLinkSheet extends StatelessWidget {
               content:
                   'Anyone with this link can see your Together calendar. It is '
                   'shown only this once, so add it to your calendar now. You '
-                  'can turn it off or get a new link in Together settings.',
+                  'can turn it off or get a new link in Calendar preferences.',
               icon: Icons.warning_amber_rounded,
               backgroundColor: colorScheme.warning.withValues(alpha: 0.1),
               borderColor: colorScheme.warning,

@@ -80,11 +80,36 @@ class _PlanningCategoryScreenState
   void initState() {
     super.initState();
     if (widget.startNew) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        _isNotes ? _newNote() : _newEntry();
-      });
+      WidgetsBinding.instance.addPostFrameCallback((_) => _startNewOnArrival());
     }
+  }
+
+  /// The New plan sheet waits for this screen to finish sliding in, then a
+  /// short beat, so the two moves don't run over each other (owner
+  /// 2026-12-08: it glitched when they did).
+  Future<void> _startNewOnArrival() async {
+    if (!mounted) return;
+    final animation = ModalRoute.of(context)?.animation;
+    if (animation != null && animation.status != AnimationStatus.completed) {
+      final arrived = Completer<void>();
+      void listener(AnimationStatus status) {
+        if (status == AnimationStatus.completed ||
+            status == AnimationStatus.dismissed) {
+          animation.removeStatusListener(listener);
+          if (!arrived.isCompleted) arrived.complete();
+        }
+      }
+
+      animation.addStatusListener(listener);
+      await arrived.future;
+    }
+    if (!mounted) return;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    }
+    // Left already (back tapped while it slid in): nothing to open.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    _isNotes ? _newNote() : _newEntry();
   }
 
   void _openEntry(String entryId, {bool openEditor = false}) =>

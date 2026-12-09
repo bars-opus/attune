@@ -10,6 +10,7 @@
 import 'dart:math' as math;
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/core/widgets/pull_to_grow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -72,6 +73,7 @@ class DateNightHero extends ConsumerStatefulWidget {
     required this.args,
     required this.detail,
     required this.pills,
+    this.scroll,
     this.today,
   });
 
@@ -80,6 +82,10 @@ class DateNightHero extends ConsumerStatefulWidget {
 
   /// The plan's pills, under the name.
   final Widget pills;
+
+  /// The page's scroll: pulled down past the top, the circle grows with
+  /// the pull (owner 2026-12-08).
+  final ScrollController? scroll;
 
   /// Today (tests); the device's day otherwise.
   final DateTime? today;
@@ -191,7 +197,10 @@ class _DateNightHeroState extends ConsumerState<DateNightHero>
                       ),
                     Positioned(
                       bottom: 8,
-                      child: Transform.scale(
+                      // Pulled down at the top, it grows with the pull.
+                      child: PullToGrow(
+                        scroll: widget.scroll,
+                        child: Transform.scale(
                         scale: 0.6 + 0.4 * pop,
                         child: Container(
                           key: const ValueKey('date-hero-circle'),
@@ -220,6 +229,7 @@ class _DateNightHeroState extends ConsumerState<DateNightHero>
                                     ),
                                   ),
                         ),
+                      ),
                       ),
                     ),
                   ],

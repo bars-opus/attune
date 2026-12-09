@@ -715,7 +715,8 @@ class _EntryBody extends ConsumerWidget {
           // Transparent, like the category's screen; solid once a cover's
           // sheet has scrolled under it.
           backgroundColor:
-              (hasCover || dateHero) && !overCover ? Theme.of(context).colorScheme.neutral : Colors.transparent,
+              // A date's bar stays clear, the page behind it (owner 2026-12-08).
+              hasCover && !overCover ? Theme.of(context).colorScheme.neutral : Colors.transparent,
           // White clock and title only over a painted or photo cover.
           systemOverlayStyle:
               overCover && hasCover ? SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent) : null,
@@ -805,6 +806,11 @@ class _EntryBody extends ConsumerWidget {
                     child: ReorderableListView.builder(
                       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
                       scrollController: doc.scroll,
+                      // A date: elastic at the top on every phone, so a pull
+                      // grows its circle (owner 2026-12-08).
+                      physics: dateHero
+                          ? const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics())
+                          : null,
                       buildDefaultDragHandles: false,
                       padding: AppContentWidth.padded(context, Spacing.horizontalMd),
                       header: dateHero
@@ -815,6 +821,7 @@ class _EntryBody extends ConsumerWidget {
                                 DateNightHero(
                                   args: _args,
                                   detail: d,
+                                  scroll: doc.scroll,
                                   pills: _Hero(detail: d, args: _args, showTitle: false, centered: true),
                                 ),
                                 GoalReachedHost(args: _args),

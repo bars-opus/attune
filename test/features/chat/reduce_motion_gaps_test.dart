@@ -87,7 +87,7 @@ void main() {
         ).readAsStringSync();
     final scrollToLatest = src.substring(
       src.indexOf('void _scrollToLatest()'),
-      src.indexOf('Future<void> _openPulse()'),
+      src.indexOf('Future<void> _openChatDetails()'),
     );
     expect(scrollToLatest, contains('reduceMotionOf(context)'));
     expect(scrollToLatest, contains('jumpTo(0)'));

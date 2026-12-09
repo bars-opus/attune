@@ -1,4 +1,5 @@
 import 'package:attune/features/auth/providers/auth_provider.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_pattern_greeting.dart';
 import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart';
 import 'package:attune/features/relationships/domain/relationship_lifecycle.dart';
 import 'package:attune/features/safety/presentation/safety_lock_controller.dart';
@@ -35,12 +36,17 @@ final lifecycleClearSurfacesProvider = Provider<Future<void> Function()>(
 Future<void> clearLifecycleDeviceSurfaces({
   Future<void> Function() together = clearTogetherDeviceSurfaces,
   Future<void> Function() stories = clearStoryDeviceCaches,
+  Future<void> Function() chatPatterns = clearChatPatternGreetings,
 }) async {
   try {
     await together();
   } catch (_) {}
   try {
     await Future.sync(stories).timeout(const Duration(seconds: 3));
+  } catch (_) {}
+  // The chat's day-greeting records name the couple's dates.
+  try {
+    await Future.sync(chatPatterns).timeout(const Duration(seconds: 3));
   } catch (_) {}
 }
 

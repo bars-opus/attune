@@ -1,5 +1,8 @@
 import 'package:attune/features/auth/providers/auth_provider.dart';
+import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
+import 'package:attune/features/onboarding/presentation/providers/flow_flags.dart'
+    show coupleProfileEnabledProvider;
 import 'package:attune/features/pulse/presentation/screens/pulse_tab.dart';
 import 'package:attune/features/pulse/providers/pulse_providers.dart'
     as pulse_providers;
@@ -7,6 +10,7 @@ import 'package:attune/features/reminders/data/models/reminder_model.dart';
 import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart'
     as timeline_providers;
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,10 +42,19 @@ void main() {
   // test harness — so PulseIdentityRow and ChatSettingsStaticRows both
   // render their actual content rather than PulseTab's "unavailable"
   // fallback, which is what a null conversation would hit instead.
-  Widget buildHarness() {
+  Widget buildHarness({
+    bool insights = false,
+    bool aboutUs = false,
+    ChatDetailsTab initialTab = ChatDetailsTab.settings,
+  }) {
     final repo = FakeChatRepository(currentUserId: userId);
     return ProviderScope(
       overrides: [
+        coupleProfileEnabledProvider.overrideWithValue(aboutUs),
+        chatExpandedHeaderDrawerEnabledProvider.overrideWith(
+          (ref) async => insights,
+        ),
+        chatInsightsProvider(relId).overrideWith((ref) async => const []),
         chatRepositoryProvider.overrideWithValue(repo),
         currentUserProvider.overrideWith((ref) => testUser(userId)),
         primaryConversationProvider.overrideWith(
@@ -62,7 +75,11 @@ void main() {
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
-        child: const MaterialApp(home: PulseTab()),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PulseTab(initialTab: initialTab),
+        ),
       ),
     );
   }
@@ -98,10 +115,47 @@ void main() {
     expect(tabLabel('Settings'), findsOneWidget);
     expect(tabLabel('Pulse'), findsOneWidget);
     expect(tabLabel('Timeline'), findsNothing);
-    // The identity row now lives inside the Settings tab (not a shared
-    // header above both tabs) — confirms the default (Pulse) tab renders
-    // its own real content, not the identity row.
-    expect(find.text('Partner'), findsNothing); // activeConversation's name
+    // Settings is the first tab and opens by default (owner 2026-12-09):
+    // its identity row is what shows.
+    expect(find.text('Partner'), findsOneWidget); // activeConversation's name
+    expect(
+      tester.getTopLeft(tabLabel('Settings')).dx,
+      lessThan(tester.getTopLeft(tabLabel('Pulse')).dx),
+    );
+  });
+
+  testWidgets('the Chat details title is centred', (tester) async {
+    useTallPhoneSurface(tester);
+    await tester.pumpWidget(buildHarness());
+    await tester.pumpAndSettle();
+
+    // On a device the back circle and the Docs circle balance the bar, so
+    // a centred title sits in the middle; the test host has no back route.
+    final bar = tester.widget<AppBar>(
+      find.ancestor(
+        of: find.text('Chat details'),
+        matching: find.byType(AppBar),
+      ),
+    );
+    expect(bar.centerTitle, isTrue);
+  });
+
+  testWidgets('About us is the first Settings row, above location, '
+      'only with couple_profile on', (tester) async {
+    useTallPhoneSurface(tester);
+    await tester.pumpWidget(buildHarness(aboutUs: true));
+    await tester.pumpAndSettle();
+
+    final aboutUs = find.byKey(const ValueKey('chat_details_about_us'));
+    expect(aboutUs, findsOneWidget);
+    expect(
+      tester.getTopLeft(aboutUs).dy,
+      lessThan(tester.getTopLeft(find.text('Share my location')).dy),
+    );
+
+    await tester.pumpWidget(buildHarness());
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('chat_details_about_us')), findsNothing);
   });
 
   testWidgets(
@@ -138,9 +192,10 @@ void main() {
         ).first,
       );
 
-      expect(pulseTabRect.left, closeTo(barRect.left, 1));
-      expect(settingsTabRect.right, closeTo(barRect.right, 1));
-      expect(pulseTabRect.right, closeTo(settingsTabRect.left, 1));
+      // Settings first, Pulse second (owner 2026-12-09).
+      expect(settingsTabRect.left, closeTo(barRect.left, 1));
+      expect(pulseTabRect.right, closeTo(barRect.right, 1));
+      expect(settingsTabRect.right, closeTo(pulseTabRect.left, 1));
       expect(
         pulseTabRect.width,
         closeTo(settingsTabRect.width, 1),
@@ -230,5 +285,48 @@ void main() {
 
     final tabBarAfter = tester.getTopLeft(find.byType(TabBar));
     expect(tabBarAfter.dy, isNot(tabBarBefore.dy));
+  });
+
+  // Chat details (owner 2026-12-09): the name tap opens it, Settings first,
+  // then Pulse, then Insights where its flag is on.
+  testWidgets('titled Chat details; Insights only where its flag is on', (
+    tester,
+  ) async {
+    useTallPhoneSurface(tester);
+    await tester.pumpWidget(buildHarness());
+    await tester.pumpAndSettle();
+    expect(find.text('Chat details'), findsOneWidget);
+    expect(tabLabel('Insights'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(buildHarness(insights: true));
+    await tester.pumpAndSettle();
+    expect(tabLabel('Insights'), findsOneWidget);
+    expect(
+      tester.getTopLeft(tabLabel('Pulse')).dx,
+      lessThan(tester.getTopLeft(tabLabel('Insights')).dx),
+    );
+  });
+
+  testWidgets('a Pulse link opens Chat details on the Pulse tab', (
+    tester,
+  ) async {
+    useTallPhoneSurface(tester);
+    await tester.pumpWidget(buildHarness(initialTab: ChatDetailsTab.pulse));
+    await tester.pumpAndSettle();
+    final tabs = tester.widget<TabBar>(find.byType(TabBar));
+    expect(tabs.controller!.index, 1);
+    expect(find.text('Partner'), findsNothing); // Settings' identity row
+  });
+
+  testWidgets('an Insights link without the flag falls back to Settings', (
+    tester,
+  ) async {
+    useTallPhoneSurface(tester);
+    await tester.pumpWidget(buildHarness(initialTab: ChatDetailsTab.insights));
+    await tester.pumpAndSettle();
+    final tabs = tester.widget<TabBar>(find.byType(TabBar));
+    expect(tabs.controller!.index, 0);
+    expect(tester.takeException(), isNull);
   });
 }
