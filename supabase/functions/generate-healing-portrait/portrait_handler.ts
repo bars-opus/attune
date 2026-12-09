@@ -7,7 +7,7 @@
 // the saved answer, the cache and any provider call; the cache read is
 // limited to the caller's own rows; the provider is injected
 // (HealingDeps.model) so portrait_handler.test.ts can spy on it.
-import { type HealingDeps, healingGate, type HealingModel } from "../_shared/healing_ai_gate.ts";
+import { type HealingDeps, healingGate, type HealingModel, FAIR_USE_MESSAGE, healingAiUseAllowed } from "../_shared/healing_ai_gate.ts";
 
 // Persisted on each generated row, so it must name the model that
 // actually ran rather than the Claude constant this replaced.
@@ -100,6 +100,12 @@ export async function handlePortrait(
       portrait: null,
       reflection_prompt: null,
     });
+  }
+
+  // Subscriptions phase 1 (design §9): the daily allowance, counted only
+  // for a real provider call (cache hits above never count).
+  if (!(await healingAiUseAllowed(deps, user.id, "healing_portrait"))) {
+    return json({ error: true, code: "RATE_LIMITED", message: FAIR_USE_MESSAGE }, 429);
   }
 
   // Spec 1 W9e: the provider is injected (HealingDeps.model).

@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/animated_circle.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
+import 'package:attune/features/healing/services/healing_generation_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/healing_providers.dart';
 import '../providers/healing_support_providers.dart';
@@ -259,7 +260,7 @@ class _HealingPostMortemScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to generate: $e')));
+        ).showSnackBar(SnackBar(content: Text(healingGenerationErrorText(e))));
       }
     }
   }

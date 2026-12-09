@@ -72,3 +72,8 @@ verify_jwt = false
 # enabled = true
 # uri = "http://host.docker.internal:54321/functions/v1/send-sms-hook"
 # secrets = "env(SEND_SMS_HOOK_SECRET)"
+
+# Subscriptions phase 1: RevenueCat calls this, not a signed-in person;
+# handler.ts checks the Authorization header (REVENUECAT_WEBHOOK_AUTH) first.
+[functions.revenuecat-webhook]
+verify_jwt = false

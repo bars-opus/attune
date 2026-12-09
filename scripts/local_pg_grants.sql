@@ -541,3 +541,15 @@ DROP TABLE pg_temp.harness_stubs;
 
 -- Planning partner ticks: planning_tick_seen is server-only (twin of 20261204100000)
 \i supabase/migrations/20261204100010_planning_partner_ticks_grants.sql
+
+-- Subscriptions phase 1: flags and AI fair use.
+\i supabase/migrations/20270110100010_subscriptions_flags_fair_use_grants.sql
+
+-- Subscriptions phase 1: entitlements and premium_tier.
+\i supabase/migrations/20270110100030_subscription_entitlements_grants.sql
+
+-- Subscriptions phase 1: the trial.
+\i supabase/migrations/20270110100050_subscription_trials_grants.sql
+
+-- Subscriptions phase 1: RevenueCat sync.
+\i supabase/migrations/20270110100070_subscription_sync_grants.sql

@@ -51,6 +51,27 @@ export interface HealingDeps {
   aiPaused: () => Promise<boolean>;
   /// private_safety_check, read the way ai-assist reads it (off on doubt).
   victimisationOn: () => Promise<boolean>;
+  /// Subscriptions phase 1 (design §9): the daily AI allowance
+  /// (public.reserve_ai_use). Absent means no limit (tests); index.ts wires it.
+  reserveAiUse?: (userId: string, feature: "healing_portrait" | "healing_post_mortem") => Promise<boolean>;
+}
+
+/// Subscriptions phase 1 (design §9): the line a person sees at the limit.
+export const FAIR_USE_MESSAGE = "That's a lot for today — more tomorrow.";
+
+/// Whether this provider call may go ahead. Healing is free and used in a
+/// hard moment, so an error reading the allowance lets the person through.
+export async function healingAiUseAllowed(
+  deps: HealingDeps,
+  userId: string,
+  feature: "healing_portrait" | "healing_post_mortem",
+): Promise<boolean> {
+  if (!deps.reserveAiUse) return true;
+  try {
+    return (await deps.reserveAiUse(userId, feature)) !== false;
+  } catch {
+    return true;
+  }
 }
 
 /// The journey's saved AI text for each stage: cleared on a match. The
