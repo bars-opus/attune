@@ -21,6 +21,8 @@ import 'package:attune/features/games/this_or_that/presentation/start_this_or_th
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// This or That's colour, on every screen of it.
 const GameTheme thisOrThatTheme = GameTheme(primary: GameColors.thisOrThat);
@@ -234,6 +236,11 @@ class ThisOrThatController extends GameController {
           GameEntry(
             title: tone.label,
             subtitle: tone.description,
+            // Subscriptions phase 3: Spicy and Intimate carry the Plus mark.
+            trailing:
+                premiumGameTones.contains(tone.id)
+                    ? PlusMark(feature: tone.label)
+                    : null,
             // The page's context, not the row's: a re-read while the game
             // is being created can take the tone rows away, and a game
             // started from a row that is gone must still open.

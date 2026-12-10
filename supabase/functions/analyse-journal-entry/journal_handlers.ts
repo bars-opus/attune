@@ -26,6 +26,7 @@
 // (journal_self_harm_pending.ts) runs next to the reviewed corpus.
 // Spec 1 W9e: both now live in _shared/writer_crisis_check.ts and
 // _shared/self_harm_pending.ts.
+import { premiumAllowed, type PremiumDeps } from "../_shared/premium_gate.ts";
 import { STATIC_PROHIBITED_PATTERNS } from "../_shared/gemini_json.ts";
 import { PAUSED_BODY } from "./journal_pause.ts";
 // Spec 1 W9e: the fold and the check are shared with Healing.
@@ -79,7 +80,14 @@ export interface JournalDeps {
   victimisationOn: () => Promise<boolean>;
   /// bump_metric_server; never throws, never blocks the answer.
   bumpMetric: (key: string) => Promise<void>;
+  /// Subscriptions phase 3: premium_allows; absent, the gate asks the
+  /// database through its own service-role client (fail open).
+  premiumAllows?: PremiumDeps["premiumAllows"];
 }
+
+/// Subscriptions phase 3: new journal AI (reflections, patterns) is Solo
+/// premium. The app shows "Reflections are part of Solo." for it.
+export const PREMIUM_BODY = { status: "premium" } as const;
 
 type EntryText = { title?: string | null; content?: string | null };
 
@@ -194,6 +202,12 @@ export async function handleAnalyseEntry(
     return json({ status: "completed", ...existing.data });
   }
 
+  // Subscriptions phase 3: a new reflection needs Solo. After the crisis
+  // check (support is never paywalled) and the cache (made stays).
+  if (!(await premiumAllowed({ premiumAllows: deps.premiumAllows }, userId, "solo"))) {
+    return json(PREMIUM_BODY);
+  }
+
   const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
   if (wordCount < MIN_WORDS_FOR_ANALYSIS) {
     await adminClient.rpc("upsert_journal_analysis", {
@@ -263,6 +277,10 @@ export async function handleGetPatterns(
   }
   if (await insightsPaused(deps)) {
     return json(PAUSED_BODY);
+  }
+  // Subscriptions phase 3: patterns are new AI output: Solo premium.
+  if (!(await premiumAllowed({ premiumAllows: deps.premiumAllows }, userId, "solo"))) {
+    return json(PREMIUM_BODY);
   }
 
   const rows = await adminClient

@@ -11,6 +11,7 @@ import 'package:attune/features/opinions/presentation/providers/opinions_safety_
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
 import 'package:attune/features/safety/self_check/safety_self_check_service.dart';
+import 'package:attune/features/subscriptions/presentation/subscription_providers.dart';
 import 'package:attune/features/wins/presentation/win_providers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,6 +37,8 @@ final List<ProviderOrFamily> refreshedFlagProviders = [
   dictationEnabledProvider,
   // Journal onboarding (plan 2026-12-03).
   journalOnboardingEnabledProvider,
+  // Subscriptions phase 3: a plan bought, renewed or lapsed elsewhere.
+  subscriptionStateProvider,
 ];
 
 class FeatureFlagRefresher extends ConsumerStatefulWidget {
@@ -81,6 +84,9 @@ class _FeatureFlagRefresherState extends ConsumerState<FeatureFlagRefresher> {
     // (the chat card, a journal) already knows, and a failed first read is
     // tried again on resume rather than first met by the couples journal.
     ref.listen(journalOnboardingEnabledProvider, (_, __) {});
+    // Subscriptions phase 3: warm, so a lock that cannot wait (the AI
+    // session opener) and the Plus marks already know the plan.
+    ref.listen(subscriptionStateProvider, (_, __) {});
     ref.listen(currentUserProvider.select((u) => u?.id), (previous, next) {
       if (previous != next) _refresh();
     });

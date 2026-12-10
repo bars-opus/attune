@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/features/subscriptions/data/premium_errors.dart';
 
 /// Every failure the Planning repository throws. The server raises
 /// `planning:<code>` with a JSON HINT (migration 20261012200100); this
@@ -68,6 +69,15 @@ class PlanningGoalBelowZero extends PlanningInvalidInput {
 }
 
 /// Transient: offline, timeout, 5xx. Safe to retry.
+/// Subscriptions phase 3: a start that needs a plan (a plan from a
+/// template, a gallery category). Never shown as an error: the paywall.
+class PlanningPremiumRequired extends PlanningError implements PremiumRequired {
+  const PlanningPremiumRequired(this.need);
+
+  @override
+  final PremiumNeed need;
+}
+
 class PlanningNetwork extends PlanningError {
   const PlanningNetwork(this.cause);
   final Object cause;
@@ -79,6 +89,8 @@ PlanningError mapPlanningError(Object error) {
     // Planning's own refusals are `planning:*` (below); a bare 42501 is the
     // account gate (`account_not_ready`) or a gated table's RLS.
     if (error.code == '42501') return const PlanningAccountNotReady();
+    final premium = premiumNeedOf(error);
+    if (premium != null) return PlanningPremiumRequired(premium);
     if (error.code == 'P0001' && error.message.startsWith('planning:')) {
       final detail = _decodeHint(error.hint);
       switch (error.message.substring('planning:'.length)) {
@@ -164,4 +176,5 @@ String planningErrorMessage(PlanningError error) => switch (error) {
       PlanningInvalidInput(field: 'path') => "That photo couldn't be added. Try another one.",
       PlanningInvalidInput() => 'That could not be saved. Check it and try again.',
       PlanningNetwork() => 'Could not reach Attune. Check your connection and try again.',
+      PlanningPremiumRequired() => 'This is part of Plus.',
     };

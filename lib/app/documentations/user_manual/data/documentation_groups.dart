@@ -30,6 +30,7 @@ const Map<String, DocumentationGroup> documentationGroupOf = {
   'aboutAttune': DocumentationGroup.startHere,
   'howYouUseAttune': DocumentationGroup.startHere,
   'privacyData': DocumentationGroup.startHere,
+  'plans': DocumentationGroup.startHere,
   'safety': DocumentationGroup.startHere,
   // Talking together
   'chat': DocumentationGroup.talking,

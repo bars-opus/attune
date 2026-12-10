@@ -865,6 +865,7 @@ class AiSessionRepository {
           // seconds, and coercing an unexpected shape would invent a
           // retry delay the server never stated.
           retryAfterSeconds: retryAfter is int ? retryAfter : null,
+          need: envelope?['need'],
         );
       }
       return const AiSessionError.internalError();

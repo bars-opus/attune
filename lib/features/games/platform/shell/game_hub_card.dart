@@ -4,6 +4,7 @@ import 'package:attune/features/games/platform/game_definition.dart';
 import 'package:attune/features/games/platform/game_strings.dart';
 import 'package:attune/features/games/platform/game_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// The ink for words written on a block of [block]: white where white reads
 /// at 4.5:1 or better, else [GameTheme.tileInk].
@@ -34,6 +35,7 @@ class GameHubCard extends StatelessWidget {
     required this.definition,
     this.onTap,
     this.featured = false,
+    this.plus = false,
   });
 
   final GameDefinition definition;
@@ -42,6 +44,10 @@ class GameHubCard extends StatelessWidget {
   /// The one big card at the top of the launch games: taller, a larger
   /// title, and its tagline.
   final bool featured;
+
+  /// Subscriptions phase 3: starting it needs a plan this person does not
+  /// have, so it carries the Plus mark.
+  final bool plus;
 
   /// The least a card is tall. Larger text makes it taller, never clipped.
   static const double featuredHeight = 150;
@@ -107,6 +113,10 @@ class GameHubCard extends StatelessWidget {
                         fontSize: featured ? 26 : null,
                       ),
                     ),
+                    if (plus) ...[
+                      const SizedBox(height: 6),
+                      const PlusChip(),
+                    ],
                     if (featured) ...[
                       const SizedBox(height: 4),
                       Text(
@@ -133,7 +143,9 @@ class GameHubCard extends StatelessWidget {
       button: enabled,
       label:
           enabled
-              ? definition.title
+              ? (plus
+                  ? '${definition.title}, Plus feature'
+                  : definition.title)
               : GameStrings.comingSoonNamed(definition.title),
       onTap: onTap,
       child: enabled ? _PressDown(onTap: onTap!, child: card) : card,

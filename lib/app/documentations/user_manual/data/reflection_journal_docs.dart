@@ -43,6 +43,13 @@ class ReflectionJournalDocs implements DocumentationModule {
         documentationFlagsOf(context),
       );
 
+  /// Subscriptions phase 3: what Solo adds here, only while plans are on.
+  static bool _plus(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'journalPlus',
+        documentationFlagsOf(context),
+      );
+
   /// Saving offline and search (plan 2026-12-05): only under its flag.
   static bool _offlineSearch(BuildContext context) =>
       DocumentationRegistry.passageVisible(
@@ -207,6 +214,14 @@ class ReflectionJournalDocs implements DocumentationModule {
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
+        if (_plus(context))
+          const ManualContent(
+            id: 'journal_plus',
+            title: 'With a plan',
+            content:
+                'Writing and search are free. Reflections and Patterns are part of Solo; any reflection you already have stays.',
+            type: ManualContentType.text,
+          ),
         // Spec 1 W9c: for everyone, like the check itself (it runs whatever
         // journal_ai_insights says; batch-8 ruling I-4).
         ManualContent(

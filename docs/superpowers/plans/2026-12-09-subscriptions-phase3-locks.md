@@ -14,7 +14,7 @@
 
 **Tech Stack:** Flutter 3.29 / Riverpod 2.6, Supabase SQL (plpgsql, SECURITY DEFINER, `search_path=''`), Deno edge functions.
 
-**Spec:** `docs/superpowers/specs/2026-12-09-subscriptions-design.md` §4, §4.4, §8, §9, §12 item 3. Phase 1 and Phase 2 plans and their ledger rulings. Inventory: `.superpowers/sdd/phase3-notes/entry-points-inventory.md`, read from main 3c68bd88a.
+**Spec:** `docs/superpowers/specs/2026-12-09-subscriptions-design.md` §4, §4.4, §8, §9, §12 item 3. Phase 1 and Phase 2 plans and their ledger rulings. Inventory: `.superpowers/sdd/2026-12-09-subscriptions-phase3-locks/entry-points-inventory.md`, read from main 3c68bd88a.
 
 ## Prerequisite (owner approval)
 

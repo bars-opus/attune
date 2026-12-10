@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:attune/app/app.dart' show appLocalizationsDelegates;
 import 'package:attune/core/providers/couple_name_provider.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
@@ -108,6 +110,8 @@ class SubsHarness {
   /// What the server answers after the next subscription-refresh.
   Map<String, dynamic>? stateAfterRefresh;
   final String? coupleName;
+  /// When set, reads wait for it (a plan state still loading).
+  Completer<void>? readGate;
   int fetches = 0;
   int refreshes = 0;
   final log = <String>[];
@@ -115,15 +119,22 @@ class SubsHarness {
   /// The store this test device buys from.
   String deviceStore = 'APP_STORE';
 
-  List<Override> overrides({String? apiKey = 'appl_test', User? user}) => [
+  /// [withUser] false leaves the signed-in user to the caller's own
+  /// container (the chat harness sets it).
+  List<Override> overrides({
+    String? apiKey = 'appl_test',
+    User? user,
+    bool withUser = true,
+  }) => [
     deviceStoreProvider.overrideWithValue(deviceStore),
-    currentUserProvider.overrideWithValue(user ?? testUser),
+    if (withUser) currentUserProvider.overrideWithValue(user ?? testUser),
     purchasesSdkProvider.overrideWithValue(sdk),
     purchasesApiKeyProvider.overrideWithValue(apiKey),
     coupleNameProvider.overrideWith((ref, id) async => coupleName),
     subscriptionRepositoryProvider.overrideWithValue(
       SubscriptionRepository(
         readState: () async {
+          if (readGate != null) await readGate!.future;
           fetches++;
           log.add('read');
           return state;

@@ -1093,6 +1093,56 @@ Deno.test({
   },
 });
 
+// Subscriptions phase 3: only STARTING a session needs Couples (prepare);
+// every other command continues what was started (design §4.4).
+Deno.test({
+  name: "ai_sessions_premium_required: prepare without Couples -> 402, no session row",
+  fn: async () => {
+    await resetFixtures();
+    await grantDualConsent();
+    await enableCapabilities("ai_sessions_private_enabled");
+    const deps = { ...(await makeDeps()), premiumAllows: () => Promise.resolve(false) };
+    const response = await processSessionCommand(
+      makeReq({
+        command: "prepare",
+        relationship_id: REL_C1,
+        kind: "ideas",
+        visibility: "private",
+        utc_offset_minutes: 0,
+        idempotency_key: crypto.randomUUID(),
+      }),
+      ctx(USER_C1_A),
+      deps,
+    );
+    assertEquals(response.status, 402);
+    assertEquals(await response.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
+    const count = await serviceRoleQuery(
+      `SELECT count(*)::int AS n FROM public.ai_sessions WHERE relationship_id = $1`,
+      [REL_C1],
+    );
+    assertEquals(count[0].n, 0);
+  },
+});
+
+Deno.test({
+  name: "ai_sessions_continue_not_gated: read_state never asks for premium",
+  fn: async () => {
+    await resetFixtures();
+    const deps = {
+      ...(await makeDeps()),
+      premiumAllows: () => {
+        throw new Error("premium must not be checked for read_state");
+      },
+    };
+    const response = await processSessionCommand(
+      makeReq({ command: "read_state", session_id: crypto.randomUUID() }),
+      ctx(USER_C1_A),
+      deps,
+    );
+    assertEquals(response.status !== 402, true);
+  },
+});
+
 Deno.test({
   name:
     "RULING 5: reusing an idempotency key with a DIFFERENT payload is REQUEST_CONFLICT, never a silent replay",

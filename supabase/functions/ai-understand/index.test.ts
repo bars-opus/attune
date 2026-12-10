@@ -555,3 +555,31 @@ for (const [content, expected] of [
     },
   });
 }
+
+// Subscriptions phase 3: starting Ask Attune ("Possible ways to read this")
+// needs Couples.
+Deno.test({
+  name: "ai_understand_premium_required: no Couples -> 402, no quota, no provider call",
+  fn: async () => {
+    await resetFixtures();
+    await grantDualConsent();
+    const client = await makeRlsClientForUser(USER_T7_A);
+    const serviceClient = await makeServiceRoleClient();
+    const response = await processUnderstandRequest(
+      makeReq(validBody()),
+      { client: client as never, user: { id: USER_T7_A } },
+      {
+        callGemini: neverCalledGemini(),
+        serviceClient: serviceClient as never,
+        premiumAllows: () => Promise.resolve(false),
+      },
+    );
+    assertEquals(response.status, 402);
+    assertEquals(await response.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
+    const usage = await serviceRoleQuery(
+      `SELECT 1 FROM public.ai_assistant_usage WHERE relationship_id = $1`,
+      [REL_T7],
+    );
+    assertEquals(usage.length, 0);
+  },
+});

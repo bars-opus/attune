@@ -1,5 +1,7 @@
 // lib/features/ai_assistant/data/repositories/assistant_error.dart
 
+import 'package:attune/features/subscriptions/data/premium_errors.dart';
+
 /// Every failure `AiAssistantRepository` can throw. Matches spec §11's
 /// `AssistantErrorCode` union EXACTLY — all 12 values, one subtype
 /// each, no default/fallback case anywhere this is constructed from a
@@ -33,6 +35,11 @@ sealed class AssistantError implements Exception {
   const factory AssistantError.notice(AssistantNotice notice) =
       AssistantNoticeError;
 
+  /// Subscriptions phase 3: the start needs a plan (HTTP 402
+  /// `PREMIUM_REQUIRED`). Shown as the Plus card, never as an error.
+  const factory AssistantError.premiumRequired(PremiumNeed need) =
+      AssistantPremiumRequiredError;
+
   /// The ONLY place a raw server `code` string is allowed to become an
   /// [AssistantError]. This is a `switch` over a bare string — not a
   /// Dart enum — because the wire contract (spec §11) is a JSON string
@@ -49,8 +56,14 @@ sealed class AssistantError implements Exception {
   /// that exact code asserts against and does not get) rather than the
   /// analyzer catching it, which is why the mutation-testing step for
   /// this exact file matters more than for a real sealed switch.
-  factory AssistantError.fromCode(String code, {int? retryAfterSeconds}) {
+  factory AssistantError.fromCode(
+    String code, {
+    int? retryAfterSeconds,
+    Object? need,
+  }) {
     switch (code) {
+      case 'PREMIUM_REQUIRED':
+        return AssistantError.premiumRequired(premiumNeedNamed(need));
       case 'UNAUTHENTICATED':
         return const AssistantError.unauthenticated();
       case 'CONSENT_REQUIRED':
@@ -174,4 +187,13 @@ class AssistantInternalError extends AssistantError {
 class AssistantNoticeError extends AssistantError {
   const AssistantNoticeError(this.notice);
   final AssistantNotice notice;
+}
+
+/// Subscriptions phase 3: the server refused the start for want of a plan.
+class AssistantPremiumRequiredError extends AssistantError
+    implements PremiumRequired {
+  const AssistantPremiumRequiredError(this.need);
+
+  @override
+  final PremiumNeed need;
 }

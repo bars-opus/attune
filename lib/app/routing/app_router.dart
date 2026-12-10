@@ -73,6 +73,7 @@ import 'package:attune/features/healing/presentation/screens/healing_journey_scr
 import 'package:attune/features/reflection_journal/presentation/screens/journal_entry_screen.dart';
 import 'package:attune/features/reflection_journal/presentation/screens/reflection_journal_screen.dart';
 import 'package:attune/features/pulse/presentation/screens/checkin_complete_screen.dart';
+import 'package:attune/features/pulse/presentation/screens/my_pulse_history_screen.dart';
 import 'package:attune/features/pulse/presentation/screens/pulse_tab.dart';
 import 'package:attune/features/pulse/presentation/screens/weekly_checkin_screen.dart';
 import 'package:attune/features/reminders/presentation/screens/add_edit_reminder_screen.dart';
@@ -296,6 +297,8 @@ class RouteNames {
   static const String reflectionJournal = '/reflectionJournal';
   static const String journalEntry = '/journalEntry';
   static const String pulse = '/pulse';
+  // Subscriptions phase 3: Your weeks, the reader's own private Pulse.
+  static const String myPulse = '/pulse/mine';
   static const String timeline = '/timeline';
   static const String together = '/together';
   static const String planning = '/planning';
@@ -776,6 +779,11 @@ GoRouter createAppRouter(RoutingNotifier routingNotifier) {
               initialTab:
                   routeExtra<ChatDetailsTab>(state) ?? ChatDetailsTab.settings,
             ),
+      ),
+      GoRoute(
+        path: RouteNames.myPulse,
+        name: 'myPulse',
+        builder: (context, state) => const MyPulseHistoryScreen(),
       ),
       GoRoute(
         path: RouteNames.timeline,

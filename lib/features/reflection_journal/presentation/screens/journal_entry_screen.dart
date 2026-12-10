@@ -37,6 +37,8 @@ import '../widgets/journal_photo_block.dart';
 import '../widgets/journal_save_status.dart';
 import '../widgets/journal_support_card.dart';
 import '../widgets/journal_text_saver.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 
 class JournalEntryArgs {
   const JournalEntryArgs({required this.entryId, this.isNew = false, this.prompt});
@@ -504,8 +506,17 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
         // controller has already dropped a hidden one).
         if (ref.watch(journalSupportOffersProvider).contains(widget.entryId))
           JournalSupportCard(onNotNow: () => _offers.dismiss(widget.entryId))
-        else if (d.analysis case final a? when a.status == 'completed' && (a.observation ?? '').isNotEmpty)
-          _ReflectionCard(tone: a.tone, observation: a.observation!),
+        else ...[
+          if (d.analysis case final a? when a.status == 'completed' && (a.observation ?? '').isNotEmpty)
+            _ReflectionCard(tone: a.tone, observation: a.observation!),
+          // Subscriptions phase 3: a new reflection needs Solo; one already
+          // written stays above.
+          if (ref.watch(journalPremiumAnswersProvider).contains(widget.entryId))
+            const Padding(
+              padding: EdgeInsets.only(top: Spacing.md),
+              child: PremiumNotice(message: 'Reflections are part of Solo.', need: PremiumNeed.solo),
+            ),
+        ],
         const SizedBox(height: Spacing.xxl * 2),
       ]),
       itemCount: d.blocks.length,

@@ -6,6 +6,8 @@ import 'dart:async';
 
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ChatInsightsScreen extends StatelessWidget {
@@ -52,6 +54,7 @@ class ChatInsightsView extends ConsumerStatefulWidget {
 class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
   bool _markedViewed = false;
   ProviderSubscription<AsyncValue<List<ChatInsightItem>>>? _subscription;
+  ProviderSubscription<PremiumAccess>? _planSubscription;
 
   @override
   void initState() {
@@ -60,6 +63,14 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
       chatInsightsProvider(widget.relationshipId),
       (_, next) => _markViewed(next.valueOrNull),
       fireImmediately: true,
+    );
+    // Subscriptions phase 3: new insights are marked seen only once the
+    // plan is known to cover them (else they would show for free later).
+    _planSubscription = ref.listenManual<PremiumAccess>(
+      premiumAccessProvider,
+      (_, __) => _markViewed(
+        ref.read(chatInsightsProvider(widget.relationshipId)).valueOrNull,
+      ),
     );
   }
 
@@ -75,6 +86,11 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
 
   void _markViewed(List<ChatInsightItem>? insights) {
     if (!widget.active || _markedViewed || insights == null) return;
+    final allowed = premiumSettledAllows(
+      ProviderScope.containerOf(context, listen: false),
+      PremiumNeed.couples,
+    );
+    if (allowed != true) return;
     final unreadIds =
         insights.where((item) => item.isUnread).map((item) => item.id).toList();
     if (unreadIds.isEmpty) return;
@@ -89,6 +105,7 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
   @override
   void dispose() {
     _subscription?.close();
+    _planSubscription?.close();
     super.dispose();
   }
 
@@ -97,6 +114,9 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
     final insightsAsync = ref.watch(
       chatInsightsProvider(widget.relationshipId),
     );
+    // Subscriptions phase 3: without Couples, insights already seen stay
+    // (made stays); new ones wait behind one Plus card.
+    final locked = !ref.watch(premiumAccessProvider).allows(PremiumNeed.couples);
 
     Widget filling(Widget child) => SliverFillRemaining(
       hasScrollBody: false,
@@ -110,7 +130,28 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
             handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
           ),
         ...insightsAsync.when(
-          data: (insights) {
+          data: (all) {
+            final insights =
+                locked ? all.where((i) => !i.isUnread).toList() : all;
+            final held = all.length - insights.length;
+            if (held > 0) {
+              return [
+                SliverPadding(
+                  padding: const EdgeInsets.all(16),
+                  sliver: SliverList.separated(
+                    itemCount: insights.length + 1,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder:
+                        (context, index) =>
+                            index == 0
+                                ? const PremiumNotice(
+                                  message: 'New insights are part of Plus.',
+                                )
+                                : _insightCard(context, insights[index - 1]),
+                  ),
+                ),
+              ];
+            }
             if (insights.isEmpty) {
               return [
                 filling(

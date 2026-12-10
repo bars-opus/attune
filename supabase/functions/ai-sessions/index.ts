@@ -24,6 +24,7 @@
 // is on a reject list, and no branch receives the parsed body's
 // identity fields -- see ACTOR_NAMING_FIELDS and its test.
 
+import { premiumDenied, type PremiumDeps } from "../_shared/premium_gate.ts";
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { isOrdinaryTextRow } from "../_shared/ai_context_loader.ts";
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
@@ -488,6 +489,8 @@ export interface SessionDeps {
   /// offset", and the whole digest must describe one instant. A test
   /// pins it; production leaves it undefined and gets `new Date()`.
   now?: Date;
+  /// Subscriptions phase 3: premium_allows; tests inject it.
+  premiumAllows?: PremiumDeps["premiumAllows"];
 }
 
 // ---------------------------------------------------------------------------
@@ -535,6 +538,8 @@ export interface BranchContext {
   /// decide whether to fall back, so a branch cannot forget to.
   readonly callGemini: typeof callGeminiJson;
   readonly searchMapbox: typeof searchMapboxCategory;
+  /// Subscriptions phase 3: null when the actor may start a session.
+  readonly premiumDenied: () => Promise<Response | null>;
 }
 
 // ---------------------------------------------------------------------------
@@ -753,6 +758,11 @@ async function handlePrepare(branch: BranchContext): Promise<Response> {
     ),
   );
   if (!eligibility.ok) return errorResponse(eligibility.error);
+
+  // Subscriptions phase 3: starting a session needs Couples. Only here:
+  // every other command continues a session already started (§4.4).
+  const locked = await branch.premiumDenied();
+  if (locked) return locked;
 
   const conflict = await detectPrepareKeyConflict(
     service,
@@ -3967,6 +3977,12 @@ export async function processSessionCommand(
     now: deps.now ?? new Date(),
     callGemini: deps.callGemini ?? callGeminiJson,
     searchMapbox: deps.searchMapbox ?? searchMapboxCategory,
+    premiumDenied: () =>
+      premiumDenied(
+        { premiumAllows: deps.premiumAllows, premiumClient: deps.serviceClient },
+        actorId,
+        "couples",
+      ),
   };
 
   switch (command) {

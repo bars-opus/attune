@@ -1,0 +1,55 @@
+// supabase/functions/_shared/premium_gate.ts
+// Subscriptions phase 3: the server lock every premium AI start asks
+// before any provider call or quota reservation. Answers 402
+// {error, code: "PREMIUM_REQUIRED", need}; the app turns that into the
+// paywall, never an error message. A check that fails (database down,
+// no service-role env in tests) allows: not attacker-controllable, and a
+// paying couple is never locked out by our own outage (same rule as the
+// fair-use gate). Only starts are gated: continuing, reading and finishing
+// stay open (design §4.4).
+import { serviceRoleClient } from "./attune_auth.ts";
+
+export type PremiumNeed = "solo" | "couples";
+
+export interface PremiumDeps {
+  /// public.premium_allows(p_user, p_need) via the service role.
+  premiumAllows?: (userId: string, need: PremiumNeed) => Promise<boolean>;
+  /// A service-role client the function already holds; else one is made.
+  // deno-lint-ignore no-explicit-any
+  premiumClient?: { rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ data: any; error: any }> };
+}
+
+async function defaultPremiumAllows(deps: PremiumDeps, userId: string, need: PremiumNeed): Promise<boolean> {
+  const client = deps.premiumClient ?? serviceRoleClient();
+  const { data, error } = await client.rpc("premium_allows", { p_user: userId, p_need: need });
+  if (error) throw new Error("premium_check_failed");
+  // supabase-js gives the scalar; the repo's real-Postgres test adapter
+  // gives it as a one-row array.
+  if (Array.isArray(data)) {
+    const row = data[0];
+    return row !== null && typeof row === "object" && Object.values(row)[0] === true;
+  }
+  return data === true;
+}
+
+/// True when [userId] may start something needing [need], or when the
+/// check fails (fail open, logged by kind).
+export async function premiumAllowed(deps: PremiumDeps, userId: string, need: PremiumNeed): Promise<boolean> {
+  try {
+    return deps.premiumAllows
+      ? await deps.premiumAllows(userId, need)
+      : await defaultPremiumAllows(deps, userId, need);
+  } catch (error) {
+    console.error("premium_check_failed", error instanceof Error ? error.name : typeof error);
+    return true;
+  }
+}
+
+/// null when [userId] may start something needing [need]; else the 402.
+export async function premiumDenied(deps: PremiumDeps, userId: string, need: PremiumNeed): Promise<Response | null> {
+  if (await premiumAllowed(deps, userId, need)) return null;
+  return new Response(JSON.stringify({ error: true, code: "PREMIUM_REQUIRED", need }), {
+    status: 402,
+    headers: { "Content-Type": "application/json" },
+  });
+}

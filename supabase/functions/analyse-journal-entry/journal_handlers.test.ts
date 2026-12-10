@@ -714,3 +714,58 @@ Deno.test("ruling: no match while paused answers paused, with nothing read from 
     assertEquals(await (await handleGetPatterns(down.client, "u1", make().deps)).json(), { status: "paused" });
   }
 });
+
+// Subscriptions phase 3: new journal AI needs Solo (or Couples). A crisis
+// entry still gets support (never paywalled), a cached reflection is still
+// returned (made stays), and nothing new reaches the provider.
+Deno.test("journal_premium_status: no Solo -> {status:'premium'}, no provider call, nothing written", async () => {
+  const admin = fakeClient(() => ({ data: null, error: null }));
+  const spy = spyDeps();
+  const asked: string[] = [];
+  spy.deps.premiumAllows = (u, need) => {
+    asked.push(`${u}:${need}`);
+    return Promise.resolve(false);
+  };
+  const res = await handleAnalyseEntry(entryUser({ content: LONG }).client, admin.client, "u1", "e1", spy.deps);
+  assertEquals(await res.json(), { status: "premium" });
+  assertEquals(asked, ["u1:solo"]);
+  assertEquals(spy.prompts.length, 0);
+  assertEquals(admin.rpcs.length, 0);
+});
+
+Deno.test("journal_premium_crisis_still_supported: support comes before the plan check", async () => {
+  const spy = spyDeps();
+  spy.deps.premiumAllows = () => Promise.resolve(false);
+  const res = await handleAnalyseEntry(entryUser({ content: CRISIS }).client, fakeClient(() => ({ data: null, error: null })).client, "u1", "e1", spy.deps);
+  assertEquals(await res.json(), { status: "support_offered" });
+});
+
+Deno.test("journal_existing_reflection_stays: a cached reflection is returned without premium", async () => {
+  const admin = fakeClient((call) =>
+    call.table === "reflection_journal_analysis"
+      ? { data: { status: "completed", tone: "settled", observation: "Kept.", confidence: "medium" }, error: null }
+      : { data: null, error: null }
+  );
+  const spy = spyDeps();
+  spy.deps.premiumAllows = () => Promise.resolve(false);
+  const res = await handleAnalyseEntry(entryUser({ content: LONG }).client, admin.client, "u1", "e1", spy.deps);
+  assertEquals((await res.json()).observation, "Kept.");
+  assertEquals(spy.prompts.length, 0);
+});
+
+Deno.test("journal_patterns_premium: no Solo -> {status:'premium'}, no provider call", async () => {
+  const admin = patternsAdmin({
+    newest: { id: "e1", content: LONG },
+    analyses: [
+      { entry_id: "e1", observation: "obs one" },
+      { entry_id: "e3", observation: "obs three" },
+      { entry_id: "e4", observation: "obs four" },
+    ],
+    entries: [{ id: "e1", content: LONG }, { id: "e3", content: LONG }, { id: "e4", content: LONG }],
+  });
+  const spy = spyDeps({ reply: { summary: "A summary." } });
+  spy.deps.premiumAllows = () => Promise.resolve(false);
+  const res = await handleGetPatterns(admin.client, "u1", spy.deps);
+  assertEquals(await res.json(), { status: "premium" });
+  assertEquals(spy.prompts.length, 0);
+});

@@ -1,5 +1,7 @@
 // lib/features/ai_assistant/data/repositories/ai_session_error.dart
 
+import 'package:attune/features/subscriptions/data/premium_errors.dart';
+
 /// Every failure [AiSessionRepository] can throw. Matches the
 /// `SessionErrorCode` union in `supabase/functions/ai-sessions/index.ts`
 /// EXACTLY — all 18 values, one subtype each.
@@ -81,6 +83,11 @@ sealed class AiSessionError implements Exception {
       AiSessionFeatureDisabledError;
   const factory AiSessionError.internalError() = AiSessionInternalError;
 
+  /// Subscriptions phase 3: `prepare` needs Couples (HTTP 402
+  /// `PREMIUM_REQUIRED`). Shown as the Plus card, never as an error.
+  const factory AiSessionError.premiumRequired(PremiumNeed need) =
+      AiSessionPremiumRequiredError;
+
   /// The ONLY place a raw server `code` string is allowed to become an
   /// [AiSessionError]. A `switch` over a bare string — not a Dart enum —
   /// because the wire contract is a TypeScript string-literal union, so
@@ -100,8 +107,14 @@ sealed class AiSessionError implements Exception {
   /// §10 code whose envelope carries it on this contract; passing it
   /// alongside any other code discards it rather than quietly inventing
   /// a retry hint on a subtype that has no business carrying one.
-  factory AiSessionError.fromCode(String code, {int? retryAfterSeconds}) {
+  factory AiSessionError.fromCode(
+    String code, {
+    int? retryAfterSeconds,
+    Object? need,
+  }) {
     switch (code) {
+      case 'PREMIUM_REQUIRED':
+        return AiSessionError.premiumRequired(premiumNeedNamed(need));
       case 'UNAVAILABLE':
         return const AiSessionError.unavailable();
       case 'CONSENT_REQUIRED':
@@ -378,4 +391,16 @@ class AiSessionInternalError extends AiSessionError {
 
   @override
   String get code => 'INTERNAL_ERROR';
+}
+
+/// Subscriptions phase 3: the server refused `prepare` for want of a plan.
+class AiSessionPremiumRequiredError extends AiSessionError
+    implements PremiumRequired {
+  const AiSessionPremiumRequiredError(this.need);
+
+  @override
+  final PremiumNeed need;
+
+  @override
+  String get code => 'PREMIUM_REQUIRED';
 }

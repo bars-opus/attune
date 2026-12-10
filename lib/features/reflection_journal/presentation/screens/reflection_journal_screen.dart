@@ -25,6 +25,8 @@ import 'package:attune/features/reflection_journal/presentation/widgets/journal_
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_privacy_card.dart';
 import 'package:attune/features/reflection_journal/presentation/widgets/journal_search.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 
 class ReflectionJournalScreen extends ConsumerStatefulWidget {
   const ReflectionJournalScreen({super.key});
@@ -548,6 +550,16 @@ class _PatternsTab extends ConsumerWidget {
         }
         // Spec 1 W1c (D12): insights are paused (journal_ai_insights off);
         // say so rather than showing a blank page.
+        // Subscriptions phase 3: patterns are new AI output and need Solo.
+        if (patterns.status == 'premium') {
+          return SingleChildScrollView(
+            padding: EdgeInsets.all(Spacing.md.w),
+            child: const PremiumNotice(
+              message: 'Patterns are part of Solo.',
+              need: PremiumNeed.solo,
+            ),
+          );
+        }
         if (patterns.status == 'paused') {
           return EmptyStateWidget(
             icon: Icons.pattern,

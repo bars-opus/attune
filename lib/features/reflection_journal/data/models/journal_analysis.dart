@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class JournalAnalysis extends Equatable {
   // 'pending' | 'completed' | 'insufficient_evidence' | 'failed' | 'paused'
-  // | 'support_offered'
+  // | 'support_offered' | 'premium'
   final String status;
   final String? tone;
   final String? observation;
@@ -36,6 +36,10 @@ class JournalAnalysis extends Equatable {
   /// Spec 1 W9c: the crisis check matched; no reflection, the writer's
   /// card instead (nothing about it is stored).
   bool get isSupportOffered => status == 'support_offered';
+
+  /// Subscriptions phase 3: a new reflection needs Solo; nothing was made
+  /// (an existing reflection stays as it was).
+  bool get isPremium => status == 'premium';
 
   @override
   List<Object?> get props => [status, tone, observation, confidence];

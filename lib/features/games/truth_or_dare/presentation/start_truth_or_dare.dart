@@ -3,6 +3,7 @@ import 'package:attune/features/games/truth_or_dare/presentation/providers/truth
 import 'package:attune/features/games/truth_or_dare/truth_or_dare_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// Starts a game in [tone]. Returns the session's id, or null when it did
 /// not start: no active relationship, Intimate declined, or an error
@@ -47,6 +48,13 @@ Future<String?> startTruthOrDare(
     return null;
   }
 
+  // Subscriptions phase 3: Spicy and Intimate need Couples (the rows and
+  // play-again both start here).
+  if (premiumGameTones.contains(tone)) {
+    if (!context.mounted) return null;
+    if (!await ensurePremium(context, ref, PremiumNeed.couples)) return null;
+  }
+
   if (tone == 'intimate') {
     if (!context.mounted) return null;
     final confirmed = await showDialog<bool>(
@@ -87,7 +95,12 @@ Future<String?> startTruthOrDare(
       createTruthOrDareSessionProvider(request).future,
     );
     return session.id;
-  } catch (_) {
+  } catch (error) {
+    // A start the server refused for want of a plan: the paywall.
+    if (premiumNeedOf(error) != null && context.mounted) {
+      showPremiumPaywall(context, PremiumNeed.couples);
+      return null;
+    }
     if (context.mounted) {
       messenger.showSnackBar(
         const SnackBar(

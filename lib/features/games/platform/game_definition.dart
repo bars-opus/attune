@@ -18,7 +18,12 @@ enum GameAvailability {
 /// player's own questions, past games.
 @immutable
 class GameEntry {
-  const GameEntry({required this.title, this.subtitle, this.onTap});
+  const GameEntry({
+    required this.title,
+    this.subtitle,
+    this.onTap,
+    this.trailing,
+  });
 
   final String title;
   final String? subtitle;
@@ -30,6 +35,9 @@ class GameEntry {
   /// landing page learns the player is back through
   /// [GameController.onResume].
   final FutureOr<void> Function(BuildContext context)? onTap;
+
+  /// Subscriptions phase 3: a mark at the row's end (the Plus mark).
+  final Widget? trailing;
 }
 
 typedef GameHeroBuilder =

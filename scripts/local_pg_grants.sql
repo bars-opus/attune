@@ -556,3 +556,8 @@ DROP TABLE pg_temp.harness_stubs;
 
 -- Subscriptions phase 2: state names.
 \i supabase/migrations/20270110100110_subscription_state_names_grants.sql
+
+-- Subscriptions phase 3: premium_allows.
+\i supabase/migrations/20270110100210_premium_allows_grants.sql
+-- Subscriptions phase 3: premium start locks.
+\i supabase/migrations/20270110100230_premium_start_locks_grants.sql
