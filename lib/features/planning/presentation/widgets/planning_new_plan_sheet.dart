@@ -40,6 +40,7 @@ import 'planning_block_picker.dart';
 import 'planning_event_type_grid.dart';
 import 'place_block_view.dart' show showPlanningPlacePicker;
 import 'progress_block_view.dart' show planningGoalKinds;
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// What the sheet resolves to; null when dismissed.
 /// [idea]: a library date idea picked from the title's suggestions (Date
@@ -58,6 +59,8 @@ Future<PlanningNewPlanDraft?> showPlanningNewPlanSheet(
   required String currency,
   bool dateIdeas = false,
   VoidCallback? onBrowseIdeas,
+  bool templateLocked = false,
+  Future<bool> Function(BuildContext context)? unlockTemplate,
 }) => showSteppedSheet<PlanningNewPlanDraft>(
   context,
   builder:
@@ -66,6 +69,8 @@ Future<PlanningNewPlanDraft?> showPlanningNewPlanSheet(
         currency: currency,
         dateIdeas: dateIdeas,
         onBrowseIdeas: onBrowseIdeas,
+        templateLocked: templateLocked,
+        unlockTemplate: unlockTemplate,
       ),
 );
 
@@ -76,7 +81,15 @@ class PlanningNewPlanSheet extends StatefulWidget {
     required this.currency,
     this.dateIdeas = false,
     this.onBrowseIdeas,
+    this.templateLocked = false,
+    this.unlockTemplate,
   });
+
+  /// Subscriptions phase 3: a plan from the template needs Couples. Locked,
+  /// the sheet starts on "Start blank" and "Use template" carries the Plus
+  /// mark; choosing it runs [unlockTemplate] (the paywall) first.
+  final bool templateLocked;
+  final Future<bool> Function(BuildContext context)? unlockTemplate;
 
   /// Date nights (owner 2026-12-07): the title suggests library ideas.
   final bool dateIdeas;
@@ -106,7 +119,8 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
     widget.templateKey,
   );
 
-  bool _useTemplate = true;
+  late bool _useTemplate = !widget.templateLocked;
+  late bool _templateLocked = widget.templateLocked;
 
   /// Next was tapped with no title (page 1) or nothing chosen (page 2).
   bool _triedTitle = false;
@@ -408,20 +422,42 @@ class _PlanningNewPlanSheetState extends State<PlanningNewPlanSheet> {
       if (widget.dateIdeas) ..._ideaHelp(context),
       const Gap(Spacing.sm),
       SegmentedButton<bool>(
-        segments: const [
+        segments: [
           ButtonSegment(
             value: true,
-            label: Text('Use template'),
-            icon: Icon(Icons.auto_awesome_rounded),
+            label:
+                _templateLocked
+                    ? const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(child: Text('Use template')),
+                        SizedBox(width: Spacing.xs),
+                        PlusChip(semanticsLabel: 'Use template, Plus feature'),
+                      ],
+                    )
+                    : const Text('Use template'),
+            icon: const Icon(Icons.auto_awesome_rounded),
           ),
-          ButtonSegment(
+          const ButtonSegment(
             value: false,
             label: Text('Start blank'),
             icon: Icon(Icons.note_add_outlined),
           ),
         ],
         selected: {_useTemplate},
-        onSelectionChanged: (s) => setState(() => _useTemplate = s.first),
+        onSelectionChanged: (s) async {
+          final template = s.first;
+          if (template && _templateLocked) {
+            final unlocked = await widget.unlockTemplate?.call(context) ?? false;
+            if (!mounted || !unlocked) return;
+            setState(() {
+              _templateLocked = false;
+              _useTemplate = true;
+            });
+            return;
+          }
+          setState(() => _useTemplate = template);
+        },
       ),
       const Gap(Spacing.md),
     ],

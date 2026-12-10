@@ -48,6 +48,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/models/ai_session_model.dart';
 import '../providers/ai_session_provider.dart';
 import 'ai_session_sheet.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// Whether an [AiSessionSheet] is currently mounted anywhere in this
 /// provider container.
@@ -107,6 +108,13 @@ bool openAiSessionSheet({
 }) {
   if (container.read(aiSessionSheetMountedProvider)) return false;
   if (!navigator.mounted) return false;
+  // Subscriptions phase 3: starting a session needs Couples. A plan state
+  // not yet known lets it open; the server refuses `prepare` and the sheet
+  // shows the Plus card. Sessions already open are not affected.
+  if (premiumKnownLocked(container, PremiumNeed.couples)) {
+    showPremiumPaywall(navigator.context, PremiumNeed.couples);
+    return false;
+  }
 
   container.read(aiSessionSheetMountedProvider.notifier).state = true;
 

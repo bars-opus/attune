@@ -20,6 +20,10 @@ import 'package:attune/features/pulse/presentation/widgets/visualisation_switche
 import 'package:attune/features/pulse/providers/pulse_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/features/pulse/presentation/screens/my_pulse_history_screen.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/trial_use_noter.dart';
 
 class PulseScreen extends ConsumerStatefulWidget {
   const PulseScreen({super.key});
@@ -91,6 +95,8 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
     final textTheme = Theme.of(context).textTheme;
     final pulseAsync = ref.watch(currentPulseScoreProvider);
     final historyAsync = ref.watch(pulseHistoryProvider);
+    final historyLocked =
+        !ref.watch(premiumAccessProvider).allows(PremiumNeed.couples);
     // Hidden while paused (F5 (5)): no score, no check-in, no refresh.
     final relationship =
         ref.watch(currentRelationshipStatusProvider).valueOrNull;
@@ -267,6 +273,8 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                           const _RelationshipCenterPanel(),
                           Gap(Spacing.md.h),
                           const YourWeekCard(),
+                          // Subscriptions phase 3: Your weeks (Solo).
+                          const YourWeeksEntry(),
                           Gap(Spacing.md.h),
 
                           // Dimensions rows
@@ -341,13 +349,23 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                           CardInkWell(
                             child: Column(
                               children: [
-                                // Trend chart
-                                historyAsync.when(
-                                  data:
-                                      (history) => TrendChart(history: history),
-                                  loading: () => const SizedBox.shrink(),
-                                  error: (_, __) => const SizedBox.shrink(),
-                                ),
+                                // Trend chart. Subscriptions phase 3: the
+                                // history needs Couples; the check-in and
+                                // this week's score stay free.
+                                if (historyLocked)
+                                  const PremiumNotice(
+                                    message: 'Pulse history is part of Plus.',
+                                  )
+                                else
+                                  historyAsync.when(
+                                    data:
+                                        (history) => TrialUseNoter(
+                                          feature: TrialFeature.pulseHistory,
+                                          child: TrendChart(history: history),
+                                        ),
+                                    loading: () => const SizedBox.shrink(),
+                                    error: (_, __) => const SizedBox.shrink(),
+                                  ),
 
                                 Gap(Spacing.xl.h),
 
@@ -486,6 +504,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
         // "Your week" must show before one exists.
         Gap(Spacing.lg.h),
         const YourWeekCard(),
+        const YourWeeksEntry(),
       ],
     );
   }

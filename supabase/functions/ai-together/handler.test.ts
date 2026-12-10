@@ -173,3 +173,26 @@ Deno.test("a thrown provider error still marks the usage provider_failed", async
   assertEquals((await res.json()).code, "PROVIDER_FAILED");
   assertEquals(marks, ["provider_failed"]);
 });
+
+// Subscriptions phase 3: AI ideas and capture need Couples.
+Deno.test("ai_together_premium_required: 402 before quota and model", async () => {
+  const f = fakes();
+  const asked: string[] = [];
+  const deps = { ...f.deps, premiumAllows: (u: string, need: string, feature?: string) => {
+    asked.push(`${u}:${need}:${feature}`);
+    return Promise.resolve(false);
+  } };
+  const res = await processTogetherAi(capture(), { client: f.client, user: f.user }, deps);
+  assertEquals(res.status, 402);
+  assertEquals(await res.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
+  assertEquals(asked, [`${USER}:couples:ai_ideas`]);
+  assertEquals(f.calls.map((c) => c.name).includes("reserve_ai_assistant_quota"), false);
+  assertEquals(f.models(), 0);
+});
+
+Deno.test("ai_together_flag_off_allowed: premium allowed -> happy path unchanged", async () => {
+  const f = fakes();
+  const deps = { ...f.deps, premiumAllows: () => Promise.resolve(true) };
+  const res = await processTogetherAi(capture(), { client: f.client, user: f.user }, deps);
+  assertEquals(res.status, 200);
+});

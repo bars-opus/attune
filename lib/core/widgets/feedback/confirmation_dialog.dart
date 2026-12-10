@@ -39,6 +39,10 @@ class ConfirmationDialog extends StatefulWidget {
   /// sheet and calls [onConfirm] at once, as before.
   final Future<void> Function()? onConfirmAsync;
 
+  /// Drawn under the message and scrolls with it (Subscriptions phase 2:
+  /// the delete-account store notice). Null: exactly as before.
+  final Widget? messageFooter;
+
   const ConfirmationDialog({
     super.key,
     required this.type,
@@ -53,6 +57,7 @@ class ConfirmationDialog extends StatefulWidget {
     this.icon,
     this.noIcon = false,
     this.onConfirmAsync,
+    this.messageFooter,
   });
 
   @override
@@ -205,13 +210,13 @@ class _ConfirmationDialogState extends State<ConfirmationDialog> {
             if (message.isNotEmpty)
               Flexible(
                 child: SingleChildScrollView(
-                  child: Text(
+                  child: _withFooter(Text(
                     message,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                     textAlign: TextAlign.center,
-                  ),
+                  )),
                 ),
               ),
             Gap(Spacing.xl.h),
@@ -223,6 +228,12 @@ class _ConfirmationDialogState extends State<ConfirmationDialog> {
       ),
       ),
     );
+  }
+
+  Widget _withFooter(Widget message) {
+    final footer = widget.messageFooter;
+    if (footer == null) return message;
+    return Column(mainAxisSize: MainAxisSize.min, children: [message, footer]);
   }
 
   Widget _buildHeader(BuildContext context) {

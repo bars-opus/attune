@@ -33,6 +33,7 @@ import '../widgets/planning_skeletons.dart';
 import '../widgets/planning_new_plan_sheet.dart';
 import 'planning_entry_screen.dart';
 import 'package:attune/core/ui/text/large_text.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 enum _Menu { closed, editTemplate, edit, hide, reset, delete }
 
@@ -163,12 +164,20 @@ class _PlanningCategoryScreenState
             .valueOrNull
             ?.ideasEntryId
         : null;
+    // Subscriptions phase 3: a plan from the template needs Couples. Read
+    // once the plan state has loaded, so a cold start never shows it open.
+    final templateLocked = !await premiumAllows(ref, PremiumNeed.couples);
+    if (!mounted) return;
     final draft = await showPlanningNewPlanSheet(
       context,
       templateKey: _category.templateKey,
       currency: currency,
       dateIdeas: dateNights,
       onBrowseIdeas: bank == null ? null : () => _openEntry(bank),
+      templateLocked: templateLocked,
+      unlockTemplate:
+          (sheetContext) =>
+              ensurePremium(sheetContext, ref, PremiumNeed.couples),
     );
     if (draft == null || !mounted) return;
     try {

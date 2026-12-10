@@ -6,6 +6,7 @@
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// The `feature_flags` key.
 const kPlanningWorkspaceR1Flag = 'planning_workspace_r1';
@@ -186,6 +187,11 @@ final planningBillsV2Provider = FutureProvider<bool>((ref) async {
 });
 
 /// Bills v2's flag as a plain bool for UI: off until it is known.
-final planningBillsV2OnProvider = Provider<bool>(
-  (ref) => ref.watch(planningBillsV2Provider).valueOrNull ?? false,
+/// Subscriptions phase 3: and only with Couples. Without it the bills show
+/// in the v1 view, readable and editable (a 3-month or yearly repeat is
+/// kept: v1 sends a repeat only when it is changed).
+final planningBillsV2OnProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      (ref.watch(planningBillsV2Provider).valueOrNull ?? false) &&
+      ref.watch(premiumAccessProvider).allows(PremiumNeed.couples),
 );

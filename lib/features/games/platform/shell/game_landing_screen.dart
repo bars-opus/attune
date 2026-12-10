@@ -239,6 +239,10 @@ class _EntryRow extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (entry.trailing != null) ...[
+                    const SizedBox(width: 12),
+                    entry.trailing!,
+                  ],
                 ],
               ),
             ),

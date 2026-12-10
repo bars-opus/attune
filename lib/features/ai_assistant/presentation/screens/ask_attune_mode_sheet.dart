@@ -28,6 +28,8 @@ import '../../data/models/ai_session_model.dart' show AiSessionKind;
 import '../../data/services/ai_session_capabilities.dart';
 import '../providers/ai_assistant_providers.dart';
 import 'ai_consent_screen.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+
 import 'ai_session_entry.dart';
 import 'assist_sheet.dart';
 import 'understand_sheet.dart';
@@ -370,6 +372,15 @@ Future<void> _chooseAssistKindThenOpen(
   required String relationshipId,
   required AiSessionCapabilities? capabilities,
 }) async {
+  // Subscriptions phase 3: ideas (single-turn or a session) need Couples.
+  if (!await ensurePremiumIn(
+    context,
+    ProviderScope.containerOf(context, listen: false),
+    PremiumNeed.couples,
+  )) {
+    return;
+  }
+  if (!context.mounted) return;
   final kind = await showModalBottomSheet<AssistKind>(
     context: context,
     builder: (sheetContext) {

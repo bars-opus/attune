@@ -18,6 +18,8 @@ import 'package:attune/features/games/truth_or_dare/presentation/start_truth_or_
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// Truth or Dare's colour, on every screen of it.
 const GameTheme truthOrDareTheme = GameTheme(primary: GameColors.truthOrDare);
@@ -157,6 +159,11 @@ class TruthOrDareController extends GameController {
           GameEntry(
             title: tone.label,
             subtitle: tone.description,
+            // Subscriptions phase 3: Spicy and Intimate carry the Plus mark.
+            trailing:
+                premiumGameTones.contains(tone.id)
+                    ? PlusMark(feature: tone.label)
+                    : null,
             // The page's context, not the row's: a re-read while the game
             // is being created can take the tone rows away, and a game
             // started from a row that is gone must still open.

@@ -45,6 +45,7 @@ import 'package:attune/features/location/presentation/widgets/place_update_bubbl
 import 'package:attune/features/games/presentation/widgets/game_trail_line.dart';
 import 'package:attune/features/ai_assistant/presentation/widgets/attune_assist_bubble.dart';
 import 'package:attune/features/chat/utils/chat_log.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// A local media path only if the file is still there.
 ///
@@ -745,6 +746,17 @@ class MessageBubble extends StatelessWidget {
                                       context,
                                       message,
                                     ),
+                                    // Only under a ProviderScope (the
+                                    // app always has one).
+                                    askAttuneMark:
+                                        context.getElementForInheritedWidgetOfExactType<
+                                                  UncontrolledProviderScope
+                                                >() ==
+                                                null
+                                            ? null
+                                            : const PlusMark(
+                                              feature: 'Ask Attune',
+                                            ),
                                     onEdit: onEdit ?? () {},
                                     onDelete: onDelete ?? () {},
                                     // RULING 23: §12's
@@ -1144,6 +1156,9 @@ void _openMessageInfo(NavigatorState navigator, Message message) {
 /// this bubble's list element may have been recycled.
 VoidCallback _buildAskAttuneOpener(BuildContext context, Message message) {
   final navigator = Navigator.of(context, rootNavigator: true);
+  // Subscriptions phase 3: the sheet always opens. "Get ideas" asks for
+  // Couples inside it; "Possible ways to read this" goes to the server,
+  // whose safety check runs before its premium check.
   return () => _openAskAttuneModeSheet(navigator, message);
 }
 

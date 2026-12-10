@@ -39,6 +39,8 @@ import 'planning_entry_screen.dart';
 import 'planning_recent_screen.dart';
 import 'planning_setup_flow.dart';
 import 'planning_todos_screen.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// Journal onboarding Spec 2: where the journal is before its first home
 /// read (the read that seeds the starters).
@@ -462,6 +464,10 @@ class _PlanningHomeScreenState extends ConsumerState<PlanningHomeScreen> {
     );
     if (choice == null || !mounted) return;
     if (choice != _blankCategory) {
+      // Subscriptions phase 3: a category from the gallery is a template
+      // and needs Couples; a blank category stays free.
+      if (!await ensurePremium(context, ref, PremiumNeed.couples)) return;
+      if (!mounted) return;
       return _run(
         () => ref
             .read(planningRepositoryProvider)
@@ -994,6 +1000,10 @@ class _NewCategoryChooser extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final gallery = ref.watch(planningGalleryProvider(relationshipId));
     final theme = Theme.of(context);
+    // Subscriptions phase 3: ideas are templates; marked while locked.
+    final marked = ref
+        .watch(premiumAccessProvider)
+        .shouldMark(PremiumNeed.couples);
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(
         Spacing.md,
@@ -1018,6 +1028,7 @@ class _NewCategoryChooser extends ConsumerWidget {
       // A divider between ideas, none under the last (owner 2026-12-04).
       showDivider: !last,
       showTrailingArrow: true,
+      trailing: marked ? PlusMark(feature: g.name) : null,
       onTap: () => Navigator.pop(context, g.key),
     );
     // Each group of ideas in one card, with room above and below its rows

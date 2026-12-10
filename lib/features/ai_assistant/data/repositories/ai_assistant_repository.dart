@@ -380,6 +380,7 @@ class AiAssistantRepository {
         return AssistantError.fromCode(
           code,
           retryAfterSeconds: retryAfter is int ? retryAfter : null,
+          need: envelope?['need'],
         );
       }
       return const AssistantError.internalError();

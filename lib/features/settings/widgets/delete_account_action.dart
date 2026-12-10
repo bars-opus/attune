@@ -11,6 +11,7 @@ import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/settings/data/account_deletion_service.dart';
+import 'package:attune/features/subscriptions/presentation/subscription_delete_notice.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Shared account-deletion confirmation + teardown flow, mirroring
@@ -57,6 +58,8 @@ class DeleteAccountAction {
             'game answers are removed from it. Shared history such as Pulse stays with the '
             'space until it is deleted, 12 months after it closes. Safety '
             'records are kept in anonymised form only, as the law requires.',
+        // Subscriptions phase 2: a plan of their own keeps charging.
+        messageFooter: const SubscriptionDeleteNotice(),
         // Settings audit R1: busy while it runs (up to a minute), and only
         // once; a second tap can't start a second deletion.
         onConfirmAsync: () async {

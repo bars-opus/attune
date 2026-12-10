@@ -6,6 +6,8 @@ import '../../domain/together_ai.dart';
 import '../../domain/together_overlay.dart';
 import '../together_providers.dart';
 import 'couple_event_sheet.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// A free window: suggest a time, or (with AI on) three ideas to suggest.
 Future<void> showFreeWindowSheet(
@@ -43,6 +45,9 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
 
   Future<void> _getIdeas() async {
     if (_loading) return;
+    // Subscriptions phase 3: AI ideas need Couples.
+    if (!await ensurePremium(context, ref, PremiumNeed.couples)) return;
+    if (!mounted) return;
     setState(() => _loading = true);
     try {
       final ideas = await ref
@@ -51,6 +56,10 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
       if (mounted) setState(() => _ideas = ideas);
     } on TogetherAiException catch (e) {
       if (!mounted) return;
+      if (e.code == 'PREMIUM_REQUIRED') {
+        showPremiumPaywall(context, PremiumNeed.couples);
+        return;
+      }
       final off = e.code == 'CONSENT_REQUIRED' || e.code == 'FEATURE_DISABLED';
       if (off) {
         ref.invalidate(togetherAiAvailableProvider(widget.relationshipId));
@@ -89,6 +98,9 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
             .valueOrNull ??
         false;
     final ideas = _ideas;
+    final marked = ref
+        .watch(premiumAccessProvider)
+        .shouldMark(PremiumNeed.couples);
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
@@ -123,7 +135,10 @@ class _FreeWindowSheetState extends ConsumerState<_FreeWindowSheet> {
               icon: Icons.auto_awesome_rounded,
               showAvatar: false,
               showDivider: false,
-              disableTrailing: true,
+              // Subscriptions phase 3: the Plus mark, only while locked.
+              disableTrailing: !marked,
+              trailing:
+                  marked ? const PlusMark(feature: 'Get 3 ideas') : null,
               onTap: _loading ? null : _getIdeas,
             ),
             if (_loading)

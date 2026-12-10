@@ -660,6 +660,63 @@ Deno.test({
   },
 });
 
+// ---------------------------------------------------------------------------
+// Subscriptions phase 3: starting Ask Attune needs Couples.
+// ---------------------------------------------------------------------------
+
+Deno.test({
+  name: "ai_assist_premium_required: no Couples -> 402 PREMIUM_REQUIRED, no quota, no provider call",
+  fn: async () => {
+    await resetFixtures();
+    await grantDualConsent();
+    const client = await makeRlsClientForUser(USER_T6_A);
+    const serviceClient = await makeServiceRoleClient();
+    const asked: string[] = [];
+    const response = await processAssistRequest(
+      makeReq(validIdeasBody()),
+      { client: client as never, user: { id: USER_T6_A } },
+      {
+        callGemini: neverCalledGemini(),
+        searchMapbox: neverCalledMapbox(),
+        serviceClient: serviceClient as never,
+        premiumAllows: (u, need, feature) => {
+          asked.push(`${u}:${need}:${feature}`);
+          return Promise.resolve(false);
+        },
+      },
+    );
+    assertEquals(response.status, 402);
+    assertEquals(await response.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
+    assertEquals(asked, [`${USER_T6_A}:couples:ask_attune`]);
+    const usage = await serviceRoleQuery(
+      `SELECT 1 FROM public.ai_assistant_usage WHERE relationship_id = $1`,
+      [REL_T6],
+    );
+    assertEquals(usage.length, 0);
+  },
+});
+
+Deno.test({
+  name: "ai_assist_flag_off_allowed: premium_allows true -> the Ideas call goes ahead",
+  fn: async () => {
+    await resetFixtures();
+    await grantDualConsent();
+    const client = await makeRlsClientForUser(USER_T6_A);
+    const serviceClient = await makeServiceRoleClient();
+    const response = await processAssistRequest(
+      makeReq(validIdeasBody()),
+      { client: client as never, user: { id: USER_T6_A } },
+      {
+        callGemini: () => Promise.resolve({ reply_text: "Ramen?", suggested_planning_item: null }),
+        searchMapbox: neverCalledMapbox(),
+        serviceClient: serviceClient as never,
+        premiumAllows: () => Promise.resolve(true),
+      },
+    );
+    assertEquals(response.status, 200);
+  },
+});
+
 Deno.test({
   name: "teardown: close shared pg connection (ai-assist)",
   fn: async () => {

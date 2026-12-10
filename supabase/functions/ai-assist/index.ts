@@ -9,6 +9,7 @@
 // insert_ai_assist_draft, a service-role-only RPC (Task 6 migration) that
 // no user can call directly.
 
+import { premiumDenied, type PremiumDeps } from "../_shared/premium_gate.ts";
 import { DRAFT_SAFETY_CONTENT_FLAG, featureFlagEnabled } from "../_shared/feature_flag.ts";
 import { classifyAssistantInput } from "../_shared/assistant_input.ts";
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
@@ -328,6 +329,8 @@ export interface AssistDeps {
   callGemini: typeof callGeminiJson;
   searchMapbox: typeof searchMapboxCategory;
   serviceClient?: SupabaseClient;
+  /// Subscriptions phase 3: premium_allows; tests inject it.
+  premiumAllows?: PremiumDeps["premiumAllows"];
 }
 
 const defaultDeps: AssistDeps = {
@@ -412,6 +415,17 @@ export async function processAssistRequest(
     return errorResponse(assistantError("RESULT_UNAVAILABLE"));
   }
   if (precheck !== "proceed") return jsonResponse({ status: precheck });
+
+  // Subscriptions phase 3: starting Ask Attune needs Couples. After the
+  // safety pre-check (its resources are never paywalled), before consent,
+  // quota and any provider call.
+  const locked = await premiumDenied(
+    { premiumAllows: deps.premiumAllows, premiumClient: deps.serviceClient },
+    user.id,
+    "couples",
+    "ask_attune",
+  );
+  if (locked) return locked;
 
   // Consent -- also before quota/provider call. §10.1: "It sends no
   // chat notice, push notification, message text, or provider request"

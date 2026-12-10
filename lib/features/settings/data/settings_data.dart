@@ -17,6 +17,7 @@ class SettingsDataSource {
     SettingsConfig? datingLock,
     SettingsConfig? journalReminder,
     SettingsConfig? howYouUse,
+    SettingsConfig? plan,
     SettingsConfig? aboutUs,
     SettingsConfig? birthDate,
     SettingsConfig? childReport,
@@ -59,6 +60,9 @@ SettingsConfig(
             ),
 // Spec 1 W3c (§3.12): how you use Attune (built by the screen).
 if (howYouUse != null) howYouUse,
+// Subscriptions phase 2: the person's plan (built by the screen; only
+// while subscriptions are on).
+if (plan != null) plan,
 // Spec 1 W6b (§3.15): your age, and the one correction.
 if (birthDate != null) birthDate,
         ],

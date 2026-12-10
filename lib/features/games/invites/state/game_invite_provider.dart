@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
+import 'package:attune/features/subscriptions/data/premium_errors.dart';
 
 /// Every game that can be invited -- which is now all of them.
 ///
@@ -152,8 +153,15 @@ class GameComposerNotifier extends StateNotifier<GameComposerState> {
       // request.
       state = state.copyWith(sending: false, errorMessage: error.message);
       return null;
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return null;
+      // Subscriptions phase 3: a new 36 Questions journey needs Couples;
+      // the server refused it. Said plainly, never as a failure.
+      if (premiumNeedOf(error) != null) {
+        _resetKey();
+        state = state.copyWith(sending: false, errorMessage: kGameInvitePlusLine);
+        return null;
+      }
       // Never surface the raw exception: it can carry connection
       // details and row contents (checklist 2.4, 5.5).
       state = state.copyWith(
@@ -164,6 +172,10 @@ class GameComposerNotifier extends StateNotifier<GameComposerState> {
     }
   }
 }
+
+/// What the composer says when a start needs Couples (Settings > Plan).
+const kGameInvitePlusLine =
+    'Starting a new 36 Questions journey is part of Plus. See Settings > Plan.';
 
 /// The composer for one conversation, keyed by relationship.
 final gameComposerProvider = StateNotifierProvider.family<

@@ -23,6 +23,7 @@ import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// Every game, and every game in progress. Route: /games/hub.
 ///
@@ -96,6 +97,12 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
     });
 
     final registry = ref.watch(gameRegistryProvider);
+    // Subscriptions phase 3: 36 Questions starts need Couples (the tone
+    // games mark their Spicy and Intimate rows instead).
+    final access = ref.watch(premiumAccessProvider);
+    bool plusFor(GameDefinition d) =>
+        d.gameType == '36_questions' &&
+        access.shouldMark(PremiumNeed.couples);
     final name = gamePartnerNameIn(ref.watch(gamePartnerNameProvider))?.trim();
     // Kept through a refetch; a list that failed to load shows no section.
     final sessions = [
@@ -185,6 +192,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                   GameHubCard(
                     definition: launch.first,
                     featured: true,
+                    plus: plusFor(launch.first),
                     onTap: () => _openLanding(launch.first),
                   ),
                   const SizedBox(height: _gap),
@@ -194,6 +202,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen>
                       for (final definition in launch.skip(1))
                         GameHubCard(
                           definition: definition,
+                          plus: plusFor(definition),
                           onTap: () => _openLanding(definition),
                         ),
                     ],

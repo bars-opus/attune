@@ -13,6 +13,7 @@
 // no draft, no share, no messages insert anywhere in this file.
 
 import { DRAFT_SAFETY_CONTENT_FLAG, featureFlagEnabled } from "../_shared/feature_flag.ts";
+import { premiumDenied, type PremiumDeps } from "../_shared/premium_gate.ts";
 import { classifyAssistantInput } from "../_shared/assistant_input.ts";
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
@@ -302,6 +303,8 @@ export function buildUserPrompt(
 export interface UnderstandDeps {
   callGemini: typeof callGeminiJson;
   serviceClient?: SupabaseClient;
+  /// Subscriptions phase 3: premium_allows; tests inject it.
+  premiumAllows?: PremiumDeps["premiumAllows"];
 }
 
 const defaultDeps: UnderstandDeps = {
@@ -380,6 +383,16 @@ export async function processUnderstandRequest(
     await featureFlagEnabled(client, DRAFT_SAFETY_CONTENT_FLAG),
   );
   if (precheck) return noStoreJsonResponse(precheck);
+
+  // Subscriptions phase 3: starting Ask Attune needs Couples. After the
+  // safety pre-check (never paywalled), before consent, quota and Gemini.
+  const locked = await premiumDenied(
+    { premiumAllows: deps.premiumAllows, premiumClient: deps.serviceClient },
+    user.id,
+    "couples",
+    "ask_attune",
+  );
+  if (locked) return locked;
 
   // Consent -- also before quota/provider call (spec §10.1).
   const consentResult = await client.rpc("get_ai_processing_consent_status", {

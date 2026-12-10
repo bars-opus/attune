@@ -49,6 +49,7 @@ import '../../../safety/presentation/screens/safety_resources_screen.dart';
 import '../../data/models/understand_result_model.dart';
 import '../../data/repositories/assistant_error.dart';
 import '../providers/ai_assistant_providers.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 
 /// Spec §6.1's exact uncertainty-forward framing: shown alongside EVERY
 /// `ok` result, regardless of `confidence` — not only when confidence is
@@ -172,7 +173,9 @@ class _UnderstandSheetState extends ConsumerState<UnderstandSheet> {
             resultAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) =>
-                  AiErrorNotice(message: _errorMessageFor(error)),
+                  error is AssistantPremiumRequiredError
+                      ? PremiumNotice(need: error.need)
+                      : AiErrorNotice(message: _errorMessageFor(error)),
               data: (result) {
                 if (result == null) {
                   // Cleared when Attune left the screen; the sheet now stays

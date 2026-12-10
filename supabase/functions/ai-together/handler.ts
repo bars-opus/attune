@@ -1,3 +1,4 @@
+import { premiumDenied, type PremiumDeps } from "../_shared/premium_gate.ts";
 // ai-together (plan Phase 7): capture and date ideas. The AI assistant's
 // safeguards, in its order: input → flag → membership + consent → quota →
 // provider-start claim → model → schema → usage outcome. Saves nothing.
@@ -19,6 +20,9 @@ export type RpcClient = {
 export type TogetherAiDeps = {
   service: RpcClient;
   callGemini: typeof callGeminiJson;
+  /// Subscriptions phase 3: premium_allows; tests inject it. Absent, the
+  /// gate asks the database through its own service-role client.
+  premiumAllows?: PremiumDeps["premiumAllows"];
 };
 
 const UUID =
@@ -98,6 +102,16 @@ export async function processTogetherAi(
     | { available?: boolean; partner_name?: string }
     | null;
   if (!s?.available) return errorResponse("CONSENT_REQUIRED");
+
+  // Subscriptions phase 3: AI ideas and capture need Couples; before the
+  // quota and any model call.
+  const locked = await premiumDenied(
+    { premiumAllows: deps.premiumAllows },
+    userScoped.user.id,
+    "couples",
+    "ai_ideas",
+  );
+  if (locked) return locked;
 
   const quota = await deps.service.rpc("reserve_ai_assistant_quota", {
     p_actor_id: userScoped.user.id,

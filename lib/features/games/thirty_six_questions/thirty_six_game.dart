@@ -21,6 +21,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/thirty_s
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// 36 Questions' colour, on every screen of it.
 const GameTheme thirtySixTheme = GameTheme(
@@ -411,6 +412,12 @@ class ThirtySixController extends GameController {
     } on GameWriteDeclined {
       return;
     } catch (error) {
+      // Subscriptions phase 3: the server refused a new journey for want
+      // of a plan (a stale plan state here): the paywall, not a failure.
+      if (premiumNeedOf(error) != null && context.mounted) {
+        unawaited(showPremiumPaywall(context, PremiumNeed.couples));
+        return;
+      }
       debugPrint('36 Questions: the start failed: $error');
       messenger?.showSnackBar(
         SnackBar(content: Text(thirtySixStartFailureText(error))),

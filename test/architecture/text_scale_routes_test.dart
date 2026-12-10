@@ -112,6 +112,9 @@ const _audited = {
   'hiddenPeriods',
   'home',
   'howYouUseAttune',
+  'planSettings',
+  // Subscriptions phase 3: Your weeks (my_pulse_history_test large text).
+  'myPulse',
   'imageCaption',
   'imageViewer',
   'invite',

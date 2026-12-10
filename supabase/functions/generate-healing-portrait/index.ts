@@ -43,6 +43,12 @@ serve(async (req) => {
       model: callGeminiJson,
       aiPaused: async () => !(await featureFlagEnabled(adminClient, HEALING_AI_FLAG)),
       victimisationOn: () => featureFlagEnabled(adminClient, DRAFT_SAFETY_CONTENT_FLAG),
+      // Subscriptions phase 1 (design §9): the daily allowance (healing_portrait).
+      reserveAiUse: async (userId, feature) => {
+        const { data, error } = await adminClient.rpc("reserve_ai_use", { p_user: userId, p_feature: feature });
+        if (error) throw new Error("reserve_failed");
+        return data === true;
+      },
     };
     return await handlePortrait(userClient, adminClient, user, journey_id, deps);
   } catch (error) {

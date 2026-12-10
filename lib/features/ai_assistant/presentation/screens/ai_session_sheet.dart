@@ -56,6 +56,8 @@ import '../../data/repositories/ai_session_error.dart';
 import '../../data/services/ai_session_capabilities.dart';
 import '../providers/ai_assistant_providers.dart';
 import '../providers/ai_session_provider.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
+import 'package:attune/features/subscriptions/data/premium_errors.dart';
 
 // ---------------------------------------------------------------------
 // Copy. Exported as constants so a test asserts the SAME string the
@@ -1285,6 +1287,9 @@ class AiSessionErrorNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Subscriptions phase 3: a refused start is the Plus card, not an error.
+    final need = premiumNeedOf(error);
+    if (need != null) return PremiumNotice(need: need);
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(12),

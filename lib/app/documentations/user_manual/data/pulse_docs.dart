@@ -4,6 +4,8 @@
 // lib/architecture/PULSE.md.
 
 import 'package:flutter/material.dart';
+import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
+import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/models/documentation_model.dart'
     show DocumentationModule;
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
@@ -26,6 +28,13 @@ class PulseDocs implements DocumentationModule {
 
   @override
   int get order => 5;
+
+  /// Subscriptions phase 3: what Plus adds here, only while plans are on.
+  static bool _plus(BuildContext context) =>
+      DocumentationRegistry.passageVisible(
+        'pulsePlus',
+        documentationFlagsOf(context),
+      );
 
   @override
   List<ManualSection> getSections(BuildContext context) => [
@@ -66,6 +75,14 @@ class PulseDocs implements DocumentationModule {
               'Emotional safety is not part of the shared score. Each of you gets your own, in Your week on the Pulse screen, built from your own check-in and the moments you both logged. Your partner never sees it, and you never see theirs.',
           type: ManualContentType.text,
         ),
+        if (_plus(context))
+          const ManualContent(
+            id: 'pulse_plus',
+            title: 'With a plan',
+            content:
+                "This week's score and the check-in are free. Couples adds Pulse history, the trend over past weeks. Solo adds Your weeks, your own Emotional safety week by week, under Your week.",
+            type: ManualContentType.text,
+          ),
         ManualContent(
           id: 'pulse_confidence',
           title: '',

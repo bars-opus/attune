@@ -9,6 +9,7 @@ import 'package:attune/features/games/thirty_six_questions/presentation/thirty_s
 import 'package:attune/features/games/thirty_six_questions/thirty_six_game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// No relationship is active: there is no couple to play with.
 class ThirtySixNeedsRelationship implements Exception {
@@ -125,6 +126,12 @@ Future<String> startThirtySixJourney(
       yes: 'Start',
     );
     if (!yes) throw const GameWriteDeclined();
+  }
+  // Subscriptions phase 3: a new journey needs Couples. A journey already
+  // under way, and its chapters, stay open (above).
+  if (!context.mounted) throw const GameWriteDeclined();
+  if (!await ensurePremiumIn(context, container, PremiumNeed.couples)) {
+    throw const GameWriteDeclined();
   }
   final made = await container
       .read(thirtySixQuestionRepositoryProvider)

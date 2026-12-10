@@ -7,7 +7,7 @@
 // the saved answer, the cache and any provider call; the cache read is
 // limited to the caller's own rows; the provider is injected
 // (HealingDeps.model) so post_mortem_handler.test.ts can spy on it.
-import { type HealingDeps, healingGate, type HealingModel } from "../_shared/healing_ai_gate.ts";
+import { type HealingDeps, healingGate, type HealingModel, FAIR_USE_MESSAGE, healingAiUseAllowed } from "../_shared/healing_ai_gate.ts";
 import { pickPatternEvidence } from "./pattern_evidence.ts";
 
 // Persisted on each generated row, so it must name the model that
@@ -105,6 +105,12 @@ export async function handlePostMortem(
       confidence: "none",
       reflection_prompt: null,
     });
+  }
+
+  // Subscriptions phase 1 (design §9): the daily allowance, counted only
+  // for a real provider call (cache hits above never count).
+  if (!(await healingAiUseAllowed(deps, user.id, "healing_post_mortem"))) {
+    return json({ error: true, code: "RATE_LIMITED", message: FAIR_USE_MESSAGE }, 429);
   }
 
   // Spec 1 W9e: the provider is injected (HealingDeps.model).

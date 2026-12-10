@@ -18,6 +18,8 @@ import '../../domain/together_need.dart';
 import '../together_providers.dart';
 import 'memory_sheets.dart' show canAddMemory, showAddMemorySheet;
 import 'ritual_sheets.dart' show confirmRitualSkip;
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
 
 /// Opens the event editor: empty to plan something, or with [item] to edit
 /// it. The sheet closes with its confirmation, shown on the screen behind.
@@ -701,6 +703,9 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
   Future<void> _fillIn() async {
     final text = _describe.text.trim();
     if (text.isEmpty || _reading) return;
+    // Subscriptions phase 3: AI fill-in needs Couples.
+    if (!await ensurePremium(context, ref, PremiumNeed.couples)) return;
+    if (!mounted) return;
     setState(() => _reading = true);
     try {
       final d = await ref
@@ -723,6 +728,10 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
       context.showSuccessSnackbar('Filled in. Check it, then save.');
     } on TogetherAiException catch (e) {
       if (!mounted) return;
+      if (e.code == 'PREMIUM_REQUIRED') {
+        showPremiumPaywall(context, PremiumNeed.couples);
+        return;
+      }
       if (e.code == 'CONSENT_REQUIRED' || e.code == 'FEATURE_DISABLED') {
         ref.invalidate(togetherAiAvailableProvider(widget.relationshipId));
       }
@@ -869,7 +878,14 @@ class _CoupleEventSheetState extends ConsumerState<_CoupleEventSheet> {
                                         Icons.auto_awesome_rounded,
                                         size: 18,
                                       ),
-                                      label: const Text('Fill in'),
+                                      label: const Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text('Fill in'),
+                                          SizedBox(width: Spacing.xs),
+                                          PlusMark(feature: 'Fill in'),
+                                        ],
+                                      ),
                                     ),
                           ),
                         ],

@@ -38,3 +38,19 @@ class HealingGenerationService {
     return data;
   }
 }
+
+/// Subscriptions phase 1 (final review I-3): the daily AI allowance answers
+/// 429 RATE_LIMITED with a kind line; show that, never the raw exception.
+const healingFairUseMessage = "That's a lot for today — more tomorrow.";
+
+/// The snackbar text for a failed Healing generation.
+String healingGenerationErrorText(Object error) {
+  if (error is FunctionException && error.status == 429) {
+    final details = error.details;
+    final message = details is Map ? details['message'] : null;
+    return message is String && message.trim().isNotEmpty
+        ? message
+        : healingFairUseMessage;
+  }
+  return 'Failed to generate: $error';
+}

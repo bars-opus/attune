@@ -3,6 +3,7 @@ import 'package:attune/features/games/this_or_that/presentation/providers/this_o
 import 'package:attune/features/games/this_or_that/presentation/widgets/this_or_that_game_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// Starts a game in [tone]. Returns the new session's id, or null when it
 /// did not start: no active relationship, the Intimate question declined,
@@ -37,6 +38,13 @@ Future<String?> startThisOrThat(
       ),
     );
     return null;
+  }
+
+  // Subscriptions phase 3: Spicy and Intimate need Couples (the rows and
+  // play-again both start here).
+  if (premiumGameTones.contains(tone)) {
+    if (!context.mounted) return null;
+    if (!await ensurePremium(context, ref, PremiumNeed.couples)) return null;
   }
 
   if (tone == 'intimate') {
@@ -78,7 +86,12 @@ Future<String?> startThisOrThat(
       createThisOrThatSessionProvider(request).future,
     );
     return session.id;
-  } catch (_) {
+  } catch (error) {
+    // A start the server refused for want of a plan: the paywall.
+    if (premiumNeedOf(error) != null && context.mounted) {
+      showPremiumPaywall(context, PremiumNeed.couples);
+      return null;
+    }
     if (context.mounted) {
       messenger.showSnackBar(
         const SnackBar(content: Text('The game could not start. Try again.')),

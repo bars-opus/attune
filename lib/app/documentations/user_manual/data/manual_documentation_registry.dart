@@ -7,6 +7,7 @@ import 'package:attune/app/documentations/user_manual/data/hard_moment_docs.dart
 import 'package:attune/app/documentations/user_manual/data/how_you_use_attune_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/about_us_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/planning_docs.dart';
+import 'package:attune/app/documentations/user_manual/data/plans_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/privacy_data_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/quiet_states_docs.dart';
 import 'package:attune/app/documentations/user_manual/data/relationship_lifecycle_docs.dart';
@@ -79,6 +80,8 @@ class DocumentationRegistry {
       'flow_paths_v2',
       DatingFeatureFlags.datingModeEnabled,
     ],
+    // Subscriptions phase 3: Plans, only while subscriptions are on.
+    'plans': ['subscriptions_enabled'],
   };
 
   static List<String> requiredFlags(String moduleId) =>
@@ -117,6 +120,9 @@ class DocumentationRegistry {
     'planningRestR7': ['planning_workspace_r7'],
     // Home & bills v2: due order, longer repeats, top-ups, Spent.
     'planningBillsV2': ['planning_workspace_r6', 'planning_bills_v2'],
+    // Subscriptions phase 3: what Plus adds in Pulse and the journal.
+    'pulsePlus': ['subscriptions_enabled'],
+    'journalPlus': ['subscriptions_enabled'],
   };
 
   static bool passageVisible(String passageId, Set<String> enabledFlags) =>
@@ -218,6 +224,7 @@ class DocumentationRegistry {
       CoupleMapDocs(),
       HowYouUseAttuneDocs(),
       AboutUsDocs(),
+      PlansDocs(),
     ]) {
       registerModule(module);
     }

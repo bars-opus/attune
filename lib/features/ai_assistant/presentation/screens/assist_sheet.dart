@@ -31,6 +31,7 @@ import '../../data/repositories/ai_assistant_repository.dart';
 import '../../data/repositories/assistant_error.dart';
 import '../../data/services/raw_location_service.dart';
 import '../providers/ai_assistant_providers.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 
 /// Which Assist branch this sheet instance serves (spec §5.1). Mirrors
 /// `AiAssistantRepository.requestAssist`'s `assistKind` wire values
@@ -281,6 +282,8 @@ class _AssistSheetState extends ConsumerState<AssistSheet> {
                   (error, _) =>
                       error is AssistantNoticeError
                           ? AssistantNoticeCard(notice: error.notice)
+                          : error is AssistantPremiumRequiredError
+                          ? PremiumNotice(need: error.need)
                           : AiErrorNotice(message: _errorMessageFor(error)),
               data: (draft) {
                 if (draft == null) return const SizedBox.shrink();

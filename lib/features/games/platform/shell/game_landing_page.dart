@@ -93,6 +93,7 @@ class _GameLandingPageState extends ConsumerState<GameLandingPage>
         GameEntry(
           title: entry.title,
           subtitle: entry.subtitle,
+          trailing: entry.trailing,
           onTap:
               entry.onTap == null
                   ? null

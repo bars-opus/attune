@@ -93,6 +93,8 @@ void main() {
           'planning_bills_v2',
           // Journal: never lose writing, and find it again.
           'journal_offline_search',
+          // Subscriptions phase 3: Plans and what Plus adds (seeded off).
+          'subscriptions_enabled',
         }),
       );
     }

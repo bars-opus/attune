@@ -23,6 +23,7 @@ import 'package:intl/intl.dart';
 import '../data/planning_error.dart';
 import '../data/planning_models.dart';
 import '../domain/code_point_limit.dart';
+import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 
 /// A new plan's currency: the phone's, else USD (the server wants three
 /// capital letters).
@@ -197,6 +198,11 @@ const planningItemChangedMessage =
 
 void showPlanningError(BuildContext context, Object error) {
   final e = mapPlanningError(error);
+  // Subscriptions phase 3: a start that needs a plan opens the paywall.
+  if (e is PlanningPremiumRequired) {
+    showPremiumPaywall(context, e.need);
+    return;
+  }
   if (e is PlanningAccountNotReady) return _toOnboarding(context);
   context.showErrorSnackbar(planningErrorMessage(e));
   if (e is PlanningUnauthorized) {

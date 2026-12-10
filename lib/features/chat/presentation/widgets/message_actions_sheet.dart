@@ -64,6 +64,8 @@ List<Widget> buildMessageActionItems({
   // small "edited" label opens); shown only for an edited, server-backed
   // row that is not a system notice. Null hides the item.
   VoidCallback? onShowEditHistory,
+  // Subscriptions phase 3: the caller's Plus mark beside "Ask Attune".
+  Widget? askAttuneMark,
 }) {
   final windowNow = DateTime.now();
   final canEdit = message.canEdit(
@@ -109,6 +111,7 @@ List<Widget> buildMessageActionItems({
     required Widget leading,
     required String title,
     required VoidCallback onSelected,
+    Widget? trailing,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -128,6 +131,7 @@ List<Widget> buildMessageActionItems({
             horizontalTitleGap: 10,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12),
             leading: leading,
+            trailing: trailing,
             title: Text(
               title,
               style: textTheme.bodyMedium?.copyWith(
@@ -223,6 +227,7 @@ List<Widget> buildMessageActionItems({
         leading: const Icon(Icons.auto_awesome_outlined),
         title: 'Ask Attune',
         onSelected: onAskAttune,
+        trailing: askAttuneMark,
       ),
     if (message.isAppreciation &&
         message.senderId != currentUserId &&
