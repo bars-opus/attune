@@ -112,95 +112,87 @@ PlanningFeatureNote planningFeatureNote(PlanningFeature f) {
   final (title, body) = switch (f) {
     PlanningFeature.shoppingList => (
       'At the shop',
-      'Tap "I\'m at the shop" to let your partner know and shop aisle by aisle. '
-          'Add prices to see an Estimated total before you go.',
+      'Tap "I\'m at the shop" to let your partner know, and then shop aisle by aisle. '
+          'If you add prices, you can see an Estimated total before you go.',
     ),
     PlanningFeature.checklist => (
       'More than a tick',
-      "Tap an item to give it a due date, a reminder, a repeat or someone who's on it. "
-          'Swipe right to remove one.',
+      "Tap an item to give it a due date, a reminder, a repeat or someone who's on it, and swipe right to remove one.",
     ),
     PlanningFeature.goal => (
       'Track your goal',
-      "Tap Add each time you put something toward it; once there's a target and a date, the line above says how you're pacing. "
-          'Swipe a contribution right to take it back.',
+      "Tap Add each time you put something toward it, and once there's a target and a date, the line above says how you're pacing. "
+          'If you need to take a contribution back, swipe it right.',
     ),
     PlanningFeature.steps => (
       'Steps add up',
-      'Each item ticked on the checklist it follows moves the goal along. '
-          "Once there's a date, the line above says how you're pacing.",
+      'Each item you tick on the checklist it follows moves the goal along, '
+          "and once there's a date, the line above says how you're pacing.",
     ),
     PlanningFeature.habit => (
       'A fresh week, every week',
-      'Tap Did it today each time, or Another day for one you missed. '
-          'The week starts again every Monday.',
+      'Tap Did it today each time, or Another day for one you missed, and the week starts again every Monday.',
     ),
     PlanningFeature.budget => (
       'Budget and Breakdown',
-      'Tap Counts to choose what it adds up, from every expense in the plan to a single list. '
-          'Breakdown shows where the money goes.',
+      'Tap Counts to choose what it adds up, which can be every expense in the plan or a single list, and Breakdown shows where the money goes.',
     ),
     PlanningFeature.expenses => (
       'Paid or still to pay',
-      'Swipe left to mark an expense paid, right to delete it. '
-          "The totals show what's paid and what's left to pay.",
+      'Swipe left to mark an expense paid, or swipe right to delete it, '
+          "and the totals show what's paid and what's left to pay.",
     ),
     PlanningFeature.datePoll => (
       'Pick dates together',
-      'Suggest a few dates and tap Works for me on the ones you can do. '
-          "Once everyone's in on one, Lock it in makes it the plan's date.",
+      'Suggest a few dates and tap Works for me on the ones you can do, '
+          "and once everyone's in on one, Lock it in makes it the plan's date.",
     ),
     PlanningFeature.countdown => (
       'Counting down',
-      "Tap the countdown to count to one of the plan's dates or a date of its own. "
-          'It shows how many days are left.',
+      "Tap the countdown to count to one of the plan's dates or to a date of its own, and it shows how many days are left.",
     ),
     PlanningFeature.dualClock => (
       'Your time and theirs',
-      "Shows your time and your partner's, with their city. "
-          'It fills in when your partner shares their location.',
+      "This shows your time and your partner's time, with their city, and it fills in when your partner shares their location.",
     ),
     PlanningFeature.wishlist => (
       'Gifts stay a surprise',
       // I got it and what Ideas are for (owner 2026-12-08).
-      "Tap I'll get this on your partner's wish (a surprise until it's marked given), "
-          "or I got it on your own wish once you've bought it yourself. "
+      "Tap I'll get this on your partner's wish, which stays a surprise until you mark it given, or tap I got it on your own wish once you've bought it yourself. "
           "Ideas for your partner are gifts you're thinking of getting them, and only you can see them.",
     ),
     PlanningFeature.pickList => (
       'Hearts stay private',
-      'What you heart or like stays private until you both pick the same one. '
-          'Then it shows as a match for you both.',
+      'What you heart or like stays private until you both pick the same one, and then it shows as a match for you both.',
     ),
     PlanningFeature.table => (
       'Make the table yours',
       'Tap the columns button to add money, dates, yes or no, and more. '
-          'Tap a row to edit it, or swipe it right to delete it.',
+          'To edit a row, tap it, and to delete it, swipe it right.',
     ),
     PlanningFeature.place => (
       'Find your way there',
-      'Tap Open in Maps to get there. '
-          'The pencil changes the place.',
+      'Tap Open in Maps to get there, and use the pencil to change the place.',
     ),
     PlanningFeature.link => (
       'Links open in place',
-      'A link shows a preview, and YouTube links play right here. '
-          "Change it with Edit link in the block's menu.",
+      'A link shows a preview, and YouTube links play right here, '
+          "and you can change it with Edit link in the block's menu.",
     ),
     PlanningFeature.photo => (
       'Your photos',
-      'Add up to 10 photos; location details are taken out before they are saved. '
-          'Swipe the pile to browse, tap one to open it.',
+      'You can add up to 10 photos, and location details are taken out before they are saved. '
+          'Swipe the pile to browse, and tap one to open it.',
     ),
     PlanningFeature.date => (
       'On your calendar',
-      'A date set here shows on your shared calendar, with a countdown under it. '
-          'Pick a single day or a start and an end.',
+      'A date you set here shows on your shared calendar, with a countdown under it, '
+          'and you can pick a single day or a start and an end.',
     ),
     PlanningFeature.text => (
       'Write it your way',
-      'Tap into text and use Home for headings, colours and lists. '
-          'Insert adds a checklist, a date or more where your cursor is.',
+      'Tap into the text and use Home for headings, colours and lists, '
+          'and Insert adds a checklist, a date or more where your cursor is.',
     ),
   };
   return (feature: f, title: title, body: body);

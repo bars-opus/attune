@@ -200,31 +200,40 @@ BEGIN
   END LOOP;
 END $$;
 
--- Trips: the countdown's own dates; known dates leave the poll out (101400).
+-- Trips: known dates become the plan's Dates, as Lock it in makes them, and
+-- the countdown counts to them (owner 2026-12-10: so the calendar and the
+-- itinerary's days show them too); no poll left to pick them.
 -- Diet: times a week. Groceries / Wishlist / Home & bills: the budget.
 DO $$
-DECLARE v_c public.planning_blocks;
+DECLARE v_c public.planning_blocks; v_d public.planning_blocks;
 BEGIN
   PERFORM pg_temp.as_ama();
   PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000011', pg_temp.cat('trips'), 'Lisbon', true, 'EUR',
                                        '{"start":"2027-03-01","end":"2027-03-08"}');
+  v_d := pg_temp.blk('7c6d0000-0000-0000-0000-000000000011', 'date');
+  IF v_d.date_start IS DISTINCT FROM '2027-03-01'::date OR v_d.date_end IS DISTINCT FROM '2027-03-08'::date THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: trip dates are not a Date block: % %', v_d.date_start, v_d.date_end;
+  END IF;
   v_c := pg_temp.blk('7c6d0000-0000-0000-0000-000000000011', 'countdown');
-  IF v_c.date_start IS DISTINCT FROM '2027-03-01'::date OR v_c.date_end IS DISTINCT FROM '2027-03-08'::date
-     OR v_c.payload ? 'date_block_id' THEN
-    RAISE EXCEPTION 'CONTRACT VIOLATED: trip countdown dates not set: % % %', v_c.date_start, v_c.date_end, v_c.payload;
+  IF v_c.payload ->> 'date_block_id' IS DISTINCT FROM v_d.id::text OR v_c.date_start IS NOT NULL THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the countdown does not count to the Dates: %', v_c.payload;
+  END IF;
+  IF public.planning_v2_countdown_target(v_c) IS DISTINCT FROM '2027-03-01'::date THEN
+    RAISE EXCEPTION 'CONTRACT VIOLATED: the countdown target is not the trip start';
   END IF;
   IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000011', 'date_poll')).id IS NOT NULL THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: dates known, the poll stayed';
   END IF;
   -- Not yet: no answer, the poll stays to pick them together.
   PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000019', pg_temp.cat('trips'), 'Someday', true, 'EUR');
-  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000019', 'date_poll')).id IS NULL THEN
+  IF (pg_temp.blk('7c6d0000-0000-0000-0000-000000000019', 'date_poll')).id IS NULL
+     OR (pg_temp.blk('7c6d0000-0000-0000-0000-000000000019', 'date')).id IS NOT NULL THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: no dates, yet the poll went';
   END IF;
   PERFORM public.create_planning_entry('7c6d0000-0000-0000-0000-000000000012', pg_temp.cat('trips'), 'Accra', true, 'EUR',
                                        '{"start":"2027-04-02","end":null}');
-  v_c := pg_temp.blk('7c6d0000-0000-0000-0000-000000000012', 'countdown');
-  IF v_c.date_start IS DISTINCT FROM '2027-04-02'::date OR v_c.date_end IS NOT NULL THEN
+  v_d := pg_temp.blk('7c6d0000-0000-0000-0000-000000000012', 'date');
+  IF v_d.date_start IS DISTINCT FROM '2027-04-02'::date OR v_d.date_end IS NOT NULL THEN
     RAISE EXCEPTION 'CONTRACT VIOLATED: one-day trip dates not set';
   END IF;
 

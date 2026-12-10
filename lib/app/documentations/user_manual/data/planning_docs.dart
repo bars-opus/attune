@@ -302,7 +302,7 @@ class PlanningDocs implements DocumentationModule {
           title: 'A reminder on the day',
           numberPrefix: '2',
           content:
-              'On the morning a to-do is due, its owner gets one reminder; with no owner, each of you does. In Home & bills it comes the day before. Several on one day arrive as one, and an overdue to-do is never reminded again.',
+              'On the morning a to-do is due, its owner gets one reminder; with no owner, each of you does. In Home & bills it comes the day before. Several on one day arrive as one. A to-do that goes past its day gets one more reminder within the week.',
         ),
         ManualContent(
           id: 'planning_goal_nudges',
@@ -653,7 +653,7 @@ class PlanningDocs implements DocumentationModule {
               '**New plan (+):** as you type the title, matching ideas from the library show up. Pick one and what it is about, with things to try, goes into The plan. Not sure yet? Tap "Need an idea? Browse ideas" to look through them first.',
               '**Last time:** an idea you\'ve done shows the month you last did it. No counts.',
               '**Each plan:** a countdown to the date, When, Where, The plan, an Idea link, a Budget with its Expenses (Food, Drinks and Transport to start), What we loved and Memories (photos and videos you took together, or the link if you already posted them; videos up to 3 minutes).',
-              '**On your calendar and map:** a date night shows on its day in the calendar, and on the map at its Where with a heart pin. A trip shows on its days, and at its Destination with a plane pin. Tap any of them to open the plan.',
+              '**On your calendar and map:** a date night shows on its day in the calendar, and on the map at its Where with a heart pin. A trip shows on its days once it has its dates (given when you start it, or locked in with Pick dates), and at its Destination with a plane pin. Tap any of them to open the plan.',
               '**A date\'s page:** opens on the idea\'s icon in its own colour, with the date\'s name under it. Tap the name to rename it. Once the date is over, the first photo in its Memories takes the icon\'s place.',
               '**Previous dates:** the date nights you\'ve had, newest first, with where you went, what you loved and your first memory photo. Tap one to open it.',
               '**What we loved:** for a few days after a date, Date nights asks "How was it?" until you write what you loved. Not now hides it on your phone. It never sends a notification.',
@@ -664,7 +664,7 @@ class PlanningDocs implements DocumentationModule {
             title: 'A trip, day by day',
             numberPrefix: '2',
             content:
-                'A trip\'s itinerary groups its plans by day. Once the trip has dates, every day shows, empty ones too, so you can fill them: Add to this day starts a row on that day. Plans with no day yet sit at the end. "Group by day" in Edit columns turns it on or off for any table with a date column.',
+                'A trip\'s itinerary groups its plans by day. Once the trip has its dates, every day shows, empty ones too, so you can fill them: Add to this day starts a row on that day. Plans with no day yet sit at the end. "Group by day" in Edit columns turns it on or off for any table with a date column.',
           ),
           ManualContent(
             id: 'planning_pick_your_dates',

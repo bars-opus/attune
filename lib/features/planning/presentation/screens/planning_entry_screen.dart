@@ -872,8 +872,13 @@ class _EntryBody extends ConsumerWidget {
                       footer: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          if (!d.entry.isTemplate && _templateKey(ref, d.entry) != null)
-                            PlanningFeatureNotesSection(blocks: d.blocks),
+                          // A couple's own category too: its note opens the
+                          // general guide (owner 2026-12-10).
+                          if (!d.entry.isTemplate)
+                            PlanningFeatureNotesSection(
+                              blocks: d.blocks,
+                              templateKey: _templateKey(ref, d.entry),
+                            ),
                           const SizedBox(height: Spacing.xxl * 2),
                         ],
                       ),

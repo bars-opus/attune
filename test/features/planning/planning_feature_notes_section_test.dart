@@ -1,8 +1,13 @@
-// "How this plan works" (owner 2026-12-06): after the last block of a plan
-// in a template category, a note per feature it has. Never on the category's
-// template page, never in a couple's own category; nothing is saved.
+// "How this plan works" (owner 2026-12-06): after the last block of a plan.
+// One note and Read more (owner 2026-12-10): Read more opens the template's
+// guide, with what each of the plan's blocks does. Never on the category's
+// template page; a couple's own category gets the general guide.
 import 'dart:async';
 
+import 'package:attune/app/documentations/user_manual/widgets/documentation_tab_view.dart';
+import 'package:attune/features/planning/domain/planning_template_guides.dart';
+import 'package:attune/features/subscriptions/data/subscription_state.dart';
+import 'package:attune/features/subscriptions/presentation/subscription_providers.dart';
 import 'package:attune/features/planning/presentation/screens/planning_entry_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +16,10 @@ import 'support/fake_planning_gateway.dart';
 import 'support/planning_test_app.dart';
 
 const _screen = PlanningEntryScreen(relationshipId: 'r1', entryId: 'e1');
-const _heading = 'How this plan works';
+// The note's heading names the category (owner 2026-12-10).
+final _heading = planningTemplateGuide('groceries').heading;
+const _note = ValueKey('planning-guide-note');
+const _readMore = ValueKey('planning-guide-read-more');
 
 final _list = fakeBlockJson(
   id: 'gl',
@@ -72,7 +80,10 @@ void main() {
       await t.pumpAndSettle();
       await _toEnd(t);
       expect(find.text(_heading), findsOneWidget);
-      expect(find.textContaining("I'm at the shop"), findsWidgets);
+      // One note, not one per block: the blocks are in the guide.
+      expect(find.byKey(_note), findsOneWidget);
+      // The shop note's title lives in the guide now.
+      expect(find.text('At the shop'), findsNothing);
       expect(
         t.getTopLeft(find.text(_heading)).dy,
         greaterThan(t.getBottomLeft(find.text('Estimated total').first).dy),
@@ -90,7 +101,7 @@ void main() {
     expect(find.text(_heading), findsNothing);
   });
 
-  testWidgets('custom category: no notes', (t) async {
+  testWidgets("custom category: the general guide's note", (t) async {
     final home = {
       'categories': [fakeCategoryJson(id: 'c1', name: 'Our stuff')],
     };
@@ -99,7 +110,11 @@ void main() {
     );
     await t.pumpAndSettle();
     await _toEnd(t);
-    expect(find.text(_heading), findsNothing);
+    expect(find.text(planningTemplateGuide(null).heading), findsOneWidget);
+    expect(
+      find.text(planningTemplateGuide(null).note),
+      findsOneWidget,
+    );
   });
 
   testWidgets('gallery category: notes shown', (t) async {
@@ -116,7 +131,8 @@ void main() {
     );
     await t.pumpAndSettle();
     await _toEnd(t);
-    expect(find.text(_heading), findsOneWidget);
+    // A gallery template with no guide of its own: the general one.
+    expect(find.text(planningTemplateGuide('wedding').heading), findsOneWidget);
   });
 
   testWidgets('home not loaded: starter notes from the seed key', (t) async {
@@ -141,28 +157,111 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('a note reads as one sentence: title. body', (t) async {
+  testWidgets('Read more is a button named for its guide', (t) async {
     final semantics = t.ensureSemantics();
     await t.pumpWidget(planningTestApp(_gateway(_detail()), _screen));
     await t.pumpAndSettle();
     await _toEnd(t);
+    final guide = planningTemplateGuide('groceries');
     expect(
-      find.bySemanticsLabel(RegExp(r"^.+\. .*I'm at the shop")),
-      findsOneWidget,
+      t.getSemantics(find.byKey(_readMore)),
+      matchesSemantics(
+        label: 'Read more: ${guide.title}',
+        isButton: true,
+        hasTapAction: true,
+      ),
     );
     semantics.dispose();
   });
 
-  testWidgets('shop view switched off: the list reads as a plain checklist', (
-    t,
-  ) async {
-    await t.pumpWidget(
-      planningTestApp(_gateway(_detail()), _screen, workspaceR3: false),
-    );
-    await t.pumpAndSettle();
-    await _toEnd(t);
-    expect(find.text(_heading), findsOneWidget);
-    expect(find.text('At the shop'), findsNothing);
-    expect(find.text('More than a tick'), findsOneWidget);
+  testWidgets(
+    "Read more opens the guide: its steps, the plan's blocks, FAQs",
+    (t) async {
+      await t.pumpWidget(planningTestApp(_gateway(_detail()), _screen));
+      await t.pumpAndSettle();
+      await _toEnd(t);
+      await t.tap(find.byKey(_readMore));
+      await t.pumpAndSettle();
+      final guide = planningTemplateGuide('groceries');
+      Finder inGuide(String text) => find.descendant(
+        of: find.byType(DocumentationTabView),
+        matching: find.text(text, skipOffstage: false),
+      );
+      expect(inGuide(guide.title), findsOneWidget);
+      expect(inGuide("What it's for"), findsOneWidget);
+      expect(inGuide(guide.about), findsOneWidget);
+      expect(inGuide('How to use it'), findsOneWidget);
+      expect(inGuide(guide.steps.first.text), findsOneWidget);
+      // What this plan's own blocks do, further down the guide.
+      await t.scrollUntilVisible(
+        inGuide('At the shop'),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(DocumentationTabView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(inGuide('The blocks in your ${guide.thing}'), findsOneWidget);
+      expect(inGuide('At the shop'), findsOneWidget);
+      expect(find.text('FAQs'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    "shop view switched off: the guide reads the list as a plain checklist",
+    (t) async {
+      await t.pumpWidget(
+        planningTestApp(_gateway(_detail()), _screen, workspaceR3: false),
+      );
+      await t.pumpAndSettle();
+      await _toEnd(t);
+      await t.tap(find.byKey(_readMore));
+      await t.pumpAndSettle();
+      expect(find.text('At the shop', skipOffstage: false), findsNothing);
+      expect(
+        find.text('More than a tick', skipOffstage: false),
+        findsOneWidget,
+      );
+    },
+  );
+
+  group('the Plus question (owner 2026-12-10)', () {
+    Future<void> openFaqs(WidgetTester t, PremiumTier tier, {bool on = true}) async {
+      await t.pumpWidget(
+        planningTestApp(
+          _gateway(_detail()),
+          _screen,
+          overrides: [
+            subscriptionStateProvider.overrideWith(
+              (ref) async => SubscriptionState(enabled: on, tier: tier),
+            ),
+          ],
+        ),
+      );
+      await t.pumpAndSettle();
+      await _toEnd(t);
+      await t.tap(find.byKey(_readMore));
+      await t.pumpAndSettle();
+      await t.tap(find.text('FAQs'));
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('without Plus: why a new plan started blank', (t) async {
+      await openFaqs(t, PremiumTier.none);
+      expect(find.text(planningTemplatePlusFaq.question), findsOneWidget);
+    });
+
+    testWidgets('with Couples: not asked', (t) async {
+      await openFaqs(t, PremiumTier.couples);
+      expect(find.text(planningTemplatePlusFaq.question), findsNothing);
+    });
+
+    testWidgets('subscriptions off: not asked', (t) async {
+      await openFaqs(t, PremiumTier.none, on: false);
+      expect(find.text(planningTemplatePlusFaq.question), findsNothing);
+    });
   });
 }
