@@ -37,6 +37,9 @@ enum AppSound {
   gamePenaltyReveal, // Paint Ball loser sees the persisted prompt
   // Our time together
   togetherHearts, // the two hearts become one; little hearts burst and rise
+  togetherCountTick, // each number as the days together count up
+  togetherBarTick, // a day bar passing the middle as the strip slides
+  togetherBarTickFuture, // the same, on a day to come: pitched down, bassier
 }
 
 /// Back-compat alias for the original chat-only names. Existing chat call sites
@@ -123,6 +126,9 @@ class AudioPlayerSoundService implements SoundService {
     AppSound.gameKnockout: 'sounds/game_knockout.wav',
     AppSound.gamePenaltyReveal: 'sounds/game_penalty_reveal.wav',
     AppSound.togetherHearts: 'sounds/together_hearts.wav',
+    AppSound.togetherCountTick: 'sounds/together_count_tick.wav',
+    AppSound.togetherBarTick: 'sounds/together_bar_tick.wav',
+    AppSound.togetherBarTickFuture: 'sounds/together_bar_tick_future.wav',
   };
 
   final Map<AppSound, AudioPlayer> _players = {};

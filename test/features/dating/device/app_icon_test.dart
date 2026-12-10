@@ -9,6 +9,7 @@
 // (R-80, outside Dating) are in test/features/settings/app_icon_settings_test.dart.
 import 'dart:io';
 
+import 'package:attune/features/settings/data/chat_background_photo.dart';
 import 'package:attune/features/reflection_journal/data/outbox/journal_outbox_backend.dart';
 import 'package:attune/features/reflection_journal/data/outbox/journal_outbox_store.dart';
 import 'package:attune/app/device_wipes.dart';
@@ -398,6 +399,10 @@ void main() {
       MemoryJournalOutboxBackend(),
     );
     addTearDown(() => JournalOutboxStore.instance = journalOutbox);
+    // The chat photo wipe reads the same support folder: none here.
+    final photoRoot = chatBackgroundPhotoRoot;
+    chatBackgroundPhotoRoot = () => Future.error(const FileSystemException());
+    addTearDown(() => chatBackgroundPhotoRoot = photoRoot);
     final registry = DeviceWipeRegistry();
     registerDeviceWipes(registry);
     await registry.run(WipeMoment.quickExit);

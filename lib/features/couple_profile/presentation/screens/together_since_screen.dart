@@ -13,6 +13,8 @@ import 'dart:math' as math;
 
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/core/ui/feedback/sound_service.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
@@ -401,11 +403,18 @@ class _Header extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   // Counts up 0, 1, 2 … to the days (owner 2026-12-09).
-                  child: CountUpNumber(
+                  child: Consumer(
+                    builder: (context, ref, _) => CountUpNumber(
                     key: const ValueKey('together-days'),
                     count: days,
                     duration: const Duration(milliseconds: 1400),
                     format: format.format,
+                    // A soft tick as each number changes (owner
+                    // 2026-12-10): up to one a frame on a big count.
+                    onStep:
+                        (_) => ref
+                            .read(soundServiceProvider)
+                            .play(AppSound.togetherCountTick),
                     // Large, as the reference's figure (owner 2026-12-08);
                     // the FittedBox keeps a long count on one line.
                     style: text.displayLarge?.copyWith(
@@ -415,6 +424,7 @@ class _Header extends StatelessWidget {
                       letterSpacing: -1.5,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
+                  ),
                   ),
                 ),
               ),
@@ -531,6 +541,11 @@ const double _focusHeight = 68;
 /// The marks' row under the bars (dot, heart, cake).
 const double _markRow = 12;
 
+/// A day's dot, and the dot of the day in the middle (larger, owner
+/// 2026-12-10).
+const double _dot = 5;
+const double _dotFocused = 9;
+
 class _StripState extends ConsumerState<_Strip>
     with SingleTickerProviderStateMixin {
   late final AnimationController _fill = AnimationController(
@@ -551,6 +566,10 @@ class _StripState extends ConsumerState<_Strip>
 
   /// Moving it ourselves (a tap): no ticks on the way.
   bool _moving = false;
+
+  /// The frame of the last bar click: a fling passes a bar every frame,
+  /// so clicks are at most one each 35 ms (owner 2026-12-10).
+  Duration? _clickedAt;
 
   int get _count => (widget.days ?? 0) + 1 + (widget.left ?? 0);
 
@@ -584,7 +603,24 @@ class _StripState extends ConsumerState<_Strip>
     final centre = (scroll.offset / _extent).round().clamp(0, _count - 1);
     if (centre == _centre) return;
     setState(() => _centre = centre);
-    if (!_moving) ref.read(hapticsProvider).selection();
+    if (_moving) return;
+    ref.read(hapticsProvider).selection();
+    // A soft click as each day passes the middle (owner 2026-12-10).
+    final now = SchedulerBinding.instance.currentSystemFrameTimeStamp;
+    final last = _clickedAt;
+    if (last == null ||
+        now < last ||
+        now - last >= const Duration(milliseconds: 35)) {
+      _clickedAt = now;
+      // The days to come click deeper (owner 2026-12-10).
+      ref
+          .read(soundServiceProvider)
+          .play(
+            centre > (widget.days ?? 0)
+                ? AppSound.togetherBarTickFuture
+                : AppSound.togetherBarTick,
+          );
+    }
   }
 
   Future<void> _goTo(int i) async {
@@ -767,14 +803,21 @@ class _StripState extends ConsumerState<_Strip>
         color: _heart,
       );
     }
-    // Something on the calendar that day.
+    // Something on the calendar that day. In the middle it grows, so the
+    // day you're on stands out (owner 2026-12-10).
     if (busy.contains(i)) {
-      return Container(
+      final focused = i == _centre;
+      return AnimatedContainer(
         key: ValueKey('together-dot-$i'),
-        width: 5,
-        height: 5,
+        duration:
+            MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 140),
+        curve: Curves.easeOut,
+        width: focused ? _dotFocused : _dot,
+        height: focused ? _dotFocused : _dot,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.85),
+          color: Colors.white.withValues(alpha: focused ? 1 : 0.85),
           shape: BoxShape.circle,
         ),
       );

@@ -12,7 +12,12 @@ void main() {
   });
 
   test('bubble foreground pairs meet WCAG AA contrast', () {
-    for (final palette in [ChatColorScheme.light, ChatColorScheme.dark]) {
+    for (final palette in [
+      for (final (light, dark) in ChatColorScheme.presets.values) ...[
+        light,
+        dark,
+      ],
+    ]) {
       expect(
         _contrastRatio(palette.onSenderBubble, palette.senderBubble),
         greaterThanOrEqualTo(4.5),
@@ -24,18 +29,40 @@ void main() {
     }
   });
 
-  test('light chat palette carries the warm ivory conversation treatment', () {
-    expect(ChatColorScheme.light.background, const Color(0xFFF7F4EF));
-    expect(ChatColorScheme.light.backgroundAccent, const Color(0xFFA9D8BE));
-    expect(ChatColorScheme.light.pattern, const Color(0xFFE6DACA));
-    expect(ChatColorScheme.light.patternOpacity, 1.0);
-    expect(ChatColorScheme.light.senderBubble, const Color(0xFFDCFFC2));
-    expect(ChatColorScheme.light.receiverBubble, const Color(0xFFFFFEFC));
-    expect(ChatColorScheme.light.voiceAccent, const Color(0xFF2296F3));
+  test('the start palette is kept as it was, to go back to', () {
+    expect(ChatColorScheme.startLight.background, const Color(0xFFF7F4EF));
+    expect(
+      ChatColorScheme.startLight.backgroundAccent,
+      const Color(0xFFA9D8BE),
+    );
+    expect(ChatColorScheme.startLight.pattern, const Color(0xFFE6DACA));
+    expect(ChatColorScheme.startLight.patternOpacity, 1.0);
+    expect(ChatColorScheme.startLight.senderBubble, const Color(0xFFDCFFC2));
+    expect(ChatColorScheme.startLight.receiverBubble, const Color(0xFFFFFEFC));
+    expect(ChatColorScheme.startLight.voiceAccent, const Color(0xFF2296F3));
     // Dark keeps its own green rather than the light blue: tried and
     // reverted, the blue read worse against the dark bubble. Pinned so the
     // divergence is deliberate rather than drift.
-    expect(ChatColorScheme.dark.voiceAccent, const Color(0xFFB6FD9D));
+    expect(ChatColorScheme.startDark.voiceAccent, const Color(0xFFB6FD9D));
+  });
+
+  test('time and tick text stays readable on every new bubble', () {
+    // The start palette's lime bubble fell short (2.75:1); kept as it was.
+    for (final MapEntry(key: name, value: (light, dark))
+        in ChatColorScheme.presets.entries) {
+      // Neutral keeps the start bubbles, only the background differs.
+      if (name == 'start' || name == 'neutral') continue;
+      for (final palette in [light, dark]) {
+        expect(
+          _contrastRatio(palette.senderMetadata, palette.senderBubble),
+          greaterThanOrEqualTo(3),
+        );
+        expect(
+          _contrastRatio(palette.receiverMetadata, palette.receiverBubble),
+          greaterThanOrEqualTo(3),
+        );
+      }
+    }
   });
 }
 

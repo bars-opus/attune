@@ -333,9 +333,9 @@ class ChatDocs implements DocumentationModule {
       ),
       FAQModel(
         id: 'faq_chat_pattern',
-        question: 'Can I have a plain chat background?',
+        question: 'Can I change the chat background or use my own photo?',
         answer:
-            'Yes. Open the chat\'s settings and turn off Show pattern. The drawings go and the background colour stays. It\'s your choice on your phone only; your partner\'s chat keeps its own. If your phone has Increase Contrast on, the pattern starts off.',
+            'Yes. Tap the chat\'s name to open Chat details, then Settings → Chat background. Choose the Attune pattern, Plain (just the background colour) or Your photo. Your photo is used as soon as you pick it, with a dim layer so messages stay easy to read; change how dim in its preview, turn on Show pattern to draw the Attune pattern over your photo and set how strong it is (it turns dark on a bright photo so it still shows), or choose another photo there. Your choice and your photo stay on your phone only: nothing is uploaded, and your partner keeps their own background. The photo is removed from your phone if your shared space ends or you sign out. If your phone has Increase Contrast on, the pattern starts off.',
         category: 'Chat',
         order: 10,
       ),
@@ -343,7 +343,7 @@ class ChatDocs implements DocumentationModule {
         id: 'faq_chat_seasons',
         question: 'Does the chat pattern change for special days?',
         answer:
-            'On your anniversary and on milestone days (day 100, day 500, then every 1,000 days) your chat shows a pattern for the day. You can also pick seasons you celebrate in the chat\'s settings, under Seasonal patterns. Those choices are yours alone and stay on your phone. Nothing celebratory shows while your shared space is paused or ended, or while you\'re in a quiet time.',
+            'On your anniversary, on birthdays you saved in Together and on milestone days (day 90, 6 months, day 500, then every 1,000 days) your chat shows a pattern for the day. Seasons show too: New Year, Valentine\'s Day, Christmas, Easter, Ramadan, Eid al-Fitr and Eid al-Adha all start on, and you can turn off any you don\'t keep in the chat\'s settings, under Seasonal patterns. Tap Preview under any of them to see its pattern on your own chat background first. Ramadan and Eid follow the Umm al-Qura calendar, so they may be a day off from your local moon sighting. Those choices are yours alone and stay on your phone. Whatever your background (the Attune pattern, Plain or your own photo), a special day still brings its garland, its greeting and its moment, which plays the first time you open the chat each day of the occasion. Only the day\'s pattern needs a pattern: with your photo it shows over it when Show pattern is on for your photo, and with Plain it doesn\'t show. Nothing celebratory shows while your shared space is paused or ended, or while you\'re in a quiet time.',
         category: 'Chat',
         order: 11,
       ),

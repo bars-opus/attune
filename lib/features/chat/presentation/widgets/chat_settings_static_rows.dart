@@ -7,7 +7,7 @@ import 'package:attune/features/chat/domain/seen_receipts.dart';
 import 'package:attune/features/chat/presentation/providers/chat_experience_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/settings/data/streak_replay_preference.dart';
-import 'package:attune/features/settings/data/chat_pattern_preference.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_background_sheet.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_seasons_sheet.dart';
 import 'package:attune/features/couple_profile/presentation/about_us_entry.dart'
     show aboutUsLocation;
@@ -323,28 +323,26 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                           },
                 ),
 
-                // Yours, on this phone; your partner keeps their own
-                // (owner 2026-12-09).
+                // The pattern, plain or your own photo (owner
+                // 2026-12-10): yours, on this phone; your partner keeps
+                // their own.
                 InfoRowWidget(
-                  key: const ValueKey('chat_pattern_toggle'),
-                  title: 'Show pattern',
-                  subtitle: 'Turn off for a plain background',
-                  icon: Icons.wallpaper_rounded,
-                  isToggleItem: true,
-                  showAvatar: false,
-                  showTrailingArrow: false,
-                  showDivider: true,
-                  toggleValue: chatPatternShown(
-                    ref.watch(chatPatternPreferenceProvider),
+                  key: const ValueKey('chat_background_row'),
+                  title: 'Chat background',
+                  subtitle: switch (chatBackgroundChoice(
+                    ref,
                     highContrast: MediaQuery.highContrastOf(context),
-                  ),
+                  )) {
+                    ChatBackgroundChoice.pattern => 'Attune pattern',
+                    ChatBackgroundChoice.plain => 'Plain',
+                    ChatBackgroundChoice.photo => 'Your photo',
+                  },
+                  icon: Icons.wallpaper_rounded,
                   iconColor: Colors.grey,
-                  onToggleChanged:
-                      (value) => unawaited(
-                        ref
-                            .read(chatPatternPreferenceProvider.notifier)
-                            .setShown(value),
-                      ),
+                  showAvatar: false,
+                  showTrailingArrow: true,
+                  showDivider: true,
+                  onTap: () => showChatBackgroundSheet(context),
                 ),
                 // Which days change the pattern (owner 2026-12-09): yours,
                 // on this phone.

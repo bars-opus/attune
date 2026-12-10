@@ -21,9 +21,19 @@ class CountUpNumber extends StatefulWidget {
     this.duration = const Duration(milliseconds: 1400),
     this.curve = Curves.easeOutCubic,
     this.textAlign = TextAlign.start,
+    this.onStep,
+    this.stepGap = Duration.zero,
   });
 
   final int count;
+
+  /// Each time the shown number changes while counting (a tick sound,
+  /// say); never with Reduce Motion, where the number just shows.
+  final ValueChanged<int>? onStep;
+
+  /// At least this long between two [onStep]s: a big count changes number
+  /// every frame, and a sound each frame would be a buzz.
+  final Duration stepGap;
   final TextStyle? style;
 
   /// How the number reads ("1,626"); only its digits roll.
@@ -55,10 +65,28 @@ class _CountUpNumberState extends State<CountUpNumber>
 
   int get _shown => (_from + (widget.count - _from) * _eased.value).round();
 
+  /// The number last reported to [CountUpNumber.onStep], and when.
+  int? _stepped;
+  Duration? _steppedAt;
+
   @override
   void initState() {
     super.initState();
+    _controller.addListener(_reportStep);
     _controller.forward();
+  }
+
+  void _reportStep() {
+    final onStep = widget.onStep;
+    if (onStep == null || !_controller.isAnimating) return;
+    final shown = _shown;
+    if (shown == _stepped) return;
+    final at = _controller.lastElapsedDuration ?? Duration.zero;
+    final last = _steppedAt;
+    if (last != null && at >= last && at - last < widget.stepGap) return;
+    _stepped = shown;
+    _steppedAt = at;
+    onStep(shown);
   }
 
   @override
@@ -77,6 +105,7 @@ class _CountUpNumberState extends State<CountUpNumber>
     if (oldWidget.count != widget.count) {
       _from = (_from + (oldWidget.count - _from) * _eased.value).round();
       _controller.duration = widget.duration;
+      _steppedAt = null;
       if (reduceMotionOf(context)) {
         _controller.value = 1;
       } else {

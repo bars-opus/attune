@@ -6,7 +6,9 @@
 // matched" chip (never pre-filled) and its How we met row and card.
 import 'dart:async';
 
+import 'package:attune/features/chat/domain/chat_pattern.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
+import 'package:attune/features/chat/presentation/providers/chat_pattern_providers.dart';
 import 'package:attune/features/chat/presentation/screens/conversations_screen.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
 import 'package:attune/features/chat/presentation/widgets/reorderable_home_cards.dart';
@@ -142,6 +144,10 @@ Future<(ProviderContainer, GoRouter)> _routed(
       conversationsProvider.overrideWith(_Conversations.new),
       journalEntriesProvider.overrideWith(_Journals.new),
       remindersListProvider.overrideWith(_Reminders.new),
+      // Today's day pattern, fixed (the real one wakes at midnight).
+      chatPatternChoiceProvider.overrideWith(
+        (ref, id) => ChatPatternChoice.standard,
+      ),
       homeCardOrderRepositoryProvider.overrideWithValue(_Order(null)),
       datingAccountProvider.overrideWithValue('ama'),
       _online(true),
@@ -190,6 +196,10 @@ Future<ProviderContainer> _home(
       conversationsProvider.overrideWith(_Conversations.new),
       journalEntriesProvider.overrideWith(_Journals.new),
       remindersListProvider.overrideWith(_Reminders.new),
+      // Today's day pattern, fixed (the real one wakes at midnight).
+      chatPatternChoiceProvider.overrideWith(
+        (ref, id) => ChatPatternChoice.standard,
+      ),
       homeCardOrderRepositoryProvider.overrideWithValue(_Order(saved)),
       datingAccountProvider.overrideWithValue('ama'),
       _online(online),
@@ -357,6 +367,10 @@ void main() {
           conversationsProvider.overrideWith(_Conversations.new),
           journalEntriesProvider.overrideWith(_Journals.new),
           remindersListProvider.overrideWith(_Reminders.new),
+          // Today's day pattern, fixed (the real one wakes at midnight).
+          chatPatternChoiceProvider.overrideWith(
+            (ref, id) => ChatPatternChoice.standard,
+          ),
           homeCardOrderRepositoryProvider.overrideWithValue(_Order(null)),
           datingAccountProvider.overrideWithValue(null),
           _flag(true),
@@ -442,6 +456,10 @@ void main() {
               conversationsProvider.overrideWith(_Conversations.new),
               journalEntriesProvider.overrideWith(_Journals.new),
               remindersListProvider.overrideWith(_Reminders.new),
+              // Today's day pattern, fixed (the real one wakes at midnight).
+              chatPatternChoiceProvider.overrideWith(
+                (ref, id) => ChatPatternChoice.standard,
+              ),
               homeCardOrderRepositoryProvider.overrideWithValue(_Order(null)),
               datingAccountProvider.overrideWithValue('ama'),
               datingHomeGatewayProvider.overrideWithValue(home),
@@ -865,6 +883,10 @@ void main() {
           conversationsProvider.overrideWith(_Conversations.new),
           journalEntriesProvider.overrideWith(_Journals.new),
           remindersListProvider.overrideWith(_Reminders.new),
+          // Today's day pattern, fixed (the real one wakes at midnight).
+          chatPatternChoiceProvider.overrideWith(
+            (ref, id) => ChatPatternChoice.standard,
+          ),
           homeCardOrderRepositoryProvider.overrideWithValue(_Order(null)),
           datingAccountProvider.overrideWith((ref) => ref.watch(who)),
           _online(true),

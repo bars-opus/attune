@@ -8,6 +8,7 @@ import 'package:attune/features/chat/presentation/screens/chat_screen.dart';
 import 'package:attune/features/conflict_toolkit/data/pause_service.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/features/wins/presentation/win_providers.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_quick_actions_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,7 +97,9 @@ void main() {
 
   Future<void> openDetails(WidgetTester tester) async {
     await tester.tap(find.byTooltip('Quick actions'));
-    await tester.pump(const Duration(milliseconds: 600));
+    // The flight out of the heart starts on the next frame.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
   }
 
   testWidgets('the attachment sheet keeps only things to send', (tester) async {
@@ -122,10 +125,14 @@ void main() {
     for (final m in moments) {
       expect(find.text(m), findsOneWidget, reason: m);
     }
-    // Above the insight cards: first thing you see.
+    // Pills over the blurred chat (owner 2026-12-10), each with its line,
+    // and a round close button under them.
+    expect(find.byType(ChatQuickActionsOverlay), findsOneWidget);
+    expect(find.byType(ChatMomentPill), findsNWidgets(moments.length));
+    expect(find.text('Slow things down together'), findsOneWidget);
     expect(
-      tester.getTopLeft(find.text('In a hard moment')).dy,
-      lessThan(tester.getTopLeft(find.text('Quick actions')).dy + 120),
+      tester.getTopLeft(find.byKey(const ValueKey('chat-quick-actions-close'))).dy,
+      greaterThan(tester.getTopLeft(find.text('In a hard moment')).dy),
     );
     await tearDownChat(tester, c);
   });
@@ -162,7 +169,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('chat-moment-hard_moment')));
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text('Quick actions'), findsNothing);
+    expect(find.byType(ChatQuickActionsOverlay), findsNothing);
     expect(find.text('Take a pause'), findsOneWidget);
     await tearDownChat(tester, c);
   });

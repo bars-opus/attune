@@ -17,8 +17,10 @@ void main() {
     return MaterialApp(
       theme: base.copyWith(
         extensions: [
+          // The two-colour start palette: the neutral dark in use is flat
+          // (accent = background), so its gradient could not show a move.
           brightness == Brightness.dark
-              ? ChatColorScheme.dark
+              ? ChatColorScheme.startDark
               : ChatColorScheme.light,
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:attune/core/ui/glass/liquid_grow.dart';
 import 'dart:async';
 import 'dart:ui';
 
@@ -211,8 +212,11 @@ class _FocusedActionMenuOverlayState extends State<_FocusedActionMenuOverlay> {
   static const Duration _entranceDuration = Duration(milliseconds: 560);
   static const Duration _dismissDuration = Duration(milliseconds: 360);
   static const double _staggerDelay = 0.1;
-  static const int _menuStaggerIndex = 0;
-  static const int _reactionRowStaggerIndex = 1;
+  // The emoji bar grows first; the actions card follows, its rows rising
+  // in one after another (owner 2026-12-10).
+  static const int _reactionRowStaggerIndex = 0;
+  static const int _actionMenuStaggerIndex = 1;
+  static const double _actionStaggerDelay = 0.07;
 
   // Each emoji's own index starts right after the row's, so the ripple
   // continues the same stagger sequence rather than restarting at 0.
@@ -224,7 +228,7 @@ class _FocusedActionMenuOverlayState extends State<_FocusedActionMenuOverlay> {
 
   static const double _emojiStaggerDelay = 0.08;
 
-  int _actionStaggerIndex(int actionPosition) => 1 + actionPosition;
+  int _actionStaggerIndex(int actionPosition) => 2 + actionPosition;
 
   @override
   Widget build(BuildContext context) {
@@ -501,12 +505,9 @@ class _FocusedActionMenuOverlayState extends State<_FocusedActionMenuOverlay> {
                               ? CrossAxisAlignment.end
                               : CrossAxisAlignment.start,
                       children: [
-                        // The reaction row animates in on its own stagger
-                        // index (_reactionRowStaggerIndex), starting after
-                        // the action menu below has begun — matching the
-                        // sequence: the menu begins, then this row joins 18ms
-                        // later, followed by its emoji ripple. On dismiss
-                        // this same index makes the row exit before the menu.
+                        // First the emoji bar grows in liquid (owner
+                        // 2026-12-10), then its emoji ripple; the bubble
+                        // itself only lifts into focus and back.
                         _FocusedAttachMenuMotion(
                           key: const ValueKey('focused-reaction-row'),
                           duration: surfaceMotionDuration,
@@ -519,24 +520,37 @@ class _FocusedActionMenuOverlayState extends State<_FocusedActionMenuOverlay> {
                           staggerIndex: _reactionRowStaggerIndex,
                           staggerDelay: _staggerDelay,
                           reverse: reversing,
+                          liquid: (
+                            originRect: null,
+                            fill: Theme.of(context).colorScheme.surface.withValues(alpha: 0.96),
+                            endRadius: 28,
+                            rise: placeBelow ? -18 : 18,
+                          ),
                           child: reactionRow,
                         ),
                         const SizedBox(height: _surfaceGap),
-                        // The action-menu surface starts first. Its rows and
-                        // the reaction surface then overlap in a compact
-                        // cascade. On dismiss, index 0 makes it exit last.
+                        // Then the actions card grows in liquid behind the
+                        // bar, its rows rising in one after another (owner
+                        // 2026-12-10: one container, as before).
                         _FocusedAttachMenuMotion(
                           key: const ValueKey('focused-action-menu'),
                           duration: surfaceMotionDuration,
-                          beginScale: 0.78,
-                          beginOffset: surfaceBeginOffset,
                           alignment:
                               alignRight
                                   ? Alignment.topRight
                                   : Alignment.topLeft,
-                          staggerIndex: _menuStaggerIndex,
+                          staggerIndex: _actionMenuStaggerIndex,
                           staggerDelay: _staggerDelay,
                           reverse: reversing,
+                          liquid: (
+                            originRect: null,
+                            fill: Theme.of(
+                              context,
+                            ).colorScheme.surface.withValues(alpha: 0.97),
+                            endRadius: 24,
+                            // Flowing away from the bubble.
+                            rise: placeBelow ? -18 : 18,
+                          ),
                           child: Material(
                             color: Theme.of(
                               context,
@@ -559,12 +573,14 @@ class _FocusedActionMenuOverlayState extends State<_FocusedActionMenuOverlay> {
                                     _FocusedAttachMenuMotion(
                                       key: ValueKey('focused-action-$i'),
                                       duration: surfaceMotionDuration,
-                                      curve: Curves.easeOutBack,
-                                      beginScale: 0.86,
-                                      beginOffset: const Offset(24, 18),
+                                      beginScale: 0.94,
+                                      beginOffset: Offset(
+                                        0,
+                                        placeBelow ? -12 : 12,
+                                      ),
                                       alignment: Alignment.centerLeft,
                                       staggerIndex: _actionStaggerIndex(i),
-                                      staggerDelay: _staggerDelay,
+                                      staggerDelay: _actionStaggerDelay,
                                       reverse: reversing,
                                       child: _PressScale(
                                         pressedScale: 0.975,
@@ -597,18 +613,27 @@ class _FocusedAttachMenuMotion extends StatefulWidget {
     required this.staggerIndex,
     required this.staggerDelay,
     required this.reverse,
-    this.curve = Curves.easeOutBack,
     this.beginScale = 0.78,
     this.beginOffset = const Offset(34, 26),
     this.alignment = Alignment.center,
+    this.liquid,
   });
+
+  /// The glass menus' liquid grow, in place of the slide and scale: the
+  /// surface's glass flows out of [originRect] (on screen) into its own
+  /// shape with the glass spring, and its contents fade in late.
+  ///
+  /// With no [originRect], it cascades instead: moves `rise` into place
+  /// while its glass grows out of its own middle.
+  final ({Rect? originRect, Color fill, double? endRadius, double rise})?
+  liquid;
 
   final Widget child;
   final Duration duration;
   final int staggerIndex;
   final double staggerDelay;
   final bool reverse;
-  final Curve curve;
+  Curve get curve => Curves.easeOutBack;
   final double beginScale;
   final Offset beginOffset;
   final Alignment alignment;
@@ -623,6 +648,7 @@ class _FocusedAttachMenuMotionState extends State<_FocusedAttachMenuMotion>
   late final AnimationController _controller;
   late Animation<double> _motionProgress;
   late Animation<double> _opacityProgress;
+  late Interval _liquidInterval;
 
   @override
   void initState() {
@@ -640,8 +666,7 @@ class _FocusedAttachMenuMotionState extends State<_FocusedAttachMenuMotion>
       _controller.duration = widget.duration;
     }
 
-    if (widget.curve != oldWidget.curve ||
-        widget.staggerIndex != oldWidget.staggerIndex ||
+    if (widget.staggerIndex != oldWidget.staggerIndex ||
         widget.staggerDelay != oldWidget.staggerDelay) {
       _buildAnimation();
     }
@@ -655,6 +680,7 @@ class _FocusedAttachMenuMotionState extends State<_FocusedAttachMenuMotion>
     final start = (widget.staggerIndex * widget.staggerDelay).clamp(0.0, 0.82);
     final end = (start + 0.72).clamp(0.0, 1.0).toDouble();
     final intervalStart = start.toDouble();
+    _liquidInterval = Interval(intervalStart, end);
     _motionProgress = CurvedAnimation(
       parent: _controller,
       curve: Interval(intervalStart, end, curve: widget.curve),
@@ -679,6 +705,47 @@ class _FocusedAttachMenuMotionState extends State<_FocusedAttachMenuMotion>
       builder: (context, child) {
         final motion = _motionProgress.value;
         final opacity = _opacityProgress.value;
+        final liquid = widget.liquid;
+        if (liquid != null) {
+          // Pours in; hides with a plain quick fade and slight shrink
+          // toward its side (owner 2026-12-10), no flowing back.
+          if (widget.reverse) {
+            return Opacity(
+              opacity: opacity.clamp(0.0, 1.0).toDouble(),
+              child: Transform.scale(
+                alignment: widget.alignment,
+                scale: 0.92 + 0.08 * opacity.clamp(0.0, 1.0),
+                child: LiquidGrow(
+                  value: 1,
+                  closing: true,
+                  fill: liquid.fill,
+                  originRect: liquid.originRect,
+                  endRadius: liquid.endRadius,
+                  child: child!,
+                ),
+              ),
+            );
+          }
+          final value = _liquidInterval.transform(_controller.value);
+          if (liquid.originRect == null) {
+            return LiquidCascade(
+              progress: value,
+              closing: false,
+              fill: liquid.fill,
+              rise: liquid.rise,
+              endRadius: liquid.endRadius,
+              child: child!,
+            );
+          }
+          return LiquidGrow(
+            value: value,
+            closing: false,
+            fill: liquid.fill,
+            originRect: liquid.originRect,
+            endRadius: liquid.endRadius,
+            child: child!,
+          );
+        }
         return Opacity(
           opacity: opacity.clamp(0.0, 1.0).toDouble(),
           child: Transform.scale(

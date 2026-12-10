@@ -22,7 +22,8 @@ void main() {
     final (c, _) = await _container({});
     final state = c.read(chatSeasonsPreferenceProvider);
     expect(state.personal, isTrue);
-    expect(state.seasons, {ChatSeason.newYear, ChatSeason.valentines});
+    // All seasons on by default (owner 2026-12-10).
+    expect(state.seasons, ChatSeason.values.toSet());
   });
 
   test('choices persist on this phone', () async {
@@ -32,15 +33,19 @@ void main() {
     await n.setSeason(ChatSeason.valentines, false);
     final state = c.read(chatSeasonsPreferenceProvider);
     expect(state.personal, isFalse);
-    expect(state.seasons, {ChatSeason.newYear});
+    final rest = ChatSeason.values.toSet()..remove(ChatSeason.valentines);
+    expect(state.seasons, rest);
     expect(prefs.getBool('chat_pattern_personal'), isFalse);
-    expect(prefs.getStringList('chat_seasons'), ['newYear']);
+    expect(
+      prefs.getStringList('chat_seasons')!.toSet(),
+      rest.map((s) => s.name).toSet(),
+    );
   });
 
   test('saved choices are read back; unknown names are ignored', () async {
     final (c, _) = await _container({
       'chat_pattern_personal': false,
-      'chat_seasons': ['valentines', 'ramadan'],
+      'chat_seasons': ['valentines', 'notASeason'],
     });
     final state = c.read(chatSeasonsPreferenceProvider);
     expect(state.personal, isFalse);
@@ -59,8 +64,9 @@ void main() {
     await c
         .read(chatSeasonsPreferenceProvider.notifier)
         .setSeason(ChatSeason.newYear, false);
-    expect(c.read(chatSeasonsPreferenceProvider).seasons, {
-      ChatSeason.valentines,
-    });
+    expect(
+      c.read(chatSeasonsPreferenceProvider).seasons,
+      ChatSeason.values.toSet()..remove(ChatSeason.newYear),
+    );
   });
 }

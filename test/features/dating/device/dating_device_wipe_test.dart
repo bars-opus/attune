@@ -1,3 +1,4 @@
+import 'dart:io';
 // Spec 2 W8a (§6.7, §7.4, §7.7; C-2, C-3; carries 3, 4): quick exit and
 // sign-out reach Dating only through Spec 1's device wipe registry, and
 // leave no Dating data in memory: the other people's photos and their
@@ -8,6 +9,7 @@
 // shows once quick exit is pressed (the W6 decoy carry).
 import 'dart:async';
 
+import 'package:attune/features/settings/data/chat_background_photo.dart';
 import 'package:attune/app/device_wipes.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/core/device/device_wipe_registry.dart';
@@ -166,8 +168,12 @@ void main() {
     JournalOutboxStore.instance = JournalOutboxStore.forTesting(
       MemoryJournalOutboxBackend(),
     );
+    // The chat photo wipe reads the same support folder: none here.
+    final photoRoot = chatBackgroundPhotoRoot;
+    chatBackgroundPhotoRoot = () => Future.error(const FileSystemException());
     addTearDown(() {
       JournalOutboxStore.instance = journalOutbox;
+      chatBackgroundPhotoRoot = photoRoot;
       DatingSurface.stopwatch = Stopwatch.new;
       QuickExitService.clearStories = clearStoryDeviceCaches;
       QuickExitService.exitOverride = null;

@@ -11,6 +11,10 @@ final Map<String, PatternSet> chatPatternSets = {
   'milestone': (motifs: milestoneMotifs, seed: 13),
   'new_year': (motifs: newYearMotifs, seed: 17),
   'valentines': (motifs: valentinesMotifs, seed: 19),
+  'christmas': (motifs: christmasMotifs, seed: 23),
+  'easter': (motifs: easterMotifs, seed: 29),
+  'ramadan': (motifs: ramadanMotifs, seed: 31),
+  'eid': (motifs: eidMotifs, seed: 37),
 };
 
 /// Where each set's tile goes: the standard one keeps its old path.

@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart';
 import 'package:flutter/gestures.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_liquid_grow.dart';
 import 'package:flutter/material.dart';
 import 'package:attune/features/chat/presentation/widgets/voice_recording_scrim.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -422,6 +423,63 @@ void main() {
       'In a hard moment',
     ]) {
       expect(find.text(moment), findsNothing, reason: moment);
+    }
+  });
+
+  testWidgets('attach rows cascade up from the paperclip, as Quick actions', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      controller: TextEditingController(),
+      showAttachImage: true,
+      onAttachImage: () {},
+    );
+    await tester.tap(find.byIcon(Icons.attach_file_rounded));
+    await tester.pump();
+    final rows = find.byType(LiquidGrow);
+    expect(rows, findsAtLeastNWidgets(2));
+    final count = tester.widgetList(rows).length;
+    final nearest = tester.renderObject<RenderBox>(rows.last);
+
+    // First frame: the close button (last, by the paperclip) is the
+    // paperclip button's small circle of glass.
+    RRect? glass;
+    expect(
+      nearest,
+      paints..something((method, args) {
+        if (method != #drawRRect) return false;
+        glass = args[0] as RRect;
+        return true;
+      }),
+    );
+    expect(glass!.width, closeTo(glass!.height, 1));
+    expect(glass!.width, lessThan(80));
+
+    // A beat later the cascade runs upward: each row behind the one below.
+    await tester.pump(const Duration(milliseconds: 120));
+    double grown(int i) => tester.widget<LiquidGrow>(rows.at(i)).value;
+    // Every row, Location included, cascades; the close button runs on
+    // the menu's own clock, as the heart's pill.
+    for (var i = 0; i < count - 2; i++) {
+      expect(grown(i), lessThanOrEqualTo(grown(i + 1)), reason: 'row $i');
+    }
+    expect(grown(count - 2), greaterThan(0));
+    expect(
+      find.ancestor(
+        of: find.byIcon(Icons.close_rounded),
+        matching: rows.last,
+      ),
+      findsOneWidget,
+    );
+
+    await tester.pumpAndSettle();
+    for (var i = 0; i < count; i++) {
+      expect(
+        tester.renderObject<RenderBox>(rows.at(i)),
+        isNot(paints..something((method, _) => method == #drawRRect)),
+        reason: 'row $i',
+      );
     }
   });
 

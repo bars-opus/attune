@@ -1,6 +1,10 @@
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/features/chat/presentation/widgets/conversations_home_cards.dart';
+import 'package:attune/features/chat/presentation/day_look/day_effect.dart';
+import 'package:attune/features/chat/presentation/day_look/day_garland.dart';
+import 'package:attune/features/chat/presentation/day_look/day_look.dart';
+import 'package:attune/features/chat/presentation/providers/chat_pattern_providers.dart';
 import 'package:attune/features/chat/presentation/widgets/conversations_skeleton.dart';
 import 'package:attune/features/chat/presentation/widgets/reorderable_home_cards.dart';
 import 'package:attune/core/ui/motion/settle_in.dart';
@@ -49,7 +53,19 @@ class ConversationsScreen extends ConsumerWidget {
       );
     }
 
-    return Scaffold(
+    // A special day hangs its garland over the cards (owner 2026-12-10):
+    // the chat's own day, so it follows the same seasons settings.
+    final dayLook =
+        filtered.isEmpty
+            ? null
+            : dayLookFor(
+              ref.watch(chatPatternChoiceProvider(filtered.first.relationshipId)).key,
+            );
+
+    // A tap on the garland swings it and plays the day's moment, every
+    // time (owner 2026-12-10); in a chat it only swings.
+    return DayMomentStage(
+      builder: (context, playMoment) => Scaffold(
       backgroundColor: colorScheme.neutral,
       appBar: CircleAppBar(
         backgroundColor: colorScheme.neutral,
@@ -113,12 +129,16 @@ class ConversationsScreen extends ConsumerWidget {
         // (no cache written yet) has no value to fall back to here.
         child:
             conversationsAsync.hasValue
-                ? ListView(
+                ? DayGarlandFrame(
+                  look: dayLook,
+                  onTap: dayLook == null ? null : () => playMoment(dayLook),
+                  builder: (context, garlandSpace) => ListView(
                   padding: AppContentWidth.padded(
                     context,
                     const EdgeInsets.all(Spacing.md),
                   ),
                   children: [
+                    if (garlandSpace > 0) SizedBox(height: garlandSpace),
                     // Two story rings, above the conversation tile (spec
                     // §5.1). Needs an active relationship to know which
                     // couple's stories to show, same precondition the
@@ -223,6 +243,7 @@ class ConversationsScreen extends ConsumerWidget {
                       ],
                     ),
                   ],
+                ),
                 )
                 : conversationsAsync.hasError
                 ? Center(
@@ -238,6 +259,7 @@ class ConversationsScreen extends ConsumerWidget {
                 // The screen's own shape while the first load runs.
                 : const ConversationsSkeleton(),
       ),
+    ),
     );
   }
 

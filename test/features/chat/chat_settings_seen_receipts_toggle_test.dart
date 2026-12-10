@@ -8,6 +8,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_settings_static_r
 import 'package:attune/features/location/data/presence_sampler.dart';
 import 'package:attune/features/location/presentation/providers/presence_providers.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_seasons_sheet.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_background_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -189,24 +190,25 @@ void main() {
     expect(find.text('End your shared space?'), findsOneWidget);
   });
 
-  // Show pattern (owner 2026-12-09): yours, on this phone; on by default.
-  testWidgets('Show pattern: on by default, off on a tap', (t) async {
+  // Chat background (owner 2026-12-10): a row naming the choice in use
+  // that opens its sheet.
+  testWidgets('Chat background: a row that opens its sheet', (t) async {
     t.view.physicalSize = const Size(1200, 4000);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await _pump(t, _conversation());
-    InfoRowWidget row() => t.widget<InfoRowWidget>(
-      find.byKey(const ValueKey('chat_pattern_toggle')),
+    final row = t.widget<InfoRowWidget>(
+      find.byKey(const ValueKey('chat_background_row')),
     );
-    expect(row().title, 'Show pattern');
-    expect(row().subtitle, 'Turn off for a plain background');
-    expect(row().toggleValue, isTrue);
-    row().onToggleChanged!(false);
+    expect(row.title, 'Chat background');
+    expect(row.subtitle, 'Attune pattern');
+    expect(row.showTrailingArrow, isTrue);
+    row.onTap!();
     await t.pumpAndSettle();
-    expect(row().toggleValue, isFalse);
+    expect(find.byType(ChatBackgroundSheet), findsOneWidget);
   });
 
-  // Seasonal patterns (owner 2026-12-09): a row under Show pattern that
+  // Seasonal patterns (owner 2026-12-09): a row under Chat background that
   // opens the seasons sheet.
   testWidgets('Seasonal patterns: a row that opens its sheet', (t) async {
     t.view.physicalSize = const Size(1200, 4000);

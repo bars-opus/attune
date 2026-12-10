@@ -9,6 +9,8 @@ import 'package:attune/features/couple_profile/presentation/couple_profile_provi
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:attune/features/relationships/domain/relationship_lifecycle.dart';
 import 'package:attune/features/relationships/presentation/relationship_lifecycle_providers.dart';
+import 'package:attune/features/reminders/data/models/reminder_model.dart';
+import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,11 +30,40 @@ class _Profile extends CoupleProfileNotifier {
 
 const _id = 'rel-1';
 
+class _Reminders extends RemindersListNotifier {
+  _Reminders(this._list);
+  final List<ReminderModel> _list;
+
+  @override
+  Future<List<ReminderModel>> build() async => _list;
+}
+
+ReminderModel _reminder(
+  String id, {
+  String type = 'birthday',
+  String relationshipId = _id,
+  String title = "Ama's birthday",
+  required DateTime at,
+  String recurrence = 'yearly',
+}) => ReminderModel(
+  id: id,
+  relationshipId: relationshipId,
+  createdBy: 'me',
+  reminderType: type,
+  title: title,
+  remindAt: at,
+  recurrence: recurrence,
+  sent: false,
+  createdAt: DateTime(2026),
+  updatedAt: DateTime(2026),
+);
+
 ProviderContainer _container({
   required DateTime Function() clock,
   Future<RelationshipLifecycle?> Function()? lifecycle,
   bool quiet = false,
   CoupleProfileNotifier Function() profile = _Profile.new,
+  List<ReminderModel>? reminders,
 }) {
   final c = ProviderContainer(
     overrides: [
@@ -42,6 +73,8 @@ ProviderContainer _container({
       ),
       isQuietProvider.overrideWith((ref) => quiet),
       chatPatternClockProvider.overrideWithValue(clock),
+      if (reminders != null)
+        remindersListProvider.overrideWith(() => _Reminders(reminders)),
     ],
   );
   addTearDown(c.dispose);
@@ -133,4 +166,46 @@ void main() {
       );
     },
   );
+
+  group('birthdays saved in Together (owner 2026-12-10)', () {
+    Future<ChatPatternChoice> settledWith(
+      ProviderContainer c,
+    ) async {
+      c.listen(chatBirthdaysProvider(_id), (_, __) {});
+      await c.read(remindersListProvider.future);
+      return _settled(c);
+    }
+
+    test("this couple's birthday today → the party, saying whose", () async {
+      final c = _container(
+        clock: () => DateTime(2026, 3, 4, 10),
+        reminders: [_reminder('b1', at: DateTime(1995, 3, 4, 9))],
+      );
+      final choice = await settledWith(c);
+      expect(choice.key, ChatPatternKey.birthday);
+      expect(choice.greeting, "Ama's birthday 🎂");
+      expect(choice.windowId, 'birthday-b1-2026');
+    });
+
+    test("another couple's, or not a birthday → not today's", () async {
+      // In May: no season on (all are on by default).
+      final c = _container(
+        clock: () => DateTime(2026, 5, 4, 10),
+        reminders: [
+          _reminder('b1', relationshipId: 'rel-2', at: DateTime(1995, 5, 4, 9)),
+          _reminder('c1', type: 'custom', at: DateTime(1995, 5, 4, 9)),
+        ],
+      );
+      expect((await settledWith(c)).key, ChatPatternKey.standard);
+    });
+
+    test('quiet → standard, birthday or not', () async {
+      final c = _container(
+        clock: () => DateTime(2026, 3, 4, 10),
+        quiet: true,
+        reminders: [_reminder('b1', at: DateTime(1995, 3, 4, 9))],
+      );
+      expect((await settledWith(c)).key, ChatPatternKey.standard);
+    });
+  });
 }

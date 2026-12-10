@@ -10,11 +10,19 @@ class AttuneChatWallpaper extends StatefulWidget {
     this.scrollController,
     this.showPattern = true,
     this.patternAsset = standardPatternAsset,
+    this.patternTint,
+    this.photo,
+    this.photoDim = 0.35,
+    this.photoPattern = false,
+    this.photoPatternOpacity = 0.15,
   });
 
-  /// The everyday tile (ChatPatternKey.standard.asset).
+  /// The everyday tile (ChatPatternKey.standard.asset). Version 2 (bigger,
+  /// shape-packed pieces; tool/chat_pattern/render_v2_test.dart). The first
+  /// version is still at assets/images/attune_chat_pattern.png: to go back,
+  /// point this and ChatPatternKey.standard.asset at it.
   static const standardPatternAsset =
-      'assets/images/attune_chat_pattern.png';
+      'assets/images/attune_chat_pattern_v2.png';
   static const _showDarkGradient = true;
   // Restore the background accent independently of the pattern tint/glow.
   static const _showPatternGlow = false;
@@ -29,6 +37,31 @@ class AttuneChatWallpaper extends StatefulWidget {
   /// The tile drawn: the standard one, or today's day pattern (seasonal
   /// chat patterns, owner 2026-12-09).
   final String patternAsset;
+
+  /// The pattern's line colour on a special day (DayLook), instead of the
+  /// chat's own; none, the chat's own.
+  final Color? patternTint;
+
+  /// Your own photo (owner 2026-12-10): drawn instead of the pattern,
+  /// under a dim layer so bubbles stay readable. Kept on this phone only.
+  final ImageProvider? photo;
+
+  /// How dark that layer is (0 to 0.7); dark mode adds a little more.
+  final double photoDim;
+
+  /// The pattern (today's, or the standard one) over the photo, above the
+  /// dim layer (owner 2026-12-10).
+  final bool photoPattern;
+
+  /// Its strength, yours to set.
+  final double photoPatternOpacity;
+
+  /// Below this dim the photo is bright, so the pattern turns dark to show
+  /// on it; from here up it's white.
+  static const double photoPatternDarkBelow = 0.25;
+
+  static Color photoPatternColor(double dim) =>
+      dim < photoPatternDarkBelow ? Colors.black : Colors.white;
 
   @override
   State<AttuneChatWallpaper> createState() => _AttuneChatWallpaperState();
@@ -109,7 +142,9 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    // A photo has no scroll gradient: scrolling must not rebuild it.
     final usesScroll =
+        widget.photo == null &&
         widget.scrollController != null &&
         isDark &&
         AttuneChatWallpaper._showDarkGradient;
@@ -121,12 +156,18 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
   }
 
   Widget _buildWallpaper(BuildContext context, double scrollProgress) {
+    final photo = widget.photo;
+    if (photo != null) return _buildPhoto(context, photo);
     final isDark =
         Theme.of(context).brightness == Brightness.dark &&
         AttuneChatWallpaper._showDarkGradient;
     final showPatternGlow =
         isDark && AttuneChatWallpaper._showPatternGlow && widget.showPattern;
-    final chatColors = Theme.of(context).chatColors;
+    final ownColors = Theme.of(context).chatColors;
+    final chatColors =
+        widget.patternTint == null
+            ? ownColors
+            : ownColors.copyWith(pattern: widget.patternTint);
     final topLeftAccentOpacity = scrollProgress;
     final bottomRightAccentOpacity = 1 - scrollProgress;
     final backgroundAccent =
@@ -343,6 +384,58 @@ class _AttuneChatWallpaperState extends State<AttuneChatWallpaper> {
     );
   }
 
+  /// Your photo, filling the screen, under its dim layer. A photo that
+  /// can't load (deleted, unreadable) leaves the plain background.
+  Widget _buildPhoto(BuildContext context, ImageProvider photo) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final dim = (widget.photoDim + (isDark ? 0.2 : 0)).clamp(0.0, 0.85);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ExcludeSemantics(
+          child: ColoredBox(color: Theme.of(context).chatColors.background),
+        ),
+        ExcludeSemantics(
+          child: IgnorePointer(
+            child: RepaintBoundary(
+              child: Image(
+                key: const ValueKey('chat-background-photo'),
+                image: photo,
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
+        IgnorePointer(
+          child: ColoredBox(
+            key: const ValueKey('chat-background-dim'),
+            color: Colors.black.withValues(alpha: dim),
+          ),
+        ),
+        if (widget.photoPattern)
+          ExcludeSemantics(
+            child: IgnorePointer(
+              child: RepaintBoundary(
+                child: ColorFiltered(
+                  key: const ValueKey('chat-background-pattern'),
+                  colorFilter: ColorFilter.mode(
+                    AttuneChatWallpaper.photoPatternColor(
+                      widget.photoDim,
+                    ).withValues(alpha: widget.photoPatternOpacity),
+                    BlendMode.srcIn,
+                  ),
+                  child: _WallpaperTile(_shownAsset),
+                ),
+              ),
+            ),
+          ),
+        widget.child,
+      ],
+    );
+  }
+
   double _scrollGradientProgress(ScrollController controller) {
     if (!controller.hasClients) return 0;
 
@@ -408,8 +501,10 @@ class _WallpaperTile extends StatelessWidget {
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage(asset),
-            // The 1024px artwork occupies 85% of the chat width. Scaling the
-            // whole composition tightens gaps along with the existing shapes.
+            // 1024px of artwork occupies 85% of the chat width (a wider tile,
+            // like the standard one's 1536px, just repeats less often).
+            // Scaling the whole composition tightens gaps along with the
+            // existing shapes.
             scale: 1024 / (constraints.maxWidth * 0.85),
             repeat: ImageRepeat.repeat,
             alignment: Alignment.topCenter,

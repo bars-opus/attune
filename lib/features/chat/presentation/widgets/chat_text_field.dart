@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui';
 import 'package:attune/app/theme/chat_color_scheme.dart';
 
 import 'package:attune/core/services/media/voice_recorder_service.dart';
@@ -13,6 +12,8 @@ import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:attune/features/chat/domain/entities/message.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_blur_scrim.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_liquid_grow.dart';
 import 'package:attune/features/chat/presentation/widgets/rune_length_limiting_formatter.dart';
 import 'voice_recording_bar.dart';
 import 'voice_recording_scrim.dart';
@@ -465,18 +466,7 @@ class _ChatAttachScrim extends StatelessWidget {
         return Stack(
           children: [
             Positioned.fill(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onDismiss,
-                child: ClipRect(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 10 * t, sigmaY: 10 * t),
-                    child: ColoredBox(
-                      color: Colors.black.withValues(alpha: 0.52 * t),
-                    ),
-                  ),
-                ),
-              ),
+              child: ChatBlurScrim(progress: t, onTap: onDismiss),
             ),
             Positioned(
               right: right,
@@ -489,16 +479,23 @@ class _ChatAttachScrim extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     for (var index = 0; index < actions.length; index++) ...[
+                      // As Quick actions (owner 2026-12-10): the close
+                      // button grows out of the paperclip, the rows cascade
+                      // up above it, each growing liquid.
                       _ChatAttachFloatingRow(
                         action: actions[index],
-                        progress: _staggeredAttachProgress(t, index),
+                        closing: animation.status == AnimationStatus.reverse,
+                        value: animation.value,
+                        cascadeIndex: actions.length - index,
                         onTap: () => onAction(actions[index]),
                       ),
                       if (index != actions.length - 1) SizedBox(height: gap),
                     ],
                     SizedBox(height: closeGap),
                     _ChatAttachCloseButton(
-                      progress: _staggeredAttachProgress(t, actions.length),
+                      value: animation.value,
+                      closing: animation.status == AnimationStatus.reverse,
+                      buttonRect: anchorRect,
                       onTap: onDismiss,
                     ),
                   ],
@@ -512,24 +509,26 @@ class _ChatAttachScrim extends StatelessWidget {
   }
 }
 
-double _staggeredAttachProgress(double value, int index) {
-  final start = index * 0.1;
-  final end = (start + 0.72).clamp(0.0, 1.0).toDouble();
-  if (value <= start) return 0;
-  if (value >= end) return 1;
-  return Curves.easeOutBack.transform((value - start) / (end - start));
-}
-
 class _ChatAttachFloatingRow extends StatelessWidget {
   const _ChatAttachFloatingRow({
     required this.action,
-    required this.progress,
     required this.onTap,
+    required this.value,
+    required this.cascadeIndex,
+    this.closing = false,
   });
 
   final _ChatAttachAction action;
-  final double progress;
   final VoidCallback onTap;
+
+  /// The menu's linear 0 to 1 (1 to 0 when closing).
+  final double value;
+
+  /// 1 for the row just above the close button, counting up the menu
+  /// (0 is the close button, grown from the paperclip).
+  final int cascadeIndex;
+
+  final bool closing;
 
   @override
   Widget build(BuildContext context) {
@@ -543,14 +542,7 @@ class _ChatAttachFloatingRow extends StatelessWidget {
             ? colorScheme.surface.withValues(alpha: 0.72)
             : colorScheme.surface;
 
-    return Opacity(
-      opacity: progress.clamp(0.0, 1.0).toDouble(),
-      child: Transform.translate(
-        offset: Offset(34 * (1 - progress), 26 * (1 - progress)),
-        child: Transform.scale(
-          alignment: Alignment.centerRight,
-          scale: 0.78 + (0.22 * progress),
-          child: Material(
+    final row = Material(
             color: surface,
             borderRadius: BorderRadius.circular(40),
             clipBehavior: Clip.antiAlias,
@@ -587,10 +579,14 @@ class _ChatAttachFloatingRow extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
-      ),
+              ),
+            );
+    final fill = surface;
+    return LiquidCascade(
+      progress: liquidStagger(value, cascadeIndex),
+      closing: closing,
+      fill: fill,
+      child: row,
     );
   }
 }
@@ -618,38 +614,45 @@ class _ChatAttachTrailingIcon extends StatelessWidget {
 }
 
 class _ChatAttachCloseButton extends StatelessWidget {
-  const _ChatAttachCloseButton({required this.progress, required this.onTap});
+  const _ChatAttachCloseButton({
+    required this.value,
+    required this.closing,
+    required this.buttonRect,
+    required this.onTap,
+  });
 
-  final double progress;
+  /// The menu's linear 0 to 1 (1 to 0 when closing).
+  final double value;
+  final bool closing;
+
+  /// The paperclip, on screen: the close button grows out of it and back
+  /// into it, as Quick actions' first pill does from the heart (owner
+  /// 2026-12-10).
+  final Rect buttonRect;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final easedProgress = progress.clamp(0.0, 1.0).toDouble();
 
-    return Opacity(
-      opacity: easedProgress,
-      child: Transform.translate(
-        offset: Offset(22 * (1 - easedProgress), 18 * (1 - easedProgress)),
-        child: Transform.scale(
-          alignment: Alignment.centerRight,
-          scale: 0.78 + (0.22 * easedProgress),
-          child: Material(
-            color: colorScheme.surface,
-            shape: const CircleBorder(),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              customBorder: const CircleBorder(),
-              child: SizedBox.square(
-                dimension: 48.h,
-                child: Icon(
-                  Icons.close_rounded,
-                  color: colorScheme.onSurface,
-                  size: 26.h,
-                ),
-              ),
+    return LiquidGrow(
+      originRect: buttonRect,
+      value: value,
+      closing: closing,
+      fill: colorScheme.surface,
+      child: Material(
+        color: colorScheme.surface,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          child: SizedBox.square(
+            dimension: 48.h,
+            child: Icon(
+              Icons.close_rounded,
+              color: colorScheme.onSurface,
+              size: 26.h,
             ),
           ),
         ),
@@ -805,8 +808,9 @@ class _ChatTextFieldState extends State<ChatTextField>
     );
     _attachController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 460),
-      reverseDuration: const Duration(milliseconds: 260),
+      // As Quick actions (owner 2026-12-10).
+      duration: chatLiquidOpenDuration,
+      reverseDuration: chatLiquidCloseDuration,
     );
   }
 

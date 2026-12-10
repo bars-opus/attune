@@ -1851,3 +1851,468 @@ final List<Motif> valentinesMotifs = _withReused(_valentinesOwn, [
   'daisy',
   'sparkle',
 ]);
+
+// ---- Faith and holiday seasons (owner 2026-12-09, all off by default) ----
+// Drawn with care to stay respectful: no scripture, no sacred text, no
+// people; everyday things of the season (lanterns, dates, sweets, eggs,
+// gifts). Cultural review of these tiles gates production.
+
+/// An egg's path data, [r] its half-width, standing on ([cx], [cy] + r).
+String _eggD(double cx, double cy, double r) {
+  String q(double x, double y) => '${_n(cx + x * r)} ${_n(cy + y * r)}';
+  return 'M${q(0, -1.35)} C${q(-0.72, -1.35)} ${q(-1, -0.25)} ${q(-1, 0.25)} '
+      'C${q(-1, 0.75)} ${q(-0.55, 1)} ${q(0, 1)} '
+      'C${q(0.55, 1)} ${q(1, 0.75)} ${q(1, 0.25)} '
+      'C${q(1, -0.25)} ${q(0.72, -1.35)} ${q(0, -1.35)} Z';
+}
+
+/// A crescent: the disc at ([cx], [cy]) less a disc up and to the right.
+String _crescent(double cx, double cy, double r) {
+  final ix = cx + r * 0.42;
+  final iy = cy - r * 0.2;
+  final ir = r * 0.8;
+  return _behind(_discD(ix, iy, ir), [_c(cx, cy, r)]) +
+      _within(_discD(cx, cy, r), [_c(ix, iy, ir)]);
+}
+
+/// A small hanging lantern, its top ring at ([cx], [cy]), [s] tall.
+String _smallLantern(double cx, double cy, double s) {
+  final k = s / 40;
+  String q(double x, double y) => '${_n(cx + x * k)} ${_n(cy + y * k)}';
+  return _c(cx, cy + 2 * k, 2 * k) +
+      _p('M${q(-6, 10)} C${q(-6, 5)} ${q(6, 5)} ${q(6, 10)} Z') +
+      _p(
+        'M${q(-7, 10)} L${q(-10, 24)} L${q(-6, 34)} L${q(6, 34)} '
+        'L${q(10, 24)} L${q(7, 10)} Z M${q(-10, 24)} L${q(10, 24)} '
+        'M${q(0, 10)} L${q(0, 34)}',
+      ) +
+      _p('M${q(-2, 34)} L${q(0, 40)} L${q(2, 34)}');
+}
+
+final List<Motif> _christmasOwn = [
+  Motif(
+    'christmas_tree',
+    MotifTier.large,
+    [
+      _p('M50 18 L32 40 H41 L26 61 H37 L20 82 H80 L63 61 H74 L59 40 H68 Z'),
+      _p(_starD(50, 13, 8), extra: _fill),
+      _p('M38 49 C46 55 56 53 63 47', extra: _dash),
+      _p('M31 72 C44 78 58 76 70 68', extra: _dash),
+      _dot(43, 44, 2.2),
+      _dot(57, 57, 2.2),
+      _dot(39, 66, 2.2),
+      _dot(62, 75, 2.2),
+      _dot(50, 64, 2.2),
+      _r(44, 82, 12, 10, 1.5),
+      sparkle(14, 22, 5),
+      sparkle(86, 30, 4),
+    ].join(),
+  ),
+  Motif(
+    'bauble',
+    MotifTier.medium,
+    [
+      _p('M46 14 C46 5 54 5 54 14'),
+      _r(43, 14, 14, 9, 1.5),
+      _behind(_rectD(43, 14, 14, 9, 1.5), [_c(50, 54, 32)]),
+      _within(_discD(50, 54, 32), [
+        _p('M10 46 C30 40 70 40 90 46 M10 62 C30 56 70 56 90 62'),
+        _p(
+          'M16 54 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 '
+          'l6 -5 l6 5',
+        ),
+        _dot(36, 74, 1.8),
+        _dot(50, 77, 1.8),
+        _dot(64, 74, 1.8),
+      ]),
+      _p('M30 38 c4 -6 10 -9 16 -10'),
+    ].join(),
+  ),
+  Motif(
+    'gift_box',
+    MotifTier.medium,
+    [
+      _r(20, 46, 60, 44, 2),
+      _r(15, 35, 70, 12, 2),
+      _p('M44 47 V90 M56 47 V90 M44 35 V47 M56 35 V47'),
+      _bow(50, 35, 34),
+    ].join(),
+  ),
+  Motif(
+    'stocking',
+    MotifTier.medium,
+    [
+      _p(
+        'M36 24 V58 C36 64 31 67 25 71 C14 78 18 93 31 90 '
+        'C41 88 52 81 59 73 C63 69 64 65 64 60 V24',
+      ),
+      _r(31, 10, 38, 14, 4),
+      _p('M66 13 c8 -6 14 0 8 6'),
+      _p('M20 76 c5 2 8 7 8 13', extra: _dash),
+      sparkle(50, 44, 7),
+      _dot(40, 17, 1.6),
+      _dot(50, 17, 1.6),
+      _dot(60, 17, 1.6),
+    ].join(),
+  ),
+  Motif('candy_cane', MotifTier.medium, () {
+    const shape =
+        'M64 92 V36 C64 12 28 12 28 34 V42 H40 V34 '
+        'C40 24 52 24 52 36 V92 Z';
+    return [
+      _p(shape),
+      _within(shape, [
+        for (var y = -20; y <= 120; y += 13) _p('M10 ${y + 30} L90 ${y - 10}'),
+      ]),
+    ].join();
+  }()),
+  Motif('snowflake', MotifTier.small, () {
+    final out = <String>[_c(50, 50, 5)];
+    for (var i = 0; i < 6; i++) {
+      out.add(
+        _g('rotate(${i * 60} 50 50)', [
+          _p(
+            'M50 45 V8 M50 22 l-9 -9 M50 22 l9 -9 '
+            'M50 34 l-6 -6 M50 34 l6 -6',
+          ),
+        ]),
+      );
+    }
+    return out.join();
+  }()),
+  Motif(
+    'mistletoe',
+    MotifTier.small,
+    [
+      _p('M50 12 V30'),
+      _p('M50 30 C36 30 22 44 20 60 C36 58 48 46 50 30 Z M50 30 L30 52'),
+      _p('M50 30 C64 30 78 44 80 60 C64 58 52 46 50 30 Z M50 30 L70 52'),
+      _dot(44, 38, 4),
+      _dot(56, 38, 4),
+      _dot(50, 45, 4),
+      _bow(50, 22, 26),
+    ].join(),
+  ),
+];
+
+final List<Motif> christmasMotifs = _withReused(_christmasOwn, [
+  'mugs',
+  'candle',
+  'house',
+  'music_notes',
+  'love_letter',
+  'heart',
+  'sparkle',
+]);
+
+// ---- Easter ----
+final List<Motif> _easterOwn = [
+  Motif('decorated_egg', MotifTier.large, () {
+    final egg = _eggD(50, 56, 34);
+    return [
+      _p(egg),
+      _within(egg, [
+        _p('M0 44 H100 M0 58 H100'),
+        _p('M10 51 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5'),
+        for (var x = 22.0; x <= 78; x += 11) _dot(x, 30, 2),
+        _p('M0 76 C10 71 20 81 30 76 C40 71 50 81 60 76 C70 71 80 81 90 76 C95 74 98 76 100 77'),
+      ]),
+      _p('M32 24 c3 -5 7 -8 11 -9'),
+      sparkle(86, 16, 5),
+    ].join();
+  }()),
+  Motif(
+    'bunny',
+    MotifTier.medium,
+    [
+      _behind(_discD(50, 62, 24), [
+        _p('M41 42 C30 22 32 6 38 6 C45 6 49 22 47 40'),
+        _p('M59 42 C70 22 68 6 62 6 C55 6 51 22 53 40'),
+        _p('M41 32 C37 22 37 14 39 12 M59 32 C63 22 63 14 61 12'),
+      ]),
+      _c(50, 62, 24),
+      _dot(41, 58, 2.4),
+      _dot(59, 58, 2.4),
+      _p('M47 65 h6 l-3 3.5 z', extra: _fill),
+      _p('M50 68.5 v3 M50 71.5 c-2 3 -6 3 -7 0 M50 71.5 c2 3 6 3 7 0'),
+      _p('M37 67 h-14 M37 71 l-13 4 M63 67 h14 M63 71 l13 4'),
+    ].join(),
+  ),
+  Motif('egg_basket', MotifTier.large, () {
+    const front =
+        'M12 56 A38 9 0 0 0 88 56 C86 76 74 90 50 90 C26 90 14 76 12 56 Z';
+    return [
+      _p('M14 56 C14 14 86 14 86 56'),
+      _behind(front, [
+        _e(50, 56, 38, 9),
+        _p(_eggD(34, 50, 9)),
+        _p(_eggD(66, 50, 9)),
+        _behind('${_eggD(34, 50, 9)} ${_eggD(66, 50, 9)}', [
+          _p(_eggD(50, 46, 10)),
+        ]),
+        _within(_eggD(50, 46, 10), [_p('M30 44 H70 M30 50 H70')]),
+        _within(_eggD(66, 50, 9), [
+          _dot(62, 46, 1.6),
+          _dot(70, 48, 1.6),
+          _dot(64, 54, 1.6),
+        ]),
+      ]),
+      _p(front),
+      _within(front, [
+        _p('M0 70 H100 M0 80 H100'),
+        _p('M30 56 V100 M50 56 V100 M70 56 V100'),
+      ]),
+    ].join();
+  }()),
+  Motif('chick', MotifTier.medium, () {
+    const shell =
+        'M22 58 L29 50 L36 58 L43 50 L50 58 L57 50 L64 58 L71 50 L78 58 '
+        'C78 80 67 92 50 92 C33 92 22 80 22 58 Z';
+    return [
+      _behind(shell, [_c(50, 40, 21)]),
+      _p(shell),
+      _dot(43, 36, 2.3),
+      _dot(57, 36, 2.3),
+      _p('M46.5 43 L50 48 L53.5 43 Z'),
+      _p('M48 19 c-2 -6 1 -9 3 -9 M52 19 c1 -5 5 -6 6 -3'),
+      _p('M38 70 l5 6 l-3 6'),
+    ].join();
+  }()),
+  Motif('daffodil', MotifTier.medium, () {
+    final out = <String>[
+      _p('M50 58 C50 70 48 82 50 95'),
+      _p('M50 95 C40 82 36 68 38 56 C45 68 48 82 50 95'),
+      _p('M50 95 C61 84 66 72 64 62 C58 72 52 84 50 95'),
+    ];
+    final petals = <String>[];
+    for (var i = 0; i < 6; i++) {
+      petals.add(
+        _g('rotate(${i * 60} 50 34)', [
+          _p('M50 34 C43 26 43 15 50 10 C57 15 57 26 50 34 Z'),
+        ]),
+      );
+    }
+    out
+      ..add(_behind(_discD(50, 34, 9), petals))
+      ..add(_c(50, 34, 9))
+      ..add(_c(50, 34, 4.5));
+    return out.join();
+  }()),
+  Motif(
+    'hot_cross_bun',
+    MotifTier.small,
+    [
+      _p(
+        'M14 66 C12 42 32 30 50 30 C68 30 88 42 86 66 '
+        'C86 74 70 78 50 78 C30 78 14 74 14 66 Z',
+      ),
+      _p('M24 50 C40 44 60 44 76 50 M25 57 C40 51 60 51 75 57'),
+      _p('M46 31 C43 46 43 62 46 77 M54 31 C57 46 57 62 54 77'),
+      _p('M6 80 C22 92 78 92 94 80'),
+    ].join(),
+  ),
+];
+
+final List<Motif> easterMotifs = _withReused(_easterOwn, [
+  'tulips',
+  'daisy',
+  'picnic_basket',
+  'teacup',
+  'heart',
+  'sparkle',
+  'leaf',
+]);
+
+// ---- Ramadan ----
+final List<Motif> _ramadanOwn = [
+  Motif(
+    'lantern',
+    MotifTier.large,
+    [
+      _c(50, 7, 4),
+      _p('M36 26 C36 16 44 11 50 11 C56 11 64 16 64 26 Z'),
+      _r(32, 26, 36, 6, 1.5),
+      _p('M34 32 L28 62 L36 78 H64 L72 62 L66 32 Z'),
+      _p('M44 32 L42 62 L46 78 M56 32 L58 62 L54 78 M28 62 H72'),
+      _p('M47 56 V45 C47 40 53 40 53 45 V56'),
+      _r(36, 78, 28, 6, 1.5),
+      _p('M46 84 L50 93 L54 84'),
+      sparkle(15, 42, 5),
+      sparkle(86, 52, 4),
+    ].join(),
+  ),
+  Motif(
+    'crescent_star',
+    MotifTier.medium,
+    [
+      _crescent(44, 52, 32),
+      _p(_starD(66, 42, 8)),
+      sparkle(86, 16, 4),
+      _dot(18, 16, 1.6),
+    ].join(),
+  ),
+  Motif(
+    'hanging_lanterns',
+    MotifTier.medium,
+    [
+      _p('M4 12 C30 26 70 26 96 12'),
+      _p('M24 20.5 V30 M50 23.5 V40 M76 20.5 V30'),
+      _smallLantern(24, 30, 34),
+      _smallLantern(50, 40, 40),
+      _smallLantern(76, 30, 34),
+    ].join(),
+  ),
+  Motif('dates_bowl', MotifTier.medium, () {
+    const front =
+        'M14 54 A36 9 0 0 0 86 54 C84 74 68 86 50 86 C32 86 16 74 14 54 Z';
+    return [
+      _behind(front, [
+        _e(50, 54, 36, 9),
+        _g('rotate(-20 34 48)', [_e(34, 48, 10, 5.5), _p('M27 48 h10')]),
+        _g('rotate(-5 66 48)', [_e(66, 48, 10, 5.5), _p('M60 48 h10')]),
+        _behind(
+          '${_discD(34, 48, 7)} ${_discD(66, 48, 7)}',
+          [_e(50, 43, 10, 5.5), _p('M44 43 h10')],
+          transform: '',
+        ),
+      ]),
+      _p(front),
+      _within(front, [_p('M0 70 H100', extra: _dash)]),
+      _p('M38 86 l-3 6 h30 l-3 -6'),
+    ].join();
+  }()),
+  Motif(
+    'dallah',
+    MotifTier.medium,
+    [
+      _p('M38 42 C30 54 30 72 34 84 H66 C70 72 70 54 62 42 Z'),
+      _p('M42 42 C44 33 44 27 42 21 H58 C56 27 56 33 58 42'),
+      _p('M40 21 C40 12 60 12 60 21 Z'),
+      _p('M50 12 V7'),
+      _c(50, 5, 2),
+      _p('M37 52 C25 48 16 36 11 25 L15 23 C21 33 28 41 38 47'),
+      _p('M64 47 C80 47 80 72 66 76'),
+      _p('M34 76 H66 M40 30 H60'),
+    ].join(),
+  ),
+  Motif(
+    'tea_glass',
+    MotifTier.small,
+    [
+      _p('M36 28 L41 82 H59 L64 28 Z'),
+      _within('M36 28 L41 82 H59 L64 28 Z', [
+        _p('M30 42 H70 M30 68 H70'),
+        _p('M37 55 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4'),
+      ]),
+      _p('M34 86 C40 90 60 90 66 86'),
+      _p('M46 22 c-4 -5 4 -8 0 -14 M54 22 c-4 -5 4 -8 0 -14'),
+    ].join(),
+  ),
+];
+
+final List<Motif> ramadanMotifs = _withReused(_ramadanOwn, [
+  'moon',
+  'teacup',
+  'dinner',
+  'candle',
+  'mugs',
+  'heart',
+  'sparkle',
+]);
+
+// ---- Eid (al-Fitr and al-Adha share one tile) ----
+final List<Motif> _eidOwn = [
+  Motif('sweets_plate', MotifTier.large, () {
+    final out = <String>[
+      _e(50, 62, 42, 12),
+      _p(_front(50, 66, 42, 12)),
+      _p('M8 62 V66 M92 62 V66'),
+    ];
+    for (final x in [30.0, 50.0, 70.0]) {
+      final y = x == 50 ? 50.0 : 58.0;
+      out
+        ..add(
+          _p(
+            'M${_n(x - 11)} ${_n(y)} C${_n(x - 11)} ${_n(y - 14)} '
+            '${_n(x + 11)} ${_n(y - 14)} ${_n(x + 11)} ${_n(y)} '
+            'C${_n(x + 6)} ${_n(y + 3)} ${_n(x - 6)} ${_n(y + 3)} '
+            '${_n(x - 11)} ${_n(y)} Z',
+          ),
+        )
+        ..add(
+          _p(
+            'M${_n(x - 5)} ${_n(y - 2)} L${_n(x - 3)} ${_n(y - 9)} '
+            'M${_n(x)} ${_n(y - 1)} V${_n(y - 10)} '
+            'M${_n(x + 5)} ${_n(y - 2)} L${_n(x + 3)} ${_n(y - 9)}',
+          ),
+        );
+    }
+    out
+      ..add(sparkle(16, 24, 5))
+      ..add(sparkle(84, 20, 4));
+    return out.join();
+  }()),
+  Motif(
+    'eid_balloons',
+    MotifTier.medium,
+    [
+      _p('M36 52 C34 66 40 78 46 94 M64 46 C66 64 58 78 48 94'),
+      _behind(_eggD(64, 30, 17), [
+        _p(_eggD(36, 36, 17)),
+        _p('M33 54 l3 4 l3 -4 z'),
+      ]),
+      _p(_eggD(64, 30, 17)),
+      _p('M61 48 l3 4 l3 -4 z'),
+      _within(_eggD(36, 36, 17), [_p(_starD(32, 32, 6))]),
+      _within(_eggD(64, 30, 17), [_crescent(62, 28, 9)]),
+    ].join(),
+  ),
+  Motif('bunting', MotifTier.medium, () {
+    final out = <String>[_p('M4 20 C30 34 70 34 96 20')];
+    const xs = [14.0, 32.0, 50.0, 68.0, 86.0];
+    for (var i = 0; i < xs.length; i++) {
+      final x = xs[i];
+      final top = 20 + 10 * (1 - ((x - 50) / 46) * ((x - 50) / 46));
+      out.add(
+        _p(
+          'M${_n(x - 7)} ${_n(top)} L${_n(x)} ${_n(top + 22)} '
+          'L${_n(x + 7)} ${_n(top)}',
+        ),
+      );
+      if (i.isEven) {
+        out.add(_dot(x, top + 7, 1.8));
+      } else {
+        out.add(_p(_starD(x, top + 7, 3.5)));
+      }
+    }
+    out
+      ..add(_p('M30 70 C42 76 58 76 70 70', extra: _dash))
+      ..add(sparkle(50, 82, 5));
+    return out.join();
+  }()),
+  Motif(
+    'eid_card',
+    MotifTier.medium,
+    [
+      _r(16, 22, 68, 56, 3),
+      _r(22, 28, 56, 44, 2),
+      _crescent(46, 48, 13),
+      _p(_starD(60, 42, 4.5)),
+      sparkle(86, 14, 4),
+    ].join(),
+  ),
+];
+
+final List<Motif> eidMotifs = _withReused(
+  [
+    ..._eidOwn,
+    ..._ramadanOwn.where(
+      (m) =>
+          m.name == 'lantern' ||
+          m.name == 'crescent_star' ||
+          m.name == 'dates_bowl',
+    ),
+    _christmasOwn.firstWhere((m) => m.name == 'gift_box'),
+  ],
+  ['cake', 'dinner', 'teacup', 'heart_balloons', 'heart', 'sparkle'],
+);

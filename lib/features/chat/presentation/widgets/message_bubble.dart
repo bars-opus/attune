@@ -10,6 +10,8 @@ import 'package:attune/core/utils/animations/animated_scale_fade.dart';
 import 'package:attune/core/widgets/focused_action_menu.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'package:attune/core/widgets/universal_bubble.dart';
+import 'package:attune/features/chat/presentation/day_look/day_hat.dart';
+import 'package:attune/features/chat/presentation/day_look/day_look.dart';
 import 'package:attune/features/chat/presentation/state/voice_playback_controller.dart';
 import 'package:attune/features/stories/data/story_read_repository.dart';
 import 'package:attune/features/stories/presentation/providers/story_providers.dart';
@@ -693,13 +695,13 @@ class MessageBubble extends StatelessWidget {
                                   context: context,
                                   anchorRect: bubbleRect,
                                   anchorSnapshot: bubbleSnapshot,
-                                  quickReactions: const [
-                                    ReactionQuickOption(emoji: '❤️'),
-                                    ReactionQuickOption(emoji: '👍'),
-                                    ReactionQuickOption(emoji: '😂'),
-                                    ReactionQuickOption(emoji: '🥹'),
-                                    ReactionQuickOption(emoji: '🤗'),
-                                    ReactionQuickOption(emoji: '😢'),
+                                  // On a special day its emoji comes first
+                                  // (owner 2026-12-10).
+                                  quickReactions: [
+                                    for (final emoji in dayReactionEmojis(
+                                      DayLookScope.read(context),
+                                    ))
+                                      ReactionQuickOption(emoji: emoji),
                                   ],
                                   onReact: (emoji) => onReact?.call(emoji),
                                   onReactionFlight: onReactionFlight,

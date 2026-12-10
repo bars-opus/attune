@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/chat/domain/chat_pattern.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_background_sheet.dart';
+import 'package:attune/features/settings/data/chat_background_photo.dart';
 import 'package:attune/features/settings/data/chat_seasons_preference.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,6 +13,8 @@ Future<void> showChatSeasonsSheet(BuildContext context) =>
     BottomSheetUtils.showDocumentationBottomSheet<void>(
       context: context,
       backgroundColor: Theme.of(context).colorScheme.neutral,
+      // As Chat background: the rows reach close to the edges.
+      padding: Spacing.sm,
       widget: const ChatSeasonsSheet(),
     );
 
@@ -18,16 +22,30 @@ extension on ChatSeason {
   String get label => switch (this) {
     ChatSeason.newYear => 'New Year',
     ChatSeason.valentines => "Valentine's Day",
+    ChatSeason.christmas => 'Christmas',
+    ChatSeason.easter => 'Easter',
+    ChatSeason.ramadan => 'Ramadan',
+    ChatSeason.eidAlFitr => 'Eid al-Fitr',
+    ChatSeason.eidAlAdha => 'Eid al-Adha',
   };
 
   String get when => switch (this) {
     ChatSeason.newYear => '31 December to 2 January',
     ChatSeason.valentines => '14 February',
+    ChatSeason.christmas => '24 to 26 December',
+    ChatSeason.easter => 'Good Friday to Easter Monday',
+    ChatSeason.ramadan => 'The whole month',
+    ChatSeason.eidAlFitr => 'The 3 days after Ramadan',
+    ChatSeason.eidAlAdha => 'The 4 days of Eid',
   };
 
   IconData get icon => switch (this) {
     ChatSeason.newYear => Icons.celebration_rounded,
     ChatSeason.valentines => Icons.local_florist_rounded,
+    ChatSeason.christmas => Icons.park_rounded,
+    ChatSeason.easter => Icons.egg_rounded,
+    ChatSeason.ramadan => Icons.nightlight_round,
+    ChatSeason.eidAlFitr || ChatSeason.eidAlAdha => Icons.auto_awesome_rounded,
   };
 }
 
@@ -43,37 +61,130 @@ class ChatSeasonsSheet extends ConsumerWidget {
       backgroundColor: Colors.transparent,
       body: ListView(
         children: [
-          const BottomSheetHeader(title: 'Seasonal patterns'),
-          InfoRowWidget(
-            title: 'Anniversary and milestones',
-            subtitle: 'Your anniversary, day 100, day 500, then every 1,000',
-            icon: Icons.favorite_rounded,
-            iconColor: Colors.grey,
-            isToggleItem: true,
-            showAvatar: false,
-            showTrailingArrow: false,
-            showDivider: true,
-            toggleValue: choice.personal,
-            onToggleChanged: (value) => unawaited(notifier.setPersonal(value)),
-          ),
-          for (final (i, season) in seasons.indexed)
-            InfoRowWidget(
-              title: season.label,
-              subtitle: season.when,
-              icon: season.icon,
-              iconColor: Colors.grey,
-              isToggleItem: true,
-              showAvatar: false,
-              showTrailingArrow: false,
-              showDivider: i < seasons.length - 1,
-              toggleValue: choice.seasons.contains(season),
-              onToggleChanged:
-                  (value) => unawaited(notifier.setSeason(season, value)),
+          // No title (owner 2026-12-10): the row that opens it says it.
+          const BottomSheetHeader(title: ''),
+          // Your own photo replaces the patterns (owner 2026-12-10); the
+          // day's greeting still shows.
+          // With the pattern over the photo, the day patterns show there.
+          if (ref.watch(chatBackgroundPhotoProvider) case final photo?
+              when !photo.showPattern)
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Spacing.md.w,
+                vertical: Spacing.sm,
+              ),
+              child: Text(
+                'Using your photo. On the day the garland, greeting and '
+                'moment still come; the day\'s pattern shows when you turn '
+                'on Show pattern for your photo.',
+                key: const ValueKey('chat_seasons_photo_note'),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
+          // One card, like Chat background (owner 2026-12-10).
           Padding(
-            padding: EdgeInsets.all(Spacing.md.w),
+            padding: EdgeInsets.symmetric(horizontal: Spacing.xs.w),
+            child: CardInkWell(
+              key: const ValueKey('chat_seasons_card'),
+              child: Column(
+                children: [
+                  InfoRowWidget(
+                    title: 'Anniversary and milestones',
+                    subtitle:
+                        'Your anniversary, birthdays you saved, day 90, 6 months, day 500, then every 1,000 days',
+                    icon: Icons.favorite_rounded,
+                    iconColor: Colors.grey,
+                    isToggleItem: true,
+                    showAvatar: false,
+                    showTrailingArrow: false,
+                    showDivider: true,
+                    toggleValue: choice.personal,
+                    onToggleChanged: (value) => unawaited(notifier.setPersonal(value)),
+                    // Your own days previewed too (owner 2026-12-10).
+                    bottomWidget: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Wrap(
+                        spacing: Spacing.md,
+                        children: [
+                          for (final (key, label, pattern, greeting) in const [
+                            ('anniversary', 'Preview anniversary', ChatPatternKey.anniversary, 'Happy anniversary 💛'),
+                            ('milestone', 'Preview milestone', ChatPatternKey.milestone, 'Day 1,000 together 💛'),
+                            ('birthday', 'Preview birthday', ChatPatternKey.birthday, "Ama's birthday 🎂"),
+                          ])
+                            IntrinsicWidth(
+                              child: AppButton(
+                                key: ValueKey('chat_season_preview_$key'),
+                                label: label,
+                                variant: ButtonVariant.text,
+                                padding: EdgeInsets.zero,
+                                onPressed:
+                                    () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder:
+                                            (_) => ChatSeasonPreviewScreen.personal(
+                                              pattern: pattern,
+                                              greeting: greeting,
+                                            ),
+                                      ),
+                                    ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  for (final (i, season) in seasons.indexed)
+                    InfoRowWidget(
+                      title: season.label,
+                      subtitle: season.when,
+                      icon: season.icon,
+                      iconColor: Colors.grey,
+                      isToggleItem: true,
+                      showAvatar: false,
+                      showTrailingArrow: false,
+                      showDivider: i < seasons.length - 1,
+                      toggleValue: choice.seasons.contains(season),
+                      onToggleChanged:
+                          (value) => unawaited(notifier.setSeason(season, value)),
+                      // See it on your own background first (owner
+                      // 2026-12-10), whether it's on or off.
+                      // Text only, starting under the title (owner
+                      // 2026-12-10): sized to its label, no inset.
+                      bottomWidget: Align(
+                        alignment: Alignment.centerLeft,
+                        child: IntrinsicWidth(
+                          child: AppButton(
+                          key: ValueKey('chat_season_preview_${season.name}'),
+                          label: 'Preview',
+                          variant: ButtonVariant.text,
+                          padding: EdgeInsets.zero,
+                          onPressed:
+                              () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder:
+                                      (_) =>
+                                          ChatSeasonPreviewScreen(season: season),
+                                ),
+                              ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: Spacing.xs.w,
+              vertical: Spacing.sm,
+            ),
             child: Text(
-              'Only you see your choices. They stay on this phone.',
+              'Only you see your choices. They stay on this phone. Ramadan '
+              'and Eid follow the Umm al-Qura calendar, so they may be a day '
+              'off from your local moon sighting.',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),

@@ -71,4 +71,44 @@ void main() {
     await t.pumpAndSettle();
     handle.dispose();
   });
+
+  testWidgets('onStep: each new number as it counts, spaced by stepGap '
+      '(a tick sound, owner 2026-12-10)', (t) async {
+    final steps = <int>[];
+    await t.pumpWidget(
+      _host(
+        CountUpNumber(
+          count: 1626,
+          onStep: steps.add,
+          stepGap: const Duration(milliseconds: 60),
+        ),
+      ),
+    );
+    for (var i = 0; i < 100; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    expect(steps, isNotEmpty);
+    // Rising, never repeated, and no more than one each 60 ms.
+    for (var i = 1; i < steps.length; i++) {
+      expect(steps[i], greaterThan(steps[i - 1]));
+    }
+    expect(steps.length, lessThanOrEqualTo(1400 ~/ 60 + 1));
+  });
+
+  testWidgets('onStep: a small count steps on every number', (t) async {
+    final steps = <int>[];
+    await t.pumpWidget(_host(CountUpNumber(count: 6, onStep: steps.add)));
+    await t.pumpAndSettle();
+    expect(steps.toSet(), containsAll([1, 2, 3, 4, 5, 6]));
+  });
+
+  testWidgets('onStep: never with reduce motion', (t) async {
+    final steps = <int>[];
+    await t.pumpWidget(
+      _host(CountUpNumber(count: 24, onStep: steps.add), reduceMotion: true),
+    );
+    await t.pumpAndSettle();
+    expect(steps, isEmpty);
+    expect(find.text('24'), findsOneWidget);
+  });
 }

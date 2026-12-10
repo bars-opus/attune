@@ -1,12 +1,7 @@
-// Generates the Our time together sounds: `dart run tool/generate_together_sounds.dart`.
-//
-// together_hearts.wav (owner 2026-12-08: romantic, subtle, smooth): as
-// the two hearts become one and the little hearts rise, a warm chord that
-// blooms rather than rings. A soft C major 7 (C, G, C, E, B), rolled
-// slowly from the bottom like a harp brushed gently; every note fades in
-// (no strike), is a pure tone doubled with a twin a hair out of tune (a
-// gentle chorus, like strings), and melts away over two seconds. Quiet,
-// like the other UI sounds; the same cultural/clinical review applies.
+// Our time together's ticks (owner 2026-12-10): the days counting up and
+// the day bars sliding past. Short and soft, so a run of them reads as
+// a gentle ratchet, not a buzz. Regenerate with
+// `dart run tool/generate_together_sounds.dart`.
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -16,44 +11,48 @@ const _sampleRate = 44100;
 void main() {
   Directory('assets/sounds').createSync(recursive: true);
 
-  // C4, G4, C5, E5, B5: open at the bottom (phone speakers lose much below
-  // C4), a soft shimmer on top.
-  const notes = [261.63, 392.00, 523.25, 659.25, 987.77];
-  const gains = [0.17, 0.15, 0.13, 0.11, 0.065];
-  const roll = 0.14; // seconds between notes: a slow, brushed roll
-  _write('together_hearts.wav', 2.6, (t, duration) {
-    var v = 0.0;
-    for (var i = 0; i < notes.length; i++) {
-      final s = t - i * roll;
-      if (s <= 0) continue;
-      // Fades in over a quarter second, then melts away slowly.
-      final swell = _smooth(math.min(1.0, s / 0.25));
-      final fade = math.exp(-1.25 * s);
-      v += gains[i] * swell * fade * _warm(s, notes[i]);
-    }
-    return _envelope(t, duration, attack: 0.02, release: 0.9) * v;
+  // A bright, glassy tick for each number of the count: very short, as
+  // one plays on every number (up to one a frame).
+  _write('together_count_tick.wav', 0.016, (t, duration, noise) {
+    final tone =
+        0.7 * math.sin(2 * math.pi * 2350 * t) +
+        0.3 * math.sin(2 * math.pi * 4700 * t);
+    return _envelope(t, duration, attack: 0.001, release: 0.012) *
+        math.exp(-160 * t) *
+        (0.32 * tone + 0.04 * noise);
+  });
+
+  // A lower, woody click as each day bar passes the middle.
+  _write('together_bar_tick.wav', 0.04, (t, duration, noise) {
+    final body = math.sin(2 * math.pi * (1450 * t - 3000 * t * t));
+    return _envelope(t, duration, attack: 0.001, release: 0.03) *
+        math.exp(-90 * t) *
+        (0.36 * body + 0.10 * noise * math.exp(-200 * t));
+  });
+
+  // The days to come: the same click pitched down, with a soft bass body
+  // under it, so the future sounds deeper than the days behind.
+  _write('together_bar_tick_future.wav', 0.06, (t, duration, noise) {
+    final body = math.sin(2 * math.pi * (620 * t - 1500 * t * t));
+    final bass = math.sin(2 * math.pi * 170 * t) * math.exp(-45 * t);
+    return _envelope(t, duration, attack: 0.0015, release: 0.045) *
+        (0.34 * body * math.exp(-70 * t) +
+            0.30 * bass +
+            0.06 * noise * math.exp(-220 * t));
   });
 }
 
-/// A smooth 0..1 ease (no corners, so nothing clicks).
-double _smooth(double x) => x * x * (3 - 2 * x);
-
-/// A warm, pure note: the tone and a twin 1.5 cents apart (a slow, soft
-/// chorus), with only a whisper of the octave.
-double _warm(double t, double f) {
-  const detune = 1.00087;
-  return 0.5 * math.sin(2 * math.pi * f * t) +
-      0.5 * math.sin(2 * math.pi * f * detune * t + 0.7) +
-      0.06 * math.sin(2 * math.pi * f * 2 * t) * math.exp(-2 * t);
-}
-
-typedef _Sample = double Function(double t, double duration);
+typedef _Sample = double Function(double t, double duration, double noise);
 
 void _write(String filename, double duration, _Sample sample) {
   final count = (_sampleRate * duration).round();
   final pcm = Int16List(count);
+  var random = 0x5A17;
+
   for (var i = 0; i < count; i++) {
-    final value = sample(i / _sampleRate, duration).clamp(-0.7, 0.7);
+    random = (1664525 * random + 1013904223) & 0xFFFFFFFF;
+    final noise = ((random / 0xFFFFFFFF) * 2) - 1;
+    final value = sample(i / _sampleRate, duration, noise).clamp(-0.72, 0.72);
     pcm[i] = (value * 32767).round();
   }
 

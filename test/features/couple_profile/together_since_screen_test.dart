@@ -369,6 +369,22 @@ void main() {
     expect(find.byKey(const ValueKey('together-dot-${today - 15}')), findsOneWidget);
   });
 
+  testWidgets("the day in the middle: its dot grows (owner 2026-12-10)", (
+    t,
+  ) async {
+    await _pump(t, together: [_item('dinner', DateTime(2025, 12, 13))]);
+    // The row is the marks' height; the circle is the dot's width.
+    final dot = find.byKey(ValueKey('together-dot-${today - 2}'));
+    expect(t.getSize(dot).width, 5);
+    stripPosition(t).jumpTo((today - 2) * extent(t));
+    await t.pumpAndSettle();
+    expect(t.getSize(dot).width, 9);
+    // Moved on: back to its size.
+    stripPosition(t).jumpTo((today - 1) * extent(t));
+    await t.pumpAndSettle();
+    expect(t.getSize(dot).width, 5);
+  });
+
   testWidgets('tapping a bar brings it to the middle and opens its day',
       (t) async {
     // The day sheet's own needs (its stories, the partner's name), as the
@@ -454,17 +470,107 @@ void main() {
     final haptics = FakeHaptics();
     final sounds = FakeSoundService();
     await _pump(t, haptics: haptics, sounds: sounds);
-    // Opening: the chime once, no haptic.
-    expect(sounds.played, [AppSound.togetherHearts]);
+    // Opening: the chime once (and the count's ticks), no haptic.
+    List<AppSound> chimes() =>
+        [for (final s in sounds.played) if (s == AppSound.togetherHearts) s];
+    expect(chimes(), [AppSound.togetherHearts]);
     expect((haptics.lightCount, haptics.selectionCount, haptics.mediumCount), (0, 0, 0));
     // A tap: a firm haptic, and the chime again as the hearts rise.
     await t.tap(find.byKey(const ValueKey('together-heart')));
     await t.pump();
     expect(haptics.mediumCount, 1);
-    expect(sounds.played, hasLength(1));
+    expect(chimes(), hasLength(1));
     await t.pumpAndSettle();
-    expect(sounds.played, [AppSound.togetherHearts, AppSound.togetherHearts]);
+    expect(chimes(), [AppSound.togetherHearts, AppSound.togetherHearts]);
     expect((haptics.lightCount, haptics.selectionCount, haptics.mediumCount), (0, 0, 1));
+  });
+
+  testWidgets('the count ticks as each number changes (owner 2026-12-10)',
+      (t) async {
+    final sounds = FakeSoundService();
+    await _pump(t, sounds: sounds, settle: false);
+    // Frame by frame through the 1.4 s count: a tick on each frame the
+    // number moved on.
+    for (var i = 0; i < 100; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    final ticks =
+        sounds.played.where((s) => s == AppSound.togetherCountTick).length;
+    expect(ticks, greaterThan(40));
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('sliding to the days to come clicks deeper, one a day', (t) async {
+    final sounds = FakeSoundService();
+    await _pump(t, sounds: sounds);
+    sounds.played.clear();
+    final e = extent(t);
+    final gesture = await t.startGesture(t.getCenter(strip));
+    await gesture.moveBy(const Offset(-kTouchSlop - 1, 0));
+    await t.pump(const Duration(milliseconds: 50));
+    for (var k = 0; k < 5; k++) {
+      await gesture.moveBy(Offset(-e, 0));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    // Right to left: the days to come, so the pitched-down click.
+    final future =
+        sounds.played.where((s) => s == AppSound.togetherBarTickFuture).length;
+    final moved = (stripPosition(t).pixels / e).round() - today;
+    expect(moved, greaterThanOrEqualTo(4));
+    expect(future, moved);
+    expect(sounds.played, isNot(contains(AppSound.togetherBarTick)));
+    await gesture.up();
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('sliding back through the days behind: the brighter click', (
+    t,
+  ) async {
+    final sounds = FakeSoundService();
+    await _pump(t, sounds: sounds);
+    sounds.played.clear();
+    final e = extent(t);
+    final gesture = await t.startGesture(t.getCenter(strip));
+    await gesture.moveBy(const Offset(kTouchSlop + 1, 0));
+    await t.pump(const Duration(milliseconds: 50));
+    for (var k = 0; k < 5; k++) {
+      await gesture.moveBy(Offset(e, 0));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    final past =
+        sounds.played.where((s) => s == AppSound.togetherBarTick).length;
+    final moved = today - (stripPosition(t).pixels / e).round();
+    expect(moved, greaterThanOrEqualTo(4));
+    expect(past, moved);
+    expect(sounds.played, isNot(contains(AppSound.togetherBarTickFuture)));
+    await gesture.up();
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('a fast slide: clicks at most one each 35 ms', (t) async {
+    final sounds = FakeSoundService();
+    await _pump(t, sounds: sounds);
+    sounds.played.clear();
+    final e = extent(t);
+    final gesture = await t.startGesture(t.getCenter(strip));
+    await gesture.moveBy(const Offset(-kTouchSlop - 1, 0));
+    await t.pump(const Duration(milliseconds: 10));
+    for (var k = 0; k < 6; k++) {
+      await gesture.moveBy(Offset(-e, 0));
+      await t.pump(const Duration(milliseconds: 10));
+    }
+    final clicks = sounds.played
+        .where(
+          (s) =>
+              s == AppSound.togetherBarTick ||
+              s == AppSound.togetherBarTickFuture,
+        )
+        .length;
+    // Six days in about 60 ms: two clicks, not six.
+    expect(clicks, lessThanOrEqualTo(3));
+    expect(clicks, greaterThanOrEqualTo(1));
+    await gesture.up();
+    await t.pumpAndSettle();
   });
 
   testWidgets('reduce motion: silent, and no haptic', (t) async {

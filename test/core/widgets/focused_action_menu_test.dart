@@ -1,4 +1,5 @@
 import 'package:attune/core/widgets/focused_action_menu.dart';
+import 'package:attune/core/ui/glass/liquid_grow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -435,7 +436,7 @@ void main() {
   );
 
   testWidgets(
-    'the menu scales in alongside the fade, not just fades at a fixed size',
+    'the action rows move into place as they appear, not just fade',
     (tester) async {
       // Regression guard: a plain FadeTransition with no accompanying scale
       // reads as flat/barely-there on a real device, especially next to the
@@ -485,9 +486,9 @@ void main() {
             )
             .first,
       );
-      // Rest scale is 1.0 and the menu begins at 0.92, so a non-1 value here
-      // proves the spring is genuinely in flight rather than only fading.
-      expect(menuTransform.transform.storage[0], isNot(1.0));
+      // Each pill travels a little into place (owner 2026-12-10, as the
+      // attach menu's rows): off its rest position mid-flight.
+      expect(menuTransform.transform.storage[13], isNot(0.0));
 
       await tester.pumpAndSettle();
 
@@ -499,7 +500,7 @@ void main() {
             )
             .first,
       );
-      expect(settledTransform.transform.storage[0], closeTo(1.0, 0.001));
+      expect(settledTransform.transform.storage[13], closeTo(0.0, 0.001));
     },
   );
 
@@ -1074,8 +1075,21 @@ void main() {
               )
               .opacity;
 
-      double menuOpacity() => keyedOpacity('focused-action-menu');
-      double rowOpacity() => keyedOpacity('focused-reaction-row');
+      // The cards pour out of the bubble (owner 2026-12-10) rather than
+      // fade: read how far each has poured.
+      double poured(String key) =>
+          tester
+              .widget<LiquidGrow>(
+                find
+                    .descendant(
+                      of: find.byKey(ValueKey(key)),
+                      matching: find.byType(LiquidGrow),
+                    )
+                    .first,
+              )
+              .value;
+      double menuOpacity() => poured('focused-action-menu');
+      double rowOpacity() => poured('focused-reaction-row');
       double firstEmojiOpacity() => keyedOpacity('focused-reaction-0');
       double lastEmojiOpacity() => keyedOpacity('focused-reaction-2');
       double keyedScale(String key) =>
@@ -1091,17 +1105,21 @@ void main() {
               .transform
               .storage[0];
 
-      // At 40ms only the menu container has started.
-      await tester.pump(const Duration(milliseconds: 30));
-      await tester.pump(const Duration(milliseconds: 10));
-      expect(menuOpacity(), greaterThan(0.0));
-      expect(rowOpacity(), 0.0);
-      expect(firstEmojiOpacity(), 0.0);
-
-      // At 70ms the row has joined, and the first emoji is beginning to
-      // follow it.
-      await tester.pump(const Duration(milliseconds: 30));
+      // The emoji bar comes first, then the action pills (owner
+      // 2026-12-10). At 20ms only the emoji bar has started; at 30ms it
+      // is well ahead of the first pill.
+      await tester.pump(const Duration(milliseconds: 20));
       expect(rowOpacity(), greaterThan(0.0));
+      expect(menuOpacity(), 0.0);
+      expect(firstEmojiOpacity(), 0.0);
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(rowOpacity(), greaterThan(menuOpacity()));
+
+      // At 70ms the first action pill has joined behind the bar, and the
+      // first emoji is beginning to follow it.
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(menuOpacity(), greaterThan(0.0));
+      expect(rowOpacity(), greaterThan(menuOpacity()));
       expect(firstEmojiOpacity(), greaterThan(0.0));
 
       // At 120ms the ripple is still ordered left-to-right: the first emoji is
@@ -1131,16 +1149,12 @@ void main() {
   );
 
   testWidgets(
-    'dismissing plays the same stagger in reverse — row and emoji exit before the menu',
+    'dismissing plays the same stagger in reverse — the actions hide before the emoji bar',
     (tester) async {
-      // Matches the real iMessage sequence in reverse: whatever animated in
-      // LAST (the reaction row, and the emoji inside it) animates OUT
-      // first, and whatever animated in FIRST (the action menu) animates
-      // out last. Each AnimatedScaleFade reuses its own entrance
-      // staggerIndex under reverse:true — with the SAME Interval mapping
-      // run backwards, the item with the largest delay (the row, then each
-      // emoji) reaches opacity 0 soonest, and the item with delay 0 (the
-      // menu) is the last to reach 0.
+      // The entrance in reverse: whatever came in LAST (the action pills)
+      // hides first, and what came in FIRST (the emoji bar, owner
+      // 2026-12-10) hides last. Each item reuses its entrance stagger
+      // under reverse:true, so the largest delay reaches 0 soonest.
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -1187,8 +1201,33 @@ void main() {
               )
               .opacity;
 
-      double menuOpacity() => keyedOpacity('focused-action-menu');
-      double rowOpacity() => keyedOpacity('focused-reaction-row');
+      // The cards pour out of the bubble (owner 2026-12-10) rather than
+      // fade: read how far each has poured.
+      double poured(String key) =>
+          tester
+              .widget<LiquidGrow>(
+                find
+                    .descendant(
+                      of: find.byKey(ValueKey(key)),
+                      matching: find.byType(LiquidGrow),
+                    )
+                    .first,
+              )
+              .value;
+      // Hiding is a plain fade: read each card's fade while closing.
+      double faded(String key) {
+        final grow = find.descendant(
+          of: find.byKey(ValueKey(key)),
+          matching: find.byType(LiquidGrow),
+        );
+        final fade = find.ancestor(of: grow, matching: find.byType(Opacity));
+        return fade.evaluate().isEmpty
+            ? poured(key)
+            : tester.widget<Opacity>(fade.first).opacity;
+      }
+
+      double menuOpacity() => faded('focused-action-menu');
+      double rowOpacity() => faded('focused-reaction-row');
       double emojiOpacity() => keyedOpacity('focused-reaction-0');
 
       // Fully settled in before dismissing.
@@ -1206,7 +1245,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 260));
       expect(emojiOpacity(), lessThan(1.0));
       expect(rowOpacity(), lessThan(1.0));
-      expect(menuOpacity(), greaterThanOrEqualTo(rowOpacity()));
+      expect(rowOpacity(), greaterThanOrEqualTo(menuOpacity()));
 
       // Let the reverse stagger and the delayed pop finish.
       await tester.pumpAndSettle();
@@ -1214,4 +1253,106 @@ void main() {
       expect(find.text('bubble snapshot'), findsNothing);
     },
   );
+
+  testWidgets('the emoji bar grows first, then the actions card with its rows in turn; the bubble only focuses', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder:
+                (context) => ElevatedButton(
+                  onPressed:
+                      () => showFocusedActionMenu(
+                        context: context,
+                        anchorRect: const Rect.fromLTWH(20, 100, 200, 60),
+                        anchorSnapshot: const Text('bubble snapshot'),
+                        actions: const [
+                          ListTile(title: Text('Action A')),
+                          ListTile(title: Text('Action B')),
+                          ListTile(title: Text('Action C')),
+                          ListTile(title: Text('Action D')),
+                        ],
+                        quickReactions: const [ReactionQuickOption(emoji: '👍')],
+                        onReact: (_) {},
+                        onOpenFullPicker: () {},
+                      ),
+                  child: const Text('trigger'),
+                ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('trigger'));
+    await tester.pump();
+
+    final grows = find.byType(LiquidGrow);
+    // The emoji bar and the one actions card.
+    expect(grows, findsNWidgets(2));
+    final boxes = tester.renderObjectList<RenderBox>(grows).toList();
+    bool drawsGlass(RenderBox box) {
+      final Matcher glass =
+          (paints..something((method, _) => method == #drawRRect)) as Matcher;
+      return glass.matches(box, <dynamic, dynamic>{});
+    }
+
+    // Early: the emoji bar is already pouring, the card not yet.
+    await tester.pump(const Duration(milliseconds: 40));
+    double fadeOf(int i) => tester
+        .widget<Opacity>(
+          find.ancestor(of: grows.at(i), matching: find.byType(Opacity)).first,
+        )
+        .opacity;
+    expect(fadeOf(0), greaterThan(0));
+    expect(fadeOf(1), 0);
+    expect(drawsGlass(boxes[0]), isTrue);
+
+    // Mid-way: the card is growing and its rows follow one after another.
+    await tester.pump(const Duration(milliseconds: 120));
+    expect(fadeOf(1), greaterThan(0));
+    double rowFade(int i) => tester
+        .widget<Opacity>(
+          find
+              .descendant(
+                of: find.byKey(ValueKey('focused-action-$i')),
+                matching: find.byType(Opacity),
+              )
+              .first,
+        )
+        .opacity;
+    for (var i = 0; i < 3; i++) {
+      expect(rowFade(i), greaterThanOrEqualTo(rowFade(i + 1)));
+    }
+    expect(rowFade(0), greaterThan(rowFade(3)));
+
+    await tester.pumpAndSettle();
+    for (final box in tester.renderObjectList<RenderBox>(grows)) {
+      expect(drawsGlass(box), isFalse);
+    }
+    expect(find.text('Action A'), findsOneWidget);
+    // The held bubble stays as it is: never wrapped in the liquid.
+    expect(
+      find.ancestor(
+        of: find.text('bubble snapshot'),
+        matching: find.byType(LiquidGrow),
+      ),
+      findsNothing,
+    );
+
+    // Dismissing: a plain quick fade with a slight shrink, no glass
+    // flowing back (owner 2026-12-10).
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final closing = find.byType(LiquidGrow);
+    for (final box in tester.renderObjectList<RenderBox>(closing)) {
+      expect(drawsGlass(box), isFalse);
+    }
+    final fade = tester.widget<Opacity>(
+      find.ancestor(of: closing.last, matching: find.byType(Opacity)).first,
+    );
+    expect(fade.opacity, lessThan(1));
+    await tester.pumpAndSettle();
+  });
 }

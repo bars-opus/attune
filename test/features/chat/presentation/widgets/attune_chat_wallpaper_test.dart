@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:attune/features/chat/domain/chat_pattern.dart';
 import 'package:attune/features/chat/presentation/widgets/attune_chat_wallpaper.dart';
@@ -10,14 +11,12 @@ import 'package:image/image.dart' as img;
 void main() {
   test('wallpaper artwork is a dense transparent portrait asset', () {
     final bytes =
-        File(
-          'assets/images/attune_chat_pattern.png',
-        ).readAsBytesSync();
+        File('assets/images/attune_chat_pattern_v2.png').readAsBytesSync();
     final tile = img.decodePng(bytes);
 
     expect(tile, isNotNull);
-    expect(tile!.width, 1024);
-    expect(tile.height, 1536);
+    expect(tile!.width, 1536);
+    expect(tile.height, 2304);
     expect(tile.numChannels, 4);
 
     var visiblePixels = 0;
@@ -84,9 +83,7 @@ void main() {
             .where(
               (image) =>
                   image.image ==
-                  const AssetImage(
-                    'assets/images/attune_chat_pattern.png',
-                  ),
+                  const AssetImage('assets/images/attune_chat_pattern_v2.png'),
             )
             .toList();
 
@@ -128,7 +125,9 @@ void main() {
     );
   });
 
-  testWidgets('dark mode restores background gradients without pattern glow', (tester) async {
+  testWidgets('dark mode restores background gradients without pattern glow', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeData(
@@ -157,9 +156,7 @@ void main() {
             .where(
               (image) =>
                   image.image ==
-                  const AssetImage(
-                    'assets/images/attune_chat_pattern.png',
-                  ),
+                  const AssetImage('assets/images/attune_chat_pattern_v2.png'),
             )
             .toList();
 
@@ -202,84 +199,90 @@ void main() {
     );
   });
 
-  testWidgets('dark gradient follows scroll, saturates at 620px and stops rebuilding', (
-    tester,
-  ) async {
-    final controller = ScrollController();
-    addTearDown(controller.dispose);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: ThemeData(
-          brightness: Brightness.dark,
-          extensions: const [ChatColorScheme.dark],
-        ),
-        home: Scaffold(
-          body: AttuneChatWallpaper(
-            scrollController: controller,
-            child: ListView(
-              controller: controller,
-              children: const [SizedBox(height: 20000)],
+  testWidgets(
+    'dark gradient follows scroll, saturates at 620px and stops rebuilding',
+    (tester) async {
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(
+            brightness: Brightness.dark,
+            extensions: const [ChatColorScheme.dark],
+          ),
+          home: Scaffold(
+            body: AttuneChatWallpaper(
+              scrollController: controller,
+              child: ListView(
+                controller: controller,
+                children: const [SizedBox(height: 20000)],
+              ),
             ),
           ),
         ),
-      ),
-    );
-    Finder gradientBox() => find.descendant(
-      of: find.byType(AttuneChatWallpaper),
-      matching: find.byWidgetPredicate(
-        (w) =>
-            w is DecoratedBox &&
-            w.decoration is BoxDecoration &&
-            (w.decoration as BoxDecoration).gradient is LinearGradient,
-      ),
-    );
-    LinearGradient gradient() =>
-        ((tester.widget<DecoratedBox>(gradientBox()).decoration)
-                as BoxDecoration)
-            .gradient!
-            as LinearGradient;
-
-    final bg = ChatColorScheme.dark.background;
-    final accent = Color.lerp(bg, ChatColorScheme.dark.backgroundAccent, 0.28)!;
-    expect(gradient().colors.first, bg);
-
-    controller.jumpTo(5000);
-    await tester.pump();
-    expect(gradient().colors.first, accent, reason: 'saturated: topLeft is accent');
-    expect(gradient().colors.last, bg);
-
-    expect(
-      find.ancestor(
-        of: gradientBox(),
-        matching: find.byType(RepaintBoundary),
-      ),
-      findsWidgets,
-      reason: 'list repaints must not repaint the wallpaper gradient',
-    );
-
-    final rebuilt = <Widget>[];
-    debugOnRebuildDirtyWidget = (element, _) => rebuilt.add(element.widget);
-    addTearDown(() => debugOnRebuildDirtyWidget = null);
-    controller.jumpTo(6000);
-    await tester.pump();
-    expect(
-      rebuilt.whereType<AttuneChatWallpaper>(),
-      isEmpty,
-      reason: 'past saturation a scroll tick must not rebuild the wallpaper',
-    );
-    // The ListView child carries its own stretch AnimatedBuilder, so only the
-    // wallpaper's own gradient path (ancestors of the gradient) is checked.
-    expect(
-      find.descendant(
+      );
+      Finder gradientBox() => find.descendant(
         of: find.byType(AttuneChatWallpaper),
-        matching: find.ancestor(
-          of: gradientBox(),
-          matching: find.byType(AnimatedBuilder),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is DecoratedBox &&
+              w.decoration is BoxDecoration &&
+              (w.decoration as BoxDecoration).gradient is LinearGradient,
         ),
-      ),
-      findsNothing,
-    );
-  });
+      );
+      LinearGradient gradient() =>
+          ((tester.widget<DecoratedBox>(gradientBox()).decoration)
+                      as BoxDecoration)
+                  .gradient!
+              as LinearGradient;
+
+      final bg = ChatColorScheme.dark.background;
+      final accent =
+          Color.lerp(bg, ChatColorScheme.dark.backgroundAccent, 0.28)!;
+      expect(gradient().colors.first, bg);
+
+      controller.jumpTo(5000);
+      await tester.pump();
+      expect(
+        gradient().colors.first,
+        accent,
+        reason: 'saturated: topLeft is accent',
+      );
+      expect(gradient().colors.last, bg);
+
+      expect(
+        find.ancestor(
+          of: gradientBox(),
+          matching: find.byType(RepaintBoundary),
+        ),
+        findsWidgets,
+        reason: 'list repaints must not repaint the wallpaper gradient',
+      );
+
+      final rebuilt = <Widget>[];
+      debugOnRebuildDirtyWidget = (element, _) => rebuilt.add(element.widget);
+      addTearDown(() => debugOnRebuildDirtyWidget = null);
+      controller.jumpTo(6000);
+      await tester.pump();
+      expect(
+        rebuilt.whereType<AttuneChatWallpaper>(),
+        isEmpty,
+        reason: 'past saturation a scroll tick must not rebuild the wallpaper',
+      );
+      // The ListView child carries its own stretch AnimatedBuilder, so only the
+      // wallpaper's own gradient path (ancestors of the gradient) is checked.
+      expect(
+        find.descendant(
+          of: find.byType(AttuneChatWallpaper),
+          matching: find.ancestor(
+            of: gradientBox(),
+            matching: find.byType(AnimatedBuilder),
+          ),
+        ),
+        findsNothing,
+      );
+    },
+  );
 
   // The "Show pattern" setting off (owner 2026-12-09): the same background,
   // no drawings, in light and in dark.
@@ -323,28 +326,30 @@ void main() {
         ),
       ),
     );
-    final images = tester
-        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
-        .map((widget) => widget.decoration)
-        .whereType<BoxDecoration>()
-        .map((decoration) => decoration.image?.image)
-        .whereType<AssetImage>()
-        .map((image) => image.assetName)
-        .toList();
+    final images =
+        tester
+            .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+            .map((widget) => widget.decoration)
+            .whereType<BoxDecoration>()
+            .map((decoration) => decoration.image?.image)
+            .whereType<AssetImage>()
+            .map((image) => image.assetName)
+            .toList();
     expect(images, [ChatPatternKey.anniversary.asset]);
   });
 
   // A day pattern arriving while the chat is open: the old tile stays until
   // the new one is ready, so the background never goes blank between them.
   testWidgets('a new pattern swaps in only once it has loaded', (tester) async {
-    List<String> painted() => tester
-        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
-        .map((widget) => widget.decoration)
-        .whereType<BoxDecoration>()
-        .map((decoration) => decoration.image?.image)
-        .whereType<AssetImage>()
-        .map((image) => image.assetName)
-        .toList();
+    List<String> painted() =>
+        tester
+            .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+            .map((widget) => widget.decoration)
+            .whereType<BoxDecoration>()
+            .map((decoration) => decoration.image?.image)
+            .whereType<AssetImage>()
+            .map((image) => image.assetName)
+            .toList();
     Widget app(String asset) => MaterialApp(
       home: Scaffold(
         body: AttuneChatWallpaper(
@@ -356,10 +361,182 @@ void main() {
     await tester.pumpWidget(app(ChatPatternKey.standard.asset));
     await tester.pumpWidget(app(ChatPatternKey.anniversary.asset));
     expect(painted(), [ChatPatternKey.standard.asset]);
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    await tester.pump();
+    // The decode is real work: wait for it (up to 3 s on a busy machine).
+    for (var i = 0; i < 30; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump();
+      if (painted().first != ChatPatternKey.standard.asset) break;
+    }
     expect(painted(), [ChatPatternKey.anniversary.asset]);
+  });
+
+  // Your own photo (owner 2026-12-10): the photo, a dim layer over it, no
+  // pattern; darker in dark mode so bubbles stay readable.
+  final pixel = MemoryImage(
+    Uint8List.fromList(img.encodePng(img.Image(width: 1, height: 1))),
+  );
+  double dimOf(WidgetTester tester) =>
+      tester
+          .widget<ColoredBox>(find.byKey(const ValueKey('chat-background-dim')))
+          .color
+          .a;
+
+  testWidgets('a photo replaces the pattern, under a dim layer', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AttuneChatWallpaper(
+            photo: pixel,
+            photoDim: 0.4,
+            child: const Text('Conversation content'),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Conversation content'), findsOneWidget);
+    final photo = tester.widget<Image>(
+      find.byKey(const ValueKey('chat-background-photo')),
+    );
+    expect(photo.image, pixel);
+    expect(photo.fit, BoxFit.cover);
+    expect(dimOf(tester), closeTo(0.4, 0.01));
+    final tiles = tester
+        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+        .map((widget) => widget.decoration)
+        .whereType<BoxDecoration>()
+        .where((decoration) => decoration.image != null);
+    expect(tiles, isEmpty);
+  });
+
+  testWidgets('dark mode dims the photo more', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(brightness: Brightness.dark),
+        home: Scaffold(
+          body: AttuneChatWallpaper(
+            photo: pixel,
+            photoDim: 0.4,
+            child: const SizedBox(),
+          ),
+        ),
+      ),
+    );
+    expect(dimOf(tester), greaterThan(0.4));
+  });
+
+  testWidgets('a photo that fails to load leaves the plain background', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AttuneChatWallpaper(
+            photo: FileImage(File('/nowhere/gone.jpg')),
+            child: const Text('Conversation content'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Conversation content'), findsOneWidget);
+  });
+
+  // The pattern over your photo (owner 2026-12-10): above the dim layer, a
+  // soft white whose strength follows the dim.
+  ColorFilter photoPatternFilter(WidgetTester tester) =>
+      tester
+          .widget<ColorFiltered>(
+            find.byKey(const ValueKey('chat-background-pattern')),
+          )
+          .colorFilter;
+
+  Future<void> pumpPhoto(
+    WidgetTester tester, {
+    required double dim,
+    bool pattern = true,
+    double opacity = 0.2,
+    String? asset,
+  }) => tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: AttuneChatWallpaper(
+          photo: pixel,
+          photoDim: dim,
+          photoPattern: pattern,
+          photoPatternOpacity: opacity,
+          patternAsset: asset ?? AttuneChatWallpaper.standardPatternAsset,
+          child: const SizedBox(),
+        ),
+      ),
+    ),
+  );
+
+  testWidgets('no pattern over the photo unless turned on', (tester) async {
+    await pumpPhoto(tester, dim: 0.4, pattern: false);
+    expect(find.byKey(const ValueKey('chat-background-pattern')), findsNothing);
+  });
+
+  testWidgets('the pattern sits above the dim, white once dimmed', (
+    tester,
+  ) async {
+    await pumpPhoto(tester, dim: 0.4, opacity: 0.2);
+    final pattern = find.byKey(const ValueKey('chat-background-pattern'));
+    expect(pattern, findsOneWidget);
+    // Painted in tree order: the dim layer first, the pattern over it.
+    final order = find.byWidgetPredicate((_) => true).evaluate().toList();
+    final dim = find.byKey(const ValueKey('chat-background-dim')).evaluate();
+    expect(
+      order.indexOf(dim.single),
+      lessThan(order.indexOf(pattern.evaluate().single)),
+    );
+    expect(
+      photoPatternFilter(tester),
+      ColorFilter.mode(
+        Colors.white.withValues(alpha: 0.2),
+        BlendMode.srcIn,
+      ),
+    );
+  });
+
+  // Owner 2026-12-10: over a bright (barely dimmed) photo a white pattern
+  // disappears, so it turns dark.
+  testWidgets('low dim: the pattern turns dark so it shows', (tester) async {
+    await pumpPhoto(tester, dim: 0.1, opacity: 0.2);
+    expect(
+      photoPatternFilter(tester),
+      ColorFilter.mode(
+        Colors.black.withValues(alpha: 0.2),
+        BlendMode.srcIn,
+      ),
+    );
+  });
+
+  testWidgets('the pattern strength is yours', (tester) async {
+    await pumpPhoto(tester, dim: 0.5, opacity: 0.4);
+    expect(
+      photoPatternFilter(tester),
+      ColorFilter.mode(
+        Colors.white.withValues(alpha: 0.4),
+        BlendMode.srcIn,
+      ),
+    );
+  });
+
+  testWidgets('a day pattern shows over the photo too', (tester) async {
+    await pumpPhoto(tester, dim: 0.4, asset: ChatPatternKey.anniversary.asset);
+    await tester.pumpAndSettle();
+    final images = tester
+        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+        .map((widget) => widget.decoration)
+        .whereType<BoxDecoration>()
+        .map((decoration) => decoration.image?.image)
+        .whereType<AssetImage>()
+        .map((image) => image.assetName);
+    expect(images, contains(ChatPatternKey.anniversary.asset));
   });
 }

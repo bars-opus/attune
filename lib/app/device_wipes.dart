@@ -16,6 +16,7 @@ import 'package:attune/features/reflection_journal/presentation/providers/reflec
     show JournalSupportMemory;
 import 'package:attune/features/relationships/data/invite_device_store.dart';
 import 'package:attune/features/safety/data/dating_lock_store.dart';
+import 'package:attune/features/settings/data/chat_background_photo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Every feature's device wipes, registered once at boot (main.dart; spec
@@ -44,6 +45,19 @@ bool isHomeStateKey(String key) =>
 
 /// Spec 1's entries (spec §5.8 table).
 List<DeviceWipeEntry> spec1DeviceWipes() => [
+  // Your own chat background photo (owner 2026-12-10): the next person to
+  // sign in here never sees it.
+  DeviceWipeEntry(
+    id: 'chat.background_photo',
+    moments: const {WipeMoment.signOut},
+    keys: const {
+      'chat_background_photo_path',
+      'chat_background_photo_dim',
+      'chat_background_photo_pattern',
+      'chat_background_photo_pattern_opacity',
+    },
+    run: clearChatBackgroundPhoto,
+  ),
   DeviceWipeEntry(
     id: 'spec1.home_state_cache',
     moments: const {WipeMoment.signOut},

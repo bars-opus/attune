@@ -31,6 +31,11 @@ import 'package:attune/features/conflict_toolkit/presentation/pause_sheet.dart';
 import 'package:attune/features/conflict_toolkit/presentation/pause_timer_card.dart';
 import 'package:attune/features/conflict_toolkit/presentation/repair_tray.dart';
 import 'package:attune/features/conflict_toolkit/presentation/start_conversation_sheet.dart';
+import 'package:attune/features/chat/presentation/day_look/day_effect.dart';
+import 'package:attune/features/chat/presentation/day_look/day_garland.dart';
+import 'package:attune/features/chat/presentation/day_look/day_greeting.dart';
+import 'package:attune/features/chat/presentation/day_look/day_hat.dart';
+import 'package:attune/features/chat/presentation/day_look/day_look.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_date_chip.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_empty_state.dart';
 import 'package:attune/features/couple_profile/presentation/widgets/about_us_chat_card.dart'
@@ -59,8 +64,10 @@ import 'package:attune/features/chat/presentation/state/voice_playback_controlle
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/features/chat/presentation/widgets/attune_chat_wallpaper.dart';
 import 'package:attune/features/settings/data/chat_pattern_preference.dart';
+import 'package:attune/features/settings/data/chat_background_photo.dart';
 import 'package:attune/features/chat/presentation/providers/chat_pattern_providers.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_pattern_greeting.dart';
+import 'package:attune/features/chat/presentation/widgets/chat_quick_actions_overlay.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_moments_row.dart';
 import 'package:attune/features/chat/domain/chat_pattern.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart';
@@ -147,6 +154,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   final Set<String> _animatedMessageIds = <String>{};
   bool _headerExpanded = false;
   bool _headerOverlayMounted = false;
+
+  /// The heart: Quick actions drop out of it and return into it.
+  final GlobalKey _quickActionsButtonKey = GlobalKey();
   Timer? _headerOverlayRemovalTimer;
   bool _isForeground = true;
 
@@ -243,6 +253,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
   // The wallpaper warms a new pattern itself before showing it.
   String _patternAsset(BuildContext context) => _patternChoice().key.asset;
+
+  final _dayEffect = GlobalKey<DayEffectLayerState>();
+  final _greetingWatch = DayGreetingWatch();
+
+  /// Plays today's effect over the chat (a special day only).
+  void _playDayEffect() {
+    final look = dayLookFor(_patternChoice().key);
+    if (look != null) _dayEffect.currentState?.play(look);
+  }
 
   @override
   void didChangeDependencies() {
@@ -1430,7 +1449,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     if (!_headerExpanded && !_headerOverlayMounted) return;
     _headerOverlayRemovalTimer?.cancel();
     setState(() => _headerExpanded = false);
-    _headerOverlayRemovalTimer = Timer(const Duration(milliseconds: 260), () {
+    _headerOverlayRemovalTimer = Timer(ChatQuickActionsOverlay.closeDuration, () {
       if (!mounted || _headerExpanded) return;
       setState(() => _headerOverlayMounted = false);
     });
@@ -1516,6 +1535,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         ChatMoment(
           id: 'ask_attune',
           title: 'Ask Attune',
+          subtitle: 'Talk it through with Attune',
           icon: Icons.auto_awesome,
           onTap: _openAiSession,
         ),
@@ -1524,6 +1544,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         ChatMoment(
           id: 'noticed',
           title: 'I noticed…',
+          subtitle: 'Tell them something you appreciated',
           icon: Icons.eco_outlined,
           onTap: closingFirst(
             () => showAppreciationSheet(
@@ -1538,6 +1559,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         ChatMoment(
           id: 'win',
           title: 'Share a win',
+          subtitle: 'Celebrate something good',
           icon: Icons.emoji_events_outlined,
           onTap: closingFirst(
             () => showShareWinSheet(context, relationshipId: relationshipId),
@@ -1548,6 +1570,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         ChatMoment(
           id: 'support',
           title: 'Ask for support',
+          subtitle: 'Let them know you need them',
           icon: Icons.volunteer_activism_outlined,
           onTap: closingFirst(() => unawaited(_askForSupport())),
         ),
@@ -1556,6 +1579,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         ChatMoment(
           id: 'hard_moment',
           title: 'In a hard moment',
+          subtitle: 'Slow things down together',
           icon: Icons.self_improvement_outlined,
           onTap: closingFirst(() => unawaited(_openHardMoment())),
         ),
@@ -1679,6 +1703,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       ).select((chat) => chat.messages),
       _stopVoiceWhoseMessageWentAway,
     );
+    // A greeting for the day, sent or arriving: the day's effect plays.
+    ref.listen<List<Message>>(
+      chatControllerProvider(
+        widget.conversation,
+      ).select((chat) => chat.messages),
+      (previous, next) {
+        if (_greetingWatch.shouldPlay(
+          dayLookFor(_patternChoice().key),
+          previous,
+          next,
+          ref.read(chatPatternClockProvider)(),
+        )) {
+          _playDayEffect();
+        }
+      },
+    );
     // Archived (or no longer available, which the controller records as
     // archived): every note of this conversation stops — including one
     // played from Media for a message this list never loaded.
@@ -1779,7 +1819,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     // insights-tap regression — the unfocus handler is scoped to the
     // message-list layer below instead, so header taps are never
     // contested by it.
-    return Stack(
+    // A touch ends the day's effect early; it never takes the touch. The
+    // day's look reaches the header's hat and the reactions from here.
+    return DayLookScope(
+      look: dayLookFor(_patternChoice().key),
+      child: Listener(
+      onPointerDown: (_) => _dayEffect.currentState?.skip(),
+      child: Stack(
       children: [
         Scaffold(
           backgroundColor: Theme.of(context).colorScheme.neutral,
@@ -1804,6 +1850,28 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                     // Today's pattern: your anniversary, a milestone or a
                     // season you celebrate, else the standard one.
                     patternAsset: _patternAsset(context),
+                    // In the day's colour too (owner 2026-12-10).
+                    patternTint: dayLookFor(
+                      _patternChoice().key,
+                    )?.tint(Theme.of(context).brightness),
+                    // Your own photo, this phone only (owner 2026-12-10);
+                    // it replaces the pattern.
+                    photo: switch (ref.watch(chatBackgroundPhotoProvider)) {
+                      final p? => FileImage(p.file),
+                      null => null,
+                    },
+                    photoDim:
+                        ref.watch(chatBackgroundPhotoProvider)?.dim ??
+                        ChatBackgroundPhoto.defaultDim,
+                    // The pattern over it, if you turned it on there
+                    // (owner 2026-12-10); Increase Contrast keeps it off.
+                    photoPattern:
+                        (ref.watch(chatBackgroundPhotoProvider)?.showPattern ??
+                            false) &&
+                        !MediaQuery.highContrastOf(context),
+                    photoPatternOpacity:
+                        ref.watch(chatBackgroundPhotoProvider)?.patternOpacity ??
+                        ChatBackgroundPhoto.defaultPatternOpacity,
                     child: const SizedBox.expand(),
                   ),
                 ),
@@ -1852,6 +1920,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                         ChatPatternGreeting(
                           choice: _patternChoice(),
                           relationshipId: widget.conversation.relationshipId,
+                          // The day's welcome, once per occasion.
+                          onFirstShown: _playDayEffect,
                         ),
                         Expanded(
                           // A hand on the list takes it back from a jump in
@@ -1886,6 +1956,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                     ),
                   ),
                 ),
+                // The day's garland, hung under the header over the top of
+                // the messages (owner 2026-12-10): it swings when touched
+                // and sways as they scroll; the moment plays only once.
+                if (dayLookFor(_patternChoice().key) case final look?)
+                  Positioned(
+                    top:
+                        MediaQuery.of(context).padding.top + headerHeight - 10,
+                    left: 0,
+                    right: 0,
+                    child: AppContentWidth(
+                      maxWidth: ContentWidth.chat,
+                      child: DayChatGarland(
+                        key: const ValueKey('chat-day-garland'),
+                        look: look,
+                        controller: _scrollController,
+                      ),
+                    ),
+                  ),
                 Positioned(
                   top: 0,
                   left: 0,
@@ -1906,6 +1994,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                           isExpanded: _headerExpanded,
                           expandedEnabled: quickActionsAvailable,
                           onToggleExpanded: _toggleHeaderExpanded,
+                          quickActionsButtonKey: _quickActionsButtonKey,
                           isOnline: isOnline,
                           lastSyncedAt: state.lastSyncedAt,
                           onTapHeader: () => unawaited(_openChatDetails()),
@@ -2211,13 +2300,18 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
           ),
           if (quickActionsAvailable && _headerOverlayMounted)
             Positioned.fill(
-              child: _ConversationHeaderOverlay(
+              child: ChatQuickActionsOverlay(
                 moments: chatMoments,
                 closing: !_headerExpanded,
+                originKey: _quickActionsButtonKey,
                 onDismiss: _closeHeaderExpanded,
               ),
             ),
+          // The day's welcome and greeting effects, over everything.
+          Positioned.fill(child: DayEffectLayer(key: _dayEffect)),
       ],
+    ),
+    ),
     );
   }
 }
@@ -2479,12 +2573,14 @@ class _ConversationHeaderCard extends ConsumerWidget {
     required this.lastSyncedAt,
     required this.onTapHeader,
     required this.onBack,
+    this.quickActionsButtonKey,
   });
 
   final Conversation conversation;
   final bool isExpanded;
   final bool expandedEnabled;
   final VoidCallback onToggleExpanded;
+  final GlobalKey? quickActionsButtonKey;
   final bool isOnline;
   final DateTime? lastSyncedAt;
 
@@ -2559,7 +2655,10 @@ class _ConversationHeaderCard extends ConsumerWidget {
                 // Breathes a few times when the partner is here, then
                 // settles to a static glow — a moment, not a
                 // session-long loop.
-                GlowPulse(
+                // On a special day the avatar wears its hat.
+                DayHatted(
+                  size: 40.h,
+                  child: GlowPulse(
                   // Follows the partner, not the viewer's
                   // connectivity, so the avatar stops glowing
                   // permanently for everyone.
@@ -2570,6 +2669,7 @@ class _ConversationHeaderCard extends ConsumerWidget {
                     size: 40.h,
                     enableHero: false,
                   ),
+                ),
                 ),
                 Gap(Spacing.sm.w),
                 Flexible(
@@ -2631,6 +2731,7 @@ class _ConversationHeaderCard extends ConsumerWidget {
         if (expandedEnabled) ...[
           Gap(Spacing.sm.w),
           _HeaderPill(
+            key: quickActionsButtonKey,
             padding: EdgeInsets.zero,
             child: IconButton(
               padding: EdgeInsets.zero,
@@ -2659,6 +2760,7 @@ class _ConversationHeaderCard extends ConsumerWidget {
 
 class _HeaderPill extends StatelessWidget {
   const _HeaderPill({
+    super.key,
     required this.child,
     required this.padding,
     this.onTap,
@@ -2688,126 +2790,6 @@ class _HeaderPill extends StatelessWidget {
               onTap: onTap,
               child: Padding(padding: padding, child: child),
             ),
-      ),
-    );
-  }
-}
-
-class _ConversationHeaderOverlay extends StatelessWidget {
-  const _ConversationHeaderOverlay({
-    required this.moments,
-    required this.closing,
-    required this.onDismiss,
-  });
-
-  /// Quick actions (owner 2026-12-09; name to be revisited): actions only.
-  /// Pulse and insights are read in Chat details.
-  final List<ChatMoment> moments;
-  final bool closing;
-  final VoidCallback onDismiss;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Material(
-      color: Colors.transparent,
-      child: GestureDetector(
-        onTap: onDismiss,
-        behavior: HitTestBehavior.opaque,
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(end: closing ? 0 : 1),
-          duration:
-              reduceMotionOf(context)
-                  ? Duration.zero
-                  : closing
-                  ? const Duration(milliseconds: 260)
-                  : const Duration(milliseconds: 460),
-          curve: Curves.linear,
-          builder: (context, value, child) {
-            final backdropProgress = Curves.easeOutCubic.transform(value);
-            final motionProgress = Curves.easeOutBack.transform(value);
-
-            return Container(
-              color: Colors.black.withValues(alpha: 0.82 * backdropProgress),
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(Spacing.md),
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: Opacity(
-                      opacity: backdropProgress.clamp(0.0, 1.0).toDouble(),
-                      child: Transform.scale(
-                        alignment: Alignment.topCenter,
-                        scale: 0.78 + (0.22 * motionProgress),
-                        child: Transform.translate(
-                          offset: Offset(
-                            28 * (1 - motionProgress),
-                            -20 * (1 - motionProgress),
-                          ),
-                          child: child,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            );
-          },
-          child: GestureDetector(
-            onTap: () {},
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 640.w),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colorScheme.surface,
-                  borderRadius: BorderRadius.circular(24.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.24),
-                      blurRadius: 28,
-                      offset: const Offset(0, 18),
-                    ),
-                  ],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(Spacing.md),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'Quick actions',
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            onPressed: onDismiss,
-                            icon: const Icon(Icons.close_rounded),
-                            tooltip: 'Close quick actions',
-                          ),
-                        ],
-                      ),
-                      if (moments.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            top: Spacing.xs,
-                            bottom: Spacing.sm,
-                          ),
-                          child: ChatMomentsRow(moments: moments),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

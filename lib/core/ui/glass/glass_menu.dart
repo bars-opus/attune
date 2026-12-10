@@ -214,6 +214,10 @@ class _LiquidSpring extends Curve {
 
 const Curve _pour = _LiquidSpring();
 
+/// The glass menus' spring, for other shapes grown from a button (the
+/// chat's Quick actions, owner 2026-12-10).
+const Curve liquidPour = _pour;
+
 class _GlassMenuBody<T> extends StatelessWidget {
   const _GlassMenuBody({
     required this.animation,

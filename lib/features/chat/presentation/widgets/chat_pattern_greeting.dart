@@ -1,16 +1,17 @@
 import 'package:attune/core/providers/shared_prefs_provider.dart';
 import 'package:attune/features/chat/domain/chat_pattern.dart';
+import 'package:attune/features/chat/presentation/providers/chat_pattern_providers.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_date_chip.dart';
 import 'package:attune/features/couple_profile/presentation/screens/together_since_screen.dart';
-import 'package:attune/features/settings/data/chat_pattern_preference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The small line a day pattern brings ("Happy anniversary 💛"), in the
 /// chat's own date pill (seasonal chat patterns, owner 2026-12-09). It
-/// shows on the first visit of each occasion only, on this phone, and not
-/// at all with the pattern turned off. The anniversary one opens your time
+/// shows on the first visit of each day of the occasion (owner 2026-12-10:
+/// Christmas greets on the 24th, 25th and 26th), on this phone, whatever
+/// the background: Plain or your photo greets too (owner 2026-12-10). The anniversary one opens your time
 /// together.
 const _kGreetedPrefix = 'chat_pattern_greeted_';
 
@@ -28,10 +29,15 @@ class ChatPatternGreeting extends ConsumerStatefulWidget {
     super.key,
     required this.choice,
     required this.relationshipId,
+    this.onFirstShown,
   });
 
   final ChatPatternChoice choice;
   final String relationshipId;
+
+  /// The first visit on each day of the occasion, just as its greeting
+  /// shows (the chat plays the day's welcome then, owner 2026-12-10).
+  final VoidCallback? onFirstShown;
 
   @override
   ConsumerState<ChatPatternGreeting> createState() =>
@@ -53,19 +59,26 @@ class _ChatPatternGreetingState extends ConsumerState<ChatPatternGreeting> {
 
   void _decide() {
     final choice = widget.choice;
-    if (_decidedFor == choice.windowId) return;
-    _decidedFor = choice.windowId;
+    final today = ref.read(chatPatternClockProvider)();
+    final day =
+        '${today.year}-${today.month.toString().padLeft(2, '0')}-'
+        '${today.day.toString().padLeft(2, '0')}';
+    final decision = '${choice.windowId}_$day';
+    if (_decidedFor == decision) return;
+    _decidedFor = decision;
     _show = false;
     if (choice.greeting == null) return;
-    // Per relationship: a new couple's day 100 is their own.
-    final key = '$_kGreetedPrefix${widget.relationshipId}_${choice.windowId}';
+    // Per relationship (a new couple's day 90 is their own), and per day:
+    // each morning of a longer season greets again.
+    final key = '$_kGreetedPrefix${widget.relationshipId}_$decision';
     final prefs = _prefs;
     if (prefs?.getBool(key) ?? false) return;
     _show = true;
     // Recorded after this frame, not while building.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => prefs?.setBool(key, true),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      prefs?.setBool(key, true);
+      if (mounted) widget.onFirstShown?.call();
+    });
   }
 
   void _openTogether() => Navigator.of(context).push(
@@ -91,12 +104,8 @@ class _ChatPatternGreetingState extends ConsumerState<ChatPatternGreeting> {
   }
 
   Widget _content(BuildContext context) {
-    final patternShown = chatPatternShown(
-      ref.watch(chatPatternPreferenceProvider),
-      highContrast: MediaQuery.highContrastOf(context),
-    );
-    // Pattern off: nothing, and the greeting isn't used up.
-    if (!patternShown) return const SizedBox.shrink();
+    // Every background gets the day's greeting and moment (owner
+    // 2026-12-10): only the pattern itself needs the pattern on.
     _decide();
     if (!_show) return const SizedBox.shrink();
 

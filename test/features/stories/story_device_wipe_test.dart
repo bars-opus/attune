@@ -277,7 +277,12 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pump(Duration.zero);
     await tester.pump(Duration.zero);
-    expect(gateway.signCalls, ['k', 'k']);
+    // Signed again after the wipe. A failed key is signed once more when a
+    // ring or month read names it (I-1), so how many depends on whether the
+    // re-reads land inside the wipe (the chat's own wipe steps run after
+    // stories); never the old URL, which the check below holds.
+    expect(gateway.signCalls.length, greaterThanOrEqualTo(2));
+    expect(gateway.signCalls.toSet(), {'k'});
     expect(gateway.summaryCalls, 2);
     expect(gateway.dayCountCalls, 2);
     expect(

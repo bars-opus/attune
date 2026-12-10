@@ -4,6 +4,7 @@ import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:attune/features/chat/domain/chat_pattern.dart';
 import 'package:attune/features/couple_profile/presentation/couple_profile_providers.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
+import 'package:attune/features/reminders/presentation/providers/reminders_providers.dart';
 import 'package:attune/features/relationships/presentation/relationship_lifecycle_providers.dart';
 import 'package:attune/features/settings/data/chat_seasons_preference.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final chatPatternClockProvider = Provider<DateTime Function()>(
   (_) => DateTime.now,
 );
+
+/// The birthdays this couple saved in Together (owner 2026-12-10: a
+/// birthday gets the milestone's party). Not loaded or unreadable: none.
+final chatBirthdaysProvider = Provider.autoDispose
+    .family<List<PatternBirthday>, String>((ref, relationshipId) {
+      final reminders = ref.watch(remindersListProvider).valueOrNull;
+      return [
+        for (final r in reminders ?? const [])
+          if (r.reminderType == 'birthday' && r.relationshipId == relationshipId)
+            PatternBirthday(
+              id: r.id,
+              title: r.title,
+              date: r.remindAt.toLocal(),
+              yearly: r.recurrence == 'yearly',
+            ),
+      ];
+    });
 
 /// The pattern this chat shows today. Anything celebratory waits until we
 /// know it's welcome: a paused, ended or archived space, a quiet period, or
@@ -49,6 +67,10 @@ final chatPatternChoiceProvider = Provider.autoDispose
         since: profile?.valueOrNull?.since,
         blocked: blocked,
         personalOn: prefs.personal,
+        birthdays:
+            blocked || !prefs.personal
+                ? const []
+                : ref.watch(chatBirthdaysProvider(relationshipId)),
         seasons: {
           for (final s in prefs.seasons)
             if (s.reviewed) s,

@@ -1,4 +1,5 @@
 import 'package:attune/features/auth/providers/auth_provider.dart';
+import 'package:attune/features/settings/data/chat_background_photo.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_pattern_greeting.dart';
 import 'package:attune/features/relationships/data/relationship_lifecycle_service.dart';
 import 'package:attune/features/relationships/domain/relationship_lifecycle.dart';
@@ -28,6 +29,11 @@ final lifecycleClearSurfacesProvider = Provider<Future<void> Function()>(
   (ref) =>
       () => clearLifecycleDeviceSurfaces(
         stories: () => clearStoryDeviceState(ref),
+        // The live setting too, so the open chat drops the photo now.
+        chatBackground: () async {
+          await ref.read(chatBackgroundPhotoProvider.notifier).clear();
+          await clearChatBackgroundPhoto();
+        },
       ),
 );
 
@@ -37,6 +43,7 @@ Future<void> clearLifecycleDeviceSurfaces({
   Future<void> Function() together = clearTogetherDeviceSurfaces,
   Future<void> Function() stories = clearStoryDeviceCaches,
   Future<void> Function() chatPatterns = clearChatPatternGreetings,
+  Future<void> Function() chatBackground = clearChatBackgroundPhoto,
 }) async {
   try {
     await together();
@@ -47,6 +54,11 @@ Future<void> clearLifecycleDeviceSurfaces({
   // The chat's day-greeting records name the couple's dates.
   try {
     await Future.sync(chatPatterns).timeout(const Duration(seconds: 3));
+  } catch (_) {}
+  // Your own chat photo (owner 2026-12-10): never a photo of an ex
+  // waiting behind the chat.
+  try {
+    await Future.sync(chatBackground).timeout(const Duration(seconds: 3));
   } catch (_) {}
 }
 

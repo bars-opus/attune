@@ -1151,7 +1151,9 @@ void main() {
         // beside the composer.
         expect(find.byIcon(Icons.auto_awesome), findsNothing);
         await tester.tap(find.byTooltip('Quick actions'));
-        await tester.pump(const Duration(milliseconds: 600));
+        // The flight out of the heart starts on the next frame.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 800));
         final askAttune = find.byKey(const ValueKey('chat-moment-ask_attune'));
         expect(
           askAttune,

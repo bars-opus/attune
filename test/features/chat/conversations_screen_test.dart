@@ -2,7 +2,12 @@ import 'dart:async';
 
 import 'package:attune/core/flags/couple_link_couple_side.dart';
 import 'package:attune/core/flags/couple_link_flag.dart';
+import 'package:attune/features/chat/domain/chat_pattern.dart';
 import 'package:attune/features/chat/domain/entities/conversation.dart';
+import 'package:attune/features/chat/presentation/day_look/day_effect.dart';
+import 'package:attune/features/chat/presentation/day_look/day_garland.dart';
+import 'package:attune/features/chat/presentation/day_look/day_look.dart';
+import 'package:attune/features/chat/presentation/providers/chat_pattern_providers.dart';
 import 'package:attune/features/chat/presentation/screens/conversations_screen.dart';
 import 'package:attune/features/chat/presentation/widgets/conversations_skeleton.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
@@ -67,6 +72,7 @@ void main() {
   ({Widget widget, ProviderContainer container}) wrap(
     AsyncValue<List<Conversation>> conversationsState, {
     List<Override> extra = const [],
+    ChatPatternChoice day = ChatPatternChoice.standard,
   }) {
     final container = ProviderContainer(
       overrides: [
@@ -84,6 +90,9 @@ void main() {
         coupleLinkFlagReadProvider.overrideWithValue(
           () async => const {'state': 'not_started'},
         ),
+        // Today's day pattern, fixed (the real one waits on the couple's
+        // profile and wakes at midnight).
+        chatPatternChoiceProvider.overrideWith((ref, id) => day),
         ...extra,
       ],
     );
@@ -128,6 +137,71 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 60));
     expect(opacityOf(tester, 'Partner'), 1);
+  });
+
+  testWidgets('an ordinary day: no garland', (tester) async {
+    final harness = wrap(AsyncData([_conversation()]));
+    addTearDown(harness.container.dispose);
+    await tester.pumpWidget(harness.widget);
+    await tester.pumpAndSettle();
+    expect(find.byType(DayGarland), findsNothing);
+  });
+
+  testWidgets('a special day hangs its garland over the cards, which move '
+      'down to make room', (tester) async {
+    final harness = wrap(
+      AsyncData([_conversation()]),
+      day: const ChatPatternChoice(
+        ChatPatternKey.christmas,
+        greeting: 'Merry Christmas',
+        windowId: 'christmas-2026',
+      ),
+    );
+    addTearDown(harness.container.dispose);
+    await tester.pumpWidget(harness.widget);
+    await tester.pumpAndSettle();
+    expect(find.byType(DayGarland), findsOneWidget);
+    // The room kept for it, above the cards.
+    final room = garlandHeight(GarlandStyle.fairyLights) - 12;
+    expect(
+      find.byWidgetPredicate((w) => w is SizedBox && w.height == room),
+      findsOneWidget,
+    );
+    expect(
+      tester.getTopLeft(find.text('Partner')).dy,
+      greaterThan(tester.getTopLeft(find.byType(DayGarland)).dy + room),
+    );
+  });
+
+  testWidgets('a tap on the garland swings it and plays the day\'s moment, '
+      'every time', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final harness = wrap(
+      AsyncData([_conversation()]),
+      day: const ChatPatternChoice(
+        ChatPatternKey.valentines,
+        greeting: "Happy Valentine's",
+        windowId: 'valentines-2027',
+      ),
+    );
+    addTearDown(harness.container.dispose);
+    await tester.pumpWidget(harness.widget);
+    await tester.pumpAndSettle();
+    final layer = tester.state<DayEffectLayerState>(find.byType(DayEffectLayer));
+    expect(layer.playing, isNull);
+    final rect = tester.getRect(find.byType(DayGarland));
+    final piece = Offset(rect.center.dx, rect.top + 30);
+    for (var round = 0; round < 2; round++) {
+      await tester.tapAt(piece);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(layer.playing, DayEffect.gifts);
+      expect(tester.state<DayGarlandState>(find.byType(DayGarland)).moving, isTrue);
+      await tester.pumpAndSettle();
+      expect(layer.playing, isNull);
+    }
   });
 
   testWidgets('with reduce motion the cards are simply there', (tester) async {

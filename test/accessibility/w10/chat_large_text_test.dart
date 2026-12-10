@@ -130,7 +130,7 @@ void main() {
               await t.runAsync(
                 () => precacheImage(
                   const AssetImage(
-                    'assets/images/attune_chat_pattern.png',
+                    'assets/images/attune_chat_pattern_v2.png',
                   ),
                   t.element(find.byType(ChatScreen)),
                 ),
