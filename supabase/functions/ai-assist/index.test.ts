@@ -679,15 +679,15 @@ Deno.test({
         callGemini: neverCalledGemini(),
         searchMapbox: neverCalledMapbox(),
         serviceClient: serviceClient as never,
-        premiumAllows: (u, need) => {
-          asked.push(`${u}:${need}`);
+        premiumAllows: (u, need, feature) => {
+          asked.push(`${u}:${need}:${feature}`);
           return Promise.resolve(false);
         },
       },
     );
     assertEquals(response.status, 402);
     assertEquals(await response.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
-    assertEquals(asked, [`${USER_T6_A}:couples`]);
+    assertEquals(asked, [`${USER_T6_A}:couples:ask_attune`]);
     const usage = await serviceRoleQuery(
       `SELECT 1 FROM public.ai_assistant_usage WHERE relationship_id = $1`,
       [REL_T6],

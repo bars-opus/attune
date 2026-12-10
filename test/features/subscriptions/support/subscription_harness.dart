@@ -37,6 +37,7 @@ Map<String, dynamic> stateJson({
   bool upgradeOffer = false,
   String? relationshipId = relId,
   Map<String, dynamic>? mine,
+  List<Map<String, dynamic>> notes = const [],
 }) => {
   'enabled': enabled,
   'tier': tier,
@@ -49,7 +50,15 @@ Map<String, dynamic> stateJson({
   'upgrade_offer': upgradeOffer,
   'relationship_id': relationshipId,
   'mine': mine,
+  'notes': notes,
 };
+
+Map<String, dynamic> noteJson({
+  required String kind,
+  String? key,
+  String body = 'A note.',
+  String action = 'plans',
+}) => {'key': key ?? 'k:$kind', 'kind': kind, 'body': body, 'action': action};
 
 Map<String, dynamic> mineJson({
   String entitlement = 'couples',
@@ -114,6 +123,9 @@ class SubsHarness {
   Completer<void>? readGate;
   int fetches = 0;
   int refreshes = 0;
+  /// Keys sent to dismiss_plan_note; feature keys sent to note_my_trial_use.
+  final dismissed = <String>[];
+  final trialUses = <String>[];
   final log = <String>[];
 
   /// The store this test device buys from.
@@ -144,6 +156,17 @@ class SubsHarness {
           log.add('refresh');
           if (stateAfterRefresh != null) state = stateAfterRefresh!;
         },
+        dismissNote: (key) async {
+          dismissed.add(key);
+          state = {
+            ...state,
+            'notes': [
+              for (final n in (state['notes'] as List? ?? const []))
+                if ((n as Map)['key'] != key) n,
+            ],
+          };
+        },
+        noteTrialUse: (feature) async => trialUses.add(feature),
       ),
     ),
   ];

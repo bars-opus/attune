@@ -178,14 +178,14 @@ Deno.test("a thrown provider error still marks the usage provider_failed", async
 Deno.test("ai_together_premium_required: 402 before quota and model", async () => {
   const f = fakes();
   const asked: string[] = [];
-  const deps = { ...f.deps, premiumAllows: (u: string, need: string) => {
-    asked.push(`${u}:${need}`);
+  const deps = { ...f.deps, premiumAllows: (u: string, need: string, feature?: string) => {
+    asked.push(`${u}:${need}:${feature}`);
     return Promise.resolve(false);
   } };
   const res = await processTogetherAi(capture(), { client: f.client, user: f.user }, deps);
   assertEquals(res.status, 402);
   assertEquals(await res.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
-  assertEquals(asked, [`${USER}:couples`]);
+  assertEquals(asked, [`${USER}:couples:ai_ideas`]);
   assertEquals(f.calls.map((c) => c.name).includes("reserve_ai_assistant_quota"), false);
   assertEquals(f.models(), 0);
 });

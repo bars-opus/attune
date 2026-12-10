@@ -19,6 +19,7 @@ import 'manage_subscription.dart';
 import 'paywall_copy.dart';
 import 'paywall_sheet.dart';
 import 'subscription_providers.dart';
+import 'widgets/plan_note_card.dart';
 
 String _day(DateTime d) => MyDateFormat.toDate(d.toLocal());
 
@@ -41,6 +42,10 @@ SettingsConfig? planSetting(BuildContext context, WidgetRef ref) {
 }
 
 String planRowSubtitle(SubscriptionState s) {
+  // Phase 4: a note other than the free month's own stage (which the trial
+  // line below already says) leads with its first sentence.
+  final note = s.notes.isEmpty ? null : s.notes.first;
+  if (note != null && !note.kind.isTrialReminder) return note.firstSentence;
   final trialEnds = s.trialEndsAt;
   if (s.source == PlanSource.trial && trialEnds != null) {
     return 'Couples — free month until ${_day(trialEnds)}';
@@ -124,6 +129,14 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       final mine = state.mine;
       final trialEnds = state.trialEndsAt;
 
+      for (final note in state.notes) {
+        body.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: Spacing.md),
+            child: PlanNoteCard(key: ValueKey(note.key), note: note),
+          ),
+        );
+      }
       if (mine != null && (mine.billingIssue || mine.inGrace)) {
         line(
           "There's a problem with your payment. Your plan stays on while the store retries.",
@@ -175,14 +188,19 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           );
         }
       } else if (state.source == PlanSource.trial && trialEnds != null) {
-        line('Your free month runs until ${_day(trialEnds)}.');
-        actions.add(
-          FlowPrimaryButton(
-            label: 'See plans',
-            onPressed:
-                () => showPaywallSheet(context, topic: PaywallTopic.couples),
-          ),
-        );
+        // Phase 4 (review I3): at day 25 and on the last day the note above
+        // already says when the month ends, with its own See plans; one
+        // date, one button.
+        if (!state.notes.any((n) => n.kind.isTrialReminder)) {
+          line('Your free month runs until ${_day(trialEnds)}.');
+          actions.add(
+            FlowPrimaryButton(
+              label: 'See plans',
+              onPressed:
+                  () => showPaywallSheet(context, topic: PaywallTopic.couples),
+            ),
+          );
+        }
       } else {
         line("You're on the free plan.");
         // Not in a relationship: Solo is what they can use (final review).

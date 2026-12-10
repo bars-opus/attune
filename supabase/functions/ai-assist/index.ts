@@ -423,6 +423,7 @@ export async function processAssistRequest(
     { premiumAllows: deps.premiumAllows, premiumClient: deps.serviceClient },
     user.id,
     "couples",
+    "ask_attune",
   );
   if (locked) return locked;
 

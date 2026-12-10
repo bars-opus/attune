@@ -8,6 +8,7 @@ import 'package:attune/features/me/presentation/widgets/your_space_section.dart'
 import 'package:attune/features/onboarding/domain/home_state.dart';
 import 'package:attune/features/onboarding/presentation/providers/home_state_providers.dart';
 import 'package:attune/features/relationships/presentation/widgets/relationship_lifecycle_card.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/plan_note_card.dart';
 import 'package:flutter/material.dart';
 
 /// The Me home (Spec 1 §3.10): Tab 2 on Dating and Just for me. "Your
@@ -31,6 +32,8 @@ class MeHomeScreen extends StatelessWidget {
               const SizedBox(height: Spacing.md),
               if (home.link == LinkState.endedWindow)
                 const RelationshipLifecycleCard(),
+              // Subscriptions phase 4 (§6): a Couples cover that ended.
+              const PlanNotesSlot(),
               if (home.path == AppPath.dating) DatingSlot(home: home),
               const FirstActionCard(),
               YourSpaceSection(

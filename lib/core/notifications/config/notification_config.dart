@@ -135,6 +135,12 @@ NotificationConfig buildNanoEmbryoNotificationConfig() {
           GoRouter.of(context).go(RouteNames.weeklyCheckin);
           return;
 
+        // Subscriptions phase 4 (design §7): the free month's reminders
+        // open the Plan screen, where the same note is.
+        case 'trial_reminder':
+          GoRouter.of(context).push(RouteNames.planSettings);
+          return;
+
         // Spec 1 W3c (§3.10 J3, §3.11): Me (Tab 2), then the journal.
         case 'journal_reminder':
           final router = GoRouter.of(context);

@@ -109,6 +109,7 @@ export async function processTogetherAi(
     { premiumAllows: deps.premiumAllows },
     userScoped.user.id,
     "couples",
+    "ai_ideas",
   );
   if (locked) return locked;
 

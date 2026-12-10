@@ -24,7 +24,7 @@
 // is on a reject list, and no branch receives the parsed body's
 // identity fields -- see ACTOR_NAMING_FIELDS and its test.
 
-import { premiumDenied, type PremiumDeps } from "../_shared/premium_gate.ts";
+import { premiumDenied, type PremiumDeps, type TrialFeature } from "../_shared/premium_gate.ts";
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { isOrdinaryTextRow } from "../_shared/ai_context_loader.ts";
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
@@ -539,7 +539,8 @@ export interface BranchContext {
   readonly callGemini: typeof callGeminiJson;
   readonly searchMapbox: typeof searchMapboxCategory;
   /// Subscriptions phase 3: null when the actor may start a session.
-  readonly premiumDenied: () => Promise<Response | null>;
+  /// [feature] names the start for the free month's reminders.
+  readonly premiumDenied: (feature: TrialFeature) => Promise<Response | null>;
 }
 
 // ---------------------------------------------------------------------------
@@ -761,7 +762,10 @@ async function handlePrepare(branch: BranchContext): Promise<Response> {
 
   // Subscriptions phase 3: starting a session needs Couples. Only here:
   // every other command continues a session already started (§4.4).
-  const locked = await branch.premiumDenied();
+  // A private session is the creator's own: never named to the partner.
+  const locked = await branch.premiumDenied(
+    request.visibility === "shared" ? "ai_sessions" : "ai_sessions_private",
+  );
   if (locked) return locked;
 
   const conflict = await detectPrepareKeyConflict(
@@ -3977,11 +3981,12 @@ export async function processSessionCommand(
     now: deps.now ?? new Date(),
     callGemini: deps.callGemini ?? callGeminiJson,
     searchMapbox: deps.searchMapbox ?? searchMapboxCategory,
-    premiumDenied: () =>
+    premiumDenied: (feature) =>
       premiumDenied(
         { premiumAllows: deps.premiumAllows, premiumClient: deps.serviceClient },
         actorId,
         "couples",
+        feature,
       ),
   };
 

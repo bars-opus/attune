@@ -124,6 +124,23 @@ void main() {
       expect(find.byType(CheckinBanner, skipOffstage: false), findsOneWidget);
     });
 
+    testWidgets('pulse_history_trial_noted: the free month notes Pulse history once', (
+      t,
+    ) async {
+      final h = SubsHarness(state: stateJson(tier: 'couples', source: 'trial'));
+      await pump(t, h);
+      await t.pump();
+      expect(find.byType(TrendChart, skipOffstage: false), findsOneWidget);
+      expect(h.trialUses, ['pulse_history']);
+    });
+
+    testWidgets('pulse_history_paid_not_noted', (t) async {
+      final h = _couples();
+      await pump(t, h);
+      await t.pump();
+      expect(h.trialUses, isEmpty);
+    });
+
     testWidgets('with Couples the history shows', (t) async {
       await pump(t, _couples());
       expect(find.byType(TrendChart, skipOffstage: false), findsOneWidget);

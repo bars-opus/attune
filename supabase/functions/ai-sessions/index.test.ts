@@ -1101,7 +1101,14 @@ Deno.test({
     await resetFixtures();
     await grantDualConsent();
     await enableCapabilities("ai_sessions_private_enabled");
-    const deps = { ...(await makeDeps()), premiumAllows: () => Promise.resolve(false) };
+    const asked: string[] = [];
+    const deps = {
+      ...(await makeDeps()),
+      premiumAllows: (_u: string, _need: string, feature?: string) => {
+        asked.push(`${feature}`);
+        return Promise.resolve(false);
+      },
+    };
     const response = await processSessionCommand(
       makeReq({
         command: "prepare",
@@ -1116,6 +1123,8 @@ Deno.test({
     );
     assertEquals(response.status, 402);
     assertEquals(await response.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
+    // A private session is the creator's own use: never named to the partner.
+    assertEquals(asked, ["ai_sessions_private"]);
     const count = await serviceRoleQuery(
       `SELECT count(*)::int AS n FROM public.ai_sessions WHERE relationship_id = $1`,
       [REL_C1],

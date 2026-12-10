@@ -86,6 +86,14 @@ void main() {
     );
   });
 
+  testWidgets('insights_trial_noted: the free month notes insights once', (t) async {
+    final repo = _Repo();
+    final h = SubsHarness(state: stateJson(tier: 'couples', source: 'trial'));
+    await t.pumpWidget(_app(h, repo, [_new, _seen]));
+    await t.pumpAndSettle();
+    expect(h.trialUses, ['insights']);
+  });
+
   testWidgets('with Couples: all shown and new ones marked seen', (t) async {
     final repo = _Repo();
     await t.pumpWidget(

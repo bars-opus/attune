@@ -106,6 +106,37 @@ class PlansDocs implements DocumentationModule {
         ),
       ],
     ),
+    ManualSection(
+      id: 'plans_notes',
+      title: 'Reminders and notes',
+      subtitle: 'Quiet, and only about your plan',
+      icon: Icons.notifications_none_outlined,
+      category: 'Plans',
+      order: 3,
+      contents: [
+        ManualContent(
+          id: 'plans_reminders',
+          title: 'Your free month',
+          numberPrefix: '1',
+          content:
+              'You get two reminders about your free month: one a few days before it ends and one on its last day, as a notification and a note in Settings > Plan. They say what you have been using, only by name. Things only you opened, like Ask Attune or Pulse history, are never named to your partner. Nothing changes on its own when the month ends.',
+        ),
+        ManualContent(
+          id: 'plans_relationship_ends',
+          title: 'If your relationship ends',
+          numberPrefix: '2',
+          content:
+              "If your relationship ends while a Couples plan covers you, the shared extras stop for you and your partner, and everything you made stays. If it was your partner's plan, a note in Settings > Plan explains it, and Solo is there if you'd like your own extras. If it was your plan, it keeps your own extras on until it ends, and you can switch to Solo or cancel in your store settings.",
+        ),
+        ManualContent(
+          id: 'plans_lapsed',
+          title: 'If your plan ends',
+          numberPrefix: '3',
+          content:
+              'If your own plan ends or a payment problem stops it, Settings > Plan says what ended and when. There are no pop-ups about it.',
+        ),
+      ],
+    ),
   ];
 
   @override

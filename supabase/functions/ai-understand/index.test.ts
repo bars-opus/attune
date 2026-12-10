@@ -565,17 +565,22 @@ Deno.test({
     await grantDualConsent();
     const client = await makeRlsClientForUser(USER_T7_A);
     const serviceClient = await makeServiceRoleClient();
+    const asked: string[] = [];
     const response = await processUnderstandRequest(
       makeReq(validBody()),
       { client: client as never, user: { id: USER_T7_A } },
       {
         callGemini: neverCalledGemini(),
         serviceClient: serviceClient as never,
-        premiumAllows: () => Promise.resolve(false),
+        premiumAllows: (_u, _need, feature) => {
+          asked.push(`${feature}`);
+          return Promise.resolve(false);
+        },
       },
     );
     assertEquals(response.status, 402);
     assertEquals(await response.json(), { error: true, code: "PREMIUM_REQUIRED", need: "couples" });
+    assertEquals(asked, ["ask_attune"]);
     const usage = await serviceRoleQuery(
       `SELECT 1 FROM public.ai_assistant_usage WHERE relationship_id = $1`,
       [REL_T7],

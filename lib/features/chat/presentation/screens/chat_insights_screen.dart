@@ -8,6 +8,7 @@ import 'package:attune/features/chat/presentation/providers/chat_experience_prov
 import 'package:flutter/material.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/trial_use_noter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ChatInsightsScreen extends StatelessWidget {
@@ -172,8 +173,15 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
                 sliver: SliverList.separated(
                   itemCount: insights.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  // Phase 4: insights shown during the free month are
+                  // named in its reminders (to this person only).
                   itemBuilder: (context, index) =>
-                      _insightCard(context, insights[index]),
+                      index == 0
+                          ? TrialUseNoter(
+                            feature: TrialFeature.insights,
+                            child: _insightCard(context, insights[index]),
+                          )
+                          : _insightCard(context, insights[index]),
                 ),
               ),
             ];

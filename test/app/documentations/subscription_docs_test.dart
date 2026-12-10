@@ -93,4 +93,24 @@ void main() {
     expect(_all(c, 'pulse'), contains('Your weeks'));
     expect(_all(c, 'reflectionJournal'), contains('Solo'));
   });
+
+  testWidgets('plans_reminders_and_endings: the free month reminders and '
+      'what happens when a plan or a relationship ends', (tester) async {
+    final c = await _context(tester, const {_flag});
+    final ids = _contents(c, 'plans').map((x) => x.id).toList();
+    expect(ids, containsAll(['plans_reminders', 'plans_relationship_ends']));
+    final text = _all(c, 'plans');
+    for (final words in [
+      'two reminders',
+      'only by name',
+      'never named to your partner',
+      'relationship ends',
+      'Solo',
+    ]) {
+      expect(text, contains(words), reason: words);
+    }
+    for (final banned in ['hurry', 'last chance', "don't miss", 'days left']) {
+      expect(text.toLowerCase(), isNot(contains(banned)), reason: banned);
+    }
+  });
 }

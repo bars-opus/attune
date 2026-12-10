@@ -23,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:attune/features/pulse/presentation/screens/my_pulse_history_screen.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
+import 'package:attune/features/subscriptions/presentation/widgets/trial_use_noter.dart';
 
 class PulseScreen extends ConsumerStatefulWidget {
   const PulseScreen({super.key});
@@ -358,8 +359,10 @@ class _PulseScreenState extends ConsumerState<PulseScreen>
                                 else
                                   historyAsync.when(
                                     data:
-                                        (history) =>
-                                            TrendChart(history: history),
+                                        (history) => TrialUseNoter(
+                                          feature: TrialFeature.pulseHistory,
+                                          child: TrendChart(history: history),
+                                        ),
                                     loading: () => const SizedBox.shrink(),
                                     error: (_, __) => const SizedBox.shrink(),
                                   ),
