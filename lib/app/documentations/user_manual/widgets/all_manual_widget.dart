@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'dart:math' as math;
 
@@ -152,7 +153,7 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
           padding: EdgeInsets.only(bottom: Spacing.sm),
           child: SearchFormField(
             controller: _search,
-            hintText: 'Search the guides',
+            hintText: AppLocalizations.of(context)!.manual_searchHint,
             onChanged: (v) => setState(() => _query = v),
             onClearPressed: () => setState(() => _query = ''),
           ),
@@ -163,7 +164,7 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                   child: Padding(
                     padding: Spacing.allLg,
                     child: Text(
-                      'No guides match "$_query".',
+                      AppLocalizations.of(context)!.manual_noMatch(_query),
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
                     ),
@@ -196,7 +197,7 @@ class _DocumentationListState extends ConsumerState<DocumentationList> {
                         key: ValueKey(groups[gi]),
                         open: searching || _open.contains(groups[gi]),
                         header: (progress) => _GroupHeader(
-                          title: groups[gi].title,
+                          title: groups[gi].title(AppLocalizations.of(context)!),
                           count: byGroup[groups[gi]]!.length,
                           progress: progress,
                           onTap: searching

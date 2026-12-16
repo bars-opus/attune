@@ -1,27 +1,34 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 // The guides' sections (owner 2026-11-26): the manual is listed by what
 // people want to do, not as one long list. Every registered guide belongs to
 // exactly one section (guarded by documentation_groups_test.dart), so a new
 // guide only needs a line here to land in the right place.
 //
-// English only for now, like the guides list's other new labels.
 
 /// A section of the guides, in display order.
 // Headings name what the reader wants, in the same words as Welcome's paths
 // where they overlap (owner 2026-11-28, the intent wording): "Meeting
 // someone" and "Just for you" are the Read more titles.
 enum DocumentationGroup {
-  startHere('Getting started with Attune'),
-  talking('Talking to each other as couples'),
-  understanding('Understanding each other as couples'),
-  together('Doing things together'),
-  dating('Meeting someone'),
-  healing('Just for you (Healing)'),
-  relationship('Your relationship journey');
-
-  const DocumentationGroup(this.title);
+  startHere,
+  talking,
+  understanding,
+  together,
+  dating,
+  healing,
+  relationship;
 
   /// The section's heading.
-  final String title;
+  String title(AppLocalizations l) => switch (this) {
+    startHere => l.manual_groupStartHere,
+    talking => l.manual_groupTalking,
+    understanding => l.manual_groupUnderstanding,
+    together => l.manual_groupTogether,
+    dating => l.manual_groupDating,
+    healing => l.manual_groupHealing,
+    relationship => l.manual_groupRelationship,
+  };
 }
 
 /// Each guide's section, by its DocumentationModule.id.

@@ -1,11 +1,12 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
 class LegalDocumentationModalSheet extends StatelessWidget {
   final DocumentationItem document;
   final VoidCallback? onAgree;
   final VoidCallback? onDecline;
-  final String agreeButtonText;
-  final String declineButtonText;
+  final String? agreeButtonText;
+  final String? declineButtonText;
   final bool showButtons;
 
   const LegalDocumentationModalSheet({
@@ -13,8 +14,8 @@ class LegalDocumentationModalSheet extends StatelessWidget {
     required this.document,
     this.onAgree,
     this.onDecline,
-    this.agreeButtonText = 'I Agree',
-    this.declineButtonText = 'Decline',
+    this.agreeButtonText,
+    this.declineButtonText,
     this.showButtons = true,
   });
 
@@ -59,7 +60,7 @@ class LegalDocumentationModalSheet extends StatelessWidget {
               ),
             ),
           Text(
-            'Read More',
+            AppLocalizations.of(context)!.manual_legalReadMore,
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.primary,
               fontWeight: FontWeight.w600,
@@ -73,7 +74,7 @@ class LegalDocumentationModalSheet extends StatelessWidget {
                 if (onAgree != null)
                   AppButton(
                     elevation: 0,
-                    label: agreeButtonText,
+                    label: agreeButtonText ?? AppLocalizations.of(context)!.manual_legalAgree,
                     onPressed: onAgree,
                     textColor: colorScheme.surface,
                     size: ButtonSize.small,
@@ -85,7 +86,7 @@ class LegalDocumentationModalSheet extends StatelessWidget {
                 if (onDecline != null)
                   AppButton(
                     height: 40.h,
-                    label: declineButtonText,
+                    label: declineButtonText ?? AppLocalizations.of(context)!.manual_legalDecline,
                     onPressed:
                         onDecline ??
                         () {

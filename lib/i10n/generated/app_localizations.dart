@@ -11742,6 +11742,11022 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// User manual: the title of the entry 'aboutAttune' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'About Attune'**
+  String get manual_aboutAttuneTitle;
+
+  /// User manual: the subtitle of the entry 'aboutAttune' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why we built this, and what we\'ll never do'**
+  String get manual_aboutAttuneSubtitle;
+
+  /// User manual: the title of the entry 'aboutTheBet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The idea behind Attune'**
+  String get manual_aboutTheBetTitle;
+
+  /// User manual: the subtitle of the entry 'aboutTheBet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own conversation, turned into honest insight'**
+  String get manual_aboutTheBetSubtitle;
+
+  /// User manual: the title of the entry 'aboutPatternBlindness' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Most people repeat the same patterns, not because they\'re broken'**
+  String get manual_aboutPatternBlindnessTitle;
+
+  /// User manual: the content of the entry 'aboutPatternBlindness' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody gets objective insight into their own relationship. Memory holds onto the worst moments, not the times things were repaired well. Advice is generic — it\'s never actually about you. And real support is often expensive, hard to find, or something people feel they can\'t admit to needing.'**
+  String get manual_aboutPatternBlindnessContent;
+
+  /// User manual: the title of the entry 'aboutTheBetItself' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Our bet'**
+  String get manual_aboutTheBetItselfTitle;
+
+  /// User manual: the content of the entry 'aboutTheBetItself' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The raw material for real self-knowledge already exists — it\'s the conversation you and your partner already have. Attune reads it quietly, never interrupting or judging, and over time surfaces what no friend or quiz ever could: your own patterns, in your own words.'**
+  String get manual_aboutTheBetItselfContent;
+
+  /// User manual: the title of the entry 'aboutBeyondCouples' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn\'t end when a relationship does'**
+  String get manual_aboutBeyondCouplesTitle;
+
+  /// User manual: the subtitle of the entry 'aboutBeyondCouples' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'For singles, healing, and starting again'**
+  String get manual_aboutBeyondCouplesSubtitle;
+
+  /// User manual: the title of the entry 'aboutLifecycle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A companion through the whole arc'**
+  String get manual_aboutLifecycleTitle;
+
+  /// User manual: the content of the entry 'aboutLifecycle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationships end — so Attune doesn\'t stop there. A private healing journey helps you make sense of an ending, on your own timeline. And when you\'re genuinely ready (never rushed, never based on loneliness), Dating Mode can introduce you to a few people, based on what you both say you want — not a photo, not a swipe.'**
+  String get manual_aboutLifecycleContent;
+
+  /// User manual: the content of the entry 'aboutHelpScarce' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune is not therapy, and never claims to be. But where real support is genuinely hard to reach, honest, carefully reviewed insight can still make a real difference.'**
+  String get manual_aboutHelpScarceContent;
+
+  /// User manual: the title of the entry 'aboutNeverDo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Attune will never do'**
+  String get manual_aboutNeverDoTitle;
+
+  /// User manual: the subtitle of the entry 'aboutNeverDo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'These aren\'t promises we can quietly walk back'**
+  String get manual_aboutNeverDoSubtitle;
+
+  /// User manual: the bullet1 of the entry 'aboutNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No streaks, badges, or leaderboards — ever, under any name.'**
+  String get manual_aboutNeverListBullet1;
+
+  /// User manual: the bullet2 of the entry 'aboutNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No engagement-driven notifications designed to pull you back in.'**
+  String get manual_aboutNeverListBullet2;
+
+  /// User manual: the bullet3 of the entry 'aboutNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No scorecard that ranks you against your partner.'**
+  String get manual_aboutNeverListBullet3;
+
+  /// User manual: the bullet4 of the entry 'aboutNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No swipe mechanics, \"they liked you\" queues, or dating urgency tactics.'**
+  String get manual_aboutNeverListBullet4;
+
+  /// User manual: the bullet5 of the entry 'aboutNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No selling your data, and never training AI models on your private conversations.'**
+  String get manual_aboutNeverListBullet5;
+
+  /// User manual: the bullet6 of the entry 'aboutNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No telling you what to decide about your own relationship — ever.'**
+  String get manual_aboutNeverListBullet6;
+
+  /// User manual: the content of the entry 'aboutArchitectureNotMarketing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules aren\'t just policy — many of them are built directly into how the app is engineered, so they can\'t quietly change later just because it might be more profitable to do so.'**
+  String get manual_aboutArchitectureNotMarketingContent;
+
+  /// User manual: the title of the entry 'aboutSoul' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The one thing to remember'**
+  String get manual_aboutSoulTitle;
+
+  /// User manual: the content of the entry 'aboutSoulLine' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune is designed to be worth returning to — not designed to make leaving feel painful.'**
+  String get manual_aboutSoulLineContent;
+
+  /// User manual: the question of the entry 'faqAboutTherapy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Attune a replacement for therapy?'**
+  String get manual_faqAboutTherapyQuestion;
+
+  /// User manual: the answer of the entry 'faqAboutTherapy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Attune is not therapy, treatment, or a clinical service, and it never claims to be. It\'s a tool for self-knowledge and reflection — where real professional support is what you need, we\'ll always point you toward it rather than pretend to replace it.'**
+  String get manual_faqAboutTherapyAnswer;
+
+  /// User manual: the question of the entry 'faqAboutDataSold' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my data ever sold or used to train AI models?'**
+  String get manual_faqAboutDataSoldQuestion;
+
+  /// User manual: the answer of the entry 'faqAboutDataSold' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. This is a permanent rule, not a policy that could change — your private conversations are never sold and never used to train AI models.'**
+  String get manual_faqAboutDataSoldAnswer;
+
+  /// User manual: the question of the entry 'faqAboutGamification' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why doesn\'t Attune have streaks or badges like other apps?'**
+  String get manual_faqAboutGamificationQuestion;
+
+  /// User manual: the answer of the entry 'faqAboutGamification' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a deliberate choice, not an oversight. Attune is built to be worth returning to on its own merits — never to make you feel guilty or anxious about missing a day.'**
+  String get manual_faqAboutGamificationAnswer;
+
+  /// User manual: the question of the entry 'faqAboutTellDecide' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will Attune ever tell me what to do about my relationship?'**
+  String get manual_faqAboutTellDecideQuestion;
+
+  /// User manual: the answer of the entry 'faqAboutTellDecide' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Attune can share honest, sourced observations, but it never tells you whether to stay, leave, or what to decide about your own relationship. That\'s always yours to decide.'**
+  String get manual_faqAboutTellDecideAnswer;
+
+  /// User manual: the question of the entry 'faqAboutDeleteAccount' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to my data if I delete my account?'**
+  String get manual_faqAboutDeleteAccountQuestion;
+
+  /// User manual: the answer of the entry 'faqAboutDeleteAccount' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, messages, photos, quiz answers, journal, Healing and insights are deleted, and your photos are removed from storage. If you are in a shared space, it ends without notifying your partner; your messages, photos and game answers are removed from it. Shared history such as Pulse stays with the space until it is deleted, 12 months after it closes. Safety records are kept in anonymised form only, as the law requires.'**
+  String get manual_faqAboutDeleteAccountAnswer;
+
+  /// User manual: the question of the entry 'faqAboutDownloadData' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I download my data?'**
+  String get manual_faqAboutDownloadDataQuestion;
+
+  /// User manual: the answer of the entry 'faqAboutDownloadData' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, at any time: Settings → Download my data. You get a file with your messages and the photos you shared, plans, calendar, your stories, check-ins, journal and quiz answers. After a shared space ends you can still download it for up to 30 days. It includes the insights and readouts Attune showed you, but never anything about safety, never your partner\'s private items, and never the behind-the-scenes analysis of your chats. A large download comes in a few parts. It is kept for 7 days.'**
+  String get manual_faqAboutDownloadDataAnswer;
+
+  /// User manual: the title of the entry 'aboutUs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get manual_aboutUsTitle;
+
+  /// User manual: the subtitle of the entry 'aboutUs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A few shared answers about your relationship'**
+  String get manual_aboutUsSubtitle;
+
+  /// User manual: the title of the entry 'aboutUsWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What About us is'**
+  String get manual_aboutUsWhatTitle;
+
+  /// User manual: the subtitle of the entry 'aboutUsWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Short questions, every one skippable'**
+  String get manual_aboutUsWhatSubtitle;
+
+  /// User manual: the title of the entry 'aboutUsQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The questions'**
+  String get manual_aboutUsQuestionsTitle;
+
+  /// User manual: the bullet1 of the entry 'aboutUsQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your relationship: dating, engaged, married, or in your own words.'**
+  String get manual_aboutUsQuestionsBullet1;
+
+  /// User manual: the bullet2 of the entry 'aboutUsQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you got together, as a month and year, a full date, or just the year.'**
+  String get manual_aboutUsQuestionsBullet2;
+
+  /// User manual: the bullet3 of the entry 'aboutUsQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are married, the year of your ceremony (up to two).'**
+  String get manual_aboutUsQuestionsBullet3;
+
+  /// User manual: the bullet4 of the entry 'aboutUsQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How you live, and whether there are children in your life together.'**
+  String get manual_aboutUsQuestionsBullet4;
+
+  /// User manual: the bullet5 of the entry 'aboutUsQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether to remember your anniversary.'**
+  String get manual_aboutUsQuestionsBullet5;
+
+  /// User manual: the content of the entry 'aboutUsNeverScored' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Either of you can change these. It\'s never used to score or type you.'**
+  String get manual_aboutUsNeverScoredContent;
+
+  /// User manual: the title of the entry 'aboutUsWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to find it'**
+  String get manual_aboutUsWhereTitle;
+
+  /// User manual: the subtitle of the entry 'aboutUsWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Before and after your partner joins'**
+  String get manual_aboutUsWhereSubtitle;
+
+  /// User manual: the title of the entry 'aboutUsBefore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'While your invite is waiting'**
+  String get manual_aboutUsBeforeTitle;
+
+  /// User manual: the content of the entry 'aboutUsBefore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are a draft only you can see. When your partner joins, your answers become your shared About us.'**
+  String get manual_aboutUsBeforeContent;
+
+  /// User manual: the title of the entry 'aboutUsAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After your partner joins'**
+  String get manual_aboutUsAfterTitle;
+
+  /// User manual: the content of the entry 'aboutUsAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings, open Your relationship, then About us. Under each answer you can see who changed it last, and when.'**
+  String get manual_aboutUsAfterContent;
+
+  /// User manual: the title of the entry 'aboutUsAnniversary' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your anniversary'**
+  String get manual_aboutUsAnniversaryTitle;
+
+  /// User manual: the content of the entry 'aboutUsAnniversary' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you choose a date to remember, Together keeps one yearly reminder for it. Change or turn it off in About us.'**
+  String get manual_aboutUsAnniversaryContent;
+
+  /// User manual: the question of the entry 'faqAboutUsTold' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my partner get a notification when I change About us?'**
+  String get manual_faqAboutUsToldQuestion;
+
+  /// User manual: the answer of the entry 'faqAboutUsTold' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. There is no notification and no feed. Your partner sees the change, with your name, next time your partner opens About us.'**
+  String get manual_faqAboutUsToldAnswer;
+
+  /// User manual: the title of the entry 'appreciation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I noticed…\" and your jar'**
+  String get manual_appreciationTitle;
+
+  /// User manual: the subtitle of the entry 'appreciation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Small, specific thanks — and a private place to keep the ones you receive'**
+  String get manual_appreciationSubtitle;
+
+  /// User manual: the title of the entry 'appreciationNote' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending a note'**
+  String get manual_appreciationNoteTitle;
+
+  /// User manual: the subtitle of the entry 'appreciationNote' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Specific beats sweeping'**
+  String get manual_appreciationNoteSubtitle;
+
+  /// User manual: the title of the entry 'appreciationWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to find it'**
+  String get manual_appreciationWhereTitle;
+
+  /// User manual: the content of the entry 'appreciationWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chat, tap the heart at the top to open Quick actions and choose \"I noticed…\". You can also tap + in Planning → Calendar and choose \"I noticed…\".'**
+  String get manual_appreciationWhereContent;
+
+  /// User manual: the title of the entry 'appreciationForm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You write the middle'**
+  String get manual_appreciationFormTitle;
+
+  /// User manual: the content of the entry 'appreciationForm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The note reads \"I noticed you … . Thank you.\" — you fill in what you noticed, like \"remembered Mum\'s appointment\". It arrives in your chat as an ordinary message with a small leaf.'**
+  String get manual_appreciationFormContent;
+
+  /// User manual: the title of the entry 'appreciationThankful' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Another way to say it'**
+  String get manual_appreciationThankfulTitle;
+
+  /// User manual: the content of the entry 'appreciationThankful' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you prefer, turn on \"Thankful for you\" phrasing in Settings. Then you can also choose \"Thankful for you because … .\" This setting stays on your phone.'**
+  String get manual_appreciationThankfulContent;
+
+  /// User manual: the content of the entry 'appreciationTip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Name one small, real thing. \"You made the morning easy\" lands far better than \"You\'re the best\".'**
+  String get manual_appreciationTipContent;
+
+  /// User manual: the title of the entry 'appreciationJar' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appreciation jar'**
+  String get manual_appreciationJarTitle;
+
+  /// User manual: the subtitle of the entry 'appreciationJar' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes you chose to keep'**
+  String get manual_appreciationJarSubtitle;
+
+  /// User manual: the title of the entry 'appreciationJarSave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the ones that matter'**
+  String get manual_appreciationJarSaveTitle;
+
+  /// User manual: the content of the entry 'appreciationJarSave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a note you received and choose \"Save to my jar\". Open \"Your appreciation jar\" on the Conversations home to read them again. You can remove any note from your jar.'**
+  String get manual_appreciationJarSaveContent;
+
+  /// User manual: the content of the entry 'appreciationJarPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your jar is yours alone. Your partner never sees what you kept, and nothing counts how many notes either of you sent or saved.'**
+  String get manual_appreciationJarPrivateContent;
+
+  /// User manual: the title of the entry 'appreciationNever' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What never happens'**
+  String get manual_appreciationNeverTitle;
+
+  /// User manual: the subtitle of the entry 'appreciationNever' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No quotas, no reminders'**
+  String get manual_appreciationNeverSubtitle;
+
+  /// User manual: the bullet1 of the entry 'appreciationNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No streaks, counts or \"you haven\'t thanked them\" reminders.'**
+  String get manual_appreciationNeverListBullet1;
+
+  /// User manual: the bullet2 of the entry 'appreciationNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes are never read by Attune\'s AI and never affect Pulse.'**
+  String get manual_appreciationNeverListBullet2;
+
+  /// User manual: the bullet3 of the entry 'appreciationNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A note can\'t be edited after sending, so it always says what you meant. You can delete it like any message.'**
+  String get manual_appreciationNeverListBullet3;
+
+  /// User manual: the question of the entry 'faqAppreciationSaved' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my partner told when I save their note?'**
+  String get manual_faqAppreciationSavedQuestion;
+
+  /// User manual: the answer of the entry 'faqAppreciationSaved' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Saving to your jar is private. Nothing on their side changes.'**
+  String get manual_faqAppreciationSavedAnswer;
+
+  /// User manual: the question of the entry 'faqAppreciationEnded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to my jar if our relationship ends?'**
+  String get manual_faqAppreciationEndedQuestion;
+
+  /// User manual: the answer of the entry 'faqAppreciationEnded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can read your jar while your chat is still readable. Download my data includes the notes you kept.'**
+  String get manual_faqAppreciationEndedAnswer;
+
+  /// User manual: the title of the entry 'attachmentStyleQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment Style Quiz'**
+  String get manual_attachmentStyleQuizTitle;
+
+  /// User manual: the subtitle of the entry 'attachmentStyleQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A snapshot of how you tend to show up in relationships'**
+  String get manual_attachmentStyleQuizSubtitle;
+
+  /// User manual: the title of the entry 'attachWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_attachWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'attachWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A spectrum, not a fixed label'**
+  String get manual_attachWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'attachIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooted in real research'**
+  String get manual_attachIntroTitle;
+
+  /// User manual: the content of the entry 'attachIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'25 questions, about 5 minutes, exploring two dimensions psychologists use to understand how people connect: how much you worry about a partner\'s availability, and how comfortable you are with closeness and depending on others.'**
+  String get manual_attachIntroContent;
+
+  /// User manual: the content of the entry 'attachNotFixed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result is a snapshot of how you tend to show up right now — never presented as a permanent identity. Attachment tendencies genuinely shift with time, growth, and experience, and you can retake this quiz any time to see how things have changed.'**
+  String get manual_attachNotFixedContent;
+
+  /// User manual: the title of the entry 'attachResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result'**
+  String get manual_attachResultTitle;
+
+  /// User manual: the subtitle of the entry 'attachResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm language, real spectrum data'**
+  String get manual_attachResultSubtitle;
+
+  /// User manual: the title of the entry 'attachResultShows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ll see'**
+  String get manual_attachResultShowsTitle;
+
+  /// User manual: the content of the entry 'attachResultShows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result includes a named type (like \"Secure\" or \"Anxious-secure\") with a warm, plain-language description, plus the actual spectrum breakdown behind it — not just a label with nothing underneath.'**
+  String get manual_attachResultShowsContent;
+
+  /// User manual: the content of the entry 'attachNoBadWords' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result never uses words like \"disorder,\" \"broken,\" or \"toxic\" — even the more challenging patterns are described with genuine warmth and framed as something you can work with, not something wrong with you.'**
+  String get manual_attachNoBadWordsContent;
+
+  /// User manual: the title of the entry 'attachPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and sharing'**
+  String get manual_attachPrivacyTitle;
+
+  /// User manual: the subtitle of the entry 'attachPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours until you choose otherwise'**
+  String get manual_attachPrivacySubtitle;
+
+  /// User manual: the title of the entry 'attachPrivateDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by default'**
+  String get manual_attachPrivateDefaultTitle;
+
+  /// User manual: the content of the entry 'attachPrivateDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result is private and stays that way unless you explicitly choose to share it with your partner. Nothing is shared automatically, ever.'**
+  String get manual_attachPrivateDefaultContent;
+
+  /// User manual: the question of the entry 'faqAttachPermanent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my attachment style permanent?'**
+  String get manual_faqAttachPermanentQuestion;
+
+  /// User manual: the answer of the entry 'faqAttachPermanent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — it\'s presented as how you tend to show up right now, not a fixed identity. Attachment tendencies can and do shift with growth, therapy, and life experience.'**
+  String get manual_faqAttachPermanentAnswer;
+
+  /// User manual: the question of the entry 'faqAttachPartnerSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see my result without my permission?'**
+  String get manual_faqAttachPartnerSeesQuestion;
+
+  /// User manual: the answer of the entry 'faqAttachPartnerSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — your result is private by default. It\'s only ever visible to your partner if you explicitly choose to share it.'**
+  String get manual_faqAttachPartnerSeesAnswer;
+
+  /// User manual: the question of the entry 'faqAttachRetake' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I retake the quiz?'**
+  String get manual_faqAttachRetakeQuestion;
+
+  /// User manual: the answer of the entry 'faqAttachRetake' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, any time. Your new result replaces the old one, and past results are kept so you can track how you\'ve changed over time.'**
+  String get manual_faqAttachRetakeAnswer;
+
+  /// User manual: the question of the entry 'faqAttachDiagnosis' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this a clinical diagnosis?'**
+  String get manual_faqAttachDiagnosisQuestion;
+
+  /// User manual: the answer of the entry 'faqAttachDiagnosis' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. This is a self-reflection tool based on established attachment research, not a clinical assessment or diagnosis of any kind.'**
+  String get manual_faqAttachDiagnosisAnswer;
+
+  /// User manual: the title of the entry 'chat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get manual_chatTitle;
+
+  /// User manual: the subtitle of the entry 'chat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private space to talk with your partner'**
+  String get manual_chatSubtitle;
+
+  /// User manual: the title of the entry 'chatWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Chat is'**
+  String get manual_chatWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'chatWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A private conversation, just the two of you'**
+  String get manual_chatWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'chatPurpose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Built for the two of you'**
+  String get manual_chatPurposeTitle;
+
+  /// User manual: the content of the entry 'chatPurpose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is where you and your partner talk, day to day. It works like messaging apps you already know — send a message, see when it\'s delivered, see when it\'s read.'**
+  String get manual_chatPurposeContent;
+
+  /// User manual: the title of the entry 'chatNotPublic' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s not a public or group space'**
+  String get manual_chatNotPublicTitle;
+
+  /// User manual: the content of the entry 'chatNotPublic' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is only ever between you and your one active partner. There\'s no group chat, no strangers, no public feed here — that lives in other parts of the app, like Opinions.'**
+  String get manual_chatNotPublicContent;
+
+  /// User manual: the content of the entry 'chatEncryptionNote' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is not end-to-end encrypted the way some messaging apps are. Attune\'s servers can access message content because that access is what lets features like the monthly readout, Pulse, and pattern insights work — always with your explicit awareness, never hidden. You can read exactly what Attune does and doesn\'t do with your messages in Settings → Privacy.'**
+  String get manual_chatEncryptionNoteContent;
+
+  /// User manual: the title of the entry 'chatSending' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending messages'**
+  String get manual_chatSendingTitle;
+
+  /// User manual: the subtitle of the entry 'chatSending' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What the ticks and statuses mean'**
+  String get manual_chatSendingSubtitle;
+
+  /// User manual: the title of the entry 'chatStatuses' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Message statuses'**
+  String get manual_chatStatusesTitle;
+
+  /// User manual: the content of the entry 'chatStatuses' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every message you send moves through a few stages:'**
+  String get manual_chatStatusesContent;
+
+  /// User manual: the bullet1 of the entry 'chatStatuses' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Sending:** Your message is on its way — this can happen instantly, or take a moment if you\'re on a weak connection.'**
+  String get manual_chatStatusesBullet1;
+
+  /// User manual: the bullet2 of the entry 'chatStatuses' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Sent:** It\'s reached Attune\'s servers.'**
+  String get manual_chatStatusesBullet2;
+
+  /// User manual: the bullet3 of the entry 'chatStatuses' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Delivered:** It\'s reached your partner\'s device.'**
+  String get manual_chatStatusesBullet3;
+
+  /// User manual: the bullet4 of the entry 'chatStatuses' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Read:** Your partner has opened the conversation and seen it.'**
+  String get manual_chatStatusesBullet4;
+
+  /// User manual: the title of the entry 'chatOffline' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if you lose connection'**
+  String get manual_chatOfflineTitle;
+
+  /// User manual: the content of the entry 'chatOffline' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you send a message with no internet connection, it waits in a queue on your device and sends automatically the moment you\'re back online — you don\'t need to do anything or resend it yourself.'**
+  String get manual_chatOfflineContent;
+
+  /// User manual: the content of the entry 'chatFailed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If a message truly can\'t be sent — for example, your account lost access to the conversation — you\'ll see a clear \"failed\" mark with the option to retry or remove it. A message only ever shows as failed when it genuinely needs your attention, never for an ordinary retry happening quietly in the background.'**
+  String get manual_chatFailedContent;
+
+  /// User manual: the title of the entry 'chatPhotos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing photos'**
+  String get manual_chatPhotosTitle;
+
+  /// User manual: the subtitle of the entry 'chatPhotos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming to Chat'**
+  String get manual_chatPhotosSubtitle;
+
+  /// User manual: the title of the entry 'chatPhotosIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Private photo sharing'**
+  String get manual_chatPhotosIntroTitle;
+
+  /// User manual: the content of the entry 'chatPhotosIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat will support sending a photo alongside your message. Photos are stored privately — only you and your partner can view them, using a temporary secure link generated each time, never a public URL. Location and other identifying details are automatically stripped from any photo before it\'s stored.'**
+  String get manual_chatPhotosIntroContent;
+
+  /// User manual: the title of the entry 'chatTranslator' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Help me say this\"'**
+  String get manual_chatTranslatorTitle;
+
+  /// User manual: the subtitle of the entry 'chatTranslator' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help wording a hard message'**
+  String get manual_chatTranslatorSubtitle;
+
+  /// User manual: the title of the entry 'chatTranslatorWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it does'**
+  String get manual_chatTranslatorWhatTitle;
+
+  /// User manual: the content of the entry 'chatTranslatorWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'While writing a message, you can tap \"Help me say this\" to get a suggested rewrite that says what you mean without escalating a hard conversation. This is entirely optional and only appears when you have text already typed.'**
+  String get manual_chatTranslatorWhatContent;
+
+  /// User manual: the title of the entry 'chatTranslatorControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re always in control'**
+  String get manual_chatTranslatorControlTitle;
+
+  /// User manual: the content of the entry 'chatTranslatorControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sent automatically. You choose to:'**
+  String get manual_chatTranslatorControlContent;
+
+  /// User manual: the bullet1 of the entry 'chatTranslatorControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your original message as written'**
+  String get manual_chatTranslatorControlBullet1;
+
+  /// User manual: the bullet2 of the entry 'chatTranslatorControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the suggested rewrite instead'**
+  String get manual_chatTranslatorControlBullet2;
+
+  /// User manual: the bullet3 of the entry 'chatTranslatorControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the rewrite before sending'**
+  String get manual_chatTranslatorControlBullet3;
+
+  /// User manual: the content of the entry 'chatTranslatorInvisible' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner only ever sees the final message you chose to send — there\'s no label or indicator showing a rewrite was used. What you draft before sending is private to you, even from your partner.'**
+  String get manual_chatTranslatorInvisibleContent;
+
+  /// User manual: the title of the entry 'chatImport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing in past conversations'**
+  String get manual_chatImportTitle;
+
+  /// User manual: the subtitle of the entry 'chatImport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'An optional, both-partners-required feature'**
+  String get manual_chatImportSubtitle;
+
+  /// User manual: the title of the entry 'chatImportWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_chatImportWhatTitle;
+
+  /// User manual: the content of the entry 'chatImportWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your relationship existed before Attune, you can choose to import a previous conversation history (starting with WhatsApp exports) so the app has more to work with sooner — rather than starting from nothing.'**
+  String get manual_chatImportWhatContent;
+
+  /// User manual: the title of the entry 'chatImportConsent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of you must agree — no exceptions'**
+  String get manual_chatImportConsentTitle;
+
+  /// User manual: the content of the entry 'chatImportConsent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This is never a one-person decision. If you request an import, your partner sees a plain-language explanation of exactly what will happen and must independently approve it before anything is imported. Your partner is never shown the message content while deciding — only what the import would involve. If they decline, you\'re only told they chose not to proceed; their reasoning, if any, is never shared with you.'**
+  String get manual_chatImportConsentContent;
+
+  /// User manual: the title of the entry 'chatImportAnalyzed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported messages are treated like real messages'**
+  String get manual_chatImportAnalyzedTitle;
+
+  /// User manual: the content of the entry 'chatImportAnalyzed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once both of you agree, imported messages become part of your Attune chat history, dated as they actually happened, and are read by the same systems that read new messages — including safety checks. This is disclosed clearly before either of you agrees, so there are no surprises later.'**
+  String get manual_chatImportAnalyzedContent;
+
+  /// User manual: the content of the entry 'chatImportDelete' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Either partner can delete imported history at any time, independently — you don\'t need your partner\'s permission to remove it, only to add it in the first place.'**
+  String get manual_chatImportDeleteContent;
+
+  /// User manual: the title of the entry 'chatRelationshipStates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When a relationship changes'**
+  String get manual_chatRelationshipStatesTitle;
+
+  /// User manual: the subtitle of the entry 'chatRelationshipStates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to your chat history'**
+  String get manual_chatRelationshipStatesSubtitle;
+
+  /// User manual: the title of the entry 'chatStatesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat follows your relationship status'**
+  String get manual_chatStatesListTitle;
+
+  /// User manual: the bullet1 of the entry 'chatStatesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Active:** Full chat — send and read freely.'**
+  String get manual_chatStatesListBullet1;
+
+  /// User manual: the bullet2 of the entry 'chatStatesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Paused or ended:** You can still read your history, but you can no longer send new messages. After an ending, this lasts 30 days.'**
+  String get manual_chatStatesListBullet2;
+
+  /// User manual: the bullet3 of the entry 'chatStatesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Archived:** The chat becomes inaccessible, and anything cached on your device is cleared. This normally happens automatically if either of you later starts a new active relationship on Attune.'**
+  String get manual_chatStatesListBullet3;
+
+  /// User manual: the content of the entry 'chatReflectionsSeparate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Reflections (your private journal) is completely separate from Chat — nothing you write there is ever inserted into a conversation or shown to your partner.'**
+  String get manual_chatReflectionsSeparateContent;
+
+  /// User manual: the question of the entry 'faqChatEncrypted' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my chat end-to-end encrypted?'**
+  String get manual_faqChatEncryptedQuestion;
+
+  /// User manual: the answer of the entry 'faqChatEncrypted' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — not the way some messaging apps are. Your messages are encrypted in transit and at rest, but Attune\'s servers can process message content, because that\'s what powers features like Pulse, pattern insights, and the monthly readout. This is disclosed openly, never hidden, and you can read the full detail in Settings → Privacy.'**
+  String get manual_faqChatEncryptedAnswer;
+
+  /// User manual: the question of the entry 'faqChatWhoSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can anyone besides my partner read my messages?'**
+  String get manual_faqChatWhoSeesQuestion;
+
+  /// User manual: the answer of the entry 'faqChatWhoSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No other user can. Only you and your current active partner can read your conversation. Attune\'s automated systems may process messages for the features described in Settings → Privacy, but message content is never shown to another person, never used to train AI models, and never appears in logs or analytics.'**
+  String get manual_faqChatWhoSeesAnswer;
+
+  /// User manual: the question of the entry 'faqChatGroup' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I chat with more than one person?'**
+  String get manual_faqChatGroupQuestion;
+
+  /// User manual: the answer of the entry 'faqChatGroup' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is one-to-one, just you and your current partner. There\'s no group chat inside Attune\'s Chat feature.'**
+  String get manual_faqChatGroupAnswer;
+
+  /// User manual: the question of the entry 'faqChatLostInternet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I send a message with no internet?'**
+  String get manual_faqChatLostInternetQuestion;
+
+  /// User manual: the answer of the entry 'faqChatLostInternet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s saved on your device and sent automatically as soon as you\'re back online. You don\'t need to resend it yourself.'**
+  String get manual_faqChatLostInternetAnswer;
+
+  /// User manual: the question of the entry 'faqChatTranslatorVisible' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will my partner know I used \"Help me say this\"?'**
+  String get manual_faqChatTranslatorVisibleQuestion;
+
+  /// User manual: the answer of the entry 'faqChatTranslatorVisible' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Your partner only ever sees the final message you choose to send — there\'s no indicator or label showing you used the rewrite tool.'**
+  String get manual_faqChatTranslatorVisibleAnswer;
+
+  /// User manual: the question of the entry 'faqChatImportForce' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner import our old messages without my say-so?'**
+  String get manual_faqChatImportForceQuestion;
+
+  /// User manual: the answer of the entry 'faqChatImportForce' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Importing a previous conversation always requires both of you to independently agree, in full, after seeing the same plain-language explanation. Neither of you can approve it on the other\'s behalf, and there\'s no way to import with only one person\'s consent.'**
+  String get manual_faqChatImportForceAnswer;
+
+  /// User manual: the question of the entry 'faqChatEndedRelationship' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I still read old messages after my relationship ends?'**
+  String get manual_faqChatEndedRelationshipQuestion;
+
+  /// User manual: the answer of the entry 'faqChatEndedRelationship' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, for a while. After either of you ends your shared space, the chat stays readable for both of you for 30 days, and neither of you can send. Then it closes, and it is deleted 12 months after it closes.'**
+  String get manual_faqChatEndedRelationshipAnswer;
+
+  /// User manual: the question of the entry 'faqChatEndingNotice' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my partner get told when I end our shared space?'**
+  String get manual_faqChatEndingNoticeQuestion;
+
+  /// User manual: the answer of the entry 'faqChatEndingNotice' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner isn\'t sent a notification, a text or an email. They see that it has ended the next time they open Attune.'**
+  String get manual_faqChatEndingNoticeAnswer;
+
+  /// User manual: the question of the entry 'faqChatSeal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I close the chat for myself before the 30 days are up?'**
+  String get manual_faqChatSealQuestion;
+
+  /// User manual: the answer of the entry 'faqChatSeal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Tap Seal my side now. The chat closes for you straight away and can\'t be opened again; your partner keeps their 30 days and isn\'t told.'**
+  String get manual_faqChatSealAnswer;
+
+  /// User manual: the question of the entry 'faqChatPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we take a break without ending?'**
+  String get manual_faqChatPauseQuestion;
+
+  /// User manual: the answer of the entry 'faqChatPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. In Settings, tap Pause our shared space. The chat becomes read-only for both of you and nothing new is shared. Either of you can resume or end it within 30 days; after 30 days with no decision, it ends.'**
+  String get manual_faqChatPauseAnswer;
+
+  /// User manual: the question of the entry 'faqChatReflections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is what I write in Personal Reflections shared in Chat?'**
+  String get manual_faqChatReflectionsQuestion;
+
+  /// User manual: the answer of the entry 'faqChatReflections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Never. Personal Reflections is a completely separate, private space. Nothing you write there is ever inserted into a conversation or made visible to your partner.'**
+  String get manual_faqChatReflectionsAnswer;
+
+  /// User manual: the question of the entry 'faqChatQuietHours' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do some notifications arrive at 8 in the morning?'**
+  String get manual_faqChatQuietHoursQuestion;
+
+  /// User manual: the answer of the entry 'faqChatQuietHours' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune holds notifications between 10 pm and 8 am in your time zone and sends them at 8 am instead — nothing is lost. Messages that arrive overnight become one notification per conversation, and none at all if you read them first. Safety resources, alarms set for shortly before a plan, and moves in a game you\'re playing right now are never held.'**
+  String get manual_faqChatQuietHoursAnswer;
+
+  /// User manual: the question of the entry 'faqChatPattern' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change the chat background or use my own photo?'**
+  String get manual_faqChatPatternQuestion;
+
+  /// User manual: the answer of the entry 'faqChatPattern' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Tap the chat\'s name to open Chat details, then Settings → Chat background. Choose the Attune pattern, Plain (just the background colour) or Your photo. Your photo is used as soon as you pick it, with a dim layer so messages stay easy to read; change how dim in its preview, turn on Show pattern to draw the Attune pattern over your photo and set how strong it is (it turns dark on a bright photo so it still shows), or choose another photo there. Your choice and your photo stay on your phone only: nothing is uploaded, and your partner keeps their own background. The photo is removed from your phone if your shared space ends or you sign out. If your phone has Increase Contrast on, the pattern starts off.'**
+  String get manual_faqChatPatternAnswer;
+
+  /// User manual: the question of the entry 'faqChatSeasons' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the chat pattern change for special days?'**
+  String get manual_faqChatSeasonsQuestion;
+
+  /// User manual: the answer of the entry 'faqChatSeasons' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On your anniversary, on birthdays you saved in Together and on milestone days (day 90, 6 months, day 500, then every 1,000 days) your chat shows a pattern for the day. Seasons show too: New Year, Valentine\'s Day, Christmas, Easter, Ramadan, Eid al-Fitr and Eid al-Adha all start on, and you can turn off any you don\'t keep in the chat\'s settings, under Seasonal patterns. Tap Preview under any of them to see its pattern on your own chat background first. Ramadan and Eid follow the Umm al-Qura calendar, so they may be a day off from your local moon sighting. Those choices are yours alone and stay on your phone. Whatever your background (the Attune pattern, Plain or your own photo), a special day still brings its garland, its greeting and its moment, which plays the first time you open the chat each day of the occasion. Only the day\'s pattern needs a pattern: with your photo it shows over it when Show pattern is on for your photo, and with Plain it doesn\'t show. Nothing celebratory shows while your shared space is paused or ended, or while you\'re in a quiet time.'**
+  String get manual_faqChatSeasonsAnswer;
+
+  /// User manual: the title of the entry 'chess' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess'**
+  String get manual_chessTitle;
+
+  /// User manual: the subtitle of the entry 'chess' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A real game of chess, at your own pace'**
+  String get manual_chessSubtitle;
+
+  /// User manual: the title of the entry 'chessPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing'**
+  String get manual_chessPlayingTitle;
+
+  /// User manual: the subtitle of the entry 'chessPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One move at a time, whenever you have a minute'**
+  String get manual_chessPlayingSubtitle;
+
+  /// User manual: the title of the entry 'chessTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking turns'**
+  String get manual_chessTurnsTitle;
+
+  /// User manual: the content of the entry 'chessTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner take turns to move one piece, and White moves first. Tap Play on Chess\'s page to invite your partner, and a card for the game appears in your chat. Until your partner joins you can cancel the invitation, and when your partner invites you, you can join the game or tap Not now.'**
+  String get manual_chessTurnsContent;
+
+  /// User manual: the title of the entry 'chessWhite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who plays White'**
+  String get manual_chessWhiteTitle;
+
+  /// User manual: the content of the entry 'chessWhite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever accepts the invitation plays White and makes the first move, as in the other games. So if you take turns inviting, you take turns playing White. The invitation says who plays White, and the board is always drawn from your own side.'**
+  String get manual_chessWhiteContent;
+
+  /// User manual: the title of the entry 'chessNoClock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock'**
+  String get manual_chessNoClockTitle;
+
+  /// User manual: the content of the entry 'chessNoClock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Move whenever you have a minute. A move you make shows on your partner\'s board when they have the game open, and their newest move plays once on your board when you open the game after they moved. A tap on the board ends that replay.'**
+  String get manual_chessNoClockContent;
+
+  /// User manual: the content of the entry 'chessNotifications' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When it becomes your move, a notification says \"Your move\" about a minute later, unless you have played in the meantime. It never names the game, your partner or the move. Your partner\'s draw offer sends the same notification, and the end of a game sends \"Game finished\".'**
+  String get manual_chessNotificationsContent;
+
+  /// User manual: the title of the entry 'chessLearning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning as you play'**
+  String get manual_chessLearningTitle;
+
+  /// User manual: the subtitle of the entry 'chessLearning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The board shows you, and tells you why'**
+  String get manual_chessLearningSubtitle;
+
+  /// User manual: the title of the entry 'chessTouch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch a piece'**
+  String get manual_chessTouchTitle;
+
+  /// User manual: the content of the entry 'chessTouch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch one of your pieces to see every square it can go to. A dot is a free square, and a ring is a piece you can take. Touch a marked square to move there. If a piece has nowhere to go, the board says so, and if you touch your partner\'s piece, it says whose it is.'**
+  String get manual_chessTouchContent;
+
+  /// User manual: the title of the entry 'chessWhy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why a move is not allowed'**
+  String get manual_chessWhyTitle;
+
+  /// User manual: the content of the entry 'chessWhy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you touch a square your piece cannot go to, the line under whose move it is says why, for example that another piece is in the way, or that the move would leave your king in check.'**
+  String get manual_chessWhyContent;
+
+  /// User manual: the title of the entry 'chessSwitch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Show where pieces can go'**
+  String get manual_chessSwitchTitle;
+
+  /// User manual: the content of the entry 'chessSwitch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This switch is in the game\'s settings, under the gear, and it is on to begin with. Switch it off and the board no longer marks the squares, but it still tells you why a move is not allowed. The switch is kept on your phone only.'**
+  String get manual_chessSwitchContent;
+
+  /// User manual: the title of the entry 'chessPieces' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How the pieces move'**
+  String get manual_chessPiecesTitle;
+
+  /// User manual: the content of the entry 'chessPieces' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The round button with the cap beside your name opens How the pieces move whenever you want a reminder. It shows each of the six pieces with a sentence and a small board, then check, checkmate, castling, taking in passing, promotion and draws.'**
+  String get manual_chessPiecesContent;
+
+  /// User manual: the title of the entry 'chessTutorial' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The first game\'s tour'**
+  String get manual_chessTutorialTitle;
+
+  /// User manual: the content of the entry 'chessTutorial' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first game shows a short tour of the board once, and it says which colour you play. You can see it again with How to play in the game\'s settings.'**
+  String get manual_chessTutorialContent;
+
+  /// User manual: the title of the entry 'chessSpecial' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Special moves'**
+  String get manual_chessSpecialTitle;
+
+  /// User manual: the subtitle of the entry 'chessSpecial' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Castling, taking in passing and promotion'**
+  String get manual_chessSpecialSubtitle;
+
+  /// User manual: the title of the entry 'chessCastling' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Castling'**
+  String get manual_chessCastlingTitle;
+
+  /// User manual: the content of the entry 'chessCastling' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once in a game your king can move two squares towards a rook, and the rook jumps over it. Neither may have moved, the squares between them must be empty, and the king may not be in check or cross an attacked square. To castle, touch your king and then the square two along.'**
+  String get manual_chessCastlingContent;
+
+  /// User manual: the title of the entry 'chessEnPassant' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking in passing'**
+  String get manual_chessEnPassantTitle;
+
+  /// User manual: the content of the entry 'chessEnPassant' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner\'s pawn moves two squares and lands beside your pawn, you may take it on your very next move as if it had moved one. When you touch your pawn, the board rings the empty square it moves to, and the pawn beside it is taken.'**
+  String get manual_chessEnPassantContent;
+
+  /// User manual: the title of the entry 'chessPromotion' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion'**
+  String get manual_chessPromotionTitle;
+
+  /// User manual: the content of the entry 'chessPromotion' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A pawn that reaches the last row becomes a queen, a rook, a bishop or a knight, and you choose which. Nothing is sent until you choose, and if you close the choice, your pawn stays where it was.'**
+  String get manual_chessPromotionContent;
+
+  /// User manual: the title of the entry 'chessEnding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How a game ends'**
+  String get manual_chessEndingTitle;
+
+  /// User manual: the subtitle of the entry 'chessEnding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate, resigning, a draw, or a game left too long'**
+  String get manual_chessEndingSubtitle;
+
+  /// User manual: the title of the entry 'chessCheckmate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate'**
+  String get manual_chessCheckmateTitle;
+
+  /// User manual: the content of the entry 'chessCheckmate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When a king is attacked and no move can save it, that is checkmate and the game is over. The result says who won and how, and shows the final position.'**
+  String get manual_chessCheckmateContent;
+
+  /// User manual: the title of the entry 'chessResign' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Resigning'**
+  String get manual_chessResignTitle;
+
+  /// User manual: the content of the entry 'chessResign' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you have each made your first move, Resign in the game\'s settings asks first, then ends the game and your partner wins. It is the only way to leave a game in play, besides a draw you both agree.'**
+  String get manual_chessResignContent;
+
+  /// User manual: the title of the entry 'chessDraws' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The five draws'**
+  String get manual_chessDrawsTitle;
+
+  /// User manual: the content of the entry 'chessDraws' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A game is drawn when the player to move has no move they are allowed to make and is not in check, which is stalemate. It is also drawn as soon as the same position comes up three times, when 75 moves each go by with no capture and no pawn move, when neither of you has enough pieces left to give checkmate, or when you both agree. These draws happen on their own, with nothing to claim, and a checkmate on the same move still wins.'**
+  String get manual_chessDrawsContent;
+
+  /// User manual: the title of the entry 'chessLeft' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A game left for 14 days'**
+  String get manual_chessLeftTitle;
+
+  /// User manual: the content of the entry 'chessLeft' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If nobody moves for 14 days, the game ends with no winner. It then says that nobody moved for 14 days and how many moves were played, and you can start a new one from Chess\'s page whenever you like.'**
+  String get manual_chessLeftContent;
+
+  /// User manual: the title of the entry 'chessBeforeBegun' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending a game before it has begun'**
+  String get manual_chessBeforeBegunTitle;
+
+  /// User manual: the content of the entry 'chessBeforeBegun' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation that nobody answers ends after 48 hours. After your partner joins, and until you have each made your first move, End game in the game\'s settings asks first, then ends the game with no result, so it does not count.'**
+  String get manual_chessBeforeBegunContent;
+
+  /// User manual: the content of the entry 'chessPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your shared space is paused or ended, a game of chess in play ends with no winner.'**
+  String get manual_chessPauseContent;
+
+  /// User manual: the title of the entry 'chessDrawOffer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Offering a draw'**
+  String get manual_chessDrawOfferTitle;
+
+  /// User manual: the subtitle of the entry 'chessDrawOffer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of you agree, and nobody wins'**
+  String get manual_chessDrawOfferSubtitle;
+
+  /// User manual: the title of the entry 'chessOffer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Making an offer'**
+  String get manual_chessOfferTitle;
+
+  /// User manual: the content of the entry 'chessOffer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Offer a draw at any time while the game is in play. Attune asks first, because if your partner accepts, the game ends with no winner. Only one offer can be open at a time, and after an offer you can offer again once you have each made another move. If your partner keeps playing instead of accepting, the board tells you, so you know the game goes on.'**
+  String get manual_chessOfferContent;
+
+  /// User manual: the title of the entry 'chessAnswer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Answering an offer'**
+  String get manual_chessAnswerTitle;
+
+  /// User manual: the content of the entry 'chessAnswer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner offers a draw, a line under the board says so, below whose move it is, and you can tap Accept the draw or Keep playing. If you move instead of answering, the offer is declined. If the one who offered moves, the offer stays open.'**
+  String get manual_chessAnswerContent;
+
+  /// User manual: the content of the entry 'chessOfferCrossed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your partner moves while you are deciding to offer a draw, your offer is not sent, so it is never attached to a position you have not seen. Look at the board and offer again if you still want to.'**
+  String get manual_chessOfferCrossedContent;
+
+  /// User manual: the title of the entry 'chessHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games and the move list'**
+  String get manual_chessHistoryTitle;
+
+  /// User manual: the subtitle of the entry 'chessHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every move, and every finished game'**
+  String get manual_chessHistorySubtitle;
+
+  /// User manual: the title of the entry 'chessMoves' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The moves so far'**
+  String get manual_chessMovesTitle;
+
+  /// User manual: the content of the entry 'chessMoves' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'See the moves, under the board and on the result, lists every move of the game in order, says who plays White, and marks the newest move. A line under the heading explains the short letters, such as N for a knight and x for a capture. With a screen reader each row is read in words, such as knight to f3.'**
+  String get manual_chessMovesContent;
+
+  /// User manual: the title of the entry 'chessPast' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get manual_chessPastTitle;
+
+  /// User manual: the content of the entry 'chessPast' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On Chess\'s page, See the last game opens the latest result, and Past games lists your finished games, newest first, each with how it ended, including which kind of draw it was. Tap one to see its result and its moves. Play again on a result invites your partner to the next game, and they play White.'**
+  String get manual_chessPastContent;
+
+  /// User manual: the question of the entry 'faqChessTakeBack' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I take a move back?'**
+  String get manual_faqChessTakeBackQuestion;
+
+  /// User manual: the answer of the entry 'faqChessTakeBack' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. A move counts as soon as it is sent. If a move has spoiled the game for you, you can offer your partner a draw, or play on.'**
+  String get manual_faqChessTakeBackAnswer;
+
+  /// User manual: the question of the entry 'faqChessWhyDraw' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did the game end in a draw?'**
+  String get manual_faqChessWhyDrawQuestion;
+
+  /// User manual: the answer of the entry 'faqChessWhyDraw' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The result says which draw it was. The player to move had no move and was not in check, or the same position came up three times, or 75 moves each went by with no capture and no pawn move, or neither of you had enough pieces left to give checkmate, or you agreed a draw. The first four happen on their own.'**
+  String get manual_faqChessWhyDrawAnswer;
+
+  /// User manual: the question of the entry 'faqChessCastle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can I not castle?'**
+  String get manual_faqChessCastleQuestion;
+
+  /// User manual: the answer of the entry 'faqChessCastle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your king must not have moved, and that rook must not have moved or been taken. The squares between them must be empty, and your king may not be in check or move through or onto an attacked square. Touch your king, then the square two along from it. If that square is empty, the board tells you which of these is in the way. If one of your own pieces stands there, the board picks that piece up instead, because the squares between are not empty yet.'**
+  String get manual_faqChessCastleAnswer;
+
+  /// User manual: the title of the entry 'communicationQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication Style Quiz'**
+  String get manual_communicationQuizTitle;
+
+  /// User manual: the subtitle of the entry 'communicationQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How you tend to communicate when it matters most'**
+  String get manual_communicationQuizSubtitle;
+
+  /// User manual: the title of the entry 'commWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_commWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'commWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Noticing your patterns under pressure'**
+  String get manual_commWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'commIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'20 questions, about 4 minutes'**
+  String get manual_commIntroTitle;
+
+  /// User manual: the content of the entry 'commIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz helps you notice how you tend to report communicating — especially when expressing needs, facing disagreement, or feeling pressure. It measures four familiar tendencies: assertive, passive, aggressive, and passive-aggressive.'**
+  String get manual_commIntroContent;
+
+  /// User manual: the content of the entry 'commSelfReport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a self-report snapshot, not a diagnosis, fixed identity, or moral judgment. It reflects how you see yourself, which naturally shifts depending on the relationship, the setting, and how safe you feel.'**
+  String get manual_commSelfReportContent;
+
+  /// User manual: the title of the entry 'commResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result'**
+  String get manual_commResultTitle;
+
+  /// User manual: the subtitle of the entry 'commResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'All four tendencies, honestly framed'**
+  String get manual_commResultSubtitle;
+
+  /// User manual: the title of the entry 'commResultShape' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Four independent scores'**
+  String get manual_commResultShapeTitle;
+
+  /// User manual: the content of the entry 'commResultShape' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see a score for each of the four tendencies — they don\'t need to add up to 100%, because it\'s entirely normal to lean toward more than one depending on the situation. Your primary and secondary tendencies are highlighted.'**
+  String get manual_commResultShapeContent;
+
+  /// User manual: the content of the entry 'commNoAccusation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll never see your result phrased as an accusation, like \"you are passive-aggressive.\" Instead it\'s framed gently: \"your answers suggest you may lean toward direct communication in many situations.\"'**
+  String get manual_commNoAccusationContent;
+
+  /// User manual: the title of the entry 'commWhereUsed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this result is (and isn\'t) used'**
+  String get manual_commWhereUsedTitle;
+
+  /// User manual: the subtitle of the entry 'commWhereUsed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only where it genuinely helps'**
+  String get manual_commWhereUsedSubtitle;
+
+  /// User manual: the title of the entry 'commTranslatorUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle assist for the Conflict Translator'**
+  String get manual_commTranslatorUseTitle;
+
+  /// User manual: the content of the entry 'commTranslatorUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Conflict Translator suggestions may lean on your current tendency as soft, optional context — never a diagnosis, and the tool works perfectly fine even if you\'ve never taken this quiz.'**
+  String get manual_commTranslatorUseContent;
+
+  /// User manual: the content of the entry 'commNotUsedElsewhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This result is never used to compute your Pulse Score or generate a couple-level compatibility verdict — it stays a personal self-awareness tool.'**
+  String get manual_commNotUsedElsewhereContent;
+
+  /// User manual: the question of the entry 'faqCommAddUp' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Should my four scores add up to 100%?'**
+  String get manual_faqCommAddUpQuestion;
+
+  /// User manual: the answer of the entry 'faqCommAddUp' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — each of the four tendencies is scored independently, since it\'s completely normal to lean toward more than one depending on the situation.'**
+  String get manual_faqCommAddUpAnswer;
+
+  /// User manual: the question of the entry 'faqCommPulse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does this result affect my Pulse Score?'**
+  String get manual_faqCommPulseQuestion;
+
+  /// User manual: the answer of the entry 'faqCommPulse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — this quiz result is never used in Pulse Score calculations or any couple-level compatibility summary. It\'s strictly a personal self-awareness tool.'**
+  String get manual_faqCommPulseAnswer;
+
+  /// User manual: the question of the entry 'faqCommAccusation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will my result label me as \"aggressive\" or similar?'**
+  String get manual_faqCommAccusationQuestion;
+
+  /// User manual: the answer of the entry 'faqCommAccusation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Result copy is always framed gently and non-accusatorially — for example, \"your answers suggest you may lean toward direct communication\" rather than a blunt label.'**
+  String get manual_faqCommAccusationAnswer;
+
+  /// User manual: the question of the entry 'faqCommTranslatorRequired' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Do I need to take this quiz for the Conflict Translator to work?'**
+  String get manual_faqCommTranslatorRequiredQuestion;
+
+  /// User manual: the answer of the entry 'faqCommTranslatorRequired' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — the Conflict Translator works perfectly well without it. This quiz only adds soft, optional personalization if you\'ve taken it.'**
+  String get manual_faqCommTranslatorRequiredAnswer;
+
+  /// User manual: the title of the entry 'communityQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Questions'**
+  String get manual_communityQuestionsTitle;
+
+  /// User manual: the subtitle of the entry 'communityQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow a great game question from the community, or share your own'**
+  String get manual_communityQuestionsSubtitle;
+
+  /// User manual: the title of the entry 'communityWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_communityWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'communityWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A shared bank of custom game questions'**
+  String get manual_communityWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'communityIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions other users chose to share'**
+  String get manual_communityIntroTitle;
+
+  /// User manual: the content of the entry 'communityIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you write a custom Truth, Dare, or This or That question, you can choose to share it with the wider Attune community instead of keeping it private to you and your partner. Community Questions is where you can browse everyone\'s shared questions and save the ones you like into your own bank.'**
+  String get manual_communityIntroContent;
+
+  /// User manual: the content of the entry 'communityOptional' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing to the community is entirely your choice — custom questions default to private, and sharing them further with the whole community is a separate, deliberate step beyond just sharing with your partner.'**
+  String get manual_communityOptionalContent;
+
+  /// User manual: the title of the entry 'communityBrowsing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a question'**
+  String get manual_communityBrowsingTitle;
+
+  /// User manual: the subtitle of the entry 'communityBrowsing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, filter, and save'**
+  String get manual_communityBrowsingSubtitle;
+
+  /// User manual: the title of the entry 'communityFilters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Filtering by type and tone'**
+  String get manual_communityFiltersTitle;
+
+  /// User manual: the content of the entry 'communityFilters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can filter the community feed by question type (Truth, Dare, or This or That) and by tone, or search directly for something specific.'**
+  String get manual_communityFiltersContent;
+
+  /// User manual: the title of the entry 'communitySave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving a question'**
+  String get manual_communitySaveTitle;
+
+  /// User manual: the content of the entry 'communitySave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each question shows how many times it\'s been used across the community. Tap \"Save\" to add a question you like into your own personal bank, ready to come up in your own games.'**
+  String get manual_communitySaveContent;
+
+  /// User manual: the question of the entry 'faqCommunityWhoWrote' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see who wrote a community question?'**
+  String get manual_faqCommunityWhoWroteQuestion;
+
+  /// User manual: the answer of the entry 'faqCommunityWhoWrote' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — shared community questions don\'t show who wrote them, consistent with how custom questions work everywhere else in the app.'**
+  String get manual_faqCommunityWhoWroteAnswer;
+
+  /// User manual: the question of the entry 'faqCommunityShareDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Are my custom questions shared with the community automatically?'**
+  String get manual_faqCommunityShareDefaultQuestion;
+
+  /// User manual: the answer of the entry 'faqCommunityShareDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Custom questions start private to you, and sharing to the wider community is a separate, deliberate choice beyond just sharing with your partner.'**
+  String get manual_faqCommunityShareDefaultAnswer;
+
+  /// User manual: the question of the entry 'faqCommunitySaveEffect' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when I save a community question?'**
+  String get manual_faqCommunitySaveEffectQuestion;
+
+  /// User manual: the answer of the entry 'faqCommunitySaveEffect' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s added to your own personal question bank, so it can come up during your own future game sessions — just like a question you wrote yourself.'**
+  String get manual_faqCommunitySaveEffectAnswer;
+
+  /// User manual: the question of the entry 'faqCommunityReport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I see an inappropriate community question?'**
+  String get manual_faqCommunityReportQuestion;
+
+  /// User manual: the answer of the entry 'faqCommunityReport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can report it the same way you\'d report any custom question elsewhere in the app — reported questions are pulled from circulation for review.'**
+  String get manual_faqCommunityReportAnswer;
+
+  /// User manual: the title of the entry 'conflictStyleQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict Style Quiz'**
+  String get manual_conflictStyleQuizTitle;
+
+  /// User manual: the subtitle of the entry 'conflictStyleQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How you tend to approach disagreement'**
+  String get manual_conflictStyleQuizSubtitle;
+
+  /// User manual: the title of the entry 'conflictWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_conflictWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'conflictWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No approach is universally right'**
+  String get manual_conflictWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'conflictIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'18 questions, about 4 minutes'**
+  String get manual_conflictIntroTitle;
+
+  /// User manual: the content of the entry 'conflictIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz reflects on the approaches you may use during disagreement: collaborating, competing, avoiding, accommodating, and compromising. You\'ll see how much you lean toward each — not just one label.'**
+  String get manual_conflictIntroContent;
+
+  /// User manual: the content of the entry 'conflictNoGoodBad' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No conflict style is universally good or bad. Context, safety, power, and culture all shape which approach makes sense at a given moment — avoiding or accommodating can genuinely be the right call sometimes, and direct engagement isn\'t always safe or appropriate.'**
+  String get manual_conflictNoGoodBadContent;
+
+  /// User manual: the title of the entry 'conflictResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result'**
+  String get manual_conflictResultTitle;
+
+  /// User manual: the subtitle of the entry 'conflictResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Five independent tendencies'**
+  String get manual_conflictResultSubtitle;
+
+  /// User manual: the content of the entry 'conflictFiveScores' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see a score for all five tendencies, with your primary and secondary approaches highlighted. Framing stays gentle throughout — \"your answers lean toward avoiding in the situations you considered,\" never \"you are avoidant.\"'**
+  String get manual_conflictFiveScoresContent;
+
+  /// User manual: the title of the entry 'conflictScope' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What this doesn\'t determine'**
+  String get manual_conflictScopeTitle;
+
+  /// User manual: the subtitle of the entry 'conflictScope' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A reflection tool, not a grade'**
+  String get manual_conflictScopeSubtitle;
+
+  /// User manual: the content of the entry 'conflictNotUsed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This result never affects your Pulse Score, feeds into a couple-level verdict, or scores your conflict-handling skill. It\'s for your own self-awareness, and it stays private unless you choose to share it.'**
+  String get manual_conflictNotUsedContent;
+
+  /// User manual: the question of the entry 'faqConflictBadStyle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is one conflict style considered the \"best\" one?'**
+  String get manual_faqConflictBadStyleQuestion;
+
+  /// User manual: the answer of the entry 'faqConflictBadStyle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — no style is universally good or bad. Context, safety, and the relationship all shape which approach genuinely makes sense in a given moment.'**
+  String get manual_faqConflictBadStyleAnswer;
+
+  /// User manual: the question of the entry 'faqConflictPulse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my result affect my Pulse Score?'**
+  String get manual_faqConflictPulseQuestion;
+
+  /// User manual: the answer of the entry 'faqConflictPulse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — this quiz result is never used to compute Pulse Score or any couple-level relationship metric.'**
+  String get manual_faqConflictPulseAnswer;
+
+  /// User manual: the question of the entry 'faqConflictTki' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this the official Thomas-Kilmann Conflict Mode Instrument?'**
+  String get manual_faqConflictTkiQuestion;
+
+  /// User manual: the answer of the entry 'faqConflictTki' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — this is an Attune-authored reflection tool inspired by the general five-mode conflict framework, not the proprietary TKI, and it is not a clinically validated assessment.'**
+  String get manual_faqConflictTkiAnswer;
+
+  /// User manual: the question of the entry 'faqConflictPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my result private?'**
+  String get manual_faqConflictPrivateQuestion;
+
+  /// User manual: the answer of the entry 'faqConflictPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes — private by default, shared with your partner only if you explicitly choose to.'**
+  String get manual_faqConflictPrivateAnswer;
+
+  /// User manual: the title of the entry 'conflictTranslator' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict Translator'**
+  String get manual_conflictTranslatorTitle;
+
+  /// User manual: the subtitle of the entry 'conflictTranslator' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Help finding clearer words for a hard message'**
+  String get manual_conflictTranslatorSubtitle;
+
+  /// User manual: the title of the entry 'ctWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_ctWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'ctWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A private thinking tool, not autocorrect'**
+  String get manual_ctWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'ctIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Help expressing a hard feeling clearly'**
+  String get manual_ctIntroTitle;
+
+  /// User manual: the content of the entry 'ctIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you\'re composing a message and it\'s hitting an accusatory or heated note, you can tap \"Help me say this\" to see an alternative phrasing — one that tries to express what you actually need, rather than what you\'re frustrated about.'**
+  String get manual_ctIntroContent;
+
+  /// User manual: the content of the entry 'ctPullOnly' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This tool only ever appears when you ask for it. Attune never pops it up automatically or suggests you should rephrase something — the composer stays exactly as quiet as always unless you tap the button yourself.'**
+  String get manual_ctPullOnlyContent;
+
+  /// User manual: the title of the entry 'ctUsing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use it'**
+  String get manual_ctUsingTitle;
+
+  /// User manual: the subtitle of the entry 'ctUsing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare, then choose'**
+  String get manual_ctUsingSubtitle;
+
+  /// User manual: the title of the entry 'ctSheet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Side by side'**
+  String get manual_ctSheetTitle;
+
+  /// User manual: the content of the entry 'ctSheet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapping \"Help me say this\" opens a sheet showing what you wrote next to one suggested rewrite — not several options to pick from, just one clear alternative. Below it, you may see a short note about the underlying need behind your message, like \"underlying need: to be heard.\"'**
+  String get manual_ctSheetContent;
+
+  /// User manual: the title of the entry 'ctChoices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Three choices, all yours'**
+  String get manual_ctChoicesTitle;
+
+  /// User manual: the bullet1 of the entry 'ctChoices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Send mine** — send your original message, unchanged.'**
+  String get manual_ctChoicesBullet1;
+
+  /// User manual: the bullet2 of the entry 'ctChoices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Send this** — send the suggested rewrite instead.'**
+  String get manual_ctChoicesBullet2;
+
+  /// User manual: the bullet3 of the entry 'ctChoices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Edit this** — take the rewrite as a starting point and adjust it yourself before sending.'**
+  String get manual_ctChoicesBullet3;
+
+  /// User manual: the title of the entry 'ctRegister' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle or plain'**
+  String get manual_ctRegisterTitle;
+
+  /// User manual: the content of the entry 'ctRegister' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'At the top of the sheet, choose \"Gentle (NVC)\" for a feelings-and-needs phrasing, or \"Plain words\" to keep your own way of speaking. Attune remembers your choice on this phone, and switching asks again.'**
+  String get manual_ctRegisterContent;
+
+  /// User manual: the title of the entry 'ctLowConfidence' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When the rewrite isn\'t confident'**
+  String get manual_ctLowConfidenceTitle;
+
+  /// User manual: the content of the entry 'ctLowConfidence' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If the suggestion isn\'t especially confident, you\'ll see a note saying so — a reminder to trust your own instinct over the suggestion when it doesn\'t quite land.'**
+  String get manual_ctLowConfidenceContent;
+
+  /// User manual: the title of the entry 'ctPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete privacy'**
+  String get manual_ctPrivacyTitle;
+
+  /// User manual: the subtitle of the entry 'ctPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner never knows you used it'**
+  String get manual_ctPrivacySubtitle;
+
+  /// User manual: the title of the entry 'ctRecipientUnaware' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No trace, no label'**
+  String get manual_ctRecipientUnawareTitle;
+
+  /// User manual: the content of the entry 'ctRecipientUnaware' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whichever message you end up sending — original, rewrite, or your own edit — it arrives as a completely ordinary message. There\'s no label, no indicator, no \"polished with Attune\" badge. Your partner has no way to tell the translator was ever involved.'**
+  String get manual_ctRecipientUnawareContent;
+
+  /// User manual: the title of the entry 'ctOnlyMessage' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your message is sent'**
+  String get manual_ctOnlyMessageTitle;
+
+  /// User manual: the content of the entry 'ctOnlyMessage' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To suggest a rewrite, Attune sends only the message you\'re writing — not your profile, your quiz results or anything about your partner.'**
+  String get manual_ctOnlyMessageContent;
+
+  /// User manual: the content of the entry 'ctSupportInstead' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If what you wrote suggests you might be hurting or unsafe, you\'ll see support options instead of a rewrite. Your draft stays in your message box.'**
+  String get manual_ctSupportInsteadContent;
+
+  /// User manual: the content of the entry 'ctNoRecord' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your draft and the suggested rewrite aren\'t kept as a saved record once you\'ve made your choice — the tool is for that one moment of composing, not a running log.'**
+  String get manual_ctNoRecordContent;
+
+  /// User manual: the title of the entry 'ctMeaning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It won\'t change what you mean'**
+  String get manual_ctMeaningTitle;
+
+  /// User manual: the subtitle of the entry 'ctMeaning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearer, not softer'**
+  String get manual_ctMeaningSubtitle;
+
+  /// User manual: the title of the entry 'ctPreservesMeaning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your actual concern stays intact'**
+  String get manual_ctPreservesMeaningTitle;
+
+  /// User manual: the content of the entry 'ctPreservesMeaning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The rewrite is built to preserve what you\'re genuinely trying to say — it won\'t soften a real concern into nothing, or make you sound like you\'re apologizing for something you haven\'t decided you\'re sorry for. If what you wrote is already clear, the \"rewrite\" may simply be your own message back to you.'**
+  String get manual_ctPreservesMeaningContent;
+
+  /// User manual: the question of the entry 'faqCtPartnerKnows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will my partner know I used \"Help me say this\"?'**
+  String get manual_faqCtPartnerKnowsQuestion;
+
+  /// User manual: the answer of the entry 'faqCtPartnerKnows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. Whatever you choose to send — your original, the rewrite, or your own edit — arrives as a completely ordinary message with no label or indicator attached.'**
+  String get manual_faqCtPartnerKnowsAnswer;
+
+  /// User manual: the question of the entry 'faqCtAutomatic' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the app ever suggest a rewrite automatically?'**
+  String get manual_faqCtAutomaticQuestion;
+
+  /// User manual: the answer of the entry 'faqCtAutomatic' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. This tool only ever appears when you explicitly tap \"Help me say this\" — Attune never interrupts your typing to suggest a rephrase on its own.'**
+  String get manual_faqCtAutomaticAnswer;
+
+  /// User manual: the question of the entry 'faqCtMultipleOptions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I get more than one rewrite option?'**
+  String get manual_faqCtMultipleOptionsQuestion;
+
+  /// User manual: the answer of the entry 'faqCtMultipleOptions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — you\'ll see one suggested rewrite at a time. If it doesn\'t feel right, you can edit it yourself or simply send your original message instead.'**
+  String get manual_faqCtMultipleOptionsAnswer;
+
+  /// User manual: the question of the entry 'faqCtSoftenConcern' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will it soften a real concern I have?'**
+  String get manual_faqCtSoftenConcernQuestion;
+
+  /// User manual: the answer of the entry 'faqCtSoftenConcern' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s built not to. The rewrite aims to preserve your actual meaning and shouldn\'t turn a legitimate concern into nothing, or add false warmth that isn\'t genuinely yours.'**
+  String get manual_faqCtSoftenConcernAnswer;
+
+  /// User manual: the question of the entry 'faqCtLimit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is there a limit on how often I can use it?'**
+  String get manual_faqCtLimitQuestion;
+
+  /// User manual: the answer of the entry 'faqCtLimit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes — up to 30 rewrites a day. Switching between Gentle and Plain words counts as a new one. If you reach the limit, the sheet tells you and you can try again tomorrow; you can always send your own message.'**
+  String get manual_faqCtLimitAnswer;
+
+  /// User manual: the question of the entry 'faqCtSaved' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my draft or the rewrite saved anywhere?'**
+  String get manual_faqCtSavedQuestion;
+
+  /// User manual: the answer of the entry 'faqCtSaved' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — once you\'ve made your choice and sent (or dismissed) the sheet, the draft and suggested rewrite aren\'t kept as a stored record. Attune only notes, without any words, that the tool was used and which need it picked up.'**
+  String get manual_faqCtSavedAnswer;
+
+  /// User manual: the title of the entry 'contacts' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get manual_contactsTitle;
+
+  /// User manual: the subtitle of the entry 'contacts' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the people your plans need, like the caterer or the hotel, where you can both reach them'**
+  String get manual_contactsSubtitle;
+
+  /// User manual: the title of the entry 'contactsChat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing a contact in the chat'**
+  String get manual_contactsChatTitle;
+
+  /// User manual: the subtitle of the entry 'contactsChat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A name and a number your partner can use straight away'**
+  String get manual_contactsChatSubtitle;
+
+  /// User manual: the title of the entry 'contactsChatSend' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a contact'**
+  String get manual_contactsChatSendTitle;
+
+  /// User manual: the content of the entry 'contactsChatSend' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In your chat, tap the attachments button next to where you type and choose Contact. You can type the name and number yourself, or tap Choose from my contacts to fill them in from your phone, and then tap Send.'**
+  String get manual_contactsChatSendContent;
+
+  /// User manual: the title of the entry 'contactsChatCard' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What your partner sees'**
+  String get manual_contactsChatCardTitle;
+
+  /// User manual: the content of the entry 'contactsChatCard' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner sees a card with the name, what the person does if you added it, and the first number. When either of you taps the card, you can call, text, send a WhatsApp message, email, copy a number or save the person to your phone\'s contacts. WhatsApp is offered for a number written with its country code, such as +233 24 123 4567.'**
+  String get manual_contactsChatCardContent;
+
+  /// User manual: the content of the entry 'contactsChatEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A contact you sent cannot be edited, so if a number was wrong, delete the message and send the contact again.'**
+  String get manual_contactsChatEditContent;
+
+  /// User manual: the title of the entry 'contactsBlock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The Contacts block in a plan'**
+  String get manual_contactsBlockTitle;
+
+  /// User manual: the subtitle of the entry 'contactsBlock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone a plan needs, one tap away'**
+  String get manual_contactsBlockSubtitle;
+
+  /// User manual: the title of the entry 'contactsBlockAdd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Contacts block'**
+  String get manual_contactsBlockAddTitle;
+
+  /// User manual: the content of the entry 'contactsBlockAdd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In a plan, tap Insert in the bar at the bottom and choose Contacts. New Events, Trips, Baby, Family and Home & bills plans already have one, called Suppliers, Trip contacts, Midwife & hospital, Who to call and Useful numbers.'**
+  String get manual_contactsBlockAddContent;
+
+  /// User manual: the title of the entry 'contactsBlockPeople' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people'**
+  String get manual_contactsBlockPeopleTitle;
+
+  /// User manual: the content of the entry 'contactsBlockPeople' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add a contact, then type a name, what they do (such as Caterer) and up to three numbers and two email addresses, or tap Choose from my contacts to fill them in from your phone.'**
+  String get manual_contactsBlockPeopleContent;
+
+  /// User manual: the title of the entry 'contactsBlockUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Call, text or share'**
+  String get manual_contactsBlockUseTitle;
+
+  /// User manual: the contenton of the entry 'contactsBlockUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A contact with a number has Call and Text buttons on its row. Tap the row for everything else, including Send in chat, which sends the contact to your chat, and Edit contact.'**
+  String get manual_contactsBlockUseContentOn;
+
+  /// User manual: the contentoff of the entry 'contactsBlockUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A contact with a number has Call and Text buttons on its row. Tap the row for everything else, including Edit contact.'**
+  String get manual_contactsBlockUseContentOff;
+
+  /// User manual: the title of the entry 'contactsBlockRemove' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a contact'**
+  String get manual_contactsBlockRemoveTitle;
+
+  /// User manual: the content of the entry 'contactsBlockRemove' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe a contact to the right, or tap it and choose Remove from this plan, and tap Undo straight away if you change your mind.'**
+  String get manual_contactsBlockRemoveContent;
+
+  /// User manual: the title of the entry 'contactsTablesTodos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts in tables and to-dos'**
+  String get manual_contactsTablesTodosTitle;
+
+  /// User manual: the subtitle of the entry 'contactsTablesTodos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The right person next to the right thing'**
+  String get manual_contactsTablesTodosSubtitle;
+
+  /// User manual: the title of the entry 'contactsTableColumn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A Contact column'**
+  String get manual_contactsTableColumnTitle;
+
+  /// User manual: the content of the entry 'contactsTableColumn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In a table, tap Edit columns, then Add column, and choose Contact. Each row then has a place for one person, such as the supplier for each booking, and you tap the name to call, text or edit them. A table can have up to 3 Contact columns.'**
+  String get manual_contactsTableColumnContent;
+
+  /// User manual: the title of the entry 'contactsTodo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A contact on a to-do'**
+  String get manual_contactsTodoTitle;
+
+  /// User manual: the content of the entry 'contactsTodo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a checklist item or a to-do, choose Edit details and add a contact under Contact. If the contact has a number, a call button shows on the to-do until it is ticked off.'**
+  String get manual_contactsTodoContent;
+
+  /// User manual: the title of the entry 'contactsPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contacts stay private'**
+  String get manual_contactsPrivacyTitle;
+
+  /// User manual: the subtitle of the entry 'contactsPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person you pick, and only for the two of you'**
+  String get manual_contactsPrivacySubtitle;
+
+  /// User manual: the title of the entry 'contactsPrivacyPoints' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Attune does and does not do'**
+  String get manual_contactsPrivacyPointsTitle;
+
+  /// User manual: the bullet1 of the entry 'contactsPrivacyPoints' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune never asks to read your phone\'s contacts. When you tap Choose from my contacts, your phone opens its own list, and Attune only gets the one person you pick.'**
+  String get manual_contactsPrivacyPointsBullet1;
+
+  /// User manual: the bullet2 of the entry 'contactsPrivacyPoints' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A contact is shared only with your partner, in your chat or in your plans.'**
+  String get manual_contactsPrivacyPointsBullet2;
+
+  /// User manual: the bullet3 of the entry 'contactsPrivacyPoints' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers and email addresses never appear in notifications, which say only that a contact was shared.'**
+  String get manual_contactsPrivacyPointsBullet3;
+
+  /// User manual: the bullet4 of the entry 'contactsPrivacyPoints' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Search looks only at a contact\'s name and what they do, never at a number or an email address.'**
+  String get manual_contactsPrivacyPointsBullet4;
+
+  /// User manual: the bullet5 of the entry 'contactsPrivacyPoints' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts are part of Download my data, and they are deleted with the plan, the message or your account.'**
+  String get manual_contactsPrivacyPointsBullet5;
+
+  /// User manual: the question of the entry 'faqContactsPermission' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why doesn\'t Attune ask for access to my contacts?'**
+  String get manual_faqContactsPermissionQuestion;
+
+  /// User manual: the answer of the entry 'faqContactsPermission' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn\'t need it, because your phone shows its own list and hands Attune only the person you choose, so nothing else in your contacts is ever read.'**
+  String get manual_faqContactsPermissionAnswer;
+
+  /// User manual: the question of the entry 'faqContactsExistingPlan' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why doesn\'t my older plan have a Contacts block?'**
+  String get manual_faqContactsExistingPlanQuestion;
+
+  /// User manual: the answer of the entry 'faqContactsExistingPlan' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only new plans start with one, so in a plan you already have, tap Insert and choose Contacts to add it.'**
+  String get manual_faqContactsExistingPlanAnswer;
+
+  /// User manual: the question of the entry 'faqContactsPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner change a contact I added to a plan?'**
+  String get manual_faqContactsPartnerQuestion;
+
+  /// User manual: the answer of the entry 'faqContactsPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, plans are shared, so either of you can add, edit or remove a contact.'**
+  String get manual_faqContactsPartnerAnswer;
+
+  /// User manual: the title of the entry 'coupleMap' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your map'**
+  String get manual_coupleMapTitle;
+
+  /// User manual: the subtitle of the entry 'coupleMap' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How far apart you are, and the stories you chose to pin — never your address'**
+  String get manual_coupleMapSubtitle;
+
+  /// User manual: the title of the entry 'mapArea' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your area'**
+  String get manual_mapAreaTitle;
+
+  /// User manual: the subtitle of the entry 'mapArea' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your neighbourhood, never your address'**
+  String get manual_mapAreaSubtitle;
+
+  /// User manual: the title of the entry 'mapAreaHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of you choose'**
+  String get manual_mapAreaHowTitle;
+
+  /// User manual: the content of the entry 'mapAreaHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the chip at the top left of the map and turn on \"Share my approximate area\". You each see the other only when you have both turned it on.'**
+  String get manual_mapAreaHowContent;
+
+  /// User manual: the title of the entry 'mapAreaRough' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Rough on purpose'**
+  String get manual_mapAreaRoughTitle;
+
+  /// User manual: the bullet1 of the entry 'mapAreaRough' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your area shows as a soft circle about a kilometre or more across — never a dot or a street.'**
+  String get manual_mapAreaRoughBullet1;
+
+  /// User manual: the bullet2 of the entry 'mapAreaRough' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It updates only when you open Attune. Nothing tracks you in the background.'**
+  String get manual_mapAreaRoughBullet2;
+
+  /// User manual: the bullet3 of the entry 'mapAreaRough' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After a few hours it fades; after 8 hours it disappears until you open the app again.'**
+  String get manual_mapAreaRoughBullet3;
+
+  /// User manual: the title of the entry 'mapAreaDistance' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How far apart'**
+  String get manual_mapAreaDistanceTitle;
+
+  /// User manual: the content of the entry 'mapAreaDistance' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A card shows roughly how far apart you are, the time where they are, and the days until you\'re together if you\'ve planned it. When you\'re close it just says \"Together\".'**
+  String get manual_mapAreaDistanceContent;
+
+  /// User manual: the title of the entry 'mapPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing and stopping'**
+  String get manual_mapPauseTitle;
+
+  /// User manual: the subtitle of the entry 'mapPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent, and both ways'**
+  String get manual_mapPauseSubtitle;
+
+  /// User manual: the title of the entry 'mapPauseHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause for a while'**
+  String get manual_mapPauseHowTitle;
+
+  /// User manual: the content of the entry 'mapPauseHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause for 1 hour, 8 hours or until you resume. While either of you is paused, neither sees the other.'**
+  String get manual_mapPauseHowContent;
+
+  /// User manual: the content of the entry 'mapPauseSilent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is told. When one of you pauses or stops, the other just sees \"Just you on the map right now\" — the same as when an area is simply out of date.'**
+  String get manual_mapPauseSilentContent;
+
+  /// User manual: the title of the entry 'mapPins' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Story pins'**
+  String get manual_mapPinsTitle;
+
+  /// User manual: the subtitle of the entry 'mapPins' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the places you choose'**
+  String get manual_mapPinsSubtitle;
+
+  /// User manual: the title of the entry 'mapPinsHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin a story when you post it'**
+  String get manual_mapPinsHowTitle;
+
+  /// User manual: the content of the entry 'mapPinsHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on \"Pin to our map\" in the camera before posting. It starts off the first time, then remembers your last choice. Older stories are never pinned for you.'**
+  String get manual_mapPinsHowContent;
+
+  /// User manual: the title of the entry 'mapPinsRemove' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a pin any time'**
+  String get manual_mapPinsRemoveTitle;
+
+  /// User manual: the content of the entry 'mapPinsRemove' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your story and tap \"Remove from map\" — the story stays, its place is gone for good. Or use \"Remove all my places\" in the sharing sheet.'**
+  String get manual_mapPinsRemoveContent;
+
+  /// User manual: the title of the entry 'mapPinsHome' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me near home'**
+  String get manual_mapPinsHomeTitle;
+
+  /// User manual: the content of the entry 'mapPinsHome' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your home area and pins near it start off, so you don\'t pin your front door by accident. Your home area is kept on this phone only.'**
+  String get manual_mapPinsHomeContent;
+
+  /// User manual: the title of the entry 'mapWidget' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On your home screen'**
+  String get manual_mapWidgetTitle;
+
+  /// User manual: the subtitle of the entry 'mapWidget' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance, discreetly'**
+  String get manual_mapWidgetSubtitle;
+
+  /// User manual: the title of the entry 'mapWidgetHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'An optional widget'**
+  String get manual_mapWidgetHowTitle;
+
+  /// User manual: the content of the entry 'mapWidgetHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on \"Show distance on my home screen\" in the sharing sheet, then add the Attune widget from your phone\'s widget list. It shows roughly how far apart you are — no names or places — and quick exit clears it.'**
+  String get manual_mapWidgetHowContent;
+
+  /// User manual: the question of the entry 'faqMapHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see where I\'ve been?'**
+  String get manual_faqMapHistoryQuestion;
+
+  /// User manual: the answer of the entry 'faqMapHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Only your current rough area is kept, and it is replaced each time you open the app. There is no history, no \"last seen\" and no arrive or leave alerts.'**
+  String get manual_faqMapHistoryAnswer;
+
+  /// User manual: the question of the entry 'faqMapEnd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to the map if our relationship ends?'**
+  String get manual_faqMapEndQuestion;
+
+  /// User manual: the answer of the entry 'faqMapEnd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Both areas and every story pin are removed from the shared map.'**
+  String get manual_faqMapEndAnswer;
+
+  /// User manual: the title of the entry 'couplesJournal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples journal'**
+  String get manual_couplesJournalTitle;
+
+  /// User manual: the subtitle of the entry 'couplesJournal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why you share one, and how to make the most of it'**
+  String get manual_couplesJournalSubtitle;
+
+  /// User manual: the title of the entry 'couplesJournalWhy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why a couples journal'**
+  String get manual_couplesJournalWhyTitle;
+
+  /// User manual: the subtitle of the entry 'couplesJournalWhy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One shared place, so nothing lives in one head'**
+  String get manual_couplesJournalWhySubtitle;
+
+  /// User manual: the title of the entry 'couplesJournalShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared on purpose'**
+  String get manual_couplesJournalSharedTitle;
+
+  /// User manual: the content of the entry 'couplesJournalShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans usually end up scattered across chats, screenshots and one person\'s memory. The couples journal keeps them in one place you both own: either of you can add, change or delete anything, and you both see every change.'**
+  String get manual_couplesJournalSharedContent;
+
+  /// User manual: the title of the entry 'couplesJournalLoad' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A lighter load'**
+  String get manual_couplesJournalLoadTitle;
+
+  /// User manual: the content of the entry 'couplesJournalLoad' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When the lists, the dates and the money are written down where you can both see them, neither of you has to be the one who remembers everything.'**
+  String get manual_couplesJournalLoadContent;
+
+  /// User manual: the title of the entry 'couplesJournalName' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It carries your name'**
+  String get manual_couplesJournalNameTitle;
+
+  /// User manual: the content of the entry 'couplesJournalName' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It uses the name you chose for your chat — for example \"The Harolds\' journal\". Until you choose one, it is just \"Couples journal\".'**
+  String get manual_couplesJournalNameContent;
+
+  /// User manual: the content of the entry 'couplesJournalPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans here are shared with your partner. For thoughts only you should see, use your **Reflection journal**.'**
+  String get manual_couplesJournalPrivateContent;
+
+  /// User manual: the title of the entry 'couplesJournalInside' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s inside'**
+  String get manual_couplesJournalInsideTitle;
+
+  /// User manual: the subtitle of the entry 'couplesJournalInside' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Three tabs, one journal'**
+  String get manual_couplesJournalInsideSubtitle;
+
+  /// User manual: the title of the entry 'couplesJournalTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning, Calendar and Map'**
+  String get manual_couplesJournalTabsTitle;
+
+  /// User manual: the bullet1 of the entry 'couplesJournalTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Planning:** categories like Trips, Groceries and Goals, each holding your plans.'**
+  String get manual_couplesJournalTabsBullet1;
+
+  /// User manual: the bullet2 of the entry 'couplesJournalTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Calendar:** dates, rituals and plans — and what needs an answer from you.'**
+  String get manual_couplesJournalTabsBullet2;
+
+  /// User manual: the bullet3 of the entry 'couplesJournalTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Map:** roughly how far apart you are, and the stories you pinned (when available).'**
+  String get manual_couplesJournalTabsBullet3;
+
+  /// User manual: the title of the entry 'couplesJournalDot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The dot'**
+  String get manual_couplesJournalDotTitle;
+
+  /// User manual: the content of the entry 'couplesJournalDot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A dot on a plan means your partner added or changed it since you last opened it. Its category shows a dot too, and so does the journal in Conversations. Open the plan and the dots go.'**
+  String get manual_couplesJournalDotContent;
+
+  /// User manual: the title of the entry 'couplesJournalSearch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your plans'**
+  String get manual_couplesJournalSearchTitle;
+
+  /// User manual: the content of the entry 'couplesJournalSearch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To find a plan, tap the search circle at the top right, beside help: the bar at the top becomes the search field and the plans that match fill the page, newest first. It looks in titles, notes and list items, and needs a connection. A gift your partner claimed or a private idea is never searched. Opening a plan and coming back keeps your search; Cancel, or going back, closes it.'**
+  String get manual_couplesJournalSearchContent;
+
+  /// User manual: the title of the entry 'couplesJournalWays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to use it'**
+  String get manual_couplesJournalWaysTitle;
+
+  /// User manual: the subtitle of the entry 'couplesJournalWays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'However your life together looks'**
+  String get manual_couplesJournalWaysSubtitle;
+
+  /// User manual: the title of the entry 'couplesJournalLiving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Living together'**
+  String get manual_couplesJournalLivingTitle;
+
+  /// User manual: the content of the entry 'couplesJournalLiving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Home & bills starts with your usual bills: add each one\'s amount and due date, tick it off once it\'s paid, and the budget adds them up. Groceries is a shared checklist, and \"Settle up?\" helps you even out. A to-do nobody has taken shows for both of you under \"Needs you\" in Calendar.'**
+  String get manual_couplesJournalLivingContent;
+
+  /// User manual: the title of the entry 'couplesJournalDistance' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Long distance'**
+  String get manual_couplesJournalDistanceTitle;
+
+  /// User manual: the content of the entry 'couplesJournalDistance' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Countdown to your next visit and a Dual clock so you always know the time where the other is. When you have both turned it on, the Map shows roughly how far apart you are.'**
+  String get manual_couplesJournalDistanceContent;
+
+  /// User manual: the title of the entry 'couplesJournalTrip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip or a big day'**
+  String get manual_couplesJournalTripTitle;
+
+  /// User manual: the content of the entry 'couplesJournalTrip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from Trips: each new trip comes with a date poll to agree on dates, a countdown, a budget, shared expenses and a packing list.'**
+  String get manual_couplesJournalTripContent;
+
+  /// User manual: the title of the entry 'couplesJournalDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating, not living together'**
+  String get manual_couplesJournalDatingTitle;
+
+  /// User manual: the content of the entry 'couplesJournalDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the next one in Date nights and note what you loved afterwards. A weekly ritual on the Calendar keeps time for each other without anyone having to ask.'**
+  String get manual_couplesJournalDatingContent;
+
+  /// User manual: the title of the entry 'couplesJournalGoals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Working toward something'**
+  String get manual_couplesJournalGoalsTitle;
+
+  /// User manual: the content of the entry 'couplesJournalGoals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Goals, each goal comes with a target date and a countdown to it, a place to say why it matters to you, and its steps. Its progress bar fills a segment for each step you tick off, and says whether you\'re on track for the date — and what a week would take if you\'re a little behind.'**
+  String get manual_couplesJournalGoalsContent;
+
+  /// User manual: the title of the entry 'couplesJournalTense' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When things feel tense'**
+  String get manual_couplesJournalTenseTitle;
+
+  /// User manual: the content of the entry 'couplesJournalTense' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If a plan has become a sore point, choose \"Put away gently\" in its menu: it is archived without telling anyone, and Reopen brings it back when you are ready.'**
+  String get manual_couplesJournalTenseContent;
+
+  /// User manual: the content of the entry 'couplesJournalNotForArguments' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The journal is for doing things together, not for keeping score or settling arguments. Nothing in it ranks who did more.'**
+  String get manual_couplesJournalNotForArgumentsContent;
+
+  /// User manual: the title of the entry 'couplesJournalHabits' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Good habits'**
+  String get manual_couplesJournalHabitsTitle;
+
+  /// User manual: the subtitle of the entry 'couplesJournalHabits' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Small things that keep it working'**
+  String get manual_couplesJournalHabitsSubtitle;
+
+  /// User manual: the title of the entry 'couplesJournalOwner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Give to-dos an owner'**
+  String get manual_couplesJournalOwnerTitle;
+
+  /// User manual: the content of the entry 'couplesJournalOwner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A checklist item with someone\'s name on it doesn\'t fall between you.'**
+  String get manual_couplesJournalOwnerContent;
+
+  /// User manual: the title of the entry 'couplesJournalSuggest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest, don\'t decide'**
+  String get manual_couplesJournalSuggestTitle;
+
+  /// User manual: the content of the entry 'couplesJournalSuggest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Calendar, a plan that involves your partner is a proposal: they pick a time or decline.'**
+  String get manual_couplesJournalSuggestContent;
+
+  /// User manual: the title of the entry 'couplesJournalTemplates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Use templates'**
+  String get manual_couplesJournalTemplatesTitle;
+
+  /// User manual: the content of the entry 'couplesJournalTemplates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a category a template, and every new plan in it starts with the blocks you always use.'**
+  String get manual_couplesJournalTemplatesContent;
+
+  /// User manual: the title of the entry 'couplesJournalMore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get manual_couplesJournalMoreTitle;
+
+  /// User manual: the subtitle of the entry 'couplesJournalMore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each part has its own guide'**
+  String get manual_couplesJournalMoreSubtitle;
+
+  /// User manual: the content of the entry 'couplesJournalLinkPlanning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories, blocks, polls, money and putting a plan away'**
+  String get manual_couplesJournalLinkPlanningContent;
+
+  /// User manual: the content of the entry 'couplesJournalLinkTogether' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates, rituals, proposals and calendar links'**
+  String get manual_couplesJournalLinkTogetherContent;
+
+  /// User manual: the content of the entry 'couplesJournalLinkMap' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance, approximate areas and story pins'**
+  String get manual_couplesJournalLinkMapContent;
+
+  /// User manual: the content of the entry 'couplesJournalLinkReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private journal, for thoughts just for you'**
+  String get manual_couplesJournalLinkReflectionContent;
+
+  /// User manual: the content of the entry 'couplesJournalLinkLifecycle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to your shared space if you pause or end it'**
+  String get manual_couplesJournalLinkLifecycleContent;
+
+  /// User manual: the question of the entry 'faqCouplesJournalSee' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see everything in it?'**
+  String get manual_faqCouplesJournalSeeQuestion;
+
+  /// User manual: the answer of the entry 'faqCouplesJournalSee' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, lists and money in the couples journal are shared with your partner. On the Calendar you can add a private or surprise event that only you see. For private thoughts, use your Reflection journal.'**
+  String get manual_faqCouplesJournalSeeAnswer;
+
+  /// User manual: the question of the entry 'faqCouplesJournalReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this the same as my Reflection journal?'**
+  String get manual_faqCouplesJournalReflectionQuestion;
+
+  /// User manual: the answer of the entry 'faqCouplesJournalReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The couples journal is shared with your partner; your Reflection journal is private, and only you can see it.'**
+  String get manual_faqCouplesJournalReflectionAnswer;
+
+  /// User manual: the question of the entry 'faqCouplesJournalDot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is there a dot on a plan or a category?'**
+  String get manual_faqCouplesJournalDotQuestion;
+
+  /// User manual: the answer of the entry 'faqCouplesJournalDot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner added or changed a plan since you last opened it. The dot shows on the plan, in Recent and on its category; open the plan and they go. A plan put away gently never shows one.'**
+  String get manual_faqCouplesJournalDotAnswer;
+
+  /// User manual: the question of the entry 'faqCouplesJournalEither' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can either of us change or delete things?'**
+  String get manual_faqCouplesJournalEitherQuestion;
+
+  /// User manual: the answer of the entry 'faqCouplesJournalEither' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Either of you can add, change or delete anything in it, and you both see every change. Nothing in it ranks who did more.'**
+  String get manual_faqCouplesJournalEitherAnswer;
+
+  /// User manual: the question of the entry 'faqCouplesJournalSetAside' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A plan has become a sore point. Can we set it aside?'**
+  String get manual_faqCouplesJournalSetAsideQuestion;
+
+  /// User manual: the answer of the entry 'faqCouplesJournalSetAside' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Choose \"Put away gently\" in the plan\'s menu: it is archived without telling anyone, and Reopen brings it back when you are ready.'**
+  String get manual_faqCouplesJournalSetAsideAnswer;
+
+  /// User manual: the title of the entry 'datingMode' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating'**
+  String get manual_datingModeTitle;
+
+  /// User manual: the subtitle of the entry 'datingMode' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 3 introductions a day, never a swipe deck'**
+  String get manual_datingModeSubtitle;
+
+  /// User manual: the title of the entry 'datingWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Dating is'**
+  String get manual_datingWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'datingWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A few introductions, chosen with care'**
+  String get manual_datingWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'datingIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 3 introductions a day'**
+  String get manual_datingIntroTitle;
+
+  /// User manual: the content of the entry 'datingIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating introduces you to up to 3 people a day, in Today, at a time you choose. Each introduction says why you two were introduced, from what you both said you want and may show, and that Attune can\'t predict chemistry. An introduction waits for you for seven days, with no countdown. If nobody is a good fit, Today says so: Attune never relaxes what you asked for to fill a day, and you can widen who you meet yourself. There is no swipe deck, no browsing, no counters and no streaks. If you turn on the daily note, Attune sends \"You have something new in Attune.\" at your time, only when something is new.'**
+  String get manual_datingIntroContent;
+
+  /// User manual: the content of the entry 'datingNotPrediction' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune can\'t predict chemistry; meeting is how you find out.'**
+  String get manual_datingNotPredictionContent;
+
+  /// User manual: the title of the entry 'datingWho' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can use it'**
+  String get manual_datingWhoTitle;
+
+  /// User manual: the content of the entry 'datingWho' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating is for adults whose account is in good standing, who aren\'t married or in a relationship, in a country where Attune has opened Dating. Healing never decides when you can date. If your relationship ended on Attune, Dating opens for you when your shared space closes, 30 days after it ended, or sooner if you both close it.'**
+  String get manual_datingWhoContent;
+
+  /// User manual: the content of the entry 'datingInputs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing from your journal, quizzes or Healing is used to introduce you. Your answers are never used for ads, never sold, and never read by AI.'**
+  String get manual_datingInputsContent;
+
+  /// User manual: the title of the entry 'datingSetup' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up'**
+  String get manual_datingSetupTitle;
+
+  /// User manual: the subtitle of the entry 'datingSetup' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One question per screen'**
+  String get manual_datingSetupSubtitle;
+
+  /// User manual: the title of the entry 'datingSetupSteps' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve short steps'**
+  String get manual_datingSetupStepsTitle;
+
+  /// User manual: the content of the entry 'datingSetupSteps' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose what you\'re looking for, where you are, how you describe yourself, who you\'d like to meet, children and, if you like, faith. Then you add 2 to 6 photos and answer 2 short prompts. You can stop at any step and carry on later.'**
+  String get manual_datingSetupStepsContent;
+
+  /// User manual: the title of the entry 'datingSetupPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays private'**
+  String get manual_datingSetupPrivateTitle;
+
+  /// User manual: the content of the entry 'datingSetupPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody ever sees who you\'d like to meet, your exact location or your date of birth. Your gender, faith and marriage history appear on your profile only if you choose.'**
+  String get manual_datingSetupPrivateContent;
+
+  /// User manual: the title of the entry 'datingSetupPhotos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos'**
+  String get manual_datingSetupPhotosTitle;
+
+  /// User manual: the content of the entry 'datingSetupPhotos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every photo is checked before anyone sees it. Photos with children can\'t be used. From your account\'s 30th day you can choose to show your photos only after you\'re both interested.'**
+  String get manual_datingSetupPhotosContent;
+
+  /// User manual: the title of the entry 'datingSetupVerify' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking it\'s you'**
+  String get manual_datingSetupVerifyTitle;
+
+  /// User manual: the content of the entry 'datingSetupVerify' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your first introduction, a short video selfie checks that you\'re a real person and that your photos are you, and it can confirm you\'re over 18. The video is deleted straight away, and Attune keeps only whether the check passed. The video check flashes colours on your screen; if flashing lights affect you, you can check another way. If the video can\'t confirm your age, you check with your ID instead. If you check with your ID first, a short video or two quick photos then check that your photos are you. If the date of birth on your ID doesn\'t match the one you gave us, you can correct your date of birth and check again. If the ID check fails, Dating isn\'t available on your account; if you think that\'s wrong, contact support. If the video check doesn\'t work for you, a person can look at two quick photos to check it\'s you. That checks it\'s you, not your age.'**
+  String get manual_datingSetupVerifyContent;
+
+  /// User manual: the title of the entry 'datingInterest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest and matches'**
+  String get manual_datingInterestTitle;
+
+  /// User manual: the subtitle of the entry 'datingInterest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of you, or nothing'**
+  String get manual_datingInterestSubtitle;
+
+  /// User manual: the title of the entry 'datingDoubleOptIn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A match needs both of you'**
+  String get manual_datingDoubleOptInTitle;
+
+  /// User manual: the content of the entry 'datingDoubleOptIn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You answer each introduction with \"Interested\" or \"Not for me\", and you can undo \"Not for me\" for a few seconds. Nobody is told you passed or that you\'re interested. A match appears only when you\'re both interested: you each see \"You and (the person\'s name) are both interested\" once, in Today. Some photos stay hidden until you\'re both interested; you see them once you match. Under \"More\", \"Block\" ends an introduction for both of you: the other person isn\'t told, and you\'re never introduced again, even if the other person makes a new account with the same number.'**
+  String get manual_datingDoubleOptInContent;
+
+  /// User manual: the title of the entry 'datingFormerPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Former partners are never introduced'**
+  String get manual_datingFormerPartnerTitle;
+
+  /// User manual: the content of the entry 'datingFormerPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A former Attune partner is never introduced to you, even if either of you later makes a new account.'**
+  String get manual_datingFormerPartnerContent;
+
+  /// User manual: the title of the entry 'datingNeverIntroduce' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Never introduce me to these numbers'**
+  String get manual_datingNeverIntroduceTitle;
+
+  /// User manual: the content of the entry 'datingNeverIntroduce' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Dating settings you can add up to 50 phone numbers, with a name only you see. Attune will never introduce you to the person who uses one, now or later, and they\'re never told. Attune keeps a code made from each number, not the number. Adding a number always says \"Added.\", whoever it belongs to. An introduction already made is taken away; a conversation already going is ended with Block.'**
+  String get manual_datingNeverIntroduceContent;
+
+  /// User manual: the title of the entry 'datingOtherCountries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Other countries'**
+  String get manual_datingOtherCountriesTitle;
+
+  /// User manual: the content of the entry 'datingOtherCountries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Introductions stay in your country unless you choose another one in Dating settings, once you\'re verified and your account is 14 days old. You\'re only introduced across a border to verified people whose accounts are at least 14 days old and who chose your country too. Scams often start with someone abroad: never send money to someone you haven\'t met.'**
+  String get manual_datingOtherCountriesContent;
+
+  /// User manual: the title of the entry 'datingChat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations'**
+  String get manual_datingChatTitle;
+
+  /// User manual: the content of the entry 'datingChat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you match, you can write to each other in Conversations: text only, up to 1,000 characters. Phone numbers, emails, usernames and links show as \"•••\" until you both tap Swap contacts, which you can offer from three days after you match; once you\'ve both swapped, it can\'t be undone. There are no read receipts, and nobody can see when you\'re online or typing. The shield at the top of a conversation lets you report, block, unmatch, close kindly, plan a meet, say you\'ve met, or find safety resources. Unmatching ends the conversation for both of you, and you won\'t be introduced again.'**
+  String get manual_datingChatContent;
+
+  /// User manual: the title of the entry 'datingMeet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting to know each other, and meeting'**
+  String get manual_datingMeetTitle;
+
+  /// User manual: the content of the entry 'datingMeet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A new conversation can start with a few questions you both answer; you see each other\'s answer once you\'ve both replied, and you can skip any of them. After a week, and again after three weeks, Attune asks gently how it\'s going. If you\'d like to stop, Close kindly sends a short, kind message and ends the conversation for both of you. Before you meet, Plan a meet has a short safety checklist. Share my plan sends the time and place to someone you trust; it never includes the other person\'s name or photo. Attune never saves where you\'re meeting: your plan stays on your phone only while Attune is open, and quick exit forgets it. Only the check-in time you ask for is kept, so Attune can send it. Check on me sends you one plain notification, \"A quick check-in from Attune.\", three hours after the meet; it needs notifications on for Attune, and Attune tells you if they\'re off. Get help asks first, then shows your country\'s emergency numbers, and offers a text you send yourself to someone you trust. Tap We met when you have; Attune then stops asking how it\'s going.'**
+  String get manual_datingMeetContent;
+
+  /// User manual: the content of the entry 'datingMoney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Never send money, account details or mobile money to someone you haven\'t met in person, whatever the story. If someone asks, report them from the shield at the top of the conversation.'**
+  String get manual_datingMoneyContent;
+
+  /// User manual: the title of the entry 'datingReport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporting, and if your account is restricted'**
+  String get manual_datingReportTitle;
+
+  /// User manual: the content of the entry 'datingReport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Report someone from the shield in a conversation, from a safety card, from a card on Today, or from a conversation that ended in the last 30 days. Choose what happened and, if you like, tell us more. A person reviews every report. The other person is never told who reported them or what you wrote. Reporting never bans anyone by itself: for the most serious reports, a profile is paused straight away only when separate reports, or a report and another safety signal, point the same way, and a person then looks into it. If your Dating account is restricted, Dating shows why. If your Dating account is suspended, you can appeal once; a different person from the one who made the decision looks at your appeal, usually within 7 days. A pause while we look into a report has no appeal unless it was carried over from an earlier account: it ends with a decision. An age check has no appeal either: it ends when you verify your age with support. The rest of Attune works as usual.'**
+  String get manual_datingReportContent;
+
+  /// User manual: the title of the entry 'datingPrivacyOnPhone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone'**
+  String get manual_datingPrivacyOnPhoneTitle;
+
+  /// User manual: the subtitle of the entry 'datingPrivacyOnPhone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Discreet by design'**
+  String get manual_datingPrivacyOnPhoneSubtitle;
+
+  /// User manual: the title of the entry 'datingNotifications' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain notifications'**
+  String get manual_datingNotificationsTitle;
+
+  /// User manual: the content of the entry 'datingNotifications' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating notifications never mention Dating. They show only \"Attune\" and a short line: \"You have something new in Attune.\", \"A quick check-in from Attune.\" for a check-in you asked for, or, for something you asked to be told about, \"Something you asked about is ready in Attune.\" Tapping one opens Me; a check-in opens \"How did it go?\", after your Safety PIN if Dating is locked.'**
+  String get manual_datingNotificationsContent;
+
+  /// User manual: the title of the entry 'datingLock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The Dating lock'**
+  String get manual_datingLockTitle;
+
+  /// User manual: the content of the entry 'datingLock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If someone else uses your phone, you can lock Dating with your Safety PIN in Dating settings, and ask for the PIN every time Attune opens.'**
+  String get manual_datingLockContent;
+
+  /// User manual: the title of the entry 'datingNewPhone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A new phone'**
+  String get manual_datingNewPhoneTitle;
+
+  /// User manual: the content of the entry 'datingNewPhone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On a new phone, a phone restored from a backup, or after a problem with your phone or the app, Dating asks you to check it\'s you before it shows anything: a short video check, or a person looks at two quick photos. It never asks for your ID again. Dating keeps working on up to three of your phones, and a phone you haven\'t used for Dating in 180 days needs the check again. If you started setting up Dating on another phone and hadn\'t passed the check yet, you start again on this one, so your answers stay private. Starting again keeps your \"Never introduce me\" list, and you can still delete it from Leave Dating and delete my data. People kept on your list from before stay protected but aren\'t shown, and can\'t be removed one at a time: to remove them, leave Dating and delete your data. If Attune can\'t check your phone at all, close Attune and open it again; if that keeps happening, contact support.'**
+  String get manual_datingNewPhoneContent;
+
+  /// User manual: the title of the entry 'datingScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots and quick exit'**
+  String get manual_datingScreenTitle;
+
+  /// User manual: the content of the entry 'datingScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android, a screenshot or a screen recording of Dating\'s pages comes out blank. An iPhone or iPad can\'t block a screenshot, so Attune hides its screen in the app switcher and blurs Dating\'s pages while the screen is being recorded or shared. Dating\'s photos are never saved to your phone or your gallery. Quick exit forgets everything Dating was showing; your Dating lock and your Safety PIN stay as they are.'**
+  String get manual_datingScreenContent;
+
+  /// User manual: the title of the entry 'datingAppIcon' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A plain app icon'**
+  String get manual_datingAppIconTitle;
+
+  /// User manual: the content of the entry 'datingAppIcon' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon, in Settings or in Dating settings, changes Attune\'s icon on your home screen to a plain one; its name stays the same. An iPhone or iPad shows a message when it changes; on Android your phone may close Attune while it changes, and the icon may move or leave your home screen (it stays in your app list). Quick exit and signing out never change it back: only you do, in App icon.'**
+  String get manual_datingAppIconContent;
+
+  /// User manual: the title of the entry 'datingAway' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you travel'**
+  String get manual_datingAwayTitle;
+
+  /// User manual: the content of the entry 'datingAway' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you\'re in a country where Dating isn\'t open, or where some introductions aren\'t allowed, Attune hides Dating, or those introductions, on this phone while you\'re there and makes no new ones. Your conversations are safe and come back when you leave. Me shows only a short line and \"What this means\": the note and its choices (keep it hidden, show it on this phone anyway, pause Dating, set a PIN) are on their own page, behind your Dating lock if it\'s on. It never comes as a notification.'**
+  String get manual_datingAwayContent;
+
+  /// User manual: the title of the entry 'datingControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing and leaving'**
+  String get manual_datingControlTitle;
+
+  /// User manual: the subtitle of the entry 'datingControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever you want'**
+  String get manual_datingControlSubtitle;
+
+  /// User manual: the title of the entry 'datingPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Dating'**
+  String get manual_datingPauseTitle;
+
+  /// User manual: the content of the entry 'datingPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing means nobody new sees you, and your conversations stay open. Nobody is told.'**
+  String get manual_datingPauseContent;
+
+  /// User manual: the title of the entry 'datingLeave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Dating and delete my data'**
+  String get manual_datingLeaveTitle;
+
+  /// User manual: the content of the entry 'datingLeave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving deletes your Dating profile, photos, prompts, who you\'d like to meet, your gender and faith answers, your settings and your private notes straight away. Your conversations are kept for 30 days so either of you can still report a problem, then deleted. Only if your account is restricted or you\'ve blocked someone, a code made from your phone number, never the number itself, is kept for safety for up to 2 years. A record of when you agreed to Dating\'s terms and when you left is kept. Your \"Never introduce me\" list is kept only if you tick the box to keep it in case you come back; it holds codes, not numbers.'**
+  String get manual_datingLeaveContent;
+
+  /// User manual: the content of the entry 'datingNotAutoRelationship' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A match never creates an Attune relationship on its own. Becoming a couple on Attune is a separate step you both choose.'**
+  String get manual_datingNotAutoRelationshipContent;
+
+  /// User manual: the question of the entry 'faqDatingWhenAvailable' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When can I use Dating?'**
+  String get manual_faqDatingWhenAvailableQuestion;
+
+  /// User manual: the answer of the entry 'faqDatingWhenAvailable' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you choose, as an adult whose account is in good standing, who isn\'t married or in a relationship, in a country where Dating is open. Healing never decides it. If your relationship ended on Attune, Dating opens for you when your shared space closes, 30 days after it ended, or sooner if you both close it; you can set up Dating in the meantime.'**
+  String get manual_faqDatingWhenAvailableAnswer;
+
+  /// User manual: the question of the entry 'faqDatingSwipe' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Dating a swiping app?'**
+  String get manual_faqDatingSwipeQuestion;
+
+  /// User manual: the answer of the entry 'faqDatingSwipe' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. There is no swipe deck, no browsing and no counters. You get up to 3 introductions a day, each with the reasons you two were introduced.'**
+  String get manual_faqDatingSwipeAnswer;
+
+  /// User manual: the question of the entry 'faqDatingNotOpen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why isn\'t Dating open where I live?'**
+  String get manual_faqDatingNotOpenQuestion;
+
+  /// User manual: the answer of the entry 'faqDatingNotOpen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune opens Dating one country at a time, so it can keep it safe and well looked after. You can ask to be told when it opens where you are.'**
+  String get manual_faqDatingNotOpenAnswer;
+
+  /// User manual: the question of the entry 'faqDatingRejectionVisible' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will someone know if I said \"Not for me\"?'**
+  String get manual_faqDatingRejectionVisibleQuestion;
+
+  /// User manual: the answer of the entry 'faqDatingRejectionVisible' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Nobody is told you passed. A match appears only when you\'re both interested.'**
+  String get manual_faqDatingRejectionVisibleAnswer;
+
+  /// User manual: the question of the entry 'faqDatingWhoSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees my answers?'**
+  String get manual_faqDatingWhoSeesQuestion;
+
+  /// User manual: the answer of the entry 'faqDatingWhoSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody sees who you\'d like to meet, your exact location or your date of birth. Your gender, faith and marriage history show on your profile only if you turn them on.'**
+  String get manual_faqDatingWhoSeesAnswer;
+
+  /// User manual: the question of the entry 'faqDatingMoneyRequest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A match is asking me for money. Is that normal?'**
+  String get manual_faqDatingMoneyRequestQuestion;
+
+  /// User manual: the answer of the entry 'faqDatingMoneyRequest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Never send money, account details or mobile money to someone you haven\'t met in person, whatever the reason. Report it from the conversation.'**
+  String get manual_faqDatingMoneyRequestAnswer;
+
+  /// User manual: the question of the entry 'faqDatingLeave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to my data if I leave?'**
+  String get manual_faqDatingLeaveQuestion;
+
+  /// User manual: the answer of the entry 'faqDatingLeave' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Dating profile, photos and answers are deleted straight away. Conversations are kept for 30 days so either of you can report a problem, then deleted. Only if your account is restricted or you\'ve blocked someone, a code made from your phone number, never the number itself, is kept for safety for up to 2 years. A record of when you agreed to Dating\'s terms and when you left is kept. Your \"Never introduce me\" list is kept only if you choose to keep it when you leave.'**
+  String get manual_faqDatingLeaveAnswer;
+
+  /// User manual: the title of the entry 'games' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get manual_gamesTitle;
+
+  /// User manual: the subtitle of the entry 'games' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful ways to connect with your partner'**
+  String get manual_gamesSubtitle;
+
+  /// User manual: the title of the entry 'gamesOverview' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Games are for'**
+  String get manual_gamesOverviewTitle;
+
+  /// User manual: the subtitle of the entry 'gamesOverview' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection, not competition'**
+  String get manual_gamesOverviewSubtitle;
+
+  /// User manual: the title of the entry 'gamesPurpose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play together, learn about each other'**
+  String get manual_gamesPurposeTitle;
+
+  /// User manual: the content of the entry 'gamesPurpose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune\'s Games are short, structured activities you and your partner play together — answering the same questions, comparing choices, and seeing where you match. They\'re designed to spark real conversation, not to score or rank you.'**
+  String get manual_gamesPurposeContent;
+
+  /// User manual: the title of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven games'**
+  String get manual_gamesListTitle;
+
+  /// User manual: the bullet1 of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**This or That:** Quick choices, shared reveals.'**
+  String get manual_gamesListBullet1;
+
+  /// User manual: the bullet2 of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Truth or Dare:** Playful prompts for two.'**
+  String get manual_gamesListBullet2;
+
+  /// User manual: the bullet3 of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**36 Questions:** A slow, guided way to feel closer.'**
+  String get manual_gamesListBullet3;
+
+  /// User manual: the bullet4 of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Word Hunt:** One hidden word. Find it your own way.'**
+  String get manual_gamesListBullet4;
+
+  /// User manual: the bullet5 of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Snakes and Ladders:** No questions, just a die.'**
+  String get manual_gamesListBullet5;
+
+  /// User manual: the bullet6 of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Chess:** A real game of chess, at your own pace.'**
+  String get manual_gamesListBullet6;
+
+  /// User manual: the bullet7 of the entry 'gamesList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Pool:** 8-ball, one shot at a time.'**
+  String get manual_gamesListBullet7;
+
+  /// User manual: the content of the entry 'gamesComingSoon' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The other games in Games are marked Coming soon. They can\'t be started yet.'**
+  String get manual_gamesComingSoonContent;
+
+  /// User manual: the title of the entry 'gamesHub' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a game'**
+  String get manual_gamesHubTitle;
+
+  /// User manual: the subtitle of the entry 'gamesHub' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Games, and a page for each game'**
+  String get manual_gamesHubSubtitle;
+
+  /// User manual: the title of the entry 'gamesOpenHub' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Games and In play'**
+  String get manual_gamesOpenHubTitle;
+
+  /// User manual: the content of the entry 'gamesOpenHub' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The games button in your chat opens Games. In play lists the games you and your partner have in progress. Where the app knows whose move it is, a row says Your turn, or Waiting for followed by your partner\'s name (Waiting for your partner when the name isn\'t known); where it can\'t tell, the row just names the game.'**
+  String get manual_gamesOpenHubContent;
+
+  /// User manual: the title of the entry 'gamesPage' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A page for each game'**
+  String get manual_gamesPageTitle;
+
+  /// User manual: the content of the entry 'gamesPage' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each game has its own page with one button that says what you can do now: Play, Join, Your turn, Waiting for followed by your partner\'s name (Waiting for your partner when the name isn\'t known), or Play again. When the app can\'t tell whose move it is, the button says Open game. Under it are the game\'s rows — such as its tones, your own questions and Past games — and \"?\" explains how to play.'**
+  String get manual_gamesPageContent;
+
+  /// User manual: the title of the entry 'gamesPlayInvites' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play sends the invitation'**
+  String get manual_gamesPlayInvitesTitle;
+
+  /// User manual: the content of the entry 'gamesPlayInvites' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play makes the invitation, and a card for the game appears in your chat. Tapping the card opens that game.'**
+  String get manual_gamesPlayInvitesContent;
+
+  /// User manual: the title of the entry 'gamesSettings' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The gear'**
+  String get manual_gamesSettingsTitle;
+
+  /// User manual: the content of the entry 'gamesSettings' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The gear on a game\'s screens holds Sound effects and Vibration. They\'re kept on this phone and apply to every game.'**
+  String get manual_gamesSettingsContent;
+
+  /// User manual: the title of the entry 'gamesLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving a game'**
+  String get manual_gamesLeavingTitle;
+
+  /// User manual: the subtitle of the entry 'gamesLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it does differs by game'**
+  String get manual_gamesLeavingSubtitle;
+
+  /// User manual: the title of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The way out, game by game'**
+  String get manual_gamesLeaveByGameTitle;
+
+  /// User manual: the content of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What leaving does differs by game, and each game\'s own topic says more. In the gear\'s settings:'**
+  String get manual_gamesLeaveByGameContent;
+
+  /// User manual: the bullet1 of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**This or That:** there\'s no Leave row in the settings. The game waits for you, with any pick you\'ve made saved.'**
+  String get manual_gamesLeaveByGameBullet1;
+
+  /// User manual: the bullet2 of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Truth or Dare:** Leave game asks first, then ends the game for you and your partner.'**
+  String get manual_gamesLeaveByGameBullet2;
+
+  /// User manual: the bullet3 of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**36 Questions:** End journey asks first, then ends the journey for you and your partner.'**
+  String get manual_gamesLeaveByGameBullet3;
+
+  /// User manual: the bullet4 of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Word Hunt:** during your hunt, Stop looking ends only your own looking. Before anyone has started, End this hunt asks first, then ends the hunt for you and your partner.'**
+  String get manual_gamesLeaveByGameBullet4;
+
+  /// User manual: the bullet5 of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Snakes and Ladders:** End this game asks first, then ends the game for you and your partner.'**
+  String get manual_gamesLeaveByGameBullet5;
+
+  /// User manual: the bullet6 of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Chess:** until you have each made your first move, End game asks first, then ends the game with no result. After that, Resign asks first, then ends the game and your partner wins.'**
+  String get manual_gamesLeaveByGameBullet6;
+
+  /// User manual: the bullet7 of the entry 'gamesLeaveByGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Pool:** until two shots have been taken, End game asks first, then ends the game with no result. After that, Resign asks first, then ends the game and your partner wins.'**
+  String get manual_gamesLeaveByGameBullet7;
+
+  /// User manual: the title of the entry 'gamesPausing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming back to a game'**
+  String get manual_gamesPausingTitle;
+
+  /// User manual: the subtitle of the entry 'gamesPausing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Life happens — your game waits for you'**
+  String get manual_gamesPausingSubtitle;
+
+  /// User manual: the title of the entry 'gamesResume' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it stands now'**
+  String get manual_gamesResumeTitle;
+
+  /// User manual: the content of the entry 'gamesResume' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you close the app mid-game, opening the game again reads it afresh and shows where it stands now, including any move your partner made meanwhile.'**
+  String get manual_gamesResumeContent;
+
+  /// User manual: the title of the entry 'gamesHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking back'**
+  String get manual_gamesHistoryTitle;
+
+  /// User manual: the content of the entry 'gamesHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished games are listed under Past games on the pages of This or That, Truth or Dare, Word Hunt, Snakes and Ladders, Chess and Pool. In 36 Questions, Your journey and each chapter\'s answers hold what you wrote.'**
+  String get manual_gamesHistoryContent;
+
+  /// User manual: the title of the entry 'gamesNotifications' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get manual_gamesNotificationsTitle;
+
+  /// User manual: the subtitle of the entry 'gamesNotifications' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A short note when a game needs you'**
+  String get manual_gamesNotificationsSubtitle;
+
+  /// User manual: the title of the entry 'gamesPushWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you hear from a game'**
+  String get manual_gamesPushWhenTitle;
+
+  /// User manual: the content of the entry 'gamesPushWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune sends you a notification:'**
+  String get manual_gamesPushWhenContent;
+
+  /// User manual: the bullet1 of the entry 'gamesPushWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When it becomes your move: \"Your move\" and \"A game is waiting for you.\"'**
+  String get manual_gamesPushWhenBullet1;
+
+  /// User manual: the bullet2 of the entry 'gamesPushWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner invites you: \"A game is waiting\".'**
+  String get manual_gamesPushWhenBullet2;
+
+  /// User manual: the bullet3 of the entry 'gamesPushWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner joins a game you started: \"Game started\" and \"Your partner has joined.\" In Snakes and Ladders whoever joins rolls first, so you hear \"Your move\" after their roll instead.'**
+  String get manual_gamesPushWhenBullet3;
+
+  /// User manual: the bullet4 of the entry 'gamesPushWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner finishes a game: \"Game finished\".'**
+  String get manual_gamesPushWhenBullet4;
+
+  /// User manual: the bullet5 of the entry 'gamesPushWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In This or That, when your partner sends you a reminder: \"Your move\" and \"A game is waiting for you.\"'**
+  String get manual_gamesPushWhenBullet5;
+
+  /// User manual: the title of the entry 'gamesPushTiming' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'About a minute later'**
+  String get manual_gamesPushTimingTitle;
+
+  /// User manual: the content of the entry 'gamesPushTiming' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A move\'s notification comes about a minute after the move, and not at all if you\'ve played in the meantime. A finished game\'s is not sent if you\'ve already seen how it ended. None is sent when a game is left, declined or runs out. Between 10 pm and 8 am your time, a game\'s notification waits until 8 am, unless the game is being played right now.'**
+  String get manual_gamesPushTimingContent;
+
+  /// User manual: the content of the entry 'gamesPushPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A game\'s notification never names the game, so anyone who sees your lock screen can\'t tell what you\'re playing. It says one short line: that a game is waiting, that it\'s your move, that your partner has joined, or that the game has finished. It never says what anyone answered, picked or rolled. Inside Attune, the game\'s name shows as usual.'**
+  String get manual_gamesPushPrivateContent;
+
+  /// User manual: the title of the entry 'gamesPushTap' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapping a notification'**
+  String get manual_gamesPushTapTitle;
+
+  /// User manual: the content of the entry 'gamesPushTap' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapping a game\'s notification opens that game, even when Attune was closed. If that game can\'t be opened, Games opens instead.'**
+  String get manual_gamesPushTapContent;
+
+  /// User manual: the content of the entry 'gamesPushOff' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To stop them, switch off Enable Push Notifications in Settings → Notifications. That stops every push from Attune, not only the games\'.'**
+  String get manual_gamesPushOffContent;
+
+  /// User manual: the question of the entry 'faqGamesScore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Do Games keep score or rank us?'**
+  String get manual_faqGamesScoreQuestion;
+
+  /// User manual: the answer of the entry 'faqGamesScore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Games are about connection, not competition or scoring you against other couples. Matches are just a fun way to notice where you align — there\'s no leaderboard or grade attached.'**
+  String get manual_faqGamesScoreAnswer;
+
+  /// User manual: the question of the entry 'faqGamesComingSoon' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I start some of the games?'**
+  String get manual_faqGamesComingSoonQuestion;
+
+  /// User manual: the answer of the entry 'faqGamesComingSoon' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Those are marked Coming soon. For now you can play This or That, Truth or Dare, 36 Questions, Word Hunt, Snakes and Ladders, Chess and Pool.'**
+  String get manual_faqGamesComingSoonAnswer;
+
+  /// User manual: the question of the entry 'faqGamesSeePartnerFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see my partner\'s answer before I submit mine?'**
+  String get manual_faqGamesSeePartnerFirstQuestion;
+
+  /// User manual: the answer of the entry 'faqGamesSeePartnerFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. In This or That and 36 Questions, answers stay hidden from each other until you\'ve both answered. That\'s intentional, so your answer is genuinely yours and not influenced by seeing theirs first.'**
+  String get manual_faqGamesSeePartnerFirstAnswer;
+
+  /// User manual: the question of the entry 'faqGamesLeftMidGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I close the app in the middle of a game?'**
+  String get manual_faqGamesLeftMidGameQuestion;
+
+  /// User manual: the answer of the entry 'faqGamesLeftMidGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game is kept. Opening the game again shows where it stands now, including any move your partner made meanwhile.'**
+  String get manual_faqGamesLeftMidGameAnswer;
+
+  /// User manual: the question of the entry 'faqGamesPushDelay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does a \"Your move\" notification come a minute after the move?'**
+  String get manual_faqGamesPushDelayQuestion;
+
+  /// User manual: the answer of the entry 'faqGamesPushDelay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune waits about a minute, and sends nothing if you\'ve played in the meantime, so you aren\'t notified about a game you\'re already playing.'**
+  String get manual_faqGamesPushDelayAnswer;
+
+  /// User manual: the question of the entry 'faqGamesPushLockScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can someone who sees my lock screen read our game?'**
+  String get manual_faqGamesPushLockScreenQuestion;
+
+  /// User manual: the answer of the entry 'faqGamesPushLockScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. A game\'s notification says only the game\'s name and that it\'s your move, that your partner has joined, or that the game has finished. It never shows what anyone answered, picked or rolled, or the game\'s tone.'**
+  String get manual_faqGamesPushLockScreenAnswer;
+
+  /// User manual: the title of the entry 'hardMoment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In a hard moment'**
+  String get manual_hardMomentTitle;
+
+  /// User manual: the subtitle of the entry 'hardMoment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A pause, a repair, an apology or a gentler start — in your own words'**
+  String get manual_hardMomentSubtitle;
+
+  /// User manual: the title of the entry 'hardMomentWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What this is'**
+  String get manual_hardMomentWhatTitle;
+
+  /// User manual: the subtitle of the entry 'hardMomentWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Four small tools for when things get heated'**
+  String get manual_hardMomentWhatSubtitle;
+
+  /// User manual: the title of the entry 'hardMomentWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to find it'**
+  String get manual_hardMomentWhereTitle;
+
+  /// User manual: the content of the entry 'hardMomentWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chat, tap the heart at the top and choose \"In a hard moment\". You get four tools: Take a pause, Repair, Help me apologise and Start a conversation. You can also long-press the send button to open Repair straight away.'**
+  String get manual_hardMomentWhereContent;
+
+  /// User manual: the content of the entry 'hardMomentNeverSends' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here sends on its own. Repair, apology and conversation tools only fill in your message box — you can change every word, or not send it at all. Take a pause sends one fixed message, and only when you tap Send.'**
+  String get manual_hardMomentNeverSendsContent;
+
+  /// User manual: the title of the entry 'hardMomentPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a pause'**
+  String get manual_hardMomentPauseTitle;
+
+  /// User manual: the subtitle of the entry 'hardMomentPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Step back, with a time to come back'**
+  String get manual_hardMomentPauseSubtitle;
+
+  /// User manual: the title of the entry 'hardMomentPauseHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A message that names your return'**
+  String get manual_hardMomentPauseHowTitle;
+
+  /// User manual: the content of the entry 'hardMomentPauseHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of three short messages and tap Send. Each one says you are stepping back for a set time and that you will come back — for example: \"I\'m getting flooded. I\'m stepping back for 30 minutes, not away from you. I\'ll come back.\" It arrives as an ordinary message.'**
+  String get manual_hardMomentPauseHowContent;
+
+  /// User manual: the title of the entry 'hardMomentPauseTimer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A timer only you can see'**
+  String get manual_hardMomentPauseTimerTitle;
+
+  /// User manual: the content of the entry 'hardMomentPauseTimer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A small card above your message box counts down your break, with a reminder to do something calming. When the time is up it says \"Time to check back in\" and offers Start a conversation. Your partner never sees a timer.'**
+  String get manual_hardMomentPauseTimerContent;
+
+  /// User manual: the title of the entry 'hardMomentPauseReply' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One optional reply'**
+  String get manual_hardMomentPauseReplyTitle;
+
+  /// User manual: the content of the entry 'hardMomentPauseReply' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner may see a one-tap reply under your pause: \"Okay. I\'ll be here.\" It is offered once, for up to an hour, and only until they write anything else. They never have to use it.'**
+  String get manual_hardMomentPauseReplyContent;
+
+  /// User manual: the content of the entry 'hardMomentPauseResearch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A break of twenty minutes or more, with a stated return, lets the body settle after a heated moment. Saying when you\'ll be back is what keeps a pause from feeling like walking away.'**
+  String get manual_hardMomentPauseResearchContent;
+
+  /// User manual: the title of the entry 'hardMomentRepair' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get manual_hardMomentRepairTitle;
+
+  /// User manual: the subtitle of the entry 'hardMomentRepair' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A short line to soften things'**
+  String get manual_hardMomentRepairSubtitle;
+
+  /// User manual: the title of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Six phrases to start from'**
+  String get manual_hardMomentRepairListTitle;
+
+  /// User manual: the content of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one and it is added to your message:'**
+  String get manual_hardMomentRepairListContent;
+
+  /// User manual: the bullet1 of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we start over?'**
+  String get manual_hardMomentRepairListBullet1;
+
+  /// User manual: the bullet2 of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'I see my part in this.'**
+  String get manual_hardMomentRepairListBullet2;
+
+  /// User manual: the bullet3 of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'That came out wrong.'**
+  String get manual_hardMomentRepairListBullet3;
+
+  /// User manual: the bullet4 of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m on your side, even now.'**
+  String get manual_hardMomentRepairListBullet4;
+
+  /// User manual: the bullet5 of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we slow down?'**
+  String get manual_hardMomentRepairListBullet5;
+
+  /// User manual: the bullet6 of the entry 'hardMomentRepairList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'I need a minute, then I\'m back.'**
+  String get manual_hardMomentRepairListBullet6;
+
+  /// User manual: the title of the entry 'hardMomentApology' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me apologise'**
+  String get manual_hardMomentApologyTitle;
+
+  /// User manual: the subtitle of the entry 'hardMomentApology' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get manual_hardMomentApologySubtitle;
+
+  /// User manual: the title of the entry 'hardMomentApologyFields' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Four short prompts'**
+  String get manual_hardMomentApologyFieldsTitle;
+
+  /// User manual: the content of the entry 'hardMomentApologyFields' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in as many as you like; the first is the only one you need:'**
+  String get manual_hardMomentApologyFieldsContent;
+
+  /// User manual: the bullet1 of the entry 'hardMomentApologyFields' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**What I did**'**
+  String get manual_hardMomentApologyFieldsBullet1;
+
+  /// User manual: the bullet2 of the entry 'hardMomentApologyFields' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**What it cost you**'**
+  String get manual_hardMomentApologyFieldsBullet2;
+
+  /// User manual: the bullet3 of the entry 'hardMomentApologyFields' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**What I\'ll do to repair it**'**
+  String get manual_hardMomentApologyFieldsBullet3;
+
+  /// User manual: the bullet4 of the entry 'hardMomentApologyFields' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**One thing I\'ll do differently**'**
+  String get manual_hardMomentApologyFieldsBullet4;
+
+  /// User manual: the content of the entry 'hardMomentApologyAction' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A promise isn\'t a repair; an action is. The apology never asks for forgiveness, and your partner is never asked to accept it — there is no \"forgiven\" button and no record that you apologised.'**
+  String get manual_hardMomentApologyActionContent;
+
+  /// User manual: the title of the entry 'hardMomentStart' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation'**
+  String get manual_hardMomentStartTitle;
+
+  /// User manual: the subtitle of the entry 'hardMomentStart' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened, how it felt, what you need'**
+  String get manual_hardMomentStartSubtitle;
+
+  /// User manual: the title of the entry 'hardMomentStartHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentler first sentence'**
+  String get manual_hardMomentStartHowTitle;
+
+  /// User manual: the content of the entry 'hardMomentStartHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what happened (\"When…\") and how it felt (\"I feel…\"). Then, if you like, pick a need and say what you\'re asking for. The app joins them into one sentence for your message box.'**
+  String get manual_hardMomentStartHowContent;
+
+  /// User manual: the content of the entry 'hardMomentStartTip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what happened, not who they are. \"When plans change at the last minute, I feel unsettled\" opens a conversation; \"You always ruin plans\" closes one.'**
+  String get manual_hardMomentStartTipContent;
+
+  /// User manual: the title of the entry 'hardMomentNever' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What never happens'**
+  String get manual_hardMomentNeverTitle;
+
+  /// User manual: the subtitle of the entry 'hardMomentNever' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No counts, no records, no scoreboard'**
+  String get manual_hardMomentNeverSubtitle;
+
+  /// User manual: the bullet1 of the entry 'hardMomentNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing counts how often either of you paused, repaired or apologised.'**
+  String get manual_hardMomentNeverListBullet1;
+
+  /// User manual: the bullet2 of the entry 'hardMomentNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner is never told which tool you used.'**
+  String get manual_hardMomentNeverListBullet2;
+
+  /// User manual: the bullet3 of the entry 'hardMomentNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A pause and its reply are never read by Attune\'s AI and never affect Pulse.'**
+  String get manual_hardMomentNeverListBullet3;
+
+  /// User manual: the bullet4 of the entry 'hardMomentNeverList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No tool appears on its own or nudges you to use it.'**
+  String get manual_hardMomentNeverListBullet4;
+
+  /// User manual: the content of the entry 'hardMomentOutside' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If a disagreement keeps coming back, or you feel unsafe, the menu (⋮) in each tool opens \"A trained outside perspective\", and from there \"Find support\" lists helplines near you. Safety resources is also in Settings, any time.'**
+  String get manual_hardMomentOutsideContent;
+
+  /// User manual: the question of the entry 'faqHardMomentWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What counts as a hard moment?'**
+  String get manual_faqHardMomentWhatQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time a conversation between you starts to hurt more than it helps. You might notice you are typing faster, reading their message for what is wrong with it, wanting to win rather than understand, or going quiet because anything you say will come out sharp. It can be a big disagreement or a small one that landed badly on a long day.\n\nEvery couple has these moments. They are not a sign that something is wrong with you or your relationship. What matters most is what you do next, and these tools are there to help with that next step.\n\nThey are made for ordinary disagreements between two people who both feel safe. If you are ever afraid of your partner, see \"What if I feel unsafe?\" below.'**
+  String get manual_faqHardMomentWhatAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentPauseWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When is it time to take a pause?'**
+  String get manual_faqHardMomentPauseWhenQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentPauseWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you can feel that you are too upset to listen. Your heart is racing, your thoughts are running ahead, or you are about to send something you would not say if you were calm. That is often called being flooded, and nobody can listen well while it lasts.\n\nFor example: a conversation about money is turning into a quick back-and-forth, and you notice you are rereading their last message to find the next thing to answer. You could send:\n\n\"I\'m getting flooded. I\'m stepping back for 30 minutes, not away from you. I\'ll come back.\"\n\nThen do something that calms you, rather than going over the argument in your head. When your timer ends, come back, even if it is only to say you are ready to talk again. Coming back when you said you would is what makes a pause feel safe for your partner rather than like being left.'**
+  String get manual_faqHardMomentPauseWhenAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentRepairUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How might I use the repair phrases?'**
+  String get manual_faqHardMomentRepairUseQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentRepairUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A repair is a small move that turns a conversation back toward each other. It works best early and kept short, and you can add your own words after it. Some examples:\n\n• You snapped about the dishes and it sounded harsher than you meant: \"That came out wrong.\" Then say what you did mean.\n• You are both repeating the same points and getting nowhere: \"Can we start over?\"\n• You realise they have a point: \"I see my part in this.\" Then name the part, in a sentence.\n• They seem hurt or have gone quiet after you disagreed: \"I\'m on your side, even now.\"\n• Messages are flying faster than either of you can think: \"Can we slow down?\"\n• You need a moment, but not a full break: \"I need a minute, then I\'m back.\"\n\nA repair does not always land the first time, and that is all right. Trying again a little later still counts.'**
+  String get manual_faqHardMomentRepairUseAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentApologyExample' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What does a good apology sound like?'**
+  String get manual_faqHardMomentApologyExampleQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentApologyExample' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It names what you did, shows you understand what it cost them, and says what you will actually do. It does not explain the hurt away or ask for anything back.\n\nFor example, you forgot to pick your partner up from the station. In Help me apologise you might write that you forgot to pick them up, that they waited in the cold and felt like an afterthought, what you will do to put it right, and what you will do differently. Your message box would then read:\n\n\"I\'m sorry I forgot to pick you up from the station. I know that you waited in the cold for forty minutes and felt like an afterthought. To make it right, I\'ll set a reminder for every Thursday. Next time, I\'ll check the calendar before I say yes to anything else.\"\n\nTry to leave out \"but\" and \"if you felt\", which tend to undo an apology. And give your partner time: they may need a while before they are ready to answer.'**
+  String get manual_faqHardMomentApologyExampleAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentStartExample' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I bring something up without starting a fight?'**
+  String get manual_faqHardMomentStartExampleQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentStartExample' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with what happened and how it felt, rather than with what is wrong with them. The first sentence often sets the tone for the whole conversation.\n\nFor example, weekend plans keep getting made before the two of you have talked. In Start a conversation you might write what happens, how you feel, choose a need, and say what you are asking for. Your message box would then read:\n\n\"When weekend plans get made before we\'ve talked, I feel left out. I need things to feel fair. Would you check with me before saying yes?\"\n\nCompare that with \"You never ask me about anything.\" Both are about the same thing, but the first invites your partner in, while the second asks them to defend themselves. It also helps to choose a time when you are both calm, rather than in the middle of the moment itself.'**
+  String get manual_faqHardMomentStartExampleAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentNotLanding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What if my partner doesn\'t respond the way I hoped?'**
+  String get manual_faqHardMomentNotLandingQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentNotLanding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'These tools can help you say things more kindly, but they cannot decide how your partner feels or replies. They may need time, they may still be upset, or they may see things differently, and none of that means you used the tools wrongly.\n\nYou can give them space, take a pause yourself, or come back to it later. If the same disagreement keeps coming back however you approach it, talking with someone trained to help couples can make a real difference. You will find \"A trained outside perspective\" in the menu (⋮) of each tool.'**
+  String get manual_faqHardMomentNotLandingAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentUnsafe' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I feel unsafe?'**
+  String get manual_faqHardMomentUnsafeQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentUnsafe' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'These tools are for disagreements where you both feel safe. If you are afraid of your partner, or if a conversation involves threats, control, or anyone being hurt, please do not use them to smooth things over. It is never your job to repair harm that someone else is doing to you.\n\nYour safety comes first. Open the menu (⋮) in any tool, choose \"A trained outside perspective\", then \"Find support\" for helplines near you. Safety resources is also in Settings, any time. If you are in danger right now, call your local emergency number.'**
+  String get manual_faqHardMomentUnsafeAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my partner see that I used one of these tools?'**
+  String get manual_faqHardMomentPartnerQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you choose to send. A pause arrives as an ordinary message; anything from Repair, Help me apologise or Start a conversation is just text in your message, which you can edit or delete before sending. No label, count or notification says a tool was used.'**
+  String get manual_faqHardMomentPartnerAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentReplyMissing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why don\'t I see \"Okay. I\'ll be here.\" under my partner\'s pause?'**
+  String get manual_faqHardMomentReplyMissingQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentReplyMissing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply is offered for an hour after the pause, and only until you write something else. After that it disappears — you can always reply in your own words.'**
+  String get manual_faqHardMomentReplyMissingAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentTimer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I end my pause early?'**
+  String get manual_faqHardMomentTimerQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentTimer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Tap \"End now\" on the card above your message box. The timer lives only on your phone, so nobody else sees it start or stop.'**
+  String get manual_faqHardMomentTimerAnswer;
+
+  /// User manual: the question of the entry 'faqHardMomentEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I edit a pause after sending it?'**
+  String get manual_faqHardMomentEditQuestion;
+
+  /// User manual: the answer of the entry 'faqHardMomentEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — pause messages and their reply can\'t be edited, so they always say exactly what was chosen. You can delete one, like any message.'**
+  String get manual_faqHardMomentEditAnswer;
+
+  /// User manual: the title of the entry 'healing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode'**
+  String get manual_healingTitle;
+
+  /// User manual: the subtitle of the entry 'healing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A private, self-paced journey after a relationship ends'**
+  String get manual_healingSubtitle;
+
+  /// User manual: the title of the entry 'healingWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Healing Mode is'**
+  String get manual_healingWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'healingWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Not therapy — a private way to make sense of things'**
+  String get manual_healingWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'healingPurpose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A private journey, at your own pace'**
+  String get manual_healingPurposeTitle;
+
+  /// User manual: the content of the entry 'healingPurpose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode helps you make meaning from a relationship that\'s ended — noticing your own patterns, reflecting honestly, and deciding for yourself whether and when you feel ready to date again. It\'s entirely private: your former partner is never notified that you\'ve started it, how far you\'ve gotten, or what you\'ve written.'**
+  String get manual_healingPurposeContent;
+
+  /// User manual: the content of the entry 'healingNotTherapy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode is not therapy, treatment, or a clinical diagnosis. It doesn\'t tell you who was right, assign blame, or guess at what your former partner was thinking or feeling.'**
+  String get manual_healingNotTherapyContent;
+
+  /// User manual: the title of the entry 'healingWho' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Available even without a past Attune relationship'**
+  String get manual_healingWhoTitle;
+
+  /// User manual: the content of the entry 'healingWho' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you\'re processing a recent breakup that didn\'t happen on Attune, you can still start a journey using a self-reported date. And if you\'re not coming out of a relationship at all, you can take a shorter readiness-only journey instead — it\'s never labeled as \"healing\" and skips anything that assumes a past relationship.'**
+  String get manual_healingWhoContent;
+
+  /// User manual: the title of the entry 'healingStages' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The five stages'**
+  String get manual_healingStagesTitle;
+
+  /// User manual: the subtitle of the entry 'healingStages' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sequential, but always at your own pace'**
+  String get manual_healingStagesSubtitle;
+
+  /// User manual: the bullet1 of the entry 'healingStageList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**1. Reflection:** Three optional private journal prompts — nothing is required, and you can leave any of them blank.'**
+  String get manual_healingStageListBullet1;
+
+  /// User manual: the bullet2 of the entry 'healingStageList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**2. Relationship reflection:** One grounded, non-blaming observation drawn from your own answers — shown only when there\'s genuinely enough to say something meaningful.'**
+  String get manual_healingStageListBullet2;
+
+  /// User manual: the bullet3 of the entry 'healingStageList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**3. Pattern awareness:** A look at your own quiz-based tendencies, clearly labeled as self-report, never presented as a fixed diagnosis.'**
+  String get manual_healingStageListBullet3;
+
+  /// User manual: the bullet4 of the entry 'healingStageList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**4. Personal pattern portrait:** A short, tentative synthesis focused entirely on you — never your former partner.'**
+  String get manual_healingStageListBullet4;
+
+  /// User manual: the bullet5 of the entry 'healingStageList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**5. Readiness check-in:** A short set of self-report questions reflecting how you feel today, not a test you can pass or fail.'**
+  String get manual_healingStageListBullet5;
+
+  /// User manual: the content of the entry 'healingPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pause and come back to any stage whenever you\'re ready — there\'s no penalty or time pressure for taking a break.'**
+  String get manual_healingPauseContent;
+
+  /// User manual: the title of the entry 'healingPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays private'**
+  String get manual_healingPrivacyTitle;
+
+  /// User manual: the subtitle of the entry 'healingPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict boundaries, by design'**
+  String get manual_healingPrivacySubtitle;
+
+  /// User manual: the title of the entry 'healingBoundaries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your own data, ever'**
+  String get manual_healingBoundariesTitle;
+
+  /// User manual: the content of the entry 'healingBoundaries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode only ever draws on things that belong to you: your own reflections, your own quiz results, and neutral, de-identified patterns — never your former partner\'s private messages, journal entries, or profile. Nothing here ever enables contact with a former partner, and an ended chat stays exactly as read-only as it already was.'**
+  String get manual_healingBoundariesContent;
+
+  /// User manual: the content of the entry 'healingSafetyResources' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety resources and the quick-exit gesture remain available on every screen throughout Healing Mode, exactly like everywhere else in the app.'**
+  String get manual_healingSafetyResourcesContent;
+
+  /// User manual: the title of the entry 'healingSupportFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When a reflection sounds very hard'**
+  String get manual_healingSupportFirstTitle;
+
+  /// User manual: the content of the entry 'healingSupportFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If what you write in your reflection sounds like you may be going through something very hard, Attune doesn\'t write a relationship reflection or a portrait from it. It shows you a way to reach support instead. Only you see it, and nothing about it is kept. \"Need support now?\" is always at the end of your reflection.'**
+  String get manual_healingSupportFirstContent;
+
+  /// User manual: the title of the entry 'healingAndDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing and Dating'**
+  String get manual_healingAndDatingTitle;
+
+  /// User manual: the subtitle of the entry 'healingAndDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing is there for you; it never decides when you can date'**
+  String get manual_healingAndDatingSubtitle;
+
+  /// User manual: the title of the entry 'healingNeverDecides' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing never decides when you can date'**
+  String get manual_healingNeverDecidesTitle;
+
+  /// User manual: the content of the entry 'healingNeverDecides' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing is there to help, at your own pace, and it\'s never required. Finishing the journey, or your readiness check-in, doesn\'t decide when you can date, and nothing from Healing is used to introduce you to anyone.'**
+  String get manual_healingNeverDecidesContent;
+
+  /// User manual: the content of the entry 'healingScoreNotVerdict' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your readiness score reflects how you answered today — it\'s not a permanent verdict on you, and it can change as you do.'**
+  String get manual_healingScoreNotVerdictContent;
+
+  /// User manual: the question of the entry 'faqHealingPartnerNotified' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will my former partner know I\'m using Healing Mode?'**
+  String get manual_faqHealingPartnerNotifiedQuestion;
+
+  /// User manual: the answer of the entry 'faqHealingPartnerNotified' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. Your former partner is never told that you\'ve started a journey, how far along you are, what you\'ve written, or your readiness score.'**
+  String get manual_faqHealingPartnerNotifiedAnswer;
+
+  /// User manual: the question of the entry 'faqHealingNoAttuneRelationship' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use Healing Mode for a breakup that didn\'t happen on Attune?'**
+  String get manual_faqHealingNoAttuneRelationshipQuestion;
+
+  /// User manual: the answer of the entry 'faqHealingNoAttuneRelationship' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. You can self-report the date of a recent breakup and start a journey — some stages will rely on your own reflection rather than couple-based evidence, since there\'s no Attune relationship data to draw from.'**
+  String get manual_faqHealingNoAttuneRelationshipAnswer;
+
+  /// User manual: the question of the entry 'faqHealingNeverPartnered' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve never had a relationship on Attune — can I still use this?'**
+  String get manual_faqHealingNeverPartneredQuestion;
+
+  /// User manual: the answer of the entry 'faqHealingNeverPartnered' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, through the readiness-only journey. It\'s a shorter path that skips anything assuming a past relationship, and it\'s never labeled as \"healing\" since there\'s nothing to heal from.'**
+  String get manual_faqHealingNeverPartneredAnswer;
+
+  /// User manual: the question of the entry 'faqHealingDiagnosis' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does Healing Mode diagnose me or my relationship?'**
+  String get manual_faqHealingDiagnosisQuestion;
+
+  /// User manual: the answer of the entry 'faqHealingDiagnosis' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. It never uses clinical labels, never assigns blame, and never claims to know what your former partner was thinking or feeling. It offers tentative, evidence-grounded observations about you, always with room for you to disagree.'**
+  String get manual_faqHealingDiagnosisAnswer;
+
+  /// User manual: the question of the entry 'faqHealingSkip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I don\'t want to answer some of the prompts?'**
+  String get manual_faqHealingSkipQuestion;
+
+  /// User manual: the answer of the entry 'faqHealingSkip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s completely fine. Reflection prompts are optional, and you can complete a stage with empty answers after confirming. Nothing is required to move forward.'**
+  String get manual_faqHealingSkipAnswer;
+
+  /// User manual: the question of the entry 'faqHealingAndDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does finishing the journey decide when I can date?'**
+  String get manual_faqHealingAndDatingQuestion;
+
+  /// User manual: the answer of the entry 'faqHealingAndDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Healing never decides that, and nothing from it is used to introduce you. Dating has its own steps and its own consent, and nothing happens automatically.'**
+  String get manual_faqHealingAndDatingAnswer;
+
+  /// User manual: the title of the entry 'howYouUseAttune' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How you use Attune'**
+  String get manual_howYouUseAttuneTitle;
+
+  /// User manual: the subtitle of the entry 'howYouUseAttune' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'With your partner, meeting someone, or just for you, and how to change it'**
+  String get manual_howYouUseAttuneSubtitle;
+
+  /// User manual: the title of the entry 'howPaths' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Three ways to use Attune'**
+  String get manual_howPathsTitle;
+
+  /// User manual: the subtitle of the entry 'howPaths' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one; change it any time'**
+  String get manual_howPathsSubtitle;
+
+  /// User manual: the title of the entry 'howPathsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The three ways'**
+  String get manual_howPathsListTitle;
+
+  /// User manual: the bullet1 of the entry 'howPathsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'With my partner: a private space for the two of you. Your second tab is Chat.'**
+  String get manual_howPathsListBullet1;
+
+  /// User manual: the bullet2 of the entry 'howPathsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To meet someone: a few introductions a day, only when it\'s mutual. Your second tab is Me, with Dating at the top.'**
+  String get manual_howPathsListBullet2;
+
+  /// User manual: the bullet3 of the entry 'howPathsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for me: a private journal, quizzes and Healing, single or not. Your second tab is Me.'**
+  String get manual_howPathsListBullet3;
+
+  /// User manual: the content of the entry 'howPathsYours' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal, quizzes and Healing stay yours whichever you choose.'**
+  String get manual_howPathsYoursContent;
+
+  /// User manual: the title of the entry 'howChange' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing how you use Attune'**
+  String get manual_howChangeTitle;
+
+  /// User manual: the subtitle of the entry 'howChange' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → How you use Attune'**
+  String get manual_howChangeSubtitle;
+
+  /// User manual: the title of the entry 'howChangeWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to change it'**
+  String get manual_howChangeWhereTitle;
+
+  /// User manual: the content of the entry 'howChangeWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings → How you use Attune and choose another way. Nobody is told when you change it.'**
+  String get manual_howChangeWhereContent;
+
+  /// User manual: the title of the entry 'howChangeShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you share a space with a partner'**
+  String get manual_howChangeSharedTitle;
+
+  /// User manual: the content of the entry 'howChangeShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To use Attune another way, pause or end your shared space first. Pausing keeps it, read-only, for up to 30 days.'**
+  String get manual_howChangeSharedContent;
+
+  /// User manual: the title of the entry 'howChangeInvite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your invite is still waiting'**
+  String get manual_howChangeInviteTitle;
+
+  /// User manual: the content of the entry 'howChangeInvite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing to another way cancels your invite: the code stops working, and nobody is told.'**
+  String get manual_howChangeInviteContent;
+
+  /// User manual: the title of the entry 'howChangeDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating and a partner'**
+  String get manual_howChangeDatingTitle;
+
+  /// User manual: the content of the entry 'howChangeDating' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Inviting a partner pauses Dating: your introductions stop and your Dating profile is hidden. Nobody is told.'**
+  String get manual_howChangeDatingContent;
+
+  /// User manual: the title of the entry 'howReminder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder to write'**
+  String get manual_howReminderTitle;
+
+  /// User manual: the subtitle of the entry 'howReminder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you set one'**
+  String get manual_howReminderSubtitle;
+
+  /// User manual: the title of the entry 'howReminderSet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting it'**
+  String get manual_howReminderSetTitle;
+
+  /// User manual: the content of the entry 'howReminderSet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Your space, or Settings → Notifications, tap \"Remind me to write\", switch on \"Remind me\", and choose one or more days and a time from 8:00 AM to 9:59 PM. Each change is saved as you make it. The notification just says \"A few quiet minutes for you, if you\'d like.\"'**
+  String get manual_howReminderSetContent;
+
+  /// User manual: the question of the entry 'faqHowTold' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is anyone told when I change how I use Attune?'**
+  String get manual_faqHowToldQuestion;
+
+  /// User manual: the answer of the entry 'faqHowTold' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Nobody is told, not a partner, not a match, not anyone who invited you.'**
+  String get manual_faqHowToldAnswer;
+
+  /// User manual: the title of the entry 'loveLanguageQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving'**
+  String get manual_loveLanguageQuizTitle;
+
+  /// User manual: the subtitle of the entry 'loveLanguageQuiz' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving to you right now'**
+  String get manual_loveLanguageQuizSubtitle;
+
+  /// User manual: the title of the entry 'loveLangWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_loveLangWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'loveLangWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-awareness, not a matching test'**
+  String get manual_loveLangWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'loveLangIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Five ratings, under a minute'**
+  String get manual_loveLangIntroTitle;
+
+  /// User manual: the content of the entry 'loveLangIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate five ways of feeling cared for (words, time together, help, touch and small gifts) as not really, a little or a lot. You can add the moments they matter most, like when you\'re stressed or celebrating.'**
+  String get manual_loveLangIntroContent;
+
+  /// User manual: the content of the entry 'loveLangFramework' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on a popular framework, not a science. There\'s no type and no \"your love language is\"; what feels loving changes with the week you\'re having.'**
+  String get manual_loveLangFrameworkContent;
+
+  /// User manual: the content of the entry 'loveLangNotCompatibility' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s never used to score compatibility or in your monthly readout. Research hasn\'t found that \"matching\" predicts anything about a relationship, so Attune never treats it that way.'**
+  String get manual_loveLangNotCompatibilityContent;
+
+  /// User manual: the question of the entry 'faqLoveLangMatching' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does it matter if ours are different?'**
+  String get manual_faqLoveLangMatchingQuestion;
+
+  /// User manual: the answer of the entry 'faqLoveLangMatching' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Different answers are just useful to know; Attune never suggests a difference is a problem.'**
+  String get manual_faqLoveLangMatchingAnswer;
+
+  /// User manual: the question of the entry 'faqLoveLangCompatibility' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this used anywhere as a compatibility score?'**
+  String get manual_faqLoveLangCompatibilityQuestion;
+
+  /// User manual: the answer of the entry 'faqLoveLangCompatibility' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. It\'s for you, and it isn\'t read by the monthly readout or any matching.'**
+  String get manual_faqLoveLangCompatibilityAnswer;
+
+  /// User manual: the question of the entry 'faqLoveLangRetake' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change my answers?'**
+  String get manual_faqLoveLangRetakeQuestion;
+
+  /// User manual: the answer of the entry 'faqLoveLangRetake' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, any time. If you shared them, your partner sees the newest version.'**
+  String get manual_faqLoveLangRetakeAnswer;
+
+  /// User manual: the question of the entry 'faqLoveLangShare' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it shared with my partner automatically?'**
+  String get manual_faqLoveLangShareQuestion;
+
+  /// User manual: the answer of the entry 'faqLoveLangShare' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. It\'s private unless you choose to share it.'**
+  String get manual_faqLoveLangShareAnswer;
+
+  /// User manual: the title of the entry 'opinions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinions'**
+  String get manual_opinionsTitle;
+
+  /// User manual: the subtitle of the entry 'opinions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous, honest thoughts from people navigating the same things'**
+  String get manual_opinionsSubtitle;
+
+  /// User manual: the title of the entry 'opinionsWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_opinionsWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'opinionsWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A public, text-only feed — fully anonymous'**
+  String get manual_opinionsWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'opinionsIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you actually think, anonymously'**
+  String get manual_opinionsIntroTitle;
+
+  /// User manual: the content of the entry 'opinionsIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinions is a public, text-only feed where you can share honest thoughts about relationships, dating, and everything in between — completely anonymously. No name, no photo, no username appears anywhere.'**
+  String get manual_opinionsIntroContent;
+
+  /// User manual: the title of the entry 'opinionsStatusOnly' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The only identity shown'**
+  String get manual_opinionsStatusOnlyTitle;
+
+  /// User manual: the content of the entry 'opinionsStatusOnly' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every post shows just your relationship status (like \"Single\" or \"Taken\") and how long ago it was posted — nothing else that could identify you. If you change your status later, your older posts still show the status you had when you wrote them.'**
+  String get manual_opinionsStatusOnlyContent;
+
+  /// User manual: the content of the entry 'opinionsInternalOnly' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is still linked to your posts internally, purely for moderation and spam prevention — but this link is never exposed to other users, in any screen or any way.'**
+  String get manual_opinionsInternalOnlyContent;
+
+  /// User manual: the title of the entry 'opinionsFeed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The feed'**
+  String get manual_opinionsFeedTitle;
+
+  /// User manual: the subtitle of the entry 'opinionsFeed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Following and Discover'**
+  String get manual_opinionsFeedSubtitle;
+
+  /// User manual: the title of the entry 'opinionsFollowingTab' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get manual_opinionsFollowingTabTitle;
+
+  /// User manual: the content of the entry 'opinionsFollowingTab' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows posts from the anonymous accounts you\'ve chosen to follow, newest first. It starts empty for new users — head to Discover to find voices you connect with.'**
+  String get manual_opinionsFollowingTabContent;
+
+  /// User manual: the title of the entry 'opinionsDiscoverTab' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get manual_opinionsDiscoverTabTitle;
+
+  /// User manual: the content of the entry 'opinionsDiscoverTab' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows posts from everyone, with posts from people sharing your relationship status surfaced a bit higher — otherwise ordered by genuine engagement, not by any hidden AI targeting. There\'s no algorithm trying to keep you scrolling; it\'s simple, rule-based ordering.'**
+  String get manual_opinionsDiscoverTabContent;
+
+  /// User manual: the title of the entry 'opinionsPosting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Posting and interacting'**
+  String get manual_opinionsPostingTitle;
+
+  /// User manual: the subtitle of the entry 'opinionsPosting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Text only, up to 5,000 characters'**
+  String get manual_opinionsPostingSubtitle;
+
+  /// User manual: the title of the entry 'opinionsPostRules' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing a post'**
+  String get manual_opinionsPostRulesTitle;
+
+  /// User manual: the content of the entry 'opinionsPostRules' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts are text-only — no images, video, or link previews — up to 5,000 characters. You\'ll always be asked to confirm before it goes live.'**
+  String get manual_opinionsPostRulesContent;
+
+  /// User manual: the title of the entry 'opinionsEditDelete' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing and deleting'**
+  String get manual_opinionsEditDeleteTitle;
+
+  /// User manual: the content of the entry 'opinionsEditDelete' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit a post within 15 minutes of posting it; after that, it\'s permanently fixed. You can delete any of your own posts at any time, with no time limit.'**
+  String get manual_opinionsEditDeleteContent;
+
+  /// User manual: the title of the entry 'opinionsReactions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes, dislikes, and comments'**
+  String get manual_opinionsReactionsTitle;
+
+  /// User manual: the content of the entry 'opinionsReactions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can like or dislike a post (never both at once), and leave comments up to 5,000 characters. Comments can\'t be edited after posting, only deleted.'**
+  String get manual_opinionsReactionsContent;
+
+  /// User manual: the content of the entry 'opinionsNoOwnLike' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t like or dislike your own posts — that\'s intentional, not a bug.'**
+  String get manual_opinionsNoOwnLikeContent;
+
+  /// User manual: the title of the entry 'opinionsSafety' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping Opinions safe'**
+  String get manual_opinionsSafetyTitle;
+
+  /// User manual: the content of the entry 'opinionsSafety' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts, comments and edits can\'t include phone numbers, emails, links or usernames, words that attack people for who they are, or sexual content. If something is held back, you\'ll see why, and your words stay there for you to change. \"Need support now?\" is in compose and in every post and comment menu. If you\'re worried about someone, report it with \"Someone may be at risk\": a person on our team looks at it, and it never hides the post or comment.'**
+  String get manual_opinionsSafetyContent;
+
+  /// User manual: the title of the entry 'opinionsFollowingProfiles' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Following and profiles'**
+  String get manual_opinionsFollowingProfilesTitle;
+
+  /// User manual: the subtitle of the entry 'opinionsFollowingProfiles' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous-to-anonymous'**
+  String get manual_opinionsFollowingProfilesSubtitle;
+
+  /// User manual: the title of the entry 'opinionsFollow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Following someone'**
+  String get manual_opinionsFollowTitle;
+
+  /// User manual: the content of the entry 'opinionsFollow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can follow any anonymous account from their post — this simply follows their anonymous identity, never their real one. Tap anywhere on a post card to open their anonymous profile, showing just their status, follower count, and their posts — nothing that could reveal who they really are.'**
+  String get manual_opinionsFollowContent;
+
+  /// User manual: the question of the entry 'faqOpinionsWhoSeesName' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can anyone see my name or photo on Opinions?'**
+  String get manual_faqOpinionsWhoSeesNameQuestion;
+
+  /// User manual: the answer of the entry 'faqOpinionsWhoSeesName' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. Opinions is fully anonymous — no name, photo, or username appears anywhere in the feed, comments, or profiles.'**
+  String get manual_faqOpinionsWhoSeesNameAnswer;
+
+  /// User manual: the question of the entry 'faqOpinionsIdentifiable' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is there any way someone could figure out who I am from my posts?'**
+  String get manual_faqOpinionsIdentifiableQuestion;
+
+  /// User manual: the answer of the entry 'faqOpinionsIdentifiable' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your posts show only your relationship status and post time — nothing else. Your account is linked internally only for moderation purposes and is never exposed to other users.'**
+  String get manual_faqOpinionsIdentifiableAnswer;
+
+  /// User manual: the question of the entry 'faqOpinionsEditWindow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I edit a post after I\'ve shared it?'**
+  String get manual_faqOpinionsEditWindowQuestion;
+
+  /// User manual: the answer of the entry 'faqOpinionsEditWindow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, within 15 minutes of posting. After that window, the post is permanently fixed — though you can always delete it entirely, with no time limit.'**
+  String get manual_faqOpinionsEditWindowAnswer;
+
+  /// User manual: the question of the entry 'faqOpinionsStatusChange' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If I change my relationship status, do my old posts update too?'**
+  String get manual_faqOpinionsStatusChangeQuestion;
+
+  /// User manual: the answer of the entry 'faqOpinionsStatusChange' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — each post keeps the status you had at the moment you posted it, so your history stays accurate to how things were at the time.'**
+  String get manual_faqOpinionsStatusChangeAnswer;
+
+  /// User manual: the question of the entry 'faqOpinionsAlgorithm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Discover using AI to target what I see?'**
+  String get manual_faqOpinionsAlgorithmQuestion;
+
+  /// User manual: the answer of the entry 'faqOpinionsAlgorithm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Discover uses simple, rule-based ordering — favoring posts from people who share your relationship status and genuine engagement — never AI-driven targeting or hidden personalization.'**
+  String get manual_faqOpinionsAlgorithmAnswer;
+
+  /// User manual: the title of the entry 'paintBall' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball'**
+  String get manual_paintBallTitle;
+
+  /// User manual: the subtitle of the entry 'paintBall' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A playful guessing game about reading your partner'**
+  String get manual_paintBallSubtitle;
+
+  /// User manual: the title of the entry 'paintballWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_paintballWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'paintballWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast, light, and a little suspenseful'**
+  String get manual_paintballWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'paintballIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick turn-based match'**
+  String get manual_paintballIntroTitle;
+
+  /// User manual: the content of the entry 'paintballIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball is a playful prediction game. Each of you starts with 3 lives. On every turn you choose where to hide and where you think your partner hid, then the server reveals whether you read them correctly. It is asynchronous, so you do not need to be online at the same time.'**
+  String get manual_paintballIntroContent;
+
+  /// User manual: the title of the entry 'paintballTone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A playful game by default'**
+  String get manual_paintballToneTitle;
+
+  /// User manual: the content of the entry 'paintballTone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball defaults to Playful, with Connecting and Romantic available for a warmer ending prompt. Spicy and Intimate are not offered here.'**
+  String get manual_paintballToneContent;
+
+  /// User manual: the title of the entry 'paintballPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get manual_paintballPlayingTitle;
+
+  /// User manual: the subtitle of the entry 'paintballPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide, predict, and learn their pattern'**
+  String get manual_paintballPlayingSubtitle;
+
+  /// User manual: the title of the entry 'paintballFiring' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two positions'**
+  String get manual_paintballFiringTitle;
+
+  /// User manual: the content of the entry 'paintballFiring' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On your turn, choose one of three shields to hide behind and one of your partner\'s three shields to target. Both choices are submitted together. Your shot hits only when it matches the place your partner chose on their previous turn.'**
+  String get manual_paintballFiringContent;
+
+  /// User manual: the title of the entry 'paintballLives' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening move and lives'**
+  String get manual_paintballLivesTitle;
+
+  /// User manual: the content of the entry 'paintballLives' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The first shot is a free opening because your partner has not hidden yet. After that, a hit removes one life and a miss removes none. The reveal tells you where your partner really was, giving you a clue for your next guess.'**
+  String get manual_paintballLivesContent;
+
+  /// User manual: the title of the entry 'paintballPenalty' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The penalty'**
+  String get manual_paintballPenaltyTitle;
+
+  /// User manual: the subtitle of the entry 'paintballPenalty' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A fun consequence, never a forced one'**
+  String get manual_paintballPenaltySubtitle;
+
+  /// User manual: the title of the entry 'paintballPenaltyWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One Truth or Dare prompt'**
+  String get manual_paintballPenaltyWhatTitle;
+
+  /// User manual: the content of the entry 'paintballPenaltyWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever runs out of lives receives one Truth or Dare prompt drawn from Attune\'s existing prompt system, with the same tone and moderation rules used everywhere else in the app.'**
+  String get manual_paintballPenaltyWhatContent;
+
+  /// User manual: the content of the entry 'paintballDeclinable' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can always decline the penalty with zero consequence — there\'s no punishment, no note, and nothing tracked against you for skipping it. It\'s there for fun, never as pressure.'**
+  String get manual_paintballDeclinableContent;
+
+  /// User manual: the question of the entry 'faqPaintballOnline' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Do we both need to be online at the same time to play?'**
+  String get manual_faqPaintballOnlineQuestion;
+
+  /// User manual: the answer of the entry 'faqPaintballOnline' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — Paint Ball is asynchronous. You take turns whenever it\'s convenient, and you\'ll see the result the next time you check the game, whether or not your partner is currently online.'**
+  String get manual_faqPaintballOnlineAnswer;
+
+  /// User manual: the question of the entry 'faqPaintballDeclinePenalty' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I decline the penalty prompt?'**
+  String get manual_faqPaintballDeclinePenaltyQuestion;
+
+  /// User manual: the answer of the entry 'faqPaintballDeclinePenalty' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing bad — declining is always an option with no consequence attached. The penalty is meant to be a fun moment, not something you\'re forced into.'**
+  String get manual_faqPaintballDeclinePenaltyAnswer;
+
+  /// User manual: the question of the entry 'faqPaintballIntimateTone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we play Paint Ball at the Spicy or Intimate tone?'**
+  String get manual_faqPaintballIntimateToneQuestion;
+
+  /// User manual: the answer of the entry 'faqPaintballIntimateTone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Paint Ball offers Playful, Connecting, and Romantic. Its final prompt is always optional, but Spicy and Intimate are still kept out of this game.'**
+  String get manual_faqPaintballIntimateToneAnswer;
+
+  /// User manual: the question of the entry 'faqPaintballLoseProgress' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I close the app mid-match?'**
+  String get manual_faqPaintballLoseProgressQuestion;
+
+  /// User manual: the answer of the entry 'faqPaintballLoseProgress' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe — lives and turns are tracked on the server, so reopening the app shows you exactly where the match stands.'**
+  String get manual_faqPaintballLoseProgressAnswer;
+
+  /// User manual: the title of the entry 'planning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get manual_planningTitle;
+
+  /// User manual: the subtitle of the entry 'planning' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One shared place for trips, lists, money and everything you\'re planning'**
+  String get manual_planningSubtitle;
+
+  /// User manual: the title of the entry 'planningWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Planning is'**
+  String get manual_planningWhatTitle;
+
+  /// User manual: the subtitle of the entry 'planningWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared between the two of you'**
+  String get manual_planningWhatSubtitle;
+
+  /// User manual: the title of the entry 'planningShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your couple\'s journal'**
+  String get manual_planningSharedTitle;
+
+  /// User manual: the content of the entry 'planningShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning is shared: either of you can add, change or delete anything in it. It carries the name you chose for your chat.'**
+  String get manual_planningSharedContent;
+
+  /// User manual: the title of the entry 'planningTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Three tabs'**
+  String get manual_planningTabsTitle;
+
+  /// User manual: the bullet1 of the entry 'planningTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Planning:** your to-dos, then your categories and plans, with what you worked on recently.'**
+  String get manual_planningTabsBullet1;
+
+  /// User manual: the bullet2 of the entry 'planningTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Calendar:** your Together calendar — dates, rituals, plans and memories.'**
+  String get manual_planningTabsBullet2;
+
+  /// User manual: the bullet3 of the entry 'planningTabs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Map:** where each of you roughly is, and the stories you pinned (when available).'**
+  String get manual_planningTabsBullet3;
+
+  /// User manual: the title of the entry 'planningPlans' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories and plans'**
+  String get manual_planningPlansTitle;
+
+  /// User manual: the subtitle of the entry 'planningPlans' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Start blank or from an idea'**
+  String get manual_planningPlansSubtitle;
+
+  /// User manual: the title of the entry 'planningCategories' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get manual_planningCategoriesTitle;
+
+  /// User manual: the content of the entry 'planningCategories' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Group your plans into categories like Trips or Home. Create one from scratch or start from an idea, then reorder, hide or rename it from its menu.'**
+  String get manual_planningCategoriesContent;
+
+  /// User manual: the title of the entry 'planningEntries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get manual_planningEntriesTitle;
+
+  /// User manual: the content of the entry 'planningEntries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside a category, swipe a plan right to delete it (with Undo) or left to pin it. In a plan\'s menu you can mark it done, reopen it, or start the next one.'**
+  String get manual_planningEntriesContent;
+
+  /// User manual: the title of the entry 'planningNewDot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'New from your partner'**
+  String get manual_planningNewDotTitle;
+
+  /// User manual: the content of the entry 'planningNewDot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A dot on a plan means your partner changed it since you last opened it; its category and Recent show one too. Opening the plan clears them.'**
+  String get manual_planningNewDotContent;
+
+  /// User manual: the title of the entry 'planningPutAway' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Put away gently'**
+  String get manual_planningPutAwayTitle;
+
+  /// User manual: the content of the entry 'planningPutAway' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'For a plan you no longer want in front of you, choose \"Put away gently\" in its menu. It moves to Done & archived without a sound: no notice to anyone, its countdown reminders stop, and it leaves Recent and the calendar. Reopen it any time.'**
+  String get manual_planningPutAwayContent;
+
+  /// User manual: the content of the entry 'planningTemplate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each category can have a template, so every new plan in it starts with the same blocks.'**
+  String get manual_planningTemplateContent;
+
+  /// User manual: the content of the entry 'planningTemplateQuestion' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Some templates ask one question when you start a plan: Goals asks what you\'re working toward, Trips and Next visit your dates, Events what you\'re celebrating and when, Baby the due date, Diet how often you\'ll cook at home, and Groceries, Wishlist and Home & bills your budget. Your answer fills the plan so it\'s ready to use. Tap Skip to start from the template as it is.'**
+  String get manual_planningTemplateQuestionContent;
+
+  /// User manual: the title of the entry 'planningBlocks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Building a plan'**
+  String get manual_planningBlocksTitle;
+
+  /// User manual: the subtitle of the entry 'planningBlocks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the blocks you need'**
+  String get manual_planningBlocksSubtitle;
+
+  /// User manual: the title of the entry 'planningBlocksList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks'**
+  String get manual_planningBlocksListTitle;
+
+  /// User manual: the content of the entry 'planningBlocksList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A plan is made of blocks you add and arrange:'**
+  String get manual_planningBlocksListContent;
+
+  /// User manual: the bullet1 of the entry 'planningBlocksList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Text, Checklist, Table, Photos, Link and Place.'**
+  String get manual_planningBlocksListBullet1;
+
+  /// User manual: the bullet2 of the entry 'planningBlocksList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Date, Date poll, Countdown and Dual clock.'**
+  String get manual_planningBlocksListBullet2;
+
+  /// User manual: the bullet3 of the entry 'planningBlocksList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses, Budget and Progress.'**
+  String get manual_planningBlocksListBullet3;
+
+  /// User manual: the title of the entry 'planningTodos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos nobody has taken'**
+  String get manual_planningTodosTitle;
+
+  /// User manual: the content of the entry 'planningTodos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A checklist item with no owner, due within a week, shows for each of you under \"Needs you\" in Calendar until someone takes it on.'**
+  String get manual_planningTodosContent;
+
+  /// User manual: the title of the entry 'planningPolls' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Date polls'**
+  String get manual_planningPollsTitle;
+
+  /// User manual: the content of the entry 'planningPolls' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a few dates and each pick the ones that work. Until you vote, the poll waits for you under \"Needs you\".'**
+  String get manual_planningPollsContent;
+
+  /// User manual: the content of the entry 'planningLinks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A countdown counts to one date and a progress bar tracks one checklist, due by one date. Each says which (\"Counts to\", \"Tracks\", \"By\"); with more than one to choose from, tap it to pick another. Adding or moving blocks never changes it.'**
+  String get manual_planningLinksContent;
+
+  /// User manual: the title of the entry 'planningMoney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Money, without a scoreboard'**
+  String get manual_planningMoneyTitle;
+
+  /// User manual: the content of the entry 'planningMoney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses can be split, and \"Settle up?\" helps you even out — but Attune never ranks who paid more.'**
+  String get manual_planningMoneyContent;
+
+  /// User manual: the title of the entry 'planningBudget' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get manual_planningBudgetTitle;
+
+  /// User manual: the content of the entry 'planningBudget' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A budget counts all of the plan\'s expenses, or just one Expenses block or table — tap \"Counts\" to choose. A new budget follows the plan\'s only expenses or money table by itself, so a plan can have one budget for flights and another for food. Its Breakdown tab shows what it counts as a chart: paid, not yet paid, and what\'s left.'**
+  String get manual_planningBudgetContent;
+
+  /// User manual: the title of the entry 'planningBills' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get manual_planningBillsTitle;
+
+  /// User manual: the contenton of the entry 'planningBills' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Give an expense a due date and it shows on the Calendar that day, marked as a bill. In Home & bills a bill repeats every month by itself: mark it paid and it moves on to next month.'**
+  String get manual_planningBillsContentOn;
+
+  /// User manual: the contentoff of the entry 'planningBills' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Give an expense a due date and it shows on the Calendar that day, marked as a bill. \"Start the next one\" carries your bills into a new plan, unpaid, with past due dates moved to the next month.'**
+  String get manual_planningBillsContentOff;
+
+  /// User manual: the content of the entry 'planningTableTotal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A table with a money column shows its total in a row underneath. With two or more money columns, a total of all of them follows.'**
+  String get manual_planningTableTotalContent;
+
+  /// User manual: the title of the entry 'planningDictation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk instead of typing'**
+  String get manual_planningDictationTitle;
+
+  /// User manual: the content of the entry 'planningDictation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic in a plan\'s title, a checklist item, a table cell, an expense or a note, or in the bar above the keyboard while you write, and say what you want to write. Your words appear lighter as you speak, then settle where the cursor is. Tap the mic again, tap Done, or pause, and it stops. Nothing is saved until the plan saves it, just as with typing.'**
+  String get manual_planningDictationContent;
+
+  /// User manual: the content of the entry 'planningDictationPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune doesn\'t record or keep anything you say. Your phone\'s own speech recognition turns it into text, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.'**
+  String get manual_planningDictationPrivacyContent;
+
+  /// User manual: the title of the entry 'planningTodosReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos and reminders'**
+  String get manual_planningTodosRemindersTitle;
+
+  /// User manual: the subtitle of the entry 'planningTodosReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s yours, and a nudge on the day'**
+  String get manual_planningTodosRemindersSubtitle;
+
+  /// User manual: the title of the entry 'planningTodosView' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get manual_planningTodosViewTitle;
+
+  /// User manual: the content of the entry 'planningTodosView' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every checklist item with an owner or a due date, from every plan, in one list at the top of Planning. Show yours, everything in your journal, or what\'s overdue, and tick things off right there. Bills with a due date in Home & bills are listed too; tap one to open its plan.'**
+  String get manual_planningTodosViewContent;
+
+  /// User manual: the title of the entry 'planningTodoReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder on the day'**
+  String get manual_planningTodoRemindersTitle;
+
+  /// User manual: the content of the entry 'planningTodoReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On the morning a to-do is due, its owner gets one reminder; with no owner, each of you does. In Home & bills it comes the day before. Several on one day arrive as one. A to-do that goes past its day gets one more reminder within the week.'**
+  String get manual_planningTodoRemindersContent;
+
+  /// User manual: the title of the entry 'planningGoalNudges' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal nudges'**
+  String get manual_planningGoalNudgesTitle;
+
+  /// User manual: the content of the entry 'planningGoalNudges' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Goal nudges in Settings → Notifications to hear, at most once a week, about a goal that\'s behind its pace.'**
+  String get manual_planningGoalNudgesContent;
+
+  /// User manual: the title of the entry 'planningTodosTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns'**
+  String get manual_planningTodosTurnsTitle;
+
+  /// User manual: the content of the entry 'planningTodosTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a repeating to-do an owner and turn on Take turns in its details. Each time it\'s done it goes to the other of you, and its reminder follows. Undo puts it back. Choose your couple as the owner to stop taking turns.'**
+  String get manual_planningTodosTurnsContent;
+
+  /// User manual: the title of the entry 'planningTodosTodayUpcoming' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Today and Upcoming'**
+  String get manual_planningTodosTodayUpcomingTitle;
+
+  /// User manual: the content of the entry 'planningTodosTodayUpcoming' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Today shows everything due today, yours and your partner\'s, bills included. Upcoming shows what\'s next, grouped by day. The tab with your couple\'s name shows everything.'**
+  String get manual_planningTodosTodayUpcomingContent;
+
+  /// User manual: the content of the entry 'planningRemindersQuiet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders come in your own morning, and stop while you\'re in a quiet patch. Turn them off any time in Settings → Notifications.'**
+  String get manual_planningRemindersQuietContent;
+
+  /// User manual: the title of the entry 'planningStarters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter categories'**
+  String get manual_planningStartersTitle;
+
+  /// User manual: the subtitle of the entry 'planningStarters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitted to what you shared in About us'**
+  String get manual_planningStartersSubtitle;
+
+  /// User manual: the title of the entry 'planningStartersFit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitted to About us'**
+  String get manual_planningStartersFitTitle;
+
+  /// User manual: the content of the entry 'planningStartersFit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning adds categories when it fits what you shared in About us: your relationship, how you live, and whether there are children in your life together. Every couple gets Events, expecting couples get Baby, long-distance couples get Next visit, and couples with children get Family. Home & bills, Groceries and Diet are added unless you\'ve said you live apart, and journals that have them keep them. A category isn\'t added if your journal already has one like it.'**
+  String get manual_planningStartersFitContent;
+
+  /// User manual: the title of the entry 'planningStartersTodos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get manual_planningStartersTodosTitle;
+
+  /// User manual: the content of the entry 'planningStartersTodos' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal gets a To-dos category. Its template, This week, starts with three to five to-dos picked for where you are, like a wedding budget, the next visit, or the kids\' check-ups. Anything open in a To-dos plan shows in the To-dos list at the top of Planning, even without an owner or a date.'**
+  String get manual_planningStartersTodosContent;
+
+  /// User manual: the title of the entry 'planningStartersEvents' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get manual_planningStartersEventsTitle;
+
+  /// User manual: the content of the entry 'planningStartersEvents' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Events holds your big days: a wedding, a birthday, an anniversary, an engagement, a baby shower, a graduation, a party or something else. When you start one, pick what you\'re celebrating and, if you know it, the day. The plan opens on a cover in that event\'s colour, with a countdown, a budget, the usual costs for that kind of day ready for your amounts, and a list of what to book. A wedding\'s list includes the customary rites for engaged couples. Tap the name on the cover to rename it, or the kind under it to change it.'**
+  String get manual_planningStartersEventsContent;
+
+  /// User manual: the title of the entry 'planningStartersChanges' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your answers change'**
+  String get manual_planningStartersChangesTitle;
+
+  /// User manual: the content of the entry 'planningStartersChanges' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A category that newly fits appears the next time you open Planning. Nothing is ever removed, hidden or moved for you. If life changes, Events, Baby, Family and Next visit can be deleted, and they won\'t come back. A template nobody has edited updates to fit; one you\'ve edited stays as you left it.'**
+  String get manual_planningStartersChangesContent;
+
+  /// User manual: the content of the entry 'planningStartersIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Under New category, ideas that fit you are listed first, under Suggested for you. Ideas already in your journal aren\'t shown again.'**
+  String get manual_planningStartersIdeasContent;
+
+  /// User manual: the title of the entry 'planningItemDetails' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Details on an item'**
+  String get manual_planningItemDetailsTitle;
+
+  /// User manual: the subtitle of the entry 'planningItemDetails' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who, when, how often, and a little nudge'**
+  String get manual_planningItemDetailsSubtitle;
+
+  /// User manual: the title of the entry 'planningDetailsEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get manual_planningDetailsEditTitle;
+
+  /// User manual: the content of the entry 'planningDetailsEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a checklist item or a to-do and choose Edit details. Add a quantity and unit, star it as Important (it moves to the top of its section), pick its section, and say who\'s on it: you, your partner, or the two of you. Give it a due date, a repeat (every day, week, month or chosen days), a few steps (up to 20) and notes. The details come in groups (The item, Where it goes, Who\'s on it, When, Steps and Notes), each with a line saying how it works.'**
+  String get manual_planningDetailsEditContent;
+
+  /// User manual: the title of the entry 'planningDetailsSeen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What a row shows'**
+  String get manual_planningDetailsSeenTitle;
+
+  /// User manual: the content of the entry 'planningDetailsSeen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A row shows who ticked it and when, how many steps are done (1/3), and small marks for notes and repeats.'**
+  String get manual_planningDetailsSeenContent;
+
+  /// User manual: the title of the entry 'planningAsk' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your partner'**
+  String get manual_planningAskTitle;
+
+  /// User manual: the content of the entry 'planningAsk' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Ask on an item to hand it to your partner. They can Accept it, or Hand it back with a note if they like.'**
+  String get manual_planningAskContent;
+
+  /// User manual: the title of the entry 'planningHearts' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a heart'**
+  String get manual_planningHeartsTitle;
+
+  /// User manual: the content of the entry 'planningHearts' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner ticks something off, send a heart. It\'s just a small thank-you; nothing is counted.'**
+  String get manual_planningHeartsContent;
+
+  /// User manual: the title of the entry 'planningItemReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get manual_planningItemRemindersTitle;
+
+  /// User manual: the content of the entry 'planningItemReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the morning of the day, a time on the day, or a time the day before, or no reminder. When a reminder arrives, tap it to be reminded again in an hour or tomorrow morning.'**
+  String get manual_planningItemRemindersContent;
+
+  /// User manual: the title of the entry 'planningActivitySwitch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear when your partner changes a plan'**
+  String get manual_planningActivitySwitchTitle;
+
+  /// User manual: the content of the entry 'planningActivitySwitch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In a plan\'s menu, turn on \"Tell me when your partner changes this plan\". You\'ll hear about it at most once every three hours, with changes gathered together.'**
+  String get manual_planningActivitySwitchContent;
+
+  /// User manual: the title of the entry 'planningReorder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Put things in order'**
+  String get manual_planningReorderTitle;
+
+  /// User manual: the content of the entry 'planningReorder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and drag an item to move it. With a screen reader, use Move up and Move down.'**
+  String get manual_planningReorderContent;
+
+  /// User manual: the title of the entry 'planningOfflineConflict' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you both changed the same item'**
+  String get manual_planningOfflineConflictTitle;
+
+  /// User manual: the content of the entry 'planningOfflineConflict' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Edits, deletes, moves and expense lines you make offline are kept and sent later. If your partner changed the same item meanwhile, you choose Keep mine or Use theirs.'**
+  String get manual_planningOfflineConflictContent;
+
+  /// User manual: the title of the entry 'planningWishlist' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist and gifts'**
+  String get manual_planningWishlistTitle;
+
+  /// User manual: the subtitle of the entry 'planningWishlist' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What you would love, and the surprises you plan'**
+  String get manual_planningWishlistSubtitle;
+
+  /// User manual: the title of the entry 'planningWishAdd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your wishes'**
+  String get manual_planningWishAddTitle;
+
+  /// User manual: the content of the entry 'planningWishAdd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In a Wishlist, choose Add a wish. Give it a name, and if you like a link, a price, a size or colour, and a star for Most wanted. A link shows a small picture of the item. Things you listed together sit under Ours — to sort until one of you moves them to your own wishes or your partner\'s.'**
+  String get manual_planningWishAddContent;
+
+  /// User manual: the title of the entry 'planningWishSecret' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting a gift stays a surprise'**
+  String get manual_planningWishSecretTitle;
+
+  /// User manual: the content of the entry 'planningWishSecret' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On your partner\'s wishes, choose I\'ll get this. They never see who is getting what, or that anyone is. When you have given it, choose Mark as given and it shows to them as received. If they remove a wish you were getting, it moves into your Ideas and you get a short note.'**
+  String get manual_planningWishSecretContent;
+
+  /// User manual: the title of the entry 'planningWishIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private ideas'**
+  String get manual_planningWishIdeasTitle;
+
+  /// User manual: the content of the entry 'planningWishIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas for your partner are only for you: they never see them. A budget can follow a Wishlist; it then counts only your own gifts and ideas, so each of you sees your own.'**
+  String get manual_planningWishIdeasContent;
+
+  /// User manual: the title of the entry 'planningWishGot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you get it yourself'**
+  String get manual_planningWishGotTitle;
+
+  /// User manual: the content of the entry 'planningWishGot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought one of your own wishes? Choose I got it. It moves to the bottom as Got it, and your partner sees you got it, so nobody buys it twice. If they were getting it, only they are told, with a short note. Changed your mind? Choose Not yet in the wish\'s menu. On things you listed together, either of you can choose We got it.'**
+  String get manual_planningWishGotContent;
+
+  /// User manual: the title of the entry 'planningGroceries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get manual_planningGroceriesTitle;
+
+  /// User manual: the subtitle of the entry 'planningGroceries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One shared shopping list, sorted by aisle'**
+  String get manual_planningGroceriesSubtitle;
+
+  /// User manual: the title of the entry 'planningGroceriesPrices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices and the Estimated total'**
+  String get manual_planningGroceriesPricesTitle;
+
+  /// User manual: the content of the entry 'planningGroceriesPrices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to add how many and a price each (or per kilo, per pack). The list shows an Estimated total of what is still to buy. A budget can follow the list and count that estimate.'**
+  String get manual_planningGroceriesPricesContent;
+
+  /// User manual: the title of the entry 'planningGroceriesAisles' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Aisles sort themselves'**
+  String get manual_planningGroceriesAislesTitle;
+
+  /// User manual: the content of the entry 'planningGroceriesAisles' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'New items go under the aisle they belong to, like Produce or Dairy. If one lands in the wrong aisle, move it or pick its aisle in the item details. The plan remembers, so next time it goes where you put it.'**
+  String get manual_planningGroceriesAislesContent;
+
+  /// User manual: the title of the entry 'planningGroceriesAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought before'**
+  String get manual_planningGroceriesAgainTitle;
+
+  /// User manual: the content of the entry 'planningGroceriesAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked items gather under Bought before. Choose Add again to put one back on the list, with its amount and price.'**
+  String get manual_planningGroceriesAgainContent;
+
+  /// User manual: the title of the entry 'planningGroceriesShop' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m at the shop'**
+  String get manual_planningGroceriesShopTitle;
+
+  /// User manual: the content of the entry 'planningGroceriesShop' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose I\'m at the shop when you get there. Your partner gets one note asking if there is anything to add, and what they add shows up on your screen straight away, marked New. The shop view has large rows, sorted by aisle; tick as you go, and tap again to untick.'**
+  String get manual_planningGroceriesShopContent;
+
+  /// User manual: the title of the entry 'planningGroceriesDone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Done shopping'**
+  String get manual_planningGroceriesDoneTitle;
+
+  /// User manual: the content of the entry 'planningGroceriesDone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you are done, type what it came to. You can log it as a shared expense: it goes to Home & bills if you have that plan, or to this plan\'s expenses.'**
+  String get manual_planningGroceriesDoneContent;
+
+  /// User manual: the title of the entry 'planningGoals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get manual_planningGoalsTitle;
+
+  /// User manual: the subtitle of the entry 'planningGoals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a number, finish steps, or build a habit'**
+  String get manual_planningGoalsSubtitle;
+
+  /// User manual: the title of the entry 'planningGoalsKinds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Kinds of goal'**
+  String get manual_planningGoalsKindsTitle;
+
+  /// User manual: the content of the entry 'planningGoalsKinds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you add a Progress block, choose what kind of goal it is: reach an amount of money, reach a number, finish the steps in a checklist, or build a habit. Change kind in the block\'s menu switches it later; once something has been added, money and counted goals can\'t swap with each other.'**
+  String get manual_planningGoalsKindsContent;
+
+  /// User manual: the title of the entry 'planningGoalsHabits' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get manual_planningGoalsHabitsTitle;
+
+  /// User manual: the content of the entry 'planningGoalsHabits' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A habit counts days: choose how many times a week, from 1 to 7, and tap Did it today. One mark a day for your couple, whoever taps it, and Another day lets you add one from the last week. The week starts fresh every Monday. Diet\'s Cook at home is a habit.'**
+  String get manual_planningGoalsHabitsContent;
+
+  /// User manual: the title of the entry 'planningGoalsWhoWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who and when'**
+  String get manual_planningGoalsWhoWhenTitle;
+
+  /// User manual: the content of the entry 'planningGoalsWhoWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each contribution says who added it and when, so you can see how it came together. Nothing is added up by person.'**
+  String get manual_planningGoalsWhoWhenContent;
+
+  /// User manual: the title of the entry 'planningGoalsChart' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress over time'**
+  String get manual_planningGoalsChartTitle;
+
+  /// User manual: the content of the entry 'planningGoalsChart' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the bar, a chart shows how the goal has moved since it started. A habit shows its recent weeks as bars.'**
+  String get manual_planningGoalsChartContent;
+
+  /// User manual: the title of the entry 'planningGoalsCheckin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A weekly check-in'**
+  String get manual_planningGoalsCheckinTitle;
+
+  /// User manual: the content of the entry 'planningGoalsCheckin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Weekly check-in in a goal\'s menu, and each of you can add one line and a feeling about the week. They\'re kept as the goal\'s story under How it\'s been going. It\'s off until you turn it on, nothing is counted, and there are no reminders.'**
+  String get manual_planningGoalsCheckinContent;
+
+  /// User manual: the title of the entry 'planningGoalsReached' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaching a goal'**
+  String get manual_planningGoalsReachedTitle;
+
+  /// User manual: the content of the entry 'planningGoalsReached' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When a goal is reached, each of you sees it celebrated once, on your own phone. From there you can Share a win.'**
+  String get manual_planningGoalsReachedContent;
+
+  /// User manual: the title of the entry 'planningMoneyBigDays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and big days'**
+  String get manual_planningMoneyBigDaysTitle;
+
+  /// User manual: the subtitle of the entry 'planningMoneyBigDays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills that repeat, fair splits, guests and names'**
+  String get manual_planningMoneyBigDaysSubtitle;
+
+  /// User manual: the title of the entry 'planningBillsRepeat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills that repeat'**
+  String get manual_planningBillsRepeatTitle;
+
+  /// User manual: the content of the entry 'planningBillsRepeat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Home & bills, a bill with a due date repeats every month. Mark it paid and that month is kept, and the bill moves on to the same day next month. You\'re reminded the day before it is due. Paid by mistake? Undo takes it back for a few minutes. \"Repeats every month\" in the bill turns it on or off, in any plan.'**
+  String get manual_planningBillsRepeatContent;
+
+  /// User manual: the title of the entry 'planningSplitPercent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Splitting a bill'**
+  String get manual_planningSplitPercentTitle;
+
+  /// User manual: the content of the entry 'planningSplitPercent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'With split on, each expense can be shared equally, by an amount, or by a percentage: say what share the other person owes, and you see what that comes to.'**
+  String get manual_planningSplitPercentContent;
+
+  /// User manual: the title of the entry 'planningGuestList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The guest list'**
+  String get manual_planningGuestListTitle;
+
+  /// User manual: the content of the entry 'planningGuestList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'An event\'s guest list holds up to 500 guests, each with an RSVP and a meal. The answers are counted above the list: tap one to see just those guests, and tap it again to see everyone. With a long list you can search too. Any table can have a choice column like these.'**
+  String get manual_planningGuestListContent;
+
+  /// User manual: the title of the entry 'planningPrivateHearts' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Private hearts'**
+  String get manual_planningPrivateHeartsTitle;
+
+  /// User manual: the content of the entry 'planningPrivateHearts' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In a list of names (or ideas), each of you can heart the ones you like. Your hearts are private: nothing in Attune shows your heart to your partner. Only a name you both heart shows, under \"You both love this\". A heart sends no notification. Your own hearts are included in Download my data.'**
+  String get manual_planningPrivateHeartsContent;
+
+  /// User manual: the title of the entry 'planningRest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Date nights, trips and visits'**
+  String get manual_planningRestTitle;
+
+  /// User manual: the subtitle of the entry 'planningRest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas to share, days to fill, dates to pick'**
+  String get manual_planningRestSubtitle;
+
+  /// User manual: the title of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Date ideas'**
+  String get manual_planningDateIdeasTitle;
+
+  /// User manual: the bullet1 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Ideas:** Date nights starts with a few everyday ideas, plus any you picked when you set up Planning. Either of you can add, change or remove them. Browse ideas opens the list, and Surprise us picks one for you.'**
+  String get manual_planningDateIdeasBullet1;
+
+  /// User manual: the bullet2 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**By kind:** under \"You both liked this\", your ideas and over a hundred more sit in their kinds: outdoors, active, games, at home, creative, food, culture, relax and outings (your own wording first, as Your own ideas). Show all opens every idea of a kind. Filter by Free, At home, Daytime, Evening or Rainy day, or search with the magnifier at the top. Tap one to see what it is and things to do; like it or add it and it joins your ideas.'**
+  String get manual_planningDateIdeasBullet2;
+
+  /// User manual: the bullet3 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Likes are private:** nothing in Attune shows your like to your partner. Only an idea you both like shows, as \"You both liked this\". A like sends no notification, and your own likes are in Download my data.'**
+  String get manual_planningDateIdeasBullet3;
+
+  /// User manual: the bullet4 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**A link on an idea:** add a link (a post, a venue\'s page) and it shows a preview, as a wish does.'**
+  String get manual_planningDateIdeasBullet4;
+
+  /// User manual: the bullet5 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Surprise us:** picks a date idea at random from every kind, the library\'s and your own, on your phone only. If it\'s one you both liked, it says so. It leaves out ideas you planned in the last 30 days. Another picks again, without repeating until it has shown them all.'**
+  String get manual_planningDateIdeasBullet5;
+
+  /// User manual: the bullet6 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Plan this date:** asks \"When\'s the date?\" (or Not yet), then makes a plan you both see, with the idea\'s note under \"The plan\" and its address in the Idea link. A new Date nights plan asks the same.'**
+  String get manual_planningDateIdeasBullet6;
+
+  /// User manual: the bullet7 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**New plan (+):** as you type the title, matching ideas from the library show up. Pick one and what it is about, with things to try, goes into The plan. Not sure yet? Tap \"Need an idea? Browse ideas\" to look through them first.'**
+  String get manual_planningDateIdeasBullet7;
+
+  /// User manual: the bullet8 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Last time:** an idea you\'ve done shows the month you last did it. No counts.'**
+  String get manual_planningDateIdeasBullet8;
+
+  /// User manual: the bullet9 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Each plan:** a countdown to the date, When, Where, The plan, an Idea link, a Budget with its Expenses (Food, Drinks and Transport to start), What we loved and Memories (photos and videos you took together, or the link if you already posted them; videos up to 3 minutes).'**
+  String get manual_planningDateIdeasBullet9;
+
+  /// User manual: the bullet10 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**On your calendar and map:** a date night shows on its day in the calendar, and on the map at its Where with a heart pin. A trip shows on its days once it has its dates (given when you start it, or locked in with Pick dates), and at its Destination with a plane pin. Tap any of them to open the plan.'**
+  String get manual_planningDateIdeasBullet10;
+
+  /// User manual: the bullet11 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**A date\'s page:** opens on the idea\'s icon in its own colour, with the date\'s name under it. Tap the name to rename it. Once the date is over, the first photo in its Memories takes the icon\'s place.'**
+  String get manual_planningDateIdeasBullet11;
+
+  /// User manual: the bullet12 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Previous dates:** the date nights you\'ve had, newest first, with where you went, what you loved and your first memory photo. Tap one to open it.'**
+  String get manual_planningDateIdeasBullet12;
+
+  /// User manual: the bullet13 of the entry 'planningDateIdeas' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**What we loved:** for a few days after a date, Date nights asks \"How was it?\" until you write what you loved. Not now hides it on your phone. It never sends a notification.'**
+  String get manual_planningDateIdeasBullet13;
+
+  /// User manual: the title of the entry 'planningTripDays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip, day by day'**
+  String get manual_planningTripDaysTitle;
+
+  /// User manual: the content of the entry 'planningTripDays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip\'s itinerary groups its plans by day. Once the trip has its dates, every day shows, empty ones too, so you can fill them: Add to this day starts a row on that day. Plans with no day yet sit at the end. \"Group by day\" in Edit columns turns it on or off for any table with a date column.'**
+  String get manual_planningTripDaysContent;
+
+  /// User manual: the title of the entry 'planningPickYourDates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your dates'**
+  String get manual_planningPickYourDatesTitle;
+
+  /// User manual: the content of the entry 'planningPickYourDates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your dates are locked, a visit\'s countdown helps you pick them: suggest a few dates in the poll, mark the ones that work for you, and when you both chose the same dates, Lock it in. Then it counts down. During the visit it shows the day you\'re on, and afterwards how long ago it was.'**
+  String get manual_planningPickYourDatesContent;
+
+  /// User manual: the title of the entry 'planningBillsSpent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills and what you spent'**
+  String get manual_planningBillsSpentTitle;
+
+  /// User manual: the subtitle of the entry 'planningBillsSpent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s due, top-ups, and where the money went'**
+  String get manual_planningBillsSpentSubtitle;
+
+  /// User manual: the title of the entry 'planningBillsDue' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s due first'**
+  String get manual_planningBillsDueTitle;
+
+  /// User manual: the content of the entry 'planningBillsDue' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In a block with bills, what\'s overdue comes first, then what\'s due soonest, then the rest. A bill due within a week says so: Overdue, Due today, or Due in a few days. Another order is in the block\'s menu.'**
+  String get manual_planningBillsDueContent;
+
+  /// User manual: the title of the entry 'planningBillsKinds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills, top-ups and one-offs'**
+  String get manual_planningBillsKindsTitle;
+
+  /// User manual: the bullet1 of the entry 'planningBillsKinds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Bill:** repeats every month, every 3 months or every year. When you mark it paid, you\'re asked how much it was this time; that amount is kept, and next time starts from it.'**
+  String get manual_planningBillsKindsBullet1;
+
+  /// User manual: the bullet2 of the entry 'planningBillsKinds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Top-up:** for prepaid electricity, data and the like. It has no due date. Swipe it and tap Top up to say how much and who paid; the line shows your last top-up.'**
+  String get manual_planningBillsKindsBullet2;
+
+  /// User manual: the bullet3 of the entry 'planningBillsKinds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**One-off:** paid once, then struck through.'**
+  String get manual_planningBillsKindsBullet3;
+
+  /// User manual: the title of the entry 'planningBillsSpentTab' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What you spent'**
+  String get manual_planningBillsSpentTabTitle;
+
+  /// User manual: the content of the entry 'planningBillsSpentTab' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent shows what your bills and top-ups came to this month, this quarter or this year, and Previous goes back further. You see the total, each bill from the most to the least, and how it compares with the period before. With split on, it shows who paid what.'**
+  String get manual_planningBillsSpentTabContent;
+
+  /// User manual: the question of the entry 'faqPlanningPartnerEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner change a plan I made?'**
+  String get manual_faqPlanningPartnerEditQuestion;
+
+  /// User manual: the answer of the entry 'faqPlanningPartnerEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Planning is shared, so either of you can add, edit or delete anything in it.'**
+  String get manual_faqPlanningPartnerEditAnswer;
+
+  /// User manual: the question of the entry 'faqPlanningOffline' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I edit while offline?'**
+  String get manual_faqPlanningOfflineQuestion;
+
+  /// User manual: the answer of the entry 'faqPlanningOffline' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes are kept and sent when you\'re back online. A plan shows when a change is still waiting, with a way to retry.'**
+  String get manual_faqPlanningOfflineAnswer;
+
+  /// User manual: the title of the entry 'plans' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get manual_plansTitle;
+
+  /// User manual: the subtitle of the entry 'plans' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s free, what Plus adds, and how a plan works'**
+  String get manual_plansSubtitle;
+
+  /// User manual: the title of the entry 'plansWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s free and what Plus adds'**
+  String get manual_plansWhatTitle;
+
+  /// User manual: the subtitle of the entry 'plansWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The everyday app is free'**
+  String get manual_plansWhatSubtitle;
+
+  /// User manual: the title of the entry 'plansFree' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, always'**
+  String get manual_plansFreeTitle;
+
+  /// User manual: the content of the entry 'plansFree' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat and everything in it, the weekly check-in and this week\'s Pulse score, Planning and the calendar, writing in your journal and searching it, and games in the Connecting, Romantic and Playful tones, plus Word Hunt, Snakes and Ladders, Chess and Pool.'**
+  String get manual_plansFreeContent;
+
+  /// User manual: the title of the entry 'plansCouples' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples'**
+  String get manual_plansCouplesTitle;
+
+  /// User manual: the content of the entry 'plansCouples' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds new 36 Questions journeys, the Spicy and Intimate game tones, AI insights and sessions (Ask Attune, ideas for a free evening, Fill in on an event), Pulse history, plan templates and the plan gallery, and the Home & bills extras. A Plus mark shows next to each of these.'**
+  String get manual_plansCouplesContent;
+
+  /// User manual: the title of the entry 'plansSolo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo'**
+  String get manual_plansSoloTitle;
+
+  /// User manual: the content of the entry 'plansSolo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds things just for you: journal reflections and Patterns, and Your weeks, your own Pulse week by week. Nothing in Solo is shared or about your partner.'**
+  String get manual_plansSoloContent;
+
+  /// User manual: the content of the entry 'plansSafety' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Help when things are hard is never part of a plan: quick exit, your Safety PIN, support resources, the safety check and the conflict translator stay free for everyone.'**
+  String get manual_plansSafetyContent;
+
+  /// User manual: the title of the entry 'plansHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How a plan works'**
+  String get manual_plansHowTitle;
+
+  /// User manual: the subtitle of the entry 'plansHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One plan for the two of you'**
+  String get manual_plansHowSubtitle;
+
+  /// User manual: the title of the entry 'plansCover' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One Couples plan covers you and your partner'**
+  String get manual_plansCoverTitle;
+
+  /// User manual: the content of the entry 'plansCover' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One Couples plan covers you and your partner. If your partner already has one, you are covered too, and Settings > Plan says so.'**
+  String get manual_plansCoverContent;
+
+  /// User manual: the title of the entry 'plansTrial' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A free month'**
+  String get manual_plansTrialTitle;
+
+  /// User manual: the content of the entry 'plansTrial' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you link with your partner you get a free month of Couples. No card is needed and nothing renews by itself. Subscribing during it starts your plan that day.'**
+  String get manual_plansTrialContent;
+
+  /// User manual: the title of the entry 'plansMadeStays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What you made stays yours'**
+  String get manual_plansMadeStaysTitle;
+
+  /// User manual: the content of the entry 'plansMadeStays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If a plan ends, everything you already made stays yours: journeys and chapters under way, plans made from templates, bills, reflections and insights. Only starting something new needs a plan. Accepting your partner\'s invitation is always free.'**
+  String get manual_plansMadeStaysContent;
+
+  /// User manual: the title of the entry 'plansManage' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore and manage'**
+  String get manual_plansManageTitle;
+
+  /// User manual: the content of the entry 'plansManage' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On a new phone, open Settings > Plan and tap Restore purchases. To change or cancel, open Settings > Plan; changes are made in the App Store or Google Play account you paid with.'**
+  String get manual_plansManageContent;
+
+  /// User manual: the title of the entry 'plansNotes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and notes'**
+  String get manual_plansNotesTitle;
+
+  /// User manual: the subtitle of the entry 'plansNotes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet, and only about your plan'**
+  String get manual_plansNotesSubtitle;
+
+  /// User manual: the title of the entry 'plansReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free month'**
+  String get manual_plansRemindersTitle;
+
+  /// User manual: the content of the entry 'plansReminders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You get two reminders about your free month: one a few days before it ends and one on its last day, as a notification and a note in Settings > Plan. They say what you have been using, only by name. Things only you opened, like Ask Attune or Pulse history, are never named to your partner. Nothing changes on its own when the month ends.'**
+  String get manual_plansRemindersContent;
+
+  /// User manual: the title of the entry 'plansRelationshipEnds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your relationship ends'**
+  String get manual_plansRelationshipEndsTitle;
+
+  /// User manual: the content of the entry 'plansRelationshipEnds' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your relationship ends while a Couples plan covers you, the shared extras stop for you and your partner, and everything you made stays. If it was your partner\'s plan, a note in Settings > Plan explains it, and Solo is there if you\'d like your own extras. If it was your plan, it keeps your own extras on until it ends, and you can switch to Solo or cancel in your store settings.'**
+  String get manual_plansRelationshipEndsContent;
+
+  /// User manual: the title of the entry 'plansLapsed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your plan ends'**
+  String get manual_plansLapsedTitle;
+
+  /// User manual: the content of the entry 'plansLapsed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your own plan ends or a payment problem stops it, Settings > Plan says what ended and when. There are no pop-ups about it.'**
+  String get manual_plansLapsedContent;
+
+  /// User manual: the question of the entry 'faqPlansPartnerPays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'My partner pays. Do I need a plan too?'**
+  String get manual_faqPlansPartnerPaysQuestion;
+
+  /// User manual: the answer of the entry 'faqPlansPartnerPays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. One Couples plan covers you and your partner. Solo is only for the extras that are just for you.'**
+  String get manual_faqPlansPartnerPaysAnswer;
+
+  /// User manual: the question of the entry 'faqPlansEnded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when a plan ends?'**
+  String get manual_faqPlansEndedQuestion;
+
+  /// User manual: the answer of the entry 'faqPlansEnded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing you made goes away. You can finish what you started and read everything you have; only new Plus things need a plan again.'**
+  String get manual_faqPlansEndedAnswer;
+
+  /// User manual: the title of the entry 'pool' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool'**
+  String get manual_poolTitle;
+
+  /// User manual: the subtitle of the entry 'pool' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'8-ball, one shot at a time'**
+  String get manual_poolSubtitle;
+
+  /// User manual: the title of the entry 'poolPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing'**
+  String get manual_poolPlayingTitle;
+
+  /// User manual: the subtitle of the entry 'poolPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One shot at a time, whenever you have a minute'**
+  String get manual_poolPlayingSubtitle;
+
+  /// User manual: the title of the entry 'poolTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking turns'**
+  String get manual_poolTurnsTitle;
+
+  /// User manual: the content of the entry 'poolTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool is a game of 8-ball for the two of you. Tap Play on Pool\'s page to invite your partner, and a card for the game appears in your chat. Until your partner joins you can cancel the invitation, and when your partner invites you, you can join the game or tap Not now.'**
+  String get manual_poolTurnsContent;
+
+  /// User manual: the title of the entry 'poolBreaker' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who breaks'**
+  String get manual_poolBreakerTitle;
+
+  /// User manual: the content of the entry 'poolBreaker' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever accepts the invitation takes the first shot, the break, as in the other games. So if you take turns inviting, you take turns breaking. The invitation says who breaks.'**
+  String get manual_poolBreakerContent;
+
+  /// User manual: the title of the entry 'poolNoClock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock'**
+  String get manual_poolNoClockTitle;
+
+  /// User manual: the content of the entry 'poolNoClock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock. Shoot whenever you have a minute, and your partner is told when it is their shot.'**
+  String get manual_poolNoClockContent;
+
+  /// User manual: the content of the entry 'poolNotifications' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When the turn passes to you, a notification says \"Your move\" about a minute later. A run of shots by your partner sends one notification, not one for each shot, and it never names the game, your partner or a ball. The end of a game sends \"Game finished\".'**
+  String get manual_poolNotificationsContent;
+
+  /// User manual: the title of the entry 'poolShot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a shot'**
+  String get manual_poolShotTitle;
+
+  /// User manual: the subtitle of the entry 'poolShot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim, pull the cue and let go'**
+  String get manual_poolShotSubtitle;
+
+  /// User manual: the title of the entry 'poolAim' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Aiming'**
+  String get manual_poolAimTitle;
+
+  /// User manual: the content of the entry 'poolAim' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag anywhere on the table to aim, and use the ruler under the table to turn the aim a little at a time. The aim line shows a ring where the cue ball will be when it touches the first ball, where that ball will go, and where the cue ball goes after it. If the first ball in line is one you may not hit first, its ring is crossed out in red. On a small phone a magnifier shows the ring close up while you aim.'**
+  String get manual_poolAimContent;
+
+  /// User manual: the title of the entry 'poolPull' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulling the cue'**
+  String get manual_poolPullTitle;
+
+  /// User manual: the content of the entry 'poolPull' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the cue to the right to choose how hard to hit, and let go to shoot. Slide it back to the start to cancel. The shot plays on your phone at once, and it is sent while the balls roll.'**
+  String get manual_poolPullContent;
+
+  /// User manual: the title of the entry 'poolSpin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get manual_poolSpinTitle;
+
+  /// User manual: the content of the entry 'poolSpin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the cue ball button to choose where the cue strikes the cue ball, which gives it spin. Striking it low brings the cue ball back after it hits, striking it high makes it follow, and striking it to one side makes it come off a cushion wider or shorter. The spin goes back to the middle after every shot.'**
+  String get manual_poolSpinContent;
+
+  /// User manual: the title of the entry 'poolInHand' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball in hand'**
+  String get manual_poolInHandTitle;
+
+  /// User manual: the content of the entry 'poolInHand' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you have the cue ball in hand, it starts where it may go down, and you can drag it anywhere on the table, except on another ball or in a pocket. On the break it has to go behind the line. You can shoot without moving it.'**
+  String get manual_poolInHandContent;
+
+  /// User manual: the title of the entry 'poolHowToPlay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play, in five lines'**
+  String get manual_poolHowToPlayTitle;
+
+  /// User manual: the bullet1 of the entry 'poolHowToPlay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag anywhere on the table to aim, and use the ruler under the table to turn the aim a little at a time.'**
+  String get manual_poolHowToPlayBullet1;
+
+  /// User manual: the bullet2 of the entry 'poolHowToPlay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the cue to the right to choose how hard to hit, and let go to shoot. Slide it back to the start to cancel.'**
+  String get manual_poolHowToPlayBullet2;
+
+  /// User manual: the bullet3 of the entry 'poolHowToPlay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the cue ball button to choose where the cue strikes the cue ball, which gives it spin.'**
+  String get manual_poolHowToPlayBullet3;
+
+  /// User manual: the bullet4 of the entry 'poolHowToPlay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner take turns. Pocket all of your balls, solids or stripes, then call a pocket and put the 8 ball in it to win.'**
+  String get manual_poolHowToPlayBullet4;
+
+  /// User manual: the bullet5 of the entry 'poolHowToPlay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock. Shoot whenever you have a minute, and your partner is told when it is their shot.'**
+  String get manual_poolHowToPlayBullet5;
+
+  /// User manual: the title of the entry 'poolSettings' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The game\'s settings'**
+  String get manual_poolSettingsTitle;
+
+  /// User manual: the content of the entry 'poolSettings' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The gear holds two switches that are kept on your phone only. Show the aim line is on to begin with, and switched off it hides the lines the table draws before a shot. Step controls is off to begin with, and switched on it puts buttons in place of dragging, so you can aim with Aim at…, choose how hard to hit from five steps, set the spin and shoot with taps alone, which also suits a screen reader. How to play in the gear shows the first game\'s tour again.'**
+  String get manual_poolSettingsContent;
+
+  /// User manual: the title of the entry 'poolRules' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules'**
+  String get manual_poolRulesTitle;
+
+  /// User manual: the subtitle of the entry 'poolRules' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The break, solids and stripes, and the 8 ball'**
+  String get manual_poolRulesSubtitle;
+
+  /// User manual: the title of the entry 'poolBreak' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The break'**
+  String get manual_poolBreakTitle;
+
+  /// User manual: the content of the entry 'poolBreak' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The game starts with the break. Place the cue ball anywhere behind the line and shoot into the rack. A ball has to go into a pocket, or four balls have to reach a cushion, or the break is a foul. If the 8 ball goes in on the break, it is put back on its spot.'**
+  String get manual_poolBreakContent;
+
+  /// User manual: the title of the entry 'poolGroups' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Solids and stripes'**
+  String get manual_poolGroupsTitle;
+
+  /// User manual: the content of the entry 'poolGroups' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After the break the table is open, so nobody has solids or stripes yet, and you may aim at any ball except the 8 ball. The first ball pocketed on a shot with no foul decides the groups. If it is a solid, numbered 1 to 7, whoever shot it has the solids, and the other player has the stripes, numbered 9 to 15. Both phones say who has which.'**
+  String get manual_poolGroupsContent;
+
+  /// User manual: the title of the entry 'poolGoodShot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A good shot'**
+  String get manual_poolGoodShotTitle;
+
+  /// User manual: the content of the entry 'poolGoodShot' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball has to touch one of your own balls first. Then a ball has to go into a pocket, or a ball has to reach a cushion. If one of your own balls goes in, you shoot again, and otherwise the turn passes to your partner.'**
+  String get manual_poolGoodShotContent;
+
+  /// User manual: the title of the entry 'poolEight' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The 8 ball and its pocket'**
+  String get manual_poolEightTitle;
+
+  /// User manual: the content of the entry 'poolEight' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When all your balls are gone, you are on the 8 ball. Tap the pocket you will put it in, then shoot. The cue ball has to touch the 8 ball first. You call a pocket only for the 8 ball, so any other ball that goes in counts, wherever it falls.'**
+  String get manual_poolEightContent;
+
+  /// User manual: the content of the entry 'poolRulesSheet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules are in the game too. Why? under a foul opens them at the rule that foul broke.'**
+  String get manual_poolRulesSheetContent;
+
+  /// User manual: the title of the entry 'poolFouls' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fouls'**
+  String get manual_poolFoulsTitle;
+
+  /// User manual: the subtitle of the entry 'poolFouls' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What a foul is, and what follows'**
+  String get manual_poolFoulsSubtitle;
+
+  /// User manual: the title of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The fouls, as the game says them'**
+  String get manual_poolFoulListTitle;
+
+  /// User manual: the bullet1 of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball did not touch any ball.'**
+  String get manual_poolFoulListBullet1;
+
+  /// User manual: the bullet2 of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'While the table is open, the cue ball may not touch the 8 ball first.'**
+  String get manual_poolFoulListBullet2;
+
+  /// User manual: the bullet3 of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball has to touch one of your own balls first.'**
+  String get manual_poolFoulListBullet3;
+
+  /// User manual: the bullet4 of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the 8 ball, so the cue ball has to touch it first.'**
+  String get manual_poolFoulListBullet4;
+
+  /// User manual: the bullet5 of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After the cue ball touched a ball, no ball went into a pocket or reached a cushion.'**
+  String get manual_poolFoulListBullet5;
+
+  /// User manual: the bullet6 of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The cue ball went into a pocket.'**
+  String get manual_poolFoulListBullet6;
+
+  /// User manual: the bullet7 of the entry 'poolFoulList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On the break, a ball has to go into a pocket or four balls have to reach a cushion.'**
+  String get manual_poolFoulListBullet7;
+
+  /// User manual: the title of the entry 'poolFoulAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball in hand'**
+  String get manual_poolFoulAfterTitle;
+
+  /// User manual: the content of the entry 'poolFoulAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After every foul, the break included, the turn passes and the other player has the cue ball in hand, so they can place it anywhere on the table. A ball that went into a pocket on a foul stays down, whoever\'s it was, but it does not decide solids and stripes.'**
+  String get manual_poolFoulAfterContent;
+
+  /// User manual: the title of the entry 'poolFoulWhy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why a shot was a foul'**
+  String get manual_poolFoulWhyTitle;
+
+  /// User manual: the content of the entry 'poolFoulWhy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The line under the table says what happened in one sentence, then what follows from it. Tap Why? beside it to open the rules at the one that shot broke.'**
+  String get manual_poolFoulWhyContent;
+
+  /// User manual: the title of the entry 'poolEnding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How a game ends'**
+  String get manual_poolEndingTitle;
+
+  /// User manual: the subtitle of the entry 'poolEnding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The 8 ball, resigning, 200 shots, or a game left too long'**
+  String get manual_poolEndingSubtitle;
+
+  /// User manual: the title of the entry 'poolWinLose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Winning and losing'**
+  String get manual_poolWinLoseTitle;
+
+  /// User manual: the content of the entry 'poolWinLose' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You win by pocketing the 8 ball in the pocket you called. You lose if you pocket it before your own balls are gone, in a pocket you did not call, or on a foul. The result says who won and how, and shows the table as it was left.'**
+  String get manual_poolWinLoseContent;
+
+  /// User manual: the title of the entry 'poolDraw' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw after 200 shots'**
+  String get manual_poolDrawTitle;
+
+  /// User manual: the content of the entry 'poolDraw' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If nobody has won after 200 shots between you, the game is a draw.'**
+  String get manual_poolDrawContent;
+
+  /// User manual: the title of the entry 'poolResign' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Resigning'**
+  String get manual_poolResignTitle;
+
+  /// User manual: the content of the entry 'poolResign' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once two shots have been taken, Resign in the game\'s settings asks first, then ends the game and your partner wins. It is the only way to leave a game in play.'**
+  String get manual_poolResignContent;
+
+  /// User manual: the title of the entry 'poolLeft' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A game left for 14 days'**
+  String get manual_poolLeftTitle;
+
+  /// User manual: the content of the entry 'poolLeft' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If nobody shoots for 14 days, the game ends with no winner. It then says that nobody shot for 14 days and how many shots were taken, and you can start a new one from Pool\'s page whenever you like.'**
+  String get manual_poolLeftContent;
+
+  /// User manual: the title of the entry 'poolBeforeBegun' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending a game before it has begun'**
+  String get manual_poolBeforeBegunTitle;
+
+  /// User manual: the content of the entry 'poolBeforeBegun' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation that nobody answers ends after 48 hours. After your partner joins, and until two shots have been taken, End game in the game\'s settings asks first, then ends the game with no result, so it does not count.'**
+  String get manual_poolBeforeBegunContent;
+
+  /// User manual: the content of the entry 'poolPause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your shared space is paused or ended, a game of pool in play ends with no winner.'**
+  String get manual_poolPauseContent;
+
+  /// User manual: the title of the entry 'poolHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner\'s shots and past games'**
+  String get manual_poolHistoryTitle;
+
+  /// User manual: the subtitle of the entry 'poolHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every shot replayed, and every finished game'**
+  String get manual_poolHistorySubtitle;
+
+  /// User manual: the title of the entry 'poolReplay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner\'s shots'**
+  String get manual_poolReplayTitle;
+
+  /// User manual: the content of the entry 'poolReplay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you open the game after your partner has shot, each of their shots plays on your table in order, with a short pause between them, and the line under the table says what each one did. The top of the screen counts them. Skip takes you straight to the table as it is now. Each shot plays only once on your phone, so opening the game again replays nothing.'**
+  String get manual_poolReplayContent;
+
+  /// User manual: the title of the entry 'poolPast' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Past games'**
+  String get manual_poolPastTitle;
+
+  /// User manual: the content of the entry 'poolPast' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On Pool\'s page, See the last game opens the latest result, and Past games lists your finished games, newest first, each with how it ended. Tap one to see its result and the table as it was left. Play again on a result invites your partner to the next game, and they break.'**
+  String get manual_poolPastContent;
+
+  /// User manual: the question of the entry 'faqPoolTakeBack' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I take a shot back?'**
+  String get manual_faqPoolTakeBackQuestion;
+
+  /// User manual: the answer of the entry 'faqPoolTakeBack' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. A shot counts as soon as it is sent. Before you let go, you can slide the cue back to the start to cancel it.'**
+  String get manual_faqPoolTakeBackAnswer;
+
+  /// User manual: the question of the entry 'faqPoolNotSent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What if my shot does not send?'**
+  String get manual_faqPoolNotSentQuestion;
+
+  /// User manual: the answer of the entry 'faqPoolNotSent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The shot plays to its end, then the balls go back to where they stood and the game says your shot did not send. Check your connection and tap Send again, which sends that same shot, so the balls do not get a second try. If the game could not check a shot, it says that the shot did not count, and you can take it again.'**
+  String get manual_faqPoolNotSentAnswer;
+
+  /// User manual: the question of the entry 'faqPoolCall' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do I have to call a pocket?'**
+  String get manual_faqPoolCallQuestion;
+
+  /// User manual: the answer of the entry 'faqPoolCall' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the 8 ball needs a called pocket, so a game is never won by accident. Every other ball counts wherever it goes in. When you are on the 8 ball, tap the pocket you will put it in before you shoot.'**
+  String get manual_faqPoolCallAnswer;
+
+  /// User manual: the title of the entry 'privacyData' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your privacy and data'**
+  String get manual_privacyDataTitle;
+
+  /// User manual: the subtitle of the entry 'privacyData' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What your partner can see, what stays yours, and how to take it with you'**
+  String get manual_privacyDataSubtitle;
+
+  /// User manual: the title of the entry 'privacySeen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Read ticks and \"seen\"'**
+  String get manual_privacySeenTitle;
+
+  /// User manual: the subtitle of the entry 'privacySeen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when you both agree'**
+  String get manual_privacySeenSubtitle;
+
+  /// User manual: the title of the entry 'privacySeenSetting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One setting, both of you'**
+  String get manual_privacySeenSettingTitle;
+
+  /// User manual: the content of the entry 'privacySeenSetting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Show when we\'ve seen things\", in the Pulse tab of your chat, controls read ticks and story \"seen\" marks. They show only when you have both turned it on. Either of you can turn it off at any time, and the other isn\'t told.'**
+  String get manual_privacySeenSettingContent;
+
+  /// User manual: the title of the entry 'privacySeenTicks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What the ticks mean'**
+  String get manual_privacySeenTicksTitle;
+
+  /// User manual: the bullet1 of the entry 'privacySeenTicks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**One tick:** sent.'**
+  String get manual_privacySeenTicksBullet1;
+
+  /// User manual: the bullet2 of the entry 'privacySeenTicks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Two grey ticks:** delivered to their phone.'**
+  String get manual_privacySeenTicksBullet2;
+
+  /// User manual: the bullet3 of the entry 'privacySeenTicks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Two coloured ticks:** read — only while the setting is on for both of you.'**
+  String get manual_privacySeenTicksBullet3;
+
+  /// User manual: the content of the entry 'privacySeenNeverLater' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything read while the setting is off is never revealed later, even if you both turn it on again.'**
+  String get manual_privacySeenNeverLaterContent;
+
+  /// User manual: the title of the entry 'privacyYours' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays yours'**
+  String get manual_privacyYoursTitle;
+
+  /// User manual: the subtitle of the entry 'privacyYours' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by default'**
+  String get manual_privacyYoursSubtitle;
+
+  /// User manual: the bullet1 of the entry 'privacyYoursList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly check-in answers and your emotional-safety score (\"Your week\" in Pulse) — only you see them.'**
+  String get manual_privacyYoursListBullet1;
+
+  /// User manual: the bullet2 of the entry 'privacyYoursList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal, your appreciation jar and anything you mark quiet.'**
+  String get manual_privacyYoursListBullet2;
+
+  /// User manual: the bullet3 of the entry 'privacyYoursList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your love-language and quiz answers, unless you choose to share a result.'**
+  String get manual_privacyYoursListBullet3;
+
+  /// User manual: the title of the entry 'privacyHidePeriod' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide a period'**
+  String get manual_privacyHidePeriodTitle;
+
+  /// User manual: the subtitle of the entry 'privacyHidePeriod' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates that never come back as memories'**
+  String get manual_privacyHidePeriodSubtitle;
+
+  /// User manual: the title of the entry 'privacyHidePeriodHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'For dates you\'d rather not revisit'**
+  String get manual_privacyHidePeriodHowTitle;
+
+  /// User manual: the content of the entry 'privacyHidePeriodHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings → Hide a period and choose the dates. Nothing from them comes back in \"On this day\" or memory prompts for you. Nothing is deleted, and your partner isn\'t told.'**
+  String get manual_privacyHidePeriodHowContent;
+
+  /// User manual: the title of the entry 'privacyDevices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you\'re signed in'**
+  String get manual_privacyDevicesTitle;
+
+  /// User manual: the subtitle of the entry 'privacyDevices' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'See and sign out other phones'**
+  String get manual_privacyDevicesSubtitle;
+
+  /// User manual: the title of the entry 'privacyDevicesHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phones, at a glance'**
+  String get manual_privacyDevicesHowTitle;
+
+  /// User manual: the content of the entry 'privacyDevicesHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → \"Where you\'re signed in\" lists each phone on your account, when it signed in and when it was last active. \"Sign out all other devices\" signs out every phone except this one; another phone can take up to an hour to notice.'**
+  String get manual_privacyDevicesHowContent;
+
+  /// User manual: the content of the entry 'privacyDevicesNotice' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If a new device signs in to your account, Attune shows a notice the next time you open it, with a link to review your devices.'**
+  String get manual_privacyDevicesNoticeContent;
+
+  /// User manual: the title of the entry 'privacyExport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get manual_privacyExportTitle;
+
+  /// User manual: the subtitle of the entry 'privacyExport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of what\'s yours'**
+  String get manual_privacyExportSubtitle;
+
+  /// User manual: the title of the entry 'privacyExportHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask, then download'**
+  String get manual_privacyExportHowTitle;
+
+  /// User manual: the content of the entry 'privacyExportHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings → Download my data and tap \"Prepare my download\". You can leave the screen while it\'s prepared. When it\'s ready, download it as one or more ZIP files within 7 days.'**
+  String get manual_privacyExportHowContent;
+
+  /// User manual: the title of the entry 'privacyExportIncludes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s included'**
+  String get manual_privacyExportIncludesTitle;
+
+  /// User manual: the bullet1 of the entry 'privacyExportIncludes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your messages and the photos you shared, plans, calendar, reminders and moments.'**
+  String get manual_privacyExportIncludesBullet1;
+
+  /// User manual: the bullet2 of the entry 'privacyExportIncludes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own stories, check-ins, journal and quiz answers.'**
+  String get manual_privacyExportIncludesBullet2;
+
+  /// User manual: the bullet3 of the entry 'privacyExportIncludes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The insights and monthly readouts Attune showed you, and your settings.'**
+  String get manual_privacyExportIncludesBullet3;
+
+  /// User manual: the content of the entry 'privacyExportNever' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It never includes anything about safety, the behind-the-scenes analysis of your chats, or your partner\'s private data.'**
+  String get manual_privacyExportNeverContent;
+
+  /// User manual: the title of the entry 'privacyExportLimits' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get manual_privacyExportLimitsTitle;
+
+  /// User manual: the content of the entry 'privacyExportLimits' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One download is prepared at a time, and you can ask for a new one 24 hours after the last one was ready. If you set a Safety PIN, Attune asks for it before preparing or downloading.'**
+  String get manual_privacyExportLimitsContent;
+
+  /// User manual: the title of the entry 'privacyExportPastStories' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories from past chapters'**
+  String get manual_privacyExportPastStoriesTitle;
+
+  /// User manual: the content of the entry 'privacyExportPastStories' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If a shared space is paused or has ended, the stories you posted there show up on Download my data, under \"Your stories from past chapters\", by date and kind, for you alone. Delete them one by one or all at once.'**
+  String get manual_privacyExportPastStoriesContent;
+
+  /// User manual: the question of the entry 'faqPrivacySeenDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why don\'t I see read ticks?'**
+  String get manual_faqPrivacySeenDefaultQuestion;
+
+  /// User manual: the answer of the entry 'faqPrivacySeenDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Read ticks show only when you have both turned on \"Show when we\'ve seen things\". For new couples it starts off. Turn it on together whenever you like.'**
+  String get manual_faqPrivacySeenDefaultAnswer;
+
+  /// User manual: the question of the entry 'faqPrivacyExportEnded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I download our chat after we\'ve ended?'**
+  String get manual_faqPrivacyExportEndedQuestion;
+
+  /// User manual: the answer of the entry 'faqPrivacyExportEnded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, for the 30 days the chat stays readable, unless you sealed your side. After that it no longer appears in a download.'**
+  String get manual_faqPrivacyExportEndedAnswer;
+
+  /// User manual: the question of the entry 'faqPrivacyDeleteAccount' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I delete my account?'**
+  String get manual_faqPrivacyDeleteAccountQuestion;
+
+  /// User manual: the answer of the entry 'faqPrivacyDeleteAccount' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and your personal data are deleted. A shared space you were in is ended without a notification, and your partner keeps their 30 days to read it.'**
+  String get manual_faqPrivacyDeleteAccountAnswer;
+
+  /// User manual: the title of the entry 'pulse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse'**
+  String get manual_pulseTitle;
+
+  /// User manual: the subtitle of the entry 'pulse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your relationship\'s weekly health picture, built from real moments'**
+  String get manual_pulseSubtitle;
+
+  /// User manual: the title of the entry 'pulseScoreWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What Pulse Score is'**
+  String get manual_pulseScoreWhatTitle;
+
+  /// User manual: the subtitle of the entry 'pulseScoreWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Four shared dimensions, one weekly picture'**
+  String get manual_pulseScoreWhatSubtitle;
+
+  /// User manual: the title of the entry 'pulseIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture built from real data'**
+  String get manual_pulseIntroTitle;
+
+  /// User manual: the content of the entry 'pulseIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Pulse Score is a weekly snapshot of your relationship, built from things that actually happened together — the moments you\'ve both logged, how your conversations are going, and the games you play. Your private weekly check-in never feeds it. It\'s recalculated every week, so it reflects where things stand now, not a permanent grade.'**
+  String get manual_pulseIntroContent;
+
+  /// User manual: the title of the entry 'pulseDimensions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The four shared dimensions'**
+  String get manual_pulseDimensionsTitle;
+
+  /// User manual: the bullet1 of the entry 'pulseDimensions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Communication (27% of the shared score)** — how clearly and kindly you express things and respond to each other.'**
+  String get manual_pulseDimensionsBullet1;
+
+  /// User manual: the bullet2 of the entry 'pulseDimensions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Connection (27%)** — emotional closeness and active investment in the relationship.'**
+  String get manual_pulseDimensionsBullet2;
+
+  /// User manual: the bullet3 of the entry 'pulseDimensions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Conflict Health (24%)** — not whether you disagree, but how well disagreements get handled.'**
+  String get manual_pulseDimensionsBullet3;
+
+  /// User manual: the bullet4 of the entry 'pulseDimensions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Alignment (22%)** — whether you feel like you\'re moving in the same direction.'**
+  String get manual_pulseDimensionsBullet4;
+
+  /// User manual: the title of the entry 'pulseEmotionalSafetyPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional safety is yours alone'**
+  String get manual_pulseEmotionalSafetyPrivateTitle;
+
+  /// User manual: the content of the entry 'pulseEmotionalSafetyPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional safety is not part of the shared score. Each of you gets your own, in Your week on the Pulse screen, built from your own check-in and the moments you both logged. Your partner never sees it, and you never see theirs.'**
+  String get manual_pulseEmotionalSafetyPrivateContent;
+
+  /// User manual: the title of the entry 'pulsePlus' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'With a plan'**
+  String get manual_pulsePlusTitle;
+
+  /// User manual: the content of the entry 'pulsePlus' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s score and the check-in are free. Couples adds Pulse history, the trend over past weeks. Solo adds Your weeks, your own Emotional safety week by week, under Your week.'**
+  String get manual_pulsePlusContent;
+
+  /// User manual: the content of the entry 'pulseConfidence' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Early on, some dimensions show lower confidence simply because there isn\'t much data yet — that\'s honesty, not a bad score. Confidence grows naturally as you use the app more.'**
+  String get manual_pulseConfidenceContent;
+
+  /// User manual: the title of the entry 'timelineWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The Timeline'**
+  String get manual_timelineWhatTitle;
+
+  /// User manual: the subtitle of the entry 'timelineWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shared relationship story'**
+  String get manual_timelineWhatSubtitle;
+
+  /// User manual: the title of the entry 'timelineIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A shared, visible log'**
+  String get manual_timelineIntroTitle;
+
+  /// User manual: the content of the entry 'timelineIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The Timeline is where you and your partner log moments — milestones, highlights, conflicts you\'ve worked through, firsts, anniversaries. Every moment either of you logs is visible to both of you right away; there are no private moments here.'**
+  String get manual_timelineIntroContent;
+
+  /// User manual: the title of the entry 'timelineTypes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Types of moments'**
+  String get manual_timelineTypesTitle;
+
+  /// User manual: the bullet1 of the entry 'timelineTypes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Milestone** — a meaningful step forward together'**
+  String get manual_timelineTypesBullet1;
+
+  /// User manual: the bullet2 of the entry 'timelineTypes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Highlight** — a moment worth remembering'**
+  String get manual_timelineTypesBullet2;
+
+  /// User manual: the bullet3 of the entry 'timelineTypes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Conflict** — a disagreement, especially one you worked through'**
+  String get manual_timelineTypesBullet3;
+
+  /// User manual: the bullet4 of the entry 'timelineTypes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**First** — the first time something happened'**
+  String get manual_timelineTypesBullet4;
+
+  /// User manual: the bullet5 of the entry 'timelineTypes' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Anniversary** — a date worth marking'**
+  String get manual_timelineTypesBullet5;
+
+  /// User manual: the content of the entry 'timelineEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who logged a moment can edit or delete it. Deleting is permanent and always asks for confirmation first.'**
+  String get manual_timelineEditContent;
+
+  /// User manual: the title of the entry 'pulseCheckin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The weekly check-in'**
+  String get manual_pulseCheckinTitle;
+
+  /// User manual: the subtitle of the entry 'pulseCheckin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick, honest pulse-taking'**
+  String get manual_pulseCheckinSubtitle;
+
+  /// User manual: the title of the entry 'checkinWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes, once a week'**
+  String get manual_checkinWhatTitle;
+
+  /// User manual: the content of the entry 'checkinWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A short weekly check-in that only you can see. Your answers never feed the shared score or move it, so nothing you say can be worked out from a number your partner sees. They show in Your week, with your private Emotional safety.'**
+  String get manual_checkinWhatContent;
+
+  /// User manual: the title of the entry 'checkinReminder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A Sunday reminder'**
+  String get manual_checkinReminderTitle;
+
+  /// User manual: the content of the entry 'checkinReminder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you haven\'t checked in that week, Attune sends one gentle reminder on Sunday evening, around 6pm your time: \"A minute to look back on your week.\" It names nobody, and it stops while your space is paused or has ended.'**
+  String get manual_checkinReminderContent;
+
+  /// User manual: the content of the entry 'checkinOptional' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The check-in is entirely optional. Skipping it changes nothing on the shared score and is not shown to your partner.'**
+  String get manual_checkinOptionalContent;
+
+  /// User manual: the question of the entry 'faqPulseLowScore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What does a low Pulse Score mean?'**
+  String get manual_faqPulseLowScoreQuestion;
+
+  /// User manual: the answer of the entry 'faqPulseLowScore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a reflection of the data from a specific week, not a permanent judgment on your relationship. Scores naturally move week to week — a lower week doesn\'t erase the ones before it, and a difficult week that gets logged honestly (including conflicts worked through) is exactly what the score is meant to capture.'**
+  String get manual_faqPulseLowScoreAnswer;
+
+  /// User manual: the question of the entry 'faqPulsePartnerEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner edit or delete a moment I logged?'**
+  String get manual_faqPulsePartnerEditQuestion;
+
+  /// User manual: the answer of the entry 'faqPulsePartnerEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — only the person who logged a moment can edit or delete it. Your partner can see it, but the entry stays under your control.'**
+  String get manual_faqPulsePartnerEditAnswer;
+
+  /// User manual: the question of the entry 'faqPulsePrivateMoment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I log a moment privately, just for myself?'**
+  String get manual_faqPulsePrivateMomentQuestion;
+
+  /// User manual: the answer of the entry 'faqPulsePrivateMoment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — everything on the Timeline is shared and visible to both partners immediately. If you want something private, the Reflection Journal is the right place for that instead.'**
+  String get manual_faqPulsePrivateMomentAnswer;
+
+  /// User manual: the question of the entry 'faqPulseWhenComputed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When is my Pulse Score updated?'**
+  String get manual_faqPulseWhenComputedQuestion;
+
+  /// User manual: the answer of the entry 'faqPulseWhenComputed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It recalculates weekly. You can also tap refresh to recompute on demand, once every 24 hours each — if you\'ve refreshed recently, the app tells you when you can run it again.'**
+  String get manual_faqPulseWhenComputedAnswer;
+
+  /// User manual: the question of the entry 'faqPulseNoData' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why don\'t I see a Pulse Score yet?'**
+  String get manual_faqPulseNoDataQuestion;
+
+  /// User manual: the answer of the entry 'faqPulseNoData' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll need at least a week of activity and one completed check-in before your first score appears. This ensures the score reflects something real rather than guessing from nothing.'**
+  String get manual_faqPulseNoDataAnswer;
+
+  /// User manual: the question of the entry 'faqPulseConfidenceLow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does a dimension show \"low confidence\"?'**
+  String get manual_faqPulseConfidenceLowQuestion;
+
+  /// User manual: the answer of the entry 'faqPulseConfidenceLow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Some dimensions rely on data sources — like ongoing chat analysis — that build up gradually as you use the app. Low confidence just means there isn\'t much evidence yet, not that anything is wrong.'**
+  String get manual_faqPulseConfidenceLowAnswer;
+
+  /// User manual: the title of the entry 'quietStates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet for a while'**
+  String get manual_quietStatesTitle;
+
+  /// User manual: the subtitle of the entry 'quietStates' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When celebrations feel like too much, Attune can go quiet for you'**
+  String get manual_quietStatesSubtitle;
+
+  /// User manual: the title of the entry 'quietWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it does'**
+  String get manual_quietWhatTitle;
+
+  /// User manual: the subtitle of the entry 'quietWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer celebrations, for you only'**
+  String get manual_quietWhatSubtitle;
+
+  /// User manual: the title of the entry 'quietWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning it on'**
+  String get manual_quietWhereTitle;
+
+  /// User manual: the content of the entry 'quietWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings → Quiet for a while and choose \"Having a hard time\" or \"Going through a loss\". It ends on its own after 14 days, or tap \"End now\" any time.'**
+  String get manual_quietWhereContent;
+
+  /// User manual: the title of the entry 'quietEffects' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What goes quiet'**
+  String get manual_quietEffectsTitle;
+
+  /// User manual: the bullet1 of the entry 'quietEffects' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No sparkles or goal-reached celebrations.'**
+  String get manual_quietEffectsBullet1;
+
+  /// User manual: the bullet2 of the entry 'quietEffects' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A plainer daily summary.'**
+  String get manual_quietEffectsBullet2;
+
+  /// User manual: the bullet3 of the entry 'quietEffects' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No \"On this day\" memories or memory prompts.'**
+  String get manual_quietEffectsBullet3;
+
+  /// User manual: the bullet4 of the entry 'quietEffects' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No celebration cards for wins.'**
+  String get manual_quietEffectsBullet4;
+
+  /// User manual: the bullet5 of the entry 'quietEffects' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentler Love map questions and date ideas.'**
+  String get manual_quietEffectsBullet5;
+
+  /// User manual: the content of the entry 'quietPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see that it is on. Your partner\'s app doesn\'t change, and they are not told.'**
+  String get manual_quietPrivateContent;
+
+  /// User manual: the title of the entry 'quietLine' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you want to tell them'**
+  String get manual_quietLineTitle;
+
+  /// User manual: the content of the entry 'quietLine' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you turn it on, Attune offers you one optional message you can send: \"I\'m in a heavy patch. I may be quieter; it isn\'t about you.\" You can send it or not — it\'s only offered once.'**
+  String get manual_quietLineContent;
+
+  /// User manual: the title of the entry 'quietSupport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for support'**
+  String get manual_quietSupportTitle;
+
+  /// User manual: the subtitle of the entry 'quietSupport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what would help, without having to find the words'**
+  String get manual_quietSupportSubtitle;
+
+  /// User manual: the title of the entry 'quietSupportHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A few ready lines'**
+  String get manual_quietSupportHowTitle;
+
+  /// User manual: the content of the entry 'quietSupportHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chat, tap the heart at the top to open Quick actions and choose \"Ask for support\". Pick what would help — for example \"I need to vent. Can you just listen for a bit?\" — and it is added to your message for you to edit or send.'**
+  String get manual_quietSupportHowContent;
+
+  /// User manual: the question of the entry 'faqQuietPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will my partner notice anything?'**
+  String get manual_faqQuietPartnerQuestion;
+
+  /// User manual: the answer of the entry 'faqQuietPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in their app changes, and they are never told. The only way they know is if you send the optional message or tell them yourself.'**
+  String get manual_faqQuietPartnerAnswer;
+
+  /// User manual: the question of the entry 'faqQuietLonger' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I keep it on for longer than 14 days?'**
+  String get manual_faqQuietLongerQuestion;
+
+  /// User manual: the answer of the entry 'faqQuietLonger' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on again when it ends. It stops on its own so that the app never stays quiet without you choosing it.'**
+  String get manual_faqQuietLongerAnswer;
+
+  /// User manual: the title of the entry 'reflectionJournal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection Journal'**
+  String get manual_reflectionJournalTitle;
+
+  /// User manual: the subtitle of the entry 'reflectionJournal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A private space to write, always available'**
+  String get manual_reflectionJournalSubtitle;
+
+  /// User manual: the title of the entry 'journalWhyItExists' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it exists'**
+  String get manual_journalWhyItExistsTitle;
+
+  /// User manual: the subtitle of the entry 'journalWhyItExists' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a consolation prize — a place for everyone'**
+  String get manual_journalWhyItExistsSubtitle;
+
+  /// User manual: the title of the entry 'journalWhyGap' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Somewhere to write, regardless of relationship status'**
+  String get manual_journalWhyGapTitle;
+
+  /// User manual: the content of the entry 'journalWhyGap' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Before this existed, anyone not in an active couple got routed toward Healing Mode by default — a journey built specifically for processing a breakup. That made no sense for someone who\'s single by choice, waiting on a partner to join, or simply wants to reflect on an ordinary day. The Reflection Journal closes that gap: a real writing space for Personal-mode users, not a fallback screen.'**
+  String get manual_journalWhyGapContent;
+
+  /// User manual: the title of the entry 'journalWhyNotDownloadOne' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why use this instead of a dedicated journaling app?'**
+  String get manual_journalWhyNotDownloadOneTitle;
+
+  /// User manual: the content of the entry 'journalWhyHonesty' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every claim the AI makes is sourced to your own words, confidence is always hedged, and there are no streaks or engagement mechanics pushing you to write. That restraint is deliberate — most journaling apps compete on features or gamification; this one competes on trustworthiness.'**
+  String get manual_journalWhyHonestyContent;
+
+  /// User manual: the title of the entry 'journalWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_journalWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'journalWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Always available, whoever you are'**
+  String get manual_journalWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'journalIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A private journal, not tied to a relationship'**
+  String get manual_journalIntroTitle;
+
+  /// User manual: the content of the entry 'journalIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The Reflection Journal is your own private space to write — available to anyone using Attune, whether you\'re single, between relationships, waiting on a partner invite, or in an active relationship. It has nothing to do with your relationship status.'**
+  String get manual_journalIntroContent;
+
+  /// User manual: the content of the entry 'journalNeverShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing you write here is ever shown to a partner, used as evidence, or combined into any couple-level view. It stays yours.'**
+  String get manual_journalNeverSharedContent;
+
+  /// User manual: the title of the entry 'journalVsHealing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How this differs from Healing Mode'**
+  String get manual_journalVsHealingTitle;
+
+  /// User manual: the content of the entry 'journalVsHealing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode is a structured, multi-stage journey specifically for processing a breakup. The Reflection Journal is simpler and always available — a place to write freely about anything, any day, with no stages or eligibility requirements.'**
+  String get manual_journalVsHealingContent;
+
+  /// User manual: the title of the entry 'journalWriting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing an entry'**
+  String get manual_journalWritingTitle;
+
+  /// User manual: the subtitle of the entry 'journalWriting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeform, with an optional nudge'**
+  String get manual_journalWritingSubtitle;
+
+  /// User manual: the title of the entry 'journalFreeform' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Write whatever\'s on your mind'**
+  String get manual_journalFreeformTitle;
+
+  /// User manual: the content of the entry 'journalFreeform' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no required format or length. Each time you sit down to write, you\'ll see an optional daily prompt for inspiration — you can write from it, ignore it, or dismiss it entirely. It\'s never required.'**
+  String get manual_journalFreeformContent;
+
+  /// User manual: the content of the entry 'journalSavedImmediately' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you save, your entry appears right away. A gentle reflection may follow shortly after — there\'s no need to wait for it before moving on.'**
+  String get manual_journalSavedImmediatelyContent;
+
+  /// User manual: the title of the entry 'journalHowToUseWell' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the most out of it'**
+  String get manual_journalHowToUseWellTitle;
+
+  /// User manual: the content of the entry 'journalHowToUseWell' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Write like nobody\'s reading — because nobody is. The reflections and patterns get more useful the more honestly and regularly you write, but \"regularly\" is whatever pace suits you: there\'s no schedule to keep. A few real sentences about what actually happened beats a polished paragraph every time; the analysis works from specifics, not summaries.'**
+  String get manual_journalHowToUseWellContent;
+
+  /// User manual: the title of the entry 'journalDictation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk instead of typing'**
+  String get manual_journalDictationTitle;
+
+  /// User manual: the content of the entry 'journalDictation' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic in your entry\'s title, or in the bar above the keyboard while you write, and say it instead. Your words appear as you speak and settle where the cursor is. They stay private, like everything you write here.'**
+  String get manual_journalDictationContent;
+
+  /// User manual: the content of the entry 'journalDictationPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune doesn\'t record or keep anything you say. Your phone\'s own speech recognition turns it into text, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.'**
+  String get manual_journalDictationPrivacyContent;
+
+  /// User manual: the title of the entry 'journalSavingSearch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving and search'**
+  String get manual_journalSavingSearchTitle;
+
+  /// User manual: the content of the entry 'journalSavingSearch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your writing is kept on this phone, locked, until it reaches your journal. If you\'re offline, \"Not saved yet\" shows at the top; it saves by itself when you\'re back. If you changed the same part on another device, you\'ll be asked which to keep the next time you open the entry. To search your entries, tap the search circle at the top right, beside help: the bar at the top becomes the search field and the results fill the page (it needs a connection). Opening a result and coming back keeps your search. Cancel, or going back, closes it. Nothing you write is ever shared.'**
+  String get manual_journalSavingSearchContent;
+
+  /// User manual: the title of the entry 'journalReflections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What the reflections are'**
+  String get manual_journalReflectionsTitle;
+
+  /// User manual: the subtitle of the entry 'journalReflections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Grounded in your own words, never a verdict'**
+  String get manual_journalReflectionsSubtitle;
+
+  /// User manual: the title of the entry 'journalAiScope' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sourced only from what you wrote'**
+  String get manual_journalAiScopeTitle;
+
+  /// User manual: the content of the entry 'journalAiScope' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After an entry with enough content, you may see a short, warm reflection — noticing a tone or a feeling that came through in your own words. It never diagnoses you, never tells you what to do, and never uses clinical labels.'**
+  String get manual_journalAiScopeContent;
+
+  /// User manual: the content of the entry 'journalShortEntries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Very short entries don\'t get a reflection — there\'s simply not enough there to say anything meaningful, so nothing is forced.'**
+  String get manual_journalShortEntriesContent;
+
+  /// User manual: the title of the entry 'journalPatterns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns across entries'**
+  String get manual_journalPatternsTitle;
+
+  /// User manual: the content of the entry 'journalPatterns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you\'ve written a handful of entries, a Patterns view becomes available, gently pointing out themes that have shown up more than once across your writing — always sourced to specific entries, never invented.'**
+  String get manual_journalPatternsContent;
+
+  /// User manual: the title of the entry 'journalPlus' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'With a plan'**
+  String get manual_journalPlusTitle;
+
+  /// User manual: the content of the entry 'journalPlus' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing and search are free. Reflections and Patterns are part of Solo; any reflection you already have stays.'**
+  String get manual_journalPlusContent;
+
+  /// User manual: the title of the entry 'journalSupportFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When an entry sounds very hard'**
+  String get manual_journalSupportFirstTitle;
+
+  /// User manual: the content of the entry 'journalSupportFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If an entry sounds like you may be going through something very hard, Attune doesn\'t write a reflection. It shows you a way to reach support instead. Only you see it, and nothing about it is kept.'**
+  String get manual_journalSupportFirstContent;
+
+  /// User manual: the title of the entry 'journalControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re always in control'**
+  String get manual_journalControlTitle;
+
+  /// User manual: the subtitle of the entry 'journalControl' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit, delete, and nothing else'**
+  String get manual_journalControlSubtitle;
+
+  /// User manual: the title of the entry 'journalEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing an entry'**
+  String get manual_journalEditTitle;
+
+  /// User manual: the content of the entry 'journalEdit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit any entry at any time. Editing regenerates its reflection to match the new content — the old reflection is never left dangling on text you\'ve since changed.'**
+  String get manual_journalEditContent;
+
+  /// User manual: the title of the entry 'journalDelete' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting an entry'**
+  String get manual_journalDeleteTitle;
+
+  /// User manual: the content of the entry 'journalDelete' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting is permanent — you\'ll be asked to confirm first, and there\'s no way to undo it afterward. Once confirmed, the entry and its reflection are both gone.'**
+  String get manual_journalDeleteContent;
+
+  /// User manual: the contenton of the entry 'journalNoGamification' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no streaks and no badges. No reminders unless you set one. Writing here is entirely on your own terms.'**
+  String get manual_journalNoGamificationContentOn;
+
+  /// User manual: the contentoff of the entry 'journalNoGamification' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no streaks, no badges, and no reminders nagging you to write. Writing here is entirely on your own terms.'**
+  String get manual_journalNoGamificationContentOff;
+
+  /// User manual: the question of the entry 'faqJournalWhoCanUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can use the Reflection Journal?'**
+  String get manual_faqJournalWhoCanUseQuestion;
+
+  /// User manual: the answer of the entry 'faqJournalWhoCanUse' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone. It\'s not tied to relationship status — single, waiting on a partner invite, or in an active relationship, the journal is always available to you.'**
+  String get manual_faqJournalWhoCanUseAnswer;
+
+  /// User manual: the question of the entry 'faqJournalWhyNeeded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does Attune have a journal at all?'**
+  String get manual_faqJournalWhyNeededQuestion;
+
+  /// User manual: the answer of the entry 'faqJournalWhyNeeded' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Before this existed, anyone outside an active couple was routed toward Healing Mode by default — a journey built specifically for breakups. That left no real writing space for someone who\'s single by choice, waiting on a partner, or just wants to reflect on an ordinary day. The Reflection Journal fills that gap.'**
+  String get manual_faqJournalWhyNeededAnswer;
+
+  /// User manual: the question of the entry 'faqJournalVsOtherApps' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why use this instead of a journaling app from the App Store or Play Store?'**
+  String get manual_faqJournalVsOtherAppsQuestion;
+
+  /// User manual: the question of the entry 'faqJournalPartnerSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see what I write?'**
+  String get manual_faqJournalPartnerSeesQuestion;
+
+  /// User manual: the answer of the entry 'faqJournalPartnerSees' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. Entries are completely private to you and are never shown to a partner, used as evidence, or combined into any shared view.'**
+  String get manual_faqJournalPartnerSeesAnswer;
+
+  /// User manual: the question of the entry 'faqJournalNoReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why didn\'t I get a reflection on my entry?'**
+  String get manual_faqJournalNoReflectionQuestion;
+
+  /// User manual: the answer of the entry 'faqJournalNoReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Very short entries don\'t get one — there simply isn\'t enough written to say something meaningful. Write a bit more and a reflection is more likely to appear.'**
+  String get manual_faqJournalNoReflectionAnswer;
+
+  /// User manual: the question of the entry 'faqJournalEditReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to the reflection if I edit my entry?'**
+  String get manual_faqJournalEditReflectionQuestion;
+
+  /// User manual: the answer of the entry 'faqJournalEditReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing regenerates the reflection to match your updated content, so it never stays attached to text you\'ve since changed.'**
+  String get manual_faqJournalEditReflectionAnswer;
+
+  /// User manual: the question of the entry 'faqJournalDeleteUndo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I undo a deleted entry?'**
+  String get manual_faqJournalDeleteUndoQuestion;
+
+  /// User manual: the answer of the entry 'faqJournalDeleteUndo' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — deletion is permanent once confirmed. You\'ll always be asked to confirm first, precisely because there\'s no way to bring it back afterward.'**
+  String get manual_faqJournalDeleteUndoAnswer;
+
+  /// User manual: the question of the entry 'faqJournalVsHealing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the difference between this and Healing Mode?'**
+  String get manual_faqJournalVsHealingQuestion;
+
+  /// User manual: the answer of the entry 'faqJournalVsHealing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode is a structured, multi-stage journey specifically for processing a breakup. The Reflection Journal is simpler, always available regardless of relationship status, and has no stages or eligibility requirements.'**
+  String get manual_faqJournalVsHealingAnswer;
+
+  /// User manual: the question of the entry 'faqJournalStreaks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the journal track streaks or remind me to write daily?'**
+  String get manual_faqJournalStreaksQuestion;
+
+  /// User manual: the answeron of the entry 'faqJournalStreaks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No streaks or badges, and no reminders unless you set one (Your space → Remind me to write). Writing here is entirely optional and on your own schedule.'**
+  String get manual_faqJournalStreaksAnswerOn;
+
+  /// User manual: the answeroff of the entry 'faqJournalStreaks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. There are no streaks, badges, or nagging reminders — writing here is entirely optional and on your own schedule.'**
+  String get manual_faqJournalStreaksAnswerOff;
+
+  /// User manual: the title of the entry 'relationshipLifecycle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing, ending and your space'**
+  String get manual_relationshipLifecycleTitle;
+
+  /// User manual: the subtitle of the entry 'relationshipLifecycle' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to your shared space if you pause or end it'**
+  String get manual_relationshipLifecycleSubtitle;
+
+  /// User manual: the title of the entry 'lifecyclePause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing'**
+  String get manual_lifecyclePauseTitle;
+
+  /// User manual: the subtitle of the entry 'lifecyclePause' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Time out, without ending anything'**
+  String get manual_lifecyclePauseSubtitle;
+
+  /// User manual: the title of the entry 'lifecyclePauseHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Either of you can pause'**
+  String get manual_lifecyclePauseHowTitle;
+
+  /// User manual: the content of the entry 'lifecyclePauseHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings → \"Pause our shared space\". Your partner won\'t get a notification.'**
+  String get manual_lifecyclePauseHowContent;
+
+  /// User manual: the title of the entry 'lifecyclePauseWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What a pause does'**
+  String get manual_lifecyclePauseWhatTitle;
+
+  /// User manual: the bullet1 of the entry 'lifecyclePauseWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat becomes read-only for both of you: you can read, not send.'**
+  String get manual_lifecyclePauseWhatBullet1;
+
+  /// User manual: the bullet2 of the entry 'lifecyclePauseWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories and the story calendar are hidden for both of you until you resume.'**
+  String get manual_lifecyclePauseWhatBullet2;
+
+  /// User manual: the bullet3 of the entry 'lifecyclePauseWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new is shared — no reactions, places, ticks or \"here now\" signals.'**
+  String get manual_lifecyclePauseWhatBullet3;
+
+  /// User manual: the bullet4 of the entry 'lifecyclePauseWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending notifications and reminders for your space stop.'**
+  String get manual_lifecyclePauseWhatBullet4;
+
+  /// User manual: the bullet5 of the entry 'lifecyclePauseWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar links keep working until the space ends.'**
+  String get manual_lifecyclePauseWhatBullet5;
+
+  /// User manual: the bullet6 of the entry 'lifecyclePauseWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball, Word Hunt, Snakes and Ladders, Chess and Pool end; other games wait.'**
+  String get manual_lifecyclePauseWhatBullet6;
+
+  /// User manual: the title of the entry 'lifecyclePauseDecide' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days to decide'**
+  String get manual_lifecyclePauseDecideTitle;
+
+  /// User manual: the content of the entry 'lifecyclePauseDecide' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Either of you can resume or end it within 30 days. The Chat screen shows how many days are left. If neither of you decides, the space ends on its own after 30 days.'**
+  String get manual_lifecyclePauseDecideContent;
+
+  /// User manual: the title of the entry 'lifecycleEnd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending'**
+  String get manual_lifecycleEndTitle;
+
+  /// User manual: the subtitle of the entry 'lifecycleEnd' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quietly, and with time to read'**
+  String get manual_lifecycleEndSubtitle;
+
+  /// User manual: the title of the entry 'lifecycleEndHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Either of you can end it, alone'**
+  String get manual_lifecycleEndHowTitle;
+
+  /// User manual: the content of the entry 'lifecycleEndHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings → \"End relationship\". Your partner won\'t get a notification. The next time they open Attune, they see a short note that the shared space has ended — with no reason and no way to reply.'**
+  String get manual_lifecycleEndHowContent;
+
+  /// User manual: the title of the entry 'lifecycleEndWindow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days to read'**
+  String get manual_lifecycleEndWindowTitle;
+
+  /// User manual: the content of the entry 'lifecycleEndWindow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After an ending, you can both still read your chat for 30 days. In that time you can download what you shared (Settings → Download my data).'**
+  String get manual_lifecycleEndWindowContent;
+
+  /// User manual: the title of the entry 'lifecycleEndStories' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories'**
+  String get manual_lifecycleEndStoriesTitle;
+
+  /// User manual: the content of the entry 'lifecycleEndStories' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories close for both of you when the space ends. In those 30 days you can download your own stories from Settings → Download my data, and delete them there any time. Sealing your side ends this at once: your stories leave your download and can\'t be fetched again, so download first if you want a copy.'**
+  String get manual_lifecycleEndStoriesContent;
+
+  /// User manual: the title of the entry 'lifecycleEndSeal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal your side now'**
+  String get manual_lifecycleEndSealTitle;
+
+  /// User manual: the content of the entry 'lifecycleEndSeal' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you don\'t want the 30 days, choose \"Seal my side now\". Your chat closes for you straight away and can\'t be opened again. It closes only for you — your partner keeps their 30 days unless they seal too. Download first if you want a copy.'**
+  String get manual_lifecycleEndSealContent;
+
+  /// User manual: the content of the entry 'lifecycleEndHealing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After an ending, Healing is there to help you make sense of it, privately and at your own pace.'**
+  String get manual_lifecycleEndHealingContent;
+
+  /// User manual: the title of the entry 'lifecycleAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After the 30 days'**
+  String get manual_lifecycleAfterTitle;
+
+  /// User manual: the subtitle of the entry 'lifecycleAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed, then deleted'**
+  String get manual_lifecycleAfterSubtitle;
+
+  /// User manual: the title of the entry 'lifecycleAfterList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When a space closes'**
+  String get manual_lifecycleAfterListTitle;
+
+  /// User manual: the bullet1 of the entry 'lifecycleAfterList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days after an ending, or when you have both sealed.'**
+  String get manual_lifecycleAfterListBullet1;
+
+  /// User manual: the bullet2 of the entry 'lifecycleAfterList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight away if either of you starts a new relationship on Attune.'**
+  String get manual_lifecycleAfterListBullet2;
+
+  /// User manual: the title of the entry 'lifecycleAfterDelete' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted after 12 months'**
+  String get manual_lifecycleAfterDeleteTitle;
+
+  /// User manual: the content of the entry 'lifecycleAfterDelete' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A closed space is deleted 12 months after it closes, photos included. What stays is only yours: your own journal, check-ins, insights and Healing.'**
+  String get manual_lifecycleAfterDeleteContent;
+
+  /// User manual: the content of the entry 'lifecycleAfterNew' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To start a new relationship on Attune, end your current one first. Opening someone else\'s invite while you are in an active or paused space won\'t accept it.'**
+  String get manual_lifecycleAfterNewContent;
+
+  /// User manual: the question of the entry 'faqLifecycleNotify' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will my partner be notified if I pause or end?'**
+  String get manual_faqLifecycleNotifyQuestion;
+
+  /// User manual: the answer of the entry 'faqLifecycleNotify' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Neither a pause nor an ending sends a notification, text or email. They find out the next time they open Attune.'**
+  String get manual_faqLifecycleNotifyAnswer;
+
+  /// User manual: the question of the entry 'faqLifecycleSealed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my partner know if I sealed my side?'**
+  String get manual_faqLifecycleSealedQuestion;
+
+  /// User manual: the answer of the entry 'faqLifecycleSealed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Sealing closes the chat for you only, and nothing tells them you did it.'**
+  String get manual_faqLifecycleSealedAnswer;
+
+  /// User manual: the question of the entry 'faqLifecycleResume' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we undo an ending?'**
+  String get manual_faqLifecycleResumeQuestion;
+
+  /// User manual: the answer of the entry 'faqLifecycleResume' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'An ending can\'t be undone. A pause can be resumed by either of you within its 30 days.'**
+  String get manual_faqLifecycleResumeAnswer;
+
+  /// User manual: the question of the entry 'faqLifecyclePrevious' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I find a chat that has ended?'**
+  String get manual_faqLifecyclePreviousQuestion;
+
+  /// User manual: the answer of the entry 'faqLifecyclePrevious' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'During its 30 days it is under Previous relationships, read-only. Once it closes it is no longer shown.'**
+  String get manual_faqLifecyclePreviousAnswer;
+
+  /// User manual: the title of the entry 'safetyCheck' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Private safety check-in'**
+  String get manual_safetyCheckTitle;
+
+  /// User manual: the subtitle of the entry 'safetyCheck' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Four questions about how safe you feel — only you ever see it'**
+  String get manual_safetyCheckSubtitle;
+
+  /// User manual: the title of the entry 'safetyCheckWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_safetyCheckWhatTitle;
+
+  /// User manual: the subtitle of the entry 'safetyCheckWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, private check-in'**
+  String get manual_safetyCheckWhatSubtitle;
+
+  /// User manual: the title of the entry 'safetyCheckQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Four questions, three answers'**
+  String get manual_safetyCheckQuestionsTitle;
+
+  /// User manual: the content of the entry 'safetyCheckQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Four short questions about how safe you feel in your relationship. Each one can be answered Yes, No or Prefer not to say. It takes under a minute.'**
+  String get manual_safetyCheckQuestionsContent;
+
+  /// User manual: the title of the entry 'safetyCheckWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you\'ll find it'**
+  String get manual_safetyCheckWhereTitle;
+
+  /// User manual: the bullet1 of the entry 'safetyCheckWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Safety resources, any time.'**
+  String get manual_safetyCheckWhereBullet1;
+
+  /// User manual: the bullet2 of the entry 'safetyCheckWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Pulse, offered every 90 days.'**
+  String get manual_safetyCheckWhereBullet2;
+
+  /// User manual: the bullet3 of the entry 'safetyCheckWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once, at the end of the second set of getting-to-know-you questions.'**
+  String get manual_safetyCheckWhereBullet3;
+
+  /// User manual: the content of the entry 'safetyCheckSkip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can skip it whenever it is offered. Skipping changes nothing.'**
+  String get manual_safetyCheckSkipContent;
+
+  /// User manual: the title of the entry 'safetyCheckPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Completely private'**
+  String get manual_safetyCheckPrivateTitle;
+
+  /// User manual: the subtitle of the entry 'safetyCheckPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Not your partner, not a score, not stored'**
+  String get manual_safetyCheckPrivateSubtitle;
+
+  /// User manual: the bullet1 of the entry 'safetyCheckPrivateList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are never stored — not by your partner, not by Attune.'**
+  String get manual_safetyCheckPrivateListBullet1;
+
+  /// User manual: the bullet2 of the entry 'safetyCheckPrivateList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner is never told you took it, or what you said.'**
+  String get manual_safetyCheckPrivateListBullet2;
+
+  /// User manual: the bullet3 of the entry 'safetyCheckPrivateList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It is never part of Pulse, the monthly readout or any score.'**
+  String get manual_safetyCheckPrivateListBullet3;
+
+  /// User manual: the bullet4 of the entry 'safetyCheckPrivateList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The row that offers it looks the same whatever you answered.'**
+  String get manual_safetyCheckPrivateListBullet4;
+
+  /// User manual: the title of the entry 'safetyCheckAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens after'**
+  String get manual_safetyCheckAfterTitle;
+
+  /// User manual: the content of the entry 'safetyCheckAfter' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If any answer is Yes, you\'ll see support options straight away, once. If you chose Prefer not to say for all four, you\'ll see a simple link to support. Otherwise you just see a thank-you.'**
+  String get manual_safetyCheckAfterContent;
+
+  /// User manual: the content of the entry 'safetyCheckEmergency' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This check-in is not an emergency service. If you are in danger right now, call your local emergency number.'**
+  String get manual_safetyCheckEmergencyContent;
+
+  /// User manual: the title of the entry 'safetyCheckOutside' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A trained outside perspective'**
+  String get manual_safetyCheckOutsideTitle;
+
+  /// User manual: the subtitle of the entry 'safetyCheckOutside' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What couples counselling is, and how to find it'**
+  String get manual_safetyCheckOutsideSubtitle;
+
+  /// User manual: the title of the entry 'safetyCheckOutsideWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A resource, never a recommendation'**
+  String get manual_safetyCheckOutsideWhatTitle;
+
+  /// User manual: the content of the entry 'safetyCheckOutsideWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A short page about what couples counselling is, what to look for in someone, and how to find support where you live. It is reachable from Pulse, Settings, the Understand feature and the \"In a hard moment\" tools. Attune never tells you that your relationship \"needs\" it.'**
+  String get manual_safetyCheckOutsideWhatContent;
+
+  /// User manual: the question of the entry 'faqSafetyCheckPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner find out I took the check-in?'**
+  String get manual_faqSafetyCheckPartnerQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyCheckPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Nothing on their phone changes, and nothing they can open shows whether you took it or what you answered. Your answers themselves are never saved anywhere.'**
+  String get manual_faqSafetyCheckPartnerAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyCheckAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I take it again?'**
+  String get manual_faqSafetyCheckAgainQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyCheckAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, whenever you like, from Safety resources. Pulse offers it again every 90 days.'**
+  String get manual_faqSafetyCheckAgainAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyCheckPaused' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I take it while our relationship is paused?'**
+  String get manual_faqSafetyCheckPausedQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyCheckPaused' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. The check-in is about you, so it is open while a relationship is active or paused.'**
+  String get manual_faqSafetyCheckPausedAnswer;
+
+  /// User manual: the title of the entry 'safety' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety & Support Resources'**
+  String get manual_safetyTitle;
+
+  /// User manual: the subtitle of the entry 'safety' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet, private support — always available, never advertised loudly'**
+  String get manual_safetySubtitle;
+
+  /// User manual: the title of the entry 'safetyWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What this is'**
+  String get manual_safetyWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'safetyWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet routing to real help, honestly limited'**
+  String get manual_safetyWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'safetyIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Support resources, not monitoring'**
+  String get manual_safetyIntroTitle;
+
+  /// User manual: the content of the entry 'safetyIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune includes a quiet safety net: if certain concerning language appears in a message you receive, support resources may quietly become available to you — with no accusation made, and no action taken against your partner.'**
+  String get manual_safetyIntroContent;
+
+  /// User manual: the content of the entry 'safetyHonestLimits' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a best-effort resource-routing feature, not human monitoring, a clinical assessment, or emergency dispatch. It cannot promise to catch everything, and it cannot contact help on your behalf — you always stay in control of what happens next.'**
+  String get manual_safetyHonestLimitsContent;
+
+  /// User manual: the title of the entry 'safetyRecipientOnly' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only ever routed to you'**
+  String get manual_safetyRecipientOnlyTitle;
+
+  /// User manual: the content of the entry 'safetyRecipientOnly' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If this system ever surfaces resources, it\'s always to the person receiving a message, never the sender. Your partner is never told a match happened, never notified, and nothing about the delivery of that message looks any different to them.'**
+  String get manual_safetyRecipientOnlyContent;
+
+  /// User manual: the title of the entry 'safetyNoPunishment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What never happens'**
+  String get manual_safetyNoPunishmentTitle;
+
+  /// User manual: the subtitle of the entry 'safetyNoPunishment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No accusation, no penalty, ever'**
+  String get manual_safetyNoPunishmentSubtitle;
+
+  /// User manual: the bullet1 of the entry 'safetyNoActionList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No message is ever blocked, delayed, or modified.'**
+  String get manual_safetyNoActionListBullet1;
+
+  /// User manual: the bullet2 of the entry 'safetyNoActionList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is locked, restricted, or reported automatically.'**
+  String get manual_safetyNoActionListBullet2;
+
+  /// User manual: the bullet3 of the entry 'safetyNoActionList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy you see never says a partner is abusive or dangerous.'**
+  String get manual_safetyNoActionListBullet3;
+
+  /// User manual: the bullet4 of the entry 'safetyNoActionList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissing a resource screen never weakens future protection for you.'**
+  String get manual_safetyNoActionListBullet4;
+
+  /// User manual: the bullet5 of the entry 'safetyNoActionList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here is ever used to train an AI model.'**
+  String get manual_safetyNoActionListBullet5;
+
+  /// User manual: the content of the entry 'safetyFreeAccess' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Support resources and Quick Exit are always free — never behind a paywall, never gated by relationship status.'**
+  String get manual_safetyFreeAccessContent;
+
+  /// User manual: the title of the entry 'safetyResourcesScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The Support Resources screen'**
+  String get manual_safetyResourcesScreenTitle;
+
+  /// User manual: the subtitle of the entry 'safetyResourcesScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Available any time, with or without a trigger'**
+  String get manual_safetyResourcesScreenSubtitle;
+
+  /// User manual: the title of the entry 'safetyManualAccess' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can open it whenever you want'**
+  String get manual_safetyManualAccessTitle;
+
+  /// User manual: the content of the entry 'safetyManualAccess' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen isn\'t only reachable when something triggers it — you can open it manually any time from Settings, no explanation needed and nothing logged as unusual.'**
+  String get manual_safetyManualAccessContent;
+
+  /// User manual: the title of the entry 'safetyCallingConfirm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed before anything happens'**
+  String get manual_safetyCallingConfirmTitle;
+
+  /// User manual: the content of the entry 'safetyCallingConfirm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The app never auto-dials a number or opens a website on your behalf — you\'re always asked to confirm first. It will also gently remind you that calls or browsing history may be visible if you\'re on a shared or monitored device.'**
+  String get manual_safetyCallingConfirmContent;
+
+  /// User manual: the title of the entry 'safetyResourcesByCountry' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Help for where you are'**
+  String get manual_safetyResourcesByCountryTitle;
+
+  /// User manual: the content of the entry 'safetyResourcesByCountry' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Support resources shows checked helplines for your country, with emergency numbers first. Apart from emergency numbers, help that isn\'t the police is marked \"Not the police\". If we don\'t have a checked list for your country yet, \"Find a helpline\" opens an international directory. You can change the country; your choice isn\'t saved on your phone. It works offline too.'**
+  String get manual_safetyResourcesByCountryContent;
+
+  /// User manual: the content of the entry 'safetyNoEraseClaim' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune cannot promise to erase evidence of your internet or call activity on a device — please keep that in mind if a device you\'re using isn\'t fully private to you.'**
+  String get manual_safetyNoEraseClaimContent;
+
+  /// User manual: the title of the entry 'safetyQuickExit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Exit'**
+  String get manual_safetyQuickExitTitle;
+
+  /// User manual: the subtitle of the entry 'safetyQuickExit' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the app instantly, from anywhere'**
+  String get manual_safetyQuickExitSubtitle;
+
+  /// User manual: the title of the entry 'safetyQuickExitHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How to trigger it'**
+  String get manual_safetyQuickExitHowTitle;
+
+  /// User manual: the content of the entry 'safetyQuickExitHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'From any screen in the app, triple-tap the top centre of the screen within about two seconds to leave at once. Attune shows a neutral, unbranded screen, and on Android it also closes. It works even offline.'**
+  String get manual_safetyQuickExitHowContent;
+
+  /// User manual: the content of the entry 'safetyQuickExitButton' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s also a clearly labeled \"Quick exit\" button on the Support Resources screen itself, for anyone who prefers a visible button over the gesture.'**
+  String get manual_safetyQuickExitButtonContent;
+
+  /// User manual: the title of the entry 'safetyPin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning to the app afterward'**
+  String get manual_safetyPinTitle;
+
+  /// User manual: the content of the entry 'safetyPin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set a Safety PIN in Settings → Safety PIN, or from Support Resources. After a quick exit, Attune asks for it before it opens again, and you can choose to be asked every time Attune opens. If you forget it, sign out and sign back in with your phone number. Nothing is erased. Without a PIN, a quick exit signs you out instead.'**
+  String get manual_safetyPinContent;
+
+  /// User manual: the content of the entry 'safetyQuickExitClears' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick exit also empties Attune\'s home-screen and lock-screen cards and clears the map\'s saved images and your home area from this phone.'**
+  String get manual_safetyQuickExitClearsContent;
+
+  /// User manual: the title of the entry 'safetyAppSwitcher' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'App switcher privacy'**
+  String get manual_safetyAppSwitcherTitle;
+
+  /// User manual: the content of the entry 'safetyAppSwitcher' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Separately from Quick Exit, Attune covers sensitive content with a neutral image whenever you switch away to another app, so a glance at your app switcher doesn\'t reveal what you were looking at.'**
+  String get manual_safetyAppSwitcherContent;
+
+  /// User manual: the title of the entry 'safetyAppIcon' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A plain app icon'**
+  String get manual_safetyAppIconTitle;
+
+  /// User manual: the content of the entry 'safetyAppIcon' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → App icon changes Attune\'s icon on your home screen to a plain one; its name stays the same. An iPhone or iPad shows a message when it changes. On Android your phone may close Attune while it changes, and the icon may move or leave your home screen; it stays in your app list. Quick exit and signing out never change it back: only you do, in App icon.'**
+  String get manual_safetyAppIconContent;
+
+  /// User manual: the question of the entry 'faqSafetyPartnerNotified' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If resources appear for me, does my partner get told anything?'**
+  String get manual_faqSafetyPartnerNotifiedQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyPartnerNotified' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. Your partner is never notified, and nothing about how their message was delivered changes in any way they could notice.'**
+  String get manual_faqSafetyPartnerNotifiedAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyActionTaken' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does anything happen to my partner\'s account if this triggers?'**
+  String get manual_faqSafetyActionTakenQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyActionTaken' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. No message is blocked, no account is locked or reported, and no automatic action is taken against anyone. This feature only ever routes quiet support resources to you.'**
+  String get manual_faqSafetyActionTakenAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyGuarantee' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I rely on this to always catch a dangerous message?'**
+  String get manual_faqSafetyGuaranteeQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyGuarantee' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — please don\'t treat it that way. This is a best-effort feature with real limits, not comprehensive monitoring, a clinical assessment, or an emergency service. If you\'re in immediate danger, contact local emergency services directly.'**
+  String get manual_faqSafetyGuaranteeAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyAccessAnytime' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I open the resources screen without something triggering it?'**
+  String get manual_faqSafetyAccessAnytimeQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyAccessAnytime' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes — it\'s always available manually from Settings, any time, for any reason. You don\'t need a trigger to use it.'**
+  String get manual_faqSafetyAccessAnytimeAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyDismissEffect' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If I dismiss the resources screen, does that turn off future protection?'**
+  String get manual_faqSafetyDismissEffectQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyDismissEffect' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Dismissing only closes that particular screen — it never disables detection or weakens protection for you going forward.'**
+  String get manual_faqSafetyDismissEffectAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyQuickExitPin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What does the Safety PIN do?'**
+  String get manual_faqSafetyQuickExitPinQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyQuickExitPin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It stops someone who picks up your phone after a quick exit from opening Attune. It is separate from your phone\'s lock, fingerprint or face. Set it in Settings → Safety PIN. Too many wrong tries make Attune wait before the next one. If you forget it, sign out and sign back in with your phone number.'**
+  String get manual_faqSafetyQuickExitPinAnswer;
+
+  /// User manual: the question of the entry 'faqSafetyEraseHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can Attune erase my browsing or call history?'**
+  String get manual_faqSafetyEraseHistoryQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetyEraseHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — Attune cannot make claims about erasing evidence of activity on your device. If you\'re concerned about a shared or monitored device, please keep that limitation in mind.'**
+  String get manual_faqSafetyEraseHistoryAnswer;
+
+  /// User manual: the question of the entry 'faqSafetySignedIn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see where my account is signed in?'**
+  String get manual_faqSafetySignedInQuestion;
+
+  /// User manual: the answer of the entry 'faqSafetySignedIn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Settings → Where you\'re signed in lists every phone signed in to your account. You can sign out all the others at once; it can take up to an hour for another phone to notice.'**
+  String get manual_faqSafetySignedInAnswer;
+
+  /// User manual: the title of the entry 'shareAWin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a win'**
+  String get manual_shareAWinTitle;
+
+  /// User manual: the subtitle of the entry 'shareAWin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Good news, big or small — and a nudge for your partner to ask about it'**
+  String get manual_shareAWinSubtitle;
+
+  /// User manual: the title of the entry 'winHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing good news'**
+  String get manual_winHowTitle;
+
+  /// User manual: the subtitle of the entry 'winHow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment worth celebrating'**
+  String get manual_winHowSubtitle;
+
+  /// User manual: the title of the entry 'winWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to find it'**
+  String get manual_winWhereTitle;
+
+  /// User manual: the content of the entry 'winWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chat, tap the heart at the top, then Quick actions, and choose \"Share a win\"; or tap + in Planning → Calendar and choose \"Share a win\". Write what happened in a few words and, if you like, add a note.'**
+  String get manual_winWhereContent;
+
+  /// User manual: the title of the entry 'winPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What your partner sees'**
+  String get manual_winPartnerTitle;
+
+  /// User manual: the content of the entry 'winPartner' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The win also appears in your chat with a small trophy, and under it your partner can tap \"What was the best part?\" to start a reply they can edit. For three days, they also see a card on their Together screen that says you shared a win. There is no push notification.'**
+  String get manual_winPartnerContent;
+
+  /// User manual: the title of the entry 'winMoment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept with your moments'**
+  String get manual_winMomentTitle;
+
+  /// User manual: the content of the entry 'winMoment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The win is saved as one of your shared moments, so it stays part of your story together.'**
+  String get manual_winMomentContent;
+
+  /// User manual: the content of the entry 'winTip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How a partner responds to good news matters as much as how they respond to bad news. Asking \"what was the best part?\" is the whole point of the card.'**
+  String get manual_winTipContent;
+
+  /// User manual: the question of the entry 'faqWinQuiet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I see my partner\'s win card?'**
+  String get manual_faqWinQuietQuestion;
+
+  /// User manual: the answer of the entry 'faqWinQuiet' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards show for three days. If you\'ve turned on Quiet for a while, celebration cards stay hidden until it ends.'**
+  String get manual_faqWinQuietAnswer;
+
+  /// User manual: the title of the entry 'snakesAndLadders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Snakes and Ladders'**
+  String get manual_snakesAndLaddersTitle;
+
+  /// User manual: the subtitle of the entry 'snakesAndLadders' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions, just a die'**
+  String get manual_snakesAndLaddersSubtitle;
+
+  /// User manual: the title of the entry 'snlBoard' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The board'**
+  String get manual_snlBoardTitle;
+
+  /// User manual: the subtitle of the entry 'snlBoard' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred squares, ladders and snakes'**
+  String get manual_snlBoardSubtitle;
+
+  /// User manual: the title of the entry 'snlIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns rolling one die'**
+  String get manual_snlIntroTitle;
+
+  /// User manual: the content of the entry 'snlIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner take turns rolling one die, and your token moves that many squares up a board of 100. Land at the foot of a ladder and you climb to its top; land on a snake\'s head and you slide down to its tail.'**
+  String get manual_snlIntroContent;
+
+  /// User manual: the title of the entry 'snlTokens' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your token and your partner\'s'**
+  String get manual_snlTokensTitle;
+
+  /// User manual: the content of the entry 'snlTokens' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a yellow disc and your partner a blue diamond. Under where each token is, one line says what the last roll did and one says whose roll it is.'**
+  String get manual_snlTokensContent;
+
+  /// User manual: the content of the entry 'snlNoClock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clock. Roll whenever you like.'**
+  String get manual_snlNoClockContent;
+
+  /// User manual: the title of the entry 'snlPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing a game'**
+  String get manual_snlPlayingTitle;
+
+  /// User manual: the subtitle of the entry 'snlPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'From the invitation to 100'**
+  String get manual_snlPlayingSubtitle;
+
+  /// User manual: the title of the entry 'snlInvite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a game'**
+  String get manual_snlInviteTitle;
+
+  /// User manual: the content of the entry 'snlInvite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Play on Snakes and Ladders\' page to invite your partner; a card for the game appears in your chat. Whoever joins has the opening roll. Until your partner joins you can cancel the invitation. When your partner invites you, you can join the game or tap Not now.'**
+  String get manual_snlInviteContent;
+
+  /// User manual: the title of the entry 'snlRoll' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A roll'**
+  String get manual_snlRollTitle;
+
+  /// User manual: the content of the entry 'snlRoll' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On your turn, pull the die down and let go. The further you pull, the more it tumbles before it lands. The number it lands on is still pure chance. Then your token walks square by square, and climbs a ladder or slides down a snake.'**
+  String get manual_snlRollContent;
+
+  /// User manual: the title of the entry 'snlReplay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner\'s move'**
+  String get manual_snlReplayTitle;
+
+  /// User manual: the content of the entry 'snlReplay' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner\'s move plays on your phone when it arrives, and once more when you open the game after they rolled. A tap ends the replay. Your own last roll is never replayed.'**
+  String get manual_snlReplayContent;
+
+  /// User manual: the title of the entry 'snlExact' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The exact number for 100'**
+  String get manual_snlExactTitle;
+
+  /// User manual: the content of the entry 'snlExact' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You need the exact number to land on 100. Roll more and your token turns back from 100. From square 94 on, the line that says whose roll it is gives you the exact number you need.'**
+  String get manual_snlExactContent;
+
+  /// User manual: the title of the entry 'snlResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaching 100'**
+  String get manual_snlResultTitle;
+
+  /// User manual: the subtitle of the entry 'snlResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Said the same way to each of you'**
+  String get manual_snlResultSubtitle;
+
+  /// User manual: the title of the entry 'snlResultWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The result'**
+  String get manual_snlResultWhatTitle;
+
+  /// User manual: the content of the entry 'snlResultWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The game ends when one of you reaches 100. The result says \"You reached 100\" or names your partner, the same for each of you but for the name. It also shows what the last roll did, how many rolls the game took, and the final board.'**
+  String get manual_snlResultWhatContent;
+
+  /// User manual: the title of the entry 'snlResultAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again and Past games'**
+  String get manual_snlResultAgainTitle;
+
+  /// User manual: the content of the entry 'snlResultAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again starts a new game; if your partner has already started the next one, it opens that. On Snakes and Ladders\' page, See the last game opens the latest result, and Past games lists your finished games.'**
+  String get manual_snlResultAgainContent;
+
+  /// User manual: the title of the entry 'snlLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending a game'**
+  String get manual_snlLeavingTitle;
+
+  /// User manual: the subtitle of the entry 'snlLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It ends for you and your partner'**
+  String get manual_snlLeavingSubtitle;
+
+  /// User manual: the title of the entry 'snlEndGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'End this game'**
+  String get manual_snlEndGameTitle;
+
+  /// User manual: the content of the entry 'snlEndGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'While a game is in play, End this game in the settings (the gear) asks first, then ends the game for you and your partner. Nobody reaches 100, and the game shows how far each of you got.'**
+  String get manual_snlEndGameContent;
+
+  /// User manual: the question of the entry 'faqSnlScore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the game keep score?'**
+  String get manual_faqSnlScoreQuestion;
+
+  /// User manual: the answer of the entry 'faqSnlScore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The result says who reached 100, and it reads the same for each of you but for the name.'**
+  String get manual_faqSnlScoreAnswer;
+
+  /// User manual: the question of the entry 'faqSnlFirstRoll' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who rolls first?'**
+  String get manual_faqSnlFirstRollQuestion;
+
+  /// User manual: the answer of the entry 'faqSnlFirstRoll' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever joins the game has the opening roll.'**
+  String get manual_faqSnlFirstRollAnswer;
+
+  /// User manual: the question of the entry 'faqSnlMissedMove' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'I wasn\'t watching when my partner rolled. Can I see it?'**
+  String get manual_faqSnlMissedMoveQuestion;
+
+  /// User manual: the answer of the entry 'faqSnlMissedMove' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Their move plays once more when you open the game after they rolled. A tap ends the replay.'**
+  String get manual_faqSnlMissedMoveAnswer;
+
+  /// User manual: the title of the entry 'streaks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks'**
+  String get manual_streaksTitle;
+
+  /// User manual: the subtitle of the entry 'streaks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick camera moments your partner sees once, then they are gone'**
+  String get manual_streaksSubtitle;
+
+  /// User manual: the title of the entry 'streakSend' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending a streak'**
+  String get manual_streakSendTitle;
+
+  /// User manual: the subtitle of the entry 'streakSend' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold, record, send'**
+  String get manual_streakSendSubtitle;
+
+  /// User manual: the title of the entry 'streakWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to find it'**
+  String get manual_streakWhereTitle;
+
+  /// User manual: the content of the entry 'streakWhere' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In Chat, with the message box empty, tap the camera next to it. Tap to take a photo, or press and hold to record a video. Long videos are split into parts of up to 60 seconds.'**
+  String get manual_streakWhereContent;
+
+  /// User manual: the title of the entry 'streakReview' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Look before you send'**
+  String get manual_streakReviewTitle;
+
+  /// User manual: the content of the entry 'streakReview' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You see what you recorded before it goes. Send it, or cancel and nothing is sent.'**
+  String get manual_streakReviewContent;
+
+  /// User manual: the title of the entry 'streakNotSent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If it does not send'**
+  String get manual_streakNotSentTitle;
+
+  /// User manual: the content of the entry 'streakNotSent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On a weak connection the streak keeps trying. If it cannot send, it shows \"Not sent\" with Retry, so you always know it did not reach your partner.'**
+  String get manual_streakNotSentContent;
+
+  /// User manual: the title of the entry 'streakView' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen once, then gone'**
+  String get manual_streakViewTitle;
+
+  /// User manual: the subtitle of the entry 'streakView' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What your partner gets'**
+  String get manual_streakViewSubtitle;
+
+  /// User manual: the title of the entry 'streakOnce' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One view by default'**
+  String get manual_streakOnceTitle;
+
+  /// User manual: the content of the entry 'streakOnce' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner can watch a streak once. A view only counts once the photo or video is actually on their screen, so a slow connection never uses it up.'**
+  String get manual_streakOnceContent;
+
+  /// User manual: the title of the entry 'streakReplays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Replays, if you allow them'**
+  String get manual_streakReplaysTitle;
+
+  /// User manual: the content of the entry 'streakReplays' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Allow streak replays in chat settings and your partner can watch each streak you send up to 3 times.'**
+  String get manual_streakReplaysContent;
+
+  /// User manual: the title of the entry 'streakWindow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A 30-minute window'**
+  String get manual_streakWindowTitle;
+
+  /// User manual: the content of the entry 'streakWindow' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once your partner opens a streak, any views left can be used within the next 30 minutes. After that it reads \"Opened\" and can no longer be played.'**
+  String get manual_streakWindowContent;
+
+  /// User manual: the title of the entry 'streakGone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Not kept'**
+  String get manual_streakGoneTitle;
+
+  /// User manual: the content of the entry 'streakGone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When a streak has been watched or its time is up, the photo or video is deleted from Attune. Streaks are not part of Download my data.'**
+  String get manual_streakGoneContent;
+
+  /// User manual: the content of the entry 'streakTip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A streak is for the moment itself. For something you both want to keep, send a photo or video instead.'**
+  String get manual_streakTipContent;
+
+  /// User manual: the question of the entry 'faqStreakExpired' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does a streak say \"Expired\"?'**
+  String get manual_faqStreakExpiredQuestion;
+
+  /// User manual: the answer of the entry 'faqStreakExpired' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It was opened but never shown, for example on a bad connection, and its 30 minutes ran out. Nobody saw it, and it cannot be played any more.'**
+  String get manual_faqStreakExpiredAnswer;
+
+  /// User manual: the question of the entry 'faqStreakRewatch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I watch a streak I sent?'**
+  String get manual_faqStreakRewatchQuestion;
+
+  /// User manual: the answer of the entry 'faqStreakRewatch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, until your partner opens it. After that it is theirs to watch, within the same limits.'**
+  String get manual_faqStreakRewatchAnswer;
+
+  /// User manual: the title of the entry 'thirtySixQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'36 Questions'**
+  String get manual_thirtySixQuestionsTitle;
+
+  /// User manual: the subtitle of the entry 'thirtySixQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A guided journey toward closeness, one chapter at a time'**
+  String get manual_thirtySixQuestionsSubtitle;
+
+  /// User manual: the title of the entry 'tsqWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get manual_tsqWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'tsqWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on a well-known closeness study'**
+  String get manual_tsqWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'tsqIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Three chapters, thirty-six questions'**
+  String get manual_tsqIntroTitle;
+
+  /// User manual: the content of the entry 'tsqIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This journey adapts a well-known 1997 psychology study designed to build closeness through structured conversation. It\'s organized into 3 chapters of 12 questions each, moving gradually from light and easy to genuinely vulnerable.'**
+  String get manual_tsqIntroContent;
+
+  /// User manual: the title of the entry 'tsqChapters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The three chapters'**
+  String get manual_tsqChaptersTitle;
+
+  /// User manual: the bullet1 of the entry 'tsqChapters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Chapter 1 — Warm Up:** Light, easy questions — preferences, memories, everyday closeness.'**
+  String get manual_tsqChaptersBullet1;
+
+  /// User manual: the bullet2 of the entry 'tsqChapters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Chapter 2 — Deeper:** Values, family, emotional needs, hopes, and what makes you feel seen.'**
+  String get manual_tsqChaptersBullet2;
+
+  /// User manual: the bullet3 of the entry 'tsqChapters' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Chapter 3 — Vulnerable:** Fear, loss, healing, the future, trust, and truly being known.'**
+  String get manual_tsqChaptersBullet3;
+
+  /// User manual: the content of the entry 'tsqBoundaries' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This journey never asks you to disclose past trauma or abuse, list what you dislike about your partner, or make a commitment decision. It\'s built to deepen understanding, not extract confession.'**
+  String get manual_tsqBoundariesContent;
+
+  /// User manual: the title of the entry 'tsqPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How a chapter works'**
+  String get manual_tsqPlayingTitle;
+
+  /// User manual: the subtitle of the entry 'tsqPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer, then reveal together'**
+  String get manual_tsqPlayingSubtitle;
+
+  /// User manual: the title of the entry 'tsqAnswering' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your answers'**
+  String get manual_tsqAnsweringTitle;
+
+  /// User manual: the content of the entry 'tsqAnswering' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each question gets a written answer — a sentence or two is plenty, up to 400 characters. Your partner only sees your answer once you\'ve both submitted for that question.'**
+  String get manual_tsqAnsweringContent;
+
+  /// User manual: the title of the entry 'tsqWaiting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting and the reveal'**
+  String get manual_tsqWaitingTitle;
+
+  /// User manual: the content of the entry 'tsqWaiting' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You answer at your own pace: after an answer, Next question takes you straight on, without waiting for your partner. Each question\'s answers open as soon as you have both answered it, never before. Answers that opened while you were on a later question are shown first, one at a time, the next time you play.'**
+  String get manual_tsqWaitingContent;
+
+  /// User manual: the title of the entry 'tsqSkip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipping a question'**
+  String get manual_tsqSkipTitle;
+
+  /// User manual: the content of the entry 'tsqSkip' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each chapter has two skips, shared by you and your partner. A question can\'t be skipped once your partner has answered it.'**
+  String get manual_tsqSkipContent;
+
+  /// User manual: the title of the entry 'tsqCeremony' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing a chapter'**
+  String get manual_tsqCeremonyTitle;
+
+  /// User manual: the content of the entry 'tsqCeremony' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Completing all 12 questions in a chapter shows a short completion moment, sometimes with a gentle observation about a theme that came up in your answers — always warm, never a verdict on your relationship.'**
+  String get manual_tsqCeremonyContent;
+
+  /// User manual: the title of the entry 'tsqOptIn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Going deeper is always a choice'**
+  String get manual_tsqOptInTitle;
+
+  /// User manual: the subtitle of the entry 'tsqOptIn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of you decide, every time'**
+  String get manual_tsqOptInSubtitle;
+
+  /// User manual: the title of the entry 'tsqMutualOptin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh consent for every chapter'**
+  String get manual_tsqMutualOptinTitle;
+
+  /// User manual: the content of the entry 'tsqMutualOptin' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing a chapter never moves you into the next one by itself. To go on, one of you invites the other to the next chapter — the app asks first — and the chapter begins when your partner joins.'**
+  String get manual_tsqMutualOptinContent;
+
+  /// User manual: the content of the entry 'tsqOrder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters unlock in order — you can\'t jump ahead to Chapter 3\'s vulnerable questions without genuinely completing Chapters 1 and 2 first. The gradual pace is part of how this journey is designed to work.'**
+  String get manual_tsqOrderContent;
+
+  /// User manual: the title of the entry 'tsqReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The journey reflection'**
+  String get manual_tsqReflectionTitle;
+
+  /// User manual: the subtitle of the entry 'tsqReflection' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle summary, only when there\'s enough to say'**
+  String get manual_tsqReflectionSubtitle;
+
+  /// User manual: the title of the entry 'tsqReflectionWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A thread across your answers'**
+  String get manual_tsqReflectionWhatTitle;
+
+  /// User manual: the content of the entry 'tsqReflectionWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After all three chapters are complete, you may see a short reflection pointing at a theme that showed up across your answers — written warmly, grounded in what you both actually wrote, never a diagnosis of your relationship.'**
+  String get manual_tsqReflectionWhatContent;
+
+  /// User manual: the content of the entry 'tsqReflectionOptional' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This reflection only appears when there\'s genuinely enough material to say something meaningful and specific. If there isn\'t, you may not see one at all — that\'s intentional, so nothing gets said that isn\'t really grounded in what you wrote.'**
+  String get manual_tsqReflectionOptionalContent;
+
+  /// User manual: the title of the entry 'tsqJourney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get manual_tsqJourneyTitle;
+
+  /// User manual: the subtitle of the entry 'tsqJourney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapters, your answers, and ending it'**
+  String get manual_tsqJourneySubtitle;
+
+  /// User manual: the title of the entry 'tsqLandingRows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapters as they stand'**
+  String get manual_tsqLandingRowsTitle;
+
+  /// User manual: the content of the entry 'tsqLandingRows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'36 Questions\' page shows the three chapters as they stand — Start here, In progress, Completed or Next — and Your journey once you\'ve begun. Its button says Play, Join, Your turn, or Waiting for followed by your partner\'s name (Waiting for your partner when the name isn\'t known).'**
+  String get manual_tsqLandingRowsContent;
+
+  /// User manual: the title of the entry 'tsqYourJourney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey and the chapters\' answers'**
+  String get manual_tsqYourJourneyTitle;
+
+  /// User manual: the content of the entry 'tsqYourJourney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey lists the three chapters with what each offers. A chapter\'s answers can be read during and after it: your partner\'s answer shows only once you\'ve each answered, and you can remove your own answer after a confirmation.'**
+  String get manual_tsqYourJourneyContent;
+
+  /// User manual: the content of the entry 'tsqEndJourney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'End journey, in the settings of a chapter in play and on Your journey, asks first. It ends the journey for you and your partner, and the chapter in play with it. A new journey starts again from Chapter 1.'**
+  String get manual_tsqEndJourneyContent;
+
+  /// User manual: the question of the entry 'faqTsqLength' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How long does this journey take?'**
+  String get manual_faqTsqLengthQuestion;
+
+  /// User manual: the answer of the entry 'faqTsqLength' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each chapter is about 20 minutes, and there are 3 chapters. There\'s no time pressure between chapters — you can take a break for a day, a week, or longer, and pick up right where you left off once you\'re both ready.'**
+  String get manual_faqTsqLengthAnswer;
+
+  /// User manual: the question of the entry 'faqTsqSkipPenalty' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I skip a question?'**
+  String get manual_faqTsqSkipPenaltyQuestion;
+
+  /// User manual: the answer of the entry 'faqTsqSkipPenalty' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A new question takes its place, with no penalty or note attached. A chapter has two skips, shared by you and your partner, and a question your partner has already answered can\'t be skipped.'**
+  String get manual_faqTsqSkipPenaltyAnswer;
+
+  /// User manual: the question of the entry 'faqTsqOneJourney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we start a second journey while one is in progress?'**
+  String get manual_faqTsqOneJourneyQuestion;
+
+  /// User manual: the answer of the entry 'faqTsqOneJourney' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — a relationship can only have one 36 Questions journey in progress at a time. You\'ll need to finish or end the current one before starting another.'**
+  String get manual_faqTsqOneJourneyAnswer;
+
+  /// User manual: the question of the entry 'faqTsqTrauma' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will this journey ask about past trauma or abuse?'**
+  String get manual_faqTsqTraumaQuestion;
+
+  /// User manual: the answer of the entry 'faqTsqTrauma' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Questions that push toward disclosing trauma, listing grievances about your partner, or making a commitment decision are explicitly excluded from every chapter, by design.'**
+  String get manual_faqTsqTraumaAnswer;
+
+  /// User manual: the question of the entry 'faqTsqReflectionMissing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why didn\'t we get a journey reflection at the end?'**
+  String get manual_faqTsqReflectionMissingQuestion;
+
+  /// User manual: the answer of the entry 'faqTsqReflectionMissing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A reflection only appears when there\'s enough usable material across your answers to say something genuinely grounded and specific. If several answers were skipped or removed, the reflection may not appear — that\'s intentional, not an error.'**
+  String get manual_faqTsqReflectionMissingAnswer;
+
+  /// User manual: the question of the entry 'faqTsqAdvanceAutomatic' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the next chapter start automatically when we finish one?'**
+  String get manual_faqTsqAdvanceAutomaticQuestion;
+
+  /// User manual: the answer of the entry 'faqTsqAdvanceAutomatic' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Every chapter requires both of you to explicitly choose to continue — nothing advances on its own. You\'re always free to stop after any chapter.'**
+  String get manual_faqTsqAdvanceAutomaticAnswer;
+
+  /// User manual: the title of the entry 'thisOrThat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This or That'**
+  String get manual_thisOrThatTitle;
+
+  /// User manual: the subtitle of the entry 'thisOrThat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast, fun binary choices — see how you match'**
+  String get manual_thisOrThatSubtitle;
+
+  /// User manual: the title of the entry 'totHowItWorks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get manual_totHowItWorksTitle;
+
+  /// User manual: the subtitle of the entry 'totHowItWorks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten quick questions, no wrong answers'**
+  String get manual_totHowItWorksSubtitle;
+
+  /// User manual: the title of the entry 'totIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer all ten, then see if you match'**
+  String get manual_totIntroTitle;
+
+  /// User manual: the content of the entry 'totIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A game is ten simple either-or questions, like \"Pizza or Pasta?\" You each answer all ten on your own phone, in your own time, then lock your answers in. Neither of you sees the other\'s picks until you have both locked in. Then the reveal turns every answer over, one question at a time, and shows where you matched.'**
+  String get manual_totIntroContent;
+
+  /// User manual: the title of the entry 'totLength' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick by design'**
+  String get manual_totLengthTitle;
+
+  /// User manual: the content of the entry 'totLength' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A full game is 10 questions, usually around 5 minutes — short enough to play during a coffee break, with no pressure to get things \"right.\" There are no wrong answers here.'**
+  String get manual_totLengthContent;
+
+  /// User manual: the content of the entry 'totChangeAnswer' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you lock in, you can change any answer: the review lists all ten, and tapping one takes you back to it. Once you have locked in, your answers stay as they are.'**
+  String get manual_totChangeAnswerContent;
+
+  /// User manual: the title of the entry 'totLanding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a game'**
+  String get manual_totLandingTitle;
+
+  /// User manual: the subtitle of the entry 'totLanding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This or That\'s page'**
+  String get manual_totLandingSubtitle;
+
+  /// User manual: the title of the entry 'totTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Five tones'**
+  String get manual_totTonesTitle;
+
+  /// User manual: the content of the entry 'totTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On This or That\'s page, pick a tone to start a game:'**
+  String get manual_totTonesContent;
+
+  /// User manual: the bullet1 of the entry 'totTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Connecting:** Easy questions that bring you closer.'**
+  String get manual_totTonesBullet1;
+
+  /// User manual: the bullet2 of the entry 'totTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Romantic:** Soft, affectionate, and a little dreamy.'**
+  String get manual_totTonesBullet2;
+
+  /// User manual: the bullet3 of the entry 'totTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Playful:** Silly choices and surprising debates.'**
+  String get manual_totTonesBullet3;
+
+  /// User manual: the bullet4 of the entry 'totTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Spicy:** Flirty choices with extra heat.'**
+  String get manual_totTonesBullet4;
+
+  /// User manual: the bullet5 of the entry 'totTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Intimate:** Deeper adult questions, with consent.'**
+  String get manual_totTonesBullet5;
+
+  /// User manual: the content of the entry 'totIntimate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Intimate first asks you to choose it together: the tone includes adult questions for committed couples, and your partner will also be asked before the game begins.'**
+  String get manual_totIntimateContent;
+
+  /// User manual: the title of the entry 'totLandingRows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your questions and Past games'**
+  String get manual_totLandingRowsTitle;
+
+  /// User manual: the content of the entry 'totLandingRows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your questions holds the questions you write yourself. Past games lists your finished games.'**
+  String get manual_totLandingRowsContent;
+
+  /// User manual: the title of the entry 'totChoosingSource' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your questions in a game'**
+  String get manual_totChoosingSourceTitle;
+
+  /// User manual: the subtitle of the entry 'totChoosingSource' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared questions join the ten'**
+  String get manual_totChoosingSourceSubtitle;
+
+  /// User manual: the title of the entry 'totSourceTurn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How the ten are chosen'**
+  String get manual_totSourceTurnTitle;
+
+  /// User manual: the content of the entry 'totSourceTurn' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner accepts a game, the ten questions are dealt for the tone you picked. Up to three of them can be questions one of you wrote and shared for that tone; the rest come from the preset deck.'**
+  String get manual_totSourceTurnContent;
+
+  /// User manual: the title of the entry 'totCustomQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your own questions'**
+  String get manual_totCustomQuestionsTitle;
+
+  /// User manual: the subtitle of the entry 'totCustomQuestions' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the game personal'**
+  String get manual_totCustomQuestionsSubtitle;
+
+  /// User manual: the title of the entry 'totCustomWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Two options, your way'**
+  String get manual_totCustomWhatTitle;
+
+  /// User manual: the content of the entry 'totCustomWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can create your own binary question with two custom options (and optional emoji for each) to make the game feel personal to your relationship — inside jokes, shared memories, anything you like.'**
+  String get manual_totCustomWhatContent;
+
+  /// User manual: the title of the entry 'totCustomSharing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing and privacy'**
+  String get manual_totCustomSharingTitle;
+
+  /// User manual: the content of the entry 'totCustomSharing' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'By default, a custom question you create is shared with your partner so it can come up during play. You can choose to make one private instead, keeping it just for your own reference.'**
+  String get manual_totCustomSharingContent;
+
+  /// User manual: the title of the entry 'totEnding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing a session'**
+  String get manual_totEndingTitle;
+
+  /// User manual: the subtitle of the entry 'totEnding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your match count, and one moment worth remembering'**
+  String get manual_totEndingSubtitle;
+
+  /// User manual: the title of the entry 'totEndScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The end screen'**
+  String get manual_totEndScreenTitle;
+
+  /// User manual: the content of the entry 'totEndScreen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'After the reveal, you\'ll see how many times you matched, plus one \"most interesting pick\" — usually the question where your answers differed most, or an especially memorable one. From there you can play again or try another game.'**
+  String get manual_totEndScreenContent;
+
+  /// User manual: the content of the entry 'totOneActive' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have one This or That game with your partner at a time. While it\'s under way, This or That\'s page hides the tones, and its button opens the game in progress.'**
+  String get manual_totOneActiveContent;
+
+  /// User manual: the title of the entry 'totReminder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a reminder'**
+  String get manual_totReminderTitle;
+
+  /// User manual: the subtitle of the entry 'totReminder' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge, only in This or That'**
+  String get manual_totReminderSubtitle;
+
+  /// User manual: the title of the entry 'totReminderWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you can send one'**
+  String get manual_totReminderWhenTitle;
+
+  /// User manual: the content of the entry 'totReminderWhen' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'This or That is the only game with a reminder. When you\'ve locked in your answers and your partner hasn\'t, Send a reminder appears on This or That\'s page two hours after you locked in; the waiting screen offers the same nudge. Once one is sent, it isn\'t offered again for four hours.'**
+  String get manual_totReminderWhenContent;
+
+  /// User manual: the content of the entry 'totReminderWords' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder is sent to your partner as a notification that says only \"Your move\" and \"A game is waiting for you.\" — not the game, not your name, not the question, not your pick.'**
+  String get manual_totReminderWordsContent;
+
+  /// User manual: the question of the entry 'faqTotSeePartnerFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see my partner\'s answer before I pick mine?'**
+  String get manual_faqTotSeePartnerFirstQuestion;
+
+  /// User manual: the answer of the entry 'faqTotSeePartnerFirst' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — you each answer all ten on your own, and your partner\'s answers stay hidden until you have both locked in. That keeps your picks genuinely your own.'**
+  String get manual_faqTotSeePartnerFirstAnswer;
+
+  /// User manual: the question of the entry 'faqTotChangeMind' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change my answer after picking?'**
+  String get manual_faqTotChangeMindQuestion;
+
+  /// User manual: the answer of the entry 'faqTotChangeMind' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, until you lock in. The review lists all ten answers; tap one to change it. Once you lock in, your answers stay as they are.'**
+  String get manual_faqTotChangeMindAnswer;
+
+  /// User manual: the question of the entry 'faqTotLowMatch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What if we don\'t match very often?'**
+  String get manual_faqTotLowMatchQuestion;
+
+  /// User manual: the answer of the entry 'faqTotLowMatch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s completely normal, and there\'s no penalty for it. This or That isn\'t about scoring high — differing answers are often the most interesting conversation starters.'**
+  String get manual_faqTotLowMatchAnswer;
+
+  /// User manual: the question of the entry 'faqTotCustomDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Are my custom questions shared with my partner automatically?'**
+  String get manual_faqTotCustomDefaultQuestion;
+
+  /// User manual: the answer of the entry 'faqTotCustomDefault' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'By default, yes — custom questions are shared so they can appear during play. You can mark one as private if you\'d rather keep it to yourself.'**
+  String get manual_faqTotCustomDefaultAnswer;
+
+  /// User manual: the question of the entry 'faqTotSecondGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we play a second game while one is already going?'**
+  String get manual_faqTotSecondGameQuestion;
+
+  /// User manual: the answer of the entry 'faqTotSecondGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for This or That — only one game can be under way with your partner at a time. While it is, This or That\'s page hides the tones, and its button opens the game in progress.'**
+  String get manual_faqTotSecondGameAnswer;
+
+  /// User manual: the title of the entry 'together' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Together calendar'**
+  String get manual_togetherTitle;
+
+  /// User manual: the subtitle of the entry 'together' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dates, rituals and plans — suggested, never imposed'**
+  String get manual_togetherSubtitle;
+
+  /// User manual: the title of the entry 'togetherWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ll see'**
+  String get manual_togetherWhatTitle;
+
+  /// User manual: the subtitle of the entry 'togetherWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning → Calendar'**
+  String get manual_togetherWhatSubtitle;
+
+  /// User manual: the title of the entry 'togetherSections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'From today to your story'**
+  String get manual_togetherSectionsTitle;
+
+  /// User manual: the bullet1 of the entry 'togetherSections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Needs you:** suggestions waiting for your answer, to-dos nobody has taken, polls to vote on.'**
+  String get manual_togetherSectionsBullet1;
+
+  /// User manual: the bullet2 of the entry 'togetherSections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Today and This week:** what\'s planned, and when you\'re both free.'**
+  String get manual_togetherSectionsBullet2;
+
+  /// User manual: the bullet3 of the entry 'togetherSections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Rituals:** the regular things you\'ve agreed to, like a weekly date night.'**
+  String get manual_togetherSectionsBullet3;
+
+  /// User manual: the bullet4 of the entry 'togetherSections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Coming up:** birthdays, anniversaries and plans ahead.'**
+  String get manual_togetherSectionsBullet4;
+
+  /// User manual: the bullet5 of the entry 'togetherSections' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Our story:** recent moments and \"On this day\" from earlier years.'**
+  String get manual_togetherSectionsBullet5;
+
+  /// User manual: the title of the entry 'togetherSwitch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda or Month'**
+  String get manual_togetherSwitchTitle;
+
+  /// User manual: the content of the entry 'togetherSwitch' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch between a running list and a month view at the top.'**
+  String get manual_togetherSwitchContent;
+
+  /// User manual: the title of the entry 'togetherSuggest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggesting, not deciding'**
+  String get manual_togetherSuggestTitle;
+
+  /// User manual: the subtitle of the entry 'togetherSuggest' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything that involves your partner is a proposal'**
+  String get manual_togetherSuggestSubtitle;
+
+  /// User manual: the title of the entry 'togetherProposals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals'**
+  String get manual_togetherProposalsTitle;
+
+  /// User manual: the content of the entry 'togetherProposals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a plan with up to three times; your partner picks one or declines. A suggestion nobody answers quietly expires after 7 days.'**
+  String get manual_togetherProposalsContent;
+
+  /// User manual: the title of the entry 'togetherRituals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Rituals'**
+  String get manual_togetherRitualsTitle;
+
+  /// User manual: the content of the entry 'togetherRituals' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree once on a weekly or fortnightly ritual and it fills itself in ahead. Either of you can skip a week, move it, pause it or end it.'**
+  String get manual_togetherRitualsContent;
+
+  /// User manual: the content of the entry 'togetherNoScores' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No streaks, badges or counts — skipping a ritual is never held against anyone.'**
+  String get manual_togetherNoScoresContent;
+
+  /// User manual: the title of the entry 'togetherSettings' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar preferences'**
+  String get manual_togetherSettingsTitle;
+
+  /// User manual: the subtitle of the entry 'togetherSettings' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is off until you turn it on'**
+  String get manual_togetherSettingsSubtitle;
+
+  /// User manual: the title of the entry 'togetherSettingsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices'**
+  String get manual_togetherSettingsListTitle;
+
+  /// User manual: the bullet1 of the entry 'togetherSettingsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Morning summary:** one note at 8am when something involves you.'**
+  String get manual_togetherSettingsListBullet1;
+
+  /// User manual: the bullet2 of the entry 'togetherSettingsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Free time together:** shows when you\'re both free. Only the fact that you\'re busy leaves your phone — never titles, places or people.'**
+  String get manual_togetherSettingsListBullet2;
+
+  /// User manual: the bullet3 of the entry 'togetherSettingsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Home screen and lock screen:** show your next plan discreetly. Anyone who sees your phone can see it; quick exit clears it.'**
+  String get manual_togetherSettingsListBullet3;
+
+  /// User manual: the bullet4 of the entry 'togetherSettingsList' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Your phone\'s calendar or a calendar link:** add your plans to Google, Apple or Outlook. Titles and places stay hidden unless you turn them on.'**
+  String get manual_togetherSettingsListBullet4;
+
+  /// User manual: the content of the entry 'togetherLinkPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with your calendar link can see your Together calendar, so keep it to yourself. You can get a new link or turn it off any time; ending a relationship turns both links off.'**
+  String get manual_togetherLinkPrivateContent;
+
+  /// User manual: the question of the entry 'faqTogetherPrivateEvent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I add something my partner can\'t see?'**
+  String get manual_faqTogetherPrivateEventQuestion;
+
+  /// User manual: the answer of the entry 'faqTogetherPrivateEvent' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. A private or surprise event is shown only to you — in the app, in your calendar link and in \"free time\" — until you choose otherwise.'**
+  String get manual_faqTogetherPrivateEventAnswer;
+
+  /// User manual: the question of the entry 'faqTogetherFreeOff' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when I turn off Free time together?'**
+  String get manual_faqTogetherFreeOffQuestion;
+
+  /// User manual: the answer of the entry 'faqTogetherFreeOff' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your busy times are deleted straight away, and your partner isn\'t told.'**
+  String get manual_faqTogetherFreeOffAnswer;
+
+  /// User manual: the title of the entry 'truthOrDare' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth or Dare'**
+  String get manual_truthOrDareTitle;
+
+  /// User manual: the subtitle of the entry 'truthOrDare' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A classic game, reimagined for two people'**
+  String get manual_truthOrDareSubtitle;
+
+  /// User manual: the title of the entry 'todHowItWorks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get manual_todHowItWorksTitle;
+
+  /// User manual: the subtitle of the entry 'todHowItWorks' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose the envelope'**
+  String get manual_todHowItWorksSubtitle;
+
+  /// User manual: the title of the entry 'todIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an envelope'**
+  String get manual_todIntroTitle;
+
+  /// User manual: the content of the entry 'todIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On your turn you see two envelopes, Truth and Dare, and you choose one. It opens to your question or your dare, and your partner watches it open on their phone at the same moment.'**
+  String get manual_todIntroContent;
+
+  /// User manual: the title of the entry 'todTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking turns'**
+  String get manual_todTurnsTitle;
+
+  /// User manual: the content of the entry 'todTurns' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever accepted the invite goes first, and then you take turns. Ten rounds make up a full game, which takes about 15 minutes.'**
+  String get manual_todTurnsContent;
+
+  /// User manual: the title of the entry 'todTruth' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you get a Truth'**
+  String get manual_todTruthTitle;
+
+  /// User manual: the content of the entry 'todTruth' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see a question and a text box. Write your answer (up to 200 characters) and submit — your partner will see what you wrote once you do.'**
+  String get manual_todTruthContent;
+
+  /// User manual: the title of the entry 'todDare' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If you get a Dare'**
+  String get manual_todDareTitle;
+
+  /// User manual: the content of the entry 'todDare' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see something to do in real life. Once you\'ve done it, tap Done, and your partner confirms it with Yes, they did it, or Not yet. A dare your partner hasn\'t confirmed stays open, and you can tap Done again once you\'ve done it.'**
+  String get manual_todDareContent;
+
+  /// User manual: the title of the entry 'todReading' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One answers, the other reads'**
+  String get manual_todReadingTitle;
+
+  /// User manual: the content of the entry 'todReading' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the player whose turn it is answers a truth. The other reads the answer and taps Next round, and until then the one who answered sees that their partner is reading it.'**
+  String get manual_todReadingContent;
+
+  /// User manual: the title of the entry 'todResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The result and the end'**
+  String get manual_todResultTitle;
+
+  /// User manual: the content of the entry 'todResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each round\'s result names whoever answered. The game ends on a shared screen, where Play again starts a new game in the same tone.'**
+  String get manual_todResultContent;
+
+  /// User manual: the title of the entry 'todLanding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a game'**
+  String get manual_todLandingTitle;
+
+  /// User manual: the subtitle of the entry 'todLanding' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth or Dare\'s page'**
+  String get manual_todLandingSubtitle;
+
+  /// User manual: the title of the entry 'todTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Five tones'**
+  String get manual_todTonesTitle;
+
+  /// User manual: the content of the entry 'todTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On Truth or Dare\'s page, pick a tone to start a game. The tone shapes the truths and dares you get:'**
+  String get manual_todTonesContent;
+
+  /// User manual: the bullet1 of the entry 'todTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Connecting:** Warm questions and gentle dares.'**
+  String get manual_todTonesBullet1;
+
+  /// User manual: the bullet2 of the entry 'todTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Romantic:** Soft, close and affectionate.'**
+  String get manual_todTonesBullet2;
+
+  /// User manual: the bullet3 of the entry 'todTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Playful:** Silly truths and sillier dares.'**
+  String get manual_todTonesBullet3;
+
+  /// User manual: the bullet4 of the entry 'todTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Spicy:** Flirty, with extra heat.'**
+  String get manual_todTonesBullet4;
+
+  /// User manual: the bullet5 of the entry 'todTones' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Intimate:** Adult prompts, and each of you is asked first.'**
+  String get manual_todTonesBullet5;
+
+  /// User manual: the content of the entry 'todIntimate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Intimate asks you to confirm before the game is made, and your partner will need to confirm before the game starts.'**
+  String get manual_todIntimateContent;
+
+  /// User manual: the title of the entry 'todLandingRows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prompts and Past games'**
+  String get manual_todLandingRowsTitle;
+
+  /// User manual: the content of the entry 'todLandingRows' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prompts holds the truths and dares you write yourself. Past games lists your finished games.'**
+  String get manual_todLandingRowsContent;
+
+  /// User manual: the title of the entry 'todCustom' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your own'**
+  String get manual_todCustomTitle;
+
+  /// User manual: the subtitle of the entry 'todCustom' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Truths and Dares, private by default'**
+  String get manual_todCustomSubtitle;
+
+  /// User manual: the title of the entry 'todCustomCreate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your own questions'**
+  String get manual_todCustomCreateTitle;
+
+  /// User manual: the content of the entry 'todCustomCreate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write your own Truths or Dares (up to 200 characters) and choose a tone for them. When you create one, it starts out private to you — your partner won\'t see it unless you explicitly choose to share it.'**
+  String get manual_todCustomCreateContent;
+
+  /// User manual: the title of the entry 'todCustomReport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporting a question'**
+  String get manual_todCustomReportTitle;
+
+  /// User manual: the content of the entry 'todCustomReport' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your partner shares a custom question you\'d rather not see again, you can report it. Since only the two of you ever see it, a single report is enough to pull it out of rotation right away — the creator gets a generic notice, not the specifics of why.'**
+  String get manual_todCustomReportContent;
+
+  /// User manual: the title of the entry 'todSafetyPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety and your history'**
+  String get manual_todSafetyPrivacyTitle;
+
+  /// User manual: the subtitle of the entry 'todSafetyPrivacy' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s kept, and what looks out for you'**
+  String get manual_todSafetyPrivacySubtitle;
+
+  /// User manual: the title of the entry 'todSafetyCheck' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A light safety check on Truth answers'**
+  String get manual_todSafetyCheckTitle;
+
+  /// User manual: the content of the entry 'todSafetyCheck' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth answers pass through the same safety check used elsewhere in Attune. If something concerning comes up, the game doesn\'t interrupt or flag it to you — but the reader may quietly be shown supportive resources. This is a light-touch safety net, not moderation of your answers.'**
+  String get manual_todSafetyCheckContent;
+
+  /// User manual: the title of the entry 'todHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What your session history shows'**
+  String get manual_todHistoryTitle;
+
+  /// User manual: the content of the entry 'todHistory' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Games history for Truth or Dare shows only the shape of a past session — date, tone, and how many Truths versus Dares — not the full answers themselves. Right after a session, you can still review the round details before moving on.'**
+  String get manual_todHistoryContent;
+
+  /// User manual: the content of the entry 'todDisclosure' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you submit a Truth answer, the screen tells you plainly that it\'s stored in your game history and your partner will see it — no surprises about where your words go.'**
+  String get manual_todDisclosureContent;
+
+  /// User manual: the title of the entry 'todLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving a game'**
+  String get manual_todLeavingTitle;
+
+  /// User manual: the subtitle of the entry 'todLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'It ends for you and your partner'**
+  String get manual_todLeavingSubtitle;
+
+  /// User manual: the title of the entry 'todLeaveGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave game'**
+  String get manual_todLeaveGameTitle;
+
+  /// User manual: the content of the entry 'todLeaveGame' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave game, in the settings (the gear) of a game in play, asks first, then ends the game for you and your partner.'**
+  String get manual_todLeaveGameContent;
+
+  /// User manual: the question of the entry 'faqTodChooseType' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I choose Truth or Dare myself?'**
+  String get manual_faqTodChooseTypeQuestion;
+
+  /// User manual: the answer of the entry 'faqTodChooseType' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. On your turn you choose the Truth envelope or the Dare envelope, and it opens to a question or a dare in the game\'s tone.'**
+  String get manual_faqTodChooseTypeAnswer;
+
+  /// User manual: the question of the entry 'faqTodDareConfirm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens after I tap Done on a dare?'**
+  String get manual_faqTodDareConfirmQuestion;
+
+  /// User manual: the answer of the entry 'faqTodDareConfirm' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner is asked whether you did it. If they tap Yes, they did it, the game moves on to their turn. If they tap Not yet, the dare stays open until you tap Done again.'**
+  String get manual_faqTodDareConfirmAnswer;
+
+  /// User manual: the question of the entry 'faqTodNextRound' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Who taps Next round?'**
+  String get manual_faqTodNextRoundQuestion;
+
+  /// User manual: the answer of the entry 'faqTodNextRound' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The partner who is reading. The one who answered sees that their partner is reading it until then.'**
+  String get manual_faqTodNextRoundAnswer;
+
+  /// User manual: the question of the entry 'faqTodCustomPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Are my custom questions visible to my partner automatically?'**
+  String get manual_faqTodCustomPrivateQuestion;
+
+  /// User manual: the answer of the entry 'faqTodCustomPrivate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Every custom Truth or Dare you write starts private to you. Your partner only sees it if you explicitly choose to share it.'**
+  String get manual_faqTodCustomPrivateAnswer;
+
+  /// User manual: the question of the entry 'faqTodDareProof' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Do I need to send proof I completed a Dare?'**
+  String get manual_faqTodDareProofQuestion;
+
+  /// User manual: the answer of the entry 'faqTodDareProof' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. You tap Done once you\'ve done it in real life, and your partner, who was there, confirms it. No photo or video is needed.'**
+  String get manual_faqTodDareProofAnswer;
+
+  /// User manual: the question of the entry 'faqTodHistoryFull' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I go back and read old Truth answers later?'**
+  String get manual_faqTodHistoryFullQuestion;
+
+  /// User manual: the answer of the entry 'faqTodHistoryFull' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved session history shows only counts and tone, not the full answers. You can review full round details right after finishing a session, but the history list itself keeps only the metadata, not the content.'**
+  String get manual_faqTodHistoryFullAnswer;
+
+  /// User manual: the title of the entry 'verdict' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly readout'**
+  String get manual_verdictTitle;
+
+  /// User manual: the subtitle of the entry 'verdict' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly, sourced summary of your relationship — never a judgment'**
+  String get manual_verdictSubtitle;
+
+  /// User manual: the title of the entry 'verdictWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What the monthly readout is'**
+  String get manual_verdictWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'verdictWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A summary, not a grade'**
+  String get manual_verdictWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'verdictIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What your data actually shows'**
+  String get manual_verdictIntroTitle;
+
+  /// User manual: the content of the entry 'verdictIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a month, the monthly readout pulls together everything already known about your relationship — your Pulse history, shared patterns, and recent activity — into a short, sourced summary. It tells you what the data shows, offers one conversation starter, and stops there.'**
+  String get manual_verdictIntroContent;
+
+  /// User manual: the content of the entry 'verdictNotJudgment' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The monthly readout never judges, diagnoses, scores, or ranks your relationship. It never tells you whether to stay together, and it\'s never compared against other couples.'**
+  String get manual_verdictNotJudgmentContent;
+
+  /// User manual: the title of the entry 'verdictShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared, and only about the relationship'**
+  String get manual_verdictSharedTitle;
+
+  /// User manual: the content of the entry 'verdictShared' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of you see the same readout. It only ever describes relationship-level patterns — never which of you specifically did what. If it mentions a pattern like pursuing and withdrawing, it won\'t say who was doing which.'**
+  String get manual_verdictSharedContent;
+
+  /// User manual: the title of the entry 'verdictContents' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s inside a monthly readout'**
+  String get manual_verdictContentsTitle;
+
+  /// User manual: the subtitle of the entry 'verdictContents' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Headline, strengths, one thing to watch'**
+  String get manual_verdictContentsSubtitle;
+
+  /// User manual: the bullet1 of the entry 'verdictStructure' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**A headline** — a short, factual observation about the month.'**
+  String get manual_verdictStructureBullet1;
+
+  /// User manual: the bullet2 of the entry 'verdictStructure' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Strengths** — one to three things that went well, each backed by specific evidence.'**
+  String get manual_verdictStructureBullet2;
+
+  /// User manual: the bullet3 of the entry 'verdictStructure' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**Watch areas** — one to three things worth paying attention to, also evidence-backed.'**
+  String get manual_verdictStructureBullet3;
+
+  /// User manual: the bullet4 of the entry 'verdictStructure' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'**One action** — a single optional conversation starter, phrased as an invitation, never an instruction.'**
+  String get manual_verdictStructureBullet4;
+
+  /// User manual: the content of the entry 'verdictSources' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every claim in a monthly readout links back to something specific — a Pulse score trend, a pattern that showed up in shared sessions, or a logged event. You can always tap to see exactly what a claim is based on.'**
+  String get manual_verdictSourcesContent;
+
+  /// User manual: the title of the entry 'verdictConfidence' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'How confidence works'**
+  String get manual_verdictConfidenceTitle;
+
+  /// User manual: the subtitle of the entry 'verdictConfidence' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Always labeled, never hidden'**
+  String get manual_verdictConfidenceSubtitle;
+
+  /// User manual: the title of the entry 'verdictConfidenceVisible' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence is always shown'**
+  String get manual_verdictConfidenceVisibleTitle;
+
+  /// User manual: the content of the entry 'verdictConfidenceVisible' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every readout shows how much data it\'s based on — for example, \"Based on 9 weeks of data.\" This is never hidden, so you always know how much to weigh a given month\'s summary.'**
+  String get manual_verdictConfidenceVisibleContent;
+
+  /// User manual: the title of the entry 'verdictHedging' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Language matches the evidence'**
+  String get manual_verdictHedgingTitle;
+
+  /// User manual: the content of the entry 'verdictHedging' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Stronger claims are only stated directly when there\'s genuinely strong evidence behind them. Weaker evidence gets hedged language, like \"some patterns suggest\" — the monthly readout is always honest about how sure it actually is.'**
+  String get manual_verdictHedgingContent;
+
+  /// User manual: the title of the entry 'verdictEligibility' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you\'ll get one'**
+  String get manual_verdictEligibilityTitle;
+
+  /// User manual: the subtitle of the entry 'verdictEligibility' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when there\'s enough real data'**
+  String get manual_verdictEligibilitySubtitle;
+
+  /// User manual: the title of the entry 'verdictEligibilityExplain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A real minimum, not a guess'**
+  String get manual_verdictEligibilityExplainTitle;
+
+  /// User manual: the content of the entry 'verdictEligibilityExplain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly readout is only generated once your relationship has built up enough history — several weeks of Pulse scores and a handful of analyzed sessions. Below that threshold, you\'ll see an honest empty state rather than a monthly readout stretched thin from too little data.'**
+  String get manual_verdictEligibilityExplainContent;
+
+  /// User manual: the content of the entry 'verdictOncePerMonth' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One readout is generated per calendar month, at the start of the following month. You can\'t regenerate or create multiple versions of the same month\'s readout.'**
+  String get manual_verdictOncePerMonthContent;
+
+  /// User manual: the content of the entry 'verdictNoSafety' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The monthly readout never includes anything related to safety detections or crisis resources — that\'s handled entirely separately, and independently accessible whenever you need it.'**
+  String get manual_verdictNoSafetyContent;
+
+  /// User manual: the question of the entry 'faqVerdictGrade' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the monthly readout a score or grade for our relationship?'**
+  String get manual_faqVerdictGradeQuestion;
+
+  /// User manual: the answer of the entry 'faqVerdictGrade' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. There\'s no overall score, ranking, or grade — the monthly readout describes specific, sourced patterns from your data and stops there. It never scores your relationship\'s worth or health.'**
+  String get manual_faqVerdictGradeAnswer;
+
+  /// User manual: the question of the entry 'faqVerdictWhoDidWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the monthly readout say which of us did something specific?'**
+  String get manual_faqVerdictWhoDidWhatQuestion;
+
+  /// User manual: the answer of the entry 'faqVerdictWhoDidWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. It only ever describes relationship-level patterns, never attributing a specific behavior to one partner by name. That kind of personal detail stays in your own private insights, never the shared readout.'**
+  String get manual_faqVerdictWhoDidWhatAnswer;
+
+  /// User manual: the question of the entry 'faqVerdictNoVerdict' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Why haven\'t we gotten a monthly readout yet?'**
+  String get manual_faqVerdictNoVerdictQuestion;
+
+  /// User manual: the answer of the entry 'faqVerdictNoVerdict' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly readout requires a minimum amount of relationship history — several weeks of Pulse scores and analyzed sessions. Until that threshold is reached, you\'ll see an honest empty state instead of a thin, unreliable summary.'**
+  String get manual_faqVerdictNoVerdictAnswer;
+
+  /// User manual: the question of the entry 'faqVerdictRegenerate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can we regenerate this month\'s readout?'**
+  String get manual_faqVerdictRegenerateQuestion;
+
+  /// User manual: the answer of the entry 'faqVerdictRegenerate' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No — one readout exists per calendar month, generated once. It reflects a fixed snapshot of your data from that period rather than being regenerable on demand.'**
+  String get manual_faqVerdictRegenerateAnswer;
+
+  /// User manual: the question of the entry 'faqVerdictEvidence' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see what a monthly readout claim is actually based on?'**
+  String get manual_faqVerdictEvidenceQuestion;
+
+  /// User manual: the answer of the entry 'faqVerdictEvidence' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes — every claim links to specific evidence, and you can tap it to see the source, the time window, and how much data supports it.'**
+  String get manual_faqVerdictEvidenceAnswer;
+
+  /// User manual: the question of the entry 'faqVerdictTellsDecide' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Will the monthly readout tell us whether to stay together?'**
+  String get manual_faqVerdictTellsDecideQuestion;
+
+  /// User manual: the answer of the entry 'faqVerdictTellsDecide' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No, never. The monthly readout describes what the data shows and offers one optional conversation starter — it never tells you what to decide about your relationship.'**
+  String get manual_faqVerdictTellsDecideAnswer;
+
+  /// User manual: the title of the entry 'wordHunt' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Hunt'**
+  String get manual_wordHuntTitle;
+
+  /// User manual: the subtitle of the entry 'wordHunt' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One hidden word. Find it your own way.'**
+  String get manual_wordHuntSubtitle;
+
+  /// User manual: the title of the entry 'whWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What a hunt is'**
+  String get manual_whWhatItIsTitle;
+
+  /// User manual: the subtitle of the entry 'whWhatItIs' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One word, one grid, two hunters'**
+  String get manual_whWhatItIsSubtitle;
+
+  /// User manual: the title of the entry 'whIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One hidden word'**
+  String get manual_whIntroTitle;
+
+  /// User manual: the content of the entry 'whIntro' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'One word is hidden in a grid of letters. It can run in any direction, backwards and diagonally too. To mark it, drag across its letters.'**
+  String get manual_whIntroContent;
+
+  /// User manual: the title of the entry 'whAlone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Each of you hunts alone'**
+  String get manual_whAloneTitle;
+
+  /// User manual: the content of the entry 'whAlone' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner hunt for the same word in the same grid, each on your own and whenever you like. Your clock starts when you tap Start, and you each have 10 minutes. You see nothing of your partner\'s hunt until you have both finished.'**
+  String get manual_whAloneContent;
+
+  /// User manual: the content of the entry 'whNoScore' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is scored either way, and a wrong guess costs nothing.'**
+  String get manual_whNoScoreContent;
+
+  /// User manual: the title of the entry 'whPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing a hunt'**
+  String get manual_whPlayingTitle;
+
+  /// User manual: the subtitle of the entry 'whPlaying' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'From the invitation to the result'**
+  String get manual_whPlayingSubtitle;
+
+  /// User manual: the title of the entry 'whInvite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a hunt'**
+  String get manual_whInviteTitle;
+
+  /// User manual: the content of the entry 'whInvite' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Play on Word Hunt\'s page to invite your partner; a card for the hunt appears in your chat. Your partner can join the hunt or tap Not now, and until they join you can cancel the invitation.'**
+  String get manual_whInviteContent;
+
+  /// User manual: the title of the entry 'whStart' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get manual_whStartTitle;
+
+  /// User manual: the content of the entry 'whStart' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Once the hunt is joined, the Start step tells you how long the word is. Nothing is timed until you tap Start, so you can begin whenever you are ready.'**
+  String get manual_whStartContent;
+
+  /// User manual: the title of the entry 'whClock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock'**
+  String get manual_whClockTitle;
+
+  /// User manual: the content of the entry 'whClock' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'In the last minute the clock counts down. At zero the board locks and \"Time is up.\" shows.'**
+  String get manual_whClockContent;
+
+  /// User manual: the title of the entry 'whWait' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner'**
+  String get manual_whWaitTitle;
+
+  /// User manual: the content of the entry 'whWait' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When you find the word, or your time runs out, you wait for your partner. The wait shows nothing of theirs, and becomes the result by itself once they have finished.'**
+  String get manual_whWaitContent;
+
+  /// User manual: the title of the entry 'whResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The result'**
+  String get manual_whResultTitle;
+
+  /// User manual: the subtitle of the entry 'whResult' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared, never ranked'**
+  String get manual_whResultSubtitle;
+
+  /// User manual: the title of the entry 'whResultWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What the result shows'**
+  String get manual_whResultWhatTitle;
+
+  /// User manual: the content of the entry 'whResultWhat' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'When each of you has finished, the result opens: the word, your two times side by side, and where the word was on the board, also for whoever did not find it.'**
+  String get manual_whResultWhatContent;
+
+  /// User manual: the title of the entry 'whResultAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again and Past games'**
+  String get manual_whResultAgainTitle;
+
+  /// User manual: the content of the entry 'whResultAgain' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again starts a new hunt. On Word Hunt\'s page, See the last hunt opens the latest result, and Past games lists your finished hunts.'**
+  String get manual_whResultAgainContent;
+
+  /// User manual: the title of the entry 'whLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving a hunt'**
+  String get manual_whLeavingTitle;
+
+  /// User manual: the subtitle of the entry 'whLeaving' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What each way out ends'**
+  String get manual_whLeavingSubtitle;
+
+  /// User manual: the title of the entry 'whStopLooking' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop looking'**
+  String get manual_whStopLookingTitle;
+
+  /// User manual: the content of the entry 'whStopLooking' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'During your hunt, Stop looking in the settings (the gear) asks first, then ends only your own looking. Back, while your clock runs, asks the same question. You see where the word was when your partner has finished too.'**
+  String get manual_whStopLookingContent;
+
+  /// User manual: the title of the entry 'whEndHunt' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'End this hunt'**
+  String get manual_whEndHuntTitle;
+
+  /// User manual: the content of the entry 'whEndHunt' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Start step, while nobody has started looking, End this hunt in the settings asks first, then ends the hunt for you and your partner.'**
+  String get manual_whEndHuntContent;
+
+  /// User manual: the content of the entry 'whEndRefused' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'If your partner has already started, the hunt can no longer be ended, and you see \"This hunt could not be ended. It may already have begun.\"'**
+  String get manual_whEndRefusedContent;
+
+  /// User manual: the question of the entry 'faqWhTogether' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Do we have to play at the same time?'**
+  String get manual_faqWhTogetherQuestion;
+
+  /// User manual: the answer of the entry 'faqWhTogether' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. You each hunt on your own, whenever you like. Your clock starts only when you tap Start.'**
+  String get manual_faqWhTogetherAnswer;
+
+  /// User manual: the question of the entry 'faqWhPartnerProgress' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see how my partner is doing?'**
+  String get manual_faqWhPartnerProgressQuestion;
+
+  /// User manual: the answer of the entry 'faqWhPartnerProgress' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The wait shows nothing of your partner\'s hunt. You see both times, and where the word was, once each of you has finished.'**
+  String get manual_faqWhPartnerProgressAnswer;
+
+  /// User manual: the question of the entry 'faqWhStop' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Does Stop looking end the hunt for my partner?'**
+  String get manual_faqWhStopQuestion;
+
+  /// User manual: the answer of the entry 'faqWhStop' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Stop looking ends only your own looking. Your partner can still finish theirs, and the result opens when they have.'**
+  String get manual_faqWhStopAnswer;
+
+  /// User manual: the question of the entry 'faqWhEndedUnplayed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'What does \"This hunt ended before it was played.\" mean?'**
+  String get manual_faqWhEndedUnplayedQuestion;
+
+  /// User manual: the answer of the entry 'faqWhEndedUnplayed' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation was cancelled, declined, or ran out before the hunt was played. You can start a new one from Word Hunt whenever you like.'**
+  String get manual_faqWhEndedUnplayedAnswer;
+
+  /// User manual: the contenton of the entry 'journalWhyNotDownloadOne' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A standalone journal app will usually beat Attune on raw journaling features — tags, exports, themes. What it can\'t offer is the connection to the rest of your relational picture. Your entries here are read for tone and communication patterns using the same NVC-informed lens Attune applies elsewhere, so what you write becomes part of understanding how you relate to others over time — never sent anywhere, never seen by anyone else, but not writing into a void either.'**
+  String get manual_journalWhyNotDownloadOneContentOn;
+
+  /// User manual: the contentoff of the entry 'journalWhyNotDownloadOne' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A standalone journal app will usually beat Attune on raw journaling features — tags, search, exports, themes. What it can\'t offer is the connection to the rest of your relational picture. Your entries here are read for tone and communication patterns using the same NVC-informed lens Attune applies elsewhere, so what you write becomes part of understanding how you relate to others over time — never sent anywhere, never seen by anyone else, but not writing into a void either.'**
+  String get manual_journalWhyNotDownloadOneContentOff;
+
+  /// User manual: the answeron of the entry 'faqJournalVsOtherApps' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A dedicated journaling app will usually have more features — tags, exports, themes. What it won\'t have is the connection to the rest of your relational picture: your entries here are read for tone and communication patterns using the same lens Attune applies elsewhere, so your writing becomes part of understanding how you relate to others over time, without ever leaving your account. If you just want a feature-rich standalone journal, a dedicated app may serve you better — Attune\'s journal is about that connection, not about out-featuring them.'**
+  String get manual_faqJournalVsOtherAppsAnswerOn;
+
+  /// User manual: the answeroff of the entry 'faqJournalVsOtherApps' (a topic, section, paragraph or FAQ id). Shown in Settings > Help > the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'A dedicated journaling app will usually have more features — tags, search, exports, themes. What it won\'t have is the connection to the rest of your relational picture: your entries here are read for tone and communication patterns using the same lens Attune applies elsewhere, so your writing becomes part of understanding how you relate to others over time, without ever leaving your account. If you just want a feature-rich standalone journal, a dedicated app may serve you better — Attune\'s journal is about that connection, not about out-featuring them.'**
+  String get manual_faqJournalVsOtherAppsAnswerOff;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Contacts'.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get manual_faqCategoryContacts;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Plans'.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get manual_faqCategoryPlans;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Good things'.
+  ///
+  /// In en, this message translates to:
+  /// **'Good things'**
+  String get manual_faqCategoryGoodThings;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Safety'.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get manual_faqCategorySafety;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Quiet'.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet'**
+  String get manual_faqCategoryQuiet;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Attachment Quiz'.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment Quiz'**
+  String get manual_faqCategoryAttachmentQuiz;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under '36 Questions'.
+  ///
+  /// In en, this message translates to:
+  /// **'36 Questions'**
+  String get manual_faqCategory36Questions;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Your space'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your space'**
+  String get manual_faqCategoryYourSpace;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Games'.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get manual_faqCategoryGames;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'This or That'.
+  ///
+  /// In en, this message translates to:
+  /// **'This or That'**
+  String get manual_faqCategoryThisOrThat;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Together'.
+  ///
+  /// In en, this message translates to:
+  /// **'Together'**
+  String get manual_faqCategoryTogether;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Monthly readout'.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly readout'**
+  String get manual_faqCategoryMonthlyReadout;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Chess'.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess'**
+  String get manual_faqCategoryChess;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Hard moments'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard moments'**
+  String get manual_faqCategoryHardMoments;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Couples journal'.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples journal'**
+  String get manual_faqCategoryCouplesJournal;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Privacy'.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get manual_faqCategoryPrivacy;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Your data'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get manual_faqCategoryYourData;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Pool'.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool'**
+  String get manual_faqCategoryPool;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Conflict Translator'.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict Translator'**
+  String get manual_faqCategoryConflictTranslator;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'About us'.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get manual_faqCategoryAboutUs;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Healing Mode'.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode'**
+  String get manual_faqCategoryHealingMode;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Map'.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get manual_faqCategoryMap;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Reflection Journal'.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection Journal'**
+  String get manual_faqCategoryReflectionJournal;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Pulse'.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse'**
+  String get manual_faqCategoryPulse;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Opinions'.
+  ///
+  /// In en, this message translates to:
+  /// **'Opinions'**
+  String get manual_faqCategoryOpinions;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Word Hunt'.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Hunt'**
+  String get manual_faqCategoryWordHunt;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'What feels loving'.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving'**
+  String get manual_faqCategoryWhatFeelsLoving;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'About Attune'.
+  ///
+  /// In en, this message translates to:
+  /// **'About Attune'**
+  String get manual_faqCategoryAboutAttune;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'How you use Attune'.
+  ///
+  /// In en, this message translates to:
+  /// **'How you use Attune'**
+  String get manual_faqCategoryHowYouUseAttune;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Snakes and Ladders'.
+  ///
+  /// In en, this message translates to:
+  /// **'Snakes and Ladders'**
+  String get manual_faqCategorySnakesAndLadders;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Dating'.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating'**
+  String get manual_faqCategoryDating;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Community Questions'.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Questions'**
+  String get manual_faqCategoryCommunityQuestions;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Chat'.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get manual_faqCategoryChat;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Paint Ball'.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint Ball'**
+  String get manual_faqCategoryPaintBall;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Communication Quiz'.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication Quiz'**
+  String get manual_faqCategoryCommunicationQuiz;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'In the moment'.
+  ///
+  /// In en, this message translates to:
+  /// **'In the moment'**
+  String get manual_faqCategoryInTheMoment;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Planning'.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get manual_faqCategoryPlanning;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Conflict Style Quiz'.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict Style Quiz'**
+  String get manual_faqCategoryConflictStyleQuiz;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'Truth or Dare'.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth or Dare'**
+  String get manual_faqCategoryTruthOrDare;
+
+  /// User manual FAQ tab: the heading that groups the questions of this topic under 'General'.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get manual_faqCategoryGeneral;
+
+  /// Guides list: heading of the first group of guides.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started with Attune'**
+  String get manual_groupStartHere;
+
+  /// Guides list: heading of the group about talking together.
+  ///
+  /// In en, this message translates to:
+  /// **'Talking to each other as couples'**
+  String get manual_groupTalking;
+
+  /// Guides list: heading of the group about understanding each other.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding each other as couples'**
+  String get manual_groupUnderstanding;
+
+  /// Guides list: heading of the group about doing things together.
+  ///
+  /// In en, this message translates to:
+  /// **'Doing things together'**
+  String get manual_groupTogether;
+
+  /// Guides list: heading of the Dating group.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting someone'**
+  String get manual_groupDating;
+
+  /// Guides list: heading of the Healing and personal group.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you (Healing)'**
+  String get manual_groupHealing;
+
+  /// Guides list: heading of the relationship journey group.
+  ///
+  /// In en, this message translates to:
+  /// **'Your relationship journey'**
+  String get manual_groupRelationship;
+
+  /// Guides list: hint inside the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the guides'**
+  String get manual_searchHint;
+
+  /// Guides list: shown when the search finds nothing; query is what the person typed.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides match \"{query}\".'**
+  String manual_noMatch(String query);
+
+  /// User manual: title of a warning box.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get manual_calloutWarning;
+
+  /// User manual: title of a tip box.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Tip'**
+  String get manual_calloutTip;
+
+  /// User manual: title of an important-notice box.
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get manual_calloutImportant;
+
+  /// User manual: name of the tab with the guide text.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get manual_tabGuide;
+
+  /// User manual: name of the tab with frequently asked questions.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQs'**
+  String get manual_tabFaqs;
+
+  /// User manual: name of the tab listing related guides.
+  ///
+  /// In en, this message translates to:
+  /// **'Related'**
+  String get manual_tabRelated;
+
+  /// Legal document sheet: button that accepts the document.
+  ///
+  /// In en, this message translates to:
+  /// **'I Agree'**
+  String get manual_legalAgree;
+
+  /// Legal document sheet: button that declines the document.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get manual_legalDecline;
+
+  /// Legal document sheet: label under a preview that opens the full text.
+  ///
+  /// In en, this message translates to:
+  /// **'Read More'**
+  String get manual_legalReadMore;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

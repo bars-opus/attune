@@ -1,4 +1,5 @@
 // lib/features/documentation/presentation/widgets/documentation_widget.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 
 class ManualWidget extends StatelessWidget {
@@ -340,7 +341,7 @@ class ManualWidget extends StatelessWidget {
         return SemanticContainerWidget(
           content: content.content,
           icon: Icons.warning_amber,
-          title: 'Warning',
+          title: AppLocalizations.of(context)!.manual_calloutWarning,
           backgroundColor: appColors.warning.withValues(alpha: 0.1),
           borderColor: appColors.warning,
           iconColor: appColors.warning,
@@ -350,7 +351,7 @@ class ManualWidget extends StatelessWidget {
         return SemanticContainerWidget(
           content: content.content,
           icon: Icons.lightbulb_outline,
-          title: 'Pro Tip',
+          title: AppLocalizations.of(context)!.manual_calloutTip,
           backgroundColor: appColors.success.withValues(alpha: 0.1),
           borderColor: appColors.success,
           iconColor: appColors.success,
@@ -360,7 +361,7 @@ class ManualWidget extends StatelessWidget {
         return SemanticContainerWidget(
           content: content.content,
           icon: Icons.error_outline,
-          title: 'Important',
+          title: AppLocalizations.of(context)!.manual_calloutImportant,
           backgroundColor: appColors.error.withValues(alpha: 0.1),
           borderColor: appColors.error,
           iconColor: appColors.error,

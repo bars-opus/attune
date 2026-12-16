@@ -1,4 +1,5 @@
 // lib/features/documentation/presentation/widgets/documentation_tab_view.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/widgets/faq_widget.dart';
@@ -108,7 +109,7 @@ class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
       AppTabItem(
         // "Guide", not "Documentation" (owner 2026-11-28): a plain word,
         // the one the manual uses ("Search the guides").
-        label: 'Guide',
+        label: AppLocalizations.of(context)!.manual_tabGuide,
         icon: Icons.article,
         // Links in the text open the same related topics the tab lists.
         content: ManualWidget(
@@ -118,13 +119,13 @@ class _DocumentationTabViewState extends ConsumerState<DocumentationTabView> {
         ),
       ),
       AppTabItem(
-        label: 'FAQs',
+        label: AppLocalizations.of(context)!.manual_tabFaqs,
         icon: Icons.help_outline,
         content: FAQWidget(faqs: _currentModule.getFAQs(context)),
       ),
       if (relatedModules.isNotEmpty)
         AppTabItem(
-          label: 'Related',
+          label: AppLocalizations.of(context)!.manual_tabRelated,
           icon: Icons.apps_outlined,
           content: _RelatedModulesList(
             modules: relatedModules,
