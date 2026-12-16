@@ -541,7 +541,9 @@ class _EntryBody extends ConsumerWidget {
         ],
       );
       if (kind == null || !context.mounted) return;
-      payload = {'title': kind == 'names' ? l.planning_entScrPickListNames : l.planning_entScrPickListIdeas, 'kind': kind};
+      // The saved block title stays English, as before (stored, shared by both
+      // partners); a block with no title shows its name in each one's language.
+      payload = {'title': kind == 'names' ? 'Names we like' : 'Ideas', 'kind': kind}; // i18n-ignore
     }
     int? perWeek;
     if (type == PlanningBlockType.progress) {

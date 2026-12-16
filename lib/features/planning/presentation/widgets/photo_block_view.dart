@@ -75,7 +75,7 @@ final planningVideoPickerProvider = Provider<PlanningVideoPicker>((ref) => (cont
       } catch (_) {}
       if (!context.mounted) return null;
       if (ms == null) {
-        context.showWarningSnackbar("That video couldn't be read. Try a different one.");
+        context.showWarningSnackbar(AppLocalizations.of(context)!.planning_photoVideoUnreadable);
         return null;
       }
       final window = await context.pushNamed<({Duration start, Duration end})>(

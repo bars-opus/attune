@@ -4,6 +4,7 @@
 /// Each carries a Planning colour key (planning_ui.dart's palette).
 library;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'date_idea_library.dart';
@@ -77,8 +78,15 @@ const _byWord = <(List<String>, IconData, String)>[
   (['class', 'workshop', 'course', 'learn'], Icons.school_outlined, 'indigo'),
 ];
 
+/// The words to match: a library idea's English name (the lists above are
+/// English, so an idea keeps its icon in every language), else [text].
+String _words(String text) {
+  final idea = dateIdeaNamed(text);
+  return idea == null ? text : idea.title(lookupAppLocalizations(const Locale('en')));
+}
+
 (IconData, String)? _match(String text) {
-  final words = text.toLowerCase().split(RegExp(r"[^a-zà-ÿ']+")).toSet();
+  final words = _words(text).toLowerCase().split(RegExp(r"[^a-zà-ÿ']+")).toSet();
   for (final (keys, icon, color) in _byWord) {
     if (keys.any(words.contains)) return (icon, color);
   }

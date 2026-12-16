@@ -36,15 +36,6 @@ String planningBudgetSourceLabel(AppLocalizations l, PlanningBlock source) => sw
   _ => source.title ?? l.planning_expenseDefaultTitle,
 };
 
-/// A message written around one {amount} placeholder, split into the words
-/// before and after it, for [PlanningRollingMoney]'s prefix and suffix. The
-/// language decides the order.
-(String, String) _aroundAmount(String Function(String amount) message) {
-  const mark = '\u0001';
-  final parts = message(mark).split(mark);
-  return (parts.first, parts.length > 1 ? parts.last : '');
-}
-
 /// A target against what it counts — all of the plan's expense lines, one
 /// Expenses block, or a table's money columns (its Counts row). Spent is
 /// computed by the server; other currencies are shown, never converted.
@@ -227,11 +218,11 @@ class BudgetBlockView extends ConsumerWidget {
             minor: spent,
             currency: _currency,
             prefix:
-                _aroundAmount(
+                planningAroundAmount(
                   estimate ? l.planning_budgetNoneEstimated : l.planning_budgetNoneSpent,
                 ).$1,
             suffix:
-                _aroundAmount(
+                planningAroundAmount(
                   estimate ? l.planning_budgetNoneEstimated : l.planning_budgetNoneSpent,
                 ).$2,
             style: TextStyle(color: scheme.outline),
@@ -253,21 +244,21 @@ class BudgetBlockView extends ConsumerWidget {
                   (style) => PlanningRollingMoney(
                     minor: over ? spent - target : target - spent,
                     currency: _currency,
-                    prefix: _aroundAmount(over ? l.planning_budgetOver : l.planning_budgetLeft).$1,
-                    suffix: _aroundAmount(over ? l.planning_budgetOver : l.planning_budgetLeft).$2,
+                    prefix: planningAroundAmount(over ? l.planning_budgetOver : l.planning_budgetLeft).$1,
+                    suffix: planningAroundAmount(over ? l.planning_budgetOver : l.planning_budgetLeft).$2,
                     style: style,
                     textAlign: TextAlign.center,
                   ),
               caption: l.planning_budgetOf(formatPlanningMoney(target, _currency)),
-              semanticLabel: l.planning_newPlanBudget,
+              semanticLabel: l.planning_toolTrayBudget,
             ),
           ),
           Center(
             child: PlanningRollingMoney(
               minor: spent,
               currency: _currency,
-              prefix: _aroundAmount(estimate ? l.planning_budgetEstimatedAmount : l.planning_budgetSpentAmount).$1,
-              suffix: _aroundAmount(estimate ? l.planning_budgetEstimatedAmount : l.planning_budgetSpentAmount).$2,
+              prefix: planningAroundAmount(estimate ? l.planning_budgetEstimatedAmount : l.planning_budgetSpentAmount).$1,
+              suffix: planningAroundAmount(estimate ? l.planning_budgetEstimatedAmount : l.planning_budgetSpentAmount).$2,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -330,13 +321,13 @@ class BudgetBlockView extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(children: [
-          Expanded(child: Text(block.title ?? l.planning_newPlanBudget, style: theme.textTheme.titleMedium)),
+          Expanded(child: Text(block.title ?? l.planning_toolTrayBudget, style: theme.textTheme.titleMedium)),
           if (menu != null) menu!,
         ]),
         const Gap(Spacing.sm),
         PlanningTwoTabs(
           tabs: [
-            AppTabItem(label: l.planning_newPlanBudget, icon: Icons.donut_large_rounded),
+            AppTabItem(label: l.planning_toolTrayBudget, icon: Icons.donut_large_rounded),
             AppTabItem(label: l.planning_budgetTabBreakdown, icon: Icons.pie_chart_outline_rounded),
           ],
           first: progress,

@@ -966,7 +966,8 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
               child: PlanningRollingMoney(
                 minor: moneyColumns.fold(0, (sum, c) => sum + _total(c)),
                 currency: currency,
-                prefix: AppLocalizations.of(context)!.planning_tableTotalOfAll,
+                prefix: planningAroundAmount(AppLocalizations.of(context)!.planning_tableTotalOfAll).$1,
+                suffix: planningAroundAmount(AppLocalizations.of(context)!.planning_tableTotalOfAll).$2,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),

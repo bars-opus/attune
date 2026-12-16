@@ -471,7 +471,7 @@ class _PlanningTextSheetState extends State<_PlanningTextSheet> {
     children: [
       BottomSheetHeader(
         title: widget.title,
-        actionLabel: 'Save',
+        actionLabel: AppLocalizations.of(context)!.commonSave,
         onPressed: _done,
       ),
       AppTextFormField(

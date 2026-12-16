@@ -86,6 +86,8 @@ class ExpensesBlockView extends ConsumerWidget {
     PlanningItem? item,
   ) async {
     final ctl = ref.read(planningEntryProvider(args).notifier);
+    // Read now: the save callbacks run after awaits.
+    final l = AppLocalizations.of(context)!;
     await BottomSheetUtils.showDocumentationBottomSheet<void>(
       context: context,
       // Neutral, so the fields stand out against it.
@@ -112,12 +114,10 @@ class ExpensesBlockView extends ConsumerWidget {
             );
             return null;
           } on PlanningStaleVersion {
-            context.showInfoSnackbar(
-              AppLocalizations.of(context)!.planning_expensePartnerChanged,
-            );
+            context.showInfoSnackbar(l.planning_expensePartnerChanged);
             return null;
           } catch (e) {
-            return planningErrorText(AppLocalizations.of(context)!, mapPlanningError(e));
+            return planningErrorText(l, mapPlanningError(e));
           }
         },
       ),
@@ -723,7 +723,8 @@ class _DueTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final overdue = text == 'Overdue';
+    // The tag's text is planningBillDueTag's, in the app's language.
+    final overdue = text == AppLocalizations.of(context)!.todos_overdue;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: Spacing.xs + 2, vertical: 1),
       decoration: BoxDecoration(

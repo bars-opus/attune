@@ -392,7 +392,10 @@ class _PlanningItemDetailsSheetState
         SegmentedButton<String>(
           segments: [
             // One line each, cut with an ellipsis (a long couple name).
-            ButtonSegment(value: widget.meId, label: _oneLine('Me')),
+            ButtonSegment(
+              value: widget.meId,
+              label: _oneLine(AppLocalizations.of(context)!.planning_itemDetailsWhoMe),
+            ),
             if (partner != null)
               ButtonSegment(value: partner.id, label: _oneLine(partnerName)),
             ButtonSegment(value: '', label: _oneLine(couple)),

@@ -272,8 +272,9 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
     return false;
   }
 
-  void _snack(String message) {
-    if (mounted) context.showInfoSnackbar(message);
+  /// The message is built only while mounted (no lookup on a gone context).
+  void _snack(String Function(AppLocalizations l) message) {
+    if (mounted) context.showInfoSnackbar(message(AppLocalizations.of(context)!));
   }
 
   Future<bool> _save({bool quiet = false}) {
@@ -297,7 +298,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
       if (!quiet && mounted) context.showWarningSnackbar(AppLocalizations.of(context)!.planning_noteTooLong);
       return false;
     }
-    if (clean.changed && !quiet) _snack(AppLocalizations.of(context)!.planning_noteFormattingRemoved);
+    if (clean.changed && !quiet) _snack((l) => l.planning_noteFormattingRemoved);
     _dirty = false;
     try {
       final result = await _saver.save(widget.blockId, _baseVersion, clean.ops);
@@ -307,7 +308,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
           await _saver.afterSave(plainText);
           return true;
         case NoteGone():
-          if (!quiet) _snack(_saver.goneMessage(AppLocalizations.of(context)!));
+          if (!quiet) _snack(_saver.goneMessage);
           return false;
         case NoteConflict():
           _dirty = true;
@@ -331,7 +332,7 @@ class NoteTextBlockState extends ConsumerState<NoteTextBlock> {
         return _saveOnce(quiet: false);
       case ConflictChoice.copyMine:
         await Clipboard.setData(ClipboardData(text: deltaPlainText(mine)));
-        if (mounted) _snack(AppLocalizations.of(context)!.planning_noteCopied);
+        _snack((l) => l.planning_noteCopied);
         _useTheirs(theirs);
         return true;
       case ConflictChoice.useTheirs:

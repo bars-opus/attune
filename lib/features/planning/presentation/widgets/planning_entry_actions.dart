@@ -112,10 +112,11 @@ class PlanningEntryActions extends StatelessWidget {
   Future<void> _togglePin(BuildContext context) async {
     // The screen's context: this row can leave the list while we wait.
     final host = Navigator.of(context).context;
+    final l = AppLocalizations.of(context)!;
     try {
       await onTogglePin();
     } catch (e) {
-      host.showErrorSnackbar(planningErrorText(AppLocalizations.of(host)!, mapPlanningError(e)));
+      host.showErrorSnackbar(planningErrorText(l, mapPlanningError(e)));
     }
   }
 
@@ -126,7 +127,7 @@ class PlanningEntryActions extends StatelessWidget {
     try {
       await onDelete();
     } catch (e) {
-      host.showErrorSnackbar(planningErrorText(AppLocalizations.of(host)!, mapPlanningError(e)));
+      host.showErrorSnackbar(planningErrorText(l, mapPlanningError(e)));
       return;
     }
     host.showInfoSnackbar(
@@ -136,7 +137,7 @@ class PlanningEntryActions extends StatelessWidget {
         try {
           await onRestore();
         } catch (e) {
-          host.showErrorSnackbar(planningErrorText(AppLocalizations.of(host)!, mapPlanningError(e)));
+          host.showErrorSnackbar(planningErrorText(l, mapPlanningError(e)));
         }
       },
     );

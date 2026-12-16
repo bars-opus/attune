@@ -35,6 +35,8 @@ Future<void> showWishEditor(
   required String currency,
 }) {
   final ctl = ref.read(planningEntryProvider(args).notifier);
+  // Read now: the save callback runs after an await.
+  final l = AppLocalizations.of(context)!;
   return BottomSheetUtils.showDocumentationBottomSheet<void>(
     context: context,
     backgroundColor: Theme.of(context).colorScheme.neutral,
@@ -56,13 +58,11 @@ Future<void> showWishEditor(
           return null;
         } on PlanningStaleVersion {
           if (context.mounted) {
-            context.showInfoSnackbar(
-              AppLocalizations.of(context)!.planning_wishEditorChanged,
-            );
+            context.showInfoSnackbar(l.planning_wishEditorChanged);
           }
           return null;
         } catch (e) {
-          return planningErrorText(AppLocalizations.of(context)!, mapPlanningError(e));
+          return planningErrorText(l, mapPlanningError(e));
         }
       },
     ),
@@ -80,6 +80,8 @@ Future<void> showWishIdeaEditor(
   required String partner,
 }) {
   final ctl = ref.read(planningEntryProvider(args).notifier);
+  // Read now: the save callback runs after an await.
+  final l = AppLocalizations.of(context)!;
   return BottomSheetUtils.showDocumentationBottomSheet<void>(
     context: context,
     backgroundColor: Theme.of(context).colorScheme.neutral,
@@ -107,7 +109,7 @@ Future<void> showWishIdeaEditor(
         } on PlanningStaleVersion {
           return null;
         } catch (e) {
-          return planningErrorText(AppLocalizations.of(context)!, mapPlanningError(e));
+          return planningErrorText(l, mapPlanningError(e));
         }
       },
     ),

@@ -11929,7 +11929,7 @@ abstract class AppLocalizations {
   /// **'Could not reach Attune. Check your connection and try again.'**
   String get planning_errNetworkError;
 
-  /// Error text when an action needs the Plus plan (the paywall normally opens instead).
+  /// Error text when an action needs Plus, the paid plan (the paywall normally opens instead).
   ///
   /// In en, this message translates to:
   /// **'This is part of Plus.'**
@@ -12097,7 +12097,7 @@ abstract class AppLocalizations {
   /// **'Use template'**
   String get planning_newPlanUseTemplate;
 
-  /// New plan sheet: screen reader label of the Plus mark on the locked Use template choice.
+  /// New plan sheet: screen reader label of the Plus mark on the locked "Use template" choice; Plus is the paid plan.
   ///
   /// In en, this message translates to:
   /// **'Use template, Plus feature'**
@@ -12151,7 +12151,7 @@ abstract class AppLocalizations {
   /// **'Pick the date'**
   String get planning_newPlanPickDate;
 
-  /// New plan sheet: label of the budget amount field.
+  /// Label of the budget amount field, on the New plan sheet (budget question) and on the Set budget sheet of a Budget block.
   ///
   /// In en, this message translates to:
   /// **'Budget'**
@@ -17059,13 +17059,13 @@ abstract class AppLocalizations {
   /// **'Date nights you\'ve had will show here.'**
   String get planning_catScrNoDatesYet;
 
-  /// The Plus question (or its answer) shown at the end of every template guide to a couple without Plus, explaining why a new plan started blank.
+  /// Template guide FAQ, shown at the end of every template guide only to a couple without Plus: the question asking why a new plan started blank.
   ///
   /// In en, this message translates to:
   /// **'Why did my new plan start blank?'**
   String get planning_guidePlusFaqQ;
 
-  /// The Plus question (or its answer) shown at the end of every template guide to a couple without Plus, explaining why a new plan started blank.
+  /// Template guide FAQ, shown at the end of every template guide only to a couple without Plus: the answer explaining that starting from a template is part of Plus (the paid plan), so the plan started blank. "Use template" is the button label on the New plan sheet.
   ///
   /// In en, this message translates to:
   /// **'Starting a plan from this template is part of Plus, so without Plus a new plan starts blank, and you can tap Use template to see Plus.'**
@@ -17077,7 +17077,7 @@ abstract class AppLocalizations {
   /// **'Your own plans'**
   String get planning_guideOwnPlans_title;
 
-  /// Heading of the note on a plan for the ownPlans template, above the one-line note.
+  /// Heading of the note on a plan for the your own plans template, above the one-line note.
   ///
   /// In en, this message translates to:
   /// **'How your own plans work'**
@@ -17089,55 +17089,55 @@ abstract class AppLocalizations {
   /// **'The blocks in your plan'**
   String get planning_guideOwnPlans_blocksTitle;
 
-  /// The one-line note on a plan for the ownPlans template, above Read more.
+  /// The one-line note on a plan for the your own plans template, above Read more.
   ///
   /// In en, this message translates to:
   /// **'Add the blocks you need with Insert, in the bar at the bottom of your plan.'**
   String get planning_guideOwnPlans_note;
 
-  /// The "What it's for" text at the top of the your own plans template guide.
+  /// The "What it's for" text at the top of the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'A plan in a category you made starts blank, and you choose the blocks it needs.'**
   String get planning_guideOwnPlans_about;
 
-  /// Step 1 of "How to use it" in the your own plans template guide.
+  /// Step 1 of "How to use it" in the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap + on the category page and give your plan a title.'**
   String get planning_guideOwnPlans_step1;
 
-  /// Step 2 of "How to use it" in the your own plans template guide.
+  /// Step 2 of "How to use it" in the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Once you are in your plan, tap Insert in the bar at the bottom.'**
   String get planning_guideOwnPlans_step2;
 
-  /// Step 3 of "How to use it" in the your own plans template guide.
+  /// Step 3 of "How to use it" in the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap a block, such as Checklist, Date, Place or Budget, and it goes where your cursor is.'**
   String get planning_guideOwnPlans_step3;
 
-  /// Step 4 of "How to use it" in the your own plans template guide.
+  /// Step 4 of "How to use it" in the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You can add more blocks as your plan grows.'**
   String get planning_guideOwnPlans_step4;
 
-  /// Step 5 of "How to use it" in the your own plans template guide.
+  /// Step 5 of "How to use it" in the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Come back any time, and your partner can add and change things too.'**
   String get planning_guideOwnPlans_step5;
 
-  /// Tip 1 in the your own plans template guide.
+  /// Tip 1 in the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Start with the one or two blocks you need, and add more later.'**
   String get planning_guideOwnPlans_tip1;
 
-  /// Tip 2 in the your own plans template guide.
+  /// Tip 2 in the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'A countdown counts to one date, so if your plan has more than one date, tap the countdown to pick which one it uses.'**
@@ -17149,7 +17149,7 @@ abstract class AppLocalizations {
   /// **'Can I make every new plan start with the same blocks?'**
   String get planning_guideOwnPlans_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the your own plans template guide.
+  /// Answer to the question "Can I make every new plan start with the same blocks?" in the FAQs of the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Edit template in the category\'s menu, and new plans can then start from it.'**
@@ -17161,7 +17161,7 @@ abstract class AppLocalizations {
   /// **'Where does a new block go?'**
   String get planning_guideOwnPlans_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the your own plans template guide.
+  /// Answer to the question "Where does a new block go?" in the FAQs of the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'It goes where your cursor is, and if there is no cursor, it goes after the block you last tapped, or at the end.'**
@@ -17173,7 +17173,7 @@ abstract class AppLocalizations {
   /// **'Will a date show on my calendar?'**
   String get planning_guideOwnPlans_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the your own plans template guide.
+  /// Answer to the question "Will a date show on my calendar?" in the FAQs of the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, a date you set in a Date block shows in the Calendar tab.'**
@@ -17185,7 +17185,7 @@ abstract class AppLocalizations {
   /// **'Can I move or delete a block?'**
   String get planning_guideOwnPlans_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the your own plans template guide.
+  /// Answer to the question "Can I move or delete a block?" in the FAQs of the your own plans template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, open the block\'s menu and tap Move up, Move down or Delete.'**
@@ -17197,7 +17197,7 @@ abstract class AppLocalizations {
   /// **'Date nights'**
   String get planning_guideDateNights_title;
 
-  /// Heading of the note on a plan for the dateNights template, above the one-line note.
+  /// Heading of the note on a plan for the date nights template, above the one-line note.
   ///
   /// In en, this message translates to:
   /// **'How planning a date night works'**
@@ -17209,61 +17209,61 @@ abstract class AppLocalizations {
   /// **'The blocks in your date night plan'**
   String get planning_guideDateNights_blocksTitle;
 
-  /// The one-line note on a plan for the dateNights template, above Read more.
+  /// The one-line note on a plan for the date nights template, above Read more.
   ///
   /// In en, this message translates to:
   /// **'Plan a night out, count down to it, and keep your memories of it.'**
   String get planning_guideDateNights_note;
 
-  /// The "What it's for" text at the top of the date nights template guide.
+  /// The "What it's for" text at the top of the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Date nights helps you plan a night out, and afterwards it keeps what you loved and your photos.'**
   String get planning_guideDateNights_about;
 
-  /// Step 1 of "How to use it" in the date nights template guide.
+  /// Step 1 of "How to use it" in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a date night plan, you are asked \"When\'s the date?\", and if you are not sure yet, you can tap Skip.'**
   String get planning_guideDateNights_step1;
 
-  /// Step 2 of "How to use it" in the date nights template guide.
+  /// Step 2 of "How to use it" in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Fill in Where, and then write your plan in The plan.'**
   String get planning_guideDateNights_step2;
 
-  /// Step 3 of "How to use it" in the date nights template guide.
+  /// Step 3 of "How to use it" in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If you have a link for the idea, add it in Idea link.'**
   String get planning_guideDateNights_step3;
 
-  /// Step 4 of "How to use it" in the date nights template guide.
+  /// Step 4 of "How to use it" in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add what you expect to spend in Expenses, which starts with Food, Drinks and Transport.'**
   String get planning_guideDateNights_step4;
 
-  /// Step 5 of "How to use it" in the date nights template guide.
+  /// Step 5 of "How to use it" in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'After the night, write what you loved and add your photos or videos to Memories.'**
   String get planning_guideDateNights_step5;
 
-  /// Tip 1 in the date nights template guide.
+  /// Tip 1 in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If you are not sure what to do, tap Browse ideas or Surprise us on the Date nights page.'**
   String get planning_guideDateNights_tip1;
 
-  /// Tip 2 in the date nights template guide.
+  /// Tip 2 in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add the date as soon as you know it, because the countdown starts then.'**
   String get planning_guideDateNights_tip2;
 
-  /// Tip 3 in the date nights template guide.
+  /// Tip 3 in the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Write what you loved soon after the night, since small things are easy to forget.'**
@@ -17275,7 +17275,7 @@ abstract class AppLocalizations {
   /// **'Can I plan a date night before I know the date?'**
   String get planning_guideDateNights_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the date nights template guide.
+  /// Answer to the question "Can I plan a date night before I know the date?" in the FAQs of the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Skip when your date night plan asks for the date, and you can add the date later.'**
@@ -17287,7 +17287,7 @@ abstract class AppLocalizations {
   /// **'Will the date show on my calendar?'**
   String get planning_guideDateNights_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the date nights template guide.
+  /// Answer to the question "Will the date show on my calendar?" in the FAQs of the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, the date in When shows in the Calendar tab.'**
@@ -17299,7 +17299,7 @@ abstract class AppLocalizations {
   /// **'Does my date night show on the map?'**
   String get planning_guideDateNights_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the date nights template guide.
+  /// Answer to the question "Does my date night show on the map?" in the FAQs of the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, once Where has a place, it shows as a pin on the Map tab, and when you tap the pin, it opens your date night plan.'**
@@ -17311,7 +17311,7 @@ abstract class AppLocalizations {
   /// **'Can my partner see the ideas I like?'**
   String get planning_guideDateNights_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the date nights template guide.
+  /// Answer to the question "Can my partner see the ideas I like?" in the FAQs of the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'No, your likes are private, and an idea only shows as liked when your partner likes it too.'**
@@ -17323,7 +17323,7 @@ abstract class AppLocalizations {
   /// **'What does Surprise us do?'**
   String get planning_guideDateNights_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the date nights template guide.
+  /// Answer to the question "What does Surprise us do?" in the FAQs of the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'It picks a date idea at random and skips any idea you planned in the last 30 days, and you can tap Another to pick again.'**
@@ -17335,7 +17335,7 @@ abstract class AppLocalizations {
   /// **'Can I add a video to Memories?'**
   String get planning_guideDateNights_faq6Q;
 
-  /// Answer to question 6 in the FAQs of the date nights template guide.
+  /// Answer to the question "Can I add a video to Memories?" in the FAQs of the date nights template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Add a video, and a video can be up to 3 minutes long.'**
@@ -17365,49 +17365,49 @@ abstract class AppLocalizations {
   /// **'Plan your meals for the week and cook at home more often.'**
   String get planning_guideDiet_note;
 
-  /// The "What it's for" text at the top of the diet template guide.
+  /// The "What it's for" text at the top of the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Diet helps you plan your meals for the week, and it also counts how often you cook at home.'**
   String get planning_guideDiet_about;
 
-  /// Step 1 of "How to use it" in the diet template guide.
+  /// Step 1 of "How to use it" in the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a meal plan, you are asked how many times a week you want to cook at home, and you can pick from 1 to 7.'**
   String get planning_guideDiet_step1;
 
-  /// Step 2 of "How to use it" in the diet template guide.
+  /// Step 2 of "How to use it" in the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Fill in the Meal plan table for each day.'**
   String get planning_guideDiet_step2;
 
-  /// Step 3 of "How to use it" in the diet template guide.
+  /// Step 3 of "How to use it" in the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add what you need to buy to Shopping.'**
   String get planning_guideDiet_step3;
 
-  /// Step 4 of "How to use it" in the diet template guide.
+  /// Step 4 of "How to use it" in the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Each time you cook at home, tap Did it today on Cook at home.'**
   String get planning_guideDiet_step4;
 
-  /// Step 5 of "How to use it" in the diet template guide.
+  /// Step 5 of "How to use it" in the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If you forgot a day, tap Another day and pick it.'**
   String get planning_guideDiet_step5;
 
-  /// Tip 1 in the diet template guide.
+  /// Tip 1 in the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Pick a number you can keep, and tap Times a week whenever you want to change it.'**
   String get planning_guideDiet_tip1;
 
-  /// Tip 2 in the diet template guide.
+  /// Tip 2 in the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'A new week starts every Monday, and last week does not carry over.'**
@@ -17419,7 +17419,7 @@ abstract class AppLocalizations {
   /// **'How many times a week can I choose?'**
   String get planning_guideDiet_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the diet template guide.
+  /// Answer to the question "How many times a week can I choose?" in the FAQs of the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You can choose from once a week up to 7 times a week.'**
@@ -17431,7 +17431,7 @@ abstract class AppLocalizations {
   /// **'Can my partner mark a day too?'**
   String get planning_guideDiet_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the diet template guide.
+  /// Answer to the question "Can my partner mark a day too?" in the FAQs of the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, you or your partner can tap Did it today, and each day counts once.'**
@@ -17443,7 +17443,7 @@ abstract class AppLocalizations {
   /// **'I forgot to tap yesterday, can I fix it?'**
   String get planning_guideDiet_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the diet template guide.
+  /// Answer to the question "I forgot to tap yesterday, can I fix it?" in the FAQs of the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Another day, and you can pick any of the last 7 days.'**
@@ -17455,7 +17455,7 @@ abstract class AppLocalizations {
   /// **'When does the week start again?'**
   String get planning_guideDiet_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the diet template guide.
+  /// Answer to the question "When does the week start again?" in the FAQs of the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'It starts again every Monday.'**
@@ -17467,7 +17467,7 @@ abstract class AppLocalizations {
   /// **'Can I see how it has been going?'**
   String get planning_guideDiet_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the diet template guide.
+  /// Answer to the question "Can I see how it has been going?" in the FAQs of the diet template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, Progress over time shows each past week as a bar.'**
@@ -17497,55 +17497,55 @@ abstract class AppLocalizations {
   /// **'Plan a big day, such as a wedding or a birthday, with everything in one place.'**
   String get planning_guideEvents_note;
 
-  /// The "What it's for" text at the top of the events template guide.
+  /// The "What it's for" text at the top of the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Events is for big days you plan with your partner, and it keeps the date, costs, bookings and guests in one plan.'**
   String get planning_guideEvents_about;
 
-  /// Step 1 of "How to use it" in the events template guide.
+  /// Step 1 of "How to use it" in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create an event plan, you pick what you are celebrating, and then you add the day if you know it.'**
   String get planning_guideEvents_step1;
 
-  /// Step 2 of "How to use it" in the events template guide.
+  /// Step 2 of "How to use it" in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'On the cover, tap the name to rename your event.'**
   String get planning_guideEvents_step2;
 
-  /// Step 3 of "How to use it" in the events template guide.
+  /// Step 3 of "How to use it" in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add your amounts in Expenses, whose lines start with no amounts.'**
   String get planning_guideEvents_step3;
 
-  /// Step 4 of "How to use it" in the events template guide.
+  /// Step 4 of "How to use it" in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Work through To book, and tick each thing once it is booked.'**
   String get planning_guideEvents_step4;
 
-  /// Step 5 of "How to use it" in the events template guide.
+  /// Step 5 of "How to use it" in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add your guests to the Guests table.'**
   String get planning_guideEvents_step5;
 
-  /// Tip 1 in the events template guide.
+  /// Tip 1 in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Pick the kind when you start, because the To book list and the costs are made for that kind.'**
   String get planning_guideEvents_tip1;
 
-  /// Tip 2 in the events template guide.
+  /// Tip 2 in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap a count above the guest list, such as Coming, to see just those guests.'**
   String get planning_guideEvents_tip2;
 
-  /// Tip 3 in the events template guide.
+  /// Tip 3 in the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add your caterer, your venue and your other suppliers to Suppliers, so you or your partner can call or text them from your event plan in one tap.'**
@@ -17557,7 +17557,7 @@ abstract class AppLocalizations {
   /// **'What kinds of event can I pick?'**
   String get planning_guideEvents_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the events template guide.
+  /// Answer to the question "What kinds of event can I pick?" in the FAQs of the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You can pick Wedding, Birthday, Anniversary, Engagement, Baby shower, Graduation, Party or Something else.'**
@@ -17569,7 +17569,7 @@ abstract class AppLocalizations {
   /// **'Can I change the kind later?'**
   String get planning_guideEvents_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the events template guide.
+  /// Answer to the question "Can I change the kind later?" in the FAQs of the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap the kind under the name on the cover, and your lists stay as they are.'**
@@ -17581,7 +17581,7 @@ abstract class AppLocalizations {
   /// **'Does an anniversary have a guest list?'**
   String get planning_guideEvents_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the events template guide.
+  /// Answer to the question "Does an anniversary have a guest list?" in the FAQs of the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'No, if you pick Anniversary when you start, your event plan has no Guests table.'**
@@ -17593,7 +17593,7 @@ abstract class AppLocalizations {
   /// **'How many guests can I add?'**
   String get planning_guideEvents_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the events template guide.
+  /// Answer to the question "How many guests can I add?" in the FAQs of the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You can add up to 500.'**
@@ -17605,7 +17605,7 @@ abstract class AppLocalizations {
   /// **'How do I see only the guests who are coming?'**
   String get planning_guideEvents_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the events template guide.
+  /// Answer to the question "How do I see only the guests who are coming?" in the FAQs of the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Coming above the list, and tap it again to see everyone.'**
@@ -17617,7 +17617,7 @@ abstract class AppLocalizations {
   /// **'Can I skip the questions?'**
   String get planning_guideEvents_faq6Q;
 
-  /// Answer to question 6 in the FAQs of the events template guide.
+  /// Answer to the question "Can I skip the questions?" in the FAQs of the events template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Skip, and your event plan then starts from the template as it is.'**
@@ -17647,49 +17647,49 @@ abstract class AppLocalizations {
   /// **'Get ready for your baby together, with the due date, the hospital bag and the nursery in one place.'**
   String get planning_guideBaby_note;
 
-  /// The "What it's for" text at the top of the baby template guide.
+  /// The "What it's for" text at the top of the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Baby is for the months before your baby arrives, and it keeps the due date, what to pack, who to call and the names you like in one plan.'**
   String get planning_guideBaby_about;
 
-  /// Step 1 of "How to use it" in the baby template guide.
+  /// Step 1 of "How to use it" in the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a baby plan, add the due date if you know it, and the countdown counts to it.'**
   String get planning_guideBaby_step1;
 
-  /// Step 2 of "How to use it" in the baby template guide.
+  /// Step 2 of "How to use it" in the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tick off the hospital bag as you pack it, starting with what you need for mum.'**
   String get planning_guideBaby_step2;
 
-  /// Step 3 of "How to use it" in the baby template guide.
+  /// Step 3 of "How to use it" in the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add your midwife, your hospital and anyone else you may need to call to Midwife & hospital.'**
   String get planning_guideBaby_step3;
 
-  /// Step 4 of "How to use it" in the baby template guide.
+  /// Step 4 of "How to use it" in the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Work through the Nursery list as you get each thing ready.'**
   String get planning_guideBaby_step4;
 
-  /// Step 5 of "How to use it" in the baby template guide.
+  /// Step 5 of "How to use it" in the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add names to Names we like, and heart the ones you love.'**
   String get planning_guideBaby_step5;
 
-  /// Tip 1 in the baby template guide.
+  /// Tip 1 in the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Pack the hospital bag a few weeks before the due date, so it is ready if your baby comes early.'**
   String get planning_guideBaby_tip1;
 
-  /// Tip 2 in the baby template guide.
+  /// Tip 2 in the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Put the hospital and the midwife in first, so you or your partner can call them in one tap when the day comes.'**
@@ -17701,7 +17701,7 @@ abstract class AppLocalizations {
   /// **'Can my partner see the names I heart?'**
   String get planning_guideBaby_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the baby template guide.
+  /// Answer to the question "Can my partner see the names I heart?" in the FAQs of the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'No, your hearts are private, and a name shows as loved only when you both heart it.'**
@@ -17713,7 +17713,7 @@ abstract class AppLocalizations {
   /// **'What if the due date changes?'**
   String get planning_guideBaby_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the baby template guide.
+  /// Answer to the question "What if the due date changes?" in the FAQs of the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap the due date and change it, and the countdown changes with it.'**
@@ -17725,7 +17725,7 @@ abstract class AppLocalizations {
   /// **'Can I add things to the hospital bag?'**
   String get planning_guideBaby_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the baby template guide.
+  /// Answer to the question "Can I add things to the hospital bag?" in the FAQs of the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Add item at the bottom of the list, and you can delete the things you do not need.'**
@@ -17737,7 +17737,7 @@ abstract class AppLocalizations {
   /// **'Will the due date show on my calendar?'**
   String get planning_guideBaby_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the baby template guide.
+  /// Answer to the question "Will the due date show on my calendar?" in the FAQs of the baby template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, the due date shows in the Calendar tab.'**
@@ -17767,43 +17767,43 @@ abstract class AppLocalizations {
   /// **'Keep track of the kids\' visits, fees and activities, and who to call, in one place.'**
   String get planning_guideFamily_note;
 
-  /// The "What it's for" text at the top of the family template guide.
+  /// The "What it's for" text at the top of the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Family is for running family life together, such as the kids\' appointments, school fees and activities, and the people you call for them.'**
   String get planning_guideFamily_about;
 
-  /// Step 1 of "How to use it" in the family template guide.
+  /// Step 1 of "How to use it" in the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap + and give your family plan a title, such as This term.'**
   String get planning_guideFamily_step1;
 
-  /// Step 2 of "How to use it" in the family template guide.
+  /// Step 2 of "How to use it" in the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tick off the Kids list as you go, and add each child\'s own things to it.'**
   String get planning_guideFamily_step2;
 
-  /// Step 3 of "How to use it" in the family template guide.
+  /// Step 3 of "How to use it" in the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Set the next appointment, such as the doctor or the dentist, and it shows in the Calendar tab.'**
   String get planning_guideFamily_step3;
 
-  /// Step 4 of "How to use it" in the family template guide.
+  /// Step 4 of "How to use it" in the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add the school, the doctor, the babysitter and anyone else you call to Who to call.'**
   String get planning_guideFamily_step4;
 
-  /// Tip 1 in the family template guide.
+  /// Tip 1 in the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Start a new family plan each term, so each one keeps only what is happening now.'**
   String get planning_guideFamily_tip1;
 
-  /// Tip 2 in the family template guide.
+  /// Tip 2 in the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add a contact to a to-do, such as Pay the school fees, so the school is one tap away when you need it.'**
@@ -17815,7 +17815,7 @@ abstract class AppLocalizations {
   /// **'Can my partner add to it too?'**
   String get planning_guideFamily_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the family template guide.
+  /// Answer to the question "Can my partner add to it too?" in the FAQs of the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, plans are shared, so your partner can add, change or tick things off.'**
@@ -17827,7 +17827,7 @@ abstract class AppLocalizations {
   /// **'How do I call someone in Who to call?'**
   String get planning_guideFamily_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the family template guide.
+  /// Answer to the question "How do I call someone in Who to call?" in the FAQs of the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap the call button next to their name, or tap their name to text, email or save them to your phone.'**
@@ -17839,7 +17839,7 @@ abstract class AppLocalizations {
   /// **'Can I have more than one appointment?'**
   String get planning_guideFamily_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the family template guide.
+  /// Answer to the question "Can I have more than one appointment?" in the FAQs of the family template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Insert and then Date to add another date, and each one shows in the Calendar tab.'**
@@ -17869,37 +17869,37 @@ abstract class AppLocalizations {
   /// **'A blank page for small notes and things you want to remember.'**
   String get planning_guideEveryday_note;
 
-  /// The "What it's for" text at the top of the everyday template guide.
+  /// The "What it's for" text at the top of the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Everyday starts as one blank page, and you can use it for anything that does not fit another category.'**
   String get planning_guideEveryday_about;
 
-  /// Step 1 of "How to use it" in the everyday template guide.
+  /// Step 1 of "How to use it" in the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap + and give your everyday plan a title.'**
   String get planning_guideEveryday_step1;
 
-  /// Step 2 of "How to use it" in the everyday template guide.
+  /// Step 2 of "How to use it" in the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Write straight into the page.'**
   String get planning_guideEveryday_step2;
 
-  /// Step 3 of "How to use it" in the everyday template guide.
+  /// Step 3 of "How to use it" in the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Home to add headings, colours and lists.'**
   String get planning_guideEveryday_step3;
 
-  /// Step 4 of "How to use it" in the everyday template guide.
+  /// Step 4 of "How to use it" in the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Insert to add a block, such as a checklist or a date, and it goes where your cursor is.'**
   String get planning_guideEveryday_step4;
 
-  /// Tip 1 in the everyday template guide.
+  /// Tip 1 in the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Start with words only, and add blocks when you need them.'**
@@ -17911,7 +17911,7 @@ abstract class AppLocalizations {
   /// **'Can I add a checklist later?'**
   String get planning_guideEveryday_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the everyday template guide.
+  /// Answer to the question "Can I add a checklist later?" in the FAQs of the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Insert and then Checklist, and it goes where your cursor is.'**
@@ -17923,7 +17923,7 @@ abstract class AppLocalizations {
   /// **'Can my partner write in it too?'**
   String get planning_guideEveryday_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the everyday template guide.
+  /// Answer to the question "Can my partner write in it too?" in the FAQs of the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, plans are shared, so your partner can add, change or delete things in it.'**
@@ -17935,7 +17935,7 @@ abstract class AppLocalizations {
   /// **'Can I put a plan away without deleting it?'**
   String get planning_guideEveryday_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the everyday template guide.
+  /// Answer to the question "Can I put a plan away without deleting it?" in the FAQs of the everyday template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Put away gently in the plan\'s menu, and it moves to Done & archived, where you can open it and tap Reopen to bring it back.'**
@@ -17965,55 +17965,55 @@ abstract class AppLocalizations {
   /// **'Pick something to work toward and track it together with your partner.'**
   String get planning_guideGoals_note;
 
-  /// The "What it's for" text at the top of the goals template guide.
+  /// The "What it's for" text at the top of the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Goals helps you work toward something with your partner, whether it is money, a number, a list of steps or a habit.'**
   String get planning_guideGoals_about;
 
-  /// Step 1 of "How to use it" in the goals template guide.
+  /// Step 1 of "How to use it" in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a goal plan, you are asked to pick a kind, which can be Reach an amount, Reach a number, Finish steps or Build a habit.'**
   String get planning_guideGoals_step1;
 
-  /// Step 2 of "How to use it" in the goals template guide.
+  /// Step 2 of "How to use it" in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Next you pick a target date, and money and number goals also ask for a target, while a habit asks how many times a week.'**
   String get planning_guideGoals_step2;
 
-  /// Step 3 of "How to use it" in the goals template guide.
+  /// Step 3 of "How to use it" in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Each time you put money or a number toward your goal, tap Add.'**
   String get planning_guideGoals_step3;
 
-  /// Step 4 of "How to use it" in the goals template guide.
+  /// Step 4 of "How to use it" in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tick off the items in Steps, and a Finish steps goal moves along with each tick.'**
   String get planning_guideGoals_step4;
 
-  /// Step 5 of "How to use it" in the goals template guide.
+  /// Step 5 of "How to use it" in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Write why it matters to you under Why this matters to us.'**
   String get planning_guideGoals_step5;
 
-  /// Tip 1 in the goals template guide.
+  /// Tip 1 in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If you are building a habit, tap Did it today each time you do it.'**
   String get planning_guideGoals_tip1;
 
-  /// Tip 2 in the goals template guide.
+  /// Tip 2 in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Look at Progress over time to see how your goal has moved.'**
   String get planning_guideGoals_tip2;
 
-  /// Tip 3 in the goals template guide.
+  /// Tip 3 in the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Start small, because a small step each week still counts.'**
@@ -18025,7 +18025,7 @@ abstract class AppLocalizations {
   /// **'What kinds of goal are there?'**
   String get planning_guideGoals_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the goals template guide.
+  /// Answer to the question "What kinds of goal are there?" in the FAQs of the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'There are four kinds, which are Reach an amount, Reach a number, Finish steps and Build a habit.'**
@@ -18037,7 +18037,7 @@ abstract class AppLocalizations {
   /// **'Can I change the kind later?'**
   String get planning_guideGoals_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the goals template guide.
+  /// Answer to the question "Can I change the kind later?" in the FAQs of the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Change kind in the goal\'s menu, but once you have added something, a money goal cannot swap with a number or a habit.'**
@@ -18049,7 +18049,7 @@ abstract class AppLocalizations {
   /// **'Does it show who added what?'**
   String get planning_guideGoals_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the goals template guide.
+  /// Answer to the question "Does it show who added what?" in the FAQs of the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, each entry shows who added it and when, and nothing is added up per person.'**
@@ -18061,7 +18061,7 @@ abstract class AppLocalizations {
   /// **'What happens when the goal is reached?'**
   String get planning_guideGoals_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the goals template guide.
+  /// Answer to the question "What happens when the goal is reached?" in the FAQs of the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You and your partner each see a small celebration once, and a Goal reached card then shows at the top of your goal plan.'**
@@ -18073,7 +18073,7 @@ abstract class AppLocalizations {
   /// **'Can I add a weekly check-in?'**
   String get planning_guideGoals_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the goals template guide.
+  /// Answer to the question "Can I add a weekly check-in?" in the FAQs of the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, turn on Weekly check-in in the goal\'s menu, and then you and your partner can each add one line and a feeling, but it stays off until you turn it on.'**
@@ -18085,7 +18085,7 @@ abstract class AppLocalizations {
   /// **'Can I take back an amount I added?'**
   String get planning_guideGoals_faq6Q;
 
-  /// Answer to question 6 in the FAQs of the goals template guide.
+  /// Answer to the question "Can I take back an amount I added?" in the FAQs of the goals template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, swipe it right, and tap Undo if you change your mind.'**
@@ -18115,49 +18115,49 @@ abstract class AppLocalizations {
   /// **'A shopping list that you share with your partner.'**
   String get planning_guideGroceries_note;
 
-  /// The "What it's for" text at the top of the groceries template guide.
+  /// The "What it's for" text at the top of the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Groceries is a shopping list that you and your partner share.'**
   String get planning_guideGroceries_about;
 
-  /// Step 1 of "How to use it" in the groceries template guide.
+  /// Step 1 of "How to use it" in the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a groceries list, you are asked for your budget for the shop.'**
   String get planning_guideGroceries_step1;
 
-  /// Step 2 of "How to use it" in the groceries template guide.
+  /// Step 2 of "How to use it" in the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add what you need, and each item goes under its aisle, such as Produce or Dairy.'**
   String get planning_guideGroceries_step2;
 
-  /// Step 3 of "How to use it" in the groceries template guide.
+  /// Step 3 of "How to use it" in the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap an item to add how many and a price, and the list then shows an Estimated total.'**
   String get planning_guideGroceries_step3;
 
-  /// Step 4 of "How to use it" in the groceries template guide.
+  /// Step 4 of "How to use it" in the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you are at the shop, tap I\'m at the shop, and your partner gets a message asking what to add.'**
   String get planning_guideGroceries_step4;
 
-  /// Step 5 of "How to use it" in the groceries template guide.
+  /// Step 5 of "How to use it" in the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you finish, tap Done shopping and type what it came to.'**
   String get planning_guideGroceries_step5;
 
-  /// Tip 1 in the groceries template guide.
+  /// Tip 1 in the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If an item is in the wrong aisle, tap it and pick its aisle, and the list remembers it next time.'**
   String get planning_guideGroceries_tip1;
 
-  /// Tip 2 in the groceries template guide.
+  /// Tip 2 in the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If you often buy the same things, open Bought before and tap Add again.'**
@@ -18169,7 +18169,7 @@ abstract class AppLocalizations {
   /// **'What does my partner get when I\'m at the shop?'**
   String get planning_guideGroceries_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the groceries template guide.
+  /// Answer to the question "What does my partner get when I'm at the shop?" in the FAQs of the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'They get a message asking if there is anything to add, and what they add shows in your shop view, marked New.'**
@@ -18181,7 +18181,7 @@ abstract class AppLocalizations {
   /// **'Can I untick something I ticked by mistake?'**
   String get planning_guideGroceries_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the groceries template guide.
+  /// Answer to the question "Can I untick something I ticked by mistake?" in the FAQs of the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, in the shop view, tap the item again.'**
@@ -18193,7 +18193,7 @@ abstract class AppLocalizations {
   /// **'Where do the aisles come from?'**
   String get planning_guideGroceries_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the groceries template guide.
+  /// Answer to the question "Where do the aisles come from?" in the FAQs of the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'The app picks one from the item\'s name, such as Produce or Dairy, and anything it does not know goes under Other.'**
@@ -18205,7 +18205,7 @@ abstract class AppLocalizations {
   /// **'Can I log what I spent?'**
   String get planning_guideGroceries_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the groceries template guide.
+  /// Answer to the question "Can I log what I spent?" in the FAQs of the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, turn on Log it as a shared expense in Done shopping, and it goes to Home & bills if you have that plan, and if not, it goes to the expenses in your groceries list.'**
@@ -18217,7 +18217,7 @@ abstract class AppLocalizations {
   /// **'Can I price an item by the kilo?'**
   String get planning_guideGroceries_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the groceries template guide.
+  /// Answer to the question "Can I price an item by the kilo?" in the FAQs of the groceries template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, pick a unit, such as kg or pack, and the price is then per unit.'**
@@ -18229,7 +18229,7 @@ abstract class AppLocalizations {
   /// **'Home & bills'**
   String get planning_guideHomeBills_title;
 
-  /// Heading of the note on a plan for the homeBills template, above the one-line note.
+  /// Heading of the note on a plan for the home and bills template, above the one-line note.
   ///
   /// In en, this message translates to:
   /// **'How planning your home and bills works'**
@@ -18241,61 +18241,61 @@ abstract class AppLocalizations {
   /// **'The blocks in your home and bills plan'**
   String get planning_guideHomeBills_blocksTitle;
 
-  /// The one-line note on a plan for the homeBills template, above Read more.
+  /// The one-line note on a plan for the home and bills template, above Read more.
   ///
   /// In en, this message translates to:
   /// **'Keep track of the bills you share each month.'**
   String get planning_guideHomeBills_note;
 
-  /// The "What it's for" text at the top of the home and bills template guide.
+  /// The "What it's for" text at the top of the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Home & bills keeps the bills for your home in one place, so you can see what is due, what is paid and what is left.'**
   String get planning_guideHomeBills_about;
 
-  /// Step 1 of "How to use it" in the home and bills template guide.
+  /// Step 1 of "How to use it" in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a home and bills plan, you are asked for your monthly budget.'**
   String get planning_guideHomeBills_step1;
 
-  /// Step 2 of "How to use it" in the home and bills template guide.
+  /// Step 2 of "How to use it" in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Bills starts with Rent, Electricity, Water, Internet and TV, and you tap a bill to add its amount.'**
   String get planning_guideHomeBills_step2;
 
-  /// Step 3 of "How to use it" in the home and bills template guide.
+  /// Step 3 of "How to use it" in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Give each bill a due date, and it then shows in the Calendar tab.'**
   String get planning_guideHomeBills_step3;
 
-  /// Step 4 of "How to use it" in the home and bills template guide.
+  /// Step 4 of "How to use it" in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you pay a bill, swipe it left to mark it paid.'**
   String get planning_guideHomeBills_step4;
 
-  /// Step 5 of "How to use it" in the home and bills template guide.
+  /// Step 5 of "How to use it" in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Add expense for any other bill.'**
   String get planning_guideHomeBills_step5;
 
-  /// Tip 1 in the home and bills template guide.
+  /// Tip 1 in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Give each bill a due date, and you get a reminder the day before it is due.'**
   String get planning_guideHomeBills_tip1;
 
-  /// Tip 2 in the home and bills template guide.
+  /// Tip 2 in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Split costs in the plan\'s menu to share costs, and you can split each line equally or by an amount.'**
   String get planning_guideHomeBills_tip2;
 
-  /// Tip 3 in the home and bills template guide.
+  /// Tip 3 in the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You can also split a line by a percentage.'**
@@ -18307,7 +18307,7 @@ abstract class AppLocalizations {
   /// **'Does a bill repeat?'**
   String get planning_guideHomeBills_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the home and bills template guide.
+  /// Answer to the question "Does a bill repeat?" in the FAQs of the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, a bill with a due date repeats every month here, and once you pay it, it moves to its next due date.'**
@@ -18319,7 +18319,7 @@ abstract class AppLocalizations {
   /// **'Can a bill repeat every 3 months or every year?'**
   String get planning_guideHomeBills_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the home and bills template guide.
+  /// Answer to the question "Can a bill repeat every 3 months or every year?" in the FAQs of the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, open the bill and pick one under Repeats.'**
@@ -18331,7 +18331,7 @@ abstract class AppLocalizations {
   /// **'I marked a bill paid by mistake, can I take it back?'**
   String get planning_guideHomeBills_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the home and bills template guide.
+  /// Answer to the question "I marked a bill paid by mistake, can I take it back?" in the FAQs of the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, swipe it left again soon after to mark it unpaid.'**
@@ -18343,7 +18343,7 @@ abstract class AppLocalizations {
   /// **'Will I get a reminder?'**
   String get planning_guideHomeBills_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the home and bills template guide.
+  /// Answer to the question "Will I get a reminder?" in the FAQs of the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, it comes on the morning of the day before a bill is due.'**
@@ -18355,7 +18355,7 @@ abstract class AppLocalizations {
   /// **'What is a top-up?'**
   String get planning_guideHomeBills_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the home and bills template guide.
+  /// Answer to the question "What is a top-up?" in the FAQs of the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'A top-up is for things you pay ahead, such as electricity or data, so it has no due date, and you swipe it left to top it up and then say how much and who paid.'**
@@ -18367,7 +18367,7 @@ abstract class AppLocalizations {
   /// **'Where can I keep the number for our landlord or a plumber?'**
   String get planning_guideHomeBills_faq6Q;
 
-  /// Answer to question 6 in the FAQs of the home and bills template guide.
+  /// Answer to the question "Where can I keep the number for our landlord or a plumber?" in the FAQs of the home and bills template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add them to Useful numbers in your home and bills plan, and you or your partner can then call or text them in one tap.'**
@@ -18397,43 +18397,43 @@ abstract class AppLocalizations {
   /// **'A blank page to write on, with room to add more when you need it.'**
   String get planning_guideNotes_note;
 
-  /// The "What it's for" text at the top of the notes template guide.
+  /// The "What it's for" text at the top of the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Notes is a blank page that you share, where you write what you want and add blocks when you need them.'**
   String get planning_guideNotes_about;
 
-  /// Step 1 of "How to use it" in the notes template guide.
+  /// Step 1 of "How to use it" in the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap + to start a new note.'**
   String get planning_guideNotes_step1;
 
-  /// Step 2 of "How to use it" in the notes template guide.
+  /// Step 2 of "How to use it" in the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Write straight into the page.'**
   String get planning_guideNotes_step2;
 
-  /// Step 3 of "How to use it" in the notes template guide.
+  /// Step 3 of "How to use it" in the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Home to add headings, colours and lists.'**
   String get planning_guideNotes_step3;
 
-  /// Step 4 of "How to use it" in the notes template guide.
+  /// Step 4 of "How to use it" in the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Insert to add a checklist, a table, a date or more, and it goes where your cursor is.'**
   String get planning_guideNotes_step4;
 
-  /// Tip 1 in the notes template guide.
+  /// Tip 1 in the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add blocks only when you need them, because a blank page is fine.'**
   String get planning_guideNotes_tip1;
 
-  /// Tip 2 in the notes template guide.
+  /// Tip 2 in the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Your partner can add to your notes too.'**
@@ -18445,7 +18445,7 @@ abstract class AppLocalizations {
   /// **'Can my partner change my note?'**
   String get planning_guideNotes_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the notes template guide.
+  /// Answer to the question "Can my partner change my note?" in the FAQs of the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, notes are shared, so your partner can add, change or delete things in it.'**
@@ -18457,7 +18457,7 @@ abstract class AppLocalizations {
   /// **'Can I add a checklist or a photo?'**
   String get planning_guideNotes_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the notes template guide.
+  /// Answer to the question "Can I add a checklist or a photo?" in the FAQs of the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Insert and then Checklist or Photos.'**
@@ -18469,7 +18469,7 @@ abstract class AppLocalizations {
   /// **'How many photos can one Photos block hold?'**
   String get planning_guideNotes_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the notes template guide.
+  /// Answer to the question "How many photos can one Photos block hold?" in the FAQs of the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'It can hold up to 10.'**
@@ -18481,7 +18481,7 @@ abstract class AppLocalizations {
   /// **'I deleted a note by mistake, can I get it back?'**
   String get planning_guideNotes_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the notes template guide.
+  /// Answer to the question "I deleted a note by mistake, can I get it back?" in the FAQs of the notes template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, tap Undo right after you swipe it away.'**
@@ -18511,49 +18511,49 @@ abstract class AppLocalizations {
   /// **'A short list of things to do this week.'**
   String get planning_guideTodos_note;
 
-  /// The "What it's for" text at the top of the todos template guide.
+  /// The "What it's for" text at the top of the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'To-dos is a short list of things to do, and its items also show in the To-dos list on the Planning page.'**
   String get planning_guideTodos_about;
 
-  /// Step 1 of "How to use it" in the todos template guide.
+  /// Step 1 of "How to use it" in the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a to-do list, it starts with 3 to 5 to-dos picked from your About us answers.'**
   String get planning_guideTodos_step1;
 
-  /// Step 2 of "How to use it" in the todos template guide.
+  /// Step 2 of "How to use it" in the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap an item to give it a due date or to say who is on it.'**
   String get planning_guideTodos_step2;
 
-  /// Step 3 of "How to use it" in the todos template guide.
+  /// Step 3 of "How to use it" in the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You can also give it a reminder or a repeat.'**
   String get planning_guideTodos_step3;
 
-  /// Step 4 of "How to use it" in the todos template guide.
+  /// Step 4 of "How to use it" in the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tick an item when it is done, and swipe it right to remove it.'**
   String get planning_guideTodos_step4;
 
-  /// Step 5 of "How to use it" in the todos template guide.
+  /// Step 5 of "How to use it" in the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'On the Planning page, tap See all on To-dos to see every to-do.'**
   String get planning_guideTodos_step5;
 
-  /// Tip 1 in the todos template guide.
+  /// Tip 1 in the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Say who is on an item, and then only that person gets its reminder.'**
   String get planning_guideTodos_tip1;
 
-  /// Tip 2 in the todos template guide.
+  /// Tip 2 in the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Remove the starter to-dos that do not fit you by swiping them right.'**
@@ -18565,7 +18565,7 @@ abstract class AppLocalizations {
   /// **'Where do I see all my to-dos?'**
   String get planning_guideTodos_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the todos template guide.
+  /// Answer to the question "Where do I see all my to-dos?" in the FAQs of the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'On the Planning page, tap See all on To-dos, which lists open items that have a due date or someone on them, and bills with a due date show there too.'**
@@ -18577,7 +18577,7 @@ abstract class AppLocalizations {
   /// **'Does an item in my to-do list need a date to show there?'**
   String get planning_guideTodos_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the todos template guide.
+  /// Answer to the question "Does an item in my to-do list need a date to show there?" in the FAQs of the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'No, every open item in a to-do list shows in the list.'**
@@ -18589,7 +18589,7 @@ abstract class AppLocalizations {
   /// **'When do reminders come?'**
   String get planning_guideTodos_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the todos template guide.
+  /// Answer to the question "When do reminders come?" in the FAQs of the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'They come on the morning a to-do is due, and the person on it gets one, but if nobody is on it, you and your partner each get one.'**
@@ -18601,7 +18601,7 @@ abstract class AppLocalizations {
   /// **'Will I be reminded again if it is overdue?'**
   String get planning_guideTodos_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the todos template guide.
+  /// Answer to the question "Will I be reminded again if it is overdue?" in the FAQs of the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Once, because an overdue to-do gets one more reminder within a week, and after that it is not reminded again.'**
@@ -18613,7 +18613,7 @@ abstract class AppLocalizations {
   /// **'What if nobody has taken an item?'**
   String get planning_guideTodos_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the todos template guide.
+  /// Answer to the question "What if nobody has taken an item?" in the FAQs of the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If it is due within a week, it shows under Needs you in the Calendar tab.'**
@@ -18625,7 +18625,7 @@ abstract class AppLocalizations {
   /// **'Can I turn reminders off?'**
   String get planning_guideTodos_faq6Q;
 
-  /// Answer to question 6 in the FAQs of the todos template guide.
+  /// Answer to the question "Can I turn reminders off?" in the FAQs of the todos template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, go to Settings, then Notifications, and turn off To-do reminders.'**
@@ -18655,55 +18655,55 @@ abstract class AppLocalizations {
   /// **'Plan a trip with its dates, places, costs and what to pack.'**
   String get planning_guideTrips_note;
 
-  /// The "What it's for" text at the top of the trips template guide.
+  /// The "What it's for" text at the top of the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Trips keeps everything for a trip in one plan, including the dates, the places, the costs and the packing list.'**
   String get planning_guideTrips_about;
 
-  /// Step 1 of "How to use it" in the trips template guide.
+  /// Step 1 of "How to use it" in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a trip plan, you are asked if you know your dates, and you can also say where you are going.'**
   String get planning_guideTrips_step1;
 
-  /// Step 2 of "How to use it" in the trips template guide.
+  /// Step 2 of "How to use it" in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Once you have created your trip plan, add photos to the Cover so they show at the top.'**
   String get planning_guideTrips_step2;
 
-  /// Step 3 of "How to use it" in the trips template guide.
+  /// Step 3 of "How to use it" in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If you do not have dates yet, tap Suggest dates in Pick dates, and then tap Works for me on the ones you can do.'**
   String get planning_guideTrips_step3;
 
-  /// Step 4 of "How to use it" in the trips template guide.
+  /// Step 4 of "How to use it" in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add what the trip costs to Expenses, which starts with Flights and Stay.'**
   String get planning_guideTrips_step4;
 
-  /// Step 5 of "How to use it" in the trips template guide.
+  /// Step 5 of "How to use it" in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Plan each day in the Itinerary, and tick off the Packing list before you go.'**
   String get planning_guideTrips_step5;
 
-  /// Tip 1 in the trips template guide.
+  /// Tip 1 in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Once your trip has its dates, the Itinerary shows each day of the trip.'**
   String get planning_guideTrips_tip1;
 
-  /// Tip 2 in the trips template guide.
+  /// Tip 2 in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Add to this day to add a plan to that day.'**
   String get planning_guideTrips_tip2;
 
-  /// Tip 3 in the trips template guide.
+  /// Tip 3 in the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add your hotel, your driver or your guide to Trip contacts, so you or your partner can call or text them from your trip plan in one tap.'**
@@ -18715,7 +18715,7 @@ abstract class AppLocalizations {
   /// **'What if I do not know the dates yet?'**
   String get planning_guideTrips_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the trips template guide.
+  /// Answer to the question "What if I do not know the dates yet?" in the FAQs of the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Not yet, and your trip plan keeps Pick dates so you can choose dates later.'**
@@ -18727,7 +18727,7 @@ abstract class AppLocalizations {
   /// **'Why is there no Pick dates?'**
   String get planning_guideTrips_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the trips template guide.
+  /// Answer to the question "Why is there no Pick dates?" in the FAQs of the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'You gave your dates when you created your trip plan, so they are in Dates and there is nothing to pick.'**
@@ -18739,7 +18739,7 @@ abstract class AppLocalizations {
   /// **'Can my partner pick dates too?'**
   String get planning_guideTrips_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the trips template guide.
+  /// Answer to the question "Can my partner pick dates too?" in the FAQs of the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, you each tap Works for me on the dates you can do, and when you both pick the same one, tap Lock it in and it becomes the date of your trip plan.'**
@@ -18751,7 +18751,7 @@ abstract class AppLocalizations {
   /// **'Does the itinerary group things by day?'**
   String get planning_guideTrips_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the trips template guide.
+  /// Answer to the question "Does the itinerary group things by day?" in the FAQs of the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, rows sit under their day and rows with no day sit at the end, and once your trip has its dates, empty days show too, for trips up to 31 days.'**
@@ -18763,7 +18763,7 @@ abstract class AppLocalizations {
   /// **'Does my trip show on the calendar and map?'**
   String get planning_guideTrips_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the trips template guide.
+  /// Answer to the question "Does my trip show on the calendar and map?" in the FAQs of the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Yes, the trip\'s dates show in the Calendar tab, and a trip with a Destination shows as a pin on the Map tab.'**
@@ -18775,7 +18775,7 @@ abstract class AppLocalizations {
   /// **'Do my photos keep their location?'**
   String get planning_guideTrips_faq6Q;
 
-  /// Answer to question 6 in the FAQs of the trips template guide.
+  /// Answer to the question "Do my photos keep their location?" in the FAQs of the trips template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'No, location details are taken out before photos are saved.'**
@@ -18805,49 +18805,49 @@ abstract class AppLocalizations {
   /// **'Share what you would love, so gifts are easy to choose.'**
   String get planning_guideWishlist_note;
 
-  /// The "What it's for" text at the top of the wishlist template guide.
+  /// The "What it's for" text at the top of the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Wishlist is a place for things you would love to have, and for gift ideas for your partner.'**
   String get planning_guideWishlist_about;
 
-  /// Step 1 of "How to use it" in the wishlist template guide.
+  /// Step 1 of "How to use it" in the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you create a wishlist, you are asked for your gift budget.'**
   String get planning_guideWishlist_step1;
 
-  /// Step 2 of "How to use it" in the wishlist template guide.
+  /// Step 2 of "How to use it" in the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap Add a wish and give it a name, and add a link, a price or notes if you like.'**
   String get planning_guideWishlist_step2;
 
-  /// Step 3 of "How to use it" in the wishlist template guide.
+  /// Step 3 of "How to use it" in the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'When you plan to buy one of your partner\'s wishes, tap I\'ll get this, and your partner will not see it.'**
   String get planning_guideWishlist_step3;
 
-  /// Step 4 of "How to use it" in the wishlist template guide.
+  /// Step 4 of "How to use it" in the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Keep gift ideas for your partner with Add an idea, which only you can see.'**
   String get planning_guideWishlist_step4;
 
-  /// Step 5 of "How to use it" in the wishlist template guide.
+  /// Step 5 of "How to use it" in the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'If you bought one of your own wishes, tap I got it.'**
   String get planning_guideWishlist_step5;
 
-  /// Tip 1 in the wishlist template guide.
+  /// Tip 1 in the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Add a link to a wish, and it can show a picture of the item.'**
   String get planning_guideWishlist_tip1;
 
-  /// Tip 2 in the wishlist template guide.
+  /// Tip 2 in the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Turn on Most wanted for the wishes you want most, and they show a star.'**
@@ -18859,7 +18859,7 @@ abstract class AppLocalizations {
   /// **'Will my partner know I am getting a gift?'**
   String get planning_guideWishlist_faq1Q;
 
-  /// Answer to question 1 in the FAQs of the wishlist template guide.
+  /// Answer to the question "Will my partner know I am getting a gift?" in the FAQs of the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'No, your partner does not see that anyone is getting it.'**
@@ -18871,7 +18871,7 @@ abstract class AppLocalizations {
   /// **'How does my partner find out I gave it?'**
   String get planning_guideWishlist_faq2Q;
 
-  /// Answer to question 2 in the FAQs of the wishlist template guide.
+  /// Answer to the question "How does my partner find out I gave it?" in the FAQs of the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Open the wish\'s menu and tap Mark as given, and your partner then sees it as Received.'**
@@ -18883,7 +18883,7 @@ abstract class AppLocalizations {
   /// **'What if my partner removes a wish I was getting?'**
   String get planning_guideWishlist_faq3Q;
 
-  /// Answer to question 3 in the FAQs of the wishlist template guide.
+  /// Answer to the question "What if my partner removes a wish I was getting?" in the FAQs of the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'It moves to your Ideas, and you also see a short note about it.'**
@@ -18895,7 +18895,7 @@ abstract class AppLocalizations {
   /// **'Can my partner see my Ideas?'**
   String get planning_guideWishlist_faq4Q;
 
-  /// Answer to question 4 in the FAQs of the wishlist template guide.
+  /// Answer to the question "Can my partner see my Ideas?" in the FAQs of the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'No, only you can see them.'**
@@ -18907,7 +18907,7 @@ abstract class AppLocalizations {
   /// **'I bought my own wish, what do I do?'**
   String get planning_guideWishlist_faq5Q;
 
-  /// Answer to question 5 in the FAQs of the wishlist template guide.
+  /// Answer to the question "I bought my own wish, what do I do?" in the FAQs of the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Tap I got it, and it moves to the bottom, marked Got it, so your partner sees you got it and nobody buys it twice, and if you change your mind, tap Not yet in the wish\'s menu.'**
@@ -18919,7 +18919,7 @@ abstract class AppLocalizations {
   /// **'What is Ours — to sort?'**
   String get planning_guideWishlist_faq6Q;
 
-  /// Answer to question 6 in the FAQs of the wishlist template guide.
+  /// Answer to the question "What is Ours — to sort?" in the FAQs of the wishlist template guide. Button and block names in it are the app's own labels: use the same words the app uses for them.
   ///
   /// In en, this message translates to:
   /// **'Wishes that belong to nobody yet sit there, and you can move each one to My wishes or to your partner\'s wishes.'**
@@ -19123,7 +19123,7 @@ abstract class AppLocalizations {
   /// **'Add to the goal'**
   String get planning_progressAddTitle;
 
-  /// Field label for an amount in the goal dialogs.
+  /// Label of the amount field in the goal Add and Deduct dialogs (money or a count, depending on the goal).
   ///
   /// In en, this message translates to:
   /// **'Amount'**
@@ -19249,13 +19249,13 @@ abstract class AppLocalizations {
   /// **'{count} of {per} this week'**
   String planning_progressThisWeekOf(int count, int per);
 
-  /// Text after the rolling count of times a habit was done this week.
+  /// Habit goal: words shown right after the big rolling count of times done (the number is a separate animated number before it), meaning times this week.
   ///
   /// In en, this message translates to:
   /// **'this week'**
   String get planning_progressThisWeekSuffix;
 
-  /// Text after the rolling count of habit times; per is the weekly target.
+  /// Habit goal: words shown right after the big rolling count of times done (the number is a separate animated number before it); per is the weekly target, e.g. "3 of 5 this week".
   ///
   /// In en, this message translates to:
   /// **'of {per} this week'**
@@ -19333,25 +19333,25 @@ abstract class AppLocalizations {
   /// **'Add steps to a checklist in this plan'**
   String get planning_progressAddStepsPrompt;
 
-  /// Summary of a steps goal.
+  /// Steps goal summary: how many steps of its checklist are ticked off out of all of them.
   ///
   /// In en, this message translates to:
   /// **'{done} of {total} done'**
   String planning_progressStepsDone(int done, int total);
 
-  /// Summary of a goal with no target; amount is how much has been added.
+  /// Goal block summary for a goal with no target: how much has been added so far; amount is money (GH₵350.00) or a count (12).
   ///
   /// In en, this message translates to:
   /// **'{amount} so far'**
   String planning_progressSoFar(String amount);
 
-  /// Text after the rolling amount of a goal with no target.
+  /// Goal block: words shown right after the big rolling amount of a goal with no target (the amount is a separate animated number before it), meaning the total so far.
   ///
   /// In en, this message translates to:
   /// **'so far'**
   String get planning_progressSoFarSuffix;
 
-  /// Summary of a goal with a target.
+  /// Goal block summary for a goal with a target: how much there is out of the target. Both are amounts, either money (GH₵350.00) or a count (12).
   ///
   /// In en, this message translates to:
   /// **'{current} of {target}'**
@@ -19705,11 +19705,11 @@ abstract class AppLocalizations {
   /// **'Totals are for all rows'**
   String get planning_tableTotalsForAllRows;
 
-  /// Prefix before the combined money amount of a planning table with several money columns; the amount follows directly.
+  /// Under a planning table with several money columns: the sum of all its money columns together. The amount rolls up as it animates.
   ///
   /// In en, this message translates to:
-  /// **'Total of all: '**
-  String get planning_tableTotalOfAll;
+  /// **'Total of all: {amount}'**
+  String planning_tableTotalOfAll(String amount);
 
   /// Button under a planning table that adds a row.
   ///
@@ -20107,7 +20107,7 @@ abstract class AppLocalizations {
   /// **'Not yet paid'**
   String get planning_spendUnpaid;
 
-  /// Planning budget pie chart: legend entry for amounts counted towards the total.
+  /// Planning spending pie chart legend: amounts counted from a table, shopping list or wishlist the budget counts, which are neither paid nor unpaid expenses.
   ///
   /// In en, this message translates to:
   /// **'Counted'**
@@ -20221,13 +20221,13 @@ abstract class AppLocalizations {
   /// **'Default text colour'**
   String get planning_ribbonTextColourDefault;
 
-  /// Planning text ribbon: tooltip of a highlight colour swatch.
+  /// Planning text ribbon: tooltip of a highlight colour swatch; color is a lower-case colour name such as yellow.
   ///
   /// In en, this message translates to:
   /// **'Highlight {color}'**
   String planning_ribbonHighlightToken(String color);
 
-  /// Planning text ribbon: tooltip of a text colour swatch.
+  /// Planning text ribbon: tooltip of a text colour swatch; color is a lower-case colour name such as blue.
   ///
   /// In en, this message translates to:
   /// **'Text {color}'**
@@ -20479,7 +20479,7 @@ abstract class AppLocalizations {
   /// **'Expenses'**
   String get planning_toolTrayExpenses;
 
-  /// Plan blocks: name of the Budget block, in the Insert tray and as its default heading.
+  /// Plan blocks: name of the Budget block, in the Insert tray, as its default heading, as its first tab (beside Breakdown) and as the screen reader name of its gauge.
   ///
   /// In en, this message translates to:
   /// **'Budget'**
@@ -21061,18 +21061,6 @@ abstract class AppLocalizations {
   /// **'Likes stay private until you both like one'**
   String get planning_entScrChoosingIdeasHint;
 
-  /// Default title written into a new pick list block when the couple is choosing names.
-  ///
-  /// In en, this message translates to:
-  /// **'Names we like'**
-  String get planning_entScrPickListNames;
-
-  /// Default title written into a new pick list block when the couple is choosing ideas.
-  ///
-  /// In en, this message translates to:
-  /// **'Ideas'**
-  String get planning_entScrPickListIdeas;
-
   /// Option when adding a goal: save money toward a target.
   ///
   /// In en, this message translates to:
@@ -21475,7 +21463,7 @@ abstract class AppLocalizations {
   /// **'From {from} on {fromDate} to {to} on {toDate}, target {target}'**
   String planning_historyFromToTarget(String from, String fromDate, String to, String toDate, String target);
 
-  /// Budget breakdown chart: name of a table row that has no text, by its position.
+  /// Budget breakdown chart: name of a slice for a table row that has no text, by its row number.
   ///
   /// In en, this message translates to:
   /// **'Row {number}'**
@@ -21912,6 +21900,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'your partner'**
   String get planning_itemDetailsYourPartner;
+
+  /// Item details sheet, Who's on it: the segment that assigns the item to the person using the app (beside the partner's name and the couple's name).
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get planning_itemDetailsWhoMe;
 
   /// Item details sheet (edit a to-do, list item or similar): button under Notes that deletes the item.
   ///
@@ -22921,55 +22915,55 @@ abstract class AppLocalizations {
   /// **'Every expense in this plan'**
   String get planning_budgetAllExpensesHint;
 
-  /// Budget block with no target, counting a shopping list: the estimated total.
+  /// Budget block with no target set, counting a shopping list: its estimated total; amount is a money amount and rolls up as it animates.
   ///
   /// In en, this message translates to:
   /// **'No budget set. Estimated total: {amount}'**
   String planning_budgetNoneEstimated(String amount);
 
-  /// Budget block with no target: the amount spent so far.
+  /// Budget block with no target set: the amount spent so far; amount is a money amount and rolls up as it animates.
   ///
   /// In en, this message translates to:
   /// **'No budget set. Spent so far: {amount}'**
   String planning_budgetNoneSpent(String amount);
 
-  /// Budget gauge headline when spending is above the target.
+  /// Budget gauge headline when spending is above the target: by how much; amount is a money amount and rolls up as it animates.
   ///
   /// In en, this message translates to:
   /// **'{amount} over budget'**
   String planning_budgetOver(String amount);
 
-  /// Budget gauge headline: what is left of the budget.
+  /// Budget gauge headline: how much of the budget is left; amount is a money amount and rolls up as it animates.
   ///
   /// In en, this message translates to:
   /// **'{amount} left'**
   String planning_budgetLeft(String amount);
 
-  /// Budget gauge caption: the budget target.
+  /// Budget gauge: small line under the headline amount, giving the budget target, e.g. "of GH₵500.00" (out of the target).
   ///
   /// In en, this message translates to:
   /// **'of {amount}'**
   String planning_budgetOf(String amount);
 
-  /// Budget block under the gauge: the estimated total of a shopping list.
+  /// Budget block, under the gauge: the estimated total of the shopping list the budget counts; amount is a money amount and rolls up as it animates.
   ///
   /// In en, this message translates to:
   /// **'{amount} estimated'**
   String planning_budgetEstimatedAmount(String amount);
 
-  /// Budget block under the gauge: the amount spent.
+  /// Budget block, under the gauge: the amount spent so far; amount is a money amount and rolls up as it animates.
   ///
   /// In en, this message translates to:
   /// **'{amount} spent'**
   String planning_budgetSpentAmount(String amount);
 
-  /// Budget block: estimated totals in other currencies, shown but not added to the budget.
+  /// Budget block: estimated totals in other currencies, shown but not added to the budget; amounts is a list of money amounts joined with " · ".
   ///
   /// In en, this message translates to:
   /// **'Also estimated {amounts} (not counted)'**
   String planning_budgetAlsoEstimated(String amounts);
 
-  /// Budget block: amounts spent in other currencies, shown but not added to the budget.
+  /// Budget block: amounts spent in other currencies, shown but not added to the budget; amounts is a list of money amounts joined with " · ".
   ///
   /// In en, this message translates to:
   /// **'Also spent {amounts} (not counted)'**
@@ -23005,7 +22999,7 @@ abstract class AppLocalizations {
   /// **'Only {currency} amounts will count. {left} won\'t.'**
   String planning_budgetOnlyCurrency(String currency, String left);
 
-  /// Joins two amounts in a list of amounts, used to build 'A and B and C'.
+  /// Set budget sheet: joins two money amounts (in other currencies) in the list of what will not count, used repeatedly to build "A and B and C".
   ///
   /// In en, this message translates to:
   /// **'{first} and {second}'**

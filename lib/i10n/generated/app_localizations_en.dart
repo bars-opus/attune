@@ -10533,7 +10533,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planning_tableTotalsForAllRows => 'Totals are for all rows';
 
   @override
-  String get planning_tableTotalOfAll => 'Total of all: ';
+  String planning_tableTotalOfAll(String amount) {
+    return 'Total of all: $amount';
+  }
 
   @override
   String get planning_tableAddRow => 'Add row';
@@ -11295,12 +11297,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planning_entScrChoosingIdeasHint => 'Likes stay private until you both like one';
 
   @override
-  String get planning_entScrPickListNames => 'Names we like';
-
-  @override
-  String get planning_entScrPickListIdeas => 'Ideas';
-
-  @override
   String get planning_entScrGoalMoney => 'Saving money';
 
   @override
@@ -11835,6 +11831,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planning_itemDetailsYourPartner => 'your partner';
+
+  @override
+  String get planning_itemDetailsWhoMe => 'Me';
 
   @override
   String get planning_itemDetailsDelete => 'Delete';
