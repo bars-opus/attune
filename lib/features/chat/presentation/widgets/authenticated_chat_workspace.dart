@@ -3,6 +3,7 @@ import 'package:attune/features/chat/presentation/screens/chat_couples_locked_sc
 import 'package:attune/features/chat/presentation/screens/chat_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class AuthenticatedChatWorkspace extends ConsumerWidget {
   const AuthenticatedChatWorkspace({
@@ -25,7 +26,7 @@ class AuthenticatedChatWorkspace extends ConsumerWidget {
     final userId = ref.watch(currentUserProvider)?.id ?? '';
 
     if (userId.isEmpty) {
-      return const Center(child: Text('Sign in to access chat.'));
+      return Center(child: Text(AppLocalizations.of(context)!.chat_signInToAccess));
     }
 
     if (!isCouples) {

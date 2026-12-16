@@ -19,24 +19,24 @@ Future<void> showChatSeasonsSheet(BuildContext context) =>
     );
 
 extension on ChatSeason {
-  String get label => switch (this) {
-    ChatSeason.newYear => 'New Year',
-    ChatSeason.valentines => "Valentine's Day",
-    ChatSeason.christmas => 'Christmas',
-    ChatSeason.easter => 'Easter',
-    ChatSeason.ramadan => 'Ramadan',
-    ChatSeason.eidAlFitr => 'Eid al-Fitr',
-    ChatSeason.eidAlAdha => 'Eid al-Adha',
+  String label(AppLocalizations l) => switch (this) {
+    ChatSeason.newYear => l.chat_seasonNewYear,
+    ChatSeason.valentines => l.chat_seasonValentines,
+    ChatSeason.christmas => l.chat_seasonChristmas,
+    ChatSeason.easter => l.chat_seasonEaster,
+    ChatSeason.ramadan => l.chat_seasonRamadan,
+    ChatSeason.eidAlFitr => l.chat_seasonEidAlFitr,
+    ChatSeason.eidAlAdha => l.chat_seasonEidAlAdha,
   };
 
-  String get when => switch (this) {
-    ChatSeason.newYear => '31 December to 2 January',
-    ChatSeason.valentines => '14 February',
-    ChatSeason.christmas => '24 to 26 December',
-    ChatSeason.easter => 'Good Friday to Easter Monday',
-    ChatSeason.ramadan => 'The whole month',
-    ChatSeason.eidAlFitr => 'The 3 days after Ramadan',
-    ChatSeason.eidAlAdha => 'The 4 days of Eid',
+  String when(AppLocalizations l) => switch (this) {
+    ChatSeason.newYear => l.chat_seasonNewYearWhen,
+    ChatSeason.valentines => l.chat_seasonValentinesWhen,
+    ChatSeason.christmas => l.chat_seasonChristmasWhen,
+    ChatSeason.easter => l.chat_seasonEasterWhen,
+    ChatSeason.ramadan => l.chat_seasonRamadanWhen,
+    ChatSeason.eidAlFitr => l.chat_seasonEidAlFitrWhen,
+    ChatSeason.eidAlAdha => l.chat_seasonEidAlAdhaWhen,
   };
 
   IconData get icon => switch (this) {
@@ -74,9 +74,7 @@ class ChatSeasonsSheet extends ConsumerWidget {
                 vertical: Spacing.sm,
               ),
               child: Text(
-                'Using your photo. On the day the garland, greeting and '
-                'moment still come; the day\'s pattern shows when you turn '
-                'on Show pattern for your photo.',
+                AppLocalizations.of(context)!.chat_seasonsPhotoNote,
                 key: const ValueKey('chat_seasons_photo_note'),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -91,9 +89,9 @@ class ChatSeasonsSheet extends ConsumerWidget {
               child: Column(
                 children: [
                   InfoRowWidget(
-                    title: 'Anniversary and milestones',
+                    title: AppLocalizations.of(context)!.chat_seasonsAnniversary,
                     subtitle:
-                        'Your anniversary, birthdays you saved, day 90, 6 months, day 500, then every 1,000 days',
+                        AppLocalizations.of(context)!.chat_seasonsAnniversarySubtitle,
                     icon: Icons.favorite_rounded,
                     iconColor: Colors.grey,
                     isToggleItem: true,
@@ -108,10 +106,25 @@ class ChatSeasonsSheet extends ConsumerWidget {
                       child: Wrap(
                         spacing: Spacing.md,
                         children: [
-                          for (final (key, label, pattern, greeting) in const [
-                            ('anniversary', 'Preview anniversary', ChatPatternKey.anniversary, 'Happy anniversary 💛'),
-                            ('milestone', 'Preview milestone', ChatPatternKey.milestone, 'Day 1,000 together 💛'),
-                            ('birthday', 'Preview birthday', ChatPatternKey.birthday, "Ama's birthday 🎂"),
+                          for (final (key, label, pattern, greeting) in [
+                            (
+                              'anniversary',
+                              AppLocalizations.of(context)!.chat_previewAnniversary,
+                              ChatPatternKey.anniversary,
+                              AppLocalizations.of(context)!.chat_previewAnniversaryGreeting,
+                            ),
+                            (
+                              'milestone',
+                              AppLocalizations.of(context)!.chat_previewMilestone,
+                              ChatPatternKey.milestone,
+                              AppLocalizations.of(context)!.chat_previewMilestoneGreeting,
+                            ),
+                            (
+                              'birthday',
+                              AppLocalizations.of(context)!.chat_previewBirthday,
+                              ChatPatternKey.birthday,
+                              AppLocalizations.of(context)!.chat_previewBirthdayGreeting,
+                            ),
                           ])
                             IntrinsicWidth(
                               child: AppButton(
@@ -137,8 +150,8 @@ class ChatSeasonsSheet extends ConsumerWidget {
                   ),
                   for (final (i, season) in seasons.indexed)
                     InfoRowWidget(
-                      title: season.label,
-                      subtitle: season.when,
+                      title: season.label(AppLocalizations.of(context)!),
+                      subtitle: season.when(AppLocalizations.of(context)!),
                       icon: season.icon,
                       iconColor: Colors.grey,
                       isToggleItem: true,
@@ -157,7 +170,7 @@ class ChatSeasonsSheet extends ConsumerWidget {
                         child: IntrinsicWidth(
                           child: AppButton(
                           key: ValueKey('chat_season_preview_${season.name}'),
-                          label: 'Preview',
+                          label: AppLocalizations.of(context)!.chat_preview,
                           variant: ButtonVariant.text,
                           padding: EdgeInsets.zero,
                           onPressed:
@@ -182,9 +195,7 @@ class ChatSeasonsSheet extends ConsumerWidget {
               vertical: Spacing.sm,
             ),
             child: Text(
-              'Only you see your choices. They stay on this phone. Ramadan '
-              'and Eid follow the Umm al-Qura calendar, so they may be a day '
-              'off from your local moon sighting.',
+              AppLocalizations.of(context)!.chat_seasonsFooter,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),

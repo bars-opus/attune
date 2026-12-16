@@ -51,6 +51,7 @@ import 'package:attune/features/games/presentation/widgets/game_trail_line.dart'
 import 'package:attune/features/ai_assistant/presentation/widgets/attune_assist_bubble.dart';
 import 'package:attune/features/chat/utils/chat_log.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/plus_mark.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A local media path only if the file is still there.
 ///
@@ -1634,7 +1635,7 @@ class _BubbleBody extends StatelessWidget {
       // 2026-12-11), the way a Planning push does.
       return Semantics(
         button: true,
-        hint: 'Opens the plan',
+        hint: AppLocalizations.of(context)!.chat_planOpensHint,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap:

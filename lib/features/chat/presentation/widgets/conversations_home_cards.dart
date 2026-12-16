@@ -46,8 +46,8 @@ class _JarRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return InfoRowWidget(
-      title: 'Your appreciation jar',
-      subtitle: 'The notes you kept',
+      title: AppLocalizations.of(context)!.chat_jarTitle,
+      subtitle: AppLocalizations.of(context)!.chat_jarSubtitle,
       icon: Icons.inventory_2_outlined,
       iconColor: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
       subTitleMaxLines: 1,
@@ -103,7 +103,7 @@ class _ReflectionRow extends ConsumerWidget {
     return InfoRowWidget(
       title: journalRowTitle(latest),
       subtitle: MyDateFormat.join([
-        'Reflection journal',
+        AppLocalizations.of(context)!.chat_journalSubtitle,
         if (latest != null) MyDateFormat.toDate(latest.updatedAt),
       ]),
       icon: Icons.edit,
@@ -148,7 +148,7 @@ class _CouplesJournalRow extends ConsumerWidget {
                 ?.any((c) => c.hasNew && !c.hidden) ??
             false);
     return InfoRowWidget(
-      title: latest?.entry.title ?? 'Start planning together',
+      title: latest?.entry.title ?? AppLocalizations.of(context)!.chat_planningStart,
       subtitle: MyDateFormat.join([
         journal,
         if (latest != null) latest.categoryName,
@@ -294,9 +294,9 @@ class TogetherCard extends ConsumerWidget {
                               button: askSince || since != null,
                               hint:
                                   askSince
-                                      ? 'Add when you got together'
+                                      ? AppLocalizations.of(context)!.chat_togetherAddHint
                                       : since != null
-                                      ? 'Your time together'
+                                      ? AppLocalizations.of(context)!.chat_togetherOpenHint
                                       : null,
                               child: GestureDetector(
                                 behavior: HitTestBehavior.opaque,
@@ -323,8 +323,8 @@ class TogetherCard extends ConsumerWidget {
                                 child: AppDaysCount(
                                   key: const ValueKey('days-together'),
                                   count: days,
-                                  top: 'days',
-                                  bottom: 'together',
+                                  top: AppLocalizations.of(context)!.chat_daysTop,
+                                  bottom: AppLocalizations.of(context)!.chat_daysBottom,
                                 ),
                               ),
                             ),
@@ -333,7 +333,7 @@ class TogetherCard extends ConsumerWidget {
                 // More than the card lists: See all (owner 2026-12-12).
                 TextButton(
                   onPressed: () => context.pushNamed('together'),
-                  child: Text(more ? 'See all' : 'Calendar'),
+                  child: Text(more ? AppLocalizations.of(context)!.chat_seeAll : AppLocalizations.of(context)!.chat_calendar),
                 ),
               ],
             ),

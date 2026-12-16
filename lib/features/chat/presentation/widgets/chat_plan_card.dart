@@ -4,6 +4,7 @@ import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/planning/presentation/planning_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A plan shared in the chat (owner 2026-12-11): its category's icon on
 /// the category colour, the plan's title and its category. The title comes
@@ -33,7 +34,7 @@ class ChatPlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final card = message.planCard ?? const <String, dynamic>{};
     final entryId = message.planningEntryId;
-    final title = message.planTitle ?? 'Plan';
+    final title = message.planTitle ?? AppLocalizations.of(context)!.chat_plan;
     // Blank reads as missing: a plan sent from its own menu before the
     // category list has loaded draws the plain card until the server's
     // row lands.
@@ -48,8 +49,8 @@ class ChatPlanCard extends StatelessWidget {
     final removed = entryId == null && !message.isSending;
     final subtitle =
         removed
-            ? 'This plan was removed'
-            : (category == null ? 'Plan' : 'Plan in $category');
+            ? AppLocalizations.of(context)!.chat_planRemoved
+            : (category == null ? AppLocalizations.of(context)!.chat_plan : AppLocalizations.of(context)!.chat_planIn(category));
     final theme = Theme.of(context);
 
     // Fills the width it is given (the bubble's, the caption sheet's), so
@@ -150,7 +151,7 @@ class ChatPlanCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: '$title. $subtitle',
-      hint: 'Opens the plan',
+      hint: AppLocalizations.of(context)!.chat_planOpensHint,
       excludeSemantics: true,
       child: GestureDetector(
         key: ValueKey('chat-plan-${message.clientMessageId}'),

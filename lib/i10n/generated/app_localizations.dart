@@ -13032,6 +13032,840 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date} at {time}'**
   String chat_infoDateAtTime(String date, String time);
+
+  /// Chat workspace: shown when nobody is signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to access chat.'**
+  String get chat_signInToAccess;
+
+  /// Chat background sheet: title of the pattern choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune pattern'**
+  String get chat_backgroundPattern;
+
+  /// Chat background sheet: subtitle of the pattern choice.
+  ///
+  /// In en, this message translates to:
+  /// **'With day patterns on special days'**
+  String get chat_backgroundPatternSubtitle;
+
+  /// Chat background sheet: title of the plain choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get chat_backgroundPlain;
+
+  /// Chat background sheet: subtitle of the plain choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Just the background colour'**
+  String get chat_backgroundPlainSubtitle;
+
+  /// Chat background sheet: title of the photo choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get chat_backgroundPhoto;
+
+  /// Chat background sheet: subtitle of the photo choice when a photo is in use. Privacy line: the photo never leaves the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'In use. It stays on this phone.'**
+  String get chat_backgroundPhotoInUse;
+
+  /// Chat background sheet: subtitle of the photo choice when no photo is chosen yet. Privacy line.
+  ///
+  /// In en, this message translates to:
+  /// **'From your photos. It stays on this phone.'**
+  String get chat_backgroundPhotoPick;
+
+  /// Chat background sheet: privacy note.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your background. Your partner keeps their own.'**
+  String get chat_backgroundPrivate;
+
+  /// Sample message bubble in the background and day previews.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner at ours tonight?'**
+  String get chat_sampleDinner;
+
+  /// Sample reply bubble in the background preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes! I’ll bring dessert'**
+  String get chat_sampleDessert;
+
+  /// Photo background preview: heading and slider label for how much the photo is dimmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dim'**
+  String get chat_backgroundDim;
+
+  /// Screen-reader value of a slider.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} percent'**
+  String chat_percent(int value);
+
+  /// Photo background preview: switch that shows the pattern over the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Show pattern'**
+  String get chat_backgroundShowPattern;
+
+  /// Photo background preview: subtitle of the Show pattern switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Over your photo; set how strong below'**
+  String get chat_backgroundShowPatternSubtitle;
+
+  /// Photo background preview: heading and slider label for the pattern strength.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern opacity'**
+  String get chat_backgroundPatternOpacity;
+
+  /// Photo background preview: screen-reader value of the pattern strength slider.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern opacity {value} percent'**
+  String chat_backgroundPatternOpacityValue(int value);
+
+  /// Photo background preview: button that picks a different photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another photo'**
+  String get chat_backgroundChooseAnother;
+
+  /// Day preview: the sample birthday greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday'**
+  String get chat_happyBirthday;
+
+  /// Day preview: sample message that starts with the day's greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, my love'**
+  String chat_sampleGreeting(String greeting);
+
+  /// Day preview: sample reply bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'And to you! Dinner at ours tonight?'**
+  String get chat_sampleGreetingReply;
+
+  /// Day preview: caption under the garland.
+  ///
+  /// In en, this message translates to:
+  /// **'On Conversations and in your chat'**
+  String get chat_dayGarlandCaption;
+
+  /// Day preview: button that replays the day's animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the moment'**
+  String get chat_dayPlay;
+
+  /// Day preview: sample header name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get chat_yourPartner;
+
+  /// Day preview: note when the day is switched off in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this on to see it in your chat on the day.'**
+  String get chat_dayNoteOff;
+
+  /// Day preview: note when the phone's Increase Contrast setting is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase Contrast is on, so your chat stays plain. The garland, greeting and moment still come on the day.'**
+  String get chat_dayNoteContrast;
+
+  /// Day preview: note when a photo background hides the pattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo stays. The garland, greeting and moment still come on the day; turn on Show pattern for your photo to see the pattern too.'**
+  String get chat_dayNotePhoto;
+
+  /// Day preview: note when the plain background is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat stays Plain. The garland, greeting and moment still come on the day; choose the Attune pattern to see the pattern too.'**
+  String get chat_dayNotePlain;
+
+  /// Hint of the message box.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chat_messageHint;
+
+  /// Screen-reader label of a picture or video tile that failed to load; tapping retries.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to retry'**
+  String get chat_tapToRetry;
+
+  /// Empty chat: headline when the partner's name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hello'**
+  String get chat_sayHello;
+
+  /// Empty chat: first line of the headline; the partner's name follows on the next line.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hello to'**
+  String get chat_sayHelloTo;
+
+  /// Empty chat: screen-reader label of the headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hello to {name}'**
+  String chat_sayHelloToName(String name);
+
+  /// Empty chat: hint above the cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever you are ready, here are a few things you can do in this chat.'**
+  String get chat_emptyHint;
+
+  /// Contact card in chat: shown when the contact was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This contact is no longer available'**
+  String get chat_contactGone;
+
+  /// Contact card in chat: name used when the card has none, and attach menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get chat_contact;
+
+  /// Contact card in chat: start of the screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact card for {name}'**
+  String chat_contactCardLabel(String name);
+
+  /// Contact card in chat: screen-reader hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows ways to reach them'**
+  String get chat_contactCardHint;
+
+  /// File card in chat: screen-reader hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the file'**
+  String get chat_fileOpensHint;
+
+  /// File card in chat: snackbar when the download fails.
+  ///
+  /// In en, this message translates to:
+  /// **'That file could not be downloaded. Check your connection.'**
+  String get chat_fileDownloadFailed;
+
+  /// File card in chat: snackbar when the file is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is no longer available.'**
+  String get chat_fileGone;
+
+  /// Screen-reader label of the button that cancels an upload in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sending'**
+  String get chat_stopSending;
+
+  /// Day greeting chip: screen-reader hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your time together'**
+  String get chat_greetingOpensTogether;
+
+  /// Plan card in chat: subtitle when the plan was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan was removed'**
+  String get chat_planRemoved;
+
+  /// Plan card in chat: subtitle that names the plan's category.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan in {category}'**
+  String chat_planIn(String category);
+
+  /// Plan card in chat: subtitle when the plan has no category.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get chat_plan;
+
+  /// Plan card in chat: screen-reader hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the plan'**
+  String get chat_planOpensHint;
+
+  /// Quick actions menu: tooltip of the close button.
+  ///
+  /// In en, this message translates to:
+  /// **'Close quick actions'**
+  String get chat_quickActionsClose;
+
+  /// Chat details: subtitle of the About us row.
+  ///
+  /// In en, this message translates to:
+  /// **'About your relationship'**
+  String get chat_detailsAboutSubtitle;
+
+  /// Chat details: title of the switch that shares your neighbourhood.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get chat_detailsShareLocation;
+
+  /// Chat details: subtitle of the location sharing switch. Privacy line.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares your neighbourhood, never your address.'**
+  String get chat_detailsShareLocationSubtitle;
+
+  /// Chat details: snackbar when changing location sharing failed. Privacy line.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update location sharing. Try again.'**
+  String get chat_detailsShareLocationFailed;
+
+  /// Chat details: title of the row that ends the relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'End relationship'**
+  String get chat_detailsEnd;
+
+  /// Chat details: subtitle of the End relationship row. Deletion line, copied as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat stays readable for 30 days, then closes'**
+  String get chat_detailsEndSubtitle;
+
+  /// Chat details: title of the message search row.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get chat_detailsSearch;
+
+  /// Chat details: subtitle of the message search row.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for a message in this chat'**
+  String get chat_detailsSearchSubtitle;
+
+  /// Chat details: title of the media row.
+  ///
+  /// In en, this message translates to:
+  /// **'Media, docs and links'**
+  String get chat_detailsMedia;
+
+  /// Chat details: subtitle of the media row.
+  ///
+  /// In en, this message translates to:
+  /// **'Media exchanged in this chat'**
+  String get chat_detailsMediaSubtitle;
+
+  /// Chat details: subtitle of the starred messages row.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages you\'ve starred, just for you'**
+  String get chat_detailsStarredSubtitle;
+
+  /// Chat details: title of the export row.
+  ///
+  /// In en, this message translates to:
+  /// **'Export chat history'**
+  String get chat_detailsExport;
+
+  /// Chat details: subtitle of the export row.
+  ///
+  /// In en, this message translates to:
+  /// **'Export read-only chat from Attune'**
+  String get chat_detailsExportSubtitle;
+
+  /// Chat details: snackbar when chat import is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot import chats right now.'**
+  String get chat_detailsImportOff;
+
+  /// Chat details: subtitle of the import row.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in a previous conversation from other platforms like WhatsApp'**
+  String get chat_detailsImportSubtitle;
+
+  /// Chat details: title of the background row.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat background'**
+  String get chat_detailsBackground;
+
+  /// Chat details: title of the seasonal patterns row.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal patterns'**
+  String get chat_detailsSeasons;
+
+  /// Chat details: subtitle of the seasonal patterns row.
+  ///
+  /// In en, this message translates to:
+  /// **'Your anniversary, and the seasons you celebrate'**
+  String get chat_detailsSeasonsSubtitle;
+
+  /// Chat details: subtitle of the previous relationships row.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only chat history from past relationships'**
+  String get chat_detailsPreviousSubtitle;
+
+  /// Chat details: title of the switch that lets your partner replay your streaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow streak replays'**
+  String get chat_detailsReplays;
+
+  /// Chat details: subtitle of the streak replays switch.
+  ///
+  /// In en, this message translates to:
+  /// **'They can rewatch your streaks up to 3 times instead of once'**
+  String get chat_detailsReplaysSubtitle;
+
+  /// Attach menu: gallery entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos & videos'**
+  String get chat_attachPhotosVideos;
+
+  /// Attach menu entry and camera button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get chat_attachCamera;
+
+  /// Attach menu: shares a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get chat_attachPlans;
+
+  /// Attach menu: shares a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get chat_attachLocation;
+
+  /// Snackbar when the microphone is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune needs microphone access to send voice messages'**
+  String get chat_micAccessNeeded;
+
+  /// Snackbar when a voice message recording fails to start.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start recording. Please try again.'**
+  String get chat_recordStartFailed;
+
+  /// Snackbar when a voice message can't be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'That recording could not be sent. Please try again.'**
+  String get chat_recordSendFailed;
+
+  /// Screen-reader label of the microphone button.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to record a voice message'**
+  String get chat_recordHold;
+
+  /// Tooltip of the Attune button while in an Attune conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Attune'**
+  String get chat_leaveAttune;
+
+  /// Tooltip of the translator button.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me say this'**
+  String get chat_helpMeSay;
+
+  /// Tooltip of the games button.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get chat_games;
+
+  /// Tooltip of the attach button.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get chat_attachments;
+
+  /// Tooltip of the send button when a game is staged.
+  ///
+  /// In en, this message translates to:
+  /// **'Send game invitation'**
+  String get chat_sendGameInvite;
+
+  /// Tooltip of the send button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get chat_sendMessage;
+
+  /// Conversations: title of the appreciation jar row.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appreciation jar'**
+  String get chat_jarTitle;
+
+  /// Conversations: subtitle of the appreciation jar row.
+  ///
+  /// In en, this message translates to:
+  /// **'The notes you kept'**
+  String get chat_jarSubtitle;
+
+  /// Conversations: label of the reflection journal row.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection journal'**
+  String get chat_journalSubtitle;
+
+  /// Conversations: planning row title when nothing has been planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Start planning together'**
+  String get chat_planningStart;
+
+  /// Conversations: screen-reader hint of the days-together count when no date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Add when you got together'**
+  String get chat_togetherAddHint;
+
+  /// Conversations: screen-reader hint of the days-together count.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time together'**
+  String get chat_togetherOpenHint;
+
+  /// Conversations: top word on the days-together count.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get chat_daysTop;
+
+  /// Conversations: bottom word on the days-together count.
+  ///
+  /// In en, this message translates to:
+  /// **'together'**
+  String get chat_daysBottom;
+
+  /// Conversations: button that opens Together when more is listed.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get chat_seeAll;
+
+  /// Conversations: button that opens Together.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get chat_calendar;
+
+  /// Screen-reader label while the chat loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading chat'**
+  String get chat_loading;
+
+  /// Snackbar when a tapped link can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that link.'**
+  String get chat_linkOpenFailed;
+
+  /// Message menu: header time of a message sent today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today at {time}'**
+  String chat_todayAtTime(String time);
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get chat_reply;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get chat_copy;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get chat_copyLink;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstar'**
+  String get chat_unstar;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get chat_star;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get chat_unpin;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get chat_pin;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get chat_info;
+
+  /// Message menu entry for a kept note.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from my jar'**
+  String get chat_jarRemove;
+
+  /// Message menu entry for an I noticed note.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my jar'**
+  String get chat_jarSave;
+
+  /// Message menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get chat_edit;
+
+  /// Chat import screen: the dates of the first and last message in the chosen export.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String chat_importDateRange(String from, String to);
+
+  /// Chat: screen-reader name of a group of photos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Photo} other{{count} Photos}}'**
+  String chat_photoCount(int count);
+
+  /// Chat: screen-reader name of a group with photos and videos.
+  ///
+  /// In en, this message translates to:
+  /// **'{photos, plural, =1{1 Photo} other{{photos} Photos}} · {videos, plural, =1{1 Video} other{{videos} Videos}}'**
+  String chat_mediaPhotosAndVideos(int photos, int videos);
+
+  /// Chat: screen-reader label of a stack of photos or videos.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}. Item {index} of {total}. Swipe horizontally to browse. Double tap to open.'**
+  String chat_mediaGroupLabel(String summary, int index, int total);
+
+  /// Chat: day separator for today's messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chat_dateToday;
+
+  /// Chat: day separator for yesterday's messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chat_dateYesterday;
+
+  /// Seasonal patterns: season name.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year'**
+  String get chat_seasonNewYear;
+
+  /// Seasonal patterns: season name.
+  ///
+  /// In en, this message translates to:
+  /// **'Valentine\'s Day'**
+  String get chat_seasonValentines;
+
+  /// Seasonal patterns: season name.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get chat_seasonChristmas;
+
+  /// Seasonal patterns: season name.
+  ///
+  /// In en, this message translates to:
+  /// **'Easter'**
+  String get chat_seasonEaster;
+
+  /// Seasonal patterns: season name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get chat_seasonRamadan;
+
+  /// Seasonal patterns: season name.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get chat_seasonEidAlFitr;
+
+  /// Seasonal patterns: season name.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get chat_seasonEidAlAdha;
+
+  /// Seasonal patterns: the days the season covers.
+  ///
+  /// In en, this message translates to:
+  /// **'31 December to 2 January'**
+  String get chat_seasonNewYearWhen;
+
+  /// Seasonal patterns: the days the season covers.
+  ///
+  /// In en, this message translates to:
+  /// **'14 February'**
+  String get chat_seasonValentinesWhen;
+
+  /// Seasonal patterns: the days the season covers.
+  ///
+  /// In en, this message translates to:
+  /// **'24 to 26 December'**
+  String get chat_seasonChristmasWhen;
+
+  /// Seasonal patterns: the days the season covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Friday to Easter Monday'**
+  String get chat_seasonEasterWhen;
+
+  /// Seasonal patterns: the days the season covers.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole month'**
+  String get chat_seasonRamadanWhen;
+
+  /// Seasonal patterns: the days the season covers.
+  ///
+  /// In en, this message translates to:
+  /// **'The 3 days after Ramadan'**
+  String get chat_seasonEidAlFitrWhen;
+
+  /// Seasonal patterns: the days the season covers.
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 days of Eid'**
+  String get chat_seasonEidAlAdhaWhen;
+
+  /// Seasonal patterns sheet: note shown when a photo background hides the pattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Using your photo. On the day the garland, greeting and moment still come; the day\'s pattern shows when you turn on Show pattern for your photo.'**
+  String get chat_seasonsPhotoNote;
+
+  /// Seasonal patterns sheet: privacy and calendar note.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your choices. They stay on this phone. Ramadan and Eid follow the Umm al-Qura calendar, so they may be a day off from your local moon sighting.'**
+  String get chat_seasonsFooter;
+
+  /// Seasonal patterns sheet: button that previews the anniversary look.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview anniversary'**
+  String get chat_previewAnniversary;
+
+  /// Seasonal patterns preview: the sample anniversary greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy anniversary 💛'**
+  String get chat_previewAnniversaryGreeting;
+
+  /// Seasonal patterns sheet: button that previews the milestone look.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview milestone'**
+  String get chat_previewMilestone;
+
+  /// Seasonal patterns preview: the sample milestone greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1,000 together 💛'**
+  String get chat_previewMilestoneGreeting;
+
+  /// Seasonal patterns sheet: button that previews the birthday look.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview birthday'**
+  String get chat_previewBirthday;
+
+  /// Seasonal patterns preview: the sample birthday greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Ama\'s birthday 🎂'**
+  String get chat_previewBirthdayGreeting;
+
+  /// Seasonal patterns sheet: title of the personal days switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary and milestones'**
+  String get chat_seasonsAnniversary;
+
+  /// Seasonal patterns sheet: subtitle of the personal days switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Your anniversary, birthdays you saved, day 90, 6 months, day 500, then every 1,000 days'**
+  String get chat_seasonsAnniversarySubtitle;
+
+  /// Seasonal patterns sheet: button that previews a season.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get chat_preview;
+
+  /// Chat: screen-reader name of a group of videos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Video} other{{count} Videos}}'**
+  String chat_videoCount(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

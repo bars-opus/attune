@@ -2,6 +2,7 @@ import 'package:attune/core/widgets/feedback/export_extensions.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// One web link found inside a message body.
 class DetectedLink {
@@ -109,7 +110,7 @@ Future<void> openMessageLink(
     ok = false;
   }
   if (!ok && context.mounted) {
-    context.showErrorSnackbar("Couldn't open that link.");
+    context.showErrorSnackbar(AppLocalizations.of(context)!.chat_linkOpenFailed);
   }
 }
 

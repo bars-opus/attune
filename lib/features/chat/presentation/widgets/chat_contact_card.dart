@@ -3,6 +3,7 @@ import 'package:attune/core/contacts/contact_avatar.dart';
 import 'package:attune/core/contacts/contact_card.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A contact shared in the chat (Contacts phase 1, 2026-12-11): initials,
 /// the name, what they do and their first number (or email). Tap to call,
@@ -27,12 +28,12 @@ class ChatContactCard extends StatelessWidget {
         card?.name.trim().isNotEmpty == true
             ? card!.name.trim()
             : (message.content.trim().isEmpty
-                ? 'Contact'
+                ? AppLocalizations.of(context)!.chat_contact
                 : message.content.trim());
     final missing = card == null;
     final reach = card?.firstPhone ?? card?.firstEmail;
     final lines = <String>[
-      if (missing) 'This contact is no longer available',
+      if (missing) AppLocalizations.of(context)!.chat_contactGone,
       if (card?.displayRole != null) card!.displayRole!,
       if (reach != null) reach,
     ];
@@ -87,14 +88,14 @@ class ChatContactCard extends StatelessWidget {
       ),
     );
 
-    final label = ['Contact card for $name', ...lines].join('. ');
+    final label = [AppLocalizations.of(context)!.chat_contactCardLabel(name), ...lines].join('. ');
     if (missing) {
       return Semantics(label: label, excludeSemantics: true, child: body);
     }
     return Semantics(
       button: true,
       label: label,
-      hint: 'Shows ways to reach them',
+      hint: AppLocalizations.of(context)!.chat_contactCardHint,
       excludeSemantics: true,
       child: GestureDetector(
         key: ValueKey('chat-contact-${message.clientMessageId}'),

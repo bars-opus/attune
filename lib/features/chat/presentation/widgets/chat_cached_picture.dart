@@ -7,6 +7,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A chat picture (a photo, or a video's poster) drawn from this phone
 /// first (owner 2026-12-12).
@@ -33,7 +34,7 @@ class ChatCachedPicture extends ConsumerStatefulWidget {
     this.decodeHeight,
     this.fit = BoxFit.cover,
     this.retryOnTap = true,
-    this.retryLabel = "Photo didn't load. Tap to retry",
+    this.retryLabel,
     this.fadeIn = const Duration(milliseconds: 150),
   });
 
@@ -51,7 +52,7 @@ class ChatCachedPicture extends ConsumerStatefulWidget {
   final int? decodeHeight;
   final BoxFit fit;
   final bool retryOnTap;
-  final String retryLabel;
+  final String? retryLabel;
   final Duration fadeIn;
 
   @override
@@ -236,7 +237,8 @@ class _ChatCachedPictureState extends ConsumerState<ChatCachedPicture> {
       loading: widget.placeholder,
       error: widget.error,
       retryOnTap: widget.retryOnTap,
-      retryLabel: widget.retryLabel,
+      retryLabel:
+          widget.retryLabel ?? AppLocalizations.of(context)!.chat_photoRetry,
       builder:
           (context, url) => CachedNetworkImage(
             imageUrl: url,

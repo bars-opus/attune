@@ -187,23 +187,23 @@ class _ChatBackgroundSheetState extends ConsumerState<ChatBackgroundSheet> {
                 children: [
                   radioRow(
                     ChatBackgroundChoice.pattern,
-                    'Attune pattern',
-                    'With day patterns on special days',
+                    AppLocalizations.of(context)!.chat_backgroundPattern,
+                    AppLocalizations.of(context)!.chat_backgroundPatternSubtitle,
                     () => unawaited(_usePattern(true)),
                   ),
                   radioRow(
                     ChatBackgroundChoice.plain,
-                    'Plain',
-                    'Just the background colour',
+                    AppLocalizations.of(context)!.chat_backgroundPlain,
+                    AppLocalizations.of(context)!.chat_backgroundPlainSubtitle,
                     () => unawaited(_usePattern(false)),
                   ),
                   // A page of its own (the preview): an arrow, no radio.
                   InfoRowWidget(
-                    title: 'Your photo',
+                    title: AppLocalizations.of(context)!.chat_backgroundPhoto,
                     subtitle:
                         choice == ChatBackgroundChoice.photo
-                            ? 'In use. It stays on this phone.'
-                            : 'From your photos. It stays on this phone.',
+                            ? AppLocalizations.of(context)!.chat_backgroundPhotoInUse
+                            : AppLocalizations.of(context)!.chat_backgroundPhotoPick,
                     icon: Icons.photo_outlined,
                     iconColor: Colors.grey,
                     showAvatar: false,
@@ -226,7 +226,7 @@ class _ChatBackgroundSheetState extends ConsumerState<ChatBackgroundSheet> {
               vertical: Spacing.sm,
             ),
             child: Text(
-              'Only you see your background. Your partner keeps their own.',
+              AppLocalizations.of(context)!.chat_backgroundPrivate,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -302,8 +302,8 @@ class _ChatBackgroundPreviewScreenState
           child: Column(
             children: [
               const Spacer(),
-              const _SampleBubble(text: 'Dinner at ours tonight?', mine: false),
-              const _SampleBubble(text: 'Yes! I’ll bring dessert', mine: true),
+              _SampleBubble(text: AppLocalizations.of(context)!.chat_sampleDinner, mine: false),
+              _SampleBubble(text: AppLocalizations.of(context)!.chat_sampleDessert, mine: true),
               const Gap(Spacing.lg),
               Container(
                 key: const ValueKey('chat-background-panel'),
@@ -318,22 +318,22 @@ class _ChatBackgroundPreviewScreenState
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Dim', style: theme.textTheme.titleSmall),
+                    Text(AppLocalizations.of(context)!.chat_backgroundDim, style: theme.textTheme.titleSmall),
                     Slider(
                       key: const ValueKey('chat_background_dim'),
                       value: _dim,
                       max: ChatBackgroundPhoto.maxDim,
-                      label: 'Dim',
+                      label: AppLocalizations.of(context)!.chat_backgroundDim,
                       semanticFormatterCallback:
                           (v) =>
-                              '${(v / ChatBackgroundPhoto.maxDim * 100).round()} percent',
+                              AppLocalizations.of(context)!.chat_percent((v / ChatBackgroundPhoto.maxDim * 100).round()),
                       onChanged: (v) => setState(() => _dim = v),
                       onChangeEnd: widget.onDimSaved,
                     ),
                     InfoRowWidget(
                       key: const ValueKey('chat_background_pattern_toggle'),
-                      title: 'Show pattern',
-                      subtitle: 'Over your photo; set how strong below',
+                      title: AppLocalizations.of(context)!.chat_backgroundShowPattern,
+                      subtitle: AppLocalizations.of(context)!.chat_backgroundShowPatternSubtitle,
                       icon: Icons.wallpaper_rounded,
                       iconColor: Colors.grey,
                       isToggleItem: true,
@@ -348,7 +348,7 @@ class _ChatBackgroundPreviewScreenState
                     ),
                     if (_pattern) ...[
                       Text(
-                        'Pattern opacity',
+                        AppLocalizations.of(context)!.chat_backgroundPatternOpacity,
                         style: theme.textTheme.titleSmall,
                       ),
                       Slider(
@@ -356,17 +356,17 @@ class _ChatBackgroundPreviewScreenState
                         value: _patternOpacity,
                         min: ChatBackgroundPhoto.minPatternOpacity,
                         max: ChatBackgroundPhoto.maxPatternOpacity,
-                        label: 'Pattern opacity',
+                        label: AppLocalizations.of(context)!.chat_backgroundPatternOpacity,
                         semanticFormatterCallback:
                             (v) =>
-                                'Pattern opacity ${((v - ChatBackgroundPhoto.minPatternOpacity) / (ChatBackgroundPhoto.maxPatternOpacity - ChatBackgroundPhoto.minPatternOpacity) * 100).round()} percent',
+                                AppLocalizations.of(context)!.chat_backgroundPatternOpacityValue(((v - ChatBackgroundPhoto.minPatternOpacity) / (ChatBackgroundPhoto.maxPatternOpacity - ChatBackgroundPhoto.minPatternOpacity) * 100).round()),
                         onChanged: (v) => setState(() => _patternOpacity = v),
                         onChangeEnd: widget.onPatternOpacitySaved,
                       ),
                     ],
                     const Gap(Spacing.sm),
                     AppButton(
-                      label: 'Choose another photo',
+                      label: AppLocalizations.of(context)!.chat_backgroundChooseAnother,
                       width: double.infinity,
                       onPressed: () => Navigator.of(context).pop(true),
                     ),
@@ -408,6 +408,7 @@ class ChatSeasonPreviewScreen extends ConsumerStatefulWidget {
   /// Why the day wouldn't show, or null when it would ([season] none: the
   /// anniversary and milestones).
   static String? noteFor(
+    AppLocalizations loc,
     WidgetRef ref,
     ChatSeason? season, {
     required bool highContrast,
@@ -416,23 +417,19 @@ class ChatSeasonPreviewScreen extends ConsumerStatefulWidget {
     final choice = ref.watch(chatSeasonsPreferenceProvider);
     final on =
         season == null ? choice.personal : choice.seasons.contains(season);
-    if (!on) return 'Turn this on to see it in your chat on the day.';
+    if (!on) return loc.chat_dayNoteOff;
     // Every background gets the garland, greeting and moment (owner
     // 2026-12-10); only the pattern itself waits on the background.
     if (highContrast) {
-      return 'Increase Contrast is on, so your chat stays plain. The garland, '
-          'greeting and moment still come on the day.';
+      return loc.chat_dayNoteContrast;
     }
     if (photo != null && !photo.showPattern) {
-      return 'Your photo stays. The garland, greeting and moment still come '
-          'on the day; turn on Show pattern for your photo to see the '
-          'pattern too.';
+      return loc.chat_dayNotePhoto;
     }
     if (photo == null &&
         chatBackgroundChoice(ref, highContrast: false) ==
             ChatBackgroundChoice.plain) {
-      return 'Your chat stays Plain. The garland, greeting and moment still '
-          'come on the day; choose the Attune pattern to see the pattern too.';
+      return loc.chat_dayNotePlain;
     }
     return null;
   }
@@ -473,6 +470,7 @@ class _ChatSeasonPreviewScreenState
     final look = _look;
     final photo = ref.watch(chatBackgroundPhotoProvider);
     final note = ChatSeasonPreviewScreen.noteFor(
+      AppLocalizations.of(context)!,
       ref,
       widget.season,
       highContrast: MediaQuery.highContrastOf(context),
@@ -484,7 +482,7 @@ class _ChatSeasonPreviewScreenState
     // What the partner might write ("Ama's birthday" is the day's chip).
     final plainGreeting =
         widget.pattern == ChatPatternKey.birthday
-            ? 'Happy birthday'
+            ? AppLocalizations.of(context)!.chat_happyBirthday
             : widget.greeting.replaceAll('💛', '').trim();
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -526,7 +524,7 @@ class _ChatSeasonPreviewScreenState
                       height: garlandHeight(look.garland),
                       child: DayGarland(look: look),
                     ),
-                    Text('On Conversations and in your chat', style: caption),
+                    Text(AppLocalizations.of(context)!.chat_dayGarlandCaption, style: caption),
                     const Gap(Spacing.md),
                   ],
                   // The chat's header, the partner wearing the day's hat.
@@ -535,19 +533,19 @@ class _ChatSeasonPreviewScreenState
                   Center(child: ChatDateChip(label: widget.greeting)),
                   const Spacer(),
                   _SampleBubble(
-                    text: '$plainGreeting, my love',
+                    text: AppLocalizations.of(context)!.chat_sampleGreeting(plainGreeting),
                     mine: false,
                     reaction: look?.emoji,
                   ),
-                  const _SampleBubble(
-                    text: 'And to you! Dinner at ours tonight?',
+                  _SampleBubble(
+                    text: AppLocalizations.of(context)!.chat_sampleGreetingReply,
                     mine: true,
                   ),
                   const Gap(Spacing.md),
                   if (look != null && !reduceMotionOf(context))
                     AppButton(
                       key: const ValueKey('chat_season_preview_play'),
-                      label: 'Play the moment',
+                      label: AppLocalizations.of(context)!.chat_dayPlay,
                       variant: ButtonVariant.text,
                       onPressed: _play,
                     ),
@@ -608,7 +606,7 @@ class _SampleHeader extends StatelessWidget {
               ),
             ),
             const Gap(Spacing.sm),
-            Text('Your partner', style: theme.textTheme.titleSmall),
+            Text(AppLocalizations.of(context)!.chat_yourPartner, style: theme.textTheme.titleSmall),
           ],
         ),
       ),

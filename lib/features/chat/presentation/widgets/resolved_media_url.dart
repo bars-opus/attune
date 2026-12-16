@@ -1,6 +1,7 @@
 import 'package:attune/features/chat/presentation/state/chat_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Resolves a signed URL for chat media on demand and builds [child] once
 /// ready — the fix for the "Unsupported message" flash a cached (locally
@@ -21,7 +22,7 @@ class ResolvedMediaUrl extends ConsumerWidget {
     required this.loading,
     required this.error,
     this.retryOnTap = true,
-    this.retryLabel = 'Tap to retry',
+    this.retryLabel,
   });
 
   final String? signedMediaUrl;
@@ -37,7 +38,7 @@ class ResolvedMediaUrl extends ConsumerWidget {
 
   /// The retry button's screen-reader label — name the media kind (e.g.
   /// "Photo didn't load. Tap to retry"). English until the chat l10n pass.
-  final String retryLabel;
+  final String? retryLabel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -94,7 +95,7 @@ class ResolvedMediaUrl extends ConsumerWidget {
     // tap is declared here.
     return Semantics(
       button: true,
-      label: retryLabel,
+      label: retryLabel ?? AppLocalizations.of(context)!.chat_tapToRetry,
       excludeSemantics: true,
       onTap: retry,
       child: GestureDetector(

@@ -4269,7 +4269,7 @@ class _MessageListState extends ConsumerState<_MessageList>
       }
     }
 
-    return topDate == null ? null : chatDateLabel(topDate);
+    return topDate == null ? null : chatDateLabel(topDate, loc: AppLocalizations.of(context)!);
   }
 
   void _setTimestampRevealOffset(double offset) {
@@ -5158,7 +5158,10 @@ class _MessageListState extends ConsumerState<_MessageList>
                           // which already gets 12.
                           padding: const EdgeInsets.only(top: 32, bottom: 20),
                           child: ChatDateSeparator(
-                            label: chatDateLabel(message.createdAt),
+                            label: chatDateLabel(
+                              message.createdAt,
+                              loc: AppLocalizations.of(context)!,
+                            ),
                           ),
                         ),
                       // Below the day's separator: it must sit immediately

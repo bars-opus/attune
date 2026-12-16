@@ -6,6 +6,7 @@ import 'package:attune/features/couple_profile/presentation/screens/together_sin
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The small line a day pattern brings ("Happy anniversary 💛"), in the
 /// chat's own date pill (seasonal chat patterns, owner 2026-12-09). It
@@ -119,7 +120,7 @@ class _ChatPatternGreetingState extends ConsumerState<ChatPatternGreeting> {
       liveRegion: true,
       button: opensTogether,
       label: label.replaceAll('💛', '').trim(),
-      hint: opensTogether ? 'Opens your time together' : null,
+      hint: opensTogether ? AppLocalizations.of(context)!.chat_greetingOpensTogether : null,
       excludeSemantics: true,
       child: ChatDateChip(label: label),
     );

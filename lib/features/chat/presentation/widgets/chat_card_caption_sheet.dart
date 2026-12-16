@@ -1,6 +1,7 @@
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_text_field.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The step between picking a card to send (a plan) and sending it, the
 /// way a photo takes a caption (owner 2026-12-11): a sheet over the chat,
@@ -14,7 +15,7 @@ import 'package:flutter/material.dart';
 Future<String?> showChatCardCaptionSheet(
   BuildContext context, {
   required Widget Function(VoidCallback close) preview,
-  String hintText = 'Add a caption',
+  String? hintText,
 }) {
   return showModalBottomSheet<String>(
     context: context,
@@ -33,7 +34,7 @@ class ChatCardCaptionSheet extends StatefulWidget {
   const ChatCardCaptionSheet({
     super.key,
     required this.preview,
-    this.hintText = 'Add a caption',
+    this.hintText,
     this.onSend,
     this.onClose,
     this.focusNode,
@@ -64,7 +65,7 @@ class ChatCardCaptionSheet extends StatefulWidget {
 
   /// The field's hint: "Add a caption", or "Add a note" for a place (send
   /// location 2026-12-11).
-  final String hintText;
+  final String? hintText;
 
   @override
   State<ChatCardCaptionSheet> createState() => _ChatCardCaptionSheetState();
@@ -131,7 +132,7 @@ class _ChatCardCaptionSheetState extends State<ChatCardCaptionSheet> {
               child: ChatTextField(
                 controller: _controller,
                 focusNode: _focusNode,
-                hintText: widget.hintText,
+                hintText: widget.hintText ?? AppLocalizations.of(context)!.chat_addCaption,
                 // Always live: the card is the message; the caption is
                 // extra.
                 sendWithoutText: true,

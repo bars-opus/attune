@@ -7,6 +7,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_blur_placeholder.
 import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 String? _existingLocalPath(String? path) {
   if (path == null) return null;
@@ -146,15 +147,19 @@ class _ChatMediaGroupState extends State<ChatMediaGroup> {
     final imageCount =
         widget.messages.where((message) => message.hasImage).length;
     final videoCount = widget.messages.length - imageCount;
-    final label = _mediaLabel(imageCount, videoCount);
+    final loc = AppLocalizations.of(context)!;
+    final label = _mediaLabel(loc, imageCount, videoCount);
     final stackAlignment =
         widget.isMine ? Alignment.centerRight : Alignment.centerLeft;
 
     return Semantics(
       button: true,
       label:
-          '$label. Item ${_frontIndex + 1} of ${widget.messages.length}. '
-          'Swipe horizontally to browse. Double tap to open.',
+          loc.chat_mediaGroupLabel(
+            label,
+            _frontIndex + 1,
+            widget.messages.length,
+          ),
       child: SizedBox(
         width: 264,
         child: Column(
@@ -193,12 +198,10 @@ class _ChatMediaGroupState extends State<ChatMediaGroup> {
   }
 }
 
-String _mediaLabel(int images, int videos) {
-  if (videos == 0) return '$images ${images == 1 ? 'Photo' : 'Photos'}';
-  if (images == 0) return '$videos ${videos == 1 ? 'Video' : 'Videos'}';
-  final photoLabel = '$images ${images == 1 ? 'Photo' : 'Photos'}';
-  final videoLabel = '$videos ${videos == 1 ? 'Video' : 'Videos'}';
-  return '$photoLabel · $videoLabel';
+String _mediaLabel(AppLocalizations loc, int images, int videos) {
+  if (videos == 0) return loc.chat_photoCount(images);
+  if (images == 0) return loc.chat_videoCount(videos);
+  return loc.chat_mediaPhotosAndVideos(images, videos);
 }
 
 /// What a chat message puts on its card: the poster, plus a play button and

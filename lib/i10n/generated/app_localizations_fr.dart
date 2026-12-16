@@ -7065,4 +7065,469 @@ class AppLocalizationsFr extends AppLocalizations {
   String chat_infoDateAtTime(String date, String time) {
     return '$date at $time';
   }
+
+  @override
+  String get chat_signInToAccess => 'Sign in to access chat.';
+
+  @override
+  String get chat_backgroundPattern => 'Attune pattern';
+
+  @override
+  String get chat_backgroundPatternSubtitle => 'With day patterns on special days';
+
+  @override
+  String get chat_backgroundPlain => 'Plain';
+
+  @override
+  String get chat_backgroundPlainSubtitle => 'Just the background colour';
+
+  @override
+  String get chat_backgroundPhoto => 'Your photo';
+
+  @override
+  String get chat_backgroundPhotoInUse => 'In use. It stays on this phone.';
+
+  @override
+  String get chat_backgroundPhotoPick => 'From your photos. It stays on this phone.';
+
+  @override
+  String get chat_backgroundPrivate => 'Only you see your background. Your partner keeps their own.';
+
+  @override
+  String get chat_sampleDinner => 'Dinner at ours tonight?';
+
+  @override
+  String get chat_sampleDessert => 'Yes! I’ll bring dessert';
+
+  @override
+  String get chat_backgroundDim => 'Dim';
+
+  @override
+  String chat_percent(int value) {
+    return '$value percent';
+  }
+
+  @override
+  String get chat_backgroundShowPattern => 'Show pattern';
+
+  @override
+  String get chat_backgroundShowPatternSubtitle => 'Over your photo; set how strong below';
+
+  @override
+  String get chat_backgroundPatternOpacity => 'Pattern opacity';
+
+  @override
+  String chat_backgroundPatternOpacityValue(int value) {
+    return 'Pattern opacity $value percent';
+  }
+
+  @override
+  String get chat_backgroundChooseAnother => 'Choose another photo';
+
+  @override
+  String get chat_happyBirthday => 'Happy birthday';
+
+  @override
+  String chat_sampleGreeting(String greeting) {
+    return '$greeting, my love';
+  }
+
+  @override
+  String get chat_sampleGreetingReply => 'And to you! Dinner at ours tonight?';
+
+  @override
+  String get chat_dayGarlandCaption => 'On Conversations and in your chat';
+
+  @override
+  String get chat_dayPlay => 'Play the moment';
+
+  @override
+  String get chat_yourPartner => 'Your partner';
+
+  @override
+  String get chat_dayNoteOff => 'Turn this on to see it in your chat on the day.';
+
+  @override
+  String get chat_dayNoteContrast => 'Increase Contrast is on, so your chat stays plain. The garland, greeting and moment still come on the day.';
+
+  @override
+  String get chat_dayNotePhoto => 'Your photo stays. The garland, greeting and moment still come on the day; turn on Show pattern for your photo to see the pattern too.';
+
+  @override
+  String get chat_dayNotePlain => 'Your chat stays Plain. The garland, greeting and moment still come on the day; choose the Attune pattern to see the pattern too.';
+
+  @override
+  String get chat_messageHint => 'Message';
+
+  @override
+  String get chat_tapToRetry => 'Tap to retry';
+
+  @override
+  String get chat_sayHello => 'Say hello';
+
+  @override
+  String get chat_sayHelloTo => 'Say hello to';
+
+  @override
+  String chat_sayHelloToName(String name) {
+    return 'Say hello to $name';
+  }
+
+  @override
+  String get chat_emptyHint => 'Whenever you are ready, here are a few things you can do in this chat.';
+
+  @override
+  String get chat_contactGone => 'This contact is no longer available';
+
+  @override
+  String get chat_contact => 'Contact';
+
+  @override
+  String chat_contactCardLabel(String name) {
+    return 'Contact card for $name';
+  }
+
+  @override
+  String get chat_contactCardHint => 'Shows ways to reach them';
+
+  @override
+  String get chat_fileOpensHint => 'Opens the file';
+
+  @override
+  String get chat_fileDownloadFailed => 'That file could not be downloaded. Check your connection.';
+
+  @override
+  String get chat_fileGone => 'That file is no longer available.';
+
+  @override
+  String get chat_stopSending => 'Stop sending';
+
+  @override
+  String get chat_greetingOpensTogether => 'Opens your time together';
+
+  @override
+  String get chat_planRemoved => 'This plan was removed';
+
+  @override
+  String chat_planIn(String category) {
+    return 'Plan in $category';
+  }
+
+  @override
+  String get chat_plan => 'Plan';
+
+  @override
+  String get chat_planOpensHint => 'Opens the plan';
+
+  @override
+  String get chat_quickActionsClose => 'Close quick actions';
+
+  @override
+  String get chat_detailsAboutSubtitle => 'About your relationship';
+
+  @override
+  String get chat_detailsShareLocation => 'Share my location';
+
+  @override
+  String get chat_detailsShareLocationSubtitle => 'Shares your neighbourhood, never your address.';
+
+  @override
+  String get chat_detailsShareLocationFailed => 'Couldn\'t update location sharing. Try again.';
+
+  @override
+  String get chat_detailsEnd => 'End relationship';
+
+  @override
+  String get chat_detailsEndSubtitle => 'Your chat stays readable for 30 days, then closes';
+
+  @override
+  String get chat_detailsSearch => 'Search';
+
+  @override
+  String get chat_detailsSearchSubtitle => 'Look for a message in this chat';
+
+  @override
+  String get chat_detailsMedia => 'Media, docs and links';
+
+  @override
+  String get chat_detailsMediaSubtitle => 'Media exchanged in this chat';
+
+  @override
+  String get chat_detailsStarredSubtitle => 'Messages you\'ve starred, just for you';
+
+  @override
+  String get chat_detailsExport => 'Export chat history';
+
+  @override
+  String get chat_detailsExportSubtitle => 'Export read-only chat from Attune';
+
+  @override
+  String get chat_detailsImportOff => 'Cannot import chats right now.';
+
+  @override
+  String get chat_detailsImportSubtitle => 'Bring in a previous conversation from other platforms like WhatsApp';
+
+  @override
+  String get chat_detailsBackground => 'Chat background';
+
+  @override
+  String get chat_detailsSeasons => 'Seasonal patterns';
+
+  @override
+  String get chat_detailsSeasonsSubtitle => 'Your anniversary, and the seasons you celebrate';
+
+  @override
+  String get chat_detailsPreviousSubtitle => 'Read-only chat history from past relationships';
+
+  @override
+  String get chat_detailsReplays => 'Allow streak replays';
+
+  @override
+  String get chat_detailsReplaysSubtitle => 'They can rewatch your streaks up to 3 times instead of once';
+
+  @override
+  String get chat_attachPhotosVideos => 'Photos & videos';
+
+  @override
+  String get chat_attachCamera => 'Camera';
+
+  @override
+  String get chat_attachPlans => 'Plans';
+
+  @override
+  String get chat_attachLocation => 'Location';
+
+  @override
+  String get chat_micAccessNeeded => 'Attune needs microphone access to send voice messages';
+
+  @override
+  String get chat_recordStartFailed => 'Could not start recording. Please try again.';
+
+  @override
+  String get chat_recordSendFailed => 'That recording could not be sent. Please try again.';
+
+  @override
+  String get chat_recordHold => 'Hold to record a voice message';
+
+  @override
+  String get chat_leaveAttune => 'Leave Attune';
+
+  @override
+  String get chat_helpMeSay => 'Help me say this';
+
+  @override
+  String get chat_games => 'Games';
+
+  @override
+  String get chat_attachments => 'Attachments';
+
+  @override
+  String get chat_sendGameInvite => 'Send game invitation';
+
+  @override
+  String get chat_sendMessage => 'Send message';
+
+  @override
+  String get chat_jarTitle => 'Your appreciation jar';
+
+  @override
+  String get chat_jarSubtitle => 'The notes you kept';
+
+  @override
+  String get chat_journalSubtitle => 'Reflection journal';
+
+  @override
+  String get chat_planningStart => 'Start planning together';
+
+  @override
+  String get chat_togetherAddHint => 'Add when you got together';
+
+  @override
+  String get chat_togetherOpenHint => 'Your time together';
+
+  @override
+  String get chat_daysTop => 'days';
+
+  @override
+  String get chat_daysBottom => 'together';
+
+  @override
+  String get chat_seeAll => 'See all';
+
+  @override
+  String get chat_calendar => 'Calendar';
+
+  @override
+  String get chat_loading => 'Loading chat';
+
+  @override
+  String get chat_linkOpenFailed => 'Couldn\'t open that link.';
+
+  @override
+  String chat_todayAtTime(String time) {
+    return 'Today at $time';
+  }
+
+  @override
+  String get chat_reply => 'Reply';
+
+  @override
+  String get chat_copy => 'Copy';
+
+  @override
+  String get chat_copyLink => 'Copy link';
+
+  @override
+  String get chat_unstar => 'Unstar';
+
+  @override
+  String get chat_star => 'Star';
+
+  @override
+  String get chat_unpin => 'Unpin';
+
+  @override
+  String get chat_pin => 'Pin';
+
+  @override
+  String get chat_info => 'Info';
+
+  @override
+  String get chat_jarRemove => 'Remove from my jar';
+
+  @override
+  String get chat_jarSave => 'Save to my jar';
+
+  @override
+  String get chat_edit => 'Edit';
+
+  @override
+  String chat_importDateRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String chat_photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Photos',
+      one: '1 Photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_mediaPhotosAndVideos(int photos, int videos) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos Photos',
+      one: '1 Photo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      videos,
+      locale: localeName,
+      other: '$videos Videos',
+      one: '1 Video',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String chat_mediaGroupLabel(String summary, int index, int total) {
+    return '$summary. Item $index of $total. Swipe horizontally to browse. Double tap to open.';
+  }
+
+  @override
+  String get chat_dateToday => 'Today';
+
+  @override
+  String get chat_dateYesterday => 'Yesterday';
+
+  @override
+  String get chat_seasonNewYear => 'New Year';
+
+  @override
+  String get chat_seasonValentines => 'Valentine\'s Day';
+
+  @override
+  String get chat_seasonChristmas => 'Christmas';
+
+  @override
+  String get chat_seasonEaster => 'Easter';
+
+  @override
+  String get chat_seasonRamadan => 'Ramadan';
+
+  @override
+  String get chat_seasonEidAlFitr => 'Eid al-Fitr';
+
+  @override
+  String get chat_seasonEidAlAdha => 'Eid al-Adha';
+
+  @override
+  String get chat_seasonNewYearWhen => '31 December to 2 January';
+
+  @override
+  String get chat_seasonValentinesWhen => '14 February';
+
+  @override
+  String get chat_seasonChristmasWhen => '24 to 26 December';
+
+  @override
+  String get chat_seasonEasterWhen => 'Good Friday to Easter Monday';
+
+  @override
+  String get chat_seasonRamadanWhen => 'The whole month';
+
+  @override
+  String get chat_seasonEidAlFitrWhen => 'The 3 days after Ramadan';
+
+  @override
+  String get chat_seasonEidAlAdhaWhen => 'The 4 days of Eid';
+
+  @override
+  String get chat_seasonsPhotoNote => 'Using your photo. On the day the garland, greeting and moment still come; the day\'s pattern shows when you turn on Show pattern for your photo.';
+
+  @override
+  String get chat_seasonsFooter => 'Only you see your choices. They stay on this phone. Ramadan and Eid follow the Umm al-Qura calendar, so they may be a day off from your local moon sighting.';
+
+  @override
+  String get chat_previewAnniversary => 'Preview anniversary';
+
+  @override
+  String get chat_previewAnniversaryGreeting => 'Happy anniversary 💛';
+
+  @override
+  String get chat_previewMilestone => 'Preview milestone';
+
+  @override
+  String get chat_previewMilestoneGreeting => 'Day 1,000 together 💛';
+
+  @override
+  String get chat_previewBirthday => 'Preview birthday';
+
+  @override
+  String get chat_previewBirthdayGreeting => 'Ama\'s birthday 🎂';
+
+  @override
+  String get chat_seasonsAnniversary => 'Anniversary and milestones';
+
+  @override
+  String get chat_seasonsAnniversarySubtitle => 'Your anniversary, birthdays you saved, day 90, 6 months, day 500, then every 1,000 days';
+
+  @override
+  String get chat_preview => 'Preview';
+
+  @override
+  String chat_videoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Videos',
+      one: '1 Video',
+    );
+    return '$_temp0';
+  }
 }

@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A shared document in a chat bubble (owner 2026-12-11): the type's
 /// badge, the name it was sent with, its type and size. Tap to open. While
@@ -74,7 +75,7 @@ class _ChatFileTileState extends ConsumerState<ChatFileTile> {
     return Semantics(
       button: !sending,
       label: '$_name. $details',
-      hint: sending ? null : 'Opens the file',
+      hint: sending ? null : AppLocalizations.of(context)!.chat_fileOpensHint,
       excludeSemantics: true,
       child: GestureDetector(
         key: ValueKey('chat-file-${message.clientMessageId}'),
@@ -152,7 +153,7 @@ class _ChatFileTileState extends ConsumerState<ChatFileTile> {
       }
       if (!mounted) return;
       if (path == null) {
-        _snack('That file could not be downloaded. Check your connection.');
+        _snack(AppLocalizations.of(context)!.chat_fileDownloadFailed);
         return;
       }
     }
@@ -166,7 +167,7 @@ class _ChatFileTileState extends ConsumerState<ChatFileTile> {
     await openChatFile(context, path: named, name: _name);
   }
 
-  void _unavailable() => _snack('That file is no longer available.');
+  void _unavailable() => _snack(AppLocalizations.of(context)!.chat_fileGone);
 
   void _snack(String text) {
     if (!mounted) return;
@@ -296,7 +297,7 @@ class _Ring extends StatelessWidget {
     if (onCancel == null) return Semantics(label: label, child: ring);
     return Semantics(
       button: true,
-      label: 'Stop sending',
+      label: AppLocalizations.of(context)!.chat_stopSending,
       child: GestureDetector(
         key: const ValueKey('chat-file-cancel'),
         behavior: HitTestBehavior.opaque,

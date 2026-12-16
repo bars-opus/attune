@@ -562,7 +562,10 @@ class _MappingCard extends StatelessWidget {
             if (parsed != null) ...[
               const SizedBox(height: 12),
               Text(
-                MyDateFormat.join([AppLocalizations.of(context)!.chat_importTextMessages(parsed!.messages.length), '${parsed!.firstMessageAt.toLocal().toString().split(' ').first} to ${parsed!.lastMessageAt.toLocal().toString().split(' ').first}']),
+                MyDateFormat.join([AppLocalizations.of(context)!.chat_importTextMessages(parsed!.messages.length), AppLocalizations.of(context)!.chat_importDateRange(
+                  parsed!.firstMessageAt.toLocal().toString().split(' ').first,
+                  parsed!.lastMessageAt.toLocal().toString().split(' ').first,
+                )]),
               ),
               const SizedBox(height: 12),
               ...parsed!.participantLabels.map(
