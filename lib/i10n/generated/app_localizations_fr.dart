@@ -6380,533 +6380,533 @@ class AppLocalizationsFr extends AppLocalizations {
   String get partnerTicks_see => 'Voir';
 
   @override
-  String get chat_cameraDeniedStreak => 'Attune needs camera access to record a streak.';
+  String get chat_cameraDeniedStreak => 'Attune a besoin d\'accéder à l\'appareil photo pour enregistrer un streak.';
 
   @override
-  String get chat_cameraDeniedStory => 'Attune needs camera access to share a story.';
+  String get chat_cameraDeniedStory => 'Attune a besoin d\'accéder à l\'appareil photo pour partager une story.';
 
   @override
-  String get chat_cameraDeniedChat => 'Attune needs camera access to take photos and videos.';
+  String get chat_cameraDeniedChat => 'Attune a besoin d\'accéder à l\'appareil photo pour prendre des photos et des vidéos.';
 
   @override
-  String get chat_cameraNone => 'No camera available.';
+  String get chat_cameraNone => 'Aucun appareil photo disponible.';
 
   @override
-  String get chat_cameraMicNeeded => 'Video needs microphone access.';
+  String get chat_cameraMicNeeded => 'La vidéo a besoin d\'accéder au micro.';
 
   @override
-  String get chat_cameraMicNeededPhotoOrSettings => 'Video needs microphone access. Tap for a photo, or allow the microphone in Settings.';
+  String get chat_cameraMicNeededPhotoOrSettings => 'La vidéo a besoin d\'accéder au micro. Appuie pour prendre une photo, ou autorise le micro dans les Réglages.';
 
   @override
-  String get chat_cameraRecordStartFailed => 'Could not start recording.';
+  String get chat_cameraRecordStartFailed => 'Impossible de démarrer l\'enregistrement.';
 
   @override
-  String get chat_cameraRecordSaveFailed => 'Could not save that recording.';
+  String get chat_cameraRecordSaveFailed => 'Impossible d\'enregistrer cette vidéo.';
 
   @override
-  String get chat_cameraPhotoFailed => 'Could not take that photo.';
+  String get chat_cameraPhotoFailed => 'Impossible de prendre cette photo.';
 
   @override
-  String get chat_streakSendFailed => 'That streak could not be sent.';
+  String get chat_streakSendFailed => 'Ce streak n\'a pas pu être envoyé.';
 
   @override
-  String get chat_cameraPhotoSendFailed => 'That photo could not be sent.';
+  String get chat_cameraPhotoSendFailed => 'Cette photo n\'a pas pu être envoyée.';
 
   @override
-  String get chat_cameraCaptureFailed => 'That could not be captured.';
+  String get chat_cameraCaptureFailed => 'La capture a échoué.';
 
   @override
-  String get chat_cameraClose => 'Close camera';
+  String get chat_cameraClose => 'Fermer l\'appareil photo';
 
   @override
-  String get chat_openSettings => 'Open Settings';
+  String get chat_openSettings => 'Ouvrir les Réglages';
 
   @override
-  String get chat_settings => 'Settings';
+  String get chat_settings => 'Réglages';
 
   @override
-  String get chat_cameraSwitch => 'Switch camera';
+  String get chat_cameraSwitch => 'Changer d\'appareil photo';
 
   @override
-  String get chat_cameraShutterHint => 'Tap for photo · Hold for video';
+  String get chat_cameraShutterHint => 'Appuie pour une photo · Maintiens pour une vidéo';
 
   @override
-  String get chat_cameraShutterLabelPhotoVideo => 'Take photo, hold for video';
+  String get chat_cameraShutterLabelPhotoVideo => 'Prendre une photo, maintenir pour une vidéo';
 
   @override
-  String get chat_cameraShutterLabelVideo => 'Hold to record';
+  String get chat_cameraShutterLabelVideo => 'Maintenir pour enregistrer';
 
   @override
-  String get chat_channelUnavailableTitle => 'This conversation isn\'t available';
+  String get chat_channelUnavailableTitle => 'Cette conversation n\'est pas disponible';
 
   @override
-  String get chat_channelUnavailableBody => 'It may have ended, or it can\'t be reached right now.';
+  String get chat_channelUnavailableBody => 'Elle est peut-être terminée, ou impossible à joindre pour le moment.';
 
   @override
-  String get chat_goBack => 'Go back';
+  String get chat_goBack => 'Retour';
 
   @override
-  String get chat_inviteCreateFailed => 'Could not create the invite.';
+  String get chat_inviteCreateFailed => 'Impossible de créer l\'invitation.';
 
   @override
-  String get chat_inviteUpdateFailed => 'Could not update your invite.';
+  String get chat_inviteUpdateFailed => 'Impossible de mettre à jour ton invitation.';
 
   @override
-  String get chat_inviteLoadFailed => 'Could not load your invite.';
+  String get chat_inviteLoadFailed => 'Impossible de charger ton invitation.';
 
   @override
-  String get chat_invitesUnavailable => 'Invites are unavailable right now. Please try again later.';
+  String get chat_invitesUnavailable => 'Les invitations ne sont pas disponibles pour le moment. Réessaie plus tard.';
 
   @override
-  String get chat_invitePartner => 'Invite your partner';
+  String get chat_invitePartner => 'Invite ton partenaire';
 
   @override
-  String get chat_invitePendingOverview => 'Once your partner accepts and completes their own onboarding, a private chat will open for the two of you.';
+  String get chat_invitePendingOverview => 'Dès que ton partenaire accepte et termine sa propre prise en main, une discussion privée s\'ouvrira pour vous deux.';
 
   @override
-  String get chat_inviteNoneOverview => 'Welcome back to Attune. To start bonding with your partner, send them an invite.';
+  String get chat_inviteNoneOverview => 'Content de te revoir sur Attune. Pour commencer à vous rapprocher, envoie une invitation à ton partenaire.';
 
   @override
-  String get chat_invitePendingHeading => 'Your invite\nis pending';
+  String get chat_invitePendingHeading => 'Ton invitation\nest en attente';
 
   @override
-  String get chat_inviteHeading => 'Invite\nYour Partner';
+  String get chat_inviteHeading => 'Invite\nton partenaire';
 
   @override
-  String get chat_inviteSubheading => 'A private space to build a stronger bond.';
+  String get chat_inviteSubheading => 'Un espace privé pour renforcer votre lien.';
 
   @override
-  String get chat_personalReflectionsSubtitle => 'A private space for your own reflection work. This never sends messages to anyone, just reflections to heal after a breakup or think things through.';
+  String get chat_personalReflectionsSubtitle => 'Un espace privé pour ton propre travail de réflexion. Rien n\'est jamais envoyé à personne : ce sont seulement des réflexions pour guérir après une rupture ou faire le point.';
 
   @override
-  String get chat_personalReflections => 'Personal reflections';
+  String get chat_personalReflections => 'Réflexions personnelles';
 
   @override
-  String get chat_healingEntrySubtitle => 'Start a private healing journey, even if it wasn\'t tracked in Attune.';
+  String get chat_healingEntrySubtitle => 'Commence un parcours de guérison privé, même si la relation n\'a pas été suivie dans Attune.';
 
   @override
-  String get chat_healingEntryTitle => 'Healing from a breakup?';
+  String get chat_healingEntryTitle => 'Guérir d\'une rupture ?';
 
   @override
-  String get chat_couplesOnlySubtitle => 'A shared chat opens once you and a partner are both connected.';
+  String get chat_couplesOnlySubtitle => 'Une discussion partagée s\'ouvre dès que vous êtes tous les deux connectés.';
 
   @override
-  String get chat_couplesOnlyTitle => 'Chat is for couples';
+  String get chat_couplesOnlyTitle => 'La discussion est réservée aux couples';
 
   @override
-  String get chat_tryAgain => 'Try again';
+  String get chat_tryAgain => 'Réessayer';
 
   @override
-  String get chat_signInToView => 'Sign in to view your relationship chat.';
+  String get chat_signInToView => 'Connecte-toi pour voir la discussion de ton couple.';
 
   @override
-  String get chat_importUnavailable => 'Import details are unavailable right now.';
+  String get chat_importUnavailable => 'Les détails de l\'importation ne sont pas disponibles pour le moment.';
 
   @override
-  String get chat_importFileUnreadable => 'The selected file could not be read on this device.';
+  String get chat_importFileUnreadable => 'Le fichier sélectionné n\'a pas pu être lu sur cet appareil.';
 
   @override
-  String get chat_importExportUnreadable => 'We couldn\'t read this WhatsApp export.';
+  String get chat_importExportUnreadable => 'Nous n\'avons pas pu lire cet export WhatsApp.';
 
   @override
-  String get chat_importChooseSameExport => 'Choose the same export that both partners approved.';
+  String get chat_importChooseSameExport => 'Choisis le même export que celui approuvé par vous deux.';
 
   @override
-  String get chat_importActionFailed => 'That import action could not be completed. Please try again.';
+  String get chat_importActionFailed => 'Cette action d\'importation n\'a pas pu être terminée. Réessaie.';
 
   @override
-  String get chat_importTitle => 'Import chat history';
+  String get chat_importTitle => 'Importer l\'historique de discussion';
 
   @override
-  String get chat_importDeclinedTitle => 'Import not proceeding';
+  String get chat_importDeclinedTitle => 'Importation abandonnée';
 
   @override
-  String get chat_importDeclinedBody => 'Your partner chose not to proceed. Their reason remains private. A new request can be made after the cooldown.';
+  String get chat_importDeclinedBody => 'Ton partenaire a choisi de ne pas continuer. Sa raison reste privée. Une nouvelle demande pourra être faite après le délai d\'attente.';
 
   @override
-  String get chat_importWaitingTitle => 'Waiting for your partner';
+  String get chat_importWaitingTitle => 'En attente de ton partenaire';
 
   @override
-  String get chat_importWaitingBody => 'They can approve or decline privately. There is no automatic approval.';
+  String get chat_importWaitingBody => 'Ton partenaire peut approuver ou refuser en privé. Il n\'y a aucune approbation automatique.';
 
   @override
-  String get chat_importApprovedTitle => 'Import approved';
+  String get chat_importApprovedTitle => 'Importation approuvée';
 
   @override
-  String get chat_importApprovedBody => 'Your partner can now reselect the approved export and begin the import.';
+  String get chat_importApprovedBody => 'Ton partenaire peut maintenant resélectionner l\'export approuvé et lancer l\'importation.';
 
   @override
-  String get chat_importHistory => 'Imported history';
+  String get chat_importHistory => 'Historique importé';
 
   @override
   String chat_importProgress(int imported, int expected) {
-    return '$imported of $expected messages';
+    return '$imported messages sur $expected';
   }
 
   @override
-  String get chat_importConsentTitle => 'Before either of you agrees';
+  String get chat_importConsentTitle => 'Avant que l\'un de vous n\'accepte';
 
   @override
-  String get chat_importConsentBody => 'Messages will be added with their original dates. Both partners’ words will be checked by the same relationship-intelligence and Safety systems used for new Attune messages. A historical safety match may surface a generic resource notification today. Imported evidence is labeled and receives reduced interpretive confidence. Either partner may decline privately or delete the imported history later.';
+  String get chat_importConsentBody => 'Les messages seront ajoutés avec leurs dates d\'origine. Les mots de vous deux seront analysés par les mêmes systèmes d\'intelligence relationnelle et de sécurité que les nouveaux messages Attune. Une correspondance de sécurité dans l\'historique peut faire apparaître aujourd\'hui une notification générique de ressources. Les éléments importés sont signalés comme tels et reçoivent un degré de confiance d\'interprétation réduit. Chacun de vous peut refuser en privé ou supprimer l\'historique importé plus tard.';
 
   @override
-  String get chat_importCompleteTitle => 'Import complete';
+  String get chat_importCompleteTitle => 'Importation terminée';
 
   @override
-  String get chat_importInProgressTitle => 'Import in progress';
+  String get chat_importInProgressTitle => 'Importation en cours';
 
   @override
-  String get chat_importSafetyPending => 'Messages are imported. Safety checks must finish before completion.';
+  String get chat_importSafetyPending => 'Les messages sont importés. Les vérifications de sécurité doivent se terminer avant la fin.';
 
   @override
-  String get chat_importCompleteBody => 'The imported messages are now part of this relationship chat.';
+  String get chat_importCompleteBody => 'Les messages importés font maintenant partie de cette discussion de couple.';
 
   @override
-  String get chat_importProcessing => 'The import is being processed safely.';
+  String get chat_importProcessing => 'L\'importation est en cours de traitement, en toute sécurité.';
 
   @override
-  String get chat_importRevoke => 'Revoke consent and remove imported data';
+  String get chat_importRevoke => 'Retirer mon consentement et supprimer les données importées';
 
   @override
-  String get chat_importDecisionTitle => 'Your decision';
+  String get chat_importDecisionTitle => 'Ta décision';
 
   @override
-  String get chat_importDecisionBody => 'No message content is shown before you decide. Declining shares no reason.';
+  String get chat_importDecisionBody => 'Aucun contenu de message n\'est affiché avant que tu décides. Refuser ne partage aucune raison.';
 
   @override
-  String get chat_importApprove => 'Approve import';
+  String get chat_importApprove => 'Approuver l\'importation';
 
   @override
-  String get chat_importDecline => 'Decline';
+  String get chat_importDecline => 'Refuser';
 
   @override
-  String get chat_delete => 'Delete';
+  String get chat_delete => 'Supprimer';
 
   @override
-  String get chat_importChooseExport => 'Choose a WhatsApp export';
+  String get chat_importChooseExport => 'Choisir un export WhatsApp';
 
   @override
-  String get chat_importRequestConsent => 'Request partner consent';
+  String get chat_importRequestConsent => 'Demander le consentement de ton partenaire';
 
   @override
-  String get chat_importConsentReceived => 'Consent received';
+  String get chat_importConsentReceived => 'Consentement reçu';
 
   @override
-  String get chat_importBegin => 'Begin import';
+  String get chat_importBegin => 'Lancer l\'importation';
 
   @override
-  String get chat_importSelectFile => 'Select .txt or .zip';
+  String get chat_importSelectFile => 'Sélectionner un .txt ou .zip';
 
   @override
-  String get chat_importChooseDifferent => 'Choose a different export';
+  String get chat_importChooseDifferent => 'Choisir un autre export';
 
   @override
   String chat_importTextMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count text messages',
-      one: '1 text message',
+      other: '$count messages texte',
+      one: '1 message texte',
     );
     return '$_temp0';
   }
 
   @override
   String chat_importWhoIs(String name) {
-    return '“$name” is';
+    return '« $name » est';
   }
 
   @override
-  String get chat_importMe => 'Me';
+  String get chat_importMe => 'Moi';
 
   @override
   String chat_insightsTitle(String name) {
-    return '$name insights';
+    return 'Analyses de $name';
   }
 
   @override
-  String get chat_insightsPlus => 'New insights are part of Plus.';
+  String get chat_insightsPlus => 'Les nouvelles analyses font partie de Plus.';
 
   @override
-  String get chat_insightsEmptyTitle => 'No shared-pattern insights are ready yet.';
+  String get chat_insightsEmptyTitle => 'Aucune analyse de schémas partagés n\'est prête pour le moment.';
 
   @override
-  String get chat_insightsEmptyBody => 'As more relationship data settles, Attune will surface private reflections here.';
+  String get chat_insightsEmptyBody => 'À mesure que les données de votre relation se stabilisent, Attune fera apparaître ici des réflexions privées.';
 
   @override
-  String get chat_insightsErrorTitle => 'Insights are unavailable right now.';
+  String get chat_insightsErrorTitle => 'Les analyses ne sont pas disponibles pour le moment.';
 
   @override
-  String get chat_insightsErrorBody => 'Please try again shortly.';
+  String get chat_insightsErrorBody => 'Réessaie dans un instant.';
 
   @override
-  String get chat_insightTranslator => 'Translator pattern';
+  String get chat_insightTranslator => 'Schéma du traducteur';
 
   @override
-  String get chat_insightGeneric => 'Relationship insight';
+  String get chat_insightGeneric => 'Analyse de la relation';
 
   @override
   String get chat_mediaImages => 'Images';
 
   @override
-  String get chat_mediaVideos => 'Videos';
+  String get chat_mediaVideos => 'Vidéos';
 
   @override
   String get chat_mediaAudio => 'Audio';
 
   @override
-  String get chat_mediaLinks => 'Links';
+  String get chat_mediaLinks => 'Liens';
 
   @override
   String get chat_mediaDocuments => 'Documents';
 
   @override
-  String get chat_mediaNoLinks => 'No links yet';
+  String get chat_mediaNoLinks => 'Aucun lien pour le moment';
 
   @override
-  String get chat_mediaNoDocuments => 'No documents yet';
+  String get chat_mediaNoDocuments => 'Aucun document pour le moment';
 
   @override
-  String get chat_mediaImagesLoadFailed => 'Couldn\'t load images.';
+  String get chat_mediaImagesLoadFailed => 'Impossible de charger les images.';
 
   @override
-  String get chat_mediaVideosLoadFailed => 'Couldn\'t load videos.';
+  String get chat_mediaVideosLoadFailed => 'Impossible de charger les vidéos.';
 
   @override
-  String get chat_mediaNoImages => 'No images yet';
+  String get chat_mediaNoImages => 'Aucune image pour le moment';
 
   @override
-  String get chat_mediaNoVideos => 'No videos yet';
+  String get chat_mediaNoVideos => 'Aucune vidéo pour le moment';
 
   @override
-  String get chat_mediaAudioLoadFailed => 'Couldn\'t load audio.';
+  String get chat_mediaAudioLoadFailed => 'Impossible de charger les audios.';
 
   @override
-  String get chat_mediaNoAudio => 'No audio yet';
+  String get chat_mediaNoAudio => 'Aucun audio pour le moment';
 
   @override
-  String get chat_searchMessages => 'Search messages';
+  String get chat_searchMessages => 'Rechercher des messages';
 
   @override
-  String get chat_searchPrompt => 'Search for messages in this chat';
+  String get chat_searchPrompt => 'Recherche des messages dans cette discussion';
 
   @override
-  String get chat_jumpTooFar => 'That message is too far back to jump to.';
+  String get chat_jumpTooFar => 'Ce message est trop ancien pour y accéder directement.';
 
   @override
-  String get chat_jumpNotFound => 'Couldn\'t find that message.';
+  String get chat_jumpNotFound => 'Ce message est introuvable.';
 
   @override
-  String get chat_videoNotYetPhoto => 'Videos can\'t be sent here yet. Tap the shutter for a photo.';
+  String get chat_videoNotYetPhoto => 'Les vidéos ne peuvent pas encore être envoyées ici. Appuie sur le déclencheur pour une photo.';
 
   @override
-  String get chat_photoSaveFailed => 'That photo could not be saved.';
+  String get chat_photoSaveFailed => 'Cette photo n\'a pas pu être enregistrée.';
 
   @override
-  String get chat_shareContact => 'Share a contact';
+  String get chat_shareContact => 'Partager un contact';
 
   @override
-  String get chat_send => 'Send';
+  String get chat_send => 'Envoyer';
 
   @override
-  String get chat_videoUnreadable => 'That video could not be read. Try a different one.';
+  String get chat_videoUnreadable => 'Cette vidéo n\'a pas pu être lue. Essaie-en une autre.';
 
   @override
-  String get chat_photosAccessNeeded => 'Attune needs access to your photos. You can allow it in Settings.';
+  String get chat_photosAccessNeeded => 'Attune a besoin d\'accéder à tes photos. Tu peux l\'autoriser dans les Réglages.';
 
   @override
-  String get chat_photoOpenFailed => 'That photo could not be opened. Try a different one.';
+  String get chat_photoOpenFailed => 'Cette photo n\'a pas pu être ouverte. Essaie-en une autre.';
 
   @override
-  String get chat_photosSkippedOne => 'One photo could not be opened.';
+  String get chat_photosSkippedOne => 'Une photo n\'a pas pu être ouverte.';
 
   @override
   String chat_photosSkippedMany(int count) {
-    return '$count photos could not be opened.';
+    return '$count photos n\'ont pas pu être ouvertes.';
   }
 
   @override
-  String get chat_videoLeftOutOne => 'Videos can\'t be sent here yet, so the video was left out.';
+  String get chat_videoLeftOutOne => 'Les vidéos ne peuvent pas encore être envoyées ici, la vidéo a donc été écartée.';
 
   @override
-  String get chat_videoLeftOutMany => 'Videos can\'t be sent here yet, so the videos were left out.';
+  String get chat_videoLeftOutMany => 'Les vidéos ne peuvent pas encore être envoyées ici, les vidéos ont donc été écartées.';
 
   @override
-  String get chat_videoUnreadableOne => 'One video could not be read, so it was left out.';
+  String get chat_videoUnreadableOne => 'Une vidéo n\'a pas pu être lue, elle a donc été écartée.';
 
   @override
   String chat_videoUnreadableMany(int count) {
-    return '$count videos could not be read, so they were left out.';
+    return '$count vidéos n\'ont pas pu être lues, elles ont donc été écartées.';
   }
 
   @override
-  String get chat_askAttune => 'Ask Attune';
+  String get chat_askAttune => 'Demander à Attune';
 
   @override
-  String get chat_askAttuneSubtitle => 'Talk it through with Attune';
+  String get chat_askAttuneSubtitle => 'En parler avec Attune';
 
   @override
-  String get chat_askSupport => 'Ask for support';
+  String get chat_askSupport => 'Demander du soutien';
 
   @override
-  String get chat_askSupportSubtitle => 'Let them know you need them';
+  String get chat_askSupportSubtitle => 'Fais savoir à ton partenaire que tu as besoin de sa présence';
 
   @override
-  String get chat_hardMoment => 'In a hard moment';
+  String get chat_hardMoment => 'Dans un moment difficile';
 
   @override
-  String get chat_hardMomentSubtitle => 'Slow things down together';
+  String get chat_hardMomentSubtitle => 'Ralentir ensemble';
 
   @override
-  String get chat_quickActions => 'Quick actions';
+  String get chat_quickActions => 'Actions rapides';
 
   @override
-  String get chat_quickActionsSubtitle => 'Add to the calendar, a note or a win';
+  String get chat_quickActionsSubtitle => 'Ajouter au calendrier, une note ou une victoire';
 
   @override
-  String get chat_translatorUnavailable => 'Translator unavailable right now. Your draft is still here.';
+  String get chat_translatorUnavailable => 'Le traducteur n\'est pas disponible pour le moment. Ton brouillon est toujours là.';
 
   @override
-  String get chat_findingMessage => 'Finding that message…';
+  String get chat_findingMessage => 'Recherche de ce message…';
 
   @override
-  String get chat_readOnly => 'This conversation is read-only.';
+  String get chat_readOnly => 'Cette conversation est en lecture seule.';
 
   @override
-  String get chat_bannerSyncFailed => 'Could not sync';
+  String get chat_bannerSyncFailed => 'Synchronisation impossible';
 
   @override
-  String get chat_retry => 'Retry';
+  String get chat_retry => 'Réessayer';
 
   @override
-  String get chat_bannerArchived => 'Conversation archived';
+  String get chat_bannerArchived => 'Conversation archivée';
 
   @override
-  String get chat_bannerReadOnlyBody => 'This chat is read-only.';
+  String get chat_bannerReadOnlyBody => 'Cette discussion est en lecture seule.';
 
   @override
-  String get chat_offline => 'Offline';
+  String get chat_offline => 'Hors ligne';
 
   @override
-  String get chat_bannerOfflineBody => 'Messages will queue locally until you reconnect.';
+  String get chat_bannerOfflineBody => 'Les messages seront mis en attente sur ton téléphone jusqu\'à ce que tu te reconnectes.';
 
   @override
-  String get chat_bannerReadOnlyTitle => 'Read-only';
+  String get chat_bannerReadOnlyTitle => 'Lecture seule';
 
   @override
-  String get chat_syncing => 'Syncing';
+  String get chat_syncing => 'Synchronisation';
 
   @override
-  String get chat_partnerActive => '\nActive in this chat';
+  String get chat_partnerActive => '\nActif dans cette discussion';
 
   @override
-  String get chat_quickActionsHide => 'Hide quick actions';
+  String get chat_quickActionsHide => 'Masquer les actions rapides';
 
   @override
-  String get chat_gameInviteSubtitle => 'Invite them to play';
+  String get chat_gameInviteSubtitle => 'Invite ton partenaire à jouer';
 
   @override
-  String get chat_jarSaved => 'Saved to your jar';
+  String get chat_jarSaved => 'Ajouté à ton bocal';
 
   @override
-  String get chat_jarRemoved => 'Removed from your jar';
+  String get chat_jarRemoved => 'Retiré de ton bocal';
 
   @override
-  String get chat_couldntTryAgain => 'Couldn\'t do that. Try again.';
+  String get chat_couldntTryAgain => 'Impossible de le faire. Réessaie.';
 
   @override
-  String get chat_noLongerAvailable => 'This conversation is no longer available.';
+  String get chat_noLongerAvailable => 'Cette conversation n\'est plus disponible.';
 
   @override
-  String get chat_copied => 'Copied to clipboard';
+  String get chat_copied => 'Copié dans le presse-papiers';
 
   @override
-  String get chat_linkCopied => 'Link copied';
+  String get chat_linkCopied => 'Lien copié';
 
   @override
-  String get chat_starFailed => 'Couldn\'t star the message. Try again.';
+  String get chat_starFailed => 'Impossible de mettre le message en favori. Réessaie.';
 
   @override
-  String get chat_unstarFailed => 'Couldn\'t unstar the message. Try again.';
+  String get chat_unstarFailed => 'Impossible de retirer le message des favoris. Réessaie.';
 
   @override
-  String get chat_pinFailed => 'Couldn\'t pin the message. You may already have 3 pinned messages.';
+  String get chat_pinFailed => 'Impossible d\'épingler le message. Tu as peut-être déjà 3 messages épinglés.';
 
   @override
-  String get chat_unpinFailed => 'Couldn\'t unpin the message. Try again.';
+  String get chat_unpinFailed => 'Impossible de désépingler le message. Réessaie.';
 
   @override
-  String get chat_reactFailed => 'Couldn\'t add your reaction. Try again.';
+  String get chat_reactFailed => 'Impossible d\'ajouter ta réaction. Réessaie.';
 
   @override
-  String get chat_unreactFailed => 'Couldn\'t remove your reaction. Try again.';
+  String get chat_unreactFailed => 'Impossible de retirer ta réaction. Réessaie.';
 
   @override
-  String get chat_winAsk => 'What was the best part?';
+  String get chat_winAsk => 'C\'était quoi le meilleur moment ?';
 
   @override
-  String get chat_deleteMessageTitle => 'Delete message?';
+  String get chat_deleteMessageTitle => 'Supprimer le message ?';
 
   @override
-  String get chat_deleteMessageBody => 'This cannot be undone.';
+  String get chat_deleteMessageBody => 'Cette action est irréversible.';
 
   @override
-  String get chat_cancel => 'Cancel';
+  String get chat_cancel => 'Annuler';
 
   @override
-  String get chat_deleteFailed => 'Couldn\'t delete the message. Try again.';
+  String get chat_deleteFailed => 'Impossible de supprimer le message. Réessaie.';
 
   @override
-  String get chat_editMessage => 'Edit message';
+  String get chat_editMessage => 'Modifier le message';
 
   @override
-  String get chat_save => 'Save';
+  String get chat_save => 'Enregistrer';
 
   @override
-  String get chat_editFailed => 'Couldn\'t save your edit. Try again.';
+  String get chat_editFailed => 'Impossible d\'enregistrer ta modification. Réessaie.';
 
   @override
-  String get chat_editHistoryFailed => 'Couldn\'t load the edit history right now.';
+  String get chat_editHistoryFailed => 'Impossible de charger l\'historique des modifications pour le moment.';
 
   @override
-  String get chat_editHistory => 'Edit history';
+  String get chat_editHistory => 'Historique des modifications';
 
   @override
-  String get chat_youDeletedMessage => 'You deleted this message';
+  String get chat_youDeletedMessage => 'Tu as supprimé ce message';
 
   @override
-  String get chat_messageDeleted => 'This message was deleted';
+  String get chat_messageDeleted => 'Ce message a été supprimé';
 
   @override
-  String get chat_replyingToYou => 'Replying to you';
+  String get chat_replyingToYou => 'Réponse à toi-même';
 
   @override
   String chat_replyingTo(String name) {
-    return 'Replying to $name';
+    return 'Réponse à $name';
   }
 
   @override
-  String get chat_partnerFallback => 'Partner';
+  String get chat_partnerFallback => 'Partenaire';
 
   @override
-  String get chat_yourPartnerLower => 'your partner';
+  String get chat_yourPartnerLower => 'ton partenaire';
 
   @override
-  String get chat_syncedJustNow => 'Synced just now';
+  String get chat_syncedJustNow => 'Synchronisé à l\'instant';
 
   @override
   String chat_syncedSecondsAgo(int count) {
-    return 'Synced ${count}s ago';
+    return 'Synchronisé il y a $count s';
   }
 
   @override
   String chat_syncedMinutesAgo(int count) {
-    return 'Synced ${count}m ago';
+    return 'Synchronisé il y a $count min';
   }
 
   @override
   String chat_syncedHoursAgo(int count) {
-    return 'Synced ${count}h ago';
+    return 'Synchronisé il y a $count h';
   }
 
   @override
@@ -6914,496 +6914,496 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages queued. They will send when you reconnect.',
-      one: '1 message queued. It will send when you reconnect.',
+      other: '$count messages en attente. Ils seront envoyés quand tu te reconnecteras.',
+      one: '1 message en attente. Il sera envoyé quand tu te reconnecteras.',
     );
     return '$_temp0';
   }
 
   @override
-  String get chat_noRelationshipChat => 'No relationship chat is available yet.';
+  String get chat_noRelationshipChat => 'Aucune discussion de couple n\'est encore disponible.';
 
   @override
-  String get chat_reload => 'Reload chat';
+  String get chat_reload => 'Recharger la discussion';
 
   @override
-  String get chat_ephemeralCameraDenied => 'Camera access is needed to record.';
+  String get chat_ephemeralCameraDenied => 'L\'accès à l\'appareil photo est nécessaire pour enregistrer.';
 
   @override
-  String get chat_ephemeralTooLong => 'That recording is too long.';
+  String get chat_ephemeralTooLong => 'Cet enregistrement est trop long.';
 
   @override
-  String get chat_ephemeralPrepareFailed => 'Could not prepare that video. Try again.';
+  String get chat_ephemeralPrepareFailed => 'Impossible de préparer cette vidéo. Réessaie.';
 
   @override
-  String get chat_ephemeralTooShort => 'That clip is too short.';
+  String get chat_ephemeralTooShort => 'Ce clip est trop court.';
 
   @override
-  String get chat_ephemeralUnavailable => 'That video is no longer available.';
+  String get chat_ephemeralUnavailable => 'Cette vidéo n\'est plus disponible.';
 
   @override
-  String get chat_alreadyViewed => 'Already viewed';
+  String get chat_alreadyViewed => 'Déjà vue';
 
   @override
-  String get chat_videoPlayFailed => 'Couldn\'t play this video';
+  String get chat_videoPlayFailed => 'Impossible de lire cette vidéo';
 
   @override
-  String get chat_tapToClose => 'Tap to close';
+  String get chat_tapToClose => 'Appuie pour fermer';
 
   @override
-  String get chat_addCaption => 'Add a caption';
+  String get chat_addCaption => 'Ajouter une légende';
 
   @override
-  String get chat_goToMessage => 'Go to message';
+  String get chat_goToMessage => 'Aller au message';
 
   @override
-  String get chat_photoRetry => 'Photo didn\'t load. Tap to retry';
+  String get chat_photoRetry => 'La photo ne s\'est pas chargée. Appuie pour réessayer';
 
   @override
-  String get chat_videoRetry => 'Video didn\'t load. Tap to retry';
+  String get chat_videoRetry => 'La vidéo ne s\'est pas chargée. Appuie pour réessayer';
 
   @override
-  String get chat_videoDownloading => 'Downloading video';
+  String get chat_videoDownloading => 'Téléchargement de la vidéo';
 
   @override
   String chat_positionOf(int index, int total) {
-    return '$index of $total';
+    return '$index sur $total';
   }
 
   @override
-  String get chat_removeDocument => 'Remove this document';
+  String get chat_removeDocument => 'Retirer ce document';
 
   @override
-  String get chat_removeVideo => 'Remove this video';
+  String get chat_removeVideo => 'Retirer cette vidéo';
 
   @override
-  String get chat_removePhoto => 'Remove this photo';
+  String get chat_removePhoto => 'Retirer cette photo';
 
   @override
   String chat_videoCutLength(String sending, String total) {
-    return '$sending of $total will be sent';
+    return '$sending sur $total seront envoyés';
   }
 
   @override
-  String get chat_trim => 'Trim';
+  String get chat_trim => 'Couper';
 
   @override
   String chat_videoMaxLength(int minutes) {
-    return 'Videos can be up to $minutes minutes, so the start is sent. Trim to choose a different part.';
+    return 'Les vidéos peuvent durer jusqu\'à $minutes minutes, c\'est donc le début qui est envoyé. Coupe pour choisir une autre partie.';
   }
 
   @override
-  String get chat_messageInfo => 'Message info';
+  String get chat_messageInfo => 'Infos sur le message';
 
   @override
-  String get chat_messageInfoNone => 'No delivery details yet.';
+  String get chat_messageInfoNone => 'Aucun détail de distribution pour le moment.';
 
   @override
-  String get chat_infoDeleted => 'Deleted';
+  String get chat_infoDeleted => 'Supprimé';
 
   @override
-  String get chat_infoSent => 'Sent';
+  String get chat_infoSent => 'Envoyé';
 
   @override
-  String get chat_infoEdited => 'Edited';
+  String get chat_infoEdited => 'Modifié';
 
   @override
-  String get chat_infoDelivered => 'Delivered';
+  String get chat_infoDelivered => 'Distribué';
 
   @override
-  String get chat_infoRead => 'Read';
+  String get chat_infoRead => 'Lu';
 
   @override
-  String get chat_infoFailed => 'Failed to send';
+  String get chat_infoFailed => 'Échec de l\'envoi';
 
   @override
-  String get chat_infoViewed => 'Viewed';
+  String get chat_infoViewed => 'Vu';
 
   @override
-  String get chat_infoYouViewed => 'You viewed this';
+  String get chat_infoYouViewed => 'Tu l\'as vu';
 
   @override
-  String get chat_previousRelationships => 'Previous relationships';
+  String get chat_previousRelationships => 'Relations précédentes';
 
   @override
-  String get chat_previousNone => 'No previous relationships.';
+  String get chat_previousNone => 'Aucune relation précédente.';
 
   @override
-  String get chat_planSearch => 'Search your plans';
+  String get chat_planSearch => 'Rechercher dans tes projets';
 
   @override
-  String get chat_planLoadFailed => 'Your plans couldn\'t be loaded. Check your connection and try again.';
+  String get chat_planLoadFailed => 'Impossible de charger tes projets. Vérifie ta connexion et réessaie.';
 
   @override
-  String get chat_planLoading => 'Loading plans';
+  String get chat_planLoading => 'Chargement des projets';
 
   @override
-  String get chat_starredMessages => 'Starred messages';
+  String get chat_starredMessages => 'Messages favoris';
 
   @override
-  String get chat_starredNone => 'No starred messages yet.';
+  String get chat_starredNone => 'Aucun message favori pour le moment.';
 
   @override
-  String get chat_starredLoadFailed => 'Couldn\'t load starred messages.';
+  String get chat_starredLoadFailed => 'Impossible de charger les messages favoris.';
 
   @override
-  String get chat_streakLoadFailed => 'Couldn\'t load this streak. Try again in a moment.';
+  String get chat_streakLoadFailed => 'Impossible de charger ce streak. Réessaie dans un instant.';
 
   @override
-  String get chat_streakGone => 'This streak is no longer available.';
+  String get chat_streakGone => 'Ce streak n\'est plus disponible.';
 
   @override
-  String get chat_trimVideo => 'Trim video';
+  String get chat_trimVideo => 'Couper la vidéo';
 
   @override
-  String get chat_useClip => 'Use this clip';
+  String get chat_useClip => 'Utiliser ce clip';
 
   @override
-  String get chat_planNone => 'You have no plans yet. The trips, goals and date nights you make in Planning show here, ready to share.';
+  String get chat_planNone => 'Tu n\'as pas encore de projets. Les voyages, objectifs et soirées en amoureux que tu crées dans Planification apparaissent ici, prêts à être partagés.';
 
   @override
   String chat_infoDateAtTime(String date, String time) {
-    return '$date at $time';
+    return '$date à $time';
   }
 
   @override
-  String get chat_signInToAccess => 'Sign in to access chat.';
+  String get chat_signInToAccess => 'Connecte-toi pour accéder à la discussion.';
 
   @override
-  String get chat_backgroundPattern => 'Attune pattern';
+  String get chat_backgroundPattern => 'Motif Attune';
 
   @override
-  String get chat_backgroundPatternSubtitle => 'With day patterns on special days';
+  String get chat_backgroundPatternSubtitle => 'Avec des motifs pour les jours spéciaux';
 
   @override
-  String get chat_backgroundPlain => 'Plain';
+  String get chat_backgroundPlain => 'Uni';
 
   @override
-  String get chat_backgroundPlainSubtitle => 'Just the background colour';
+  String get chat_backgroundPlainSubtitle => 'Juste la couleur de fond';
 
   @override
-  String get chat_backgroundPhoto => 'Your photo';
+  String get chat_backgroundPhoto => 'Ta photo';
 
   @override
-  String get chat_backgroundPhotoInUse => 'In use. It stays on this phone.';
+  String get chat_backgroundPhotoInUse => 'Utilisée. Elle reste sur ce téléphone.';
 
   @override
-  String get chat_backgroundPhotoPick => 'From your photos. It stays on this phone.';
+  String get chat_backgroundPhotoPick => 'Depuis tes photos. Elle reste sur ce téléphone.';
 
   @override
-  String get chat_backgroundPrivate => 'Only you see your background. Your partner keeps their own.';
+  String get chat_backgroundPrivate => 'Toi seul·e vois ton arrière-plan. Ton partenaire garde le sien.';
 
   @override
-  String get chat_sampleDinner => 'Dinner at ours tonight?';
+  String get chat_sampleDinner => 'On dîne chez nous ce soir ?';
 
   @override
-  String get chat_sampleDessert => 'Yes! I’ll bring dessert';
+  String get chat_sampleDessert => 'Oui ! J\'apporte le dessert';
 
   @override
-  String get chat_backgroundDim => 'Dim';
+  String get chat_backgroundDim => 'Assombrir';
 
   @override
   String chat_percent(int value) {
-    return '$value percent';
+    return '$value pour cent';
   }
 
   @override
-  String get chat_backgroundShowPattern => 'Show pattern';
+  String get chat_backgroundShowPattern => 'Afficher le motif';
 
   @override
-  String get chat_backgroundShowPatternSubtitle => 'Over your photo; set how strong below';
+  String get chat_backgroundShowPatternSubtitle => 'Par-dessus ta photo ; règle l\'intensité ci-dessous';
 
   @override
-  String get chat_backgroundPatternOpacity => 'Pattern opacity';
+  String get chat_backgroundPatternOpacity => 'Opacité du motif';
 
   @override
   String chat_backgroundPatternOpacityValue(int value) {
-    return 'Pattern opacity $value percent';
+    return 'Opacité du motif : $value pour cent';
   }
 
   @override
-  String get chat_backgroundChooseAnother => 'Choose another photo';
+  String get chat_backgroundChooseAnother => 'Choisir une autre photo';
 
   @override
-  String get chat_happyBirthday => 'Happy birthday';
+  String get chat_happyBirthday => 'Joyeux anniversaire';
 
   @override
   String chat_sampleGreeting(String greeting) {
-    return '$greeting, my love';
+    return '$greeting, mon amour';
   }
 
   @override
-  String get chat_sampleGreetingReply => 'And to you! Dinner at ours tonight?';
+  String get chat_sampleGreetingReply => 'À toi aussi ! On dîne chez nous ce soir ?';
 
   @override
-  String get chat_dayGarlandCaption => 'On Conversations and in your chat';
+  String get chat_dayGarlandCaption => 'Dans Conversations et dans ta discussion';
 
   @override
-  String get chat_dayPlay => 'Play the moment';
+  String get chat_dayPlay => 'Rejouer ce moment';
 
   @override
-  String get chat_yourPartner => 'Your partner';
+  String get chat_yourPartner => 'Ton partenaire';
 
   @override
-  String get chat_dayNoteOff => 'Turn this on to see it in your chat on the day.';
+  String get chat_dayNoteOff => 'Active cette option pour la voir dans ta discussion le jour même.';
 
   @override
-  String get chat_dayNoteContrast => 'Increase Contrast is on, so your chat stays plain. The garland, greeting and moment still come on the day.';
+  String get chat_dayNoteContrast => 'Le contraste renforcé est activé, ta discussion reste donc unie. La guirlande, le message et le moment arrivent quand même le jour J.';
 
   @override
-  String get chat_dayNotePhoto => 'Your photo stays. The garland, greeting and moment still come on the day; turn on Show pattern for your photo to see the pattern too.';
+  String get chat_dayNotePhoto => 'Ta photo reste. La guirlande, le message et le moment arrivent quand même le jour J ; active Afficher le motif pour voir aussi le motif sur ta photo.';
 
   @override
-  String get chat_dayNotePlain => 'Your chat stays Plain. The garland, greeting and moment still come on the day; choose the Attune pattern to see the pattern too.';
+  String get chat_dayNotePlain => 'Ta discussion reste Unie. La guirlande, le message et le moment arrivent quand même le jour J ; choisis le motif Attune pour voir aussi le motif.';
 
   @override
   String get chat_messageHint => 'Message';
 
   @override
-  String get chat_tapToRetry => 'Tap to retry';
+  String get chat_tapToRetry => 'Appuie pour réessayer';
 
   @override
-  String get chat_sayHello => 'Say hello';
+  String get chat_sayHello => 'Dis bonjour';
 
   @override
-  String get chat_sayHelloTo => 'Say hello to';
+  String get chat_sayHelloTo => 'Dis bonjour à';
 
   @override
   String chat_sayHelloToName(String name) {
-    return 'Say hello to $name';
+    return 'Dis bonjour à $name';
   }
 
   @override
-  String get chat_emptyHint => 'Whenever you are ready, here are a few things you can do in this chat.';
+  String get chat_emptyHint => 'Quand tu es prêt·e, voici quelques idées pour cette discussion.';
 
   @override
-  String get chat_contactGone => 'This contact is no longer available';
+  String get chat_contactGone => 'Ce contact n\'est plus disponible';
 
   @override
   String get chat_contact => 'Contact';
 
   @override
   String chat_contactCardLabel(String name) {
-    return 'Contact card for $name';
+    return 'Fiche de contact de $name';
   }
 
   @override
-  String get chat_contactCardHint => 'Shows ways to reach them';
+  String get chat_contactCardHint => 'Affiche les moyens de le ou la joindre';
 
   @override
-  String get chat_fileOpensHint => 'Opens the file';
+  String get chat_fileOpensHint => 'Ouvre le fichier';
 
   @override
-  String get chat_fileDownloadFailed => 'That file could not be downloaded. Check your connection.';
+  String get chat_fileDownloadFailed => 'Ce fichier n\'a pas pu être téléchargé. Vérifie ta connexion.';
 
   @override
-  String get chat_fileGone => 'That file is no longer available.';
+  String get chat_fileGone => 'Ce fichier n\'est plus disponible.';
 
   @override
-  String get chat_stopSending => 'Stop sending';
+  String get chat_stopSending => 'Arrêter l\'envoi';
 
   @override
-  String get chat_greetingOpensTogether => 'Opens your time together';
+  String get chat_greetingOpensTogether => 'Ouvre votre temps ensemble';
 
   @override
-  String get chat_planRemoved => 'This plan was removed';
+  String get chat_planRemoved => 'Ce projet a été supprimé';
 
   @override
   String chat_planIn(String category) {
-    return 'Plan in $category';
+    return 'Projet dans $category';
   }
 
   @override
-  String get chat_plan => 'Plan';
+  String get chat_plan => 'Projet';
 
   @override
-  String get chat_planOpensHint => 'Opens the plan';
+  String get chat_planOpensHint => 'Ouvre le projet';
 
   @override
-  String get chat_quickActionsClose => 'Close quick actions';
+  String get chat_quickActionsClose => 'Fermer les actions rapides';
 
   @override
-  String get chat_detailsAboutSubtitle => 'About your relationship';
+  String get chat_detailsAboutSubtitle => 'À propos de votre relation';
 
   @override
-  String get chat_detailsShareLocation => 'Share my location';
+  String get chat_detailsShareLocation => 'Partager ma position';
 
   @override
-  String get chat_detailsShareLocationSubtitle => 'Shares your neighbourhood, never your address.';
+  String get chat_detailsShareLocationSubtitle => 'Partage ton quartier, jamais ton adresse.';
 
   @override
-  String get chat_detailsShareLocationFailed => 'Couldn\'t update location sharing. Try again.';
+  String get chat_detailsShareLocationFailed => 'Impossible de modifier le partage de position. Réessaie.';
 
   @override
-  String get chat_detailsEnd => 'End relationship';
+  String get chat_detailsEnd => 'Mettre fin à la relation';
 
   @override
-  String get chat_detailsEndSubtitle => 'Your chat stays readable for 30 days, then closes';
+  String get chat_detailsEndSubtitle => 'Ta discussion reste lisible pendant 30 jours, puis se ferme';
 
   @override
-  String get chat_detailsSearch => 'Search';
+  String get chat_detailsSearch => 'Rechercher';
 
   @override
-  String get chat_detailsSearchSubtitle => 'Look for a message in this chat';
+  String get chat_detailsSearchSubtitle => 'Chercher un message dans cette discussion';
 
   @override
-  String get chat_detailsMedia => 'Media, docs and links';
+  String get chat_detailsMedia => 'Médias, documents et liens';
 
   @override
-  String get chat_detailsMediaSubtitle => 'Media exchanged in this chat';
+  String get chat_detailsMediaSubtitle => 'Médias échangés dans cette discussion';
 
   @override
-  String get chat_detailsStarredSubtitle => 'Messages you\'ve starred, just for you';
+  String get chat_detailsStarredSubtitle => 'Les messages que tu as mis en favori, rien que pour toi';
 
   @override
-  String get chat_detailsExport => 'Export chat history';
+  String get chat_detailsExport => 'Exporter l\'historique de discussion';
 
   @override
-  String get chat_detailsExportSubtitle => 'Export read-only chat from Attune';
+  String get chat_detailsExportSubtitle => 'Exporter la discussion Attune en lecture seule';
 
   @override
-  String get chat_detailsImportOff => 'Cannot import chats right now.';
+  String get chat_detailsImportOff => 'Impossible d\'importer des discussions pour le moment.';
 
   @override
-  String get chat_detailsImportSubtitle => 'Bring in a previous conversation from other platforms like WhatsApp';
+  String get chat_detailsImportSubtitle => 'Reprends une ancienne conversation depuis d\'autres plateformes comme WhatsApp';
 
   @override
-  String get chat_detailsBackground => 'Chat background';
+  String get chat_detailsBackground => 'Arrière-plan de la discussion';
 
   @override
-  String get chat_detailsSeasons => 'Seasonal patterns';
+  String get chat_detailsSeasons => 'Motifs de saison';
 
   @override
-  String get chat_detailsSeasonsSubtitle => 'Your anniversary, and the seasons you celebrate';
+  String get chat_detailsSeasonsSubtitle => 'Votre anniversaire de couple, et les fêtes que vous célébrez';
 
   @override
-  String get chat_detailsPreviousSubtitle => 'Read-only chat history from past relationships';
+  String get chat_detailsPreviousSubtitle => 'Historique en lecture seule des relations passées';
 
   @override
-  String get chat_detailsReplays => 'Allow streak replays';
+  String get chat_detailsReplays => 'Autoriser le replay des streaks';
 
   @override
-  String get chat_detailsReplaysSubtitle => 'They can rewatch your streaks up to 3 times instead of once';
+  String get chat_detailsReplaysSubtitle => 'Ton partenaire peut revoir tes streaks jusqu\'à 3 fois au lieu d\'une seule';
 
   @override
-  String get chat_attachPhotosVideos => 'Photos & videos';
+  String get chat_attachPhotosVideos => 'Photos et vidéos';
 
   @override
-  String get chat_attachCamera => 'Camera';
+  String get chat_attachCamera => 'Appareil photo';
 
   @override
-  String get chat_attachPlans => 'Plans';
+  String get chat_attachPlans => 'Projets';
 
   @override
-  String get chat_attachLocation => 'Location';
+  String get chat_attachLocation => 'Position';
 
   @override
-  String get chat_micAccessNeeded => 'Attune needs microphone access to send voice messages';
+  String get chat_micAccessNeeded => 'Attune a besoin d\'accéder au micro pour envoyer des messages vocaux';
 
   @override
-  String get chat_recordStartFailed => 'Could not start recording. Please try again.';
+  String get chat_recordStartFailed => 'Impossible de démarrer l\'enregistrement. Réessaie.';
 
   @override
-  String get chat_recordSendFailed => 'That recording could not be sent. Please try again.';
+  String get chat_recordSendFailed => 'Cet enregistrement n\'a pas pu être envoyé. Réessaie.';
 
   @override
-  String get chat_recordHold => 'Hold to record a voice message';
+  String get chat_recordHold => 'Maintenir pour enregistrer un message vocal';
 
   @override
-  String get chat_leaveAttune => 'Leave Attune';
+  String get chat_leaveAttune => 'Quitter Attune';
 
   @override
-  String get chat_helpMeSay => 'Help me say this';
+  String get chat_helpMeSay => 'Aide-moi à le dire';
 
   @override
-  String get chat_games => 'Games';
+  String get chat_games => 'Jeux';
 
   @override
-  String get chat_attachments => 'Attachments';
+  String get chat_attachments => 'Pièces jointes';
 
   @override
-  String get chat_sendGameInvite => 'Send game invitation';
+  String get chat_sendGameInvite => 'Envoyer l\'invitation au jeu';
 
   @override
-  String get chat_sendMessage => 'Send message';
+  String get chat_sendMessage => 'Envoyer le message';
 
   @override
-  String get chat_jarTitle => 'Your appreciation jar';
+  String get chat_jarTitle => 'Ton bocal de gratitude';
 
   @override
-  String get chat_jarSubtitle => 'The notes you kept';
+  String get chat_jarSubtitle => 'Les notes que tu as gardées';
 
   @override
-  String get chat_journalSubtitle => 'Reflection journal';
+  String get chat_journalSubtitle => 'Journal de réflexion';
 
   @override
-  String get chat_planningStart => 'Start planning together';
+  String get chat_planningStart => 'Planifier ensemble';
 
   @override
-  String get chat_togetherAddHint => 'Add when you got together';
+  String get chat_togetherAddHint => 'Ajoute la date de votre début ensemble';
 
   @override
-  String get chat_togetherOpenHint => 'Your time together';
+  String get chat_togetherOpenHint => 'Votre temps ensemble';
 
   @override
-  String get chat_daysTop => 'days';
+  String get chat_daysTop => 'jours';
 
   @override
-  String get chat_daysBottom => 'together';
+  String get chat_daysBottom => 'ensemble';
 
   @override
-  String get chat_seeAll => 'See all';
+  String get chat_seeAll => 'Tout voir';
 
   @override
-  String get chat_calendar => 'Calendar';
+  String get chat_calendar => 'Calendrier';
 
   @override
-  String get chat_loading => 'Loading chat';
+  String get chat_loading => 'Chargement de la discussion';
 
   @override
-  String get chat_linkOpenFailed => 'Couldn\'t open that link.';
+  String get chat_linkOpenFailed => 'Impossible d\'ouvrir ce lien.';
 
   @override
   String chat_todayAtTime(String time) {
-    return 'Today at $time';
+    return 'Aujourd\'hui à $time';
   }
 
   @override
-  String get chat_reply => 'Reply';
+  String get chat_reply => 'Répondre';
 
   @override
-  String get chat_copy => 'Copy';
+  String get chat_copy => 'Copier';
 
   @override
-  String get chat_copyLink => 'Copy link';
+  String get chat_copyLink => 'Copier le lien';
 
   @override
-  String get chat_unstar => 'Unstar';
+  String get chat_unstar => 'Retirer des favoris';
 
   @override
-  String get chat_star => 'Star';
+  String get chat_star => 'Mettre en favori';
 
   @override
-  String get chat_unpin => 'Unpin';
+  String get chat_unpin => 'Désépingler';
 
   @override
-  String get chat_pin => 'Pin';
+  String get chat_pin => 'Épingler';
 
   @override
-  String get chat_info => 'Info';
+  String get chat_info => 'Infos';
 
   @override
-  String get chat_jarRemove => 'Remove from my jar';
+  String get chat_jarRemove => 'Retirer de mon bocal';
 
   @override
-  String get chat_jarSave => 'Save to my jar';
+  String get chat_jarSave => 'Garder dans mon bocal';
 
   @override
-  String get chat_edit => 'Edit';
+  String get chat_edit => 'Modifier';
 
   @override
   String chat_importDateRange(String from, String to) {
-    return '$from to $to';
+    return 'du $from au $to';
   }
 
   @override
@@ -7411,8 +7411,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Photos',
-      one: '1 Photo',
+      other: '$count photos',
+      one: '1 photo',
     );
     return '$_temp0';
   }
@@ -7422,123 +7422,123 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       photos,
       locale: localeName,
-      other: '$photos Photos',
-      one: '1 Photo',
+      other: '$photos photos',
+      one: '1 photo',
     );
     String _temp1 = intl.Intl.pluralLogic(
       videos,
       locale: localeName,
-      other: '$videos Videos',
-      one: '1 Video',
+      other: '$videos vidéos',
+      one: '1 vidéo',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
   String chat_mediaGroupLabel(String summary, int index, int total) {
-    return '$summary. Item $index of $total. Swipe horizontally to browse. Double tap to open.';
+    return '$summary. Élément $index sur $total. Fais glisser horizontalement pour parcourir. Appuie deux fois pour ouvrir.';
   }
 
   @override
-  String get chat_dateToday => 'Today';
+  String get chat_dateToday => 'Aujourd\'hui';
 
   @override
-  String get chat_dateYesterday => 'Yesterday';
+  String get chat_dateYesterday => 'Hier';
 
   @override
-  String get chat_seasonNewYear => 'New Year';
+  String get chat_seasonNewYear => 'Nouvel An';
 
   @override
-  String get chat_seasonValentines => 'Valentine\'s Day';
+  String get chat_seasonValentines => 'Saint-Valentin';
 
   @override
-  String get chat_seasonChristmas => 'Christmas';
+  String get chat_seasonChristmas => 'Noël';
 
   @override
-  String get chat_seasonEaster => 'Easter';
+  String get chat_seasonEaster => 'Pâques';
 
   @override
   String get chat_seasonRamadan => 'Ramadan';
 
   @override
-  String get chat_seasonEidAlFitr => 'Eid al-Fitr';
+  String get chat_seasonEidAlFitr => 'Aïd al-Fitr';
 
   @override
-  String get chat_seasonEidAlAdha => 'Eid al-Adha';
+  String get chat_seasonEidAlAdha => 'Aïd al-Adha';
 
   @override
-  String get chat_seasonNewYearWhen => '31 December to 2 January';
+  String get chat_seasonNewYearWhen => 'Du 31 décembre au 2 janvier';
 
   @override
-  String get chat_seasonValentinesWhen => '14 February';
+  String get chat_seasonValentinesWhen => '14 février';
 
   @override
-  String get chat_seasonChristmasWhen => '24 to 26 December';
+  String get chat_seasonChristmasWhen => 'Du 24 au 26 décembre';
 
   @override
-  String get chat_seasonEasterWhen => 'Good Friday to Easter Monday';
+  String get chat_seasonEasterWhen => 'Du Vendredi saint au lundi de Pâques';
 
   @override
-  String get chat_seasonRamadanWhen => 'The whole month';
+  String get chat_seasonRamadanWhen => 'Le mois entier';
 
   @override
-  String get chat_seasonEidAlFitrWhen => 'The 3 days after Ramadan';
+  String get chat_seasonEidAlFitrWhen => 'Les 3 jours après le Ramadan';
 
   @override
-  String get chat_seasonEidAlAdhaWhen => 'The 4 days of Eid';
+  String get chat_seasonEidAlAdhaWhen => 'Les 4 jours de l\'Aïd';
 
   @override
-  String get chat_seasonsPhotoNote => 'Using your photo. On the day the garland, greeting and moment still come; the day\'s pattern shows when you turn on Show pattern for your photo.';
+  String get chat_seasonsPhotoNote => 'Ta photo est utilisée. Le jour J, la guirlande, le message et le moment arrivent quand même ; le motif du jour s\'affiche si tu actives Afficher le motif pour ta photo.';
 
   @override
-  String get chat_seasonsFooter => 'Only you see your choices. They stay on this phone. Ramadan and Eid follow the Umm al-Qura calendar, so they may be a day off from your local moon sighting.';
+  String get chat_seasonsFooter => 'Toi seul·e vois tes choix. Ils restent sur ce téléphone. Le Ramadan et l\'Aïd suivent le calendrier Umm al-Qura, ils peuvent donc différer d\'un jour de l\'observation de la lune chez toi.';
 
   @override
-  String get chat_previewAnniversary => 'Preview anniversary';
+  String get chat_previewAnniversary => 'Aperçu de l\'anniversaire de couple';
 
   @override
-  String get chat_previewAnniversaryGreeting => 'Happy anniversary 💛';
+  String get chat_previewAnniversaryGreeting => 'Joyeux anniversaire de couple 💛';
 
   @override
-  String get chat_previewMilestone => 'Preview milestone';
+  String get chat_previewMilestone => 'Aperçu d\'une étape';
 
   @override
-  String get chat_previewMilestoneGreeting => 'Day 1,000 together 💛';
+  String get chat_previewMilestoneGreeting => 'Jour 1 000 ensemble 💛';
 
   @override
-  String get chat_previewBirthday => 'Preview birthday';
+  String get chat_previewBirthday => 'Aperçu de l\'anniversaire';
 
   @override
-  String get chat_previewBirthdayGreeting => 'Ama\'s birthday 🎂';
+  String get chat_previewBirthdayGreeting => 'L\'anniversaire d\'Ama 🎂';
 
   @override
-  String get chat_seasonsAnniversary => 'Anniversary and milestones';
+  String get chat_seasonsAnniversary => 'Anniversaire de couple et étapes';
 
   @override
-  String get chat_seasonsAnniversarySubtitle => 'Your anniversary, birthdays you saved, day 90, 6 months, day 500, then every 1,000 days';
+  String get chat_seasonsAnniversarySubtitle => 'Votre anniversaire de couple, les anniversaires enregistrés, le jour 90, 6 mois, le jour 500, puis tous les 1 000 jours';
 
   @override
-  String get chat_preview => 'Preview';
+  String get chat_preview => 'Aperçu';
 
   @override
   String chat_videoCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Videos',
-      one: '1 Video',
+      other: '$count vidéos',
+      one: '1 vidéo',
     );
     return '$_temp0';
   }
 
   @override
   String chat_overLimitPaste(String limit) {
-    return 'That was too long to paste in full. We kept what fits in the $limit-character limit.';
+    return 'C\'était trop long pour être collé en entier. Nous avons gardé ce qui tient dans la limite de $limit caractères.';
   }
 
   @override
   String chat_messageTooLong(String limit) {
-    return 'That message is too long. The limit is $limit characters. Trim it a little and try again.';
+    return 'Ce message est trop long. La limite est de $limit caractères. Raccourcis-le un peu et réessaie.';
   }
 
   @override
@@ -7546,61 +7546,61 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count unread messages',
-      one: '1 unread message',
+      other: '$count messages non lus',
+      one: '1 message non lu',
     );
     return '$_temp0';
   }
 
   @override
   String chat_jumpToNewestCount(int count) {
-    return 'Jump to newest, $count new';
+    return 'Aller au plus récent, $count nouveaux';
   }
 
   @override
-  String get chat_jumpToNewest => 'Jump to newest message';
+  String get chat_jumpToNewest => 'Aller au message le plus récent';
 
   @override
   String chat_reactionMine(String emoji) {
-    return 'Your reaction $emoji';
+    return 'Ta réaction $emoji';
   }
 
   @override
   String chat_reactionPartner(String emoji) {
-    return 'Partner reaction $emoji';
+    return 'Réaction de ton partenaire $emoji';
   }
 
   @override
-  String get chat_statusQueued => 'Queued';
+  String get chat_statusQueued => 'En attente';
 
   @override
-  String get chat_statusSending => 'Sending';
+  String get chat_statusSending => 'Envoi';
 
   @override
-  String get chat_statusFailed => 'Failed';
+  String get chat_statusFailed => 'Échec';
 
   @override
   String chat_messageStatus(String status) {
-    return 'Message status: $status';
+    return 'Statut du message : $status';
   }
 
   @override
-  String get chat_streakPlay => 'Play';
+  String get chat_streakPlay => 'Lire';
 
   @override
   String chat_streakPlayCount(int count) {
-    return 'Play ${count}x';
+    return 'Lire ${count}x';
   }
 
   @override
-  String get chat_videoCancelling => 'Cancelling…';
+  String get chat_videoCancelling => 'Annulation…';
 
   @override
-  String get chat_videoPrepareHint => 'This can take a moment for longer clips.';
+  String get chat_videoPrepareHint => 'Cela peut prendre un moment pour les clips plus longs.';
 
   @override
   String chat_voiceSpokenPosition(String position, String total) {
-    return '$position of $total';
+    return '$position sur $total';
   }
 
   @override
@@ -7608,8 +7608,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count seconds',
-      one: '1 second',
+      other: '$count secondes',
+      one: '1 seconde',
     );
     return '$_temp0';
   }
@@ -7636,160 +7636,160 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: '$seconds seconds',
-      one: '1 second',
+      other: '$seconds secondes',
+      one: '1 seconde',
     );
     return '$_temp0 $_temp1';
   }
 
   @override
   String chat_voiceSpeed(String speed) {
-    return 'Playback speed $speed';
+    return 'Vitesse de lecture $speed';
   }
 
   @override
-  String get chat_storyGone => 'Story no longer available';
+  String get chat_storyGone => 'Story plus disponible';
 
   @override
-  String get chat_importedFromWhatsApp => 'Imported from WhatsApp';
+  String get chat_importedFromWhatsApp => 'Importé depuis WhatsApp';
 
   @override
-  String get chat_originalDeleted => 'Original message deleted';
+  String get chat_originalDeleted => 'Message d\'origine supprimé';
 
   @override
-  String get chat_reactionsSearch => 'Search reactions';
+  String get chat_reactionsSearch => 'Rechercher des réactions';
 
   @override
-  String get chat_reactionsNone => 'No reactions found';
+  String get chat_reactionsNone => 'Aucune réaction trouvée';
 
   @override
-  String get chat_back => 'Back';
+  String get chat_back => 'Retour';
 
   @override
-  String get chat_noticedNoteLabel => 'An I noticed note';
+  String get chat_noticedNoteLabel => 'Une note « J\'ai remarqué »';
 
   @override
-  String get chat_winLabel => 'A win';
+  String get chat_winLabel => 'Une victoire';
 
   @override
-  String get chat_videoExpired => 'Video expired';
+  String get chat_videoExpired => 'Vidéo expirée';
 
   @override
-  String get chat_unsupportedMessage => 'Unsupported message';
+  String get chat_unsupportedMessage => 'Message non pris en charge';
 
   @override
-  String get chat_editedOpensHistory => 'Edited. Shows edit history';
+  String get chat_editedOpensHistory => 'Modifié. Affiche l\'historique des modifications';
 
   @override
-  String get chat_moveUp => 'Move up';
+  String get chat_moveUp => 'Monter';
 
   @override
-  String get chat_moveDown => 'Move down';
+  String get chat_moveDown => 'Descendre';
 
   @override
-  String get chat_cancelReply => 'Cancel reply';
+  String get chat_cancelReply => 'Annuler la réponse';
 
   @override
-  String get chat_streakNotSentLabel => 'Streak not sent';
+  String get chat_streakNotSentLabel => 'Streak non envoyé';
 
   @override
-  String get chat_notSentRetry => 'Not sent. Tap to retry';
+  String get chat_notSentRetry => 'Non envoyé. Appuie pour réessayer';
 
   @override
-  String get chat_notSent => 'Not sent';
+  String get chat_notSent => 'Non envoyé';
 
   @override
-  String get chat_streakExpired => 'Streak expired';
+  String get chat_streakExpired => 'Streak expiré';
 
   @override
-  String get chat_streakLockHint => 'Swipe up to record hands-free';
+  String get chat_streakLockHint => 'Glisse vers le haut pour enregistrer sans tenir';
 
   @override
-  String get chat_videoPlayRetry => 'Couldn\'t play the video. Tap to retry.';
+  String get chat_videoPlayRetry => 'Impossible de lire la vidéo. Appuie pour réessayer.';
 
   @override
-  String get chat_videoPreparing => 'Preparing video';
+  String get chat_videoPreparing => 'Préparation de la vidéo';
 
   @override
-  String get chat_voicePlayFailed => 'That voice message could not play';
+  String get chat_voicePlayFailed => 'Ce message vocal n\'a pas pu être lu';
 
   @override
-  String get chat_voiceLoading => 'Loading voice message';
+  String get chat_voiceLoading => 'Chargement du message vocal';
 
   @override
-  String get chat_voicePause => 'Pause voice message';
+  String get chat_voicePause => 'Mettre le message vocal en pause';
 
   @override
-  String get chat_voicePlay => 'Play voice message';
+  String get chat_voicePlay => 'Lire le message vocal';
 
   @override
-  String get chat_voicePosition => 'Voice message position';
+  String get chat_voicePosition => 'Position du message vocal';
 
   @override
-  String get chat_recordReleaseCancelLabel => 'Release to cancel recording';
+  String get chat_recordReleaseCancelLabel => 'Relâche pour annuler l\'enregistrement';
 
   @override
   String chat_recordingSeconds(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: '$seconds seconds',
-      one: '1 second',
+      other: '$seconds secondes',
+      one: '1 seconde',
     );
-    return 'Recording voice message, $_temp0';
+    return 'Enregistrement du message vocal, $_temp0';
   }
 
   @override
-  String get chat_recordDelete => 'Delete recording';
+  String get chat_recordDelete => 'Supprimer l\'enregistrement';
 
   @override
-  String get chat_recordReleaseCancel => 'Release to cancel';
+  String get chat_recordReleaseCancel => 'Relâche pour annuler';
 
   @override
-  String get chat_recordSlideCancel => 'slide to cancel';
+  String get chat_recordSlideCancel => 'glisse pour annuler';
 
   @override
-  String get chat_recordResume => 'Resume recording';
+  String get chat_recordResume => 'Reprendre l\'enregistrement';
 
   @override
-  String get chat_recordPause => 'Pause recording';
+  String get chat_recordPause => 'Mettre l\'enregistrement en pause';
 
   @override
-  String get chat_recordSend => 'Send voice message';
+  String get chat_recordSend => 'Envoyer le message vocal';
 
   @override
-  String get chat_editHistoryCurrent => 'Current';
+  String get chat_editHistoryCurrent => 'Actuelle';
 
   @override
-  String get chat_homeJournals => 'Journals';
+  String get chat_homeJournals => 'Journaux';
 
   @override
-  String get chat_homeTogether => 'Together';
+  String get chat_homeTogether => 'Ensemble';
 
   @override
-  String get chat_close => 'Close';
+  String get chat_close => 'Fermer';
 
   @override
-  String get chat_loadingLabel => 'Loading';
+  String get chat_loadingLabel => 'Chargement';
 
   @override
-  String get chat_fileOpening => 'Opening';
+  String get chat_fileOpening => 'Ouverture';
 
   @override
-  String get chat_share => 'Share';
+  String get chat_share => 'Partager';
 
   @override
-  String get chat_starred => 'Starred';
+  String get chat_starred => 'En favori';
 
   @override
-  String get chat_remove => 'Remove';
+  String get chat_remove => 'Retirer';
 
   @override
-  String get chat_previewNone => 'No messages yet';
+  String get chat_previewNone => 'Pas encore de messages';
 
   @override
   String chat_previewPlanNamed(String name) {
-    return 'Plan: $name';
+    return 'Projet : $name';
   }
 
   @override
@@ -7797,118 +7797,118 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String chat_previewDocumentNamed(String name) {
-    return 'Document: $name';
+    return 'Document : $name';
   }
 
   @override
-  String get chat_previewAskedMine => 'You asked where they are';
+  String get chat_previewAskedMine => 'Tu as demandé où est ton partenaire';
 
   @override
-  String get chat_previewAskedTheirs => 'Asked where you are';
+  String get chat_previewAskedTheirs => 'Demande où tu es';
 
   @override
   String get chat_previewPhoto => 'Photo';
 
   @override
-  String get chat_previewVideo => 'Video';
+  String get chat_previewVideo => 'Vidéo';
 
   @override
-  String get chat_previewVoice => 'Voice message';
+  String get chat_previewVoice => 'Message vocal';
 
   @override
   String get chat_previewStreak => 'Streak';
 
   @override
-  String get chat_previewGame => 'Game';
+  String get chat_previewGame => 'Jeu';
 
   @override
-  String get chat_previewLocation => 'Location';
+  String get chat_previewLocation => 'Position';
 
   @override
-  String get chat_previewLiveLocation => 'Live location';
+  String get chat_previewLiveLocation => 'Position en direct';
 
   @override
-  String get chat_previewWin => 'Win';
+  String get chat_previewWin => 'Victoire';
 
   @override
   String chat_previewWithCaption(String label, String caption) {
-    return '$label: $caption';
+    return '$label : $caption';
   }
 
   @override
-  String get chat_seenReceiptsTitle => 'Show when we\'ve seen things';
+  String get chat_seenReceiptsTitle => 'Afficher quand nous avons vu les choses';
 
   @override
-  String get chat_seenReceiptsAsk1Line => 'Read receipts are off to start. Turn them on together whenever you like.';
+  String get chat_seenReceiptsAsk1Line => 'Les accusés de lecture sont désactivés au départ. Activez-les ensemble quand vous voulez.';
 
   @override
-  String get chat_seenReceiptsFailure => 'Couldn\'t update this setting. Try again.';
+  String get chat_seenReceiptsFailure => 'Impossible de modifier ce réglage. Réessaie.';
 
   @override
-  String get chat_seenReceiptsOn => 'On for both of you. Read ticks and story seen marks show. Either of you can turn this off.';
+  String get chat_seenReceiptsOn => 'Activé pour vous deux. Les coches de lecture et les marques de vue des stories s\'affichent. Chacun de vous peut le désactiver.';
 
   @override
-  String get chat_seenReceiptsMineOn => 'Turns on once you\'ve both turned it on.';
+  String get chat_seenReceiptsMineOn => 'S\'activera quand vous l\'aurez activé tous les deux.';
 
   @override
-  String get chat_seenReceiptsOff => 'Off. Read ticks and story seen marks stay hidden for both of you. Turn it on together whenever you like.';
+  String get chat_seenReceiptsOff => 'Désactivé. Les coches de lecture et les marques de vue des stories restent masquées pour vous deux. Activez-les ensemble quand vous voulez.';
 
   @override
-  String get chat_archivedReason => 'This conversation has been archived and is no longer available.';
+  String get chat_archivedReason => 'Cette conversation a été archivée et n\'est plus disponible.';
 
   @override
-  String get chat_readOnlyReason => 'This relationship chat is read-only.';
+  String get chat_readOnlyReason => 'Cette discussion de couple est en lecture seule.';
 
   @override
-  String get chat_jarOpensHint => 'Opens the jar';
+  String get chat_jarOpensHint => 'Ouvre le bocal';
 
   @override
   String get chat_couplesTitle => 'Couples';
 
   @override
-  String get chat_streakSending => 'Sending…';
+  String get chat_streakSending => 'Envoi…';
 
   @override
-  String get chat_streakOpened => 'Opened';
+  String get chat_streakOpened => 'Ouvert';
 
   @override
   String chat_secondsShort(int count) {
-    return '${count}s';
+    return '$count s';
   }
 
   @override
-  String get chat_fileFallbackName => 'File';
+  String get chat_fileFallbackName => 'Fichier';
 
   @override
-  String get chat_greetingNewYear => 'Happy New Year';
+  String get chat_greetingNewYear => 'Bonne année';
 
   @override
-  String get chat_greetingValentines => 'Happy Valentine\'s';
+  String get chat_greetingValentines => 'Joyeuse Saint-Valentin';
 
   @override
-  String get chat_greetingChristmas => 'Merry Christmas';
+  String get chat_greetingChristmas => 'Joyeux Noël';
 
   @override
-  String get chat_greetingEaster => 'Happy Easter';
+  String get chat_greetingEaster => 'Joyeuses Pâques';
 
   @override
-  String get chat_greetingRamadan => 'Ramadan Mubarak';
+  String get chat_greetingRamadan => 'Ramadan Moubarak';
 
   @override
-  String get chat_greetingEid => 'Eid Mubarak';
+  String get chat_greetingEid => 'Aïd Moubarak';
 
   @override
-  String get chat_greetingAnniversary => 'Happy anniversary 💛';
+  String get chat_greetingAnniversary => 'Joyeux anniversaire de couple 💛';
 
   @override
-  String get chat_greetingSixMonths => '6 months together 💛';
+  String get chat_greetingSixMonths => '6 mois ensemble 💛';
 
   @override
   String chat_greetingDayCount(int days) {
     final intl.NumberFormat daysNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String daysString = daysNumberFormat.format(days);
 
-    return 'Day $daysString together 💛';
+    return 'Jour $daysString ensemble 💛';
   }
 
   @override
@@ -7917,171 +7917,171 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get chat_errOffline => 'You appear to be offline. Your message will send when you reconnect.';
+  String get chat_errOffline => 'Tu sembles être hors ligne. Ton message sera envoyé quand tu te reconnecteras.';
 
   @override
-  String get chat_errNoAccess => 'You no longer have access to this conversation.';
+  String get chat_errNoAccess => 'Tu n\'as plus accès à cette conversation.';
 
   @override
-  String get chat_errArchived => 'This conversation has been archived.';
+  String get chat_errArchived => 'Cette conversation a été archivée.';
 
   @override
-  String get chat_errPayloadInvalid => 'This message could not be sent.';
+  String get chat_errPayloadInvalid => 'Ce message n\'a pas pu être envoyé.';
 
   @override
-  String get chat_errVoiceTooLong => 'That voice message is too long to send.';
+  String get chat_errVoiceTooLong => 'Ce message vocal est trop long pour être envoyé.';
 
   @override
-  String get chat_errVideoTooLarge => 'That video is too large to send — try a shorter clip.';
+  String get chat_errVideoTooLarge => 'Cette vidéo est trop volumineuse pour être envoyée — essaie un clip plus court.';
 
   @override
-  String get chat_errFileTooLarge => 'That file is larger than 25 MB, so it can\'t be sent.';
+  String get chat_errFileTooLarge => 'Ce fichier dépasse 25 Mo, il ne peut donc pas être envoyé.';
 
   @override
-  String get chat_errPhotoTooLarge => 'That photo is too large to send.';
+  String get chat_errPhotoTooLarge => 'Cette photo est trop volumineuse pour être envoyée.';
 
   @override
-  String get chat_errVoiceFailed => 'That voice message could not be sent. Try recording it again.';
+  String get chat_errVoiceFailed => 'Ce message vocal n\'a pas pu être envoyé. Essaie de l\'enregistrer à nouveau.';
 
   @override
-  String get chat_errVideoFailed => 'That video could not be sent. Try a different one.';
+  String get chat_errVideoFailed => 'Cette vidéo n\'a pas pu être envoyée. Essaie-en une autre.';
 
   @override
-  String get chat_errFileFailed => 'That file could not be sent. Try a different one.';
+  String get chat_errFileFailed => 'Ce fichier n\'a pas pu être envoyé. Essaie-en un autre.';
 
   @override
-  String get chat_errImageFailed => 'That image could not be sent. Try a different one.';
+  String get chat_errImageFailed => 'Cette image n\'a pas pu être envoyée. Essaie-en une autre.';
 
   @override
-  String get chat_errRateLimited => 'You\'re sending very quickly. Please wait a moment and try again.';
+  String get chat_errRateLimited => 'Tu envoies très vite. Attends un instant et réessaie.';
 
   @override
-  String get chat_errUnavailable => 'Chat is temporarily unavailable. Please try again shortly.';
+  String get chat_errUnavailable => 'La discussion est temporairement indisponible. Réessaie dans un instant.';
 
   @override
-  String get chat_errNotSent => 'Message not sent. Tap to retry.';
+  String get chat_errNotSent => 'Message non envoyé. Appuie pour réessayer.';
 
   @override
-  String get chat_errLoadOffline => 'You appear to be offline. Your messages will refresh when you reconnect.';
+  String get chat_errLoadOffline => 'Tu sembles être hors ligne. Tes messages seront actualisés quand tu te reconnecteras.';
 
   @override
-  String get chat_errLoadFailed => 'Your messages couldn\'t load right now. Try again in a moment.';
+  String get chat_errLoadFailed => 'Tes messages n\'ont pas pu se charger pour le moment. Réessaie dans un instant.';
 
   @override
-  String get chat_errConversationGone => 'This conversation is no longer available.';
+  String get chat_errConversationGone => 'Cette conversation n\'est plus disponible.';
 
   @override
-  String get chat_errConversationGoneAccount => 'This conversation is no longer available for this account.';
+  String get chat_errConversationGoneAccount => 'Cette conversation n\'est plus disponible pour ce compte.';
 
   @override
-  String get chat_errImageGone => 'That image is no longer available.';
+  String get chat_errImageGone => 'Cette image n\'est plus disponible.';
 
   @override
-  String get chat_errVoiceGone => 'That voice message is no longer available.';
+  String get chat_errVoiceGone => 'Ce message vocal n\'est plus disponible.';
 
   @override
-  String get chat_errFileGone => 'That file is no longer available.';
+  String get chat_errFileGone => 'Ce fichier n\'est plus disponible.';
 
   @override
-  String get chat_errStreakGone => 'That streak is no longer available.';
+  String get chat_errStreakGone => 'Ce streak n\'est plus disponible.';
 
   @override
-  String get chat_errVideoGone => 'That video is no longer available.';
+  String get chat_errVideoGone => 'Cette vidéo n\'est plus disponible.';
 
   @override
-  String get chat_errVideoTooLongSend => 'That video is too long to send.';
+  String get chat_errVideoTooLongSend => 'Cette vidéo est trop longue pour être envoyée.';
 
   @override
-  String get chat_errImageType => 'That file type is not supported. Choose a JPG, PNG, or WebP image.';
+  String get chat_errImageType => 'Ce type de fichier n\'est pas pris en charge. Choisis une image JPG, PNG ou WebP.';
 
   @override
-  String get chat_errImageTooLarge => 'That image is too large to send. Try a smaller one.';
+  String get chat_errImageTooLarge => 'Cette image est trop volumineuse pour être envoyée. Essaie-en une plus petite.';
 
   @override
-  String get chat_errImageUnreadable => 'That image could not be read. Try a different one.';
+  String get chat_errImageUnreadable => 'Cette image n\'a pas pu être lue. Essaie-en une autre.';
 
   @override
-  String get chat_errVideoType => 'That file type is not supported. Choose an MP4 or MOV video.';
+  String get chat_errVideoType => 'Ce type de fichier n\'est pas pris en charge. Choisis une vidéo MP4 ou MOV.';
 
   @override
-  String get chat_errVideoOver500 => 'That video is more than 500MB. Trim it shorter or compress it before sending.';
+  String get chat_errVideoOver500 => 'Cette vidéo dépasse 500 Mo. Raccourcis-la ou compresse-la avant de l\'envoyer.';
 
   @override
-  String get chat_errVideoCompress => 'That video couldn\'t be compressed small enough to send. Try trimming it shorter.';
+  String get chat_errVideoCompress => 'Cette vidéo n\'a pas pu être compressée assez pour être envoyée. Essaie de la raccourcir.';
 
   @override
-  String get chat_errVideoOver3Min => 'That video is too long. Trim it to 3 minutes or less.';
+  String get chat_errVideoOver3Min => 'Cette vidéo est trop longue. Raccourcis-la à 3 minutes ou moins.';
 
   @override
-  String get chat_errClipTooShort => 'That clip is too short to send.';
+  String get chat_errClipTooShort => 'Ce clip est trop court pour être envoyé.';
 
   @override
-  String get chat_errVideoUnreadable => 'That video could not be read. Try a different one.';
+  String get chat_errVideoUnreadable => 'Cette vidéo n\'a pas pu être lue. Essaie-en une autre.';
 
   @override
-  String get chat_errVideoPrepare => 'Could not prepare that video. Try again.';
+  String get chat_errVideoPrepare => 'Impossible de préparer cette vidéo. Réessaie.';
 
   @override
-  String get chat_errMediaPrepare => 'That media could not be prepared. Try choosing it again.';
+  String get chat_errMediaPrepare => 'Ce média n\'a pas pu être préparé. Essaie de le choisir à nouveau.';
 
   @override
-  String get chat_errUnsentOne => 'Your unsent message can\'t be delivered — this chat is read-only now. You can remove it.';
+  String get chat_errUnsentOne => 'Ton message non envoyé ne peut pas être distribué — cette discussion est maintenant en lecture seule. Tu peux le retirer.';
 
   @override
   String chat_errUnsentMany(int count) {
-    return 'Your $count unsent messages can\'t be delivered — this chat is read-only now. You can remove them.';
+    return 'Tes $count messages non envoyés ne peuvent pas être distribués — cette discussion est maintenant en lecture seule. Tu peux les retirer.';
   }
 
   @override
-  String get chat_fileUnsupported => 'That kind of file can\'t be sent here. You can send PDF, Word, Excel, PowerPoint, text and CSV files.';
+  String get chat_fileUnsupported => 'Ce type de fichier ne peut pas être envoyé ici. Tu peux envoyer des fichiers PDF, Word, Excel, PowerPoint, texte et CSV.';
 
   @override
-  String get chat_fileTooLarge => 'That file is larger than 25 MB, so it can\'t be sent here.';
+  String get chat_fileTooLarge => 'Ce fichier dépasse 25 Mo, il ne peut donc pas être envoyé ici.';
 
   @override
-  String get chat_fileUnreadable => 'That file could not be opened. Try a different one.';
+  String get chat_fileUnreadable => 'Ce fichier n\'a pas pu être ouvert. Essaie-en un autre.';
 
   @override
-  String get chat_fileLeftOutOne => 'One of the documents couldn\'t be sent, so it was left out. You can send PDF, Word, Excel, PowerPoint, text and CSV files up to 25 MB.';
+  String get chat_fileLeftOutOne => 'Un des documents n\'a pas pu être envoyé, il a donc été écarté. Tu peux envoyer des fichiers PDF, Word, Excel, PowerPoint, texte et CSV jusqu\'à 25 Mo.';
 
   @override
   String chat_fileLeftOutMany(int count) {
-    return '$count of the documents couldn\'t be sent, so they were left out. You can send PDF, Word, Excel, PowerPoint, text and CSV files up to 25 MB.';
+    return '$count des documents n\'ont pas pu être envoyés, ils ont donc été écartés. Tu peux envoyer des fichiers PDF, Word, Excel, PowerPoint, texte et CSV jusqu\'à 25 Mo.';
   }
 
   @override
-  String get chat_importErrEmptyOrLarge => 'This export is empty or exceeds the allowed file size.';
+  String get chat_importErrEmptyOrLarge => 'Cet export est vide ou dépasse la taille de fichier autorisée.';
 
   @override
-  String get chat_importErrFileType => 'Choose a WhatsApp .txt or .zip export without media.';
+  String get chat_importErrFileType => 'Choisis un export WhatsApp .txt ou .zip sans médias.';
 
   @override
-  String get chat_importErrParticipants => 'This export contains more than two participant labels.';
+  String get chat_importErrParticipants => 'Cet export contient plus de deux noms de participants.';
 
   @override
-  String get chat_importErrTooManyMessages => 'This export contains more messages than can be imported safely.';
+  String get chat_importErrTooManyMessages => 'Cet export contient plus de messages qu\'on ne peut en importer en toute sécurité.';
 
   @override
-  String get chat_importErrNotTwoPerson => 'We couldn\'t read this as a two-person WhatsApp export.';
+  String get chat_importErrNotTwoPerson => 'Nous n\'avons pas pu le lire comme un export WhatsApp à deux personnes.';
 
   @override
-  String get chat_importErrArchiveText => 'The WhatsApp archive must contain exactly one text export.';
+  String get chat_importErrArchiveText => 'L\'archive WhatsApp doit contenir exactement un export texte.';
 
   @override
-  String get chat_importErrTextTooLarge => 'The text export is too large.';
+  String get chat_importErrTextTooLarge => 'L\'export texte est trop volumineux.';
 
   @override
-  String get chat_importErrDate => 'We couldn\'t read one of the dates in this WhatsApp export.';
+  String get chat_importErrDate => 'Nous n\'avons pas pu lire l\'une des dates de cet export WhatsApp.';
 
   @override
-  String get chat_nameEnter => 'Enter a name for your chat.';
+  String get chat_nameEnter => 'Entre un nom pour votre discussion.';
 
   @override
-  String get chat_nameTooLong => 'Keep it under 30 characters.';
+  String get chat_nameTooLong => 'Reste sous 30 caractères.';
 
   @override
-  String get chat_you => 'You';
+  String get chat_you => 'Toi';
 
   @override
-  String get chat_streakExpiredShort => 'Expired';
+  String get chat_streakExpiredShort => 'Expiré';
 }
