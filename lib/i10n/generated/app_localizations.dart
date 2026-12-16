@@ -12336,6 +12336,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search for messages in this chat'**
   String get chat_searchPrompt;
+
+  /// Chat: snackbar when a tapped reply/pin points to a message too far back.
+  ///
+  /// In en, this message translates to:
+  /// **'That message is too far back to jump to.'**
+  String get chat_jumpTooFar;
+
+  /// Chat: snackbar when a message to jump to can't be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find that message.'**
+  String get chat_jumpNotFound;
+
+  /// Chat: snackbar when a video was taken but videos can't be sent in this chat yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos can\'t be sent here yet. Tap the shutter for a photo.'**
+  String get chat_videoNotYetPhoto;
+
+  /// Chat: snackbar when a taken photo can't be saved for sending.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo could not be saved.'**
+  String get chat_photoSaveFailed;
+
+  /// Chat: title of the sheet for sharing a contact card.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a contact'**
+  String get chat_shareContact;
+
+  /// Send button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chat_send;
+
+  /// Chat: snackbar when a chosen video can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'That video could not be read. Try a different one.'**
+  String get chat_videoUnreadable;
+
+  /// Chat: snackbar when photo library access is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune needs access to your photos. You can allow it in Settings.'**
+  String get chat_photosAccessNeeded;
+
+  /// Chat: snackbar when a picked photo can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo could not be opened. Try a different one.'**
+  String get chat_photoOpenFailed;
+
+  /// Chat: note after picking when one photo was skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'One photo could not be opened.'**
+  String get chat_photosSkippedOne;
+
+  /// Chat: note after picking when several photos were skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} photos could not be opened.'**
+  String chat_photosSkippedMany(int count);
+
+  /// Chat: note after picking when one video was left out.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos can\'t be sent here yet, so the video was left out.'**
+  String get chat_videoLeftOutOne;
+
+  /// Chat: note after picking when several videos were left out.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos can\'t be sent here yet, so the videos were left out.'**
+  String get chat_videoLeftOutMany;
+
+  /// Chat: snackbar when one picked video was unreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'One video could not be read, so it was left out.'**
+  String get chat_videoUnreadableOne;
+
+  /// Chat: snackbar when several picked videos were unreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} videos could not be read, so they were left out.'**
+  String chat_videoUnreadableMany(int count);
+
+  /// Chat heart menu: title of the Ask Attune action.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Attune'**
+  String get chat_askAttune;
+
+  /// Chat heart menu: subtitle of the Ask Attune action.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk it through with Attune'**
+  String get chat_askAttuneSubtitle;
+
+  /// Chat heart menu: title of the action that puts a ready line in the message box asking your partner for support.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for support'**
+  String get chat_askSupport;
+
+  /// Chat heart menu: subtitle of the Ask for support action.
+  ///
+  /// In en, this message translates to:
+  /// **'Let them know you need them'**
+  String get chat_askSupportSubtitle;
+
+  /// Chat heart menu: title of the conflict toolkit action.
+  ///
+  /// In en, this message translates to:
+  /// **'In a hard moment'**
+  String get chat_hardMoment;
+
+  /// Chat heart menu: subtitle of the conflict toolkit action.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow things down together'**
+  String get chat_hardMomentSubtitle;
+
+  /// Chat heart menu: title of the Quick actions action, and the heart button's tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get chat_quickActions;
+
+  /// Chat heart menu: subtitle of the Quick actions action.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the calendar, a note or a win'**
+  String get chat_quickActionsSubtitle;
+
+  /// Chat: snackbar when the translator fails; the typed draft is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Translator unavailable right now. Your draft is still here.'**
+  String get chat_translatorUnavailable;
+
+  /// Chat: small label while jumping to a far-back message.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding that message…'**
+  String get chat_findingMessage;
+
+  /// Chat: line shown instead of the message box when nobody can send.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is read-only.'**
+  String get chat_readOnly;
+
+  /// Chat banner: title when syncing failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sync'**
+  String get chat_bannerSyncFailed;
+
+  /// Retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get chat_retry;
+
+  /// Chat banner: title when the conversation is archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation archived'**
+  String get chat_bannerArchived;
+
+  /// Chat banner: text when an archived chat has no stated reason.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is read-only.'**
+  String get chat_bannerReadOnlyBody;
+
+  /// Chat: offline status, banner title and header subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get chat_offline;
+
+  /// Chat banner: text when offline with nothing queued.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages will queue locally until you reconnect.'**
+  String get chat_bannerOfflineBody;
+
+  /// Chat banner: title when the chat is read-only.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only'**
+  String get chat_bannerReadOnlyTitle;
+
+  /// Chat header: subtitle while syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get chat_syncing;
+
+  /// Chat header: second line when your partner has this chat open right now. The line break is intended.
+  ///
+  /// In en, this message translates to:
+  /// **'\nActive in this chat'**
+  String get chat_partnerActive;
+
+  /// Chat header: tooltip of the heart button when the quick actions are open.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide quick actions'**
+  String get chat_quickActionsHide;
+
+  /// Chat: line under a game invite card you received.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite them to play'**
+  String get chat_gameInviteSubtitle;
+
+  /// Chat: snackbar after keeping a message in your appreciation jar.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your jar'**
+  String get chat_jarSaved;
+
+  /// Chat: snackbar after removing a message from your appreciation jar.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your jar'**
+  String get chat_jarRemoved;
+
+  /// Chat: generic snackbar when an action failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t do that. Try again.'**
+  String get chat_couldntTryAgain;
+
+  /// Chat: shown when an archived conversation has no stated reason.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is no longer available.'**
+  String get chat_noLongerAvailable;
+
+  /// Chat: snackbar after copying a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get chat_copied;
+
+  /// Chat: snackbar after copying a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get chat_linkCopied;
+
+  /// Chat: snackbar when starring a message failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t star the message. Try again.'**
+  String get chat_starFailed;
+
+  /// Chat: snackbar when unstarring a message failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t unstar the message. Try again.'**
+  String get chat_unstarFailed;
+
+  /// Chat: snackbar when pinning failed; 3 is the pin limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t pin the message. You may already have 3 pinned messages.'**
+  String get chat_pinFailed;
+
+  /// Chat: snackbar when unpinning failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t unpin the message. Try again.'**
+  String get chat_unpinFailed;
+
+  /// Chat: snackbar when adding a reaction failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add your reaction. Try again.'**
+  String get chat_reactFailed;
+
+  /// Chat: snackbar when removing a reaction failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove your reaction. Try again.'**
+  String get chat_unreactFailed;
+
+  /// Chat: chip under a shared win that asks about it.
+  ///
+  /// In en, this message translates to:
+  /// **'What was the best part?'**
+  String get chat_winAsk;
+
+  /// Chat: title of the delete confirmation. Deletion line.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete message?'**
+  String get chat_deleteMessageTitle;
+
+  /// Chat: text of the delete confirmation. Deletion line.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get chat_deleteMessageBody;
+
+  /// Cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get chat_cancel;
+
+  /// Chat: snackbar when deleting a message failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the message. Try again.'**
+  String get chat_deleteFailed;
+
+  /// Chat: title and screen-reader label of the edit message dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit message'**
+  String get chat_editMessage;
+
+  /// Save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get chat_save;
+
+  /// Chat: snackbar when saving an edited message failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your edit. Try again.'**
+  String get chat_editFailed;
+
+  /// Chat: shown when a message's earlier versions can't be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the edit history right now.'**
+  String get chat_editHistoryFailed;
+
+  /// Chat: title of the sheet listing a message's earlier versions.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit history'**
+  String get chat_editHistory;
+
+  /// Chat: stand-in text for a message you deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'You deleted this message'**
+  String get chat_youDeletedMessage;
+
+  /// Chat: stand-in text for a message your partner deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This message was deleted'**
+  String get chat_messageDeleted;
+
+  /// Reply preview above the message box when you reply to your own message.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to you'**
+  String get chat_replyingToYou;
+
+  /// Reply preview above the message box when you reply to your partner's message.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String chat_replyingTo(String name);
+
+  /// Name shown for your partner when their name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get chat_partnerFallback;
+
+  /// Stand-in for your partner's name in running text, such as who sees a live location.
+  ///
+  /// In en, this message translates to:
+  /// **'your partner'**
+  String get chat_yourPartnerLower;
+
+  /// Chat header: the chat synced less than 10 seconds ago.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced just now'**
+  String get chat_syncedJustNow;
+
+  /// Chat header: the chat synced this many seconds ago.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {count}s ago'**
+  String chat_syncedSecondsAgo(int count);
+
+  /// Chat header: the chat synced this many minutes ago.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {count}m ago'**
+  String chat_syncedMinutesAgo(int count);
+
+  /// Chat header: the chat synced this many hours ago.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {count}h ago'**
+  String chat_syncedHoursAgo(int count);
+
+  /// Chat banner: offline with messages waiting to send.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message queued. It will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}'**
+  String chat_bannerOfflineQueued(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

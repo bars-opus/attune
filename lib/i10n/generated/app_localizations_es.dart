@@ -6689,4 +6689,234 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chat_searchPrompt => 'Search for messages in this chat';
+
+  @override
+  String get chat_jumpTooFar => 'That message is too far back to jump to.';
+
+  @override
+  String get chat_jumpNotFound => 'Couldn\'t find that message.';
+
+  @override
+  String get chat_videoNotYetPhoto => 'Videos can\'t be sent here yet. Tap the shutter for a photo.';
+
+  @override
+  String get chat_photoSaveFailed => 'That photo could not be saved.';
+
+  @override
+  String get chat_shareContact => 'Share a contact';
+
+  @override
+  String get chat_send => 'Send';
+
+  @override
+  String get chat_videoUnreadable => 'That video could not be read. Try a different one.';
+
+  @override
+  String get chat_photosAccessNeeded => 'Attune needs access to your photos. You can allow it in Settings.';
+
+  @override
+  String get chat_photoOpenFailed => 'That photo could not be opened. Try a different one.';
+
+  @override
+  String get chat_photosSkippedOne => 'One photo could not be opened.';
+
+  @override
+  String chat_photosSkippedMany(int count) {
+    return '$count photos could not be opened.';
+  }
+
+  @override
+  String get chat_videoLeftOutOne => 'Videos can\'t be sent here yet, so the video was left out.';
+
+  @override
+  String get chat_videoLeftOutMany => 'Videos can\'t be sent here yet, so the videos were left out.';
+
+  @override
+  String get chat_videoUnreadableOne => 'One video could not be read, so it was left out.';
+
+  @override
+  String chat_videoUnreadableMany(int count) {
+    return '$count videos could not be read, so they were left out.';
+  }
+
+  @override
+  String get chat_askAttune => 'Ask Attune';
+
+  @override
+  String get chat_askAttuneSubtitle => 'Talk it through with Attune';
+
+  @override
+  String get chat_askSupport => 'Ask for support';
+
+  @override
+  String get chat_askSupportSubtitle => 'Let them know you need them';
+
+  @override
+  String get chat_hardMoment => 'In a hard moment';
+
+  @override
+  String get chat_hardMomentSubtitle => 'Slow things down together';
+
+  @override
+  String get chat_quickActions => 'Quick actions';
+
+  @override
+  String get chat_quickActionsSubtitle => 'Add to the calendar, a note or a win';
+
+  @override
+  String get chat_translatorUnavailable => 'Translator unavailable right now. Your draft is still here.';
+
+  @override
+  String get chat_findingMessage => 'Finding that message…';
+
+  @override
+  String get chat_readOnly => 'This conversation is read-only.';
+
+  @override
+  String get chat_bannerSyncFailed => 'Could not sync';
+
+  @override
+  String get chat_retry => 'Retry';
+
+  @override
+  String get chat_bannerArchived => 'Conversation archived';
+
+  @override
+  String get chat_bannerReadOnlyBody => 'This chat is read-only.';
+
+  @override
+  String get chat_offline => 'Offline';
+
+  @override
+  String get chat_bannerOfflineBody => 'Messages will queue locally until you reconnect.';
+
+  @override
+  String get chat_bannerReadOnlyTitle => 'Read-only';
+
+  @override
+  String get chat_syncing => 'Syncing';
+
+  @override
+  String get chat_partnerActive => '\nActive in this chat';
+
+  @override
+  String get chat_quickActionsHide => 'Hide quick actions';
+
+  @override
+  String get chat_gameInviteSubtitle => 'Invite them to play';
+
+  @override
+  String get chat_jarSaved => 'Saved to your jar';
+
+  @override
+  String get chat_jarRemoved => 'Removed from your jar';
+
+  @override
+  String get chat_couldntTryAgain => 'Couldn\'t do that. Try again.';
+
+  @override
+  String get chat_noLongerAvailable => 'This conversation is no longer available.';
+
+  @override
+  String get chat_copied => 'Copied to clipboard';
+
+  @override
+  String get chat_linkCopied => 'Link copied';
+
+  @override
+  String get chat_starFailed => 'Couldn\'t star the message. Try again.';
+
+  @override
+  String get chat_unstarFailed => 'Couldn\'t unstar the message. Try again.';
+
+  @override
+  String get chat_pinFailed => 'Couldn\'t pin the message. You may already have 3 pinned messages.';
+
+  @override
+  String get chat_unpinFailed => 'Couldn\'t unpin the message. Try again.';
+
+  @override
+  String get chat_reactFailed => 'Couldn\'t add your reaction. Try again.';
+
+  @override
+  String get chat_unreactFailed => 'Couldn\'t remove your reaction. Try again.';
+
+  @override
+  String get chat_winAsk => 'What was the best part?';
+
+  @override
+  String get chat_deleteMessageTitle => 'Delete message?';
+
+  @override
+  String get chat_deleteMessageBody => 'This cannot be undone.';
+
+  @override
+  String get chat_cancel => 'Cancel';
+
+  @override
+  String get chat_deleteFailed => 'Couldn\'t delete the message. Try again.';
+
+  @override
+  String get chat_editMessage => 'Edit message';
+
+  @override
+  String get chat_save => 'Save';
+
+  @override
+  String get chat_editFailed => 'Couldn\'t save your edit. Try again.';
+
+  @override
+  String get chat_editHistoryFailed => 'Couldn\'t load the edit history right now.';
+
+  @override
+  String get chat_editHistory => 'Edit history';
+
+  @override
+  String get chat_youDeletedMessage => 'You deleted this message';
+
+  @override
+  String get chat_messageDeleted => 'This message was deleted';
+
+  @override
+  String get chat_replyingToYou => 'Replying to you';
+
+  @override
+  String chat_replyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get chat_partnerFallback => 'Partner';
+
+  @override
+  String get chat_yourPartnerLower => 'your partner';
+
+  @override
+  String get chat_syncedJustNow => 'Synced just now';
+
+  @override
+  String chat_syncedSecondsAgo(int count) {
+    return 'Synced ${count}s ago';
+  }
+
+  @override
+  String chat_syncedMinutesAgo(int count) {
+    return 'Synced ${count}m ago';
+  }
+
+  @override
+  String chat_syncedHoursAgo(int count) {
+    return 'Synced ${count}h ago';
+  }
+
+  @override
+  String chat_bannerOfflineQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages queued. They will send when you reconnect.',
+      one: '1 message queued. It will send when you reconnect.',
+    );
+    return '$_temp0';
+  }
 }

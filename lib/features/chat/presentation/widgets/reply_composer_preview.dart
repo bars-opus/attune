@@ -8,6 +8,7 @@ import 'package:attune/features/games/presentation/widgets/game_icon.dart';
 import 'package:attune/features/games/presentation/widgets/game_palette.dart';
 import 'package:attune/features/chat/presentation/widgets/chat_plan_card.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 enum ReplyPreviewKind {
   text,
@@ -35,7 +36,7 @@ class ReplyComposerPreview extends StatelessWidget {
     required this.quotedText,
     required this.onClose,
     this.isMine = false,
-    this.replyingToLabel = 'you',
+    this.replyingToLabel,
     this.kind = ReplyPreviewKind.text,
     this.gameType,
     this.photo,
@@ -47,7 +48,8 @@ class ReplyComposerPreview extends StatelessWidget {
   final String quotedText;
   final VoidCallback onClose;
   final bool isMine;
-  final String replyingToLabel;
+  /// The partner's name, or null when replying to yourself.
+  final String? replyingToLabel;
   final ReplyPreviewKind kind;
   final String? gameType;
 
@@ -111,7 +113,10 @@ class ReplyComposerPreview extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: 'Replying to $replyingToLabel',
+                      text:
+                          replyingToLabel == null
+                              ? AppLocalizations.of(context)!.chat_replyingToYou
+                              : AppLocalizations.of(context)!.chat_replyingTo(replyingToLabel!),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: accentColor,
                         fontWeight: FontWeight.w600,
