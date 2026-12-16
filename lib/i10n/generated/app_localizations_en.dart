@@ -6915,7 +6915,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count messages queued. They will send when you reconnect.',
-      one: '1 message queued. They will send when you reconnect.',
+      one: '1 message queued. It will send when you reconnect.',
     );
     return '$_temp0';
   }

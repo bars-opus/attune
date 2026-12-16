@@ -4021,7 +4021,7 @@
   "@chat_syncedMinutesAgo": {"description": "Chat header: the chat synced this many minutes ago.", "placeholders": {"count": {"type": "int"}}},
   "chat_syncedHoursAgo": "Synced {count}h ago",
   "@chat_syncedHoursAgo": {"description": "Chat header: the chat synced this many hours ago.", "placeholders": {"count": {"type": "int"}}},
-  "chat_bannerOfflineQueued": "{count, plural, =1{1 message queued. They will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}",
+  "chat_bannerOfflineQueued": "{count, plural, =1{1 message queued. It will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}",
   "@chat_bannerOfflineQueued": {"description": "Chat banner: offline with messages waiting to send.", "placeholders": {"count": {"type": "int"}}},
   "chat_noRelationshipChat": "No relationship chat is available yet.",
   "@chat_noRelationshipChat": {"description": "Conversations: shown when there is no chat to list."},

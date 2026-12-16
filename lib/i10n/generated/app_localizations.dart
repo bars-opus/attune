@@ -12754,7 +12754,7 @@ abstract class AppLocalizations {
   /// Chat banner: offline with messages waiting to send.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 message queued. They will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}'**
+  /// **'{count, plural, =1{1 message queued. It will send when you reconnect.} other{{count} messages queued. They will send when you reconnect.}}'**
   String chat_bannerOfflineQueued(int count);
 
   /// Conversations: shown when there is no chat to list.
