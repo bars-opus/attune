@@ -32,6 +32,7 @@
 // bounded number of `tester.pump()` calls rather than `pumpAndSettle()`,
 // which would never return for a `..repeat()` animation controller.
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -256,7 +257,7 @@ Future<Widget> _harness({
       storyOutboxStoreProvider.overrideWithValue(store),
       storyGatewayProvider.overrideWithValue(_HangingStoryGateway()),
     ],
-    child: MaterialApp(
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       theme: theme,
       home: Scaffold(
         backgroundColor: theme?.colorScheme.surface,
@@ -415,7 +416,7 @@ void main() {
       '(§5.1; batch-1 review #1)',
       (tester) async {
         await tester.pumpWidget(
-          const MaterialApp(
+          const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: StoryRing(
                 key: ValueKey('story-ring-partner'),

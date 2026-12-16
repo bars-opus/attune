@@ -13,6 +13,7 @@
 /// (`story_reel_test.dart`) without needing to drive playback at all.
 library;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 
@@ -63,7 +64,7 @@ class StoryProgressBars extends StatelessWidget {
     if (itemCount == 0) return const SizedBox.shrink();
 
     return Semantics(
-      label: 'Story ${currentIndex + 1} of $itemCount',
+      label: AppLocalizations.of(context)!.stories_progressOf(currentIndex + 1, itemCount),
       child: Row(
         children: [
           for (var i = 0; i < itemCount; i++) ...[

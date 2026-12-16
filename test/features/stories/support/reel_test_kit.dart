@@ -4,6 +4,7 @@
 // fires, a fake video player, base routes under the reel, and readers for
 // "which story is on screen". House pattern: fake the gateway, never the
 // Supabase client or Riverpod internals.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 
@@ -443,7 +444,7 @@ Future<ReelRig> pumpReel(
         chatImageCacheProvider.overrideWithValue(NoopImageCache()),
         ...extraOverrides,
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         navigatorKey: navigatorKey,
         theme: theme ?? AppTheme.lightTheme,
         home: _KitPage(below.first),

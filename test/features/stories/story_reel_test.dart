@@ -26,6 +26,7 @@
 // what production actually holds for (`kStoryImageHoldDuration`, which
 // a separate test pins directly).
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -307,7 +308,7 @@ Widget _harness({
       currentUserProvider.overrideWithValue(_signedInUser),
       storyReadGatewayProvider.overrideWithValue(gateway),
     ],
-    child: MaterialApp(
+    child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       theme: AppTheme.lightTheme,
       home: StoryReelScreen(
         relationshipId: _relationshipId,
@@ -425,7 +426,7 @@ void main() {
         final gateway = _FakeReelGateway.paged(pages: [items]);
 
         await tester.pumpWidget(
-          MaterialApp(
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Builder(
               builder: (context) => ElevatedButton(
                 onPressed: () => Navigator.of(context).push(
@@ -624,7 +625,7 @@ void main() {
       final gateway = _FakeReelGateway(items: items);
 
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: Builder(
             builder: (context) => ElevatedButton(
               onPressed: () => Navigator.of(context).push(
@@ -1174,7 +1175,7 @@ void main() {
             currentUserProvider.overrideWithValue(_signedInUser),
             storyReadGatewayProvider.overrideWithValue(gateway),
           ],
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.lightTheme,
             home: Column(
               children: [

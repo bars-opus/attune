@@ -8892,4 +8892,720 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get opinions_reasonOther => 'Other';
+
+  @override
+  String get stories_prepTooLong => 'That video is longer than a minute.';
+
+  @override
+  String get stories_prepTooShort => 'That video is too short. Hold a little longer.';
+
+  @override
+  String stories_prepCouldntPrepare(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'That photo couldn\'t be prepared. Try again.',
+        'other': 'That video couldn\'t be prepared. Try again.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_prepNotSavedTry(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'That photo wasn\'t saved. Try again.',
+        'other': 'That video wasn\'t saved. Try again.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_prepCouldntRead(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'That photo couldn\'t be read. Try again.',
+        'other': 'That video couldn\'t be read. Try again.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_prepCouldntSave(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'That photo couldn\'t be saved. Try again.',
+        'other': 'That video couldn\'t be saved. Try again.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_placeDropped => 'Shared without a place. We couldn\'t find where you are in time.';
+
+  @override
+  String get stories_signInToShare => 'Sign in again to share a story.';
+
+  @override
+  String get stories_couldNotPost => 'That could not be posted.';
+
+  @override
+  String stories_retryPrepare(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Couldn\'t prepare that photo. Tap Share to try again.',
+        'other': 'Couldn\'t prepare that video. Tap Share to try again.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_noticePlaceDropped => 'Your story was shared without a place. We couldn\'t find where you are in time.';
+
+  @override
+  String get stories_noticeTooLong => 'Your story wasn\'t shared. That video is longer than a minute. Take a shorter one to share it.';
+
+  @override
+  String get stories_noticeTooShort => 'Your story wasn\'t shared. That video was too short. Hold a little longer next time.';
+
+  @override
+  String stories_noticePrepared(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Your story wasn\'t shared. That photo couldn\'t be prepared. Take it again to share it.',
+        'other': 'Your story wasn\'t shared. That video couldn\'t be prepared. Take it again to share it.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeNotSaved(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Your story wasn\'t shared. That photo wasn\'t saved. Take it again to share it.',
+        'other': 'Your story wasn\'t shared. That video wasn\'t saved. Take it again to share it.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeUnreadable(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Your story wasn\'t shared. That photo couldn\'t be read. Take it again to share it.',
+        'other': 'Your story wasn\'t shared. That video couldn\'t be read. Take it again to share it.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeNotSavedAfter(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Your story wasn\'t shared. That photo couldn\'t be saved. Take it again to share it.',
+        'other': 'Your story wasn\'t shared. That video couldn\'t be saved. Take it again to share it.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_noticeOther(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Your story wasn\'t shared. Something went wrong preparing that photo. Take it again to share it.',
+        'other': 'Your story wasn\'t shared. Something went wrong preparing that video. Take it again to share it.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outMissing(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'This photo is no longer on this phone.',
+        'other': 'This video is no longer on this phone.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outTooLarge(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'This photo is too large to post.',
+        'other': 'This video is too large to post.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outRejected(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'This photo can\'t be posted.',
+        'other': 'This video can\'t be posted.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_outForbidden => 'You can\'t post to this story any more.';
+
+  @override
+  String stories_outInvalid(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'This photo couldn\'t be posted.',
+        'other': 'This video couldn\'t be posted.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_outSlow(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Your connection was too slow to post this photo. Try again on Wi-Fi.',
+        'other': 'Your connection was too slow to post this video. Try again on Wi-Fi.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_outSignIn => 'Sign in again to post your story.';
+
+  @override
+  String get stories_outDefault => 'Your story could not be posted.';
+
+  @override
+  String get stories_pendingStuck => 'Still trying to post your story. It may already have posted, so check your story.';
+
+  @override
+  String get stories_pendingWaiting => 'Waiting for a connection. Your story will post when you\'re back online.';
+
+  @override
+  String get stories_posting => 'Posting your story…';
+
+  @override
+  String get stories_ringAdd => 'Add to your story';
+
+  @override
+  String stories_ringMine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Your story, $_temp0';
+  }
+
+  @override
+  String stories_ringPostingCount(int posted) {
+    return 'Your story, posting, $posted posted';
+  }
+
+  @override
+  String get stories_ringPosting => 'Your story, posting';
+
+  @override
+  String stories_ringPartnerAllSeen(String name, int active) {
+    String _temp0 = intl.Intl.pluralLogic(
+      active,
+      locale: localeName,
+      other: '$active items',
+      one: '1 item',
+    );
+    return '$name\'s story, $_temp0, all seen';
+  }
+
+  @override
+  String stories_ringPartnerNew(String name, int fresh, int active) {
+    return '$name\'s story, $fresh new of $active';
+  }
+
+  @override
+  String stories_dayRingMine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Your stories from this day, $_temp0';
+  }
+
+  @override
+  String stories_dayRingPartner(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$name\'s stories from this day, $_temp0';
+  }
+
+  @override
+  String stories_dayRingPartnerUnknown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Your partner\'s stories from this day, $_temp0';
+  }
+
+  @override
+  String get stories_ringsOffline => 'You\'re offline';
+
+  @override
+  String get stories_ringsRefreshFailed => 'Couldn\'t refresh your stories';
+
+  @override
+  String get stories_ringsLoadFailed => 'Couldn\'t load your stories';
+
+  @override
+  String get stories_ringsShowingLast => 'Showing the last ones this phone saw.';
+
+  @override
+  String get stories_ringsTryAgain => 'Try again in a moment.';
+
+  @override
+  String get stories_ringsLoadOnline => 'They\'ll load when you\'re back online.';
+
+  @override
+  String get stories_stillPosting => 'Still posting. It\'ll be here in a moment.';
+
+  @override
+  String stories_orphaned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories for a previous relationship couldn\'t be posted.',
+      one: 'A story for a previous relationship couldn\'t be posted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_countStories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '1 story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_pastOpenAgain => 'This space is open again. Delete these from the calendar.';
+
+  @override
+  String get stories_pastDeleteFailed => 'Couldn\'t delete. Please try again.';
+
+  @override
+  String get stories_pastDeleteOffline => 'Couldn\'t delete. Check your connection, then try again.';
+
+  @override
+  String get stories_pastTitle => 'Your stories from past chapters';
+
+  @override
+  String stories_pastSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '1 story',
+    );
+    return '$_temp0 only you can see and delete';
+  }
+
+  @override
+  String get stories_pastIntro => 'Stories you posted in a shared space that\'s paused or has ended. Nobody can see them now. They stay until you delete them; a space that has ended is deleted, with its stories, 12 months after it closes.';
+
+  @override
+  String get stories_loadingYours => 'Loading your stories';
+
+  @override
+  String get stories_loadYoursFailed => 'Couldn\'t load your stories.';
+
+  @override
+  String get stories_tryAgain => 'Try again';
+
+  @override
+  String get stories_pastNothingLeft => 'Nothing left here.';
+
+  @override
+  String get stories_pastScreenTitle => 'Stories from past chapters';
+
+  @override
+  String get stories_pastDeleteTitle => 'Delete these stories?';
+
+  @override
+  String stories_pastDeleteCanDownload(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '1 story',
+    );
+    return 'Your $_temp0 from this space will be deleted for good. If you want a copy, download your data first.';
+  }
+
+  @override
+  String stories_pastDeleteNoDownload(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '1 story',
+    );
+    return 'These can\'t be downloaded any more. Your $_temp0 from this space will be deleted for good.';
+  }
+
+  @override
+  String get stories_delete => 'Delete';
+
+  @override
+  String get stories_pastDeleted => 'Deleted.';
+
+  @override
+  String stories_pastNotAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories are',
+      one: '1 story is',
+    );
+    return 'Not all deleted: $_temp0 left. Try again.';
+  }
+
+  @override
+  String get stories_pastDeleteOneTitle => 'Delete this story?';
+
+  @override
+  String get stories_pastDeleteOneBody => 'It will be deleted for good.';
+
+  @override
+  String stories_pastRange(String first, String last) {
+    return '$first to $last';
+  }
+
+  @override
+  String get stories_pastDeleting => 'Deleting…';
+
+  @override
+  String stories_pastDeleteAll(int count) {
+    return 'Delete all $count';
+  }
+
+  @override
+  String get stories_pastDeletingSem => 'Deleting your stories';
+
+  @override
+  String stories_pastDeleteAllSem(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '1 story',
+    );
+    return 'Delete all $_temp0';
+  }
+
+  @override
+  String get stories_hideThem => 'Hide them';
+
+  @override
+  String get stories_seeThem => 'See them';
+
+  @override
+  String get stories_couldntLoadThem => 'Couldn\'t load them.';
+
+  @override
+  String get stories_video => 'Video';
+
+  @override
+  String get stories_photo => 'Photo';
+
+  @override
+  String get stories_deleting => 'Deleting';
+
+  @override
+  String stories_pastDeleteItem(String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'video': 'Delete the video from $date',
+        'other': 'Delete the photo from $date',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_chapterPaused => 'A paused space';
+
+  @override
+  String get stories_chapterClosed => 'A space that closed';
+
+  @override
+  String stories_chapterEnded(String date) {
+    return 'A space that ended on $date';
+  }
+
+  @override
+  String stories_discardTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'photo': 'Discard this photo?',
+        'other': 'Discard this video?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_discardBody => 'It hasn\'t been shared.';
+
+  @override
+  String get stories_keep => 'Keep';
+
+  @override
+  String get stories_discard => 'Discard';
+
+  @override
+  String get stories_camSaveFailed => 'That could not be saved. Try again.';
+
+  @override
+  String get stories_replyStillHere => 'That story is no longer available. Your reply is still here.';
+
+  @override
+  String stories_progressOf(int current, int total) {
+    return 'Story $current of $total';
+  }
+
+  @override
+  String get stories_paused => 'Paused';
+
+  @override
+  String get stories_playing => 'Playing';
+
+  @override
+  String get stories_deleteStoryTitle => 'Delete this story?';
+
+  @override
+  String get stories_deleteStoryBody => 'This removes it from the reel and the calendar permanently. This cannot be undone.';
+
+  @override
+  String get stories_cancel => 'Cancel';
+
+  @override
+  String get stories_deleteFailed => 'Could not delete this story.';
+
+  @override
+  String get stories_removePlaceTitle => 'Remove from our map?';
+
+  @override
+  String get stories_removePlaceBody => 'The story stays. Its place is removed for good.';
+
+  @override
+  String get stories_remove => 'Remove';
+
+  @override
+  String get stories_removePlaceFailed => 'Couldn\'t remove the place. Try again.';
+
+  @override
+  String get stories_replySent => 'Reply sent';
+
+  @override
+  String get stories_replyFailed => 'Could not send your reply.';
+
+  @override
+  String get stories_you => 'You';
+
+  @override
+  String get stories_partner => 'Partner';
+
+  @override
+  String get stories_removeFromMap => 'Remove from map';
+
+  @override
+  String get stories_deleteStory => 'Delete this story';
+
+  @override
+  String get stories_closeStory => 'Close story';
+
+  @override
+  String get stories_replyHint => 'Reply to story...';
+
+  @override
+  String get stories_sendReply => 'Send reply';
+
+  @override
+  String get stories_viewer => 'Story viewer';
+
+  @override
+  String get stories_viewerHintIos => 'Swipe up or right for the next story, swipe down or left for the previous one. To pause or play, use the Pause story action.';
+
+  @override
+  String get stories_viewerHintOther => 'Swipe up or right for the next story, swipe down or left for the previous one. Double-tap and hold to pause or play.';
+
+  @override
+  String get stories_playStory => 'Play story';
+
+  @override
+  String get stories_pauseStory => 'Pause story';
+
+  @override
+  String get stories_loadStoryFailed => 'Couldn\'t load this story.';
+
+  @override
+  String get stories_retry => 'Retry';
+
+  @override
+  String get stories_next => 'Next';
+
+  @override
+  String get stories_noneToShow => 'No stories to show.';
+
+  @override
+  String get stories_alreadyPosted => 'It has already posted. You can delete it from your story.';
+
+  @override
+  String get stories_mayHavePosted => 'It may already have posted — check your story.';
+
+  @override
+  String get stories_discardStuckBody => 'It may already have posted. Check your story first. If it hasn\'t, it can\'t be recovered.';
+
+  @override
+  String get stories_cancelStoryTitle => 'Cancel this story?';
+
+  @override
+  String get stories_cancelStoryBody => 'It hasn\'t been posted yet.';
+
+  @override
+  String get stories_keepPosting => 'Keep posting';
+
+  @override
+  String get stories_cancelStory => 'Cancel story';
+
+  @override
+  String get stories_discardNotPosted => 'It hasn\'t been posted, and it can\'t be recovered.';
+
+  @override
+  String get stories_discardOneTitle => 'Discard this story?';
+
+  @override
+  String get stories_discardManyTitle => 'Discard these stories?';
+
+  @override
+  String get stories_discardManyBody => 'They haven\'t been posted, and they can\'t be recovered.';
+
+  @override
+  String get stories_justNow => 'Just now';
+
+  @override
+  String stories_minutesShort(int n) {
+    return '${n}m';
+  }
+
+  @override
+  String stories_hoursShort(int n) {
+    return '${n}h';
+  }
+
+  @override
+  String get stories_seen => 'Seen';
+
+  @override
+  String stories_seenBy(String name) {
+    return 'Seen by $name';
+  }
+
+  @override
+  String get stories_reviewPhoto => 'Your photo, not shared yet';
+
+  @override
+  String get stories_reviewVideo => 'Your video, not shared yet';
+
+  @override
+  String get stories_retake => 'Retake';
+
+  @override
+  String get stories_share => 'Share';
+
+  @override
+  String get stories_sharing => 'Sharing…';
+
+  @override
+  String stories_spokenPostedDateTime(String date, String time) {
+    return 'posted $date at $time';
+  }
+
+  @override
+  String stories_spokenPostedAt(String time) {
+    return 'posted at $time';
+  }
+
+  @override
+  String get stories_spokenJustNow => 'just now';
+
+  @override
+  String stories_spokenMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stories_spokenHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stories_ok => 'OK';
 }

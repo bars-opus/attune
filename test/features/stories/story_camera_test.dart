@@ -32,6 +32,7 @@
 // own 400px/q75 thumbnail step, spec §4.3) as test seams, mirroring the
 // existing videoPreparerFactory pattern.
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -395,7 +396,7 @@ void main() {
     );
     return UncontrolledProviderScope(
       container: container,
-      child: MaterialApp.router(routerConfig: router),
+      child: MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router),
     );
   }
 

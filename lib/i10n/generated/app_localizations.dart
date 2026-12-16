@@ -16230,6 +16230,864 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get opinions_reasonOther;
+
+  /// Camera: error when a video is over a minute.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is longer than a minute.'**
+  String get stories_prepTooLong;
+
+  /// Camera: error when a video is too short.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is too short. Hold a little longer.'**
+  String get stories_prepTooShort;
+
+  /// Camera: error when the take could not be prepared. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{That photo couldn\'t be prepared. Try again.} other{That video couldn\'t be prepared. Try again.}}'**
+  String stories_prepCouldntPrepare(String kind);
+
+  /// Camera: error when the take file was missing. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{That photo wasn\'t saved. Try again.} other{That video wasn\'t saved. Try again.}}'**
+  String stories_prepNotSavedTry(String kind);
+
+  /// Camera: error when the take could not be read. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{That photo couldn\'t be read. Try again.} other{That video couldn\'t be read. Try again.}}'**
+  String stories_prepCouldntRead(String kind);
+
+  /// Camera: error when the take could not be saved. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{That photo couldn\'t be saved. Try again.} other{That video couldn\'t be saved. Try again.}}'**
+  String stories_prepCouldntSave(String kind);
+
+  /// Camera: the story was shared but the place was left off.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared without a place. We couldn\'t find where you are in time.'**
+  String get stories_placeDropped;
+
+  /// Camera: error when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to share a story.'**
+  String get stories_signInToShare;
+
+  /// Camera: general error when a take could not be posted.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be posted.'**
+  String get stories_couldNotPost;
+
+  /// Review screen: transient error; the take was kept. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Couldn\'t prepare that photo. Tap Share to try again.} other{Couldn\'t prepare that video. Tap Share to try again.}}'**
+  String stories_retryPrepare(String kind);
+
+  /// Rings row notice: the story was shared but the place was left off.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story was shared without a place. We couldn\'t find where you are in time.'**
+  String get stories_noticePlaceDropped;
+
+  /// Rings row notice: the video was over a minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story wasn\'t shared. That video is longer than a minute. Take a shorter one to share it.'**
+  String get stories_noticeTooLong;
+
+  /// Rings row notice: the video was too short.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story wasn\'t shared. That video was too short. Hold a little longer next time.'**
+  String get stories_noticeTooShort;
+
+  /// Rings row notice: the take could not be prepared. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Your story wasn\'t shared. That photo couldn\'t be prepared. Take it again to share it.} other{Your story wasn\'t shared. That video couldn\'t be prepared. Take it again to share it.}}'**
+  String stories_noticePrepared(String kind);
+
+  /// Rings row notice: the take file was missing. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Your story wasn\'t shared. That photo wasn\'t saved. Take it again to share it.} other{Your story wasn\'t shared. That video wasn\'t saved. Take it again to share it.}}'**
+  String stories_noticeNotSaved(String kind);
+
+  /// Rings row notice: the take could not be read. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Your story wasn\'t shared. That photo couldn\'t be read. Take it again to share it.} other{Your story wasn\'t shared. That video couldn\'t be read. Take it again to share it.}}'**
+  String stories_noticeUnreadable(String kind);
+
+  /// Rings row notice: the take could not be saved. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Your story wasn\'t shared. That photo couldn\'t be saved. Take it again to share it.} other{Your story wasn\'t shared. That video couldn\'t be saved. Take it again to share it.}}'**
+  String stories_noticeNotSavedAfter(String kind);
+
+  /// Rings row notice: an unexpected error. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Your story wasn\'t shared. Something went wrong preparing that photo. Take it again to share it.} other{Your story wasn\'t shared. Something went wrong preparing that video. Take it again to share it.}}'**
+  String stories_noticeOther(String kind);
+
+  /// Outbox failure: the file is gone. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{This photo is no longer on this phone.} other{This video is no longer on this phone.}}'**
+  String stories_outMissing(String kind);
+
+  /// Outbox failure: the file is too large. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{This photo is too large to post.} other{This video is too large to post.}}'**
+  String stories_outTooLarge(String kind);
+
+  /// Outbox failure: the file type is not allowed. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{This photo can\'t be posted.} other{This video can\'t be posted.}}'**
+  String stories_outRejected(String kind);
+
+  /// Outbox failure: not allowed to post here any more.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t post to this story any more.'**
+  String get stories_outForbidden;
+
+  /// Outbox failure: the server refused the post. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{This photo couldn\'t be posted.} other{This video couldn\'t be posted.}}'**
+  String stories_outInvalid(String kind);
+
+  /// Outbox failure: the connection was too slow. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Your connection was too slow to post this photo. Try again on Wi-Fi.} other{Your connection was too slow to post this video. Try again on Wi-Fi.}}'**
+  String stories_outSlow(String kind);
+
+  /// Outbox failure: signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to post your story.'**
+  String get stories_outSignIn;
+
+  /// Outbox failure: general.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story could not be posted.'**
+  String get stories_outDefault;
+
+  /// Pending line when finalizing keeps failing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still trying to post your story. It may already have posted, so check your story.'**
+  String get stories_pendingStuck;
+
+  /// Pending line when offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a connection. Your story will post when you\'re back online.'**
+  String get stories_pendingWaiting;
+
+  /// Pending line while posting.
+  ///
+  /// In en, this message translates to:
+  /// **'Posting your story…'**
+  String get stories_posting;
+
+  /// Screen reader label: the plus on my ring.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your story'**
+  String get stories_ringAdd;
+
+  /// Screen reader label for my ring. {count} is the number of items.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story, {count, plural, =1{1 item} other{{count} items}}'**
+  String stories_ringMine(int count);
+
+  /// Screen reader label while posting. {posted} is how many have posted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story, posting, {posted} posted'**
+  String stories_ringPostingCount(int posted);
+
+  /// Screen reader label while posting, none posted yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story, posting'**
+  String get stories_ringPosting;
+
+  /// Screen reader label for the partner ring, all seen. {name} is the partner name, {active} the number of items.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s story, {active, plural, =1{1 item} other{{active} items}}, all seen'**
+  String stories_ringPartnerAllSeen(String name, int active);
+
+  /// Screen reader label for the partner ring with unseen items. {fresh} is the unseen count, {active} the total.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s story, {fresh} new of {active}'**
+  String stories_ringPartnerNew(String name, int fresh, int active);
+
+  /// Screen reader label for my ring on a calendar day. {count} is the number of items.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories from this day, {count, plural, =1{1 item} other{{count} items}}'**
+  String stories_dayRingMine(int count);
+
+  /// Screen reader label for the partner ring on a calendar day. {name} is the partner name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s stories from this day, {count, plural, =1{1 item} other{{count} items}}'**
+  String stories_dayRingPartner(String name, int count);
+
+  /// Screen reader label for the partner ring on a calendar day when the name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner\'s stories from this day, {count, plural, =1{1 item} other{{count} items}}'**
+  String stories_dayRingPartnerUnknown(int count);
+
+  /// Under the rings: no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get stories_ringsOffline;
+
+  /// Under the rings: refresh failed, showing saved ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh your stories'**
+  String get stories_ringsRefreshFailed;
+
+  /// Under the rings: load failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your stories'**
+  String get stories_ringsLoadFailed;
+
+  /// Under the rings: help text when showing saved stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the last ones this phone saw.'**
+  String get stories_ringsShowingLast;
+
+  /// Under the rings: help text for a failed load.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get stories_ringsTryAgain;
+
+  /// Under the rings: help text when offline.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll load when you\'re back online.'**
+  String get stories_ringsLoadOnline;
+
+  /// Snackbar when tapping a ring whose only story is still posting.
+  ///
+  /// In en, this message translates to:
+  /// **'Still posting. It\'ll be here in a moment.'**
+  String get stories_stillPosting;
+
+  /// Notice under the rings: stories queued for a past relationship. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A story for a previous relationship couldn\'t be posted.} other{{count} stories for a previous relationship couldn\'t be posted.}}'**
+  String stories_orphaned(int count);
+
+  /// Number of stories. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 story} other{{count} stories}}'**
+  String stories_countStories(int count);
+
+  /// Past chapters: error when the space was resumed while deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'This space is open again. Delete these from the calendar.'**
+  String get stories_pastOpenAgain;
+
+  /// Past chapters: delete failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete. Please try again.'**
+  String get stories_pastDeleteFailed;
+
+  /// Past chapters: delete failed, no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete. Check your connection, then try again.'**
+  String get stories_pastDeleteOffline;
+
+  /// Settings row title leading to the past-chapters stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories from past chapters'**
+  String get stories_pastTitle;
+
+  /// Settings row subtitle. {count} is the number of stories.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 story} other{{count} stories}} only you can see and delete'**
+  String stories_pastSubtitle(int count);
+
+  /// LEGAL: explains how long past stories are kept and deleted. Copied exactly; the 12 months must stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories you posted in a shared space that\'s paused or has ended. Nobody can see them now. They stay until you delete them; a space that has ended is deleted, with its stories, 12 months after it closes.'**
+  String get stories_pastIntro;
+
+  /// Screen reader label while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your stories'**
+  String get stories_loadingYours;
+
+  /// Error when the stories could not load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your stories.'**
+  String get stories_loadYoursFailed;
+
+  /// Button: try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get stories_tryAgain;
+
+  /// Past chapters: empty text once everything is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left here.'**
+  String get stories_pastNothingLeft;
+
+  /// Past chapters screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories from past chapters'**
+  String get stories_pastScreenTitle;
+
+  /// Past chapters: delete-all dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete these stories?'**
+  String get stories_pastDeleteTitle;
+
+  /// Past chapters: delete-all dialog text when a data download still has them. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count, plural, =1{1 story} other{{count} stories}} from this space will be deleted for good. If you want a copy, download your data first.'**
+  String stories_pastDeleteCanDownload(int count);
+
+  /// Past chapters: delete-all dialog text when a data download no longer has them. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'These can\'t be downloaded any more. Your {count, plural, =1{1 story} other{{count} stories}} from this space will be deleted for good.'**
+  String stories_pastDeleteNoDownload(int count);
+
+  /// Button: delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get stories_delete;
+
+  /// Past chapters: snackbar after deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted.'**
+  String get stories_pastDeleted;
+
+  /// Past chapters: some stories were not deleted. {count} is how many are left.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all deleted: {count, plural, =1{1 story is} other{{count} stories are}} left. Try again.'**
+  String stories_pastNotAll(int count);
+
+  /// Past chapters: delete one dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this story?'**
+  String get stories_pastDeleteOneTitle;
+
+  /// Past chapters: delete one dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be deleted for good.'**
+  String get stories_pastDeleteOneBody;
+
+  /// Past chapters: a date range. {first} and {last} are dates.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String stories_pastRange(String first, String last);
+
+  /// Past chapters: delete-all button while busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting…'**
+  String get stories_pastDeleting;
+
+  /// Past chapters: delete-all button. {count} is the number of stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all {count}'**
+  String stories_pastDeleteAll(int count);
+
+  /// Past chapters: screen reader label of the busy delete-all button.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your stories'**
+  String get stories_pastDeletingSem;
+
+  /// Past chapters: screen reader label of the delete-all button. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all {count, plural, =1{1 story} other{{count} stories}}'**
+  String stories_pastDeleteAllSem(int count);
+
+  /// Past chapters: button to hide the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide them'**
+  String get stories_hideThem;
+
+  /// Past chapters: button to show the list.
+  ///
+  /// In en, this message translates to:
+  /// **'See them'**
+  String get stories_seeThem;
+
+  /// Past chapters: error when the list could not load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load them.'**
+  String get stories_couldntLoadThem;
+
+  /// Word for a video story.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get stories_video;
+
+  /// Word for a photo story.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get stories_photo;
+
+  /// Screen reader label while one story is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting'**
+  String get stories_deleting;
+
+  /// Past chapters: tooltip of the delete button on a story. {kind} is photo or video, {date} is the date.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{Delete the video from {date}} other{Delete the photo from {date}}}'**
+  String stories_pastDeleteItem(String kind, String date);
+
+  /// Past chapters: title of a paused space.
+  ///
+  /// In en, this message translates to:
+  /// **'A paused space'**
+  String get stories_chapterPaused;
+
+  /// Past chapters: title of a closed space with no end date.
+  ///
+  /// In en, this message translates to:
+  /// **'A space that closed'**
+  String get stories_chapterClosed;
+
+  /// Past chapters: title of an ended space. {date} is the date.
+  ///
+  /// In en, this message translates to:
+  /// **'A space that ended on {date}'**
+  String stories_chapterEnded(String date);
+
+  /// Dialog title for discarding a take or a queued story. {kind} is photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Discard this photo?} other{Discard this video?}}'**
+  String stories_discardTitle(String kind);
+
+  /// Camera: discard dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t been shared.'**
+  String get stories_discardBody;
+
+  /// Button: keep it.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get stories_keep;
+
+  /// Button: discard it.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get stories_discard;
+
+  /// Camera: error when a take could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. Try again.'**
+  String get stories_camSaveFailed;
+
+  /// Reel: the story was deleted while the reply was open.
+  ///
+  /// In en, this message translates to:
+  /// **'That story is no longer available. Your reply is still here.'**
+  String get stories_replyStillHere;
+
+  /// Screen reader label of the progress bars and live announcement. {current} and {total} are numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Story {current} of {total}'**
+  String stories_progressOf(int current, int total);
+
+  /// Screen reader announcement when playback is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get stories_paused;
+
+  /// Screen reader announcement when playback resumes.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing'**
+  String get stories_playing;
+
+  /// Reel: delete dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this story?'**
+  String get stories_deleteStoryTitle;
+
+  /// Reel: delete dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes it from the reel and the calendar permanently. This cannot be undone.'**
+  String get stories_deleteStoryBody;
+
+  /// Button: cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get stories_cancel;
+
+  /// Reel: snackbar when deleting failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete this story.'**
+  String get stories_deleteFailed;
+
+  /// Reel: dialog title for removing a story from the shared map.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from our map?'**
+  String get stories_removePlaceTitle;
+
+  /// Reel: dialog text for removing a place.
+  ///
+  /// In en, this message translates to:
+  /// **'The story stays. Its place is removed for good.'**
+  String get stories_removePlaceBody;
+
+  /// Button: remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get stories_remove;
+
+  /// Reel: snackbar when removing the place failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove the place. Try again.'**
+  String get stories_removePlaceFailed;
+
+  /// Reel: snackbar after a reply was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent'**
+  String get stories_replySent;
+
+  /// Reel: snackbar when a reply failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send your reply.'**
+  String get stories_replyFailed;
+
+  /// Reel header: the signed-in person.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get stories_you;
+
+  /// Reel header: the partner when the name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get stories_partner;
+
+  /// Reel action: remove the place.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from map'**
+  String get stories_removeFromMap;
+
+  /// Reel action: delete the story.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this story'**
+  String get stories_deleteStory;
+
+  /// Reel action: close the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Close story'**
+  String get stories_closeStory;
+
+  /// Reel: reply field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to story...'**
+  String get stories_replyHint;
+
+  /// Reel: send button for the reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get stories_sendReply;
+
+  /// Screen reader label of the reel.
+  ///
+  /// In en, this message translates to:
+  /// **'Story viewer'**
+  String get stories_viewer;
+
+  /// Screen reader hint of the reel on iPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up or right for the next story, swipe down or left for the previous one. To pause or play, use the Pause story action.'**
+  String get stories_viewerHintIos;
+
+  /// Screen reader hint of the reel on other phones.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up or right for the next story, swipe down or left for the previous one. Double-tap and hold to pause or play.'**
+  String get stories_viewerHintOther;
+
+  /// Screen reader action: resume playback.
+  ///
+  /// In en, this message translates to:
+  /// **'Play story'**
+  String get stories_playStory;
+
+  /// Screen reader action: pause playback.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause story'**
+  String get stories_pauseStory;
+
+  /// Reel: error when a story could not load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this story.'**
+  String get stories_loadStoryFailed;
+
+  /// Button: retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get stories_retry;
+
+  /// Button: next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get stories_next;
+
+  /// Reel: empty text.
+  ///
+  /// In en, this message translates to:
+  /// **'No stories to show.'**
+  String get stories_noneToShow;
+
+  /// Notice when Cancel came too late.
+  ///
+  /// In en, this message translates to:
+  /// **'It has already posted. You can delete it from your story.'**
+  String get stories_alreadyPosted;
+
+  /// Notice for a story that may have posted.
+  ///
+  /// In en, this message translates to:
+  /// **'It may already have posted — check your story.'**
+  String get stories_mayHavePosted;
+
+  /// Discard dialog text for a story that may have posted.
+  ///
+  /// In en, this message translates to:
+  /// **'It may already have posted. Check your story first. If it hasn\'t, it can\'t be recovered.'**
+  String get stories_discardStuckBody;
+
+  /// Dialog title for cancelling a queued story.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this story?'**
+  String get stories_cancelStoryTitle;
+
+  /// Dialog text for cancelling a queued story.
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t been posted yet.'**
+  String get stories_cancelStoryBody;
+
+  /// Dialog button: keep posting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep posting'**
+  String get stories_keepPosting;
+
+  /// Dialog button: cancel the story.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel story'**
+  String get stories_cancelStory;
+
+  /// Discard dialog text for a story that was not posted.
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t been posted, and it can\'t be recovered.'**
+  String get stories_discardNotPosted;
+
+  /// Dialog title for discarding one story.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this story?'**
+  String get stories_discardOneTitle;
+
+  /// Dialog title for discarding several stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard these stories?'**
+  String get stories_discardManyTitle;
+
+  /// Discard dialog text for several stories.
+  ///
+  /// In en, this message translates to:
+  /// **'They haven\'t been posted, and they can\'t be recovered.'**
+  String get stories_discardManyBody;
+
+  /// Reel header: a story posted under a minute ago.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get stories_justNow;
+
+  /// Reel header: minutes since posting. {n} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m'**
+  String stories_minutesShort(int n);
+
+  /// Reel header: hours since posting. {n} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h'**
+  String stories_hoursShort(int n);
+
+  /// Reel header: chip showing the partner saw the story.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get stories_seen;
+
+  /// Screen reader label of the seen chip. {name} is who saw it.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen by {name}'**
+  String stories_seenBy(String name);
+
+  /// Review screen: screen reader label for the photo preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo, not shared yet'**
+  String get stories_reviewPhoto;
+
+  /// Review screen: screen reader label for the video preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your video, not shared yet'**
+  String get stories_reviewVideo;
+
+  /// Review screen: button to take it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get stories_retake;
+
+  /// Review screen: button to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get stories_share;
+
+  /// Review screen: share button while sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing…'**
+  String get stories_sharing;
+
+  /// Screen reader: when a story was posted, with the date. {date} and {time} are formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'posted {date} at {time}'**
+  String stories_spokenPostedDateTime(String date, String time);
+
+  /// Screen reader: when a story was posted. {time} is formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'posted at {time}'**
+  String stories_spokenPostedAt(String time);
+
+  /// Screen reader: a story posted under a minute ago.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get stories_spokenJustNow;
+
+  /// Screen reader: minutes since posting. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute ago} other{{count} minutes ago}}'**
+  String stories_spokenMinutes(int count);
+
+  /// Screen reader: hours since posting. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String stories_spokenHours(int count);
+
+  /// Button: dismiss a notice.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get stories_ok;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

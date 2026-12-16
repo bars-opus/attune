@@ -356,6 +356,7 @@ class _AuthorDayRing extends ConsumerWidget {
       thumbnailCacheKey: key,
       onTap: onTap,
       semanticLabel: storyDayRingLabel(
+        AppLocalizations.of(context)!,
         mine: isMine,
         count: ring.count,
         partnerName: partnerName,

@@ -46,6 +46,7 @@ library;
 export 'package:attune/features/stories/presentation/state/story_post_pipeline.dart'
     show StoryThumbnailFailed;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -221,24 +222,24 @@ class _StoryCameraScreenState extends ConsumerState<StoryCameraScreen> {
   Future<void> _closeFromReview() async {
     final raw = _review;
     if (raw == null || _posting) return;
-    final noun = raw.type == CapturedMediaType.image ? 'photo' : 'video';
+    final noun = raw.type == CapturedMediaType.image ? 'photo' : 'video'; // i18n-ignore: picks the wording, never shown
     final discard = await showDialog<bool>(
       context: context,
       builder:
           (context) => AlertDialog(
-            title: Text('Discard this $noun?'),
-            content: const Text("It hasn't been shared."),
+            title: Text(AppLocalizations.of(context)!.stories_discardTitle(noun)),
+            content: Text(AppLocalizations.of(context)!.stories_discardBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Keep'),
+                child: Text(AppLocalizations.of(context)!.stories_keep),
               ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.error,
                 ),
-                child: const Text('Discard'),
+                child: Text(AppLocalizations.of(context)!.stories_discard),
               ),
             ],
           ),
@@ -304,9 +305,9 @@ class _StoryCameraScreenState extends ConsumerState<StoryCameraScreen> {
         context.pop();
         if (placeDropped) {
           messenger.showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Text(
-                "Shared without a place. We couldn't find where you are in time.",
+                AppLocalizations.of(context)!.stories_placeDropped,
               ),
             ),
           );
@@ -314,18 +315,18 @@ class _StoryCameraScreenState extends ConsumerState<StoryCameraScreen> {
       case StoryPostNotSaved():
         setState(() => _posting = false);
         messenger.showSnackBar(
-          const SnackBar(content: Text('That could not be saved. Try again.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.stories_camSaveFailed)),
         );
       case StoryPostRejected(retryable: true):
         // Not about the take (an interrupted export, say): it was kept, so
         // the review stays up with Share ready (batch-7 review I3).
         setState(() => _posting = false);
         messenger.showSnackBar(
-          SnackBar(content: Text(storyPrepareRetryMessage(raw.type))),
+          SnackBar(content: Text(storyPrepareRetryMessage(AppLocalizations.of(context)!, raw.type))),
         );
       case StoryPostRejected(:final code):
         messenger.showSnackBar(
-          SnackBar(content: Text(storyPrepareFailureMessage(code, raw.type))),
+          SnackBar(content: Text(storyPrepareFailureMessage(AppLocalizations.of(context)!, code, raw.type))),
         );
         await _disposePreview();
         if (!mounted) return;

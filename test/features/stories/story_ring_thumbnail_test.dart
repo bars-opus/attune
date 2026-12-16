@@ -2,6 +2,7 @@
 // cached under their storage key (a re-signed URL never re-downloads),
 // fall back to the copy already on disk when signing fails, and decode at
 // the size they are shown.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -34,7 +35,7 @@ Widget _calendarHost(RingGateway gateway, Widget child) => ProviderScope(
   // sizes by it).
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: Scaffold(body: child)),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: child)),
   ),
 );
 
@@ -45,7 +46,7 @@ void main() {
     debugStoryCachedThumbnail = (_) => Completer<File?>().future;
     addTearDown(() => debugStoryCachedThumbnail = storyCachedThumbnailOnDisk);
     await tester.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Scaffold(
           body: Center(
             child: StoryRing(

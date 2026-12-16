@@ -1,6 +1,7 @@
 // 05 #6: story thumbnails, signed URLs and the last-known rings leave the
 // phone on sign-out, account switch, quick exit and a relationship's pause,
 // end or archive.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -136,7 +137,7 @@ void main() {
         ),
       ],
     );
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router));
     await tester.runAsync(() async {
       final exiting = QuickExitService.executeWithRouter(router);
       await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -175,7 +176,7 @@ void main() {
         ),
       ],
     );
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router));
     await tester.runAsync(() async {
       await QuickExitService.executeWithRouter(router);
       await Future<void>.delayed(const Duration(milliseconds: 50));

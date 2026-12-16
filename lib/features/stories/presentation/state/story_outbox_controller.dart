@@ -691,7 +691,7 @@ class StoryOutboxController extends StateNotifier<List<StoryOutboxRecord>> {
           error is _SlowLink
               ? const StoryApiError(
                 code: StoryErrorCodes.mediaLinkTooSlow,
-                message: 'The connection was too slow.',
+                message: 'The connection was too slow.', // i18n-ignore: technical message, never shown (the code picks the copy)
                 retryable: false,
               )
               : StoryApiError.fromFailure(error);

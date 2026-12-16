@@ -249,7 +249,7 @@ class StoryApiError implements Exception {
       code: code,
       // The server writes these for people; the client never composes
       // its own from an exception, which is how internals leak into a UI.
-      message: '${json['message'] ?? 'Something went wrong. Please try again.'}',
+      message: '${json['message'] ?? 'Something went wrong. Please try again.'}', // i18n-ignore: server text, never shown (copy comes from the code)
       retryable: _retryableCodes.contains(code),
     );
   }
@@ -258,7 +258,7 @@ class StoryApiError implements Exception {
   /// Always retryable — nothing about the request was refused.
   factory StoryApiError.network([Object? cause]) => const StoryApiError(
     code: 'network',
-    message: 'Could not reach the server. Please try again.',
+    message: 'Could not reach the server. Please try again.', // i18n-ignore: never shown (copy comes from the code)
     retryable: true,
   );
 
@@ -345,7 +345,7 @@ class StoryApiError implements Exception {
 
   static const _rateLimited = StoryApiError(
     code: 'RATE_LIMITED',
-    message: 'Too many tries. Please wait a moment.',
+    message: 'Too many tries. Please wait a moment.', // i18n-ignore: never shown (copy comes from the code)
     retryable: true,
   );
 

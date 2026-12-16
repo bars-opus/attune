@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -15,6 +16,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/outbox_fakes.dart';
+import 'dart:ui' show Locale;
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 void main() {
   late Directory dir;
@@ -41,7 +46,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: h.container,
-        child: MaterialApp(home: Scaffold(body: notice)),
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: notice)),
       ),
     );
     await tester.pump();
@@ -50,20 +55,20 @@ void main() {
 
   test('failure copy carries the reason, and Retry only where it can help', () {
     var c = storyOutboxFailureCopy(
-      StoryErrorCodes.mediaMissing,
+      _l10n, StoryErrorCodes.mediaMissing,
       CapturedMediaType.image,
     );
     expect(c.message, 'This photo is no longer on this phone.');
     expect(c.canRetry, isFalse);
     c = storyOutboxFailureCopy(
-      StoryErrorCodes.mediaTooLarge,
+      _l10n, StoryErrorCodes.mediaTooLarge,
       CapturedMediaType.video,
     );
     expect(c.message, 'This video is too large to post.');
     expect(c.canRetry, isFalse);
-    c = storyOutboxFailureCopy('FORBIDDEN', CapturedMediaType.image);
+    c = storyOutboxFailureCopy(_l10n, 'FORBIDDEN', CapturedMediaType.image);
     expect(c.canRetry, isFalse);
-    c = storyOutboxFailureCopy(null, CapturedMediaType.image);
+    c = storyOutboxFailureCopy(_l10n, null, CapturedMediaType.image);
     expect(c.message, 'Your story could not be posted.');
     expect(c.canRetry, isTrue);
   });
@@ -88,7 +93,7 @@ void main() {
     ];
     for (final type in CapturedMediaType.values) {
       for (final code in codes) {
-        final m = storyPostNoticeMessage(code, type);
+        final m = storyPostNoticeMessage(_l10n, code, type);
         expect(m, isNot(contains('Try again')), reason: code);
         expect(m, startsWith("Your story wasn't shared. "), reason: code);
         expect(
@@ -103,13 +108,13 @@ void main() {
       }
     }
     expect(
-      storyPostNoticeMessage('not_saved', CapturedMediaType.image),
+      storyPostNoticeMessage(_l10n, 'not_saved', CapturedMediaType.image),
       "Your story wasn't shared. That photo couldn't be saved. Take it again "
       'to share it.',
     );
     // On the camera "Try again" means retake, and stays.
     expect(
-      storyPrepareFailureMessage('not_saved', CapturedMediaType.image),
+      storyPrepareFailureMessage(_l10n, 'not_saved', CapturedMediaType.image),
       "That photo couldn't be saved. Try again.",
     );
   });
@@ -118,7 +123,7 @@ void main() {
     'final review #2: a record stopped as too slow says why, keeps Retry',
     () {
       final c = storyOutboxFailureCopy(
-        StoryErrorCodes.mediaLinkTooSlow,
+        _l10n, StoryErrorCodes.mediaLinkTooSlow,
         CapturedMediaType.video,
       );
       expect(
@@ -135,10 +140,10 @@ void main() {
       nextAttemptAt: DateTime.now().add(const Duration(seconds: 30)),
     );
     expect(
-      storyPendingStatus(waiting),
+      storyPendingStatus(_l10n, waiting),
       "Waiting for a connection. Your story will post when you're back online.",
     );
-    expect(storyPendingStatus(outboxRecord(dir)), 'Posting your story…');
+    expect(storyPendingStatus(_l10n, outboxRecord(dir)), 'Posting your story…');
   });
 
   testWidgets('Discard asks first and names what is lost (06 #14)', (
@@ -179,7 +184,7 @@ void main() {
     );
     // Below the cap it is a story on its way: no Discard (it may be live).
     final early = finalizing(storyFinalizingExitAfterAttempts - 1);
-    expect(storyPendingStatus(early), startsWith('Waiting for a connection.'));
+    expect(storyPendingStatus(_l10n, early), startsWith('Waiting for a connection.'));
 
     final stuck = finalizing(storyFinalizingExitAfterAttempts);
     final h = outboxHarness();
@@ -407,7 +412,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: h.container,
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: MediaQuery(
             data: const MediaQueryData(
               size: Size(320, 640),
