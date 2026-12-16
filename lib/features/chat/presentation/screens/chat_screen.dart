@@ -2770,7 +2770,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                             child: Text(
-                              conversation.readOnlyReason ??
+                              conversation.readOnlyReasonText(AppLocalizations.of(context)!) ??
                                   AppLocalizations.of(context)!.chat_readOnly,
                               style: Theme.of(context).textTheme.bodyMedium,
                               textAlign: TextAlign.center,
@@ -2843,7 +2843,7 @@ class _ConversationStateBanner extends StatelessWidget {
     } else if (conversation.isArchived) {
       data = _ConversationBannerData(
         title: AppLocalizations.of(context)!.chat_bannerArchived,
-        body: conversation.readOnlyReason ?? AppLocalizations.of(context)!.chat_bannerReadOnlyBody,
+        body: conversation.readOnlyReasonText(AppLocalizations.of(context)!) ?? AppLocalizations.of(context)!.chat_bannerReadOnlyBody,
         icon: Icons.archive_outlined,
         accent: colorScheme.error,
         surface: colorScheme.errorContainer.withValues(alpha: 0.72),
@@ -2864,7 +2864,7 @@ class _ConversationStateBanner extends StatelessWidget {
     } else if (!conversation.canSend && conversation.readOnlyReason != null) {
       data = _ConversationBannerData(
         title: AppLocalizations.of(context)!.chat_bannerReadOnlyTitle,
-        body: conversation.readOnlyReason!,
+        body: conversation.readOnlyReasonText(AppLocalizations.of(context)!)!,
         icon: Icons.lock_outline,
         accent: colorScheme.onSurfaceVariant,
         surface: colorScheme.surfaceContainerHighest.withValues(alpha: 0.86),
@@ -4391,7 +4391,7 @@ class _MessageListState extends ConsumerState<_MessageList>
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(
-            state.conversation.readOnlyReason ??
+            state.conversation.readOnlyReasonText(AppLocalizations.of(context)!) ??
                 AppLocalizations.of(context)!.chat_noLongerAvailable,
             textAlign: TextAlign.center,
           ),

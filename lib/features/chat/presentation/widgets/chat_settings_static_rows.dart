@@ -145,8 +145,13 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                 // silent; on needs both (SPEC §11 constraint 12).
                 InfoRowWidget(
                   key: const ValueKey('seen_receipts_toggle'),
-                  title: seenReceiptsTitle,
-                  subtitle: seenReceiptsSubtitle(seenReceipts),
+                  title: AppLocalizations.of(context)!.chat_seenReceiptsTitle,
+                  subtitle:
+                      seenReceipts.effective
+                          ? AppLocalizations.of(context)!.chat_seenReceiptsOn
+                          : seenReceipts.mine
+                          ? AppLocalizations.of(context)!.chat_seenReceiptsMineOn
+                          : AppLocalizations.of(context)!.chat_seenReceiptsOff,
                   icon: Icons.done_all_rounded,
                   isToggleItem: true,
                   showAvatar: false,
@@ -166,7 +171,7 @@ class ChatSettingsStaticRows extends ConsumerWidget {
                             } catch (_) {
                               if (context.mounted) {
                                 context.showErrorSnackbar(
-                                  seenReceiptsFailureCopy,
+                                  AppLocalizations.of(context)!.chat_seenReceiptsFailure,
                                 );
                               }
                             } finally {

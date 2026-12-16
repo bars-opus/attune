@@ -7783,4 +7783,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chat_remove => 'Remove';
+
+  @override
+  String get chat_previewNone => 'No messages yet';
+
+  @override
+  String chat_previewPlanNamed(String name) {
+    return 'Plan: $name';
+  }
+
+  @override
+  String get chat_previewDocument => 'Document';
+
+  @override
+  String chat_previewDocumentNamed(String name) {
+    return 'Document: $name';
+  }
+
+  @override
+  String get chat_previewAskedMine => 'You asked where they are';
+
+  @override
+  String get chat_previewAskedTheirs => 'Asked where you are';
+
+  @override
+  String get chat_previewPhoto => 'Photo';
+
+  @override
+  String get chat_previewVideo => 'Video';
+
+  @override
+  String get chat_previewVoice => 'Voice message';
+
+  @override
+  String get chat_previewStreak => 'Streak';
+
+  @override
+  String get chat_previewGame => 'Game';
+
+  @override
+  String get chat_previewLocation => 'Location';
+
+  @override
+  String get chat_previewLiveLocation => 'Live location';
+
+  @override
+  String get chat_previewWin => 'Win';
+
+  @override
+  String chat_previewWithCaption(String label, String caption) {
+    return '$label: $caption';
+  }
+
+  @override
+  String get chat_seenReceiptsTitle => 'Show when we\'ve seen things';
+
+  @override
+  String get chat_seenReceiptsAsk1Line => 'Read receipts are off to start. Turn them on together whenever you like.';
+
+  @override
+  String get chat_seenReceiptsFailure => 'Couldn\'t update this setting. Try again.';
+
+  @override
+  String get chat_seenReceiptsOn => 'On for both of you. Read ticks and story seen marks show. Either of you can turn this off.';
+
+  @override
+  String get chat_seenReceiptsMineOn => 'Turns on once you\'ve both turned it on.';
+
+  @override
+  String get chat_seenReceiptsOff => 'Off. Read ticks and story seen marks stay hidden for both of you. Turn it on together whenever you like.';
+
+  @override
+  String get chat_archivedReason => 'This conversation has been archived and is no longer available.';
+
+  @override
+  String get chat_readOnlyReason => 'This relationship chat is read-only.';
 }

@@ -1,4 +1,5 @@
 import 'package:attune/features/chat/domain/entities/message.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 enum ConversationAvailability { active, readOnly, archived }
 
@@ -134,6 +135,17 @@ class Conversation {
     }
     if (availability == ConversationAvailability.readOnly) {
       return 'This relationship chat is read-only.';
+    }
+    return null;
+  }
+
+  /// [readOnlyReason] in the person's language.
+  String? readOnlyReasonText(AppLocalizations loc) {
+    if (availability == ConversationAvailability.archived) {
+      return loc.chat_archivedReason;
+    }
+    if (availability == ConversationAvailability.readOnly) {
+      return loc.chat_readOnlyReason;
     }
     return null;
   }

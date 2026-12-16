@@ -14244,6 +14244,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get chat_remove;
+
+  /// Conversations list: preview line of a chat with no messages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chat_previewNone;
+
+  /// Conversations list: preview line when the last message is a shared plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan: {name}'**
+  String chat_previewPlanNamed(String name);
+
+  /// Conversations list: preview line when the last message is a document.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get chat_previewDocument;
+
+  /// Conversations list: preview line when the last message is a document with a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Document: {name}'**
+  String chat_previewDocumentNamed(String name);
+
+  /// Conversations list: preview line when you sent a location request.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked where they are'**
+  String get chat_previewAskedMine;
+
+  /// Conversations list: preview line when your partner sent a location request.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked where you are'**
+  String get chat_previewAskedTheirs;
+
+  /// Conversations list: preview label of a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chat_previewPhoto;
+
+  /// Conversations list: preview label of a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get chat_previewVideo;
+
+  /// Conversations list: preview label of a voice message.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice message'**
+  String get chat_previewVoice;
+
+  /// Conversations list: preview label of a streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get chat_previewStreak;
+
+  /// Conversations list: preview label of a game message.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get chat_previewGame;
+
+  /// Conversations list: preview label of a shared place.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get chat_previewLocation;
+
+  /// Conversations list: preview label of a live location share.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location'**
+  String get chat_previewLiveLocation;
+
+  /// Conversations list: preview label of a shared win.
+  ///
+  /// In en, this message translates to:
+  /// **'Win'**
+  String get chat_previewWin;
+
+  /// Conversations list: preview of a media message with its caption.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {caption}'**
+  String chat_previewWithCaption(String label, String caption);
+
+  /// Chat details: title of the switch for read receipts and story seen marks. Privacy line, copied as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Show when we\'ve seen things'**
+  String get chat_seenReceiptsTitle;
+
+  /// Read receipts: explains they start off. Privacy line, copied as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Read receipts are off to start. Turn them on together whenever you like.'**
+  String get chat_seenReceiptsAsk1Line;
+
+  /// Chat details: snackbar when changing read receipts failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update this setting. Try again.'**
+  String get chat_seenReceiptsFailure;
+
+  /// Chat details: subtitle of the read receipts switch when it is on for both. Privacy line, copied as is.
+  ///
+  /// In en, this message translates to:
+  /// **'On for both of you. Read ticks and story seen marks show. Either of you can turn this off.'**
+  String get chat_seenReceiptsOn;
+
+  /// Chat details: subtitle of the read receipts switch when only you turned it on. Privacy line, copied as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns on once you\'ve both turned it on.'**
+  String get chat_seenReceiptsMineOn;
+
+  /// Chat details: subtitle of the read receipts switch when it is off. Privacy line, copied as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Read ticks and story seen marks stay hidden for both of you. Turn it on together whenever you like.'**
+  String get chat_seenReceiptsOff;
+
+  /// Chat: why an archived conversation is read-only.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation has been archived and is no longer available.'**
+  String get chat_archivedReason;
+
+  /// Chat: why a relationship chat is read-only.
+  ///
+  /// In en, this message translates to:
+  /// **'This relationship chat is read-only.'**
+  String get chat_readOnlyReason;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -214,7 +214,7 @@ class ConversationsScreen extends ConsumerWidget {
                               )
                               : _ConversationCard(
                                 conversation: filtered.first,
-                                previewText: _previewText(filtered.first),
+                                previewText: _previewText(context, filtered.first),
                                 onTap:
                                     () => _openConversation(
                                       context,
@@ -307,8 +307,8 @@ class ConversationsScreen extends ConsumerWidget {
     );
   }
 
-  String _previewText(Conversation conversation) =>
-      conversationPreviewText(conversation);
+  String _previewText(BuildContext context, Conversation conversation) =>
+      conversationPreviewText(AppLocalizations.of(context)!, conversation);
 }
 
 class _ConversationCard extends StatelessWidget {

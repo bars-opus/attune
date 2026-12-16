@@ -43,7 +43,7 @@ class PreviousRelationshipsScreen extends ConsumerWidget {
                   final conversation = previous[index];
                   return _PreviousConversationCard(
                     conversation: conversation,
-                    previewText: _previewText(conversation),
+                    previewText: _previewText(context, conversation),
                     onTap: () => _openConversation(context, conversation),
                   );
                 },
@@ -55,8 +55,8 @@ class PreviousRelationshipsScreen extends ConsumerWidget {
     context.push(RouteNames.chatScreen, extra: conversation);
   }
 
-  String _previewText(Conversation conversation) =>
-      conversationPreviewText(conversation);
+  String _previewText(BuildContext context, Conversation conversation) =>
+      conversationPreviewText(AppLocalizations.of(context)!, conversation);
 }
 
 class _PreviousConversationCard extends StatelessWidget {
