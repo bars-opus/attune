@@ -12,7 +12,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appName => 'Nano Embryo';
 
   @override
-  String get appDescription => 'Seu aplicativo inovador';
+  String get appDescription => 'Seu app inovador';
 
   @override
   String get commonContinue => 'Continuar';
@@ -30,16 +30,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonLogout => 'Sair';
 
   @override
-  String get commonDone => 'Concluído';
+  String get commonDone => 'Pronto';
 
   @override
-  String get commonRetry => 'Tentar novamente';
+  String get commonRetry => 'Tentar de novo';
 
   @override
   String get commonAccept => 'Aceitar';
 
   @override
-  String get commonReject => 'Rejeitar';
+  String get commonReject => 'Recusar';
 
   @override
   String get introGetStarted => 'Começar';
@@ -51,7 +51,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get actionsReport => 'Denunciar usuário';
 
   @override
-  String get actionsSend => 'Enviar para o chat';
+  String get actionsSend => 'Enviar para a conversa';
 
   @override
   String get actionsShare => 'Compartilhar';
@@ -63,69 +63,69 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appInfoVersion => 'Versão';
 
   @override
-  String get appInfoSupportEmail => 'Email de Suporte';
+  String get appInfoSupportEmail => 'E-mail de suporte';
 
   @override
-  String get appInfoAbout => 'Love, dating and you, in one calm place.';
+  String get appInfoAbout => 'Amor, encontros e você, em um só lugar tranquilo.';
 
   @override
-  String get appInfoVersionCopied => 'Version copied';
+  String get appInfoVersionCopied => 'Versão copiada';
 
   @override
-  String get appInfoCopyVersionHint => 'Copies it, for a message to support';
+  String get appInfoCopyVersionHint => 'Copia a versão, para uma mensagem ao suporte';
 
   @override
-  String get appInfoWhy => 'Why Attune';
+  String get appInfoWhy => 'Por que o Attune';
 
   @override
-  String get appInfoWhySubtitle => 'What we are building, and why';
+  String get appInfoWhySubtitle => 'O que estamos construindo e por quê';
 
   @override
-  String get appInfoWebsite => 'Website';
+  String get appInfoWebsite => 'Site';
 
   @override
-  String get appInfoLicences => 'Open-source licences';
+  String get appInfoLicences => 'Licenças de código aberto';
 
   @override
-  String get appInfoLicencesSubtitle => 'The software Attune is built with';
+  String get appInfoLicencesSubtitle => 'Os softwares com que o Attune é feito';
 
   @override
   String introTitle(String appName) {
-    return 'Bem-vindo ao $appName';
+    return 'Boas-vindas ao $appName';
   }
 
   @override
-  String get introFeature1Title => 'Veja Seu Progresso';
+  String get introFeature1Title => 'Veja seu progresso';
 
   @override
-  String get introFeature1Description => 'Acompanhe seus marcos de desenvolvimento com análises detalhadas e insights';
+  String get introFeature1Description => 'Acompanhe seus marcos de desenvolvimento com análises e insights detalhados';
 
   @override
-  String get introFeature2Title => 'Explore Modelos';
+  String get introFeature2Title => 'Explore os modelos';
 
   @override
-  String get introFeature2Description => 'Descubra componentes e telas pré-construídos para desenvolvimento rápido';
+  String get introFeature2Description => 'Descubra componentes e telas prontos para um desenvolvimento rápido';
 
   @override
-  String get introFeature3Title => 'Comece Rapidamente';
+  String get introFeature3Title => 'Comece rápido';
 
   @override
-  String get introFeature3Description => 'Inicie seu projeto com configuração zero e melhores práticas';
+  String get introFeature3Description => 'Dê o pontapé inicial no seu projeto, sem configuração e com boas práticas';
 
   @override
-  String get appleSignIn => 'Entrar com Apple';
+  String get appleSignIn => 'Entrar com a Apple';
 
   @override
-  String get googleSignIn => 'Entrar com Google';
+  String get googleSignIn => 'Entrar com o Google';
 
   @override
-  String get appleRegister => 'Registrar com Apple';
+  String get appleRegister => 'Continuar com a Apple';
 
   @override
-  String get googleRegister => 'Registrar com Google';
+  String get googleRegister => 'Continuar com o Google';
 
   @override
-  String get emailAndPassword => 'Digitar e-mail e senha';
+  String get emailAndPassword => 'Digite e-mail e senha';
 
   @override
   String get signInTitle => 'Entrar';
@@ -134,14 +134,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get createAccount => 'Criar conta';
 
   @override
-  String get legalConsentPart1 => 'Por favor, leia os ';
+  String get legalConsentPart1 => 'Leia com atenção os ';
 
   @override
   String get legalConsentPart2 => 'termos e condições';
 
   @override
   String legalConsentPart3(String appName) {
-    return ' e outros documentos legais que regem o seu uso do $appName.';
+    return ' e os demais documentos legais que regem o seu uso do $appName.';
   }
 
   @override
@@ -169,19 +169,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loginForgotPasswordPart2 => 'Toque aqui';
 
   @override
-  String get loginForgotPasswordPart3 => ' para redefinir sua senha?';
+  String get loginForgotPasswordPart3 => ' para redefinir sua senha.';
 
   @override
-  String get commonConfirmPasswordLabel => 'Confirmar Senha';
+  String get commonConfirmPasswordLabel => 'Confirmar senha';
 
   @override
-  String get commonConfirmPasswordHint => 'Por favor, confirme sua senha';
+  String get commonConfirmPasswordHint => 'Confirme sua senha';
 
   @override
-  String get commonPasswordsDoNotMatch => 'As senhas não correspondem';
+  String get commonPasswordsDoNotMatch => 'As senhas não são iguais';
 
   @override
-  String get commonPasswordConfirmRequired => 'Por favor, confirme sua senha';
+  String get commonPasswordConfirmRequired => 'Confirme sua senha';
 
   @override
   String commonFieldIsValid(String field) {
@@ -192,42 +192,42 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonPleaseWait => 'Aguarde a conclusão da operação atual';
 
   @override
-  String get commonUnexpectedError => 'Ocorreu um erro inesperado. Por favor tente novamente.';
+  String get commonUnexpectedError => 'Ocorreu um erro inesperado. Tente novamente.';
 
   @override
-  String get commonSomethingWentWrong => 'Algo deu errado. Por favor tente novamente.';
+  String get commonSomethingWentWrong => 'Algo deu errado. Tente novamente.';
 
   @override
-  String get commonEnterEmailAndRetry => 'Por favor digite seu endereço de e-mail e tente novamente';
+  String get commonEnterEmailAndRetry => 'Digite seu endereço de e-mail e tente novamente';
 
   @override
   String get commonLearnMore => 'Saiba mais';
 
   @override
-  String get authSignUpVerificationSent => 'E-mail de verificação enviado! Por favor verifique sua caixa de entrada.';
+  String get authSignUpVerificationSent => 'E-mail de verificação enviado! Confira sua caixa de entrada.';
 
   @override
   String authSignUpFailed(String error) {
-    return 'Registro falhou: $error';
+    return 'Falha no cadastro: $error';
   }
 
   @override
   String get authForgotPasswordTitle => 'Esqueceu sua senha?';
 
   @override
-  String get authForgotPasswordSubtitle => 'Digite seu e-mail e enviaremos um link para redefinir sua senha.';
+  String get authForgotPasswordSubtitle => 'Digite seu e-mail e enviaremos um link para você redefinir sua senha.';
 
   @override
   String get authSendResetLink => 'Enviar link de redefinição';
 
   @override
-  String get authBackToSignIn => 'Voltar para login';
+  String get authBackToSignIn => 'Voltar para entrar';
 
   @override
   String get authUsernameScreenTitle => 'Escolha seu nome de usuário';
 
   @override
-  String get authUsernameScreenSubtitle => 'Assim é como os outros te veem. Você pode mudar isto mais tarde.';
+  String get authUsernameScreenSubtitle => 'É assim que as outras pessoas vão ver você. Você pode mudar depois.';
 
   @override
   String get authUsernameLabel => 'Nome de usuário';
@@ -237,28 +237,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String authUsernameMinLength(int min) {
-    return 'O nome de usuário deve ter pelo menos $min caracteres';
+    return 'O nome de usuário precisa ter pelo menos $min caracteres';
   }
 
   @override
   String authUsernameMaxLength(int max) {
-    return 'O nome de usuário deve ter no máximo $max caracteres';
+    return 'O nome de usuário pode ter no máximo $max caracteres';
   }
 
   @override
-  String get authUsernameFormatError => 'Apenas letras, números e sublinhados são permitidos';
+  String get authUsernameFormatError => 'São permitidas apenas letras, números e sublinhados';
 
   @override
-  String get authUsernameTaken => 'Este nome de usuário já está sendo usado';
+  String get authUsernameTaken => 'Este nome de usuário já está em uso';
 
   @override
-  String get authUsernameCheckError => 'Não foi possível verificar a disponibilidade. Por favor tente novamente.';
+  String get authUsernameCheckError => 'Não foi possível verificar se o nome de usuário está disponível. Tente novamente.';
 
   @override
-  String get authUsernameSaveError => 'Não foi possível salvar seu nome de usuário. Por favor tente novamente.';
+  String get authUsernameSaveError => 'Não foi possível salvar seu nome de usuário. Tente novamente.';
 
   @override
-  String get authUsernameSavedSuccess => 'Nome de usuário salvo com sucesso!';
+  String get authUsernameSavedSuccess => 'Nome de usuário salvo!';
 
   @override
   String get authUpdatePasswordTitle => 'Criar nova senha';
@@ -267,100 +267,100 @@ class AppLocalizationsPt extends AppLocalizations {
   String get authUpdatePasswordButton => 'Atualizar senha';
 
   @override
-  String get authUpdatePasswordSuccess => 'Senha atualizada com sucesso. Por favor faça login novamente.';
+  String get authUpdatePasswordSuccess => 'Senha atualizada. Entre novamente.';
 
   @override
-  String get authPasswordResetSentTitle => 'Verifique seu e-mail';
+  String get authPasswordResetSentTitle => 'Confira seu e-mail';
 
   @override
   String get authPasswordResetSentBody => 'Enviamos um link de redefinição de senha para';
 
   @override
-  String get authPasswordResetSentNote => 'Toque no link no e-mail para definir uma nova senha. O link expira em 1 hora.';
+  String get authPasswordResetSentNote => 'Toque no link do e-mail para definir uma nova senha. O link expira em 1 hora.';
 
   @override
   String get authGuestHello => 'Olá!';
 
   @override
   String authGuestOverview(String appName) {
-    return 'Você está navegando $appName como convidado. Entre com seu número de telefone para começar seu espaço compartilhado com seu parceiro – leva só alguns segundos.';
+    return 'Você está olhando o $appName como visitante. Entre com seu número de telefone para começar seu espaço compartilhado com seu parceiro. Leva poucos segundos.';
   }
 
   @override
   String authIntroTitle(String appName) {
-    return 'Bem-vindo a\n$appName';
+    return 'Boas-vindas ao\n$appName';
   }
 
   @override
-  String get authIntroSubtitle => 'Bem-vindo à plataforma que construímos para você. Aproveite e divirta-se – o melhor está esperando.';
+  String get authIntroSubtitle => 'Boas-vindas à plataforma que criamos para você. Aproveite e divirta-se: o melhor está por vir.';
 
   @override
-  String get authReadLegalities => 'Ler avisos legais';
+  String get authReadLegalities => 'Ler os documentos legais';
 
   @override
-  String get authPasswordRequired => 'Por favor digite sua senha';
+  String get authPasswordRequired => 'Digite sua senha';
 
   @override
   String get authCreatingAccount => 'Criando conta...';
 
   @override
-  String get authAccountCreatedSuccess => 'Conta criada com sucesso!';
+  String get authAccountCreatedSuccess => 'Conta criada!';
 
   @override
-  String get authCheckEmailToConfirm => 'Por favor verifique seu e-mail para confirmar sua conta';
+  String get authCheckEmailToConfirm => 'Confira seu e-mail para confirmar sua conta';
 
   @override
-  String get authSigningInWithGoogle => 'Entrando com Google...';
+  String get authSigningInWithGoogle => 'Entrando com o Google...';
 
   @override
   String authGoogleSignInFailed(String error) {
-    return 'Falha ao entrar com Google: $error';
+    return 'Falha ao entrar com o Google: $error';
   }
 
   @override
-  String get authAuthenticatingWithApple => 'Autenticando com Apple...';
+  String get authAuthenticatingWithApple => 'Autenticando com a Apple...';
 
   @override
   String authAppleSignInFailed(String error) {
-    return 'Falha ao entrar com Apple: $error';
+    return 'Falha ao entrar com a Apple: $error';
   }
 
   @override
-  String get authSendingResetEmail => 'Enviando email de redefinição...';
+  String get authSendingResetEmail => 'Enviando e-mail de redefinição...';
 
   @override
-  String get authResetEmailSent => 'Email de redefinição enviado. Verifique sua caixa de entrada.';
+  String get authResetEmailSent => 'E-mail de redefinição enviado. Confira sua caixa de entrada.';
 
   @override
   String authPasswordResetFailed(String error) {
-    return 'Falha ao redefinir senha: $error';
+    return 'Falha ao redefinir a senha: $error';
   }
 
   @override
-  String get authVerifyEmailTitle => 'Verifique seu e-mail';
+  String get authVerifyEmailTitle => 'Confira seu e-mail';
 
   @override
   String get authVerifyEmailSubtitle => 'Enviamos um link de confirmação para';
 
   @override
-  String get authVerifyEmailNote => 'Toque no link no e-mail para verificar sua conta e continuar.';
+  String get authVerifyEmailNote => 'Toque no link do e-mail para verificar sua conta e continuar.';
 
   @override
-  String get authConfirmationResent => 'Email de confirmação reenviado. Verifique sua caixa de entrada.';
+  String get authConfirmationResent => 'E-mail de confirmação reenviado. Confira sua caixa de entrada.';
 
   @override
-  String get authResendFailed => 'Falha ao reenviar o email. Por favor tente novamente.';
+  String get authResendFailed => 'Não foi possível reenviar o e-mail. Tente novamente.';
 
   @override
-  String get authResendEmailButton => 'Reenviar email de confirmação';
+  String get authResendEmailButton => 'Reenviar e-mail de confirmação';
 
   @override
   String authResendEmailCooldown(int seconds) {
-    return 'Reenviar email (${seconds}s)';
+    return 'Reenviar e-mail (${seconds}s)';
   }
 
   @override
-  String get currencySelectorPlaceholder => 'Selecionar moeda';
+  String get currencySelectorPlaceholder => 'Selecione a moeda';
 
   @override
   String get currencySelectorNoSelected => 'Nenhuma moeda selecionada';
@@ -369,7 +369,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get currencySelectorTitle => 'Selecionar moeda';
 
   @override
-  String get currencySelectorSearchHint => 'Pesquisar por moeda, código ou bandeira...';
+  String get currencySelectorSearchHint => 'Buscar por moeda, código ou bandeira...';
 
   @override
   String get currencySelectorNoResults => 'Nenhuma moeda encontrada';
@@ -378,10 +378,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get discoverScreenTitle => 'Descobrir';
 
   @override
-  String get discoverSearchHint => 'Pesquisar...';
+  String get discoverSearchHint => 'Buscar...';
 
   @override
-  String get discoverAllShopsRegion => 'Todas as lojas em sua região';
+  String get discoverAllShopsRegion => 'Todas as lojas da sua região';
 
   @override
   String get discoverAllFreelancers => 'Todos os freelancers perto de você';
@@ -390,10 +390,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get discoverMarketplaceTitle => 'Mercado';
 
   @override
-  String get discoverMarketplaceSubtitle => 'Compre produtos de beleza com pagamento na entrega';
+  String get discoverMarketplaceSubtitle => 'Compre produtos de beleza e pague na entrega';
 
   @override
-  String get discoverBrowseProducts => 'Procurar produtos';
+  String get discoverBrowseProducts => 'Ver produtos';
 
   @override
   String get discoverMyOrders => 'Meus pedidos';
@@ -402,7 +402,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get discoverCartTooltip => 'Carrinho';
 
   @override
-  String get homeScheduleTabLabel => 'Cronograma';
+  String get homeScheduleTabLabel => 'Agenda';
 
   @override
   String get homeDashboardTabLabel => 'Painel';
@@ -418,23 +418,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String validationPasswordLength(int minLength) {
-    return 'A senha deve ter pelo menos $minLength caracteres';
+    return 'A senha precisa ter pelo menos $minLength caracteres';
   }
 
   @override
-  String get validationPasswordUppercase => 'A senha deve incluir pelo menos uma letra maiúscula';
+  String get validationPasswordUppercase => 'A senha precisa ter pelo menos uma letra maiúscula';
 
   @override
   String get loggingInIndicatorText => 'Entrando...';
 
   @override
-  String get loginSuccessful => 'Login bem-sucedido!\nBem-vindo de volta';
+  String get loginSuccessful => 'Login feito!\nQue bom ver você de novo';
 
   @override
-  String get errorLoginFailed => 'Falha no login. Verifique suas credenciais';
+  String get errorLoginFailed => 'Não foi possível entrar. Confira suas credenciais';
 
   @override
-  String get errorNetwork => 'Erro de rede. Verifique sua conexão';
+  String get errorNetwork => 'Erro de rede. Confira sua conexão';
 
   @override
   String get homeTitle => 'Início';
@@ -443,7 +443,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileTitle => 'Perfil';
 
   @override
-  String get chatTitle => 'Chat';
+  String get chatTitle => 'Conversa';
 
   @override
   String get editProfileNameFieldTitle => 'Nome';
@@ -455,13 +455,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get editProfileUserFieldNameTitle => 'Nome de usuário';
 
   @override
-  String get editProfileUsernameFieldLabel => '@nomedeusuario';
+  String get editProfileUsernameFieldLabel => '@usuário';
 
   @override
-  String get editProfileBioFieldTitle => 'Biografia';
+  String get editProfileBioFieldTitle => 'Bio';
 
   @override
-  String get editProfileBioFieldLabel => 'Conte-nos sobre você';
+  String get editProfileBioFieldLabel => 'Conte um pouco sobre você';
 
   @override
   String get editProfileScreenTitle => 'Editar perfil';
@@ -473,19 +473,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get editProfileSettingSubtitle => 'Gerencie sua conta';
 
   @override
-  String get editProfileScreenEditShopTitle => 'Editar Loja';
+  String get editProfileScreenEditShopTitle => 'Editar loja';
 
   @override
   String get editProfileScreenEditShopSubtitle => 'Altere as informações da sua loja';
 
   @override
-  String get languageScreenSubtitle => 'Escolha seu idioma preferido para a interface do app. Isso não afetará as configurações do seu dispositivo.';
+  String get languageScreenSubtitle => 'Escolha o idioma que você prefere para o app.\nIsso não muda as configurações do seu aparelho.';
 
   @override
-  String get languageScreeUseDeviceLang => 'Usar Idioma do Dispositivo.';
+  String get languageScreeUseDeviceLang => 'Usar o idioma do aparelho.';
 
   @override
-  String get languageScreeUseDeviceLangNote => 'Isso será redefinido para coincidir com o idioma do sistema do seu dispositivo.';
+  String get languageScreeUseDeviceLangNote => 'Isso volta ao mesmo idioma do sistema do seu aparelho.';
 
   @override
   String get settingsScreenTitle => 'Configurações';
@@ -494,52 +494,49 @@ class AppLocalizationsPt extends AppLocalizations {
   String get accountSectionTitle => 'Conta';
 
   @override
-  String get accountSectionSubtitle => '';
-
-  @override
   String get profileItemTitle => 'Perfil';
 
   @override
   String get profileItemSubtitle => 'Gerencie seus dados pessoais';
 
   @override
-  String get locationItemTitle => 'Alterar Localização';
+  String get locationItemTitle => 'Mudar localização';
 
   @override
-  String get locationItemSubtitle => 'Altere sua cidade atual';
+  String get locationItemSubtitle => 'Mude sua cidade atual';
 
   @override
-  String get saveItemTitle => 'Conteúdos Salvos';
+  String get saveItemTitle => 'Conteúdos salvos';
 
   @override
-  String get saveItemSubtitle => 'Conteúdos que você salvou';
+  String get saveItemSubtitle => 'Os conteúdos que você salvou';
 
   @override
   String get notificationsItemTitle => 'Notificações';
 
   @override
-  String get notificationsItemSubtitle => 'Notificações do chat e pré-visualizações';
+  String get notificationsItemSubtitle => 'Conversa, tarefas e lembretes de metas';
 
   @override
-  String get mutedItemTitle => 'Contas Silenciadas';
+  String get mutedItemTitle => 'Contas silenciadas';
 
   @override
-  String get mutedItemSubtitle => 'Contas anônimas do Opinions que você silenciou';
+  String get mutedItemSubtitle => 'Contas anônimas de Opiniões que você silenciou';
 
   @override
-  String get qrCodeItemTitle => 'Compartilhar Código QR';
+  String get qrCodeItemTitle => 'Compartilhar QR code';
 
   @override
-  String get qrCodeItemSubtitle => 'Compartilhe seu código QR da conta';
+  String get qrCodeItemSubtitle => 'Compartilhe o QR code da sua conta';
 
   @override
-  String get shareProfileItemTitle => 'Compartilhar Perfil';
+  String get shareProfileItemTitle => 'Compartilhar perfil';
 
   @override
   String get shareProfileItemSubtitle => 'Compartilhe seu perfil com amigos';
 
   @override
-  String get appSettingsSectionTitle => 'Configurações do App';
+  String get appSettingsSectionTitle => 'Configurações do app';
 
   @override
   String get appSettingsSectionSubtitle => 'Personalize sua experiência';
@@ -548,28 +545,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get themeItemTitle => 'Tema';
 
   @override
-  String get themeItemSubtitle => 'Claro, Escuro ou Sistema';
+  String get themeItemSubtitle => 'Claro, escuro ou do sistema';
 
   @override
   String get languageItemTitle => 'Idioma';
 
   @override
-  String get languageItemSubtitle => 'Altere o idioma do app';
+  String get languageItemSubtitle => 'Mude o idioma do app';
 
   @override
-  String get biometricItemTitle => 'Login Biométrico';
+  String get biometricItemTitle => 'Login biométrico';
 
   @override
-  String get biometricItemSubtitle => 'Use Face ID ou Touch ID';
+  String get biometricItemSubtitle => 'Use o Face ID ou o Touch ID';
 
   @override
   String get supportSectionTitle => 'Suporte';
 
   @override
-  String get supportSectionSubtitle => '';
-
-  @override
-  String get guideItemTitle => 'Guia do Usuário';
+  String get guideItemTitle => 'Guia do usuário';
 
   @override
   String get guideItemSubtitle => 'Documentação e tutoriais';
@@ -578,16 +572,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get helpItemTitle => 'Ajuda';
 
   @override
-  String get helpItemSubtitle => 'Respostas e contato';
+  String get helpItemSubtitle => 'Respostas e como falar com a gente';
 
   @override
-  String get feedbackItemTitle => 'Enviar Feedback';
+  String get feedbackItemTitle => 'Enviar feedback';
 
   @override
-  String get feedbackItemSubtitle => 'Compartilhe seus pensamentos';
+  String get feedbackItemSubtitle => 'Conte o que você pensa';
 
   @override
-  String get rateItemTitle => 'Avaliar o App';
+  String get rateItemTitle => 'Avaliar o app';
 
   @override
   String get rateItemSubtitle => 'Deixe uma avaliação';
@@ -598,31 +592,25 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get appInfoItemSubtitle => 'Version, links and licences';
+  String get appInfoItemSubtitle => 'Versão, links e licenças';
 
   @override
-  String get legalSectionTitle => 'Legal';
+  String get legalSectionTitle => 'Informações legais';
 
   @override
-  String get legalSectionSubtitle => '';
-
-  @override
-  String get termsItemTitle => 'Termos, Privacidade e Políticas';
+  String get termsItemTitle => 'Termos, privacidade e políticas';
 
   @override
   String get termsItemSubtitle => 'Leia nossos termos';
 
   @override
-  String get licensesItemTitle => 'Licenças de Código Aberto';
+  String get licensesItemTitle => 'Licenças de código aberto';
 
   @override
   String get licensesItemSubtitle => 'Bibliotecas e licenças de terceiros';
 
   @override
-  String get accountActionsSectionTitle => 'Ações da Conta';
-
-  @override
-  String get accountActionsSectionSubtitle => '';
+  String get accountActionsSectionTitle => 'Ações da conta';
 
   @override
   String get deactivateItemTitle => 'Desativar';
@@ -631,10 +619,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get deactivateItemSubtitle => 'Desative sua conta';
 
   @override
-  String get deleteItemTitle => 'Excluir Conta';
+  String get deleteItemTitle => 'Excluir conta';
 
   @override
-  String get deleteItemSubtitle => 'Remova permanentemente sua conta';
+  String get deleteItemSubtitle => 'Remova sua conta de forma permanente';
 
   @override
   String get logoutItemTitle => 'Sair';
@@ -643,19 +631,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get logoutItemSubtitle => 'Saia da sua conta';
 
   @override
-  String get logoutFailed => 'Couldn\'t sign you out. Check your connection and try again.';
+  String get logoutFailed => 'Não foi possível sair da conta. Confira sua conexão e tente novamente.';
 
   @override
   String get loadingDefaultMessage => 'Carregando...';
 
   @override
-  String get emptyStateNoDataTitle => 'Nada aqui ainda';
+  String get emptyStateNoDataTitle => 'Ainda não há nada aqui';
 
   @override
-  String get emptyStateNoDataSubtitle => 'Quando houver algo para mostrar, aparecerá aqui.';
+  String get emptyStateNoDataSubtitle => 'Quando houver algo para mostrar, vai aparecer aqui.';
 
   @override
-  String get emptyStateNoResultsTitle => 'Nenhuma correspondência';
+  String get emptyStateNoResultsTitle => 'Nada encontrado';
 
   @override
   String get emptyStateNoResultsSubtitle => 'Tente outra palavra ou outro filtro.';
@@ -664,13 +652,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyStateNoInternetTitle => 'Você está offline';
 
   @override
-  String get emptyStateNoInternetSubtitle => 'Verifique sua conexão e tente novamente.';
+  String get emptyStateNoInternetSubtitle => 'Confira sua conexão e tente novamente.';
 
   @override
   String get emptyStateNoMessagesTitle => 'Ainda não há mensagens';
 
   @override
-  String get emptyStateNoMessagesSubtitle => 'Diga olá para começar a conversa de vocês.';
+  String get emptyStateNoMessagesSubtitle => 'Diga olá para começar a conversa.';
 
   @override
   String get emptyStateRefresh => 'Atualizar';
@@ -679,7 +667,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyStateClearFilters => 'Limpar filtros';
 
   @override
-  String get emptyStateRetry => 'Tentar novamente';
+  String get emptyStateRetry => 'Tentar de novo';
 
   @override
   String get emptyStateStartChat => 'Dizer olá';
@@ -688,26 +676,26 @@ class AppLocalizationsPt extends AppLocalizations {
   String get errorNetworkTitle => 'Erro de conexão';
 
   @override
-  String get errorNetworkSubtitle => 'Não foi possível conectar ao servidor. Verifique sua conexão com a internet.';
+  String get errorNetworkSubtitle => 'Não foi possível conectar ao servidor. Confira sua conexão com a internet.';
 
   @override
-  String get errorServerTitle => 'Erro do servidor';
+  String get errorServerTitle => 'Erro no servidor';
 
   @override
-  String get errorServerSubtitle => 'Algo deu errado do nosso lado. Por favor, tente novamente mais tarde.';
+  String get errorServerSubtitle => 'Algo deu errado do nosso lado. Tente novamente mais tarde.';
 
   @override
   String get errorClientTitle => 'Erro na solicitação';
 
   @override
-  String get errorClientSubtitle => 'Houve um problema com sua solicitação. Por favor, verifique e tente novamente.';
+  String get errorClientSubtitle => 'Houve um problema com a sua solicitação. Confira e tente novamente.';
 
   @override
-  String get errorParsingTitle => 'Erro de dados';
+  String get errorParsingTitle => 'Erro nos dados';
 
   @override
   String errorParsingSubtitle(String dataType) {
-    return 'Não foi possível processar o(a) $dataType. Isso pode ser um problema temporário.';
+    return 'Não foi possível processar o item $dataType. Pode ser um problema temporário.';
   }
 
   @override
@@ -715,7 +703,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String errorPermissionSubtitle(String dataType) {
-    return 'Você não tem permissão para acessar este(a) $dataType.';
+    return 'Você não tem permissão para acessar este item ($dataType).';
   }
 
   @override
@@ -723,17 +711,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String errorGenericSubtitle(String dataType) {
-    return 'Ocorreu um erro inesperado ao carregar $dataType. Por favor, tente novamente.';
+    return 'Ocorreu um erro inesperado ao carregar $dataType. Tente novamente.';
   }
 
   @override
-  String get errorRetry => 'Tentar novamente';
+  String get errorRetry => 'Tentar de novo';
 
   @override
-  String get errorCheckSettings => 'Verificar configurações';
+  String get errorCheckSettings => 'Ver configurações';
 
   @override
-  String get errorReport => 'Reportar problema';
+  String get errorReport => 'Relatar problema';
 
   @override
   String get errorGoBack => 'Voltar';
@@ -742,17 +730,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get errorRefresh => 'Atualizar';
 
   @override
-  String get errorRequestAccess => 'Solicitar acesso';
+  String get errorRequestAccess => 'Pedir acesso';
 
   @override
-  String get errorContactSupport => 'Contatar suporte';
+  String get errorContactSupport => 'Falar com o suporte';
 
   @override
   String get privacyPolicyTitle => 'Política de Privacidade';
 
   @override
   String privacyPolicyContent(String appName) {
-    return 'Esta Política de Privacidade explica como a Bars Opus, Ltd. (\"nós\", \"nosso\") coleta, usa e protege suas informações quando você usa $appName.\n\nColetamos informações que você fornece diretamente, como quando cria uma conta, completa seu perfil ou entra em contato com o suporte. Coletamos automaticamente certas informações sobre seu dispositivo e como você usa $appName. Usamos cookies e tecnologias de rastreamento semelhantes para rastrear a atividade e armazenar determinadas informações.\n\nUsamos as informações que coletamos para fornecer, manter e melhorar $appName. Podemos compartilhar suas informações com provedores de serviços terceirizados que realizam serviços em nosso nome. Podemos divulgar suas informações se exigido por lei ou para proteger nossos direitos e segurança.\n\nVocê tem o direito de acessar, corrigir ou excluir suas informações pessoais. Implementamos medidas técnicas e organizacionais adequadas para proteger suas informações. Podemos atualizar esta Política de Privacidade periodicamente. Iremos notificá-lo sobre quaisquer alterações.';
+    return 'Esta Política de Privacidade explica como a Bars Opus, Ltd. (\"nós\", \"nos\", \"nosso\") coleta, usa e protege suas informações quando você usa o $appName.\n\nColetamos as informações que você nos dá diretamente, como ao criar uma conta, completar seu perfil ou falar com o suporte. Também coletamos automaticamente algumas informações sobre o seu aparelho e sobre como você usa o $appName. Usamos cookies e tecnologias de rastreamento semelhantes para acompanhar a atividade e guardar certas informações.\n\nUsamos as informações coletadas para oferecer, manter e melhorar o $appName. Podemos compartilhar suas informações com prestadores de serviços terceirizados que atuam em nosso nome. Podemos divulgar suas informações se a lei exigir ou para proteger nossos direitos e nossa segurança.\n\nVocê tem o direito de acessar, corrigir ou excluir suas informações pessoais. Adotamos medidas técnicas e organizacionais adequadas para proteger suas informações. Podemos atualizar esta Política de Privacidade de tempos em tempos. Avisaremos você sobre qualquer mudança.';
   }
 
   @override
@@ -767,84 +755,84 @@ class AppLocalizationsPt extends AppLocalizations {
   String get termsTitle => 'Termos de Serviço';
 
   @override
-  String get childSafetyTitle => 'Child Safety Standards';
+  String get childSafetyTitle => 'Padrões de segurança infantil';
 
   @override
   String termsContent(String appName, String supportEmail) {
-    return 'Estes Termos de Serviço (\"Termos\") regem seu acesso e uso de $appName. Ao acessar ou usar $appName, você concorda em ficar vinculado a estes Termos.\n\nVocê deve ter pelo menos 13 anos para usar $appName. Você é responsável por proteger suas credenciais de conta e por todas as atividades sob sua conta. Você não pode usar $appName para qualquer finalidade ilegal ou não autorizada.\n\nReservamo-nos o direito de modificar, suspender ou descontinuar $appName a qualquer momento. Todo o conteúdo incluído em $appName é propriedade da Bars Opus, Ltd. ou de seus licenciadores.\n\nPodemos encerrar ou suspender seu acesso a $appName imediatamente se você violar estes Termos. Estes Termos serão regidos e interpretados de acordo com as leis da Inglaterra e do País de Gales.\n\nPara quaisquer perguntas sobre estes Termos, entre em contato conosco em $supportEmail.';
+    return 'Estes Termos de Serviço (\"Termos\") regem o seu acesso e uso do $appName. Ao acessar ou usar o $appName, você concorda em seguir estes Termos.\n\nVocê precisa ter pelo menos 13 anos para usar o $appName. Você é responsável por proteger as credenciais da sua conta e por todas as atividades feitas nela. Você não pode usar o $appName para nenhum fim ilegal ou não autorizado.\n\nReservamo-nos o direito de modificar, suspender ou encerrar o $appName a qualquer momento. Todo o conteúdo do $appName é propriedade da Bars Opus, Ltd. ou de seus licenciadores.\n\nPodemos encerrar ou suspender seu acesso ao $appName imediatamente se você violar estes Termos. Estes Termos são regidos e interpretados de acordo com as leis da Inglaterra e do País de Gales.\n\nSe tiver qualquer dúvida sobre estes Termos, fale com a gente em $supportEmail.';
   }
 
   @override
-  String get dashboardTitle => 'Painel de Controle';
+  String get dashboardTitle => 'Painel';
 
   @override
-  String get dashboardSubtitle => 'Gerencie as atividades da sua loja de forma eficiente';
+  String get dashboardSubtitle => 'Gerencie as atividades da sua loja com eficiência';
 
   @override
-  String get dashboardSectionTitle => 'Painel de Controle';
+  String get dashboardSectionTitle => 'Painel';
 
   @override
-  String get dashboardSectionSubtitle => 'Visão geral do desempenho e métricas principais da sua loja';
+  String get dashboardSectionSubtitle => 'Visão geral do desempenho da sua loja e das principais métricas';
 
   @override
-  String get dashboardPayoutTitle => 'Solicitar Pagamento';
+  String get dashboardPayoutTitle => 'Pedir repasse';
 
   @override
-  String get dashboardPayoutContent => 'Proprietários de lojas podem solicitar pagamentos semanais. Navegue até a seção Ganhos, revise seu saldo e envie uma solicitação de pagamento. Os fundos geralmente são processados em 3-5 dias úteis.';
+  String get dashboardPayoutContent => 'Os donos de loja podem pedir repasses semanais. Vá até a seção Ganhos, confira seu saldo e envie o pedido de repasse. Os valores costumam ser processados em 3 a 5 dias úteis.';
 
   @override
-  String get dashboardAnalyticsTitle => 'Painel Analítico';
+  String get dashboardAnalyticsTitle => 'Painel de análises';
 
   @override
-  String get dashboardAnalyticsContent => 'Acompanhe o desempenho da sua loja com análises em tempo real. Monitore tendências de vendas, engajamento do cliente e níveis de estoque por meio de gráficos interativos e relatórios.';
+  String get dashboardAnalyticsContent => 'Acompanhe o desempenho da sua loja com análises em tempo real. Veja as tendências de vendas, o engajamento dos clientes e os níveis de estoque em gráficos e relatórios interativos.';
 
   @override
-  String get dashboardScreenshotTitle => 'Visão Geral do Painel';
+  String get dashboardScreenshotTitle => 'Visão geral do painel';
 
   @override
-  String get dashboardScreenshotContent => 'O painel principal fornece uma visão abrangente das principais métricas da sua loja, atividades recentes e acesso rápido a recursos essenciais.';
+  String get dashboardScreenshotContent => 'O painel principal mostra uma visão completa das principais métricas da sua loja, das atividades recentes e do acesso rápido aos recursos essenciais.';
 
   @override
   String get categoryFeatures => 'Recursos';
 
   @override
-  String get categoryDashboard => 'Painel de Controle';
+  String get categoryDashboard => 'Painel';
 
   @override
-  String get faqDashboard1Question => 'Quando posso solicitar um pagamento?';
+  String get faqDashboard1Question => 'Quando posso pedir um repasse?';
 
   @override
-  String get faqDashboard1Answer => 'Você pode solicitar seu pagamento uma vez por semana, todo sábado. O corte semanal é sexta-feira às 23:59. Os pagamentos são processados em 3-5 dias úteis.';
+  String get faqDashboard1Answer => 'Você pode pedir seu repasse uma vez por semana, todo sábado. O prazo semanal termina na sexta-feira às 23h59. Os repasses são processados em 3 a 5 dias úteis.';
 
   @override
-  String get faqDashboard2Question => 'Onde posso solicitar meu pagamento?';
+  String get faqDashboard2Question => 'Onde peço meu repasse?';
 
   @override
-  String get faqDashboard2Answer => 'Navegue até seu painel de controle e clique na seção \'Ganhos\'. De lá, você verá seu saldo atual e um botão \'Solicitar Pagamento\'. Siga as instruções para completar sua solicitação.';
+  String get faqDashboard2Answer => 'Vá até o painel e toque na seção \'Ganhos\'. Lá você vai ver seu saldo atual e um botão \'Pedir repasse\'. Siga as instruções para concluir o pedido.';
 
   @override
   String get profileScreenCantChatWithYourself => 'Você não pode conversar consigo mesmo';
 
   @override
-  String get profileScreenStartingConversation => 'Iniciando conversa...';
+  String get profileScreenStartingConversation => 'Iniciando a conversa...';
 
   @override
-  String get profileScreenNoActiveSession => 'Nenhuma sessão ativa — faça login novamente.';
+  String get profileScreenNoActiveSession => 'Nenhuma sessão ativa. Entre de novo.';
 
   @override
-  String get profileScreenSignInToChatMessage => 'Você deve fazer login para enviar uma mensagem';
+  String get profileScreenSignInToChatMessage => 'Você precisa entrar para enviar uma mensagem';
 
   @override
-  String get profileScreenFollowFeatureComingSoon => 'Recurso de seguimento em breve';
+  String get profileScreenFollowFeatureComingSoon => 'O recurso de seguir chega em breve';
 
   @override
-  String get profileScreenEnterBioPlaceholder => 'Digite uma biografia para que as pessoas o conheçam';
+  String get profileScreenEnterBioPlaceholder => 'Escreva uma bio para as pessoas conhecerem você';
 
   @override
-  String get profileScreenNoBioYet => 'Nenhuma biografia ainda';
+  String get profileScreenNoBioYet => 'Ainda não há bio';
 
   @override
-  String get profileScreenErrorLoadingProfileBody => 'Não foi possível carregar o perfil. Verifique sua conexão de internet e tente novamente.';
+  String get profileScreenErrorLoadingProfileBody => 'Não foi possível carregar o perfil. Confira sua internet e tente novamente.';
 
   @override
   String get profileScreenLoadingNotifications => 'Carregando...';
@@ -862,7 +850,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileHeaderMessageButton => 'Mensagem';
 
   @override
-  String get editableProfileAvatarTakePhoto => 'Tire uma foto';
+  String get editableProfileAvatarTakePhoto => 'Tirar uma foto';
 
   @override
   String get editableProfileAvatarChooseGallery => 'Escolher da galeria';
@@ -871,37 +859,37 @@ class AppLocalizationsPt extends AppLocalizations {
   String get editProfileScreenAccountTypeLabel => 'Tipo de conta';
 
   @override
-  String get editProfileScreenAccountTypeSubtitle => 'Selecione como deseja usar este aplicativo. Isso determina quais recursos estão disponíveis para você.';
+  String get editProfileScreenAccountTypeSubtitle => 'Escolha como você quer usar este app. Isso define quais recursos ficam disponíveis para você.';
 
   @override
-  String get editProfileScreenUpdatingAccountType => 'Atualizando tipo de conta...';
+  String get editProfileScreenUpdatingAccountType => 'Atualizando o tipo de conta...';
 
   @override
-  String get editProfileScreenPleaseLogIn => 'Faça login por favor';
+  String get editProfileScreenPleaseLogIn => 'Entre na sua conta';
 
   @override
   String get editProfileScreenNameLabel => 'Nome';
 
   @override
-  String get editProfileScreenNameHint => 'Insira seu nome';
+  String get editProfileScreenNameHint => 'Digite seu nome';
 
   @override
   String get editProfileScreenUsernameLabel => 'Nome de usuário';
 
   @override
-  String get editProfileScreenUsernameHint => 'Insira o nome de usuário';
+  String get editProfileScreenUsernameHint => 'Digite o nome de usuário';
 
   @override
-  String get editProfileScreenBioLabel => 'Biografia';
+  String get editProfileScreenBioLabel => 'Bio';
 
   @override
-  String get editProfileScreenBioHint => 'Conte-nos sobre você';
+  String get editProfileScreenBioHint => 'Conte algo sobre você';
 
   @override
-  String get editProfileScreenEditWorkProfileTitle => 'Editar perfil de trabalho';
+  String get editProfileScreenEditWorkProfileTitle => 'Editar perfil profissional';
 
   @override
-  String get profileTabsAppointments => 'Compromissos';
+  String get profileTabsAppointments => 'Agendamentos';
 
   @override
   String get profileTabsBuys => 'Compras';
@@ -910,32 +898,32 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileTabsSaves => 'Salvos';
 
   @override
-  String get searchScreenSearchHint => 'Pesquise lojas, profissionais, produtos...';
+  String get searchScreenSearchHint => 'Buscar lojas, profissionais, produtos...';
 
   @override
   String get searchScreenNoResultsFound => 'Nenhum resultado encontrado';
 
   @override
   String searchScreenNoResultsCategory(String category) {
-    return 'Nenhum $category encontrado';
+    return 'Nenhum resultado em $category';
   }
 
   @override
   String searchScreenSearchedFor(String query) {
-    return 'Pesquisado: \"$query\"';
+    return 'Você buscou por: \"$query\"';
   }
 
   @override
   String get searchScreenSomethingWentWrong => 'Algo deu errado';
 
   @override
-  String get searchAppBarSearchHint => 'Pesquisar...';
+  String get searchAppBarSearchHint => 'Buscar...';
 
   @override
-  String get searchSuggestionsHint => 'Pesquise lojas, profissionais de serviços domiciliares ou produtos para cabelo para comprar';
+  String get searchSuggestionsHint => 'Busque lojas, profissionais para atendimento em casa ou produtos de cabelo para comprar';
 
   @override
-  String get searchSuggestionsRecentSearches => 'Pesquisas recentes';
+  String get searchSuggestionsRecentSearches => 'Buscas recentes';
 
   @override
   String get searchSuggestionsClearAll => 'Limpar tudo';
@@ -949,7 +937,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get searchEmptyStateTryThese => 'Tente estes:';
+  String get searchEmptyStateTryThese => 'Tente estas opções:';
 
   @override
   String get searchResultsShopsHeader => 'Lojas';
@@ -964,49 +952,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String searchResultsSearchingFor(String query) {
-    return 'Pesquisando \"$query\"';
+    return 'Buscando \"$query\"';
   }
 
   @override
-  String get searchResultsTryDifferent => 'Tente palavras-chave diferentes ou remova filtros';
+  String get searchResultsTryDifferent => 'Tente outras palavras ou remova os filtros';
 
   @override
   String get searchResultsSomethingWentWrong => 'Algo deu errado';
 
   @override
   String nearYouShopsTitle(int km) {
-    return 'Perto de você\ndenro de ${km}km';
+    return 'Perto de você\naté $km km';
   }
 
   @override
   String nearYouShopsBody(int km) {
-    return 'Lojas localizadas dentro de $km km da sua localização atual, mostradas da mais próxima para a mais distante. Simplesmente defina sua localização uma vez, e mostraremos o que está por perto—seja em casa, no trabalho ou explorando um novo bairro. Útil para reservas de última hora ou quando você prefere caminhar.';
+    return 'Lojas a até $km km da sua localização atual, da mais perto para a mais longe. Basta definir sua localização uma vez e mostramos o que fica por perto, esteja você em casa, no trabalho ou conhecendo um bairro novo. Útil para reservas de última hora ou quando você prefere ir a pé.';
   }
 
   @override
-  String get nearYouShopsEmptyNoFilter => 'Nenhuma loja encontrada perto de você';
+  String get nearYouShopsEmptyNoFilter => 'Nenhuma loja encontrada por perto';
 
   @override
   String nearYouShopsEmptyWithFilter(String luxury) {
-    return 'Nenhuma loja $luxury encontrada perto de você';
+    return 'Nenhuma loja $luxury encontrada por perto';
   }
 
   @override
   String nearYouShopsEmptySubtitle(String location) {
-    return 'As lojas em $location seriam exibidas aqui assim que ficassem disponíveis';
+    return 'As lojas de $location vão aparecer aqui quando estiverem disponíveis';
   }
 
   @override
-  String get premiumShopsScreenTitle => 'Lojas Premium';
+  String get premiumShopsScreenTitle => 'Lojas premium';
 
   @override
   String get premiumShopsEmpty => 'Nenhuma loja premium encontrada';
 
   @override
-  String get premiumShopsHorizontalTitle => 'Lojas premium\npara looks premium';
+  String get premiumShopsHorizontalTitle => 'Lojas premium\npara um visual premium';
 
   @override
-  String get premiumShopsHorizontalBody => 'Salões e spas de luxo cuidadosamente selecionados que oferecem experiências luxuosas. Estas lojas são classificadas como Luxo ou Ultra-Luxo com base em seus serviços, preços e avaliações de clientes. Perfeito quando você quer aquele toque extra de elegância.';
+  String get premiumShopsHorizontalBody => 'Salões e spas de alto padrão, escolhidos a dedo, com experiências de luxo. Estas lojas são classificadas como Luxo ou Ultraluxo pelos serviços, preços e avaliações dos clientes. Ideal quando você quer um toque extra de elegância.';
 
   @override
   String get premiumShopsHorizontalEmptyNoFilter => 'Nenhuma loja premium disponível';
@@ -1017,18 +1005,18 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get premiumShopsHorizontalEmptySubtitle => 'As lojas seriam exibidas aqui uma vez que ficassem disponíveis';
+  String get premiumShopsHorizontalEmptySubtitle => 'As lojas vão aparecer aqui quando estiverem disponíveis';
 
   @override
-  String get topRatedShopsHorizontalTitle => 'Mais bem avaliado';
+  String get topRatedShopsHorizontalTitle => 'Mais bem avaliadas';
 
   @override
   String topRatedShopsHorizontalTitleWithLocation(String location) {
-    return 'Mais bem avaliado \nem $location';
+    return 'Mais bem avaliadas \nem $location';
   }
 
   @override
-  String get topRatedShopsHorizontalBody => 'Lojas com as avaliações mais altas de clientes (4,5+ estrelas) e muitas resenhas. Estes são os favoritos da nossa comunidade—constantemente elogiados por qualidade, serviço e profissionalismo. Um ótimo lugar para começar se você quer opções confiáveis e aprovadas pela multidão.';
+  String get topRatedShopsHorizontalBody => 'Lojas com as melhores notas dos clientes (4,5 estrelas ou mais) e um bom número de avaliações. São as favoritas da nossa comunidade, sempre elogiadas pela qualidade, pelo atendimento e pelo profissionalismo. Um ótimo ponto de partida se você quer opções confiáveis e aprovadas por muita gente.';
 
   @override
   String get topRatedShopsHorizontalEmptyNoFilter => 'Nenhuma loja bem avaliada disponível';
@@ -1039,10 +1027,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get topRatedShopsHorizontalEmptySubtitle => 'As lojas seriam exibidas aqui uma vez que ficassem disponíveis';
+  String get topRatedShopsHorizontalEmptySubtitle => 'As lojas vão aparecer aqui quando estiverem disponíveis';
 
   @override
-  String get topRatedShopsScreenTitle => 'Lojas Mais Bem Avaliadas';
+  String get topRatedShopsScreenTitle => 'Lojas mais bem avaliadas';
 
   @override
   String get topRatedShopsEmpty => 'Nenhuma loja bem avaliada encontrada';
@@ -1051,10 +1039,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nearYouFreelancersScreenTitle => 'Freelancers perto de você';
 
   @override
-  String get nearYouFreelancersEmpty => 'Nenhum freelancer encontrado perto';
+  String get nearYouFreelancersEmpty => 'Nenhum freelancer encontrado por perto';
 
   @override
-  String get nearYouFreelancersEmptySubtitle => 'Tente expandir sua área de pesquisa ou mude de localização';
+  String get nearYouFreelancersEmptySubtitle => 'Tente ampliar a área de busca ou mudar a localização';
 
   @override
   String get topRatedFreelancersScreenTitle => 'Freelancers mais bem avaliados';
@@ -1063,7 +1051,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get topRatedFreelancersEmpty => 'Nenhum freelancer bem avaliado encontrado';
 
   @override
-  String get topRatedFreelancersEmptySubtitle => 'Tente ajustar sua área de pesquisa';
+  String get topRatedFreelancersEmptySubtitle => 'Tente ajustar a área de busca';
 
   @override
   String topRatedFreelancersHorizontalTitle(String location) {
@@ -1071,21 +1059,21 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get topRatedFreelancersHorizontalBody => 'Profissionais altamente qualificados cuidadosamente selecionados que oferecem experiências luxuosas. Estes freelancers são classificados como mais bem avaliados com base na qualidade de seu trabalho, preços e avaliações de clientes. Perfeito para aquele toque extra de excelência.';
+  String get topRatedFreelancersHorizontalBody => 'Profissionais de alto padrão, escolhidos a dedo, com experiências de luxo. Estes freelancers são classificados como bem avaliados pela qualidade do trabalho, pelos preços e pelas avaliações dos clientes. Ideal quando você quer um toque extra de excelência.';
 
   @override
   String nearYouFreelancersHorizontalTitle(String location) {
-    return 'Freelancers Perto de Você em $location';
+    return 'Freelancers perto de você em $location';
   }
 
   @override
-  String get nearYouFreelancersHorizontalBody => 'Profissionais qualificados localizados perto de você. Estes freelancers estão disponíveis para reservas rápidas e oferecem serviço local conveniente. Perfeito quando você busca confiabilidade e proximidade.';
+  String get nearYouFreelancersHorizontalBody => 'Profissionais qualificados que ficam perto de você. Estes freelancers estão disponíveis para reservas rápidas e oferecem um atendimento local e prático. Ideal quando você busca confiança e proximidade.';
 
   @override
   String get nearYouFreelancersHorizontalEmpty => 'Nenhum freelancer bem avaliado disponível';
 
   @override
-  String get nearYouFreelancersHorizontalEmptySubtitle => 'Os freelancers seriam exibidos aqui uma vez que ficassem disponíveis';
+  String get nearYouFreelancersHorizontalEmptySubtitle => 'Os freelancers vão aparecer aqui quando estiverem disponíveis';
 
   @override
   String get shopNoLocationSetTitle => 'Defina sua localização para descobrir';
@@ -1106,82 +1094,82 @@ class AppLocalizationsPt extends AppLocalizations {
   String get luxuryLevelChipsAll => 'Todos';
 
   @override
-  String get searchRadiusSliderTitle => 'Raio de exploração';
+  String get searchRadiusSliderTitle => 'Raio de busca';
 
   @override
   String searchRadiusSliderSubtitle(int km) {
-    return 'Mostrando resultados dentro de ${km}km da sua localização';
+    return 'Mostrando resultados a até $km km da sua localização';
   }
 
   @override
   String validationPasswordMaxLength(int max) {
-    return 'A senha não deve exceder $max caracteres';
+    return 'A senha pode ter no máximo $max caracteres';
   }
 
   @override
-  String get validationPasswordRepeatingChars => 'A senha contém muitos caracteres repetidos';
+  String get validationPasswordRepeatingChars => 'A senha tem muitos caracteres repetidos';
 
   @override
-  String get validationPasswordSequential => 'A senha contém caracteres sequenciais';
+  String get validationPasswordSequential => 'A senha tem caracteres em sequência';
 
   @override
   String validationPhoneDigits(int digits) {
-    return 'O número de telefone deve ter $digits dígitos';
+    return 'O número de telefone precisa ter $digits dígitos';
   }
 
   @override
-  String get validationPhoneUK => 'Número de telefone britânico inválido';
+  String get validationPhoneUK => 'Número de telefone do Reino Unido inválido';
 
   @override
   String validationUrlScheme(String schemes) {
-    return 'A URL deve começar com $schemes';
+    return 'O endereço precisa começar com $schemes';
   }
 
   @override
   String get validationUrlDomain => 'Nome de domínio inválido';
 
   @override
-  String get validationUrlPublicAddress => 'A URL deve apontar para um endereço público';
+  String get validationUrlPublicAddress => 'O endereço precisa apontar para um endereço público';
 
   @override
   String validationNameMaxLength(String field, int max) {
-    return '$field não deve exceder $max caracteres';
+    return '$field pode ter no máximo $max caracteres';
   }
 
   @override
   String validationNameConsecutiveChars(String field) {
-    return '$field não pode conter hífens ou espaços consecutivos';
+    return '$field não pode ter hifens ou espaços seguidos';
   }
 
   @override
-  String get validationCreditCardFormat => 'Por favor, digite um número de cartão de crédito válido';
+  String get validationCreditCardFormat => 'Digite um número de cartão de crédito válido';
 
   @override
   String get validationCreditCardInvalid => 'Número de cartão de crédito inválido';
 
   @override
-  String get validationDatePastNotAllowed => 'A data não pode ser no passado';
+  String get validationDatePastNotAllowed => 'A data não pode estar no passado';
 
   @override
-  String get validationPostalCodeZip => 'Por favor, digite um CEP válido (ex. 12345 ou 12345-6789)';
+  String get validationPostalCodeZip => 'Digite um ZIP code válido (por exemplo, 12345 ou 12345-6789)';
 
   @override
-  String get validationPostalCodeCanadian => 'Por favor, digite um código postal canadense válido (ex. A1A 1A1)';
+  String get validationPostalCodeCanadian => 'Digite um código postal canadense válido (por exemplo, A1A 1A1)';
 
   @override
-  String get validationPostalCodeGeneric => 'Por favor, digite um código postal válido';
+  String get validationPostalCodeGeneric => 'Digite um código postal válido';
 
   @override
-  String get validationSSNFormat => 'Por favor, digite um SSN válido (ex. 123-45-6789)';
+  String get validationSSNFormat => 'Digite um SSN válido (por exemplo, 123-45-6789)';
 
   @override
   String get validationSSNInvalid => 'SSN inválido';
 
   @override
-  String get validationEmailTooLong => 'O endereço de e-mail é muito longo (máx. 254 caracteres)';
+  String get validationEmailTooLong => 'O e-mail é longo demais (máximo de 254 caracteres)';
 
   @override
-  String get validationEmailLocalPartTooLong => 'A parte local do endereço de e-mail é muito longa';
+  String get validationEmailLocalPartTooLong => 'A parte local do e-mail é longa demais';
 
   @override
   String get categoriesAll => 'Todos';
@@ -1196,10 +1184,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get categoriesSpa => 'Spas';
 
   @override
-  String get categoriesNailSalon => 'Salões de Unhas';
+  String get categoriesNailSalon => 'Salões de unhas';
 
   @override
-  String get categoriesLashStudio => 'Estúdios de Cílios';
+  String get categoriesLashStudio => 'Estúdios de cílios';
 
   @override
   String get categoriesWaxing => 'Depilação';
@@ -1211,7 +1199,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get categoriesMakeup => 'Maquiagem';
 
   @override
-  String get categoriesSkincare => 'Cuidados com a Pele';
+  String get categoriesSkincare => 'Cuidados com a pele';
 
   @override
   String get luxuryLevelModerate => 'Moderado';
@@ -1220,53 +1208,53 @@ class AppLocalizationsPt extends AppLocalizations {
   String get luxuryLevelLuxury => 'Luxo';
 
   @override
-  String get luxuryLevelUltraLuxury => 'Ultra Luxo';
+  String get luxuryLevelUltraLuxury => 'Ultraluxo';
 
   @override
-  String get flow_continue => 'Continue';
+  String get flow_continue => 'Continuar';
 
   @override
-  String get flow_close => 'Close';
+  String get flow_close => 'Fechar';
 
   @override
   String flow_progressSemantics(int step, int total) {
-    return 'Step $step of $total';
+    return 'Etapa $step de $total';
   }
 
   @override
-  String get flow_back => 'Back';
+  String get flow_back => 'Voltar';
 
   @override
   String flow_listTwo(String first, String second) {
-    return '$first and $second';
+    return '$first e $second';
   }
 
   @override
-  String get flow_countryUk => 'the UK';
+  String get flow_countryUk => 'o Reino Unido';
 
   @override
-  String get flow_countryUs => 'the US';
+  String get flow_countryUs => 'os EUA';
 
   @override
-  String get flow_welcomeTitle => 'Love, dating and you, in one calm place.';
+  String get flow_welcomeTitle => 'Amor, encontros e você, em um só lugar tranquilo.';
 
   @override
-  String get flow_pathRelationshipTitle => 'With my partner';
+  String get flow_pathRelationshipTitle => 'Com meu parceiro';
 
   @override
-  String get flow_pathRelationshipLine => 'A private space for the two of you.';
+  String get flow_pathRelationshipLine => 'Um espaço privado para vocês dois.';
 
   @override
-  String get flow_pathDatingTitle => 'To meet someone';
+  String get flow_pathDatingTitle => 'Para conhecer alguém';
 
   @override
-  String get flow_pathDatingLine => 'A few introductions a day. Only when it\'s mutual.';
+  String get flow_pathDatingLine => 'Algumas apresentações por dia. Só quando for mútuo.';
 
   @override
-  String get flow_pathJustMeTitle => 'Just for me';
+  String get flow_pathJustMeTitle => 'Só para mim';
 
   @override
-  String get flow_pathJustMeLine => 'A private journal, quizzes and Healing, single or not.';
+  String get flow_pathJustMeLine => 'Um diário privado, quizzes e Cura, com ou sem relacionamento.';
 
   @override
   String flow_welcomeCardSemantics(String title, String line) {
@@ -1274,168 +1262,168 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get flow_welcomeGetStarted => 'Get started';
+  String get flow_welcomeGetStarted => 'Começar';
 
   @override
-  String get flow_welcomeHaveAccount => 'I already have an account';
+  String get flow_welcomeHaveAccount => 'Já tenho uma conta';
 
   @override
-  String get flow_welcomeHaveInvite => 'I have an invite';
+  String get flow_welcomeHaveInvite => 'Tenho um convite';
 
   @override
-  String get flow_welcomeReadOpinions => 'Read Opinions first';
+  String get flow_welcomeReadOpinions => 'Ler as Opiniões primeiro';
 
   @override
-  String get flow_welcomeFooter => 'Your phone number is required to sign in.\nAttune is for adults 18+.';
+  String get flow_welcomeFooter => 'Seu número de telefone é necessário para entrar.\nO Attune é para maiores de 18 anos.';
 
   @override
-  String get flow_readMore => 'Read more';
+  String get flow_readMore => 'Ler mais';
 
   @override
-  String get flow_welcomeChangeAnyTime => 'You can change this later in Settings.';
+  String get flow_welcomeChangeAnyTime => 'Você pode mudar isso depois, em Configurações.';
 
   @override
-  String get flow_linkTerms => 'Terms';
+  String get flow_linkTerms => 'Termos';
 
   @override
-  String get flow_linkPrivacy => 'Privacy';
+  String get flow_linkPrivacy => 'Privacidade';
 
   @override
-  String get flow_previewRelationshipTitle => 'With your partner';
+  String get flow_previewRelationshipTitle => 'Com seu parceiro';
 
   @override
-  String get flow_previewRelationshipLine1 => 'Chat, plans and memories only you two can see.';
+  String get flow_previewRelationshipLine1 => 'Conversa, planos e memórias que só vocês dois veem.';
 
   @override
-  String get flow_previewRelationshipLine2 => 'Your journal stays yours. Your partner never sees it.';
+  String get flow_previewRelationshipLine2 => 'Seu diário continua sendo só seu. Seu parceiro nunca o vê.';
 
   @override
-  String get flow_previewRelationshipLine3 => 'Invite your partner with a link or a code.';
+  String get flow_previewRelationshipLine3 => 'Convide seu parceiro com um link ou um código.';
 
   @override
-  String get flow_previewDatingTitle => 'Meeting someone';
+  String get flow_previewDatingTitle => 'Conhecendo alguém';
 
   @override
-  String get flow_previewDatingLine1 => 'Up to 3 introductions a day, chosen for what you both want.';
+  String get flow_previewDatingLine1 => 'Até 3 apresentações por dia, escolhidas pelo que vocês dois querem.';
 
   @override
-  String get flow_previewDatingLine2 => 'A match only when you both say yes.';
+  String get flow_previewDatingLine2 => 'Um match só quando os dois dizem sim.';
 
   @override
-  String get flow_previewDatingLine3 => 'A live video selfie checks your age before your first introduction.';
+  String get flow_previewDatingLine3 => 'Uma selfie em vídeo ao vivo confirma sua idade antes da sua primeira apresentação.';
 
   @override
   String flow_previewDatingCountries(String countries) {
-    return 'Dating is open in $countries. More countries later.';
+    return 'Encontros está disponível em $countries. Mais países depois.';
   }
 
   @override
-  String get flow_previewJustMeTitle => 'Just for you';
+  String get flow_previewJustMeTitle => 'Só para você';
 
   @override
-  String get flow_previewJustMeLine1 => 'A journal only you can read.';
+  String get flow_previewJustMeLine1 => 'Um diário que só você pode ler.';
 
   @override
-  String get flow_previewJustMeLine2 => 'Short quizzes about how you connect.';
+  String get flow_previewJustMeLine2 => 'Quizzes curtos sobre como você se conecta.';
 
   @override
-  String get flow_previewJustMeLine3 => 'Healing, after a breakup or a loss.';
+  String get flow_previewJustMeLine3 => 'Cura, depois de um término ou de uma perda.';
 
   @override
-  String get flow_previewJustMeLine4 => 'Single, partnered or in between.';
+  String get flow_previewJustMeLine4 => 'Solteiro, com alguém ou entre uma coisa e outra.';
 
   @override
-  String get flow_guestAgeTitle => 'What year were you born?';
+  String get flow_guestAgeTitle => 'Em que ano você nasceu?';
 
   @override
-  String get flow_guestAgeHint => 'We ask everyone. It stays on this phone.';
+  String get flow_guestAgeHint => 'Perguntamos para todo mundo. Fica só neste celular.';
 
   @override
-  String get flow_guestAgeLabel => 'Year';
+  String get flow_guestAgeLabel => 'Ano';
 
   @override
-  String get flow_guestAgeSemantics => 'Year you were born, 4 digits';
+  String get flow_guestAgeSemantics => 'Ano em que você nasceu, 4 dígitos';
 
   @override
-  String get flow_yearFourDigits => 'Enter the year with 4 digits, like 1994.';
+  String get flow_yearFourDigits => 'Digite o ano com 4 dígitos, como 1994.';
 
   @override
-  String get flow_yearFuture => 'That year is in the future.';
+  String get flow_yearFuture => 'Esse ano está no futuro.';
 
   @override
-  String get flow_yearCheck => 'Check the year.';
+  String get flow_yearCheck => 'Confira o ano.';
 
   @override
-  String get flow_ageStopTitle => 'Attune is for adults';
+  String get flow_ageStopTitle => 'O Attune é para adultos';
 
   @override
-  String get flow_ageStopBody => 'You need to be 18 or older to use Attune. We haven\'t saved anything you entered.';
+  String get flow_ageStopBody => 'Você precisa ter 18 anos ou mais para usar o Attune. Não guardamos nada do que você digitou.';
 
   @override
-  String get flow_ageStopServerLead => 'We couldn\'t create your account.';
+  String get flow_ageStopServerLead => 'Não foi possível criar sua conta.';
 
   @override
-  String get flow_ageStopYouthLink => 'Support for young people';
+  String get flow_ageStopYouthLink => 'Apoio para jovens';
 
   @override
-  String get flow_ageStopYouthLine => 'Find someone to talk to.';
+  String get flow_ageStopYouthLine => 'Encontre alguém para conversar.';
 
   @override
-  String get flow_inviteTitle => 'You\'ve been invited to Attune';
+  String get flow_inviteTitle => 'Você foi convidado para o Attune';
 
   @override
-  String get flow_inviteBody => 'Someone invited you to a private space on Attune. Create your account to see who it is and to join.';
+  String get flow_inviteBody => 'Alguém convidou você para um espaço privado no Attune. Crie sua conta para ver quem é e entrar.';
 
   @override
-  String get flow_inviteCreate => 'Create an account';
+  String get flow_inviteCreate => 'Criar uma conta';
 
   @override
-  String get flow_inviteCodeTitle => 'Enter your invite code';
+  String get flow_inviteCodeTitle => 'Digite seu código de convite';
 
   @override
-  String get flow_inviteCodeLabel => 'Invite code';
+  String get flow_inviteCodeLabel => 'Código de convite';
 
   @override
-  String get flow_inviteCodeError => 'Codes have 6 letters and numbers. Check it with the person who sent it.';
+  String get flow_inviteCodeError => 'Os códigos têm 6 letras e números. Confira com a pessoa que enviou.';
 
   @override
-  String get flow_tryAgain => 'Try again';
+  String get flow_tryAgain => 'Tentar de novo';
 
   @override
-  String get flow_nameTitle => 'What would you like to be called?';
+  String get flow_nameTitle => 'Como você gostaria de ser chamado?';
 
   @override
-  String get flow_nameHint => 'It\'s how your partner, or someone you meet here, will see you.';
+  String get flow_nameHint => 'É como seu parceiro, ou alguém que você conhecer aqui, vai ver você.';
 
   @override
-  String get flow_nameTitleRelationship => 'Glad you\'ll use Attune with your partner.';
+  String get flow_nameTitleRelationship => 'Que bom que você vai usar o Attune com seu parceiro.';
 
   @override
-  String get flow_nameTitleDating => 'Let\'s get you ready to meet someone.';
+  String get flow_nameTitleDating => 'Vamos deixar você pronto para conhecer alguém.';
 
   @override
-  String get flow_nameTitleJustMe => 'A journey just for you.';
+  String get flow_nameTitleJustMe => 'Uma jornada só sua.';
 
   @override
-  String get flow_nameHintRelationship => 'What would you like to be called?\nIt\'s how your partner will see you.';
+  String get flow_nameHintRelationship => 'Como você gostaria de ser chamado?\nÉ como seu parceiro vai ver você.';
 
   @override
-  String get flow_nameHintDating => 'What would you like to be called?\nIt\'s how the people you meet here will see you.';
+  String get flow_nameHintDating => 'Como você gostaria de ser chamado?\nÉ como as pessoas que você conhecer aqui vão ver você.';
 
   @override
-  String get flow_nameHintJustMe => 'What would you like to be called?\nFor now it\'s just for you. If you meet someone or add your partner later, it\'s how they\'ll see you.';
+  String get flow_nameHintJustMe => 'Como você gostaria de ser chamado?\nPor enquanto é só para você. Se você conhecer alguém ou adicionar seu parceiro depois, é como essa pessoa vai ver você.';
 
   @override
-  String get flow_nameLabel => 'Your name';
+  String get flow_nameLabel => 'Seu nome';
 
   @override
-  String get flow_nameNeedsLetter => 'Add a name with at least one letter.';
+  String get flow_nameNeedsLetter => 'Digite um nome com pelo menos uma letra.';
 
   @override
-  String get flow_nameTooLong => 'Use 40 characters or fewer.';
+  String get flow_nameTooLong => 'Use até 40 caracteres.';
 
   @override
-  String get flow_dobTitle => 'What\'s your date of birth?';
+  String get flow_dobTitle => 'Qual é a sua data de nascimento?';
 
   @override
   String flow_dobTitleAge(String name, String age) {
@@ -1444,24 +1432,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String flow_dobTitleNamed(String name) {
-    return '$name, what\'s your date of birth?';
+    return '$name, qual é a sua data de nascimento?';
   }
 
   @override
-  String get flow_dobHint => 'We only ever show your age, never your birthday.';
+  String get flow_dobHint => 'Mostramos sempre só a sua idade, nunca o seu aniversário.';
 
   @override
-  String get flow_dobHintRelationship => 'It helps make your time together with your partner personal. Attune is for adults 18+.';
+  String get flow_dobHintRelationship => 'Isso ajuda a personalizar o tempo de vocês dois no app. O Attune é para maiores de 18 anos.';
 
   @override
-  String get flow_dobHintDating => 'We use your age to introduce you to people in the age range you\'re after, and only ever show your age. Attune is for adults 18+, and a false date breaks our terms.';
+  String get flow_dobHintDating => 'Usamos sua idade para apresentar você a pessoas na faixa de idade que você procura, e só mostramos a sua idade. O Attune é para maiores de 18 anos, e uma data falsa viola nossos termos.';
 
   @override
-  String get flow_dobHintJustMe => 'Attune is for adults 18+. Adding your date of birth confirms you\'re 18 or over, and a false date breaks our terms. We only ever show your age.';
+  String get flow_dobHintJustMe => 'O Attune é para maiores de 18 anos. Informar sua data de nascimento confirma que você tem 18 anos ou mais, e uma data falsa viola nossos termos. Mostramos sempre só a sua idade.';
 
   @override
   String flow_dobExample(String example) {
-    return 'For example, $example';
+    return 'Por exemplo, $example';
   }
 
   @override
@@ -1471,779 +1459,779 @@ class AppLocalizationsPt extends AppLocalizations {
   String get flow_dobMonthHint => 'MM';
 
   @override
-  String get flow_dobYearHint => 'YYYY';
+  String get flow_dobYearHint => 'AAAA';
 
   @override
-  String get flow_dobDay => 'Day';
+  String get flow_dobDay => 'Dia';
 
   @override
-  String get flow_dobMonth => 'Month';
+  String get flow_dobMonth => 'Mês';
 
   @override
-  String get flow_dobYear => 'Year';
+  String get flow_dobYear => 'Ano';
 
   @override
-  String get flow_dobDaySemantics => 'Day of birth';
+  String get flow_dobDaySemantics => 'Dia do nascimento';
 
   @override
-  String get flow_dobMonthSemantics => 'Month of birth';
+  String get flow_dobMonthSemantics => 'Mês do nascimento';
 
   @override
-  String get flow_dobYearSemantics => 'Year of birth';
+  String get flow_dobYearSemantics => 'Ano do nascimento';
 
   @override
-  String get flow_dobDayRange => 'Day must be between 1 and 31.';
+  String get flow_dobDayRange => 'O dia precisa estar entre 1 e 31.';
 
   @override
-  String get flow_dobMonthRange => 'Month must be between 1 and 12.';
+  String get flow_dobMonthRange => 'O mês precisa estar entre 1 e 12.';
 
   @override
-  String get flow_dobYearDigits => 'Year must have 4 digits.';
+  String get flow_dobYearDigits => 'O ano precisa ter 4 dígitos.';
 
   @override
-  String get flow_dobNoSuchDate => 'That date doesn\'t exist. Check the day and month.';
+  String get flow_dobNoSuchDate => 'Essa data não existe. Confira o dia e o mês.';
 
   @override
-  String get flow_dobFuture => 'That date is in the future.';
+  String get flow_dobFuture => 'Essa data está no futuro.';
 
   @override
-  String get flow_dobCheckYear => 'Check the year.';
+  String get flow_dobCheckYear => 'Confira o ano.';
 
   @override
   String flow_dobAgeShort(int age) {
     String _temp0 = intl.Intl.pluralLogic(
       age,
       locale: localeName,
-      other: '$age yrs',
-      one: '1 yr',
+      other: '$age anos',
+      one: '1 ano',
     );
     return '$_temp0';
   }
 
   @override
   String flow_dobAge(int age) {
-    return 'that makes you $age.';
+    return 'isso dá $age anos.';
   }
 
   @override
-  String get flow_dobPickerLabel => 'Date of birth';
+  String get flow_dobPickerLabel => 'Data de nascimento';
 
   @override
-  String get flow_dobPickerEmpty => 'Choose your date';
+  String get flow_dobPickerEmpty => 'Escolha sua data';
 
   @override
-  String get flow_dobTypeInstead => 'Type it instead';
+  String get flow_dobTypeInstead => 'Digitar a data';
 
   @override
-  String get flow_dobUseWheel => 'Choose it on a wheel';
+  String get flow_dobUseWheel => 'Escolher no seletor';
 
   @override
-  String get flow_notifyTitle => 'Stay close to what matters.';
+  String get flow_notifyTitle => 'Fique perto do que importa.';
 
   @override
-  String get flow_notifyTitleRelationship => 'Know when your partner reaches out.';
+  String get flow_notifyTitleRelationship => 'Saiba quando seu parceiro falar com você.';
 
   @override
-  String get flow_notifyTitleDating => 'Don\'t miss someone new.';
+  String get flow_notifyTitleDating => 'Não perca ninguém novo.';
 
   @override
-  String get flow_notifyTitleJustMe => 'A gentle nudge, only when you want one.';
+  String get flow_notifyTitleJustMe => 'Um lembrete gentil, só quando você quiser.';
 
   @override
-  String get flow_notifyHint => 'Turn on notifications so Attune can let you know. You can change this any time in Settings.';
+  String get flow_notifyHint => 'Ative as notificações para o Attune poder avisar você. Você pode mudar isso quando quiser, em Configurações.';
 
   @override
-  String get flow_notifyPartnerMessages => 'Messages from your partner';
+  String get flow_notifyPartnerMessages => 'Mensagens do seu parceiro';
 
   @override
-  String get flow_notifyPartnerMessagesLine => 'So you can reply while it matters.';
+  String get flow_notifyPartnerMessagesLine => 'Para você responder enquanto importa.';
 
   @override
-  String get flow_notifyPlans => 'Plans and reminders';
+  String get flow_notifyPlans => 'Planos e lembretes';
 
   @override
-  String get flow_notifyPlansLine => 'Dates, plans and the days you don\'t want to forget.';
+  String get flow_notifyPlansLine => 'Encontros, planos e os dias que você não quer esquecer.';
 
   @override
-  String get flow_notifyMoments => 'Check-ins and moments';
+  String get flow_notifyMoments => 'Check-ins e momentos';
 
   @override
-  String get flow_notifyMomentsLine => 'When your partner shares something with you.';
+  String get flow_notifyMomentsLine => 'Quando seu parceiro compartilha algo com você.';
 
   @override
-  String get flow_notifyIntroductions => 'New introductions';
+  String get flow_notifyIntroductions => 'Novas apresentações';
 
   @override
-  String get flow_notifyIntroductionsLine => 'A few a day, when someone is introduced to you.';
+  String get flow_notifyIntroductionsLine => 'Algumas por dia, quando alguém é apresentado a você.';
 
   @override
-  String get flow_notifyMutual => 'When it\'s mutual';
+  String get flow_notifyMutual => 'Quando for mútuo';
 
   @override
-  String get flow_notifyMutualLine => 'The moment you both say yes.';
+  String get flow_notifyMutualLine => 'No momento em que os dois dizem sim.';
 
   @override
-  String get flow_notifyMessages => 'Messages';
+  String get flow_notifyMessages => 'Mensagens';
 
   @override
-  String get flow_notifyMessagesLine => 'When someone you\'ve matched with writes.';
+  String get flow_notifyMessagesLine => 'Quando alguém com quem você deu match escreve.';
 
   @override
-  String get flow_notifyReminders => 'Reminders you set';
+  String get flow_notifyReminders => 'Lembretes que você definir';
 
   @override
-  String get flow_notifyRemindersLine => 'Only if you ask for one, like a journal reminder.';
+  String get flow_notifyRemindersLine => 'Só se você pedir um, como um lembrete do diário.';
 
   @override
-  String get flow_notifyCheckIns => 'Gentle check-ins';
+  String get flow_notifyCheckIns => 'Check-ins gentis';
 
   @override
-  String get flow_notifyCheckInsLine => 'A quiet moment to see how you\'re doing.';
+  String get flow_notifyCheckInsLine => 'Um momento de calma para ver como você está.';
 
   @override
-  String get flow_notifyNotices => 'Important notices';
+  String get flow_notifyNotices => 'Avisos importantes';
 
   @override
-  String get flow_notifyNoticesLine => 'About your account and your safety.';
+  String get flow_notifyNoticesLine => 'Sobre a sua conta e a sua segurança.';
 
   @override
-  String get youreIn_title => 'Welcome to Attune.';
+  String get youreIn_title => 'Boas-vindas ao Attune.';
 
   @override
   String youreIn_titleNamed(String name) {
-    return 'Welcome, $name.';
+    return 'Boas-vindas, $name.';
   }
 
   @override
-  String get youreIn_hintRelationship => 'We\'d like to officially welcome you to Attune. We have all the tools you need to connect and build a stronger bond with your partner. Here\'s what\'s waiting for the two of you.';
+  String get youreIn_hintRelationship => 'Queremos dar a você as boas-vindas oficiais ao Attune. Temos todas as ferramentas de que você precisa para se conectar e construir um vínculo mais forte com seu parceiro. Veja o que espera por vocês dois.';
 
   @override
-  String get youreIn_hintDating => 'We\'d like to officially welcome you to Attune. We have all the tools you need to meet someone with care, at your own pace. Here\'s what\'s waiting for you.';
+  String get youreIn_hintDating => 'Queremos dar a você as boas-vindas oficiais ao Attune. Temos todas as ferramentas de que você precisa para conhecer alguém com cuidado, no seu ritmo. Veja o que espera por você.';
 
   @override
-  String get youreIn_hintJustMe => 'We\'d like to officially welcome you to Attune. We have all the tools you need to understand yourself and grow, single or not. Here\'s what\'s waiting for you.';
+  String get youreIn_hintJustMe => 'Queremos dar a você as boas-vindas oficiais ao Attune. Temos todas as ferramentas de que você precisa para se entender e crescer, com ou sem relacionamento. Veja o que espera por você.';
 
   @override
-  String get youreIn_partnerChat => 'Your private chat';
+  String get youreIn_partnerChat => 'Sua conversa privada';
 
   @override
-  String get youreIn_partnerChatLine => 'A space just for the two of you.';
+  String get youreIn_partnerChatLine => 'Um espaço só para vocês dois.';
 
   @override
-  String get youreIn_partnerTogether => 'Together';
+  String get youreIn_partnerTogether => 'Juntos';
 
   @override
-  String get youreIn_partnerTogetherLine => 'Plans, dates and the days that matter.';
+  String get youreIn_partnerTogetherLine => 'Planos, encontros e os dias que importam.';
 
   @override
-  String get youreIn_partnerCheckIns => 'Check-ins and games';
+  String get youreIn_partnerCheckIns => 'Check-ins e jogos';
 
   @override
-  String get youreIn_partnerCheckInsLine => 'Little ways to stay close.';
+  String get youreIn_partnerCheckInsLine => 'Pequenos jeitos de ficar perto.';
 
   @override
-  String get youreIn_datingIntros => 'A few introductions a day';
+  String get youreIn_datingIntros => 'Algumas apresentações por dia';
 
   @override
-  String get youreIn_datingIntrosLine => 'Chosen with care, never an endless feed.';
+  String get youreIn_datingIntrosLine => 'Escolhidas com cuidado, nunca um feed sem fim.';
 
   @override
-  String get youreIn_datingMutual => 'Only when it\'s mutual';
+  String get youreIn_datingMutual => 'Só quando for mútuo';
 
   @override
-  String get youreIn_datingMutualLine => 'You chat only when you both say yes.';
+  String get youreIn_datingMutualLine => 'Vocês só conversam quando os dois dizem sim.';
 
   @override
-  String get youreIn_datingSafety => 'Safety built in';
+  String get youreIn_datingSafety => 'Segurança embutida';
 
   @override
-  String get youreIn_datingSafetyLine => 'Verification, pause and quick exit, whenever you need them.';
+  String get youreIn_datingSafetyLine => 'Verificação, pausa e saída rápida, sempre que você precisar.';
 
   @override
-  String get youreIn_meJournal => 'A private journal';
+  String get youreIn_meJournal => 'Um diário privado';
 
   @override
-  String get youreIn_meJournalLine => 'Only you can read it.';
+  String get youreIn_meJournalLine => 'Só você pode ler.';
 
   @override
   String get youreIn_meQuizzes => 'Quizzes';
 
   @override
-  String get youreIn_meQuizzesLine => 'Learn how you love and connect.';
+  String get youreIn_meQuizzesLine => 'Descubra como você ama e se conecta.';
 
   @override
-  String get youreIn_meHealing => 'Healing';
+  String get youreIn_meHealing => 'Cura';
 
   @override
-  String get youreIn_meHealingLine => 'Gentle support, at your own pace.';
+  String get youreIn_meHealingLine => 'Apoio gentil, no seu ritmo.';
 
   @override
-  String get youreIn_begin => 'Let\'s begin';
+  String get youreIn_begin => 'Vamos começar';
 
   @override
-  String get youreIn_invite => 'Invite your partner';
+  String get youreIn_invite => 'Convide seu parceiro';
 
   @override
-  String get youreIn_skip => 'Skip for now';
+  String get youreIn_skip => 'Pular por enquanto';
 
   @override
-  String get youreIn_openGuide => 'Opens its guide';
+  String get youreIn_openGuide => 'Abre o guia';
 
   @override
-  String get flow_phoneTitle => 'What\'s your phone number?';
+  String get flow_phoneTitle => 'Qual é o seu número de telefone?';
 
   @override
-  String get flow_phoneHint => 'We\'ll text you a code to sign in. We never show your number to anyone.';
+  String get flow_phoneHint => 'Vamos enviar um código por SMS para você entrar. Nunca mostramos seu número a ninguém.';
 
   @override
-  String get flow_phoneLabel => 'Phone number';
+  String get flow_phoneLabel => 'Número de telefone';
 
   @override
-  String get flow_phoneCountryLabel => 'Country';
+  String get flow_phoneCountryLabel => 'País';
 
   @override
   String flow_phoneCountrySemantics(String country, String code) {
-    return 'Country, $country, $code';
+    return 'País, $country, $code';
   }
 
   @override
-  String get flow_phoneChooseCountry => 'Choose your country';
+  String get flow_phoneChooseCountry => 'Escolha seu país';
 
   @override
-  String get flow_phoneSend => 'Text me a code';
+  String get flow_phoneSend => 'Enviar código por SMS';
 
   @override
-  String get flow_phoneTooShort => 'Check the number. It looks too short.';
+  String get flow_phoneTooShort => 'Confira o número. Parece curto demais.';
 
   @override
-  String get flow_phoneTooLong => 'Check the number. It looks too long.';
+  String get flow_phoneTooLong => 'Confira o número. Parece longo demais.';
 
   @override
   String flow_phoneWrongCountry(String country) {
-    return 'That doesn\'t look like a $country number. Check the country.';
+    return 'Isso não parece um número de $country. Confira o país.';
   }
 
   @override
-  String get flow_sending => 'Sending your code…';
+  String get flow_sending => 'Enviando seu código…';
 
   @override
-  String get flow_sendFailed => 'We couldn\'t send a code. Try again or try WhatsApp.';
+  String get flow_sendFailed => 'Não foi possível enviar um código. Tente de novo ou use o WhatsApp.';
 
   @override
-  String get flow_sendFailedSms => 'We couldn\'t send a code. Try again.';
+  String get flow_sendFailedSms => 'Não foi possível enviar um código. Tente de novo.';
 
   @override
   String flow_tooManyCodes(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: 'Too many codes. Try again in $minutes minutes.',
-      one: 'Too many codes. Try again in 1 minute.',
+      other: 'Códigos demais. Tente de novo em $minutes minutos.',
+      one: 'Códigos demais. Tente de novo em 1 minuto.',
     );
     return '$_temp0';
   }
 
   @override
-  String get flow_tooManyTries => 'Too many tries. Try again in a few minutes.';
+  String get flow_tooManyTries => 'Tentativas demais. Tente de novo em alguns minutos.';
 
   @override
-  String get flow_accountChecking => 'Checking your account…';
+  String get flow_accountChecking => 'Verificando sua conta…';
 
   @override
-  String get flow_accountCheckFailedTitle => 'We couldn\'t check your account';
+  String get flow_accountCheckFailedTitle => 'Não foi possível verificar sua conta';
 
   @override
-  String get flow_accountCheckFailedBody => 'Check your connection and try again.';
+  String get flow_accountCheckFailedBody => 'Confira sua conexão e tente de novo.';
 
   @override
-  String get flow_phoneUnavailable => 'Phone sign-in is unavailable right now. Please try again later.';
+  String get flow_phoneUnavailable => 'O login por telefone não está disponível agora. Tente de novo mais tarde.';
 
   @override
-  String get flow_codeTitle => 'Enter the code';
+  String get flow_codeTitle => 'Digite o código';
 
   @override
   String flow_codeSubtitle(String number) {
-    return 'We sent a 6-digit code to $number.';
+    return 'Enviamos um código de 6 dígitos para $number.';
   }
 
   @override
-  String get flow_codeChangeNumber => 'Wrong number? Change it';
+  String get flow_codeChangeNumber => 'Número errado? Mude aqui';
 
   @override
   String flow_codeResendIn(String time) {
-    return 'Send a new code in $time';
+    return 'Enviar um novo código em $time';
   }
 
   @override
-  String get flow_codeResend => 'Send a new code';
+  String get flow_codeResend => 'Enviar um novo código';
 
   @override
-  String get flow_codeNewest => 'Use the newest code.';
+  String get flow_codeNewest => 'Use o código mais recente.';
 
   @override
-  String get flow_codeSemantics => 'Verification code, 6 digits';
+  String get flow_codeSemantics => 'Código de verificação, 6 dígitos';
 
   @override
-  String get flow_codeWrong => 'That code didn\'t work. Check it and try again.';
+  String get flow_codeWrong => 'Esse código não funcionou. Confira e tente de novo.';
 
   @override
-  String get flow_codeExpired => 'That code has expired. Send a new one.';
+  String get flow_codeExpired => 'Esse código expirou. Envie um novo.';
 
   @override
-  String get flow_codeAccepted => 'Code accepted';
+  String get flow_codeAccepted => 'Código aceito';
 
   @override
-  String get flow_codeCheckFailed => 'We couldn\'t check the code right now. Try again.';
+  String get flow_codeCheckFailed => 'Não foi possível verificar o código agora. Tente de novo.';
 
   @override
-  String get flow_consentTitle => 'Before you start';
+  String get flow_consentTitle => 'Antes de começar';
 
   @override
-  String get flow_consentUpdatedTitle => 'We\'ve updated our terms';
+  String get flow_consentUpdatedTitle => 'Atualizamos nossos termos';
 
   @override
-  String get flow_consentAdults => 'Attune is for adults. Everyone here is 18 or older.';
+  String get flow_consentAdults => 'O Attune é para adultos. Todas as pessoas aqui têm 18 anos ou mais.';
 
   @override
-  String get flow_consentAi => 'Some Attune features use AI to give you private suggestions. In a shared space they can read your chat with your partner, and only after you both agree. What it suggests to one of you is never shown to the other.';
+  String get flow_consentAi => 'Alguns recursos do Attune usam IA para dar sugestões privadas para você. Em um espaço compartilhado, ela pode ler a conversa com seu parceiro, e só depois que os dois concordarem. O que ela sugere para um de vocês nunca é mostrado ao outro.';
 
   @override
-  String get flow_consentData => 'You can download everything you\'ve added, and delete your account, any time.';
+  String get flow_consentData => 'Você pode baixar tudo o que adicionou e excluir sua conta quando quiser.';
 
   @override
-  String get flow_consentTermsLink => 'Terms of use';
+  String get flow_consentTermsLink => 'Termos de uso';
 
   @override
-  String get flow_consentPrivacyLink => 'Privacy policy';
+  String get flow_consentPrivacyLink => 'Política de privacidade';
 
   @override
-  String get flow_consentAiLink => 'More about AI in Attune';
+  String get flow_consentAiLink => 'Mais sobre a IA no Attune';
 
   @override
-  String get flow_consentReadFirst => 'For transparency, these are worth reading before you continue.';
+  String get flow_consentReadFirst => 'Por transparência, vale ler estes documentos antes de continuar.';
 
   @override
-  String get flow_consentGuidesLink => 'User guides';
+  String get flow_consentGuidesLink => 'Guias do usuário';
 
   @override
-  String get flow_consentAgree => 'Agree and continue';
+  String get flow_consentAgree => 'Concordar e continuar';
 
   @override
-  String get flow_consentNotNow => 'Not now';
+  String get flow_consentNotNow => 'Agora não';
 
   @override
-  String get flow_signupPhoneRequired => 'Phone sign-in is unavailable right now.';
+  String get flow_signupPhoneRequired => 'O login por telefone não está disponível agora.';
 
   @override
-  String get flow_saveFailed => 'We couldn\'t save that. Try again.';
+  String get flow_saveFailed => 'Não foi possível salvar isso. Tente de novo.';
 
   @override
-  String get flow_noAccountTitle => 'We couldn\'t find an Attune account for this number';
+  String get flow_noAccountTitle => 'Não encontramos uma conta do Attune para este número';
 
   @override
-  String get flow_noAccountBody => 'You can create one now.';
+  String get flow_noAccountBody => 'Você pode criar uma agora.';
 
   @override
-  String get flow_noAccountCreate => 'Create an account';
+  String get flow_noAccountCreate => 'Criar uma conta';
 
   @override
-  String get flow_noAccountOtherNumber => 'Use a different number';
+  String get flow_noAccountOtherNumber => 'Usar outro número';
 
   @override
   String flow_welcomeBack(String name) {
-    return 'Welcome back, $name.';
+    return 'Que bom ver você de novo, $name.';
   }
 
   @override
-  String get flow_welcomeBackNoName => 'Welcome back.';
+  String get flow_welcomeBackNoName => 'Que bom ver você de novo.';
 
   @override
-  String get flow_joinTitle => 'Join Attune';
+  String get flow_joinTitle => 'Entrar no Attune';
 
   @override
-  String get flow_joinBody => 'A private space for couples, a few introductions a day for singles, and a journal just for you.';
+  String get flow_joinBody => 'Um espaço privado para casais, algumas apresentações por dia para quem está solteiro e um diário só para você.';
 
   @override
-  String get flow_phoneWhatsApp => 'Send by WhatsApp instead';
+  String get flow_phoneWhatsApp => 'Enviar pelo WhatsApp';
 
   @override
-  String get flow_phoneReadOpinions => 'Continue as guest';
+  String get flow_phoneReadOpinions => 'Continuar como visitante';
 
   @override
   String flow_whatsAppTitle(String number) {
-    return 'Is WhatsApp on $number?';
+    return 'O WhatsApp está no número $number?';
   }
 
   @override
-  String get flow_whatsAppBody => 'We\'ll send the code to WhatsApp on this number. If WhatsApp is on a different number, we\'ll text you instead.';
+  String get flow_whatsAppBody => 'Vamos enviar o código para o WhatsApp deste número. Se o WhatsApp estiver em outro número, enviaremos um SMS.';
 
   @override
-  String get flow_whatsAppYes => 'Yes, send it to WhatsApp';
+  String get flow_whatsAppYes => 'Sim, enviar pelo WhatsApp';
 
   @override
-  String get flow_whatsAppNo => 'No, text me';
+  String get flow_whatsAppNo => 'Não, enviar SMS';
 
   @override
-  String get flow_codeTryWhatsApp => 'Try WhatsApp';
+  String get flow_codeTryWhatsApp => 'Tentar pelo WhatsApp';
 
   @override
-  String get flow_codeCallMe => 'Call me with the code';
+  String get flow_codeCallMe => 'Ligar para me dar o código';
 
   @override
   String flow_codeCalling(String number) {
-    return 'We\'re calling $number now. The code is read out twice.';
+    return 'Estamos ligando para $number agora. O código é lido duas vezes.';
   }
 
   @override
-  String get flow_tabMe => 'Me';
+  String get flow_tabMe => 'Eu';
 
   @override
-  String get flow_tabSignIn => 'Sign in';
+  String get flow_tabSignIn => 'Entrar';
 
   @override
-  String get flow_pathTitle => 'How would you like to use Attune?';
+  String get flow_pathTitle => 'Como você gostaria de usar o Attune?';
 
   @override
-  String get flow_pathJustMeLineFull => 'A private journal, quizzes and Healing, single or not.';
+  String get flow_pathJustMeLineFull => 'Um diário privado, quizzes e Cura, com ou sem relacionamento.';
 
   @override
   String flow_pathNotOpen(String country) {
-    return 'Not open in $country yet';
+    return 'Ainda não disponível em $country';
   }
 
   @override
-  String get flow_pathFooter => 'You can change this any time. Your journal and quizzes are yours whichever you choose.';
+  String get flow_pathFooter => 'Você pode mudar isso quando quiser. Seu diário e seus quizzes são seus, qualquer que seja a sua escolha.';
 
   @override
-  String get flow_pathAlreadyInvited => 'My partner already invited me';
+  String get flow_pathAlreadyInvited => 'Meu parceiro já me convidou';
 
   @override
-  String get flow_pathGroupSemantics => 'Choose one of three';
+  String get flow_pathGroupSemantics => 'Escolha uma de três opções';
 
   @override
-  String get flow_pathDatingOffline => 'Dating needs a connection. Try again when you\'re online.';
+  String get flow_pathDatingOffline => 'Encontros precisa de conexão. Tente de novo quando estiver online.';
 
   @override
-  String get flow_cancel => 'Cancel';
+  String get flow_cancel => 'Cancelar';
 
   @override
-  String get flow_cancelInviteTitle => 'Cancel your invite?';
+  String get flow_cancelInviteTitle => 'Cancelar seu convite?';
 
   @override
-  String get flow_cancelInviteBody => 'Your invite code will stop working. Your partner won\'t be told.';
+  String get flow_cancelInviteBody => 'Seu código de convite vai parar de funcionar. Seu parceiro não será avisado.';
 
   @override
   String flow_cancelInviteBodyNamed(String name) {
-    return 'Your invite code will stop working. $name won\'t be told.';
+    return 'Seu código de convite vai parar de funcionar. $name não será avisado.';
   }
 
   @override
-  String get flow_cancelInviteConfirm => 'Cancel invite and switch';
+  String get flow_cancelInviteConfirm => 'Cancelar convite e trocar';
 
   @override
-  String get flow_cancelInviteKeep => 'Keep invite';
+  String get flow_cancelInviteKeep => 'Manter convite';
 
   @override
-  String get flow_pauseDatingTitle => 'Inviting a partner pauses Dating';
+  String get flow_pauseDatingTitle => 'Convidar um parceiro pausa Encontros';
 
   @override
-  String get flow_pauseDatingBody => 'Your introductions stop and your Dating profile is hidden. Nobody is told.';
+  String get flow_pauseDatingBody => 'Suas apresentações param e seu perfil de Encontros fica oculto. Ninguém é avisado.';
 
   @override
-  String get flow_switchOffline => 'You\'re offline. Try again when you\'re connected.';
+  String get flow_switchOffline => 'Você está offline. Tente de novo quando estiver conectado.';
 
   @override
-  String get flow_dobAddTitle => 'Add your date of birth';
+  String get flow_dobAddTitle => 'Adicione sua data de nascimento';
 
   @override
-  String get flow_holdTitle => 'We need to check your account';
+  String get flow_holdTitle => 'Precisamos verificar sua conta';
 
   @override
-  String get flow_holdBody => 'You can\'t use Attune while we do this. If you think this is a mistake, contact support.';
+  String get flow_holdBody => 'Você não pode usar o Attune enquanto fazemos isso. Se acha que é um engano, fale com o suporte.';
 
   @override
-  String get flow_holdContact => 'Contact support';
+  String get flow_holdContact => 'Falar com o suporte';
 
   @override
-  String get flow_deleteMyAccount => 'Delete my account';
+  String get flow_deleteMyAccount => 'Excluir minha conta';
 
   @override
-  String get flow_downloadMyData => 'Download my data';
+  String get flow_downloadMyData => 'Baixar meus dados';
 
   @override
-  String get flow_accountNotReady => 'Finish setting up your account first.';
+  String get flow_accountNotReady => 'Termine primeiro de configurar sua conta.';
 
   @override
-  String get flow_accountNotReadyAction => 'Finish setting up';
+  String get flow_accountNotReadyAction => 'Terminar a configuração';
 
   @override
-  String get flow_signOut => 'Sign out';
+  String get flow_signOut => 'Sair';
 
   @override
-  String get flow_updateTitle => 'Update Attune to continue';
+  String get flow_updateTitle => 'Atualize o Attune para continuar';
 
   @override
-  String get flow_updateBody => 'This version of Attune can\'t finish setting up your account. Update the app from your app store, then open it again.';
+  String get flow_updateBody => 'Esta versão do Attune não consegue terminar de configurar sua conta. Atualize o app pela loja de apps e abra-o de novo.';
 
   @override
-  String get flow_checkOfflineTitle => 'We couldn\'t check your account';
+  String get flow_checkOfflineTitle => 'Não foi possível verificar sua conta';
 
   @override
-  String get flow_checkOfflineBody => 'Check your connection, then try again.';
+  String get flow_checkOfflineBody => 'Confira sua conexão e tente de novo.';
 
   @override
-  String get flow_invitePartnerTitle => 'Invite your partner';
+  String get flow_invitePartnerTitle => 'Convide seu parceiro';
 
   @override
-  String get flow_invitePartnerBody => 'Send a link. When your partner joins, your private space opens.';
+  String get flow_invitePartnerBody => 'Envie um link. Quando seu parceiro entrar, seu espaço privado se abre.';
 
   @override
-  String get flow_invitePartnerCreate => 'Create my invite';
+  String get flow_invitePartnerCreate => 'Criar meu convite';
 
   @override
-  String get flow_invitePartnerLater => 'Invite later';
+  String get flow_invitePartnerLater => 'Convidar depois';
 
   @override
-  String get flow_invitePartnerDone => 'Done';
+  String get flow_invitePartnerDone => 'Pronto';
 
   @override
-  String get flow_pathOpenSpace => 'You\'re in a shared space. To use Attune another way, end it or pause it first.';
+  String get flow_pathOpenSpace => 'Você está em um espaço compartilhado. Para usar o Attune de outro jeito, encerre-o ou pause-o primeiro.';
 
   @override
-  String get flow_inviteCodeRefused => 'This code didn\'t work. It may have expired or been used. Ask for a new one.';
+  String get flow_inviteCodeRefused => 'Este código não funcionou. Ele pode ter expirado ou já ter sido usado. Peça um novo.';
 
   @override
-  String get flow_inviteCodeAlreadyIn => 'You\'re already in a shared space, so this invite can\'t be used.';
+  String get flow_inviteCodeAlreadyIn => 'Você já está em um espaço compartilhado, então este convite não pode ser usado.';
 
   @override
-  String get flow_inviteCodeOffline => 'We couldn\'t check that code. Try again when you\'re online.';
+  String get flow_inviteCodeOffline => 'Não foi possível verificar esse código. Tente de novo quando estiver online.';
 
   @override
-  String get flow_ageStopAccountBody => 'You need to be 18 or older to use Attune. Your account is on hold.';
+  String get flow_ageStopAccountBody => 'Você precisa ter 18 anos ou mais para usar o Attune. Sua conta está em espera.';
 
   @override
-  String get flow_spaceTitle => 'Your space';
+  String get flow_spaceTitle => 'Seu espaço';
 
   @override
-  String get flow_settingsTooltip => 'Settings';
+  String get flow_settingsTooltip => 'Configurações';
 
   @override
-  String get flow_spaceJournal => 'Journal';
+  String get flow_spaceJournal => 'Diário';
 
   @override
-  String get flow_spaceJournalLine => 'Notes only you can read';
+  String get flow_spaceJournalLine => 'Notas que só você pode ler';
 
   @override
   String get flow_spaceQuizzes => 'Quizzes';
 
   @override
-  String get flow_spaceQuizzesLine => 'Short, private, about you';
+  String get flow_spaceQuizzesLine => 'Curtos, privados, sobre você';
 
   @override
-  String get flow_spaceHealing => 'Healing';
+  String get flow_spaceHealing => 'Cura';
 
   @override
-  String get flow_spaceHealingLine => 'After a breakup or a loss';
+  String get flow_spaceHealingLine => 'Depois de um término ou de uma perda';
 
   @override
-  String get flow_firstStartHere => 'Start here';
+  String get flow_firstStartHere => 'Comece aqui';
 
   @override
-  String get flow_firstWriteNote => 'Write your first note';
+  String get flow_firstWriteNote => 'Escreva sua primeira nota';
 
   @override
-  String get flow_firstQuiz => 'Take a 3-minute look at how you connect';
+  String get flow_firstQuiz => 'Faça uma olhada de 3 minutos em como você se conecta';
 
   @override
-  String get flow_firstSaved => 'Saved, just for you.';
+  String get flow_firstSaved => 'Salvo, só para você.';
 
   @override
-  String get flow_moreWays => 'More ways to use Attune';
+  String get flow_moreWays => 'Mais jeitos de usar o Attune';
 
   @override
-  String get flow_moreInvite => 'Invite a partner';
+  String get flow_moreInvite => 'Convidar um parceiro';
 
   @override
-  String get flow_justMeSheetTitle => 'Use Attune just for you?';
+  String get flow_justMeSheetTitle => 'Usar o Attune só para você?';
 
   @override
-  String get flow_justMeSheetBody => 'Dating will be paused and hidden. Nobody is told. You can delete your Dating profile from Dating settings.';
+  String get flow_justMeSheetBody => 'Encontros será pausado e ocultado. Ninguém é avisado. Você pode excluir seu perfil de Encontros nas configurações de Encontros.';
 
   @override
-  String get flow_justMeSheetSwitch => 'Switch';
+  String get flow_justMeSheetSwitch => 'Trocar';
 
   @override
-  String get flow_waitWriteNote => 'Write a first note';
+  String get flow_waitWriteNote => 'Escreva uma primeira nota';
 
   @override
-  String get flow_waitQuiz => 'A quiz about you, for you';
+  String get flow_waitQuiz => 'Um quiz sobre você, para você';
 
   @override
-  String get flow_waitReceipts => 'When your partner joins, read receipts start off. You can each turn them on later.';
+  String get flow_waitReceipts => 'Quando seu parceiro entrar, as confirmações de leitura começam desativadas. Cada um de vocês pode ativá-las depois.';
 
   @override
-  String get flow_inviteMenu => 'Invite options';
+  String get flow_inviteMenu => 'Opções do convite';
 
   @override
-  String get flow_cancelThisInvite => 'Cancel this invite';
+  String get flow_cancelThisInvite => 'Cancelar este convite';
 
   @override
-  String get flow_cancelThisInviteTitle => 'Cancel this invite?';
+  String get flow_cancelThisInviteTitle => 'Cancelar este convite?';
 
   @override
-  String get flow_cancelThisInviteConfirm => 'Cancel invite';
+  String get flow_cancelThisInviteConfirm => 'Cancelar convite';
 
   @override
   String flow_waitReceiptsNamed(String partnerFirstName) {
-    return 'When your partner joins, read receipts start off. You and $partnerFirstName can each turn them on later.';
+    return 'Quando seu parceiro entrar, as confirmações de leitura começam desativadas. Você e $partnerFirstName podem ativá-las depois.';
   }
 
   @override
-  String get flow_slotDatingTitle => 'Dating';
+  String get flow_slotDatingTitle => 'Encontros';
 
   @override
-  String get flow_slotDatingBody => 'Up to 3 introductions a day. A match only when you both say yes.';
+  String get flow_slotDatingBody => 'Até 3 apresentações por dia. Um match só quando os dois dizem sim.';
 
   @override
-  String get flow_slotSetUp => 'Set up Dating';
+  String get flow_slotSetUp => 'Configurar Encontros';
 
   @override
-  String get flow_slotNotReady => 'Not ready? Use Attune just for me';
+  String get flow_slotNotReady => 'Não está pronto? Use o Attune só para mim';
 
   @override
   String flow_slotNotOpenTitle(String country) {
-    return 'Dating isn\'t open in $country yet';
+    return 'Encontros ainda não está disponível em $country';
   }
 
   @override
   String flow_slotNotOpenBody(String countries) {
-    return 'Dating is open in $countries. We\'re adding countries one at a time.';
+    return 'Encontros está disponível em $countries. Estamos adicionando países um de cada vez.';
   }
 
   @override
   String flow_slotChangeCountry(String country) {
-    return 'Not in $country? Change';
+    return 'Não é $country? Mudar';
   }
 
   @override
-  String get flow_slotChooseCountry => 'Choose your country';
+  String get flow_slotChooseCountry => 'Escolha seu país';
 
   @override
-  String get flow_slotClosedTitle => 'Dating isn\'t open yet';
+  String get flow_slotClosedTitle => 'Encontros ainda não está disponível';
 
   @override
-  String get flow_slotClosedBody => 'It opens one country at a time. Your journal, quizzes and Healing are here meanwhile.';
+  String get flow_slotClosedBody => 'Ele abre um país de cada vez. Enquanto isso, seu diário, seus quizzes e a Cura estão aqui.';
 
   @override
   String flow_slotGentleWait(String date) {
-    return 'Dating opens for you on $date.';
+    return 'Encontros abre para você em $date.';
   }
 
   @override
-  String get flow_slotGentleWaitWhy => 'This pause is because your relationship ended here. It isn\'t a judgement about you.';
+  String get flow_slotGentleWaitWhy => 'Esta pausa existe porque seu relacionamento terminou aqui. Não é um julgamento sobre você.';
 
   @override
-  String get flow_slotHealing => 'Healing is here if you want it';
+  String get flow_slotHealing => 'A Cura está aqui se você quiser';
 
   @override
-  String get flow_slotLocked => 'Dating is locked';
+  String get flow_slotLocked => 'Encontros está bloqueado';
 
   @override
-  String get flow_slotLockedLine => 'Enter your Safety PIN to show it';
+  String get flow_slotLockedLine => 'Digite seu PIN de segurança para mostrar';
 
   @override
-  String get flow_lockTitle => 'Dating lock';
+  String get flow_lockTitle => 'Bloqueio de Encontros';
 
   @override
-  String get flow_lockSubtitle => 'Ask for your Safety PIN before showing Dating.';
+  String get flow_lockSubtitle => 'Pedir seu PIN de segurança antes de mostrar Encontros.';
 
   @override
-  String get flow_slotGentleWaitNoDate => 'Dating opens for you after a pause.';
+  String get flow_slotGentleWaitNoDate => 'Encontros abre para você depois de uma pausa.';
 
   @override
-  String get flow_pushTurnOn => 'Turn on';
+  String get flow_pushTurnOn => 'Ativar';
 
   @override
-  String get flow_pushAskR2 => 'Get a heads-up when your partner joins';
+  String get flow_pushAskR2 => 'Receba um aviso quando seu parceiro entrar';
 
   @override
   String flow_pushAskR2Named(String name) {
-    return 'Get a heads-up when $name joins';
+    return 'Receba um aviso quando $name entrar';
   }
 
   @override
-  String get flow_reminderTitle => 'Remind me to write';
+  String get flow_reminderTitle => 'Lembrar-me de escrever';
 
   @override
-  String get flow_reminderOff => 'Off';
+  String get flow_reminderOff => 'Desativado';
 
   @override
   String flow_reminderWhen(String days, String time) {
-    return '$days at $time';
+    return '$days, $time';
   }
 
   @override
-  String get flow_weekdaysMon => 'Mondays';
+  String get flow_weekdaysMon => 'Segundas-feiras';
 
   @override
-  String get flow_weekdaysTue => 'Tuesdays';
+  String get flow_weekdaysTue => 'Terças-feiras';
 
   @override
-  String get flow_weekdaysWed => 'Wednesdays';
+  String get flow_weekdaysWed => 'Quartas-feiras';
 
   @override
-  String get flow_weekdaysThu => 'Thursdays';
+  String get flow_weekdaysThu => 'Quintas-feiras';
 
   @override
-  String get flow_weekdaysFri => 'Fridays';
+  String get flow_weekdaysFri => 'Sextas-feiras';
 
   @override
-  String get flow_weekdaysSat => 'Saturdays';
+  String get flow_weekdaysSat => 'Sábados';
 
   @override
-  String get flow_weekdaysSun => 'Sundays';
+  String get flow_weekdaysSun => 'Domingos';
 
   @override
-  String get flow_weekdayMon => 'Mon';
+  String get flow_weekdayMon => 'Seg';
 
   @override
-  String get flow_weekdayTue => 'Tue';
+  String get flow_weekdayTue => 'Ter';
 
   @override
-  String get flow_weekdayWed => 'Wed';
+  String get flow_weekdayWed => 'Qua';
 
   @override
-  String get flow_weekdayThu => 'Thu';
+  String get flow_weekdayThu => 'Qui';
 
   @override
-  String get flow_weekdayFri => 'Fri';
+  String get flow_weekdayFri => 'Sex';
 
   @override
-  String get flow_weekdaySat => 'Sat';
+  String get flow_weekdaySat => 'Sáb';
 
   @override
-  String get flow_weekdaySun => 'Sun';
+  String get flow_weekdaySun => 'Dom';
 
   @override
-  String get flow_reminderSheetTitle => 'When should we remind you?';
+  String get flow_reminderSheetTitle => 'Quando devemos lembrar você?';
 
   @override
-  String get flow_reminderSwitch => 'Remind me';
+  String get flow_reminderSwitch => 'Lembrar-me';
 
   @override
-  String get flow_reminderDays => 'Days';
+  String get flow_reminderDays => 'Dias';
 
   @override
-  String get flow_reminderEveryDay => 'Every day';
+  String get flow_reminderEveryDay => 'Todos os dias';
 
   @override
-  String get flow_reminderWeekdaysAll => 'Weekdays';
+  String get flow_reminderWeekdaysAll => 'Dias de semana';
 
   @override
-  String get flow_reminderWeekends => 'Weekends';
+  String get flow_reminderWeekends => 'Fins de semana';
 
   @override
-  String get flow_reminderPickDay => 'Choose at least one day.';
+  String get flow_reminderPickDay => 'Escolha pelo menos um dia.';
 
   @override
   String flow_reminderTimeHint(String start, String end) {
@@ -2251,447 +2239,447 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get flow_reminderDay => 'Day';
+  String get flow_reminderDay => 'Dia';
 
   @override
-  String get flow_reminderTime => 'Time';
+  String get flow_reminderTime => 'Horário';
 
   @override
-  String get flow_reminderChangeTime => 'Change time';
+  String get flow_reminderChangeTime => 'Mudar horário';
 
   @override
-  String get flow_reminderTurnOn => 'Turn on';
+  String get flow_reminderTurnOn => 'Ativar';
 
   @override
-  String get flow_reminderTurnOff => 'Turn off';
+  String get flow_reminderTurnOff => 'Desativar';
 
   @override
-  String get flow_reminderNeedsPush => 'Reminders need notifications.';
+  String get flow_reminderNeedsPush => 'Os lembretes precisam de notificações.';
 
   @override
-  String get flow_reminderTurnOnPush => 'Turn on notifications';
+  String get flow_reminderTurnOnPush => 'Ativar notificações';
 
   @override
-  String get flow_reminderReadFailed => 'We couldn\'t load your reminder. Try again.';
+  String get flow_reminderReadFailed => 'Não foi possível carregar seu lembrete. Tente de novo.';
 
   @override
   String flow_reminderQuietHours(String start, String end) {
-    return 'Reminders can be set from $start to $end.';
+    return 'Os lembretes podem ser definidos das $start às $end.';
   }
 
   @override
-  String get flow_howTitle => 'How you use Attune';
+  String get flow_howTitle => 'Como você usa o Attune';
 
   @override
-  String get flow_howSubtitle => 'In a relationship, dating, or just for you';
+  String get flow_howSubtitle => 'Em um relacionamento, em Encontros ou só para você';
 
   @override
-  String get flow_howFooter => 'Your journal, quizzes and Healing stay yours whichever you choose. Nobody is told when you change this.';
+  String get flow_howFooter => 'Seu diário, seus quizzes e a Cura continuam seus, qualquer que seja a sua escolha. Ninguém é avisado quando você muda isso.';
 
   @override
   String flow_sharedOpenTitle(String name) {
-    return 'You\'re in a shared space with $name';
+    return 'Você está em um espaço compartilhado com $name';
   }
 
   @override
-  String get flow_yourPartner => 'your partner';
+  String get flow_yourPartner => 'seu parceiro';
 
   @override
-  String get flow_sharedOpenBody => 'To use Attune another way, end it first. Pausing keeps it, read-only, for up to 30 days.';
+  String get flow_sharedOpenBody => 'Para usar o Attune de outro jeito, encerre-o primeiro. Pausar mantém o espaço, só para leitura, por até 30 dias.';
 
   @override
-  String get flow_sharedPause => 'Pause our shared space';
+  String get flow_sharedPause => 'Pausar nosso espaço compartilhado';
 
   @override
-  String get flow_sharedEnd => 'End relationship';
+  String get flow_sharedEnd => 'Encerrar relacionamento';
 
   @override
-  String get flow_notNow => 'Not now';
+  String get flow_notNow => 'Agora não';
 
   @override
-  String get flow_joinAlreadyIn => 'You\'re already in a relationship on Attune. End it first to join a new one.';
+  String get flow_joinAlreadyIn => 'Você já está em um relacionamento no Attune. Encerre-o primeiro para entrar em um novo.';
 
   @override
-  String get flow_joinNotPossible => 'We couldn\'t link these accounts. If you think this is wrong, contact support.';
+  String get flow_joinNotPossible => 'Não foi possível vincular estas contas. Se acha que isso está errado, fale com o suporte.';
 
   @override
-  String get flow_joinOwn => 'This is your own invite. Send it to your partner instead.';
+  String get flow_joinOwn => 'Este é o seu próprio convite. Envie-o ao seu parceiro.';
 
   @override
-  String get flow_joinInvalid => 'We couldn\'t find that invite. Check the code with the person who sent it.';
+  String get flow_joinInvalid => 'Não encontramos esse convite. Confira o código com a pessoa que o enviou.';
 
   @override
-  String get flow_joinTryLater => 'You\'ve checked a lot of codes. Try again in a little while.';
+  String get flow_joinTryLater => 'Você verificou muitos códigos. Tente de novo daqui a pouco.';
 
   @override
-  String get flow_inviteErrorSignUp => 'Finish setting up your account first, then try again.';
+  String get flow_inviteErrorSignUp => 'Termine primeiro de configurar sua conta e tente de novo.';
 
   @override
-  String get flow_inviteErrorCap => 'You already have 3 invites waiting. Cancel one before you send another.';
+  String get flow_inviteErrorCap => 'Você já tem 3 convites esperando. Cancele um antes de enviar outro.';
 
   @override
-  String get flow_inviteErrorAgeRequired => 'Add your date of birth first, then send your invite.';
+  String get flow_inviteErrorAgeRequired => 'Adicione primeiro sua data de nascimento e depois envie seu convite.';
 
   @override
-  String get flow_inviteErrorTryAgain => 'We couldn\'t make your invite. Try again.';
+  String get flow_inviteErrorTryAgain => 'Não foi possível criar seu convite. Tente de novo.';
 
   @override
   String flow_inviteMsgSimpleOpen(String name) {
-    return 'Hi $name, I\'d like us to try Attune together. It\'s a private space just for the two of us.';
+    return 'Oi, $name, queria que a gente experimentasse o Attune juntos. É um espaço privado só para nós dois.';
   }
 
   @override
-  String get flow_inviteMsgSimpleOpenNoName => 'Hi, I\'d like us to try Attune together. It\'s a private space just for the two of us.';
+  String get flow_inviteMsgSimpleOpenNoName => 'Oi, queria que a gente experimentasse o Attune juntos. É um espaço privado só para nós dois.';
 
   @override
   String flow_inviteMsgSimpleGet(String link) {
-    return 'Get the app: $link';
+    return 'Baixe o app: $link';
   }
 
   @override
   String flow_inviteMsgCasualOpen(String name) {
-    return 'Hey $name! I found an app for couples and thought of us. Private, just you and me.';
+    return 'Oi, $name! Achei um app para casais e pensei em nós. Privado, só você e eu.';
   }
 
   @override
-  String get flow_inviteMsgCasualOpenNoName => 'Hey! I found an app for couples and thought of us. Private, just you and me.';
+  String get flow_inviteMsgCasualOpenNoName => 'Oi! Achei um app para casais e pensei em nós. Privado, só você e eu.';
 
   @override
   String flow_inviteMsgCasualGet(String link) {
-    return 'Get it here: $link';
+    return 'Baixe aqui: $link';
   }
 
   @override
   String flow_inviteMsgPidginOpen(String name) {
-    return '$name, make we try Attune. Na private space for only you and me.';
+    return '$name, bora testar o Attune? É um espaço privado só pra você e eu.';
   }
 
   @override
-  String get flow_inviteMsgPidginOpenNoName => 'Make we try Attune. Na private space for only you and me.';
+  String get flow_inviteMsgPidginOpenNoName => 'Bora testar o Attune? É um espaço privado só pra você e eu.';
 
   @override
   String flow_inviteMsgPidginGet(String link) {
-    return 'Download am: $link';
+    return 'Baixa aqui: $link';
   }
 
   @override
-  String get flow_inviteMsgTapAgain => 'Installed it already? Tap the link again to join me.';
+  String get flow_inviteMsgTapAgain => 'Já instalou? Toque no link de novo para entrar comigo.';
 
   @override
   String flow_inviteMsgYourCode(String code) {
-    return 'Your code: $code';
+    return 'Seu código: $code';
   }
 
   @override
-  String get flow_inviteMsgFoundMyself => 'I found this myself. I just thought it\'d be nice.';
+  String get flow_inviteMsgFoundMyself => 'Achei isso sozinho. Só pensei que seria legal.';
 
   @override
-  String get flow_inviteCodeServerError => 'Something went wrong on our side. Try again.';
+  String get flow_inviteCodeServerError => 'Algo deu errado do nosso lado. Tente de novo.';
 
   @override
   String flow_invitePartnerBodyNamed(String name) {
-    return 'Send a link. When $name joins, your private space opens.';
+    return 'Envie um link. Quando $name entrar, seu espaço privado se abre.';
   }
 
   @override
-  String get flow_r1NameLabel => 'Their first name (optional)';
+  String get flow_r1NameLabel => 'Primeiro nome da pessoa (opcional)';
 
   @override
-  String get flow_r1NameHelper => 'Used in your message and on this phone only.';
+  String get flow_r1NameHelper => 'Usado só na sua mensagem e neste celular.';
 
   @override
-  String get flow_r1ToneTitle => 'How should it sound?';
+  String get flow_r1ToneTitle => 'Com que tom deve soar?';
 
   @override
-  String get flow_r1ToneGroup => 'Choose one of the message styles';
+  String get flow_r1ToneGroup => 'Escolha um dos estilos de mensagem';
 
   @override
-  String get flow_r1ToneSimple => 'Simple';
+  String get flow_r1ToneSimple => 'Simples';
 
   @override
-  String get flow_r1ToneCasual => 'Casual';
+  String get flow_r1ToneCasual => 'Descontraído';
 
   @override
   String get flow_r1TonePidgin => 'Pidgin';
 
   @override
-  String get flow_r1FoundMyselfToggle => 'Add: \'I found this myself. I just thought it\'d be nice.\'';
+  String get flow_r1FoundMyselfToggle => 'Adicionar: \'Achei isso sozinho. Só pensei que seria legal.\'';
 
   @override
-  String get flow_r1PreviewTitle => 'What your partner will see';
+  String get flow_r1PreviewTitle => 'O que seu parceiro vai ver';
 
   @override
   String flow_r1PreviewTitleNamed(String name) {
-    return 'What $name will see';
+    return 'O que $name vai ver';
   }
 
   @override
-  String get flow_r1Making => 'Making your invite';
+  String get flow_r1Making => 'Criando seu convite';
 
   @override
-  String get flow_r1CodePending => '(your code)';
+  String get flow_r1CodePending => '(seu código)';
 
   @override
-  String get flow_r1SendWhatsApp => 'Send on WhatsApp';
+  String get flow_r1SendWhatsApp => 'Enviar pelo WhatsApp';
 
   @override
-  String get flow_r1ShareOther => 'Share another way';
+  String get flow_r1ShareOther => 'Compartilhar de outro jeito';
 
   @override
-  String get flow_r1ShowQr => 'Show QR code';
+  String get flow_r1ShowQr => 'Mostrar QR code';
 
   @override
-  String get flow_r1CopyCode => 'Copy code';
+  String get flow_r1CopyCode => 'Copiar código';
 
   @override
-  String get flow_r1CodeCopied => 'Code copied.';
+  String get flow_r1CodeCopied => 'Código copiado.';
 
   @override
-  String get flow_r1QrTitle => 'Your invite code';
+  String get flow_r1QrTitle => 'Seu código de convite';
 
   @override
-  String get flow_r1QrSemantics => 'A QR code for your invite link';
+  String get flow_r1QrSemantics => 'Um QR code para o seu link de convite';
 
   @override
   String flow_inviteCodeSemantics(String code) {
-    return 'Invite code $code';
+    return 'Código de convite $code';
   }
 
   @override
   String flow_ri3Title(String name) {
-    return 'Join $name?';
+    return 'Entrar com $name?';
   }
 
   @override
-  String get flow_ri3TitleUnnamed => 'Join your partner?';
+  String get flow_ri3TitleUnnamed => 'Entrar com seu parceiro?';
 
   @override
   String flow_ri3Body(String name) {
-    return '$name invited you to a private space on Attune.';
+    return '$name convidou você para um espaço privado no Attune.';
   }
 
   @override
-  String get flow_ri3BodyUnnamed => 'Your partner invited you to a private space on Attune.';
+  String get flow_ri3BodyUnnamed => 'Seu parceiro convidou você para um espaço privado no Attune.';
 
   @override
   String flow_ri3Button(String name) {
-    return 'Join $name';
+    return 'Entrar com $name';
   }
 
   @override
-  String get flow_ri3ButtonUnnamed => 'Join';
+  String get flow_ri3ButtonUnnamed => 'Entrar';
 
   @override
-  String get flow_joinOtherWay => 'Not what you expected? Choose another way to use Attune';
+  String get flow_joinOtherWay => 'Não era isso que você esperava? Escolha outro jeito de usar o Attune';
 
   @override
-  String get flow_joinEnterAgain => 'Enter the code again';
+  String get flow_joinEnterAgain => 'Digitar o código de novo';
 
   @override
-  String get flow_joinExpiredTitle => 'This invite has expired.';
+  String get flow_joinExpiredTitle => 'Este convite expirou.';
 
   @override
   String flow_joinExpired(String name) {
-    return 'Ask $name to send a new one.';
+    return 'Peça para $name enviar um novo.';
   }
 
   @override
-  String get flow_joinExpiredUnnamed => 'Ask the person who sent it to send a new one.';
+  String get flow_joinExpiredUnnamed => 'Peça para quem enviou mandar um novo.';
 
   @override
   String flow_joinAskWhatsApp(String name) {
-    return 'Ask $name on WhatsApp';
+    return 'Pedir a $name pelo WhatsApp';
   }
 
   @override
-  String get flow_joinAskWhatsAppUnnamed => 'Ask on WhatsApp';
+  String get flow_joinAskWhatsAppUnnamed => 'Pedir pelo WhatsApp';
 
   @override
   String flow_joinExpiredMessage(String name) {
-    return 'Hi $name, my Attune invite expired. Could you send me a new one?';
+    return 'Oi, $name, meu convite do Attune expirou. Você pode me enviar um novo?';
   }
 
   @override
-  String get flow_joinExpiredMessageUnnamed => 'Hi, my Attune invite expired. Could you send me a new one?';
+  String get flow_joinExpiredMessageUnnamed => 'Oi, meu convite do Attune expirou. Você pode me enviar um novo?';
 
   @override
-  String get flow_joinChecking => 'Checking your invite';
+  String get flow_joinChecking => 'Verificando seu convite';
 
   @override
   String flow_linkedTitle(String couple) {
-    return 'Welcome, $couple';
+    return 'Boas-vindas, $couple';
   }
 
   @override
   String flow_linkedBody(String name) {
-    return 'Your private space with $name is open.';
+    return 'Seu espaço privado com $name está aberto.';
   }
 
   @override
-  String get flow_linkedBodyUnnamed => 'Your private space with your partner is open.';
+  String get flow_linkedBodyUnnamed => 'Seu espaço privado com seu parceiro está aberto.';
 
   @override
   String flow_pushAskR4(String name) {
-    return 'Get notified when $name messages you';
+    return 'Receba um aviso quando $name enviar uma mensagem';
   }
 
   @override
-  String get flow_pushAskR4Unnamed => 'Get notified when your partner messages you';
+  String get flow_pushAskR4Unnamed => 'Receba um aviso quando seu parceiro enviar uma mensagem';
 
   @override
-  String get flow_inviteErrorNotPossible => 'We couldn\'t make your invite. If you think this is wrong, contact support.';
+  String get flow_inviteErrorNotPossible => 'Não foi possível criar seu convite. Se acha que isso está errado, fale com o suporte.';
 
   @override
-  String get flow_guideWaitLine => 'We\'ll suggest a private reflection space if this takes a little while.';
+  String get flow_guideWaitLine => 'Se isso demorar um pouco, vamos sugerir um espaço privado de reflexão.';
 
   @override
-  String get flow_guideReflectTitle => 'A private space while you wait';
+  String get flow_guideReflectTitle => 'Um espaço privado enquanto você espera';
 
   @override
-  String get flow_guideReflectBody => 'Your reflections stay private to you.';
+  String get flow_guideReflectBody => 'Suas reflexões ficam privadas, só para você.';
 
   @override
-  String get flow_guideOpenJournal => 'Open your journal';
+  String get flow_guideOpenJournal => 'Abrir seu diário';
 
   @override
-  String get flow_guideWeekTitle => 'It\'s been a week';
+  String get flow_guideWeekTitle => 'Já faz uma semana';
 
   @override
   String flow_guideWeekBody(String name) {
-    return 'Your invite to $name has run its week. What would you like to do?';
+    return 'Seu convite para $name completou a semana. O que você gostaria de fazer?';
   }
 
   @override
-  String get flow_guideWeekBodyUnnamed => 'Your invite to your partner has run its week. What would you like to do?';
+  String get flow_guideWeekBodyUnnamed => 'Seu convite para seu parceiro completou a semana. O que você gostaria de fazer?';
 
   @override
-  String get flow_guideKeepWaiting => 'Keep waiting';
+  String get flow_guideKeepWaiting => 'Continuar esperando';
 
   @override
-  String get flow_guideSendNew => 'Send a new invite';
+  String get flow_guideSendNew => 'Enviar um novo convite';
 
   @override
-  String get flow_guideSendNewHelper => 'Send it to the same number or a different one.';
+  String get flow_guideSendNewHelper => 'Envie para o mesmo número ou para outro.';
 
   @override
-  String get flow_guideOnMyOwn => 'Use Attune on my own for now';
+  String get flow_guideOnMyOwn => 'Usar o Attune sozinho por enquanto';
 
   @override
   String flow_day30(String name) {
-    return 'Want to send $name a new invite?';
+    return 'Quer enviar um novo convite para $name?';
   }
 
   @override
-  String get flow_day30Unnamed => 'Want to send your partner a new invite?';
+  String get flow_day30Unnamed => 'Quer enviar um novo convite para seu parceiro?';
 
   @override
-  String get flow_day30Dismiss => 'Dismiss';
+  String get flow_day30Dismiss => 'Dispensar';
 
   @override
-  String get flow_r3SendAgain => 'Send again';
+  String get flow_r3SendAgain => 'Enviar de novo';
 
   @override
   String flow_invitePartnerNamed(String name) {
-    return 'Invite $name';
+    return 'Convidar $name';
   }
 
   @override
-  String get aboutUs_title => 'About us';
+  String get aboutUs_title => 'Sobre nós';
 
   @override
   String aboutUs_step(int step, int total) {
-    return '$step of $total';
+    return '$step de $total';
   }
 
   @override
   String aboutUs_stepSemantics(int step, int total) {
-    return 'Question $step of $total';
+    return 'Pergunta $step de $total';
   }
 
   @override
-  String get aboutUs_skip => 'Skip';
+  String get aboutUs_skip => 'Pular';
 
   @override
-  String get aboutUs_done => 'Done';
+  String get aboutUs_done => 'Pronto';
 
   @override
-  String get aboutUs_save => 'Save';
+  String get aboutUs_save => 'Salvar';
 
   @override
-  String get aboutUs_saving => 'Saving…';
+  String get aboutUs_saving => 'Salvando…';
 
   @override
-  String get aboutUs_saved => 'Saved';
+  String get aboutUs_saved => 'Salvo';
 
   @override
-  String get aboutUs_moreAboutBody => 'Either of you can change these. It\'s never used to score or type you.';
+  String get aboutUs_moreAboutBody => 'Qualquer um de vocês pode mudar isso. Nunca é usado para dar nota nem para classificar vocês.';
 
   @override
   String aboutUs_moreAboutDraft(String name) {
-    return 'Before $name joins, your answers are a draft only you can see. When $name joins, your answers become your shared About us.';
+    return 'Antes de $name entrar, suas respostas são um rascunho que só você vê. Quando $name entrar, suas respostas viram o Sobre nós de vocês dois.';
   }
 
   @override
-  String get aboutUs_moreAboutDraftUnnamed => 'Before your partner joins, your answers are a draft only you can see. When your partner joins, your answers become your shared About us.';
+  String get aboutUs_moreAboutDraftUnnamed => 'Antes de seu parceiro entrar, suas respostas são um rascunho que só você vê. Quando seu parceiro entrar, suas respostas viram o Sobre nós de vocês dois.';
 
   @override
-  String get aboutUs_stageQuestion => 'What best describes you two right now?';
+  String get aboutUs_stageQuestion => 'O que melhor descreve vocês dois agora?';
 
   @override
-  String get aboutUs_stageDating => 'Dating';
+  String get aboutUs_stageDating => 'Namorando';
 
   @override
-  String get aboutUs_stageEngaged => 'Engaged';
+  String get aboutUs_stageEngaged => 'Noivos';
 
   @override
-  String get aboutUs_stageMarried => 'Married';
+  String get aboutUs_stageMarried => 'Casados';
 
   @override
-  String get aboutUs_stageOther => 'Something else';
+  String get aboutUs_stageOther => 'Outra coisa';
 
   @override
-  String get aboutUs_stageEngagedHelper => 'Planning to marry, including after the knocking and before the wedding.';
+  String get aboutUs_stageEngagedHelper => 'Planejando se casar, inclusive depois do pedido formal à família (o \"knocking\") e antes do casamento.';
 
   @override
-  String get aboutUs_stageMarriedHelper => 'Any kind of marriage: customary, religious or civil.';
+  String get aboutUs_stageMarriedHelper => 'Qualquer tipo de casamento: tradicional, religioso ou civil.';
 
   @override
-  String get aboutUs_stageWordsLabel => 'In your own words';
+  String get aboutUs_stageWordsLabel => 'Com suas palavras';
 
   @override
-  String get aboutUs_sinceQuestion => 'When did you two get together?';
+  String get aboutUs_sinceQuestion => 'Quando vocês dois ficaram juntos?';
 
   @override
-  String get aboutUs_sinceWhy => 'So we can remember your anniversary. If you\'re not sure of the exact date, pick one close to something memorable from that time.';
+  String get aboutUs_sinceWhy => 'Para podermos lembrar o aniversário de vocês. Se você não tem certeza da data exata, escolha uma perto de algo marcante daquela época.';
 
   @override
-  String get aboutUs_monthLabel => 'Month';
+  String get aboutUs_monthLabel => 'Mês';
 
   @override
-  String get aboutUs_yearLabel => 'Year';
+  String get aboutUs_yearLabel => 'Ano';
 
   @override
-  String get aboutUs_dayLabel => 'Day';
+  String get aboutUs_dayLabel => 'Dia';
 
   @override
-  String get aboutUs_monthOptional => 'Month (optional)';
+  String get aboutUs_monthOptional => 'Mês (opcional)';
 
   @override
-  String get aboutUs_dayOptional => 'Day (optional)';
+  String get aboutUs_dayOptional => 'Dia (opcional)';
 
   @override
-  String get aboutUs_notSure => 'Not sure';
+  String get aboutUs_notSure => 'Não tenho certeza';
 
   @override
-  String get aboutUs_sinceChoose => 'Choose a date';
+  String get aboutUs_sinceChoose => 'Escolha uma data';
 
   @override
   String aboutUs_togetherYears(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n years',
-      one: '1 year',
+      other: '$n anos',
+      one: '1 ano',
     );
     return '$_temp0';
   }
@@ -2701,8 +2689,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n months',
-      one: '1 month',
+      other: '$n meses',
+      one: '1 mês',
     );
     return '$_temp0';
   }
@@ -2712,178 +2700,178 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n days',
-      one: '1 day',
+      other: '$n dias',
+      one: '1 dia',
     );
     return '$_temp0';
   }
 
   @override
-  String get aboutUs_togetherToday => 'Starting today';
+  String get aboutUs_togetherToday => 'Começando hoje';
 
   @override
   String aboutUs_anniversaryIn(String span) {
-    return 'Your next anniversary is in $span';
+    return 'O próximo aniversário de vocês é daqui a $span';
   }
 
   @override
-  String get aboutUs_anniversaryIsToday => 'Your anniversary is today';
+  String get aboutUs_anniversaryIsToday => 'O aniversário de vocês é hoje';
 
   @override
-  String get aboutUs_stageCheerDating => 'Getting to know each other is its own adventure.';
+  String get aboutUs_stageCheerDating => 'Conhecer um ao outro é uma aventura à parte.';
 
   @override
-  String get aboutUs_stageCheerEngaged => 'A promise made. Here\'s to the road ahead.';
+  String get aboutUs_stageCheerEngaged => 'Uma promessa feita. À estrada que vem pela frente.';
 
   @override
-  String get aboutUs_stageCheerMarried => 'Two lives, one story. Here\'s to every chapter.';
+  String get aboutUs_stageCheerMarried => 'Duas vidas, uma história. A cada capítulo.';
 
   @override
-  String get aboutUs_stageCheerOther => 'Every relationship is its own story. Yours is too.';
+  String get aboutUs_stageCheerOther => 'Cada relacionamento é uma história própria. O de vocês também.';
 
   @override
-  String get aboutUs_livingCheerTogether => 'Sharing a home, and all the everyday moments in it.';
+  String get aboutUs_livingCheerTogether => 'Dividindo uma casa e todos os momentos do dia a dia nela.';
 
   @override
-  String get aboutUs_livingCheerNearby => 'Close by, with a little space of your own.';
+  String get aboutUs_livingCheerNearby => 'Por perto, com um pouco de espaço só de vocês.';
 
   @override
-  String get aboutUs_livingCheerFar => 'Miles apart, and still close.';
+  String get aboutUs_livingCheerFar => 'A quilômetros de distância, e ainda assim perto.';
 
   @override
-  String get aboutUs_cheerNew => 'Every story starts somewhere. Here\'s to yours.';
+  String get aboutUs_cheerNew => 'Toda história começa em algum lugar. À de vocês.';
 
   @override
-  String get aboutUs_cheerYears => 'Look how far you\'ve come together.';
+  String get aboutUs_cheerYears => 'Vejam até onde vocês chegaram juntos.';
 
   @override
-  String get aboutUs_cheerFive => 'Years of choosing each other.';
+  String get aboutUs_cheerFive => 'Anos escolhendo um ao outro.';
 
   @override
-  String get aboutUs_cheerDecade => 'A decade and more. That\'s something to celebrate.';
+  String get aboutUs_cheerDecade => 'Uma década ou mais. Isso merece ser celebrado.';
 
   @override
-  String get aboutUs_sinceSuggestions => 'Suggested dates';
+  String get aboutUs_sinceSuggestions => 'Datas sugeridas';
 
   @override
-  String get aboutUs_errorFuture => 'That date is in the future.';
+  String get aboutUs_errorFuture => 'Essa data está no futuro.';
 
   @override
-  String get aboutUs_errorNoSuchDate => 'Check the day and month.';
+  String get aboutUs_errorNoSuchDate => 'Confira o dia e o mês.';
 
   @override
-  String get aboutUs_errorNeedsYear => 'Choose a year.';
+  String get aboutUs_errorNeedsYear => 'Escolha um ano.';
 
   @override
-  String get aboutUs_marryQuestion => 'What year did you marry?';
+  String get aboutUs_marryQuestion => 'Em que ano vocês se casaram?';
 
   @override
   String aboutUs_ceremonyN(int n) {
-    return 'Ceremony $n';
+    return 'Cerimônia $n';
   }
 
   @override
-  String get aboutUs_ceremonyLabelGroup => 'What kind of ceremony? (optional)';
+  String get aboutUs_ceremonyLabelGroup => 'Que tipo de cerimônia? (opcional)';
 
   @override
-  String get aboutUs_labelCustomary => 'Customary';
+  String get aboutUs_labelCustomary => 'Tradicional';
 
   @override
-  String get aboutUs_labelChurch => 'Church';
+  String get aboutUs_labelChurch => 'Igreja';
 
   @override
-  String get aboutUs_labelMosque => 'Mosque';
+  String get aboutUs_labelMosque => 'Mesquita';
 
   @override
   String get aboutUs_labelCivil => 'Civil';
 
   @override
-  String get aboutUs_labelOther => 'Other';
+  String get aboutUs_labelOther => 'Outra';
 
   @override
-  String get aboutUs_addCeremony => 'Had more than one ceremony? Add another';
+  String get aboutUs_addCeremony => 'Teve mais de uma cerimônia? Adicione outra';
 
   @override
-  String get aboutUs_removeCeremony => 'Remove this ceremony';
+  String get aboutUs_removeCeremony => 'Remover esta cerimônia';
 
   @override
-  String get aboutUs_livingQuestion => 'How do you two live?';
+  String get aboutUs_livingQuestion => 'Como vocês dois moram?';
 
   @override
-  String get aboutUs_livingTogether => 'Together';
+  String get aboutUs_livingTogether => 'Juntos';
 
   @override
-  String get aboutUs_livingApartNearby => 'Apart, nearby';
+  String get aboutUs_livingApartNearby => 'Separados, por perto';
 
   @override
-  String get aboutUs_livingLongDistance => 'Long distance';
+  String get aboutUs_livingLongDistance => 'À distância';
 
   @override
-  String get aboutUs_livingWhy => 'So plans, maps and reminders fit how you live.';
+  String get aboutUs_livingWhy => 'Para que planos, mapas e lembretes combinem com o jeito como vocês vivem.';
 
   @override
-  String get aboutUs_childrenQuestion => 'Are there children in your life together?';
+  String get aboutUs_childrenQuestion => 'Há crianças na vida de vocês dois?';
 
   @override
-  String get aboutUs_childrenNo => 'No';
+  String get aboutUs_childrenNo => 'Não';
 
   @override
-  String get aboutUs_childrenYes => 'Yes';
+  String get aboutUs_childrenYes => 'Sim';
 
   @override
-  String get aboutUs_childrenExpecting => 'We\'re expecting';
+  String get aboutUs_childrenExpecting => 'Estamos esperando';
 
   @override
-  String get aboutUs_childrenPreferNot => 'Prefer not to say';
+  String get aboutUs_childrenPreferNot => 'Prefiro não dizer';
 
   @override
-  String get aboutUs_childrenWhy => 'So ideas and reminders suit your family.';
+  String get aboutUs_childrenWhy => 'Para que ideias e lembretes combinem com a sua família.';
 
   @override
-  String get aboutUs_anniversaryQuestion => 'Should we remind you of your anniversary?';
+  String get aboutUs_anniversaryQuestion => 'Devemos lembrar vocês do aniversário de vocês?';
 
   @override
-  String get aboutUs_anniversarySwitch => 'Remind us';
+  String get aboutUs_anniversarySwitch => 'Lembrar vocês';
 
   @override
-  String get aboutUs_anniversaryTogether => 'The day you got together';
+  String get aboutUs_anniversaryTogether => 'O dia em que vocês ficaram juntos';
 
   @override
   String aboutUs_anniversaryCeremony(String label, String year) {
-    return '$label ceremony, $year';
+    return 'Cerimônia $label, $year';
   }
 
   @override
   String aboutUs_anniversaryCeremonyPlain(String year) {
-    return 'Ceremony, $year';
+    return 'Cerimônia, $year';
   }
 
   @override
-  String get aboutUs_anniversaryWhatDay => 'What day was it?';
+  String get aboutUs_anniversaryWhatDay => 'Que dia foi?';
 
   @override
-  String get aboutUs_rowSince => 'Together since';
+  String get aboutUs_rowSince => 'Juntos desde';
 
   @override
-  String get aboutUs_rowStage => 'Your relationship';
+  String get aboutUs_rowStage => 'O relacionamento de vocês';
 
   @override
-  String get aboutUs_rowCeremonies => 'Your ceremonies';
+  String get aboutUs_rowCeremonies => 'Suas cerimônias';
 
   @override
-  String get aboutUs_rowLiving => 'How you live';
+  String get aboutUs_rowLiving => 'Como vocês moram';
 
   @override
-  String get aboutUs_rowChildren => 'Children';
+  String get aboutUs_rowChildren => 'Filhos';
 
   @override
-  String get aboutUs_rowAnniversary => 'Anniversary reminder';
+  String get aboutUs_rowAnniversary => 'Lembrete de aniversário';
 
   @override
-  String get aboutUs_notAnswered => 'Not answered yet';
+  String get aboutUs_notAnswered => 'Ainda sem resposta';
 
   @override
-  String get aboutUs_anniversaryOff => 'Off';
+  String get aboutUs_anniversaryOff => 'Desativado';
 
   @override
   String aboutUs_ceremonyLine(String label, String year) {
@@ -2892,620 +2880,620 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String aboutUs_changedBy(String name) {
-    return 'Changed by $name';
+    return 'Alterado por $name';
   }
 
   @override
-  String get aboutUs_changedByYou => 'Changed by you';
+  String get aboutUs_changedByYou => 'Alterado por você';
 
   @override
-  String get aboutUs_changedByPartner => 'Changed by your partner';
+  String get aboutUs_changedByPartner => 'Alterado pelo seu parceiro';
 
   @override
-  String get aboutUs_footer => 'Either of you can change these. It\'s never used to score or type you.';
+  String get aboutUs_footer => 'Qualquer um de vocês pode mudar isso. Nunca é usado para dar nota nem para classificar vocês.';
 
   @override
   String aboutUs_readOnlyUntil(String date) {
-    return 'You can read this until $date.';
+    return 'Você pode ler isto até $date.';
   }
 
   @override
-  String get aboutUs_pendingSync => 'Saved on this phone. It will be shared when you\'re back online.';
+  String get aboutUs_pendingSync => 'Salvo neste celular. Será compartilhado quando você voltar a ficar online.';
 
   @override
-  String get aboutUs_loadFailed => 'We couldn\'t load About us. Check your connection and try again.';
+  String get aboutUs_loadFailed => 'Não foi possível carregar o Sobre nós. Confira sua conexão e tente de novo.';
 
   @override
-  String get aboutUs_answerQuestions => 'Answer a few questions';
+  String get aboutUs_answerQuestions => 'Responder a algumas perguntas';
 
   @override
-  String get aboutUs_rowEditHint => 'Change';
+  String get aboutUs_rowEditHint => 'Mudar';
 
   @override
-  String get aboutUs_errorAnniversaryNeedsDay => 'Your anniversary reminder needs the full date. Choose the day, or turn the reminder off first.';
+  String get aboutUs_errorAnniversaryNeedsDay => 'O lembrete de aniversário precisa da data completa. Escolha o dia ou desative o lembrete primeiro.';
 
   @override
-  String get aboutUs_errorReadOnly => 'About us can\'t be changed right now.';
+  String get aboutUs_errorReadOnly => 'O Sobre nós não pode ser alterado agora.';
 
   @override
-  String get aboutUs_errorWordsTooLong => 'Use 40 characters or fewer.';
+  String get aboutUs_errorWordsTooLong => 'Use até 40 caracteres.';
 
   @override
-  String get aboutUs_cardTitle => 'About us';
+  String get aboutUs_cardTitle => 'Sobre nós';
 
   @override
   String aboutUs_cardBody(String name) {
-    return 'A few easy questions about you two. Skip any of them. $name sees your answers after joining.';
+    return 'Algumas perguntas fáceis sobre vocês dois. Pule qualquer uma. $name vê suas respostas depois de entrar.';
   }
 
   @override
-  String get aboutUs_cardBodyUnnamed => 'A few easy questions about you two. Skip any of them. Your partner sees your answers after joining.';
+  String get aboutUs_cardBodyUnnamed => 'Algumas perguntas fáceis sobre vocês dois. Pule qualquer uma. Seu parceiro vê suas respostas depois de entrar.';
 
   @override
   String aboutUs_chatCardBody(String couple) {
-    return 'A few quick answers so plans, reminders and ideas fit $couple.';
+    return 'Algumas respostas rápidas para que planos, lembretes e ideias combinem com $couple.';
   }
 
   @override
-  String get aboutUs_chatCardBodyUnnamed => 'A few quick answers so plans, reminders and ideas fit your relationship.';
+  String get aboutUs_chatCardBodyUnnamed => 'Algumas respostas rápidas para que planos, lembretes e ideias combinem com o relacionamento de vocês.';
 
   @override
-  String get aboutUs_chatCardHidden => 'Hidden. About us stays in Settings, under Your relationship.';
+  String get aboutUs_chatCardHidden => 'Oculto. O Sobre nós continua em Configurações, em O relacionamento de vocês.';
 
   @override
-  String get aboutUs_settingsSubtitle => 'When you got together, where you live and more';
+  String get aboutUs_settingsSubtitle => 'Quando ficaram juntos, onde moram e mais';
 
   @override
-  String get aboutUs_reminderFollows => 'This reminder follows About us';
+  String get aboutUs_reminderFollows => 'Este lembrete segue o Sobre nós';
 
   @override
-  String get aboutUs_reminderChange => 'Change in About us';
+  String get aboutUs_reminderChange => 'Mudar no Sobre nós';
 
   @override
-  String get aboutUs_reminderStopTitle => 'Your anniversary reminder will stop';
+  String get aboutUs_reminderStopTitle => 'O lembrete de aniversário vai parar';
 
   @override
-  String get aboutUs_reminderStopBody => 'It follows this ceremony\'s date. It can follow the day you got together instead.';
+  String get aboutUs_reminderStopBody => 'Ele segue a data desta cerimônia. Pode seguir o dia em que vocês ficaram juntos.';
 
   @override
-  String get aboutUs_reminderStopOff => 'Turn it off';
+  String get aboutUs_reminderStopOff => 'Desativar';
 
   @override
-  String get aboutUs_reminderOffline => 'We couldn\'t check this reminder. Check your connection and try again.';
+  String get aboutUs_reminderOffline => 'Não foi possível verificar este lembrete. Confira sua conexão e tente de novo.';
 
   @override
-  String get aboutUs_reminderTimes => 'Reminder times and note';
+  String get aboutUs_reminderTimes => 'Horários e nota do lembrete';
 
   @override
-  String get aboutUs_reminderLocked => 'Its date, title and type follow About us.';
+  String get aboutUs_reminderLocked => 'A data, o título e o tipo seguem o Sobre nós.';
 
   @override
-  String get aboutUs_anniversaryHandMade => 'You already have an anniversary reminder, so we won\'t add another.';
+  String get aboutUs_anniversaryHandMade => 'Você já tem um lembrete de aniversário, então não vamos adicionar outro.';
 
   @override
-  String get flow_dormantTitle => 'Welcome to Attune';
+  String get flow_dormantTitle => 'Boas-vindas ao Attune';
 
   @override
-  String get flow_dormantBody => 'Let\'s get you set up.';
+  String get flow_dormantBody => 'Vamos configurar tudo para você.';
 
   @override
-  String get flow_dormantNew => 'I\'m new to Attune';
+  String get flow_dormantNew => 'Sou novo no Attune';
 
   @override
-  String get flow_dormantUsedBefore => 'Used Attune before on this number? Contact support';
+  String get flow_dormantUsedBefore => 'Já usou o Attune com este número? Fale com o suporte';
 
   @override
-  String get flow_dormantFailed => 'We couldn\'t reach Attune. Check your connection and try again.';
+  String get flow_dormantFailed => 'Não conseguimos acessar o Attune. Confira sua conexão e tente de novo.';
 
   @override
-  String get flow_dormantTryLater => 'Too many tries. Try again in an hour.';
+  String get flow_dormantTryLater => 'Tentativas demais. Tente de novo em uma hora.';
 
   @override
-  String get flow_dormantExpired => 'That took too long. Enter your number again.';
+  String get flow_dormantExpired => 'Demorou demais. Digite seu número de novo.';
 
   @override
-  String get flow_freshStartTitle => 'One more code to finish';
+  String get flow_freshStartTitle => 'Mais um código para terminar';
 
   @override
   String flow_freshStartBody(String phone) {
-    return 'We\'ll send a new code to $phone.';
+    return 'Vamos enviar um novo código para $phone.';
   }
 
   @override
-  String get flow_freshStartSend => 'Send code';
+  String get flow_freshStartSend => 'Enviar código';
 
   @override
-  String get flow_dobSettingsTitle => 'Date of birth';
+  String get flow_dobSettingsTitle => 'Data de nascimento';
 
   @override
-  String get flow_dobSettingsSubtitle => 'Only your age is shown, never the date';
+  String get flow_dobSettingsSubtitle => 'Só a sua idade é mostrada, nunca a data';
 
   @override
   String flow_dobSettingsAge(int age) {
-    return 'Your age: $age';
+    return 'Sua idade: $age';
   }
 
   @override
-  String get flow_dobSettingsNoAge => 'We don\'t have your date of birth yet.';
+  String get flow_dobSettingsNoAge => 'Ainda não temos sua data de nascimento.';
 
   @override
   String flow_dobSettingsFixUntil(String date) {
-    return 'If it\'s wrong, you can fix it once, until $date.';
+    return 'Se estiver errada, você pode corrigir uma vez, até $date.';
   }
 
   @override
-  String get flow_dobSettingsContact => 'To change this, contact support.';
+  String get flow_dobSettingsContact => 'Para mudar isso, fale com o suporte.';
 
   @override
-  String get flow_dobSettingsFix => 'Fix a mistake';
+  String get flow_dobSettingsFix => 'Corrigir um erro';
 
   @override
-  String get flow_dobFixTitle => 'Fix your date of birth';
+  String get flow_dobFixTitle => 'Corrija sua data de nascimento';
 
   @override
-  String get flow_dobFixSaved => 'Saved.';
+  String get flow_dobFixSaved => 'Salvo.';
 
   @override
-  String get flow_dobSettingsLoadFailed => 'We couldn\'t load this. Check your connection and try again.';
+  String get flow_dobSettingsLoadFailed => 'Não foi possível carregar isso. Confira sua conexão e tente de novo.';
 
   @override
-  String get support_childReportTitle => 'Report a concern about a child';
+  String get support_childReportTitle => 'Relatar uma preocupação sobre uma criança';
 
   @override
-  String get support_childReportSubtitle => 'A person on our team reads every report';
+  String get support_childReportSubtitle => 'Uma pessoa da nossa equipe lê cada relato';
 
   @override
-  String get support_childReportBody => 'Tell us what you saw and where. A person on our team reads every report. If a child is in danger right now, call your local emergency number.';
+  String get support_childReportBody => 'Conte o que você viu e onde. Uma pessoa da nossa equipe lê cada relato. Se uma criança está em perigo agora, ligue para o número de emergência da sua região.';
 
   @override
-  String get support_childReportWhere => 'Where did you see it?';
+  String get support_childReportWhere => 'Onde você viu isso?';
 
   @override
-  String get support_childReportChat => 'Chat';
+  String get support_childReportChat => 'Conversa';
 
   @override
   String get support_childReportStories => 'Stories';
 
   @override
-  String get support_childReportOpinions => 'Opinions';
+  String get support_childReportOpinions => 'Opiniões';
 
   @override
-  String get support_childReportDating => 'Dating';
+  String get support_childReportDating => 'Encontros';
 
   @override
-  String get support_childReportElsewhere => 'Somewhere else';
+  String get support_childReportElsewhere => 'Em outro lugar';
 
   @override
-  String get support_childReportDetails => 'What did you see?';
+  String get support_childReportDetails => 'O que você viu?';
 
   @override
-  String get support_childReportNoScreenshot => 'Please don\'t screenshot, save or forward anything you saw. Tell us where it is, and we\'ll find it.';
+  String get support_childReportNoScreenshot => 'Não faça captura de tela, não salve nem encaminhe nada do que você viu. Diga onde está, e nós encontramos.';
 
   @override
   String support_childReportCount(int count, int max) {
-    return '$count of $max';
+    return '$count de $max';
   }
 
   @override
-  String get support_childReportSend => 'Send report';
+  String get support_childReportSend => 'Enviar relato';
 
   @override
-  String get support_childReportThanks => 'Thank you. We\'ve received your report.';
+  String get support_childReportThanks => 'Obrigado. Recebemos seu relato.';
 
   @override
   String support_childReportLimit(String email) {
-    return 'You\'ve sent 5 reports today. To tell us more, email $email.';
+    return 'Você enviou 5 relatos hoje. Para nos contar mais, envie um e-mail para $email.';
   }
 
   @override
-  String get support_childReportFailed => 'We couldn\'t send this. Check your connection and try again.';
+  String get support_childReportFailed => 'Não foi possível enviar isto. Confira sua conexão e tente de novo.';
 
   @override
-  String get support_childReportDone => 'Done';
+  String get support_childReportDone => 'Pronto';
 
   @override
-  String get support_childReportTooLong => 'This is too long. Keep it to 2,000 characters or fewer.';
+  String get support_childReportTooLong => 'Isto está longo demais. Use no máximo 2.000 caracteres.';
 
   @override
   String support_childReportInvalid(String email) {
-    return 'We couldn\'t send this as written. Make it shorter and try again, or email $email.';
+    return 'Não foi possível enviar isto como está escrito. Deixe mais curto e tente de novo, ou envie um e-mail para $email.';
   }
 
   @override
-  String get support_resourcesTitle => 'Support resources';
+  String get support_resourcesTitle => 'Recursos de apoio';
 
   @override
-  String get support_resourcesIntro => 'If something does not feel safe, these contacts and planning resources may be useful.';
+  String get support_resourcesIntro => 'Se algo não parece seguro, estes contatos e recursos de planejamento podem ser úteis.';
 
   @override
-  String get support_resourcesNoEmergencyService => 'Attune cannot assess an emergency or contact help for you.';
+  String get support_resourcesNoEmergencyService => 'O Attune não pode avaliar uma emergência nem chamar ajuda por você.';
 
   @override
-  String get support_quickExit => 'Quick exit';
+  String get support_quickExit => 'Saída rápida';
 
   @override
-  String get support_quickExitHowTitle => 'How exit now works';
+  String get support_quickExitHowTitle => 'Como funciona o Sair agora';
 
   @override
-  String get support_quickExitHow => 'Attune is covered at once. Behind the cover it clears what it keeps on this phone: the home-screen widget and lock-screen plan, saved map tiles and pins, and story pictures. The next time Attune opens, it asks for your Safety PIN if you have set one. On Android, Attune also closes. On an iPhone, swipe up to leave.';
+  String get support_quickExitHow => 'O Attune é coberto na hora. Por trás da cobertura, ele apaga o que guarda neste celular: o widget da tela inicial e o plano da tela de bloqueio, os blocos e pins de mapa salvos e as imagens de stories. Na próxima vez que o Attune abrir, ele pede seu PIN de segurança, se você tiver definido um. No Android, o Attune também fecha. No iPhone, deslize para cima para sair.';
 
   @override
-  String get support_quickExitBody => 'Tap to exit the app and show a neutral screen.';
+  String get support_quickExitBody => 'Toque para sair do app e mostrar uma tela neutra.';
 
   @override
-  String get support_exitNow => 'Exit now';
+  String get support_exitNow => 'Sair agora';
 
   @override
-  String get support_notNow => 'Not relevant right now';
+  String get support_notNow => 'Não é relevante agora';
 
   @override
   String support_helpFor(String country) {
-    return 'Help for $country';
+    return 'Ajuda para $country';
   }
 
   @override
-  String get support_changeCountry => 'Change';
+  String get support_changeCountry => 'Mudar';
 
   @override
   String support_changeCountryLabel(String country) {
-    return 'Change country. Now showing $country';
+    return 'Mudar país. Mostrando agora $country';
   }
 
   @override
-  String get support_chooseCountry => 'Choose your country to see help near you.';
+  String get support_chooseCountry => 'Escolha seu país para ver ajuda perto de você.';
 
   @override
-  String get support_chooseCountryButton => 'Choose a country';
+  String get support_chooseCountryButton => 'Escolher um país';
 
   @override
-  String get support_loading => 'Looking for help near you';
+  String get support_loading => 'Procurando ajuda perto de você';
 
   @override
-  String get support_emergencyHeading => 'In an emergency';
+  String get support_emergencyHeading => 'Em uma emergência';
 
   @override
-  String get support_anywhereHeading => 'Anywhere in the world';
+  String get support_anywhereHeading => 'Em qualquer lugar do mundo';
 
   @override
-  String get support_categoryEmergency => 'Emergency';
+  String get support_categoryEmergency => 'Emergência';
 
   @override
-  String get support_categoryDv => 'Domestic abuse';
+  String get support_categoryDv => 'Violência doméstica';
 
   @override
-  String get support_categoryCrisis => 'Someone to talk to now';
+  String get support_categoryCrisis => 'Alguém para conversar agora';
 
   @override
-  String get support_categorySexualAssault => 'Sexual assault';
+  String get support_categorySexualAssault => 'Violência sexual';
 
   @override
-  String get support_categorySextortion => 'Threats to share images';
+  String get support_categorySextortion => 'Ameaças de divulgar imagens';
 
   @override
-  String get support_categoryChildSafety => 'A child at risk';
+  String get support_categoryChildSafety => 'Uma criança em risco';
 
   @override
-  String get support_categoryYouth => 'For young people';
+  String get support_categoryYouth => 'Para jovens';
 
   @override
-  String get support_categoryLgbtqLegal => 'LGBTQ+ and legal help';
+  String get support_categoryLgbtqLegal => 'Ajuda LGBTQ+ e jurídica';
 
   @override
-  String get support_categoryGrief => 'Grief';
+  String get support_categoryGrief => 'Luto';
 
   @override
-  String get support_categoryPerinatal => 'Pregnancy and after birth';
+  String get support_categoryPerinatal => 'Gravidez e pós-parto';
 
   @override
-  String get support_categoryAddiction => 'Alcohol, drugs and gambling';
+  String get support_categoryAddiction => 'Álcool, drogas e jogos de azar';
 
   @override
-  String get support_categoryFinancialControl => 'Money and control';
+  String get support_categoryFinancialControl => 'Dinheiro e controle';
 
   @override
-  String get support_notPolice => 'Not the police';
+  String get support_notPolice => 'Não é a polícia';
 
   @override
-  String get support_police => 'Police';
+  String get support_police => 'Polícia';
 
   @override
   String support_call(String number) {
-    return 'Call $number';
+    return 'Ligar para $number';
   }
 
   @override
   String support_text(String number) {
-    return 'Text $number';
+    return 'Enviar SMS para $number';
   }
 
   @override
   String get support_whatsapp => 'WhatsApp';
 
   @override
-  String get support_website => 'Website';
+  String get support_website => 'Site';
 
   @override
   String support_callConfirmTitle(String number) {
-    return 'Call $number?';
+    return 'Ligar para $number?';
   }
 
   @override
-  String get support_callConfirmBody => 'Calls may show in your phone\'s call history.';
+  String get support_callConfirmBody => 'As ligações podem aparecer no histórico de chamadas do seu celular.';
 
   @override
-  String get support_callConfirmCall => 'Call';
+  String get support_callConfirmCall => 'Ligar';
 
   @override
   String support_textConfirmTitle(String number) {
-    return 'Text $number?';
+    return 'Enviar SMS para $number?';
   }
 
   @override
-  String get support_textConfirmBody => 'Messages may stay on your phone.';
+  String get support_textConfirmBody => 'As mensagens podem ficar no seu celular.';
 
   @override
   String support_linkConfirmTitle(String site) {
-    return 'Open $site?';
+    return 'Abrir $site?';
   }
 
   @override
-  String get support_linkConfirmBody => 'It may show in your browser history.';
+  String get support_linkConfirmBody => 'Pode aparecer no histórico do seu navegador.';
 
   @override
-  String get support_open => 'Open';
+  String get support_open => 'Abrir';
 
   @override
-  String get support_cancel => 'Cancel';
+  String get support_cancel => 'Cancelar';
 
   @override
   String support_unsupported(String country) {
-    return 'We don\'t have a checked list for $country yet.';
+    return 'Ainda não temos uma lista verificada para $country.';
   }
 
   @override
   String support_noFocusList(String country) {
-    return 'We don\'t have a checked list for this in $country yet.';
+    return 'Ainda não temos uma lista verificada para isto em $country.';
   }
 
   @override
-  String get support_findHelpline => 'Find a helpline';
+  String get support_findHelpline => 'Encontrar uma linha de ajuda';
 
   @override
-  String get support_localEmergency => 'In an emergency, call your local emergency number.';
+  String get support_localEmergency => 'Em uma emergência, ligue para o número de emergência da sua região.';
 
   @override
-  String get support_griefTitle => 'Grief support';
+  String get support_griefTitle => 'Apoio para o luto';
 
   @override
-  String get support_youthTitle => 'Support for young people';
+  String get support_youthTitle => 'Apoio para jovens';
 
   @override
-  String get support_writeInJournal => 'Write about it in your journal';
+  String get support_writeInJournal => 'Escreva sobre isso no seu diário';
 
   @override
-  String get support_settingsTitle => 'Find support';
+  String get support_settingsTitle => 'Encontrar apoio';
 
   @override
-  String get support_settingsSubtitle => 'Helplines for where you are';
+  String get support_settingsSubtitle => 'Linhas de ajuda de onde você está';
 
   @override
-  String get support_cannotOpen => 'That didn\'t open here. Try it from another phone or computer.';
+  String get support_cannotOpen => 'Isso não abriu aqui. Tente em outro celular ou computador.';
 
   @override
-  String get flow_healingChoiceTitle => 'What happened?';
+  String get flow_healingChoiceTitle => 'O que aconteceu?';
 
   @override
-  String get flow_healingBreakup => 'A breakup';
+  String get flow_healingBreakup => 'Um término';
 
   @override
-  String get flow_healingLoss => 'Someone I love died';
+  String get flow_healingLoss => 'Alguém que eu amo morreu';
 
   @override
-  String get support_whatsappConfirmBody => 'The chat may stay in WhatsApp on your phone.';
+  String get support_whatsappConfirmBody => 'A conversa pode ficar no WhatsApp do seu celular.';
 
   @override
-  String get support_back => 'Back';
+  String get support_back => 'Voltar';
 
   @override
-  String get opinions_filterContactInfo => 'Phone numbers, emails, links and usernames can\'t go in Opinions. They can identify you or someone else. Take it out and post again.';
+  String get opinions_filterContactInfo => 'Números de telefone, e-mails, links e nomes de usuário não podem ir em Opiniões. Eles podem identificar você ou outra pessoa. Tire isso e publique de novo.';
 
   @override
-  String get opinions_filterSlur => 'This includes a word that attacks people for who they are. Opinions doesn\'t allow it.';
+  String get opinions_filterSlur => 'Isto inclui uma palavra que ataca as pessoas pelo que elas são. Opiniões não permite isso.';
 
   @override
-  String get opinions_filterExplicit => 'Opinions doesn\'t allow sexual content. You can describe what happened without explicit words.';
+  String get opinions_filterExplicit => 'Opiniões não permite conteúdo sexual. Você pode descrever o que aconteceu sem palavras explícitas.';
 
   @override
-  String get opinions_filterQuoted => 'The comment you\'re replying to can\'t be quoted in Opinions. Your own words are fine. Close the reply and post again.';
+  String get opinions_filterQuoted => 'O comentário ao qual você está respondendo não pode ser citado em Opiniões. Suas próprias palavras não têm problema. Feche a resposta e publique de novo.';
 
   @override
-  String get opinions_filterPollOption => 'It\'s in one of your poll options.';
+  String get opinions_filterPollOption => 'Está em uma das opções da sua enquete.';
 
   @override
-  String get support_needSupportNow => 'Need support now?';
+  String get support_needSupportNow => 'Precisa de apoio agora?';
 
   @override
-  String get opinions_reportAtRisk => 'Someone may be at risk';
+  String get opinions_reportAtRisk => 'Alguém pode estar em risco';
 
   @override
-  String get opinions_atRiskThanks => 'Thank you. A person on our team will look at this soon. If someone is in danger right now, call your local emergency number.';
+  String get opinions_atRiskThanks => 'Obrigado. Uma pessoa da nossa equipe vai olhar isto em breve. Se alguém está em perigo agora, ligue para o número de emergência da sua região.';
 
   @override
-  String get opinions_atRiskSeeNumbers => 'See emergency numbers';
+  String get opinions_atRiskSeeNumbers => 'Ver números de emergência';
 
   @override
-  String get opinions_atRiskClose => 'Close';
+  String get opinions_atRiskClose => 'Fechar';
 
   @override
-  String get opinions_reportFailed => 'Couldn\'t send your report. Please try again.';
+  String get opinions_reportFailed => 'Não foi possível enviar sua denúncia. Tente de novo.';
 
   @override
-  String get opinions_reportSent => 'Thank you. Your report has been sent.';
+  String get opinions_reportSent => 'Obrigado. Sua denúncia foi enviada.';
 
   @override
-  String get opinions_reportSending => 'Sending your report';
+  String get opinions_reportSending => 'Enviando sua denúncia';
 
   @override
-  String get journal_supportCardBody => 'If things feel heavy right now, you don\'t have to carry it alone. Support is here if you want it.';
+  String get journal_supportCardBody => 'Se as coisas parecem pesadas agora, você não precisa carregar isso sozinho. O apoio está aqui, se você quiser.';
 
   @override
-  String get journal_supportSeeSupport => 'See support';
+  String get journal_supportSeeSupport => 'Ver apoio';
 
   @override
-  String get journal_supportNotNow => 'Not now';
+  String get journal_supportNotNow => 'Agora não';
 
   @override
-  String get journal_supportPatternsAway => 'Patterns will show here again later';
+  String get journal_supportPatternsAway => 'Os padrões vão aparecer aqui de novo mais tarde';
 
   @override
-  String get journal_supportPatternsAwayBody => 'Your entries are saved and stay private to you.';
+  String get journal_supportPatternsAwayBody => 'Suas anotações estão salvas e continuam privadas, só suas.';
 
   @override
-  String get journalPurpose_title => 'What would you like this journal for?';
+  String get journalPurpose_title => 'Para que você gostaria de usar este diário?';
 
   @override
-  String get journalPurpose_hint => 'Your first entry will start with a question that fits. Nothing here is shared.';
+  String get journalPurpose_hint => 'Sua primeira anotação vai começar com uma pergunta que combine. Nada aqui é compartilhado.';
 
   @override
-  String get journalPurpose_understand => 'To understand myself';
+  String get journalPurpose_understand => 'Para me entender melhor';
 
   @override
-  String get journalPurpose_workThrough => 'To work through something';
+  String get journalPurpose_workThrough => 'Para trabalhar algo que estou vivendo';
 
   @override
-  String get journalPurpose_patterns => 'To notice my patterns';
+  String get journalPurpose_patterns => 'Para notar meus padrões';
 
   @override
-  String get journalPurpose_skip => 'Skip';
+  String get journalPurpose_skip => 'Pular';
 
   @override
-  String get journalStart_title => 'Where you\'re starting';
+  String get journalStart_title => 'Por onde você está começando';
 
   @override
-  String get journalStart_bodyNone => 'A short quiz can give your patterns a place to start. It\'s up to you.';
+  String get journalStart_bodyNone => 'Um quiz curto pode dar um ponto de partida aos seus padrões. A escolha é sua.';
 
   @override
-  String get journalStart_bodySome => 'From your quizzes.';
+  String get journalStart_bodySome => 'A partir dos seus quizzes.';
 
   @override
-  String get journalStart_lovingOffer => 'What feels loving';
+  String get journalStart_lovingOffer => 'O que é carinhoso';
 
   @override
-  String get journalStart_lovingOfferHint => 'Five ratings, under a minute';
+  String get journalStart_lovingOfferHint => 'Cinco avaliações, menos de um minuto';
 
   @override
-  String get journalStart_attachmentOffer => 'Attachment style';
+  String get journalStart_attachmentOffer => 'Estilo de apego';
 
   @override
-  String get journalStart_attachmentOfferHint => '25 questions, about 5 minutes';
+  String get journalStart_attachmentOfferHint => '25 perguntas, cerca de 5 minutos';
 
   @override
   String journalStart_lovingLine(String ways) {
-    return 'What feels loving to you: $ways.';
+    return 'O que é carinhoso para você: $ways.';
   }
 
   @override
   String journalStart_lovingLineLittle(String ways) {
-    return 'What feels loving to you, a little: $ways.';
+    return 'O que é um pouco carinhoso para você: $ways.';
   }
 
   @override
   String journalStart_attachmentLine(String sentence) {
-    return 'How you tend to connect: $sentence';
+    return 'Como você costuma se conectar: $sentence';
   }
 
   @override
-  String get journalStart_seeMore => 'See more';
+  String get journalStart_seeMore => 'Ver mais';
 
   @override
-  String get journalStart_loading => 'Loading where you\'re starting';
+  String get journalStart_loading => 'Carregando por onde você está começando';
 
   @override
-  String get dating_gentleWaitTitle => 'Before you begin';
+  String get dating_gentleWaitTitle => 'Antes de começar';
 
   @override
   String dating_gentleWaitBody(String endDate, String openDate) {
-    return 'Your relationship on Attune ended on $endDate. Dating opens for you on $openDate, when your shared space closes. If you both close it sooner, Dating opens then.';
+    return 'Seu relacionamento no Attune terminou em $endDate. Encontros abre para você em $openDate, quando seu espaço compartilhado se fecha. Se vocês dois o fecharem antes, Encontros abre nesse momento.';
   }
 
   @override
-  String get dating_gentleWaitNotJudgement => 'This pause is because your relationship ended here. It isn\'t a judgement about you.';
+  String get dating_gentleWaitNotJudgement => 'Esta pausa existe porque seu relacionamento terminou aqui. Não é um julgamento sobre você.';
 
   @override
-  String get dating_gentleWaitQuestionsTitle => 'Three questions, just for you';
+  String get dating_gentleWaitQuestionsTitle => 'Três perguntas, só para você';
 
   @override
-  String get dating_gentleWaitQuestionsHint => 'Only you can see these, and nothing is scored.';
+  String get dating_gentleWaitQuestionsHint => 'Só você vê estas respostas, e nada recebe nota.';
 
   @override
-  String get dating_gentleWaitQuestion1 => 'What do you want to carry into your next relationship?';
+  String get dating_gentleWaitQuestion1 => 'O que você quer levar para o seu próximo relacionamento?';
 
   @override
-  String get dating_gentleWaitQuestion2 => 'What are you hoping for now?';
+  String get dating_gentleWaitQuestion2 => 'O que você espera agora?';
 
   @override
-  String get dating_gentleWaitQuestion3 => 'How will you know if you need more time?';
+  String get dating_gentleWaitQuestion3 => 'Como você vai saber se precisa de mais tempo?';
 
   @override
   String dating_gentleWaitAnswerCount(int count, int max) {
-    return '$count of $max characters';
+    return '$count de $max caracteres';
   }
 
   @override
-  String get dating_gentleWaitSave => 'Save my answers';
+  String get dating_gentleWaitSave => 'Salvar minhas respostas';
 
   @override
-  String get dating_gentleWaitSaved => 'Your answers are saved.';
+  String get dating_gentleWaitSaved => 'Suas respostas foram salvas.';
 
   @override
-  String get dating_gentleWaitHealing => 'Healing is here if you want it. It\'s there to help, and it\'s never required.';
+  String get dating_gentleWaitHealing => 'A Cura está aqui se você quiser. Ela existe para ajudar e nunca é obrigatória.';
 
   @override
-  String get dating_gentleWaitSetUp => 'Set up Dating now';
+  String get dating_gentleWaitSetUp => 'Configurar Encontros agora';
 
   @override
-  String get dating_offline => 'You\'re offline. Dating needs a connection.';
+  String get dating_offline => 'Você está offline. Encontros precisa de conexão.';
 
   @override
-  String get dating_connectToSave => 'Connect to save this answer.';
+  String get dating_connectToSave => 'Conecte-se para salvar esta resposta.';
 
   @override
-  String get dating_errorGeneric => 'Something went wrong. Try again.';
+  String get dating_errorGeneric => 'Algo deu errado. Tente de novo.';
 
   @override
-  String get dating_retry => 'Retry';
+  String get dating_retry => 'Tentar de novo';
 
   @override
-  String get dating_gentleWaitClear => 'Clear my answers';
+  String get dating_gentleWaitClear => 'Apagar minhas respostas';
 
   @override
-  String get dating_gentleWaitCleared => 'Your answers are cleared.';
+  String get dating_gentleWaitCleared => 'Suas respostas foram apagadas.';
 
   @override
-  String get dating_gentleWaitBusy => 'This is taking a little longer than usual. Your answers are still here, so try again in a moment.';
+  String get dating_gentleWaitBusy => 'Isso está demorando um pouco mais que o normal. Suas respostas continuam aqui, então tente de novo daqui a pouco.';
 
   @override
-  String get dating_busy => 'This is taking a little longer than usual. Try again in a moment.';
+  String get dating_busy => 'Isso está demorando um pouco mais que o normal. Tente de novo daqui a pouco.';
 
   @override
-  String get dating_gentleWaitClearBusy => 'This is taking a little longer than usual. Try clearing again in a moment.';
+  String get dating_gentleWaitClearBusy => 'Isso está demorando um pouco mais que o normal. Tente apagar de novo daqui a pouco.';
 
   @override
   String dating_gentleWaitBodyNoShortcut(String endDate, String openDate) {
-    return 'Your relationship on Attune ended on $endDate. Dating opens for you on $openDate.';
+    return 'Seu relacionamento no Attune terminou em $endDate. Encontros abre para você em $openDate.';
   }
 
   @override
-  String get dating_unlockButton => 'Enter my PIN';
+  String get dating_unlockButton => 'Digitar meu PIN';
 
   @override
-  String get dating_sectionReverify => 'Confirm it\'s you on this phone to see Dating.';
+  String get dating_sectionReverify => 'Confirme que é você neste celular para ver Encontros.';
 
   @override
-  String get dating_gentleWaitNotEligible => 'Dating isn\'t available on this account right now, so your answers weren\'t saved.';
+  String get dating_gentleWaitNotEligible => 'Encontros não está disponível nesta conta agora, então suas respostas não foram salvas.';
 
   @override
-  String get dating_countryUk => 'the United Kingdom';
+  String get dating_countryUk => 'o Reino Unido';
 
   @override
   String dating_countryWithRegions(String country, String regions) {
@@ -3514,135 +3502,135 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String dating_sectionNotOpen(String country) {
-    return 'Dating isn\'t open in $country yet.';
+    return 'Encontros ainda não está disponível em $country.';
   }
 
   @override
   String dating_sectionRegionOpenOnly(String regions) {
-    return 'Dating is open in $regions for now.';
+    return 'Por enquanto, Encontros está disponível em $regions.';
   }
 
   @override
-  String get dating_tellMe => 'Tell me when it\'s here';
+  String get dating_tellMe => 'Avise-me quando chegar';
 
   @override
   String dating_tellMeRegion(String region) {
-    return 'Tell me when it\'s open in $region';
+    return 'Avise-me quando estiver disponível em $region';
   }
 
   @override
-  String get dating_tellMeDone => 'We\'ll let you know. You can turn this off in Settings.';
+  String get dating_tellMeDone => 'Vamos avisar você. Você pode desativar isso em Configurações.';
 
   @override
-  String get dating_tellMeOff => 'Turn this off';
+  String get dating_tellMeOff => 'Desativar isso';
 
   @override
   String dating_notOpenTitle(String country) {
-    return 'Dating isn\'t open in $country yet';
+    return 'Encontros ainda não está disponível em $country';
   }
 
   @override
   String dating_notOpenBody(String countries) {
-    return 'Attune opens Dating one country at a time, so we can keep it safe and well looked after. It\'s open in $countries now.';
+    return 'O Attune abre Encontros um país de cada vez, para podermos mantê-lo seguro e bem cuidado. Agora ele está disponível em $countries.';
   }
 
   @override
   String dating_notOpenRegionTitle(String regions) {
-    return 'Dating is open in $regions for now';
+    return 'Por enquanto, Encontros está disponível em $regions';
   }
 
   @override
-  String get dating_notOpenRegionBody => 'We\'re opening other regions as soon as we can look after them well.';
+  String get dating_notOpenRegionBody => 'Vamos abrir outras regiões assim que pudermos cuidar bem delas.';
 
   @override
-  String get dating_justForMe => 'Use Attune just for me';
+  String get dating_justForMe => 'Usar o Attune só para mim';
 
   @override
-  String get dating_sectionNotStarted => 'Meet a few people a day. Only when it\'s mutual.';
+  String get dating_sectionNotStarted => 'Conheça algumas pessoas por dia. Só quando for mútuo.';
 
   @override
-  String get dating_sectionFinish => 'Finish setting up Dating';
+  String get dating_sectionFinish => 'Terminar de configurar Encontros';
 
   @override
   String dating_sectionFirstDrop(String date, String time) {
-    return 'Your first introductions arrive $date at $time.';
+    return 'Suas primeiras apresentações chegam $date às $time.';
   }
 
   @override
-  String get dating_sectionActive => 'Dating is on. Your introductions will show here.';
+  String get dating_sectionActive => 'Encontros está ativado. Suas apresentações vão aparecer aqui.';
 
   @override
-  String get dating_sectionPaused => 'Dating is paused. Nobody new sees you.';
+  String get dating_sectionPaused => 'Encontros está pausado. Ninguém novo vê você.';
 
   @override
-  String get dating_resume => 'Resume';
+  String get dating_resume => 'Retomar';
 
   @override
-  String get dating_sectionPausedRelationship => 'Dating is paused while you have a shared space on Attune.';
+  String get dating_sectionPausedRelationship => 'Encontros fica pausado enquanto você tem um espaço compartilhado no Attune.';
 
   @override
   String dating_sectionSameGenderNote(String country) {
-    return 'Introductions between people of the same gender aren\'t available in $country now. We\'ve removed that choice from your profile.';
+    return 'Apresentações entre pessoas do mesmo gênero não estão disponíveis em $country agora. Removemos essa opção do seu perfil.';
   }
 
   @override
-  String get dating_why => 'Why?';
+  String get dating_why => 'Por quê?';
 
   @override
   String dating_whyBody(String country) {
-    return 'In $country, relationships between people of the same gender can carry legal risk, and people have been targeted through dating apps, including by people they know. Until we can protect people properly here, Attune only introduces men and women to each other. Nothing you choose here is stored unless you continue. We\'ll look at this again after legal advice and talking with local groups.';
+    return 'Em $country, relacionamentos entre pessoas do mesmo gênero podem trazer risco legal, e pessoas já foram alvo por meio de apps de encontros, inclusive de gente que elas conhecem. Até podermos proteger as pessoas de verdade aqui, o Attune só apresenta homens e mulheres entre si. Nada do que você escolher aqui é guardado se você não continuar. Vamos rever isso depois de uma consultoria jurídica e de conversar com grupos locais.';
   }
 
   @override
-  String get dating_close => 'Close';
+  String get dating_close => 'Fechar';
 
   @override
-  String get dating_chooseAgain => 'Choose again';
+  String get dating_chooseAgain => 'Escolher de novo';
 
   @override
-  String get dating_sectionAway => 'Dating is hidden while you\'re away.';
+  String get dating_sectionAway => 'Encontros fica oculto enquanto você está fora.';
 
   @override
-  String get dating_sectionRestricted => 'Your Dating account is restricted. The rest of Attune works as usual.';
+  String get dating_sectionRestricted => 'Sua conta de Encontros está restrita. O resto do Attune funciona como de costume.';
 
   @override
-  String get dating_sectionHold => 'Your Dating profile is paused while we look into something.';
+  String get dating_sectionHold => 'Seu perfil de Encontros está pausado enquanto analisamos algo.';
 
   @override
-  String get dating_sectionAgeReview => 'We need to confirm your age before you can use Dating.';
+  String get dating_sectionAgeReview => 'Precisamos confirmar sua idade antes de você poder usar Encontros.';
 
   @override
-  String get dating_sectionUnavailable => 'Dating isn\'t available on this account right now.';
+  String get dating_sectionUnavailable => 'Encontros não está disponível nesta conta agora.';
 
   @override
-  String get dating_sectionLockedLabel => 'Dating, locked';
+  String get dating_sectionLockedLabel => 'Encontros, bloqueado';
 
   @override
-  String get dating_settingsTitle => 'Dating settings';
+  String get dating_settingsTitle => 'Configurações de Encontros';
 
   @override
-  String get dating_settingsNotice => 'Tell me when Dating opens';
+  String get dating_settingsNotice => 'Avise-me quando Encontros abrir';
 
   @override
-  String get dating_settingsClearReflection => 'Clear my answers to the three questions';
+  String get dating_settingsClearReflection => 'Apagar minhas respostas às três perguntas';
 
   @override
-  String get dating_errorPathNotDating => 'Choose Dating in How you use Attune to carry on.';
+  String get dating_errorPathNotDating => 'Escolha Encontros em Como você usa o Attune para continuar.';
 
   @override
-  String get dating_openHowYouUse => 'How you use Attune';
+  String get dating_openHowYouUse => 'Como você usa o Attune';
 
   @override
-  String get dating_errorResumeGates => 'Dating can\'t resume on this account right now.';
+  String get dating_errorResumeGates => 'Encontros não pode ser retomado nesta conta agora.';
 
   @override
-  String get dating_errorConsent => 'Agree to Dating\'s terms again to carry on.';
+  String get dating_errorConsent => 'Concorde de novo com os termos de Encontros para continuar.';
 
   @override
-  String get dating_errorIncomplete => 'Finish setting up Dating first.';
+  String get dating_errorIncomplete => 'Termine primeiro de configurar Encontros.';
 
   @override
-  String get dating_errorRateLimited => 'You\'ve done this a lot today. Try again tomorrow.';
+  String get dating_errorRateLimited => 'Você fez isso muitas vezes hoje. Tente de novo amanhã.';
 
   @override
   String get dating_region_gh_af => 'Ahafo';
@@ -3696,22 +3684,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dating_side_gh_accra => 'Accra';
 
   @override
-  String get dating_side_gh_tema => 'Tema and Ashaiman';
+  String get dating_side_gh_tema => 'Tema e Ashaiman';
 
   @override
   String get dating_side_gh_kumasi => 'Kumasi';
 
   @override
-  String get dating_side_gh_outside_kumasi => 'Outside Kumasi';
+  String get dating_side_gh_outside_kumasi => 'Fora de Kumasi';
 
   @override
-  String get dating_region_gb_tlc => 'North East';
+  String get dating_region_gb_tlc => 'Nordeste';
 
   @override
-  String get dating_region_gb_tld => 'North West';
+  String get dating_region_gb_tld => 'Noroeste';
 
   @override
-  String get dating_region_gb_tle => 'Yorkshire and the Humber';
+  String get dating_region_gb_tle => 'Yorkshire e Humber';
 
   @override
   String get dating_region_gb_tlf => 'East Midlands';
@@ -3720,713 +3708,713 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dating_region_gb_tlg => 'West Midlands';
 
   @override
-  String get dating_region_gb_tlh => 'East of England';
+  String get dating_region_gb_tlh => 'Leste da Inglaterra';
 
   @override
-  String get dating_region_gb_tli => 'London';
+  String get dating_region_gb_tli => 'Londres';
 
   @override
-  String get dating_region_gb_tlj => 'South East';
+  String get dating_region_gb_tlj => 'Sudeste';
 
   @override
-  String get dating_region_gb_tlk => 'South West';
+  String get dating_region_gb_tlk => 'Sudoeste';
 
   @override
-  String get dating_region_gb_tll => 'Wales';
+  String get dating_region_gb_tll => 'País de Gales';
 
   @override
-  String get dating_region_gb_tlm => 'Scotland';
+  String get dating_region_gb_tlm => 'Escócia';
 
   @override
-  String get dating_region_gb_tln => 'Northern Ireland';
+  String get dating_region_gb_tln => 'Irlanda do Norte';
 
   @override
-  String get dating_noticeNotEligible => 'We can\'t set this up on this account.';
+  String get dating_noticeNotEligible => 'Não podemos configurar isso nesta conta.';
 
   @override
-  String get dating_faith_christian => 'Christian';
+  String get dating_faith_christian => 'Cristianismo';
 
   @override
-  String get dating_faith_muslim => 'Muslim';
+  String get dating_faith_muslim => 'Islamismo';
 
   @override
-  String get dating_faith_traditional => 'Traditional';
+  String get dating_faith_traditional => 'Tradicional';
 
   @override
-  String get dating_faith_hindu => 'Hindu';
+  String get dating_faith_hindu => 'Hinduísmo';
 
   @override
-  String get dating_faith_sikh => 'Sikh';
+  String get dating_faith_sikh => 'Sikhismo';
 
   @override
-  String get dating_faith_jewish => 'Jewish';
+  String get dating_faith_jewish => 'Judaísmo';
 
   @override
-  String get dating_faith_buddhist => 'Buddhist';
+  String get dating_faith_buddhist => 'Budismo';
 
   @override
-  String get dating_faith_other => 'Other';
+  String get dating_faith_other => 'Outra';
 
   @override
-  String get dating_faith_none => 'None';
+  String get dating_faith_none => 'Nenhuma';
 
   @override
-  String get dating_faith_prefer_not_to_say => 'Prefer not to say';
+  String get dating_faith_prefer_not_to_say => 'Prefiro não dizer';
 
   @override
-  String get dating_denomination_catholic => 'Catholic';
+  String get dating_denomination_catholic => 'Catolicismo';
 
   @override
-  String get dating_denomination_anglican => 'Anglican';
+  String get dating_denomination_anglican => 'Anglicana';
 
   @override
-  String get dating_denomination_methodist => 'Methodist';
+  String get dating_denomination_methodist => 'Metodista';
 
   @override
-  String get dating_denomination_presbyterian => 'Presbyterian';
+  String get dating_denomination_presbyterian => 'Presbiteriana';
 
   @override
-  String get dating_denomination_pentecostal_charismatic => 'Pentecostal or Charismatic';
+  String get dating_denomination_pentecostal_charismatic => 'Pentecostal ou Carismática';
 
   @override
-  String get dating_denomination_seventh_day_adventist => 'Seventh-day Adventist';
+  String get dating_denomination_seventh_day_adventist => 'Adventista do Sétimo Dia';
 
   @override
-  String get dating_denomination_other_christian => 'Other Christian';
+  String get dating_denomination_other_christian => 'Outra cristã';
 
   @override
-  String get dating_denomination_church_of_england_anglican => 'Church of England or Anglican';
+  String get dating_denomination_church_of_england_anglican => 'Igreja da Inglaterra ou Anglicana';
 
   @override
-  String get dating_denomination_orthodox => 'Orthodox';
+  String get dating_denomination_orthodox => 'Ortodoxa';
 
   @override
   String dating_stepOf(int n, int total) {
-    return 'Step $n of $total';
+    return 'Etapa $n de $total';
   }
 
   @override
-  String get dating_skip => 'Skip';
+  String get dating_skip => 'Pular';
 
   @override
-  String get dating_continue => 'Continue';
+  String get dating_continue => 'Continuar';
 
   @override
-  String get dating_notAvailableHere => 'This choice isn\'t available here.';
+  String get dating_notAvailableHere => 'Esta opção não está disponível aqui.';
 
   @override
-  String get dating_contactFilter => 'Contact details can\'t go on your profile. You can swap them in a chat when you\'re both ready.';
+  String get dating_contactFilter => 'Dados de contato não podem ir no seu perfil. Vocês podem trocá-los em uma conversa quando os dois estiverem prontos.';
 
   @override
-  String get dating_kindnessFilter => 'Please rephrase this so it\'s kind to everyone.';
+  String get dating_kindnessFilter => 'Reescreva isto de um jeito que seja gentil com todo mundo.';
 
   @override
-  String get dating_countryChangeLimited => 'You can change your Dating country once every 30 days.';
+  String get dating_countryChangeLimited => 'Você pode mudar seu país em Encontros uma vez a cada 30 dias.';
 
   @override
-  String get dating_howTitle => 'How Dating works';
+  String get dating_howTitle => 'Como Encontros funciona';
 
   @override
-  String get dating_how1 => 'Up to 3 introductions a day, at a time you choose.';
+  String get dating_how1 => 'Até 3 apresentações por dia, em um horário que você escolhe.';
 
   @override
-  String get dating_how2 => 'Saying \'Interested\' is private. You only match when you\'re both interested.';
+  String get dating_how2 => 'Dizer \'Tenho interesse\' é privado. Vocês só dão match quando os dois têm interesse.';
 
   @override
-  String get dating_how3 => 'Dating chats are separate from the rest of Attune. Phone numbers stay hidden until you both choose to swap.';
+  String get dating_how3 => 'As conversas de Encontros ficam separadas do resto do Attune. Os números de telefone ficam ocultos até os dois escolherem trocar.';
 
   @override
-  String get dating_how4 => 'Before your first introduction, a short video selfie checks your age and that your photos are you. The video is deleted straight away.';
+  String get dating_how4 => 'Antes da sua primeira apresentação, uma selfie em vídeo curta confere sua idade e se as fotos são suas. O vídeo é apagado logo em seguida.';
 
   @override
-  String get dating_how5 => 'You\'ll add at least 2 photos and answer 2 short questions.';
+  String get dating_how5 => 'Você vai adicionar pelo menos 2 fotos e responder a 2 perguntas curtas.';
 
   @override
   String dating_how6(String date) {
-    return 'Your first introductions can arrive from $date.';
+    return 'Suas primeiras apresentações podem chegar a partir de $date.';
   }
 
   @override
   String dating_how7(String countries) {
-    return 'Dating is open in $countries.';
+    return 'Encontros está disponível em $countries.';
   }
 
   @override
-  String get dating_how8 => 'Setting up uses about 15 MB of data, mostly for the video check.';
+  String get dating_how8 => 'A configuração usa cerca de 15 MB de dados, principalmente na verificação por vídeo.';
 
   @override
-  String get dating_setUpLater => 'Set up later';
+  String get dating_setUpLater => 'Configurar depois';
 
   @override
-  String get dating_justMeDone => 'You\'re on \'Just for me\'.';
+  String get dating_justMeDone => 'Você está em \'Só para mim\'.';
 
   @override
-  String get dating_undo => 'Undo';
+  String get dating_undo => 'Desfazer';
 
   @override
-  String get dating_lookingTitle => 'What are you looking for?';
+  String get dating_lookingTitle => 'O que você procura?';
 
   @override
-  String get dating_intentMarriage => 'Marriage';
+  String get dating_intentMarriage => 'Casamento';
 
   @override
-  String get dating_intentCommitted => 'A committed relationship';
+  String get dating_intentCommitted => 'Um relacionamento sério';
 
   @override
-  String get dating_intentCompanionship => 'Companionship, at my own pace';
+  String get dating_intentCompanionship => 'Companhia, no meu ritmo';
 
   @override
-  String get dating_intentNotSure => 'Not sure yet';
+  String get dating_intentNotSure => 'Ainda não sei';
 
   @override
-  String get dating_timelineQ => 'When would you like to marry?';
+  String get dating_timelineQ => 'Quando você gostaria de se casar?';
 
   @override
-  String get dating_timelineSoon => 'In the next year or two';
+  String get dating_timelineSoon => 'Em um ou dois anos';
 
   @override
-  String get dating_timelineFew => 'In a few years';
+  String get dating_timelineFew => 'Em alguns anos';
 
   @override
-  String get dating_timelineNone => 'No set time';
+  String get dating_timelineNone => 'Sem prazo definido';
 
   @override
-  String get dating_timelineShow => 'Show this on my profile';
+  String get dating_timelineShow => 'Mostrar isto no meu perfil';
 
   @override
-  String get dating_attestation => 'I\'m not married in any form (customary, religious or civil), I\'m not separated from a spouse, and I\'m not in a relationship.';
+  String get dating_attestation => 'Não sou casado(a) de nenhuma forma (tradicional, religiosa ou civil), não estou separado(a) de um cônjuge e não estou em um relacionamento.';
 
   @override
-  String get dating_attestationHelper => 'Dating on Attune is for people who are free to start a relationship.';
+  String get dating_attestationHelper => 'Encontros no Attune é para pessoas livres para começar um relacionamento.';
 
   @override
-  String get dating_attestationError => 'Please confirm you\'re free to start a relationship.';
+  String get dating_attestationError => 'Confirme que você está livre para começar um relacionamento.';
 
   @override
-  String get dating_separatedLink => 'I\'m separated but not divorced';
+  String get dating_separatedLink => 'Estou separado(a), mas não divorciado(a)';
 
   @override
-  String get dating_separatedSheet => 'Dating isn\'t open to you yet. Once your divorce is final, you\'re welcome here. Attune just for me is open to you now.';
+  String get dating_separatedSheet => 'Encontros ainda não está aberto para você. Quando o seu divórcio for concluído, você será bem-vindo aqui. O Attune só para mim está aberto para você agora.';
 
   @override
-  String get dating_marriedBefore => 'Married before? (optional)';
+  String get dating_marriedBefore => 'Já foi casado(a)? (opcional)';
 
   @override
-  String get dating_maritalNever => 'Never';
+  String get dating_maritalNever => 'Nunca';
 
   @override
-  String get dating_maritalDivorced => 'Divorced';
+  String get dating_maritalDivorced => 'Divorciado(a)';
 
   @override
-  String get dating_maritalWidowed => 'Widowed';
+  String get dating_maritalWidowed => 'Viúvo(a)';
 
   @override
-  String get dating_maritalShow => 'Show on my profile';
+  String get dating_maritalShow => 'Mostrar no meu perfil';
 
   @override
-  String get dating_whereTitle => 'Where are you?';
+  String get dating_whereTitle => 'Onde você está?';
 
   @override
-  String get dating_countryLabel => 'Country';
+  String get dating_countryLabel => 'País';
 
   @override
-  String get dating_regionLabel => 'Region';
+  String get dating_regionLabel => 'Região';
 
   @override
-  String get dating_countryNotListed => 'My country isn\'t listed';
+  String get dating_countryNotListed => 'Meu país não está na lista';
 
   @override
   String dating_regionClosed(String regions) {
-    return 'Dating is open in $regions for now. We\'re opening other regions as soon as we can look after them well.';
+    return 'Por enquanto, Encontros está disponível em $regions. Vamos abrir outras regiões assim que pudermos cuidar bem delas.';
   }
 
   @override
   String dating_sideLabel(String region) {
-    return 'Which side of $region? (optional)';
+    return 'Que lado de $region? (opcional)';
   }
 
   @override
-  String get dating_sideEither => 'Either side';
+  String get dating_sideEither => 'Qualquer lado';
 
   @override
-  String get dating_scopeQ => 'How far would you like to meet people?';
+  String get dating_scopeQ => 'Até onde você gostaria de conhecer pessoas?';
 
   @override
-  String get dating_scopeSide => 'My side';
+  String get dating_scopeSide => 'Meu lado';
 
   @override
-  String get dating_scopeRegion => 'My region';
+  String get dating_scopeRegion => 'Minha região';
 
   @override
   String dating_scopeCountry(String country) {
-    return 'Anywhere in $country';
+    return 'Qualquer lugar em $country';
   }
 
   @override
-  String get dating_abroadRow => 'Also open to people in other countries';
+  String get dating_abroadRow => 'Também aberto a pessoas de outros países';
 
   @override
-  String get dating_abroadDisabled => 'Available once you\'re verified and your account is 14 days old.';
+  String get dating_abroadDisabled => 'Disponível quando você estiver verificado e sua conta tiver 14 dias.';
 
   @override
-  String get dating_whereHelper => 'We never use your exact location. Others see your region only.';
+  String get dating_whereHelper => 'Nunca usamos sua localização exata. As outras pessoas veem só a sua região.';
 
   @override
-  String get dating_search => 'Search';
+  String get dating_search => 'Buscar';
 
   @override
-  String get dating_choose => 'Choose';
+  String get dating_choose => 'Escolher';
 
   @override
-  String get dating_privacyTitle => 'Your answers stay private';
+  String get dating_privacyTitle => 'Suas respostas ficam privadas';
 
   @override
-  String get dating_privacyWhyHead => 'Why we ask';
+  String get dating_privacyWhyHead => 'Por que perguntamos';
 
   @override
-  String get dating_privacyWhoHead => 'Who sees what';
+  String get dating_privacyWhoHead => 'Quem vê o quê';
 
   @override
-  String get dating_privacyNeverHead => 'What we never do';
+  String get dating_privacyNeverHead => 'O que nunca fazemos';
 
   @override
-  String get dating_privacyProtectedHead => 'How it\'s protected';
+  String get dating_privacyProtectedHead => 'Como é protegido';
 
   @override
-  String get dating_privacyLeavingHead => 'Leaving';
+  String get dating_privacyLeavingHead => 'Sair';
 
   @override
-  String get dating_privacyWhy => 'The next questions are about you and who you\'d like to meet. We use your answers only to introduce you to people who\'d like to meet you too.';
+  String get dating_privacyWhy => 'As próximas perguntas são sobre você e sobre quem você gostaria de conhecer. Usamos suas respostas apenas para apresentar você a pessoas que também gostariam de conhecer você.';
 
   @override
-  String get dating_privacyWho => 'Nobody ever sees who you\'d like to meet. Your gender, faith and marriage history appear on your profile only if you choose. We never collect your exact location.';
+  String get dating_privacyWho => 'Ninguém nunca vê quem você gostaria de conhecer. Seu gênero, sua fé e seu histórico de casamento aparecem no seu perfil só se você escolher. Nunca coletamos sua localização exata.';
 
   @override
-  String get dating_privacyNever => 'Nothing from your journal, quizzes or Healing is used to introduce you. Your answers are never used for ads, never sold, and never read by AI.';
+  String get dating_privacyNever => 'Nada do seu diário, dos seus quizzes ou da Cura é usado para apresentar você a alguém. Suas respostas nunca são usadas para anúncios, nunca são vendidas e nunca são lidas por IA.';
 
   @override
-  String get dating_privacyProtected => 'These answers are stored encrypted. The people who review reports can\'t see them.';
+  String get dating_privacyProtected => 'Estas respostas são guardadas com criptografia. As pessoas que analisam denúncias não conseguem vê-las.';
 
   @override
-  String get dating_privacyLeaving => 'You can leave Dating at any time, and these answers are deleted.';
+  String get dating_privacyLeaving => 'Você pode sair de Encontros quando quiser, e estas respostas são apagadas.';
 
   @override
-  String get dating_privacyConsent => 'I agree that Attune can use my answers about my gender and who I\'d like to meet to introduce me.';
+  String get dating_privacyConsent => 'Concordo que o Attune pode usar minhas respostas sobre meu gênero e sobre quem eu gostaria de conhecer para me apresentar a pessoas.';
 
   @override
-  String get dating_datingTerms => 'Dating terms';
+  String get dating_datingTerms => 'Termos de Encontros';
 
   @override
-  String get dating_privacyNotice => 'Privacy notice';
+  String get dating_privacyNotice => 'Aviso de privacidade';
 
   @override
-  String get dating_agreeContinue => 'Agree and continue';
+  String get dating_agreeContinue => 'Concordar e continuar';
 
   @override
-  String get dating_youTitle => 'Which best describes you?';
+  String get dating_youTitle => 'O que melhor descreve você?';
 
   @override
-  String get dating_identityWoman => 'Woman';
+  String get dating_identityWoman => 'Mulher';
 
   @override
-  String get dating_identityMan => 'Man';
+  String get dating_identityMan => 'Homem';
 
   @override
-  String get dating_identityNonBinary => 'Non-binary';
+  String get dating_identityNonBinary => 'Não binário';
 
   @override
-  String get dating_moreSpecific => 'Add something more specific';
+  String get dating_moreSpecific => 'Adicione algo mais específico';
 
   @override
-  String get dating_specificTransWoman => 'Trans woman';
+  String get dating_specificTransWoman => 'Mulher trans';
 
   @override
-  String get dating_specificTransMan => 'Trans man';
+  String get dating_specificTransMan => 'Homem trans';
 
   @override
-  String get dating_specificGenderfluid => 'Genderfluid';
+  String get dating_specificGenderfluid => 'Gênero fluido';
 
   @override
   String get dating_specificGenderqueer => 'Genderqueer';
 
   @override
-  String get dating_specificAgender => 'Agender';
+  String get dating_specificAgender => 'Agênero';
 
   @override
-  String get dating_specificIntersex => 'Intersex';
+  String get dating_specificIntersex => 'Intersexo';
 
   @override
-  String get dating_specificOwnWords => 'In my own words';
+  String get dating_specificOwnWords => 'Com minhas palavras';
 
   @override
-  String get dating_specificInvalid => 'Use letters, spaces and hyphens only, up to 30.';
+  String get dating_specificInvalid => 'Use apenas letras, espaços e hifens, até 30.';
 
   @override
-  String get dating_nbPoolsQ => 'Should we also introduce you to people looking for:';
+  String get dating_nbPoolsQ => 'Devemos também apresentar você a pessoas que procuram:';
 
   @override
-  String get dating_poolWomen => 'Women';
+  String get dating_poolWomen => 'Mulheres';
 
   @override
-  String get dating_poolMen => 'Men';
+  String get dating_poolMen => 'Homens';
 
   @override
-  String get dating_nbPoolsHelper => 'People open to everyone can always be introduced to you.';
+  String get dating_nbPoolsHelper => 'Pessoas abertas a todo mundo sempre podem ser apresentadas a você.';
 
   @override
-  String get dating_pronouns => 'Pronouns (optional)';
+  String get dating_pronouns => 'Pronomes (opcional)';
 
   @override
-  String get dating_genderShow => 'Show my gender on my profile';
+  String get dating_genderShow => 'Mostrar meu gênero no meu perfil';
 
   @override
-  String get dating_youHelper => 'We use this only to introduce you to people who want to meet someone like you.';
+  String get dating_youHelper => 'Usamos isto apenas para apresentar você a pessoas que querem conhecer alguém como você.';
 
   @override
   String dating_offCountryLine(String country) {
-    return 'In $country, Dating introduces men and women to each other for now. If neither of these fits you, Dating can\'t introduce you safely here yet.';
+    return 'Em $country, por enquanto, Encontros apresenta homens e mulheres entre si. Se nenhuma destas opções serve para você, Encontros ainda não pode apresentar você com segurança aqui.';
   }
 
   @override
-  String get dating_supportForYou => 'Support for you';
+  String get dating_supportForYou => 'Apoio para você';
 
   @override
-  String get dating_meetTitle => 'Who would you like to meet?';
+  String get dating_meetTitle => 'Quem você gostaria de conhecer?';
 
   @override
-  String get dating_seekMen => 'Men';
+  String get dating_seekMen => 'Homens';
 
   @override
-  String get dating_seekWomen => 'Women';
+  String get dating_seekWomen => 'Mulheres';
 
   @override
-  String get dating_seekEveryone => 'Everyone';
+  String get dating_seekEveryone => 'Todo mundo';
 
   @override
-  String get dating_meetPrivate => 'Only you can see this. It\'s never on your profile.';
+  String get dating_meetPrivate => 'Só você vê isto. Nunca fica no seu perfil.';
 
   @override
-  String get dating_offMeetMen => 'You\'ll be introduced to men.';
+  String get dating_offMeetMen => 'Você será apresentado a homens.';
 
   @override
-  String get dating_offMeetWomen => 'You\'ll be introduced to women.';
+  String get dating_offMeetWomen => 'Você será apresentado a mulheres.';
 
   @override
   String dating_offMeetLine(String country) {
-    return 'In $country, Attune introduces men and women to each other for now.';
+    return 'Em $country, por enquanto, o Attune apresenta homens e mulheres entre si.';
   }
 
   @override
   String dating_ages(int min, int max) {
-    return 'Ages $min to $max';
+    return 'Idades de $min a $max';
   }
 
   @override
   String dating_agesYoungest(int age) {
-    return 'Youngest $age';
+    return 'Mais novo: $age';
   }
 
   @override
   String dating_agesOldest(int age) {
-    return 'Oldest $age';
+    return 'Mais velho: $age';
   }
 
   @override
-  String get dating_noteTitle => 'Before you save this';
+  String get dating_noteTitle => 'Antes de salvar isto';
 
   @override
   String dating_notePhone(String country) {
-    return 'Your phone number is from $country, where relationships between people of the same gender can carry legal risk, and people have been targeted through dating apps, including by people they know.';
+    return 'Seu número de telefone é de $country, onde relacionamentos entre pessoas do mesmo gênero podem trazer risco legal, e pessoas já foram alvo por meio de apps de encontros, inclusive de gente que elas conhecem.';
   }
 
   @override
-  String get dating_noteThen => 'Attune never shows who you\'d like to meet, never shows distance, and keeps Dating out of your notifications. You can also set a PIN, use a plain app icon, and leave Dating at any time to delete these answers.';
+  String get dating_noteThen => 'O Attune nunca mostra quem você gostaria de conhecer, nunca mostra a distância e mantém Encontros fora das suas notificações. Você também pode definir um PIN, usar um ícone de app discreto e sair de Encontros a qualquer momento para apagar estas respostas.';
 
   @override
-  String get dating_noteSave => 'Save';
+  String get dating_noteSave => 'Salvar';
 
   @override
-  String get dating_noteSetPin => 'Set a PIN first';
+  String get dating_noteSetPin => 'Defina um PIN primeiro';
 
   @override
-  String get dating_noteBack => 'Go back';
+  String get dating_noteBack => 'Voltar';
 
   @override
-  String get dating_childrenTitle => 'Children';
+  String get dating_childrenTitle => 'Filhos';
 
   @override
-  String get dating_childrenHaveQ => 'Do you have children?';
+  String get dating_childrenHaveQ => 'Você tem filhos?';
 
   @override
-  String get dating_yes => 'Yes';
+  String get dating_yes => 'Sim';
 
   @override
-  String get dating_no => 'No';
+  String get dating_no => 'Não';
 
   @override
-  String get dating_childrenWantQ => 'Do you want children (or more children)?';
+  String get dating_childrenWantQ => 'Você quer ter filhos (ou mais filhos)?';
 
   @override
-  String get dating_openToIt => 'Open to it';
+  String get dating_openToIt => 'Aberto a isso';
 
   @override
-  String get dating_childrenMustMatch => 'Only introduce me to people whose answer fits mine';
+  String get dating_childrenMustMatch => 'Só me apresente a pessoas cuja resposta combine com a minha';
 
   @override
-  String get dating_childrenExcludeParents => 'I\'d rather not meet people who have children';
+  String get dating_childrenExcludeParents => 'Prefiro não conhecer pessoas que têm filhos';
 
   @override
-  String get dating_childrenHelper => 'We never ask for your children\'s names or ages, and photos with children can\'t be used.';
+  String get dating_childrenHelper => 'Nunca pedimos o nome nem a idade dos seus filhos, e fotos com crianças não podem ser usadas.';
 
   @override
-  String get dating_faithTitle => 'Faith';
+  String get dating_faithTitle => 'Fé';
 
   @override
-  String get dating_optional => 'Optional';
+  String get dating_optional => 'Opcional';
 
   @override
-  String get dating_denomination => 'Denomination (optional)';
+  String get dating_denomination => 'Denominação (opcional)';
 
   @override
-  String get dating_importanceQ => 'How much does sharing a faith matter to you?';
+  String get dating_importanceQ => 'Quanto importa para você compartilhar a mesma fé?';
 
   @override
-  String get dating_importanceNo => 'It doesn\'t matter';
+  String get dating_importanceNo => 'Não importa';
 
   @override
-  String get dating_importanceNice => 'Nice if we share';
+  String get dating_importanceNice => 'Seria bom compartilharmos';
 
   @override
-  String get dating_importanceMust => 'We must share it';
+  String get dating_importanceMust => 'Precisamos compartilhar';
 
   @override
-  String get dating_faithShow => 'Show my faith on my profile';
+  String get dating_faithShow => 'Mostrar minha fé no meu perfil';
 
   @override
-  String get dating_faithConsent => 'Faith is sensitive information. I agree that Attune can use it to introduce me.';
+  String get dating_faithConsent => 'A fé é uma informação sensível. Concordo que o Attune pode usá-la para me apresentar a pessoas.';
 
   @override
-  String get dating_faithConsentError => 'Please agree, or choose Skip.';
+  String get dating_faithConsentError => 'Concorde ou escolha Pular.';
 
   @override
-  String get dating_agesYoungestLabel => 'Youngest';
+  String get dating_agesYoungestLabel => 'Mais novo';
 
   @override
-  String get dating_agesOldestLabel => 'Oldest';
+  String get dating_agesOldestLabel => 'Mais velho';
 
   @override
-  String get dating_photosTitle => 'Add your photos';
+  String get dating_photosTitle => 'Adicione suas fotos';
 
   @override
-  String get dating_photosBody => 'Add 2 to 6 photos. Clear, recent photos of just you work best.';
+  String get dating_photosBody => 'Adicione de 2 a 6 fotos. Fotos nítidas e recentes, só de você, funcionam melhor.';
 
   @override
-  String get dating_photoAdd => 'Add photo';
+  String get dating_photoAdd => 'Adicionar foto';
 
   @override
   String dating_photoPreparing(int n) {
-    return 'Preparing photo $n…';
+    return 'Preparando a foto $n…';
   }
 
   @override
   String dating_photoUploading(int n) {
-    return 'Uploading photo $n…';
+    return 'Enviando a foto $n…';
   }
 
   @override
-  String get dating_photoChecking => 'Checking…';
+  String get dating_photoChecking => 'Verificando…';
 
   @override
-  String get dating_photoReady => 'Ready';
+  String get dating_photoReady => 'Pronta';
 
   @override
-  String get dating_photoReview => 'Needs a person to check it. That usually takes less than a day.';
+  String get dating_photoReview => 'Precisa ser conferida por uma pessoa. Isso costuma levar menos de um dia.';
 
   @override
   String dating_photoFaceUnclear(int n) {
-    return 'Photo $n: we couldn\'t see your face clearly.';
+    return 'Foto $n: não conseguimos ver seu rosto com clareza.';
   }
 
   @override
   String dating_photoTooSmall(int n) {
-    return 'Photo $n is too small.';
+    return 'A foto $n é pequena demais.';
   }
 
   @override
   String dating_photoChild(int n) {
-    return 'Photo $n: photos with children can\'t be used on Dating. Crop to just you?';
+    return 'Foto $n: fotos com crianças não podem ser usadas em Encontros. Cortar para ficar só você?';
   }
 
   @override
-  String get dating_photoCrop => 'Crop';
+  String get dating_photoCrop => 'Cortar';
 
   @override
   String dating_photoCantUse(int n) {
-    return 'Photo $n can\'t be used.';
+    return 'A foto $n não pode ser usada.';
   }
 
   @override
   String dating_photoFailed(int n) {
-    return 'Photo $n didn\'t upload. Try again.';
+    return 'A foto $n não foi enviada. Tente de novo.';
   }
 
   @override
   String dating_photoSlot(int n, String state) {
-    return 'Photo $n of 6, $state';
+    return 'Foto $n de 6, $state';
   }
 
   @override
-  String get dating_photoMoveEarlier => 'Move earlier';
+  String get dating_photoMoveEarlier => 'Mover para antes';
 
   @override
-  String get dating_photoMoveLater => 'Move later';
+  String get dating_photoMoveLater => 'Mover para depois';
 
   @override
-  String get dating_photoRemove => 'Remove';
+  String get dating_photoRemove => 'Remover';
 
   @override
-  String get dating_photoReplace => 'Replace';
+  String get dating_photoReplace => 'Substituir';
 
   @override
-  String get dating_photoCaption => 'Add a caption (only you see it)';
+  String get dating_photoCaption => 'Adicionar uma legenda (só você vê)';
 
   @override
-  String get dating_photoCaptionLabel => 'Caption';
+  String get dating_photoCaptionLabel => 'Legenda';
 
   @override
-  String get dating_photoSave => 'Save';
+  String get dating_photoSave => 'Salvar';
 
   @override
-  String get dating_photosAfterMutual => 'Show my photos only after we\'re both interested';
+  String get dating_photosAfterMutual => 'Mostrar minhas fotos só depois que os dois tiverem interesse';
 
   @override
   String dating_photosAfterMutualFrom(String date) {
-    return 'Available from $date. New accounts show their photos for the first 30 days, which helps stop fake profiles.';
+    return 'Disponível a partir de $date. Contas novas mostram as fotos nos primeiros 30 dias, o que ajuda a impedir perfis falsos.';
   }
 
   @override
-  String get dating_photosData => 'Each photo uses about 300 KB.';
+  String get dating_photosData => 'Cada foto usa cerca de 300 KB.';
 
   @override
-  String get dating_photosOffline => 'You\'re offline. Add photos when you\'re connected.';
+  String get dating_photosOffline => 'Você está offline. Adicione as fotos quando estiver conectado.';
 
   @override
-  String get dating_promptsTitle => 'A little about you';
+  String get dating_promptsTitle => 'Um pouco sobre você';
 
   @override
-  String get dating_promptsBody => 'Answer 2 of these. Short is fine.';
+  String get dating_promptsBody => 'Responda a 2 destas. Respostas curtas servem.';
 
   @override
-  String get dating_prompt_perfect_sunday => 'A perfect Sunday for me looks like…';
+  String get dating_prompt_perfect_sunday => 'Um domingo perfeito para mim é…';
 
   @override
-  String get dating_prompt_feel_at_home => 'I feel most at home when…';
+  String get dating_prompt_feel_at_home => 'Eu me sinto mais em casa quando…';
 
   @override
-  String get dating_prompt_friends_say => 'My friends would say I\'m…';
+  String get dating_prompt_friends_say => 'Meus amigos diriam que eu sou…';
 
   @override
-  String get dating_prompt_looking_for => 'I\'m looking for someone who…';
+  String get dating_prompt_looking_for => 'Estou procurando alguém que…';
 
   @override
-  String get dating_prompt_small_thing => 'A small thing that makes my day…';
+  String get dating_prompt_small_thing => 'Uma coisinha que alegra o meu dia…';
 
   @override
-  String get dating_prompt_win_me_over => 'The way to win me over is…';
+  String get dating_prompt_win_me_over => 'O jeito de me conquistar é…';
 
   @override
-  String get dating_prompt_learning_to => 'I\'m learning to…';
+  String get dating_prompt_learning_to => 'Estou aprendendo a…';
 
   @override
-  String get dating_prompt_family_describe => 'My family would describe me as…';
+  String get dating_prompt_family_describe => 'Minha família me descreveria como…';
 
   @override
-  String get dating_prompt_place_love => 'A kind of place I love spending time…';
+  String get dating_prompt_place_love => 'Um tipo de lugar onde adoro passar o tempo…';
 
   @override
-  String get dating_prompt_ask_me_about => 'Ask me about…';
+  String get dating_prompt_ask_me_about => 'Pergunte-me sobre…';
 
   @override
-  String get dating_promptTooShort => 'At least 10 characters.';
+  String get dating_promptTooShort => 'Pelo menos 10 caracteres.';
 
   @override
   String dating_photoPickFailed(int n) {
-    return 'Photo $n: your photos couldn\'t be opened. Check that Attune can use them in Settings, then try again.';
+    return 'Foto $n: não foi possível abrir suas fotos. Confira em Configurações se o Attune pode usá-las e tente de novo.';
   }
 
   @override
   String dating_photoCropFailed(int n) {
-    return 'Photo $n couldn\'t be cropped. Try again.';
+    return 'Não foi possível cortar a foto $n. Tente de novo.';
   }
 
   @override
-  String get dating_textInvisible => 'Some emoji and symbols can\'t be used here. Try taking them out.';
+  String get dating_textInvisible => 'Alguns emojis e símbolos não podem ser usados aqui. Tente tirá-los.';
 
   @override
-  String get dating_promptNeedsWords => 'Add a few words, not just emoji or symbols.';
+  String get dating_promptNeedsWords => 'Adicione algumas palavras, não só emojis ou símbolos.';
 
   @override
-  String get dating_verifyTitle => 'Verify it\'s you';
+  String get dating_verifyTitle => 'Verifique que é você';
 
   @override
-  String get dating_verifyBody => 'A short video selfie checks that you\'re a real person, that your photos are you, and that you\'re over 18. The video is deleted at once. We keep only whether it passed.';
+  String get dating_verifyBody => 'Uma selfie em vídeo curta confirma que você é uma pessoa de verdade, que as fotos são suas e que você tem mais de 18 anos. O vídeo é apagado na hora. Guardamos apenas se a verificação passou.';
 
   @override
-  String get dating_previewTitle => 'This is what others see';
+  String get dating_previewTitle => 'É isto que as outras pessoas veem';
 
   @override
-  String get dating_previewNever => 'Never shown: who you\'d like to meet, your exact location, your date of birth.';
+  String get dating_previewNever => 'Nunca mostramos: quem você gostaria de conhecer, sua localização exata, sua data de nascimento.';
 
   @override
-  String get dating_previewUnavailable => 'Your preview can\'t be shown right now.';
+  String get dating_previewUnavailable => 'Não é possível mostrar sua prévia agora.';
 
   @override
-  String get dating_tryAgain => 'Try again';
+  String get dating_tryAgain => 'Tentar de novo';
 
   @override
-  String get dating_nameLabel => 'First name';
+  String get dating_nameLabel => 'Primeiro nome';
 
   @override
-  String get dating_nameHelper => 'Use your first name or what friends call you.';
+  String get dating_nameHelper => 'Use seu primeiro nome ou como os amigos chamam você.';
 
   @override
-  String get dating_nameInvalid => 'Use 1 to 30 characters.';
+  String get dating_nameInvalid => 'Use de 1 a 30 caracteres.';
 
   @override
-  String get dating_save => 'Save';
+  String get dating_save => 'Salvar';
 
   @override
-  String get dating_editName => 'Edit first name';
+  String get dating_editName => 'Editar primeiro nome';
 
   @override
-  String get dating_editLooking => 'Edit what you\'re looking for';
+  String get dating_editLooking => 'Editar o que você procura';
 
   @override
-  String get dating_editWhere => 'Edit where you are';
+  String get dating_editWhere => 'Editar onde você está';
 
   @override
-  String get dating_editPrompts => 'Edit your answers';
+  String get dating_editPrompts => 'Editar suas respostas';
 
   @override
-  String get dating_editChildren => 'Edit children';
+  String get dating_editChildren => 'Editar filhos';
 
   @override
-  String get dating_editAbout => 'Edit what you show about yourself';
+  String get dating_editAbout => 'Editar o que você mostra sobre si';
 
   @override
-  String get dating_editPhotos => 'Edit photos';
+  String get dating_editPhotos => 'Editar fotos';
 
   @override
-  String get dating_pushDigest => 'Tell me about new introductions and matches, at most once a day.';
+  String get dating_pushDigest => 'Avise-me sobre novas apresentações e matches, no máximo uma vez por dia.';
 
   @override
-  String get dating_pushTurnOn => 'Turn on';
+  String get dating_pushTurnOn => 'Ativar';
 
   @override
-  String get dating_pushDigestOn => 'We\'ll tell you about new introductions and matches, at most once a day.';
+  String get dating_pushDigestOn => 'Vamos avisar você sobre novas apresentações e matches, no máximo uma vez por dia.';
 
   @override
-  String get dating_pushMessages => 'Tell me when someone messages me';
+  String get dating_pushMessages => 'Avise-me quando alguém me enviar uma mensagem';
 
   @override
   String dating_cardHeading(String name, int age) {
@@ -4434,788 +4422,788 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get dating_cardMarriage => 'Looking for marriage';
+  String get dating_cardMarriage => 'Procurando casamento';
 
   @override
-  String get dating_cardMarriageSoon => 'Looking for marriage, in the next year or two';
+  String get dating_cardMarriageSoon => 'Procurando casamento, em um ou dois anos';
 
   @override
-  String get dating_cardMarriageFew => 'Looking for marriage, in a few years';
+  String get dating_cardMarriageFew => 'Procurando casamento, em alguns anos';
 
   @override
-  String get dating_cardMarriageNone => 'Looking for marriage, with no set time';
+  String get dating_cardMarriageNone => 'Procurando casamento, sem prazo definido';
 
   @override
-  String get dating_cardCommitted => 'Looking for a committed relationship';
+  String get dating_cardCommitted => 'Procurando um relacionamento sério';
 
   @override
-  String get dating_cardCompanionship => 'Looking for companionship, at a comfortable pace';
+  String get dating_cardCompanionship => 'Procurando companhia, em um ritmo confortável';
 
   @override
-  String get dating_cardNotSure => 'Not sure yet';
+  String get dating_cardNotSure => 'Ainda não sabe';
 
   @override
-  String get dating_cardHasChildren => 'Has children';
+  String get dating_cardHasChildren => 'Tem filhos';
 
   @override
-  String get dating_cardNoChildren => 'No children';
+  String get dating_cardNoChildren => 'Não tem filhos';
 
   @override
-  String get dating_cardWantsChildren => 'Wants children';
+  String get dating_cardWantsChildren => 'Quer ter filhos';
 
   @override
-  String get dating_cardNoWantChildren => 'Doesn\'t want children';
+  String get dating_cardNoWantChildren => 'Não quer ter filhos';
 
   @override
-  String get dating_cardOpenChildren => 'Open to children';
+  String get dating_cardOpenChildren => 'Aberto a ter filhos';
 
   @override
-  String get dating_cardPhotosLater => 'Photos appear after you\'re both interested.';
+  String get dating_cardPhotosLater => 'As fotos aparecem depois que os dois tiverem interesse.';
 
   @override
-  String get dating_cardShowPhotos => 'Show photos (about 1 MB)';
+  String get dating_cardShowPhotos => 'Mostrar fotos (cerca de 1 MB)';
 
   @override
   String dating_cardPhoto(int n, int count) {
-    return 'Photo $n of $count';
+    return 'Foto $n de $count';
   }
 
   @override
-  String get dating_readyTitle => 'You\'re all set';
+  String get dating_readyTitle => 'Tudo pronto';
 
   @override
   String dating_readyFirst(String date, String time) {
-    return 'Your first introductions arrive $date at $time.';
+    return 'Suas primeiras apresentações chegam $date às $time.';
   }
 
   @override
-  String get dating_readyChangeTime => 'Change time';
+  String get dating_readyChangeTime => 'Mudar horário';
 
   @override
-  String get dating_readyTimeTitle => 'Pick a time when you have a few quiet minutes.';
+  String get dating_readyTimeTitle => 'Escolha um horário em que você tenha alguns minutos de calma.';
 
   @override
-  String get dating_readyWhile => 'While you wait';
+  String get dating_readyWhile => 'Enquanto você espera';
 
   @override
-  String get dating_readyJournal => 'Write in your journal';
+  String get dating_readyJournal => 'Escreva no seu diário';
 
   @override
-  String get dating_readySharedQ => 'Does anyone else use this phone?';
+  String get dating_readySharedQ => 'Mais alguém usa este celular?';
 
   @override
-  String get dating_readyLock => 'Lock Dating with your PIN';
+  String get dating_readyLock => 'Bloqueie Encontros com seu PIN';
 
   @override
-  String get dating_readyEveryOpen => 'Ask for my PIN every time Attune opens';
+  String get dating_readyEveryOpen => 'Pedir meu PIN toda vez que o Attune abrir';
 
   @override
-  String get dating_done => 'Done';
+  String get dating_done => 'Pronto';
 
   @override
-  String get dating_readyGates => 'We still need to check it\'s you before introductions start.';
+  String get dating_readyGates => 'Ainda precisamos confirmar que é você antes de as apresentações começarem.';
 
   @override
-  String get dating_editFaith => 'Edit faith';
+  String get dating_editFaith => 'Editar fé';
 
   @override
-  String get dating_editMarital => 'Edit marital status';
+  String get dating_editMarital => 'Editar estado civil';
 
   @override
   String dating_cardPhotos(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count photos',
-      one: '1 photo',
+      other: '$count fotos',
+      one: '1 foto',
     );
     return '$_temp0';
   }
 
   @override
-  String get dating_settingsTime => 'Introduction time';
+  String get dating_settingsTime => 'Horário das apresentações';
 
   @override
-  String get dating_settingsWho => 'Who I\'d like to meet';
+  String get dating_settingsWho => 'Quem eu gostaria de conhecer';
 
   @override
-  String get dating_settingsAges => 'Ages';
+  String get dating_settingsAges => 'Idades';
 
   @override
   String dating_settingsAgesValue(int min, int max) {
-    return '$min to $max';
+    return '$min a $max';
   }
 
   @override
-  String get dating_settingsHowFar => 'How far';
+  String get dating_settingsHowFar => 'Até onde';
 
   @override
-  String get dating_settingsPhotosAfter => 'Photos after mutual interest';
+  String get dating_settingsPhotosAfter => 'Fotos depois do interesse mútuo';
 
   @override
-  String get dating_settingsDataSaver => 'Data saver';
+  String get dating_settingsDataSaver => 'Economia de dados';
 
   @override
-  String get dating_settingsDataSaverSub => 'Show photos only when I tap';
+  String get dating_settingsDataSaverSub => 'Mostrar fotos só quando eu tocar';
 
   @override
-  String get dating_settingsNotifications => 'Notifications';
+  String get dating_settingsNotifications => 'Notificações';
 
   @override
-  String get dating_settingsPause => 'Pause Dating';
+  String get dating_settingsPause => 'Pausar Encontros';
 
   @override
-  String get dating_pausedLine => 'Dating is paused. Nobody new sees you, and your conversations stay open.';
+  String get dating_pausedLine => 'Encontros está pausado. Ninguém novo vê você, e suas conversas continuam abertas.';
 
   @override
-  String get dating_settingsResume => 'Resume Dating';
+  String get dating_settingsResume => 'Retomar Encontros';
 
   @override
-  String get dating_settingsLeave => 'Leave Dating and delete my data';
+  String get dating_settingsLeave => 'Sair de Encontros e apagar meus dados';
 
   @override
-  String get dating_leaveTitle => 'Leave Dating?';
+  String get dating_leaveTitle => 'Sair de Encontros?';
 
   @override
-  String get dating_leaveNow => 'Deleted now: your Dating profile, photos, prompts, who you\'d like to meet, your gender and faith answers, your settings and your private notes.';
+  String get dating_leaveNow => 'Apagados agora: seu perfil de Encontros, suas fotos, suas respostas, quem você gostaria de conhecer, suas respostas sobre gênero e fé, suas configurações e suas notas privadas.';
 
   @override
-  String get dating_leave30 => 'Kept for 30 days, then deleted: your conversations, so either of you can still report a problem.';
+  String get dating_leave30 => 'Guardadas por 30 dias e depois apagadas: suas conversas, para que qualquer um de vocês ainda possa denunciar um problema.';
 
   @override
-  String get dating_leaveSafety => 'Kept for safety, for up to 2 years, only if your account is restricted or you\'ve blocked someone: a code made from your phone number, never the number itself.';
+  String get dating_leaveSafety => 'Guardado por segurança, por até 2 anos, só se sua conta estiver restrita ou se você tiver bloqueado alguém: um código feito a partir do seu número de telefone, nunca o número em si.';
 
   @override
-  String get dating_leaveRecord => 'Kept as a record: when you agreed to Dating\'s terms and when you left.';
+  String get dating_leaveRecord => 'Guardado como registro: quando você concordou com os termos de Encontros e quando saiu.';
 
   @override
-  String get dating_leaveKeepList => 'Keep my \'Never introduce me\' list in case I come back. It holds codes, not numbers.';
+  String get dating_leaveKeepList => 'Manter minha lista de \'Nunca me apresente\' caso eu volte. Ela guarda códigos, não números.';
 
   @override
-  String get dating_leaveConfirm => 'Leave and delete';
+  String get dating_leaveConfirm => 'Sair e apagar';
 
   @override
-  String get dating_leavePause => 'Pause instead';
+  String get dating_leavePause => 'Pausar em vez disso';
 
   @override
-  String get dating_leftDone => 'You\'ve left Dating. You can set it up again any time.';
+  String get dating_leftDone => 'Você saiu de Encontros. Você pode configurá-lo de novo quando quiser.';
 
   @override
-  String get dating_leftSuspended => 'You\'ve left Dating.';
+  String get dating_leftSuspended => 'Você saiu de Encontros.';
 
   @override
   String dating_photoRemoveQ(int n) {
-    return 'Remove photo $n?';
+    return 'Remover a foto $n?';
   }
 
   @override
-  String get dating_photoRemoveBody => 'It\'s deleted at once. A photo you add later is checked again before anyone sees it.';
+  String get dating_photoRemoveBody => 'Ela é apagada na hora. Uma foto que você adicionar depois é conferida de novo antes de alguém vê-la.';
 
   @override
-  String get dating_photoKeep => 'Keep it';
+  String get dating_photoKeep => 'Manter';
 
   @override
-  String get dating_verifyStatusLink => 'See where it is';
+  String get dating_verifyStatusLink => 'Ver em que pé está';
 
   @override
-  String get dating_sectionPausedVerification => 'Dating is paused until you verify it\'s you again.';
+  String get dating_sectionPausedVerification => 'Encontros está pausado até você verificar de novo que é você.';
 
   @override
-  String get dating_capturePromptCloser => 'Move the phone a little closer';
+  String get dating_capturePromptCloser => 'Aproxime um pouco o celular';
 
   @override
-  String get dating_capturePromptHold => 'Hold still';
+  String get dating_capturePromptHold => 'Fique parado';
 
   @override
-  String get dating_capturePromptDone => 'Done';
+  String get dating_capturePromptDone => 'Pronto';
 
   @override
-  String get dating_capturePracticeTitle => 'Practice check';
+  String get dating_capturePracticeTitle => 'Verificação de teste';
 
   @override
-  String get dating_capturePracticeBody => 'This is a practice check for testing. Nothing is recorded. Pick what the check should answer.';
+  String get dating_capturePracticeBody => 'Esta é uma verificação de teste. Nada é gravado. Escolha o que a verificação deve responder.';
 
   @override
-  String get dating_captureCancel => 'Cancel';
+  String get dating_captureCancel => 'Cancelar';
 
   @override
-  String get dating_verifyTip1 => 'Face a window or a lamp, not away from it.';
+  String get dating_verifyTip1 => 'Fique de frente para uma janela ou um abajur, não de costas para eles.';
 
   @override
-  String get dating_verifyTip2 => 'Take off sunglasses. Glasses are fine without glare.';
+  String get dating_verifyTip2 => 'Tire os óculos escuros. Óculos comuns servem, sem reflexo.';
 
   @override
-  String get dating_verifyTip3 => 'Hold the phone at eye level.';
+  String get dating_verifyTip3 => 'Segure o celular na altura dos olhos.';
 
   @override
-  String get dating_verifyLightWarning => 'This check flashes colours on your screen. If flashing lights affect you, choose \'Check another way\'.';
+  String get dating_verifyLightWarning => 'Esta verificação pisca cores na sua tela. Se luzes piscando afetam você, escolha \'Verificar de outro jeito\'.';
 
   @override
-  String get dating_verifyConsent => 'I agree that Attune and its verification partner can use my face to check my age and match my photos. Nothing is kept after the check.';
+  String get dating_verifyConsent => 'Concordo que o Attune e seu parceiro de verificação podem usar meu rosto para conferir minha idade e comparar minhas fotos. Nada é guardado depois da verificação.';
 
   @override
-  String get dating_verifyStart => 'Start video check';
+  String get dating_verifyStart => 'Iniciar verificação por vídeo';
 
   @override
-  String get dating_verifyAnotherWay => 'Check another way';
+  String get dating_verifyAnotherWay => 'Verificar de outro jeito';
 
   @override
-  String get dating_verifyAnotherBody => 'You can check with your ID. Or a person can look at two quick photos to check it\'s you (this doesn\'t confirm your age).';
+  String get dating_verifyAnotherBody => 'Você pode verificar com seu documento de identidade. Ou uma pessoa pode olhar duas fotos rápidas para confirmar que é você (isso não confirma sua idade).';
 
   @override
-  String get dating_verifyUseId => 'Check with my ID';
+  String get dating_verifyUseId => 'Verificar com meu documento';
 
   @override
-  String get dating_verifyAskPerson => 'Ask a person to review it';
+  String get dating_verifyAskPerson => 'Pedir que uma pessoa revise';
 
   @override
-  String get dating_verifyResume => 'Let\'s pick up where you left off.';
+  String get dating_verifyResume => 'Vamos continuar de onde você parou.';
 
   @override
-  String get dating_verifyVerified => 'You\'re verified.';
+  String get dating_verifyVerified => 'Você está verificado.';
 
   @override
-  String get dating_verifyRetry => 'That didn\'t work. Let\'s try again.';
+  String get dating_verifyRetry => 'Isso não funcionou. Vamos tentar de novo.';
 
   @override
-  String get dating_verifyStillNotWorking => 'Still not working? You can check another way.';
+  String get dating_verifyStillNotWorking => 'Ainda não está funcionando? Você pode verificar de outro jeito.';
 
   @override
-  String get dating_verifyUnder25 => 'We couldn\'t confirm your age from the video. That\'s common for people under 25. Let\'s check with your ID instead.';
+  String get dating_verifyUnder25 => 'Não conseguimos confirmar sua idade pelo vídeo. Isso é comum em pessoas com menos de 25 anos. Vamos verificar com seu documento de identidade.';
 
   @override
-  String get dating_verifyUncertain => 'The video couldn\'t confirm your age this time. Let\'s check with your ID instead.';
+  String get dating_verifyUncertain => 'Desta vez, o vídeo não conseguiu confirmar sua idade. Vamos verificar com seu documento de identidade.';
 
   @override
   String dating_verifyPhotoMismatch(int n) {
-    return 'Photo $n doesn\'t look like the video. Change that photo, or ask a person to review it.';
+    return 'A foto $n não parece com o vídeo. Troque essa foto ou peça que uma pessoa revise.';
   }
 
   @override
-  String get dating_verifyChangePhoto => 'Change that photo';
+  String get dating_verifyChangePhoto => 'Trocar essa foto';
 
   @override
-  String get dating_verifyWhichId => 'Which ID do you have?';
+  String get dating_verifyWhichId => 'Qual documento de identidade você tem?';
 
   @override
-  String get dating_verifyIdThanks => 'Thanks. Most checks finish in a few minutes. Some need a person, which takes up to 24 hours.';
+  String get dating_verifyIdThanks => 'Obrigado. A maioria das verificações termina em alguns minutos. Algumas precisam de uma pessoa, o que leva até 24 horas.';
 
   @override
-  String get dating_verifyCheckAgain => 'Check again';
+  String get dating_verifyCheckAgain => 'Verificar de novo';
 
   @override
-  String get dating_verifyDobMismatch => 'The date of birth on your ID doesn\'t match the one you gave us. A person will check this within 24 hours.';
+  String get dating_verifyDobMismatch => 'A data de nascimento do seu documento não é a mesma que você nos informou. Uma pessoa vai conferir isso em até 24 horas.';
 
   @override
-  String get dating_verifyAgeNotConfirmed => 'We couldn\'t confirm your age, so Dating isn\'t available on this account. If you think this is wrong, contact support.';
+  String get dating_verifyAgeNotConfirmed => 'Não conseguimos confirmar sua idade, então Encontros não está disponível nesta conta. Se acha que isso está errado, fale com o suporte.';
 
   @override
-  String get dating_verifyFarBelow => 'We need to check a few things on your account. Contact support if you have questions.';
+  String get dating_verifyFarBelow => 'Precisamos verificar algumas coisas na sua conta. Fale com o suporte se tiver dúvidas.';
 
   @override
-  String get dating_verifyWaiting => 'A person is checking. This usually takes less than a day. We\'ll show the result here.';
+  String get dating_verifyWaiting => 'Uma pessoa está verificando. Isso costuma levar menos de um dia. Vamos mostrar o resultado aqui.';
 
   @override
-  String get dating_verifyNetwork => 'That didn\'t go through. Try again.';
+  String get dating_verifyNetwork => 'Isso não foi concluído. Tente de novo.';
 
   @override
-  String get dating_verifyTryAgain => 'Try again';
+  String get dating_verifyTryAgain => 'Tentar de novo';
 
   @override
-  String get dating_verifyUnavailable => 'Checking isn\'t available right now. Try again later.';
+  String get dating_verifyUnavailable => 'A verificação não está disponível agora. Tente de novo mais tarde.';
 
   @override
-  String get dating_verifyPhotosFirst => 'Add two photos first, then check it\'s you.';
+  String get dating_verifyPhotosFirst => 'Adicione primeiro duas fotos e depois verifique que é você.';
 
   @override
-  String get dating_humanTitle => 'Take two quick photos';
+  String get dating_humanTitle => 'Tire duas fotos rápidas';
 
   @override
-  String get dating_humanBody => 'Take each photo with your camera. A person checks the photos are you, and the photos are deleted after the check.';
+  String get dating_humanBody => 'Tire cada foto com a sua câmera. Uma pessoa confere se as fotos são suas, e as fotos são apagadas depois da verificação.';
 
   @override
   String dating_humanTake(int n) {
-    return 'Take photo $n';
+    return 'Tirar foto $n';
   }
 
   @override
   String dating_humanPhotoLabel(int n, String state) {
-    return 'Photo $n of 2, $state';
+    return 'Foto $n de 2, $state';
   }
 
   @override
-  String get dating_humanDone => 'Done';
+  String get dating_humanDone => 'Pronto';
 
   @override
-  String get dating_humanToDo => 'not taken yet';
+  String get dating_humanToDo => 'ainda não tirada';
 
   @override
-  String get dating_humanSend => 'Send for review';
+  String get dating_humanSend => 'Enviar para revisão';
 
   @override
-  String get dating_humanPhotoFailed => 'That photo didn\'t go through. Take it again.';
+  String get dating_humanPhotoFailed => 'Essa foto não foi enviada. Tire de novo.';
 
   @override
-  String get dating_gestureThreeFingers => 'Hold up three fingers next to your face';
+  String get dating_gestureThreeFingers => 'Levante três dedos ao lado do rosto';
 
   @override
-  String get dating_gestureLeftEar => 'Touch your left ear';
+  String get dating_gestureLeftEar => 'Toque na orelha esquerda';
 
   @override
-  String get dating_gestureThumbsUp => 'Give a thumbs up';
+  String get dating_gestureThumbsUp => 'Faça um joinha';
 
   @override
   String get dating_id_ghana_card => 'Ghana Card';
 
   @override
-  String get dating_id_passport => 'Passport';
+  String get dating_id_passport => 'Passaporte';
 
   @override
-  String get dating_id_uk_driving_licence => 'UK photocard driving licence';
+  String get dating_id_uk_driving_licence => 'Carteira de motorista do Reino Unido com foto';
 
   @override
-  String get dating_verifyRateLimited => 'You\'ve started a lot of checks. Try again later.';
+  String get dating_verifyRateLimited => 'Você iniciou muitas verificações. Tente de novo mais tarde.';
 
   @override
-  String get dating_verifyStillChecking => 'We\'re still checking your video. Check again in a moment.';
+  String get dating_verifyStillChecking => 'Ainda estamos verificando seu vídeo. Verifique de novo daqui a pouco.';
 
   @override
-  String get dating_verifyAskedForId => 'A person asked to see your ID. Check with your ID next.';
+  String get dating_verifyAskedForId => 'Uma pessoa pediu para ver seu documento de identidade. Verifique com seu documento em seguida.';
 
   @override
-  String get dating_verifyFixDob => 'Change my date of birth';
+  String get dating_verifyFixDob => 'Mudar minha data de nascimento';
 
   @override
-  String get dating_verifyOpenPhotos => 'Go to my photos';
+  String get dating_verifyOpenPhotos => 'Ir para minhas fotos';
 
   @override
-  String get dating_sectionVerifyingNeutral => 'We\'re checking it\'s you. This usually takes less than a day.';
+  String get dating_sectionVerifyingNeutral => 'Estamos verificando que é você. Isso costuma levar menos de um dia.';
 
   @override
-  String get dating_verifyAgeConfirmed => 'Your age is confirmed. Now we check it\'s you: a short video, or a person can look at two quick photos.';
+  String get dating_verifyAgeConfirmed => 'Sua idade está confirmada. Agora verificamos que é você: um vídeo curto, ou uma pessoa pode olhar duas fotos rápidas.';
 
   @override
-  String get dating_verifyConsentAgain => 'Tick the box to agree to the check, then start again.';
+  String get dating_verifyConsentAgain => 'Marque a caixa para concordar com a verificação e comece de novo.';
 
   @override
-  String get dating_verifyLightWarningPerson => 'This check flashes colours on your screen. If flashing lights affect you, ask a person to review it instead.';
+  String get dating_verifyLightWarningPerson => 'Esta verificação pisca cores na sua tela. Se luzes piscando afetam você, peça que uma pessoa revise.';
 
   @override
-  String get dating_reverifyBody => 'Welcome back. Before we show Dating on this phone, please do a quick video check. It\'s how we keep your conversations yours.';
+  String get dating_reverifyBody => 'Que bom ver você de novo. Antes de mostrarmos Encontros neste celular, faça uma verificação rápida por vídeo. É assim que mantemos suas conversas só suas.';
 
   @override
-  String get dating_reverifyRestart => 'You started setting up Dating on another phone. To keep your answers private, start again here.';
+  String get dating_reverifyRestart => 'Você começou a configurar Encontros em outro celular. Para manter suas respostas privadas, comece de novo aqui.';
 
   @override
-  String get dating_startAgain => 'Start again';
+  String get dating_startAgain => 'Começar de novo';
 
   @override
-  String get dating_reverifyRestartKeeps => 'Your \'Never introduce me\' list stays. You can delete it from Leave Dating and delete my data.';
+  String get dating_reverifyRestartKeeps => 'Sua lista de \'Nunca me apresente\' continua. Você pode apagá-la em Sair de Encontros e apagar meus dados.';
 
   @override
-  String get dating_reverifyRestartWhy => 'This can also happen on the same phone after a problem with the phone or the app.';
+  String get dating_reverifyRestartWhy => 'Isso também pode acontecer no mesmo celular depois de um problema com o aparelho ou com o app.';
 
   @override
-  String get dating_deviceUnavailable => 'We can\'t check this phone right now. Close Attune and open it again. If this keeps happening, contact support.';
+  String get dating_deviceUnavailable => 'Não podemos verificar este celular agora. Feche o Attune e abra-o de novo. Se isso continuar acontecendo, fale com o suporte.';
 
   @override
-  String get dating_reverifyPhotosElsewhere => 'This check needs two approved photos. You can change your photos on a phone where you already use Dating, or leave Dating and delete your data.';
+  String get dating_reverifyPhotosElsewhere => 'Esta verificação precisa de duas fotos aprovadas. Você pode mudar suas fotos em um celular onde já usa Encontros, ou sair de Encontros e apagar seus dados.';
 
   @override
   String dating_neverIntroduceKept(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people from before stay protected. To remove them, leave Dating and delete your data.',
-      one: '1 person from before stays protected. To remove this protection, leave Dating and delete your data.',
+      other: '$count pessoas de antes continuam protegidas. Para removê-las, saia de Encontros e apague seus dados.',
+      one: '1 pessoa de antes continua protegida. Para remover esta proteção, saia de Encontros e apague seus dados.',
     );
     return '$_temp0';
   }
 
   @override
-  String get dating_verifyResultPending => 'We\'re still checking. Check again in a moment.';
+  String get dating_verifyResultPending => 'Ainda estamos verificando. Verifique de novo daqui a pouco.';
 
   @override
-  String get dating_humanCameraDenied => 'Attune needs your camera for these photos. Tap Take photo and choose Allow, or allow the camera in your phone\'s Settings.';
+  String get dating_humanCameraDenied => 'O Attune precisa da sua câmera para estas fotos. Toque em Tirar foto e escolha Permitir, ou permita a câmera nas Configurações do seu celular.';
 
   @override
-  String get dating_humanCameraBlocked => 'Attune can\'t use your camera right now. To take these photos, allow the camera for Attune in your phone\'s Settings.';
+  String get dating_humanCameraBlocked => 'O Attune não pode usar sua câmera agora. Para tirar estas fotos, permita a câmera para o Attune nas Configurações do seu celular.';
 
   @override
-  String get dating_openSettings => 'Open Settings';
+  String get dating_openSettings => 'Abrir Configurações';
 
   @override
-  String get dating_verifySessionElsewhere => 'A check is already open on another phone. Finish it there, or try again later.';
+  String get dating_verifySessionElsewhere => 'Já há uma verificação aberta em outro celular. Termine-a lá ou tente de novo mais tarde.';
 
   @override
-  String get dating_cardWhyTitle => 'Why you two were introduced';
+  String get dating_cardWhyTitle => 'Por que vocês dois foram apresentados';
 
   @override
-  String get dating_cardChemistry => 'Attune can\'t predict chemistry; meeting is how you find out.';
+  String get dating_cardChemistry => 'O Attune não pode prever a química; conhecer a pessoa é como você descobre.';
 
   @override
-  String get dating_reasonMarriageSoon => 'You both said marriage, in the next year or two.';
+  String get dating_reasonMarriageSoon => 'Vocês dois disseram casamento, em um ou dois anos.';
 
   @override
-  String get dating_reasonMarriageFew => 'You both said marriage, in a few years.';
+  String get dating_reasonMarriageFew => 'Vocês dois disseram casamento, em alguns anos.';
 
   @override
-  String get dating_reasonMarriageNone => 'You both said marriage, with no set time.';
+  String get dating_reasonMarriageNone => 'Vocês dois disseram casamento, sem prazo definido.';
 
   @override
-  String get dating_reasonSameMarriage => 'You\'re both looking for marriage.';
+  String get dating_reasonSameMarriage => 'Vocês dois procuram casamento.';
 
   @override
-  String get dating_reasonSameCommitted => 'You\'re both looking for a committed relationship.';
+  String get dating_reasonSameCommitted => 'Vocês dois procuram um relacionamento sério.';
 
   @override
-  String get dating_reasonSameCompanionship => 'You\'re both looking for companionship, at a comfortable pace.';
+  String get dating_reasonSameCompanionship => 'Vocês dois procuram companhia, em um ritmo confortável.';
 
   @override
-  String get dating_reasonSameNotSure => 'You\'re both still working out what you\'re looking for.';
+  String get dating_reasonSameNotSure => 'Vocês dois ainda estão descobrindo o que procuram.';
 
   @override
-  String get dating_reasonCompatible => 'You both want something committed.';
+  String get dating_reasonCompatible => 'Vocês dois querem algo sério.';
 
   @override
-  String get dating_reasonChildrenYes => 'You both want children.';
+  String get dating_reasonChildrenYes => 'Vocês dois querem ter filhos.';
 
   @override
-  String get dating_reasonChildrenNo => 'Neither of you wants children.';
+  String get dating_reasonChildrenNo => 'Nenhum de vocês quer ter filhos.';
 
   @override
-  String get dating_reasonChildrenHave => 'You both have children.';
+  String get dating_reasonChildrenHave => 'Vocês dois têm filhos.';
 
   @override
   String dating_reasonSameFaith(String faith) {
-    return 'You\'re both $faith.';
+    return 'Vocês compartilham a mesma fé: $faith.';
   }
 
   @override
-  String get dating_reasonFaithMatters => 'Faith matters a lot to you both.';
+  String get dating_reasonFaithMatters => 'A fé importa muito para vocês dois.';
 
   @override
-  String get dating_reasonFamilyEarly => 'You both want family involved early.';
+  String get dating_reasonFamilyEarly => 'Vocês dois querem a família envolvida desde cedo.';
 
   @override
-  String get dating_reasonFamilyWhenSerious => 'You both want family involved once it\'s serious.';
+  String get dating_reasonFamilyWhenSerious => 'Vocês dois querem a família envolvida quando ficar sério.';
 
   @override
-  String get dating_reasonFamilyOwn => 'You\'d both make the decision yourselves first.';
+  String get dating_reasonFamilyOwn => 'Vocês dois tomariam a decisão primeiro sozinhos.';
 
   @override
   String dating_reasonSamePlace(String place) {
-    return 'You\'re both in $place.';
+    return 'Vocês dois estão em $place.';
   }
 
   @override
-  String get dating_reasonAcrossBorders => 'You\'re both open to meeting across borders.';
+  String get dating_reasonAcrossBorders => 'Vocês dois estão abertos a se conhecer entre países.';
 
   @override
-  String get dating_todayTitle => 'Today';
+  String get dating_todayTitle => 'Hoje';
 
   @override
   String dating_todayBeforeDrop(String time) {
-    return 'Your introductions arrive at $time.';
+    return 'Suas apresentações chegam às $time.';
   }
 
   @override
   String dating_todayEmpty(String region) {
-    return 'No good fit today. Attune is still small in $region. We\'ll introduce you when there\'s a good fit.';
+    return 'Nenhuma combinação boa hoje. O Attune ainda é pequeno em $region. Apresentaremos alguém quando houver uma boa combinação.';
   }
 
   @override
-  String get dating_todayEmptyNoRegion => 'No good fit today. We\'ll introduce you when there\'s a good fit.';
+  String get dating_todayEmptyNoRegion => 'Nenhuma combinação boa hoje. Apresentaremos alguém quando houver uma boa combinação.';
 
   @override
-  String get dating_todayQueueFull => 'You have introductions waiting. New ones arrive after you\'ve looked at these.';
+  String get dating_todayQueueFull => 'Você tem apresentações esperando. As novas chegam depois que você olhar estas.';
 
   @override
-  String get dating_todayPausedChats => 'You have 3 conversations going. New introductions start again when one ends or you meet.';
+  String get dating_todayPausedChats => 'Você tem 3 conversas em andamento. Novas apresentações recomeçam quando uma terminar ou quando vocês se encontrarem.';
 
   @override
-  String get dating_todayWaiting => 'Still waiting for you';
+  String get dating_todayWaiting => 'Ainda esperando por você';
 
   @override
-  String get dating_todayWiden => 'Widen who I meet';
+  String get dating_todayWiden => 'Ampliar quem eu conheço';
 
   @override
   String dating_widenAges(int min, int max) {
-    return 'Ages: $min–$max';
+    return 'Idades: $min–$max';
   }
 
   @override
   String dating_widenHowFar(String scope) {
-    return 'How far: $scope';
+    return 'Até onde: $scope';
   }
 
   @override
-  String get dating_widenCountry => 'Anywhere in my country';
+  String get dating_widenCountry => 'Qualquer lugar no meu país';
 
   @override
-  String get dating_cardInterested => 'Interested';
+  String get dating_cardInterested => 'Tenho interesse';
 
   @override
-  String get dating_cardNotForMe => 'Not for me';
+  String get dating_cardNotForMe => 'Não é para mim';
 
   @override
   String dating_cardNoted(String name) {
-    return 'Noted. If $name is interested too, you\'ll both see it here.';
+    return 'Anotado. Se $name também tiver interesse, vocês dois vão ver aqui.';
   }
 
   @override
-  String get dating_cardNotForMeDone => 'Not for me.';
+  String get dating_cardNotForMeDone => 'Não é para mim.';
 
   @override
-  String get dating_cardGone => 'This isn\'t available any more.';
+  String get dating_cardGone => 'Isto não está mais disponível.';
 
   @override
-  String get dating_familyQuestion => 'One more question, if you like: How involved would you like family to be?';
+  String get dating_familyQuestion => 'Mais uma pergunta, se quiser: o quanto você gostaria que a família se envolvesse?';
 
   @override
-  String get dating_familyEarly => 'Involved early';
+  String get dating_familyEarly => 'Envolvida desde cedo';
 
   @override
-  String get dating_familyWhenSerious => 'Involved once it\'s serious';
+  String get dating_familyWhenSerious => 'Envolvida quando ficar sério';
 
   @override
-  String get dating_familyOwn => 'Our decision first';
+  String get dating_familyOwn => 'Nossa decisão primeiro';
 
   @override
-  String get dating_familySkip => 'Skip';
+  String get dating_familySkip => 'Pular';
 
   @override
   String dating_quietNote(String region) {
-    return 'It\'s quiet in $region right now. Widening your ages or area can help, or you can pause and come back later.';
+    return 'Está calmo em $region agora. Ampliar as idades ou a área pode ajudar, ou você pode pausar e voltar depois.';
   }
 
   @override
   String dating_momentTitle(String name) {
-    return 'You and $name are both interested.';
+    return 'Você e $name têm interesse mútuo.';
   }
 
   @override
-  String get dating_momentBody => 'There\'s no rush. Say hello when you\'re ready.';
+  String get dating_momentBody => 'Sem pressa. Diga olá quando estiver pronto.';
 
   @override
-  String get dating_momentSayHello => 'Say hello';
+  String get dating_momentSayHello => 'Dizer olá';
 
   @override
-  String get dating_momentLater => 'Later';
+  String get dating_momentLater => 'Depois';
 
   @override
-  String get dating_sectionOpenToday => 'Open Today';
+  String get dating_sectionOpenToday => 'Abrir Hoje';
 
   @override
-  String get dating_quietNoteNoRegion => 'It\'s quiet right now. Widening your ages or area can help, or you can pause and come back later.';
+  String get dating_quietNoteNoRegion => 'Está calmo agora. Ampliar as idades ou a área pode ajudar, ou você pode pausar e voltar depois.';
 
   @override
-  String get dating_todayLaterNoTime => 'Your next introductions arrive at the time you chose.';
+  String get dating_todayLaterNoTime => 'Suas próximas apresentações chegam no horário que você escolheu.';
 
   @override
-  String get dating_todayNothingNew => 'Nothing new right now.';
+  String get dating_todayNothingNew => 'Nada de novo agora.';
 
   @override
-  String get dating_cardNotedNoName => 'Noted. If it\'s mutual, you\'ll both see it here.';
+  String get dating_cardNotedNoName => 'Anotado. Se for mútuo, vocês dois vão ver aqui.';
 
   @override
-  String get dating_momentTitleNoName => 'You\'re both interested.';
+  String get dating_momentTitleNoName => 'Vocês dois têm interesse.';
 
   @override
-  String get dating_cardMore => 'More';
+  String get dating_cardMore => 'Mais';
 
   @override
   String dating_cardMoreLabel(String name) {
-    return 'More for $name';
+    return 'Mais opções para $name';
   }
 
   @override
-  String get dating_cardBlock => 'Block';
+  String get dating_cardBlock => 'Bloquear';
 
   @override
   String dating_blockRow(String name) {
-    return 'Block $name';
+    return 'Bloquear $name';
   }
 
   @override
   String dating_blockTitle(String name) {
-    return 'Block $name?';
+    return 'Bloquear $name?';
   }
 
   @override
   String dating_blockBody(String name) {
-    return '$name won\'t be told. You won\'t be introduced again, even if $name makes a new account with the same number.';
+    return '$name não será avisado. Você não será apresentado de novo, mesmo que $name crie uma nova conta com o mesmo número.';
   }
 
   @override
-  String get dating_blockCancel => 'Cancel';
+  String get dating_blockCancel => 'Cancelar';
 
   @override
   String dating_blockDone(String name) {
-    return 'You\'ve blocked $name. $name won\'t be told, and you won\'t be introduced again.';
+    return 'Você bloqueou $name. $name não será avisado, e vocês não serão apresentados de novo.';
   }
 
   @override
-  String get dating_cardMoreNoName => 'More options';
+  String get dating_cardMoreNoName => 'Mais opções';
 
   @override
-  String get dating_blockRowNoName => 'Block this person';
+  String get dating_blockRowNoName => 'Bloquear esta pessoa';
 
   @override
-  String get dating_blockTitleNoName => 'Block this person?';
+  String get dating_blockTitleNoName => 'Bloquear esta pessoa?';
 
   @override
-  String get dating_blockBodyNoName => 'This person won\'t be told. You won\'t be introduced again, even if this person makes a new account with the same number.';
+  String get dating_blockBodyNoName => 'Esta pessoa não será avisada. Você não será apresentado de novo, mesmo que esta pessoa crie uma nova conta com o mesmo número.';
 
   @override
-  String get dating_blockDoneNoName => 'You\'ve blocked this person. This person won\'t be told, and you won\'t be introduced again.';
+  String get dating_blockDoneNoName => 'Você bloqueou esta pessoa. Esta pessoa não será avisada, e vocês não serão apresentados de novo.';
 
   @override
-  String get dating_neverTitle => 'Never introduce me to these numbers';
+  String get dating_neverTitle => 'Nunca me apresente a estes números';
 
   @override
-  String get dating_neverBody => 'Add a phone number and Attune will never introduce you to the person who uses it, now or later. They\'re never told.';
+  String get dating_neverBody => 'Adicione um número de telefone e o Attune nunca vai apresentar você à pessoa que o usa, nem agora nem depois. Ela nunca é avisada.';
 
   @override
-  String get dating_neverCode => 'We keep a code made from the number, not the number itself.';
+  String get dating_neverCode => 'Guardamos um código feito a partir do número, não o número em si.';
 
   @override
-  String get dating_neverNumber => 'Phone number';
+  String get dating_neverNumber => 'Número de telefone';
 
   @override
   String dating_neverCountryCode(String code) {
-    return 'Country code $code';
+    return 'Código do país $code';
   }
 
   @override
-  String get dating_neverLabel => 'A name only you\'ll see (optional)';
+  String get dating_neverLabel => 'Um nome que só você vai ver (opcional)';
 
   @override
-  String get dating_neverAdd => 'Add';
+  String get dating_neverAdd => 'Adicionar';
 
   @override
-  String get dating_neverAdded => 'Added.';
+  String get dating_neverAdded => 'Adicionado.';
 
   @override
   String dating_neverRow(String label, String digits) {
-    return '$label · ending $digits';
+    return '$label · final $digits';
   }
 
   @override
   String dating_neverRowNoLabel(String digits) {
-    return 'Ending $digits';
+    return 'Final $digits';
   }
 
   @override
-  String get dating_neverRemove => 'Remove';
+  String get dating_neverRemove => 'Remover';
 
   @override
   String dating_neverRemoveLabel(String row) {
-    return 'Remove $row';
+    return 'Remover $row';
   }
 
   @override
-  String get dating_neverCheckNumber => 'Check the number and try again.';
+  String get dating_neverCheckNumber => 'Confira o número e tente de novo.';
 
   @override
-  String get dating_neverCheckLabel => 'Use up to 20 letters, with no numbers.';
+  String get dating_neverCheckLabel => 'Use até 20 letras, sem números.';
 
   @override
-  String get dating_neverLimit => 'You can add up to 50 numbers.';
+  String get dating_neverLimit => 'Você pode adicionar até 50 números.';
 
   @override
   String dating_neverRowSpoken(String label, String digits) {
-    return '$label, ending $digits';
+    return '$label, final $digits';
   }
 
   @override
-  String get dating_neverRemoveTitle => 'Remove this number?';
+  String get dating_neverRemoveTitle => 'Remover este número?';
 
   @override
-  String get dating_neverRemoveBody => 'You could be introduced to this person again.';
+  String get dating_neverRemoveBody => 'Você poderia ser apresentado a esta pessoa de novo.';
 
   @override
-  String get dating_neverKeep => 'Keep';
+  String get dating_neverKeep => 'Manter';
 
   @override
-  String get dating_neverNotNow => 'Numbers can\'t be added right now.';
+  String get dating_neverNotNow => 'Não é possível adicionar números agora.';
 
   @override
-  String get dating_neverCountryTitle => 'Country code';
+  String get dating_neverCountryTitle => 'Código do país';
 
   @override
-  String get dating_neverCountrySearch => 'Search by country or code';
+  String get dating_neverCountrySearch => 'Buscar por país ou código';
 
   @override
-  String get dating_neverCountryNone => 'No country found.';
+  String get dating_neverCountryNone => 'Nenhum país encontrado.';
 
   @override
-  String get dating_abroadTitle => 'Other countries';
+  String get dating_abroadTitle => 'Outros países';
 
   @override
-  String get dating_abroadCard => 'Scams often start with someone abroad: a soldier, an oil-rig worker, a crypto \'mentor\'. Never send money to someone you haven\'t met. Cross-border introductions are only with verified people whose accounts are at least 14 days old.';
+  String get dating_abroadCard => 'Golpes costumam começar com alguém no exterior: um soldado, um trabalhador de plataforma de petróleo, um \'mentor\' de criptomoedas. Nunca envie dinheiro para alguém que você não conheceu pessoalmente. Apresentações entre países só acontecem com pessoas verificadas, cujas contas tenham pelo menos 14 dias.';
 
   @override
   String dating_abroadTurnOn(String country) {
-    return 'Turn on for $country';
+    return 'Ativar para $country';
   }
 
   @override
-  String get dating_abroadNotNow => 'Not now';
+  String get dating_abroadNotNow => 'Agora não';
 
   @override
-  String get dating_abroadNone => 'No other country is open to you yet.';
+  String get dating_abroadNone => 'Nenhum outro país está aberto para você ainda.';
 
   @override
-  String get dating_abroadAllOff => 'Turn off every other country';
+  String get dating_abroadAllOff => 'Desativar todos os outros países';
 
   @override
-  String get dating_abroadAllOffTitle => 'Turn off every other country?';
+  String get dating_abroadAllOffTitle => 'Desativar todos os outros países?';
 
   @override
-  String get dating_abroadAllOffBody => 'You\'ll only be introduced to people in your own country. To turn a country on again, use a phone Dating trusts.';
+  String get dating_abroadAllOffBody => 'Você só será apresentado a pessoas do seu próprio país. Para ativar um país de novo, use um celular em que Encontros confie.';
 
   @override
-  String get dating_abroadAllOffKeep => 'Keep';
+  String get dating_abroadAllOffKeep => 'Manter';
 
   @override
-  String get dating_abroadAllOffConfirm => 'Turn off';
+  String get dating_abroadAllOffConfirm => 'Desativar';
 
   @override
-  String get dating_abroadAllOffDone => 'Done. Introductions stay in your own country.';
+  String get dating_abroadAllOffDone => 'Pronto. As apresentações ficam no seu próprio país.';
 
   @override
   String dating_neverRemoveTitleNamed(String label, String digits) {
-    return 'Remove $label, ending $digits?';
+    return 'Remover $label, final $digits?';
   }
 
   @override
   String dating_neverRemoveTitleNoName(String digits) {
-    return 'Remove the number ending $digits?';
+    return 'Remover o número com final $digits?';
   }
 
   @override
-  String get dating_abroadAllOffBodyNotYet => 'You\'ll only be introduced to people in your own country. You can turn a country on again once you\'re verified and your account is 14 days old.';
+  String get dating_abroadAllOffBodyNotYet => 'Você só será apresentado a pessoas do seu próprio país. Você poderá ativar um país de novo quando estiver verificado e sua conta tiver 14 dias.';
 
   @override
-  String get dating_chatsTitle => 'Conversations';
+  String get dating_chatsTitle => 'Conversas';
 
   @override
-  String get dating_chatsEmpty => 'When you and someone are both interested, your conversation appears here.';
+  String get dating_chatsEmpty => 'Quando você e alguém tiverem interesse mútuo, a conversa aparece aqui.';
 
   @override
-  String get dating_chatsEnded => 'Ended in the last 30 days';
+  String get dating_chatsEnded => 'Encerradas nos últimos 30 dias';
 
   @override
-  String get dating_chatsNoMessage => 'No messages yet.';
+  String get dating_chatsNoMessage => 'Ainda não há mensagens.';
 
   @override
   String dating_chatsYouSaid(String text) {
-    return 'You: $text';
+    return 'Você: $text';
   }
 
   @override
-  String get dating_chatsNew => 'new message';
+  String get dating_chatsNew => 'nova mensagem';
 
   @override
   String dating_chatTitle(String name, int age) {
@@ -5223,128 +5211,128 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get dating_chatTitleNoName => 'Your match';
+  String get dating_chatTitleNoName => 'Seu match';
 
   @override
-  String get dating_chatSafety => 'Safety';
+  String get dating_chatSafety => 'Segurança';
 
   @override
-  String get dating_chatSafetyLabel => 'Safety options for this conversation';
+  String get dating_chatSafetyLabel => 'Opções de segurança desta conversa';
 
   @override
-  String get dating_chatSafetyUnmatch => 'Unmatch';
+  String get dating_chatSafetyUnmatch => 'Desfazer match';
 
   @override
-  String get dating_chatSafetyResources => 'Safety resources';
+  String get dating_chatSafetyResources => 'Recursos de segurança';
 
   @override
-  String get dating_chatComposerHint => 'Write a message';
+  String get dating_chatComposerHint => 'Escreva uma mensagem';
 
   @override
-  String get dating_chatSend => 'Send';
+  String get dating_chatSend => 'Enviar';
 
   @override
-  String get dating_chatSending => 'Sending…';
+  String get dating_chatSending => 'Enviando…';
 
   @override
-  String get dating_chatNotSent => 'Not sent. Tap to try again.';
+  String get dating_chatNotSent => 'Não enviada. Toque para tentar de novo.';
 
   @override
-  String get dating_chatOffline => 'You\'re offline. Your message is still here; send it when you\'re back.';
+  String get dating_chatOffline => 'Você está offline. Sua mensagem continua aqui; envie quando voltar a ficar online.';
 
   @override
-  String get dating_chatYou => 'You';
+  String get dating_chatYou => 'Você';
 
   @override
-  String get dating_chatThem => 'Your match';
+  String get dating_chatThem => 'Seu match';
 
   @override
-  String get dating_chatMaskedLabel => 'hidden contact detail';
+  String get dating_chatMaskedLabel => 'dado de contato oculto';
 
   @override
-  String get dating_chatMaskedTitle => 'Hidden for now';
+  String get dating_chatMaskedTitle => 'Oculto por enquanto';
 
   @override
-  String get dating_chatMaskedExplain => 'Hidden until you both tap Swap contacts. This keeps your number private while you get to know each other.';
+  String get dating_chatMaskedExplain => 'Oculto até os dois tocarem em Trocar contatos. Isso mantém seu número privado enquanto vocês se conhecem.';
 
   @override
   String get dating_chatOk => 'OK';
 
   @override
-  String get dating_chatLoadOlder => 'Show earlier messages';
+  String get dating_chatLoadOlder => 'Mostrar mensagens anteriores';
 
   @override
-  String get dating_chatEnded => 'This conversation has ended.';
+  String get dating_chatEnded => 'Esta conversa foi encerrada.';
 
   @override
-  String get dating_chatRestricted => 'You can\'t send messages right now.';
+  String get dating_chatRestricted => 'Você não pode enviar mensagens agora.';
 
   @override
-  String get dating_chatSwap => 'Swap contacts';
+  String get dating_chatSwap => 'Trocar contatos';
 
   @override
   String dating_chatSwapFrom(String when) {
-    return 'Swap contacts (from $when)';
+    return 'Trocar contatos (a partir de $when)';
   }
 
   @override
-  String get dating_chatSwapSheetBody => 'When you both tap Swap, phone numbers, emails and usernames in this chat stop being hidden. You can\'t undo it once you\'ve both swapped.';
+  String get dating_chatSwapSheetBody => 'Quando os dois tocarem em Trocar, os números de telefone, e-mails e nomes de usuário desta conversa deixam de ficar ocultos. Não dá para desfazer depois que os dois trocarem.';
 
   @override
-  String get dating_chatSwapCard => 'On WhatsApp, Attune can\'t help inside the chat. Sextortion often starts with a video call.';
+  String get dating_chatSwapCard => 'No WhatsApp, o Attune não pode ajudar dentro da conversa. A sextorsão costuma começar com uma videochamada.';
 
   @override
-  String get dating_chatSwapConfirm => 'Swap';
+  String get dating_chatSwapConfirm => 'Trocar';
 
   @override
-  String get dating_chatSwapNotYet => 'Not yet';
+  String get dating_chatSwapNotYet => 'Ainda não';
 
   @override
   String dating_chatSwapOffered(String name) {
-    return 'You offered to swap. $name hasn\'t yet.';
+    return 'Você ofereceu a troca. $name ainda não.';
   }
 
   @override
-  String get dating_chatSwapOfferedNoName => 'You offered to swap. Your match hasn\'t yet.';
+  String get dating_chatSwapOfferedNoName => 'Você ofereceu a troca. Seu match ainda não.';
 
   @override
-  String get dating_chatSwapCancel => 'Cancel';
+  String get dating_chatSwapCancel => 'Cancelar';
 
   @override
   String dating_chatSwapTheirs(String name) {
-    return '$name offered to swap contacts.';
+    return '$name ofereceu trocar contatos.';
   }
 
   @override
-  String get dating_chatSwapTheirsNoName => 'Your match offered to swap contacts.';
+  String get dating_chatSwapTheirsNoName => 'Seu match ofereceu trocar contatos.';
 
   @override
-  String get dating_chatSwapDone => 'Contacts are visible now.';
+  String get dating_chatSwapDone => 'Os contatos estão visíveis agora.';
 
   @override
   String dating_unmatchTitle(String name) {
-    return 'Unmatch $name?';
+    return 'Desfazer o match com $name?';
   }
 
   @override
   String dating_unmatchBody(String name) {
-    return 'You won\'t be introduced again. $name will see that the conversation has ended.';
+    return 'Você não será apresentado de novo. $name vai ver que a conversa foi encerrada.';
   }
 
   @override
-  String get dating_unmatchTitleNoName => 'Unmatch this person?';
+  String get dating_unmatchTitleNoName => 'Desfazer o match com esta pessoa?';
 
   @override
-  String get dating_unmatchBodyNoName => 'You won\'t be introduced again. This person will see that the conversation has ended.';
+  String get dating_unmatchBodyNoName => 'Você não será apresentado de novo. Esta pessoa vai ver que a conversa foi encerrada.';
 
   @override
-  String get dating_unmatchConfirm => 'Unmatch';
+  String get dating_unmatchConfirm => 'Desfazer match';
 
   @override
-  String get dating_chatPaused => 'Messages are paused for now. Try again later.';
+  String get dating_chatPaused => 'As mensagens estão pausadas por enquanto. Tente de novo mais tarde.';
 
   @override
-  String get dating_chatNotSentFinal => 'Not sent.';
+  String get dating_chatNotSentFinal => 'Não enviada.';
 
   @override
   String dating_chatCounter(int count, int max) {
@@ -5352,328 +5340,328 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get dating_chatTooLong => 'This message is over 1,000 characters. Shorten it to send.';
+  String get dating_chatTooLong => 'Esta mensagem tem mais de 1.000 caracteres. Encurte para enviar.';
 
   @override
   String dating_safetySexualPressure(String name) {
-    return 'Messages like this can feel like pressure. You don\'t have to reply. You can block or report $name at any time.';
+    return 'Mensagens assim podem parecer pressão. Você não precisa responder. Você pode bloquear ou denunciar $name a qualquer momento.';
   }
 
   @override
   String dating_safetyHarassment(String name) {
-    return 'Nobody should talk to you like this. You can block or report $name.';
+    return 'Ninguém deveria falar com você assim. Você pode bloquear ou denunciar $name.';
   }
 
   @override
-  String get dating_safetyContactMigration => 'It\'s safer to keep talking here until you\'ve met. Your number stays hidden until you both tap Swap contacts.';
+  String get dating_safetyContactMigration => 'É mais seguro continuar conversando aqui até vocês se encontrarem. Seu número fica oculto até os dois tocarem em Trocar contatos.';
 
   @override
-  String get dating_safetyMeetPrivate => 'For a first meeting, choose a public place and get there and back on your own. Someone who\'s right for you will understand.';
+  String get dating_safetyMeetPrivate => 'Para um primeiro encontro, escolha um lugar público e vá e volte por conta própria. Quem é certo para você vai entender.';
 
   @override
   String dating_safetyThreat(String number) {
-    return 'If someone threatens you, your safety comes first. Keep the messages and report here. If you\'re in danger now, call $number.';
+    return 'Se alguém ameaçar você, a sua segurança vem primeiro. Guarde as mensagens e denuncie aqui. Se você está em perigo agora, ligue para $number.';
   }
 
   @override
-  String get dating_safetyThreatNoNumber => 'If someone threatens you, your safety comes first. Keep the messages and report here. If you\'re in danger now, call your local emergency number.';
+  String get dating_safetyThreatNoNumber => 'Se alguém ameaçar você, a sua segurança vem primeiro. Guarde as mensagens e denuncie aqui. Se você está em perigo agora, ligue para o número de emergência da sua região.';
 
   @override
-  String get dating_safetyFinancial => 'Asking for money early is the most common scam pattern. You don\'t owe anyone money, airtime or mobile money to meet. Never send money to someone you haven\'t met.';
+  String get dating_safetyFinancial => 'Pedir dinheiro logo no começo é o golpe mais comum. Você não deve dinheiro, crédito de celular nem dinheiro por celular a ninguém para se encontrar. Nunca envie dinheiro para alguém que você não conheceu pessoalmente.';
 
   @override
   String dating_safetySextortion(String resource) {
-    return 'If someone threatens to share pictures or videos of you: don\'t pay, keep the messages, and report here. You can also contact $resource. This isn\'t your fault.';
+    return 'Se alguém ameaçar divulgar fotos ou vídeos seus: não pague, guarde as mensagens e denuncie aqui. Você também pode entrar em contato com $resource. A culpa não é sua.';
   }
 
   @override
-  String get dating_safetySextortionNoResource => 'If someone threatens to share pictures or videos of you: don\'t pay, keep the messages, and report here. Safety resources has people who can help. This isn\'t your fault.';
+  String get dating_safetySextortionNoResource => 'Se alguém ameaçar divulgar fotos ou vídeos seus: não pague, guarde as mensagens e denuncie aqui. Em Recursos de segurança há pessoas que podem ajudar. A culpa não é sua.';
 
   @override
-  String get dating_safetyChildAccess => 'Questions about someone\'s children this early can be a warning sign. You don\'t have to share anything about your children.';
+  String get dating_safetyChildAccess => 'Perguntas sobre os filhos de alguém tão no começo podem ser um sinal de alerta. Você não precisa compartilhar nada sobre os seus filhos.';
 
   @override
-  String get dating_safetyDismiss => 'Dismiss';
+  String get dating_safetyDismiss => 'Dispensar';
 
   @override
-  String get dating_cardThisPerson => 'this person';
+  String get dating_cardThisPerson => 'esta pessoa';
 
   @override
-  String get dating_guidedTitle => 'Start with a question?';
+  String get dating_guidedTitle => 'Começar com uma pergunta?';
 
   @override
-  String get dating_guidedAnswer => 'Answer';
+  String get dating_guidedAnswer => 'Responder';
 
   @override
-  String get dating_guidedSkip => 'Skip this one';
+  String get dating_guidedSkip => 'Pular esta';
 
   @override
   String dating_guidedWaiting(String name) {
-    return '$name will see your answer once $name answers too.';
+    return '$name vai ver sua resposta quando $name também responder.';
   }
 
   @override
   String dating_guidedTip(String name) {
-    return 'Tip: ask a follow-up about something $name said.';
+    return 'Dica: faça uma pergunta sobre algo que $name disse.';
   }
 
   @override
-  String get dating_guided_good_saturday => 'What does a good Saturday look like for you?';
+  String get dating_guided_good_saturday => 'Como é um bom sábado para você?';
 
   @override
-  String get dating_guided_food_every_week => 'What\'s a food you could eat every week?';
+  String get dating_guided_food_every_week => 'Que comida você poderia comer toda semana?';
 
   @override
-  String get dating_guided_looking_forward => 'What are you looking forward to this month?';
+  String get dating_guided_looking_forward => 'O que você está esperando com ansiedade neste mês?';
 
   @override
-  String get dating_guided_proud_of => 'What\'s something you\'re proud of that people don\'t usually ask about?';
+  String get dating_guided_proud_of => 'Do que você se orgulha e as pessoas não costumam perguntar?';
 
   @override
-  String get dating_guided_laugh_with => 'Who do you laugh with most?';
+  String get dating_guided_laugh_with => 'Com quem você mais ri?';
 
   @override
-  String get dating_guided_where_you_grew_up => 'What did you learn from the place you grew up?';
+  String get dating_guided_where_you_grew_up => 'O que você aprendeu com o lugar onde cresceu?';
 
   @override
-  String get dating_guided_good_relationship => 'What does a good relationship look like to you, day to day?';
+  String get dating_guided_good_relationship => 'Como é um bom relacionamento para você, no dia a dia?';
 
   @override
-  String get dating_guided_time_with_family => 'How do you like to spend time with family?';
+  String get dating_guided_time_with_family => 'Como você gosta de passar o tempo com a família?';
 
   @override
-  String get dating_guided_before_first_meeting => 'What would you want someone to know before a first meeting?';
+  String get dating_guided_before_first_meeting => 'O que você gostaria que alguém soubesse antes de um primeiro encontro?';
 
   @override
-  String get dating_timeboxDay7 => 'Plan a first meet?';
+  String get dating_timeboxDay7 => 'Planejar um primeiro encontro?';
 
   @override
-  String get dating_timeboxNotYet => 'Not yet';
+  String get dating_timeboxNotYet => 'Ainda não';
 
   @override
-  String get dating_timeboxDay21 => 'Keep chatting, or close kindly?';
+  String get dating_timeboxDay21 => 'Continuar conversando ou encerrar com gentileza?';
 
   @override
-  String get dating_timeboxKeep => 'Keep chatting';
+  String get dating_timeboxKeep => 'Continuar conversando';
 
   @override
-  String get dating_closeKindly => 'Close kindly';
+  String get dating_closeKindly => 'Encerrar com gentileza';
 
   @override
-  String get dating_closeKindlyTitle => 'Send this and end the conversation?';
+  String get dating_closeKindlyTitle => 'Enviar isto e encerrar a conversa?';
 
   @override
-  String get dating_closeKindlyMessage => 'Thank you for chatting with me. I don\'t think we\'re a match, and I wish you well.';
+  String get dating_closeKindlyMessage => 'Agradeço a nossa conversa. Acho que não combinamos, e desejo tudo de bom para você.';
 
   @override
-  String get dating_closeKindlySend => 'Send and end';
+  String get dating_closeKindlySend => 'Enviar e encerrar';
 
   @override
-  String get dating_weMet => 'We met';
+  String get dating_weMet => 'Nos encontramos';
 
   @override
-  String get dating_weMetNoted => 'Noted that you met.';
+  String get dating_weMetNoted => 'Anotado que vocês se encontraram.';
 
   @override
-  String get dating_guidedWaitingNoName => 'Your answer will show once you\'ve both answered.';
+  String get dating_guidedWaitingNoName => 'Sua resposta vai aparecer quando os dois tiverem respondido.';
 
   @override
-  String get dating_planTitle => 'Plan a meet';
+  String get dating_planTitle => 'Planejar um encontro';
 
   @override
-  String get dating_planCheck1 => 'Meet in a public place you both know.';
+  String get dating_planCheck1 => 'Encontrem-se em um lugar público que vocês dois conheçam.';
 
   @override
-  String get dating_planCheck2 => 'Get there and back on your own.';
+  String get dating_planCheck2 => 'Vá e volte por conta própria.';
 
   @override
-  String get dating_planCheck3 => 'Tell someone you trust where you\'ll be.';
+  String get dating_planCheck3 => 'Diga a alguém de confiança onde você vai estar.';
 
   @override
-  String get dating_planCheck4 => 'Keep chatting here until you\'re sure.';
+  String get dating_planCheck4 => 'Continue conversando aqui até ter certeza.';
 
   @override
-  String get dating_planCheck5 => 'Never send money to someone you haven\'t met.';
+  String get dating_planCheck5 => 'Nunca envie dinheiro para alguém que você não conheceu pessoalmente.';
 
   @override
-  String get dating_planWhen => 'When?';
+  String get dating_planWhen => 'Quando?';
 
   @override
-  String get dating_planPickWhen => 'Choose a date and time';
+  String get dating_planPickWhen => 'Escolha uma data e um horário';
 
   @override
-  String get dating_planWhere => 'Where?';
+  String get dating_planWhere => 'Onde?';
 
   @override
-  String get dating_planWhereHint => 'A public place you both know';
+  String get dating_planWhereHint => 'Um lugar público que vocês dois conheçam';
 
   @override
-  String get dating_planShare => 'Share my plan';
+  String get dating_planShare => 'Compartilhar meu plano';
 
   @override
-  String get dating_planSms => 'Send as text message';
+  String get dating_planSms => 'Enviar como mensagem de texto';
 
   @override
   String dating_planShareText(String date, String time, String place, String checkin) {
-    return 'I\'m meeting someone from Attune on $date at $time at $place. I\'ll check in by $checkin.';
+    return 'Vou me encontrar com alguém do Attune em $date às $time, em $place. Vou dar notícias até $checkin.';
   }
 
   @override
-  String get dating_planCheckOnMe => 'Check on me';
+  String get dating_planCheckOnMe => 'Verificar como estou';
 
   @override
   String dating_planCheckinSet(String day, String time) {
-    return 'Attune will check on you on $day at $time.';
+    return 'O Attune vai perguntar como você está em $day às $time.';
   }
 
   @override
-  String get dating_planCheckinNoPush => 'Attune can\'t send notifications to this phone, so the check-in won\'t reach you here. Use Share my plan to tell someone you trust.';
+  String get dating_planCheckinNoPush => 'O Attune não pode enviar notificações para este celular, então o aviso de como você está não vai chegar aqui. Use Compartilhar meu plano para avisar alguém de confiança.';
 
   @override
-  String get dating_planCheckOnMeOffline => 'Check on me needs a connection.';
+  String get dating_planCheckOnMeOffline => 'Verificar como estou precisa de conexão.';
 
   @override
-  String get dating_planCheckinUnknown => 'Attune couldn\'t check whether a check-in is set. You can still cancel one.';
+  String get dating_planCheckinUnknown => 'O Attune não conseguiu verificar se há um aviso de como você está. Você ainda pode cancelar um.';
 
   @override
-  String get dating_planCheckinCancel => 'Cancel the check-in';
+  String get dating_planCheckinCancel => 'Cancelar o aviso';
 
   @override
-  String get dating_planCheckinInvalid => 'Choose a meet time that\'s still ahead, within the next week.';
+  String get dating_planCheckinInvalid => 'Escolha um horário de encontro que ainda esteja por vir, dentro da próxima semana.';
 
   @override
-  String get dating_checkinTitle => 'How did it go?';
+  String get dating_checkinTitle => 'Como foi?';
 
   @override
-  String get dating_checkinOk => 'I\'m OK';
+  String get dating_checkinOk => 'Estou bem';
 
   @override
-  String get dating_checkinHelp => 'Get help';
+  String get dating_checkinHelp => 'Pedir ajuda';
 
   @override
-  String get dating_checkinNotNow => 'Not now';
+  String get dating_checkinNotNow => 'Agora não';
 
   @override
-  String get dating_checkinHelpTitle => 'Show emergency numbers?';
+  String get dating_checkinHelpTitle => 'Mostrar números de emergência?';
 
   @override
-  String get dating_checkinHelpShow => 'Show';
+  String get dating_checkinHelpShow => 'Mostrar';
 
   @override
-  String get dating_checkinMessageSomeone => 'Message someone you trust';
+  String get dating_checkinMessageSomeone => 'Enviar mensagem para alguém de confiança';
 
   @override
   String dating_checkinHelpText(String place) {
-    return 'I need help. I\'m at $place. Please call me.';
+    return 'Preciso de ajuda. Estou em $place. Por favor, me ligue.';
   }
 
   @override
-  String get dating_checkinHelpTextNoPlace => 'I need help. Please call me.';
+  String get dating_checkinHelpTextNoPlace => 'Preciso de ajuda. Por favor, me ligue.';
 
   @override
-  String get dating_guidedAnswerHint => 'Write your answer';
+  String get dating_guidedAnswerHint => 'Escreva sua resposta';
 
   @override
   String dating_reportTitle(String name) {
-    return 'Report $name';
+    return 'Denunciar $name';
   }
 
   @override
-  String get dating_reportTitleNoName => 'Report this person';
+  String get dating_reportTitleNoName => 'Denunciar esta pessoa';
 
   @override
-  String get dating_report => 'Report';
+  String get dating_report => 'Denunciar';
 
   @override
-  String get dating_reportWhat => 'What happened?';
+  String get dating_reportWhat => 'O que aconteceu?';
 
   @override
-  String get dating_reportUnderage => 'They might be under 18';
+  String get dating_reportUnderage => 'Pode ser menor de 18 anos';
 
   @override
-  String get dating_reportCsam => 'Sexual content involving a child';
+  String get dating_reportCsam => 'Conteúdo sexual envolvendo uma criança';
 
   @override
-  String get dating_reportChildSafety => 'Asked about or for access to children';
+  String get dating_reportChildSafety => 'Perguntou sobre crianças ou pediu acesso a elas';
 
   @override
-  String get dating_reportThreatToLife => 'Threatened to kill or seriously hurt someone';
+  String get dating_reportThreatToLife => 'Ameaçou matar ou ferir gravemente alguém';
 
   @override
-  String get dating_reportSextortion => 'Threatening to share images of me';
+  String get dating_reportSextortion => 'Ameaça divulgar imagens minhas';
 
   @override
-  String get dating_reportMoney => 'Asked me for money';
+  String get dating_reportMoney => 'Me pediu dinheiro';
 
   @override
-  String get dating_reportThreats => 'Threatened me';
+  String get dating_reportThreats => 'Me ameaçou';
 
   @override
-  String get dating_reportEntrapment => 'I think it\'s a fake profile set up to trap people';
+  String get dating_reportEntrapment => 'Acho que é um perfil falso criado para armar uma cilada contra as pessoas';
 
   @override
-  String get dating_reportHarassment => 'Harassing me';
+  String get dating_reportHarassment => 'Está me assediando';
 
   @override
-  String get dating_reportExplicit => 'Sent sexual messages I didn\'t want';
+  String get dating_reportExplicit => 'Enviou mensagens sexuais que eu não queria';
 
   @override
-  String get dating_reportImpersonation => 'Using someone else\'s photos or identity';
+  String get dating_reportImpersonation => 'Usa fotos ou a identidade de outra pessoa';
 
   @override
-  String get dating_reportMarried => 'Married or in a relationship';
+  String get dating_reportMarried => 'Casado(a) ou em um relacionamento';
 
   @override
-  String get dating_reportSpam => 'Spam or selling something';
+  String get dating_reportSpam => 'Spam ou venda de algo';
 
   @override
-  String get dating_reportOther => 'Something else';
+  String get dating_reportOther => 'Outra coisa';
 
   @override
-  String get dating_reportMore => 'Tell us more (optional)';
+  String get dating_reportMore => 'Conte mais (opcional)';
 
   @override
   String dating_reportBlock(String name) {
-    return 'Also block $name';
+    return 'Bloquear $name também';
   }
 
   @override
-  String get dating_reportBlockNoName => 'Also block this person';
+  String get dating_reportBlockNoName => 'Bloquear esta pessoa também';
 
   @override
-  String get dating_reportSend => 'Send report';
+  String get dating_reportSend => 'Enviar denúncia';
 
   @override
-  String get dating_reportOffline => 'You\'re offline. Your report will need a connection; nothing has been sent.';
+  String get dating_reportOffline => 'Você está offline. Sua denúncia precisa de conexão; nada foi enviado.';
 
   @override
-  String get dating_reportSentTitle => 'Thanks for telling us';
+  String get dating_reportSentTitle => 'Obrigado por nos contar';
 
   @override
   String dating_reportSent(String within, String number) {
-    return 'A person reviews every report, and we aim to look at reports like this within $within. If you\'re in danger now, call $number.';
+    return 'Uma pessoa analisa cada denúncia, e buscamos olhar denúncias como esta em até $within. Se você está em perigo agora, ligue para $number.';
   }
 
   @override
   String dating_reportSentNoNumber(String within) {
-    return 'A person reviews every report, and we aim to look at reports like this within $within. If you\'re in danger now, call your local emergency number.';
+    return 'Uma pessoa analisa cada denúncia, e buscamos olhar denúncias como esta em até $within. Se você está em perigo agora, ligue para o número de emergência da sua região.';
   }
 
   @override
   String dating_reportSentTesting(String number) {
-    return 'In testing, reports go to the test review queue. If you\'re in danger now, call $number.';
+    return 'Em fase de testes, as denúncias vão para a fila de análise de testes. Se você está em perigo agora, ligue para $number.';
   }
 
   @override
-  String get dating_reportSentTestingNoNumber => 'In testing, reports go to the test review queue. If you\'re in danger now, call your local emergency number.';
+  String get dating_reportSentTestingNoNumber => 'Em fase de testes, as denúncias vão para a fila de análise de testes. Se você está em perigo agora, ligue para o número de emergência da sua região.';
 
   @override
   String dating_reportHours(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hours',
-      one: '1 hour',
+      other: '$count horas',
+      one: '1 hora',
     );
     return '$_temp0';
   }
@@ -5683,601 +5671,601 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '1 day',
+      other: '$count dias',
+      one: '1 dia',
     );
     return '$_temp0';
   }
 
   @override
-  String get dating_reportScam => 'You did the right thing. Scammers are skilled; this isn\'t on you.';
+  String get dating_reportScam => 'Você fez a coisa certa. Golpistas são habilidosos; a culpa não é sua.';
 
   @override
-  String get dating_endedReportLine => 'You can still report a problem for 30 days.';
+  String get dating_endedReportLine => 'Você ainda pode denunciar um problema por 30 dias.';
 
   @override
   String dating_reportNotBlocked(String name) {
-    return 'Your report was sent, but blocking $name didn\'t go through. You can try again later.';
+    return 'Sua denúncia foi enviada, mas o bloqueio de $name não foi concluído. Você pode tentar de novo mais tarde.';
   }
 
   @override
-  String get dating_reportNotBlockedNoName => 'Your report was sent, but blocking this person didn\'t go through. You can try again later.';
+  String get dating_reportNotBlockedNoName => 'Sua denúncia foi enviada, mas o bloqueio desta pessoa não foi concluído. Você pode tentar de novo mais tarde.';
 
   @override
   String dating_reportSentNoTime(String number) {
-    return 'Your report is in the review queue. If you\'re in danger now, call $number.';
+    return 'Sua denúncia está na fila de análise. Se você está em perigo agora, ligue para $number.';
   }
 
   @override
-  String get dating_reportSentNoTimeNoNumber => 'Your report is in the review queue. If you\'re in danger now, call your local emergency number.';
+  String get dating_reportSentNoTimeNoNumber => 'Sua denúncia está na fila de análise. Se você está em perigo agora, ligue para o número de emergência da sua região.';
 
   @override
   String dating_reportNotBlockedEnded(String name) {
-    return 'Your report was sent, but blocking $name didn\'t go through.';
+    return 'Sua denúncia foi enviada, mas o bloqueio de $name não foi concluído.';
   }
 
   @override
-  String get dating_reportNotBlockedEndedNoName => 'Your report was sent, but blocking this person didn\'t go through.';
+  String get dating_reportNotBlockedEndedNoName => 'Sua denúncia foi enviada, mas o bloqueio desta pessoa não foi concluído.';
 
   @override
   String dating_reportDanger(String number) {
-    return 'If you\'re in danger now, call $number.';
+    return 'Se você está em perigo agora, ligue para $number.';
   }
 
   @override
-  String get dating_reportDangerNoNumber => 'If you\'re in danger now, call your local emergency number.';
+  String get dating_reportDangerNoNumber => 'Se você está em perigo agora, ligue para o número de emergência da sua região.';
 
   @override
-  String get dating_restrictedSeeWhy => 'See why';
+  String get dating_restrictedSeeWhy => 'Ver por quê';
 
   @override
-  String get dating_restrictedLoading => 'Checking your Dating account.';
+  String get dating_restrictedLoading => 'Verificando sua conta de Encontros.';
 
   @override
-  String get dating_restrictedNone => 'Nothing is restricting your Dating account.';
+  String get dating_restrictedNone => 'Nada está restringindo sua conta de Encontros.';
 
   @override
   String dating_restrictedAbout(String label) {
-    return 'About: $label';
+    return 'Sobre: $label';
   }
 
   @override
   String dating_restrictedReason(String label) {
-    return 'Reason: $label.';
+    return 'Motivo: $label.';
   }
 
   @override
-  String get dating_restrictedHold => 'Your Dating profile is paused while we look into a report. This isn\'t a decision yet. We aim to finish within 24 hours.';
+  String get dating_restrictedHold => 'Seu perfil de Encontros está pausado enquanto analisamos uma denúncia. Isto ainda não é uma decisão. Buscamos concluir em até 24 horas.';
 
   @override
-  String get dating_restrictedVerifyId => 'Verify with ID';
+  String get dating_restrictedVerifyId => 'Verificar com documento';
 
   @override
   String dating_restrictedUntil(String date) {
-    return 'Your Dating account is restricted until $date.';
+    return 'Sua conta de Encontros está restrita até $date.';
   }
 
   @override
-  String get dating_restrictedMeans => 'What this means: you can\'t be introduced or send Dating messages until then. The rest of Attune works as usual.';
+  String get dating_restrictedMeans => 'O que isso significa: até lá, você não pode ser apresentado nem enviar mensagens em Encontros. O resto do Attune funciona como de costume.';
 
   @override
-  String get dating_restrictedClosed => 'Your Dating account has been closed.';
+  String get dating_restrictedClosed => 'Sua conta de Encontros foi encerrada.';
 
   @override
-  String get dating_appeal => 'Appeal';
+  String get dating_appeal => 'Recorrer';
 
   @override
-  String get dating_appealHint => 'Tell us what happened';
+  String get dating_appealHint => 'Conte o que aconteceu';
 
   @override
-  String get dating_appealSend => 'Send appeal';
+  String get dating_appealSend => 'Enviar recurso';
 
   @override
-  String get dating_appealSent => 'Appeal sent. A different person from the one who made the first decision will look at it within 7 days.';
+  String get dating_appealSent => 'Recurso enviado. Uma pessoa diferente da que tomou a primeira decisão vai analisá-lo em até 7 dias.';
 
   @override
-  String get dating_appealAccepted => 'Your appeal was accepted. Dating is open again.';
+  String get dating_appealAccepted => 'Seu recurso foi aceito. Encontros está aberto de novo.';
 
   @override
-  String get dating_appealRejected => 'We looked again and the decision stands.';
+  String get dating_appealRejected => 'Analisamos de novo e a decisão continua.';
 
   @override
-  String get dating_reasonUnderage => 'Concerns about age';
+  String get dating_reasonUnderage => 'Dúvidas sobre a idade';
 
   @override
-  String get dating_reasonCsam => 'Sexual content involving a child';
+  String get dating_reasonCsam => 'Conteúdo sexual envolvendo uma criança';
 
   @override
-  String get dating_reasonChildSafety => 'The safety of children';
+  String get dating_reasonChildSafety => 'A segurança de crianças';
 
   @override
-  String get dating_reasonThreatToLife => 'Threatening to kill or seriously hurt someone';
+  String get dating_reasonThreatToLife => 'Ameaçar matar ou ferir gravemente alguém';
 
   @override
-  String get dating_reasonSextortion => 'Threatening to share someone\'s images';
+  String get dating_reasonSextortion => 'Ameaçar divulgar imagens de alguém';
 
   @override
-  String get dating_reasonMoney => 'Asking for money';
+  String get dating_reasonMoney => 'Pedir dinheiro';
 
   @override
-  String get dating_reasonThreats => 'Threatening someone';
+  String get dating_reasonThreats => 'Ameaçar alguém';
 
   @override
-  String get dating_reasonEntrapment => 'A profile set up to trap people';
+  String get dating_reasonEntrapment => 'Um perfil criado para armar uma cilada contra as pessoas';
 
   @override
-  String get dating_reasonHarassment => 'Harassment';
+  String get dating_reasonHarassment => 'Assédio';
 
   @override
-  String get dating_reasonExplicit => 'Sexual messages someone didn\'t want';
+  String get dating_reasonExplicit => 'Mensagens sexuais que a pessoa não queria';
 
   @override
-  String get dating_reasonImpersonation => 'Using someone else\'s photos or identity';
+  String get dating_reasonImpersonation => 'Usar fotos ou a identidade de outra pessoa';
 
   @override
-  String get dating_reasonMarried => 'Being married or in a relationship';
+  String get dating_reasonMarried => 'Ser casado(a) ou estar em um relacionamento';
 
   @override
-  String get dating_reasonSpam => 'Spam or selling';
+  String get dating_reasonSpam => 'Spam ou venda';
 
   @override
-  String get dating_reasonOther => 'Breaking Dating\'s rules';
+  String get dating_reasonOther => 'Descumprir as regras de Encontros';
 
   @override
-  String get dating_appealOnce => 'You can appeal once. Add anything you\'d like us to know before you send it.';
+  String get dating_appealOnce => 'Você pode recorrer uma vez. Adicione o que quiser que saibamos antes de enviar.';
 
   @override
   String dating_appealCount(int count, int max) {
-    return 'Optional. $count of $max characters';
+    return 'Opcional. $count de $max caracteres';
   }
 
   @override
-  String get dating_appealAcceptedPaused => 'Your appeal was accepted. Resume Dating when you\'re ready.';
+  String get dating_appealAcceptedPaused => 'Seu recurso foi aceito. Retome Encontros quando estiver pronto.';
 
   @override
   String dating_restrictedVerifyHelp(String email) {
-    return 'Verify with ID opens an email to our support team at $email. Attach a photo of an official ID that shows your date of birth.';
+    return 'Verificar com documento abre um e-mail para a nossa equipe de suporte em $email. Anexe uma foto de um documento de identidade oficial que mostre sua data de nascimento.';
   }
 
   @override
   String dating_restrictedNoMail(String email) {
-    return 'No email app opened. You can write to $email.';
+    return 'Nenhum app de e-mail abriu. Você pode escrever para $email.';
   }
 
   @override
-  String get dating_restrictedHoldPlain => 'Your Dating profile is paused while we look into something.';
+  String get dating_restrictedHoldPlain => 'Seu perfil de Encontros está pausado enquanto analisamos algo.';
 
   @override
   String dating_restrictedIdCode(String code) {
-    return 'Include this code in your email: $code';
+    return 'Inclua este código no seu e-mail: $code';
   }
 
   @override
-  String get dating_unlockCaptureLine => 'Stop recording or sharing your screen to enter your PIN.';
+  String get dating_unlockCaptureLine => 'Pare de gravar ou compartilhar a tela para digitar seu PIN.';
 
   @override
-  String get dating_tripAwayTitle => 'Dating is hidden while you\'re away';
+  String get dating_tripAwayTitle => 'Encontros fica oculto enquanto você está fora';
 
   @override
   String dating_tripAwayBody(String country) {
-    return 'While you\'re in $country, your Dating section is hidden on this phone and nobody new is introduced to you. Your conversations are safe and come back when you leave.';
+    return 'Enquanto você estiver em $country, a seção de Encontros fica oculta neste celular e ninguém novo é apresentado a você. Suas conversas estão seguras e voltam quando você sair.';
   }
 
   @override
-  String get dating_tripAwayBodyNoPlace => 'While you\'re away, your Dating section is hidden on this phone and nobody new is introduced to you. Your conversations are safe and come back when you leave.';
+  String get dating_tripAwayBodyNoPlace => 'Enquanto você estiver fora, a seção de Encontros fica oculta neste celular e ninguém novo é apresentado a você. Suas conversas estão seguras e voltam quando você sair.';
 
   @override
-  String get dating_tripSameGenderTitle => 'Some introductions are paused while you\'re away';
+  String get dating_tripSameGenderTitle => 'Algumas apresentações ficam pausadas enquanto você está fora';
 
   @override
   String dating_tripSameGenderBody(String country) {
-    return 'While you\'re in $country, introductions between people of the same gender are switched off for you, and the ones you have are hidden on this phone. They come back when you leave.';
+    return 'Enquanto você estiver em $country, as apresentações entre pessoas do mesmo gênero ficam desativadas para você, e as que você já tem ficam ocultas neste celular. Elas voltam quando você sair.';
   }
 
   @override
-  String get dating_tripSameGenderBodyNoPlace => 'While you\'re away, introductions between people of the same gender are switched off for you, and the ones you have are hidden on this phone. They come back when you leave.';
+  String get dating_tripSameGenderBodyNoPlace => 'Enquanto você estiver fora, as apresentações entre pessoas do mesmo gênero ficam desativadas para você, e as que você já tem ficam ocultas neste celular. Elas voltam quando você sair.';
 
   @override
-  String get dating_tripKeepHidden => 'Keep it hidden';
+  String get dating_tripKeepHidden => 'Manter oculto';
 
   @override
-  String get dating_tripShowAnyway => 'Show it on this phone anyway';
+  String get dating_tripShowAnyway => 'Mostrar neste celular mesmo assim';
 
   @override
-  String get dating_tripPause => 'Pause Dating';
+  String get dating_tripPause => 'Pausar Encontros';
 
   @override
-  String get dating_tripSetPin => 'Set a PIN';
+  String get dating_tripSetPin => 'Definir um PIN';
 
   @override
-  String get dating_tripMore => 'What this means';
+  String get dating_tripMore => 'O que isso significa';
 
   @override
-  String get dating_appealSentTesting => 'Appeal sent. A different person from the one who made the first decision will look at it.';
+  String get dating_appealSentTesting => 'Recurso enviado. Uma pessoa diferente da que tomou a primeira decisão vai analisá-lo.';
 
   @override
-  String get appIcon_title => 'App icon';
+  String get appIcon_title => 'Ícone do app';
 
   @override
-  String get appIcon_intro => 'Some people like their apps to look plain. The icon on your home screen changes; Attune works the same.';
+  String get appIcon_intro => 'Algumas pessoas gostam que seus apps tenham aparência discreta. O ícone na sua tela inicial muda; o Attune funciona do mesmo jeito.';
 
   @override
   String get appIcon_attune => 'Attune';
 
   @override
-  String get appIcon_plain => 'Plain';
+  String get appIcon_plain => 'Discreto';
 
   @override
-  String get appIcon_ios => 'You\'ll see a message when the icon changes.';
+  String get appIcon_ios => 'Você verá uma mensagem quando o ícone mudar.';
 
   @override
-  String get appIcon_android => 'Your phone may close Attune while the icon changes, and the icon may move or leave your home screen. It stays in your app list.';
+  String get appIcon_android => 'Seu celular pode fechar o Attune enquanto o ícone muda, e o ícone pode se mover ou sair da sua tela inicial. Ele continua na sua lista de apps.';
 
   @override
-  String get appIcon_failed => 'That didn\'t change. Try again.';
+  String get appIcon_failed => 'Isso não mudou. Tente de novo.';
 
   @override
-  String get appIcon_unsupported => 'This phone can\'t change Attune\'s icon.';
+  String get appIcon_unsupported => 'Este celular não pode mudar o ícone do Attune.';
 
   @override
-  String get dating_readyPlainIcon => 'Some people like their apps to look plain.';
+  String get dating_readyPlainIcon => 'Algumas pessoas gostam que seus apps tenham aparência discreta.';
 
   @override
-  String get dating_readyPlainIconButton => 'Choose an app icon';
+  String get dating_readyPlainIconButton => 'Escolher um ícone do app';
 
   @override
-  String get dating_linkBecome => 'Become a couple on Attune';
+  String get dating_linkBecome => 'Virar um casal no Attune';
 
   @override
-  String get dating_linkAgreeingTitle => 'What are we agreeing to?';
+  String get dating_linkAgreeingTitle => 'Com o que estamos concordando?';
 
   @override
-  String get dating_linkAgreeingBody => 'Your Dating profiles pause for both of you. You\'ll share a private space for the two of you. Either of you can end it at any time.';
+  String get dating_linkAgreeingBody => 'Seus perfis de Encontros ficam pausados para vocês dois. Vocês vão compartilhar um espaço privado só para os dois. Qualquer um de vocês pode encerrá-lo a qualquer momento.';
 
   @override
   String dating_linkKeep(String name) {
-    return 'Keep our first messages as a \'How we met\' card (only if $name agrees too)';
+    return 'Guardar nossas primeiras mensagens como um cartão \'Como nos conhecemos\' (só se $name também concordar)';
   }
 
   @override
   String dating_linkAsk(String name) {
-    return 'Ask $name';
+    return 'Perguntar a $name';
   }
 
   @override
-  String get dating_linkNotNow => 'Not now';
+  String get dating_linkNotNow => 'Agora não';
 
   @override
   String dating_linkAskedYou(String name) {
-    return '$name would like to become a couple on Attune.';
+    return '$name gostaria de virar um casal no Attune.';
   }
 
   @override
-  String get dating_linkSee => 'See what this means';
+  String get dating_linkSee => 'Ver o que isso significa';
 
   @override
-  String get dating_linkYes => 'Yes, let\'s';
+  String get dating_linkYes => 'Sim, vamos';
 
   @override
-  String get dating_linkNotRightNow => 'Not right now';
+  String get dating_linkNotRightNow => 'Agora não';
 
   @override
   String dating_linkNotReady(String name) {
-    return '$name isn\'t ready yet.';
+    return '$name ainda não está pronto.';
   }
 
   @override
-  String get dating_linkDecided => 'You decided together.';
+  String get dating_linkDecided => 'Vocês decidiram juntos.';
 
   @override
-  String get dating_linkDecidedBody => 'Your Dating profiles are paused.';
+  String get dating_linkDecidedBody => 'Seus perfis de Encontros estão pausados.';
 
   @override
-  String get dating_linkOffline => 'You\'re offline. Nothing has changed yet.';
+  String get dating_linkOffline => 'Você está offline. Nada mudou ainda.';
 
   @override
   String dating_linkAsked(String name) {
-    return 'You\'ve asked $name.';
+    return 'Você perguntou a $name.';
   }
 
   @override
-  String get dating_linkTakeBack => 'Take it back';
+  String get dating_linkTakeBack => 'Retirar';
 
   @override
-  String get dating_linkUnavailable => 'This isn\'t possible right now.';
+  String get dating_linkUnavailable => 'Isso não é possível agora.';
 
   @override
   String dating_linkMatchedChip(String date) {
-    return 'The day you matched: $date';
+    return 'O dia do match: $date';
   }
 
   @override
-  String get dating_linkOfferTitle => 'Delete your Dating profile and preferences?';
+  String get dating_linkOfferTitle => 'Apagar seu perfil e suas preferências de Encontros?';
 
   @override
-  String get dating_linkOfferBody => 'You can set up Dating again later.';
+  String get dating_linkOfferBody => 'Você pode configurar Encontros de novo mais tarde.';
 
   @override
-  String get dating_linkOfferDelete => 'Delete my Dating data';
+  String get dating_linkOfferDelete => 'Apagar meus dados de Encontros';
 
   @override
-  String get dating_linkOfferKeep => 'Keep for now';
+  String get dating_linkOfferKeep => 'Manter por enquanto';
 
   @override
-  String get dating_howWeMetRow => 'How we met';
+  String get dating_howWeMetRow => 'Como nos conhecemos';
 
   @override
-  String get dating_howWeMetRowHint => 'Opens your first messages';
+  String get dating_howWeMetRowHint => 'Abre suas primeiras mensagens';
 
   @override
-  String get dating_howWeMetIntro => 'Your first messages, as you both saw them.';
+  String get dating_howWeMetIntro => 'Suas primeiras mensagens, como vocês dois as viram.';
 
   @override
-  String get dating_howWeMetYou => 'You';
+  String get dating_howWeMetYou => 'Você';
 
   @override
-  String get dating_howWeMetThem => 'Your partner';
+  String get dating_howWeMetThem => 'Seu parceiro';
 
   @override
-  String get todos_title => 'To-dos';
+  String get todos_title => 'Tarefas';
 
   @override
-  String get todos_seeAll => 'See all';
+  String get todos_seeAll => 'Ver tudo';
 
   @override
-  String get todos_filterMine => 'Mine';
+  String get todos_filterMine => 'Minhas';
 
   @override
-  String get todos_filterCouple => 'Both of us';
+  String get todos_filterCouple => 'Nós dois';
 
   @override
-  String get todos_filterOverdue => 'Overdue';
+  String get todos_filterOverdue => 'Atrasadas';
 
   @override
-  String get todos_assigneeYou => 'You';
+  String get todos_assigneeYou => 'Você';
 
   @override
-  String get todos_assigneePartner => 'Your partner';
+  String get todos_assigneePartner => 'Seu parceiro';
 
   @override
-  String get todos_overdue => 'Overdue';
+  String get todos_overdue => 'Atrasada';
 
   @override
-  String get todos_emptyMine => 'Nothing on your list';
+  String get todos_emptyMine => 'Nada na sua lista';
 
   @override
-  String get todos_emptyCouple => 'No to-dos yet';
+  String get todos_emptyCouple => 'Ainda não há tarefas';
 
   @override
-  String get todos_emptyOverdue => 'Nothing overdue';
+  String get todos_emptyOverdue => 'Nada atrasado';
 
   @override
-  String get todos_emptyDetail => 'Add it in the To-dos category, or give any checklist item an owner or a due date, and it shows here.';
+  String get todos_emptyDetail => 'Adicione na categoria Tarefas, ou dê um responsável ou uma data a qualquer item de uma lista, e ele aparece aqui.';
 
   @override
-  String get todos_loading => 'Loading to-dos';
+  String get todos_loading => 'Carregando tarefas';
 
   @override
-  String get todos_ticked => 'Ticked off';
+  String get todos_ticked => 'Concluída';
 
   @override
-  String get todos_undo => 'Undo';
+  String get todos_undo => 'Desfazer';
 
   @override
-  String get todos_alreadyDone => 'Already done. It has moved on.';
+  String get todos_alreadyDone => 'Já estava feita. Ela seguiu em frente.';
 
   @override
-  String get todos_truncated => 'Showing the first 200.';
+  String get todos_truncated => 'Mostrando as primeiras 200.';
 
   @override
   String todos_notDone(String text) {
-    return '$text, not done';
+    return '$text, não concluída';
   }
 
   @override
-  String get todos_bill => 'Bill';
+  String get todos_bill => 'Conta';
 
   @override
   String todos_billSemantics(String text, String date, String plan) {
-    return '$text, bill due $date, in $plan';
+    return '$text, conta com vencimento em $date, em $plan';
   }
 
   @override
   String todos_billOverdueSemantics(String text, String date, String plan) {
-    return '$text, bill overdue since $date, in $plan';
+    return '$text, conta atrasada desde $date, em $plan';
   }
 
   @override
-  String get todos_openPlan => 'Open plan';
+  String get todos_openPlan => 'Abrir plano';
 
   @override
-  String get todos_changeDue => 'Change due date';
+  String get todos_changeDue => 'Mudar data de vencimento';
 
   @override
-  String get todos_noDue => 'No due date';
+  String get todos_noDue => 'Sem data de vencimento';
 
   @override
-  String get todos_assignTo => 'Assign to';
+  String get todos_assignTo => 'Atribuir a';
 
   @override
-  String get todos_editDetails => 'Edit details';
+  String get todos_editDetails => 'Editar detalhes';
 
   @override
-  String get todos_assignMe => 'Me';
+  String get todos_assignMe => 'Eu';
 
   @override
-  String get todos_assignNoOne => 'No one';
+  String get todos_assignNoOne => 'Ninguém';
 
   @override
-  String get todos_filterDone => 'Done';
+  String get todos_filterDone => 'Concluídas';
 
   @override
-  String get todos_emptyDone => 'Nothing ticked off in the last 30 days.';
+  String get todos_emptyDone => 'Nada concluído nos últimos 30 dias.';
 
   @override
-  String get todos_doneTruncated => 'Older ones stay in their plans.';
+  String get todos_doneTruncated => 'As mais antigas continuam nos seus planos.';
 
   @override
   String todos_done(String text) {
-    return '$text, done';
+    return '$text, concluída';
   }
 
   @override
-  String get todos_tickedByYou => 'Ticked by you';
+  String get todos_tickedByYou => 'Concluída por você';
 
   @override
   String todos_tickedBy(String name) {
-    return 'Ticked by $name';
+    return 'Concluída por $name';
   }
 
   @override
-  String get todos_tickedByPartner => 'Ticked by your partner';
+  String get todos_tickedByPartner => 'Concluída pelo seu parceiro';
 
   @override
-  String get todos_unticked => 'Unticked';
+  String get todos_unticked => 'Desmarcada';
 
   @override
-  String get todos_yourTurn => 'Your turn';
+  String get todos_yourTurn => 'Sua vez';
 
   @override
   String todos_partnerTurn(String name) {
-    return '$name\'s turn';
+    return 'Vez de $name';
   }
 
   @override
-  String get todos_filterToday => 'Today';
+  String get todos_filterToday => 'Hoje';
 
   @override
-  String get todos_filterUpcoming => 'Upcoming';
+  String get todos_filterUpcoming => 'Próximas';
 
   @override
-  String get todos_emptyToday => 'Nothing due today';
+  String get todos_emptyToday => 'Nada para hoje';
 
   @override
-  String get todos_emptyUpcoming => 'Nothing coming up';
+  String get todos_emptyUpcoming => 'Nada por vir';
 
   @override
-  String get todos_emptyDatedDetail => 'Give a to-do a due date and it shows here.';
+  String get todos_emptyDatedDetail => 'Dê uma data de vencimento a uma tarefa e ela aparece aqui.';
 
   @override
-  String get todos_tomorrow => 'Tomorrow';
+  String get todos_tomorrow => 'Amanhã';
 
   @override
-  String get notif_planningSection => 'Planning';
+  String get notif_planningSection => 'Planejamento';
 
   @override
-  String get notif_todoReminders => 'To-do reminders';
+  String get notif_todoReminders => 'Lembretes de tarefas';
 
   @override
-  String get notif_todoRemindersSub => 'One morning reminder on the day a to-do is due.';
+  String get notif_todoRemindersSub => 'Um lembrete pela manhã no dia em que uma tarefa vence.';
 
   @override
-  String get notif_goalNudges => 'Goal nudges';
+  String get notif_goalNudges => 'Lembretes de metas';
 
   @override
-  String get notif_goalNudgesSub => 'At most once a week, when a goal falls behind its pace.';
+  String get notif_goalNudgesSub => 'No máximo uma vez por semana, quando uma meta fica atrás do ritmo.';
 
   @override
-  String get dictation_dictate => 'Dictate';
+  String get dictation_dictate => 'Ditar';
 
   @override
-  String get dictation_stop => 'Stop dictating';
+  String get dictation_stop => 'Parar de ditar';
 
   @override
-  String get dictation_listening => 'Listening';
+  String get dictation_listening => 'Ouvindo';
 
   @override
-  String get dictation_stopped => 'Stopped dictating';
+  String get dictation_stopped => 'Ditado parado';
 
   @override
-  String get dictation_permissionTitle => 'Talk instead of typing';
+  String get dictation_permissionTitle => 'Fale em vez de digitar';
 
   @override
-  String get dictation_permissionBody => 'Attune turns what you say into text, right where you\'re writing. It listens only while the mic is on and doesn\'t record or keep anything you say. Your phone\'s own speech recognition does the listening, on the phone itself where it can; where it can\'t, your phone may use Apple\'s or Google\'s speech service, as the keyboard\'s own dictation does.';
+  String get dictation_permissionBody => 'O Attune transforma o que você diz em texto, bem onde você está escrevendo. Ele só ouve enquanto o microfone está ligado e não grava nem guarda nada do que você diz. O reconhecimento de voz do próprio celular faz a escuta, no próprio celular quando possível; quando não é possível, seu celular pode usar o serviço de voz da Apple ou do Google, como o ditado do próprio teclado.';
 
   @override
-  String get dictation_permissionContinue => 'Continue';
+  String get dictation_permissionContinue => 'Continuar';
 
   @override
-  String get dictation_permissionNotNow => 'Not now';
+  String get dictation_permissionNotNow => 'Agora não';
 
   @override
-  String get dictation_needsPermission => 'Dictation needs the microphone. Tap the mic again when you\'re ready.';
+  String get dictation_needsPermission => 'O ditado precisa do microfone. Toque no microfone de novo quando estiver pronto.';
 
   @override
-  String get dictation_needsPermissionInSettings => 'Dictation needs the microphone and speech recognition. You can turn them on in Settings.';
+  String get dictation_needsPermissionInSettings => 'O ditado precisa do microfone e do reconhecimento de voz. Você pode ativá-los em Configurações.';
 
   @override
-  String get dictation_openSettings => 'Open settings';
+  String get dictation_openSettings => 'Abrir configurações';
 
   @override
-  String get dictation_unavailable => 'Dictation isn\'t available on this phone.';
+  String get dictation_unavailable => 'O ditado não está disponível neste celular.';
 
   @override
-  String get dictation_noSpeech => 'Didn\'t catch that. Try again when you\'re ready.';
+  String get dictation_noSpeech => 'Não entendi. Tente de novo quando estiver pronto.';
 
   @override
-  String get dictation_network => 'Dictation isn\'t available right now. Your text is as you left it.';
+  String get dictation_network => 'O ditado não está disponível agora. Seu texto está como você o deixou.';
 
   @override
-  String get dictation_busy => 'Your phone\'s speech service is busy. Try again in a moment.';
+  String get dictation_busy => 'O serviço de voz do seu celular está ocupado. Tente de novo daqui a pouco.';
 
   @override
-  String get dictation_voiceMessageRecording => 'Finish your voice message first.';
+  String get dictation_voiceMessageRecording => 'Termine primeiro sua mensagem de voz.';
 
   @override
-  String get dictation_full => 'That\'s as much as fits here.';
+  String get dictation_full => 'Isso é tudo o que cabe aqui.';
 
   @override
-  String get dictation_languageUnavailable => 'Dictation isn\'t available in this language on this phone.';
+  String get dictation_languageUnavailable => 'O ditado não está disponível neste idioma neste celular.';
 
   @override
-  String get dictation_offlineUnavailable => 'Dictation needs your phone\'s offline speech for this language.';
+  String get dictation_offlineUnavailable => 'O ditado precisa do reconhecimento de voz offline do seu celular para este idioma.';
 
   @override
-  String get planningSetup_title => 'Set up your journal';
+  String get planningSetup_title => 'Configure seu diário';
 
   @override
-  String get planningSetup_skip => 'Skip setup';
+  String get planningSetup_skip => 'Pular a configuração';
 
   @override
-  String get planningSetup_weddingQuestion => 'When\'s the wedding?';
+  String get planningSetup_weddingQuestion => 'Quando é o casamento?';
 
   @override
-  String get planningSetup_weddingHint => 'It goes in Events, with a countdown to the day.';
+  String get planningSetup_weddingHint => 'Ele vai para Eventos, com uma contagem regressiva até o dia.';
 
   @override
-  String get planningSetup_weddingRow => 'The day';
+  String get planningSetup_weddingRow => 'O dia';
 
   @override
-  String get planningSetup_visitQuestion => 'When\'s your next visit?';
+  String get planningSetup_visitQuestion => 'Quando é a próxima visita de vocês?';
 
   @override
-  String get planningSetup_visitHint => 'It goes in a plan for the visit, with a countdown.';
+  String get planningSetup_visitHint => 'Ela vai para um plano da visita, com uma contagem regressiva.';
 
   @override
-  String get planningSetup_visitRow => 'Next visit';
+  String get planningSetup_visitRow => 'Próxima visita';
 
   @override
-  String get planningSetup_chooseDate => 'Choose a date';
+  String get planningSetup_chooseDate => 'Escolha uma data';
 
   @override
-  String get planningSetup_notSure => 'Not sure yet';
+  String get planningSetup_notSure => 'Ainda não sei';
 
   @override
-  String get planningSetup_billsQuestion => 'Which bills do you share?';
+  String get planningSetup_billsQuestion => 'Quais contas vocês dividem?';
 
   @override
-  String get planningSetup_billsHint => 'This month\'s bills plan starts with these.';
+  String get planningSetup_billsHint => 'O plano de contas deste mês começa com estas.';
 
   @override
-  String get planningSetup_billRent => 'Rent';
+  String get planningSetup_billRent => 'Aluguel';
 
   @override
-  String get planningSetup_billElectricity => 'Electricity';
+  String get planningSetup_billElectricity => 'Luz';
 
   @override
-  String get planningSetup_billWater => 'Water';
+  String get planningSetup_billWater => 'Água';
 
   @override
   String get planningSetup_billInternet => 'Internet';
@@ -6286,96 +6274,96 @@ class AppLocalizationsPt extends AppLocalizations {
   String get planningSetup_billTv => 'TV';
 
   @override
-  String get planningSetup_billOther => 'Something else';
+  String get planningSetup_billOther => 'Outra coisa';
 
   @override
-  String get planningSetup_ideasQuestion => 'What do you like doing on a date?';
+  String get planningSetup_ideasQuestion => 'O que vocês gostam de fazer em um encontro?';
 
   @override
-  String get planningSetup_ideasHint => 'They go on a list of date ideas.';
+  String get planningSetup_ideasHint => 'Eles vão para uma lista de ideias de encontros.';
 
   @override
-  String get planningSetup_ideaDinnerOut => 'Dinner out';
+  String get planningSetup_ideaDinnerOut => 'Jantar fora';
 
   @override
-  String get planningSetup_ideaMovies => 'Movies';
+  String get planningSetup_ideaMovies => 'Cinema';
 
   @override
-  String get planningSetup_ideaCooking => 'Cooking together';
+  String get planningSetup_ideaCooking => 'Cozinhar juntos';
 
   @override
-  String get planningSetup_ideaWalks => 'Walks';
+  String get planningSetup_ideaWalks => 'Caminhadas';
 
   @override
-  String get planningSetup_ideaLiveMusic => 'Live music';
+  String get planningSetup_ideaLiveMusic => 'Música ao vivo';
 
   @override
-  String get planningSetup_ideaGamesNight => 'Games night';
+  String get planningSetup_ideaGamesNight => 'Noite de jogos';
 
   @override
-  String get planningSetup_ideaNewFood => 'Trying new food';
+  String get planningSetup_ideaNewFood => 'Experimentar comidas novas';
 
   @override
-  String get planningSetup_picksQuestion => 'What\'s on your minds right now?';
+  String get planningSetup_picksQuestion => 'O que está na cabeça de vocês agora?';
 
   @override
-  String get planningSetup_picksHint => 'Choose any. Each one starts a plan.';
+  String get planningSetup_picksHint => 'Escolha quantos quiser. Cada um começa um plano.';
 
   @override
-  String get planningSetup_pickTrip => 'A trip';
+  String get planningSetup_pickTrip => 'Uma viagem';
 
   @override
-  String get planningSetup_pickSaving => 'Saving for something';
+  String get planningSetup_pickSaving => 'Economizar para algo';
 
   @override
-  String get planningSetup_pickMoving => 'Moving house';
+  String get planningSetup_pickMoving => 'Mudança de casa';
 
   @override
-  String get planningSetup_pickWedding => 'Our wedding';
+  String get planningSetup_pickWedding => 'Nosso casamento';
 
   @override
-  String get planningSetup_pickBaby => 'A baby on the way';
+  String get planningSetup_pickBaby => 'Um bebê a caminho';
 
   @override
-  String get planningSetup_pickTodos => 'Everyday to-dos';
+  String get planningSetup_pickTodos => 'Tarefas do dia a dia';
 
   @override
-  String get planningSetup_finish => 'Finish';
+  String get planningSetup_finish => 'Concluir';
 
   @override
-  String get planningSetup_failed => 'Your journal couldn\'t be set up just now. Check your connection and try again.';
+  String get planningSetup_failed => 'Não foi possível configurar seu diário agora. Confira sua conexão e tente de novo.';
 
   @override
-  String get planningSetup_ready => 'Your journal is ready.';
+  String get planningSetup_ready => 'Seu diário está pronto.';
 
   @override
-  String get planningSetup_alreadySetUp => 'Your journal is already set up.';
+  String get planningSetup_alreadySetUp => 'Seu diário já está configurado.';
 
   @override
   String planningSetup_setUpBy(String name) {
-    return '$name set up your journal.';
+    return '$name configurou seu diário.';
   }
 
   @override
   String partnerTicks_one(String name, String task) {
-    return '$name ticked off \"$task\".';
+    return '$name concluiu \"$task\".';
   }
 
   @override
   String partnerTicks_many(String name, int count) {
-    return '$name ticked off $count to-dos.';
+    return '$name concluiu $count tarefas.';
   }
 
   @override
   String partnerTicks_oneUnnamed(String task) {
-    return 'Your partner ticked off \"$task\".';
+    return 'Seu parceiro concluiu \"$task\".';
   }
 
   @override
   String partnerTicks_manyUnnamed(int count) {
-    return 'Your partner ticked off $count to-dos.';
+    return 'Seu parceiro concluiu $count tarefas.';
   }
 
   @override
-  String get partnerTicks_see => 'See';
+  String get partnerTicks_see => 'Ver';
 }

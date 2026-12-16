@@ -494,9 +494,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSectionTitle => 'Account';
 
   @override
-  String get accountSectionSubtitle => '';
-
-  @override
   String get profileItemTitle => 'Profile';
 
   @override
@@ -566,9 +563,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportSectionTitle => 'Support';
 
   @override
-  String get supportSectionSubtitle => '';
-
-  @override
   String get guideItemTitle => 'User Guide';
 
   @override
@@ -604,9 +598,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalSectionTitle => 'Legal';
 
   @override
-  String get legalSectionSubtitle => '';
-
-  @override
   String get termsItemTitle => 'Terms, Privacy & Policies';
 
   @override
@@ -620,9 +611,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountActionsSectionTitle => 'Account Actions';
-
-  @override
-  String get accountActionsSectionSubtitle => '';
 
   @override
   String get deactivateItemTitle => 'Deactivate';

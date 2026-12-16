@@ -1021,12 +1021,6 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get accountSectionTitle;
 
-  /// No description provided for @accountSectionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **''**
-  String get accountSectionSubtitle;
-
   /// No description provided for @profileItemTitle.
   ///
   /// In en, this message translates to:
@@ -1165,12 +1159,6 @@ abstract class AppLocalizations {
   /// **'Support'**
   String get supportSectionTitle;
 
-  /// No description provided for @supportSectionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **''**
-  String get supportSectionSubtitle;
-
   /// No description provided for @guideItemTitle.
   ///
   /// In en, this message translates to:
@@ -1237,12 +1225,6 @@ abstract class AppLocalizations {
   /// **'Legal'**
   String get legalSectionTitle;
 
-  /// No description provided for @legalSectionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **''**
-  String get legalSectionSubtitle;
-
   /// No description provided for @termsItemTitle.
   ///
   /// In en, this message translates to:
@@ -1272,12 +1254,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account Actions'**
   String get accountActionsSectionTitle;
-
-  /// No description provided for @accountActionsSectionSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **''**
-  String get accountActionsSectionSubtitle;
 
   /// No description provided for @deactivateItemTitle.
   ///

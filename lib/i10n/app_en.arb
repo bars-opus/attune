@@ -292,7 +292,6 @@
   "settingsScreenTitle": "Settings",
   
   "accountSectionTitle": "Account",
-  "accountSectionSubtitle": "",
   
   "profileItemTitle": "Profile",
   "profileItemSubtitle": "Manage your personal data",
@@ -329,7 +328,6 @@
   "biometricItemSubtitle": "Use Face ID or Touch ID",
   
   "supportSectionTitle": "Support",
-  "supportSectionSubtitle": "",
   
   "guideItemTitle": "User Guide",
   "guideItemSubtitle": "Documentation and tutorials",
@@ -356,7 +354,6 @@
   "appInfoItemSubtitle": "Version, links and licences",
   
   "legalSectionTitle": "Legal",
-  "legalSectionSubtitle": "",
   
   "termsItemTitle": "Terms, Privacy & Policies",
   "termsItemSubtitle": "Read our terms",
@@ -365,7 +362,6 @@
   "licensesItemSubtitle": "Third-party libraries and licenses",
   
   "accountActionsSectionTitle": "Account Actions",
-  "accountActionsSectionSubtitle": "",
   
   "deactivateItemTitle": "Deactivate",
   "deactivateItemSubtitle": "Deactivate out of your account",
