@@ -6624,7 +6624,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planning_newPlanTheDay => 'El día';
 
   @override
-  String get planning_newPlanWhenLater => '¿Aún no están seguros? Créenlo ahora y añadan el día más tarde.';
+  String get planning_newPlanWhenLater => '¿Aún no lo saben? Créenlo ahora y añadan el día más tarde.';
 
   @override
   String get planning_newPlanTargetDate => 'Fecha meta';
@@ -9213,7 +9213,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planning_guideDateNights_about => 'Noches de cita les ayuda a planear una noche fuera y, después, guarda lo que les encantó y sus fotos.';
 
   @override
-  String get planning_guideDateNights_step1 => 'Cuando creas un plan de noche de cita, te preguntan «¿Cuándo es la cita?», y si aún no estás seguro, puedes tocar Omitir.';
+  String get planning_guideDateNights_step1 => 'Cuando creas un plan de noche de cita, te preguntan «¿Cuándo es la cita?», y si aún no lo sabes, puedes tocar Omitir.';
 
   @override
   String get planning_guideDateNights_step2 => 'Rellena Where y luego escribe tu plan en The plan.';
@@ -9351,7 +9351,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planning_guideEvents_note => 'Planeen un gran día, como una boda o un cumpleaños, con todo en un solo lugar.';
 
   @override
-  String get planning_guideEvents_about => 'Eventos es para los grandes días que planean con su pareja, y reúne la fecha, los costos, las reservas y los invitados en un solo plan.';
+  String get planning_guideEvents_about => 'Eventos es para los grandes días que planeas con tu pareja, y reúne la fecha, los costos, las reservas y los invitados en un solo plan.';
 
   @override
   String get planning_guideEvents_step1 => 'Cuando creas un plan de evento, eliges qué celebras, y luego añades el día si lo sabes.';
@@ -9945,7 +9945,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planning_guideTrips_step4 => 'Añade lo que cuesta el viaje a Gastos, que empieza con Flights y Stay.';
 
   @override
-  String get planning_guideTrips_step5 => 'Planea cada día en Itinerary, y marca la Packing list antes de ir.';
+  String get planning_guideTrips_step5 => 'Planea cada día en Itinerary, y marca la lista Packing antes de ir.';
 
   @override
   String get planning_guideTrips_tip1 => 'Una vez que tu viaje tiene sus fechas, Itinerary muestra cada día del viaje.';
@@ -9984,7 +9984,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planning_guideTrips_faq5Q => '¿Mi viaje aparece en el calendario y en el mapa?';
 
   @override
-  String get planning_guideTrips_faq5A => 'Sí, las fechas del viaje aparecen en la pestaña Calendario, y un viaje con un Destination aparece como un marcador en la pestaña Mapa.';
+  String get planning_guideTrips_faq5A => 'Sí, las fechas del viaje aparecen en la pestaña Calendario, y un viaje con Destination completado aparece como un marcador en la pestaña Mapa.';
 
   @override
   String get planning_guideTrips_faq6Q => '¿Mis fotos conservan su ubicación?';
@@ -10088,7 +10088,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planning_progressPaceOverdueLead => 'La fecha ya pasó';
 
   @override
-  String get planning_progressPaceOverdueRest => 'elige una nueva cuando estés listo';
+  String get planning_progressPaceOverdueRest => 'elige una nueva cuando quieras';
 
   @override
   String get planning_progressPaceTodayLead => 'La fecha es hoy';
@@ -10111,11 +10111,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String planning_progressPaceAheadRest(String date) {
-    return 'listo para el $date a este ritmo';
+    return 'lo terminas para el $date a este ritmo';
   }
 
   @override
-  String get planning_progressPaceBehindLead => 'Un poco atrasado';
+  String get planning_progressPaceBehindLead => 'Un poco por detrás';
 
   @override
   String planning_progressPaceBehindDayRest(String amount) {
@@ -11537,7 +11537,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String planning_billPaidFor(String month) {
-    return 'Pagado por $month';
+    return 'Pagado: $month';
   }
 
   @override
@@ -11622,12 +11622,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String planning_expenseBillPaid(String item, String month) {
-    return '$item pagado por $month.';
+    return '$item de $month pagado.';
   }
 
   @override
   String planning_expenseBillPaidNextDue(String item, String month, String date) {
-    return '$item pagado por $month. Próximo vencimiento: $date';
+    return '$item de $month pagado. Próximo vencimiento: $date';
   }
 
   @override

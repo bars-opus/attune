@@ -6446,7 +6446,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_errInvalidAmount => 'Inserisci per cosa era e un importo come 12,50.';
 
   @override
-  String get planning_errInvalidSplitShare => 'La loro quota non può superare l\'importo.';
+  String get planning_errInvalidSplitShare => 'La quota dell\'altra persona non può superare l\'importo.';
 
   @override
   String get planning_errInvalidSplitPct => 'Inserisci una percentuale da 0 a 100';
@@ -6624,7 +6624,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_newPlanTheDay => 'Il giorno';
 
   @override
-  String get planning_newPlanWhenLater => 'Non sei ancora sicuro? Crealo ora e aggiungi il giorno più tardi.';
+  String get planning_newPlanWhenLater => 'Non lo sai ancora? Crealo ora e aggiungi il giorno più tardi.';
 
   @override
   String get planning_newPlanTargetDate => 'Data obiettivo';
@@ -9213,19 +9213,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideDateNights_about => 'Serate di coppia ti aiuta a pianificare una serata fuori, e poi conserva ciò che vi è piaciuto e le vostre foto.';
 
   @override
-  String get planning_guideDateNights_step1 => 'Quando crei il piano di una serata di coppia, ti viene chiesto \"Quando è l\'appuntamento?\", e se non sei ancora sicuro, puoi toccare Salta.';
+  String get planning_guideDateNights_step1 => 'Quando crei il piano di una serata di coppia, ti viene chiesto \"Quando è l\'appuntamento?\", e se non lo sai ancora, puoi toccare Salta.';
 
   @override
-  String get planning_guideDateNights_step2 => 'Compila Dove, e poi scrivi il tuo piano in Il piano.';
+  String get planning_guideDateNights_step2 => 'Compila Where, e poi scrivi il tuo piano in The plan.';
 
   @override
-  String get planning_guideDateNights_step3 => 'Se hai un link per l\'idea, aggiungilo in Link dell\'idea.';
+  String get planning_guideDateNights_step3 => 'Se hai un link per l\'idea, aggiungilo in Idea link.';
 
   @override
-  String get planning_guideDateNights_step4 => 'Aggiungi quello che pensi di spendere in Spese, che parte con Cibo, Bevande e Trasporti.';
+  String get planning_guideDateNights_step4 => 'Aggiungi quello che pensi di spendere in Spese, che parte con Food, Drinks e Transport.';
 
   @override
-  String get planning_guideDateNights_step5 => 'Dopo la serata, scrivi che cosa vi è piaciuto e aggiungi le vostre foto o i vostri video a Ricordi.';
+  String get planning_guideDateNights_step5 => 'Dopo la serata, scrivi che cosa vi è piaciuto e aggiungi le vostre foto o i vostri video a Memories.';
 
   @override
   String get planning_guideDateNights_tip1 => 'Se non sai cosa fare, tocca Sfoglia le idee o Sorprendici nella pagina Serate di coppia.';
@@ -9246,13 +9246,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideDateNights_faq2Q => 'La data comparirà sul mio calendario?';
 
   @override
-  String get planning_guideDateNights_faq2A => 'Sì, la data in Quando compare nella scheda Calendario.';
+  String get planning_guideDateNights_faq2A => 'Sì, la data in When compare nella scheda Calendario.';
 
   @override
   String get planning_guideDateNights_faq3Q => 'La mia serata di coppia compare sulla mappa?';
 
   @override
-  String get planning_guideDateNights_faq3A => 'Sì, quando Dove ha un luogo, compare come segnaposto nella scheda Mappa, e quando tocchi il segnaposto si apre il piano della serata di coppia.';
+  String get planning_guideDateNights_faq3A => 'Sì, quando Where ha un luogo, compare come segnaposto nella scheda Mappa, e quando tocchi il segnaposto si apre il piano della serata di coppia.';
 
   @override
   String get planning_guideDateNights_faq4Q => 'Il mio partner può vedere le idee che mi piacciono?';
@@ -9267,7 +9267,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideDateNights_faq5A => 'Sceglie un\'idea per l\'appuntamento a caso e salta le idee che hai pianificato negli ultimi 30 giorni, e puoi toccare Un\'altra per sceglierne un\'altra.';
 
   @override
-  String get planning_guideDateNights_faq6Q => 'Posso aggiungere un video a Ricordi?';
+  String get planning_guideDateNights_faq6Q => 'Posso aggiungere un video a Memories?';
 
   @override
   String get planning_guideDateNights_faq6A => 'Sì, tocca Aggiungi un video, e un video può durare fino a 3 minuti.';
@@ -9291,13 +9291,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideDiet_step1 => 'Quando crei un piano dei pasti, ti viene chiesto quante volte a settimana vuoi cucinare a casa, e puoi sceglierne da 1 a 7.';
 
   @override
-  String get planning_guideDiet_step2 => 'Compila la tabella Piano dei pasti per ogni giorno.';
+  String get planning_guideDiet_step2 => 'Compila la tabella Meal plan per ogni giorno.';
 
   @override
-  String get planning_guideDiet_step3 => 'Aggiungi quello che devi comprare a Spesa.';
+  String get planning_guideDiet_step3 => 'Aggiungi quello che devi comprare a Shopping.';
 
   @override
-  String get planning_guideDiet_step4 => 'Ogni volta che cucini a casa, tocca Fatto oggi in Cucina a casa.';
+  String get planning_guideDiet_step4 => 'Ogni volta che cucini a casa, tocca Fatto oggi in Cook at home.';
 
   @override
   String get planning_guideDiet_step5 => 'Se hai dimenticato un giorno, tocca Un altro giorno e scegli quello.';
@@ -9351,7 +9351,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideEvents_note => 'Pianifica un grande giorno, come un matrimonio o un compleanno, con tutto in un posto solo.';
 
   @override
-  String get planning_guideEvents_about => 'Eventi serve per i grandi giorni che pianificate insieme al tuo partner, e tiene la data, i costi, le prenotazioni e gli ospiti in un unico piano.';
+  String get planning_guideEvents_about => 'Eventi serve per i grandi giorni che pianifichi insieme al tuo partner, e tiene la data, i costi, le prenotazioni e gli ospiti in un unico piano.';
 
   @override
   String get planning_guideEvents_step1 => 'Quando crei il piano di un evento, scegli che cosa state festeggiando, e poi aggiungi il giorno se lo sai.';
@@ -9363,19 +9363,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideEvents_step3 => 'Aggiungi i tuoi importi in Spese, le cui righe partono senza importi.';
 
   @override
-  String get planning_guideEvents_step4 => 'Passa in rassegna Da prenotare, e spunta ogni cosa una volta prenotata.';
+  String get planning_guideEvents_step4 => 'Passa in rassegna To book, e spunta ogni cosa una volta prenotata.';
 
   @override
-  String get planning_guideEvents_step5 => 'Aggiungi i tuoi ospiti alla tabella Ospiti.';
+  String get planning_guideEvents_step5 => 'Aggiungi i tuoi ospiti alla tabella Guests.';
 
   @override
-  String get planning_guideEvents_tip1 => 'Scegli il tipo all\'inizio, perché l\'elenco Da prenotare e i costi sono pensati per quel tipo.';
+  String get planning_guideEvents_tip1 => 'Scegli il tipo all\'inizio, perché l\'elenco To book e i costi sono pensati per quel tipo.';
 
   @override
-  String get planning_guideEvents_tip2 => 'Tocca un conteggio sopra l\'elenco degli ospiti, come Presenti, per vedere solo quegli ospiti.';
+  String get planning_guideEvents_tip2 => 'Tocca un conteggio sopra l\'elenco degli ospiti, come Coming, per vedere solo quegli ospiti.';
 
   @override
-  String get planning_guideEvents_tip3 => 'Aggiungi il catering, il locale e gli altri fornitori a Fornitori, così tu o il tuo partner potete chiamarli o scrivere loro dal piano dell\'evento con un tocco.';
+  String get planning_guideEvents_tip3 => 'Aggiungi il catering, il locale e gli altri fornitori a Suppliers, così tu o il tuo partner potete chiamarli o scrivere loro dal piano dell\'evento con un tocco.';
 
   @override
   String get planning_guideEvents_faq1Q => 'Che tipi di evento posso scegliere?';
@@ -9393,7 +9393,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideEvents_faq3Q => 'Un anniversario ha un elenco di ospiti?';
 
   @override
-  String get planning_guideEvents_faq3A => 'No, se all\'inizio scegli Anniversario, il piano del tuo evento non ha la tabella Ospiti.';
+  String get planning_guideEvents_faq3A => 'No, se all\'inizio scegli Anniversario, il piano del tuo evento non ha la tabella Guests.';
 
   @override
   String get planning_guideEvents_faq4Q => 'Quanti ospiti posso aggiungere?';
@@ -9405,7 +9405,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideEvents_faq5Q => 'Come vedo solo gli ospiti che vengono?';
 
   @override
-  String get planning_guideEvents_faq5A => 'Tocca Presenti sopra l\'elenco, e toccalo di nuovo per vedere tutti.';
+  String get planning_guideEvents_faq5A => 'Tocca Coming sopra l\'elenco, e toccalo di nuovo per vedere tutti.';
 
   @override
   String get planning_guideEvents_faq6Q => 'Posso saltare le domande?';
@@ -9435,13 +9435,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideBaby_step2 => 'Spunta la borsa per l\'ospedale mentre la prepari, iniziando da ciò che serve alla mamma.';
 
   @override
-  String get planning_guideBaby_step3 => 'Aggiungi la tua ostetrica, il tuo ospedale e chiunque altro potresti dover chiamare a Ostetrica e ospedale.';
+  String get planning_guideBaby_step3 => 'Aggiungi la tua ostetrica, il tuo ospedale e chiunque altro potresti dover chiamare a Midwife & hospital.';
 
   @override
-  String get planning_guideBaby_step4 => 'Passa in rassegna l\'elenco Cameretta man mano che prepari ogni cosa.';
+  String get planning_guideBaby_step4 => 'Passa in rassegna l\'elenco Nursery man mano che prepari ogni cosa.';
 
   @override
-  String get planning_guideBaby_step5 => 'Aggiungi nomi a Nomi che ci piacciono, e metti un cuore a quelli che ami.';
+  String get planning_guideBaby_step5 => 'Aggiungi nomi a Names we like, e metti un cuore a quelli che ami.';
 
   @override
   String get planning_guideBaby_tip1 => 'Prepara la borsa per l\'ospedale qualche settimana prima della data presunta, così è pronta se il bebè arriva in anticipo.';
@@ -9492,13 +9492,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideFamily_step1 => 'Tocca + e dai un titolo al tuo piano per la famiglia, come Questo trimestre.';
 
   @override
-  String get planning_guideFamily_step2 => 'Spunta l\'elenco Bambini man mano, e aggiungi le cose di ciascun bambino.';
+  String get planning_guideFamily_step2 => 'Spunta l\'elenco Kids man mano, e aggiungi le cose di ciascun bambino.';
 
   @override
   String get planning_guideFamily_step3 => 'Imposta il prossimo appuntamento, come il medico o il dentista, e compare nella scheda Calendario.';
 
   @override
-  String get planning_guideFamily_step4 => 'Aggiungi la scuola, il medico, la babysitter e chiunque altro chiami a Chi chiamare.';
+  String get planning_guideFamily_step4 => 'Aggiungi la scuola, il medico, la babysitter e chiunque altro chiami a Who to call.';
 
   @override
   String get planning_guideFamily_tip1 => 'Inizia un nuovo piano per la famiglia a ogni trimestre, così ognuno tiene solo ciò che succede adesso.';
@@ -9513,10 +9513,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideFamily_faq1A => 'Sì, i piani sono condivisi, quindi il tuo partner può aggiungere, cambiare o spuntare le cose.';
 
   @override
-  String get planning_guideFamily_faq2Q => 'Come chiamo qualcuno in Chi chiamare?';
+  String get planning_guideFamily_faq2Q => 'Come chiamo qualcuno in Who to call?';
 
   @override
-  String get planning_guideFamily_faq2A => 'Tocca il pulsante di chiamata accanto al suo nome, oppure tocca il suo nome per scrivergli, mandargli un\'email o salvarlo sul telefono.';
+  String get planning_guideFamily_faq2A => 'Tocca il pulsante di chiamata accanto al suo nome, oppure tocca il suo nome per scrivere un messaggio o un\'email o salvare il contatto sul telefono.';
 
   @override
   String get planning_guideFamily_faq3Q => 'Posso avere più di un appuntamento?';
@@ -9597,10 +9597,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideGoals_step3 => 'Ogni volta che metti denaro o un numero verso il tuo obiettivo, tocca Aggiungi.';
 
   @override
-  String get planning_guideGoals_step4 => 'Spunta gli elementi in Passaggi, e un obiettivo Completa i passaggi avanza a ogni spunta.';
+  String get planning_guideGoals_step4 => 'Spunta gli elementi in Steps, e un obiettivo Completa i passaggi avanza a ogni spunta.';
 
   @override
-  String get planning_guideGoals_step5 => 'Scrivi perché è importante per te sotto Perché per noi è importante.';
+  String get planning_guideGoals_step5 => 'Scrivi perché è importante per te sotto Why this matters to us.';
 
   @override
   String get planning_guideGoals_tip1 => 'Se stai creando un\'abitudine, tocca Fatto oggi ogni volta che la fai.';
@@ -9666,7 +9666,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideGroceries_step1 => 'Quando crei una lista della spesa, ti viene chiesto il tuo budget per la spesa.';
 
   @override
-  String get planning_guideGroceries_step2 => 'Aggiungi ciò che ti serve, e ogni elemento va sotto la sua corsia, come Frutta e verdura o Latticini.';
+  String get planning_guideGroceries_step2 => 'Aggiungi ciò che ti serve, e ogni elemento va sotto la sua corsia, come Produce o Dairy.';
 
   @override
   String get planning_guideGroceries_step3 => 'Tocca un elemento per aggiungere quanti ne servono e un prezzo, e la lista mostra un Totale stimato.';
@@ -9699,7 +9699,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideGroceries_faq3Q => 'Da dove vengono le corsie?';
 
   @override
-  String get planning_guideGroceries_faq3A => 'L\'app ne sceglie una dal nome dell\'elemento, come Frutta e verdura o Latticini, e tutto quello che non conosce va sotto Altro.';
+  String get planning_guideGroceries_faq3A => 'L\'app ne sceglie una dal nome dell\'elemento, come Produce o Dairy, e tutto quello che non conosce va sotto Other.';
 
   @override
   String get planning_guideGroceries_faq4Q => 'Posso registrare quanto ho speso?';
@@ -9732,7 +9732,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideHomeBills_step1 => 'Quando crei un piano per la casa e le bollette, ti viene chiesto il tuo budget mensile.';
 
   @override
-  String get planning_guideHomeBills_step2 => 'Bollette parte con Affitto, Luce, Acqua, Internet e TV, e tocchi una bolletta per aggiungere il suo importo.';
+  String get planning_guideHomeBills_step2 => 'Bills parte con Rent, Electricity, Water, Internet e TV, e tocchi una bolletta per aggiungere il suo importo.';
 
   @override
   String get planning_guideHomeBills_step3 => 'Dai a ogni bolletta una scadenza, e compare nella scheda Calendario.';
@@ -9786,7 +9786,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideHomeBills_faq6Q => 'Dove posso tenere il numero del proprietario di casa o di un idraulico?';
 
   @override
-  String get planning_guideHomeBills_faq6A => 'Aggiungili a Numeri utili nel tuo piano per la casa e le bollette, e tu o il tuo partner potete poi chiamarli o scrivere loro con un tocco.';
+  String get planning_guideHomeBills_faq6A => 'Aggiungili a Useful numbers nel tuo piano per la casa e le bollette, e tu o il tuo partner potete poi chiamarli o scrivere loro con un tocco.';
 
   @override
   String get planning_guideNotes_title => 'Note';
@@ -9936,37 +9936,37 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideTrips_step1 => 'Quando crei un piano di viaggio, ti viene chiesto se conoscete le date, e puoi anche dire dove andate.';
 
   @override
-  String get planning_guideTrips_step2 => 'Dopo aver creato il piano di viaggio, aggiungi foto alla Copertina così compaiono in alto.';
+  String get planning_guideTrips_step2 => 'Dopo aver creato il piano di viaggio, aggiungi foto a Cover così compaiono in alto.';
 
   @override
-  String get planning_guideTrips_step3 => 'Se non avete ancora le date, tocca Proponi delle date in Scegli le date, e poi tocca Va bene per me su quelle che puoi fare.';
+  String get planning_guideTrips_step3 => 'Se non hai ancora le date, tocca Proponi delle date in Pick dates, e poi tocca Va bene per me su quelle che puoi fare.';
 
   @override
-  String get planning_guideTrips_step4 => 'Aggiungi quanto costa il viaggio a Spese, che parte con Voli e Alloggio.';
+  String get planning_guideTrips_step4 => 'Aggiungi quanto costa il viaggio a Spese, che parte con Flights e Stay.';
 
   @override
-  String get planning_guideTrips_step5 => 'Pianifica ogni giorno nell\'Itinerario, e spunta la Lista per la valigia prima di partire.';
+  String get planning_guideTrips_step5 => 'Pianifica ogni giorno in Itinerary, e spunta la lista Packing prima di partire.';
 
   @override
-  String get planning_guideTrips_tip1 => 'Quando il viaggio ha le sue date, l\'Itinerario mostra ogni giorno del viaggio.';
+  String get planning_guideTrips_tip1 => 'Quando il viaggio ha le sue date, Itinerary mostra ogni giorno del viaggio.';
 
   @override
   String get planning_guideTrips_tip2 => 'Tocca Aggiungi a questo giorno per aggiungere un programma a quel giorno.';
 
   @override
-  String get planning_guideTrips_tip3 => 'Aggiungi il tuo hotel, il tuo autista o la tua guida a Contatti del viaggio, così tu o il tuo partner potete chiamarli o scrivere loro dal piano di viaggio con un tocco.';
+  String get planning_guideTrips_tip3 => 'Aggiungi il tuo hotel, il tuo autista o la tua guida a Trip contacts, così tu o il tuo partner potete chiamarli o scrivere loro dal piano di viaggio con un tocco.';
 
   @override
   String get planning_guideTrips_faq1Q => 'E se non conosco ancora le date?';
 
   @override
-  String get planning_guideTrips_faq1A => 'Tocca Non ancora, e il tuo piano di viaggio tiene Scegli le date così potrai scegliere le date più tardi.';
+  String get planning_guideTrips_faq1A => 'Tocca Non ancora, e il tuo piano di viaggio tiene Pick dates così potrai scegliere le date più tardi.';
 
   @override
-  String get planning_guideTrips_faq2Q => 'Perché non c\'è Scegli le date?';
+  String get planning_guideTrips_faq2Q => 'Perché non c\'è Pick dates?';
 
   @override
-  String get planning_guideTrips_faq2A => 'Hai indicato le date quando hai creato il piano di viaggio, quindi sono in Date e non c\'è niente da scegliere.';
+  String get planning_guideTrips_faq2A => 'Hai indicato le date quando hai creato il piano di viaggio, quindi sono in Dates e non c\'è niente da scegliere.';
 
   @override
   String get planning_guideTrips_faq3Q => 'Anche il mio partner può scegliere le date?';
@@ -9984,7 +9984,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_guideTrips_faq5Q => 'Il mio viaggio compare sul calendario e sulla mappa?';
 
   @override
-  String get planning_guideTrips_faq5A => 'Sì, le date del viaggio compaiono nella scheda Calendario, e un viaggio con una Destinazione compare come segnaposto nella scheda Mappa.';
+  String get planning_guideTrips_faq5A => 'Sì, le date del viaggio compaiono nella scheda Calendario, e un viaggio con una Destination compare come segnaposto nella scheda Mappa.';
 
   @override
   String get planning_guideTrips_faq6Q => 'Le mie foto mantengono la posizione?';
@@ -10088,7 +10088,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_progressPaceOverdueLead => 'La data è passata';
 
   @override
-  String get planning_progressPaceOverdueRest => 'scegline una nuova quando sei pronto';
+  String get planning_progressPaceOverdueRest => 'scegline una nuova quando vuoi';
 
   @override
   String get planning_progressPaceTodayLead => 'La data è oggi';
@@ -11288,7 +11288,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_entScrChoosingNames => 'Nomi';
 
   @override
-  String get planning_entScrChoosingNamesHint => 'I cuori restano privati finché non vi piace lo stesso nome a entrambi';
+  String get planning_entScrChoosingNamesHint => 'I cuori restano privati finché non amate entrambi lo stesso nome';
 
   @override
   String get planning_entScrChoosingIdeas => 'Idee';
@@ -11863,7 +11863,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String planning_itemDetailsWhoHintPickAsk(String couple, String name) {
-    return 'Scegli chi lo farà, oppure \"$couple\" se può farlo uno qualsiasi di voi. Con Chiedi a $name gli arriva la richiesta da accettare o rifiutare.';
+    return 'Scegli chi lo farà, oppure \"$couple\" se può farlo uno qualsiasi di voi. Con Chiedi a $name, $name riceve la richiesta da accettare o rifiutare.';
   }
 
   @override
@@ -11908,12 +11908,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String planning_itemDetailsTurnsYouFirst(String partner) {
-    return 'Si alterna tra te e $partner a ogni volta che è fatto';
+    return 'Si alterna tra te e $partner ogni volta che è fatto';
   }
 
   @override
   String planning_itemDetailsTurnsPartnerFirst(String partner) {
-    return 'Si alterna tra $partner e te a ogni volta che è fatto';
+    return 'Si alterna tra $partner e te ogni volta che è fatto';
   }
 
   @override
@@ -12149,7 +12149,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planning_featureNote_wishlistTitle => 'I regali restano una sorpresa';
 
   @override
-  String get planning_featureNote_wishlistBody => 'Tocca Lo prendo io su un desiderio del tuo partner, che resta una sorpresa finché non lo segni come regalato, oppure tocca Ce l\'ho su un tuo desiderio quando te lo sei comprato da solo. Le idee per il tuo partner sono regali che stai pensando di fargli, e solo tu puoi vederle.';
+  String get planning_featureNote_wishlistBody => 'Tocca Lo prendo io su un desiderio del tuo partner, che resta una sorpresa finché non lo segni come regalato, oppure tocca Ce l\'ho su un tuo desiderio quando l\'hai già comprato. Le idee per il tuo partner sono regali a cui stai pensando, e solo tu puoi vederle.';
 
   @override
   String get planning_featureNote_pickListTitle => 'I cuori restano privati';
@@ -12343,7 +12343,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String planning_budgetSourceWishlist(String title) {
-    return '$title (i vostri regali)';
+    return '$title (i tuoi regali)';
   }
 
   @override
@@ -12362,7 +12362,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String planning_budgetSubWishlist(String title) {
-    return '$title - i vostri regali e le vostre idee';
+    return '$title - i tuoi regali e le tue idee';
   }
 
   @override
@@ -12831,12 +12831,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String planning_wishlistNoticeGot(String who, String wish) {
-    return '$who ha preso \'$wish\': non serve prenderlo.';
+    return '$who ha preso \"$wish\": non serve prenderlo.';
   }
 
   @override
   String planning_wishlistNoticeRemoved(String who, String wish) {
-    return '$who ha rimosso \'$wish\': è nelle tue Idee per $who.';
+    return '$who ha rimosso \"$wish\": è nelle tue Idee per $who.';
   }
 
   @override
