@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class HealingGenerationService {
@@ -40,17 +41,13 @@ class HealingGenerationService {
 }
 
 /// Subscriptions phase 1 (final review I-3): the daily AI allowance answers
-/// 429 RATE_LIMITED with a kind line; show that, never the raw exception.
-const healingFairUseMessage = "That's a lot for today — more tomorrow.";
-
+/// 429 RATE_LIMITED; show a kind line from the language files, never the raw
+/// exception or the server's own text.
+///
 /// The snackbar text for a failed Healing generation.
-String healingGenerationErrorText(Object error) {
+String healingGenerationErrorText(AppLocalizations loc, Object error) {
   if (error is FunctionException && error.status == 429) {
-    final details = error.details;
-    final message = details is Map ? details['message'] : null;
-    return message is String && message.trim().isNotEmpty
-        ? message
-        : healingFairUseMessage;
+    return loc.healing_fairUse;
   }
-  return 'Failed to generate: $error';
+  return loc.healing_generateFailed('$error');
 }

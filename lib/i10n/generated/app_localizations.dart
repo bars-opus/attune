@@ -11742,6 +11742,3684 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Title of the Healing journey screen (app bar).
+  ///
+  /// In en, this message translates to:
+  /// **'Healing journey'**
+  String get healing_journeyTitle;
+
+  /// Tooltip on the app bar button of the Healing journey screen that opens the Healing documentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Docs'**
+  String get healing_docsTooltip;
+
+  /// Shown on the Healing journey screen when the journey could not be loaded. {error} is the technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String healing_loadError(String error);
+
+  /// Progress line on the Healing journey screen once all five stages are done.
+  ///
+  /// In en, this message translates to:
+  /// **'✨ Journey complete'**
+  String get healing_journeyComplete;
+
+  /// Small label above a Healing stage, and the progress line on the Healing journey screen. {stage} is the stage number, 1 to 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {stage} of 5'**
+  String healing_stageOfFive(int stage);
+
+  /// Button that moves on to the next step of a Healing stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue →'**
+  String get healing_continueArrow;
+
+  /// Title of the empty state on the Healing journey screen, shown when no healing journey has started.
+  ///
+  /// In en, this message translates to:
+  /// **'When you\'re ready, a healing journey is available. This private journey is here for you when you need it.'**
+  String get healing_emptyTitle;
+
+  /// Subtitle of the empty state on the Healing journey screen, explaining when a healing journey can start.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing Mode becomes available after an ended relationship or a previously saved journey.'**
+  String get healing_emptySubtitle;
+
+  /// Button in the empty state of the Healing journey screen that starts a healing journey.
+  ///
+  /// In en, this message translates to:
+  /// **'Start journey'**
+  String get healing_startJourney;
+
+  /// Short name under the circle for stage 1 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect'**
+  String get healing_stageLabelReflect;
+
+  /// Short name under the circle for stage 2 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-mortem'**
+  String get healing_stageLabelPostMortem;
+
+  /// Short name under the circle for stage 3 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get healing_stageLabelPatterns;
+
+  /// Short name under the circle for stage 4 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get healing_stageLabelPortrait;
+
+  /// Short name under the circle for stage 5 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness'**
+  String get healing_stageLabelReadiness;
+
+  /// Title of stage 1 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get healing_stageTitleReflection;
+
+  /// Title of stage 2 on the Healing journey screen, and the app bar and heading of the relationship reflection (post-mortem) screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship reflection'**
+  String get healing_stageTitleRelationshipReflection;
+
+  /// Title of stage 3 on the Healing journey screen, and the app bar title of the pattern awareness screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern awareness'**
+  String get healing_stageTitlePatternAwareness;
+
+  /// Title of stage 4 on the Healing journey screen, and the heading of the portrait screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal pattern portrait'**
+  String get healing_stageTitlePortrait;
+
+  /// Title of stage 5 on the Healing journey screen, and the app bar title of the readiness check-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness check-in'**
+  String get healing_stageTitleReadiness;
+
+  /// Description of stage 1 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment to reflect on what you learned from this relationship.'**
+  String get healing_stageDescReflection;
+
+  /// Description of stage 2 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A grounded, non-blaming observation about patterns that were present.'**
+  String get healing_stageDescPostMortem;
+
+  /// Description of stage 3 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your quiz dimensions and relationship tendencies, with clear source labels.'**
+  String get healing_stageDescPatterns;
+
+  /// Description of stage 4 on the Healing journey screen, and a hint on the portrait screen before it is generated.
+  ///
+  /// In en, this message translates to:
+  /// **'A warm synthesis of how you show up in relationships.'**
+  String get healing_stageDescPortrait;
+
+  /// Description of stage 5 on the Healing journey screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven self-reflection questions to check in with yourself.'**
+  String get healing_stageDescReadiness;
+
+  /// Button on a finished Healing journey that repeats the readiness check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake readiness check-in'**
+  String get healing_retakeButton;
+
+  /// Note under the retake button while the waiting time after the last readiness check-in has not passed. {days} is the whole days left.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{You can retake this in 1 day.} other{You can retake this in {days} days.}}'**
+  String healing_retakeInDays(int days);
+
+  /// Shown on a pattern card of the pattern awareness screen when the person has not taken that quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taken yet'**
+  String get healing_notTakenYet;
+
+  /// Attachment style on the pattern awareness screen, e.g. "Anxious with Avoidant traits". {primary} and {secondary} are style names.
+  ///
+  /// In en, this message translates to:
+  /// **'{primary} with {secondary} traits'**
+  String healing_styleWithTraits(String primary, String secondary);
+
+  /// A quiz result on the pattern awareness screen, e.g. "Secure tendency". {style} is the style name.
+  ///
+  /// In en, this message translates to:
+  /// **'{style} tendency'**
+  String healing_styleTendency(String style);
+
+  /// Conflict style on the pattern awareness screen. {primary} and {secondary} are style names.
+  ///
+  /// In en, this message translates to:
+  /// **'{primary} with {secondary} support'**
+  String healing_styleWithSupport(String primary, String secondary);
+
+  /// Heading of the pattern awareness screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is what to watch for next time:'**
+  String get healing_patternsHeading;
+
+  /// Reassuring note under the heading of the pattern awareness screen.
+  ///
+  /// In en, this message translates to:
+  /// **'These are patterns, not labels. You can grow and change.'**
+  String get healing_patternsNote;
+
+  /// Label of the attachment card on the pattern awareness screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment style'**
+  String get healing_attachmentStyle;
+
+  /// Source line of the attachment card on the pattern awareness screen. The quiz date, when known, is added after it with a separator.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your attachment quiz'**
+  String get healing_basedOnAttachmentQuiz;
+
+  /// Source line of the attachment card when the quiz has not been taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your attachment quiz for insights'**
+  String get healing_completeAttachmentQuiz;
+
+  /// Label of the communication card on the pattern awareness screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication tendency'**
+  String get healing_communicationTendency;
+
+  /// Source line of the communication card on the pattern awareness screen. The quiz date, when known, is added after it with a separator.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your communication quiz'**
+  String get healing_basedOnCommunicationQuiz;
+
+  /// Source line of the communication card when the quiz has not been taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your communication quiz for insights'**
+  String get healing_completeCommunicationQuiz;
+
+  /// Label of the conflict card on the pattern awareness screen.
+  ///
+  /// In en, this message translates to:
+  /// **'In conflict, you tend to:'**
+  String get healing_conflictTendency;
+
+  /// Source line of the conflict card on the pattern awareness screen. The quiz date, when known, is added after it with a separator.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your conflict quiz'**
+  String get healing_basedOnConflictQuiz;
+
+  /// Source line of the conflict card when the quiz has not been taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your conflict quiz for insights'**
+  String get healing_completeConflictQuiz;
+
+  /// Button that leaves a Healing stage without finishing it.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get healing_skipForNow;
+
+  /// Button on the post-mortem and portrait screens that skips the stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get healing_skip;
+
+  /// Snackbar when saving on a Healing screen failed. {error} is the technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save: {error}'**
+  String healing_saveFailed(String error);
+
+  /// Snackbar when finishing a Healing stage failed. {error} is the technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to complete: {error}'**
+  String healing_completeFailed(String error);
+
+  /// Snackbar when submitting the readiness check-in failed. {error} is the technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to submit: {error}'**
+  String healing_submitFailed(String error);
+
+  /// App bar title of the portrait screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal pattern portrait'**
+  String get healing_portraitTitle;
+
+  /// Shown while the portrait is being generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating your portrait...'**
+  String get healing_portraitCreating;
+
+  /// Label above the generated portrait text.
+  ///
+  /// In en, this message translates to:
+  /// **'How you show up in relationships:'**
+  String get healing_portraitHowYouShowUp;
+
+  /// Default question under the portrait, used when the generated one is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'What part of this feels familiar?'**
+  String get healing_portraitFamiliar;
+
+  /// Hint in the text field under the portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your thoughts here...'**
+  String get healing_portraitHint;
+
+  /// Shown on the portrait screen after the stage was skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'No portrait available yet.'**
+  String get healing_portraitNone;
+
+  /// Second line under "No portrait available yet."
+  ///
+  /// In en, this message translates to:
+  /// **'Continue at your own pace.'**
+  String get healing_portraitContinueOwnPace;
+
+  /// Question on the portrait screen before the portrait is generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to see a grounded portrait of your relationship tendencies?'**
+  String get healing_portraitReady;
+
+  /// Button that saves the portrait and the person's thoughts and ends stage 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Save portrait →'**
+  String get healing_portraitSave;
+
+  /// Button that generates the portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate portrait'**
+  String get healing_portraitGenerate;
+
+  /// First of four lines shown in turn while the relationship reflection is generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading back through what you shared...'**
+  String get healing_anticipation1;
+
+  /// Second of four lines shown in turn while the relationship reflection is generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Noticing patterns...'**
+  String get healing_anticipation2;
+
+  /// Third of four lines shown in turn while the relationship reflection is generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for what this revealed...'**
+  String get healing_anticipation3;
+
+  /// Fourth of four lines shown in turn while the relationship reflection is generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Putting it into words...'**
+  String get healing_anticipation4;
+
+  /// Label above the observation on the relationship reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'One pattern that surfaced:'**
+  String get healing_postMortemPattern;
+
+  /// Footnote under the observation on the relationship reflection screen. {level} is high, medium or low.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, high{Confidence: HIGH} medium{Confidence: MEDIUM} low{Confidence: LOW} other{Confidence: {level}}}'**
+  String healing_confidence(String level);
+
+  /// Footnote under the observation when no confidence level applies.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on available data'**
+  String get healing_basedOnAvailableData;
+
+  /// Note under the observation on the relationship reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This is based on shared data. It is not a judgment.'**
+  String get healing_postMortemNotJudgment;
+
+  /// Shown on the relationship reflection screen when the stage was skipped or there was too little data.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough information for a grounded reflection yet.'**
+  String get healing_postMortemNotEnough;
+
+  /// Question on the relationship reflection screen before it is generated.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for a grounded reflection on the relationship dynamic?'**
+  String get healing_postMortemReady;
+
+  /// Note under the question on the relationship reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This analysis is private and based on shared data.'**
+  String get healing_postMortemPrivate;
+
+  /// Button that generates the relationship reflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate reflection'**
+  String get healing_postMortemGenerate;
+
+  /// Label under the first (1) circle of the five-step answer scale on the readiness check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at all'**
+  String get healing_scaleNotAtAll;
+
+  /// Label under the second (2) circle of the five-step answer scale on the readiness check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'A little'**
+  String get healing_scaleALittle;
+
+  /// Label under the third (3) circle of the five-step answer scale on the readiness check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Somewhat'**
+  String get healing_scaleSomewhat;
+
+  /// Label under the fourth (4) circle of the five-step answer scale on the readiness check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly'**
+  String get healing_scaleMostly;
+
+  /// Label under the fifth (5) circle of the five-step answer scale on the readiness check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Completely'**
+  String get healing_scaleCompletely;
+
+  /// Readiness check-in statement 1 of 7, answered on a five-step scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I have made space to reflect on the relationship.'**
+  String get healing_readinessQ1;
+
+  /// Readiness check-in statement 2 of 7, answered on a five-step scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I can describe my own part in the relationship dynamic without taking all the blame.'**
+  String get healing_readinessQ2;
+
+  /// Readiness check-in statement 3 of 7, answered on a five-step scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I can name qualities and boundaries that matter to me in a future relationship.'**
+  String get healing_readinessQ3;
+
+  /// Readiness check-in statement 4 of 7, answered on a five-step scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest in meeting someone new feels like a choice, not only an escape from this ending.'**
+  String get healing_readinessQ4;
+
+  /// Readiness check-in statement 5 of 7, answered on a five-step scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Thoughts about the ending feel manageable enough for everyday life.'**
+  String get healing_readinessQ5;
+
+  /// Readiness check-in statement 6 of 7, answered on a five-step scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel curious, rather than pressured, about meeting someone new.'**
+  String get healing_readinessQ6;
+
+  /// Readiness check-in statement 7 of 7, answered on a five-step scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I can spend time on my own without it deciding my worth.'**
+  String get healing_readinessQ7;
+
+  /// Heading of the readiness check-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in with yourself'**
+  String get healing_readinessHeading;
+
+  /// Note under the heading of the readiness check-in. Clinical and safety wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'This check-in reflects your answers today. It cannot determine whether you are healed or ready.'**
+  String get healing_readinessDisclaimer;
+
+  /// Button that finishes the readiness check-in without answering.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete without score'**
+  String get healing_readinessCompleteWithoutScore;
+
+  /// Button that submits the readiness check-in answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get healing_readinessSubmit;
+
+  /// App bar title of the readiness result screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in complete'**
+  String get healing_readinessDoneTitle;
+
+  /// Small label under the score number on the readiness result screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in score'**
+  String get healing_readinessScoreLabel;
+
+  /// Small note on the readiness result screen. {version} is the scoring version id.
+  ///
+  /// In en, this message translates to:
+  /// **'Scoring version: {version}'**
+  String healing_readinessScoringVersion(String version);
+
+  /// Note on the readiness result screen. Clinical wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a self-reflection indicator, not a clinical assessment.'**
+  String get healing_readinessNotClinical;
+
+  /// Button on the readiness result screen when the score passes the threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to journey completion →'**
+  String get healing_readinessToCompletion;
+
+  /// Button on the readiness result screen when the score is below the threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to journey'**
+  String get healing_readinessBack;
+
+  /// Message on the readiness result screen when the score is below 71. Clinical wording: keep exactly; the server uses the same words.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest there may be more you want to explore. Go at your own pace.'**
+  String get healing_resultMoreToExplore;
+
+  /// Message on the readiness result screen when the score is 71 or more. Clinical wording: keep exactly; the server uses the same words.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-in is complete. Healing stays here whenever you want it.'**
+  String get healing_resultComplete;
+
+  /// App bar title of the reflection screen (stage 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get healing_reflectionTitle;
+
+  /// Pill button in the app bar of the reflection screen that saves the answers so far.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get healing_reflectionSave;
+
+  /// Subtitle under the heading of the reflection screen. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'This is private to you. Your answers will not be shared.'**
+  String get healing_reflectionPrivateNote;
+
+  /// Heading of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment to reflect on what you learned.'**
+  String get healing_reflectionIntro;
+
+  /// Hint in each answer field of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your answer'**
+  String get healing_reflectionHint;
+
+  /// Small heading above the example answers under each question of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get healing_reflectionExamples;
+
+  /// Snackbar after saving on the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress saved'**
+  String get healing_reflectionSaved;
+
+  /// Button that finishes stage 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete reflection →'**
+  String get healing_reflectionComplete;
+
+  /// Question 1 of 3 on the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to understand about what happened?'**
+  String get healing_reflectionQ1;
+
+  /// Question 2 of 3 on the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you learn about yourself?'**
+  String get healing_reflectionQ2;
+
+  /// Question 3 of 3 on the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to carry forward?'**
+  String get healing_reflectionQ3;
+
+  /// Example answer 1 under question 1 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether it ended because of something fixable or something fundamental'**
+  String get healing_reflectionEx1a;
+
+  /// Example answer 2 under question 1 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'My part in how things went, not just theirs'**
+  String get healing_reflectionEx1b;
+
+  /// Example answer 3 under question 1 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Why I stayed as long as I did'**
+  String get healing_reflectionEx1c;
+
+  /// Example answer 1 under question 2 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'I go quiet instead of saying what I actually need'**
+  String get healing_reflectionEx2a;
+
+  /// Example answer 2 under question 2 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'I mistook intensity for closeness'**
+  String get healing_reflectionEx2b;
+
+  /// Example answer 3 under question 2 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m more capable of being alone than I thought'**
+  String get healing_reflectionEx2c;
+
+  /// Example answer 1 under question 3 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking up earlier instead of waiting until I\'m resentful'**
+  String get healing_reflectionEx3a;
+
+  /// Example answer 2 under question 3 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'That it\'s okay to need reassurance sometimes'**
+  String get healing_reflectionEx3b;
+
+  /// Example answer 3 under question 3 of the reflection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A clearer sense of what I won\'t compromise on next time'**
+  String get healing_reflectionEx3c;
+
+  /// Error under the date picker of the self-report sheet when the journey could not be created.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start your healing journey. Please try again.'**
+  String get healing_selfReportError;
+
+  /// Heading of the sheet where someone starts a healing journey for a breakup that was not tracked in Attune.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing from a breakup?'**
+  String get healing_selfReportTitle;
+
+  /// Text under the heading of the self-report sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a private healing journey, even if it wasn\'t tracked in Attune.'**
+  String get healing_selfReportBody;
+
+  /// Row subtitle on the self-report sheet before a date is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'If you don\'t remember the exact date, you can select any date in that month that\'s closer.'**
+  String get healing_selfReportDateHint;
+
+  /// Row subtitle on the self-report sheet once a date is picked; the date is the row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Happened on:'**
+  String get healing_selfReportHappenedOn;
+
+  /// Row title on the self-report sheet before a date is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'When did this happen?'**
+  String get healing_selfReportWhen;
+
+  /// Button on the self-report sheet that starts the healing journey.
+  ///
+  /// In en, this message translates to:
+  /// **'Start healing journey'**
+  String get healing_selfReportStart;
+
+  /// Snackbar when the daily limit of Healing AI generations is reached (server answer 429).
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a lot for today — more tomorrow.'**
+  String get healing_fairUse;
+
+  /// Snackbar when generating the relationship reflection or portrait failed. {error} is the technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to generate: {error}'**
+  String healing_generateFailed(String error);
+
+  /// Name of the Communication dimension on Pulse, and the title of weekly check-in question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication'**
+  String get pulse_dimCommunication;
+
+  /// Short name of the Communication dimension in the radar chart legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Comm'**
+  String get pulse_dimCommunicationShort;
+
+  /// Explanation of the Communication dimension, shown in the dimension dialog on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'How clearly and kindly you express yourselves'**
+  String get pulse_dimCommunicationDesc;
+
+  /// Name of the Connection dimension on Pulse, and the title of weekly check-in question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get pulse_dimConnection;
+
+  /// Short name of the Connection dimension in the radar chart legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Conn'**
+  String get pulse_dimConnectionShort;
+
+  /// Explanation of the Connection dimension, shown in the dimension dialog on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional closeness and warmth'**
+  String get pulse_dimConnectionDesc;
+
+  /// Name of the Conflict Health dimension on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict Health'**
+  String get pulse_dimConflictHealth;
+
+  /// Short name of the Conflict Health dimension in the radar chart legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict'**
+  String get pulse_dimConflictHealthShort;
+
+  /// Explanation of the Conflict Health dimension, shown in the dimension dialog on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'How well you navigate disagreements'**
+  String get pulse_dimConflictHealthDesc;
+
+  /// Name of the Alignment dimension on Pulse, and the title of weekly check-in question 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get pulse_dimAlignment;
+
+  /// Short name of the Alignment dimension in the radar chart legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Align'**
+  String get pulse_dimAlignmentShort;
+
+  /// Explanation of the Alignment dimension, shown in the dimension dialog on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared values and direction'**
+  String get pulse_dimAlignmentDesc;
+
+  /// Name of the private Emotional safety measure: the weekly check-in question 5 title and a row in Your week.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional safety'**
+  String get pulse_dimEmotionalSafety;
+
+  /// Title of weekly check-in question 3 and the row for it in Your week.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict health'**
+  String get pulse_conflictHealthTitle;
+
+  /// Line in the dimension dialog saying how much a dimension weighs in the shared Pulse score. {percent} is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts for {percent}% of the shared score.'**
+  String pulse_weightLine(int percent);
+
+  /// Privacy note at the bottom of the dimension dialog on Pulse. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional safety is not part of the shared score. Each of you sees your own in Your week.'**
+  String get pulse_emotionalSafetyPrivateNote;
+
+  /// First line of the dimension dialog on Pulse. {score} is the dimension score from 0 to 100.
+  ///
+  /// In en, this message translates to:
+  /// **'Score: {score}/100'**
+  String pulse_scoreOutOf(int score);
+
+  /// Italic line in the dimension dialog when confidence in a dimension is low.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited data — this will improve with more logged moments and time as we learn from your conversations.'**
+  String get pulse_limitedData;
+
+  /// Button that closes the dimension dialog on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get pulse_close;
+
+  /// Snackbar when Pulse was refreshed too recently (limit is once every 24 hours) and less than an hour is left.
+  ///
+  /// In en, this message translates to:
+  /// **'You can refresh again in under an hour.'**
+  String get pulse_refreshUnderHour;
+
+  /// Snackbar when Pulse was refreshed too recently (limit is once every 24 hours). {hours} is the whole hours left, rounded up.
+  ///
+  /// In en, this message translates to:
+  /// **'You can refresh again in about {hours, plural, =1{1 hour} other{{hours} hours}}.'**
+  String pulse_refreshInHours(int hours);
+
+  /// Snackbar when refreshing Pulse failed for any other reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh Pulse. Try again.'**
+  String get pulse_refreshFailed;
+
+  /// App bar title after a weekly check-in was submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in complete'**
+  String get pulse_checkinCompleteTitle;
+
+  /// Heading of the card after a weekly check-in was submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in saved'**
+  String get pulse_checkinSavedTitle;
+
+  /// Text of the card after a weekly check-in was submitted. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly reflection has been saved. Only you can see your answers; they show in Your week on Pulse.'**
+  String get pulse_checkinSavedBody;
+
+  /// Button after a weekly check-in that returns to the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to chat'**
+  String get pulse_backToChat;
+
+  /// Title of the weekly check-in: its screen, its banner on Pulse and its row in the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly check-in'**
+  String get pulse_weeklyCheckin;
+
+  /// Text of the weekly check-in banner at the bottom of Pulse. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'A private weekly check-in, just for you. It takes about 60 seconds.'**
+  String get pulse_bannerBody;
+
+  /// Button on the weekly check-in banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Open check-in'**
+  String get pulse_openCheckin;
+
+  /// Title of the Pulse tab while the relationship is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse is paused'**
+  String get pulse_pausedTitle;
+
+  /// Text of the Pulse tab while the relationship is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is computed or shown while your relationship is paused.'**
+  String get pulse_pausedBody;
+
+  /// Title of the Your weeks screen and of the row that opens it on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weeks'**
+  String get pulse_yourWeeksTitle;
+
+  /// Empty state of the Your weeks screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weeks show here after your first check-ins.'**
+  String get pulse_yourWeeksEmpty;
+
+  /// Notice on the Your weeks screen when the person has no Solo plan. Money wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weeks are part of Solo.'**
+  String get pulse_yourWeeksLocked;
+
+  /// Text above the list on the Your weeks screen. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional safety, week by week. Only you see this.'**
+  String get pulse_yourWeeksIntro;
+
+  /// Subtitle of the Your weeks row on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own score, week by week'**
+  String get pulse_yourWeeksSubtitle;
+
+  /// Subtitle of the chat identity row on the chat settings tab, suggesting a couple name.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Choose a couple tag like Japerl34\" or \"TeamNogre\".'**
+  String get pulse_identityHint;
+
+  /// Error under the couple name field when saving the name failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the name — try again.'**
+  String get pulse_nameUpdateFailed;
+
+  /// Error in the chat identity sheet when the chosen photo was rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo couldn\'t be used — try a different one.'**
+  String get pulse_photoRejected;
+
+  /// Snackbar after the chat photo was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat photo updated.'**
+  String get pulse_photoUpdated;
+
+  /// Error in the chat identity sheet when uploading the chat photo failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the photo — try again.'**
+  String get pulse_photoUpdateFailed;
+
+  /// Title of the sheet where the couple name and chat photo are changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit chat identity'**
+  String get pulse_editChatIdentity;
+
+  /// Button in the chat identity sheet that picks a new chat photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get pulse_changePhoto;
+
+  /// Label of the couple name field in the chat identity sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Couple name'**
+  String get pulse_coupleNameLabel;
+
+  /// Hint in the couple name field in the chat identity sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Japerl34'**
+  String get pulse_coupleNameHint;
+
+  /// Status line under the couple name field while it saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get pulse_saving;
+
+  /// Status line under the couple name field after it saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get pulse_saved;
+
+  /// Standing note under the couple name field. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to both of you. Either partner can change this at any time.'**
+  String get pulse_nameVisibleToBoth;
+
+  /// Subtitle under the date the Pulse score was last computed, at the top of Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated date'**
+  String get pulse_lastUpdatedLabel;
+
+  /// Shown on Pulse when the score could not be loaded. {error} is the technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String pulse_loadError(String error);
+
+  /// Heading of the score card on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get pulse_scoreCardTitle;
+
+  /// Link-style text in the headings of the score, dimensions and trend cards on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get pulse_learnMore;
+
+  /// Heading of the Relationship Center panel on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship Center'**
+  String get pulse_relationshipCenter;
+
+  /// Heading of the dimensions card on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Dimensions'**
+  String get pulse_dimensionsTitle;
+
+  /// Notice replacing the trend chart on Pulse when the person has no Plus plan. Money wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse history is part of Plus.'**
+  String get pulse_historyLocked;
+
+  /// Title of the notice on Pulse before the first score exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No score yet'**
+  String get pulse_noScoreTitle;
+
+  /// Text of the notice on Pulse before the first score exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first Pulse score appears once you have a little shared history — log moments, chat and play games together.'**
+  String get pulse_noScoreBody;
+
+  /// Title of the notice on Pulse while the score rests on little data.
+  ///
+  /// In en, this message translates to:
+  /// **'Early days'**
+  String get pulse_earlyTitle;
+
+  /// Text of the notice on Pulse while the score rests on little data.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on early data. It gets more accurate as you log more moments, keep chatting and play together.'**
+  String get pulse_earlyBody;
+
+  /// Title of the empty state on Pulse when no score exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No pulse score yet'**
+  String get pulse_noDataTitle;
+
+  /// Subtitle of the empty state on Pulse when no score exists. The line break is deliberate.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a moment together\nto start your relationship pulse.'**
+  String get pulse_noDataBody;
+
+  /// Button in the empty state on Pulse that opens the weekly check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Start check-in'**
+  String get pulse_startCheckin;
+
+  /// Button in the empty state on Pulse that opens log a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first moment'**
+  String get pulse_logFirstMoment;
+
+  /// Shown in place of the last updated date on Pulse when no score was computed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get pulse_notYet;
+
+  /// Subtitle of the weekly check-in row in the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Five quick questions. Takes about 60 seconds.'**
+  String get pulse_checkinRowSubtitle;
+
+  /// Title of the row in the Relationship Center that opens the couples counselling resource.
+  ///
+  /// In en, this message translates to:
+  /// **'A trained outside perspective'**
+  String get pulse_outsidePerspectiveTitle;
+
+  /// Subtitle of the couples counselling row in the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'What couples counselling is, and how to find it'**
+  String get pulse_outsidePerspectiveSubtitle;
+
+  /// Title of the relationship tips row in the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship tips'**
+  String get pulse_tipsTitle;
+
+  /// Subtitle of the relationship tips row. {couple} is the couple named in a sentence, e.g. the couple name or "couples".
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas curated for {couple}'**
+  String pulse_tipsSubtitle(String couple);
+
+  /// Title of the attachment style quiz row in the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment style'**
+  String get pulse_attachmentTitle;
+
+  /// Subtitle of the attachment style quiz row in the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'How you tend to show up in closeness'**
+  String get pulse_attachmentSubtitle;
+
+  /// Label under the overall score in the stat row of the Relationship Center. Pulse is the feature name and stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse'**
+  String get pulse_statPulse;
+
+  /// Label under the week-over-week change in the stat row of the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get pulse_statThisWeek;
+
+  /// Label under the confidence level in the stat row of the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence'**
+  String get pulse_statConfidence;
+
+  /// Confidence level in the stat row of the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get pulse_confidenceHigh;
+
+  /// Confidence level in the stat row of the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get pulse_confidenceMedium;
+
+  /// Confidence level in the stat row of the Relationship Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get pulse_confidenceLow;
+
+  /// Confidence level in the stat row when there is not enough data yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Early'**
+  String get pulse_confidenceEarly;
+
+  /// Tab on the chat details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get pulse_tabSettings;
+
+  /// Tab on the chat details screen. Pulse is the feature name and stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse'**
+  String get pulse_tabPulse;
+
+  /// Tab on the chat details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get pulse_tabInsights;
+
+  /// App bar title of the chat details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat details'**
+  String get pulse_chatDetails;
+
+  /// Tooltip of the documentation button on the chat details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Docs'**
+  String get pulse_docsTooltip;
+
+  /// Shown on the chat settings tab when the chat could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat settings are unavailable right now.'**
+  String get pulse_chatSettingsUnavailable;
+
+  /// Snackbar when the weekly check-in could not be submitted. {error} is the technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to submit: {error}'**
+  String pulse_submitFailed(String error);
+
+  /// Heading of the weekly check-in. {range} is the week as two dates, e.g. "30 Nov – 6 Dec".
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {range}'**
+  String pulse_checkinWeekOf(String range);
+
+  /// Intro of the weekly check-in. {who} is "named" when the partner name is known, otherwise anything else; {name} is the partner first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, named{Five quick questions about your week with {name}.} other{Five quick questions about your week with your partner.}}'**
+  String pulse_checkinIntro(String who, String name);
+
+  /// Reassurance under the intro of the weekly check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer how it actually felt. There are no right or wrong answers.'**
+  String get pulse_checkinNoWrong;
+
+  /// Weekly check-in question 1. {who} is "named" when the partner name is known; {name} is the partner first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, named{How well did you and {name} express yourselves this week?} other{How well did you and your partner express yourselves this week?}}'**
+  String pulse_checkinQ1(String who, String name);
+
+  /// Weekly check-in question 2. {who} is "named" when the partner name is known; {name} is the partner first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, named{How close did you feel to {name} this week?} other{How close did you feel to your partner this week?}}'**
+  String pulse_checkinQ2(String who, String name);
+
+  /// Weekly check-in question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'If there were any disagreements this week, how well did you handle them together?'**
+  String get pulse_checkinQ3;
+
+  /// Weekly check-in question 4. {who} is "named" when the partner name is known; {name} is the partner first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, named{Did you and {name} feel like you are moving in the same direction?} other{Did you and your partner feel like you are moving in the same direction?}}'**
+  String pulse_checkinQ4(String who, String name);
+
+  /// Weekly check-in question 5. {who} is "named" when the partner name is known; {name} is the partner first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, named{How safe did you feel being yourself with {name} this week?} other{How safe did you feel being yourself with your partner this week?}}'**
+  String pulse_checkinQ5(String who, String name);
+
+  /// Button that submits the weekly check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit check-in'**
+  String get pulse_checkinSubmit;
+
+  /// Label under the left end (1) of the 1 to 10 scale in the weekly check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get pulse_scalePoor;
+
+  /// Label under the right end (10) of the 1 to 10 scale in the weekly check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get pulse_scaleExcellent;
+
+  /// Checkbox label on weekly check-in question 3 for a week without disagreements.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A — no disagreements this week'**
+  String get pulse_checkinNA;
+
+  /// Caption under the large score in the Number view on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Your relationship pulse this week'**
+  String get pulse_numberViewCaption;
+
+  /// Small text under the score in the ring chart on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'out of 100'**
+  String get pulse_ringOutOf;
+
+  /// Heading of the trend chart on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'4-week trend'**
+  String get pulse_trendTitle;
+
+  /// Axis label for the oldest of four weeks with no data in the trend chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Week 1'**
+  String get pulse_trendWeek1;
+
+  /// Axis label for the second of four weeks with no data in the trend chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Week 2'**
+  String get pulse_trendWeek2;
+
+  /// Axis label for the third of four weeks with no data in the trend chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Week 3'**
+  String get pulse_trendWeek3;
+
+  /// Axis label for the latest week with no data in the trend chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get pulse_trendCurrent;
+
+  /// Option in the switcher that shows the score as a ring.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring'**
+  String get pulse_viewRing;
+
+  /// Option in the switcher that shows the dimensions as a radar chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Radar'**
+  String get pulse_viewRadar;
+
+  /// Option in the switcher that shows the dimensions as numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get pulse_viewNumber;
+
+  /// Heading of the private Your week card on Pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week'**
+  String get pulse_yourWeekTitle;
+
+  /// Line under the heading of the Your week card. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this.'**
+  String get pulse_yourWeekPrivate;
+
+  /// Shown in the Your week card before a check-in was made this week.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-in this week yet.'**
+  String get pulse_yourWeekNone;
+
+  /// Line under the Emotional safety score in the Your week card.
+  ///
+  /// In en, this message translates to:
+  /// **'From your check-in and the moments you both logged.'**
+  String get pulse_yourWeekSafetyNote;
+
+  /// Heading above the check-in answers in the Your week card.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers'**
+  String get pulse_yourAnswers;
+
+  /// Row label in the Your week card for the answer to the emotional safety question.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional safety answer'**
+  String get pulse_yourWeekSafetyAnswer;
+
+  /// Value in the Your week card for a question that was not answered this week.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this week'**
+  String get pulse_yourWeekNotThisWeek;
+
+  /// Writing prompt 1 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s one thing that surprised you today?'**
+  String get reflectionJournal_prompt1;
+
+  /// Writing prompt 2 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What moment today do you want to remember?'**
+  String get reflectionJournal_prompt2;
+
+  /// Writing prompt 3 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s taking up the most space in your mind right now?'**
+  String get reflectionJournal_prompt3;
+
+  /// Writing prompt 4 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you notice about how you reacted to something today?'**
+  String get reflectionJournal_prompt4;
+
+  /// Writing prompt 5 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you didn\'t say out loud today, but wish you had?'**
+  String get reflectionJournal_prompt5;
+
+  /// Writing prompt 6 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What made today feel different from yesterday?'**
+  String get reflectionJournal_prompt6;
+
+  /// Writing prompt 7 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a conversation that\'s still sitting with you?'**
+  String get reflectionJournal_prompt7;
+
+  /// Writing prompt 8 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something small that went well today?'**
+  String get reflectionJournal_prompt8;
+
+  /// Writing prompt 9 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you carrying into tomorrow?'**
+  String get reflectionJournal_prompt9;
+
+  /// Writing prompt 10 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you learn about yourself this week?'**
+  String get reflectionJournal_prompt10;
+
+  /// Writing prompt 11 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you noticed but didn\'t act on?'**
+  String get reflectionJournal_prompt11;
+
+  /// Writing prompt 12 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a feeling you had today that you haven\'t named yet?'**
+  String get reflectionJournal_prompt12;
+
+  /// Writing prompt 13 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you\'re avoiding thinking about?'**
+  String get reflectionJournal_prompt13;
+
+  /// Writing prompt 14 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s one thing you\'d tell yourself from this morning?'**
+  String get reflectionJournal_prompt14;
+
+  /// Writing prompt 15 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s changed in how you see things lately?'**
+  String get reflectionJournal_prompt15;
+
+  /// Writing prompt 16 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you did today that felt like you?'**
+  String get reflectionJournal_prompt16;
+
+  /// Writing prompt 17 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a moment today when you felt most like yourself?'**
+  String get reflectionJournal_prompt17;
+
+  /// Writing prompt 18 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you\'re still figuring out?'**
+  String get reflectionJournal_prompt18;
+
+  /// Writing prompt 19 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a pattern you\'ve noticed in yourself this month?'**
+  String get reflectionJournal_prompt19;
+
+  /// Writing prompt 20 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you wish someone had asked you today?'**
+  String get reflectionJournal_prompt20;
+
+  /// Writing prompt 21 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a decision you made today, and how did it feel?'**
+  String get reflectionJournal_prompt21;
+
+  /// Writing prompt 22 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you\'re proud of that no one else noticed?'**
+  String get reflectionJournal_prompt22;
+
+  /// Writing prompt 23 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s weighing on you that you haven\'t written down yet?'**
+  String get reflectionJournal_prompt23;
+
+  /// Writing prompt 24 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a memory that came up unexpectedly today?'**
+  String get reflectionJournal_prompt24;
+
+  /// Writing prompt 25 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you needed today that you didn\'t get?'**
+  String get reflectionJournal_prompt25;
+
+  /// Writing prompt 26 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a boundary you held, or wish you had?'**
+  String get reflectionJournal_prompt26;
+
+  /// Writing prompt 27 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you\'re curious about in yourself right now?'**
+  String get reflectionJournal_prompt27;
+
+  /// Writing prompt 28 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a moment today you\'d like to understand better?'**
+  String get reflectionJournal_prompt28;
+
+  /// Writing prompt 29 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something that felt harder than it should have today?'**
+  String get reflectionJournal_prompt29;
+
+  /// Writing prompt 30 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a small thing that brought you comfort today?'**
+  String get reflectionJournal_prompt30;
+
+  /// Writing prompt 31 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you\'re ready to let go of?'**
+  String get reflectionJournal_prompt31;
+
+  /// Writing prompt 32 of 32 in the random prompt bank. Shown on a new journal entry as a suggestion, and kept on the entry as the prompt used. Open-ended, never yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a question you keep circling back to?'**
+  String get reflectionJournal_prompt32;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (Understand, prompt 1 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s a moment today when you felt most like yourself?'**
+  String get reflectionJournal_purposePromptUnderstand1;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (Understand, prompt 2 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s something you care about that shaped your day?'**
+  String get reflectionJournal_purposePromptUnderstand2;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (Understand, prompt 3 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to understand better about yourself right now?'**
+  String get reflectionJournal_purposePromptUnderstand3;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (WorkThrough, prompt 1 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on your mind that you\'d like to work through?'**
+  String get reflectionJournal_purposePromptWorkThrough1;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (WorkThrough, prompt 2 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What happened, in your own words, and how did it feel?'**
+  String get reflectionJournal_purposePromptWorkThrough2;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (WorkThrough, prompt 3 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the hardest part of what you\'re carrying right now?'**
+  String get reflectionJournal_purposePromptWorkThrough3;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (Patterns, prompt 1 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'When did a familiar feeling show up today, and what set it off?'**
+  String get reflectionJournal_purposePromptPatterns1;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (Patterns, prompt 2 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What keeps coming up for you lately?'**
+  String get reflectionJournal_purposePromptPatterns2;
+
+  /// Writing prompt for the first entry, matching the answer to "What would you like this journal for?" (Patterns, prompt 3 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'What tends to lift your mood, and what tends to drain it?'**
+  String get reflectionJournal_purposePromptPatterns3;
+
+  /// Title of the dialog shown before signing out when some journal writing has not been sent yet. Data-loss warning: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal writing not saved'**
+  String get reflectionJournal_signOutTitle;
+
+  /// Text of the dialog shown before signing out when some journal writing has not been sent yet. Data-loss warning: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Some journal writing isn\'t saved yet. If you sign out now it will be deleted from this phone.'**
+  String get reflectionJournal_signOutBody;
+
+  /// Button on the sign-out warning dialog that signs out and loses the unsent writing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get reflectionJournal_signOutConfirm;
+
+  /// Default button on the sign-out warning dialog that stays signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep me signed in'**
+  String get reflectionJournal_signOutCancel;
+
+  /// Title of the reflection journal row on the Conversations list before any entry exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your first reflection'**
+  String get reflectionJournal_startFirstReflection;
+
+  /// Title of an untitled, empty journal entry in lists; also the tooltip of the new entry button.
+  ///
+  /// In en, this message translates to:
+  /// **'New entry'**
+  String get reflectionJournal_newEntry;
+
+  /// Joins the last two items of a list of words, e.g. "words, help and touch". {start} is the earlier items (already separated by commas); {last} is the final item.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} and {last}'**
+  String reflectionJournal_listJoin(String start, String last);
+
+  /// Insert tool in a journal entry that adds a text part.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get reflectionJournal_blockText;
+
+  /// Insert tool in a journal entry that adds a photo; also the spoken label of a photo in an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get reflectionJournal_blockPhoto;
+
+  /// Snackbar when an action needs the internet. The writing stays on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'That needs a connection. Your writing is kept.'**
+  String get reflectionJournal_needsConnectionKept;
+
+  /// Title of the sheet shown when a part the person edited was deleted on another device.
+  ///
+  /// In en, this message translates to:
+  /// **'This part was removed on another device'**
+  String get reflectionJournal_conflictGone;
+
+  /// Title of the sheet shown when a part the person edited could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'This part couldn\'t be saved'**
+  String get reflectionJournal_conflictKept;
+
+  /// Title of the sheet shown when a part was also changed on another device.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed this on another device'**
+  String get reflectionJournal_conflictChanged;
+
+  /// Snackbar after the person chose to copy their own version in a conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Your text is copied.'**
+  String get reflectionJournal_textCopied;
+
+  /// Snackbar when an entry has reached its limit of parts and photos. {parts} and {photos} are the limits.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry is full ({parts} parts, {photos} photos).'**
+  String reflectionJournal_entryFull(int parts, int photos);
+
+  /// Snackbar when an action in the journal failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t do that. Please try again.'**
+  String get reflectionJournal_actionFailed;
+
+  /// Snackbar when adding a photo needs the internet.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos need a connection.'**
+  String get reflectionJournal_photosNeedConnection;
+
+  /// Snackbar when the chosen photo was rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo couldn\'t be used.'**
+  String get reflectionJournal_photoRejected;
+
+  /// Snackbar when uploading a photo to a journal entry failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add this photo — try again.'**
+  String get reflectionJournal_photoAddFailed;
+
+  /// Button on a failed photo upload, in the snackbar and on the held photo bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get reflectionJournal_retry;
+
+  /// Title of the dialog that confirms deleting a journal entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get reflectionJournal_deleteEntryTitle;
+
+  /// Text of the dialog that confirms deleting a journal entry.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone. The entry, its photos and its reflection will be permanently removed.'**
+  String get reflectionJournal_deleteEntryBody;
+
+  /// Delete action in the journal: dialog button, menu item and swipe label.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get reflectionJournal_delete;
+
+  /// Snackbar when deleting a journal entry from its own screen failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete it. Please try again.'**
+  String get reflectionJournal_deleteEntryFailed;
+
+  /// Tooltip of the menu button on a journal entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry options'**
+  String get reflectionJournal_entryOptions;
+
+  /// Menu item and swipe label that pins an entry to the top of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get reflectionJournal_pin;
+
+  /// Menu item and swipe label that unpins an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get reflectionJournal_unpin;
+
+  /// Spoken label of the loading skeleton of a journal entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading entry'**
+  String get reflectionJournal_loadingEntry;
+
+  /// Title of the error shown when a journal entry could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this entry'**
+  String get reflectionJournal_entryOpenFailed;
+
+  /// Button on journal errors that loads again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get reflectionJournal_tryAgain;
+
+  /// Notice under an entry when a new reflection needs a Solo plan. Money wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflections are part of Solo.'**
+  String get reflectionJournal_reflectionsSolo;
+
+  /// Tooltip of the menu button on a part of a journal entry. {kind} is photo or text.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, photo{Options for photo} other{Options for text}}'**
+  String reflectionJournal_blockOptions(String kind);
+
+  /// Menu item that moves a part of an entry up.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get reflectionJournal_moveUp;
+
+  /// Menu item that moves a part of an entry down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get reflectionJournal_moveDown;
+
+  /// Menu item that removes a part of an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get reflectionJournal_remove;
+
+  /// Placeholder in an empty text part of a journal entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what’s on your mind…'**
+  String get reflectionJournal_placeholder;
+
+  /// Snackbar when changing the title of an entry failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t rename it. Please try again.'**
+  String get reflectionJournal_renameFailed;
+
+  /// Tooltip of the close button on the writing prompt card of a new entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss prompt'**
+  String get reflectionJournal_dismissPrompt;
+
+  /// Heading of the AI reflection card under a journal entry.
+  ///
+  /// In en, this message translates to:
+  /// **'A reflection'**
+  String get reflectionJournal_aReflection;
+
+  /// Tab of the reflection journal that lists entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get reflectionJournal_tabEntries;
+
+  /// Tab of the reflection journal that shows patterns across entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get reflectionJournal_tabPatterns;
+
+  /// App bar title of the reflection journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal reflection journal'**
+  String get reflectionJournal_title;
+
+  /// Tooltip of the search button of the reflection journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Search entries'**
+  String get reflectionJournal_searchTooltip;
+
+  /// Tooltip of the help button of the reflection journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal help'**
+  String get reflectionJournal_helpTooltip;
+
+  /// Snackbar when a new journal entry could not be created.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start a new entry. Please try again.'**
+  String get reflectionJournal_startEntryFailed;
+
+  /// Spoken label of the loading skeleton of the entries list.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading entries'**
+  String get reflectionJournal_loadingEntries;
+
+  /// Title of the error states of the journal lists.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get reflectionJournal_somethingWrong;
+
+  /// Text of the error state of the entries list.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your entries right now.'**
+  String get reflectionJournal_entriesLoadFailed;
+
+  /// Title of the empty state of the entries list.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal is empty'**
+  String get reflectionJournal_emptyTitle;
+
+  /// Text of the empty state of the entries list.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your first entry whenever you\'re ready.'**
+  String get reflectionJournal_emptyBody;
+
+  /// Button of the empty state that starts a new entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an entry'**
+  String get reflectionJournal_writeEntry;
+
+  /// Note above the entries list when the phone is offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Entries written on this phone are shown.'**
+  String get reflectionJournal_offlineNote;
+
+  /// Heading of the pinned entries section of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get reflectionJournal_pinned;
+
+  /// Spoken label of the loading skeleton of the Patterns tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading patterns'**
+  String get reflectionJournal_loadingPatterns;
+
+  /// Text of the error state of the Patterns tab.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your patterns right now. Please try again in a moment.'**
+  String get reflectionJournal_patternsLoadFailed;
+
+  /// Title of the Patterns tab before there are enough entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough entries yet'**
+  String get reflectionJournal_patternsNotEnoughTitle;
+
+  /// Text of the Patterns tab before there are enough entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you\'ve written a few entries, patterns across them will show up here.'**
+  String get reflectionJournal_patternsNotEnoughBody;
+
+  /// Notice on the Patterns tab when patterns need a Solo plan. Money wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns are part of Solo.'**
+  String get reflectionJournal_patternsSolo;
+
+  /// Title of the Patterns tab while journal insights are switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns are paused for now'**
+  String get reflectionJournal_patternsPausedTitle;
+
+  /// Text of the Patterns tab while journal insights are switched off. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries are saved and stay private to you.'**
+  String get reflectionJournal_patternsPausedBody;
+
+  /// Snackbar when deleting an entry from the list failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete that. Please try again.'**
+  String get reflectionJournal_deleteRowFailed;
+
+  /// Snackbar after an entry was deleted from the list, with an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get reflectionJournal_entryDeleted;
+
+  /// Action on the Entry deleted snackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get reflectionJournal_undo;
+
+  /// Snackbar when Undo failed to restore a deleted entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t bring it back.'**
+  String get reflectionJournal_restoreFailed;
+
+  /// Note on an entry row, and in the entry app bar, while its writing is only on this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get reflectionJournal_notSavedYet;
+
+  /// Spoken label of the photo icon on an entry row.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a photo'**
+  String get reflectionJournal_hasPhoto;
+
+  /// Text on the bar for a photo that has not been uploaded yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo not added yet'**
+  String get reflectionJournal_photoNotAdded;
+
+  /// Button on the held photo bar that gives up the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get reflectionJournal_discard;
+
+  /// Title of the privacy card below the journal entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private space'**
+  String get reflectionJournal_privacyTitle;
+
+  /// Button that puts the privacy card away.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get reflectionJournal_gotIt;
+
+  /// First sentence of the privacy card.
+  ///
+  /// In en, this message translates to:
+  /// **'Write here like a diary.'**
+  String get reflectionJournal_privacyDiary;
+
+  /// Second sentence of the privacy card once the person is linked with a partner. {who} is "named" when the partner name is known; {name} is the partner first name. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, named{Only you can read your entries. {name} can\'t see them.} other{Only you can read your entries. Your partner can\'t see them.}}'**
+  String reflectionJournal_privacyOnlyYouPartner(String who, String name);
+
+  /// Second sentence of the privacy card when the person is not linked. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can read your entries.'**
+  String get reflectionJournal_privacyOnlyYou;
+
+  /// Third sentence of the privacy card when AI insights are on and the person is linked. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reads them only to show you your own patterns.'**
+  String get reflectionJournal_privacyAi;
+
+  /// Third sentence of the privacy card when AI insights are off. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here is ever shared with anyone.'**
+  String get reflectionJournal_privacyNothingShared;
+
+  /// Note in the entry app bar after the writing was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get reflectionJournal_saved;
+
+  /// Hint in the search field of the reflection journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your entries'**
+  String get reflectionJournal_searchHint;
+
+  /// Title shown before anything is typed in the journal search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your journal'**
+  String get reflectionJournal_searchPromptTitle;
+
+  /// Text shown before anything is typed in the journal search. Privacy wording: keep exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Find words in your titles and writing. Only you can search your entries, and it needs a connection.'**
+  String get reflectionJournal_searchPromptBody;
+
+  /// Reassurance shown when a journal search failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries are still here when you clear the search.'**
+  String get reflectionJournal_searchFailed;
+
+  /// Note above the journal search results while some entries are only on this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries not saved yet aren\'t searched until they are.'**
+  String get reflectionJournal_searchPending;
+
+  /// Closeness and trust quiz question 1, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I worry about whether my partner really cares about me.'**
+  String get quiz_attachmentQ1;
+
+  /// Closeness and trust quiz question 2, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I prefer not to rely on my partner too much.'**
+  String get quiz_attachmentQ2;
+
+  /// Closeness and trust quiz question 3, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I often wonder if my partner truly wants to be with me.'**
+  String get quiz_attachmentQ3;
+
+  /// Closeness and trust quiz question 4, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I find it hard to let myself depend on someone I am with.'**
+  String get quiz_attachmentQ4;
+
+  /// Closeness and trust quiz question 5, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel comfortable sharing my feelings with my partner.'**
+  String get quiz_attachmentQ5;
+
+  /// Closeness and trust quiz question 6, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I get uncomfortable when a partner wants to be very close.'**
+  String get quiz_attachmentQ6;
+
+  /// Closeness and trust quiz question 7, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I need a lot of reassurance that my partner loves me.'**
+  String get quiz_attachmentQ7;
+
+  /// Closeness and trust quiz question 8, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I find it easy to be emotionally open with my partner.'**
+  String get quiz_attachmentQ8;
+
+  /// Closeness and trust quiz question 9, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I worry a lot that my partner will not want to stay with me.'**
+  String get quiz_attachmentQ9;
+
+  /// Closeness and trust quiz question 10, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I keep my guard up even in relationships I really care about.'**
+  String get quiz_attachmentQ10;
+
+  /// Closeness and trust quiz question 11, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When my partner is away I find myself worrying about them.'**
+  String get quiz_attachmentQ11;
+
+  /// Closeness and trust quiz question 12, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel suffocated when someone gets too close too fast.'**
+  String get quiz_attachmentQ12;
+
+  /// Closeness and trust quiz question 13, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel secure knowing my partner is there for me.'**
+  String get quiz_attachmentQ13;
+
+  /// Closeness and trust quiz question 14, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I find it difficult to trust a partner completely.'**
+  String get quiz_attachmentQ14;
+
+  /// Closeness and trust quiz question 15, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Small things my partner does can make me feel unloved.'**
+  String get quiz_attachmentQ15;
+
+  /// Closeness and trust quiz question 16, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Being emotionally intimate with someone feels natural to me.'**
+  String get quiz_attachmentQ16;
+
+  /// Closeness and trust quiz question 17, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I often feel like my partner does not want to be as close as I do.'**
+  String get quiz_attachmentQ17;
+
+  /// Closeness and trust quiz question 18, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I tend to keep my romantic partner at a certain distance.'**
+  String get quiz_attachmentQ18;
+
+  /// Closeness and trust quiz question 19, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not often worry about being abandoned by the person I am with.'**
+  String get quiz_attachmentQ19;
+
+  /// Closeness and trust quiz question 20, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening up fully to a partner makes me feel exposed.'**
+  String get quiz_attachmentQ20;
+
+  /// Closeness and trust quiz question 21, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I sometimes feel my partner does not value me as much as I value them.'**
+  String get quiz_attachmentQ21;
+
+  /// Closeness and trust quiz question 22, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I am comfortable with my partner knowing most things about me.'**
+  String get quiz_attachmentQ22;
+
+  /// Closeness and trust quiz question 23, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I get anxious when my partner does not respond quickly.'**
+  String get quiz_attachmentQ23;
+
+  /// Closeness and trust quiz question 24, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I value my independence more than closeness in a relationship.'**
+  String get quiz_attachmentQ24;
+
+  /// Closeness and trust quiz question 25, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel relaxed and confident in my relationship most of the time.'**
+  String get quiz_attachmentQ25;
+
+  /// Communication style quiz question 1, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I express my needs clearly and directly.'**
+  String get quiz_communicationQ1;
+
+  /// Communication style quiz question 2, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I hold back my true feelings to avoid disagreement.'**
+  String get quiz_communicationQ2;
+
+  /// Communication style quiz question 3, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When I strongly disagree, I interrupt before the other person has finished.'**
+  String get quiz_communicationQ3;
+
+  /// Communication style quiz question 4, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When I am frustrated, I sometimes use sarcasm instead of saying what is wrong.'**
+  String get quiz_communicationQ4;
+
+  /// Communication style quiz question 5, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel able to set a boundary respectfully.'**
+  String get quiz_communicationQ5;
+
+  /// Communication style quiz question 6, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I find it hard to say no when I do not want to agree.'**
+  String get quiz_communicationQ6;
+
+  /// Communication style quiz question 7, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When something goes wrong, I quickly focus on what the other person did wrong.'**
+  String get quiz_communicationQ7;
+
+  /// Communication style quiz question 8, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I sometimes agree to something and show my resentment later.'**
+  String get quiz_communicationQ8;
+
+  /// Communication style quiz question 9, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I make room for another person\'s view while explaining my own.'**
+  String get quiz_communicationQ9;
+
+  /// Communication style quiz question 10, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I avoid raising an issue even when it matters to me.'**
+  String get quiz_communicationQ10;
+
+  /// Communication style quiz question 11, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When I am frustrated, my words can become harsh or dismissive.'**
+  String get quiz_communicationQ11;
+
+  /// Communication style quiz question 12, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I sometimes show displeasure by becoming deliberately unresponsive instead of explaining it.'**
+  String get quiz_communicationQ12;
+
+  /// Communication style quiz question 13, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I can disagree without attacking the other person\'s character.'**
+  String get quiz_communicationQ13;
+
+  /// Communication style quiz question 14, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I set aside my own needs even when I would prefer to speak up.'**
+  String get quiz_communicationQ14;
+
+  /// Communication style quiz question 15, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I take over conversations when I feel strongly about something.'**
+  String get quiz_communicationQ15;
+
+  /// Communication style quiz question 16, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When I feel hurt, I sometimes make an indirect critical remark.'**
+  String get quiz_communicationQ16;
+
+  /// Communication style quiz question 17, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I can ask for what I need without demanding it.'**
+  String get quiz_communicationQ17;
+
+  /// Communication style quiz question 18, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I struggle to speak up when other people may disagree.'**
+  String get quiz_communicationQ18;
+
+  /// Communication style quiz question 19, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'During conflict, I make accusations about the other person\'s behavior.'**
+  String get quiz_communicationQ19;
+
+  /// Communication style quiz question 20, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I avoid addressing an issue directly but let my frustration show in other ways.'**
+  String get quiz_communicationQ20;
+
+  /// Conflict style quiz question 1, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'During disagreement, I try to understand the concerns behind each person\'s position.'**
+  String get quiz_conflictQ1;
+
+  /// Conflict style quiz question 2, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When an outcome matters strongly to me, I push firmly for my preferred position.'**
+  String get quiz_conflictQ2;
+
+  /// Conflict style quiz question 3, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I sometimes step back from disagreement rather than address it immediately.'**
+  String get quiz_conflictQ3;
+
+  /// Conflict style quiz question 4, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I sometimes set aside what I want to preserve harmony.'**
+  String get quiz_conflictQ4;
+
+  /// Conflict style quiz question 5, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I look for a middle ground that each person can accept.'**
+  String get quiz_conflictQ5;
+
+  /// Conflict style quiz question 6, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I invest time in finding an option that addresses everyone\'s important needs.'**
+  String get quiz_conflictQ6;
+
+  /// Conflict style quiz question 7, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'In disagreement, I argue strongly for the outcome I believe is right.'**
+  String get quiz_conflictQ7;
+
+  /// Conflict style quiz question 8, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I postpone difficult conversations when engaging feels unhelpful or overwhelming.'**
+  String get quiz_conflictQ8;
+
+  /// Conflict style quiz question 9, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I may go along with another person\'s preference even when mine is different.'**
+  String get quiz_conflictQ9;
+
+  /// Conflict style quiz question 10, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I am willing to give up part of what I want to reach an agreement.'**
+  String get quiz_conflictQ10;
+
+  /// Conflict style quiz question 11, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I invite open discussion so we can solve the problem together.'**
+  String get quiz_conflictQ11;
+
+  /// Conflict style quiz question 12, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'When there is limited time, I am comfortable pressing for a clear decision.'**
+  String get quiz_conflictQ12;
+
+  /// Conflict style quiz question 13, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I withdraw from a disagreement when I do not feel ready to continue it.'**
+  String get quiz_conflictQ13;
+
+  /// Conflict style quiz question 14, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I may yield because the relationship feels more important than the issue.'**
+  String get quiz_conflictQ14;
+
+  /// Conflict style quiz question 15, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I suggest that each person adjust their position to move forward.'**
+  String get quiz_conflictQ15;
+
+  /// Conflict style quiz question 16, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I work with the other person to create a solution neither of us had considered at first.'**
+  String get quiz_conflictQ16;
+
+  /// Conflict style quiz question 17, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I stand my ground when I believe an important principle is at stake.'**
+  String get quiz_conflictQ17;
+
+  /// Conflict style quiz question 18, answered on a 1 to 5 agreement scale.
+  ///
+  /// In en, this message translates to:
+  /// **'I prefer to leave some disagreements alone rather than resolve every issue.'**
+  String get quiz_conflictQ18;
+
+  /// Name of the "secure" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure'**
+  String get quiz_attachmentName_secure;
+
+  /// Name of the "anxious" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious'**
+  String get quiz_attachmentName_anxious;
+
+  /// Name of the "avoidant" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoidant'**
+  String get quiz_attachmentName_avoidant;
+
+  /// Name of the "fearful" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Fearful-avoidant'**
+  String get quiz_attachmentName_fearful;
+
+  /// Name of the "anxious_secure" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious-secure'**
+  String get quiz_attachmentName_anxiousSecure;
+
+  /// Name of the "secure_avoidant" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure-avoidant'**
+  String get quiz_attachmentName_secureAvoidant;
+
+  /// Name of the "anxious_avoidant" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious-avoidant'**
+  String get quiz_attachmentName_anxiousAvoidant;
+
+  /// Name of the "avoidant_anxious" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoidant-anxious'**
+  String get quiz_attachmentName_avoidantAnxious;
+
+  /// Name of the "fearful_secure" closeness and trust result type.
+  ///
+  /// In en, this message translates to:
+  /// **'Cautiously secure'**
+  String get quiz_attachmentName_fearfulSecure;
+
+  /// Short description shown with the "secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You approach relationships from a place of groundedness. You can be close without losing yourself, and give space without fear. You trust that people who care about you will stay — and that trust makes you easy to love.'**
+  String get quiz_attachmentPoetic_secure;
+
+  /// Short description shown with the "anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You feel everything deeply in relationships — the warmth, the connection, and the uncertainty. Your sensitivity is real and it makes you attentive and caring. In moments of distance, your mind can race toward the worst. That is your nervous system, not the truth of the situation.'**
+  String get quiz_attachmentPoetic_anxious;
+
+  /// Short description shown with the "avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You value your independence and you have learned to rely on yourself. Closeness can feel complicated — not because you do not care, but because you care in ways that are hard to show. Your self-sufficiency is a strength, and so is learning when to let someone in.'**
+  String get quiz_attachmentPoetic_avoidant;
+
+  /// Short description shown with the "fearful" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You want closeness and find it frightening at the same time. This is one of the most human experiences there is — wanting connection while also protecting yourself from it. You are not broken. You are someone who has learned caution, and who can learn trust.'**
+  String get quiz_attachmentPoetic_fearful;
+
+  /// Short description shown with the "anxious_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You are mostly grounded in your relationships but you feel things more intensely than others in moments of uncertainty. Your warmth and attentiveness are genuine strengths. When stress rises, reassurance helps you return to your steady self.'**
+  String get quiz_attachmentPoetic_anxiousSecure;
+
+  /// Short description shown with the "secure_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You are mostly comfortable in relationships but you guard your independence carefully. You can connect deeply when you choose to and you need space to feel like yourself. Your self-awareness about what you need is one of your greatest relational assets.'**
+  String get quiz_attachmentPoetic_secureAvoidant;
+
+  /// Short description shown with the "anxious_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You experience both the pull toward connection and the discomfort of closeness. This creates a push-pull dynamic in your relationships that can be exhausting for you. Understanding this pattern is the first step toward something more settled.'**
+  String get quiz_attachmentPoetic_anxiousAvoidant;
+
+  /// Short description shown with the "avoidant_anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You tend to keep distance in relationships but when something threatens the bond you do care about, anxiety surfaces quickly. Your independence is real and so is your capacity for connection — they just need the right conditions to coexist.'**
+  String get quiz_attachmentPoetic_avoidantAnxious;
+
+  /// Short description shown with the "fearful_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You sit in the middle of the attachment landscape — neither strongly secure nor strongly insecure. You can connect and you have some uncertainty about it. This balance means you are open to growth in either direction.'**
+  String get quiz_attachmentPoetic_fearfulSecure;
+
+  /// Practice line 1 shown with the "secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask for what you need without excessive worry about the response'**
+  String get quiz_attachmentPractice_secure1;
+
+  /// Practice line 2 shown with the "secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You give your partner space without reading it as rejection'**
+  String get quiz_attachmentPractice_secure2;
+
+  /// Practice line 3 shown with the "secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You repair conflict relatively well because you trust the relationship can survive disagreement'**
+  String get quiz_attachmentPractice_secure3;
+
+  /// Practice line 1 shown with the "anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You may check in more than you intend to when things feel uncertain'**
+  String get quiz_attachmentPractice_anxious1;
+
+  /// Practice line 2 shown with the "anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Small signals from your partner can carry a lot of weight for you emotionally'**
+  String get quiz_attachmentPractice_anxious2;
+
+  /// Practice line 3 shown with the "anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Explicit reassurance helps you — asking for it directly is more effective than hoping it appears'**
+  String get quiz_attachmentPractice_anxious3;
+
+  /// Practice line 1 shown with the "avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep conversations or emotional intensity can feel draining rather than connecting'**
+  String get quiz_attachmentPractice_avoidant1;
+
+  /// Practice line 2 shown with the "avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You may withdraw when a partner needs more closeness than feels comfortable'**
+  String get quiz_attachmentPractice_avoidant2;
+
+  /// Practice line 3 shown with the "avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'The best relationships for you have clear space and do not require constant emotional availability'**
+  String get quiz_attachmentPractice_avoidant3;
+
+  /// Practice line 1 shown with the "fearful" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You may find yourself wanting closeness and then pulling away when it arrives'**
+  String get quiz_attachmentPractice_fearful1;
+
+  /// Practice line 2 shown with the "fearful" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust builds very slowly for you and that is valid — it needs to be earned over time'**
+  String get quiz_attachmentPractice_fearful2;
+
+  /// Practice line 3 shown with the "fearful" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Therapy or structured self-reflection tends to produce the most meaningful shifts for this style'**
+  String get quiz_attachmentPractice_fearful3;
+
+  /// Practice line 1 shown with the "anxious_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You are mostly settled but benefit from occasional check-ins where your partner explicitly affirms the connection'**
+  String get quiz_attachmentPractice_anxiousSecure1;
+
+  /// Practice line 2 shown with the "anxious_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You notice distance more quickly than your partner probably realises'**
+  String get quiz_attachmentPractice_anxiousSecure2;
+
+  /// Practice line 3 shown with the "anxious_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your instinct to reach out in uncertainty is healthy — watch that it does not tip into over-reassurance-seeking'**
+  String get quiz_attachmentPractice_anxiousSecure3;
+
+  /// Practice line 1 shown with the "secure_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You thrive when relationships have clear boundaries around time and space'**
+  String get quiz_attachmentPractice_secureAvoidant1;
+
+  /// Practice line 2 shown with the "secure_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You express care more through actions than words — make sure your partner knows how to read that'**
+  String get quiz_attachmentPractice_secureAvoidant2;
+
+  /// Practice line 3 shown with the "secure_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You are more emotionally available than you seem — letting people see that occasionally goes a long way'**
+  String get quiz_attachmentPractice_secureAvoidant3;
+
+  /// Practice line 1 shown with the "anxious_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You may find yourself frustrated by wanting more while also feeling overwhelmed when you get it'**
+  String get quiz_attachmentPractice_anxiousAvoidant1;
+
+  /// Practice line 2 shown with the "anxious_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Naming this dynamic out loud to a partner can reduce a lot of confusion between you'**
+  String get quiz_attachmentPractice_anxiousAvoidant2;
+
+  /// Practice line 3 shown with the "anxious_avoidant" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-compassion is more useful here than self-analysis — this pattern usually has deep roots'**
+  String get quiz_attachmentPractice_anxiousAvoidant3;
+
+  /// Practice line 1 shown with the "avoidant_anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You tend to be fine until something specific triggers concern — then anxiety comes quickly'**
+  String get quiz_attachmentPractice_avoidantAnxious1;
+
+  /// Practice line 2 shown with the "avoidant_anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding your specific triggers is more useful than addressing avoidance or anxiety in general'**
+  String get quiz_attachmentPractice_avoidantAnxious2;
+
+  /// Practice line 3 shown with the "avoidant_anxious" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Partners who respect your need for space while being consistent tend to work well for you'**
+  String get quiz_attachmentPractice_avoidantAnxious3;
+
+  /// Practice line 1 shown with the "fearful_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You have flexibility in how you relate — use it'**
+  String get quiz_attachmentPractice_fearfulSecure1;
+
+  /// Practice line 2 shown with the "fearful_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not locked into one pattern which means you can move toward security with intentional practice'**
+  String get quiz_attachmentPractice_fearfulSecure2;
+
+  /// Practice line 3 shown with the "fearful_secure" closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice what conditions bring out your more secure versus less secure side'**
+  String get quiz_attachmentPractice_fearfulSecure3;
+
+  /// Note shown with every closeness and trust result: the questions were written for a general population and may not fit everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Written for a general population; if you\'re autistic or ADHD some items may not fit.'**
+  String get quiz_attachmentCaveat;
+
+  /// Title of the dialog offering to continue a quiz that was started earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off?'**
+  String get quiz_resumeTitle;
+
+  /// Dialog line saying how many quiz questions were already answered.
+  ///
+  /// In en, this message translates to:
+  /// **'You completed {answered} of {total} questions.'**
+  String quiz_resumeAnswered(int answered, int total);
+
+  /// Dialog line saying when the quiz progress was last saved. The placeholder is a phrase like "2 hours ago".
+  ///
+  /// In en, this message translates to:
+  /// **'Last saved: {when}'**
+  String quiz_resumeLastSaved(String when);
+
+  /// How long ago quiz progress was saved, in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String quiz_savedDaysAgo(int count);
+
+  /// How long ago quiz progress was saved, in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String quiz_savedHoursAgo(int count);
+
+  /// How long ago quiz progress was saved, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute ago} other{{count} minutes ago}}'**
+  String quiz_savedMinutesAgo(int count);
+
+  /// How long ago quiz progress was saved, when it was a few seconds ago.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get quiz_savedJustNow;
+
+  /// Dialog line shown when a communication style quiz was started earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a communication style quiz in progress.'**
+  String get quiz_resumeCommunication;
+
+  /// Dialog line shown when a conflict style quiz was started earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a conflict style quiz in progress.'**
+  String get quiz_resumeConflict;
+
+  /// Button that discards saved quiz progress and begins the quiz again.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get quiz_startOver;
+
+  /// Title of the confirmation shown when leaving a quiz part-way.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit quiz?'**
+  String get quiz_exitTitle;
+
+  /// Body of the confirmation shown when leaving a quiz part-way.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress will be saved. You can continue later.'**
+  String get quiz_exitBody;
+
+  /// Button that leaves the quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get quiz_exitConfirm;
+
+  /// Message shown when a quiz is submitted with unanswered questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer all questions before submitting.'**
+  String get quiz_answerAll;
+
+  /// Message shown when a quiz answer is outside the allowed range.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid answer detected. Please retry.'**
+  String get quiz_invalidAnswer;
+
+  /// Title of the closeness and trust (attachment style) quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment style'**
+  String get quiz_attachmentStyleTitle;
+
+  /// Title of the communication style quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication style'**
+  String get quiz_communicationStyleTitle;
+
+  /// Title of the conflict style quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict style'**
+  String get quiz_conflictStyleTitle;
+
+  /// Title of the quiz about what feels loving to the person.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving'**
+  String get quiz_loveLanguageTitle;
+
+  /// Fallback title for a quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get quiz_titleDefault;
+
+  /// Size of a quiz: how many questions and roughly how long it takes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions · about {minutes} minutes'**
+  String quiz_questionCount(int count, int minutes);
+
+  /// Size of the "what feels loving" quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Five ratings · under a minute'**
+  String get quiz_loveLanguageCount;
+
+  /// Intro line of the closeness and trust (attachment style) quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz helps you understand how you tend to show up in relationships — and why.'**
+  String get quiz_entryAttachment;
+
+  /// Intro line of the "what feels loving" quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving to you right now. Based on a popular framework, not a science. Change it any time.'**
+  String get quiz_entryLoveLanguage;
+
+  /// Intro line of the communication style quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand your natural communication patterns under different conditions.'**
+  String get quiz_entryCommunication;
+
+  /// Intro line of the conflict style quiz (clinical wording, keep the meaning exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'This reflection can help you notice approaches you may use during disagreement. Your response can change with the situation, relationship, culture, and sense of safety.'**
+  String get quiz_entryConflict;
+
+  /// Reassurance shown under the intro of every quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no right or wrong answers. Answer how you actually feel, not how you think you should feel.'**
+  String get quiz_entryNoRightAnswers;
+
+  /// Privacy line shown on the first page of every quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result is private. You choose whether to share it.'**
+  String get quiz_entryPrivate;
+
+  /// Button that starts a quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Start quiz →'**
+  String get quiz_entryStart;
+
+  /// Title of the dialog shown when a quiz result could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your result'**
+  String get quiz_saveFailedTitle;
+
+  /// Body of the dialog shown when a quiz result could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are still saved on this device. You can try again now or go back and resume later.'**
+  String get quiz_saveFailedBody;
+
+  /// Button that goes back out of the quiz after a failed save.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get quiz_back;
+
+  /// Button that tries saving the quiz result again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get quiz_tryAgain;
+
+  /// Heading shown while a quiz result is worked out and saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysing your answers...'**
+  String get quiz_analysing;
+
+  /// Caption shown while the closeness and trust result is worked out.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding how you show up in relationships'**
+  String get quiz_loadingAttachment;
+
+  /// Screen-reader label while the closeness and trust result is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your result'**
+  String get quiz_loadingAttachmentSemantics;
+
+  /// Caption shown while the communication style result is worked out.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding how you communicate'**
+  String get quiz_loadingCommunication;
+
+  /// Screen-reader label while the communication style result is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your communication style result'**
+  String get quiz_loadingCommunicationSemantics;
+
+  /// Caption shown while the conflict style result is worked out.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding how you respond to conflict'**
+  String get quiz_loadingConflict;
+
+  /// Screen-reader label while the conflict style result is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your conflict style result'**
+  String get quiz_loadingConflictSemantics;
+
+  /// Title of a quiz that is not open yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get quiz_comingSoon;
+
+  /// Message on a quiz that is waiting for clinician sign-off (clinical line, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'This reflection is being checked by a clinician before it opens.'**
+  String get quiz_comingSoonBody;
+
+  /// Progress shown at the top of a quiz page.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen {current} of {total}'**
+  String quiz_screenCounter(int current, int total);
+
+  /// Button that goes to the previous quiz page.
+  ///
+  /// In en, this message translates to:
+  /// **'← Previous'**
+  String get quiz_previous;
+
+  /// Button that submits a finished quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get quiz_submit;
+
+  /// Button that goes to the next quiz page.
+  ///
+  /// In en, this message translates to:
+  /// **'Next →'**
+  String get quiz_next;
+
+  /// Label of one quiz question, as in Q3.
+  ///
+  /// In en, this message translates to:
+  /// **'Q{number}'**
+  String quiz_questionNumber(int number);
+
+  /// Label under the lowest answer on a 7-point scale. The line break is intended.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongly\ndisagree'**
+  String get quiz_stronglyDisagree;
+
+  /// Label under the highest answer on a 7-point scale. The line break is intended.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongly\nagree'**
+  String get quiz_stronglyAgree;
+
+  /// Label for the lowest answer on a quiz scale.
+  ///
+  /// In en, this message translates to:
+  /// **'No, not really'**
+  String get quiz_scaleLow;
+
+  /// Label for the highest answer on a quiz scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, definitely'**
+  String get quiz_scaleHigh;
+
+  /// Legend under a quiz scale, saying what the lowest and highest answers mean. The line break is intended.
+  ///
+  /// In en, this message translates to:
+  /// **'1 = {low}, \n{points} = {high}'**
+  String quiz_scaleLegend(String low, int points, String high);
+
+  /// Hint on an expanded quiz question explaining how to use the scale.
+  ///
+  /// In en, this message translates to:
+  /// **'If that\'s a clear yes, pick \"{high}\". If it\'s a clear no, pick \"{low}\". Anywhere in between is fine too — go with whatever\'s closest.'**
+  String quiz_answerHint(String high, String low);
+
+  /// Label that opens the longer explanation of a quiz question.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get quiz_readMore;
+
+  /// Name of the "assertive" communication style.
+  ///
+  /// In en, this message translates to:
+  /// **'Assertive'**
+  String get quiz_commNameAssertive;
+
+  /// Name of the "passive" communication style.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive'**
+  String get quiz_commNamePassive;
+
+  /// Name of the "aggressive" communication style.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggressive'**
+  String get quiz_commNameAggressive;
+
+  /// Name of the "passive_aggressive" communication style.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive-Aggressive'**
+  String get quiz_commNamePassiveAggressive;
+
+  /// Heading for a communication result where two styles are close. Placeholders are style names.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed: {primary} + {secondary}'**
+  String quiz_commMixed(String primary, String secondary);
+
+  /// Summary of a communication result where two styles are tied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers show a mixed pattern, with {primary} and {secondary} tied.'**
+  String quiz_commSummaryTie(String primary, String secondary);
+
+  /// Summary of a communication result where two styles are close.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers show a mixed pattern, with {primary} and {secondary} close together.'**
+  String quiz_commSummaryMixed(String primary, String secondary);
+
+  /// Summary of a communication result with one leading style.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers lean most toward {primary}, with {secondary} also present.'**
+  String quiz_commSummaryLean(String primary, String secondary);
+
+  /// Description of the assertive communication style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest you often try to express needs directly while making room for the other person\'s perspective.'**
+  String get quiz_commDescAssertive;
+
+  /// Description of the passive communication style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest you may sometimes hold back needs or disagreement, especially when speaking up feels difficult.'**
+  String get quiz_commDescPassive;
+
+  /// Description of the aggressive communication style result (clinical wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest that strong feelings may sometimes come through as interruption, accusation, or forceful language. This is a pattern to notice, not a judgment about you.'**
+  String get quiz_commDescAggressive;
+
+  /// Description of the passive-aggressive communication style result (clinical wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest that frustration may sometimes come out indirectly rather than being named openly. This is a pattern to notice, not a fixed label.'**
+  String get quiz_commDescPassiveAggressive;
+
+  /// Name of the "collaborating" conflict style.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaborating'**
+  String get quiz_conflictNameCollaborating;
+
+  /// Name of the "competing" conflict style.
+  ///
+  /// In en, this message translates to:
+  /// **'Competing'**
+  String get quiz_conflictNameCompeting;
+
+  /// Name of the "avoiding" conflict style.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoiding'**
+  String get quiz_conflictNameAvoiding;
+
+  /// Name of the "accommodating" conflict style.
+  ///
+  /// In en, this message translates to:
+  /// **'Accommodating'**
+  String get quiz_conflictNameAccommodating;
+
+  /// Name of the "compromising" conflict style.
+  ///
+  /// In en, this message translates to:
+  /// **'Compromising'**
+  String get quiz_conflictNameCompromising;
+
+  /// Heading for a conflict result where two styles are tied.
+  ///
+  /// In en, this message translates to:
+  /// **'Tied: {primary} + {secondary}'**
+  String quiz_conflictTied(String primary, String secondary);
+
+  /// Heading for a conflict result where two styles are close.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed: {primary} + {secondary}'**
+  String quiz_conflictMixed(String primary, String secondary);
+
+  /// Summary of a conflict result where two styles are tied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers place {primary} and {secondary} tied at the top.'**
+  String quiz_conflictSummaryTie(String primary, String secondary);
+
+  /// Summary of a conflict result where two styles are close.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers show a mixed pattern, with {primary} and {secondary} close together.'**
+  String quiz_conflictSummaryMixed(String primary, String secondary);
+
+  /// Summary of a conflict result with one leading style.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers lean most toward {primary}, with {secondary} also present.'**
+  String quiz_conflictSummaryLean(String primary, String secondary);
+
+  /// Description of the collaborating conflict style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest you often try to understand the concerns involved and work toward a solution that addresses important needs on each side.'**
+  String get quiz_conflictDescCollaborating;
+
+  /// Description of the competing conflict style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest you may press firmly for your preferred outcome, especially when the issue, timing, or principle feels important.'**
+  String get quiz_conflictDescCompeting;
+
+  /// Description of the avoiding conflict style result (safety wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest you may sometimes step back, postpone, or leave a disagreement alone. Context and safety can shape when this feels available or protective.'**
+  String get quiz_conflictDescAvoiding;
+
+  /// Description of the accommodating conflict style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest you may sometimes set aside your preference to support harmony or the other person\'s concerns.'**
+  String get quiz_conflictDescAccommodating;
+
+  /// Description of the compromising conflict style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers suggest you often look for a workable middle ground in which each person adjusts something.'**
+  String get quiz_conflictDescCompromising;
+
+  /// Label above the leading style on a quiz result.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get quiz_resultPrimary;
+
+  /// Label above the second style on a quiz result.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary'**
+  String get quiz_resultSecondary;
+
+  /// Label above the leading style when two styles are tied.
+  ///
+  /// In en, this message translates to:
+  /// **'Top tendency'**
+  String get quiz_resultTopTendency;
+
+  /// Label above the second style when two styles are tied.
+  ///
+  /// In en, this message translates to:
+  /// **'Also tied'**
+  String get quiz_resultAlsoTied;
+
+  /// Heading above the bars showing how strongly each style showed up in your answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spectrum'**
+  String get quiz_yourSpectrum;
+
+  /// Heading above the bars showing how strongly each style showed up in your partner's answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Their spectrum'**
+  String get quiz_theirSpectrum;
+
+  /// Heading above the written meaning of a quiz result.
+  ///
+  /// In en, this message translates to:
+  /// **'What this means'**
+  String get quiz_whatThisMeans;
+
+  /// Button that starts a quiz again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake quiz'**
+  String get quiz_retake;
+
+  /// Button that leaves a quiz result and goes back to the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to profile'**
+  String get quiz_backToProfile;
+
+  /// Heading above the moments a person picked as especially important.
+  ///
+  /// In en, this message translates to:
+  /// **'Especially'**
+  String get quiz_especially;
+
+  /// Title of the communication style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your communication snapshot'**
+  String get quiz_commSnapshotTitle;
+
+  /// Title of the conflict style result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your conflict snapshot'**
+  String get quiz_conflictSnapshotTitle;
+
+  /// Note under a communication result saying it is a snapshot and can change (clinical wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'This reflects how you answered today. Communication can change with context, safety, culture, and relationship dynamics.'**
+  String get quiz_commLimitation;
+
+  /// Note under a conflict result saying it is a snapshot and can change (safety wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'This reflects how you answered today. Conflict responses can change with context, power, safety, culture, and relationship dynamics.'**
+  String get quiz_conflictLimitation;
+
+  /// Title on the closeness and trust (attachment style) result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your attachment style'**
+  String get quiz_attachmentYourStyle;
+
+  /// Label of the secure bar on the closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure'**
+  String get quiz_spectrumSecure;
+
+  /// Label of the anxious bar on the closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious'**
+  String get quiz_spectrumAnxious;
+
+  /// Label of the avoidant bar on the closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoidant'**
+  String get quiz_spectrumAvoidant;
+
+  /// Label of the fearful bar on the closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'Fearful'**
+  String get quiz_spectrumFearful;
+
+  /// Heading above the practice lines on the closeness and trust result.
+  ///
+  /// In en, this message translates to:
+  /// **'What this means in practice'**
+  String get quiz_attachmentInPractice;
+
+  /// Note under the closeness and trust result saying it is a snapshot, not a label (clinical wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.'**
+  String get quiz_attachmentSnapshot;
+
+  /// Note under the "what feels loving" quiz saying it is a popular framework, not science.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on a popular framework, not a science.'**
+  String get quiz_frameworkNote;
+
+  /// Instruction at the top of the "what feels loving" quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving to you right now? Rate each one. You can change it any time.'**
+  String get quiz_loveIntro;
+
+  /// Heading above the optional moments in the "what feels loving" quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Especially (optional)'**
+  String get quiz_loveEspeciallyOptional;
+
+  /// Message shown when the "what feels loving" answers could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again.'**
+  String get quiz_loveSaveFailed;
+
+  /// Title of the "what feels loving" result.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving to me right now'**
+  String get quiz_loveResultTitle;
+
+  /// Note shown when a "what feels loving" result is built from an older version of the quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'From your earlier answers. Change them any time.'**
+  String get quiz_loveEarlier;
+
+  /// Button that changes the "what feels loving" answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get quiz_loveChange;
+
+  /// Name of the "words" way of feeling loved.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get quiz_lovingWayWords;
+
+  /// Lower-case form of the "words" way of feeling loved, used inside a sentence or list.
+  ///
+  /// In en, this message translates to:
+  /// **'words'**
+  String get quiz_lovingWayInlineWords;
+
+  /// Name of the "time" way of feeling loved.
+  ///
+  /// In en, this message translates to:
+  /// **'Time together'**
+  String get quiz_lovingWayTime;
+
+  /// Lower-case form of the "time" way of feeling loved, used inside a sentence or list.
+  ///
+  /// In en, this message translates to:
+  /// **'time together'**
+  String get quiz_lovingWayInlineTime;
+
+  /// Name of the "help" way of feeling loved.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get quiz_lovingWayHelp;
+
+  /// Lower-case form of the "help" way of feeling loved, used inside a sentence or list.
+  ///
+  /// In en, this message translates to:
+  /// **'help'**
+  String get quiz_lovingWayInlineHelp;
+
+  /// Name of the "touch" way of feeling loved.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch'**
+  String get quiz_lovingWayTouch;
+
+  /// Lower-case form of the "touch" way of feeling loved, used inside a sentence or list.
+  ///
+  /// In en, this message translates to:
+  /// **'touch'**
+  String get quiz_lovingWayInlineTouch;
+
+  /// Name of the "gifts" way of feeling loved.
+  ///
+  /// In en, this message translates to:
+  /// **'Small gifts'**
+  String get quiz_lovingWayGifts;
+
+  /// Lower-case form of the "gifts" way of feeling loved, used inside a sentence or list.
+  ///
+  /// In en, this message translates to:
+  /// **'small gifts'**
+  String get quiz_lovingWayInlineGifts;
+
+  /// How much a way of feeling loved matters: "Not really".
+  ///
+  /// In en, this message translates to:
+  /// **'Not really'**
+  String get quiz_lovingRatingNotReally;
+
+  /// How much a way of feeling loved matters: "A little".
+  ///
+  /// In en, this message translates to:
+  /// **'A little'**
+  String get quiz_lovingRatingALittle;
+
+  /// How much a way of feeling loved matters: "A lot".
+  ///
+  /// In en, this message translates to:
+  /// **'A lot'**
+  String get quiz_lovingRatingALot;
+
+  /// A moment a way of feeling loved matters most: "When stressed".
+  ///
+  /// In en, this message translates to:
+  /// **'When stressed'**
+  String get quiz_lovingMomentStressed;
+
+  /// A moment a way of feeling loved matters most: "When sad".
+  ///
+  /// In en, this message translates to:
+  /// **'When sad'**
+  String get quiz_lovingMomentSad;
+
+  /// A moment a way of feeling loved matters most: "When celebrating".
+  ///
+  /// In en, this message translates to:
+  /// **'When celebrating'**
+  String get quiz_lovingMomentCelebrating;
+
+  /// A moment a way of feeling loved matters most: "Everyday".
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday'**
+  String get quiz_lovingMomentEveryday;
+
+  /// One-line summary of the ways rated "a lot". The placeholder is a comma-separated list.
+  ///
+  /// In en, this message translates to:
+  /// **'A lot: {ways}'**
+  String quiz_lovingSummaryALot(String ways);
+
+  /// One-line summary of the ways rated "a little". The placeholder is a comma-separated list.
+  ///
+  /// In en, this message translates to:
+  /// **'A little: {ways}'**
+  String quiz_lovingSummaryALittle(String ways);
+
+  /// Summary shown when no way of feeling loved has been rated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set yet'**
+  String get quiz_lovingSummaryNone;
+
+  /// Title of the screen showing what feels loving to the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving to them'**
+  String get quiz_partnerLoveTitle;
+
+  /// Title of the screen showing the partner's communication style.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner\'s communication style'**
+  String get quiz_partnerCommTitle;
+
+  /// Title of the screen showing the partner's conflict style.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner\'s conflict style'**
+  String get quiz_partnerConflictTitle;
+
+  /// Title of the screen showing a quiz result the partner shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner\'s quiz result'**
+  String get quiz_partnerDefaultTitle;
+
+  /// Shown instead of a partner opening someone else's attachment result (privacy line, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment results stay with the person who took them.'**
+  String get quiz_partnerAttachmentStays;
+
+  /// Shown when a shared quiz result cannot be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Result not available'**
+  String get quiz_partnerNotAvailable;
+
+  /// Note under a communication result your partner shared (clinical wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner shared this with you. This reflects how they answered that day and can change with context, safety, culture, and relationship dynamics.'**
+  String get quiz_partnerCommNote;
+
+  /// Note under a conflict result your partner shared (safety wording, keep exactly).
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner shared this with you. This reflects how they answered that day. Conflict responses can change with context, power, safety, culture, and relationship dynamics.'**
+  String get quiz_partnerConflictNote;
+
+  /// Message shown after a quiz result was shared with the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Result shared with partner'**
+  String get quiz_shareDone;
+
+  /// Message shown when sharing a quiz result failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to share: {error}'**
+  String quiz_shareFailed(String error);
+
+  /// Message shown after sharing of a quiz result was stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Result is private again'**
+  String get quiz_sharePrivateAgain;
+
+  /// Message shown when stopping sharing of a quiz result failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not stop sharing. Try again.'**
+  String get quiz_shareStopFailed;
+
+  /// Title of the confirmation before sharing a quiz result. "named" when the partner has a name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, named{Share with {name}?} other{Share with your partner?}}'**
+  String quiz_shareConfirmTitle(String who, String name);
+
+  /// Body of the confirmation before sharing a quiz result with the partner: what they will and will not see (privacy line, keep exactly). Kind is conflict, communication or other.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, conflict{They will see your five tendency scores and summary. They will not see your individual answers or previous results. You can stop sharing at any time.} communication{They will see your four tendency scores and summary. They will not see your individual answers or previous results. You can stop sharing at any time.} other{They will see your current quiz result and summary. They will not see your individual answers or previous results. You can stop sharing at any time.}}'**
+  String quiz_shareConfirmBody(String kind);
+
+  /// Button that confirms sharing a quiz result.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, share it'**
+  String get quiz_shareConfirmYes;
+
+  /// Label shown when a quiz result is already shared with the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with partner'**
+  String get quiz_shareSharedLabel;
+
+  /// Button that stops sharing a quiz result.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get quiz_shareStop;
+
+  /// Button that shares a quiz result with the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with partner'**
+  String get quiz_shareButton;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,8 +1,10 @@
 // Journal onboarding Spec 3: a saved attachment result (psych_profiles
 // keeps its type and two scores) rebuilt for its existing result screen,
 // the same words and spectrum the quiz showed when it was taken.
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
 import 'package:attune/features/quiz/domain/services/attachment_scoring_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 void main() {
   test('rebuilds the words and spectrum from the type and scores', () {
@@ -13,14 +15,10 @@ void main() {
     );
     expect(r.resultType, 'anxious');
     expect(r.displayName, 'Anxious');
-    expect(
-      r.poeticDescription,
-      AttachmentScoringService.getPoeticDescriptionFromType('anxious'),
-    );
-    expect(
-      r.practiceBullets,
-      AttachmentScoringService.getPracticeBulletsFromType('anxious'),
-    );
+    // The words come from attachment_copy.dart, by type, in the person's language.
+    expect(attachmentPoeticDescription(AppLocalizationsEn(), 'anxious'), isNotEmpty);
+    expect(attachmentPracticeBullets(AppLocalizationsEn(), 'anxious'), hasLength(3));
+    expect(attachmentDisplayName(AppLocalizationsEn(), 'anxious'), 'Anxious');
     expect(
       r.securePercentage +
           r.anxiousPercentage +

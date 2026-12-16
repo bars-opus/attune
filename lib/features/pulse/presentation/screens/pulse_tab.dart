@@ -67,17 +67,17 @@ class _PulseTabState extends ConsumerState<PulseTab>
   /// moves them.
   bool _picked = false;
 
-  static const _items = {
-    ChatDetailsTab.settings: AppTabItem(
-      label: 'Settings',
+  AppTabItem _item(AppLocalizations loc, ChatDetailsTab tab) => switch (tab) {
+    ChatDetailsTab.settings => AppTabItem(
+      label: loc.pulse_tabSettings,
       icon: Icons.settings_outlined,
     ),
-    ChatDetailsTab.pulse: AppTabItem(
-      label: 'Pulse',
+    ChatDetailsTab.pulse => AppTabItem(
+      label: loc.pulse_tabPulse,
       icon: Icons.monitor_heart_outlined,
     ),
-    ChatDetailsTab.insights: AppTabItem(
-      label: 'Insights',
+    ChatDetailsTab.insights => AppTabItem(
+      label: loc.pulse_tabInsights,
       icon: Icons.lightbulb_outline,
     ),
   };
@@ -116,6 +116,7 @@ class _PulseTabState extends ConsumerState<PulseTab>
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final conversationAsync = ref.watch(primaryConversationProvider);
     // Insights keep the flag they've always had (never switched on for
     // everyone).
@@ -131,13 +132,13 @@ class _PulseTabState extends ConsumerState<PulseTab>
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Chat details'),
+        title: Text(loc.pulse_chatDetails),
         backgroundColor: Colors.transparent,
         centerTitle: true,
         actions: [
           CircleIconButton(
             icon: Icons.notes_rounded,
-            tooltip: 'Docs',
+            tooltip: loc.pulse_docsTooltip,
             onPressed: () {},
           ),
         ],
@@ -174,7 +175,7 @@ class _PulseTabState extends ConsumerState<PulseTab>
                       // the scrollable default's left-aligned, content-sized
                       // tabs.
                       SimpleTabs(
-                        tabs: [for (final tab in _shown) _items[tab]!],
+                        tabs: [for (final tab in _shown) _item(loc, tab)],
                         controller: _tabController!,
                         scrollable: false,
                       ),
@@ -261,13 +262,17 @@ class _ChatSettingsRowsTab extends StatelessWidget {
           child: conversationAsync.when(
             loading: () => const ChatSettingsStaticRows(conversation: null),
             error:
-                (_, _) => const Center(
-                  child: Text('Chat settings are unavailable right now.'),
+                (_, _) => Center(
+                  child: Text(
+                    AppLocalizations.of(context)!.pulse_chatSettingsUnavailable,
+                  ),
                 ),
             data: (conversation) {
               if (conversation == null) {
-                return const Center(
-                  child: Text('Chat settings are unavailable right now.'),
+                return Center(
+                  child: Text(
+                    AppLocalizations.of(context)!.pulse_chatSettingsUnavailable,
+                  ),
                 );
               }
               return ChatSettingsStaticRows(conversation: conversation);

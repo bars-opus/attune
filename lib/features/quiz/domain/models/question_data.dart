@@ -1,5 +1,7 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 class QuestionData {
-  final String text;
+  final String Function(AppLocalizations loc) textFor;
   final int globalIndex;
   final String dimension; // 'A' for anxiety, 'V' for avoidance
   final bool isReverseScored;
@@ -15,7 +17,7 @@ class QuestionData {
   final String? description;
 
   QuestionData({
-    required this.text,
+    required this.textFor,
     required this.globalIndex,
     required this.dimension,
     this.isReverseScored = false,

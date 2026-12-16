@@ -1,5 +1,6 @@
 // lib/features/quiz/presentation/screens/attachment_quiz_screen.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
 import 'package:attune/features/quiz/data/attachment_questions.dart';
 import 'package:attune/features/quiz/data/local/quiz_progress_store.dart';
@@ -99,17 +100,22 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
       barrierDismissible: false,
       builder:
           (context) => AlertDialog(
-            title: const Text('Continue where you left off?'),
+            title: Text(AppLocalizations.of(context)!.quiz_resumeTitle),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'You completed ${saved.answeredCount} of ${saved.totalQuestions} questions.',
+                  AppLocalizations.of(context)!.quiz_resumeAnswered(
+                    saved.answeredCount,
+                    saved.totalQuestions,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Last saved: ${_formatDate(saved.lastUpdated)}',
+                  AppLocalizations.of(context)!.quiz_resumeLastSaved(
+                    _formatDate(AppLocalizations.of(context)!, saved.lastUpdated),
+                  ),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
@@ -120,7 +126,7 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
                   Navigator.pop(context);
                   _startFresh();
                 },
-                child: const Text('Start over'),
+                child: Text(AppLocalizations.of(context)!.quiz_startOver),
               ),
               TextButton(
                 onPressed: () {
@@ -130,7 +136,7 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.primary,
                 ),
-                child: const Text('Continue'),
+                child: Text(AppLocalizations.of(context)!.commonContinue),
               ),
             ],
           ),
@@ -219,9 +225,9 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
     final exit = await ConfirmationDialog.show(
       context: context,
       type: ConfirmationType.info,
-      title: 'Exit quiz?',
-      message: 'Your progress will be saved. You can continue later.',
-      confirmText: 'Exit',
+      title: AppLocalizations.of(context)!.quiz_exitTitle,
+      message: AppLocalizations.of(context)!.quiz_exitBody,
+      confirmText: AppLocalizations.of(context)!.quiz_exitConfirm,
     );
     if (!exit || !mounted) return;
     _saveProgress();
@@ -232,8 +238,8 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
     final totalQuestions = _screens.length * _questionsPerScreen;
     if (_answers.length != totalQuestions) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please answer all questions before submitting.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.quiz_answerAll),
         ),
       );
       return;
@@ -259,13 +265,13 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
     );
   }
 
-  String _formatDate(DateTime date) {
+  String _formatDate(AppLocalizations loc, DateTime date) {
     final now = DateTime.now();
     final diff = now.difference(date);
-    if (diff.inDays > 0) return '${diff.inDays} days ago';
-    if (diff.inHours > 0) return '${diff.inHours} hours ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes} minutes ago';
-    return 'just now';
+    if (diff.inDays > 0) return loc.quiz_savedDaysAgo(diff.inDays);
+    if (diff.inHours > 0) return loc.quiz_savedHoursAgo(diff.inHours);
+    if (diff.inMinutes > 0) return loc.quiz_savedMinutesAgo(diff.inMinutes);
+    return loc.quiz_savedJustNow;
   }
 
   @override
@@ -290,7 +296,7 @@ class _AttachmentQuizScreenState extends ConsumerState<AttachmentQuizScreen>
       itemBuilder: (context, index) {
         final questions = _screens[index];
         return QuestionScreen(
-          title: 'Attachment style',
+          title: AppLocalizations.of(context)!.quiz_attachmentStyleTitle,
           screenIndex: index,
           totalScreens: _screens.length,
           questions: questions,

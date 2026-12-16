@@ -105,7 +105,7 @@ class _RadarChartState extends State<RadarChart> with SingleTickerProviderStateM
             ),
             Gap(Spacing.xs.w),
             Text(
-              _getShortLabel(label),
+              _getShortLabel(AppLocalizations.of(context)!, label),
               style: textTheme.labelSmall,
             ),
             Gap(Spacing.xs.w),
@@ -122,35 +122,37 @@ class _RadarChartState extends State<RadarChart> with SingleTickerProviderStateM
   }
 
   void _showTooltip(String label, int score) {
+    final loc = AppLocalizations.of(context)!;
+    final dimension = pulseDimensionByLabel(label);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(label),
+        title: Text(dimension?.labelFor(loc) ?? label),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Score: $score/100', style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(loc.pulse_scoreOutOf(score), style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text(pulseDimensionByLabel(label)?.description ?? ''),
+            Text(dimension?.descriptionFor(loc) ?? ''),
             if (pulseDimensionByLabel(label) case final d?) ...[
               const SizedBox(height: 8),
-              Text(sharedWeightLine(d)),
+              Text(sharedWeightLine(loc, d)),
             ],
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
+            child: Text(loc.pulse_close),
           ),
         ],
       ),
     );
   }
 
-  String _getShortLabel(String label) =>
-      pulseDimensionByLabel(label)?.shortLabel ?? label;
+  String _getShortLabel(AppLocalizations loc, String label) =>
+      pulseDimensionByLabel(label)?.shortLabelFor(loc) ?? label;
 }
 
 class _RadarPainter extends CustomPainter {

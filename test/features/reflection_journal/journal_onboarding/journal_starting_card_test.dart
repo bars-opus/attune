@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_journal.dart';
 import 'support/onboarding_journal_app.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 const _cardTitle = "Where you're starting";
 const _notEnough = 'Not enough entries yet';
@@ -81,7 +82,7 @@ Map<String, QuizCompletionStatus> _statuses({
       loving || lovingResult != null
           ? QuizCompletionStatus(
             completed: true,
-            displayName: (lovingResult ?? _loving).summary,
+            displayName: (lovingResult ?? _loving).summaryFor(AppLocalizationsEn()),
             loveLanguageResult: lovingResult ?? _loving,
           )
           : QuizCompletionStatus(completed: false),

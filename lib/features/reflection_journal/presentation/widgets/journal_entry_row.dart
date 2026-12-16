@@ -1,4 +1,5 @@
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/notes/note_date_sections.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
@@ -28,33 +29,35 @@ class JournalEntryRow extends ConsumerWidget {
   /// How long Undo is offered before the entry is gone for good.
   static const undoWindow = Duration(seconds: 6);
 
-  String get _pinLabel => entry.pinned ? 'Unpin' : 'Pin';
+  String _pinLabel(AppLocalizations loc) =>
+      entry.pinned ? loc.reflectionJournal_unpin : loc.reflectionJournal_pin;
 
   Future<void> _togglePin(BuildContext context, WidgetRef ref) async {
     final host = Navigator.of(context).context;
     try {
       await ref.read(journalListProvider.notifier).togglePin(entry);
     } catch (_) {
-      host.showErrorSnackbar("Couldn't do that. Please try again.");
+      host.showErrorSnackbar(AppLocalizations.of(host)!.reflectionJournal_actionFailed);
     }
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final list = ref.read(journalListProvider.notifier);
     final host = Navigator.of(context).context;
+    final loc = AppLocalizations.of(host)!;
     try {
       await list.delete(entry);
     } catch (_) {
-      host.showErrorSnackbar("Couldn't delete that. Please try again.");
+      host.showErrorSnackbar(loc.reflectionJournal_deleteRowFailed);
       return;
     }
     var undone = false;
-    host.showInfoSnackbar('Entry deleted', actionLabel: 'Undo', onAction: () async {
+    host.showInfoSnackbar(loc.reflectionJournal_entryDeleted, actionLabel: loc.reflectionJournal_undo, onAction: () async {
       undone = true;
       try {
         await list.restore(entry.id);
       } catch (_) {
-        host.showErrorSnackbar("Couldn't bring it back.");
+        host.showErrorSnackbar(loc.reflectionJournal_restoreFailed);
       }
     });
     // After the Undo window it goes for good; if the app closes first, the
@@ -72,12 +75,12 @@ class JournalEntryRow extends ConsumerWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             leading: Icon(entry.pinned ? Icons.push_pin_outlined : Icons.push_pin_rounded),
-            title: Text(_pinLabel),
+            title: Text(_pinLabel(AppLocalizations.of(c)!)),
             onTap: () => Navigator.pop(c, _RowAction.pin),
           ),
           ListTile(
             leading: Icon(Icons.delete_outline_rounded, color: Theme.of(c).colorScheme.error),
-            title: const Text('Delete'),
+            title: Text(AppLocalizations.of(c)!.reflectionJournal_delete),
             onTap: () => Navigator.pop(c, _RowAction.delete),
           ),
         ]),
@@ -94,6 +97,7 @@ class JournalEntryRow extends ConsumerWidget {
 
   Widget _swipeBackground(BuildContext context, {required bool delete}) {
     final scheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     final fg = delete ? scheme.onErrorContainer : scheme.onPrimaryContainer;
     return Container(
       padding: Spacing.horizontalMd,
@@ -102,13 +106,14 @@ class JournalEntryRow extends ConsumerWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(delete ? Icons.delete_outline_rounded : (entry.pinned ? Icons.push_pin_outlined : Icons.push_pin_rounded), color: fg),
         const Gap(Spacing.xs),
-        Text(delete ? 'Delete' : _pinLabel, style: TextStyle(color: fg)),
+        Text(delete ? loc.reflectionJournal_delete : _pinLabel(loc), style: TextStyle(color: fg)),
       ]),
     );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     return Dismissible(
       key: ValueKey('journal-${entry.id}'),
       background: _swipeBackground(context, delete: true),
@@ -123,8 +128,8 @@ class JournalEntryRow extends ConsumerWidget {
       },
       child: Semantics(
         customSemanticsActions: {
-          CustomSemanticsAction(label: _pinLabel): () => _togglePin(context, ref),
-          const CustomSemanticsAction(label: 'Delete'): () => _delete(context, ref),
+          CustomSemanticsAction(label: _pinLabel(loc)): () => _togglePin(context, ref),
+          CustomSemanticsAction(label: loc.reflectionJournal_delete): () => _delete(context, ref),
         },
         child: GestureDetector(
           onLongPress: () => _menu(context, ref),
@@ -134,17 +139,17 @@ class JournalEntryRow extends ConsumerWidget {
             iconSize: 0,
             padding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.xs),
             // Title on top, one date underneath — as a note's row.
-            title: entry.displayTitle,
+            title: entry.displayTitle(loc),
             // Writing still on this phone (journal_offline_search).
             subtitle: ref.watch(journalPendingEntriesProvider.select((p) => p.contains(entry.id)))
-                ? MyDateFormat.join([noteRowDate(entry.createdAt, now), 'Not saved yet'])
+                ? MyDateFormat.join([noteRowDate(entry.createdAt, now), loc.reflectionJournal_notSavedYet])
                 : noteRowDate(entry.createdAt, now),
             titleMaxLines: 1,
             subTitleMaxLines: 1,
             showDivider: !last,
             disableTrailing: !entry.hasPhoto,
             trailing: entry.hasPhoto
-                ? Semantics(label: 'Has a photo', child: Icon(Icons.photo_outlined, size: 18, color: Theme.of(context).colorScheme.outline))
+                ? Semantics(label: loc.reflectionJournal_hasPhoto, child: Icon(Icons.photo_outlined, size: 18, color: Theme.of(context).colorScheme.outline))
                 : null,
             onTap: onTap,
           ),

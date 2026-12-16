@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Pumps the quiz step with a given answer list and reports whether Next is
 /// tappable and whether the taps landed.
@@ -19,7 +20,7 @@ Future<({bool nextEnabled, List<int> changes})> _pumpStep(
 
   await tester.pumpWidget(
     ProviderScope(
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
@@ -82,7 +83,7 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -121,7 +122,7 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -169,7 +170,7 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -217,7 +218,7 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: ScreenUtilInit(
               designSize: const Size(390, 844),
               builder:
@@ -346,7 +347,7 @@ class _AdvancingDeckHarnessState extends State<_AdvancingDeckHarness> {
   @override
   Widget build(BuildContext context) {
     return ProviderScope(
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:

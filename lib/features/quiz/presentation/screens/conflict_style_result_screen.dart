@@ -44,15 +44,16 @@ class _ConflictStyleResultScreenState
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final primaryDisplay = widget.result.getPrimaryDisplay();
-    final secondaryDisplay = widget.result.getSecondaryDisplay();
-    final summary = widget.result.getSummary();
-    final description = widget.result.getDescription();
+    final loc = AppLocalizations.of(context)!;
+    final primaryDisplay = widget.result.getPrimaryDisplay(loc);
+    final secondaryDisplay = widget.result.getSecondaryDisplay(loc);
+    final summary = widget.result.getSummary(loc);
+    final description = widget.result.getDescription(loc);
     final sortedData = widget.result.spectrumData;
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Your conflict snapshot'),
+        title: Text(loc.quiz_conflictSnapshotTitle),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -87,8 +88,8 @@ class _ConflictStyleResultScreenState
                             children: [
                               Text(
                                 widget.result.isTied
-                                    ? 'Top tendency'
-                                    : 'Primary',
+                                    ? loc.quiz_resultTopTendency
+                                    : loc.quiz_resultPrimary,
                                 style: textTheme.labelSmall?.copyWith(
                                   color: colorScheme.onSurface.withValues(
                                     alpha: 0.6,
@@ -110,8 +111,8 @@ class _ConflictStyleResultScreenState
                             children: [
                               Text(
                                 widget.result.isTied
-                                    ? 'Also tied'
-                                    : 'Secondary',
+                                    ? loc.quiz_resultAlsoTied
+                                    : loc.quiz_resultSecondary,
                                 style: textTheme.labelSmall?.copyWith(
                                   color: colorScheme.onSurface.withValues(
                                     alpha: 0.6,
@@ -141,7 +142,7 @@ class _ConflictStyleResultScreenState
                 Gap(Spacing.xl.h),
                 // Spectrum bars
                 Text(
-                  'Your spectrum',
+                  loc.quiz_yourSpectrum,
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -152,7 +153,7 @@ class _ConflictStyleResultScreenState
                   return Padding(
                     padding: EdgeInsets.only(bottom: Spacing.sm.h),
                     child: SpectrumBar(
-                      label: item['label'],
+                      label: ConflictStyleResult.displayNameOf(loc, item['key'] as String),
                       percentage: item['value'],
                       color:
                           isPrimary
@@ -165,7 +166,7 @@ class _ConflictStyleResultScreenState
                 Gap(Spacing.xl.h),
                 // Description
                 Text(
-                  'What this means',
+                  loc.quiz_whatThisMeans,
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -183,7 +184,7 @@ class _ConflictStyleResultScreenState
  iconColor: colorScheme.primary,
  textTheme: textTheme,
  child: Text(
-                          'This reflects how you answered today. Conflict responses can change with context, power, safety, culture, and relationship dynamics.',
+                          loc.quiz_conflictLimitation,
                           style: textTheme.bodySmall,
                         ),
 ),
@@ -195,7 +196,7 @@ class _ConflictStyleResultScreenState
                   children: [
                     Expanded(
                       child: AppButton(
-                        label: 'Retake quiz',
+                        label: loc.quiz_retake,
                         onPressed:
                             () => context.pushReplacementNamed(
                               'conflictStyleQuiz',
@@ -208,7 +209,7 @@ class _ConflictStyleResultScreenState
                     Gap(Spacing.md.w),
                     Expanded(
                       child: AppButton(
-                        label: 'Back to profile',
+                        label: loc.quiz_backToProfile,
                         onPressed:
                             () => Navigator.popUntil(
                               context,

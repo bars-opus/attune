@@ -3,6 +3,7 @@
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/healing/data/models/healing_journey.dart';
+import 'package:attune/features/healing/domain/services/readiness_scoring_service.dart';
 import 'package:attune/features/healing/presentation/providers/healing_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,49 +22,51 @@ class _HealingReadinessScreenState
   final Map<String, dynamic> _answers = {};
   bool _isSubmitting = false;
   Map<String, dynamic>? _result;
-  static const List<String> _scaleLabels = [
-    'Not at all',
-    'A little',
-    'Somewhat',
-    'Mostly',
-    'Completely',
+  static String _scaleLabel(AppLocalizations loc, int index) {
+    switch (index) {
+      case 0:
+        return loc.healing_scaleNotAtAll;
+      case 1:
+        return loc.healing_scaleALittle;
+      case 2:
+        return loc.healing_scaleSomewhat;
+      case 3:
+        return loc.healing_scaleMostly;
+      default:
+        return loc.healing_scaleCompletely;
+    }
+  }
+
+  static const List<String> _questionKeys = [
+    'q1',
+    'q2',
+    'q3',
+    'q4',
+    'q5',
+    'q6',
+    'q7',
   ];
 
-  final List<Map<String, dynamic>> _questions = [
-    {'key': 'q1', 'text': 'I have made space to reflect on the relationship.'},
-    {
-      'key': 'q2',
-      'text':
-          'I can describe my own part in the relationship dynamic without taking all the blame.',
-    },
-    {
-      'key': 'q3',
-      'text':
-          'I can name qualities and boundaries that matter to me in a future relationship.',
-    },
-    {
-      'key': 'q4',
-      'text':
-          'Interest in meeting someone new feels like a choice, not only an escape from this ending.',
-    },
-    {
-      'key': 'q5',
-      'text':
-          'Thoughts about the ending feel manageable enough for everyday life.',
-    },
-    {
-      'key': 'q6',
-      'text':
-          'I feel curious, rather than pressured, about meeting someone new.',
-    },
-    {
-      'key': 'q7',
-      'text': 'I can spend time on my own without it deciding my worth.',
-    },
-  ];
+  static String _questionText(AppLocalizations loc, String key) {
+    switch (key) {
+      case 'q1':
+        return loc.healing_readinessQ1;
+      case 'q2':
+        return loc.healing_readinessQ2;
+      case 'q3':
+        return loc.healing_readinessQ3;
+      case 'q4':
+        return loc.healing_readinessQ4;
+      case 'q5':
+        return loc.healing_readinessQ5;
+      case 'q6':
+        return loc.healing_readinessQ6;
+      default:
+        return loc.healing_readinessQ7;
+    }
+  }
 
-  bool get _allAnswered =>
-      _questions.every((q) => _answers.containsKey(q['key']));
+  bool get _allAnswered => _questionKeys.every(_answers.containsKey);
 
   Future<void> _submitReadiness() async {
     if (!_allAnswered || _isSubmitting) return;
@@ -87,7 +90,11 @@ class _HealingReadinessScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to submit: $e')));
+        ).showSnackBar(SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.healing_submitFailed('$e'),
+            ),
+          ),);
       }
     }
   }
@@ -113,7 +120,7 @@ class _HealingReadinessScreenState
             children: List.generate(5, (index) {
               final value = index + 1;
               final isSelected = currentValue == value;
-              final label = _scaleLabels[index];
+              final label = _scaleLabel(AppLocalizations.of(context)!, index);
               return GestureDetector(
                 onTap: () {
                   setState(() {
@@ -172,6 +179,7 @@ class _HealingReadinessScreenState
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     if (_result != null) {
       return _buildResultScreen(colorScheme, textTheme);
@@ -179,7 +187,7 @@ class _HealingReadinessScreenState
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Readiness check-in'),
+        title: Text(loc.healing_stageTitleReadiness),
         centerTitle: true,
       ),
       body: Padding(
@@ -188,7 +196,7 @@ class _HealingReadinessScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Stage 5 of 5',
+              loc.healing_stageOfFive(5),
               style: textTheme.labelSmall?.copyWith(
                 color: colorScheme.primary,
                 fontWeight: FontWeight.w600,
@@ -196,14 +204,14 @@ class _HealingReadinessScreenState
             ),
             Gap(Spacing.md.h),
             Text(
-              'Check in with yourself',
+              loc.healing_readinessHeading,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             Gap(Spacing.sm.h),
             Text(
-              'This check-in reflects your answers today. It cannot determine whether you are healed or ready.',
+              loc.healing_readinessDisclaimer,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -214,10 +222,10 @@ class _HealingReadinessScreenState
               child: SingleChildScrollView(
                 child: Column(
                   children:
-                      _questions.map((q) {
+                      _questionKeys.map((key) {
                         return Padding(
                           padding: EdgeInsets.only(bottom: Spacing.md.h),
-                          child: _buildScaleRow(q['key'], q['text']),
+                          child: _buildScaleRow(key, _questionText(loc, key)),
                         );
                       }).toList(),
                 ),
@@ -230,7 +238,7 @@ class _HealingReadinessScreenState
               children: [
                 Expanded(
                   child: AppButton(
-                    label: 'Complete without score',
+                    label: loc.healing_readinessCompleteWithoutScore,
                     onPressed:
                         _isSubmitting
                             ? null
@@ -248,7 +256,9 @@ class _HealingReadinessScreenState
                                 if (!context.mounted) return;
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: Text('Failed to complete: $e'),
+                                    content: Text(
+                                      loc.healing_completeFailed('$e'),
+                                    ),
                                   ),
                                 );
                               } finally {
@@ -265,7 +275,7 @@ class _HealingReadinessScreenState
                 Gap(Spacing.md.w),
                 Expanded(
                   child: AppButton(
-                    label: 'Submit',
+                    label: loc.healing_readinessSubmit,
                     onPressed:
                         _allAnswered && !_isSubmitting
                             ? _submitReadiness
@@ -285,10 +295,14 @@ class _HealingReadinessScreenState
   Widget _buildResultScreen(ColorScheme colorScheme, TextTheme textTheme) {
     final score = _result?['score'] as int? ?? 0;
     final isEligible = _result?['is_eligible'] as bool? ?? false;
-    final message = _result?['message'] as String? ?? '';
+    final loc = AppLocalizations.of(context)!;
+    final message = ReadinessScoringService.getResultMessage(loc, score);
 
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Check-in complete'), centerTitle: true),
+      appBar: CircleAppBar(
+        title: Text(loc.healing_readinessDoneTitle),
+        centerTitle: true,
+      ),
       body: Padding(
         padding: EdgeInsets.all(Spacing.lg.w),
         child: Column(
@@ -325,7 +339,7 @@ class _HealingReadinessScreenState
                       ),
                     ),
                     Text(
-                      'Check-in score',
+                      loc.healing_readinessScoreLabel,
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
@@ -342,7 +356,9 @@ class _HealingReadinessScreenState
             ),
             Gap(Spacing.sm.h),
             Text(
-              'Scoring version: healing_readiness_v1_1',
+              loc.healing_readinessScoringVersion(
+                ReadinessScoringService.scoringVersion,
+              ),
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.5),
                 fontStyle: FontStyle.italic,
@@ -350,7 +366,7 @@ class _HealingReadinessScreenState
             ),
             Gap(Spacing.xl.h),
             Text(
-              'This is a self-reflection indicator, not a clinical assessment.',
+              loc.healing_readinessNotClinical,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -360,8 +376,8 @@ class _HealingReadinessScreenState
             AppButton(
               label:
                   isEligible
-                      ? 'Continue to journey completion →'
-                      : 'Back to journey',
+                      ? loc.healing_readinessToCompletion
+                      : loc.healing_readinessBack,
               onPressed:
                   () => Navigator.popUntil(context, (route) => route.isFirst),
               size: ButtonSize.medium,

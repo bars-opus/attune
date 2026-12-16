@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_journal.dart';
 import 'support/onboarding_journal_app.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 
 const _title = 'What would you like this journal for?';
 const _empty = 'Your journal is empty';
@@ -50,7 +51,7 @@ void main() {
     expect(find.text(_empty), findsOneWidget);
     expect(h.prefs.getString(_key), isNull);
     await _newEntryFromEmptyState(t);
-    expect(journalPrompts, contains(repo.entries.values.single.promptUsed));
+    expect(journalPromptsFor(AppLocalizationsEn()), contains(repo.entries.values.single.promptUsed));
   });
 
   testWidgets('first open with no entries asks what the journal is for', (
@@ -84,7 +85,7 @@ void main() {
 
     await _newEntryFromEmptyState(t);
     final prompt = repo.entries.values.single.promptUsed;
-    expect(JournalPurpose.workThrough.prompts, contains(prompt));
+    expect(JournalPurpose.workThrough.promptsFor(AppLocalizationsEn()), contains(prompt));
     expect(find.text(prompt!), findsOneWidget);
   });
 
@@ -97,7 +98,7 @@ void main() {
     await t.tap(find.byTooltip('New entry'));
     await t.pumpAndSettle();
     final fresh = repo.entries.values.where((e) => e.title != 'First').single;
-    expect(journalPrompts, contains(fresh.promptUsed));
+    expect(journalPromptsFor(AppLocalizationsEn()), contains(fresh.promptUsed));
   });
 
   testWidgets('Skip is kept; new entries use the usual bank', (t) async {
@@ -109,7 +110,7 @@ void main() {
     expect(find.text(_empty), findsOneWidget);
     expect(h.prefs.getString(_key), 'skipped');
     await _newEntryFromEmptyState(t);
-    expect(journalPrompts, contains(repo.entries.values.single.promptUsed));
+    expect(journalPromptsFor(AppLocalizationsEn()), contains(repo.entries.values.single.promptUsed));
   });
 
   testWidgets('asked once per account', (t) async {

@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:attune/core/widgets/feedback/confirmation_dialog.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -34,9 +35,9 @@ Future<bool> journalReadyToSignOut(
   return ConfirmationDialog.show(
     context: context,
     type: ConfirmationType.warning,
-    title: 'Journal writing not saved',
-    message: "Some journal writing isn't saved yet. If you sign out now it will be deleted from this phone.",
-    confirmText: 'Sign out anyway',
-    cancelText: 'Keep me signed in',
+    title: AppLocalizations.of(context)!.reflectionJournal_signOutTitle,
+    message: AppLocalizations.of(context)!.reflectionJournal_signOutBody,
+    confirmText: AppLocalizations.of(context)!.reflectionJournal_signOutConfirm,
+    cancelText: AppLocalizations.of(context)!.reflectionJournal_signOutCancel,
   );
 }

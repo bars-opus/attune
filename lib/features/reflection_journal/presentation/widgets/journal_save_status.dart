@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -66,6 +67,7 @@ class _JournalSaveStatusState extends ConsumerState<JournalSaveStatus> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final style = Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant);
+    final loc = AppLocalizations.of(context)!;
     final Widget child = switch (_shown) {
       _Shown.none => const SizedBox.shrink(key: ValueKey('none')),
       _Shown.pending => Row(
@@ -74,10 +76,10 @@ class _JournalSaveStatusState extends ConsumerState<JournalSaveStatus> {
           children: [
             Icon(Icons.cloud_off_outlined, size: 16, color: scheme.onSurfaceVariant),
             const SizedBox(width: Spacing.xs),
-            Flexible(child: Text('Not saved yet', style: style, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            Flexible(child: Text(loc.reflectionJournal_notSavedYet, style: style, maxLines: 1, overflow: TextOverflow.ellipsis)),
           ],
         ),
-      _Shown.saved => Text('Saved', key: const ValueKey('saved'), style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
+      _Shown.saved => Text(loc.reflectionJournal_saved, key: const ValueKey('saved'), style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
     };
     return Semantics(
       liveRegion: true,

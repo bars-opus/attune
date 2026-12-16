@@ -2,6 +2,7 @@
 // Healing functions answer 429 with a kind line; the screens show that line,
 // never the raw exception. Every other error reads as it did before.
 import 'package:attune/features/healing/services/healing_generation_service.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -16,7 +17,7 @@ void main() {
       },
     );
     expect(
-      healingGenerationErrorText(e),
+      healingGenerationErrorText(AppLocalizationsEn(), e),
       "That's a lot for today — more tomorrow.",
     );
   });
@@ -25,7 +26,7 @@ void main() {
     'a 429 without our code, or with no message, falls back to the kind line',
     () {
       expect(
-        healingGenerationErrorText(
+        healingGenerationErrorText(AppLocalizationsEn(), 
           const FunctionException(
             status: 429,
             details: {'code': 'RATE_LIMITED'},
@@ -34,7 +35,7 @@ void main() {
         "That's a lot for today — more tomorrow.",
       );
       expect(
-        healingGenerationErrorText(
+        healingGenerationErrorText(AppLocalizationsEn(), 
           const FunctionException(status: 429, details: 'Too Many Requests'),
         ),
         "That's a lot for today — more tomorrow.",
@@ -44,8 +45,8 @@ void main() {
 
   test('any other error reads as before', () {
     final e = Exception('boom');
-    expect(healingGenerationErrorText(e), 'Failed to generate: $e');
+    expect(healingGenerationErrorText(AppLocalizationsEn(), e), 'Failed to generate: $e');
     const f = FunctionException(status: 500, details: {'error': 'x'});
-    expect(healingGenerationErrorText(f), 'Failed to generate: $f');
+    expect(healingGenerationErrorText(AppLocalizationsEn(), f), 'Failed to generate: $f');
   });
 }

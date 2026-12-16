@@ -1,6 +1,7 @@
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/providers/shared_prefs_provider.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
@@ -89,7 +90,9 @@ class JournalPrivacyCard extends ConsumerWidget {
     final partner =
         linked ? ref.watch(quiz.partnerNameProvider).valueOrNull?.trim() : null;
     final ai = ref.watch(journalAiInsightsOnProvider).valueOrNull;
+    final loc = AppLocalizations.of(context)!;
     final body = journalPrivacyCopy(
+      loc,
       partnerFirstName:
           partner == null || partner.isEmpty
               ? null
@@ -103,7 +106,7 @@ class JournalPrivacyCard extends ConsumerWidget {
     // Not merged: "Got it" stays its own button for screen readers, so the
     // card is never put away by touching its words (review M3).
     return SemanticContainerWidget(
-      title: 'Your private space',
+      title: loc.reflectionJournal_privacyTitle,
       content: '',
       icon: Icons.lock_outline_rounded,
       backgroundColor: theme.colorScheme.info.withValues(alpha: 0.1),
@@ -117,7 +120,7 @@ class JournalPrivacyCard extends ConsumerWidget {
           Text(body, style: words),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: TextButton(onPressed: onGotIt, child: const Text('Got it')),
+            child: TextButton(onPressed: onGotIt, child: Text(loc.reflectionJournal_gotIt)),
           ),
         ],
       ),
@@ -130,22 +133,25 @@ class JournalPrivacyCard extends ConsumerWidget {
 /// before linking: product rule); "never shared" only when AI is known to
 /// be off; otherwise nothing ([aiFlag] null, or on before linking: entries
 /// may still be read, so no promise either way).
-String journalPrivacyCopy({
+String journalPrivacyCopy(
+  AppLocalizations loc, {
   required String? partnerFirstName,
   required bool linked,
   required bool? aiFlag,
 }) {
-  final who = partnerFirstName ?? 'Your partner';
   final parts = <String>[
-    'Write here like a diary.',
+    loc.reflectionJournal_privacyDiary,
     if (linked)
-      "Only you can read your entries. $who can't see them."
+      loc.reflectionJournal_privacyOnlyYouPartner(
+        partnerFirstName == null ? 'unnamed' : 'named',
+        partnerFirstName ?? '',
+      )
     else
-      'Only you can read your entries.',
+      loc.reflectionJournal_privacyOnlyYou,
     if (aiFlag == true && linked)
-      'AI reads them only to show you your own patterns.'
+      loc.reflectionJournal_privacyAi
     else if (aiFlag == false)
-      'Nothing here is ever shared with anyone.',
+      loc.reflectionJournal_privacyNothingShared,
   ];
   return parts.join(' ');
 }

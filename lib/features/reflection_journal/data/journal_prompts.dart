@@ -1,47 +1,50 @@
 import 'dart:math';
 
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 /// Curated, hand-written prompt bank for the Reflection Journal's optional
 /// daily inspiration banner. Rules (per design spec §4): concrete and
 /// moment-anchored, never abstract; open-ended, never yes/no; never
 /// therapy-coded.
-const List<String> journalPrompts = [
-  "What's one thing that surprised you today?",
-  "What moment today do you want to remember?",
-  "What's taking up the most space in your mind right now?",
-  "What did you notice about how you reacted to something today?",
-  "What's something you didn't say out loud today, but wish you had?",
-  "What made today feel different from yesterday?",
-  "What's a conversation that's still sitting with you?",
-  "What's something small that went well today?",
-  "What are you carrying into tomorrow?",
-  "What did you learn about yourself this week?",
-  "What's something you noticed but didn't act on?",
-  "What's a feeling you had today that you haven't named yet?",
-  "What's something you're avoiding thinking about?",
-  "What's one thing you'd tell yourself from this morning?",
-  "What's changed in how you see things lately?",
-  "What's something you did today that felt like you?",
-  "What's a moment today when you felt most like yourself?",
-  "What's something you're still figuring out?",
-  "What's a pattern you've noticed in yourself this month?",
-  "What's something you wish someone had asked you today?",
-  "What's a decision you made today, and how did it feel?",
-  "What's something you're proud of that no one else noticed?",
-  "What's weighing on you that you haven't written down yet?",
-  "What's a memory that came up unexpectedly today?",
-  "What's something you needed today that you didn't get?",
-  "What's a boundary you held, or wish you had?",
-  "What's something you're curious about in yourself right now?",
-  "What's a moment today you'd like to understand better?",
-  "What's something that felt harder than it should have today?",
-  "What's a small thing that brought you comfort today?",
-  "What's something you're ready to let go of?",
-  "What's a question you keep circling back to?",
-];
+List<String> journalPromptsFor(AppLocalizations loc) => [
+    loc.reflectionJournal_prompt1,
+    loc.reflectionJournal_prompt2,
+    loc.reflectionJournal_prompt3,
+    loc.reflectionJournal_prompt4,
+    loc.reflectionJournal_prompt5,
+    loc.reflectionJournal_prompt6,
+    loc.reflectionJournal_prompt7,
+    loc.reflectionJournal_prompt8,
+    loc.reflectionJournal_prompt9,
+    loc.reflectionJournal_prompt10,
+    loc.reflectionJournal_prompt11,
+    loc.reflectionJournal_prompt12,
+    loc.reflectionJournal_prompt13,
+    loc.reflectionJournal_prompt14,
+    loc.reflectionJournal_prompt15,
+    loc.reflectionJournal_prompt16,
+    loc.reflectionJournal_prompt17,
+    loc.reflectionJournal_prompt18,
+    loc.reflectionJournal_prompt19,
+    loc.reflectionJournal_prompt20,
+    loc.reflectionJournal_prompt21,
+    loc.reflectionJournal_prompt22,
+    loc.reflectionJournal_prompt23,
+    loc.reflectionJournal_prompt24,
+    loc.reflectionJournal_prompt25,
+    loc.reflectionJournal_prompt26,
+    loc.reflectionJournal_prompt27,
+    loc.reflectionJournal_prompt28,
+    loc.reflectionJournal_prompt29,
+    loc.reflectionJournal_prompt30,
+    loc.reflectionJournal_prompt31,
+    loc.reflectionJournal_prompt32,
+  ];
 
 /// [seed] makes the pick deterministic for tests; omit it in production
 /// callers to get a real random pick each time.
-String randomJournalPrompt({int? seed}) {
+String randomJournalPrompt(AppLocalizations loc, {int? seed}) {
   final random = seed == null ? Random() : Random(seed);
-  return journalPrompts[random.nextInt(journalPrompts.length)];
+  final prompts = journalPromptsFor(loc);
+  return prompts[random.nextInt(prompts.length)];
 }

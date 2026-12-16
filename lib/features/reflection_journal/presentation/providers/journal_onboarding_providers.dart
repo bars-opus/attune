@@ -1,6 +1,7 @@
 // Journal onboarding Spec 3 (plan 2026-12-03-journal-onboarding): the
 // personal journal's first run. Everything here is gated on the
 // `journal_onboarding` flag; off, the journal is today's exactly.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:math';
 
 import 'package:attune/core/flags/journal_onboarding_flag.dart';
@@ -117,7 +118,11 @@ final journalFirstRunProvider = Provider<bool?>((ref) {
 /// The prompt a new entry starts with: one that fits the first-run answer
 /// while the journal has no entries yet (the first entry), else today's
 /// random prompt.
-String newJournalEntryPrompt(WidgetRef ref, {Random? random}) {
+String newJournalEntryPrompt(
+  WidgetRef ref,
+  AppLocalizations loc, {
+  Random? random,
+}) {
   if (ref.read(journalOnboardingOnProvider)) {
     final purpose = ref.read(journalPurposeProvider)?.purpose;
     final page = ref.read(journalListProvider).valueOrNull;
@@ -125,10 +130,10 @@ String newJournalEntryPrompt(WidgetRef ref, {Random? random}) {
         page != null &&
         page.pinned.isEmpty &&
         page.entries.isEmpty) {
-      return journalPurposePrompt(purpose, random: random);
+      return journalPurposePrompt(loc, purpose, random: random);
     }
   }
-  return randomJournalPrompt();
+  return randomJournalPrompt(loc);
 }
 
 /// What the Patterns tab's "Where you're starting" card shows: the two

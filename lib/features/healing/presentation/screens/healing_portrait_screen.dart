@@ -160,7 +160,13 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(healingGenerationErrorText(e))));
+        ).showSnackBar(
+          SnackBar(
+            content: Text(
+              healingGenerationErrorText(AppLocalizations.of(context)!, e),
+            ),
+          ),
+        );
       }
     }
   }
@@ -191,7 +197,11 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to save: $e')));
+        ).showSnackBar(SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.healing_saveFailed('$e'),
+            ),
+          ),);
       }
     }
   }
@@ -219,6 +229,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     // Spec 1 W9e: the crisis check's card for this stage, this run.
     final supportOffered = ref.watch(
       healingSupportProvider.select((s) => s.offered.contains(_supportKey)),
@@ -226,7 +237,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Personal pattern portrait'),
+        title: Text(loc.healing_portraitTitle),
         centerTitle: true,
       ),
       body: Padding(
@@ -236,7 +247,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Stage 4 of 5',
+              loc.healing_stageOfFive(4),
               style: textTheme.labelSmall?.copyWith(
                 color: colorScheme.primary,
                 fontWeight: FontWeight.w600,
@@ -244,7 +255,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
             ),
             Gap(Spacing.md.h),
             Text(
-              'Your personal pattern portrait',
+              loc.healing_stageTitlePortrait,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -258,7 +269,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
                     const CircularProgressIndicator(),
                     Gap(Spacing.md.h),
                     Text(
-                      'Creating your portrait...',
+                      loc.healing_portraitCreating,
                       style: textTheme.bodyMedium,
                     ),
                   ],
@@ -289,7 +300,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'How you show up in relationships:',
+                      loc.healing_portraitHowYouShowUp,
                       style: textTheme.labelSmall?.copyWith(
                         color: colorScheme.primary,
                         fontWeight: FontWeight.w600,
@@ -302,7 +313,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
               ),
               Gap(Spacing.xl.h),
               Text(
-                _reflectionPrompt ?? 'What part of this feels familiar?',
+                _reflectionPrompt ?? loc.healing_portraitFamiliar,
                 style: textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -311,7 +322,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
               AppTextFormField(
                 controller: _reflectionController,
                 label: '',
-                hintText: 'Write your thoughts here...',
+                hintText: loc.healing_portraitHint,
                 maxLines: 3,
                 maxLength: 500,
               ),
@@ -327,13 +338,13 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
                     ),
                     Gap(Spacing.md.h),
                     Text(
-                      'No portrait available yet.',
+                      loc.healing_portraitNone,
                       style: textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
                     Gap(Spacing.sm.h),
                     Text(
-                      'Continue at your own pace.',
+                      loc.healing_portraitContinueOwnPace,
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
@@ -349,13 +360,13 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'Ready to see a grounded portrait of your relationship tendencies?',
+                      loc.healing_portraitReady,
                       style: textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
                     Gap(Spacing.md.h),
                     Text(
-                      'A warm synthesis of how you show up in relationships.',
+                      loc.healing_stageDescPortrait,
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
@@ -371,7 +382,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
 
             if (_isComplete && _portrait != null) ...[
               AppButton(
-                label: 'Save portrait →',
+                label: loc.healing_portraitSave,
                 onPressed: _isGenerating ? null : _saveAndComplete,
                 size: ButtonSize.medium,
                 isLoading: _isGenerating,
@@ -381,7 +392,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
                 children: [
                   Expanded(
                     child: AppButton(
-                      label: 'Skip',
+                      label: loc.healing_skip,
                       onPressed: _isGenerating ? null : _skipStage,
                       size: ButtonSize.medium,
                       customColor: colorScheme.surfaceContainerHighest,
@@ -391,7 +402,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
                   Gap(Spacing.md.w),
                   Expanded(
                     child: AppButton(
-                      label: 'Generate portrait',
+                      label: loc.healing_portraitGenerate,
                       onPressed: _isGenerating ? null : _generatePortrait,
                       size: ButtonSize.medium,
                       isLoading: _isGenerating,
@@ -401,7 +412,7 @@ class _HealingPortraitScreenState extends ConsumerState<HealingPortraitScreen> {
               ),
             ] else ...[
               AppButton(
-                label: 'Continue →',
+                label: loc.healing_continueArrow,
                 onPressed: () => Navigator.pop(context, true),
                 size: ButtonSize.medium,
               ),

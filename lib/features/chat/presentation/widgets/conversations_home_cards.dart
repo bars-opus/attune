@@ -101,7 +101,7 @@ class _ReflectionRow extends ConsumerWidget {
     // Spec 1 W9c (D8): the signed-in account's entries only.
     final latest = ref.watch(journalOwnEntriesProvider)?.firstOrNull;
     return InfoRowWidget(
-      title: journalRowTitle(latest),
+      title: journalRowTitle(AppLocalizations.of(context)!, latest),
       subtitle: MyDateFormat.join([
         'Reflection journal',
         if (latest != null) MyDateFormat.toDate(latest.updatedAt),

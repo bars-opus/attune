@@ -43,7 +43,7 @@ class _HealingSelfReportSheetState
     extends ConsumerState<HealingSelfReportSheet> {
   DateTime? _selectedDate;
   bool _submitting = false;
-  String? _errorText;
+  bool _hasError = false;
 
   Future<void> _submit() async {
     final date = _selectedDate;
@@ -51,7 +51,7 @@ class _HealingSelfReportSheetState
 
     setState(() {
       _submitting = true;
-      _errorText = null;
+      _hasError = false;
     });
 
     try {
@@ -68,7 +68,7 @@ class _HealingSelfReportSheetState
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _errorText = 'Could not start your healing journey. Please try again.';
+        _hasError = true;
         _submitting = false;
       });
     }
@@ -78,6 +78,7 @@ class _HealingSelfReportSheetState
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     return ListView(
       shrinkWrap: widget.embedded,
@@ -86,7 +87,7 @@ class _HealingSelfReportSheetState
       children: [
         Gap(Spacing.xxl.h),
         Text(
-          'Healing from a breakup?',
+          loc.healing_selfReportTitle,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
             color: colorScheme.onSurface,
@@ -95,7 +96,7 @@ class _HealingSelfReportSheetState
         ),
         Gap(Spacing.sm.h),
         Text(
-          'Start a private healing journey, even if it wasn\'t tracked in Attune.',
+          loc.healing_selfReportBody,
           style: textTheme.bodyMedium?.copyWith(
             color: colorScheme.onSurface.withValues(alpha: 0.7),
           ),
@@ -106,11 +107,11 @@ class _HealingSelfReportSheetState
           key: const Key('healingSelfReportDateRow'),
           subtitle:
               _selectedDate == null
-                  ? 'If you dont rememeber the exact date you can select any date in that month thats closer.'
-                  : 'Happened on:',
+                  ? loc.healing_selfReportDateHint
+                  : loc.healing_selfReportHappenedOn,
           title:
               _selectedDate == null
-                  ? 'When did this happen?'
+                  ? loc.healing_selfReportWhen
                   : DateFormat.yMMMd().format(_selectedDate!),
           icon: Icons.calendar_month,
           showDivider: false,
@@ -120,10 +121,10 @@ class _HealingSelfReportSheetState
           showAvatar: false,
           showTrailingArrow: false,
         ),
-        if (_errorText != null) ...[
+        if (_hasError) ...[
           Gap(Spacing.sm.h),
           Text(
-            _errorText!,
+            loc.healing_selfReportError,
             style: textTheme.bodySmall?.copyWith(color: colorScheme.error),
           ),
         ],
@@ -149,7 +150,7 @@ class _HealingSelfReportSheetState
             duration: const Duration(milliseconds: 800),
             curve: Curves.easeOutBack,
             child: AppButton(
-              label: 'Start healing journey',
+              label: loc.healing_selfReportStart,
               onPressed: _submit,
               elevation: 0,
               height: 40.h,

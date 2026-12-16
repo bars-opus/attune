@@ -4,6 +4,7 @@
 import 'dart:typed_data';
 
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// "Photo not added yet", with Retry and Discard. Stays until one of them.
@@ -44,11 +45,11 @@ class JournalHeldPhoto extends StatelessWidget {
             ),
           ),
           const SizedBox(width: Spacing.sm),
-          Expanded(child: Text('Photo not added yet', style: text.bodyMedium)),
+          Expanded(child: Text(AppLocalizations.of(context)!.reflectionJournal_photoNotAdded, style: text.bodyMedium)),
         ]),
         Wrap(alignment: WrapAlignment.end, spacing: Spacing.xs, children: [
-          TextButton(onPressed: busy ? null : onDiscard, child: const Text('Discard')),
-          TextButton(onPressed: busy ? null : onRetry, child: const Text('Retry')),
+          TextButton(onPressed: busy ? null : onDiscard, child: Text(AppLocalizations.of(context)!.reflectionJournal_discard)),
+          TextButton(onPressed: busy ? null : onRetry, child: Text(AppLocalizations.of(context)!.reflectionJournal_retry)),
         ]),
       ]),
     );

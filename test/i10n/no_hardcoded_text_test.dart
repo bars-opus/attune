@@ -10,7 +10,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Folders under lib/ whose wave is finished.
-const doneAreas = <String>[];
+const doneAreas = <String>[
+  'features/healing',
+  'features/pulse',
+  'features/quiz',
+  'features/reflection_journal',
+];
 
 /// Literals allowed in a done area, by file (relative to the repo root).
 const allowed = <String, List<String>>{};

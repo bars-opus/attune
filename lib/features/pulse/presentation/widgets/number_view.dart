@@ -34,7 +34,10 @@ class NumberView extends StatelessWidget {
           ),
         ),
         Gap(Spacing.sm.h),
-        Text('Your relationship pulse this week', style: textTheme.titleMedium),
+        Text(
+          AppLocalizations.of(context)!.pulse_numberViewCaption,
+          style: textTheme.titleMedium,
+        ),
         Gap(Spacing.xl.h),
         // Dimensions list
         ..._buildDimensionRows(context),
@@ -45,6 +48,7 @@ class NumberView extends StatelessWidget {
   List<Widget> _buildDimensionRows(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
 
     final dimOrder = [
       for (final d in sharedPulseDimensions)
@@ -83,7 +87,10 @@ class NumberView extends StatelessWidget {
           children: [
             SizedBox(
               width: 120,
-              child: Text(label, style: textTheme.bodyMedium),
+              child: Text(
+                pulseDimensionByLabel(label)?.labelFor(loc) ?? label,
+                style: textTheme.bodyMedium,
+              ),
             ),
             Expanded(
               child: Text(

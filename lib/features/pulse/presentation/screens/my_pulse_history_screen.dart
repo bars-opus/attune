@@ -4,6 +4,7 @@
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/feedback/empty_state.dart';
@@ -17,10 +18,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-const yourWeeksTitle = 'Your weeks';
-const yourWeeksEmpty = 'Your weeks show here after your first check-ins.';
-const yourWeeksLocked = 'Your weeks are part of Solo.';
-
 /// One week's line: "Sunday, November 29, 2026 - 70".
 String yourWeekLine(MyPulseWeek w) => MyDateFormat.join([
   MyDateFormat.toDate(w.weekEnding),
@@ -32,12 +29,16 @@ class MyPulseHistoryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final allowed = ref.watch(premiumAccessProvider).allows(PremiumNeed.solo);
     final Widget body;
     if (!allowed) {
-      body = const Padding(
-        padding: EdgeInsets.all(Spacing.md),
-        child: PremiumNotice(message: yourWeeksLocked, need: PremiumNeed.solo),
+      body = Padding(
+        padding: const EdgeInsets.all(Spacing.md),
+        child: PremiumNotice(
+          message: loc.pulse_yourWeeksLocked,
+          need: PremiumNeed.solo,
+        ),
       );
     } else {
       body = ref
@@ -51,17 +52,17 @@ class MyPulseHistoryScreen extends ConsumerWidget {
             data:
                 (weeks) =>
                     weeks.isEmpty
-                        ? const EmptyStateWidget(
+                        ? EmptyStateWidget(
                           type: EmptyStateType.custom,
                           icon: Icons.show_chart_rounded,
-                          title: yourWeeksTitle,
-                          subtitle: yourWeeksEmpty,
+                          title: loc.pulse_yourWeeksTitle,
+                          subtitle: loc.pulse_yourWeeksEmpty,
                         )
                         : _Weeks(weeks),
           );
     }
     return Scaffold(
-      appBar: const CircleAppBar(title: Text(yourWeeksTitle)),
+      appBar: CircleAppBar(title: Text(loc.pulse_yourWeeksTitle)),
       body: SafeArea(
         child: AppContentWidth(maxWidth: ContentWidth.form, child: body),
       ),
@@ -82,7 +83,7 @@ class _Weeks extends StatelessWidget {
       padding: const EdgeInsets.all(Spacing.md),
       children: [
         Text(
-          'Emotional safety, week by week. Only you see this.',
+          AppLocalizations.of(context)!.pulse_yourWeeksIntro,
           style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
         ),
         const SizedBox(height: Spacing.md),
@@ -109,16 +110,20 @@ class YourWeeksEntry extends ConsumerWidget {
     // off would be locked later (spec §4.4, no retroactive locks).
     if (!access.showMarks) return const SizedBox.shrink();
     final marked = access.shouldMark(PremiumNeed.solo);
+    final loc = AppLocalizations.of(context)!;
     return InfoRowWidget(
-      title: yourWeeksTitle,
-      subtitle: 'Your own score, week by week',
+      title: loc.pulse_yourWeeksTitle,
+      subtitle: loc.pulse_yourWeeksSubtitle,
       icon: Icons.show_chart_rounded,
       showAvatar: false,
       showDivider: false,
       disableTrailing: !marked,
       trailing:
           marked
-              ? const PlusMark(feature: yourWeeksTitle, need: PremiumNeed.solo)
+              ? PlusMark(
+                feature: loc.pulse_yourWeeksTitle,
+                need: PremiumNeed.solo,
+              )
               : null,
       onTap: () async {
         if (!await ensurePremium(context, ref, PremiumNeed.solo)) return;

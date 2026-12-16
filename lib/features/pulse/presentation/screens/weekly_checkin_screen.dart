@@ -1,6 +1,7 @@
 // lib/features/pulse/presentation/screens/weekly_checkin_screen.dart
 
 import 'package:attune/core/ui/selection_haptic.dart';
+import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -61,7 +62,11 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to submit: $e')));
+        ).showSnackBar(SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.pulse_submitFailed('$e'),
+            ),
+          ),);
       }
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -72,12 +77,14 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final partnerName =
-        ref.watch(partnerNameProvider).valueOrNull ?? 'your partner';
+    final loc = AppLocalizations.of(context)!;
+    final partnerName = ref.watch(partnerNameProvider).valueOrNull;
+    final who = partnerName == null ? 'unnamed' : 'named';
+    final name = partnerName ?? '';
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Weekly check-in'),
+        title: Text(loc.pulse_weeklyCheckin),
         leading: CircleCloseButton(
           onPressed: () => Navigator.pop(context),
         ),
@@ -88,17 +95,17 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Week of ${_getCurrentWeekRange()}',
+              loc.pulse_checkinWeekOf(_getCurrentWeekRange()),
               style: textTheme.titleSmall?.copyWith(color: colorScheme.primary),
             ),
             Gap(Spacing.md.h),
             Text(
-              'Five quick questions about your week with $partnerName.',
+              loc.pulse_checkinIntro(who, name),
               style: textTheme.bodyMedium,
             ),
             Gap(Spacing.lg.h),
             Text(
-              'Answer how it actually felt. There are no right or wrong answers.',
+              loc.pulse_checkinNoWrong,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withOpacity(0.6),
                 fontStyle: FontStyle.italic,
@@ -109,35 +116,35 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
             // Question 1: Communication
             _buildQuestionCard(
               number: 1,
-              title: 'Communication',
-              question:
-                  'How well did you and $partnerName express yourselves this week?',
+              title: loc.pulse_dimCommunication,
+              question: loc.pulse_checkinQ1(who, name),
               value: _communicationRating,
               onChanged:
                   (value) => setState(() => _communicationRating = value),
               colorScheme: colorScheme,
               textTheme: textTheme,
+              loc: loc,
             ),
             Gap(Spacing.lg.h),
 
             // Question 2: Connection
             _buildQuestionCard(
               number: 2,
-              title: 'Connection',
-              question: 'How close did you feel to $partnerName this week?',
+              title: loc.pulse_dimConnection,
+              question: loc.pulse_checkinQ2(who, name),
               value: _connectionRating,
               onChanged: (value) => setState(() => _connectionRating = value),
               colorScheme: colorScheme,
               textTheme: textTheme,
+              loc: loc,
             ),
             Gap(Spacing.lg.h),
 
             // Question 3: Conflict Health
             _buildQuestionCard(
               number: 3,
-              title: 'Conflict health',
-              question:
-                  'If there were any disagreements this week, how well did you handle them together?',
+              title: loc.pulse_conflictHealthTitle,
+              question: loc.pulse_checkinQ3,
               value: _conflictHealthRating,
               onChanged:
                   (value) => setState(() => _conflictHealthRating = value),
@@ -152,38 +159,39 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
               },
               colorScheme: colorScheme,
               textTheme: textTheme,
+              loc: loc,
             ),
             Gap(Spacing.lg.h),
 
             // Question 4: Alignment
             _buildQuestionCard(
               number: 4,
-              title: 'Alignment',
-              question:
-                  'Did you and $partnerName feel like you are moving in the same direction?',
+              title: loc.pulse_dimAlignment,
+              question: loc.pulse_checkinQ4(who, name),
               value: _alignmentRating,
               onChanged: (value) => setState(() => _alignmentRating = value),
               colorScheme: colorScheme,
               textTheme: textTheme,
+              loc: loc,
             ),
             Gap(Spacing.lg.h),
 
             // Question 5: Emotional Safety
             _buildQuestionCard(
               number: 5,
-              title: 'Emotional safety',
-              question:
-                  'How safe did you feel being yourself with $partnerName this week?',
+              title: loc.pulse_dimEmotionalSafety,
+              question: loc.pulse_checkinQ5(who, name),
               value: _safetyRating,
               onChanged: (value) => setState(() => _safetyRating = value),
               colorScheme: colorScheme,
               textTheme: textTheme,
+              loc: loc,
             ),
             Gap(Spacing.xl.h),
 
             // Submit button
             AppButton(
-              label: 'Submit check-in',
+              label: loc.pulse_checkinSubmit,
               onPressed:
                   _allQuestionsAnswered && !_isSubmitting
                       ? _submitCheckin
@@ -202,25 +210,7 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
     final now = DateTime.now();
     final startOfWeek = now.subtract(Duration(days: now.weekday - 1));
     final endOfWeek = startOfWeek.add(const Duration(days: 6));
-    return '${startOfWeek.day} ${_getMonth(startOfWeek.month)} – ${endOfWeek.day} ${_getMonth(endOfWeek.month)}';
-  }
-
-  String _getMonth(int month) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return months[month - 1];
+    return '${MyDateFormat.toDayMonth(startOfWeek)} – ${MyDateFormat.toDayMonth(endOfWeek)}';
   }
 }
 
@@ -235,6 +225,7 @@ Widget _buildQuestionCard({
   ValueChanged<bool?>? onNAToggled,
   required ColorScheme colorScheme,
   required TextTheme textTheme,
+  required AppLocalizations loc,
 }) {
   return Container(
     padding: EdgeInsets.all(Spacing.md.w),
@@ -319,8 +310,8 @@ Widget _buildQuestionCard({
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Poor', style: textTheme.labelSmall),
-            Text('Excellent', style: textTheme.labelSmall),
+            Text(loc.pulse_scalePoor, style: textTheme.labelSmall),
+            Text(loc.pulse_scaleExcellent, style: textTheme.labelSmall),
           ],
         ),
         if (showNA) ...[
@@ -333,7 +324,7 @@ Widget _buildQuestionCard({
                 activeColor: colorScheme.primary,
               ),
               Text(
-                'N/A — no disagreements this week',
+                loc.pulse_checkinNA,
                 style: textTheme.bodySmall,
               ),
             ],

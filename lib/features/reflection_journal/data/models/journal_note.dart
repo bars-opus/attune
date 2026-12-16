@@ -1,3 +1,5 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 import 'journal_analysis.dart';
 import 'journal_entry.dart';
 
@@ -98,10 +100,12 @@ class JournalEntrySummary {
 
   /// Its title; an untitled entry is called by its first words, as notes
   /// are (the date has its own line underneath).
-  String get displayTitle {
+  String displayTitle(AppLocalizations loc) {
     final t = title?.trim() ?? '';
     if (t.isNotEmpty) return t;
-    return snippet.trim().isNotEmpty ? snippet.trim() : 'New entry';
+    return snippet.trim().isNotEmpty
+        ? snippet.trim()
+        : loc.reflectionJournal_newEntry;
   }
 
   JournalEntrySummary withPinned(bool p) => JournalEntrySummary(

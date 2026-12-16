@@ -3,6 +3,8 @@
 // open, and the prompts that fit each answer.
 import 'dart:math';
 
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 /// One answer to "What would you like this journal for?". [key] is what
 /// the device keeps (JournalPurposeStore); it never changes.
 enum JournalPurpose {
@@ -24,28 +26,32 @@ enum JournalPurpose {
   /// Three prompts that fit this answer, in the prompt bank's rules
   /// (journal_prompts.dart): concrete, open-ended, never yes/no, never
   /// therapy-coded, and about the writer only.
-  List<String> get prompts => switch (this) {
-    JournalPurpose.understand => const [
-      "What's a moment today when you felt most like yourself?",
-      "What's something you care about that shaped your day?",
-      'What would you like to understand better about yourself right now?',
+  List<String> promptsFor(AppLocalizations loc) => switch (this) {
+    JournalPurpose.understand => [
+      loc.reflectionJournal_purposePromptUnderstand1,
+      loc.reflectionJournal_purposePromptUnderstand2,
+      loc.reflectionJournal_purposePromptUnderstand3,
     ],
-    JournalPurpose.workThrough => const [
-      "What's on your mind that you'd like to work through?",
-      'What happened, in your own words, and how did it feel?',
-      "What's the hardest part of what you're carrying right now?",
+    JournalPurpose.workThrough => [
+      loc.reflectionJournal_purposePromptWorkThrough1,
+      loc.reflectionJournal_purposePromptWorkThrough2,
+      loc.reflectionJournal_purposePromptWorkThrough3,
     ],
-    JournalPurpose.patterns => const [
-      'When did a familiar feeling show up today, and what set it off?',
-      'What keeps coming up for you lately?',
-      'What tends to lift your mood, and what tends to drain it?',
+    JournalPurpose.patterns => [
+      loc.reflectionJournal_purposePromptPatterns1,
+      loc.reflectionJournal_purposePromptPatterns2,
+      loc.reflectionJournal_purposePromptPatterns3,
     ],
   };
 }
 
 /// One of [purpose]'s prompts, at random. [random] makes it deterministic
 /// for tests.
-String journalPurposePrompt(JournalPurpose purpose, {Random? random}) {
-  final prompts = purpose.prompts;
+String journalPurposePrompt(
+  AppLocalizations loc,
+  JournalPurpose purpose, {
+  Random? random,
+}) {
+  final prompts = purpose.promptsFor(loc);
   return prompts[(random ?? Random()).nextInt(prompts.length)];
 }

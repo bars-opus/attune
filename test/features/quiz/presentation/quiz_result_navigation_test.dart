@@ -12,14 +12,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
+import 'package:attune/features/quiz/domain/attachment_copy.dart';
 
 final _result = AttachmentResult(
   anxietyScore: 20,
   avoidanceScore: 20,
   resultType: 'secure',
   displayName: 'Secure',
-  poeticDescription: 'Steady.',
-  practiceBullets: const ['Keep checking in.'],
   securePercentage: 70,
   anxiousPercentage: 10,
   avoidantPercentage: 10,
@@ -131,7 +132,7 @@ GoRouter _router() => GoRouter(
 );
 
 Future<GoRouter> _pump(WidgetTester t) async {
-  t.view.physicalSize = const Size(1170, 4000);
+  t.view.physicalSize = const Size(1170, 9000);
   t.view.devicePixelRatio = 3;
   addTearDown(t.view.reset);
   SharedPreferences.setMockInitialValues({});
@@ -144,7 +145,7 @@ Future<GoRouter> _pump(WidgetTester t) async {
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (_, __) => MaterialApp.router(routerConfig: router),
+        builder: (_, __) => MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router),
       ),
     ),
   );
@@ -168,7 +169,10 @@ Future<void> _finishQuiz(WidgetTester t) async {
 Future<void> _revealed(WidgetTester t) async {
   await t.pump(const Duration(seconds: 3));
   await t.pumpAndSettle();
-  expect(find.text('Steady.'), findsOneWidget);
+  expect(
+    find.text(attachmentPoeticDescription(AppLocalizationsEn(), 'secure')),
+    findsOneWidget,
+  );
 }
 
 void main() {

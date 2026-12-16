@@ -1,5 +1,6 @@
 // test/features/pulse/pulse_dimensions_test.dart
 import 'package:attune/features/pulse/domain/pulse_dimensions.dart';
+import 'package:attune/i10n/generated/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -29,7 +30,7 @@ void main() {
     expect(pct, [27, 27, 24, 22]);
     expect(pct.fold<int>(0, (a, b) => a + b), 100);
     expect(
-      sharedWeightLine(sharedPulseDimensions.first),
+      sharedWeightLine(AppLocalizationsEn(), sharedPulseDimensions.first),
       'Counts for 27% of the shared score.',
     );
   });
@@ -38,7 +39,7 @@ void main() {
     expect(pulseDimensionByLabel('Alignment')?.key, 'alignment');
     expect(pulseDimensionByLabel('Emotional Safety'), isNull);
     expect(
-      emotionalSafetyPrivateNote,
+      AppLocalizationsEn().pulse_emotionalSafetyPrivateNote,
       'Emotional safety is not part of the shared score. Each of you sees your own in Your week.',
     );
   });

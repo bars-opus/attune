@@ -5,6 +5,7 @@
 // field, prompt, skeleton, paging and hit row are the shared notes search
 // (core/notes/note_search.dart), as the couples journal's.
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/notes/note_date_sections.dart';
 import 'package:attune/core/notes/note_search.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +32,7 @@ class JournalSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NoteSearchField(
-    hintText: 'Search your entries',
+    hintText: AppLocalizations.of(context)!.reflectionJournal_searchHint,
     controller: controller,
     onChanged: onChanged,
     onSubmitted: onSubmitted,
@@ -44,9 +45,9 @@ class JournalSearchPrompt extends StatelessWidget {
   const JournalSearchPrompt({super.key});
 
   @override
-  Widget build(BuildContext context) => const NoteSearchPrompt(
-    title: 'Search your journal',
-    subtitle: 'Find words in your titles and writing. Only you can search your entries, and it needs a connection.',
+  Widget build(BuildContext context) => NoteSearchPrompt(
+    title: AppLocalizations.of(context)!.reflectionJournal_searchPromptTitle,
+    subtitle: AppLocalizations.of(context)!.reflectionJournal_searchPromptBody,
   );
 }
 
@@ -68,12 +69,12 @@ class JournalSearchResults extends ConsumerWidget {
     return NoteSearchResults<JournalSearchHit>(
       query: query,
       runNow: runNow,
-      failedSubtitle: 'Your entries are still here when you clear the search.',
+      failedSubtitle: AppLocalizations.of(context)!.reflectionJournal_searchFailed,
       note: pending
           ? Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.md, Spacing.xs, Spacing.md, Spacing.sm),
               child: Text(
-                "Entries not saved yet aren't searched until they are.",
+                AppLocalizations.of(context)!.reflectionJournal_searchPending,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             )
@@ -116,7 +117,7 @@ class JournalSearchHitRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NoteSearchHitRow(
-    title: hit.summary.displayTitle,
+    title: hit.summary.displayTitle(AppLocalizations.of(context)!),
     subtitle: noteRowDate(hit.summary.createdAt, now),
     excerpt: hit.excerpt,
     query: query,

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 
 class JournalEntry extends Equatable {
@@ -93,8 +94,8 @@ String journalSnippet(String text) {
 }
 
 /// The Conversations "latest reflection" line.
-String journalRowTitle(JournalEntry? latest) {
-  if (latest == null) return 'Start your first reflection';
+String journalRowTitle(AppLocalizations loc, JournalEntry? latest) {
+  if (latest == null) return loc.reflectionJournal_startFirstReflection;
   final title = latest.title?.trim() ?? '';
   return title.isNotEmpty ? title : journalSnippet(latest.content);
 }

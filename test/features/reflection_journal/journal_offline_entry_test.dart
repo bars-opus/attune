@@ -16,6 +16,7 @@ import 'package:attune/features/reflection_journal/presentation/providers/journa
 import 'support/fake_journal.dart';
 import 'support/journal_offline_support.dart';
 import 'support/journal_test_app.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 Future<void> _type(WidgetTester t, String text, {int block = 0}) async {
   t.state<NoteTextBlockState>(find.byType(NoteTextBlock).at(block)).controller.replaceText(
@@ -332,7 +333,7 @@ void main() {
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(ProviderScope(
         overrides: [journalPendingEntriesProvider.overrideWithValue(const {'e'})],
-        child: MaterialApp(
+        child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
           home: MediaQuery(
             data: MediaQueryData(textScaler: TextScaler.linear(scale)),
             child: Scaffold(appBar: AppBar(title: const SizedBox(width: 140, child: JournalSaveStatus(entryId: 'e')))),

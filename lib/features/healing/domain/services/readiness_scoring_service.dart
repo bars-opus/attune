@@ -1,5 +1,7 @@
 // lib/features/healing/domain/services/readiness_scoring_service.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 /// Healing's readiness check-in: Healing's own private reflection. Spec 2
 /// W2 (§2.1): it never decides anything about Dating.
 class ReadinessScoringService {
@@ -38,11 +40,11 @@ class ReadinessScoringService {
   }
 
   /// The words after a check-in: never a Dating date (Spec 2 W2).
-  static String getResultMessage(int score) {
+  static String getResultMessage(AppLocalizations loc, int score) {
     if (score < minimumScore) {
-      return 'Your answers suggest there may be more you want to explore. Go at your own pace.';
+      return loc.healing_resultMoreToExplore;
     }
 
-    return 'Your check-in is complete. Healing stays here whenever you want it.';
+    return loc.healing_resultComplete;
   }
 }

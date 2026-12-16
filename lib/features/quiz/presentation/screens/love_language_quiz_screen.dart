@@ -66,7 +66,7 @@ class _LoveLanguageQuizScreenState
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't save. Try again.")),
+          SnackBar(content: Text(AppLocalizations.of(context)!.quiz_loveSaveFailed)),
         );
       }
     } finally {
@@ -80,26 +80,25 @@ class _LoveLanguageQuizScreenState
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('What feels loving')),
+      appBar: CircleAppBar(title: Text(AppLocalizations.of(context)!.quiz_loveLanguageTitle)),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(Spacing.lg.w),
           children: [
             Text(
-              'What feels loving to you right now? Rate each one. You can '
-              'change it any time.',
+              AppLocalizations.of(context)!.quiz_loveIntro,
               style: textTheme.bodyLarge,
             ),
             Gap(Spacing.sm.h),
             Text(
-              LoveLanguageResult.frameworkNote,
+              AppLocalizations.of(context)!.quiz_frameworkNote,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
             Gap(Spacing.lg.h),
             for (final way in LovingWay.values) ...[
-              Text(way.label, style: textTheme.titleMedium),
+              Text(way.labelFor(AppLocalizations.of(context)!), style: textTheme.titleMedium),
               Gap(Spacing.sm.h),
               SizedBox(
                 width: double.infinity,
@@ -111,7 +110,7 @@ class _LoveLanguageQuizScreenState
                       ButtonSegment(
                         value: rating,
                         label: Text(
-                          rating.label,
+                          rating.labelFor(AppLocalizations.of(context)!),
                           key: ValueKey('loving-${way.key}-${rating.name}'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -134,7 +133,7 @@ class _LoveLanguageQuizScreenState
               ),
               Gap(Spacing.lg.h),
             ],
-            Text('Especially (optional)', style: textTheme.titleMedium),
+            Text(AppLocalizations.of(context)!.quiz_loveEspeciallyOptional, style: textTheme.titleMedium),
             Gap(Spacing.sm.h),
             Wrap(
               spacing: Spacing.sm.w,
@@ -142,7 +141,7 @@ class _LoveLanguageQuizScreenState
               children: [
                 for (final m in LovingMoment.values)
                   FilterChip(
-                    label: Text(m.label),
+                    label: Text(m.labelFor(AppLocalizations.of(context)!)),
                     selected: _moments.contains(m),
                     onSelected:
                         withSelectionHaptic((on) => setState(
@@ -163,7 +162,7 @@ class _LoveLanguageQuizScreenState
           Spacing.lg.h,
         ),
         child: AppButton(
-          label: 'Save',
+          label: AppLocalizations.of(context)!.commonSave,
           onPressed: _saving || _ratings.isEmpty ? null : _save,
           size: ButtonSize.medium,
         ),
