@@ -6952,7 +6952,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get auth_pathMeetingWhatTitle => 'Attune para citas';
 
   @override
-  String get auth_pathMeetingWhatText => 'Esto son las citas de Attune. En lugar de deslizar, te presentamos a unas pocas personas al día, elegidas según lo que ambos quieren. Es para adultos que no están casados ni en una relación.';
+  String get auth_pathMeetingWhatText => 'Estas son las citas de Attune. En lugar de deslizar, te presentamos a unas pocas personas al día, elegidas según lo que ambos quieren. Es para adultos que no están casados ni en una relación.';
 
   @override
   String get auth_pathMeetingHowTitle => 'Cómo funciona';
@@ -6964,7 +6964,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get auth_pathMeetingAge => '**Verifica tu edad:** un breve video selfi antes de tu primera presentación. Se elimina de inmediato.';
 
   @override
-  String get auth_pathMeetingIntros => '**Recibe tus presentaciones:** hasta 3 personas al día, a la hora que elijas. Cada una indica por qué las presentamos, y te espera durante siete días.';
+  String get auth_pathMeetingIntros => '**Recibe tus presentaciones:** hasta 3 personas al día, a la hora que elijas. Cada una indica por qué te la presentamos y te espera durante siete días.';
 
   @override
   String get auth_pathMeetingInterested => '**Me interesa o No es para mí:** nadie sabe que lo descartaste. Solo hay match cuando a los dos les interesa.';
@@ -6988,7 +6988,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get auth_pathMeetingFaqSwipeQ => '¿Esto es deslizar perfiles?';
 
   @override
-  String get auth_pathMeetingFaqSwipeA => 'No. Recibes unas pocas presentaciones al día, cada una con el motivo por el que las presentamos. Sin mazo, sin explorar, sin contadores.';
+  String get auth_pathMeetingFaqSwipeA => 'No. Recibes unas pocas presentaciones al día, cada una con el motivo por el que te la presentamos. Sin mazo, sin explorar, sin contadores.';
 
   @override
   String get auth_pathMeetingFaqSeeQ => '¿Qué ven otras personas de mí?';
@@ -7024,7 +7024,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get auth_pathJustWhatTitle => 'Attune para ti';
 
   @override
-  String get auth_pathJustWhatText => 'Un espacio privado para tu propia vida, estés soltero, en pareja o en un punto intermedio. Nadie más lo ve.';
+  String get auth_pathJustWhatText => 'Un espacio privado para tu propia vida, tengas pareja o no, o estés en un punto intermedio. Nadie más lo ve.';
 
   @override
   String get auth_pathJustGetTitle => 'Lo que obtienes';
@@ -7227,7 +7227,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get safety_quickExitGestureArea => 'Zona del gesto de salida rápida';
 
   @override
-  String get safety_checkRowTitle => 'Un check-in privado sobre lo seguro que te sientes';
+  String get safety_checkRowTitle => 'Un check-in privado sobre tu sensación de seguridad';
 
   @override
   String get safety_checkRowSubtitle => 'Solo para ti. No se guarda ni se comparte nada.';
@@ -7277,7 +7277,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get safety_checkPrivacyHint => 'Solo para ti. Tus respuestas nunca se guardan ni se muestran a nadie, tampoco a tu pareja.';
 
   @override
-  String get safety_checkResourcesTitle => 'No tienes que enfrentar esto solo.';
+  String get safety_checkResourcesTitle => 'No tienes que enfrentar esto en soledad.';
 
   @override
   String get safety_checkResourcesBody => 'El apoyo es privado y gratuito. Puedes llamar, enviar un mensaje o leer a tu propio ritmo, y salir cuando lo necesites.';
@@ -7319,7 +7319,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get safety_outsideFitSeparate => 'reciba a cada uno de ustedes a solas al menos una vez, para que cualquiera pueda decir lo que cuesta decir juntos.';
 
   @override
-  String get safety_outsideFitEasy => 'sea fácil de hablar. Si no lo es, está bien probar con otra persona.';
+  String get safety_outsideFitEasy => 'sea alguien con quien te resulte fácil hablar. Si no es así, está bien probar con otra persona.';
 
   @override
   String get safety_outsideFindTitle => 'Dónde encontrar a alguien';
@@ -7340,13 +7340,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get safety_outsideAloneTitle => 'Ir por tu cuenta';
 
   @override
-  String get safety_outsideAloneBody => 'Puedes ir a ver a alguien tú solo, decida lo que decida tu pareja. A menudo es ahí donde las cosas empiezan a cambiar.';
+  String get safety_outsideAloneBody => 'Puedes ir a ver a alguien por tu cuenta, decida lo que decida tu pareja. A menudo es ahí donde las cosas empiezan a cambiar.';
 
   @override
   String get safety_outsideStrugglingTitle => 'Cuando tu pareja lo está pasando mal';
 
   @override
-  String get safety_outsideStrugglingBody => '[DRAFT] Si podría estar en peligro, llama ahora al número de emergencias de tu zona. Si no, quédate cerca y escucha más de lo que aconsejas. Cuídate también: puedes apoyar sin cargarlo tú solo.';
+  String get safety_outsideStrugglingBody => '[DRAFT] Si podría estar en peligro, llama ahora al número de emergencias de tu zona. Si no, quédate cerca y escucha más de lo que aconsejas. Cuídate también: puedes apoyar sin cargar con todo en soledad.';
 
   @override
   String get safety_outsideFindSupport => 'Buscar apoyo';

@@ -6602,7 +6602,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settings_privacySectionTitle => 'Privacidade e seus dados';
 
   @override
-  String get settings_signedInDevicesTitle => 'Onde você está conectado';
+  String get settings_signedInDevicesTitle => 'Onde sua conta está conectada';
 
   @override
   String get settings_signedInDevicesSubtitle => 'Ver os celulares da sua conta';
@@ -6907,7 +6907,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get auth_pathPartnerStartTitle => 'Como começa';
 
   @override
-  String get auth_pathPartnerStartText => 'Depois de se cadastrar, convide seu parceiro com um link ou um código. Até ele entrar, seu diário e seus quizzes já funcionam para você.';
+  String get auth_pathPartnerStartText => 'Depois de se cadastrar, convide seu parceiro com um link ou um código. Até seu parceiro entrar, seu diário e seus quizzes já funcionam para você.';
 
   @override
   String get auth_pathPartnerInvitedTip => 'Já recebeu um convite? Escolha esta opção e toque em **Meu parceiro já me convidou**.';
@@ -6952,7 +6952,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get auth_pathMeetingWhatTitle => 'Attune para encontros';
 
   @override
-  String get auth_pathMeetingWhatText => 'Este é o recurso de encontros do Attune. Em vez de deslizar perfis, você é apresentado a poucas pessoas por dia, escolhidas pelo que vocês dois querem. É para adultos que não são casados nem estão em um relacionamento.';
+  String get auth_pathMeetingWhatText => 'Este é o recurso de encontros do Attune. Em vez de deslizar perfis, o Attune apresenta você a poucas pessoas por dia, escolhidas pelo que vocês dois querem. É para adultos que não são casados nem estão em um relacionamento.';
 
   @override
   String get auth_pathMeetingHowTitle => 'Como funciona';
@@ -7024,7 +7024,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get auth_pathJustWhatTitle => 'Attune para você';
 
   @override
-  String get auth_pathJustWhatText => 'Um espaço privado para a sua própria vida, esteja você solteiro, em um relacionamento ou no meio do caminho. Ninguém mais vê.';
+  String get auth_pathJustWhatText => 'Um espaço privado para a sua própria vida, com ou sem relacionamento, ou no meio do caminho. Ninguém mais vê.';
 
   @override
   String get auth_pathJustGetTitle => 'O que você recebe';
@@ -7227,7 +7227,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get safety_quickExitGestureArea => 'Área do gesto de saída rápida';
 
   @override
-  String get safety_checkRowTitle => 'Um check-in privado sobre o quanto você se sente seguro';
+  String get safety_checkRowTitle => 'Um check-in privado sobre o quanto você se sente em segurança';
 
   @override
   String get safety_checkRowSubtitle => 'Só para você. Nada é guardado nem compartilhado.';
@@ -7277,7 +7277,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get safety_checkPrivacyHint => 'Só para você. Suas respostas nunca são guardadas nem mostradas a ninguém, nem mesmo ao seu parceiro.';
 
   @override
-  String get safety_checkResourcesTitle => 'Você não precisa enfrentar isso sozinho.';
+  String get safety_checkResourcesTitle => 'Você não precisa enfrentar isso por conta própria.';
 
   @override
   String get safety_checkResourcesBody => 'O apoio é privado e gratuito. Você pode ligar, mandar mensagem ou ler no seu ritmo, e sair quando precisar.';
@@ -7340,13 +7340,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get safety_outsideAloneTitle => 'Ir por conta própria';
 
   @override
-  String get safety_outsideAloneBody => 'Você pode procurar alguém sozinho, seja qual for a decisão do seu parceiro. Muitas vezes é aí que as coisas começam a mudar.';
+  String get safety_outsideAloneBody => 'Você pode procurar alguém por conta própria, seja qual for a decisão do seu parceiro. Muitas vezes é aí que as coisas começam a mudar.';
 
   @override
   String get safety_outsideStrugglingTitle => 'Quando seu parceiro está passando por dificuldades';
 
   @override
-  String get safety_outsideStrugglingBody => '[DRAFT] Se a pessoa puder estar em perigo, ligue agora para o número de emergência da sua região. Caso contrário, fique por perto e escute mais do que aconselha. Cuide de você também: você pode apoiar sem carregar isso sozinho.';
+  String get safety_outsideStrugglingBody => '[DRAFT] Se a pessoa puder estar em perigo, ligue agora para o número de emergência da sua região. Caso contrário, fique por perto e escute mais do que aconselha. Cuide de você também: você pode apoiar sem carregar tudo isso por conta própria.';
 
   @override
   String get safety_outsideFindSupport => 'Encontrar apoio';

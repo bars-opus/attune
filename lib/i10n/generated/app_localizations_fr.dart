@@ -6602,7 +6602,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settings_privacySectionTitle => 'Confidentialité et tes données';
 
   @override
-  String get settings_signedInDevicesTitle => 'Où tu es connecté';
+  String get settings_signedInDevicesTitle => 'Où ta session est ouverte';
 
   @override
   String get settings_signedInDevicesSubtitle => 'Voir les téléphones liés à ton compte';
@@ -6907,7 +6907,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get auth_pathPartnerStartTitle => 'Comment ça commence';
 
   @override
-  String get auth_pathPartnerStartText => 'Après ton inscription, invite ton partenaire avec un lien ou un code. Tant qu\'il ne t\'a pas rejoint, ton journal et tes quiz fonctionnent déjà pour toi.';
+  String get auth_pathPartnerStartText => 'Après ton inscription, invite ton partenaire avec un lien ou un code. Tant que ton partenaire ne t\'a pas rejoint, ton journal et tes quiz fonctionnent déjà pour toi.';
 
   @override
   String get auth_pathPartnerInvitedTip => 'Tu as déjà été invité(e) ? Choisis ceci, puis appuie sur **Mon partenaire m\'a déjà invité**.';
@@ -6916,7 +6916,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get auth_pathPartnerFaqReadyQ => 'Et si mon partenaire n\'est pas prêt à me rejoindre ?';
 
   @override
-  String get auth_pathPartnerFaqReadyA => 'Ton journal et tes quiz fonctionnent sans lui. Ton invitation reste prête, et tu peux en envoyer une nouvelle à tout moment.';
+  String get auth_pathPartnerFaqReadyA => 'Ton journal et tes quiz fonctionnent aussi en solo. Ton invitation reste prête, et tu peux en envoyer une nouvelle à tout moment.';
 
   @override
   String get auth_pathPartnerFaqJournalQ => 'Mon partenaire peut-il lire mon journal ?';
@@ -7242,16 +7242,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get safety_checkTitle => 'Un point privé';
 
   @override
-  String get safety_checkItemEmotional => '[DRAFT] Au cours de la dernière année, ton partenaire t\'a-t-il humilié(e) ou maltraité(e) émotionnellement d\'autres façons ?';
+  String get safety_checkItemEmotional => '[DRAFT] Au cours de la dernière année, as-tu été humilié(e) ou maltraité(e) émotionnellement d\'autres façons par ton partenaire ?';
 
   @override
   String get safety_checkItemAfraid => '[DRAFT] Au cours de la dernière année, as-tu eu peur de ton partenaire ?';
 
   @override
-  String get safety_checkItemSexual => '[DRAFT] Au cours de la dernière année, ton partenaire t\'a-t-il violé(e) ou forcé(e) à avoir une quelconque activité sexuelle ?';
+  String get safety_checkItemSexual => '[DRAFT] Au cours de la dernière année, as-tu été violé(e) ou forcé(e) par ton partenaire à avoir une quelconque activité sexuelle ?';
 
   @override
-  String get safety_checkItemPhysical => '[DRAFT] Au cours de la dernière année, ton partenaire t\'a-t-il donné des coups de pied, frappé(e), giflé(e) ou blessé(e) physiquement d\'une autre manière ?';
+  String get safety_checkItemPhysical => '[DRAFT] Au cours de la dernière année, as-tu reçu des coups de pied, ou été frappé(e), giflé(e) ou blessé(e) physiquement d\'une autre manière par ton partenaire ?';
 
   @override
   String get safety_checkYes => 'Oui';
@@ -7316,10 +7316,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get safety_outsideFitMethods => 'travaille avec une méthode solidement validée. Trois approches courantes : la thérapie centrée sur les émotions (EFT), qui porte sur les sentiments sous-jacents aux disputes ; la thérapie comportementale intégrative de couple (IBCT), qui travaille l\'acceptation mutuelle pendant que chacun change ; et la thérapie comportementale de couple (BCT), qui propose de nouvelles façons de se parler et de résoudre les problèmes.';
 
   @override
-  String get safety_outsideFitSeparate => 'reçoive chacun de vous seul au moins une fois, pour que chacun puisse dire ce qui est difficile à dire à deux.';
+  String get safety_outsideFitSeparate => 'reçoive chacun de vous individuellement au moins une fois, pour que chacun puisse dire ce qui est difficile à dire à deux.';
 
   @override
-  String get safety_outsideFitEasy => 'soit facile à qui parler. Si ce n\'est pas le cas, tu peux très bien essayer quelqu\'un d\'autre.';
+  String get safety_outsideFitEasy => 'soit une personne à qui il est facile de parler. Si ce n\'est pas le cas, tu peux très bien essayer quelqu\'un d\'autre.';
 
   @override
   String get safety_outsideFindTitle => 'Où trouver quelqu\'un';

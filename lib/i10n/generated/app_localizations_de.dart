@@ -6907,7 +6907,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get auth_pathPartnerStartTitle => 'So fängt es an';
 
   @override
-  String get auth_pathPartnerStartText => 'Nach der Anmeldung lädst du deinen Partner per Link oder Code ein. Bis er beitritt, funktionieren dein Tagebuch und deine Quizze schon für dich.';
+  String get auth_pathPartnerStartText => 'Nach der Anmeldung lädst du deinen Partner per Link oder Code ein. Bis dein Partner beitritt, funktionieren dein Tagebuch und deine Quizze schon für dich.';
 
   @override
   String get auth_pathPartnerInvitedTip => 'Schon eingeladen worden? Wähle das hier und tippe dann auf **Mein Partner hat mich schon eingeladen**.';

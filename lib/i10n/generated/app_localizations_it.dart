@@ -7277,7 +7277,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get safety_checkPrivacyHint => 'Solo per te. Le tue risposte non vengono mai salvate né mostrate a nessuno, nemmeno al tuo partner.';
 
   @override
-  String get safety_checkResourcesTitle => 'Non devi affrontare tutto questo da solo.';
+  String get safety_checkResourcesTitle => 'Non devi affrontare tutto questo in solitudine.';
 
   @override
   String get safety_checkResourcesBody => 'Il supporto è privato e gratuito. Puoi chiamare, scrivere o leggere con i tuoi tempi, e andartene quando ne hai bisogno.';
@@ -7316,10 +7316,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get safety_outsideFitMethods => 'lavori con un metodo supportato da buone prove. Tre molto diffusi: la terapia focalizzata sulle emozioni (EFT), che lavora sui sentimenti sotto i litigi; la terapia comportamentale integrata di coppia (IBCT), che lavora sull\'accettarsi a vicenda mentre cambiate entrambi; e la terapia comportamentale di coppia (BCT), che propone nuovi modi di parlare e di risolvere i problemi.';
 
   @override
-  String get safety_outsideFitSeparate => 'incontri ciascuno di voi da solo almeno una volta, così che ognuno possa dire ciò che è difficile dire insieme.';
+  String get safety_outsideFitSeparate => 'incontri ciascuno di voi separatamente almeno una volta, così che ognuno possa dire ciò che è difficile dire insieme.';
 
   @override
-  String get safety_outsideFitEasy => 'sia facile con cui parlare. Se non lo è, va bene provare con qualcun altro.';
+  String get safety_outsideFitEasy => 'sia una persona con cui è facile parlare. Se non lo è, va bene provare con qualcun altro.';
 
   @override
   String get safety_outsideFindTitle => 'Dove trovare qualcuno';
@@ -7337,16 +7337,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get safety_outsideLinkAamft => 'Ricerca terapeuti AAMFT (Stati Uniti)';
 
   @override
-  String get safety_outsideAloneTitle => 'Andarci da solo';
+  String get safety_outsideAloneTitle => 'Andarci per conto tuo';
 
   @override
-  String get safety_outsideAloneBody => 'Puoi rivolgerti a qualcuno da solo, qualunque cosa decida il tuo partner. Spesso è da lì che le cose iniziano a cambiare.';
+  String get safety_outsideAloneBody => 'Puoi rivolgerti a qualcuno per conto tuo, qualunque cosa decida il tuo partner. Spesso è da lì che le cose iniziano a cambiare.';
 
   @override
   String get safety_outsideStrugglingTitle => 'Quando il tuo partner sta attraversando un momento difficile';
 
   @override
-  String get safety_outsideStrugglingBody => '[DRAFT] Se potrebbe essere in pericolo, chiama subito il numero di emergenza della tua zona. Altrimenti, resta vicino e ascolta più di quanto consigli. Prenditi cura anche di te: puoi sostenere senza portare tutto da solo.';
+  String get safety_outsideStrugglingBody => '[DRAFT] Se potrebbe essere in pericolo, chiama subito il numero di emergenza della tua zona. Altrimenti, resta vicino e ascolta più di quanto consigli. Prenditi cura anche di te: puoi sostenere senza portarne tutto il peso in solitudine.';
 
   @override
   String get safety_outsideFindSupport => 'Trova supporto';
@@ -7698,7 +7698,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get auth_errReviewHold => 'Dobbiamo controllare il tuo account. Finché lo facciamo, non puoi usare Attune. Se pensi che sia un errore, contatta il supporto.';
 
   @override
-  String get auth_errDormantUpdate => 'Benvenuto in Attune. Mettiamoti in condizione di iniziare: aggiorna Attune all\'ultima versione per continuare.';
+  String get auth_errDormantUpdate => 'Ti diamo il benvenuto in Attune. Mettiamoti in condizione di iniziare: aggiorna Attune all\'ultima versione per continuare.';
 
   @override
   String get auth_errTimeout => 'Ci ha messo troppo. Controlla la connessione e riprova.';

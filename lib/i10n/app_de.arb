@@ -2113,7 +2113,7 @@
   "auth_pathPartnerHelpSay": "**Hilf mir, das zu sagen:** bessere Worte für eine schwierige Nachricht, nur wenn du darauf tippst.",
   "auth_pathPartnerAiTip": "Einige davon nutzen KI. Sie liest euren Chat erst, wenn ihr beide zugestimmt habt, und was sie einem von euch vorschlägt, wird dem anderen nie angezeigt.",
   "auth_pathPartnerStartTitle": "So fängt es an",
-  "auth_pathPartnerStartText": "Nach der Anmeldung lädst du deinen Partner per Link oder Code ein. Bis er beitritt, funktionieren dein Tagebuch und deine Quizze schon für dich.",
+  "auth_pathPartnerStartText": "Nach der Anmeldung lädst du deinen Partner per Link oder Code ein. Bis dein Partner beitritt, funktionieren dein Tagebuch und deine Quizze schon für dich.",
   "auth_pathPartnerInvitedTip": "Schon eingeladen worden? Wähle das hier und tippe dann auf **Mein Partner hat mich schon eingeladen**.",
   "auth_pathPartnerFaqReadyQ": "Was, wenn mein Partner noch nicht bereit ist beizutreten?",
   "auth_pathPartnerFaqReadyA": "Dein Tagebuch und deine Quizze funktionieren auch allein. Deine Einladung bleibt bereit, und du kannst jederzeit eine neue senden.",
