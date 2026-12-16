@@ -10,17 +10,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class StreaksDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Streaks';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_streaksTitle;
 
   @override
   String get id => 'streaks';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'Quick camera moments your partner sees once, then they are gone';
+      AppLocalizations.of(context)!.manual_streaksSubtitle;
 
   @override
   IconData get icon => Icons.photo_camera_outlined;
@@ -32,76 +33,76 @@ class StreaksDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'streak_send',
-      title: 'Sending a streak',
-      subtitle: 'Hold, record, send',
+      title: AppLocalizations.of(context)!.manual_streakSendTitle,
+      subtitle: AppLocalizations.of(context)!.manual_streakSendSubtitle,
       icon: Icons.photo_camera_outlined,
       category: 'In the moment',
       order: 1,
       contents: [
         ManualContent(
           id: 'streak_where',
-          title: 'Where to find it',
+          title: AppLocalizations.of(context)!.manual_streakWhereTitle,
           numberPrefix: '1',
           content:
-              'In Chat, with the message box empty, tap the camera next to it. Tap to take a photo, or press and hold to record a video. Long videos are split into parts of up to 60 seconds.',
+              AppLocalizations.of(context)!.manual_streakWhereContent,
         ),
         ManualContent(
           id: 'streak_review',
-          title: 'Look before you send',
+          title: AppLocalizations.of(context)!.manual_streakReviewTitle,
           numberPrefix: '2',
           content:
-              'You see what you recorded before it goes. Send it, or cancel and nothing is sent.',
+              AppLocalizations.of(context)!.manual_streakReviewContent,
         ),
         ManualContent(
           id: 'streak_not_sent',
-          title: 'If it does not send',
+          title: AppLocalizations.of(context)!.manual_streakNotSentTitle,
           numberPrefix: '3',
           content:
-              'On a weak connection the streak keeps trying. If it cannot send, it shows "Not sent" with Retry, so you always know it did not reach your partner.',
+              AppLocalizations.of(context)!.manual_streakNotSentContent,
         ),
       ],
     ),
     ManualSection(
       id: 'streak_view',
-      title: 'Seen once, then gone',
-      subtitle: 'What your partner gets',
+      title: AppLocalizations.of(context)!.manual_streakViewTitle,
+      subtitle: AppLocalizations.of(context)!.manual_streakViewSubtitle,
       icon: Icons.visibility_outlined,
       category: 'In the moment',
       order: 2,
       contents: [
         ManualContent(
           id: 'streak_once',
-          title: 'One view by default',
+          title: AppLocalizations.of(context)!.manual_streakOnceTitle,
           numberPrefix: '1',
           content:
-              'Your partner can watch a streak once. A view only counts once the photo or video is actually on their screen, so a slow connection never uses it up.',
+              AppLocalizations.of(context)!.manual_streakOnceContent,
         ),
         ManualContent(
           id: 'streak_replays',
-          title: 'Replays, if you allow them',
+          title: AppLocalizations.of(context)!.manual_streakReplaysTitle,
           numberPrefix: '2',
           content:
-              'Turn on Allow streak replays in chat settings and your partner can watch each streak you send up to 3 times.',
+              AppLocalizations.of(context)!.manual_streakReplaysContent,
         ),
         ManualContent(
           id: 'streak_window',
-          title: 'A 30-minute window',
+          title: AppLocalizations.of(context)!.manual_streakWindowTitle,
           numberPrefix: '3',
           content:
-              'Once your partner opens a streak, any views left can be used within the next 30 minutes. After that it reads "Opened" and can no longer be played.',
+              AppLocalizations.of(context)!.manual_streakWindowContent,
         ),
         ManualContent(
           id: 'streak_gone',
-          title: 'Not kept',
+          title: AppLocalizations.of(context)!.manual_streakGoneTitle,
           numberPrefix: '4',
           content:
-              'When a streak has been watched or its time is up, the photo or video is deleted from Attune. Streaks are not part of Download my data.',
+              AppLocalizations.of(context)!.manual_streakGoneContent,
         ),
         ManualContent(
           id: 'streak_tip',
           title: '',
           content:
-              'A streak is for the moment itself. For something you both want to keep, send a photo or video instead.',
+              AppLocalizations.of(context)!.manual_streakTipContent,
           type: ManualContentType.tip,
         ),
       ],
@@ -109,21 +110,21 @@ class StreaksDocs implements DocumentationModule {
   ];
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) => [
     FAQModel(
       id: 'faq_streak_expired',
-      question: 'Why does a streak say "Expired"?',
+      question: AppLocalizations.of(context)!.manual_faqStreakExpiredQuestion,
       answer:
-          'It was opened but never shown, for example on a bad connection, and its 30 minutes ran out. Nobody saw it, and it cannot be played any more.',
-      category: 'In the moment',
+          AppLocalizations.of(context)!.manual_faqStreakExpiredAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryInTheMoment,
       order: 1,
     ),
     FAQModel(
       id: 'faq_streak_rewatch',
-      question: 'Can I watch a streak I sent?',
+      question: AppLocalizations.of(context)!.manual_faqStreakRewatchQuestion,
       answer:
-          'Yes, until your partner opens it. After that it is theirs to watch, within the same limits.',
-      category: 'In the moment',
+          AppLocalizations.of(context)!.manual_faqStreakRewatchAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryInTheMoment,
       order: 2,
     ),
   ];

@@ -9,17 +9,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class ConflictTranslatorDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Conflict Translator';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_conflictTranslatorTitle;
 
   @override
   String get id => 'conflictTranslator';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'Help finding clearer words for a hard message';
+      AppLocalizations.of(context)!.manual_conflictTranslatorSubtitle;
 
   @override
   IconData get icon => Icons.translate_outlined;
@@ -31,70 +32,70 @@ class ConflictTranslatorDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'ct_what_it_is',
-      title: 'What it is',
-      subtitle: 'A private thinking tool, not autocorrect',
+      title: AppLocalizations.of(context)!.manual_ctWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_ctWhatItIsSubtitle,
       icon: Icons.translate_outlined,
       category: 'Conflict Translator',
       order: 1,
       contents: [
         ManualContent(
           id: 'ct_intro',
-          title: 'Help expressing a hard feeling clearly',
+          title: AppLocalizations.of(context)!.manual_ctIntroTitle,
           numberPrefix: '1',
           content:
-              'When you\'re composing a message and it\'s hitting an accusatory or heated note, you can tap "Help me say this" to see an alternative phrasing — one that tries to express what you actually need, rather than what you\'re frustrated about.',
+              AppLocalizations.of(context)!.manual_ctIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'ct_pull_only',
           title: '',
           content:
-              'This tool only ever appears when you ask for it. Attune never pops it up automatically or suggests you should rephrase something — the composer stays exactly as quiet as always unless you tap the button yourself.',
+              AppLocalizations.of(context)!.manual_ctPullOnlyContent,
           type: ManualContentType.important,
         ),
       ],
     ),
     ManualSection(
       id: 'ct_using',
-      title: 'How to use it',
-      subtitle: 'Compare, then choose',
+      title: AppLocalizations.of(context)!.manual_ctUsingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_ctUsingSubtitle,
       icon: Icons.compare_arrows,
       category: 'Conflict Translator',
       order: 2,
       contents: [
         ManualContent(
           id: 'ct_sheet',
-          title: 'Side by side',
+          title: AppLocalizations.of(context)!.manual_ctSheetTitle,
           content:
-              'Tapping "Help me say this" opens a sheet showing what you wrote next to one suggested rewrite — not several options to pick from, just one clear alternative. Below it, you may see a short note about the underlying need behind your message, like "underlying need: to be heard."',
+              AppLocalizations.of(context)!.manual_ctSheetContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'ct_choices',
-          title: 'Three choices, all yours',
+          title: AppLocalizations.of(context)!.manual_ctChoicesTitle,
           content: '',
           numberPrefix: '2',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Send mine** — send your original message, unchanged.',
-            '**Send this** — send the suggested rewrite instead.',
-            '**Edit this** — take the rewrite as a starting point and adjust it yourself before sending.',
+            AppLocalizations.of(context)!.manual_ctChoicesBullet1,
+            AppLocalizations.of(context)!.manual_ctChoicesBullet2,
+            AppLocalizations.of(context)!.manual_ctChoicesBullet3,
           ],
         ),
         ManualContent(
           id: 'ct_register',
-          title: 'Gentle or plain',
+          title: AppLocalizations.of(context)!.manual_ctRegisterTitle,
           content:
-              'At the top of the sheet, choose "Gentle (NVC)" for a feelings-and-needs phrasing, or "Plain words" to keep your own way of speaking. Attune remembers your choice on this phone, and switching asks again.',
+              AppLocalizations.of(context)!.manual_ctRegisterContent,
           numberPrefix: '3',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'ct_low_confidence',
-          title: 'When the rewrite isn\'t confident',
+          title: AppLocalizations.of(context)!.manual_ctLowConfidenceTitle,
           content:
-              'If the suggestion isn\'t especially confident, you\'ll see a note saying so — a reminder to trust your own instinct over the suggestion when it doesn\'t quite land.',
+              AppLocalizations.of(context)!.manual_ctLowConfidenceContent,
           numberPrefix: '4',
           type: ManualContentType.text,
         ),
@@ -102,25 +103,25 @@ class ConflictTranslatorDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'ct_privacy',
-      title: 'Complete privacy',
-      subtitle: 'Your partner never knows you used it',
+      title: AppLocalizations.of(context)!.manual_ctPrivacyTitle,
+      subtitle: AppLocalizations.of(context)!.manual_ctPrivacySubtitle,
       icon: Icons.visibility_off_outlined,
       category: 'Conflict Translator',
       order: 3,
       contents: [
         ManualContent(
           id: 'ct_recipient_unaware',
-          title: 'No trace, no label',
+          title: AppLocalizations.of(context)!.manual_ctRecipientUnawareTitle,
           content:
-              'Whichever message you end up sending — original, rewrite, or your own edit — it arrives as a completely ordinary message. There\'s no label, no indicator, no "polished with Attune" badge. Your partner has no way to tell the translator was ever involved.',
+              AppLocalizations.of(context)!.manual_ctRecipientUnawareContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'ct_only_message',
-          title: 'Only your message is sent',
+          title: AppLocalizations.of(context)!.manual_ctOnlyMessageTitle,
           content:
-              'To suggest a rewrite, Attune sends only the message you\'re writing — not your profile, your quiz results or anything about your partner.',
+              AppLocalizations.of(context)!.manual_ctOnlyMessageContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -128,31 +129,31 @@ class ConflictTranslatorDocs implements DocumentationModule {
           id: 'ct_support_instead',
           title: '',
           content:
-              'If what you wrote suggests you might be hurting or unsafe, you\'ll see support options instead of a rewrite. Your draft stays in your message box.',
+              AppLocalizations.of(context)!.manual_ctSupportInsteadContent,
           type: ManualContentType.important,
         ),
         ManualContent(
           id: 'ct_no_record',
           title: '',
           content:
-              'Your draft and the suggested rewrite aren\'t kept as a saved record once you\'ve made your choice — the tool is for that one moment of composing, not a running log.',
+              AppLocalizations.of(context)!.manual_ctNoRecordContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'ct_meaning',
-      title: 'It won\'t change what you mean',
-      subtitle: 'Clearer, not softer',
+      title: AppLocalizations.of(context)!.manual_ctMeaningTitle,
+      subtitle: AppLocalizations.of(context)!.manual_ctMeaningSubtitle,
       icon: Icons.record_voice_over_outlined,
       category: 'Conflict Translator',
       order: 4,
       contents: [
         ManualContent(
           id: 'ct_preserves_meaning',
-          title: 'Your actual concern stays intact',
+          title: AppLocalizations.of(context)!.manual_ctPreservesMeaningTitle,
           content:
-              'The rewrite is built to preserve what you\'re genuinely trying to say — it won\'t soften a real concern into nothing, or make you sound like you\'re apologizing for something you haven\'t decided you\'re sorry for. If what you wrote is already clear, the "rewrite" may simply be your own message back to you.',
+              AppLocalizations.of(context)!.manual_ctPreservesMeaningContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -165,50 +166,50 @@ class ConflictTranslatorDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_ct_partner_knows',
-        question: 'Will my partner know I used "Help me say this"?',
+        question: AppLocalizations.of(context)!.manual_faqCtPartnerKnowsQuestion,
         answer:
-            'No, never. Whatever you choose to send — your original, the rewrite, or your own edit — arrives as a completely ordinary message with no label or indicator attached.',
-        category: 'Conflict Translator',
+            AppLocalizations.of(context)!.manual_faqCtPartnerKnowsAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryConflictTranslator,
         order: 1,
       ),
       FAQModel(
         id: 'faq_ct_automatic',
-        question: 'Does the app ever suggest a rewrite automatically?',
+        question: AppLocalizations.of(context)!.manual_faqCtAutomaticQuestion,
         answer:
-            'No. This tool only ever appears when you explicitly tap "Help me say this" — Attune never interrupts your typing to suggest a rephrase on its own.',
-        category: 'Conflict Translator',
+            AppLocalizations.of(context)!.manual_faqCtAutomaticAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryConflictTranslator,
         order: 2,
       ),
       FAQModel(
         id: 'faq_ct_multiple_options',
-        question: 'Can I get more than one rewrite option?',
+        question: AppLocalizations.of(context)!.manual_faqCtMultipleOptionsQuestion,
         answer:
-            'No — you\'ll see one suggested rewrite at a time. If it doesn\'t feel right, you can edit it yourself or simply send your original message instead.',
-        category: 'Conflict Translator',
+            AppLocalizations.of(context)!.manual_faqCtMultipleOptionsAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryConflictTranslator,
         order: 3,
       ),
       FAQModel(
         id: 'faq_ct_soften_concern',
-        question: 'Will it soften a real concern I have?',
+        question: AppLocalizations.of(context)!.manual_faqCtSoftenConcernQuestion,
         answer:
-            'It\'s built not to. The rewrite aims to preserve your actual meaning and shouldn\'t turn a legitimate concern into nothing, or add false warmth that isn\'t genuinely yours.',
-        category: 'Conflict Translator',
+            AppLocalizations.of(context)!.manual_faqCtSoftenConcernAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryConflictTranslator,
         order: 4,
       ),
       FAQModel(
         id: 'faq_ct_limit',
-        question: 'Is there a limit on how often I can use it?',
+        question: AppLocalizations.of(context)!.manual_faqCtLimitQuestion,
         answer:
-            'Yes — up to 30 rewrites a day. Switching between Gentle and Plain words counts as a new one. If you reach the limit, the sheet tells you and you can try again tomorrow; you can always send your own message.',
-        category: 'Conflict Translator',
+            AppLocalizations.of(context)!.manual_faqCtLimitAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryConflictTranslator,
         order: 5,
       ),
       FAQModel(
         id: 'faq_ct_saved',
-        question: 'Is my draft or the rewrite saved anywhere?',
+        question: AppLocalizations.of(context)!.manual_faqCtSavedQuestion,
         answer:
-            'No — once you\'ve made your choice and sent (or dismissed) the sheet, the draft and suggested rewrite aren\'t kept as a stored record. Attune only notes, without any words, that the tool was used and which need it picked up.',
-        category: 'Conflict Translator',
+            AppLocalizations.of(context)!.manual_faqCtSavedAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryConflictTranslator,
         order: 6,
       ),
     ];

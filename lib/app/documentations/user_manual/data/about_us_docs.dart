@@ -10,17 +10,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class AboutUsDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'About us';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_aboutUsTitle;
 
   @override
   String get id => 'aboutUs';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'A few shared answers about your relationship';
+      AppLocalizations.of(context)!.manual_aboutUsSubtitle;
 
   @override
   IconData get icon => Icons.favorite_border_rounded;
@@ -32,76 +33,76 @@ class AboutUsDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'about_us_what',
-      title: 'What About us is',
-      subtitle: 'Short questions, every one skippable',
+      title: AppLocalizations.of(context)!.manual_aboutUsWhatTitle,
+      subtitle: AppLocalizations.of(context)!.manual_aboutUsWhatSubtitle,
       icon: Icons.favorite_border_rounded,
       category: 'About us',
       order: 1,
       contents: [
         ManualContent(
           id: 'about_us_questions',
-          title: 'The questions',
+          title: AppLocalizations.of(context)!.manual_aboutUsQuestionsTitle,
           numberPrefix: '1',
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'Your relationship: dating, engaged, married, or in your own words.',
-            'When you got together, as a month and year, a full date, or just the year.',
-            'If you are married, the year of your ceremony (up to two).',
-            'How you live, and whether there are children in your life together.',
-            'Whether to remember your anniversary.',
+            AppLocalizations.of(context)!.manual_aboutUsQuestionsBullet1,
+            AppLocalizations.of(context)!.manual_aboutUsQuestionsBullet2,
+            AppLocalizations.of(context)!.manual_aboutUsQuestionsBullet3,
+            AppLocalizations.of(context)!.manual_aboutUsQuestionsBullet4,
+            AppLocalizations.of(context)!.manual_aboutUsQuestionsBullet5,
           ],
         ),
         ManualContent(
           id: 'about_us_never_scored',
           title: '',
           content:
-              'Either of you can change these. It\'s never used to score or type you.',
+              AppLocalizations.of(context)!.manual_aboutUsNeverScoredContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'about_us_where',
-      title: 'Where to find it',
-      subtitle: 'Before and after your partner joins',
+      title: AppLocalizations.of(context)!.manual_aboutUsWhereTitle,
+      subtitle: AppLocalizations.of(context)!.manual_aboutUsWhereSubtitle,
       icon: Icons.place_outlined,
       category: 'About us',
       order: 2,
       contents: [
         ManualContent(
           id: 'about_us_before',
-          title: 'While your invite is waiting',
+          title: AppLocalizations.of(context)!.manual_aboutUsBeforeTitle,
           numberPrefix: '1',
           content:
-              'Your answers are a draft only you can see. When your partner joins, your answers become your shared About us.',
+              AppLocalizations.of(context)!.manual_aboutUsBeforeContent,
         ),
         ManualContent(
           id: 'about_us_after',
-          title: 'After your partner joins',
+          title: AppLocalizations.of(context)!.manual_aboutUsAfterTitle,
           numberPrefix: '2',
           content:
-              'In Settings, open Your relationship, then About us. Under each answer you can see who changed it last, and when.',
+              AppLocalizations.of(context)!.manual_aboutUsAfterContent,
         ),
         ManualContent(
           id: 'about_us_anniversary',
-          title: 'Your anniversary',
+          title: AppLocalizations.of(context)!.manual_aboutUsAnniversaryTitle,
           numberPrefix: '3',
           content:
-              'If you choose a date to remember, Together keeps one yearly reminder for it. Change or turn it off in About us.',
+              AppLocalizations.of(context)!.manual_aboutUsAnniversaryContent,
         ),
       ],
     ),
   ];
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) => [
     FAQModel(
       id: 'faq_about_us_told',
-      question: 'Does my partner get a notification when I change About us?',
+      question: AppLocalizations.of(context)!.manual_faqAboutUsToldQuestion,
       answer:
-          'No. There is no notification and no feed. Your partner sees the change, with your name, next time your partner opens About us.',
-      category: 'About us',
+          AppLocalizations.of(context)!.manual_faqAboutUsToldAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryAboutUs,
       order: 1,
     ),
   ];

@@ -9,17 +9,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class AttachmentStyleQuizDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Attachment Style Quiz';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_attachmentStyleQuizTitle;
 
   @override
   String get id => 'attachmentStyleQuiz';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'A snapshot of how you tend to show up in relationships';
+      AppLocalizations.of(context)!.manual_attachmentStyleQuizSubtitle;
 
   @override
   IconData get icon => Icons.psychology_alt_outlined;
@@ -31,42 +32,42 @@ class AttachmentStyleQuizDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'attach_what_it_is',
-      title: 'What it is',
-      subtitle: 'A spectrum, not a fixed label',
+      title: AppLocalizations.of(context)!.manual_attachWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_attachWhatItIsSubtitle,
       icon: Icons.psychology_alt_outlined,
       category: 'Attachment Quiz',
       order: 1,
       contents: [
         ManualContent(
           id: 'attach_intro',
-          title: 'Rooted in real research',
+          title: AppLocalizations.of(context)!.manual_attachIntroTitle,
           numberPrefix: '1',
           content:
-              '25 questions, about 5 minutes, exploring two dimensions psychologists use to understand how people connect: how much you worry about a partner\'s availability, and how comfortable you are with closeness and depending on others.',
+              AppLocalizations.of(context)!.manual_attachIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'attach_not_fixed',
           title: '',
           content:
-              'Your result is a snapshot of how you tend to show up right now — never presented as a permanent identity. Attachment tendencies genuinely shift with time, growth, and experience, and you can retake this quiz any time to see how things have changed.',
+              AppLocalizations.of(context)!.manual_attachNotFixedContent,
           type: ManualContentType.important,
         ),
       ],
     ),
     ManualSection(
       id: 'attach_result',
-      title: 'Your result',
-      subtitle: 'Warm language, real spectrum data',
+      title: AppLocalizations.of(context)!.manual_attachResultTitle,
+      subtitle: AppLocalizations.of(context)!.manual_attachResultSubtitle,
       icon: Icons.insights_outlined,
       category: 'Attachment Quiz',
       order: 2,
       contents: [
         ManualContent(
           id: 'attach_result_shows',
-          title: 'What you\'ll see',
+          title: AppLocalizations.of(context)!.manual_attachResultShowsTitle,
           content:
-              'Your result includes a named type (like "Secure" or "Anxious-secure") with a warm, plain-language description, plus the actual spectrum breakdown behind it — not just a label with nothing underneath.',
+              AppLocalizations.of(context)!.manual_attachResultShowsContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -74,24 +75,24 @@ class AttachmentStyleQuizDocs implements DocumentationModule {
           id: 'attach_no_bad_words',
           title: '',
           content:
-              'Your result never uses words like "disorder," "broken," or "toxic" — even the more challenging patterns are described with genuine warmth and framed as something you can work with, not something wrong with you.',
+              AppLocalizations.of(context)!.manual_attachNoBadWordsContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'attach_privacy',
-      title: 'Privacy and sharing',
-      subtitle: 'Yours until you choose otherwise',
+      title: AppLocalizations.of(context)!.manual_attachPrivacyTitle,
+      subtitle: AppLocalizations.of(context)!.manual_attachPrivacySubtitle,
       icon: Icons.lock_outline,
       category: 'Attachment Quiz',
       order: 3,
       contents: [
         ManualContent(
           id: 'attach_private_default',
-          title: 'Private by default',
+          title: AppLocalizations.of(context)!.manual_attachPrivateDefaultTitle,
           content:
-              'Your result is private and stays that way unless you explicitly choose to share it with your partner. Nothing is shared automatically, ever.',
+              AppLocalizations.of(context)!.manual_attachPrivateDefaultContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -104,34 +105,34 @@ class AttachmentStyleQuizDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_attach_permanent',
-        question: 'Is my attachment style permanent?',
+        question: AppLocalizations.of(context)!.manual_faqAttachPermanentQuestion,
         answer:
-            'No — it\'s presented as how you tend to show up right now, not a fixed identity. Attachment tendencies can and do shift with growth, therapy, and life experience.',
-        category: 'Attachment Quiz',
+            AppLocalizations.of(context)!.manual_faqAttachPermanentAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryAttachmentQuiz,
         order: 1,
       ),
       FAQModel(
         id: 'faq_attach_partner_sees',
-        question: 'Can my partner see my result without my permission?',
+        question: AppLocalizations.of(context)!.manual_faqAttachPartnerSeesQuestion,
         answer:
-            'No — your result is private by default. It\'s only ever visible to your partner if you explicitly choose to share it.',
-        category: 'Attachment Quiz',
+            AppLocalizations.of(context)!.manual_faqAttachPartnerSeesAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryAttachmentQuiz,
         order: 2,
       ),
       FAQModel(
         id: 'faq_attach_retake',
-        question: 'Can I retake the quiz?',
+        question: AppLocalizations.of(context)!.manual_faqAttachRetakeQuestion,
         answer:
-            'Yes, any time. Your new result replaces the old one, and past results are kept so you can track how you\'ve changed over time.',
-        category: 'Attachment Quiz',
+            AppLocalizations.of(context)!.manual_faqAttachRetakeAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryAttachmentQuiz,
         order: 3,
       ),
       FAQModel(
         id: 'faq_attach_diagnosis',
-        question: 'Is this a clinical diagnosis?',
+        question: AppLocalizations.of(context)!.manual_faqAttachDiagnosisQuestion,
         answer:
-            'No. This is a self-reflection tool based on established attachment research, not a clinical assessment or diagnosis of any kind.',
-        category: 'Attachment Quiz',
+            AppLocalizations.of(context)!.manual_faqAttachDiagnosisAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryAttachmentQuiz,
         order: 4,
       ),
     ];

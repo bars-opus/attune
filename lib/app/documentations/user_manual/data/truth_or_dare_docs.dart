@@ -9,20 +9,21 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class TruthOrDareDocs implements DocumentationModule {
   @override
   int get order => 14;
 
   @override
-  String getTitle(BuildContext context) => 'Truth or Dare';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_truthOrDareTitle;
 
   @override
   String get id => 'truthOrDare';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'A classic game, reimagined for two people';
+      AppLocalizations.of(context)!.manual_truthOrDareSubtitle;
 
   @override
   IconData get icon => Icons.style_outlined;
@@ -31,57 +32,57 @@ class TruthOrDareDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'tod_how_it_works',
-      title: 'How it works',
-      subtitle: 'You choose the envelope',
+      title: AppLocalizations.of(context)!.manual_todHowItWorksTitle,
+      subtitle: AppLocalizations.of(context)!.manual_todHowItWorksSubtitle,
       icon: Icons.style_outlined,
       category: 'Truth or Dare',
       order: 1,
       contents: [
         ManualContent(
           id: 'tod_intro',
-          title: 'Choose an envelope',
+          title: AppLocalizations.of(context)!.manual_todIntroTitle,
           numberPrefix: '1',
           content:
-              'On your turn you see two envelopes, Truth and Dare, and you choose one. It opens to your question or your dare, and your partner watches it open on their phone at the same moment.',
+              AppLocalizations.of(context)!.manual_todIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_turns',
-          title: 'Taking turns',
+          title: AppLocalizations.of(context)!.manual_todTurnsTitle,
           content:
-              'Whoever accepted the invite goes first, and then you take turns. Ten rounds make up a full game, which takes about 15 minutes.',
+              AppLocalizations.of(context)!.manual_todTurnsContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_truth',
-          title: 'If you get a Truth',
+          title: AppLocalizations.of(context)!.manual_todTruthTitle,
           content:
-              'You\'ll see a question and a text box. Write your answer (up to 200 characters) and submit — your partner will see what you wrote once you do.',
+              AppLocalizations.of(context)!.manual_todTruthContent,
           numberPrefix: '3',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_dare',
-          title: 'If you get a Dare',
+          title: AppLocalizations.of(context)!.manual_todDareTitle,
           content:
-              'You\'ll see something to do in real life. Once you\'ve done it, tap Done, and your partner confirms it with Yes, they did it, or Not yet. A dare your partner hasn\'t confirmed stays open, and you can tap Done again once you\'ve done it.',
+              AppLocalizations.of(context)!.manual_todDareContent,
           numberPrefix: '4',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_reading',
-          title: 'One answers, the other reads',
+          title: AppLocalizations.of(context)!.manual_todReadingTitle,
           content:
-              'Only the player whose turn it is answers a truth. The other reads the answer and taps Next round, and until then the one who answered sees that their partner is reading it.',
+              AppLocalizations.of(context)!.manual_todReadingContent,
           numberPrefix: '5',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_result',
-          title: 'The result and the end',
+          title: AppLocalizations.of(context)!.manual_todResultTitle,
           content:
-              'Each round\'s result names whoever answered. The game ends on a shared screen, where Play again starts a new game in the same tone.',
+              AppLocalizations.of(context)!.manual_todResultContent,
           numberPrefix: '6',
           type: ManualContentType.text,
         ),
@@ -89,39 +90,39 @@ class TruthOrDareDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'tod_landing',
-      title: 'Starting a game',
-      subtitle: 'Truth or Dare\'s page',
+      title: AppLocalizations.of(context)!.manual_todLandingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_todLandingSubtitle,
       icon: Icons.tune,
       category: 'Truth or Dare',
       order: 2,
       contents: [
         ManualContent(
           id: 'tod_tones',
-          title: 'Five tones',
+          title: AppLocalizations.of(context)!.manual_todTonesTitle,
           content:
-              'On Truth or Dare\'s page, pick a tone to start a game. The tone shapes the truths and dares you get:',
+              AppLocalizations.of(context)!.manual_todTonesContent,
           numberPrefix: '1',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Connecting:** Warm questions and gentle dares.',
-            '**Romantic:** Soft, close and affectionate.',
-            '**Playful:** Silly truths and sillier dares.',
-            '**Spicy:** Flirty, with extra heat.',
-            '**Intimate:** Adult prompts, and each of you is asked first.',
+            AppLocalizations.of(context)!.manual_todTonesBullet1,
+            AppLocalizations.of(context)!.manual_todTonesBullet2,
+            AppLocalizations.of(context)!.manual_todTonesBullet3,
+            AppLocalizations.of(context)!.manual_todTonesBullet4,
+            AppLocalizations.of(context)!.manual_todTonesBullet5,
           ],
         ),
         ManualContent(
           id: 'tod_intimate',
           title: '',
           content:
-              'Intimate asks you to confirm before the game is made, and your partner will need to confirm before the game starts.',
+              AppLocalizations.of(context)!.manual_todIntimateContent,
           type: ManualContentType.important,
         ),
         ManualContent(
           id: 'tod_landing_rows',
-          title: 'Your prompts and Past games',
+          title: AppLocalizations.of(context)!.manual_todLandingRowsTitle,
           content:
-              'Your prompts holds the truths and dares you write yourself. Past games lists your finished games.',
+              AppLocalizations.of(context)!.manual_todLandingRowsContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -129,25 +130,25 @@ class TruthOrDareDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'tod_custom',
-      title: 'Writing your own',
-      subtitle: 'Custom Truths and Dares, private by default',
+      title: AppLocalizations.of(context)!.manual_todCustomTitle,
+      subtitle: AppLocalizations.of(context)!.manual_todCustomSubtitle,
       icon: Icons.edit_note,
       category: 'Truth or Dare',
       order: 4,
       contents: [
         ManualContent(
           id: 'tod_custom_create',
-          title: 'Create your own questions',
+          title: AppLocalizations.of(context)!.manual_todCustomCreateTitle,
           content:
-              'You can write your own Truths or Dares (up to 200 characters) and choose a tone for them. When you create one, it starts out private to you — your partner won\'t see it unless you explicitly choose to share it.',
+              AppLocalizations.of(context)!.manual_todCustomCreateContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_custom_report',
-          title: 'Reporting a question',
+          title: AppLocalizations.of(context)!.manual_todCustomReportTitle,
           content:
-              'If your partner shares a custom question you\'d rather not see again, you can report it. Since only the two of you ever see it, a single report is enough to pull it out of rotation right away — the creator gets a generic notice, not the specifics of why.',
+              AppLocalizations.of(context)!.manual_todCustomReportContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -155,25 +156,25 @@ class TruthOrDareDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'tod_safety_privacy',
-      title: 'Safety and your history',
-      subtitle: 'What\'s kept, and what looks out for you',
+      title: AppLocalizations.of(context)!.manual_todSafetyPrivacyTitle,
+      subtitle: AppLocalizations.of(context)!.manual_todSafetyPrivacySubtitle,
       icon: Icons.shield_outlined,
       category: 'Truth or Dare',
       order: 5,
       contents: [
         ManualContent(
           id: 'tod_safety_check',
-          title: 'A light safety check on Truth answers',
+          title: AppLocalizations.of(context)!.manual_todSafetyCheckTitle,
           content:
-              'Truth answers pass through the same safety check used elsewhere in Attune. If something concerning comes up, the game doesn\'t interrupt or flag it to you — but the reader may quietly be shown supportive resources. This is a light-touch safety net, not moderation of your answers.',
+              AppLocalizations.of(context)!.manual_todSafetyCheckContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tod_history',
-          title: 'What your session history shows',
+          title: AppLocalizations.of(context)!.manual_todHistoryTitle,
           content:
-              'Your Games history for Truth or Dare shows only the shape of a past session — date, tone, and how many Truths versus Dares — not the full answers themselves. Right after a session, you can still review the round details before moving on.',
+              AppLocalizations.of(context)!.manual_todHistoryContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -181,24 +182,24 @@ class TruthOrDareDocs implements DocumentationModule {
           id: 'tod_disclosure',
           title: '',
           content:
-              'Before you submit a Truth answer, the screen tells you plainly that it\'s stored in your game history and your partner will see it — no surprises about where your words go.',
+              AppLocalizations.of(context)!.manual_todDisclosureContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'tod_leaving',
-      title: 'Leaving a game',
-      subtitle: 'It ends for you and your partner',
+      title: AppLocalizations.of(context)!.manual_todLeavingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_todLeavingSubtitle,
       icon: Icons.logout,
       category: 'Truth or Dare',
       order: 6,
       contents: [
         ManualContent(
           id: 'tod_leave_game',
-          title: 'Leave game',
+          title: AppLocalizations.of(context)!.manual_todLeaveGameTitle,
           content:
-              'Leave game, in the settings (the gear) of a game in play, asks first, then ends the game for you and your partner.',
+              AppLocalizations.of(context)!.manual_todLeaveGameContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -211,50 +212,50 @@ class TruthOrDareDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_tod_choose_type',
-        question: 'Can I choose Truth or Dare myself?',
+        question: AppLocalizations.of(context)!.manual_faqTodChooseTypeQuestion,
         answer:
-            'Yes. On your turn you choose the Truth envelope or the Dare envelope, and it opens to a question or a dare in the game\'s tone.',
-        category: 'Truth or Dare',
+            AppLocalizations.of(context)!.manual_faqTodChooseTypeAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryTruthOrDare,
         order: 1,
       ),
       FAQModel(
         id: 'faq_tod_dare_confirm',
-        question: 'What happens after I tap Done on a dare?',
+        question: AppLocalizations.of(context)!.manual_faqTodDareConfirmQuestion,
         answer:
-            'Your partner is asked whether you did it. If they tap Yes, they did it, the game moves on to their turn. If they tap Not yet, the dare stays open until you tap Done again.',
-        category: 'Truth or Dare',
+            AppLocalizations.of(context)!.manual_faqTodDareConfirmAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryTruthOrDare,
         order: 2,
       ),
       FAQModel(
         id: 'faq_tod_next_round',
-        question: 'Who taps Next round?',
+        question: AppLocalizations.of(context)!.manual_faqTodNextRoundQuestion,
         answer:
-            'The partner who is reading. The one who answered sees that their partner is reading it until then.',
-        category: 'Truth or Dare',
+            AppLocalizations.of(context)!.manual_faqTodNextRoundAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryTruthOrDare,
         order: 3,
       ),
       FAQModel(
         id: 'faq_tod_custom_private',
-        question: 'Are my custom questions visible to my partner automatically?',
+        question: AppLocalizations.of(context)!.manual_faqTodCustomPrivateQuestion,
         answer:
-            'No. Every custom Truth or Dare you write starts private to you. Your partner only sees it if you explicitly choose to share it.',
-        category: 'Truth or Dare',
+            AppLocalizations.of(context)!.manual_faqTodCustomPrivateAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryTruthOrDare,
         order: 4,
       ),
       FAQModel(
         id: 'faq_tod_dare_proof',
-        question: 'Do I need to send proof I completed a Dare?',
+        question: AppLocalizations.of(context)!.manual_faqTodDareProofQuestion,
         answer:
-            'No. You tap Done once you\'ve done it in real life, and your partner, who was there, confirms it. No photo or video is needed.',
-        category: 'Truth or Dare',
+            AppLocalizations.of(context)!.manual_faqTodDareProofAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryTruthOrDare,
         order: 5,
       ),
       FAQModel(
         id: 'faq_tod_history_full',
-        question: 'Can I go back and read old Truth answers later?',
+        question: AppLocalizations.of(context)!.manual_faqTodHistoryFullQuestion,
         answer:
-            'Your saved session history shows only counts and tone, not the full answers. You can review full round details right after finishing a session, but the history list itself keeps only the metadata, not the content.',
-        category: 'Truth or Dare',
+            AppLocalizations.of(context)!.manual_faqTodHistoryFullAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryTruthOrDare,
         order: 6,
       ),
     ];

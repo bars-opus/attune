@@ -9,17 +9,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class TogetherDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Together calendar';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_togetherTitle;
 
   @override
   String get id => 'together';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'Your dates, rituals and plans — suggested, never imposed';
+      AppLocalizations.of(context)!.manual_togetherSubtitle;
 
   @override
   IconData get icon => Icons.calendar_month_outlined;
@@ -31,91 +32,91 @@ class TogetherDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'together_what',
-      title: 'What you\'ll see',
-      subtitle: 'Planning → Calendar',
+      title: AppLocalizations.of(context)!.manual_togetherWhatTitle,
+      subtitle: AppLocalizations.of(context)!.manual_togetherWhatSubtitle,
       icon: Icons.calendar_month_outlined,
       category: 'Together',
       order: 1,
       contents: [
         ManualContent(
           id: 'together_sections',
-          title: 'From today to your story',
+          title: AppLocalizations.of(context)!.manual_togetherSectionsTitle,
           numberPrefix: '1',
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Needs you:** suggestions waiting for your answer, to-dos nobody has taken, polls to vote on.',
-            '**Today and This week:** what\'s planned, and when you\'re both free.',
-            '**Rituals:** the regular things you\'ve agreed to, like a weekly date night.',
-            '**Coming up:** birthdays, anniversaries and plans ahead.',
-            '**Our story:** recent moments and "On this day" from earlier years.',
+            AppLocalizations.of(context)!.manual_togetherSectionsBullet1,
+            AppLocalizations.of(context)!.manual_togetherSectionsBullet2,
+            AppLocalizations.of(context)!.manual_togetherSectionsBullet3,
+            AppLocalizations.of(context)!.manual_togetherSectionsBullet4,
+            AppLocalizations.of(context)!.manual_togetherSectionsBullet5,
           ],
         ),
         ManualContent(
           id: 'together_switch',
-          title: 'Agenda or Month',
+          title: AppLocalizations.of(context)!.manual_togetherSwitchTitle,
           numberPrefix: '2',
-          content: 'Switch between a running list and a month view at the top.',
+          content: AppLocalizations.of(context)!.manual_togetherSwitchContent,
         ),
       ],
     ),
     ManualSection(
       id: 'together_suggest',
-      title: 'Suggesting, not deciding',
-      subtitle: 'Anything that involves your partner is a proposal',
+      title: AppLocalizations.of(context)!.manual_togetherSuggestTitle,
+      subtitle: AppLocalizations.of(context)!.manual_togetherSuggestSubtitle,
       icon: Icons.handshake_outlined,
       category: 'Together',
       order: 2,
       contents: [
         ManualContent(
           id: 'together_proposals',
-          title: 'Proposals',
+          title: AppLocalizations.of(context)!.manual_togetherProposalsTitle,
           numberPrefix: '1',
           content:
-              'Suggest a plan with up to three times; your partner picks one or declines. A suggestion nobody answers quietly expires after 7 days.',
+              AppLocalizations.of(context)!.manual_togetherProposalsContent,
         ),
         ManualContent(
           id: 'together_rituals',
-          title: 'Rituals',
+          title: AppLocalizations.of(context)!.manual_togetherRitualsTitle,
           numberPrefix: '2',
           content:
-              'Agree once on a weekly or fortnightly ritual and it fills itself in ahead. Either of you can skip a week, move it, pause it or end it.',
+              AppLocalizations.of(context)!.manual_togetherRitualsContent,
         ),
         ManualContent(
           id: 'together_no_scores',
           title: '',
           content:
-              'No streaks, badges or counts — skipping a ritual is never held against anyone.',
+              AppLocalizations.of(context)!.manual_togetherNoScoresContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'together_settings',
-      title: 'Calendar preferences',
-      subtitle: 'Everything is off until you turn it on',
+      title: AppLocalizations.of(context)!.manual_togetherSettingsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_togetherSettingsSubtitle,
       icon: Icons.tune_outlined,
       category: 'Together',
       order: 3,
       contents: [
         ManualContent(
           id: 'together_settings_list',
-          title: 'Your choices',
+          title: AppLocalizations.of(context)!.manual_togetherSettingsListTitle,
           numberPrefix: '1',
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Morning summary:** one note at 8am when something involves you.',
-            '**Free time together:** shows when you\'re both free. Only the fact that you\'re busy leaves your phone — never titles, places or people.',
-            '**Home screen and lock screen:** show your next plan discreetly. Anyone who sees your phone can see it; quick exit clears it.',
-            '**Your phone\'s calendar or a calendar link:** add your plans to Google, Apple or Outlook. Titles and places stay hidden unless you turn them on.',
+            AppLocalizations.of(context)!.manual_togetherSettingsListBullet1,
+            AppLocalizations.of(context)!.manual_togetherSettingsListBullet2,
+            AppLocalizations.of(context)!.manual_togetherSettingsListBullet3,
+            AppLocalizations.of(context)!.manual_togetherSettingsListBullet4,
           ],
         ),
         ManualContent(
           id: 'together_link_private',
           title: '',
           content:
-              'Anyone with your calendar link can see your Together calendar, so keep it to yourself. You can get a new link or turn it off any time; ending a relationship turns both links off.',
+              AppLocalizations.of(context)!.manual_togetherLinkPrivateContent,
           type: ManualContentType.important,
         ),
       ],
@@ -123,21 +124,21 @@ class TogetherDocs implements DocumentationModule {
   ];
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) => [
     FAQModel(
       id: 'faq_together_private_event',
-      question: 'Can I add something my partner can\'t see?',
+      question: AppLocalizations.of(context)!.manual_faqTogetherPrivateEventQuestion,
       answer:
-          'Yes. A private or surprise event is shown only to you — in the app, in your calendar link and in "free time" — until you choose otherwise.',
-      category: 'Together',
+          AppLocalizations.of(context)!.manual_faqTogetherPrivateEventAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryTogether,
       order: 1,
     ),
     FAQModel(
       id: 'faq_together_free_off',
-      question: 'What happens when I turn off Free time together?',
+      question: AppLocalizations.of(context)!.manual_faqTogetherFreeOffQuestion,
       answer:
-          'Your busy times are deleted straight away, and your partner isn\'t told.',
-      category: 'Together',
+          AppLocalizations.of(context)!.manual_faqTogetherFreeOffAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryTogether,
       order: 2,
     ),
   ];

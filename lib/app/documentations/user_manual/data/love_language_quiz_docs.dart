@@ -9,17 +9,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class LoveLanguageQuizDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'What feels loving';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_loveLanguageQuizTitle;
 
   @override
   String get id => 'loveLanguageQuiz';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'What feels loving to you right now';
+      AppLocalizations.of(context)!.manual_loveLanguageQuizSubtitle;
 
   @override
   IconData get icon => Icons.self_improvement_outlined;
@@ -31,32 +32,32 @@ class LoveLanguageQuizDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'love_lang_what_it_is',
-      title: 'What it is',
-      subtitle: 'Self-awareness, not a matching test',
+      title: AppLocalizations.of(context)!.manual_loveLangWhatItIsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_loveLangWhatItIsSubtitle,
       icon: Icons.self_improvement_outlined,
       category: 'What feels loving',
       order: 1,
       contents: [
         ManualContent(
           id: 'love_lang_intro',
-          title: 'Five ratings, under a minute',
+          title: AppLocalizations.of(context)!.manual_loveLangIntroTitle,
           numberPrefix: '1',
           content:
-              'Rate five ways of feeling cared for (words, time together, help, touch and small gifts) as not really, a little or a lot. You can add the moments they matter most, like when you\'re stressed or celebrating.',
+              AppLocalizations.of(context)!.manual_loveLangIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'love_lang_framework',
           title: '',
           content:
-              'Based on a popular framework, not a science. There\'s no type and no "your love language is"; what feels loving changes with the week you\'re having.',
+              AppLocalizations.of(context)!.manual_loveLangFrameworkContent,
           type: ManualContentType.important,
         ),
         ManualContent(
           id: 'love_lang_not_compatibility',
           title: '',
           content:
-              'It\'s never used to score compatibility or in your monthly readout. Research hasn\'t found that "matching" predicts anything about a relationship, so Attune never treats it that way.',
+              AppLocalizations.of(context)!.manual_loveLangNotCompatibilityContent,
           type: ManualContentType.tip,
         ),
       ],
@@ -68,34 +69,34 @@ class LoveLanguageQuizDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_love_lang_matching',
-        question: 'Does it matter if ours are different?',
+        question: AppLocalizations.of(context)!.manual_faqLoveLangMatchingQuestion,
         answer:
-            'No. Different answers are just useful to know; Attune never suggests a difference is a problem.',
-        category: 'What feels loving',
+            AppLocalizations.of(context)!.manual_faqLoveLangMatchingAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWhatFeelsLoving,
         order: 1,
       ),
       FAQModel(
         id: 'faq_love_lang_compatibility',
-        question: 'Is this used anywhere as a compatibility score?',
+        question: AppLocalizations.of(context)!.manual_faqLoveLangCompatibilityQuestion,
         answer:
-            'No, never. It\'s for you, and it isn\'t read by the monthly readout or any matching.',
-        category: 'What feels loving',
+            AppLocalizations.of(context)!.manual_faqLoveLangCompatibilityAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWhatFeelsLoving,
         order: 2,
       ),
       FAQModel(
         id: 'faq_love_lang_retake',
-        question: 'Can I change my answers?',
+        question: AppLocalizations.of(context)!.manual_faqLoveLangRetakeQuestion,
         answer:
-            'Yes, any time. If you shared them, your partner sees the newest version.',
-        category: 'What feels loving',
+            AppLocalizations.of(context)!.manual_faqLoveLangRetakeAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWhatFeelsLoving,
         order: 3,
       ),
       FAQModel(
         id: 'faq_love_lang_share',
-        question: 'Is it shared with my partner automatically?',
+        question: AppLocalizations.of(context)!.manual_faqLoveLangShareQuestion,
         answer:
-            'No. It\'s private unless you choose to share it.',
-        category: 'What feels loving',
+            AppLocalizations.of(context)!.manual_faqLoveLangShareAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryWhatFeelsLoving,
         order: 4,
       ),
     ];

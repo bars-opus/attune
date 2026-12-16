@@ -9,20 +9,21 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class ThisOrThatDocs implements DocumentationModule {
   @override
   int get order => 15;
 
   @override
-  String getTitle(BuildContext context) => 'This or That';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_thisOrThatTitle;
 
   @override
   String get id => 'thisOrThat';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'Fast, fun binary choices — see how you match';
+      AppLocalizations.of(context)!.manual_thisOrThatSubtitle;
 
   @override
   IconData get icon => Icons.compare_arrows;
@@ -31,25 +32,25 @@ class ThisOrThatDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'tot_how_it_works',
-      title: 'How it works',
-      subtitle: 'Ten quick questions, no wrong answers',
+      title: AppLocalizations.of(context)!.manual_totHowItWorksTitle,
+      subtitle: AppLocalizations.of(context)!.manual_totHowItWorksSubtitle,
       icon: Icons.swap_horiz,
       category: 'This or That',
       order: 1,
       contents: [
         ManualContent(
           id: 'tot_intro',
-          title: 'Answer all ten, then see if you match',
+          title: AppLocalizations.of(context)!.manual_totIntroTitle,
           numberPrefix: '1',
           content:
-              'A game is ten simple either-or questions, like "Pizza or Pasta?" You each answer all ten on your own phone, in your own time, then lock your answers in. Neither of you sees the other\'s picks until you have both locked in. Then the reveal turns every answer over, one question at a time, and shows where you matched.',
+              AppLocalizations.of(context)!.manual_totIntroContent,
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tot_length',
-          title: 'Quick by design',
+          title: AppLocalizations.of(context)!.manual_totLengthTitle,
           content:
-              'A full game is 10 questions, usually around 5 minutes — short enough to play during a coffee break, with no pressure to get things "right." There are no wrong answers here.',
+              AppLocalizations.of(context)!.manual_totLengthContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -57,46 +58,46 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_change_answer',
           title: '',
           content:
-              'Before you lock in, you can change any answer: the review lists all ten, and tapping one takes you back to it. Once you have locked in, your answers stay as they are.',
+              AppLocalizations.of(context)!.manual_totChangeAnswerContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'tot_landing',
-      title: 'Starting a game',
-      subtitle: 'This or That\'s page',
+      title: AppLocalizations.of(context)!.manual_totLandingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_totLandingSubtitle,
       icon: Icons.tune,
       category: 'This or That',
       order: 2,
       contents: [
         ManualContent(
           id: 'tot_tones',
-          title: 'Five tones',
+          title: AppLocalizations.of(context)!.manual_totTonesTitle,
           content:
-              'On This or That\'s page, pick a tone to start a game:',
+              AppLocalizations.of(context)!.manual_totTonesContent,
           numberPrefix: '1',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Connecting:** Easy questions that bring you closer.',
-            '**Romantic:** Soft, affectionate, and a little dreamy.',
-            '**Playful:** Silly choices and surprising debates.',
-            '**Spicy:** Flirty choices with extra heat.',
-            '**Intimate:** Deeper adult questions, with consent.',
+            AppLocalizations.of(context)!.manual_totTonesBullet1,
+            AppLocalizations.of(context)!.manual_totTonesBullet2,
+            AppLocalizations.of(context)!.manual_totTonesBullet3,
+            AppLocalizations.of(context)!.manual_totTonesBullet4,
+            AppLocalizations.of(context)!.manual_totTonesBullet5,
           ],
         ),
         ManualContent(
           id: 'tot_intimate',
           title: '',
           content:
-              'Intimate first asks you to choose it together: the tone includes adult questions for committed couples, and your partner will also be asked before the game begins.',
+              AppLocalizations.of(context)!.manual_totIntimateContent,
           type: ManualContentType.important,
         ),
         ManualContent(
           id: 'tot_landing_rows',
-          title: 'Your questions and Past games',
+          title: AppLocalizations.of(context)!.manual_totLandingRowsTitle,
           content:
-              'Your questions holds the questions you write yourself. Past games lists your finished games.',
+              AppLocalizations.of(context)!.manual_totLandingRowsContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -104,17 +105,17 @@ class ThisOrThatDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'tot_choosing_source',
-      title: 'Your questions in a game',
-      subtitle: 'Shared questions join the ten',
+      title: AppLocalizations.of(context)!.manual_totChoosingSourceTitle,
+      subtitle: AppLocalizations.of(context)!.manual_totChoosingSourceSubtitle,
       icon: Icons.shuffle,
       category: 'This or That',
       order: 3,
       contents: [
         ManualContent(
           id: 'tot_source_turn',
-          title: 'How the ten are chosen',
+          title: AppLocalizations.of(context)!.manual_totSourceTurnTitle,
           content:
-              'When your partner accepts a game, the ten questions are dealt for the tone you picked. Up to three of them can be questions one of you wrote and shared for that tone; the rest come from the preset deck.',
+              AppLocalizations.of(context)!.manual_totSourceTurnContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -122,25 +123,25 @@ class ThisOrThatDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'tot_custom_questions',
-      title: 'Writing your own questions',
-      subtitle: 'Make the game personal',
+      title: AppLocalizations.of(context)!.manual_totCustomQuestionsTitle,
+      subtitle: AppLocalizations.of(context)!.manual_totCustomQuestionsSubtitle,
       icon: Icons.edit_note,
       category: 'This or That',
       order: 4,
       contents: [
         ManualContent(
           id: 'tot_custom_what',
-          title: 'Two options, your way',
+          title: AppLocalizations.of(context)!.manual_totCustomWhatTitle,
           content:
-              'You can create your own binary question with two custom options (and optional emoji for each) to make the game feel personal to your relationship — inside jokes, shared memories, anything you like.',
+              AppLocalizations.of(context)!.manual_totCustomWhatContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'tot_custom_sharing',
-          title: 'Sharing and privacy',
+          title: AppLocalizations.of(context)!.manual_totCustomSharingTitle,
           content:
-              'By default, a custom question you create is shared with your partner so it can come up during play. You can choose to make one private instead, keeping it just for your own reference.',
+              AppLocalizations.of(context)!.manual_totCustomSharingContent,
           numberPrefix: '2',
           type: ManualContentType.text,
         ),
@@ -148,17 +149,17 @@ class ThisOrThatDocs implements DocumentationModule {
     ),
     ManualSection(
       id: 'tot_ending',
-      title: 'Finishing a session',
-      subtitle: 'Your match count, and one moment worth remembering',
+      title: AppLocalizations.of(context)!.manual_totEndingTitle,
+      subtitle: AppLocalizations.of(context)!.manual_totEndingSubtitle,
       icon: Icons.flag_outlined,
       category: 'This or That',
       order: 5,
       contents: [
         ManualContent(
           id: 'tot_end_screen',
-          title: 'The end screen',
+          title: AppLocalizations.of(context)!.manual_totEndScreenTitle,
           content:
-              'After the reveal, you\'ll see how many times you matched, plus one "most interesting pick" — usually the question where your answers differed most, or an especially memorable one. From there you can play again or try another game.',
+              AppLocalizations.of(context)!.manual_totEndScreenContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -166,24 +167,24 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_one_active',
           title: '',
           content:
-              'You can have one This or That game with your partner at a time. While it\'s under way, This or That\'s page hides the tones, and its button opens the game in progress.',
+              AppLocalizations.of(context)!.manual_totOneActiveContent,
           type: ManualContentType.important,
         ),
       ],
     ),
     ManualSection(
       id: 'tot_reminder',
-      title: 'Send a reminder',
-      subtitle: 'A gentle nudge, only in This or That',
+      title: AppLocalizations.of(context)!.manual_totReminderTitle,
+      subtitle: AppLocalizations.of(context)!.manual_totReminderSubtitle,
       icon: Icons.notifications_none_outlined,
       category: 'This or That',
       order: 6,
       contents: [
         ManualContent(
           id: 'tot_reminder_when',
-          title: 'When you can send one',
+          title: AppLocalizations.of(context)!.manual_totReminderWhenTitle,
           content:
-              'This or That is the only game with a reminder. When you\'ve locked in your answers and your partner hasn\'t, Send a reminder appears on This or That\'s page two hours after you locked in; the waiting screen offers the same nudge. Once one is sent, it isn\'t offered again for four hours.',
+              AppLocalizations.of(context)!.manual_totReminderWhenContent,
           numberPrefix: '1',
           type: ManualContentType.text,
         ),
@@ -191,7 +192,7 @@ class ThisOrThatDocs implements DocumentationModule {
           id: 'tot_reminder_words',
           title: '',
           content:
-              'The reminder is sent to your partner as a notification that says only "Your move" and "A game is waiting for you." — not the game, not your name, not the question, not your pick.',
+              AppLocalizations.of(context)!.manual_totReminderWordsContent,
           type: ManualContentType.tip,
         ),
       ],
@@ -203,42 +204,42 @@ class ThisOrThatDocs implements DocumentationModule {
     return [
       FAQModel(
         id: 'faq_tot_see_partner_first',
-        question: 'Can I see my partner\'s answer before I pick mine?',
+        question: AppLocalizations.of(context)!.manual_faqTotSeePartnerFirstQuestion,
         answer:
-            'No — you each answer all ten on your own, and your partner\'s answers stay hidden until you have both locked in. That keeps your picks genuinely your own.',
-        category: 'This or That',
+            AppLocalizations.of(context)!.manual_faqTotSeePartnerFirstAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryThisOrThat,
         order: 1,
       ),
       FAQModel(
         id: 'faq_tot_change_mind',
-        question: 'Can I change my answer after picking?',
+        question: AppLocalizations.of(context)!.manual_faqTotChangeMindQuestion,
         answer:
-            'Yes, until you lock in. The review lists all ten answers; tap one to change it. Once you lock in, your answers stay as they are.',
-        category: 'This or That',
+            AppLocalizations.of(context)!.manual_faqTotChangeMindAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryThisOrThat,
         order: 2,
       ),
       FAQModel(
         id: 'faq_tot_low_match',
-        question: 'What if we don\'t match very often?',
+        question: AppLocalizations.of(context)!.manual_faqTotLowMatchQuestion,
         answer:
-            'That\'s completely normal, and there\'s no penalty for it. This or That isn\'t about scoring high — differing answers are often the most interesting conversation starters.',
-        category: 'This or That',
+            AppLocalizations.of(context)!.manual_faqTotLowMatchAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryThisOrThat,
         order: 3,
       ),
       FAQModel(
         id: 'faq_tot_custom_default',
-        question: 'Are my custom questions shared with my partner automatically?',
+        question: AppLocalizations.of(context)!.manual_faqTotCustomDefaultQuestion,
         answer:
-            'By default, yes — custom questions are shared so they can appear during play. You can mark one as private if you\'d rather keep it to yourself.',
-        category: 'This or That',
+            AppLocalizations.of(context)!.manual_faqTotCustomDefaultAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryThisOrThat,
         order: 4,
       ),
       FAQModel(
         id: 'faq_tot_second_game',
-        question: 'Can we play a second game while one is already going?',
+        question: AppLocalizations.of(context)!.manual_faqTotSecondGameQuestion,
         answer:
-            'Not for This or That — only one game can be under way with your partner at a time. While it is, This or That\'s page hides the tones, and its button opens the game in progress.',
-        category: 'This or That',
+            AppLocalizations.of(context)!.manual_faqTotSecondGameAnswer,
+        category: AppLocalizations.of(context)!.manual_faqCategoryThisOrThat,
         order: 5,
       ),
     ];

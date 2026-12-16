@@ -10,17 +10,18 @@ import 'package:attune/app/documentations/user_manual/models/documentation_model
 import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class PrivacyDataDocs implements DocumentationModule {
   @override
-  String getTitle(BuildContext context) => 'Your privacy and data';
+  String getTitle(BuildContext context) => AppLocalizations.of(context)!.manual_privacyDataTitle;
 
   @override
   String get id => 'privacyData';
 
   @override
   String getSubtitle(BuildContext context) =>
-      'What your partner can see, what stays yours, and how to take it with you';
+      AppLocalizations.of(context)!.manual_privacyDataSubtitle;
 
   @override
   IconData get icon => Icons.privacy_tip_outlined;
@@ -32,44 +33,44 @@ class PrivacyDataDocs implements DocumentationModule {
   List<ManualSection> getSections(BuildContext context) => [
     ManualSection(
       id: 'privacy_seen',
-      title: 'Read ticks and "seen"',
-      subtitle: 'Only when you both agree',
+      title: AppLocalizations.of(context)!.manual_privacySeenTitle,
+      subtitle: AppLocalizations.of(context)!.manual_privacySeenSubtitle,
       icon: Icons.done_all,
       category: 'Privacy',
       order: 1,
       contents: [
         ManualContent(
           id: 'privacy_seen_setting',
-          title: 'One setting, both of you',
+          title: AppLocalizations.of(context)!.manual_privacySeenSettingTitle,
           numberPrefix: '1',
           content:
-              '"Show when we\'ve seen things", in the Pulse tab of your chat, controls read ticks and story "seen" marks. They show only when you have both turned it on. Either of you can turn it off at any time, and the other isn\'t told.',
+              AppLocalizations.of(context)!.manual_privacySeenSettingContent,
         ),
         ManualContent(
           id: 'privacy_seen_ticks',
-          title: 'What the ticks mean',
+          title: AppLocalizations.of(context)!.manual_privacySeenTicksTitle,
           numberPrefix: '2',
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**One tick:** sent.',
-            '**Two grey ticks:** delivered to their phone.',
-            '**Two coloured ticks:** read — only while the setting is on for both of you.',
+            AppLocalizations.of(context)!.manual_privacySeenTicksBullet1,
+            AppLocalizations.of(context)!.manual_privacySeenTicksBullet2,
+            AppLocalizations.of(context)!.manual_privacySeenTicksBullet3,
           ],
         ),
         ManualContent(
           id: 'privacy_seen_never_later',
           title: '',
           content:
-              'Anything read while the setting is off is never revealed later, even if you both turn it on again.',
+              AppLocalizations.of(context)!.manual_privacySeenNeverLaterContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'privacy_yours',
-      title: 'What stays yours',
-      subtitle: 'Private by default',
+      title: AppLocalizations.of(context)!.manual_privacyYoursTitle,
+      subtitle: AppLocalizations.of(context)!.manual_privacyYoursSubtitle,
       icon: Icons.lock_outline,
       category: 'Privacy',
       order: 2,
@@ -80,130 +81,130 @@ class PrivacyDataDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'Your weekly check-in answers and your emotional-safety score ("Your week" in Pulse) — only you see them.',
-            'Your journal, your appreciation jar and anything you mark quiet.',
-            'Your love-language and quiz answers, unless you choose to share a result.',
+            AppLocalizations.of(context)!.manual_privacyYoursListBullet1,
+            AppLocalizations.of(context)!.manual_privacyYoursListBullet2,
+            AppLocalizations.of(context)!.manual_privacyYoursListBullet3,
           ],
         ),
       ],
     ),
     ManualSection(
       id: 'privacy_hide_period',
-      title: 'Hide a period',
-      subtitle: 'Dates that never come back as memories',
+      title: AppLocalizations.of(context)!.manual_privacyHidePeriodTitle,
+      subtitle: AppLocalizations.of(context)!.manual_privacyHidePeriodSubtitle,
       icon: Icons.visibility_off_outlined,
       category: 'Privacy',
       order: 3,
       contents: [
         ManualContent(
           id: 'privacy_hide_period_how',
-          title: 'For dates you\'d rather not revisit',
+          title: AppLocalizations.of(context)!.manual_privacyHidePeriodHowTitle,
           numberPrefix: '1',
           content:
-              'Go to Settings → Hide a period and choose the dates. Nothing from them comes back in "On this day" or memory prompts for you. Nothing is deleted, and your partner isn\'t told.',
+              AppLocalizations.of(context)!.manual_privacyHidePeriodHowContent,
         ),
       ],
     ),
     ManualSection(
       id: 'privacy_devices',
-      title: 'Where you\'re signed in',
-      subtitle: 'See and sign out other phones',
+      title: AppLocalizations.of(context)!.manual_privacyDevicesTitle,
+      subtitle: AppLocalizations.of(context)!.manual_privacyDevicesSubtitle,
       icon: Icons.devices_outlined,
       category: 'Privacy',
       order: 4,
       contents: [
         ManualContent(
           id: 'privacy_devices_how',
-          title: 'Your phones, at a glance',
+          title: AppLocalizations.of(context)!.manual_privacyDevicesHowTitle,
           numberPrefix: '1',
           content:
-              'Settings → "Where you\'re signed in" lists each phone on your account, when it signed in and when it was last active. "Sign out all other devices" signs out every phone except this one; another phone can take up to an hour to notice.',
+              AppLocalizations.of(context)!.manual_privacyDevicesHowContent,
         ),
         ManualContent(
           id: 'privacy_devices_notice',
           title: '',
           content:
-              'If a new device signs in to your account, Attune shows a notice the next time you open it, with a link to review your devices.',
+              AppLocalizations.of(context)!.manual_privacyDevicesNoticeContent,
           type: ManualContentType.tip,
         ),
       ],
     ),
     ManualSection(
       id: 'privacy_export',
-      title: 'Download my data',
-      subtitle: 'A copy of what\'s yours',
+      title: AppLocalizations.of(context)!.manual_privacyExportTitle,
+      subtitle: AppLocalizations.of(context)!.manual_privacyExportSubtitle,
       icon: Icons.download_outlined,
       category: 'Your data',
       order: 5,
       contents: [
         ManualContent(
           id: 'privacy_export_how',
-          title: 'Ask, then download',
+          title: AppLocalizations.of(context)!.manual_privacyExportHowTitle,
           numberPrefix: '1',
           content:
-              'Go to Settings → Download my data and tap "Prepare my download". You can leave the screen while it\'s prepared. When it\'s ready, download it as one or more ZIP files within 7 days.',
+              AppLocalizations.of(context)!.manual_privacyExportHowContent,
         ),
         ManualContent(
           id: 'privacy_export_includes',
-          title: 'What\'s included',
+          title: AppLocalizations.of(context)!.manual_privacyExportIncludesTitle,
           numberPrefix: '2',
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'Your messages and the photos you shared, plans, calendar, reminders and moments.',
-            'Your own stories, check-ins, journal and quiz answers.',
-            'The insights and monthly readouts Attune showed you, and your settings.',
+            AppLocalizations.of(context)!.manual_privacyExportIncludesBullet1,
+            AppLocalizations.of(context)!.manual_privacyExportIncludesBullet2,
+            AppLocalizations.of(context)!.manual_privacyExportIncludesBullet3,
           ],
         ),
         ManualContent(
           id: 'privacy_export_never',
           title: '',
           content:
-              'It never includes anything about safety, the behind-the-scenes analysis of your chats, or your partner\'s private data.',
+              AppLocalizations.of(context)!.manual_privacyExportNeverContent,
           type: ManualContentType.important,
         ),
         ManualContent(
           id: 'privacy_export_limits',
-          title: 'How often',
+          title: AppLocalizations.of(context)!.manual_privacyExportLimitsTitle,
           numberPrefix: '3',
           content:
-              'One download is prepared at a time, and you can ask for a new one 24 hours after the last one was ready. If you set a Safety PIN, Attune asks for it before preparing or downloading.',
+              AppLocalizations.of(context)!.manual_privacyExportLimitsContent,
         ),
         ManualContent(
           id: 'privacy_export_past_stories',
-          title: 'Your stories from past chapters',
+          title: AppLocalizations.of(context)!.manual_privacyExportPastStoriesTitle,
           numberPrefix: '4',
           content:
-              'If a shared space is paused or has ended, the stories you posted there show up on Download my data, under "Your stories from past chapters", by date and kind, for you alone. Delete them one by one or all at once.',
+              AppLocalizations.of(context)!.manual_privacyExportPastStoriesContent,
         ),
       ],
     ),
   ];
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) => [
     FAQModel(
       id: 'faq_privacy_seen_default',
-      question: 'Why don\'t I see read ticks?',
+      question: AppLocalizations.of(context)!.manual_faqPrivacySeenDefaultQuestion,
       answer:
-          'Read ticks show only when you have both turned on "Show when we\'ve seen things". For new couples it starts off. Turn it on together whenever you like.',
-      category: 'Privacy',
+          AppLocalizations.of(context)!.manual_faqPrivacySeenDefaultAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryPrivacy,
       order: 1,
     ),
     FAQModel(
       id: 'faq_privacy_export_ended',
-      question: 'Can I download our chat after we\'ve ended?',
+      question: AppLocalizations.of(context)!.manual_faqPrivacyExportEndedQuestion,
       answer:
-          'Yes, for the 30 days the chat stays readable, unless you sealed your side. After that it no longer appears in a download.',
-      category: 'Your data',
+          AppLocalizations.of(context)!.manual_faqPrivacyExportEndedAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryYourData,
       order: 2,
     ),
     FAQModel(
       id: 'faq_privacy_delete_account',
-      question: 'What happens if I delete my account?',
+      question: AppLocalizations.of(context)!.manual_faqPrivacyDeleteAccountQuestion,
       answer:
-          'Your account and your personal data are deleted. A shared space you were in is ended without a notification, and your partner keeps their 30 days to read it.',
-      category: 'Your data',
+          AppLocalizations.of(context)!.manual_faqPrivacyDeleteAccountAnswer,
+      category: AppLocalizations.of(context)!.manual_faqCategoryYourData,
       order: 3,
     ),
   ];
