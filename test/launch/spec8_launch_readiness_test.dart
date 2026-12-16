@@ -24,6 +24,9 @@ const _draftGates = <String, List<String>>{
   'lib/features/safety/presentation/outside_perspective_screen.dart': [
     'private_safety_check',
   ],
+  // Generated getters carry the ARB text; the [DRAFT] copy moved there with
+  // the safety self-check and outside-perspective strings (translation wave 2).
+  'lib/i10n/generated/': ['private_safety_check'],
   'supabase/migrations/20261018150100_pause_messages.sql': ['conflict_toolkit'],
   'lib/features/ai_assistant/presentation/widgets/assistant_notice_card.dart': [
     'private_safety_check',

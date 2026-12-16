@@ -1,5 +1,6 @@
 // Spec 3c (plan review I8): with a Safety PIN set, a sensitive action asks
 // for it first; without one, it goes ahead.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/safety/data/safety_pin_store.dart';
 import 'package:attune/features/safety/domain/safety_pin.dart';
 import 'package:attune/features/safety/presentation/widgets/confirm_safety_pin.dart';
@@ -17,6 +18,9 @@ Future<List<bool?>> _pump(WidgetTester t, SafetyPinStore s) async {
   final results = <bool?>[];
   await t.pumpWidget(
     MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
       home: Builder(
         builder:
             (context) => Scaffold(

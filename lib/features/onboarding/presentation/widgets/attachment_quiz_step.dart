@@ -25,20 +25,24 @@ class AttachmentQuizStep extends StatelessWidget {
     final isLastQuestion = questionIndex == attachmentQuestions.length - 1;
     final answer = answers[questionIndex];
     final colorScheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     final hasAnswered = answer != null;
 
     return ShakeTransition(
       child: OnboardingStepFrame(
-        title: 'Relationship reflection quiz',
+        title: loc.onboarding_quizStepTitle,
         icon: Icons.psychology_outlined,
         totalSegments: attachmentQuestions.length,
         progressValue: (questionIndex + 1) / attachmentQuestions.length,
         subtitle:
-            'Question ${questionIndex + 1} of ${attachmentQuestions.length}',
+            loc.onboarding_quizStepProgress(
+              questionIndex + 1,
+              attachmentQuestions.length,
+            ),
         child: QuizQuestionCard(
           questionNumber: questionIndex + 1,
-          prompt: question.prompt,
-          description: question.description,
+          prompt: question.promptOf(loc),
+          description: question.descriptionOf(loc),
           value: answer,
           onChanged: onChanged,
           // One tag per question, so advancing does not try to fly the previous
@@ -53,7 +57,9 @@ class AttachmentQuizStep extends StatelessWidget {
               AppButton(
                 animateButton: false,
                 textColor: colorScheme.surface,
-                label: isLastQuestion ? 'Finish quiz' : 'Next',
+                label: isLastQuestion
+                        ? loc.onboarding_quizFinish
+                        : loc.onboarding_quizNext,
                 // Gated: you cannot advance past a question you never
                 // answered, so the reflection we store is real.
                 onPressed: hasAnswered ? onNext : null,
@@ -66,7 +72,7 @@ class AttachmentQuizStep extends StatelessWidget {
                 Gap(Spacing.sm.h),
                 AppTextButton(
                   alignment: Alignment.center,
-                  text: 'Back',
+                  text: loc.flow_back,
                   fontSize: 12,
                   onPressed: onBack,
                 ),

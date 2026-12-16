@@ -60,9 +60,8 @@ class AccountDeletionService {
       // address or id of the account being deleted (§10 / checklist 4.4).
       debugPrint('[account-deletion] failed: ${error.runtimeType}');
       if (error is AccountDeletionException) rethrow;
-      throw const AccountDeletionException(
-        'Could not delete your account. Please try again.',
-      );
+      // Empty: the screen shows its own translated message.
+      throw const AccountDeletionException('');
     }
   }
 }

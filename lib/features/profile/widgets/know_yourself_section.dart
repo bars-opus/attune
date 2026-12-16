@@ -12,6 +12,7 @@ class KnowYourselfSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
     final quizStatusAsync = ref.watch(userQuizzesStatusProvider);
     // Spec 5 (R5-6): communication and conflict wait for clinical sign-off.
     final signedOff =
@@ -30,7 +31,7 @@ class KnowYourselfSection extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Know yourself',
+            loc.profile_knowYourselfTitle,
             style: Theme.of(
               context,
             ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
@@ -45,7 +46,7 @@ class KnowYourselfSection extends ConsumerWidget {
                   children: [
                     _buildQuizTile(
                       context,
-                      title: 'Attachment style',
+                      title: loc.profile_attachmentStyle,
                       isCompleted: quizStatus['attachment']?.completed ?? false,
                       resultType: quizStatus['attachment']?.displayName,
                       onTap:
@@ -64,8 +65,8 @@ class KnowYourselfSection extends ConsumerWidget {
                     ),
                     _buildQuizTile(
                       context,
-                      title: 'What feels loving',
-                      startLabel: 'Add yours',
+                      title: loc.profile_loveLanguage,
+                      startLabel: loc.profile_loveLanguageStart,
                       isCompleted:
                           quizStatus['love_language']?.completed ?? false,
                       resultType: quizStatus['love_language']?.displayName,
@@ -92,7 +93,7 @@ class KnowYourselfSection extends ConsumerWidget {
                     ),
                     _buildQuizTile(
                       context,
-                      title: 'Communication style',
+                      title: loc.profile_communicationStyle,
                       comingSoon: !signedOff,
                       isCompleted:
                           quizStatus['communication']?.completed ?? false,
@@ -115,7 +116,7 @@ class KnowYourselfSection extends ConsumerWidget {
                     ),
                     _buildQuizTile(
                       context,
-                      title: 'Conflict style',
+                      title: loc.profile_conflictStyle,
                       comingSoon: !signedOff,
                       isCompleted: quizStatus['conflict']?.completed ?? false,
                       resultType: quizStatus['conflict']?.displayName,
@@ -143,8 +144,9 @@ class KnowYourselfSection extends ConsumerWidget {
     String? resultType,
     required VoidCallback onTap,
     bool comingSoon = false,
-    String startLabel = 'Start quiz',
+    String? startLabel,
   }) {
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -155,7 +157,7 @@ class KnowYourselfSection extends ConsumerWidget {
           children: [
             Expanded(child: Text(title, style: textTheme.titleMedium)),
             Text(
-              'Coming soon',
+              loc.profile_comingSoon,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -191,7 +193,7 @@ class KnowYourselfSection extends ConsumerWidget {
               Row(
                 children: [
                   Text(
-                    'View result',
+                    loc.profile_viewResult,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.primary,
                     ),
@@ -208,7 +210,7 @@ class KnowYourselfSection extends ConsumerWidget {
               Row(
                 children: [
                   Text(
-                    startLabel,
+                    startLabel ?? loc.profile_startQuiz,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
@@ -248,7 +250,7 @@ class KnowYourselfSection extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Your attachment style',
+                    AppLocalizations.of(context)!.profile_yourAttachmentStyle,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   Gap(Spacing.md.h),
@@ -276,7 +278,7 @@ class KnowYourselfSection extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: AppButton(
-                          label: 'Retake quiz',
+                          label: AppLocalizations.of(context)!.profile_retakeQuiz,
                           onPressed: () {
                             Navigator.pop(context);
                             context.pushNamed('quizEntry', extra: quizType);
@@ -292,7 +294,7 @@ class KnowYourselfSection extends ConsumerWidget {
                       Gap(Spacing.md.w),
                       Expanded(
                         child: AppButton(
-                          label: 'Close',
+                          label: AppLocalizations.of(context)!.profile_close,
                           onPressed: () => Navigator.pop(context),
                           size: ButtonSize.medium,
                         ),

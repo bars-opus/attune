@@ -44,8 +44,8 @@ class SafetySelfCheckRow extends ConsumerWidget {
       }
     }
     return InfoRowWidget(
-      title: safetySelfCheckRowTitle,
-      subtitle: 'Just for you. Nothing is stored or shared.',
+      title: AppLocalizations.of(context)!.safety_checkRowTitle,
+      subtitle: AppLocalizations.of(context)!.safety_checkRowSubtitle,
       icon: Icons.shield_moon_outlined,
       showAvatar: false,
       showTrailingArrow: true,
@@ -75,22 +75,19 @@ Future<void> offerSafetySelfCheck(BuildContext context) async {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  safetySelfCheckRowTitle,
+                  AppLocalizations.of(context)!.safety_checkRowTitle,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 Gap(Spacing.sm.h),
-                const Text(
-                  'Four quick questions, just for you. Nothing is stored or '
-                  'shared.',
-                ),
+                Text(AppLocalizations.of(context)!.safety_checkOfferBody),
                 Gap(Spacing.lg.h),
                 FilledButton(
                   onPressed: () => Navigator.pop(context, true),
-                  child: const Text('Start'),
+                  child: Text(AppLocalizations.of(context)!.safety_checkStart),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(context, false),
-                  child: const Text('Not now'),
+                  child: Text(AppLocalizations.of(context)!.flow_notNow),
                 ),
               ],
             ),

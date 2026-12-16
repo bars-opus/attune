@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
@@ -35,6 +36,7 @@ class OutsidePerspectiveScreen extends ConsumerWidget {
     final text = theme.textTheme;
     final scheme = theme.colorScheme;
     final body = text.bodyMedium?.copyWith(color: scheme.onSurface);
+    final l = AppLocalizations.of(context)!;
 
     Widget section({
       required IconData icon,
@@ -130,7 +132,7 @@ class OutsidePerspectiveScreen extends ConsumerWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  'A trained outside perspective',
+                  l.safety_outsideTitle,
                   style: text.headlineSmall?.copyWith(
                     color: scheme.onSurface,
                     fontWeight: FontWeight.w600,
@@ -139,9 +141,7 @@ class OutsidePerspectiveScreen extends ConsumerWidget {
               ),
               const SizedBox(height: Spacing.sm),
               Text(
-                "Seeing someone together isn't a sign that something is "
-                'broken. Many couples go to understand each other better, '
-                'long before things get hard.',
+                l.safety_outsideIntro,
                 style: text.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -149,62 +149,46 @@ class OutsidePerspectiveScreen extends ConsumerWidget {
               const SizedBox(height: Spacing.lg),
               section(
                 icon: Icons.forum_outlined,
-                title: 'What couples counselling is',
+                title: l.safety_outsideWhatTitle,
                 children: [
                   Text(
-                    'You and your partner meet someone trained to help two '
-                    'people really hear each other. It is usually an hour a '
-                    'week for a few months, in person or online. Plenty of '
-                    'couples go while things are fine, to keep them that '
-                    'way.',
+                    l.safety_outsideWhatBody,
                     style: body,
                   ),
                 ],
               ),
               section(
                 icon: Icons.fact_check_outlined,
-                title: 'What makes a good fit',
+                title: l.safety_outsideFitTitle,
                 children: [
-                  Text('Look for someone who:', style: body),
-                  point(
-                    'Works in a way with good evidence behind it. Three '
-                    'common ones: emotionally focused therapy (EFT), about '
-                    'the feelings under the arguments; integrative '
-                    'behavioural couple therapy (IBCT), about accepting each '
-                    'other while you both change; and behavioural couple '
-                    'therapy (BCT), about new ways to talk and solve '
-                    'problems.',
-                  ),
-                  point(
-                    'Meets each of you on your own at least once, so either '
-                    'of you can say what is hard to say together.',
-                  ),
-                  point(
-                    "Feels easy to talk to. If they don't, it's fine to try "
-                    'someone else.',
-                  ),
+                  Text(l.safety_outsideFitLead, style: body),
+                  point(l.safety_outsideFitMethods),
+                  point(l.safety_outsideFitSeparate),
+                  point(l.safety_outsideFitEasy),
                 ],
               ),
               section(
                 icon: Icons.travel_explore_rounded,
-                title: 'Where to find someone',
+                title: l.safety_outsideFindTitle,
                 children: [
                   Text(
-                    '[DRAFT] In Ghana, ask a clinic or your doctor for a '
-                    'counselling psychologist. Elsewhere, your national '
-                    'psychology or counselling association keeps a list.',
+                    l.safety_outsideFindBody,
                     style: body,
                   ),
                   // Room before the rows (owner 2026-12-02).
                   const SizedBox(height: Spacing.md),
-                  link('Relate (UK)', 'relate.org.uk', 'https://www.relate.org.uk'),
                   link(
-                    'BACP therapist directory (UK)',
+                    l.safety_outsideLinkRelate,
+                    'relate.org.uk',
+                    'https://www.relate.org.uk',
+                  ),
+                  link(
+                    l.safety_outsideLinkBacp,
                     'bacp.co.uk',
                     'https://www.bacp.co.uk/search/Therapists',
                   ),
                   link(
-                    'AAMFT therapist locator (US)',
+                    l.safety_outsideLinkAamft,
                     'aamft.org',
                     'https://www.aamft.org/Directories/Find_a_Therapist.aspx',
                     last: true,
@@ -213,32 +197,28 @@ class OutsidePerspectiveScreen extends ConsumerWidget {
               ),
               section(
                 icon: Icons.person_outline_rounded,
-                title: 'Going on your own',
+                title: l.safety_outsideAloneTitle,
                 children: [
                   Text(
-                    'You can see someone by yourself, whatever your partner '
-                    'decides. It is often where things start to change.',
+                    l.safety_outsideAloneBody,
                     style: body,
                   ),
                 ],
               ),
               section(
                 icon: Icons.favorite_border_rounded,
-                title: 'When your partner is struggling',
+                title: l.safety_outsideStrugglingTitle,
                 children: [
                   Text(
-                    '[DRAFT] If they might be in danger, call your local '
-                    'emergency number now. Otherwise, stay close and listen '
-                    'more than you advise. Look after yourself too: you can '
-                    'support them without carrying it alone.',
+                    l.safety_outsideStrugglingBody,
                     style: body,
                   ),
                   const SizedBox(height: Spacing.md),
                   ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 48),
                     child: InfoRowWidget(
-                      title: 'Find support',
-                      subtitle: 'Helplines near you',
+                      title: l.safety_outsideFindSupport,
+                      subtitle: l.safety_outsideFindSupportSub,
                       icon: Icons.support_rounded,
                       showDivider: false,
                       showTrailingArrow: true,

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/onboarding/domain/onboarding_models.dart';
 import 'package:attune/features/onboarding/presentation/widgets/attachment_quiz_step.dart';
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_card.dart';
@@ -20,6 +21,8 @@ Future<({bool nextEnabled, List<int> changes})> _pumpStep(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:
@@ -83,6 +86,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -122,6 +127,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -170,6 +177,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder:
@@ -218,6 +227,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: ScreenUtilInit(
               designSize: const Size(390, 844),
               builder:
@@ -347,6 +358,8 @@ class _AdvancingDeckHarnessState extends State<_AdvancingDeckHarness> {
   Widget build(BuildContext context) {
     return ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: ScreenUtilInit(
           designSize: const Size(390, 844),
           builder:

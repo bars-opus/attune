@@ -11742,6 +11742,2748 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Title of the anchors step in couples onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship anchors'**
+  String get onboarding_anchorsStepTitleCouples;
+
+  /// Title of the anchors step when using Attune on one's own.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal anchors'**
+  String get onboarding_anchorsStepTitlePersonal;
+
+  /// Subtitle under the anchors step title.
+  ///
+  /// In en, this message translates to:
+  /// **'These answers give Attune its first real context.'**
+  String get onboarding_anchorsStepSubtitle;
+
+  /// Hint inside each anchor answer field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your answer'**
+  String get onboarding_anchorsStepHint;
+
+  /// Small heading above example answers under each anchor question.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get onboarding_anchorsStepExamples;
+
+  /// Error snackbar when Continue is tapped with an empty anchor.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer all three anchors to continue.'**
+  String get onboarding_anchorsStepIncomplete;
+
+  /// Title of the final Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re both in'**
+  String get onboarding_ask2RevealTitle;
+
+  /// Subtitle on the final Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is what you said matters to you.'**
+  String get onboarding_ask2RevealSubtitle;
+
+  /// Label above the person's first anchor answer on the final Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You admire'**
+  String get onboarding_ask2RevealAdmire;
+
+  /// Label above the person's second anchor answer on the final Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You hope for more of'**
+  String get onboarding_ask2RevealHope;
+
+  /// Heading above the two suggested activities on the final Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Something for tonight'**
+  String get onboarding_ask2RevealTonight;
+
+  /// Button that starts a Love map round from the final Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A Love map round'**
+  String get onboarding_ask2RevealLoveMap;
+
+  /// Button that starts a This or That game from the final Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This or That'**
+  String get onboarding_ask2RevealThisOrThat;
+
+  /// Info snackbar when saving the Ask 2 answers to the server failed; answers stay on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong saving your answers. You can try again from the notification that brought you here.'**
+  String get onboarding_ask2SaveFailed;
+
+  /// Title of each step of the relationship reflection quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship reflection quiz'**
+  String get onboarding_quizStepTitle;
+
+  /// Subtitle of a quiz step showing which question this is.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}'**
+  String onboarding_quizStepProgress(int number, int total);
+
+  /// Button on the last quiz question.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish quiz'**
+  String get onboarding_quizFinish;
+
+  /// Button on a quiz question that is not the last.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboarding_quizNext;
+
+  /// Title of the screen shown after the partner invite was accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'You are connected'**
+  String get onboarding_couplesJoinedTitle;
+
+  /// Subtitle of the connected screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner invite has been accepted. Finish onboarding and Attune will open the shared experience.'**
+  String get onboarding_couplesJoinedSubtitle;
+
+  /// Info tile title on the connected screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner link confirmed'**
+  String get onboarding_couplesJoinedLinkTitle;
+
+  /// Info tile body on the connected screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is now attached to the relationship.'**
+  String get onboarding_couplesJoinedLinkBody;
+
+  /// Info tile title on the connected screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shared space is open'**
+  String get onboarding_couplesJoinedSpaceTitle;
+
+  /// Info tile body on the connected screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private chat is ready for the two of you.'**
+  String get onboarding_couplesJoinedSpaceBody;
+
+  /// Button on the connected screen that finishes onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Attune'**
+  String get onboarding_couplesJoinedEnter;
+
+  /// Title of the waiting step after the person finished their side of couples onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner'**
+  String get onboarding_couplesWaitingTitle;
+
+  /// Subtitle of the waiting step.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep going while your partner completes their side of onboarding.'**
+  String get onboarding_couplesWaitingSubtitle;
+
+  /// Info tile title on the waiting step.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is ready'**
+  String get onboarding_couplesWaitingProfileTitle;
+
+  /// Info tile body on the waiting step.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all set on your side.'**
+  String get onboarding_couplesWaitingProfileBody;
+
+  /// Info tile title on the waiting step.
+  ///
+  /// In en, this message translates to:
+  /// **'Your space is being set up'**
+  String get onboarding_couplesWaitingSpaceTitle;
+
+  /// Info tile body on the waiting step.
+  ///
+  /// In en, this message translates to:
+  /// **'Once your partner joins, your private chat opens for the two of you.'**
+  String get onboarding_couplesWaitingSpaceBody;
+
+  /// Developer-only info tile when the backend is not configured in this build.
+  ///
+  /// In en, this message translates to:
+  /// **'Supabase not configured locally'**
+  String get onboarding_couplesWaitingNoBackendTitle;
+
+  /// Developer-only body when the backend is not configured in this build.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the new Supabase URL and anon key to generate real invites.'**
+  String get onboarding_couplesWaitingNoBackendBody;
+
+  /// Info tile title while the invite is being created.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating invite'**
+  String get onboarding_couplesWaitingCreatingTitle;
+
+  /// Info tile body while the invite is being created.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing a private invite code.'**
+  String get onboarding_couplesWaitingCreatingBody;
+
+  /// Info tile title when the invite could not be created.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite unavailable'**
+  String get onboarding_couplesWaitingUnavailableTitle;
+
+  /// Info tile body when the invite could not be created and no error text is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Try creating the invite again.'**
+  String get onboarding_couplesWaitingUnavailableBody;
+
+  /// Error text on the waiting step when withdrawing the invite failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update your invite.'**
+  String get onboarding_couplesWaitingUpdateFailed;
+
+  /// Error text on the waiting step when creating the invite failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create invite.'**
+  String get onboarding_couplesWaitingCreateFailed;
+
+  /// Title of the first Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A closer look'**
+  String get onboarding_introTitle;
+
+  /// Subtitle of the first Ask 2 screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You two have a real rhythm going. This is optional, and skipping it costs you nothing.'**
+  String get onboarding_introSubtitle;
+
+  /// Body of the first Ask 2 screen explaining why the quiz and anchors are shown.
+  ///
+  /// In en, this message translates to:
+  /// **'A short quiz and three questions help Attune understand how you both communicate — so what it shows you actually fits your relationship, not a generic average.'**
+  String get onboarding_introBody;
+
+  /// Heading above the invite code on the invite card.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner invite'**
+  String get onboarding_inviteCardTitle;
+
+  /// Message body shared from the invite card.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on Attune: {link}'**
+  String onboarding_inviteCardShareText(String link);
+
+  /// Subject line of the shared invite message.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune invite'**
+  String get onboarding_inviteCardShareSubject;
+
+  /// Success snackbar after copying the invite link.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied.'**
+  String get onboarding_inviteCardCopied;
+
+  /// Help text under the invite card buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Have your partner scan this, or share the code below. To join together as couples on Attune.'**
+  String get onboarding_inviteCardHelp;
+
+  /// Title once the invite has waited seven days.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s been a week'**
+  String get onboarding_pendingWeekTitle;
+
+  /// Body once the invite has waited seven days.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite has run its week. What would you like to do?'**
+  String get onboarding_pendingWeekBody;
+
+  /// Button on day 7 that keeps the current invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting'**
+  String get onboarding_pendingKeepWaiting;
+
+  /// Button on day 7 that withdraws the invite and continues alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Attune on my own for now'**
+  String get onboarding_pendingUseAlone;
+
+  /// Button on day 7 that creates a new invite for someone else.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone else'**
+  String get onboarding_pendingInviteElse;
+
+  /// Info tile title after 48 hours of waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'A private space while you wait'**
+  String get onboarding_pendingReflectTitle;
+
+  /// Info tile body after 48 hours of waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Write or reflect on your own in the meantime.'**
+  String get onboarding_pendingReflectBody;
+
+  /// Reassurance line under the reflection info tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reflections stay private to you.'**
+  String get onboarding_pendingReflectPrivate;
+
+  /// Button that opens the private reflection space while waiting for the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reflection mode'**
+  String get onboarding_pendingReflectOpen;
+
+  /// Gentle line shown during the first 48 hours of waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll suggest a private reflection space if this takes a little while.'**
+  String get onboarding_pendingEarly;
+
+  /// Section heading in Settings for the chat sound, motion and phrasing switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat feel'**
+  String get settings_chatFeelTitle;
+
+  /// Settings > Chat feel: title of the switch for message sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sounds'**
+  String get settings_messageSoundsTitle;
+
+  /// Settings > Chat feel: explains the message sounds switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a sound when you send or receive a message'**
+  String get settings_messageSoundsSubtitle;
+
+  /// Settings > Chat feel: title of the switch for livelier chat animations.
+  ///
+  /// In en, this message translates to:
+  /// **'Expressive moments'**
+  String get settings_expressiveTitle;
+
+  /// Settings > Chat feel: explains the expressive moments switch.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more life in chat animations. Off keeps things calm.'**
+  String get settings_expressiveSubtitle;
+
+  /// Settings > Chat feel: title of the switch that offers the 'Thankful for you' phrasing.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Thankful for you\" phrasing'**
+  String get settings_thankfulTitle;
+
+  /// Settings > Chat feel: explains the 'Thankful for you' phrasing switch; 'I noticed' is the feature name for appreciation notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Also offer \"Thankful for you because…\" when you write an I noticed note.'**
+  String get settings_thankfulSubtitle;
+
+  /// Settings: heading of the section holding notifications and the journal reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications & reminders'**
+  String get settings_notificationsSectionTitle;
+
+  /// Settings: heading of the safety section.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get settings_safetySectionTitle;
+
+  /// Settings > Safety: row title that opens support contacts and quick exit tools.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety resources'**
+  String get settings_safetyResourcesTitle;
+
+  /// Settings > Safety: subtitle of the Safety resources row.
+  ///
+  /// In en, this message translates to:
+  /// **'Open support contacts and quick exit tools'**
+  String get settings_safetyResourcesSubtitle;
+
+  /// Settings > Safety: row title for the safety PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety PIN'**
+  String get settings_safetyPinTitle;
+
+  /// Settings > Safety: subtitle of the Safety PIN row; the PIN is asked for after quick exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for after you use quick exit'**
+  String get settings_safetyPinSubtitle;
+
+  /// Settings: heading of the privacy section.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & your data'**
+  String get settings_privacySectionTitle;
+
+  /// Settings > Privacy: row title that lists the phones signed in to the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you\'re signed in'**
+  String get settings_signedInDevicesTitle;
+
+  /// Settings > Privacy: subtitle of the signed-in devices row.
+  ///
+  /// In en, this message translates to:
+  /// **'See the phones on your account'**
+  String get settings_signedInDevicesSubtitle;
+
+  /// Settings > Privacy: row title for downloading a copy of the person's data.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get settings_downloadDataTitle;
+
+  /// Settings > Privacy: subtitle of the Download my data row.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of what\'s yours'**
+  String get settings_downloadDataSubtitle;
+
+  /// Settings: heading of the care and wellbeing section.
+  ///
+  /// In en, this message translates to:
+  /// **'Care & wellbeing'**
+  String get settings_careSectionTitle;
+
+  /// Settings > Care: row title for pausing celebrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet for a while'**
+  String get settings_quietStatesTitle;
+
+  /// Settings > Care: subtitle of the Quiet for a while row.
+  ///
+  /// In en, this message translates to:
+  /// **'When celebrations would feel wrong'**
+  String get settings_quietStatesSubtitle;
+
+  /// Settings > Care: row title for hiding a date range from memories.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide a period'**
+  String get settings_hiddenPeriodsTitle;
+
+  /// Settings > Care: subtitle of the Hide a period row.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates that never come back as memories'**
+  String get settings_hiddenPeriodsSubtitle;
+
+  /// Settings > Care: row title about couples counselling.
+  ///
+  /// In en, this message translates to:
+  /// **'A trained outside perspective'**
+  String get settings_outsidePerspectiveTitle;
+
+  /// Settings > Care: subtitle of the outside perspective row.
+  ///
+  /// In en, this message translates to:
+  /// **'What couples counselling is, and how to find it'**
+  String get settings_outsidePerspectiveSubtitle;
+
+  /// Settings: heading of the section with pause, resume and end relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Your relationship'**
+  String get settings_relationshipSectionTitle;
+
+  /// Settings > Your relationship: row title to pause the shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause our shared space'**
+  String get settings_pauseTitle;
+
+  /// Settings > Your relationship: subtitle of the pause row.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat becomes read-only for both of you'**
+  String get settings_pauseSubtitle;
+
+  /// Error snackbar when Pause is tapped but there is no active shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'No active shared space to pause.'**
+  String get settings_pauseNone;
+
+  /// Settings > Your relationship: row title to resume a paused shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume our shared space'**
+  String get settings_resumeTitle;
+
+  /// Settings > Your relationship: subtitle of the resume row.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat opens again for both of you'**
+  String get settings_resumeSubtitle;
+
+  /// Error snackbar when Resume is tapped but there is no paused shared space.
+  ///
+  /// In en, this message translates to:
+  /// **'No paused shared space to resume.'**
+  String get settings_resumeNone;
+
+  /// Settings > Your relationship: row title to end the relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'End relationship'**
+  String get settings_endRelationshipTitle;
+
+  /// Settings > Your relationship: subtitle of the end relationship row; the 30 days is the read-only window.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat stays readable for 30 days, then closes'**
+  String get settings_endRelationshipSubtitle;
+
+  /// Error snackbar when End relationship is tapped but there is no active relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'No active relationship to end.'**
+  String get settings_endRelationshipNone;
+
+  /// Settings > Account: row title to delete the account permanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settings_deleteAccountTitle;
+
+  /// Settings > Account: subtitle of the Delete account row.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete your account and personal data'**
+  String get settings_deleteAccountSubtitle;
+
+  /// Title of the confirmation dialog for deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get settings_deleteDialogTitle;
+
+  /// Confirm button of the delete account dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get settings_deleteDialogConfirm;
+
+  /// Body of the delete account confirmation dialog: what is deleted, what happens to a shared space and what is retained by law.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account, messages, photos, quiz answers and insights. It cannot be undone.\n\nIf you\'re in a shared space, it ends; your messages, photos and game answers are removed from it. Shared history such as Pulse stays with the space until it is deleted, 12 months after it closes. Safety records are kept in anonymised form only, as the law requires.'**
+  String get settings_deleteDialogMessage;
+
+  /// Error snackbar when deleting the account fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete your account. Please try again.'**
+  String get settings_deleteFailed;
+
+  /// Success snackbar after the account is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get settings_deleteDone;
+
+  /// Error snackbar when a link in Settings cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot open this link'**
+  String get settings_cannotOpenLink;
+
+  /// Footer of Settings: the installed app version.
+  ///
+  /// In en, this message translates to:
+  /// **'App Version {version}'**
+  String settings_appVersion(String version);
+
+  /// Onboarding reflection quiz: question 1, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you find it easy to ask for reassurance when you need it?'**
+  String get onboarding_quizPrompt01;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 1; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Their replies have been short all day and you can\'t tell why. Can you just ask \"hey, are we okay?\" — or does that feel too needy to say out loud?'**
+  String get onboarding_quizScene01;
+
+  /// Onboarding reflection quiz: question 2, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you worry that people you love may pull away?'**
+  String get onboarding_quizPrompt02;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 2; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ve been busy and a bit distant this week. Nothing is wrong that you know of, but part of you is already wondering if they\'re losing interest. How often does that worry show up?'**
+  String get onboarding_quizScene02;
+
+  /// Onboarding reflection quiz: question 3, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you prefer solving emotional problems by yourself first?'**
+  String get onboarding_quizPrompt03;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 3; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Something upset you today. Do you want to sit with it alone until you\'ve figured it out — or do you want to call someone and talk it through right away?'**
+  String get onboarding_quizScene03;
+
+  /// Onboarding reflection quiz: question 4, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Can you stay calm during difficult conversations?'**
+  String get onboarding_quizPrompt04;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 4; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in the middle of an argument about money or plans. Can you still listen and think clearly — or does your mind go hot and fast? Calm doesn\'t mean you feel nothing.'**
+  String get onboarding_quizScene04;
+
+  /// Onboarding reflection quiz: question 5, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you notice small changes in someone else\'s tone quickly?'**
+  String get onboarding_quizPrompt05;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 5; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'They said \"fine\" — but something in how they said it was different. Do you pick that up straight away, or do you usually not notice until they tell you?'**
+  String get onboarding_quizScene05;
+
+  /// Onboarding reflection quiz: question 6, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you need space before you can explain what you feel?'**
+  String get onboarding_quizPrompt06;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 6; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Right after a fight they ask \"what\'s wrong?\" Can you answer then — or do you need an hour, or a night, before the words are even there?'**
+  String get onboarding_quizScene06;
+
+  /// Onboarding reflection quiz: question 7, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel safe depending on someone close to you?'**
+  String get onboarding_quizPrompt07;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 7; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re sick, or having a rough week, and you need help. How comfortable is it to lean on someone — not whether you could cope alone, but whether relying on them feels safe?'**
+  String get onboarding_quizScene07;
+
+  /// Onboarding reflection quiz: question 8, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Does conflict often make you fear the relationship is at risk?'**
+  String get onboarding_quizPrompt08;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 8; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re arguing about something small. For some people it\'s just an argument. For others, a voice in the back of their mind is asking \"is this it — are we breaking up?\"'**
+  String get onboarding_quizScene08;
+
+  /// Onboarding reflection quiz: question 9, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you sometimes shut down when emotions get intense?'**
+  String get onboarding_quizPrompt09;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 9; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Things get heated and you go blank. No words, maybe you want to leave the room, or you feel far away while they\'re still talking. It\'s less a choice, more the words disappearing.'**
+  String get onboarding_quizScene09;
+
+  /// Onboarding reflection quiz: question 10, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Can you name what you need without blaming the other person?'**
+  String get onboarding_quizPrompt10;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 10; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I need a heads-up when plans change\" versus \"you always do this to me.\" Same frustration, different sentence. When you\'re actually annoyed, which one comes out?'**
+  String get onboarding_quizScene10;
+
+  /// Onboarding reflection quiz: question 11, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel uneasy when a partner needs too much closeness?'**
+  String get onboarding_quizPrompt11;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 11; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'They want to text all day, talk through everything, spend most free time together. Does that feel good — or does something in you tighten up and want room?'**
+  String get onboarding_quizScene11;
+
+  /// Onboarding reflection quiz: question 12, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you replay conversations long after they happen?'**
+  String get onboarding_quizPrompt12;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 12; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s midnight and you\'re still rereading the chat, rewording what you said, wondering how it landed. Often about a conversation that seemed completely fine at the time.'**
+  String get onboarding_quizScene12;
+
+  /// Onboarding reflection quiz: question 13, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you trust that repair is possible after disagreement?'**
+  String get onboarding_quizPrompt13;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 13; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve just had a bad fight. Do you assume you\'ll find your way back to each other — or does it feel like something might not recover?'**
+  String get onboarding_quizScene13;
+
+  /// Onboarding reflection quiz: question 14, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you often need proof that someone still cares?'**
+  String get onboarding_quizPrompt14;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 14; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'They said they love you last week. Does that carry you through today — or do you need a reply, a text, something today before you feel settled again?'**
+  String get onboarding_quizScene14;
+
+  /// Onboarding reflection quiz: question 15, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you avoid sharing needs that might inconvenience someone?'**
+  String get onboarding_quizPrompt15;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 15; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You say \"I don\'t mind\" when you do mind. You skip mentioning the thing that hurt because the evening is going well. Do you edit yourself to keep things easy?'**
+  String get onboarding_quizScene15;
+
+  /// Onboarding reflection quiz: question 16, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Can you receive feedback without feeling attacked?'**
+  String get onboarding_quizPrompt16;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 16; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'They say \"when you did that, it bothered me.\" Can you stay curious about how it felt for them — or does your mind jump straight to defending yourself?'**
+  String get onboarding_quizScene16;
+
+  /// Onboarding reflection quiz: question 17, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you become more distant when you feel misunderstood?'**
+  String get onboarding_quizPrompt17;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 17; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You tried to explain and they still didn\'t get it. Do you try again another way — or do you go quiet, share less, and stop bothering?'**
+  String get onboarding_quizScene17;
+
+  /// Onboarding reflection quiz: question 18, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you know the difference between a request and a demand?'**
+  String get onboarding_quizPrompt18;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 18; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You ask them to call you when they land. They forget. Do you just let it go — or do they get the cold shoulder, a lecture, or a guilt trip about it later?'**
+  String get onboarding_quizScene18;
+
+  /// Onboarding reflection quiz: question 19, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel grounded when a partner has their own life?'**
+  String get onboarding_quizPrompt19;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 19; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ve got a weekend away with friends, a hobby you don\'t share, someone else they confide in. Does that sit fine with you — honestly, inside, not just what you say out loud?'**
+  String get onboarding_quizScene19;
+
+  /// Onboarding reflection quiz: question 20, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you find silence from someone close hard to tolerate?'**
+  String get onboarding_quizPrompt20;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 20; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Message left on read. A quiet evening after a tense moment. A day with no contact when there usually is. Is that just quiet — or is it loud and hard to sit through?'**
+  String get onboarding_quizScene20;
+
+  /// Onboarding reflection quiz: question 21, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Can you apologize without losing your sense of self?'**
+  String get onboarding_quizPrompt21;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 21; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe an apology and you know it. Does saying \"I was wrong\" feel like fixing something — or like giving something up, like you lose a bit of yourself?'**
+  String get onboarding_quizScene21;
+
+  /// Onboarding reflection quiz: question 22, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you sometimes test whether someone really cares?'**
+  String get onboarding_quizPrompt22;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 22; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of asking, you pull back a little to see if they come after you. Or stay quiet about something that hurt, to see if they notice. Most people only spot this afterwards.'**
+  String get onboarding_quizScene22;
+
+  /// Onboarding reflection quiz: question 23, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you need emotional independence to feel safe?'**
+  String get onboarding_quizPrompt23;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 23; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re getting closer to someone, and it\'s going well. Do you still want a part of yourself that stays just yours — your own thoughts, your own decisions — or does the closeness itself feel like what makes you feel safe?'**
+  String get onboarding_quizScene23;
+
+  /// Onboarding reflection quiz: question 24, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Can you describe your relationship patterns clearly?'**
+  String get onboarding_quizPrompt24;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 24; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Think back over your past relationships or close friendships. Do you notice yourself doing the same thing each time — the same kind of argument, the same moment things start going wrong? Or does each one just feel like its own separate story?'**
+  String get onboarding_quizScene24;
+
+  /// Onboarding reflection quiz: question 25, the short question the person answers on a scale of 1 (no) to 5 (yes).
+  ///
+  /// In en, this message translates to:
+  /// **'Do you believe closeness can be steady without being perfect?'**
+  String get onboarding_quizPrompt25;
+
+  /// Onboarding reflection quiz: scene-setting explanation shown under question 25; describes the situation only, never what an answer means about the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad weeks, things you\'ll never fully agree on, stretches where you feel distant. Can a good relationship include all that — or does it mean something is wrong?'**
+  String get onboarding_quizScene25;
+
+  /// Title of the "With your partner" topic in the Welcome screen's Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'With your partner'**
+  String get auth_pathPartnerTitle;
+
+  /// Subtitle of the "With your partner" Read more topic.
+  ///
+  /// In en, this message translates to:
+  /// **'A private space for the two of you.'**
+  String get auth_pathPartnerSubtitle;
+
+  /// Section heading in the "With your partner" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune for couples'**
+  String get auth_pathPartnerWhatTitle;
+
+  /// Intro paragraph in the "With your partner" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner share a private space on Attune that only the two of you can see. It opens when your partner joins.'**
+  String get auth_pathPartnerWhatText;
+
+  /// Section heading: chat and games, in the "With your partner" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk and play'**
+  String get auth_pathPartnerTalkTitle;
+
+  /// Bullet in the "With your partner" Read more sheet. The text between ** is shown bold.
+  ///
+  /// In en, this message translates to:
+  /// **'**Chat:** your own private chat, just the two of you.'**
+  String get auth_pathPartnerChat;
+
+  /// Bullet naming the couple games. The text between ** is shown bold.
+  ///
+  /// In en, this message translates to:
+  /// **'**Games:** This or That, Truth or Dare, 36 Questions and Paint Ball. No score is kept against you.'**
+  String get auth_pathPartnerGames;
+
+  /// Bullet about disappearing photos or videos, shown only when that feature is on. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Streaks:** a quick photo or video your partner sees once, then it\'s gone.'**
+  String get auth_pathPartnerStreaks;
+
+  /// Bullet about appreciation notes, shown only when that feature is on. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**\"I noticed…\":** small, specific thanks, kept in a private jar.'**
+  String get auth_pathPartnerNoticed;
+
+  /// Bullet about Share a win, shown only when that feature is on. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Share a win:** good news, big or small, so your partner can ask about it.'**
+  String get auth_pathPartnerWinBullet;
+
+  /// Section heading: planning, in the "With your partner" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your life together'**
+  String get auth_pathPartnerPlanTitle;
+
+  /// Bullet about the couples journal. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Couples journal:** plans with checklists, date polls, countdowns, shared money and goals. Attune never ranks who paid more.'**
+  String get auth_pathPartnerJournal;
+
+  /// Bullet about the calendar. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Calendar:** your dates and little rituals, suggested, never imposed.'**
+  String get auth_pathPartnerCalendar;
+
+  /// Bullet about the couple map, shown only when that feature is on. Safety and privacy wording. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Your map:** roughly how far apart you are, only when you both turn it on. Never your address.'**
+  String get auth_pathPartnerMap;
+
+  /// Bullet about home-screen widgets. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Home-screen widgets** on iPhone and Android: the distance between you, or the days until you\'re together, and your next plans.'**
+  String get auth_pathPartnerWidgets;
+
+  /// Section heading: insights, in the "With your partner" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand each other'**
+  String get auth_pathPartnerUnderstandTitle;
+
+  /// Bullet about Pulse. Pulse is a product name and stays in English. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Pulse:** a weekly read on how connected you\'ve been.'**
+  String get auth_pathPartnerPulse;
+
+  /// Bullet about the monthly readout. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Monthly readout:** a summary of your month, with where it came from. Never a judgment.'**
+  String get auth_pathPartnerMonthly;
+
+  /// Bullet about the Help me say this feature. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Help me say this:** better words for a hard message, only when you tap it.'**
+  String get auth_pathPartnerHelpSay;
+
+  /// Tip about AI consent in the "With your partner" Read more sheet. Privacy wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of these use AI. It reads your chat only after you both agree, and what it suggests to one of you is never shown to the other.'**
+  String get auth_pathPartnerAiTip;
+
+  /// Section heading: how the couple space begins.
+  ///
+  /// In en, this message translates to:
+  /// **'How it starts'**
+  String get auth_pathPartnerStartTitle;
+
+  /// Paragraph about inviting a partner.
+  ///
+  /// In en, this message translates to:
+  /// **'After you sign up, invite your partner with a link or a code. Until they join, your journal and quizzes already work for you.'**
+  String get auth_pathPartnerStartText;
+
+  /// Tip for people whose partner already invited them. The bold text is the name of a button.
+  ///
+  /// In en, this message translates to:
+  /// **'Already invited? Choose this, then tap **My partner already invited me**.'**
+  String get auth_pathPartnerInvitedTip;
+
+  /// FAQ question in the "With your partner" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'What if my partner isn\'t ready to join?'**
+  String get auth_pathPartnerFaqReadyQ;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal and quizzes work on your own. Your invite stays ready, and you can send a new one any time.'**
+  String get auth_pathPartnerFaqReadyA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner read my journal?'**
+  String get auth_pathPartnerFaqJournalQ;
+
+  /// FAQ answer. Privacy wording.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Your own journal is only ever yours.'**
+  String get auth_pathPartnerFaqJournalA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Does AI read our chat?'**
+  String get auth_pathPartnerFaqAiQ;
+
+  /// FAQ answer. Privacy wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Only after you both agree. What it suggests to one of you is never shown to the other, and Help me say this works only when you tap it.'**
+  String get auth_pathPartnerFaqAiA;
+
+  /// FAQ question, shown only when the couple map is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see where I am?'**
+  String get auth_pathPartnerFaqMapQ;
+
+  /// FAQ answer about location privacy. Safety wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a rough area, about a kilometre or more across, and only when you both turn the map on. You can pause it any time, and nobody is told.'**
+  String get auth_pathPartnerFaqMapA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change this later?'**
+  String get auth_pathPartnerFaqChangeQ;
+
+  /// FAQ answer. "How you use Attune" is the name of a settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, in Settings → How you use Attune. If your shared space is open, you pause or end it first. Nobody is told when you change it.'**
+  String get auth_pathPartnerFaqChangeA;
+
+  /// Title of the "Meeting someone" topic in the Welcome screen's Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting someone'**
+  String get auth_pathMeetingTitle;
+
+  /// Subtitle of the "Meeting someone" Read more topic.
+  ///
+  /// In en, this message translates to:
+  /// **'A few introductions a day. Only when it\'s mutual.'**
+  String get auth_pathMeetingSubtitle;
+
+  /// Section heading in the "Meeting someone" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune for dating'**
+  String get auth_pathMeetingWhatTitle;
+
+  /// Intro paragraph about Dating.
+  ///
+  /// In en, this message translates to:
+  /// **'This is Attune\'s dating. Instead of swiping, you\'re introduced to a few people a day, chosen for what you both want. It\'s for adults who aren\'t married or in a relationship.'**
+  String get auth_pathMeetingWhatText;
+
+  /// Section heading: how Dating works.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get auth_pathMeetingHowTitle;
+
+  /// Bullet about Dating profile setup. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Set up your profile:** twelve short steps, with 2 to 6 photos and 2 prompts.'**
+  String get auth_pathMeetingSetup;
+
+  /// Bullet about the age check. Safety wording. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Check your age:** a short video selfie before your first introduction. It\'s deleted straight away.'**
+  String get auth_pathMeetingAge;
+
+  /// Bullet about daily introductions. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Get your introductions:** up to 3 people a day, at a time you choose. Each one says why you two were introduced and waits for you for seven days.'**
+  String get auth_pathMeetingIntros;
+
+  /// Bullet about the answers to an introduction. "Interested" and "Not for me" are button names. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Interested or Not for me:** nobody is told you passed. It\'s a match only when you\'re both interested.'**
+  String get auth_pathMeetingInterested;
+
+  /// Bullet about Dating chat and contact privacy. Safety wording. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Chat:** after a match you chat in Attune. Your phone number and other contact details stay hidden until you both choose to swap them.'**
+  String get auth_pathMeetingChat;
+
+  /// Section heading: Dating safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Staying safe'**
+  String get auth_pathMeetingSafeTitle;
+
+  /// Safety bullet in the "Meeting someone" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Report, block or unmatch any time. A person reviews every report.'**
+  String get auth_pathMeetingSafeReport;
+
+  /// Safety bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Dating whenever you like. Nobody is told.'**
+  String get auth_pathMeetingSafePause;
+
+  /// Safety bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain notifications, and a lock for Dating if you want one.'**
+  String get auth_pathMeetingSafeLock;
+
+  /// FAQ question in the "Meeting someone" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this swiping?'**
+  String get auth_pathMeetingFaqSwipeQ;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No. You get a few introductions a day, each saying why you two were introduced. No deck, no browsing, no counters.'**
+  String get auth_pathMeetingFaqSwipeA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'What do other people see about me?'**
+  String get auth_pathMeetingFaqSeeQ;
+
+  /// FAQ answer about Dating privacy. Safety wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos and prompts. Nobody sees who you\'d like to meet, your exact location or your date of birth.'**
+  String get auth_pathMeetingFaqSeeA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'When can we swap numbers?'**
+  String get auth_pathMeetingFaqSwapQ;
+
+  /// FAQ answer. Safety wording.
+  ///
+  /// In en, this message translates to:
+  /// **'After you\'ve chatted for a few days, either of you can offer. Contact details are shared only when you both agree.'**
+  String get auth_pathMeetingFaqSwapA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my journal used to introduce me?'**
+  String get auth_pathMeetingFaqJournalQ;
+
+  /// FAQ answer. Privacy wording.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Nothing from your journal, quizzes or Healing is used to introduce you, and it\'s never read by AI.'**
+  String get auth_pathMeetingFaqJournalA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I meet someone and share a space with a partner?'**
+  String get auth_pathMeetingFaqBothQ;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Dating and a shared space are never on at the same time.'**
+  String get auth_pathMeetingFaqBothA;
+
+  /// Title of the "Just for you" topic in the Welcome screen's Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you'**
+  String get auth_pathJustTitle;
+
+  /// Subtitle of the "Just for you" Read more topic.
+  ///
+  /// In en, this message translates to:
+  /// **'A private journal, quizzes and Healing, single or not.'**
+  String get auth_pathJustSubtitle;
+
+  /// Section heading in the "Just for you" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune for yourself'**
+  String get auth_pathJustWhatTitle;
+
+  /// Intro paragraph.
+  ///
+  /// In en, this message translates to:
+  /// **'A private space for your own life, whether you\'re single, partnered or in between. Nobody else sees it.'**
+  String get auth_pathJustWhatText;
+
+  /// Section heading listing what the person gets.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get auth_pathJustGetTitle;
+
+  /// Bullet about the personal journal. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Your journal:** write any time. You may get a short reflection, drawn only from what you wrote. No streaks, no badges.'**
+  String get auth_pathJustJournal;
+
+  /// Bullet about quizzes, shown when the clinical sign-off flag is on. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Quizzes:** short ones on attachment, what feels loving to you, how you communicate and how you handle conflict.'**
+  String get auth_pathJustQuizzesAll;
+
+  /// Bullet about quizzes, shown when the clinical sign-off flag is off. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Quizzes:** short ones on attachment and on what feels loving to you.'**
+  String get auth_pathJustQuizzesTwo;
+
+  /// Bullet about Healing. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Healing:** a gentle, step-by-step path after a relationship ends, at your own pace.'**
+  String get auth_pathJustHealing;
+
+  /// Bullet about Opinions. Bold between **.
+  ///
+  /// In en, this message translates to:
+  /// **'**Opinions:** anonymous, honest thoughts from people going through the same things.'**
+  String get auth_pathJustOpinions;
+
+  /// Tip about free support resources. Safety wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Support resources are always free, whichever way you use Attune.'**
+  String get auth_pathJustSupportTip;
+
+  /// FAQ question in the "Just for you" Read more sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a partner. Can I still choose this?'**
+  String get auth_pathJustFaqPartnerQ;
+
+  /// FAQ answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. This space is only yours, whatever your relationship.'**
+  String get auth_pathJustFaqPartnerA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Can anyone see my journal?'**
+  String get auth_pathJustFaqSeeQ;
+
+  /// FAQ answer. Privacy wording.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Your journal is only ever yours.'**
+  String get auth_pathJustFaqSeeA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I invite a partner later?'**
+  String get auth_pathJustFaqLaterQ;
+
+  /// FAQ answer. "Invite a partner" is the name of a button.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Tap Invite a partner on your Me page. Your journal stays yours.'**
+  String get auth_pathJustFaqLaterA;
+
+  /// FAQ question.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Healing therapy?'**
+  String get auth_pathJustFaqHealingQ;
+
+  /// FAQ answer. Safety wording.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Healing is guided reflection, not therapy, treatment or a diagnosis.'**
+  String get auth_pathJustFaqHealingA;
+
+  /// Heading above the list of helpline cards on the legacy Support resources screen (shown when the support_resources_v2 flag is off).
+  ///
+  /// In en, this message translates to:
+  /// **'Helplines'**
+  String get safety_helplines;
+
+  /// Country label with flag on a helpline card on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'🇬🇭 Ghana'**
+  String get safety_countryGhana;
+
+  /// Country label with flag on a helpline card on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'🇺🇸 United States'**
+  String get safety_countryUs;
+
+  /// Country label with flag on a helpline card on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'🇬🇧 United Kingdom'**
+  String get safety_countryUk;
+
+  /// Heading above the list of safety tips on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety tips'**
+  String get safety_tipsHeading;
+
+  /// Safety tip, first bullet, on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust your instincts — you know what feels safe and what doesn\'t.'**
+  String get safety_tipInstincts;
+
+  /// Safety tip, second bullet, on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Consider creating a safety plan for leaving quickly if needed.'**
+  String get safety_tipPlan;
+
+  /// Safety tip, third bullet, on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach out to someone you trust — a friend, family member, or professional.'**
+  String get safety_tipReachOut;
+
+  /// Safety tip, fourth bullet, on the legacy Support resources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are in immediate danger, call your local emergency number.'**
+  String get safety_tipEmergency;
+
+  /// Title of the Safety PIN settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety PIN'**
+  String get safety_pinTitle;
+
+  /// Intro text at the top of the Safety PIN settings screen: what the PIN is for and what to do if it is forgotten.
+  ///
+  /// In en, this message translates to:
+  /// **'After you use quick exit, Attune asks for this PIN before it opens again. If you forget it, you can sign out and sign back in with your phone number.'**
+  String get safety_pinIntro;
+
+  /// Error under the PIN keypad when the new PIN could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again.'**
+  String get safety_pinSaveFailed;
+
+  /// Error under the PIN keypad when the chosen PIN is not 4 to 8 digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 4 to 8 digits.'**
+  String get safety_pinDigitsRule;
+
+  /// Error under the PIN keypad when the second entry of a new PIN differs from the first.
+  ///
+  /// In en, this message translates to:
+  /// **'Those PINs didn\'t match.'**
+  String get safety_pinMismatch;
+
+  /// Error under the PIN keypad (settings and confirm sheet) when too many wrong PINs were entered and the PIN is temporarily locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again later.'**
+  String get safety_pinWait;
+
+  /// Error under the PIN keypad (settings, confirm sheet and lock screen) when the entered PIN is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That PIN didn\'t match.'**
+  String get safety_pinWrong;
+
+  /// Prompt above the keypad when choosing a new Safety PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a 4–8 digit PIN'**
+  String get safety_pinChoose;
+
+  /// Prompt above the keypad when confirming a newly chosen Safety PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it again'**
+  String get safety_pinEnterAgain;
+
+  /// Prompt above the keypad when the current PIN is needed to change or remove it or to turn off protection.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current PIN'**
+  String get safety_pinEnterCurrent;
+
+  /// Button under the PIN keypad that moves to the next step of choosing a PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get safety_next;
+
+  /// Button on the Safety PIN settings screen when no PIN is set yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN'**
+  String get safety_pinSet;
+
+  /// Label of the switch on the Safety PIN settings screen: ask for the PIN on every app open, not only after quick exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for my PIN every time Attune opens'**
+  String get safety_pinEveryOpen;
+
+  /// Button on the Safety PIN settings screen to change the existing PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get safety_pinChange;
+
+  /// Button on the Safety PIN settings screen to remove the existing PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove PIN'**
+  String get safety_pinRemove;
+
+  /// Title of the one-time offer card on Support resources to set a Safety PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a Safety PIN'**
+  String get safety_pinPromptTitle;
+
+  /// Body of the one-time offer card on Support resources to set a Safety PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'So no one can open Attune after you leave it in a hurry.'**
+  String get safety_pinPromptBody;
+
+  /// Button on the Safety PIN offer card that opens the Safety PIN screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Set PIN'**
+  String get safety_pinPromptSet;
+
+  /// Title of the bottom sheet that asks for the Safety PIN before a sensitive action such as downloading your data.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Safety PIN'**
+  String get safety_enterSafetyPin;
+
+  /// Button on the Safety PIN confirmation sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get safety_confirm;
+
+  /// Screen-reader label on the PIN dots: how many digits have been entered so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{length, plural, =1{1 digit entered} other{{length} digits entered}}'**
+  String safety_digitsEntered(int length);
+
+  /// Screen-reader label of the delete key on the PIN keypad.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get safety_delete;
+
+  /// Lock screen message while the PIN is temporarily locked after wrong entries: wait time under a minute.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Try again in 1 second.} other{Try again in {count} seconds.}}'**
+  String safety_retrySeconds(int count);
+
+  /// Lock screen message while the PIN is temporarily locked after wrong entries: wait time in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Try again in 1 minute.} other{Try again in {count} minutes.}}'**
+  String safety_retryMinutes(int count);
+
+  /// Lock screen message while the PIN is temporarily locked after wrong entries: wait time of about an hour.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in about an hour.'**
+  String get safety_retryAboutHour;
+
+  /// Lock screen message while the PIN is temporarily locked after wrong entries: wait time in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Try again in about 1 hour.} other{Try again in about {count} hours.}}'**
+  String safety_retryHours(int count);
+
+  /// Message on the PIN lock screen when signing out after Forgot PIN failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign out. Try again.'**
+  String get safety_signOutFailed;
+
+  /// Question on the PIN lock screen after tapping Forgot PIN: signing out removes the PIN and needs the phone number to sign in again.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of Attune? You\'ll need your phone number to sign back in. Your PIN will be removed.'**
+  String get safety_signOutConfirm;
+
+  /// Title of the PIN lock screen that covers the app until the Safety PIN is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter PIN'**
+  String get safety_enterPin;
+
+  /// Button on the PIN lock screen that checks the entered PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get safety_unlock;
+
+  /// Button on the PIN lock screen for someone who forgot the PIN; leads to a sign-out question.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN?'**
+  String get safety_forgotPin;
+
+  /// Screen-reader label of the invisible area at the top of every screen where triple tap triggers quick exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick exit gesture area'**
+  String get safety_quickExitGestureArea;
+
+  /// Title of the row (Support resources, Pulse, bottom sheet) that opens the private safety check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'A private check-in about how safe you feel'**
+  String get safety_checkRowTitle;
+
+  /// Subtitle of the row that opens the private safety check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you. Nothing is stored or shared.'**
+  String get safety_checkRowSubtitle;
+
+  /// Text of the bottom sheet offered once at the end of the second Ask: introduces the private safety check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Four quick questions, just for you. Nothing is stored or shared.'**
+  String get safety_checkOfferBody;
+
+  /// Button on the bottom sheet that starts the private safety check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get safety_checkStart;
+
+  /// App bar title of the screen shown after answering the private safety check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'A private check-in'**
+  String get safety_checkTitle;
+
+  /// Private safety check question 1 (HARK wording; clinician authorship pending, so marked [DRAFT]).
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] Within the last year, have you been humiliated or emotionally abused in other ways by your partner?'**
+  String get safety_checkItemEmotional;
+
+  /// Private safety check question 2 (HARK wording; clinician authorship pending, so marked [DRAFT]).
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] Within the last year, have you been afraid of your partner?'**
+  String get safety_checkItemAfraid;
+
+  /// Private safety check question 3 (HARK wording; clinician authorship pending, so marked [DRAFT]).
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] Within the last year, have you been raped or forced to have any kind of sexual activity by your partner?'**
+  String get safety_checkItemSexual;
+
+  /// Private safety check question 4 (HARK wording; clinician authorship pending, so marked [DRAFT]).
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] Within the last year, have you been kicked, hit, slapped or otherwise physically hurt by your partner?'**
+  String get safety_checkItemPhysical;
+
+  /// Answer option of a private safety check question.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get safety_checkYes;
+
+  /// Answer option of a private safety check question.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get safety_checkNo;
+
+  /// Answer option of a private safety check question.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get safety_checkPreferNot;
+
+  /// Screen-reader announcement when the private safety check moves to another question.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}. {question}'**
+  String safety_checkAnnounce(int number, int total, String question);
+
+  /// Error on the private safety check when the answers could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send it. Try again.'**
+  String get safety_checkSendFailed;
+
+  /// Tooltip of the close button of the private safety check.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the check-in'**
+  String get safety_checkLeave;
+
+  /// Hint under the first question of the private safety check.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you. Your answers are never stored and never shown to anyone, including your partner.'**
+  String get safety_checkPrivacyHint;
+
+  /// Heading of the card shown after the private safety check when support resources are offered.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have to face this alone.'**
+  String get safety_checkResourcesTitle;
+
+  /// Body of the card shown after the private safety check when support resources are offered.
+  ///
+  /// In en, this message translates to:
+  /// **'Support is private and free to reach. You can call, text or read at your own pace, and leave whenever you need to.'**
+  String get safety_checkResourcesBody;
+
+  /// Button on the card shown after the private safety check; opens Support resources.
+  ///
+  /// In en, this message translates to:
+  /// **'See support options'**
+  String get safety_checkSeeSupport;
+
+  /// Heading of the plain card shown after the private safety check.
+  ///
+  /// In en, this message translates to:
+  /// **'Support is here whenever you want it.'**
+  String get safety_checkPlainTitle;
+
+  /// Button on the plain card shown after the private safety check; opens Support resources.
+  ///
+  /// In en, this message translates to:
+  /// **'Support options'**
+  String get safety_checkSupportOptions;
+
+  /// Heading of the closing card shown after the private safety check when nothing else is offered.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you.'**
+  String get safety_checkThanks;
+
+  /// Page title on the outside-perspective screen (resource about seeing a trained counsellor).
+  ///
+  /// In en, this message translates to:
+  /// **'A trained outside perspective'**
+  String get safety_outsideTitle;
+
+  /// Intro paragraph under the title on the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeing someone together isn\'t a sign that something is broken. Many couples go to understand each other better, long before things get hard.'**
+  String get safety_outsideIntro;
+
+  /// Section title on the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What couples counselling is'**
+  String get safety_outsideWhatTitle;
+
+  /// Section text on the outside-perspective screen under What couples counselling is.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner meet someone trained to help two people really hear each other. It is usually an hour a week for a few months, in person or online. Plenty of couples go while things are fine, to keep them that way.'**
+  String get safety_outsideWhatBody;
+
+  /// Section title on the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What makes a good fit'**
+  String get safety_outsideFitTitle;
+
+  /// Lead-in line before the three bullet points under What makes a good fit.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for someone who:'**
+  String get safety_outsideFitLead;
+
+  /// First bullet point under What makes a good fit.
+  ///
+  /// In en, this message translates to:
+  /// **'Works in a way with good evidence behind it. Three common ones: emotionally focused therapy (EFT), about the feelings under the arguments; integrative behavioural couple therapy (IBCT), about accepting each other while you both change; and behavioural couple therapy (BCT), about new ways to talk and solve problems.'**
+  String get safety_outsideFitMethods;
+
+  /// Second bullet point under What makes a good fit.
+  ///
+  /// In en, this message translates to:
+  /// **'Meets each of you on your own at least once, so either of you can say what is hard to say together.'**
+  String get safety_outsideFitSeparate;
+
+  /// Third bullet point under What makes a good fit.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels easy to talk to. If they don\'t, it\'s fine to try someone else.'**
+  String get safety_outsideFitEasy;
+
+  /// Section title on the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to find someone'**
+  String get safety_outsideFindTitle;
+
+  /// Section text under Where to find someone (clinician authorship pending, so marked [DRAFT]).
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] In Ghana, ask a clinic or your doctor for a counselling psychologist. Elsewhere, your national psychology or counselling association keeps a list.'**
+  String get safety_outsideFindBody;
+
+  /// Title of a link row to the Relate website under Where to find someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Relate (UK)'**
+  String get safety_outsideLinkRelate;
+
+  /// Title of a link row to the BACP therapist directory under Where to find someone.
+  ///
+  /// In en, this message translates to:
+  /// **'BACP therapist directory (UK)'**
+  String get safety_outsideLinkBacp;
+
+  /// Title of a link row to the AAMFT therapist locator under Where to find someone.
+  ///
+  /// In en, this message translates to:
+  /// **'AAMFT therapist locator (US)'**
+  String get safety_outsideLinkAamft;
+
+  /// Section title on the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Going on your own'**
+  String get safety_outsideAloneTitle;
+
+  /// Section text under Going on your own.
+  ///
+  /// In en, this message translates to:
+  /// **'You can see someone by yourself, whatever your partner decides. It is often where things start to change.'**
+  String get safety_outsideAloneBody;
+
+  /// Section title on the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'When your partner is struggling'**
+  String get safety_outsideStrugglingTitle;
+
+  /// Section text under When your partner is struggling (clinician authorship pending, so marked [DRAFT]).
+  ///
+  /// In en, this message translates to:
+  /// **'[DRAFT] If they might be in danger, call your local emergency number now. Otherwise, stay close and listen more than you advise. Look after yourself too: you can support them without carrying it alone.'**
+  String get safety_outsideStrugglingBody;
+
+  /// Title of the row that opens Support resources, at the end of the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Find support'**
+  String get safety_outsideFindSupport;
+
+  /// Subtitle of the row that opens Support resources, at the end of the outside-perspective screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Helplines near you'**
+  String get safety_outsideFindSupportSub;
+
+  /// Onboarding relationship mode name for a person on their own; used as a manual section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Single'**
+  String get onboarding_modeSingle;
+
+  /// Onboarding relationship mode name for a person whose partner has been invited but has not joined yet; used as a manual section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for partner'**
+  String get onboarding_modeWaitingForPartner;
+
+  /// Onboarding relationship mode name for a person linked with a partner; used as a manual section title.
+  ///
+  /// In en, this message translates to:
+  /// **'In a relationship'**
+  String get onboarding_modeInRelationship;
+
+  /// Anchors step, personal track: first open question.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you most want to understand about yourself in relationships?'**
+  String get onboarding_anchorsPersonalPrompt1;
+
+  /// Anchors step, personal track: second open question.
+  ///
+  /// In en, this message translates to:
+  /// **'What pattern from past relationships are you trying to do differently?'**
+  String get onboarding_anchorsPersonalPrompt2;
+
+  /// Anchors step, personal track: third open question.
+  ///
+  /// In en, this message translates to:
+  /// **'What does a steady relationship feel like to you?'**
+  String get onboarding_anchorsPersonalPrompt3;
+
+  /// Anchors step, personal track: example answer a shown under question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'I shut down instead of saying what\'s bothering me'**
+  String get onboarding_anchorsPersonalExample1a;
+
+  /// Anchors step, personal track: example answer b shown under question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to know why I pick partners who feel unavailable'**
+  String get onboarding_anchorsPersonalExample1b;
+
+  /// Anchors step, personal track: example answer c shown under question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not sure if I actually like being alone or just fear closeness'**
+  String get onboarding_anchorsPersonalExample1c;
+
+  /// Anchors step, personal track: example answer a shown under question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop assuming they\'ll leave before giving them a reason to stay'**
+  String get onboarding_anchorsPersonalExample2a;
+
+  /// Anchors step, personal track: example answer b shown under question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak up earlier instead of waiting until I\'m already resentful'**
+  String get onboarding_anchorsPersonalExample2b;
+
+  /// Anchors step, personal track: example answer c shown under question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Let someone in slower, but more honestly'**
+  String get onboarding_anchorsPersonalExample2c;
+
+  /// Anchors step, personal track: example answer a shown under question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Being able to disagree without either of us panicking'**
+  String get onboarding_anchorsPersonalExample3a;
+
+  /// Anchors step, personal track: example answer b shown under question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowing where I stand even on a quiet, uneventful day'**
+  String get onboarding_anchorsPersonalExample3b;
+
+  /// Anchors step, personal track: example answer c shown under question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming back to each other after a bad moment, not just avoiding it'**
+  String get onboarding_anchorsPersonalExample3c;
+
+  /// Anchors step, relationship track: first open question.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s one thing you genuinely admire about your partner?'**
+  String get onboarding_anchorsCouplePrompt1;
+
+  /// Anchors step, relationship track: second open question.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s one thing you\'re hoping this relationship gives you more of?'**
+  String get onboarding_anchorsCouplePrompt2;
+
+  /// Anchors step, relationship track: third open question.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s one pattern from past relationships you\'re trying to do differently?'**
+  String get onboarding_anchorsCouplePrompt3;
+
+  /// Anchors step, relationship track: example answer a shown under question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'How they stay calm when I\'m spiraling'**
+  String get onboarding_anchorsCoupleExample1a;
+
+  /// Anchors step, relationship track: example answer b shown under question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'The way they remember small things I mentioned once'**
+  String get onboarding_anchorsCoupleExample1b;
+
+  /// Anchors step, relationship track: example answer c shown under question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Their patience when I need time before I can talk about something'**
+  String get onboarding_anchorsCoupleExample1c;
+
+  /// Anchors step, relationship track: example answer a shown under question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'More reassurance without having to ask for it'**
+  String get onboarding_anchorsCoupleExample2a;
+
+  /// Anchors step, relationship track: example answer b shown under question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling like a team when things get hard, not opponents'**
+  String get onboarding_anchorsCoupleExample2b;
+
+  /// Anchors step, relationship track: example answer c shown under question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'More easy, unplanned time together'**
+  String get onboarding_anchorsCoupleExample2c;
+
+  /// Anchors step, relationship track: example answer a shown under question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing up problems earlier instead of letting them build up'**
+  String get onboarding_anchorsCoupleExample3a;
+
+  /// Anchors step, relationship track: example answer b shown under question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Not going quiet when I\'m actually hurt'**
+  String get onboarding_anchorsCoupleExample3b;
+
+  /// Anchors step, relationship track: example answer c shown under question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusting instead of needing constant proof'**
+  String get onboarding_anchorsCoupleExample3c;
+
+  /// Onboarding help text: heading of the first part, in both the quiz and anchors explanations.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'re about to do'**
+  String get onboarding_docWhatYoureAboutToDo;
+
+  /// Onboarding help text: heading of the part explaining the layout of each question.
+  ///
+  /// In en, this message translates to:
+  /// **'How each question works'**
+  String get onboarding_docHowEachQuestionWorks;
+
+  /// Onboarding help text: heading of the part explaining why the questions are asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Why we ask'**
+  String get onboarding_docWhyWeAsk;
+
+  /// Onboarding help page title shown right before the anchors step.
+  ///
+  /// In en, this message translates to:
+  /// **'About your anchors'**
+  String get onboarding_anchorsDocTitle;
+
+  /// Onboarding help page intro before the anchors step, for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next: three anchors — short, open questions about what you want to understand about yourself and what you\'re hoping to do differently. Unlike the quiz, there\'s no scale here — you write your own answer, in your own words. It takes about 2-3 minutes, and this is the very next step, right after you close this.'**
+  String get onboarding_anchorsDocSubtitleSingle;
+
+  /// Onboarding help page intro before the anchors step, for a person in a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next: three anchors — short, open questions about your relationship, in your own words. Unlike the quiz, there\'s no scale here — you write a real answer, not a rating. It takes about 2-3 minutes, and this is the very next step, right after you close this.'**
+  String get onboarding_anchorsDocSubtitleCouple;
+
+  /// Onboarding anchors help page: section title used when no relationship mode is known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'About anchors'**
+  String get onboarding_anchorsDocSectionTitle;
+
+  /// Onboarding anchors help page: explains what an anchor is.
+  ///
+  /// In en, this message translates to:
+  /// **'An anchor is a short written answer, in your own words, to a question that matters to how Attune understands you. Where the quiz measures your general patterns on a scale, anchors capture the specific, current details a scale can\'t — what you\'re actually thinking about right now.'**
+  String get onboarding_anchorsDocSectionSubtitle;
+
+  /// Onboarding anchors help page: what the person is about to do.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll answer three open questions by typing a real response — a sentence or two is enough. There\'s no scale and no right length; this is the one part of onboarding written entirely in your own words.'**
+  String get onboarding_anchorsDocWhat;
+
+  /// Onboarding anchors help page: intro to the list describing the layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Every anchor follows the same layout, so all three feel familiar:'**
+  String get onboarding_anchorsDocHowIntro;
+
+  /// Onboarding anchors help page: layout bullet 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A short heading marks which anchor you\'re on — Anchor 1, 2, or 3'**
+  String get onboarding_anchorsDocHow1;
+
+  /// Onboarding anchors help page: layout bullet 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The question itself sits above the field — e.g. \"What\'s one thing you genuinely admire about your partner?\"'**
+  String get onboarding_anchorsDocHow2;
+
+  /// Onboarding anchors help page: layout bullet 3.
+  ///
+  /// In en, this message translates to:
+  /// **'A text box is where you type your answer — it grows as you write'**
+  String get onboarding_anchorsDocHow3;
+
+  /// Onboarding anchors help page: layout bullet 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the box, a few examples show the kind of answer that fits, so an empty box isn\'t your only starting point'**
+  String get onboarding_anchorsDocHow4;
+
+  /// Onboarding anchors help page: layout bullet 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Once all three are filled in, Continue takes you to the next step'**
+  String get onboarding_anchorsDocHow5;
+
+  /// Onboarding anchors help page, person on their own: why anchors are asked.
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz tells Attune your general patterns; anchors tell it what\'s actually going on for you right now. Together they give your reflections and insights something concrete to work from:'**
+  String get onboarding_anchorsDocWhySingleIntro;
+
+  /// Onboarding anchors help page, person on their own: reason bullet 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your specific goals and history shape the language Attune uses with you, not just your quiz score'**
+  String get onboarding_anchorsDocWhySingle1;
+
+  /// Onboarding anchors help page, person on their own: reason bullet 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights can reference what you actually said, instead of guessing at your situation'**
+  String get onboarding_anchorsDocWhySingle2;
+
+  /// Onboarding anchors help page, person on their own: reason bullet 3.
+  ///
+  /// In en, this message translates to:
+  /// **'If you link with a partner later, these anchors are already part of your profile'**
+  String get onboarding_anchorsDocWhySingle3;
+
+  /// Onboarding anchors help page, person in a relationship: why anchors are asked.
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz tells Attune your general patterns; anchors tell it what\'s actually going on in your relationship right now:'**
+  String get onboarding_anchorsDocWhyCoupleIntro;
+
+  /// Onboarding anchors help page, person in a relationship: reason bullet 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your specific answers give Attune real context instead of generic relationship advice'**
+  String get onboarding_anchorsDocWhyCouple1;
+
+  /// Onboarding anchors help page, person in a relationship: reason bullet 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you and your partner are both linked, shared insights can draw on what you both actually said'**
+  String get onboarding_anchorsDocWhyCouple2;
+
+  /// Onboarding anchors help page, person in a relationship: reason bullet 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict guidance and prompts can reference the real things you\'re each hoping for'**
+  String get onboarding_anchorsDocWhyCouple3;
+
+  /// Onboarding anchors help page: tip about honesty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what\'s actually true for you, not what sounds good — short and honest is more useful than long and polished.'**
+  String get onboarding_anchorsDocHonesty;
+
+  /// Onboarding anchors help page: privacy note for a person in a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Your individual anchors stay private. Your partner only ever sees insights derived from both of your answers together, never your raw text.'**
+  String get onboarding_anchorsDocPrivacyCouple;
+
+  /// Onboarding anchors help page: privacy note for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Your anchors are private to you. Nothing here is shared with anyone, and if you link with a partner later, they still only ever see derived insights — never your raw text.'**
+  String get onboarding_anchorsDocPrivacySingle;
+
+  /// Onboarding anchors help page, FAQ question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'How long should my answers be?'**
+  String get onboarding_anchorsDocFaq1Q;
+
+  /// Onboarding anchors help page, FAQ answer 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A sentence or two is enough. There\'s no minimum or maximum — the examples under each field show the kind of length and detail that works well.'**
+  String get onboarding_anchorsDocFaq1A;
+
+  /// Onboarding anchors help page, FAQ question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I\'m not sure how to answer?'**
+  String get onboarding_anchorsDocFaq2Q;
+
+  /// Onboarding anchors help page, FAQ answer 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the examples under the field as a starting point, or write the closest true thing even if it feels incomplete — you can always update it later from Settings.'**
+  String get onboarding_anchorsDocFaq2A;
+
+  /// Onboarding anchors help page, FAQ question about the partner seeing anchors.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see my individual anchors?'**
+  String get onboarding_anchorsDocFaqPartnerQ;
+
+  /// Onboarding anchors help page, FAQ answer about the partner seeing anchors.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Your partner only ever sees the insights derived from both of your answers together, never your raw text.'**
+  String get onboarding_anchorsDocFaqPartnerA;
+
+  /// Onboarding anchors help page, FAQ question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change my anchors later?'**
+  String get onboarding_anchorsDocFaq3Q;
+
+  /// Onboarding anchors help page, FAQ answer 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes — you can revisit and update your anchors from Settings at any time, and your insights will update accordingly.'**
+  String get onboarding_anchorsDocFaq3A;
+
+  /// Onboarding help page title shown right before the attachment quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'About the attachment quiz'**
+  String get onboarding_attachDocTitle;
+
+  /// Onboarding help page intro before the attachment quiz, for a person on their own. {count} is the number of quiz questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next: an attachment quiz — a set of questions that reveal how you tend to bond, trust, and handle conflict in close relationships. You don\'t need to be in a relationship to answer them, and you shouldn\'t wait until you are. Your attachment patterns are already yours; they show up in how you date, how you handle closeness, and what you notice in other people. You\'ll answer {count} short questions from 1 (no, not really) to 5 (yes, definitely), and it takes about 3-5 minutes. This is the very next step, right after you close this.'**
+  String onboarding_attachDocSubtitleSingle(int count);
+
+  /// Onboarding help page intro before the attachment quiz, for a person in a relationship. {count} is the number of quiz questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next: an attachment quiz — a set of questions that reveal how you tend to bond, trust, and handle conflict in close relationships. It\'s not a pass/fail test; it\'s how Attune learns the patterns that make you, you, so the insights and prompts you get later actually fit your relationship style. You\'ll answer {count} short questions from 1 (no, not really) to 5 (yes, definitely), and it takes about 3-5 minutes. This is the very next step, right after you close this.'**
+  String onboarding_attachDocSubtitleCouple(int count);
+
+  /// Onboarding attachment quiz help page: section title used when no relationship mode is known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'About the quiz'**
+  String get onboarding_attachDocSectionTitle;
+
+  /// Onboarding attachment quiz help page: explains what the quiz is.
+  ///
+  /// In en, this message translates to:
+  /// **'An attachment quiz is a set of questions used to understand how you relate to others — especially in close or romantic relationships. It doesn\'t diagnose or judge you; it maps your natural tendencies around trust, closeness, and conflict so Attune can tailor its guidance to how you actually show up, not a generic average.'**
+  String get onboarding_attachDocSectionSubtitle;
+
+  /// Onboarding attachment quiz help page: what the person is about to do. {count} is the number of quiz questions.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll go through {count} short questions about how you relate to others — closeness, trust, communication, conflict. For each one, you\'ll say how much it\'s a yes or a no for you. There are no right answers.'**
+  String onboarding_attachDocWhat(int count);
+
+  /// Onboarding attachment quiz help page: intro to the list describing the layout. {count} is the number of quiz questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Every question follows the same layout, so once you\'ve done one you\'ve got the rhythm for all {count}:'**
+  String onboarding_attachDocHowIntro(int count);
+
+  /// Onboarding attachment quiz help page: layout bullet 1. {count} is the number of quiz questions.
+  ///
+  /// In en, this message translates to:
+  /// **'A number badge shows which question you\'re on, out of {count}'**
+  String onboarding_attachDocHow1(int count);
+
+  /// Onboarding attachment quiz help page: layout bullet 2.
+  ///
+  /// In en, this message translates to:
+  /// **'A short question is the actual thing you\'re answering — e.g. \"Do you find it easy to ask for reassurance when you need it?\"'**
+  String get onboarding_attachDocHow2;
+
+  /// Onboarding attachment quiz help page: layout bullet 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Underneath it, a line or two sets the scene with a relatable moment — if you want the fuller version with more context, tap it to expand'**
+  String get onboarding_attachDocHow3;
+
+  /// Onboarding attachment quiz help page: layout bullet 4.
+  ///
+  /// In en, this message translates to:
+  /// **'A row of numbers from 1 to 5 is how you answer — tap the one that fits'**
+  String get onboarding_attachDocHow4;
+
+  /// Onboarding attachment quiz help page: layout bullet 5.
+  ///
+  /// In en, this message translates to:
+  /// **'The scale is labelled 1 = No, not really, and 5 = Yes, definitely'**
+  String get onboarding_attachDocHow5;
+
+  /// Onboarding attachment quiz help page: layout bullet 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Next once you\'ve answered to move to the next question — Back is there if you want to change something'**
+  String get onboarding_attachDocHow6;
+
+  /// Onboarding attachment quiz help page, person on their own: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Why take this if you\'re single?'**
+  String get onboarding_attachDocWhySingleTitle;
+
+  /// Onboarding attachment quiz help page, person on their own: intro to the reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the question most people ask here, and it\'s a fair one. Attachment patterns aren\'t created by a relationship — they show up in one. Yours are already shaping how you read interest, how much closeness feels comfortable, and what you do when something goes quiet. Taking this now means:'**
+  String get onboarding_attachDocWhySingleIntro;
+
+  /// Onboarding attachment quiz help page, person on their own: reason bullet 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reflections and journal insights are read against your actual patterns from day one, instead of generic advice'**
+  String get onboarding_attachDocWhySingle1;
+
+  /// Onboarding attachment quiz help page, person on their own: reason bullet 2.
+  ///
+  /// In en, this message translates to:
+  /// **'You get a personal attachment profile you can act on alone — this is the product for you, not a placeholder until you couple up'**
+  String get onboarding_attachDocWhySingle2;
+
+  /// Onboarding attachment quiz help page, person on their own: reason bullet 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal pulse and pattern memory have something real to work from'**
+  String get onboarding_attachDocWhySingle3;
+
+  /// Onboarding attachment quiz help page, person on their own: reason bullet 4.
+  ///
+  /// In en, this message translates to:
+  /// **'If you do link with a partner later, you arrive with a richer profile than someone who onboards cold'**
+  String get onboarding_attachDocWhySingle4;
+
+  /// Onboarding attachment quiz help page, person in a relationship: intro to the reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers shape the insights Attune builds for you:'**
+  String get onboarding_attachDocWhyCoupleIntro;
+
+  /// Onboarding attachment quiz help page, person in a relationship: reason bullet 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A personalised attachment style profile, not a generic quiz result'**
+  String get onboarding_attachDocWhyCouple1;
+
+  /// Onboarding attachment quiz help page, person in a relationship: reason bullet 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance during conflict that accounts for how you tend to respond to distance and repair'**
+  String get onboarding_attachDocWhyCouple2;
+
+  /// Onboarding attachment quiz help page, person in a relationship: reason bullet 3.
+  ///
+  /// In en, this message translates to:
+  /// **'More relevant prompts throughout the app'**
+  String get onboarding_attachDocWhyCouple3;
+
+  /// Onboarding attachment quiz help page: tip about honesty.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer how you actually are, not how you\'d like to be — the insights are only as useful as the honesty behind them.'**
+  String get onboarding_attachDocHonesty;
+
+  /// Onboarding attachment quiz help page: privacy note for a person in a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers stay private. Your partner never sees your attachment result or your answers; it is about you.'**
+  String get onboarding_attachDocPrivacyCouple;
+
+  /// Onboarding attachment quiz help page: privacy note for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are private to you. Nothing here is shared with anyone, and if you link with a partner later, they still never see your result or your answers.'**
+  String get onboarding_attachDocPrivacySingle;
+
+  /// Onboarding attachment quiz help page, FAQ question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'How long does the quiz take?'**
+  String get onboarding_attachDocFaq1Q;
+
+  /// Onboarding attachment quiz help page, FAQ answer 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Most people finish in 3-5 minutes. You can go back and change an answer at any point before finishing.'**
+  String get onboarding_attachDocFaq1A;
+
+  /// Onboarding attachment quiz help page, FAQ question for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m single — is this quiz even relevant to me?'**
+  String get onboarding_attachDocFaqRelevanceQ;
+
+  /// Onboarding attachment quiz help page, FAQ answer for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Attachment style describes how you relate to closeness in general, not just inside a current relationship. It shows up in dating, friendships, and family, and it\'s often clearest between relationships when you have room to notice your own patterns without someone else\'s in the way.'**
+  String get onboarding_attachDocFaqRelevanceA;
+
+  /// Onboarding attachment quiz help page, FAQ question for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I answer questions about a partner I don\'t have?'**
+  String get onboarding_attachDocFaqAnsweringQ;
+
+  /// Onboarding attachment quiz help page, FAQ answer for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer from your general experience of close relationships — past partners, people you\'ve dated, or how you imagine you\'d respond. If a statement genuinely doesn\'t apply to you, answer with what feels closest to true rather than defaulting to the middle.'**
+  String get onboarding_attachDocFaqAnsweringA;
+
+  /// Onboarding attachment quiz help page, FAQ question for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I skip this until I\'m actually in a relationship?'**
+  String get onboarding_attachDocFaqWaitQ;
+
+  /// Onboarding attachment quiz help page, FAQ answer for a person on their own.
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz is part of setting up your account, because almost everything Attune offers a single user — reflection analysis, personal insights, pattern memory — depends on knowing your patterns. Waiting would leave those features running on generic assumptions. You can retake it any time as your circumstances change.'**
+  String get onboarding_attachDocFaqWaitA;
+
+  /// Onboarding attachment quiz help page, FAQ question for a person in a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see my individual answers?'**
+  String get onboarding_attachDocFaqPartnerQ;
+
+  /// Onboarding attachment quiz help page, FAQ answer for a person in a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Your partner never sees your attachment result or your answers. It is a reading of you, for you.'**
+  String get onboarding_attachDocFaqPartnerA;
+
+  /// Onboarding attachment quiz help page, FAQ question about retaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I retake the quiz later?'**
+  String get onboarding_attachDocFaqRetakeQ;
+
+  /// Onboarding attachment quiz help page, FAQ answer about retaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes — you can revisit and update your answers from Settings at any time, and your insights will update accordingly.'**
+  String get onboarding_attachDocFaqRetakeA;
+
+  /// First of three lines that fade in under the Attune wordmark on the first-launch intro screen. The line break is placed by hand so it fits two lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship intelligence\nfor two.'**
+  String get auth_introLine1;
+
+  /// Second of three lines that fade in under the Attune wordmark on the first-launch intro screen. The line break is placed by hand so it fits two lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand your patterns.\nHeal your cycles.'**
+  String get auth_introLine2;
+
+  /// Third of three lines that fade in under the Attune wordmark on the first-launch intro screen. The line break is placed by hand so it fits two lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow together,\nor grow wiser alone.'**
+  String get auth_introLine3;
+
+  /// Hint inside the search field of the phone country picker sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Country or code'**
+  String get auth_countrySearchHint;
+
+  /// Title of the empty state in the phone country picker when the search matches no country.
+  ///
+  /// In en, this message translates to:
+  /// **'No country found'**
+  String get auth_countryNoneTitle;
+
+  /// Subtitle of the empty state in the phone country picker when the search matches no country.
+  ///
+  /// In en, this message translates to:
+  /// **'Try searching by country name or dial code.'**
+  String get auth_countryNoneSubtitle;
+
+  /// Title of the confirmation sheet shown before logging out.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out?'**
+  String get auth_logoutTitle;
+
+  /// Confirm button of the log-out confirmation sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get auth_logoutConfirm;
+
+  /// Message of the log-out confirmation sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'You would have to log in again to access your account and data'**
+  String get auth_logoutMessage;
+
+  /// Success snackbar shown after the person has logged out.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out successfully'**
+  String get auth_signedOut;
+
+  /// Error snackbar shown when the Child Safety Standards web page cannot be opened, for example offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that page. Check your connection and try again.'**
+  String get auth_childSafetyPageFailed;
+
+  /// Sign-in error when the person's account is held for review. Safety and legal wording.
+  ///
+  /// In en, this message translates to:
+  /// **'We need to check your account. You can\'t use Attune while we do this. If you think this is a mistake, contact support.'**
+  String get auth_errReviewHold;
+
+  /// Sign-in error for a recycled phone number on an old app version, asking the person to update the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Attune. Let\'s get you set up: update Attune to the latest version to continue.'**
+  String get auth_errDormantUpdate;
+
+  /// Sign-in error when the request timed out.
+  ///
+  /// In en, this message translates to:
+  /// **'That took too long. Check your connection and try again.'**
+  String get auth_errTimeout;
+
+  /// Sign-in error when the person has tried too many times.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get auth_errTooManyAttempts;
+
+  /// Sign-in error when the phone code has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired. Request a new one.'**
+  String get auth_errCodeExpired;
+
+  /// Sign-in error when phone sign-in is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone sign-in is unavailable right now.'**
+  String get auth_errPhoneSignInOff;
+
+  /// Sign-in error when the phone number was refused as invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the phone number and try again.'**
+  String get auth_errCheckPhone;
+
+  /// Generic sign-in error when the code could not be checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify right now. Please try again.'**
+  String get auth_errCouldNotVerify;
+
+  /// Sign-in error when the text message provider's daily limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not send a code right now. Please try again later.'**
+  String get auth_errCouldNotSendCode;
+
+  /// Sign-in error when the code provider is not working.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone sign-in is unavailable right now. Please try again later.'**
+  String get auth_errPhoneSignInOffLater;
+
+  /// Sign-in error when the phone number or country code looks wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the phone number and country code, then try again.'**
+  String get auth_errCheckPhoneAndCountry;
+
+  /// Profile: heading of the card listing the personality quizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Know yourself'**
+  String get profile_knowYourselfTitle;
+
+  /// Profile > Know yourself: name of the attachment style quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment style'**
+  String get profile_attachmentStyle;
+
+  /// Profile > Know yourself: name of the love language quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels loving'**
+  String get profile_loveLanguage;
+
+  /// Profile > Know yourself: label to start the 'What feels loving' editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add yours'**
+  String get profile_loveLanguageStart;
+
+  /// Profile > Know yourself: name of the communication style quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication style'**
+  String get profile_communicationStyle;
+
+  /// Profile > Know yourself: name of the conflict style quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict style'**
+  String get profile_conflictStyle;
+
+  /// Profile > Know yourself: label on a quiz row that has not been taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Start quiz'**
+  String get profile_startQuiz;
+
+  /// Profile > Know yourself: shown on quizzes not available yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get profile_comingSoon;
+
+  /// Profile > Know yourself: label on a quiz row that has been taken.
+  ///
+  /// In en, this message translates to:
+  /// **'View result'**
+  String get profile_viewResult;
+
+  /// Profile > Know yourself: title of the sheet showing the person's attachment result.
+  ///
+  /// In en, this message translates to:
+  /// **'Your attachment style'**
+  String get profile_yourAttachmentStyle;
+
+  /// Profile > attachment result sheet: button to take the quiz again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake quiz'**
+  String get profile_retakeQuiz;
+
+  /// Profile > attachment result sheet: button that closes the sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get profile_close;
+
+  /// Edit profile: error text when the profile cannot be loaded; {error} is the technical error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading profile: {error}'**
+  String profile_errorLoading(String error);
+
+  /// Profile form: error when the name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get profile_nameRequired;
+
+  /// Profile form: error when the username is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Username is required'**
+  String get profile_usernameRequired;
+
+  /// Profile form: error when the username contains a space.
+  ///
+  /// In en, this message translates to:
+  /// **'No spaces allowed'**
+  String get profile_usernameNoSpaces;
+
+  /// Profile form: error when the bio is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio must be less than 200 characters'**
+  String get profile_bioTooLong;
+
+  /// Edit profile: username error when empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Username cannot be empty'**
+  String get profile_usernameEmpty;
+
+  /// Edit profile: username error when under 3 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Username must be at least 3 characters'**
+  String get profile_usernameTooShort;
+
+  /// Edit profile: username error when 30 characters or more.
+  ///
+  /// In en, this message translates to:
+  /// **'Username must be less than 30 characters'**
+  String get profile_usernameTooLong;
+
+  /// Edit profile: username error for characters that are not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Only letters, numbers, and underscores allowed'**
+  String get profile_usernameBadChars;
+
+  /// Edit profile: username error when it starts with a number or underscore.
+  ///
+  /// In en, this message translates to:
+  /// **'Username cannot start with number or underscore'**
+  String get profile_usernameBadStart;
+
+  /// Edit profile: username error when someone else has it.
+  ///
+  /// In en, this message translates to:
+  /// **'Username is already taken'**
+  String get profile_usernameTaken;
+
+  /// Edit profile: username error when availability could not be checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Error checking username availability'**
+  String get profile_usernameCheckFailed;
+
+  /// Profile menu: subtitle of the feedback row.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts with the {appName} team'**
+  String profile_feedbackSubtitle(String appName);
+
+  /// Me home: screen reader label while the home screen loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get me_loading;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

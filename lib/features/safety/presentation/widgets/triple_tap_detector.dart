@@ -1,5 +1,6 @@
 // lib/features/safety/presentation/widgets/triple_tap_detector.dart
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'package:attune/features/safety/domain/services/quick_exit_service.dart';
 import 'package:flutter/gestures.dart';
@@ -63,7 +64,7 @@ class _TripleTapDetectorState extends State<TripleTapDetector> {
           height: kToolbarHeight,
           child: Center(
             child: Semantics(
-              label: 'Quick exit gesture area',
+              label: AppLocalizations.of(context)!.safety_quickExitGestureArea,
               button: true,
               // Listener, NOT GestureDetector. A GestureDetector here — even
               // with HitTestBehavior.translucent — enters the tap-gesture

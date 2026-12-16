@@ -4,6 +4,7 @@
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/app/documentations/user_manual/widgets/all_manual_widget.dart';
 import 'package:attune/app/theme/app_theme.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,6 +20,8 @@ Future<void> _pump(WidgetTester tester) async {
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder: (_, __) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
           home: const Scaffold(body: DocumentationList()),
         ),

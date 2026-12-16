@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/safety/domain/safety_pin.dart';
@@ -6,15 +7,15 @@ import 'package:attune/features/safety/presentation/widgets/pin_keypad.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-String retryCopy(Duration left) {
+String retryCopy(AppLocalizations l, Duration left) {
   if (left.inSeconds < 60) {
-    return 'Try again in ${left.inSeconds.clamp(1, 59)} seconds.';
+    return l.safety_retrySeconds(left.inSeconds.clamp(1, 59));
   }
   if (left.inMinutes < 50) {
-    return 'Try again in ${(left.inSeconds / 60).ceil()} minutes.';
+    return l.safety_retryMinutes((left.inSeconds / 60).ceil());
   }
-  if (left.inMinutes < 90) return 'Try again in about an hour.';
-  return 'Try again in about ${(left.inMinutes / 60).round()} hours.';
+  if (left.inMinutes < 90) return l.safety_retryAboutHour;
+  return l.safety_retryHours((left.inMinutes / 60).round());
 }
 
 /// Neutral on purpose (Spec 2 ruling R2-7): no app name, no logo, no name.
@@ -42,7 +43,10 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
       if (!mounted || at == null) return;
       setState(() {
         _retryAt = at;
-        _message = retryCopy(at.difference(DateTime.now().toUtc()));
+        _message = retryCopy(
+          AppLocalizations.of(context)!,
+          at.difference(DateTime.now().toUtc()),
+        );
       });
       _startTick();
     });
@@ -67,7 +71,10 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
           _message = null;
           _tick?.cancel();
         } else {
-          _message = retryCopy(_retryAt!.difference(DateTime.now().toUtc()));
+          _message = retryCopy(
+            AppLocalizations.of(context)!,
+            _retryAt!.difference(DateTime.now().toUtc()),
+          );
         }
       });
     });
@@ -78,6 +85,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
     setState(() => _busy = true);
     final r = await ref.read(safetyLockProvider.notifier).unlock(_pin);
     if (!mounted) return;
+    final l = AppLocalizations.of(context)!;
     setState(() {
       _busy = false;
       _pin = '';
@@ -88,11 +96,17 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
           _retryAt = r.retryAt;
           _message =
               r.retryAt == null
-                  ? "That PIN didn't match."
-                  : retryCopy(r.retryAt!.difference(DateTime.now().toUtc()));
+                  ? l.safety_pinWrong
+                  : retryCopy(
+                    l,
+                    r.retryAt!.difference(DateTime.now().toUtc()),
+                  );
         case PinCheck.waiting:
           _retryAt = r.retryAt;
-          _message = retryCopy(r.retryAt!.difference(DateTime.now().toUtc()));
+          _message = retryCopy(
+            l,
+            r.retryAt!.difference(DateTime.now().toUtc()),
+          );
       }
     });
     if (_retryAt != null) _startTick();
@@ -103,7 +117,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
     if (!mounted || ok) return;
     setState(() {
       _confirmForgot = false;
-      _message = "Couldn't sign out. Try again.";
+      _message = AppLocalizations.of(context)!.safety_signOutFailed;
     });
   }
 
@@ -111,6 +125,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
       child: Scaffold(
@@ -124,26 +139,26 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            "Sign out of Attune? You'll need your phone number to sign back in. Your PIN will be removed.",
+                            l.safety_signOutConfirm,
                             textAlign: TextAlign.center,
                             style: text.bodyLarge,
                           ),
                           const SizedBox(height: 24),
                           FilledButton(
                             onPressed: _forgot,
-                            child: const Text('Sign out'),
+                            child: Text(l.flow_signOut),
                           ),
                           TextButton(
                             onPressed:
                                 () => setState(() => _confirmForgot = false),
-                            child: const Text('Cancel'),
+                            child: Text(l.commonCancel),
                           ),
                         ],
                       )
                       : Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('Enter PIN', style: text.headlineSmall),
+                          Text(l.safety_enterPin, style: text.headlineSmall),
                           const SizedBox(height: 8),
                           SizedBox(
                             height: 24,
@@ -181,12 +196,12 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
                                 _pin.length >= 4 && !_busy && !_waiting
                                     ? _unlock
                                     : null,
-                            child: const Text('Unlock'),
+                            child: Text(l.safety_unlock),
                           ),
                           TextButton(
                             onPressed:
                                 () => setState(() => _confirmForgot = true),
-                            child: const Text('Forgot PIN?'),
+                            child: Text(l.safety_forgotPin),
                           ),
                         ],
                       ),

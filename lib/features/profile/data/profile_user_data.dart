@@ -19,7 +19,7 @@ class ProfileFormData {
         keyboardType: TextInputType.name,
         validator: (value) {
           if (value == null || value.isEmpty) {
-            return 'Name is required';
+            return loc.profile_nameRequired;
           }
           return null;
         },
@@ -35,10 +35,10 @@ class ProfileFormData {
         keyboardType: TextInputType.text,
         validator: (value) {
           if (value == null || value.isEmpty) {
-            return 'Username is required';
+            return loc.profile_usernameRequired;
           }
           if (value.contains(' ')) {
-            return 'No spaces allowed';
+            return loc.profile_usernameNoSpaces;
           }
           return null;
         },
@@ -54,7 +54,7 @@ class ProfileFormData {
         keyboardType: TextInputType.multiline,
         validator: (value) {
           if (value != null && value.length > 200) {
-            return 'Bio must be less than 200 characters';
+            return loc.profile_bioTooLong;
           }
           return null;
         },

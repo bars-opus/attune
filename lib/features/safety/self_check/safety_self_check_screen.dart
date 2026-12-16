@@ -9,18 +9,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The four items: HARK's published wording, "within the last year"
 /// (plan review M1). Clinician authorship pending, so every line is marked
-/// [DRAFT] and the launch-readiness test fails while it is reachable.
-const safetySelfCheckItems = <String>[
-  '[DRAFT] Within the last year, have you been humiliated or emotionally abused in other ways by your partner?',
-  '[DRAFT] Within the last year, have you been afraid of your partner?',
-  '[DRAFT] Within the last year, have you been raped or forced to have any kind of sexual activity by your partner?',
-  '[DRAFT] Within the last year, have you been kicked, hit, slapped or otherwise physically hurt by your partner?',
+/// [DRAFT] in the ARB (safety_checkItem*).
+List<String> safetySelfCheckItems(AppLocalizations l) => [
+  l.safety_checkItemEmotional,
+  l.safety_checkItemAfraid,
+  l.safety_checkItemSexual,
+  l.safety_checkItemPhysical,
 ];
 
-const _choices = <(String, String)>[
-  ('yes', 'Yes'),
-  ('no', 'No'),
-  ('prefer_not', 'Prefer not to say'),
+List<(String, String)> _choices(AppLocalizations l) => [
+  ('yes', l.safety_checkYes),
+  ('no', l.safety_checkNo),
+  ('prefer_not', l.safety_checkPreferNot),
 ];
 
 /// Spec 8 (research 06 F14). Just for this person; the answers are never
@@ -43,7 +43,7 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
   final _pages = PageController();
   bool _sending = false;
   bool _turning = false;
-  String? _error;
+  bool _sendFailed = false;
   String? _card;
 
   /// 0-based: the question on screen.
@@ -60,11 +60,15 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
   Future<void> _turn(int to) async {
     setState(() {
       _turning = true;
-      _error = null;
+      _sendFailed = false;
       _page = to;
     });
     SemanticsService.announce(
-      'Question ${to + 1} of $_total. ${safetySelfCheckItems[to]}',
+      AppLocalizations.of(context)!.safety_checkAnnounce(
+        to + 1,
+        _total,
+        safetySelfCheckItems(AppLocalizations.of(context)!)[to],
+      ),
       Directionality.of(context),
     );
     await turnQuestionPage(context, _pages, to);
@@ -101,7 +105,7 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
   Future<void> _done() async {
     setState(() {
       _sending = true;
-      _error = null;
+      _sendFailed = false;
     });
     try {
       final card = await ref.read(safetySelfCheckServiceProvider).submit(
@@ -118,18 +122,22 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
       if (!mounted) return;
       setState(() {
         _sending = false;
-        _error = "Couldn't send it. Try again.";
+        _sendFailed = true;
       });
-      SemanticsService.announce(_error!, Directionality.of(context));
+      SemanticsService.announce(
+        AppLocalizations.of(context)!.safety_checkSendFailed,
+        Directionality.of(context),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final card = _card;
     if (card != null) {
       return Scaffold(
-        appBar: CircleAppBar(title: const Text('A private check-in')),
+        appBar: CircleAppBar(title: Text(l.safety_checkTitle)),
         body: ListView(
           padding: EdgeInsets.all(Spacing.lg.w),
           children: _after(context, card),
@@ -145,20 +153,19 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
       total: _total,
       onBack: _back,
       onClose: _leave,
-      closeTooltip: 'Leave the check-in',
+      closeTooltip: l.safety_checkLeave,
       controller: _pages,
       pageCount: _total,
       pageBuilder:
           (context, i) => QuestionFlowPage(
             key: ValueKey('safety-page-$i'),
-            title: safetySelfCheckItems[i],
+            title: safetySelfCheckItems(l)[i],
             hint:
                 i == 0
-                    ? 'Just for you. Your answers are never stored and never '
-                        'shown to anyone, including your partner.'
+                    ? l.safety_checkPrivacyHint
                     : null,
             children: [
-              for (final (key, label) in _choices)
+              for (final (key, label) in _choices(l))
                 AppChoiceCard(
                   key: ValueKey('safety-q${i + 1}-$key'),
                   label: label,
@@ -168,8 +175,8 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
                 ),
             ],
           ),
-      error: _error,
-      buttonLabel: _page == _total - 1 ? 'Done' : 'Continue',
+      error: _sendFailed ? l.safety_checkSendFailed : null,
+      buttonLabel: _page == _total - 1 ? l.commonDone : l.commonContinue,
       busy: _sending,
       onButton: _answers[_page] == null ? null : _forward,
     );
@@ -177,36 +184,36 @@ class _SafetySelfCheckScreenState extends ConsumerState<SafetySelfCheckScreen> {
 
   List<Widget> _after(BuildContext context, String card) {
     final text = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     void openResources() => context.push(RouteNames.safetyResources);
     return switch (card) {
       'resources' => [
-        Text("You don't have to face this alone.", style: text.titleLarge),
+        Text(l.safety_checkResourcesTitle, style: text.titleLarge),
         Gap(Spacing.sm.h),
         Text(
-          'Support is private and free to reach. You can call, text or read '
-          'at your own pace, and leave whenever you need to.',
+          l.safety_checkResourcesBody,
           style: text.bodyLarge,
         ),
         Gap(Spacing.lg.h),
         FilledButton(
           onPressed: openResources,
-          child: const Text('See support options'),
+          child: Text(l.safety_checkSeeSupport),
         ),
       ],
       'plain' => [
-        Text('Support is here whenever you want it.', style: text.titleMedium),
+        Text(l.safety_checkPlainTitle, style: text.titleMedium),
         Gap(Spacing.md.h),
         OutlinedButton(
           onPressed: openResources,
-          child: const Text('Support options'),
+          child: Text(l.safety_checkSupportOptions),
         ),
       ],
       _ => [
-        Text('Thank you.', style: text.titleMedium),
+        Text(l.safety_checkThanks, style: text.titleMedium),
         Gap(Spacing.md.h),
         OutlinedButton(
           onPressed: () => Navigator.maybePop(context),
-          child: const Text('Close'),
+          child: Text(l.flow_close),
         ),
       ],
     };

@@ -26,10 +26,9 @@ class LogoutAction {
       widget: ConfirmationDialog(
         noIcon: true,
         type: ConfirmationType.info,
-        title: 'Are you sure you want to log out?',
-        confirmText: 'Log out',
-        message:
-            'You would have to log in again to access your account and data',
+        title: AppLocalizations.of(context)!.auth_logoutTitle,
+        confirmText: AppLocalizations.of(context)!.auth_logoutConfirm,
+        message: AppLocalizations.of(context)!.auth_logoutMessage,
         onConfirm: () async {
           try {
             final ref = ProviderScope.containerOf(context, listen: false);
@@ -63,7 +62,9 @@ class LogoutAction {
             ref.read(routingNotifierProvider).clearUser();
 
             if (context.mounted) {
-              context.showSuccessSnackbar('Signed out successfully');
+              context.showSuccessSnackbar(
+                AppLocalizations.of(context)!.auth_signedOut,
+              );
               context.go(RouteNames.intro);
             }
           } catch (_) {

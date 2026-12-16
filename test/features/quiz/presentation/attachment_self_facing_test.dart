@@ -9,6 +9,7 @@ import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
 import 'package:attune/features/quiz/presentation/screens/partner_quiz_result_screen.dart';
 import 'package:attune/features/quiz/presentation/screens/quiz_result_screen.dart';
 import 'package:attune/features/quiz/presentation/widgets/share_quiz_button.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,7 +36,7 @@ Widget _app(Widget home, List<Override> overrides) => ProviderScope(
   overrides: overrides,
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: home),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home),
   ),
 );
 

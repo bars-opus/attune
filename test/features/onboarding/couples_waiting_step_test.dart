@@ -1,6 +1,7 @@
 // Spec 5 (R5-9, R5-10; plan review C2-C4, I4): while the invite waits — a
 // gentle line before 48 hours, the private reflection space from 48 hours,
 // and at a week three plain choices. Time comes from the server.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/onboarding/presentation/widgets/couples_waiting_step.dart';
@@ -45,6 +46,8 @@ Future<_FakeInvites> _pump(WidgetTester t, Duration? age, {VoidCallback? onFinis
   await t.pumpWidget(ScreenUtilInit(
     designSize: const Size(390, 844),
     builder: (_, __) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: OnboardingDeckScope(
           cardKey: 3,

@@ -71,7 +71,7 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
               // The app's search, as the guides' (owner 2026-11-28).
               SearchFormField(
                 controller: _searchController,
-                hintText: 'Country or code',
+                hintText: AppLocalizations.of(context)!.auth_countrySearchHint,
               ),
             ],
           ),
@@ -81,10 +81,11 @@ class _PhoneCountryPickerSheetState extends State<PhoneCountryPickerSheet> {
         Expanded(
           child:
               _countries.isEmpty
-                  ? const EmptyStateWidget(
+                  ? EmptyStateWidget(
                     icon: Icons.search_off,
-                    title: 'No country found',
-                    subtitle: 'Try searching by country name or dial code.',
+                    title: AppLocalizations.of(context)!.auth_countryNoneTitle,
+                    subtitle:
+                        AppLocalizations.of(context)!.auth_countryNoneSubtitle,
                   )
                   // The country and its code a little larger (owner
                   // 2026-11-28): SelectionTile's own text, two points up.

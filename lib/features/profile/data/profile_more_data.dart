@@ -12,7 +12,7 @@ class ProfileMoreData {
     return [
       SettingsSection(
         id: 'app_actions',
-        title: 'App Action',
+        title: 'App Action', // i18n-ignore (section titles are never shown; this data is unused)
         items: [
           SettingsConfig(
             id: 'block',
@@ -40,7 +40,7 @@ class ProfileMoreData {
 
       SettingsSection(
         id: 'profile_actions',
-        title: 'Profile Action',
+        title: 'Profile Action', // i18n-ignore (section titles are never shown; this data is unused)
         items: [
           SettingsConfig(
             id: 'send',
@@ -80,13 +80,12 @@ class ProfileMoreData {
 
       SettingsSection(
         id: 'app_actions',
-        title: 'App Action',
+        title: 'App Action', // i18n-ignore (section titles are never shown; this data is unused)
         items: [
           SettingsConfig(
             id: 'feedback',
             title: loc.feedbackItemTitle,
-            subtitle:
-                'Share your thoughts with the ${AppConstants.appName} team',
+            subtitle: loc.profile_feedbackSubtitle(AppConstants.appName),
             icon: Icons.feedback_outlined,
             type: SettingsItemType.navigation,
             onTap: () {},

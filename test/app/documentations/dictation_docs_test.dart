@@ -4,6 +4,7 @@
 import 'package:attune/app/documentations/user_manual/data/documentation_flags.dart';
 import 'package:attune/app/documentations/user_manual/data/manual_documentation_registry.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,8 @@ Future<BuildContext> _context(WidgetTester tester, Set<String> flags) async {
     ProviderScope(
       overrides: [documentationFlagsProvider.overrideWith((ref) async => flags)],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Consumer(
           builder: (c, ref, _) {
             ref.watch(documentationFlagsProvider);

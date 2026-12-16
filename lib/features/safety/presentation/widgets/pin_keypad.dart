@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// A 0–9 keypad with dots: no system keyboard and no text field, so it works
@@ -20,6 +21,7 @@ class PinKeypad extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     Widget key(String label, VoidCallback onTap, {String? semantics}) =>
         SizedBox(
           width: 72,
@@ -39,7 +41,7 @@ class PinKeypad extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Semantics(
-          label: '$length digits entered',
+          label: l.safety_digitsEntered(length),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -71,7 +73,7 @@ class PinKeypad extends StatelessWidget {
           children: [
             const SizedBox(width: 72, height: 64),
             key('0', () => onDigit('0')),
-            key('⌫', onDelete, semantics: 'Delete'),
+            key('⌫', onDelete, semantics: l.safety_delete),
           ],
         ),
       ],

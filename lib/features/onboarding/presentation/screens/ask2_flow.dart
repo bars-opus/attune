@@ -169,7 +169,7 @@ class _Ask2FlowState extends ConsumerState<Ask2Flow> {
       // them; the server write is retried from there.
       if (mounted) {
         context.showInfoSnackbar(
-          'Something went wrong saving your answers. You can try again from the notification that brought you here.',
+          AppLocalizations.of(context)!.onboarding_ask2SaveFailed,
         );
       }
     }

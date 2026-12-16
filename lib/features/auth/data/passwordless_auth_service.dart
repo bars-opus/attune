@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -145,35 +146,33 @@ class PasswordlessAuthService {
   /// names no vendor (Supabase/Twilio), no provider state (trial account,
   /// provider limits), and no internal configuration. Operators diagnose from
   /// the logs, not from the user's screen.
-  String userSafeMessage(Object error) {
+  String userSafeMessage(Object error, AppLocalizations loc) {
     // Spec 1 W6a (W2 P-29): the access-token hook's refusals, in H1's and
     // DM1's words. This screen (flow_signin_v2 off) can't run the fresh
     // start, so a recycled number is asked to update the app.
     switch (HookRefusal.of(error)) {
       case AccountUnderReview():
-        return "We need to check your account. You can't use Attune while "
-            'we do this. If you think this is a mistake, contact support.';
+        return loc.auth_errReviewHold;
       case AccountDormant():
-        return "Welcome to Attune. Let's get you set up: update Attune to "
-            'the latest version to continue.';
+        return loc.auth_errDormantUpdate;
       case null:
         break;
     }
     if (error is TimeoutException) {
-      return 'That took too long. Check your connection and try again.';
+      return loc.auth_errTimeout;
     }
     if (error is AuthException) {
       _logAuthException(error);
       return switch (error.code) {
-        'over_request_rate_limit' => 'Too many attempts. Try again later.',
-        'otp_expired' => 'That code has expired. Request a new one.',
-        'otp_disabled' => 'Phone sign-in is unavailable right now.',
-        'validation_failed' => 'Check the phone number and try again.',
-        _ => _messageForAuthException(error),
+        'over_request_rate_limit' => loc.auth_errTooManyAttempts,
+        'otp_expired' => loc.auth_errCodeExpired,
+        'otp_disabled' => loc.auth_errPhoneSignInOff,
+        'validation_failed' => loc.auth_errCheckPhone,
+        _ => _messageForAuthException(error, loc),
       };
     }
     debugPrint('[auth] passwordless error: ${error.runtimeType}');
-    return 'Could not verify right now. Please try again.';
+    return loc.auth_errCouldNotVerify;
   }
 
   /// Logs the error CATEGORY only.
@@ -196,13 +195,13 @@ class PasswordlessAuthService {
   /// The message is inspected only to CLASSIFY the failure; none of it is
   /// surfaced to the user, and the classified categories never name the vendor
   /// or its account state.
-  String _messageForAuthException(AuthException error) {
+  String _messageForAuthException(AuthException error, AppLocalizations loc) {
     final message = error.message.toLowerCase();
 
     // Provider daily send cap (e.g. Twilio 63038) — a delivery outage from the
     // user's point of view, not something they can act on beyond waiting.
     if (message.contains('63038') || message.contains('daily messages limit')) {
-      return 'We could not send a code right now. Please try again later.';
+      return loc.auth_errCouldNotSendCode;
     }
 
     // SMS/provider misconfiguration, or a provider trial account that can only
@@ -214,17 +213,17 @@ class PasswordlessAuthService {
         message.contains('unverified') ||
         message.contains('21608') ||
         message.contains('trial')) {
-      return 'Phone sign-in is unavailable right now. Please try again later.';
+      return loc.auth_errPhoneSignInOffLater;
     }
 
     if (message.contains('phone') || message.contains('number')) {
-      return 'Check the phone number and country code, then try again.';
+      return loc.auth_errCheckPhoneAndCountry;
     }
 
     if (message.contains('rate') || message.contains('too many')) {
-      return 'Too many attempts. Try again later.';
+      return loc.auth_errTooManyAttempts;
     }
 
-    return 'Could not verify right now. Please try again.';
+    return loc.auth_errCouldNotVerify;
   }
 }

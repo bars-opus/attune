@@ -1,4 +1,5 @@
 import 'package:attune/app/theme/design_tokens.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/app_content_width.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
@@ -16,7 +17,7 @@ class MeHomeSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Loading',
+    label: AppLocalizations.of(context)!.me_loading,
     child: ExcludeSemantics(
       child: ListView(
         physics: const NeverScrollableScrollPhysics(),

@@ -13,6 +13,7 @@
 // never swallowed (I-3); an iPhone is covered until it answers (M-2); a
 // late answer changes nothing (M-5); the native text is pinned branch by
 // branch (M-4).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' show ImageFilter;
@@ -193,7 +194,10 @@ void main() {
       'page is never rebuilt from scratch)', (t) async {
     _Typed.inits = 0;
     await t.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
         home: Scaffold(body: DatingCaptureCover(child: _Typed())),
       ),
     );
@@ -332,7 +336,10 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, (call) => Completer<bool>().future);
     await t.pumpWidget(
-      const MaterialApp(home: DatingPageWatch(child: Text('secret'))),
+      MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+home: DatingPageWatch(child: Text('secret'))),
     );
     final firstFrameBlurred = _blurred(t);
     await t.pump();
@@ -345,7 +352,10 @@ void main() {
       'frame is blurred and the page clears once the answer lands', (t) async {
     DatingDiscretion.debugDevice = TargetPlatform.iOS;
     await t.pumpWidget(
-      const MaterialApp(home: DatingPageWatch(child: Text('secret'))),
+      MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+home: DatingPageWatch(child: Text('secret'))),
     );
     expect(_blurred(t), isTrue);
     await t.pumpAndSettle();
@@ -358,6 +368,9 @@ void main() {
     // route is), next to an open Dating surface elsewhere (a sheet).
     final toggle = GlobalKey<_ToggleState>();
     Widget app() => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
       home: Column(
         children: [
           const DatingCaptureCover(child: Text('elsewhere')),

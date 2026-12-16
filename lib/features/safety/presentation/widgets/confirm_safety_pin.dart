@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/safety/data/safety_pin_store.dart';
 import 'package:attune/features/safety/domain/safety_pin.dart';
 import 'package:attune/features/safety/presentation/widgets/pin_keypad.dart';
@@ -21,6 +22,8 @@ Future<bool> confirmSafetyPin(
   return ok ?? false;
 }
 
+enum _PinError { wait, wrong }
+
 class _ConfirmPinSheet extends StatefulWidget {
   const _ConfirmPinSheet({required this.store});
   final SafetyPinStore store;
@@ -31,7 +34,7 @@ class _ConfirmPinSheet extends StatefulWidget {
 
 class _ConfirmPinSheetState extends State<_ConfirmPinSheet> {
   String _entry = '';
-  String? _error;
+  _PinError? _error;
   bool _busy = false;
 
   Future<void> _confirm() async {
@@ -47,8 +50,8 @@ class _ConfirmPinSheetState extends State<_ConfirmPinSheet> {
         _entry = '';
         _error =
             r.result == PinCheck.waiting
-                ? 'Try again later.'
-                : "That PIN didn't match.";
+                ? _PinError.wait
+                : _PinError.wrong;
       });
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -58,13 +61,14 @@ class _ConfirmPinSheetState extends State<_ConfirmPinSheet> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Enter your Safety PIN', style: text.titleMedium),
+            Text(l.safety_enterSafetyPin, style: text.titleMedium),
             SizedBox(
               height: 32,
               child:
@@ -72,7 +76,9 @@ class _ConfirmPinSheetState extends State<_ConfirmPinSheet> {
                       ? null
                       : Center(
                         child: Text(
-                          _error!,
+                          _error == _PinError.wait
+                              ? l.safety_pinWait
+                              : l.safety_pinWrong,
                           style: text.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.error,
                           ),
@@ -99,12 +105,12 @@ class _ConfirmPinSheetState extends State<_ConfirmPinSheet> {
               children: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(false),
-                  child: const Text('Cancel'),
+                  child: Text(l.commonCancel),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
                   onPressed: _entry.length >= 4 && !_busy ? _confirm : null,
-                  child: const Text('Confirm'),
+                  child: Text(l.safety_confirm),
                 ),
               ],
             ),

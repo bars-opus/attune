@@ -10,23 +10,24 @@ class CouplesJoinedStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) { final colorScheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     return OnboardingStepFrame(
-      title: 'You are connected',
+      title: loc.onboarding_couplesJoinedTitle,
       icon: Icons.favorite_outlined,
       subtitle:
-          'Your partner invite has been accepted. Finish onboarding and Attune will open the shared experience.',
+          loc.onboarding_couplesJoinedSubtitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const OnboardingInfoTile(
+          OnboardingInfoTile(
             icon: Icons.check_circle_outline,
-            title: 'Partner link confirmed',
-            subtitle: 'This account is now attached to the relationship.',
+            title: loc.onboarding_couplesJoinedLinkTitle,
+            subtitle: loc.onboarding_couplesJoinedLinkBody,
           ),
-          const OnboardingInfoTile(
+          OnboardingInfoTile(
             icon: Icons.chat_bubble_outline,
-            title: 'Your shared space is open',
-            subtitle: 'Your private chat is ready for the two of you.',
+            title: loc.onboarding_couplesJoinedSpaceTitle,
+            subtitle: loc.onboarding_couplesJoinedSpaceBody,
           ),
           // F4 (4): new couples start with seen-state off; say so once, here.
           Padding(
@@ -42,7 +43,7 @@ class CouplesJoinedStep extends StatelessWidget {
           // conflicts with the card.s scroll fallback on short screens.
           Gap(Spacing.xl.h),
           AppButton(
-            label: 'Enter Attune',
+            label: loc.onboarding_couplesJoinedEnter,
             onPressed: onFinish,
             size: ButtonSize.small, textColor: colorScheme.surface,
             height: OnboardingTokens.actionButtonHeight.h,

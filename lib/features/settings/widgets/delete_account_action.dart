@@ -34,6 +34,7 @@ class DeleteAccountAction {
     Future<void> Function()? clearSurfaces,
   }) {
     if (_running) return;
+    final loc = AppLocalizations.of(context)!;
     var deleted = false;
     String? failure;
     BottomSheetUtils.showDocumentationBottomSheet(
@@ -44,20 +45,14 @@ class DeleteAccountAction {
         // `warning` (not `info`): this is destructive and unrecoverable,
         // matching EndRelationshipAction rather than LogoutAction.
         type: ConfirmationType.warning,
-        title: 'Delete your account?',
-        confirmText: 'Delete permanently',
+        title: loc.settings_deleteDialogTitle,
+        confirmText: loc.settings_deleteDialogConfirm,
         // States plainly what survives and why. §10 retains anonymised
         // shared analysis and safety records, so promising "everything is
         // erased" would be untrue — and a deletion notice is the one place
         // that has to be exact.
-        message:
-            'This permanently deletes your account, messages, photos, quiz '
-            'answers and insights. It cannot be undone.\n\n'
-            // Spec 3b (R3b-7): what deletion does to a shared space.
-            "If you're in a shared space, it ends; your messages, photos and "
-            'game answers are removed from it. Shared history such as Pulse stays with the '
-            'space until it is deleted, 12 months after it closes. Safety '
-            'records are kept in anonymised form only, as the law requires.',
+        // Spec 3b (R3b-7): includes what deletion does to a shared space.
+        message: loc.settings_deleteDialogMessage,
         // Subscriptions phase 2: a plan of their own keeps charging.
         messageFooter: const SubscriptionDeleteNotice(),
         // Settings audit R1: busy while it runs (up to a minute), and only
@@ -72,9 +67,9 @@ class DeleteAccountAction {
               deleted = true;
             } catch (error) {
               failure =
-                  error is AccountDeletionException
+                  error is AccountDeletionException && error.message.isNotEmpty
                       ? error.message
-                      : 'Could not delete your account. Please try again.';
+                      : loc.settings_deleteFailed;
               return;
             }
             // Settings audit R2: the account is gone from here on, so the
@@ -88,7 +83,7 @@ class DeleteAccountAction {
         onConfirm: () {
           if (!context.mounted) return;
           if (deleted) {
-            context.showSuccessSnackbar('Your account has been deleted.');
+            context.showSuccessSnackbar(loc.settings_deleteDone);
             context.go(RouteNames.intro);
           } else if (failure != null) {
             context.showErrorSnackbar(failure!);

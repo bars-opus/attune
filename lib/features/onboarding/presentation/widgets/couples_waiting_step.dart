@@ -59,7 +59,8 @@ class _CouplesWaitingStepState extends State<CouplesWaitingStep> {
           _errorMessage =
               error is RelationshipInviteException
                   ? error.message
-                  : 'Could not update your invite.';
+                  : AppLocalizations.of(context)!
+                      .onboarding_couplesWaitingUpdateFailed;
         });
       }
     } finally {
@@ -84,7 +85,8 @@ class _CouplesWaitingStepState extends State<CouplesWaitingStep> {
           _errorMessage =
               error is RelationshipInviteException
                   ? error.message
-                  : 'Could not create invite.';
+                  : AppLocalizations.of(context)!
+                      .onboarding_couplesWaitingCreateFailed;
         });
       }
     } finally {
@@ -95,53 +97,54 @@ class _CouplesWaitingStepState extends State<CouplesWaitingStep> {
   @override
   Widget build(BuildContext context) {
     final invite = _invite;
+    final loc = AppLocalizations.of(context)!;
 
     return OnboardingStepFrame(
-      title: 'Invite your partner',
+      title: loc.onboarding_couplesWaitingTitle,
       icon: Icons.person_add_alt_outlined,
       subtitle:
-          'You can keep going while your partner completes their side of onboarding.',
+          loc.onboarding_couplesWaitingSubtitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const OnboardingInfoTile(
+          OnboardingInfoTile(
             icon: Icons.check_circle_outline,
-            title: 'Your profile is ready',
-            subtitle: 'You are all set on your side.',
+            title: loc.onboarding_couplesWaitingProfileTitle,
+            subtitle: loc.onboarding_couplesWaitingProfileBody,
           ),
-          const OnboardingInfoTile(
+          OnboardingInfoTile(
             icon: Icons.favorite_border,
-            title: 'Your space is being set up',
-            subtitle:
-                'Once your partner joins, your private chat opens for the two of you.',
+            title: loc.onboarding_couplesWaitingSpaceTitle,
+            subtitle: loc.onboarding_couplesWaitingSpaceBody,
           ),
           if (!widget.inviteService.isConfigured)
-            const OnboardingInfoTile(
+            OnboardingInfoTile(
               icon: Icons.info_outline,
-              title: 'Supabase not configured locally',
-              subtitle:
-                  'Add the new Supabase URL and anon key to generate real invites.',
+              title: loc.onboarding_couplesWaitingNoBackendTitle,
+              subtitle: loc.onboarding_couplesWaitingNoBackendBody,
             )
           else if (_isCreatingInvite)
-            const OnboardingInfoTile(
+            OnboardingInfoTile(
               icon: Icons.pending_actions_outlined,
-              title: 'Creating invite',
-              subtitle: 'Preparing a private invite code.',
+              title: loc.onboarding_couplesWaitingCreatingTitle,
+              subtitle: loc.onboarding_couplesWaitingCreatingBody,
             )
           else if (invite != null)
             InviteCard(invite: invite, )
           else
             OnboardingInfoTile(
               icon: Icons.error_outline,
-              title: 'Invite unavailable',
-              subtitle: _errorMessage ?? 'Try creating the invite again.',
+              title: loc.onboarding_couplesWaitingUnavailableTitle,
+              subtitle:
+                  _errorMessage ??
+                  loc.onboarding_couplesWaitingUnavailableBody,
             ),
           // Fixed gap rather than Spacer: Spacer needs a bounded height, which
           // conflicts with the card.s scroll fallback on short screens.
           Gap(Spacing.xl.h),
           if (_errorMessage != null) ...[
             AppButton(
-              label: 'Try again',
+              label: loc.flow_tryAgain,
               prefixIcon: Icons.refresh,
               variant: ButtonVariant.outline,
               isDisabled: _isCreatingInvite,

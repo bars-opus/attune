@@ -1,5 +1,6 @@
 // Spec 5 (research 06 §3 F9 (1)): the Ask-2 reward is the person's own two
 // anchors reflected back plus "something for tonight" -- never a pairing.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/onboarding/presentation/widgets/ask2_reveal_step.dart';
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_card.dart';
 import 'package:attune/features/onboarding/presentation/widgets/onboarding_deck_scope.dart';
@@ -13,6 +14,8 @@ Future<List<String>> _pump(WidgetTester t, List<String> anchors) async {
     ScreenUtilInit(
       designSize: const Size(390, 844),
       builder: (_, __) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: OnboardingDeckScope(
             cardKey: 3,

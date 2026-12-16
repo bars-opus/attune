@@ -15,6 +15,7 @@ import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.d
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_typed_text.dart';
 import 'package:attune/features/onboarding/data/onboarding_store.dart';
 import 'package:attune/features/onboarding/domain/home_state.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/routing/routing_notifier.dart';
 import 'package:attune/app/documentations/user_manual/widgets/drawer_section.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
@@ -47,8 +48,6 @@ Future<void> _pickAndContinue(WidgetTester tester, String card) async {
 }
 
 final _realOpener = legalPageOpener;
-
-class _FakeContext extends Fake implements BuildContext {}
 
 void main() {
   test('country lists read as a sentence', () {
@@ -489,10 +488,25 @@ void main() {
   });
 
   // Gated features are named only while their flag is on.
-  test('a switched-off feature is left out of the partner topic', () {
+  testWidgets('a switched-off feature is left out of the partner topic', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
     List<String> bullets(Set<String> enabled) => [
       for (final s in WithYourPartnerDocs(enabled: enabled).getSections(
-        _FakeContext(),
+        context,
       ))
         for (final c in s.contents) ...?c.bulletPoints,
     ];

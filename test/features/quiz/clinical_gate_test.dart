@@ -7,6 +7,7 @@ import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
 import 'package:attune/features/profile/widgets/know_yourself_section.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart';
 import 'package:attune/features/quiz/presentation/widgets/clinical_quiz_gate.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,7 +20,7 @@ Widget _app(Widget home, {required bool signedOff, bool scroll = true}) => Provi
   ],
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: scroll ? Scaffold(body: SingleChildScrollView(child: home)) : home),
+    builder: (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: scroll ? Scaffold(body: SingleChildScrollView(child: home)) : home),
   ),
 );
 

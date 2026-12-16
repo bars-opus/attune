@@ -57,7 +57,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen>
     final loc = AppLocalizations.of(context)!;
     return _buildBody(
       username: '...',
-      displayName: 'Loading...',
+      displayName: loc.loadingDefaultMessage,
       bio: '-',
       avatarUrl: '',
       isAuthor: widget.profileUserId == widget.currentUserId,

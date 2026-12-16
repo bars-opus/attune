@@ -18,25 +18,26 @@ class AnchorsStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final loc = AppLocalizations.of(context)!;
     final colorScheme = theme.colorScheme;
     final prompts =
         mode == OnboardingMode.couples
-            ? relationshipAnchorPrompts
-            : personalAnchorPrompts;
+            ? relationshipAnchorPromptsOf(loc)
+            : personalAnchorPromptsOf(loc);
     final examples =
         mode == OnboardingMode.couples
-            ? relationshipAnchorExamples
-            : personalAnchorExamples;
+            ? relationshipAnchorExamplesOf(loc)
+            : personalAnchorExamplesOf(loc);
 
     return GestureDetector(
       onTap: FocusScope.of(context).unfocus,
       child: OnboardingStepFrame(
         title:
             mode == OnboardingMode.couples
-                ? 'Relationship anchors'
-                : 'Personal anchors',
+                ? loc.onboarding_anchorsStepTitleCouples
+                : loc.onboarding_anchorsStepTitlePersonal,
         icon: Icons.anchor_outlined,
-        subtitle: 'These answers give Attune its first real context.',
+        subtitle: loc.onboarding_anchorsStepSubtitle,
         child: Column(
           children: [
             AppDivider(), Gap(Spacing.xl.h),
@@ -59,8 +60,8 @@ class AnchorsStep extends StatelessWidget {
                         fillColor: colorScheme.neutral,
                         labelFontSize: 18.sp,
                         controller: controllers[index],
-                        label: '${prompts[index]}\n',
-                        hintText: 'Type your answer',
+                        label: '${prompts[index]}\n', // i18n-ignore
+                        hintText: loc.onboarding_anchorsStepHint,
                         maxLines: 4,
                         textInputAction:
                             index == prompts.length - 1
@@ -74,7 +75,7 @@ class AnchorsStep extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Examples',
+                            loc.onboarding_anchorsStepExamples,
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: colorScheme.onSurface.withValues(
                                 alpha: 0.5,
@@ -121,7 +122,7 @@ class AnchorsStep extends StatelessWidget {
             }),
             Gap(Spacing.xl.h),
             AppButton(
-              label: 'Continue',
+              label: loc.commonContinue,
               textColor: colorScheme.surface,
               onPressed: () => _submit(context),
               size: ButtonSize.small,
@@ -136,7 +137,9 @@ class AnchorsStep extends StatelessWidget {
   void _submit(BuildContext context) {
     final hasEmptyAnswer = controllers.any((c) => c.text.trim().isEmpty);
     if (hasEmptyAnswer) {
-      context.showErrorSnackbar('Answer all three anchors to continue.');
+      context.showErrorSnackbar(
+        AppLocalizations.of(context)!.onboarding_anchorsStepIncomplete,
+      );
       return;
     }
     onNext();

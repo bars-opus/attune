@@ -5,8 +5,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// Spec 8 (research 06 F14): a private safety check, per relationship. The
 /// answers go to the server and are never stored or shown back; the server
 /// says which card to show at that moment and nothing else.
-const safetySelfCheckRowTitle = 'A private check-in about how safe you feel';
-
 /// Offered again after 90 days (or never answered). The row reads the same
 /// either way (plan review I1).
 bool safetySelfCheckDue(DateTime? answeredAt, DateTime now) =>

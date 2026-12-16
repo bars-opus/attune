@@ -147,7 +147,10 @@ void main() {
         container: container,
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => MaterialApp(home: SafetyPinScreen(store: pins)),
+          builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+home: SafetyPinScreen(store: pins)),
         ),
       ),
     );

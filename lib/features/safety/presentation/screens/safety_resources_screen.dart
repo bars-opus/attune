@@ -28,10 +28,11 @@ class SafetyResourcesScreen extends ConsumerWidget {
     }
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Support resources'),
+        title: Text(l.support_resourcesTitle),
         actions: [
           CircleIconButton(
             icon: Icons.exit_to_app,
@@ -39,7 +40,7 @@ class SafetyResourcesScreen extends ConsumerWidget {
               // Quick exit
               ref.read(quickExitProvider).call(context);
             },
-            tooltip: 'Quick exit',
+            tooltip: l.support_quickExit,
           ),
         ],
       ),
@@ -64,12 +65,12 @@ class SafetyResourcesScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   Text(
-                    'If something does not feel safe, these contacts and planning resources may be useful.',
+                    l.support_resourcesIntro,
                     style: textTheme.bodyMedium,
                   ),
                   Gap(Spacing.sm.h),
                   Text(
-                    'Attune cannot assess an emergency or contact help for you.',
+                    l.support_resourcesNoEmergencyService,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
@@ -95,7 +96,7 @@ class SafetyResourcesScreen extends ConsumerWidget {
                   const Icon(Icons.exit_to_app, size: 32),
                   Gap(Spacing.sm.h),
                   Text(
-                    'Quick exit',
+                    l.support_quickExit,
                     style: textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: colorScheme.error,
@@ -103,14 +104,14 @@ class SafetyResourcesScreen extends ConsumerWidget {
                   ),
                   Gap(Spacing.xs.h),
                   Text(
-                    'Tap to exit the app and show a neutral screen.',
+                    l.support_quickExitBody,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
                   ),
                   Gap(Spacing.md.h),
                   AppButton(
-                    label: 'Exit now',
+                    label: l.support_exitNow,
                     onPressed: () {
                       ref.read(quickExitProvider).call(context);
                     },
@@ -125,7 +126,7 @@ class SafetyResourcesScreen extends ConsumerWidget {
 
             // Helplines
             Text(
-              'Helplines',
+              l.safety_helplines,
               style: textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -133,7 +134,7 @@ class SafetyResourcesScreen extends ConsumerWidget {
             Gap(Spacing.md.h),
             _buildHelplineCard(
               context,
-              country: '🇬🇭 Ghana',
+              country: l.safety_countryGhana,
               service: 'Ghana Police DOVVSU',
               phone: '055 100 0900',
               website: 'https://police.gov.gh/',
@@ -143,7 +144,7 @@ class SafetyResourcesScreen extends ConsumerWidget {
             Gap(Spacing.md.h),
             _buildHelplineCard(
               context,
-              country: '🇺🇸 United States',
+              country: l.safety_countryUs,
               service: 'National Domestic Violence Hotline',
               phone: '800-799-SAFE (7233)',
               website: 'https://www.thehotline.org/',
@@ -153,7 +154,7 @@ class SafetyResourcesScreen extends ConsumerWidget {
             Gap(Spacing.md.h),
             _buildHelplineCard(
               context,
-              country: '🇬🇧 United Kingdom',
+              country: l.safety_countryUk,
               service: 'Refuge National Domestic Abuse Helpline',
               phone: '0808 2000 247',
               website: 'https://www.refuge.org.uk/',
@@ -164,29 +165,29 @@ class SafetyResourcesScreen extends ConsumerWidget {
 
             // Safety tips
             Text(
-              'Safety tips',
+              l.safety_tipsHeading,
               style: textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             Gap(Spacing.md.h),
             _buildTip(
-              'Trust your instincts — you know what feels safe and what doesn\'t.',
+              l.safety_tipInstincts,
               colorScheme,
               textTheme,
             ),
             _buildTip(
-              'Consider creating a safety plan for leaving quickly if needed.',
+              l.safety_tipPlan,
               colorScheme,
               textTheme,
             ),
             _buildTip(
-              'Reach out to someone you trust — a friend, family member, or professional.',
+              l.safety_tipReachOut,
               colorScheme,
               textTheme,
             ),
             _buildTip(
-              'If you are in immediate danger, call your local emergency number.',
+              l.safety_tipEmergency,
               colorScheme,
               textTheme,
             ),
@@ -195,7 +196,7 @@ class SafetyResourcesScreen extends ConsumerWidget {
 
             // Dismiss
             AppButton(
-              label: 'Not relevant right now',
+              label: l.support_notNow,
               onPressed: () => Navigator.pop(context),
               size: ButtonSize.medium,
               customColor: colorScheme.surfaceContainerHighest,

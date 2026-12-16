@@ -174,9 +174,12 @@ void showPathGuide(BuildContext context, WidgetRef ref, AppPath path) {
                   nameOf:
                       (iso) => countryNameFor(
                         iso,
-                        special: const {'GB': 'the UK', 'US': 'the US'},
+                        special: {
+                          'GB': loc.flow_countryUk,
+                          'US': loc.flow_countryUs,
+                        },
                       ),
-                  pair: (a, b) => '$a and $b',
+                  pair: loc.flow_listTwo,
                 ),
               ),
     ),

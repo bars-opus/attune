@@ -44,12 +44,13 @@ class _InviteQrSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final loc = AppLocalizations.of(context)!;
     // The card is also on flag-off screens: when the app's words aren't
     // there (a bare host), the label is the English one.
     final spelled = invite.code.split('').join(' ');
     final codeLabel =
         AppLocalizations.of(context)?.flow_inviteCodeSemantics(spelled) ??
-        'Invite code $spelled';
+        'Invite code $spelled'; // i18n-ignore
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -62,7 +63,7 @@ class _InviteQrSheet extends StatelessWidget {
           child: Semantics(
             header: true,
             child: Text(
-              'Partner invite',
+              loc.onboarding_inviteCardTitle,
               style: textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: colorScheme.onSurface,
@@ -102,7 +103,7 @@ class _InviteQrSheet extends StatelessWidget {
           children: [
             Expanded(
               child: AppButton(
-                label: 'Share',
+                label: loc.actionsShare,
                 prefixIcon: Icons.ios_share,
                 prefixIconColor: colorScheme.primary,
                 elevation: 0,
@@ -113,8 +114,8 @@ class _InviteQrSheet extends StatelessWidget {
                 textColor: colorScheme.onSurface,
                 onPressed: () {
                   Share.share(
-                    'Join me on Attune: ${invite.deepLink}',
-                    subject: 'Attune invite',
+                    loc.onboarding_inviteCardShareText(invite.deepLink),
+                    subject: loc.onboarding_inviteCardShareSubject,
                   );
                 },
               ),
@@ -122,7 +123,7 @@ class _InviteQrSheet extends StatelessWidget {
             Gap(Spacing.smMd.w),
             Expanded(
               child: AppButton(
-                label: 'Copy link',
+                label: loc.actionsCopy,
                 prefixIconColor: colorScheme.primary,
                 prefixIcon: Icons.copy,
                 variant: ButtonVariant.outline,
@@ -132,7 +133,7 @@ class _InviteQrSheet extends StatelessWidget {
                 textColor: colorScheme.onSurface,
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: invite.deepLink));
-                  context.showSuccessSnackbar('Invite link copied.');
+                  context.showSuccessSnackbar(loc.onboarding_inviteCardCopied);
                 },
               ),
             ),
@@ -140,7 +141,7 @@ class _InviteQrSheet extends StatelessWidget {
         ),
         Gap(Spacing.md.h),
         Text(
-          'Have your partner scan this, or share the code below. To join together as couples on Attune.',
+          loc.onboarding_inviteCardHelp,
           style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurface),
           textAlign: TextAlign.center,
         ),

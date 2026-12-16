@@ -73,7 +73,7 @@ if (birthDate != null) birthDate,
       if (isAuthenticated)
       SettingsSection(
         id: 'notifications_location',
-        title: 'Notifications & reminders',
+        title: loc.settings_notificationsSectionTitle,
         items: [
 SettingsConfig(
               id: 'notifications',
@@ -92,12 +92,12 @@ if (journalReminder != null) journalReminder,
       // Signed in or not: signed out, Find support only.
       SettingsSection(
         id: 'safety',
-        title: 'Safety',
+        title: loc.settings_safetySectionTitle,
         items: [
 SettingsConfig(
             id: 'safety_resources',
-            title: 'Safety resources',
-            subtitle: 'Open support contacts and quick exit tools',
+            title: loc.settings_safetyResourcesTitle,
+            subtitle: loc.settings_safetyResourcesSubtitle,
             icon: Icons.shield_outlined,
             type: SettingsItemType.navigation,
             routeName: '/safety-resources',
@@ -107,8 +107,8 @@ SettingsConfig(
 if (isAuthenticated)
 SettingsConfig(
             id: 'safety_pin',
-            title: 'Safety PIN',
-            subtitle: 'Asked for after you use quick exit',
+            title: loc.settings_safetyPinTitle,
+            subtitle: loc.settings_safetyPinSubtitle,
             icon: Icons.pin_outlined,
             type: SettingsItemType.navigation,
             routeName: '/settings/safety-pin',
@@ -140,12 +140,12 @@ SettingsConfig(
       if (isAuthenticated)
       SettingsSection(
         id: 'privacy',
-        title: 'Privacy & your data',
+        title: loc.settings_privacySectionTitle,
         items: [
 SettingsConfig(
               id: 'signed_in_devices',
-              title: "Where you're signed in",
-              subtitle: 'See the phones on your account',
+              title: loc.settings_signedInDevicesTitle,
+              subtitle: loc.settings_signedInDevicesSubtitle,
               icon: Icons.devices_outlined,
               type: SettingsItemType.navigation,
               routeName: '/settings/signed-in-devices',
@@ -155,8 +155,8 @@ SettingsConfig(
 // Spec 3c (F1 (5)): a copy of what's theirs, at any time.
 SettingsConfig(
               id: 'download_my_data',
-              title: 'Download my data',
-              subtitle: "A copy of what's yours",
+              title: loc.settings_downloadDataTitle,
+              subtitle: loc.settings_downloadDataSubtitle,
               icon: Icons.download_outlined,
               type: SettingsItemType.navigation,
               routeName: '/settings/download-my-data',
@@ -168,13 +168,13 @@ SettingsConfig(
       if (isAuthenticated)
       SettingsSection(
         id: 'care',
-        title: 'Care & wellbeing',
+        title: loc.settings_careSectionTitle,
         items: [
 if (quietStatesOn)
 SettingsConfig(
             id: 'quiet_states',
-            title: 'Quiet for a while',
-            subtitle: 'When celebrations would feel wrong',
+            title: loc.settings_quietStatesTitle,
+            subtitle: loc.settings_quietStatesSubtitle,
             icon: Icons.cloud_outlined,
             type: SettingsItemType.navigation,
             routeName: '/settings/quiet',
@@ -183,8 +183,8 @@ SettingsConfig(
           ),
 SettingsConfig(
             id: 'hidden_periods',
-            title: 'Hide a period',
-            subtitle: 'Dates that never come back as memories',
+            title: loc.settings_hiddenPeriodsTitle,
+            subtitle: loc.settings_hiddenPeriodsSubtitle,
             icon: Icons.visibility_off_outlined,
             type: SettingsItemType.navigation,
             routeName: '/settings/hidden-periods',
@@ -194,8 +194,8 @@ SettingsConfig(
 if (outsidePerspectiveOn)
 SettingsConfig(
             id: 'outside_perspective',
-            title: 'A trained outside perspective',
-            subtitle: 'What couples counselling is, and how to find it',
+            title: loc.settings_outsidePerspectiveTitle,
+            subtitle: loc.settings_outsidePerspectiveSubtitle,
             icon: Icons.support_agent_outlined,
             type: SettingsItemType.navigation,
             routeName: '/support/outside-perspective',
@@ -330,7 +330,7 @@ SettingsConfig(
       if (isAuthenticated && (showRelationship || aboutUs != null))
       SettingsSection(
         id: 'relationship',
-        title: 'Your relationship',
+        title: loc.settings_relationshipSectionTitle,
         items: [
 // Spec 1 W5 (§3.8): About us (built by the screen, couple_profile on).
 if (aboutUs != null) aboutUs,
@@ -339,8 +339,8 @@ if (aboutUs != null) aboutUs,
 if (showRelationship && !relationshipPaused)
 SettingsConfig(
               id: 'pause_relationship',
-              title: 'Pause our shared space',
-              subtitle: 'Chat becomes read-only for both of you',
+              title: loc.settings_pauseTitle,
+              subtitle: loc.settings_pauseSubtitle,
               icon: Icons.pause_circle_outline,
               type: SettingsItemType.destructive,
               onTap: () async {
@@ -353,7 +353,7 @@ SettingsConfig(
                 );
                 if (relationshipId == null) {
                   if (context.mounted) {
-                    context.showErrorSnackbar('No active shared space to pause.');
+                    context.showErrorSnackbar(loc.settings_pauseNone);
                   }
                   return;
                 }
@@ -372,8 +372,8 @@ SettingsConfig(
 if (showRelationship && relationshipPaused)
 SettingsConfig(
               id: 'resume_relationship',
-              title: 'Resume our shared space',
-              subtitle: 'Chat opens again for both of you',
+              title: loc.settings_resumeTitle,
+              subtitle: loc.settings_resumeSubtitle,
               icon: Icons.play_circle_outline,
               type: SettingsItemType.navigation,
               onTap: () async {
@@ -386,7 +386,7 @@ SettingsConfig(
                 );
                 if (relationshipId == null) {
                   if (context.mounted) {
-                    context.showErrorSnackbar('No paused shared space to resume.');
+                    context.showErrorSnackbar(loc.settings_resumeNone);
                   }
                   return;
                 }
@@ -404,8 +404,8 @@ SettingsConfig(
 if (showRelationship)
 SettingsConfig(
               id: 'endRelationship',
-              title: 'End relationship',
-              subtitle: 'Your chat stays readable for 30 days, then closes',
+              title: loc.settings_endRelationshipTitle,
+              subtitle: loc.settings_endRelationshipSubtitle,
               icon: Icons.heart_broken_outlined,
               type: SettingsItemType.destructive,
               onTap: () async {
@@ -421,7 +421,7 @@ SettingsConfig(
                 if (relationshipId == null) {
                   if (context.mounted) {
                     context.showErrorSnackbar(
-                      'No active relationship to end.',
+                      loc.settings_endRelationshipNone,
                     );
                   }
                   return;
@@ -462,8 +462,8 @@ SettingsConfig(
 // three to hit by accident.
 SettingsConfig(
               id: 'deleteAccount',
-              title: 'Delete account',
-              subtitle: 'Permanently delete your account and personal data',
+              title: loc.settings_deleteAccountTitle,
+              subtitle: loc.settings_deleteAccountSubtitle,
               icon: Icons.delete_forever_outlined,
               type: SettingsItemType.destructive,
               onTap: () => DeleteAccountAction.confirmAndDelete(context),

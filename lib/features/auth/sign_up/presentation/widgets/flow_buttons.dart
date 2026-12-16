@@ -7,6 +7,7 @@ import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/ui/motion/step_motion.dart';
 import 'package:attune/core/utils/constants.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_colors.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -447,7 +448,7 @@ Future<void> showChildSafetyPage(BuildContext context) async {
   if (await legalPageOpener(Uri.parse(AppConstants.childSafetyUrl))) return;
   if (!context.mounted) return;
   context.showErrorSnackbar(
-    "Couldn't open that page. Check your connection and try again.",
+    AppLocalizations.of(context)!.auth_childSafetyPageFailed,
   );
 }
 

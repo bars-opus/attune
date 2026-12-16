@@ -16,6 +16,7 @@ import 'package:attune/app/documentations/user_manual/models/faq_model.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_content.dart';
 import 'package:attune/app/documentations/user_manual/models/manual_section.dart';
 import 'package:attune/features/chat/domain/services/chat_feature_flags.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// "With my partner": the couple's private space.
@@ -37,30 +38,33 @@ class WithYourPartnerDocs implements DocumentationModule {
   int get order => 0;
 
   @override
-  String getTitle(BuildContext context) => 'With your partner';
+  String getTitle(BuildContext context) =>
+      AppLocalizations.of(context)!.auth_pathPartnerTitle;
 
   @override
   String getSubtitle(BuildContext context) =>
-      'A private space for the two of you.';
+      AppLocalizations.of(context)!.auth_pathPartnerSubtitle;
 
   @override
-  List<ManualSection> getSections(BuildContext context) => [
-    const ManualSection(
+  List<ManualSection> getSections(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
+    ManualSection(
       id: 'path_partner_what',
-      title: 'Attune for couples',
+      title: l.auth_pathPartnerWhatTitle,
       icon: Icons.favorite_outline,
       contents: [
         ManualContent(
           id: 'path_partner_what_text',
           title: '',
           content:
-              'You and your partner share a private space on Attune that only the two of you can see. It opens when your partner joins.',
+              l.auth_pathPartnerWhatText,
         ),
       ],
     ),
     ManualSection(
       id: 'path_partner_talk',
-      title: 'Talk and play',
+      title: l.auth_pathPartnerTalkTitle,
       icon: Icons.chat_bubble_outline,
       contents: [
         ManualContent(
@@ -69,24 +73,24 @@ class WithYourPartnerDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Chat:** your own private chat, just the two of you.',
-            '**Games:** This or That, Truth or Dare, 36 Questions and Paint Ball. No score is kept against you.',
+            l.auth_pathPartnerChat,
+            l.auth_pathPartnerGames,
             if (_on([
               ChatFeatureFlags.ephemeralVideo,
               ChatFeatureFlags.videoSharing,
             ]))
-              '**Streaks:** a quick photo or video your partner sees once, then it\'s gone.',
+              l.auth_pathPartnerStreaks,
             if (_on([ChatFeatureFlags.appreciationNotes]))
-              '**"I noticed…":** small, specific thanks, kept in a private jar.',
+              l.auth_pathPartnerNoticed,
             if (_on([ChatFeatureFlags.shareAWin]))
-              '**Share a win:** good news, big or small, so your partner can ask about it.',
+              l.auth_pathPartnerWinBullet,
           ],
         ),
       ],
     ),
     ManualSection(
       id: 'path_partner_plan',
-      title: 'Plan your life together',
+      title: l.auth_pathPartnerPlanTitle,
       icon: Icons.event_note_outlined,
       contents: [
         ManualContent(
@@ -95,18 +99,18 @@ class WithYourPartnerDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Couples journal:** plans with checklists, date polls, countdowns, shared money and goals. Attune never ranks who paid more.',
-            '**Calendar:** your dates and little rituals, suggested, never imposed.',
+            l.auth_pathPartnerJournal,
+            l.auth_pathPartnerCalendar,
             if (_on([ChatFeatureFlags.coupleMap]))
-              '**Your map:** roughly how far apart you are, only when you both turn it on. Never your address.',
-            '**Home-screen widgets** on iPhone and Android: the distance between you, or the days until you\'re together, and your next plans.',
+              l.auth_pathPartnerMap,
+            l.auth_pathPartnerWidgets,
           ],
         ),
       ],
     ),
-    const ManualSection(
+    ManualSection(
       id: 'path_partner_understand',
-      title: 'Understand each other',
+      title: l.auth_pathPartnerUnderstandTitle,
       icon: Icons.insights_outlined,
       contents: [
         ManualContent(
@@ -115,75 +119,79 @@ class WithYourPartnerDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Pulse:** a weekly read on how connected you\'ve been.',
-            '**Monthly readout:** a summary of your month, with where it came from. Never a judgment.',
-            '**Help me say this:** better words for a hard message, only when you tap it.',
+            l.auth_pathPartnerPulse,
+            l.auth_pathPartnerMonthly,
+            l.auth_pathPartnerHelpSay,
           ],
         ),
         ManualContent(
           id: 'path_partner_ai',
           title: '',
           content:
-              'Some of these use AI. It reads your chat only after you both agree, and what it suggests to one of you is never shown to the other.',
+              l.auth_pathPartnerAiTip,
           type: ManualContentType.tip,
         ),
       ],
     ),
-    const ManualSection(
+    ManualSection(
       id: 'path_partner_start',
-      title: 'How it starts',
+      title: l.auth_pathPartnerStartTitle,
       icon: Icons.link_outlined,
       contents: [
         ManualContent(
           id: 'path_partner_start_text',
           title: '',
           content:
-              'After you sign up, invite your partner with a link or a code. Until they join, your journal and quizzes already work for you.',
+              l.auth_pathPartnerStartText,
         ),
         ManualContent(
           id: 'path_partner_invited',
           title: '',
           content:
-              'Already invited? Choose this, then tap **My partner already invited me**.',
+              l.auth_pathPartnerInvitedTip,
           type: ManualContentType.tip,
         ),
       ],
     ),
-  ];
+    ];
+  }
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => [
-    const FAQModel(
+  List<FAQModel> getFAQs(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
+    FAQModel(
       id: 'path_partner_faq_ready',
-      question: "What if my partner isn't ready to join?",
+      question: l.auth_pathPartnerFaqReadyQ,
       answer:
-          'Your journal and quizzes work on your own. Your invite stays ready, and you can send a new one any time.',
+          l.auth_pathPartnerFaqReadyA,
     ),
-    const FAQModel(
+    FAQModel(
       id: 'path_partner_faq_journal',
-      question: 'Can my partner read my journal?',
-      answer: 'No. Your own journal is only ever yours.',
+      question: l.auth_pathPartnerFaqJournalQ,
+      answer: l.auth_pathPartnerFaqJournalA,
     ),
-    const FAQModel(
+    FAQModel(
       id: 'path_partner_faq_ai',
-      question: 'Does AI read our chat?',
+      question: l.auth_pathPartnerFaqAiQ,
       answer:
-          'Only after you both agree. What it suggests to one of you is never shown to the other, and Help me say this works only when you tap it.',
+          l.auth_pathPartnerFaqAiA,
     ),
     if (_on([ChatFeatureFlags.coupleMap]))
-      const FAQModel(
+      FAQModel(
         id: 'path_partner_faq_map',
-        question: 'Can my partner see where I am?',
+        question: l.auth_pathPartnerFaqMapQ,
         answer:
-            'Only a rough area, about a kilometre or more across, and only when you both turn the map on. You can pause it any time, and nobody is told.',
+            l.auth_pathPartnerFaqMapA,
       ),
-    const FAQModel(
+    FAQModel(
       id: 'path_partner_faq_change',
-      question: 'Can I change this later?',
+      question: l.auth_pathPartnerFaqChangeQ,
       answer:
-          'Yes, in Settings → How you use Attune. If your shared space is open, you pause or end it first. Nobody is told when you change it.',
+          l.auth_pathPartnerFaqChangeA,
     ),
-  ];
+    ];
+  }
 }
 
 /// "To meet someone": Attune's dating. [countries] is the sentence naming
@@ -203,24 +211,27 @@ class MeetingSomeoneDocs implements DocumentationModule {
   int get order => 1;
 
   @override
-  String getTitle(BuildContext context) => 'Meeting someone';
+  String getTitle(BuildContext context) =>
+      AppLocalizations.of(context)!.auth_pathMeetingTitle;
 
   @override
   String getSubtitle(BuildContext context) =>
-      "A few introductions a day. Only when it's mutual.";
+      AppLocalizations.of(context)!.auth_pathMeetingSubtitle;
 
   @override
-  List<ManualSection> getSections(BuildContext context) => [
+  List<ManualSection> getSections(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
     ManualSection(
       id: 'path_meeting_what',
-      title: 'Attune for dating',
+      title: l.auth_pathMeetingWhatTitle,
       icon: Icons.waving_hand_outlined,
       contents: [
-        const ManualContent(
+        ManualContent(
           id: 'path_meeting_what_text',
           title: '',
           content:
-              'This is Attune\'s dating. Instead of swiping, you\'re introduced to a few people a day, chosen for what you both want. It\'s for adults who aren\'t married or in a relationship.',
+              l.auth_pathMeetingWhatText,
         ),
         if (countries != null)
           ManualContent(
@@ -231,9 +242,9 @@ class MeetingSomeoneDocs implements DocumentationModule {
           ),
       ],
     ),
-    const ManualSection(
+    ManualSection(
       id: 'path_meeting_how',
-      title: 'How it works',
+      title: l.auth_pathMeetingHowTitle,
       icon: Icons.route_outlined,
       contents: [
         ManualContent(
@@ -242,18 +253,18 @@ class MeetingSomeoneDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Set up your profile:** twelve short steps, with 2 to 6 photos and 2 prompts.',
-            '**Check your age:** a short video selfie before your first introduction. It\'s deleted straight away.',
-            '**Get your introductions:** up to 3 people a day, at a time you choose. Each one says why you two were introduced and waits for you for seven days.',
-            '**Interested or Not for me:** nobody is told you passed. It\'s a match only when you\'re both interested.',
-            '**Chat:** after a match you chat in Attune. Your phone number and other contact details stay hidden until you both choose to swap them.',
+            l.auth_pathMeetingSetup,
+            l.auth_pathMeetingAge,
+            l.auth_pathMeetingIntros,
+            l.auth_pathMeetingInterested,
+            l.auth_pathMeetingChat,
           ],
         ),
       ],
     ),
-    const ManualSection(
+    ManualSection(
       id: 'path_meeting_safe',
-      title: 'Staying safe',
+      title: l.auth_pathMeetingSafeTitle,
       icon: Icons.shield_outlined,
       contents: [
         ManualContent(
@@ -262,48 +273,52 @@ class MeetingSomeoneDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'Report, block or unmatch any time. A person reviews every report.',
-            'Pause Dating whenever you like. Nobody is told.',
-            'Plain notifications, and a lock for Dating if you want one.',
+            l.auth_pathMeetingSafeReport,
+            l.auth_pathMeetingSafePause,
+            l.auth_pathMeetingSafeLock,
           ],
         ),
       ],
     ),
-  ];
+    ];
+  }
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
     FAQModel(
       id: 'path_meeting_faq_swipe',
-      question: 'Is this swiping?',
+      question: l.auth_pathMeetingFaqSwipeQ,
       answer:
-          'No. You get a few introductions a day, each saying why you two were introduced. No deck, no browsing, no counters.',
+          l.auth_pathMeetingFaqSwipeA,
     ),
     FAQModel(
       id: 'path_meeting_faq_see',
-      question: 'What do other people see about me?',
+      question: l.auth_pathMeetingFaqSeeQ,
       answer:
-          'Your photos and prompts. Nobody sees who you\'d like to meet, your exact location or your date of birth.',
+          l.auth_pathMeetingFaqSeeA,
     ),
     FAQModel(
       id: 'path_meeting_faq_swap',
-      question: 'When can we swap numbers?',
+      question: l.auth_pathMeetingFaqSwapQ,
       answer:
-          'After you\'ve chatted for a few days, either of you can offer. Contact details are shared only when you both agree.',
+          l.auth_pathMeetingFaqSwapA,
     ),
     FAQModel(
       id: 'path_meeting_faq_journal',
-      question: 'Is my journal used to introduce me?',
+      question: l.auth_pathMeetingFaqJournalQ,
       answer:
-          'No. Nothing from your journal, quizzes or Healing is used to introduce you, and it\'s never read by AI.',
+          l.auth_pathMeetingFaqJournalA,
     ),
     FAQModel(
       id: 'path_meeting_faq_both',
-      question: 'Can I meet someone and share a space with a partner?',
+      question: l.auth_pathMeetingFaqBothQ,
       answer:
-          'No. Dating and a shared space are never on at the same time.',
+          l.auth_pathMeetingFaqBothA,
     ),
-  ];
+    ];
+  }
 }
 
 /// "Just for me": the person's own private space.
@@ -323,30 +338,33 @@ class JustForYouDocs implements DocumentationModule {
   int get order => 2;
 
   @override
-  String getTitle(BuildContext context) => 'Just for you';
+  String getTitle(BuildContext context) =>
+      AppLocalizations.of(context)!.auth_pathJustTitle;
 
   @override
   String getSubtitle(BuildContext context) =>
-      'A private journal, quizzes and Healing, single or not.';
+      AppLocalizations.of(context)!.auth_pathJustSubtitle;
 
   @override
-  List<ManualSection> getSections(BuildContext context) => [
-    const ManualSection(
+  List<ManualSection> getSections(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
+    ManualSection(
       id: 'path_just_what',
-      title: 'Attune for yourself',
+      title: l.auth_pathJustWhatTitle,
       icon: Icons.self_improvement_outlined,
       contents: [
         ManualContent(
           id: 'path_just_what_text',
           title: '',
           content:
-              'A private space for your own life, whether you\'re single, partnered or in between. Nobody else sees it.',
+              l.auth_pathJustWhatText,
         ),
       ],
     ),
     ManualSection(
       id: 'path_just_get',
-      title: 'What you get',
+      title: l.auth_pathJustGetTitle,
       icon: Icons.auto_stories_outlined,
       contents: [
         ManualContent(
@@ -355,47 +373,51 @@ class JustForYouDocs implements DocumentationModule {
           content: '',
           type: ManualContentType.bulletList,
           bulletPoints: [
-            '**Your journal:** write any time. You may get a short reflection, drawn only from what you wrote. No streaks, no badges.',
+            l.auth_pathJustJournal,
             enabled.contains(ChatFeatureFlags.quizClinicalSignoff)
-                ? '**Quizzes:** short ones on attachment, what feels loving to you, how you communicate and how you handle conflict.'
-                : '**Quizzes:** short ones on attachment and on what feels loving to you.',
-            '**Healing:** a gentle, step-by-step path after a relationship ends, at your own pace.',
-            '**Opinions:** anonymous, honest thoughts from people going through the same things.',
+                ? l.auth_pathJustQuizzesAll
+                : l.auth_pathJustQuizzesTwo,
+            l.auth_pathJustHealing,
+            l.auth_pathJustOpinions,
           ],
         ),
-        const ManualContent(
+        ManualContent(
           id: 'path_just_support',
           title: '',
-          content: 'Support resources are always free, whichever way you use Attune.',
+          content: l.auth_pathJustSupportTip,
           type: ManualContentType.tip,
         ),
       ],
     ),
-  ];
+    ];
+  }
 
   @override
-  List<FAQModel> getFAQs(BuildContext context) => const [
+  List<FAQModel> getFAQs(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return [
     FAQModel(
       id: 'path_just_faq_partner',
-      question: 'I have a partner. Can I still choose this?',
-      answer: 'Yes. This space is only yours, whatever your relationship.',
+      question: l.auth_pathJustFaqPartnerQ,
+      answer: l.auth_pathJustFaqPartnerA,
     ),
     FAQModel(
       id: 'path_just_faq_see',
-      question: 'Can anyone see my journal?',
-      answer: 'No. Your journal is only ever yours.',
+      question: l.auth_pathJustFaqSeeQ,
+      answer: l.auth_pathJustFaqSeeA,
     ),
     FAQModel(
       id: 'path_just_faq_later',
-      question: 'Can I invite a partner later?',
+      question: l.auth_pathJustFaqLaterQ,
       answer:
-          'Yes. Tap Invite a partner on your Me page. Your journal stays yours.',
+          l.auth_pathJustFaqLaterA,
     ),
     FAQModel(
       id: 'path_just_faq_healing',
-      question: 'Is Healing therapy?',
+      question: l.auth_pathJustFaqHealingQ,
       answer:
-          'No. Healing is guided reflection, not therapy, treatment or a diagnosis.',
+          l.auth_pathJustFaqHealingA,
     ),
-  ];
+    ];
+  }
 }

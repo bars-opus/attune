@@ -26,6 +26,7 @@
 // what production actually holds for (`kStoryImageHoldDuration`, which
 // a separate test pins directly).
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -308,6 +309,9 @@ Widget _harness({
       storyReadGatewayProvider.overrideWithValue(gateway),
     ],
     child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
       theme: AppTheme.lightTheme,
       home: StoryReelScreen(
         relationshipId: _relationshipId,
@@ -426,6 +430,9 @@ void main() {
 
         await tester.pumpWidget(
           MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
             home: Builder(
               builder: (context) => ElevatedButton(
                 onPressed: () => Navigator.of(context).push(
@@ -625,6 +632,9 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
           home: Builder(
             builder: (context) => ElevatedButton(
               onPressed: () => Navigator.of(context).push(
@@ -1175,6 +1185,9 @@ void main() {
             storyReadGatewayProvider.overrideWithValue(gateway),
           ],
           child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
             theme: AppTheme.lightTheme,
             home: Column(
               children: [

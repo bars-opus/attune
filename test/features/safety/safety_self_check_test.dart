@@ -161,10 +161,6 @@ void main() {
   });
 
   test('the entry row reads the same whatever was answered (I1)', () {
-    expect(
-      safetySelfCheckRowTitle,
-      'A private check-in about how safe you feel',
-    );
     expect(safetySelfCheckDue(null, DateTime(2026, 10, 18)), isTrue);
     expect(
       safetySelfCheckDue(DateTime(2026, 7, 1), DateTime(2026, 10, 18)),

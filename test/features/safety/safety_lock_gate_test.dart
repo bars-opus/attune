@@ -2,6 +2,7 @@
 // the app's subtree -- the Navigator included -- is not in the tree at all.
 // Drive delay UI with pump(Duration), never pumpAndSettle past a running
 // countdown (the lock screen ticks every second).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/core/services/app_content_visibility.dart';
@@ -52,7 +53,10 @@ Future<void> _pump(WidgetTester t, _World w) async {
   await t.pumpWidget(
     ProviderScope(
       overrides: [safetyLockDepsProvider.overrideWithValue(w.deps)],
-      child: const MaterialApp(
+      child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
         home: SafetyLockGate(child: Text('SECRET CONTENT')),
       ),
     ),
@@ -403,6 +407,9 @@ void main() {
       ProviderScope(
         overrides: [safetyLockDepsProvider.overrideWithValue(w.deps)],
         child: MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
           routerConfig: router,
           builder: (context, child) => SafetyLockGate(child: child!),
         ),
@@ -496,7 +503,10 @@ void main() {
       await t.pumpWidget(
         ProviderScope(
           overrides: [safetyLockDepsProvider.overrideWithValue(w.deps)],
-          child: const MaterialApp(
+          child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
             home: SafetyLockGate(child: StateProbe('APP')),
           ),
         ),
@@ -570,7 +580,10 @@ void main() {
       await t.pumpWidget(
         ProviderScope(
           overrides: [safetyLockDepsProvider.overrideWithValue(w.deps)],
-          child: const MaterialApp(
+          child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
             home: SafetyLockGate(child: StateProbe('APP')),
           ),
         ),
@@ -609,6 +622,9 @@ void main() {
         ProviderScope(
           overrides: [safetyLockDepsProvider.overrideWithValue(w.deps)],
           child: MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
             routerConfig: router,
             builder: (context, child) => SafetyLockGate(child: child!),
           ),
@@ -646,7 +662,10 @@ void main() {
             safetyLockDepsProvider.overrideWithValue(w.deps),
             safetyLockSeedProvider.overrideWithValue(seed),
           ],
-          child: const MaterialApp(
+          child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
             home: SafetyLockGate(child: StateProbe('APP')),
           ),
         ),
@@ -700,7 +719,10 @@ void main() {
       await t.pumpWidget(
         UncontrolledProviderScope(
           container: c,
-          child: const MaterialApp(
+          child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
             home: SafetyLockGate(child: StateProbe('APP')),
           ),
         ),
@@ -728,6 +750,9 @@ void main() {
       Widget app(Key key) => UncontrolledProviderScope(
         container: c,
         child: MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
           home: SafetyLockGate(key: key, child: const StateProbe('APP')),
         ),
       );

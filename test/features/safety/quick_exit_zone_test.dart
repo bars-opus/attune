@@ -2,6 +2,7 @@
 // covers every route -- pushed pages, a pageless MaterialPageRoute (the
 // full-screen map), dialogs and bottom sheets -- and only the toolbar band,
 // so a centred tab or title under it is not a trap (review I8).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/safety/domain/services/quick_exit_service.dart';
@@ -74,6 +75,9 @@ Future<GoRouter> _pump(WidgetTester t, {bool signedIn = true}) async {
         currentUserProvider.overrideWithValue(signedIn ? _user : null),
       ],
       child: MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
         routerConfig: router,
         builder:
             (context, child) => QuickExitZone(router: router, child: child!),

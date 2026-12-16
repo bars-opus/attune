@@ -26,7 +26,11 @@ void main() {
     // Settings regrouped (2026-10-18): both in Safety, before Privacy.
     expect(src.indexOf("id: 'privacy'"), greaterThan(pin));
     expect(src, contains("routeName: '/settings/safety-pin'"));
-    expect(src, contains("subtitle: 'Asked for after you use quick exit'"));
+    expect(src, contains('settings_safetyPinSubtitle'));
+    expect(
+      _read('lib/i10n/app_en.arb'),
+      contains('"settings_safetyPinSubtitle": "Asked for after you use quick exit"'),
+    );
     // Review M-5: a slot of its own in the section.
     final row = src.substring(pin, src.indexOf('),', pin));
     expect(row, contains('order: 2,'));

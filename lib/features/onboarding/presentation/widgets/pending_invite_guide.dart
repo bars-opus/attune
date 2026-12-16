@@ -60,6 +60,7 @@ class PendingInviteGuide extends StatelessWidget {
   Widget build(BuildContext context) {
     if (v2) return _buildV2(context);
     final colorScheme = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!;
     final waited = age ?? Duration.zero;
     final buttonHeight = OnboardingTokens.actionButtonHeight.h;
 
@@ -67,21 +68,21 @@ class PendingInviteGuide extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const OnboardingInfoTile(
+          OnboardingInfoTile(
             icon: Icons.hourglass_bottom_outlined,
-            title: "It's been a week",
-            subtitle: 'Your invite has run its week. What would you like to do?',
+            title: loc.onboarding_pendingWeekTitle,
+            subtitle: loc.onboarding_pendingWeekBody,
           ),
           Gap(Spacing.smMd.h),
           AppButton(
-            label: 'Keep waiting',
+            label: loc.onboarding_pendingKeepWaiting,
             onPressed: busy ? null : onKeepWaiting,
             size: ButtonSize.small,
             height: buttonHeight,
           ),
           Gap(Spacing.sm.h),
           AppButton(
-            label: 'Use Attune on my own for now',
+            label: loc.onboarding_pendingUseAlone,
             variant: ButtonVariant.outline,
             onPressed: busy ? null : onUseAlone,
             size: ButtonSize.small,
@@ -89,7 +90,7 @@ class PendingInviteGuide extends StatelessWidget {
           ),
           Gap(Spacing.sm.h),
           AppButton(
-            label: 'Invite someone else',
+            label: loc.onboarding_pendingInviteElse,
             variant: ButtonVariant.outline,
             onPressed: busy ? null : onInviteSomeoneElse,
             size: ButtonSize.small,
@@ -99,7 +100,7 @@ class PendingInviteGuide extends StatelessWidget {
           if (onContinue != null) ...[
             Gap(Spacing.sm.h),
             AppButton(
-              label: 'Continue',
+              label: loc.commonContinue,
               variant: ButtonVariant.outline,
               onPressed: busy ? null : onContinue,
               size: ButtonSize.small,
@@ -114,18 +115,18 @@ class PendingInviteGuide extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const OnboardingInfoTile(
+          OnboardingInfoTile(
             icon: Icons.edit_note_outlined,
-            title: 'A private space while you wait',
-            subtitle: 'Write or reflect on your own in the meantime.',
+            title: loc.onboarding_pendingReflectTitle,
+            subtitle: loc.onboarding_pendingReflectBody,
           ),
           Text(
-            'Your reflections stay private to you.',
+            loc.onboarding_pendingReflectPrivate,
             style: TextStyle(color: colorScheme.onSurfaceVariant),
           ),
           Gap(Spacing.smMd.h),
           AppButton(
-            label: 'Open reflection mode',
+            label: loc.onboarding_pendingReflectOpen,
             onPressed: onReflect,
             size: ButtonSize.small,
             height: buttonHeight,
@@ -138,13 +139,13 @@ class PendingInviteGuide extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          "We'll suggest a private reflection space if this takes a little while.",
+          loc.onboarding_pendingEarly,
           style: TextStyle(color: colorScheme.onSurfaceVariant),
         ),
         if (onContinue != null) ...[
           Gap(Spacing.smMd.h),
           AppButton(
-            label: 'Continue',
+            label: loc.commonContinue,
             onPressed: onContinue,
             size: ButtonSize.small,
             height: buttonHeight,

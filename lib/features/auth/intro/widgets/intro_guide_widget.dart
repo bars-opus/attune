@@ -83,7 +83,7 @@ class GuideCard extends StatelessWidget {
       // list item), so it never merges into the page's.
       container: true,
       button: true,
-      label: '$title\n$subtitle',
+      label: '$title\n$subtitle', // i18n-ignore
       onTap: onTap,
       excludeSemantics: true,
       child: CardInkWell(

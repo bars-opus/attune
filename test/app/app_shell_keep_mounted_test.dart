@@ -2,6 +2,7 @@
 // check hide the app without unmounting it. Mirrors the real shell's order
 // (SafetyLockGate > AppPrivacyCover > QuickExitZone > Router); the order is
 // pinned against lib/app/app_shell.dart in Task 4's group.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/app/routing/app_router.dart' show RouteNames;
@@ -124,6 +125,9 @@ Future<_Shell> _pump(
     UncontrolledProviderScope(
       container: c,
       child: MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
         routerConfig: router,
         builder:
             (context, child) => SafetyLockGate(

@@ -22,6 +22,7 @@ import 'package:attune/core/ui/motion/love_rise.dart';
 import 'package:attune/features/auth/sign_up/presentation/widgets/flow_buttons.dart'
     show flowButtonShuttle, flowStartHeroTag;
 import 'package:flutter/foundation.dart' show ValueListenable, compute;
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart';
@@ -75,11 +76,14 @@ const double _total = 4.4;
 
 /// The lines under the wordmark, in turn.
 /// Each one two lines, broken by hand (owner 2026-11-26).
-const _lines = [
-  'Relationship intelligence\nfor two.',
-  'Understand your patterns.\nHeal your cycles.',
-  'Grow together,\nor grow wiser alone.',
+List<String> _linesOf(AppLocalizations loc) => [
+  loc.auth_introLine1,
+  loc.auth_introLine2,
+  loc.auth_introLine3,
 ];
+
+/// How many lines [_linesOf] has.
+const _lineCount = 3;
 
 class StartIntroScreen extends ConsumerStatefulWidget {
   const StartIntroScreen({super.key});
@@ -185,7 +189,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
     super.initState();
     _ticker = Timer.periodic(const Duration(milliseconds: 2800), (_) {
       if (mounted) {
-        setState(() => _line = (_line % _lines.length + 1) % _lines.length);
+        setState(() => _line = (_line % _lineCount + 1) % _lineCount);
       }
     });
     _imageTimeoutTimer = Timer(_imageTimeout, _comeIn);
@@ -416,6 +420,8 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final lines = _linesOf(loc);
     final media = MediaQuery.of(context);
     final reduceMotion = media.disableAnimations;
     final photoHeight = media.size.height * _photoShare;
@@ -627,7 +633,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                           2 *
                           MediaQuery.textScalerOf(context).scale(1),
                       child: Semantics(
-                        label: _lines
+                        label: lines
                             .map((l) => l.replaceAll('\n', ' '))
                             .join(' '),
                         child: ExcludeSemantics(
@@ -650,7 +656,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                             // the two never sit on top of each other.
                             transitionBuilder: (child, animation) {
                               final incoming =
-                                  child.key == ValueKey(_line % _lines.length);
+                                  child.key == ValueKey(_line % _lineCount);
                               // Outgoing runs 1 -> 0, so both use the
                               // upper half: out by halfway, then in.
                               final fade = CurvedAnimation(
@@ -681,8 +687,8 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                             // Modulo: a hot reload can keep an index
                             // from a longer list.
                             child: Text(
-                              _lines[_line % _lines.length],
-                              key: ValueKey(_line % _lines.length),
+                              lines[_line % _lineCount],
+                              key: ValueKey(_line % _lineCount),
                               textAlign: TextAlign.center,
                               maxLines: 2,
                               style: type.headlineMedium?.copyWith(
@@ -713,7 +719,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                             decorationColor: _green.withValues(alpha: 0.6),
                           ),
                         ),
-                        child: const Text('Read more'),
+                        child: Text(loc.flow_readMore),
                       ),
                     ),
                   ],
@@ -745,7 +751,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                               child: child,
                             ),
                         child: _Button(
-                          label: 'Get started',
+                          label: loc.flow_welcomeGetStarted,
                           background: _leaf,
                           foreground: _deep,
                           // Becomes Welcome's Continue (owner 2026-11-27).
@@ -761,7 +767,7 @@ class _StartIntroScreenState extends ConsumerState<StartIntroScreen>
                           curve: Curves.easeOut,
                         ),
                         child: _Button(
-                        label: 'I already have an account',
+                        label: loc.flow_welcomeHaveAccount,
                         // Transparent: reads as text (owner 2026-11-26).
                         background: Colors.transparent,
                         foreground: Colors.white,

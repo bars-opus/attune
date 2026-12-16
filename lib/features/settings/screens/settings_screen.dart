@@ -135,13 +135,13 @@ class SettingsScreen extends ConsumerWidget {
     final thankful = ref.watch(thankfulPhrasingProvider);
     final chatFeel = SettingsSection(
       id: 'chat_feel',
-      title: 'Chat feel',
+      title: AppLocalizations.of(context)!.settings_chatFeelTitle,
       items: [
         SettingsConfig(
           id: 'message_sounds',
           rowKey: const ValueKey('message_sounds_switch'),
-          title: 'Message sounds',
-          subtitle: 'Play a sound when you send or receive a message',
+          title: AppLocalizations.of(context)!.settings_messageSoundsTitle,
+          subtitle: AppLocalizations.of(context)!.settings_messageSoundsSubtitle,
           icon: Icons.volume_up_outlined,
           type: SettingsItemType.toggle,
           value: ref.watch(messageSoundsEnabledProvider),
@@ -151,8 +151,8 @@ class SettingsScreen extends ConsumerWidget {
         SettingsConfig(
           id: 'expressive_moments',
           rowKey: const ValueKey('expressive_moments_switch'),
-          title: 'Expressive moments',
-          subtitle: 'A little more life in chat animations. Off keeps things calm.',
+          title: AppLocalizations.of(context)!.settings_expressiveTitle,
+          subtitle: AppLocalizations.of(context)!.settings_expressiveSubtitle,
           icon: Icons.auto_awesome_outlined,
           type: SettingsItemType.toggle,
           value: expressive,
@@ -167,8 +167,8 @@ class SettingsScreen extends ConsumerWidget {
           SettingsConfig(
             id: 'thankful_phrasing',
             rowKey: const ValueKey('thankful_phrasing_switch'),
-            title: '"Thankful for you" phrasing',
-            subtitle: 'Also offer "Thankful for you because…" when you write an I noticed note.',
+            title: AppLocalizations.of(context)!.settings_thankfulTitle,
+            subtitle: AppLocalizations.of(context)!.settings_thankfulSubtitle,
             icon: Icons.eco_outlined,
             type: SettingsItemType.toggle,
             value: thankful,
@@ -347,7 +347,7 @@ class SettingsScreen extends ConsumerWidget {
                   // The installed version, as About Attune reads it
                   // (settings audit R9); blank until it is read.
                   Text(
-                    appVersion == null ? ' ' : 'App Version $appVersion',
+                    appVersion == null ? ' ' : AppLocalizations.of(context)!.settings_appVersion(appVersion),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurface.withOpacity(0.5),
                     ),

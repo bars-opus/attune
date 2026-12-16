@@ -38,85 +38,85 @@ class AttachmentQuizDocs implements DocumentationModule {
   int get order => 1;
 
   @override
-  String getTitle(BuildContext context) => 'About the attachment quiz';
+  String getTitle(BuildContext context) =>
+      AppLocalizations.of(context)!.onboarding_attachDocTitle;
 
   @override
   String getSubtitle(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final count = attachmentQuestions.length;
     if (_isSingle) {
-      return 'Up next: an attachment quiz — a set of questions that reveal how you tend to bond, trust, and handle conflict in close relationships. You don\'t need to be in a relationship to answer them, and you shouldn\'t wait until you are. Your attachment patterns are already yours; they show up in how you date, how you handle closeness, and what you notice in other people. You\'ll answer 26 short questions from 1 (no, not really) to 5 (yes, definitely), and it takes about 3-5 minutes. This is the very next step, right after you close this.';
+      return loc.onboarding_attachDocSubtitleSingle(count);
     }
-    return 'Up next: an attachment quiz — a set of questions that reveal how you tend to bond, trust, and handle conflict in close relationships. It\'s not a pass/fail test; it\'s how Attune learns the patterns that make you, you, so the insights and prompts you get later actually fit your relationship style. You\'ll answer 26 short questions from 1 (no, not really) to 5 (yes, definitely), and it takes about 3-5 minutes. This is the very next step, right after you close this.';
+    return loc.onboarding_attachDocSubtitleCouple(count);
   }
 
   @override
-  List<ManualSection> getSections(BuildContext context) => [
+  List<ManualSection> getSections(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final count = attachmentQuestions.length;
+    return [
     ManualSection(
       id: 'attachmentQuiz',
-      title: mode?.label ?? 'About the quiz',
-      subtitle:
-          'An attachment quiz is a set of questions used to understand how you relate to others — especially in close or romantic relationships. It doesn\'t diagnose or judge you; it maps your natural tendencies around trust, closeness, and conflict so Attune can tailor its guidance to how you actually show up, not a generic average.',
+      title: mode?.labelOf(loc) ?? loc.onboarding_attachDocSectionTitle,
+      subtitle: loc.onboarding_attachDocSectionSubtitle,
       icon: Icons.psychology_outlined,
       category: 'Onboarding',
       order: 1,
       contents: [
         ManualContent(
           id: 'quiz_what',
-          title: 'What you\'re about to do',
+          title: loc.onboarding_docWhatYoureAboutToDo,
           numberPrefix: '1',
-          content:
-              'You\'ll go through 26 short questions about how you relate to others — closeness, trust, communication, conflict. For each one, you\'ll say how much it\'s a yes or a no for you. There are no right answers.',
+          content: loc.onboarding_attachDocWhat(count),
           type: ManualContentType.text,
         ),
         ManualContent(
           id: 'quiz_how',
-          title: 'How each question works',
+          title: loc.onboarding_docHowEachQuestionWorks,
           numberPrefix: '2',
-          content:
-              'Every question follows the same layout, so once you\'ve done one you\'ve got the rhythm for all 26:',
+          content: loc.onboarding_attachDocHowIntro(count),
           type: ManualContentType.bulletList,
           bulletPoints: [
-            'A number badge shows which question you\'re on, out of 26',
-            'A short question is the actual thing you\'re answering — e.g. "Do you find it easy to ask for reassurance when you need it?"',
-            'Underneath it, a line or two sets the scene with a relatable moment — if you want the fuller version with more context, tap it to expand',
-            'A row of numbers from 1 to 5 is how you answer — tap the one that fits',
-            'The scale is labelled 1 = No, not really, and 5 = Yes, definitely',
-            'Tap Next once you\'ve answered to move to the next question — Back is there if you want to change something',
+            loc.onboarding_attachDocHow1(count),
+            loc.onboarding_attachDocHow2,
+            loc.onboarding_attachDocHow3,
+            loc.onboarding_attachDocHow4,
+            loc.onboarding_attachDocHow5,
+            loc.onboarding_attachDocHow6,
           ],
         ),
         if (_isSingle)
           ManualContent(
             id: 'quiz_why_single',
-            title: 'Why take this if you\'re single?',
+            title: loc.onboarding_attachDocWhySingleTitle,
             numberPrefix: '3',
-            content:
-                'This is the question most people ask here, and it\'s a fair one. Attachment patterns aren\'t created by a relationship — they show up in one. Yours are already shaping how you read interest, how much closeness feels comfortable, and what you do when something goes quiet. Taking this now means:',
+            content: loc.onboarding_attachDocWhySingleIntro,
             type: ManualContentType.bulletList,
             bulletPoints: [
-              'Your reflections and journal insights are read against your actual patterns from day one, instead of generic advice',
-              'You get a personal attachment profile you can act on alone — this is the product for you, not a placeholder until you couple up',
-              'Personal pulse and pattern memory have something real to work from',
-              'If you do link with a partner later, you arrive with a richer profile than someone who onboards cold',
+              loc.onboarding_attachDocWhySingle1,
+              loc.onboarding_attachDocWhySingle2,
+              loc.onboarding_attachDocWhySingle3,
+              loc.onboarding_attachDocWhySingle4,
             ],
           )
         else
           ManualContent(
             id: 'quiz_why_couple',
-            title: 'Why we ask',
+            title: loc.onboarding_docWhyWeAsk,
             numberPrefix: '3',
-            content:
-                'Your answers shape the insights Attune builds for you:',
+            content: loc.onboarding_attachDocWhyCoupleIntro,
             type: ManualContentType.bulletList,
             bulletPoints: [
-              'A personalised attachment style profile, not a generic quiz result',
-              'Guidance during conflict that accounts for how you tend to respond to distance and repair',
-              'More relevant prompts throughout the app',
+              loc.onboarding_attachDocWhyCouple1,
+              loc.onboarding_attachDocWhyCouple2,
+              loc.onboarding_attachDocWhyCouple3,
             ],
           ),
         ManualContent(
           id: 'quiz_honesty',
           title: '',
-          content:
-              'Answer how you actually are, not how you\'d like to be — the insights are only as useful as the honesty behind them.',
+          content: loc.onboarding_attachDocHonesty,
           type: ManualContentType.tip,
         ),
         ManualContent(
@@ -124,64 +124,60 @@ class AttachmentQuizDocs implements DocumentationModule {
           title: '',
           content:
               _isRelationship
-                  ? 'Your answers stay private. Your partner never sees your attachment result or your answers; it is about you.'
-                  : 'Your answers are private to you. Nothing here is shared with anyone, and if you link with a partner later, they still never see your result or your answers.',
+                  ? loc.onboarding_attachDocPrivacyCouple
+                  : loc.onboarding_attachDocPrivacySingle,
           type: ManualContentType.important,
         ),
       ],
     ),
   ];
+  }
 
   @override
   List<FAQModel> getFAQs(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return [
       FAQModel(
         id: 'faq_attachment_quiz_1',
-        question: 'How long does the quiz take?',
-        answer:
-            'Most people finish in 3-5 minutes. You can go back and change an answer at any point before finishing.',
+        question: loc.onboarding_attachDocFaq1Q,
+        answer: loc.onboarding_attachDocFaq1A,
         category: 'Onboarding',
         order: 1,
       ),
       if (_isSingle) ...[
         FAQModel(
           id: 'faq_attachment_quiz_single_relevance',
-          question: 'I\'m single — is this quiz even relevant to me?',
-          answer:
-              'Yes. Attachment style describes how you relate to closeness in general, not just inside a current relationship. It shows up in dating, friendships, and family, and it\'s often clearest between relationships when you have room to notice your own patterns without someone else\'s in the way.',
+          question: loc.onboarding_attachDocFaqRelevanceQ,
+        answer: loc.onboarding_attachDocFaqRelevanceA,
           category: 'Onboarding',
           order: 2,
         ),
         FAQModel(
           id: 'faq_attachment_quiz_single_answering',
-          question: 'How do I answer questions about a partner I don\'t have?',
-          answer:
-              'Answer from your general experience of close relationships — past partners, people you\'ve dated, or how you imagine you\'d respond. If a statement genuinely doesn\'t apply to you, answer with what feels closest to true rather than defaulting to the middle.',
+          question: loc.onboarding_attachDocFaqAnsweringQ,
+        answer: loc.onboarding_attachDocFaqAnsweringA,
           category: 'Onboarding',
           order: 3,
         ),
         FAQModel(
           id: 'faq_attachment_quiz_single_wait',
-          question: 'Can I skip this until I\'m actually in a relationship?',
-          answer:
-              'The quiz is part of setting up your account, because almost everything Attune offers a single user — reflection analysis, personal insights, pattern memory — depends on knowing your patterns. Waiting would leave those features running on generic assumptions. You can retake it any time as your circumstances change.',
+          question: loc.onboarding_attachDocFaqWaitQ,
+        answer: loc.onboarding_attachDocFaqWaitA,
           category: 'Onboarding',
           order: 4,
         ),
       ] else
         FAQModel(
           id: 'faq_attachment_quiz_2',
-          question: 'Can my partner see my individual answers?',
-          answer:
-              'No. Your partner never sees your attachment result or your answers. It is a reading of you, for you.',
+          question: loc.onboarding_attachDocFaqPartnerQ,
+        answer: loc.onboarding_attachDocFaqPartnerA,
           category: 'Onboarding',
           order: 2,
         ),
       FAQModel(
         id: 'faq_attachment_quiz_3',
-        question: 'Can I retake the quiz later?',
-        answer:
-            'Yes — you can revisit and update your answers from Settings at any time, and your insights will update accordingly.',
+        question: loc.onboarding_attachDocFaqRetakeQ,
+        answer: loc.onboarding_attachDocFaqRetakeA,
         category: 'Onboarding',
         order: 5,
       ),

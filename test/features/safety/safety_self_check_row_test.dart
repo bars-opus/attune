@@ -1,4 +1,5 @@
 // Spec 8 (F14; plan review I1, §1.8): where the private check is offered.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:io';
 
 import 'package:attune/features/pulse/providers/pulse_providers.dart'
@@ -30,6 +31,9 @@ Future<void> _pump(
         designSize: const Size(390, 844),
         builder:
             (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+
               home: Scaffold(body: SafetySelfCheckRow(dueOnly: dueOnly)),
             ),
       ),
@@ -43,15 +47,15 @@ void main() {
     t,
   ) async {
     await _pump(t, on: false);
-    expect(find.text(safetySelfCheckRowTitle), findsNothing);
+    expect(find.text('A private check-in about how safe you feel'), findsNothing);
     await _pump(t, on: true);
-    expect(find.text(safetySelfCheckRowTitle), findsOneWidget);
+    expect(find.text('A private check-in about how safe you feel'), findsOneWidget);
     await _pump(
       t,
       on: true,
       answered: DateTime.now().subtract(const Duration(days: 3)),
     );
-    expect(find.text(safetySelfCheckRowTitle), findsOneWidget);
+    expect(find.text('A private check-in about how safe you feel'), findsOneWidget);
   });
 
   testWidgets('Pulse offers it only when due (90 days)', (t) async {
@@ -61,14 +65,14 @@ void main() {
       dueOnly: true,
       answered: DateTime.now().subtract(const Duration(days: 3)),
     );
-    expect(find.text(safetySelfCheckRowTitle), findsNothing);
+    expect(find.text('A private check-in about how safe you feel'), findsNothing);
     await _pump(
       t,
       on: true,
       dueOnly: true,
       answered: DateTime.now().subtract(const Duration(days: 95)),
     );
-    expect(find.text(safetySelfCheckRowTitle), findsOneWidget);
+    expect(find.text('A private check-in about how safe you feel'), findsOneWidget);
   });
 
   test('offered from Safety resources, Pulse and the end of Ask-2', () {

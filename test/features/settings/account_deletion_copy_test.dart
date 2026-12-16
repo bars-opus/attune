@@ -6,10 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('the confirm says the shared space ends and what leaves it', () {
-    // Adjacent string literals joined, as Dart joins them.
-    final src = File('lib/features/settings/widgets/delete_account_action.dart')
-        .readAsStringSync()
-        .replaceAll(RegExp(r"""['"]\s*\n\s*(//[^\n]*\n\s*)*['"]"""), '');
+    // The confirm text lives in the English ARB (settings_deleteDialogMessage).
+    final src = File('lib/i10n/app_en.arb').readAsStringSync();
     expect(src, contains("If you're in a shared space, it ends; your messages, photos and game answers are removed from it."));
     // Not everyone deleting an account is in one (final review M-4).
     expect(src, isNot(contains("'Your shared space ends; ")));

@@ -1,5 +1,6 @@
 // Spec 2 (research 06 §3 F2 (6)): setting the Safety PIN in Settings, and
 // the one-time offer on Support resources.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/safety/data/safety_pin_store.dart';
 import 'package:attune/features/safety/domain/safety_pin.dart';
 import 'package:attune/features/safety/presentation/screens/safety_pin_screen.dart';
@@ -28,7 +29,10 @@ Future<void> _type(WidgetTester t, String pin) async {
 Widget _wrap(Widget child) => ProviderScope(
   child: ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (_, __) => MaterialApp(home: child),
+    builder: (_, __) => MaterialApp(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+home: child),
   ),
 );
 
@@ -136,7 +140,10 @@ void main() {
       ProviderScope(
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => MaterialApp.router(routerConfig: router),
+          builder: (_, __) => MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+routerConfig: router),
         ),
       ),
     );
@@ -151,7 +158,10 @@ void main() {
         key: UniqueKey(),
         child: ScreenUtilInit(
           designSize: const Size(390, 844),
-          builder: (_, __) => MaterialApp.router(routerConfig: router),
+          builder: (_, __) => MaterialApp.router(
+localizationsDelegates: AppLocalizations.localizationsDelegates,
+ supportedLocales: AppLocalizations.supportedLocales,
+routerConfig: router),
         ),
       ),
     );

@@ -2,6 +2,7 @@
 // ready the screen comes in: the couple rises and shrinks into place, then
 // Get started rises in from below the screen (a move, no fade).
 import 'package:attune/features/auth/sign_up/presentation/screens/start_intro_screen.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +12,13 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: StartIntroScreen())),
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const StartIntroScreen(),
+        ),
+      ),
     );
     final screenHeight = tester.view.physicalSize.height /
         tester.view.devicePixelRatio;
@@ -49,7 +56,13 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: StartIntroScreen())),
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const StartIntroScreen(),
+        ),
+      ),
     );
     final screenHeight = tester.view.physicalSize.height /
         tester.view.devicePixelRatio;

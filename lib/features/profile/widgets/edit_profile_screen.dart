@@ -1,6 +1,8 @@
 // lib/features/settings/screens/settings_screen.dart
 
 import 'package:attune/core/widgets/circle_app_bar.dart';
+import 'package:attune/features/profile/services/username_service.dart'
+    show usernameProblemText;
 import 'package:attune/core/providers/profile_providers/profile_edit_provider.dart';
 import 'package:attune/core/providers/profile_providers/profile_provider.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -107,7 +109,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       return Scaffold(
         body: Center(
           child: ErrorStateWidget(
-            subtitle: 'Error loading profile: ${profileAsync.error}',
+            subtitle: loc.profile_errorLoading('${profileAsync.error}'),
             onPrimaryAction: () => ref.refresh(currentUserProfileProvider),
           ),
         ),
@@ -168,7 +170,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     maxLines: 1,
                     keyboardType: TextInputType.text,
                     textInputAction: TextInputAction.next,
-                    errorText: editState.usernameError,
+                    errorText:
+                        editState.usernameError == null
+                            ? null
+                            : usernameProblemText(
+                              loc,
+                              editState.usernameError!,
+                            ),
                     suffixIcon:
                         editState.isSavingUsername
                             ? const TextFieldLoadingIndicator()

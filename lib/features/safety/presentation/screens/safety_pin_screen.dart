@@ -12,9 +12,8 @@ enum _CurrentFor { change, remove, everyOpenOff }
 
 enum _Step { overview, choose, confirm, current }
 
-const _intro =
-    'After you use quick exit, Attune asks for this PIN before it opens again. '
-    'If you forget it, you can sign out and sign back in with your phone number.';
+/// What went wrong on the PIN keypad; the screen maps it to text.
+enum _PinError { saveFailed, digits, mismatch, wait, wrong }
 
 /// Settings → Safety PIN (Spec 2; research 06 §3 F2 (6)).
 class SafetyPinScreen extends ConsumerStatefulWidget {
@@ -35,7 +34,7 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
   _CurrentFor _currentFor = _CurrentFor.change;
   String _entry = '';
   String _chosen = '';
-  String? _error;
+  _PinError? _error;
   bool _busy = false;
 
   @override
@@ -72,7 +71,7 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
       if (mounted) {
         setState(() {
           _entry = '';
-          _error = "Couldn't save. Try again.";
+          _error = _PinError.saveFailed;
         });
       }
     } finally {
@@ -85,7 +84,7 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
       case _Step.choose:
         if (!isValidPin(pin)) {
           setState(() {
-            _error = 'Use 4 to 8 digits.';
+            _error = _PinError.digits;
             _entry = '';
           });
           return;
@@ -95,7 +94,7 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
       case _Step.confirm:
         if (pin != _chosen) {
           setState(() {
-            _error = "Those PINs didn't match.";
+            _error = _PinError.mismatch;
             _entry = '';
             _step = _Step.choose;
           });
@@ -112,8 +111,8 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
             _entry = '';
             _error =
                 r.result == PinCheck.waiting
-                    ? 'Try again later.'
-                    : "That PIN didn't match.";
+                    ? _PinError.wait
+                    : _PinError.wrong;
           });
           return;
         }
@@ -140,21 +139,30 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
     }
   }
 
-  String get _prompt => switch (_step) {
-    _Step.choose => 'Choose a 4–8 digit PIN',
-    _Step.confirm => 'Enter it again',
-    _Step.current => 'Enter your current PIN',
+  String _prompt(AppLocalizations l) => switch (_step) {
+    _Step.choose => l.safety_pinChoose,
+    _Step.confirm => l.safety_pinEnterAgain,
+    _Step.current => l.safety_pinEnterCurrent,
     _Step.overview => '',
   };
 
+  String _errorText(AppLocalizations l, _PinError e) => switch (e) {
+    _PinError.saveFailed => l.safety_pinSaveFailed,
+    _PinError.digits => l.safety_pinDigitsRule,
+    _PinError.mismatch => l.safety_pinMismatch,
+    _PinError.wait => l.safety_pinWait,
+    _PinError.wrong => l.safety_pinWrong,
+  };
+
   Widget _entryStep(TextTheme text, ColorScheme scheme) {
+    final l = AppLocalizations.of(context)!;
     return Center(
       child: SingleChildScrollView(
         padding: EdgeInsets.all(Spacing.lg.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(_prompt, style: text.titleMedium, textAlign: TextAlign.center),
+            Text(_prompt(l), style: text.titleMedium, textAlign: TextAlign.center),
             SizedBox(
               height: 32,
               child:
@@ -162,7 +170,7 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
                       ? null
                       : Center(
                         child: Text(
-                          _error!,
+                          _errorText(l, _error!),
                           style: text.bodyMedium?.copyWith(color: scheme.error),
                         ),
                       ),
@@ -184,7 +192,7 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
             Gap(Spacing.md.h),
             FilledButton(
               onPressed: _entry.length >= 4 && !_busy ? _next : null,
-              child: const Text('Next'),
+              child: Text(l.safety_next),
             ),
           ],
         ),
@@ -193,23 +201,24 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
   }
 
   Widget _overview(TextTheme text, ColorScheme scheme) {
+    final l = AppLocalizations.of(context)!;
     final hasPin = _hasPin ?? false;
     return ListView(
       padding: EdgeInsets.all(Spacing.lg.w),
       children: [
         Text(
-          _intro,
+          l.safety_pinIntro,
           style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
         Gap(Spacing.lg.h),
         if (!hasPin)
           FilledButton(
             onPressed: () => _go(_Step.choose),
-            child: const Text('Set a PIN'),
+            child: Text(l.safety_pinSet),
           )
         else ...[
           InfoRowWidget(
-            title: 'Ask for my PIN every time Attune opens',
+            title: l.safety_pinEveryOpen,
             subtitle: '',
             icon: Icons.lock_clock_outlined,
             showAvatar: false,
@@ -229,12 +238,12 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
           Gap(Spacing.md.h),
           OutlinedButton(
             onPressed: () => _go(_Step.current, purpose: _CurrentFor.change),
-            child: const Text('Change PIN'),
+            child: Text(l.safety_pinChange),
           ),
           Gap(Spacing.sm.h),
           TextButton(
             onPressed: () => _go(_Step.current, purpose: _CurrentFor.remove),
-            child: const Text('Remove PIN'),
+            child: Text(l.safety_pinRemove),
           ),
         ],
       ],
@@ -247,7 +256,7 @@ class _SafetyPinScreenState extends ConsumerState<SafetyPinScreen> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Safety PIN'),
+        title: Text(AppLocalizations.of(context)!.safety_pinTitle),
         leading:
             _step == _Step.overview
                 ? null
@@ -303,6 +312,7 @@ class _SafetyPinPromptCardState extends State<SafetyPinPromptCard> {
   Widget build(BuildContext context) {
     if (!_show) return const SizedBox.shrink();
     final text = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.only(bottom: Spacing.md.h),
       child: CardInkWell(
@@ -312,12 +322,12 @@ class _SafetyPinPromptCardState extends State<SafetyPinPromptCard> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Set a Safety PIN',
+              l.safety_pinPromptTitle,
               style: text.titleSmall,
             ),
             Gap(Spacing.xs.h),
             Text(
-              'So no one can open Attune after you leave it in a hurry.',
+              l.safety_pinPromptBody,
               style: text.bodyMedium,
             ),
             // A little more room before the buttons (owner 2026-12-02).
@@ -344,7 +354,7 @@ class _SafetyPinPromptCardState extends State<SafetyPinPromptCard> {
                     ),
                   ),
                   onPressed: _dismiss,
-                  child: const Text('Not now'),
+                  child: Text(l.flow_notNow),
                 ),
                 // The same size as Not now (owner 2026-12-02).
                 FilledButton(
@@ -360,7 +370,7 @@ class _SafetyPinPromptCardState extends State<SafetyPinPromptCard> {
                     ),
                   ),
                   onPressed: () => context.pushNamed('safetyPin'),
-                  child: const Text('Set PIN'),
+                  child: Text(l.safety_pinPromptSet),
                 ),
               ],
             ),

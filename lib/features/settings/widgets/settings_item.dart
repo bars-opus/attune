@@ -212,7 +212,7 @@ class SettingsItem extends StatelessWidget {
           await UrlLauncherUtils.launchUrlWithFeedback(
             context: context,
             url: config.url!,
-            errorMessage: 'Cannot open this link',
+            errorMessage: AppLocalizations.of(context)!.settings_cannotOpenLink,
           );
         } else {
           // Fallback to callback if no URL specified

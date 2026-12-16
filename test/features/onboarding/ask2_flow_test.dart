@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/onboarding/presentation/screens/ask2_flow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => const Ask2Flow(relationshipId: 'test-rel-id'),
@@ -28,6 +31,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: ScreenUtilInit(
             designSize: const Size(390, 844),
             builder: (_, __) => const Ask2Flow(relationshipId: 'test-rel-id'),

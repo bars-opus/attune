@@ -6,6 +6,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:attune/features/auth/data/passwordless_auth_service.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -74,32 +76,34 @@ void main() {
 
   test("the legacy screen's words: H1, DM1, and nothing of the hook's", () {
     final service = PasswordlessAuthService();
+    final loc = lookupAppLocalizations(const Locale('en'));
     const h1 =
         "We need to check your account. You can't use Attune while we do "
         'this. If you think this is a mistake, contact support.';
-    expect(service.userSafeMessage(_hook('account_review:age')), h1);
-    expect(service.userSafeMessage(_hook('account_review')), h1);
+    expect(service.userSafeMessage(_hook('account_review:age'), loc), h1);
+    expect(service.userSafeMessage(_hook('account_review'), loc), h1);
     expect(
-      service.userSafeMessage(_hook('account_dormant:$_nonce')),
+      service.userSafeMessage(_hook('account_dormant:$_nonce'), loc),
       "Welcome to Attune. Let's get you set up: update Attune to the latest "
       'version to continue.',
     );
     expect(
-      service.userSafeMessage(TimeoutException('slow')),
+      service.userSafeMessage(TimeoutException('slow'), loc),
       'That took too long. Check your connection and try again.',
     );
     expect(
-      service.userSafeMessage(const AuthException('x', code: 'otp_expired')),
+      service.userSafeMessage(const AuthException('x', code: 'otp_expired'), loc),
       'That code has expired. Request a new one.',
     );
   });
 
   test("the legacy H1 words are H1's own (F11, fix round 1 #4)", () {
+    final loc = lookupAppLocalizations(const Locale('en'));
     final arb =
         jsonDecode(File('lib/i10n/app_en.arb').readAsStringSync())
             as Map<String, dynamic>;
     expect(
-      PasswordlessAuthService().userSafeMessage(_hook('account_review')),
+      PasswordlessAuthService().userSafeMessage(_hook('account_review'), loc),
       '${arb['flow_holdTitle']}. ${arb['flow_holdBody']}',
     );
   });
