@@ -6571,7 +6571,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chat_importDecisionTitle => 'Tu decisión';
 
   @override
-  String get chat_importDecisionBody => 'No se muestra ningún contenido de los mensajes antes de que decidas. Rechazar no comparte ningún motivo.';
+  String get chat_importDecisionBody => 'No se muestra ningún contenido de los mensajes antes de que decidas. Si rechazas, no se comparte ningún motivo.';
 
   @override
   String get chat_importApprove => 'Aprobar importación';
@@ -7836,7 +7836,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get chat_seenReceiptsTitle => 'Mostrar cuándo vemos las cosas';
+  String get chat_seenReceiptsTitle => 'Mostrar cuándo hemos visto algo';
 
   @override
   String get chat_seenReceiptsAsk1Line => 'Las confirmaciones de lectura empiezan desactivadas. Actívenlas juntos cuando quieran.';

@@ -1998,7 +1998,7 @@
   "chat_importConsentBody": "Die Nachrichten werden mit ihren ursprünglichen Daten hinzugefügt. Die Worte von euch beiden werden von denselben Beziehungs-Intelligenz- und Sicherheitssystemen geprüft wie neue Attune-Nachrichten. Ein Sicherheitstreffer aus der Vergangenheit kann heute eine allgemeine Hinweisbenachrichtigung auslösen. Importierte Belege werden gekennzeichnet und mit geringerer Deutungssicherheit gewertet. Jeder von euch kann privat ablehnen oder den importierten Verlauf später löschen.",
   "chat_importCompleteTitle": "Import abgeschlossen",
   "chat_importInProgressTitle": "Import läuft",
-  "chat_importSafetyPending": "Die Nachrichten sind importiert. Die Sicherheitsprüfungen müssen noch abgeschlossen werden.",
+  "chat_importSafetyPending": "Die Nachrichten sind importiert. Der Import ist erst abgeschlossen, wenn die Sicherheitsprüfungen fertig sind.",
   "chat_importCompleteBody": "Die importierten Nachrichten sind jetzt Teil dieses Beziehungs-Chats.",
   "chat_importProcessing": "Der Import wird sicher verarbeitet.",
   "chat_importRevoke": "Zustimmung widerrufen und importierte Daten entfernen",

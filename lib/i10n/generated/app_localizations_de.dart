@@ -6556,7 +6556,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chat_importInProgressTitle => 'Import läuft';
 
   @override
-  String get chat_importSafetyPending => 'Die Nachrichten sind importiert. Die Sicherheitsprüfungen müssen noch abgeschlossen werden.';
+  String get chat_importSafetyPending => 'Die Nachrichten sind importiert. Der Import ist erst abgeschlossen, wenn die Sicherheitsprüfungen fertig sind.';
 
   @override
   String get chat_importCompleteBody => 'Die importierten Nachrichten sind jetzt Teil dieses Beziehungs-Chats.';

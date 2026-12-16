@@ -6571,7 +6571,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chat_importDecisionTitle => 'Sua decisão';
 
   @override
-  String get chat_importDecisionBody => 'Nenhum conteúdo de mensagem é mostrado antes de você decidir. Recusar não compartilha nenhum motivo.';
+  String get chat_importDecisionBody => 'Nenhum conteúdo de mensagem é mostrado antes de você decidir. Se você recusar, nenhum motivo é compartilhado.';
 
   @override
   String get chat_importApprove => 'Aprovar importação';
@@ -7836,10 +7836,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get chat_seenReceiptsTitle => 'Mostrar quando vimos as coisas';
+  String get chat_seenReceiptsTitle => 'Mostrar quando vimos algo';
 
   @override
-  String get chat_seenReceiptsAsk1Line => 'As confirmações de leitura começam desativadas. Ativem juntos quando quiserem.';
+  String get chat_seenReceiptsAsk1Line => 'As confirmações de leitura começam desativadas. Vocês podem ativá-las juntos quando quiserem.';
 
   @override
   String get chat_seenReceiptsFailure => 'Não foi possível atualizar esta configuração. Tente de novo.';
@@ -7851,7 +7851,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chat_seenReceiptsMineOn => 'Será ativado quando vocês dois tiverem ativado.';
 
   @override
-  String get chat_seenReceiptsOff => 'Desativado. As marcas de leitura e de story visto ficam ocultas para vocês dois. Ativem juntos quando quiserem.';
+  String get chat_seenReceiptsOff => 'Desativado. As marcas de leitura e de story visto ficam ocultas para vocês dois. Vocês podem ativá-las juntos quando quiserem.';
 
   @override
   String get chat_archivedReason => 'Esta conversa foi arquivada e não está mais disponível.';

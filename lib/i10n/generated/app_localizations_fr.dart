@@ -6556,7 +6556,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chat_importInProgressTitle => 'Importation en cours';
 
   @override
-  String get chat_importSafetyPending => 'Les messages sont importés. Les vérifications de sécurité doivent se terminer avant la fin.';
+  String get chat_importSafetyPending => 'Les messages sont importés. Les vérifications de sécurité doivent se terminer avant que l\'importation soit finalisée.';
 
   @override
   String get chat_importCompleteBody => 'Les messages importés font maintenant partie de cette discussion de couple.';
@@ -6571,7 +6571,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chat_importDecisionTitle => 'Ta décision';
 
   @override
-  String get chat_importDecisionBody => 'Aucun contenu de message n\'est affiché avant que tu décides. Refuser ne partage aucune raison.';
+  String get chat_importDecisionBody => 'Aucun contenu de message n\'est affiché avant que tu décides. Si tu refuses, aucune raison n\'est partagée.';
 
   @override
   String get chat_importApprove => 'Approuver l\'importation';
@@ -7836,7 +7836,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get chat_seenReceiptsTitle => 'Afficher quand nous avons vu les choses';
+  String get chat_seenReceiptsTitle => 'Montrer quand on a vu quelque chose';
 
   @override
   String get chat_seenReceiptsAsk1Line => 'Les accusés de lecture sont désactivés au départ. Activez-les ensemble quand vous voulez.';

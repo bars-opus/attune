@@ -6571,7 +6571,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get chat_importDecisionTitle => 'La tua decisione';
 
   @override
-  String get chat_importDecisionBody => 'Nessun contenuto dei messaggi viene mostrato prima che tu decida. Rifiutare non comporta di dare alcun motivo.';
+  String get chat_importDecisionBody => 'Nessun contenuto dei messaggi viene mostrato prima che tu decida. Se rifiuti, non viene condiviso alcun motivo.';
 
   @override
   String get chat_importApprove => 'Approva l\'importazione';

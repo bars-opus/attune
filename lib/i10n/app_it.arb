@@ -2003,7 +2003,7 @@
   "chat_importProcessing": "L'importazione è in elaborazione in modo sicuro.",
   "chat_importRevoke": "Revoca il consenso e rimuovi i dati importati",
   "chat_importDecisionTitle": "La tua decisione",
-  "chat_importDecisionBody": "Nessun contenuto dei messaggi viene mostrato prima che tu decida. Rifiutare non comporta di dare alcun motivo.",
+  "chat_importDecisionBody": "Nessun contenuto dei messaggi viene mostrato prima che tu decida. Se rifiuti, non viene condiviso alcun motivo.",
   "chat_importApprove": "Approva l'importazione",
   "chat_importDecline": "Rifiuta",
   "chat_delete": "Elimina",
