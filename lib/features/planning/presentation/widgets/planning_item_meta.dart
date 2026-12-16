@@ -4,6 +4,7 @@
 // order: due (with ↻ when repeating), a notes glyph, sub-steps done/total,
 // who ticked it and when, the Ask (answer it, or who was asked, or a
 // hand-back), and hearts (never a number).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/relative_time.dart';
@@ -167,23 +168,25 @@ class PlanningItemMeta extends StatelessWidget {
     return item.askedBy == meId ? _Ask.returned : null;
   }
 
-  String _first(String? id) {
-    if (id == meId) return 'You';
+  String _first(AppLocalizations l, String? id) {
+    if (id == meId) return l.todos_assigneeYou;
     final m = members.where((m) => m.id == id).firstOrNull;
-    return planningFirstName(m?.displayName) ?? 'Your partner';
+    return planningFirstName(m?.displayName) ?? l.todos_assigneePartner;
   }
 
   /// "Your turn" / "Kofi's turn".
-  String _turnOf(String? id) => id == meId ? 'Your turn' : "${_first(id)}'s turn";
+  String _turnOf(AppLocalizations l, String? id) =>
+      id == meId ? l.todos_yourTurn : l.todos_partnerTurn(_first(l, id));
 
   String? get _partnerId => members.where((m) => m.id != meId).firstOrNull?.id;
 
   Future<void> _handBack(BuildContext context) async {
+    final l = AppLocalizations.of(context)!;
     final note = await askPlanningText(
       context,
-      title: 'Hand it back',
-      label: 'A note (optional)',
-      hint: 'Busy this week',
+      title: l.planning_metaHandBackTitle,
+      label: l.planning_metaHandBackLabel,
+      hint: l.planning_metaHandBackHint,
       maxLength: 120,
       allowEmpty: true,
     );
@@ -193,6 +196,7 @@ class PlanningItemMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final small = theme.textTheme.bodySmall;
     final muted = small?.copyWith(color: theme.colorScheme.onSurfaceVariant);
@@ -204,13 +208,13 @@ class PlanningItemMeta extends StatelessWidget {
     final parts = <Widget>[
       if (showDue && item.dueDate != null)
         Text(
-          'Due ${formatPlanningRange(item.dueDate, null)}',
+          l.planning_metaDue(formatPlanningRange(context, item.dueDate, null)),
           style: small?.copyWith(color: theme.colorScheme.primary),
         ),
       if (d.repeat != null && showTurns && d.takeTurns && item.assignedTo != null)
         Semantics(
           container: true,
-          label: 'Repeats, taking turns, ${_turnOf(item.assignedTo)}',
+          label: l.planning_metaRepeatsTurnsSemantics(_turnOf(l, item.assignedTo)),
           excludeSemantics: true,
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -218,26 +222,26 @@ class PlanningItemMeta extends StatelessWidget {
               Icon(Icons.swap_horiz_rounded, size: glyph, color: theme.colorScheme.primary),
               const SizedBox(width: 2),
               Flexible(
-                child: Text(_turnOf(item.assignedTo), style: small?.copyWith(color: theme.colorScheme.primary)),
+                child: Text(_turnOf(l, item.assignedTo), style: small?.copyWith(color: theme.colorScheme.primary)),
               ),
             ],
           ),
         )
       else if (d.repeat != null)
         Semantics(
-          label: 'Repeats',
+          label: l.planning_metaRepeats,
           child: Icon(Icons.repeat_rounded, size: glyph, color: theme.colorScheme.primary),
         ),
       if (d.notes?.isNotEmpty ?? false)
         Semantics(
-          label: 'Has notes',
+          label: l.planning_metaHasNotes,
           child: Icon(Icons.notes_rounded, size: glyph, color: theme.colorScheme.onSurfaceVariant),
         ),
       // Contacts phase 3: who to call, by name (never a number).
       if (d.contact case final contact?)
         Semantics(
           container: true,
-          label: 'Contact: ${contact.name}',
+          label: l.planning_metaContactSemantics(contact.name),
           excludeSemantics: true,
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -251,7 +255,7 @@ class PlanningItemMeta extends StatelessWidget {
       if (d.subitems.isNotEmpty)
         Semantics(
           container: true,
-          label: '$done of ${d.subitems.length} steps done',
+          label: l.planning_metaStepsDoneSemantics(done, d.subitems.length),
           excludeSemantics: true,
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -265,7 +269,7 @@ class PlanningItemMeta extends StatelessWidget {
       if (item.isChecked && item.checkedBy != null)
         Text(
           MyDateFormat.join([
-            '${_first(item.checkedBy)} ticked this',
+            l.planning_metaTickedThis(_first(l, item.checkedBy)),
             if (item.checkedAt != null) formatTimeAgo(item.checkedAt!),
           ]),
           style: muted,
@@ -276,26 +280,26 @@ class PlanningItemMeta extends StatelessWidget {
           children: [
             Icon(Icons.favorite_rounded, size: glyph, color: theme.colorScheme.error),
             const SizedBox(width: 4),
-            Text('${_first(partner)} sent a heart', style: muted),
+            Text(l.planning_metaSentHeart(_first(l, partner)), style: muted),
           ],
         ),
-      if (ask == _Ask.asked) Text('Asked ${_first(item.assignedTo)}', style: muted),
+      if (ask == _Ask.asked) Text(l.planning_metaAsked(_first(l, item.assignedTo)), style: muted),
       if (ask == _Ask.returned)
         Text(
           item.askNote == null
-              ? '${_first(partner)} handed this back'
-              : '${_first(partner)} handed this back: ${item.askNote}',
+              ? l.planning_metaHandedBack(_first(l, partner))
+              : l.planning_metaHandedBackNote(_first(l, partner), item.askNote!),
           style: muted,
         ),
       if (ask == _Ask.toMe) ...[
-        Text('${_first(item.askedBy)} asked you', style: small),
+        Text(l.planning_metaAskedYou(_first(l, item.askedBy)), style: small),
         TextButton(
           onPressed: onAnswer == null ? null : () => onAnswer!(true, null),
-          child: const Text('Accept'),
+          child: Text(l.commonAccept),
         ),
         TextButton(
           onPressed: onAnswer == null ? null : () => _handBack(context),
-          child: const Text('Hand back'),
+          child: Text(l.planning_metaHandBack),
         ),
       ],
     ];
@@ -315,7 +319,7 @@ class PlanningCheerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: sent ? 'Heart sent' : 'Send a heart',
+    tooltip: sent ? AppLocalizations.of(context)!.planning_metaHeartSent : AppLocalizations.of(context)!.planning_metaSendHeart,
     isSelected: sent,
     icon: const Icon(Icons.favorite_border_rounded),
     selectedIcon: Icon(Icons.favorite_rounded, color: Theme.of(context).colorScheme.error),

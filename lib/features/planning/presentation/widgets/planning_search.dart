@@ -3,6 +3,7 @@
 // words, on the server (search_planning_entries, both partners only), so
 // it needs a connection. Secret things (a gift claimed, a private idea)
 // are never searched. Shares the notes search (core/notes/note_search.dart).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/notes/note_search.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class PlanningSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NoteSearchField(
-    hintText: 'Search your plans',
+    hintText: AppLocalizations.of(context)!.planning_searchHint,
     controller: controller,
     onChanged: onChanged,
     onSubmitted: onSubmitted,
@@ -41,9 +42,9 @@ class PlanningSearchPrompt extends StatelessWidget {
   const PlanningSearchPrompt({super.key});
 
   @override
-  Widget build(BuildContext context) => const NoteSearchPrompt(
-    title: 'Search your couples journal',
-    subtitle: 'Find words in your plans: titles, notes and list items. It needs a connection.',
+  Widget build(BuildContext context) => NoteSearchPrompt(
+    title: AppLocalizations.of(context)!.planning_searchPromptTitle,
+    subtitle: AppLocalizations.of(context)!.planning_searchPromptSubtitle,
   );
 }
 
@@ -69,7 +70,7 @@ class PlanningSearchResults extends ConsumerWidget {
     return NoteSearchResults<PlanningSearchHit>(
       query: query,
       runNow: runNow,
-      failedSubtitle: 'Your plans are still here when you clear the search.',
+      failedSubtitle: AppLocalizations.of(context)!.planning_searchFailedSubtitle,
       fetch: (q, after) async {
         final page = await ref.read(planningRepositoryProvider).searchEntries(relationshipId, q, after: after);
         return (hits: page.results, hasMore: page.hasMore);

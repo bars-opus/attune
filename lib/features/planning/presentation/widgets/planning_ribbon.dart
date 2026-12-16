@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart' show ColorSchemeExtension;
 import 'package:gap/gap.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -20,11 +21,12 @@ import 'planning_quill.dart';
 /// Home formats the text the cursor is in; Insert adds a block where the
 /// cursor is.
 class PlanningRibbon extends StatefulWidget {
-  const PlanningRibbon({super.key, required this.onInsert, this.tools = planningBlockTools});
+  const PlanningRibbon({super.key, required this.onInsert, this.tools});
   final ValueChanged<PlanningBlockType> onInsert;
 
   /// What Insert offers (Planning: every block; the journal: text and photo).
-  final List<(PlanningBlockType, IconData, String)> tools;
+  /// Null: every Planning block.
+  final List<(PlanningBlockType, IconData, String)>? tools;
 
   /// Highlight and text-colour tokens (spec §6.1): the only colours applied.
   static const tokens = ['yellow', 'green', 'blue', 'pink', 'purple'];
@@ -43,7 +45,15 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
   Future<void> _pickToken(QuillController controller, {required bool background}) async {
     final brightness = Theme.of(context).brightness;
     final scheme = Theme.of(context).colorScheme;
-    final kind = background ? 'Highlight' : 'Text';
+    final l = AppLocalizations.of(context)!;
+    String colourName(String t) => switch (t) {
+      'yellow' => l.planning_ribbonColorYellow,
+      'green' => l.planning_ribbonColorGreen,
+      'blue' => l.planning_ribbonColorBlue,
+      'pink' => l.planning_ribbonColorPink,
+      'purple' => l.planning_ribbonColorPurple,
+      _ => t,
+    };
     Widget swatch(BuildContext c, {required String tooltip, required String value, required Widget circle}) =>
         Tooltip(
           message: tooltip,
@@ -65,7 +75,7 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
             child: Wrap(spacing: Spacing.sm, runSpacing: Spacing.sm, children: [
               // No colour: clears it, as a swatch rather than a text button.
               swatch(c,
-                  tooltip: background ? 'No highlight' : 'Default text colour',
+                  tooltip: background ? l.planning_ribbonHighlightNone : l.planning_ribbonTextColourDefault,
                   value: '',
                   circle: CircleAvatar(
                     radius: 16,
@@ -75,7 +85,9 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
                   )),
               for (final t in PlanningRibbon.tokens)
                 swatch(c,
-                    tooltip: '$kind $t',
+                    tooltip: background
+                        ? l.planning_ribbonHighlightToken(colourName(t))
+                        : l.planning_ribbonTextToken(colourName(t)),
                     value: t,
                     circle: CircleAvatar(
                       radius: 16,
@@ -126,37 +138,39 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
 
   Future<void> _pickHeading(QuillController controller) {
     final text = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context)!;
     return _pickOption(controller,
-        title: 'Paragraph style',
+        title: l.planning_ribbonParagraphStyle,
         current: controller.getSelectionStyle().attributes[Attribute.header.key]?.value,
         // A heading clears the text sizes in its line (they'd only shrink it).
         apply: (picked) => planningApplyHeading(controller, picked),
         options: [
-          ('Normal text', Attribute.clone(Attribute.header, null), text.bodyLarge),
-          ('Heading 1', Attribute.h1, text.headlineSmall),
-          ('Heading 2', Attribute.h2, text.titleLarge),
-          ('Heading 3', Attribute.h3, text.titleMedium),
+          (l.planning_ribbonNormalText, Attribute.clone(Attribute.header, null), text.bodyLarge),
+          (l.planning_ribbonHeadingLevel(1), Attribute.h1, text.headlineSmall),
+          (l.planning_ribbonHeadingLevel(2), Attribute.h2, text.titleLarge),
+          (l.planning_ribbonHeadingLevel(3), Attribute.h3, text.titleMedium),
         ]);
   }
 
   Future<void> _pickSize(QuillController controller) async {
+    final l = AppLocalizations.of(context)!;
     // A heading has its own size; sizes are for normal text.
     if (!planningSizeAllowed(controller)) {
-      context.showInfoSnackbar('Headings have their own size. Choose Normal text in Heading to size it.');
+      context.showInfoSnackbar(l.planning_ribbonHeadingsOwnSize);
       return;
     }
     final body = Theme.of(context).textTheme.bodyLarge;
     TextStyle? at(String size) => body?.copyWith(fontSize: planningTextSizes[size]);
     return _pickOption(controller,
-        title: 'Text size',
+        title: l.planning_ribbonTextSize,
         current: controller.getSelectionStyle().attributes[Attribute.size.key]?.value,
         options: [
           // Named sizes the server accepts; Normal clears the size. Each
           // previews the size a note really uses.
-          ('Small', const SizeAttribute('small'), at('small')),
-          ('Normal', Attribute.clone(Attribute.size, null), at('normal')),
-          ('Large', const SizeAttribute('large'), at('large')),
-          ('Huge', const SizeAttribute('huge'), at('huge')),
+          (l.planning_ribbonSizeSmall, const SizeAttribute('small'), at('small')),
+          (l.planning_ribbonSizeNormal, Attribute.clone(Attribute.size, null), at('normal')),
+          (l.planning_ribbonSizeLarge, const SizeAttribute('large'), at('large')),
+          (l.planning_ribbonSizeHuge, const SizeAttribute('huge'), at('huge')),
         ]);
   }
 
@@ -166,7 +180,7 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
         padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
         child: Align(
           alignment: Alignment.centerLeft,
-          child: Text('Tap into text to format it', style: TextStyle(color: Theme.of(context).colorScheme.outline)),
+          child: Text(AppLocalizations.of(context)!.planning_ribbonTapIntoText, style: TextStyle(color: Theme.of(context).colorScheme.outline)),
         ),
       );
     }
@@ -199,19 +213,19 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
           showRedo: false,
           customButtons: [
             QuillToolbarCustomButtonOptions(
-              icon: const Tooltip(message: 'Heading', child: Icon(Icons.title_rounded)),
+              icon: Tooltip(message: AppLocalizations.of(context)!.planning_ribbonHeading, child: Icon(Icons.title_rounded)),
               onPressed: () => _pickHeading(active.controller),
             ),
             QuillToolbarCustomButtonOptions(
-              icon: const Tooltip(message: 'Text size', child: Icon(Icons.format_size_rounded)),
+              icon: Tooltip(message: AppLocalizations.of(context)!.planning_ribbonTextSize, child: Icon(Icons.format_size_rounded)),
               onPressed: () => _pickSize(active.controller),
             ),
             QuillToolbarCustomButtonOptions(
-              icon: const Tooltip(message: 'Highlight', child: Icon(Icons.format_color_fill_rounded)),
+              icon: Tooltip(message: AppLocalizations.of(context)!.planning_ribbonHighlight, child: Icon(Icons.format_color_fill_rounded)),
               onPressed: () => _pickToken(active.controller, background: true),
             ),
             QuillToolbarCustomButtonOptions(
-              icon: const Tooltip(message: 'Text colour', child: Icon(Icons.format_color_text_rounded)),
+              icon: Tooltip(message: AppLocalizations.of(context)!.planning_ribbonTextColour, child: Icon(Icons.format_color_text_rounded)),
               onPressed: () => _pickToken(active.controller, background: false),
             ),
           ],
@@ -228,7 +242,7 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: Spacing.sm),
       child: Row(children: [
-        for (final (type, icon, label) in widget.tools)
+        for (final (type, icon, label) in widget.tools ?? planningBlockTools(AppLocalizations.of(context)!))
           InkWell(
             borderRadius: BorderRadiusTokens.smAll,
             onTap: () => widget.onInsert(type),
@@ -281,7 +295,7 @@ class _PlanningRibbonState extends State<PlanningRibbon> {
             Expanded(child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: paused(Row(mainAxisSize: MainAxisSize.min, children: [
-            for (final (insert, label) in [(false, 'Home'), (true, 'Insert')])
+            for (final (insert, label) in [(false, AppLocalizations.of(context)!.planning_ribbonHome), (true, AppLocalizations.of(context)!.planning_ribbonInsert)])
               Padding(
                 padding: const EdgeInsets.only(left: Spacing.sm),
                 child: Semantics(

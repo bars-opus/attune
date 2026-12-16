@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 import 'package:gap/gap.dart';
 
@@ -52,6 +53,7 @@ class _DualClockBlockViewState extends ConsumerState<DualClockBlockView> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final now = DateTime.now();
     final partner = ref.watch(partnerDistanceProvider(widget.args.relationshipId)).valueOrNull;
@@ -60,16 +62,16 @@ class _DualClockBlockViewState extends ConsumerState<DualClockBlockView> {
     final theirs = offset == null ? null : now.toUtc().add(Duration(minutes: offset));
     final local = DateTime(now.year, now.month, now.day, now.hour, now.minute);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(widget.block.title ?? 'Dual clock', style: theme.textTheme.titleMedium),
+      Text(widget.block.title ?? l.planning_toolTrayDualClock, style: theme.textTheme.titleMedium),
       const Gap(Spacing.sm),
       if (theirs == null)
-        Text("Your partner's time shows here when they share their location.",
+        Text(l.planning_dualClockWaiting,
             style: TextStyle(color: theme.colorScheme.outline))
       else
         Row(children: [
-          _clock(context, 'You', local),
-          _clock(context, partner?.partnerCity ?? 'Them', DateTime(theirs.year, theirs.month, theirs.day, theirs.hour, theirs.minute),
-              where: partner?.partnerCity == null ? null : 'Them'),
+          _clock(context, l.planning_dualClockYou, local),
+          _clock(context, partner?.partnerCity ?? l.planning_dualClockThem, DateTime(theirs.year, theirs.month, theirs.day, theirs.hour, theirs.minute),
+              where: partner?.partnerCity == null ? null : l.planning_dualClockThem),
         ]),
     ]);
   }

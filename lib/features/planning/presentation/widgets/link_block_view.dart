@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/services/app_content_visibility.dart';
 import 'package:gap/gap.dart';
@@ -19,10 +20,13 @@ import 'package:attune/core/ui/text/large_text.dart';
 /// block's own "Add link" button and by Edit link in its ⋮ menu.
 Future<void> editPlanningLink(BuildContext context, WidgetRef ref, PlanningEntryArgs args, PlanningBlock block) async {
   final raw = await askPlanningText(context,
-      title: block.linkUrl == null ? 'Add link' : 'Edit link', label: 'Web address', initial: block.linkUrl ?? '',
+      title: block.linkUrl == null
+          ? AppLocalizations.of(context)!.planning_linkAdd
+          : AppLocalizations.of(context)!.planning_entScrBlockEditLink,
+      label: AppLocalizations.of(context)!.planning_entScrAddLinkLabel, initial: block.linkUrl ?? '',
       maxLength: 2048,
       keyboardType: TextInputType.url,
-      validator: planningUrlError);
+      validator: planningUrlValidator(context));
   if (raw == null || !context.mounted) return;
   final url = normalizePlanningUrl(raw);
   if (url == null) {
@@ -59,12 +63,12 @@ class LinkBlockView extends ConsumerWidget {
     if (block.linkUrl == null) {
       // A template's link: just its label until the couple adds the address.
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(block.linkLabel ?? 'Link', style: theme.textTheme.titleMedium),
+        Text(block.linkLabel ?? AppLocalizations.of(context)!.planning_toolTrayLink, style: theme.textTheme.titleMedium),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Flexible(
             flex: isTextScaledUp(context) ? 1 : 0,
             child: TextButton.icon(
-              icon: const Icon(Icons.add_link_rounded), label: const Text('Add link'), onPressed: () => _edit(context, ref)),
+              icon: const Icon(Icons.add_link_rounded), label: Text(AppLocalizations.of(context)!.planning_linkAdd), onPressed: () => _edit(context, ref)),
           ),
           if (menu != null) menu!,
         ]),
@@ -73,7 +77,7 @@ class LinkBlockView extends ConsumerWidget {
           const Padding(
             key: ValueKey('planning-idea-link-note'),
             padding: EdgeInsets.only(top: Spacing.sm),
-            child: PlanningInfoNote(text: planningIdeaLinkNote),
+            child: PlanningInfoNote.ideaLink(),
           ),
       ]);
     }
@@ -219,7 +223,7 @@ class _YouTubeLinkState extends ConsumerState<_YouTubeLink> {
               ? ref.watch(planningYouTubePlayerProvider)(widget.videoId)
               : Semantics(
                   button: true,
-                  label: 'Play video',
+                  label: AppLocalizations.of(context)!.planning_linkPlayVideo,
                   excludeSemantics: true,
                   child: InkWell(
                     onTap: () => setState(() => _playing = true),
@@ -270,7 +274,7 @@ class _YouTubeLinkState extends ConsumerState<_YouTubeLink> {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.open_in_new_rounded, size: 16, color: scheme.primary),
               const Gap(Spacing.xs),
-              Flexible(child: Text('Open in YouTube', style: theme.textTheme.labelLarge?.copyWith(color: scheme.primary))),
+              Flexible(child: Text(AppLocalizations.of(context)!.planning_linkOpenYoutube, style: theme.textTheme.labelLarge?.copyWith(color: scheme.primary))),
             ]),
           ),
         ),

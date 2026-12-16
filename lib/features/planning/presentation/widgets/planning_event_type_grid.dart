@@ -4,6 +4,7 @@
 // plan sheet's "What are you celebrating?" and the event cover's "Change".
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/feedback/haptics.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -71,7 +72,7 @@ class _Tile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: type.label,
+      label: type.label(AppLocalizations.of(context)!),
       excludeSemantics: true,
       child: Material(
         key: ValueKey('event-type-${type.key}'),
@@ -132,7 +133,7 @@ class _Tile extends StatelessWidget {
                 ),
                 const SizedBox(height: Spacing.xs),
                 Text(
-                  type.label,
+                  type.label(AppLocalizations.of(context)!),
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

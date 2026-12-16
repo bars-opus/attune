@@ -6,6 +6,7 @@
 // day itself), then rests. Reduce motion: still.
 import 'dart:math' as math;
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -166,8 +167,8 @@ class _DateNightHeroState extends ConsumerState<DateNightHero>
     final entry = widget.detail.entry;
     final title = await askPlanningText(
       context,
-      title: 'Rename',
-      label: 'Title',
+      title: AppLocalizations.of(context)!.planning_coverRename,
+      label: AppLocalizations.of(context)!.planning_coverRenameLabel,
       initial: entry.title,
       maxLength: 120,
     );
@@ -232,7 +233,7 @@ class _DateNightHeroState extends ConsumerState<DateNightHero>
               child: Semantics(
                 button: true,
                 header: true,
-                hint: 'Rename',
+                hint: AppLocalizations.of(context)!.planning_coverRename,
                 child: GestureDetector(
                   key: const ValueKey('date-hero-title'),
                   behavior: HitTestBehavior.opaque,

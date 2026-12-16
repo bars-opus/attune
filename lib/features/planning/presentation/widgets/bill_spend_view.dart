@@ -3,6 +3,7 @@ import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/schimmer_skeleton.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -45,6 +46,7 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final today = ref.watch(planningTodayProvider);
@@ -68,23 +70,23 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
     final splitOn = widget.detail.entry.split != null;
     final planCurrency = widget.detail.entry.currency;
     String who(String id) =>
-        id == me ? 'You' : planningMemberName(widget.detail.members, id);
+        id == me ? loc.planning_billSpendYou : planningMemberName(context, widget.detail.members, id);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SegmentedButton<PlanningSpendPeriod>(
           key: const ValueKey('bill-spend-period'),
-          segments: const [
+          segments: [
             ButtonSegment(
               value: PlanningSpendPeriod.month,
-              label: Text('Month'),
+              label: Text(loc.planning_billSpendMonth),
             ),
             ButtonSegment(
               value: PlanningSpendPeriod.quarter,
-              label: Text('Quarter'),
+              label: Text(loc.planning_billSpendQuarter),
             ),
-            ButtonSegment(value: PlanningSpendPeriod.year, label: Text('Year')),
+            ButtonSegment(value: PlanningSpendPeriod.year, label: Text(loc.planning_billSpendYear)),
           ],
           selected: {_period},
           showSelectedIcon: false,
@@ -99,7 +101,7 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
           children: [
             IconButton(
               key: const ValueKey('bill-spend-previous'),
-              tooltip: 'Previous',
+              tooltip: loc.planning_billSpendPrevious,
               icon: const Icon(Icons.chevron_left_rounded),
               onPressed:
                   () => setState(
@@ -115,7 +117,7 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
             ),
             IconButton(
               key: const ValueKey('bill-spend-next'),
-              tooltip: 'Next',
+              tooltip: loc.planning_billSpendNext,
               icon: const Icon(Icons.chevron_right_rounded),
               // No periods still to come.
               onPressed:
@@ -138,7 +140,7 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
             children: [
               Expanded(
                 child: Text(
-                  "Couldn't load what was spent.",
+                  loc.planning_billSpendLoadError,
                   style: TextStyle(color: scheme.outline),
                 ),
               ),
@@ -147,15 +149,15 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
                     () => ref.invalidate(
                       planningBillSpendProvider(_key(day, stamp)),
                     ),
-                child: const Text('Try again'),
+                child: Text(loc.errorRetry),
               ),
             ],
           ),
           // The app's skeleton while it loads (owner 2026-12-07).
-          _ => const Padding(
-            padding: EdgeInsets.symmetric(vertical: Spacing.md),
+          _ => Padding(
+            padding: const EdgeInsets.symmetric(vertical: Spacing.md),
             child: SchimmerSkeletonLines(
-              semanticsLabel: 'Loading what was spent',
+              semanticsLabel: loc.planning_billSpendLoading,
             ),
           ),
         },
@@ -170,13 +172,14 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
     required String planCurrency,
     required String Function(String id)? who,
   }) {
+    final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     if (spend.lines.isEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
         child: Text(
-          'Nothing paid in this period.',
+          loc.planning_billSpendEmpty,
           style: TextStyle(color: scheme.outline),
         ),
       );
@@ -187,11 +190,12 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
         before == null
             ? null
             : planningSpendChangeLabel(
+              loc,
               first.value,
               before.totals(planCurrency: planCurrency)[first.key] ?? 0,
               _period,
             );
-    final chart = planningSpendChartFrom(spend.chartLines, currency: first.key);
+    final chart = planningSpendChartFrom(loc, spend.chartLines, currency: first.key);
     final amountStyle = theme.textTheme.titleSmall?.copyWith(
       fontFeatures: const [FontFeature.tabularFigures()],
     );
@@ -200,7 +204,7 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
       children: [
         // The total, per currency (the plan's first), with its change.
         InfoRowWidget(
-          title: 'Total',
+          title: loc.planning_billSpendTotal,
           subtitle: overall ?? '',
           icon: Icons.receipt_long_outlined,
           iconColor: scheme.primary,
@@ -244,6 +248,7 @@ class _BillSpendViewState extends ConsumerState<BillSpendView> {
                         if (before != null)
                           for (final c in [
                             planningSpendChangeLabel(
+              loc,
                               l.minor,
                               before.minorFor(l.itemId, l.currency),
                               _period,

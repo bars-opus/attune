@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/app/theme/app_theme.dart';
@@ -149,19 +150,19 @@ class _PlanningEntryScreenState extends ConsumerState<PlanningEntryScreen> {
       await ref
           .read(planningEntryProvider((relationshipId: widget.relationshipId, entryId: widget.entryId)).notifier)
           .snoozeReminder(itemId, until);
-      if (mounted) context.showInfoSnackbar("We'll remind you again.");
+      if (mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_entScrRemindAgain);
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     }
   }
 
-  /// The partner's first name in this plan, or "your partner".
-  String _partner({bool capital = false}) {
+  /// The partner's first name in this plan, or null when it isn't known
+  /// (the text then says "your partner").
+  String? _partnerName() {
     final args = (relationshipId: widget.relationshipId, entryId: widget.entryId);
     final d = ref.read(planningEntryProvider(args)).valueOrNull;
     final me = ref.read(planningCurrentUserIdProvider);
-    final name = planningFirstName(d?.members.where((m) => m.id != me).firstOrNull?.displayName);
-    return name ?? (capital ? 'Your partner' : 'your partner');
+    return planningFirstName(d?.members.where((m) => m.id != me).firstOrNull?.displayName);
   }
 
   bool _askingConflict = false;
@@ -193,16 +194,22 @@ class _PlanningEntryScreenState extends ConsumerState<PlanningEntryScreen> {
       final args = (relationshipId: widget.relationshipId, entryId: widget.entryId);
       if (!ref.read(planningEntryProvider(args)).hasValue) return;
       ref.read(planningOfflineRemovedProvider.notifier).state = 0;
-      context.showInfoSnackbar('Something you changed offline was removed by ${_partner()}.');
+      final l = AppLocalizations.of(context)!;
+      final name = _partnerName();
+      context.showInfoSnackbar(
+        name == null ? l.planning_entScrOfflineRemovedNoName : l.planning_entScrOfflineRemoved(name),
+      );
     });
   }
 
   Future<void> _askConflict(PlanningItemConflict c) async {
     if (!mounted || _askingConflict) return;
     _askingConflict = true;
+    final l = AppLocalizations.of(context)!;
+    final name = _partnerName();
     final choice = await showConflictSheet(
       context,
-      title: '${_partner(capital: true)} changed this too',
+      title: name == null ? l.planning_entScrConflictTitleNoName : l.planning_entScrConflictTitle(name),
       theirs: c.theirs.text,
       mine: c.mine.text,
       offerCopy: false,
@@ -346,12 +353,12 @@ class _EntryBody extends ConsumerWidget {
       ref.watch(planningHomeProvider(relationshipId).select((home) =>
           home.valueOrNull?.where((c) => c.id == entry.categoryId).firstOrNull?.templateKey));
 
-  /// The partner's first name for the activity row ("your partner" when
-  /// unknown, blank or a phone number).
-  String _partnerFirst(WidgetRef ref, PlanningEntryDetail d) {
+  /// The partner's first name for the activity row (null when unknown,
+  /// blank or a phone number: the text then says "your partner").
+  String? _partnerFirst(WidgetRef ref, PlanningEntryDetail d) {
     final me = ref.read(planningCurrentUserIdProvider);
     final partner = d.members.where((m) => m.id != me).firstOrNull;
-    return planningFirstName(partner?.displayName) ?? 'your partner';
+    return planningFirstName(partner?.displayName);
   }
 
   Future<void> _guard(BuildContext context, Future<void> Function() f) async {
@@ -387,7 +394,7 @@ class _EntryBody extends ConsumerWidget {
           await ctl.putAway();
           if (!context.mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Put away. It's in Done & archived.")),
+            SnackBar(content: Text(AppLocalizations.of(context)!.planning_entScrPutAwaySnack)),
           );
           await Navigator.of(context).maybePop();
         });
@@ -436,9 +443,10 @@ class _EntryBody extends ConsumerWidget {
     refresh();
     if (context.mounted) await Navigator.of(context).maybePop();
     if (!host.mounted) return;
+    final hl = AppLocalizations.of(host)!;
     host.showInfoSnackbar(
-      'Deleted ${d.entry.title}',
-      actionLabel: 'Undo',
+      hl.planning_entScrDeleted(d.entry.title),
+      actionLabel: hl.planning_entScrUndo,
       onAction: () async {
         try {
           await repo.restoreEntry(d.entry.id);
@@ -487,9 +495,10 @@ class _EntryBody extends ConsumerWidget {
     if (!context.mounted) return;
     await _guard(context, () => ctl.deleteBlock(b.id));
     if (!context.mounted) return;
+    final l = AppLocalizations.of(context)!;
     context.showInfoSnackbar(
-      'Block removed',
-      actionLabel: 'Undo',
+      l.planning_entScrBlockRemoved,
+      actionLabel: l.planning_entScrUndo,
       onAction: () => _guard(context, () => ctl.restoreBlock(b.id, index: index)),
     );
   }
@@ -500,16 +509,17 @@ class _EntryBody extends ConsumerWidget {
   /// the end. Link and Place ask for their content first.
   Future<void> _addBlock(BuildContext context, WidgetRef ref, PlanningBlockType type) async {
     final ctl = ref.read(planningEntryProvider(_args).notifier);
+    final l = AppLocalizations.of(context)!;
     Map<String, dynamic>? payload;
     if (type == PlanningBlockType.link) {
       final raw = await askPlanningText(
         context,
-        title: 'Add a link',
-        label: 'Web address',
-        hint: 'airbnb.com/rooms/…',
+        title: l.planning_entScrAddLinkTitle,
+        label: l.planning_entScrAddLinkLabel,
+        hint: l.planning_entScrAddLinkHint,
         maxLength: 2048,
         keyboardType: TextInputType.url,
-        validator: planningUrlError,
+        validator: planningUrlValidator(context),
       );
       if (raw == null || !context.mounted) return;
       final url = normalizePlanningUrl(raw);
@@ -523,15 +533,15 @@ class _EntryBody extends ConsumerWidget {
       // Round 6: "What are you choosing?" — names (Baby) or ideas.
       final kind = await pickPlanningLink(
         context,
-        title: 'What are you choosing?',
+        title: l.planning_entScrChoosingTitle,
         current: null,
-        options: const [
-          PlanningLinkOption(id: 'names', title: 'Names', subtitle: 'Hearts stay private until you both love one', icon: Icons.child_care_rounded),
-          PlanningLinkOption(id: 'ideas', title: 'Ideas', subtitle: 'Likes stay private until you both like one', icon: Icons.lightbulb_outline_rounded),
+        options: [
+          PlanningLinkOption(id: 'names', title: l.planning_entScrChoosingNames, subtitle: l.planning_entScrChoosingNamesHint, icon: Icons.child_care_rounded),
+          PlanningLinkOption(id: 'ideas', title: l.planning_entScrChoosingIdeas, subtitle: l.planning_entScrChoosingIdeasHint, icon: Icons.lightbulb_outline_rounded),
         ],
       );
       if (kind == null || !context.mounted) return;
-      payload = {'title': kind == 'names' ? 'Names we like' : 'Ideas', 'kind': kind};
+      payload = {'title': kind == 'names' ? l.planning_entScrPickListNames : l.planning_entScrPickListIdeas, 'kind': kind};
     }
     int? perWeek;
     if (type == PlanningBlockType.progress) {
@@ -598,31 +608,34 @@ class _EntryBody extends ConsumerWidget {
         context: context,
         showDragHandle: true,
         builder:
-            (c) => SafeArea(
+            (c) {
+              final l = AppLocalizations.of(c)!;
+              return SafeArea(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ListTile(
                     leading: const Icon(Icons.savings_outlined),
-                    title: const Text('Saving money'),
-                    subtitle: const Text('Add amounts toward a target'),
+                    title: Text(l.planning_entScrGoalMoney),
+                    subtitle: Text(l.planning_entScrGoalMoneyHint),
                     onTap: () => Navigator.pop(c, {'mode': 'numeric', 'unit': 'money'}),
                   ),
                   ListTile(
                     leading: const Icon(Icons.exposure_plus_1_rounded),
-                    title: const Text('Counting something'),
-                    subtitle: const Text('Workouts, books, nights cooked at home'),
+                    title: Text(l.planning_entScrGoalCount),
+                    subtitle: Text(l.planning_entScrGoalCountHint),
                     onTap: () => Navigator.pop(c, {'mode': 'numeric', 'unit': 'count'}),
                   ),
                   ListTile(
                     leading: const Icon(Icons.checklist_rounded),
-                    title: const Text('Following a checklist'),
-                    subtitle: const Text("Fills up as this plan's checklist is ticked"),
+                    title: Text(l.planning_entScrGoalChecklist),
+                    subtitle: Text(l.planning_entScrGoalChecklistHint),
                     onTap: () => Navigator.pop(c, {'mode': 'checklist'}),
                   ),
                 ],
               ),
-            ),
+            );
+            },
       );
 
   /// Blocks that put their options menu in their own heading row, so their
@@ -704,9 +717,11 @@ class _EntryBody extends ConsumerWidget {
     PlanningBlockType.wishlist => WishlistBlockView(args: _args, block: b, detail: d, menu: menu),
     PlanningBlockType.pickList => PickListBlockView(args: _args, block: b, detail: d, menu: menu),
     PlanningBlockType.contacts => ContactsBlockView(args: _args, block: b, menu: menu),
-    PlanningBlockType.unsupported => const Padding(
-      padding: EdgeInsets.symmetric(vertical: Spacing.sm),
-      child: Text('This block needs a newer version of Attune.'),
+    PlanningBlockType.unsupported => Builder(
+      builder: (context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
+        child: Text(AppLocalizations.of(context)!.planning_entScrNewerVersion),
+      ),
     ),
   };
 
@@ -718,6 +733,7 @@ class _EntryBody extends ConsumerWidget {
     // The page's context. Blocks' own contexts go away when a block is
     // deleted, so anything that runs after (the Undo snackbar) uses this.
     final page = context;
+    final l = AppLocalizations.of(context)!;
     final async = ref.watch(planningEntryProvider(_args));
     final entry = async.valueOrNull?.entry;
     final titleId = categoryId ?? entry?.categoryId;
@@ -798,13 +814,13 @@ class _EntryBody extends ConsumerWidget {
                 CircleIconButton(
                   key: const ValueKey('date-idea-search-open'),
                   icon: Icons.search_rounded,
-                  tooltip: 'Search ideas',
+                  tooltip: l.planning_entScrSearchIdeas,
                   onPressed: () => ref.read(planningIdeaSearchProvider(entryId).notifier).state = '',
                 ),
             if (async.valueOrNull case final d?)
               if (d.entry.isDateBank && ref.watch(planningWorkspaceR7OnProvider) case final bank)
               GlassMenuButton<_EntryMenu>(
-                tooltip: 'Plan options',
+                tooltip: l.planning_entScrPlanOptions,
                 circleIcon: Icons.more_vert, // vertical in app bars, on every platform
                 // PopupMenuButton did nothing with no rows; a template has none.
                 enabled: !d.entry.isTemplate,
@@ -815,27 +831,30 @@ class _EntryBody extends ConsumerWidget {
                       // (owner 2026-12-11); Attach > Plans in the chat
                       // takes one.
                       if (!d.entry.isTemplate && planSendOn)
-                        const GlassMenuItem(value: _EntryMenu.sendInChat, label: 'Send in chat'),
+                        GlassMenuItem(value: _EntryMenu.sendInChat, label: l.planning_entScrMenuSendInChat),
                       // Round 7: the Date nights ideas bank is never done,
                       // put away or repeated; it is the couple's list.
                       if (!d.entry.isTemplate && !bank && d.entry.status == 'active')
-                        const GlassMenuItem(value: _EntryMenu.done, label: 'Mark done'),
+                        GlassMenuItem(value: _EntryMenu.done, label: l.planning_entScrMenuDone),
                       if (!d.entry.isTemplate && !bank && d.entry.status != 'active')
-                        const GlassMenuItem(value: _EntryMenu.reopen, label: 'Reopen'),
+                        GlassMenuItem(value: _EntryMenu.reopen, label: l.planning_entScrMenuReopen),
                       // Spec 7 (B9 (c)): archived quietly, no notice to anyone.
                       if (!d.entry.isTemplate && !bank && d.entry.status != 'archived')
-                        const GlassMenuItem(value: _EntryMenu.putAway, label: 'Put away gently'),
+                        GlassMenuItem(value: _EntryMenu.putAway, label: l.planning_entScrMenuPutAway),
                       if (!d.entry.isTemplate && !bank)
-                        const GlassMenuItem(value: _EntryMenu.next, label: 'Start next one'),
+                        GlassMenuItem(value: _EntryMenu.next, label: l.planning_entScrMenuNext),
                       if (!d.entry.isTemplate && d.entry.split == null)
-                        const GlassMenuItem(value: _EntryMenu.splitOn, label: 'Split costs'),
+                        GlassMenuItem(value: _EntryMenu.splitOn, label: l.planning_entScrMenuSplitOn),
                       if (!d.entry.isTemplate && d.entry.split != null)
-                        const GlassMenuItem(value: _EntryMenu.splitOff, label: 'Stop splitting costs'),
+                        GlassMenuItem(value: _EntryMenu.splitOff, label: l.planning_entScrMenuSplitOff),
                       // Round 1: the partner's activity digest for this plan.
                       if (!d.entry.isTemplate && ref.watch(planningWorkspaceOnProvider))
                         GlassMenuItem(
                           value: _EntryMenu.activity,
-                          label: 'Tell me when ${_partnerFirst(ref, d)} changes this plan',
+                          label: switch (_partnerFirst(ref, d)) {
+                            final name? => l.planning_entScrMenuTellMe(name),
+                            null => l.planning_entScrMenuTellMeNoName,
+                          },
                           checked: !d.activityMuted,
                           dividerAbove: true,
                         ),
@@ -843,9 +862,9 @@ class _EntryBody extends ConsumerWidget {
                       // with Undo, as a long-pressed row does. Never the
                       // ideas bank (Round 7).
                       if (!d.entry.isTemplate && !bank)
-                        const GlassMenuItem(
+                        GlassMenuItem(
                           value: _EntryMenu.delete,
-                          label: 'Delete',
+                          label: l.planning_entScrMenuDelete,
                           destructive: true,
                           dividerAbove: true,
                         ),
@@ -859,7 +878,7 @@ class _EntryBody extends ConsumerWidget {
             Expanded(
               child: async.when(
                 skipLoadingOnReload: true,
-                loading: () => const NoteEntrySkeleton(label: 'Loading plan'),
+                loading: () => NoteEntrySkeleton(label: l.planning_entScrLoadingPlan),
                 error:
                     (e, _) => PlanningErrorState(error: e, onRetry: () => ref.invalidate(planningEntryProvider(_args))),
                 data: (d) {
@@ -976,7 +995,7 @@ class _EntryBody extends ConsumerWidget {
                                 planningCountdownMergedDateIds(d).contains(b.id))) {
                           return KeyedSubtree(key: ValueKey('block-${b.id}'), child: const SizedBox.shrink());
                         }
-                        final name = b.title ?? planningBlockLabel(b.type);
+                        final name = b.title ?? planningBlockLabel(AppLocalizations.of(context)!, b.type);
                         final ctl = ref.read(planningEntryProvider(_args).notifier);
                         final r5On = ref.watch(planningWorkspaceR5OnProvider);
                         // Its order as in effect (Bills v2: due order for a block with bills).
@@ -985,7 +1004,7 @@ class _EntryBody extends ConsumerWidget {
                             ? planningExpenseViewFor(ref.watch(planningExpenseViewProvider(b.id)), b, billsV2: billsV2)
                             : null;
                         final menu = GlassMenuButton<Object>(
-                          tooltip: 'Options for $name',
+                          tooltip: l.planning_entScrBlockOptions(name),
                           onSelected:
                               (m) => switch (m) {
                                 _BlockMenu.edit => editPlanningLink(page, ref, _args, b),
@@ -1008,25 +1027,25 @@ class _EntryBody extends ConsumerWidget {
                           itemBuilder:
                               (_) => [
                                 if (b.type == PlanningBlockType.link && b.linkUrl != null)
-                                  const GlassMenuItem(value: _BlockMenu.edit, label: 'Edit link'),
+                                  GlassMenuItem(value: _BlockMenu.edit, label: l.planning_entScrBlockEditLink),
                                 if (b.type == PlanningBlockType.progress && b.progress != null && r5On)
-                                  const GlassMenuItem(value: _BlockMenu.kind, label: 'Change kind'),
+                                  GlassMenuItem(value: _BlockMenu.kind, label: l.planning_entScrBlockChangeKind),
                                 if (b.type == PlanningBlockType.progress && b.progress != null && r5On && !d.entry.isTemplate)
                                   GlassMenuItem(
                                     value: _BlockMenu.checkin,
-                                    label: 'Weekly check-in',
+                                    label: l.planning_entScrBlockCheckin,
                                     checked: b.progress!.checkinOn,
                                   ),
-                                if (i > 0) const GlassMenuItem(value: _BlockMenu.up, label: 'Move up'),
+                                if (i > 0) GlassMenuItem(value: _BlockMenu.up, label: l.planning_entScrBlockUp),
                                 if (i < d.blocks.length - 1)
-                                  const GlassMenuItem(value: _BlockMenu.down, label: 'Move down'),
-                                const GlassMenuItem(value: _BlockMenu.delete, label: 'Delete', destructive: true),
+                                  GlassMenuItem(value: _BlockMenu.down, label: l.planning_entScrBlockDown),
+                                GlassMenuItem(value: _BlockMenu.delete, label: l.planning_entScrMenuDelete, destructive: true),
                                 if (expenseView != null) ...[
                                   for (final (n, (sort, label)) in [
-                                    if (billsV2 && planningBlockHasBills(b)) (PlanningExpenseSort.due, 'Due soonest'),
-                                    (PlanningExpenseSort.added, 'Order added'),
-                                    (PlanningExpenseSort.lowest, 'Lowest to highest'),
-                                    (PlanningExpenseSort.highest, 'Highest to lowest'),
+                                    if (billsV2 && planningBlockHasBills(b)) (PlanningExpenseSort.due, l.planning_entScrSortDue),
+                                    (PlanningExpenseSort.added, l.planning_entScrSortAdded),
+                                    (PlanningExpenseSort.lowest, l.planning_entScrSortLowest),
+                                    (PlanningExpenseSort.highest, l.planning_entScrSortHighest),
                                   ].indexed)
                                     GlassMenuItem<Object>(
                                       value: sort,
@@ -1036,14 +1055,14 @@ class _EntryBody extends ConsumerWidget {
                                     ),
                                   GlassMenuItem<Object>(
                                     value: const PlanningExpensePayer(null),
-                                    label: 'Paid by anyone',
+                                    label: l.planning_entScrPaidByAnyone,
                                     checked: expenseView.paidBy == null,
                                     dividerAbove: true,
                                   ),
                                   for (final m in d.members)
                                     GlassMenuItem<Object>(
                                       value: PlanningExpensePayer(m.id),
-                                      label: 'Paid by ${planningMemberName(d.members, m.id)}',
+                                      label: l.planning_entScrPaidBy(planningMemberName(context, d.members, m.id)),
                                       checked: expenseView.paidBy == m.id,
                                     ),
                                 ],
@@ -1167,6 +1186,7 @@ class _EntryBody extends ConsumerWidget {
                 onInsert: (type) => _addBlock(context, ref, type),
                 // Round 2: Wishlist joins Insert only with its flag on.
                 tools: planningInsertTools(
+                    AppLocalizations.of(context)!,
                     wishlist: ref.watch(planningWorkspaceR2OnProvider),
                     pick: ref.watch(planningWorkspaceR6OnProvider)),
               ),
@@ -1220,6 +1240,7 @@ class _Hero extends ConsumerWidget {
     final reduce = MediaQuery.disableAnimationsOf(context);
     final outbox = ref.watch(planningOutboxProvider);
     final scheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     final syncNotices = <Widget>[
               ValueListenableBuilder<int>(
                 valueListenable: outbox.pendingCount,
@@ -1236,7 +1257,7 @@ class _Hero extends ConsumerWidget {
                                   order: 2,
                                   child: InfoPill(
                                   icon: Icons.cloud_upload_outlined,
-                                  label: n == 1 ? '1 change waiting to sync' : '$n changes waiting to sync',
+                                  label: l.planning_entScrChangesWaiting(n),
                                 ),
                                 ),
                                 TextButton(
@@ -1246,7 +1267,7 @@ class _Hero extends ConsumerWidget {
                                           ref.invalidate(planningEntryProvider(args));
                                         }
                                       }),
-                                  child: const Text('Retry sync'),
+                                  child: Text(l.planning_entScrRetrySync),
                                 ),
                               ],
                             ),
@@ -1263,7 +1284,7 @@ class _Hero extends ConsumerWidget {
                               child: InfoPill(
                               icon: Icons.error_outline_rounded,
                               error: true,
-                              label: n == 1 ? "1 change couldn't be saved" : "$n changes couldn't be saved",
+                              label: l.planning_entScrChangesDropped(n),
                               onDismiss: outbox.acknowledgeDropped,
                             ),
                             ),
@@ -1280,7 +1301,7 @@ class _Hero extends ConsumerWidget {
               margin: const EdgeInsets.only(bottom: Spacing.smMd),
               padding: Spacing.allSm,
               decoration: BoxDecoration(color: scheme.tertiaryContainer, borderRadius: BorderRadiusTokens.smAll),
-              child: Text('Template. New plans start from this.', style: TextStyle(color: scheme.onTertiaryContainer)),
+              child: Text(l.planning_entScrTemplateNote, style: TextStyle(color: scheme.onTertiaryContainer)),
             ),
           // Searching the Date ideas bank, its title steps aside for the
           // results (owner 2026-12-07).
@@ -1325,7 +1346,7 @@ class _Hero extends ConsumerWidget {
                   order: 0,
                   child: InfoPill(
                   icon: Icons.event_rounded,
-                  label: formatPlanningRange(date.dateStart, date.dateEnd),
+                  label: formatPlanningRange(context, date.dateStart, date.dateEnd),
                   // Each pill takes you to its block (owner 2026-12-06).
                   // A When the countdown stands in for: the countdown.
                   onTap: doc == null
@@ -1337,7 +1358,7 @@ class _Hero extends ConsumerWidget {
                                     ?.id ??
                                 date.id,
                             reduceMotion: reduce),
-                  tapHint: 'Show the date',
+                  tapHint: l.planning_entScrShowDate,
                 ),
                 ),
               if (items.isNotEmpty)
@@ -1362,9 +1383,9 @@ class _Hero extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  label: '$done of ${items.length} done',
+                  label: l.planning_entScrChecklistDone(done, items.length),
                   onTap: doc == null || list == null ? null : () => doc.revealBlock(list.id, reduceMotion: reduce),
-                  tapHint: 'Show the checklist',
+                  tapHint: l.planning_entScrShowChecklist,
                 ),
                 ),
               // Sync notices: in the row; under it when centred, where a
@@ -1385,7 +1406,7 @@ class _Hero extends ConsumerWidget {
             const Padding(
               key: ValueKey('pick-note'),
               padding: EdgeInsets.only(top: Spacing.sm),
-              child: PlanningPickNote(text: planningIdeasPrivacyNote),
+              child: PlanningPickNote(),
             ),
         ],
       ),
@@ -1401,11 +1422,12 @@ class _SplitCard extends ConsumerWidget {
   final PlanningEntryArgs args;
 
   Future<void> _settle(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context)!;
     final ok = await planningConfirm(
       context,
-      title: 'Settle up?',
-      message: 'Marks everything so far as paid back. New expenses start a fresh balance.',
-      confirmText: 'Settle',
+      title: l.planning_entScrSettleTitle,
+      message: l.planning_entScrSettleBody,
+      confirmText: l.planning_entScrSettleConfirm,
     );
     if (!ok || !context.mounted) return;
     try {
@@ -1419,6 +1441,7 @@ class _SplitCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: Spacing.smMd),
@@ -1433,12 +1456,15 @@ class _SplitCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (split.isEven)
-                  Text('All even', style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSecondaryContainer))
+                  Text(l.planning_entScrAllEven, style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSecondaryContainer))
                 else
                   for (final b in split.balances)
                     Text(
-                      '${planningMemberName(detail.members, b.owedBy)} owes '
-                      '${planningMemberName(detail.members, b.owedTo)} ${formatPlanningMoney(b.minor, b.currency)}',
+                      l.planning_entScrOwes(
+                        planningMemberName(context, detail.members, b.owedBy),
+                        planningMemberName(context, detail.members, b.owedTo),
+                        formatPlanningMoney(b.minor, b.currency),
+                      ),
                       style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSecondaryContainer),
                     ),
               ],
@@ -1450,10 +1476,10 @@ class _SplitCard extends ConsumerWidget {
               // and the balances get the rest of the card.
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.4),
-                child: TextButton(onPressed: () => _settle(context, ref), child: const Text('Mark settled')),
+                child: TextButton(onPressed: () => _settle(context, ref), child: Text(l.planning_entScrMarkSettled)),
               )
             else
-              TextButton(onPressed: () => _settle(context, ref), child: const Text('Mark settled')),
+              TextButton(onPressed: () => _settle(context, ref), child: Text(l.planning_entScrMarkSettled)),
         ],
       ),
     );
@@ -1570,7 +1596,7 @@ class _TitleFieldState extends ConsumerState<_TitleField> {
           onTapOutside: _c.isDictating ? _c.onTapOutsideWhileDictating : null,
           showCursor: _c.dictationPreview.isNotEmpty ? false : null,
           decoration: InputDecoration(
-            hintText: _c.hintWhileDictating('Title'),
+            hintText: _c.hintWhileDictating(AppLocalizations.of(context)!.planning_entScrTitleHint),
             suffixIcon: mic,
             // Plain document title: no fill and no outline in any state (the
             // app's input theme adds both to text fields).

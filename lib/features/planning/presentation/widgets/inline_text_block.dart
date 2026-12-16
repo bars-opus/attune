@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -50,9 +51,9 @@ class PlanningTextSaver extends NoteTextSaver {
   @override
   int get maxPayloadBytes => PlanningLimits.payloadBytes;
   @override
-  String get goneMessage => 'Your partner removed this block.';
+  String goneMessage(AppLocalizations l) => l.planning_inlineTextGone;
   @override
-  String get conflictTitle => 'Your partner just changed this';
+  String conflictTitle(AppLocalizations l) => l.planning_conflictTitle;
 
   @override
   void watch(WidgetRef ref) {

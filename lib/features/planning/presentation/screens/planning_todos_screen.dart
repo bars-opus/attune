@@ -218,7 +218,7 @@ Future<void> editPlanningTodo(
         .read(planningTodosProvider(relationshipId).notifier)
         .edit(t, assignedTo: assignedTo, dueDate: dueDate);
   } on PlanningStaleVersion {
-    if (context.mounted) context.showInfoSnackbar(planningItemChangedMessage);
+    if (context.mounted) context.showInfoSnackbar(planningItemChangedMessage(context));
   } catch (e) {
     if (context.mounted) showPlanningError(context, e);
   }
@@ -238,7 +238,7 @@ Future<void> answerPlanningTodoAsk(
         .read(planningTodosProvider(relationshipId).notifier)
         .answerAsk(t, accept: accept, note: note);
   } on PlanningStaleVersion {
-    if (context.mounted) context.showInfoSnackbar(planningItemChangedMessage);
+    if (context.mounted) context.showInfoSnackbar(planningItemChangedMessage(context));
   } catch (e) {
     if (context.mounted) showPlanningError(context, e);
   }
@@ -273,7 +273,7 @@ Future<void> editPlanningTodoDetails(
     if (edit == null) return;
     await todos.editDetails(t, item, edit);
   } on PlanningStaleVersion {
-    if (context.mounted) context.showInfoSnackbar(planningItemChangedMessage);
+    if (context.mounted) context.showInfoSnackbar(planningItemChangedMessage(context));
   } catch (e) {
     if (context.mounted) showPlanningError(context, e);
   }
@@ -311,7 +311,7 @@ class _PlanningTodosScreenState extends ConsumerState<PlanningTodosScreen> {
     void sayRefreshFailed(AsyncValue<Object?>? prev, AsyncValue<Object?> next) {
       if (next.hasError && next.hasValue && !(prev?.hasError ?? false)) {
         context.showInfoSnackbar(
-          planningErrorMessage(mapPlanningError(next.error!)),
+          planningErrorText(AppLocalizations.of(context)!, mapPlanningError(next.error!)),
         );
       }
     }
@@ -657,7 +657,7 @@ class _PlanningTodosScreenState extends ConsumerState<PlanningTodosScreen> {
                 // The user asked: say it calmly; the list stays.
                 if (context.mounted) {
                   context.showInfoSnackbar(
-                    planningErrorMessage(mapPlanningError(e)),
+                    planningErrorText(AppLocalizations.of(context)!, mapPlanningError(e)),
                   );
                 }
               }

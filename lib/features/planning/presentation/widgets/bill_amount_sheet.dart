@@ -7,6 +7,7 @@ import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
@@ -98,11 +99,12 @@ class _BillAmountSheetState extends State<_BillAmountSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final parsed = parsePlanningMoney(_c.text, widget.currency);
     final error =
         (_c.text.isNotEmpty || _tried) && parsed == null
-            ? 'Enter an amount like 250'
+            ? l.planning_billAmountError
             : null;
     final members = widget.members;
     return Column(
@@ -110,7 +112,7 @@ class _BillAmountSheetState extends State<_BillAmountSheet> {
       children: [
         BottomSheetHeader(
           title: widget.title,
-          actionLabel: 'Save',
+          actionLabel: l.commonSave,
           onPressed: _save,
         ),
         AppTextFormField(
@@ -121,7 +123,7 @@ class _BillAmountSheetState extends State<_BillAmountSheet> {
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
           ],
-          label: 'Amount',
+          label: l.planning_billAmountLabel,
           hintText: planningMoneyHint(widget.currency, 250),
           labelColor: scheme.onSurface.withValues(alpha: 0.6),
           height: error == null ? kMinInteractiveDimension : null,
@@ -144,7 +146,7 @@ class _BillAmountSheetState extends State<_BillAmountSheet> {
           GlassSelect<String?>(
             key: const ValueKey('bill-amount-paid-by'),
             value: _paidBy,
-            decoration: const InputDecoration(labelText: 'Paid by'),
+            decoration: InputDecoration(labelText: l.planning_billAmountPaidBy),
             items: [for (final m in members) (m.id, m.displayName)],
             onChanged: (v) => setState(() => _paidBy = v),
           ),

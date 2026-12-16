@@ -8,6 +8,7 @@
 // (its title: tap to rename) and its kind (tap to change). Reduce motion:
 // all still.
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
@@ -89,10 +90,11 @@ class _PlanningEventCoverState extends ConsumerState<PlanningEventCover>
   }
 
   Future<void> _rename() async {
+    final l = AppLocalizations.of(context)!;
     final title = await askPlanningText(
       context,
-      title: 'Rename',
-      label: 'Title',
+      title: l.planning_coverRename,
+      label: l.planning_coverRenameLabel,
       initial: widget.entry.title,
       maxLength: 120,
     );
@@ -200,7 +202,7 @@ class _PlanningEventCoverState extends ConsumerState<PlanningEventCover>
                           Semantics(
                             button: true,
                             header: true,
-                            hint: 'Rename',
+                            hint: AppLocalizations.of(context)!.planning_coverRename,
                             child: GestureDetector(
                               key: const ValueKey('event-cover-title'),
                               behavior: HitTestBehavior.opaque,
@@ -229,7 +231,7 @@ class _PlanningEventCoverState extends ConsumerState<PlanningEventCover>
                           // The kind, on a frosted pill: tap to change.
                           Semantics(
                             button: true,
-                            hint: 'Change the kind of event',
+                            hint: AppLocalizations.of(context)!.planning_coverChangeKindHint,
                             child: Material(
                               key: const ValueKey('event-cover-kind'),
                               color: Colors.white.withValues(alpha: 0.18),
@@ -247,7 +249,7 @@ class _PlanningEventCoverState extends ConsumerState<PlanningEventCover>
                                     children: [
                                       Flexible(
                                         child: Text(
-                                          kind?.label ?? 'What kind of event?',
+                                          kind?.label(AppLocalizations.of(context)!) ?? AppLocalizations.of(context)!.planning_coverKindPrompt,
                                           overflow: TextOverflow.ellipsis,
                                           style: theme.textTheme.titleMedium
                                               ?.copyWith(
@@ -338,8 +340,8 @@ Future<PlanningEventType?> showPlanningEventTypeSheet(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const BottomSheetHeader(
-              title: 'What kind of event?',
+            BottomSheetHeader(
+              title: AppLocalizations.of(context)!.planning_coverKindPrompt,
               showAction: false,
               close: true,
             ),

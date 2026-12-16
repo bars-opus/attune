@@ -17,6 +17,7 @@ import 'package:attune/features/chat/domain/services/chat_video_preparer.dart';
 import 'package:attune/features/chat/presentation/widgets/video_message_player.dart';
 import 'package:attune/features/chat/presentation/widgets/video_prepare_progress_dialog.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 import '../../data/planning_error.dart';
 import '../../data/planning_media.dart' show PlanningPhotoLinkFailed, PlanningPreparedVideo;
@@ -97,17 +98,17 @@ final planningVideoPickerProvider = Provider<PlanningVideoPicker>((ref) => (cont
           height: v.height,
         );
       } on ChatVideoRejected catch (e) {
-        if (context.mounted) context.showWarningSnackbar(planningVideoRejectedMessage(e.code));
+        if (context.mounted) context.showWarningSnackbar(planningVideoRejectedMessage(AppLocalizations.of(context)!, e.code));
         return null;
       }
     });
 
 /// What to say when a video couldn't be used.
-String planningVideoRejectedMessage(String code) => switch (code) {
-      'media_too_large' => 'That video is too big. Try a shorter one.',
-      'media_too_long' => 'Videos can be up to 3 minutes. Trim it a little shorter.',
-      'media_type_unsupported' => "That video type can't be used. Try another.",
-      _ => "That video couldn't be used. Try another.",
+String planningVideoRejectedMessage(AppLocalizations l, String code) => switch (code) {
+      'media_too_large' => l.planning_photoVideoTooBig,
+      'media_too_long' => l.planning_photoVideoTooLong,
+      'media_type_unsupported' => l.planning_photoVideoTypeUnsupported,
+      _ => l.planning_photoVideoUnusable,
     };
 
 /// Adds one video to [block] (a photo block in the plan; a trip's Cover
@@ -158,9 +159,9 @@ Future<void> addPlanningPhotos(
       await ctl.addPhoto(block.id, picked.photos[i]);
     }
     if (picked.rejected > 0 && context.mounted) {
-      context.showWarningSnackbar(picked.rejected == 1
-          ? "A photo couldn't be used. Try JPEG or PNG."
-          : "${picked.rejected} photos couldn't be used. Try JPEG or PNG.");
+      final l = AppLocalizations.of(context)!;
+      context.showWarningSnackbar(
+          picked.rejected == 1 ? l.planning_photoRejectedOne : l.planning_photoRejectedMany(picked.rejected));
     }
   } catch (e) {
     if (context.mounted) showPlanningError(context, e);
@@ -181,12 +182,12 @@ Future<void> addPlanningPhotoFromLink(
   final ctl = ref.read(planningEntryProvider(args).notifier);
   final raw = await askPlanningText(
     context,
-    title: 'Add from a link',
-    label: 'Web address',
-    hint: 'A Pinterest pin, a page or an image',
+    title: AppLocalizations.of(context)!.planning_photoLinkTitle,
+    label: AppLocalizations.of(context)!.planning_photoLinkLabel,
+    hint: AppLocalizations.of(context)!.planning_photoLinkHint,
     maxLength: 2048,
     keyboardType: TextInputType.url,
-    validator: planningUrlError,
+    validator: planningUrlValidator(context),
   );
   if (raw == null || !context.mounted) return;
   final url = normalizePlanningUrl(raw);
@@ -198,7 +199,7 @@ Future<void> addPlanningPhotoFromLink(
   try {
     await ctl.addPhotoFromLink(block.id, url);
   } on PlanningPhotoLinkFailed catch (e) {
-    if (context.mounted) context.showWarningSnackbar(planningPhotoLinkMessage(e.code));
+    if (context.mounted) context.showWarningSnackbar(planningPhotoLinkMessage(AppLocalizations.of(context)!, e.code));
   } catch (e) {
     if (context.mounted) showPlanningError(context, e);
   }
@@ -213,8 +214,12 @@ Future<bool> removePlanningPhoto(
   String path,
 ) async {
   final ok = await planningConfirm(context,
-      title: planningIsVideoPath(path) ? 'Remove this video?' : 'Remove this photo?',
-      message: 'It is removed for both of you.', confirmText: 'Remove', destructive: true);
+      title: planningIsVideoPath(path)
+          ? AppLocalizations.of(context)!.planning_photoRemoveVideoTitle
+          : AppLocalizations.of(context)!.planning_photoRemovePhotoTitle,
+      message: AppLocalizations.of(context)!.planning_photoRemoveMessage,
+      confirmText: AppLocalizations.of(context)!.planning_photoRemoveConfirm,
+      destructive: true);
   if (!ok || !context.mounted) return false;
   try {
     await ref.read(planningEntryProvider(args).notifier).removePhoto(blockId, path);
@@ -329,15 +334,16 @@ class _PhotoBlockViewState extends ConsumerState<PhotoBlockView> {
     final scheme = Theme.of(context).colorScheme;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Expanded(child: Text(widget.block.title ?? 'Photos', style: Theme.of(context).textTheme.titleMedium)),
+        Expanded(child: Text(widget.block.title ?? AppLocalizations.of(context)!.planning_photoBlockTitle, style: Theme.of(context).textTheme.titleMedium)),
         if (widget.menu != null) widget.menu!,
       ]),
       const Gap(Spacing.sm),
       if (paths.isNotEmpty)
         // The app's stacked-photos look, the same as a chat album.
         Semantics(
-          label: '${planningMediaCount(paths)}. '
-              '${paths.length > 1 ? 'Swipe to browse. ' : ''}Double tap to open.',
+          label: paths.length > 1
+              ? AppLocalizations.of(context)!.planning_photoSemMany(planningMediaCount(AppLocalizations.of(context)!, paths))
+              : AppLocalizations.of(context)!.planning_photoSemOne(planningMediaCount(AppLocalizations.of(context)!, paths)),
           child: StackedMediaCards(
             itemCount: paths.length,
             itemKey: (i) => paths[i],
@@ -367,13 +373,13 @@ class _PhotoBlockViewState extends ConsumerState<PhotoBlockView> {
           padding: const EdgeInsets.only(top: Spacing.sm),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (_progress case (final n, final of)) ...[
-              Text('Adding $n of $of', style: Theme.of(context).textTheme.bodySmall),
+              Text(AppLocalizations.of(context)!.planning_photoAddingProgress(n, of), style: Theme.of(context).textTheme.bodySmall),
               const Gap(Spacing.xs),
             ] else if (_video) ...[
-              Text('Adding the video…', style: Theme.of(context).textTheme.bodySmall),
+              Text(AppLocalizations.of(context)!.planning_photoAddingVideo, style: Theme.of(context).textTheme.bodySmall),
               const Gap(Spacing.xs),
             ] else if (_fromLink) ...[
-              Text('Getting the picture…', style: Theme.of(context).textTheme.bodySmall),
+              Text(AppLocalizations.of(context)!.planning_photoGettingPicture, style: Theme.of(context).textTheme.bodySmall),
               const Gap(Spacing.xs),
             ],
             LinearProgressIndicator(value: _progress == null ? null : _progress!.$1 / _progress!.$2),
@@ -385,20 +391,20 @@ class _PhotoBlockViewState extends ConsumerState<PhotoBlockView> {
           Builder(
             builder: (b) => TextButton.icon(
               icon: const Icon(Icons.add_a_photo_outlined),
-              label: const Text('Add photos'),
+              label: Text(AppLocalizations.of(context)!.planning_photoAddPhotos),
               onPressed: _busy ? null : () => _add(globalRectOf(b)),
             ),
           ),
           Builder(
             builder: (b) => TextButton.icon(
               icon: const Icon(Icons.videocam_outlined),
-              label: const Text('Add a video'),
+              label: Text(AppLocalizations.of(context)!.planning_photoAddVideo),
               onPressed: _busy ? null : () => _addVideo(globalRectOf(b)),
             ),
           ),
           TextButton.icon(
             icon: const Icon(Icons.add_link_rounded),
-            label: const Text('Add from a link'),
+            label: Text(AppLocalizations.of(context)!.planning_photoLinkTitle),
             onPressed: _busy ? null : _addFromLink,
           ),
         ]),
@@ -407,7 +413,7 @@ class _PhotoBlockViewState extends ConsumerState<PhotoBlockView> {
         Padding(
           key: const ValueKey('planning-memories-note'),
           padding: const EdgeInsets.only(top: Spacing.sm),
-          child: const PlanningInfoNote(text: planningMemoriesNote),
+          child: const PlanningInfoNote.memories(),
         ),
     ]);
   }
@@ -478,10 +484,12 @@ class _PhotoViewerState extends ConsumerState<_PhotoViewer> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: Text('${_current + 1} of ${_paths.length}'),
+        title: Text(AppLocalizations.of(context)!.planning_photoViewerCount(_current + 1, _paths.length)),
         actions: [
           IconButton(
-            tooltip: video ? 'Remove video' : 'Remove photo',
+            tooltip: video
+                ? AppLocalizations.of(context)!.planning_photoRemoveVideoTip
+                : AppLocalizations.of(context)!.planning_photoRemovePhotoTip,
             icon: const Icon(Icons.delete_outline_rounded),
             onPressed: _remove,
           ),
@@ -536,28 +544,27 @@ class _VideoPage extends ConsumerWidget {
 }
 
 /// "3 photos", "1 video", "2 photos and 1 video": what a stack holds.
-String planningMediaCount(List<String> paths) {
+String planningMediaCount(AppLocalizations l, List<String> paths) {
   final videos = paths.where(planningIsVideoPath).length;
   final photos = paths.length - videos;
-  String n(int c, String one) => '$c ${c == 1 ? one : '${one}s'}';
-  if (videos == 0) return n(photos, 'photo');
-  if (photos == 0) return n(videos, 'video');
-  return '${n(photos, 'photo')} and ${n(videos, 'video')}';
+  if (videos == 0) return l.planning_photoCountPhotos(photos);
+  if (photos == 0) return l.planning_photoCountVideos(videos);
+  return l.planning_photoCountBoth(l.planning_photoCountPhotos(photos), l.planning_photoCountVideos(videos));
 }
 
 /// What to say when a photo from a link wasn't added.
-String planningPhotoLinkMessage(String code) => switch (code) {
-  'limit_reached' => 'This holds up to 10 photos. Remove one to add another.',
-  'rate_limited' => 'Too many links at once. Try again in a minute.',
-  'too_large' || 'image_too_big' => 'That picture is too big. Try a smaller one.',
-  'not_found' => 'This photo block was removed.',
+String planningPhotoLinkMessage(AppLocalizations l, String code) => switch (code) {
+  'limit_reached' => l.planning_photoLinkLimit,
+  'rate_limited' => l.planning_photoLinkRateLimited,
+  'too_large' || 'image_too_big' => l.planning_photoLinkTooBig,
+  'not_found' => l.planning_photoLinkBlockRemoved,
   // The app's own wording for these (planning_error.dart).
-  'inactive' => 'Planning is closed for this relationship.',
-  'unauthenticated' => 'Please sign in again to keep planning.',
-  'still_working' => "Still getting it. It'll appear here if it works.",
+  'inactive' => l.planning_errClosed,
+  'unauthenticated' => l.planning_errSignInAgain,
+  'still_working' => l.planning_photoLinkStillWorking,
   // The link was read but held no usable picture.
-  'no_image' => "Couldn't find a picture at that link. Try the image's own address.",
+  'no_image' => l.planning_photoLinkNoImage,
   // Anything else (the server unreachable, not updated, a fault): not the
   // link's fault, so don't send them hunting for another address.
-  _ => "Couldn't add that photo right now. Try again in a moment.",
+  _ => l.planning_photoLinkFailed,
 };

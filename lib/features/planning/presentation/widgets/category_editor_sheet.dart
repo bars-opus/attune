@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -39,6 +40,7 @@ class _CategoryEditorState extends State<_CategoryEditor> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final valid = _name.text.trim().isNotEmpty;
     return Padding(
       padding: EdgeInsets.only(
@@ -46,14 +48,14 @@ class _CategoryEditorState extends State<_CategoryEditor> {
         bottom: MediaQuery.viewInsetsOf(context).bottom + Spacing.lg,
       ),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(widget.initial == null ? 'New category' : 'Edit category',
+        Text(widget.initial == null ? l.planning_homeNewCategory : l.planning_categoryEditorEdit,
             style: Theme.of(context).textTheme.titleLarge),
         const Gap(Spacing.md),
         AppTextFormField(
           controller: _name,
           autofocus: true,
-          label: 'Name',
-          hintText: 'Moving house',
+          label: l.planning_categoryEditorName,
+          hintText: l.planning_categoryEditorNameHint,
           textInputAction: TextInputAction.done,
           inputFormatters: [CodePointLengthFormatter(40)],
           buildCounter: codePointCounter(_name, 40),
@@ -61,13 +63,13 @@ class _CategoryEditorState extends State<_CategoryEditor> {
           onChanged: (_) => setState(() {}),
         ),
         const Gap(Spacing.sm),
-        Text('Icon', style: Theme.of(context).textTheme.labelLarge),
+        Text(l.planning_categoryEditorIconHeading, style: Theme.of(context).textTheme.labelLarge),
         const Gap(Spacing.sm),
         Wrap(spacing: Spacing.xs, runSpacing: Spacing.xs, children: [
           for (final k in planningIconKeys)
             Semantics(
               container: true,
-              label: 'Icon $k',
+              label: l.planning_categoryEditorIconLabel(k),
               selected: k == _icon,
               button: true,
               excludeSemantics: true,
@@ -87,13 +89,13 @@ class _CategoryEditorState extends State<_CategoryEditor> {
             ),
         ]),
         const Gap(Spacing.md),
-        Text('Colour', style: Theme.of(context).textTheme.labelLarge),
+        Text(l.planning_categoryEditorColourHeading, style: Theme.of(context).textTheme.labelLarge),
         const Gap(Spacing.sm),
         Wrap(spacing: Spacing.sm, runSpacing: Spacing.sm, children: [
           for (final c in planningColorKeys)
             Semantics(
               container: true,
-              label: 'Colour $c',
+              label: l.planning_categoryEditorColourLabel(c),
               selected: c == _color,
               button: true,
               excludeSemantics: true,
@@ -118,7 +120,7 @@ class _CategoryEditorState extends State<_CategoryEditor> {
         ]),
         const Gap(Spacing.lg),
         AppButton(
-          label: 'Save',
+          label: l.commonSave,
           isDisabled: !valid,
           onPressed: () => Navigator.of(context).pop((name: _name.text.trim(), icon: _icon, color: _color)),
         ),

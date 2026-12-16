@@ -11,6 +11,7 @@ import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -118,8 +119,8 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     await _guard(() => _ctl.deleteItem(widget.block.id, item.id));
     if (!mounted) return;
     context.showInfoSnackbar(
-      'Removed ${item.text}',
-      actionLabel: 'Undo',
+      AppLocalizations.of(context)!.planning_checklistRemoved(item.text),
+      actionLabel: AppLocalizations.of(context)!.todos_undo,
       onAction:
           () => _guard(
             () => _ctl.restoreItem(widget.block.id, item.id, index: index),
@@ -177,7 +178,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
       }
     } on PlanningStaleVersion {
       if (mounted) {
-        context.showInfoSnackbar(planningItemChangedMessage);
+        context.showInfoSnackbar(planningItemChangedMessage(context));
       }
     } catch (e) {
       if (mounted) showPlanningError(context, e);
@@ -253,7 +254,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
   /// How tall one line of an item's meta (bodySmall) is here.
   double _metaLineHeight(BuildContext context) {
     final painter = TextPainter(
-      text: TextSpan(text: 'Due', style: Theme.of(context).textTheme.bodySmall),
+      text: TextSpan(text: 'Due', /* i18n-ignore: measures a line's height only */ style: Theme.of(context).textTheme.bodySmall),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
     )..layout();
@@ -281,7 +282,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     final star = Padding(
       padding: const EdgeInsetsDirectional.only(start: Spacing.sm, end: Spacing.sm),
       child: Semantics(
-        label: 'Important',
+        label: AppLocalizations.of(context)!.planning_checklistImportant,
         child: Icon(Icons.star_rounded, size: 16, color: scheme.primary),
       ),
     );
@@ -290,7 +291,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         ? null
         : Semantics(
           container: true,
-          label: 'Assigned to ${assignee.displayName}',
+          label: AppLocalizations.of(context)!.planning_checklistAssignedTo(assignee.displayName),
           excludeSemantics: true,
           child: Padding(
             padding: const EdgeInsetsDirectional.only(end: Spacing.sm),
@@ -340,7 +341,13 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         children: [
           Semantics(
             container: true,
-            label: '$shown, ${priceLabel == null ? '' : '$priceLabel, '}${item.isChecked ? 'done' : 'not done'}',
+            label: priceLabel == null
+                ? (item.isChecked
+                    ? AppLocalizations.of(context)!.planning_checklistSemDone(shown)
+                    : AppLocalizations.of(context)!.planning_checklistSemNotDone(shown))
+                : (item.isChecked
+                    ? AppLocalizations.of(context)!.planning_checklistSemPriceDone(shown, priceLabel)
+                    : AppLocalizations.of(context)!.planning_checklistSemPriceNotDone(shown, priceLabel)),
             excludeSemantics: true,
             checked: item.isChecked,
             // The checkbox's own tap is excluded with its label, so the node
@@ -351,9 +358,9 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
             },
             customSemanticsActions: {
               if (reorder != null && reorder.up)
-                const CustomSemanticsAction(label: 'Move up'): () => _reorder(item, -1),
+                CustomSemanticsAction(label: AppLocalizations.of(context)!.planning_checklistMoveUp): () => _reorder(item, -1),
               if (reorder != null && reorder.down)
-                const CustomSemanticsAction(label: 'Move down'): () => _reorder(item, 1),
+                CustomSemanticsAction(label: AppLocalizations.of(context)!.planning_checklistMoveDown): () => _reorder(item, 1),
             },
             child: PlanningItemCheckbox(
               value: item.isChecked,
@@ -410,7 +417,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                       ),
                     if (!r1 && item.dueDate != null)
                       Text(
-                        'Due ${formatPlanningRange(item.dueDate, null)}',
+                        AppLocalizations.of(context)!.planning_checklistDue(formatPlanningRange(context, item.dueDate, null)),
                         style: Theme.of(
                           context,
                         ).textTheme.bodySmall?.copyWith(color: scheme.primary),
@@ -447,7 +454,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                   _dragDy = 0;
                 }),
                 child: Tooltip(
-                  message: 'Reorder',
+                  message: AppLocalizations.of(context)!.planning_checklistReorder,
                   child: Padding(
                     padding: const EdgeInsets.all(Spacing.smMd),
                     child: Icon(Icons.drag_indicator_rounded, color: scheme.outline),
@@ -482,7 +489,8 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
   String get _meId => ref.read(planningCurrentUserIdProvider) ?? '';
 
   String _partnerName() =>
-      planningFirstName(widget.members.where((m) => m.id != _meId).firstOrNull?.displayName) ?? 'Your partner';
+      planningFirstName(widget.members.where((m) => m.id != _meId).firstOrNull?.displayName) ??
+      AppLocalizations.of(context)!.planning_checklistYourPartner;
 
   Future<void> _openShop() => Navigator.of(context).push<void>(
     planningRoute(PlanningShopScreen(args: widget.args, blockId: widget.block.id)),
@@ -492,7 +500,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     try {
       await _ctl.startShop(widget.block.id);
     } on PlanningNetwork {
-      if (mounted) context.showInfoSnackbar("You're offline, so ${_partnerName()} wasn't told.");
+      if (mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_checklistOfflineNotTold(_partnerName()));
     } catch (e) {
       if (mounted) showPlanningError(context, e);
       return;
@@ -512,7 +520,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         child: Align(
           alignment: AlignmentDirectional.centerStart,
           child: AppButton(
-            label: "I'm at the shop",
+            label: AppLocalizations.of(context)!.planning_checklistAtTheShopButton,
             iconData: Icons.shopping_cart_outlined,
             variant: ButtonVariant.outline,
             center: false,
@@ -523,8 +531,11 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     }
     final who =
         trip.shopper == _meId
-            ? "You're at the shop"
-            : MyDateFormat.join(["${_partnerName()}'s at the shop", 'since ${MyDateFormat.toTime(trip.startedAt.toLocal())}']);
+            ? AppLocalizations.of(context)!.planning_checklistYouAtShop
+            : MyDateFormat.join([
+                AppLocalizations.of(context)!.planning_checklistPartnerAtShop(_partnerName()),
+                AppLocalizations.of(context)!.planning_checklistShopSince(MyDateFormat.toTime(trip.startedAt.toLocal())),
+              ]);
     // The app's semantic container (owner 2026-12-07), in the tint it had.
     final tint = theme.colorScheme.primaryContainer.withValues(alpha: 0.45);
     return Padding(
@@ -542,7 +553,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
           spacing: Spacing.sm,
           children: [
             Text(who, style: theme.textTheme.bodyMedium),
-            TextButton(onPressed: _openShop, child: const Text('Open shop view')),
+            TextButton(onPressed: _openShop, child: Text(AppLocalizations.of(context)!.planning_checklistOpenShop)),
           ],
         ),
       ),
@@ -594,7 +605,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
           children: [
             Expanded(
               child: Text(
-                widget.block.title ?? 'Shopping list',
+                widget.block.title ?? AppLocalizations.of(context)!.planning_checklistShoppingList,
                 style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w400),
               ),
             ),
@@ -631,11 +642,11 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Estimated total', style: theme.textTheme.titleSmall),
+                      Text(AppLocalizations.of(context)!.planning_checklistEstimatedTotal, style: theme.textTheme.titleSmall),
                       Text(
                         [
-                          '${sortedOpen.length} still to buy',
-                          if (unpriced > 0) '$unpriced without a price',
+                          AppLocalizations.of(context)!.planning_checklistStillToBuy(sortedOpen.length),
+                          if (unpriced > 0) AppLocalizations.of(context)!.planning_checklistWithoutPrice(unpriced),
                         ].join(' · '),
                         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                       ),
@@ -658,7 +669,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               icon: Icon(_showDone ? Icons.expand_less_rounded : Icons.expand_more_rounded),
-              label: const Text('Bought before'),
+              label: Text(AppLocalizations.of(context)!.planning_checklistBoughtBefore),
               onPressed: () => setState(() => _showDone = !_showDone),
             ),
           ),
@@ -676,13 +687,13 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                   trailing: Semantics(
                     container: true,
                     button: true,
-                    label: 'Add ${i.text} again',
+                    label: AppLocalizations.of(context)!.planning_checklistAddAgainSem(i.text),
                     excludeSemantics: true,
                     // The button's tap is excluded with its label (review I4).
                     onTap: () => _guard(() => _ctl.setChecked(widget.block.id, i, false)),
                     child: TextButton(
                       onPressed: () => _guard(() => _ctl.setChecked(widget.block.id, i, false)),
-                      child: const Text('Add again'),
+                      child: Text(AppLocalizations.of(context)!.planning_checklistAddAgain),
                     ),
                   ),
                 ),
@@ -691,7 +702,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
         if (_showDone && !_showAllBought && bought.length > 30)
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: TextButton(onPressed: () => setState(() => _showAllBought = true), child: const Text('Show all')),
+            child: TextButton(onPressed: () => setState(() => _showAllBought = true), child: Text(AppLocalizations.of(context)!.planning_checklistShowAll)),
           ),
       ],
     );
@@ -704,8 +715,8 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
     focusNode: _addFocus,
     dictation: true,
     label: '',
-    semanticsLabel: 'Add item',
-    hintText: 'Add item',
+    semanticsLabel: AppLocalizations.of(context)!.planning_checklistAddItem,
+    hintText: AppLocalizations.of(context)!.planning_checklistAddItem,
     prefixIcon: Icons.add_rounded,
     // Thicker than the default resting border, so the field shows
     // against the card (owner 2026-12-07), as sign-up's fields.
@@ -773,7 +784,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
           children: [
             Expanded(
               child: Text(
-                widget.block.title ?? 'Checklist',
+                widget.block.title ?? AppLocalizations.of(context)!.planning_checklistDefaultTitle,
                 style: Theme.of(
                   context,
                 ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w400),
@@ -802,7 +813,7 @@ class _ChecklistBlockViewState extends ConsumerState<ChecklistBlockView> {
                     ? Icons.expand_less_rounded
                     : Icons.expand_more_rounded,
               ),
-              label: Text('${done.length} done'),
+              label: Text(AppLocalizations.of(context)!.planning_checklistDoneCount(done.length)),
               onPressed: () => setState(() => _showDone = !_showDone),
             ),
           ),

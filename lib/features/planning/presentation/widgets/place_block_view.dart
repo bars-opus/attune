@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/widgets/dismiss_keyboard_on_tap.dart';
 import 'package:attune/core/widgets/search_text_field.dart';
 import 'dart:async';
@@ -23,6 +24,7 @@ class PlaceBlockView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final place = block.place;
     Future<void> choose() async {
@@ -41,11 +43,11 @@ class PlaceBlockView extends ConsumerWidget {
     if (place == null) {
       // A template's place: just its title until the couple picks one.
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(block.title ?? 'Place', style: theme.textTheme.titleMedium),
+        Text(block.title ?? l.planning_toolTrayPlace, style: theme.textTheme.titleMedium),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
-              icon: const Icon(Icons.add_location_alt_outlined), label: const Text('Choose a place'), onPressed: choose),
+              icon: const Icon(Icons.add_location_alt_outlined), label: Text(l.planning_placeBlockChoose), onPressed: choose),
         ),
       ]);
     }
@@ -60,7 +62,7 @@ class PlaceBlockView extends ConsumerWidget {
           ]),
         ),
         IconButton(
-          tooltip: 'Change place',
+          tooltip: l.planning_placeBlockChange,
           icon: const Icon(Icons.edit_outlined),
           onPressed: choose,
         ),
@@ -74,7 +76,7 @@ class PlaceBlockView extends ConsumerWidget {
         alignment: Alignment.centerLeft,
         child: TextButton.icon(
           icon: const Icon(Icons.map_outlined),
-          label: const Text('Open in Maps'),
+          label: Text(l.planning_placeBlockOpenMaps),
           onPressed: () => MapLauncherHelper.openMapLocation(
               lat: place.lat, lng: place.lng, address: place.address ?? place.name, label: place.name),
         ),
@@ -172,6 +174,7 @@ class _PlacePickerState extends ConsumerState<_PlacePicker> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final typed = _query.text.trim();
     return Padding(
       padding: EdgeInsets.fromLTRB(Spacing.md, 0, Spacing.md, MediaQuery.viewInsetsOf(context).bottom + Spacing.md),
@@ -180,7 +183,7 @@ class _PlacePickerState extends ConsumerState<_PlacePicker> {
         SearchFormField(
           controller: _query,
           autofocus: true,
-          hintText: 'Search for a place',
+          hintText: l.planning_newPlanSearchPlace,
           inputFormatters: [CodePointLengthFormatter(120)],
           onChanged: _onChanged,
           onClearPressed: () => _onChanged(''),
@@ -189,7 +192,7 @@ class _PlacePickerState extends ConsumerState<_PlacePicker> {
         if (_searchFailed)
           Padding(
             padding: const EdgeInsets.only(top: Spacing.sm),
-            child: Text("Search isn't available right now. You can still save the name.",
+            child: Text(l.planning_placeBlockSearchUnavailable,
                 style: TextStyle(color: Theme.of(context).colorScheme.outline)),
           ),
         ConstrainedBox(
@@ -205,8 +208,8 @@ class _PlacePickerState extends ConsumerState<_PlacePicker> {
             if (typed.isNotEmpty)
               ListTile(
                 leading: const Icon(Icons.edit_location_alt_outlined),
-                title: Text('Use "$typed"'),
-                subtitle: const Text('Without a map pin'),
+                title: Text(l.planning_placeBlockUseTyped(typed)),
+                subtitle: Text(l.planning_placeBlockNoPin),
                 onTap: () => Navigator.pop(context, PlanningPlace(name: typed)),
               ),
           ]),

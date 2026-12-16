@@ -182,6 +182,7 @@ const planningRouteName = 'planning_flow';
 
 /// Title a new note starts with; replaced by the note's first line on its
 /// first save (Notes category only).
+// i18n-ignore: persisted as the note's saved title and compared against it.
 const planningNewNoteTitle = 'New note';
 
 /// Every Planning screen is pushed with this name so an `inactive` failure
@@ -193,8 +194,8 @@ Route<T> planningRoute<T>(Widget page) => MaterialPageRoute<T>(
 
 /// A checklist item a partner changed first (a stale version): said calmly
 /// wherever an item is edited (the plan's checklist, the To-dos rows).
-const planningItemChangedMessage =
-    'Your partner just changed this item. Showing theirs.';
+String planningItemChangedMessage(BuildContext context) =>
+    AppLocalizations.of(context)!.planning_uiItemChanged;
 
 void showPlanningError(BuildContext context, Object error) {
   final e = mapPlanningError(error);
@@ -204,7 +205,9 @@ void showPlanningError(BuildContext context, Object error) {
     return;
   }
   if (e is PlanningAccountNotReady) return _toOnboarding(context);
-  context.showErrorSnackbar(planningErrorMessage(e));
+  context.showErrorSnackbar(
+    planningErrorText(AppLocalizations.of(context)!, e),
+  );
   if (e is PlanningUnauthorized) {
     Navigator.of(context).popUntil((r) => r.settings.name != planningRouteName);
   }
@@ -217,7 +220,7 @@ void _toOnboarding(BuildContext context) {
   final loc = AppLocalizations.of(context);
   context.showErrorSnackbar(
     loc?.flow_accountNotReady ??
-        planningErrorMessage(const PlanningAccountNotReady()),
+        lookupAppLocalizations(const Locale('en')).flow_accountNotReady,
   );
   final router = GoRouter.maybeOf(context);
   Navigator.of(context).popUntil((r) => r.settings.name != planningRouteName);
@@ -256,16 +259,22 @@ InputCounterWidgetBuilder codePointCounter(
     );
 
 /// The single Planning line on the Conversations card.
-String planningSummaryLine(PlanningSummary? summary) => switch (summary) {
-  null => 'Start planning together',
+String planningSummaryLine(
+  AppLocalizations l,
+  PlanningSummary? summary,
+) => switch (summary) {
+  null => l.planning_uiSummaryStart,
   PlanningSummary(
     kind: PlanningSummaryKind.overdue,
     :final title,
     :final contextDate,
   ) =>
     contextDate == null
-        ? '$title was due'
-        : '$title was due ${DateFormat.MMMd().format(contextDate)}',
+        ? l.planning_uiSummaryOverdue(title)
+        : l.planning_uiSummaryOverdueOn(
+          title,
+          DateFormat.MMMd().format(contextDate),
+        ),
   PlanningSummary(
     kind: PlanningSummaryKind.upcoming,
     :final title,
@@ -277,8 +286,12 @@ String planningSummaryLine(PlanningSummary? summary) => switch (summary) {
   PlanningSummary(:final title) => title,
 };
 
-String formatPlanningRange(DateTime? start, DateTime? end) {
-  if (start == null) return 'Pick a date';
+String formatPlanningRange(
+  BuildContext context,
+  DateTime? start,
+  DateTime? end,
+) {
+  if (start == null) return AppLocalizations.of(context)!.planning_uiPickDate;
   final full = DateFormat.yMMMd();
   if (end == null || end == start) return full.format(start);
   if (start.year == end.year)
@@ -301,16 +314,15 @@ class PlanningErrorState extends StatelessWidget {
   Widget build(BuildContext context) {
     final e = mapPlanningError(error);
     final closed = e is PlanningUnauthorized;
+    final l = AppLocalizations.of(context)!;
     // Entry gates fix round (review M-3): the account gate refused.
     if (e is PlanningAccountNotReady) {
-      final loc = AppLocalizations.of(context);
       return Center(
         child: ErrorStateWidget(
           type: ErrorStateType.permissionError,
-          title: 'Could not load this',
-          subtitle: loc?.flow_accountNotReady ?? planningErrorMessage(e),
-          primaryActionLabel:
-              loc?.flow_accountNotReadyAction ?? 'Finish setting up',
+          title: l.planning_uiCouldNotLoad,
+          subtitle: l.flow_accountNotReady,
+          primaryActionLabel: l.flow_accountNotReadyAction,
           onPrimaryAction: () => _toOnboarding(context),
         ),
       );
@@ -322,9 +334,9 @@ class PlanningErrorState extends StatelessWidget {
           PlanningNetwork() => ErrorStateType.networkError,
           _ => ErrorStateType.genericError,
         },
-        title: closed ? 'Planning is closed' : 'Could not load this',
-        subtitle: planningErrorMessage(e),
-        primaryActionLabel: closed ? 'Close' : 'Retry',
+        title: closed ? l.planning_uiClosed : l.planning_uiCouldNotLoad,
+        subtitle: planningErrorText(l, e),
+        primaryActionLabel: closed ? l.flow_close : l.commonRetry,
         onPrimaryAction:
             closed ? () => Navigator.of(context).maybePop() : onRetry,
       ),
@@ -369,7 +381,7 @@ class PlanningNewDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     container: true,
-    label: 'New from your partner',
+    label: AppLocalizations.of(context)!.planning_uiNewFromPartner,
     child: Container(
       width: Spacing.sm + Spacing.xs / 2,
       height: Spacing.sm + Spacing.xs / 2,
@@ -493,10 +505,14 @@ void popPlanningSheet<T>(BuildContext context, [T? result]) {
 }
 
 /// Why [value] is not a web address Planning can link to; null when it is.
-String? planningUrlError(String value) =>
+String? planningUrlError(BuildContext context, String value) =>
     normalizePlanningUrl(value) == null
-        ? 'Enter a web address, like airbnb.com/rooms/1'
+        ? AppLocalizations.of(context)!.planning_uiUrlHint
         : null;
+
+/// [planningUrlError] as a form validator for [context].
+String? Function(String) planningUrlValidator(BuildContext context) =>
+    (value) => planningUrlError(context, value);
 
 /// "villa.example/ubud" -> "https://villa.example/ubud". Null unless the
 /// result is an http(s) address with a dotted host (the server re-checks).
@@ -513,11 +529,18 @@ String? normalizePlanningUrl(String input) {
   return withScheme;
 }
 
-String planningMemberName(List<PlanningMember> members, String? id) {
+String planningMemberName(
+  BuildContext context,
+  List<PlanningMember> members,
+  String? id,
+) {
+  final l = AppLocalizations.of(context)!;
   for (final m in members) {
-    if (m.id == id) return m.displayName.isEmpty ? 'Partner' : m.displayName;
+    if (m.id == id) {
+      return m.displayName.isEmpty ? l.planning_uiMemberPartner : m.displayName;
+    }
   }
-  return 'Someone';
+  return l.planning_uiMemberSomeone;
 }
 
 /// Where a Planning push opens: its relationship and plan, or null if the
@@ -539,13 +562,15 @@ class PlanningUnavailableScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: CircleAppBar(title: const Text('Planning')),
+    appBar: CircleAppBar(
+      title: Text(AppLocalizations.of(context)!.planning_homeTabPlanning),
+    ),
     body: Center(
       child: EmptyStateWidget(
         type: EmptyStateType.custom,
         icon: Icons.checklist_rounded,
-        title: 'Planning unavailable.',
-        actionLabel: 'Go back',
+        title: AppLocalizations.of(context)!.planning_uiUnavailable,
+        actionLabel: AppLocalizations.of(context)!.errorGoBack,
         onAction: () async {
           if (!await Navigator.of(context).maybePop() && context.mounted)
             GoRouter.maybeOf(context)?.go('/home');

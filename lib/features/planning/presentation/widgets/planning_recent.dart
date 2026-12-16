@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
 import 'package:attune/core/utils/date_formatter.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
@@ -114,7 +115,7 @@ class PlanningRecentRow extends ConsumerWidget {
                   children: [
                     if (pinned)
                       Semantics(
-                        label: 'Pinned',
+                        label: AppLocalizations.of(context)!.planning_recentPinned,
                         child: Icon(
                           Icons.push_pin_rounded,
                           size: 18,
@@ -190,7 +191,7 @@ class PlanningRecentSection extends ConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Spacing.sm),
                   child: Text(
-                    'Recent',
+                    AppLocalizations.of(context)!.planning_recentTitle,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
@@ -199,7 +200,7 @@ class PlanningRecentSection extends ConsumerWidget {
                 ),
               ),
               if (more)
-                TextButton(onPressed: onSeeAll, child: const Text('See all')),
+                TextButton(onPressed: onSeeAll, child: Text(AppLocalizations.of(context)!.planning_recentSeeAll)),
             ],
           ),
           if (!more) const Gap(Spacing.sm),

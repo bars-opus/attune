@@ -5,6 +5,7 @@ import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/core/widgets/app_countdown.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -30,7 +31,7 @@ class DateBlockView extends ConsumerWidget {
           .setDate(block, start, end);
     } on PlanningStaleVersion {
       if (context.mounted) {
-        context.showInfoSnackbar('Your partner just changed this date. Showing theirs.');
+        context.showInfoSnackbar(AppLocalizations.of(context)!.planning_dateBlockChanged);
       }
     } catch (e) {
       if (context.mounted) showPlanningError(context, e);
@@ -68,7 +69,7 @@ class DateBlockView extends ConsumerWidget {
       showAvatar: false,
       iconSize: 20.h,
       iconColor: Theme.of(context).colorScheme.primary,
-      title: 'A single date',
+      title: AppLocalizations.of(context)!.planning_dateBlockSingle,
       subtitle: '',
       padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
       showDivider: true,
@@ -80,7 +81,7 @@ class DateBlockView extends ConsumerWidget {
       icon: Icons.date_range_rounded,
       showAvatar: false,
       iconColor: Theme.of(context).colorScheme.primary,
-      title: 'A start and an end date',
+      title: AppLocalizations.of(context)!.planning_dateBlockRange,
       subtitle: '',
       padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
       showDivider: withRemove, // Remove follows it
@@ -93,7 +94,7 @@ class DateBlockView extends ConsumerWidget {
         showAvatar: false,
         iconSize: 20.h,
         iconColor: Theme.of(context).colorScheme.onSurfaceVariant,
-        title: 'Remove the date',
+        title: AppLocalizations.of(context)!.planning_dateBlockRemove,
         subtitle: '',
         padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
         showDivider: false,
@@ -156,14 +157,14 @@ class DateBlockView extends ConsumerWidget {
         children: [
           Semantics(
             button: true,
-            hint: 'Change or remove the date',
+            hint: AppLocalizations.of(context)!.planning_dateBlockEditHint,
             child: InkWell(
               borderRadius: BorderRadius.circular(BorderRadiusTokens.sm),
               onTap: () => _edit(context, ref),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
                 child: Text(
-                  formatPlanningRange(block.dateStart, block.dateEnd),
+                  formatPlanningRange(context, block.dateStart, block.dateEnd),
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -188,7 +189,7 @@ class DateBlockView extends ConsumerWidget {
       children: [
         // No date yet: the heading itself asks for one (no separate line).
         Text(
-          block.title ?? 'Pick a date',
+          block.title ?? AppLocalizations.of(context)!.planning_dateBlockPick,
           style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w400),
         ),
         // heading, then the choices

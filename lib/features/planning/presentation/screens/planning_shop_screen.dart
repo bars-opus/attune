@@ -14,6 +14,7 @@ import 'package:attune/core/widgets/app_text_form_field.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/circle_app_bar.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -87,18 +88,20 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
       if (result.log) {
         // Only a line the server really made is "Logged" (review C1).
         if (done == null || !done.logged) {
-          context.showInfoSnackbar('Nothing was logged. Try again.');
+          context.showInfoSnackbar(AppLocalizations.of(context)!.planning_shopNothingLogged);
           return;
         }
         // Said before leaving, while this page's messenger is still at hand.
         context.showInfoSnackbar(
-          'Logged ${formatPlanningMoney(done.totalMinor ?? result.totalMinor!, currency)} '
-          'in ${done.title ?? 'this plan'}',
+          AppLocalizations.of(context)!.planning_shopLogged(
+            formatPlanningMoney(done.totalMinor ?? result.totalMinor!, currency),
+            done.title ?? AppLocalizations.of(context)!.planning_shopThisPlan,
+          ),
         );
       }
       Navigator.of(context).pop();
     } on PlanningNetwork {
-      if (mounted) context.showInfoSnackbar("You're offline. The trip stays open until you're back.");
+      if (mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_shopOffline);
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     } finally {
@@ -145,7 +148,7 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
                             color: theme.colorScheme.primaryContainer,
                             borderRadius: BorderRadius.circular(BorderRadiusTokens.sm),
                           ),
-                          child: Text('New', style: theme.textTheme.labelSmall),
+                          child: Text(AppLocalizations.of(context)!.planning_shopNew, style: theme.textTheme.labelSmall),
                         )
                         : null,
               ),
@@ -164,18 +167,21 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
     if (detail == null || block == null) {
       return Scaffold(
         appBar: CircleAppBar(),
-        body: const Padding(
+        body: Padding(
           padding: Spacing.allMd,
           child: Align(
             alignment: Alignment.topCenter,
-            child: PlanningRowsCardSkeleton(rows: [0.5, 0.65, 0.4, 0.55, 0.45], label: 'Loading list'),
+            child: PlanningRowsCardSkeleton(
+              rows: const [0.5, 0.65, 0.4, 0.55, 0.45],
+              label: AppLocalizations.of(context)!.planning_shopLoadingList,
+            ),
           ),
         ),
       );
     }
     final me = ref.watch(planningCurrentUserIdProvider) ?? '';
     final partner =
-        planningFirstName(detail.members.where((m) => m.id != me).firstOrNull?.displayName) ?? 'Your partner';
+        planningFirstName(detail.members.where((m) => m.id != me).firstOrNull?.displayName) ?? AppLocalizations.of(context)!.planning_checklistYourPartner;
     final currency = detail.entry.currency;
     final since = block.shopTrip?.startedAt ?? _openedAt;
     final ticked = [
@@ -189,7 +195,7 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
     final groups = planningAisleGroups(shown, block.aisleMemory);
     final left = planningEstimatedTotal(block.items);
     return Scaffold(
-      appBar: CircleAppBar(title: Text(block.title ?? 'Shopping list')),
+      appBar: CircleAppBar(title: Text(block.title ?? AppLocalizations.of(context)!.planning_shopTitleFallback)),
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         excludeFromSemantics: true,
@@ -203,7 +209,7 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
                   if (groups.isEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: Spacing.xl),
-                      child: Center(child: Text("Everything's ticked off.", style: theme.textTheme.titleMedium)),
+                      child: Center(child: Text(AppLocalizations.of(context)!.planning_shopAllTicked, style: theme.textTheme.titleMedium)),
                     ),
                   for (final g in groups) ...[
                     Padding(
@@ -226,8 +232,8 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
                   AppTextFormField(
                     controller: _add,
                     dictation: true,
-                    label: 'Add item',
-                    hintText: 'Milk',
+                    label: AppLocalizations.of(context)!.planning_shopAddItem,
+                    hintText: AppLocalizations.of(context)!.planning_shopAddItemHint,
                     textInputAction: TextInputAction.done,
                     inputFormatters: [CodePointLengthFormatter(500)],
                     onFieldSubmitted: (_) {
@@ -251,12 +257,12 @@ class _PlanningShopScreenState extends ConsumerState<PlanningShopScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: Spacing.sm),
                         child: Text(
-                          'Estimated total ${formatPlanningMoney(left, currency)}',
+                          AppLocalizations.of(context)!.planning_shopEstimatedTotal(formatPlanningMoney(left, currency)),
                           style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                         ),
                       ),
                     AppButton(
-                      label: 'Done shopping',
+                      label: AppLocalizations.of(context)!.planning_shopDone,
                       isLoading: _ending,
                       onPressed: () => _done(block, ticked, currency),
                     ),

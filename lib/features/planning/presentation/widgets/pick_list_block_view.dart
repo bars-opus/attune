@@ -46,6 +46,7 @@ import '../planning_workspace_flag.dart';
 import 'date_idea_library_view.dart';
 import 'date_surprise_sheet.dart';
 import 'link_block_view.dart' show PlanningPreviewImage;
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// The manual the pick list's info button opens: Planning's, whose "Money
 /// and big days" section explains private hearts (planning_private_hearts).
@@ -133,7 +134,9 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
       final quiet = ref.read(isQuietProvider);
       ref.read(hapticsProvider).light();
       if (!quiet) showPetalBloom(context, origin: const Offset(0.5, 0.35));
-      context.showInfoSnackbar(_names ? 'You both love ${item.text}' : 'You both liked this');
+      context.showInfoSnackbar(_names
+          ? AppLocalizations.of(context)!.planning_pickListBothLoveName(item.text)
+          : AppLocalizations.of(context)!.planning_pickListBothLiked);
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     }
@@ -149,7 +152,7 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
       _add.clear();
       _addId = const Uuid().v4();
     } on PlanningPickDuplicate {
-      if (mounted) context.showInfoSnackbar("That's already on the list.");
+      if (mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_pickListAlreadyOnList);
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     } finally {
@@ -161,12 +164,12 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
   /// already there by that name. Null when it failed (said here).
   Future<PlanningItem?> _addLibrary(DateIdea idea) async {
     PlanningItem? there() => block.items
-        .where((i) => dateIdeaNameKey(i.text) == dateIdeaNameKey(idea.title))
+        .where((i) => dateIdeaNameKey(i.text) == dateIdeaNameKey(idea.title(AppLocalizations.of(context)!)))
         .firstOrNull;
     final had = there();
     if (had != null) return had;
     try {
-      return await _ctl.savePick(block.id, id: const Uuid().v4(), label: idea.title);
+      return await _ctl.savePick(block.id, id: const Uuid().v4(), label: idea.title(AppLocalizations.of(context)!));
     } on PlanningPickDuplicate {
       return there();
     } catch (e) {
@@ -188,7 +191,8 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
     final item = await _addLibrary(idea);
     if (item == null || !mounted) return;
     if (choice == DateIdeaChoice.add) {
-      context.showInfoSnackbar('Added ${idea.title} to your ideas');
+      context.showInfoSnackbar(
+          AppLocalizations.of(context)!.planning_pickListAddedToIdeas(idea.title(AppLocalizations.of(context)!)));
       return;
     }
     await planDateFromIdea(context, ref,
@@ -209,8 +213,8 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
     }
     if (!mounted) return;
     context.showInfoSnackbar(
-      'Removed ${item.text}',
-      actionLabel: 'Undo',
+      AppLocalizations.of(context)!.planning_pickListRemoved(item.text),
+      actionLabel: AppLocalizations.of(context)!.todos_undo,
       onAction: () => ctl.restoreItem(block.id, item.id, index: index),
     );
   }
@@ -222,7 +226,10 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
     final addedBy = _names || item.createdBy == null
         ? null
         : MyDateFormat.join([
-            'Added by ${item.createdBy == me ? 'you' : planningMemberName(members, item.createdBy)}',
+            item.createdBy == me
+                ? AppLocalizations.of(context)!.planning_pickListAddedByYou
+                : AppLocalizations.of(context)!
+                    .planning_pickListAddedBy(planningMemberName(context, members, item.createdBy)),
             MyDateFormat.toDate(item.createdAt.toLocal()),
           ]);
     final result = await BottomSheetUtils.showDocumentationBottomSheet<_PickEdit>(
@@ -252,9 +259,9 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
     try {
       await _ctl.savePick(block.id, existing: item, label: result.label, note: result.note, url: result.url);
     } on PlanningPickDuplicate {
-      if (mounted) context.showInfoSnackbar("That's already on the list.");
+      if (mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_pickListAlreadyOnList);
     } on PlanningStaleVersion {
-      if (mounted) context.showInfoSnackbar('Your partner just changed this. Showing theirs.');
+      if (mounted) context.showInfoSnackbar(AppLocalizations.of(context)!.planning_pickListPartnerChanged);
     } catch (e) {
       if (mounted) showPlanningError(context, e);
     }
@@ -265,9 +272,10 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final on = item.likedByMe;
+    final l = AppLocalizations.of(context)!;
     final tooltip = on
-        ? (_names ? 'Loved, only you can see this' : 'Liked, only you can see this')
-        : (_names ? 'Love ${item.text}' : 'Like ${item.text}');
+        ? (_names ? l.planning_pickListLovedPrivate : l.planning_pickListLikedPrivate)
+        : (_names ? l.planning_pickListLoveName(item.text) : l.planning_pickListLikeIdea(item.text));
     final note = item.details.notes;
     // Date nights v2: the idea's link (as a wish shows it) and when it was
     // last done.
@@ -343,7 +351,7 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
                     ),
                   if (last != null)
                     Text(
-                      planningLastTimeLabel(last),
+                      planningLastTimeLabel(AppLocalizations.of(context)!, last),
                       style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                     ),
                 ],
@@ -356,7 +364,7 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
                   if (isNew)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Spacing.xs),
-                      child: Text('New', style: theme.textTheme.labelSmall?.copyWith(color: scheme.primary)),
+                      child: Text(l.planning_pickListNew, style: theme.textTheme.labelSmall?.copyWith(color: scheme.primary)),
                     ),
                   if (!template)
                     IconButton(
@@ -422,7 +430,7 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
     final on = ref.watch(planningWorkspaceR6OnProvider);
     final heading = Row(
       children: [
-        Expanded(child: Text(block.title ?? (_names ? 'Names we like' : 'Ideas'), style: theme.textTheme.titleMedium)),
+        Expanded(child: Text(block.title ?? (_names ? AppLocalizations.of(context)!.planning_pickListDefaultTitleNames : AppLocalizations.of(context)!.planning_pickListDefaultTitleIdeas), style: theme.textTheme.titleMedium)),
         // No info button here (owner 2026-12-07): the privacy note below
         // is the app's info box and opens how hearts work.
         if (widget.menu != null) widget.menu!,
@@ -436,9 +444,9 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           heading,
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: Spacing.sm),
-            child: SchimmerSkeletonLines(semanticsLabel: 'Loading the list'),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
+            child: SchimmerSkeletonLines(semanticsLabel: AppLocalizations.of(context)!.planning_pickListLoadingList),
           ),
         ],
       );
@@ -480,13 +488,13 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
     final addInput = AppTextFormField(
           key: const ValueKey('pick-add'),
           controller: _add,
-          label: _names ? 'Add a name' : 'Add an idea',
+          label: _names ? AppLocalizations.of(context)!.planning_pickListAddNameLabel : AppLocalizations.of(context)!.planning_pickListAddIdeaLabel,
           textInputAction: TextInputAction.done,
           textCapitalization: TextCapitalization.words,
           inputFormatters: [CodePointLengthFormatter(120)],
           onFieldSubmitted: (_) => _submitAdd(),
           suffixIcon: IconButton(
-            tooltip: _names ? 'Add name' : 'Add idea',
+            tooltip: _names ? AppLocalizations.of(context)!.planning_pickListAddNameTooltip : AppLocalizations.of(context)!.planning_pickListAddIdeaTooltip,
             icon: const Icon(Icons.add_rounded),
             onPressed: _submitAdd,
           ),
@@ -511,10 +519,10 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
               key: const ValueKey('pick-note'),
               child: PlanningPickNote(
                 text: template
-                    ? (_names ? 'Hearts are added in each plan, not the template.' : 'Likes are added in each plan, not the template.')
-                    : (_names
-                        ? 'Your hearts are private. A name shows here as loved only when you both heart it.'
-                        : planningIdeasPrivacyNote),
+                    ? (_names
+                        ? AppLocalizations.of(context)!.planning_pickListTemplateNoteNames
+                        : AppLocalizations.of(context)!.planning_pickListTemplateNoteIdeas)
+                    : (_names ? AppLocalizations.of(context)!.planning_pickListPrivacyNames : null),
               ),
             ),
             if (!template && block.items.isNotEmpty && !searchOpen)
@@ -524,7 +532,7 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: AppFilterChip(
-                    label: _names ? 'Only my hearts' : 'Only my likes',
+                    label: _names ? AppLocalizations.of(context)!.planning_pickListOnlyMyHearts : AppLocalizations.of(context)!.planning_pickListOnlyMyLikes,
                     selected: _mineOnly,
                     materialTapTargetSize: MaterialTapTargetSize.padded,
                     onSelected: (v) => setState(() => _mineOnly = v),
@@ -537,7 +545,7 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
                 padding: const EdgeInsets.only(top: Spacing.xs),
                 child: SearchFormField(
                   controller: _search,
-                  hintText: _names ? 'Search names' : 'Search ideas',
+                  hintText: _names ? AppLocalizations.of(context)!.planning_pickListSearchNames : AppLocalizations.of(context)!.planning_pickListSearchIdeas,
                   onChanged: (_) => setState(() {}),
                   onClearPressed: () => setState(_search.clear),
                 ),
@@ -547,7 +555,9 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
                 key: const ValueKey('pick-search-count'),
                 padding: const EdgeInsets.only(top: Spacing.xs),
                 child: Text(
-                  '$shown ${_names ? (shown == 1 ? 'name' : 'names') : (shown == 1 ? 'idea' : 'ideas')}',
+                  _names
+                      ? AppLocalizations.of(context)!.planning_pickListSearchCountNames(shown)
+                      : AppLocalizations.of(context)!.planning_pickListSearchCountIdeas(shown),
                   style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ),
@@ -566,7 +576,7 @@ class _PickListBlockViewState extends ConsumerState<PickListBlockView> {
                     color: _matchGrey(scheme),
                     borderRadius: const BorderRadius.vertical(top: Radius.circular(BorderRadiusTokens.md)),
                   ),
-                  child: Text(planningPickMatchLabel(block.pickKind), style: theme.textTheme.titleSmall),
+                  child: Text(planningPickMatchLabel(AppLocalizations.of(context)!, block.pickKind), style: theme.textTheme.titleSmall),
                 ),
               ),
             for (final (i, m) in groups.matches.indexed)
@@ -696,7 +706,7 @@ class _PickSheetState extends State<_PickSheet> {
   late final _url = TextEditingController(text: widget.item.url ?? '');
   bool _tried = false;
 
-  String? get _urlError => _url.text.trim().isEmpty ? null : planningUrlError(_url.text);
+  String? get _urlError => _url.text.trim().isEmpty ? null : planningUrlError(context, _url.text);
 
   @override
   void dispose() {
@@ -734,12 +744,13 @@ class _PickSheetState extends State<_PickSheet> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final labelColor = scheme.onSurface.withValues(alpha: 0.6);
-    final labelError = _tried && _label.text.trim().isEmpty ? 'Write something' : null;
+    final l = AppLocalizations.of(context)!;
+    final labelError = _tried && _label.text.trim().isEmpty ? l.planning_pickListWriteSomething : null;
     final urlError = _tried || _url.text.isNotEmpty ? _urlError : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BottomSheetHeader(title: widget.names ? 'Name' : '', actionLabel: 'Save', onPressed: _save),
+        BottomSheetHeader(title: widget.names ? l.planning_pickListSheetNameTitle : '', actionLabel: l.commonSave, onPressed: _save),
         Flexible(
           child: SingleChildScrollView(
             // Room under the fields for the keyboard, so they scroll into
@@ -759,7 +770,7 @@ class _PickSheetState extends State<_PickSheet> {
                     AppTextFormField(
                       key: const ValueKey('pick-sheet-label'),
                       controller: _label,
-                      label: widget.names ? 'Name' : 'Idea',
+                      label: widget.names ? l.planning_pickListSheetNameTitle : l.planning_pickListSheetIdea,
                       labelColor: labelColor,
                       height: labelError == null ? FormTokens.compactFieldHeight : null,
                       inputFormatters: [CodePointLengthFormatter(120)],
@@ -770,8 +781,8 @@ class _PickSheetState extends State<_PickSheet> {
                     AppTextFormField(
                       key: const ValueKey('pick-sheet-note'),
                       controller: _note,
-                      label: 'Note',
-                      hintText: widget.names ? 'What it means, who it honours…' : 'Anything to remember',
+                      label: l.planning_pickListSheetNote,
+                      hintText: widget.names ? l.planning_pickListSheetNoteHintNames : l.planning_pickListSheetNoteHintIdeas,
                       labelColor: labelColor,
                       minLines: 2,
                       maxLines: 6,
@@ -797,8 +808,8 @@ class _PickSheetState extends State<_PickSheet> {
                     keyboardType: TextInputType.url,
                     autocorrect: false,
                     enableSuggestions: false,
-                    label: 'Link (optional)',
-                    hintText: 'instagram.com/p/…',
+                    label: l.planning_pickListSheetLink,
+                    hintText: l.planning_pickListSheetLinkHint,
                     labelColor: labelColor,
                     height: urlError == null ? FormTokens.compactFieldHeight : null,
                     errorText: urlError,
@@ -819,7 +830,7 @@ class _PickSheetState extends State<_PickSheet> {
                         showAvatar: false,
                         iconSize: 20.h,
                         iconColor: scheme.error,
-                        title: 'Delete',
+                        title: l.planning_pickListSheetDelete,
                         titleFontColor: scheme.error,
                         subtitle: '',
                         padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
@@ -836,7 +847,7 @@ class _PickSheetState extends State<_PickSheet> {
                   const Gap(Spacing.xl),
                   AppButton(
                     key: const ValueKey('pick-sheet-plan-date'),
-                    label: 'Plan this date',
+                    label: l.planning_pickListSheetPlanDate,
                     iconData: Icons.event_available_rounded,
                     onPressed: () => popPlanningSheet(context, const _PickEdit.plan()),
                   ),
@@ -850,15 +861,13 @@ class _PickSheetState extends State<_PickSheet> {
   }
 }
 
-/// The ideas list's privacy note.
-const planningIdeasPrivacyNote = 'Your likes are private. An idea shows as liked only when you both like it.';
-
 /// The pick list's privacy note in the app's info box (owner 2026-12-07).
 /// Tapping it opens how hearts work, when the manual has it.
 class PlanningPickNote extends StatelessWidget {
-  const PlanningPickNote({super.key, required this.text});
+  const PlanningPickNote({super.key, this.text});
 
-  final String text;
+  /// The note; null reads the ideas list's privacy note.
+  final String? text;
 
   void _openManual(BuildContext context) {
     final module = DocumentationRegistry.getById(planningPickManualId);
@@ -883,12 +892,12 @@ class PlanningPickNote extends StatelessWidget {
       borderColor: scheme.info,
       iconColor: scheme.info,
       textTheme: theme.textTheme,
-      child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurface)),
+      child: Text(text ?? AppLocalizations.of(context)!.planning_pickListPrivacyIdeas, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurface)),
     );
     if (!canOpen) return box;
     return Semantics(
       button: true,
-      hint: 'Opens how hearts work',
+      hint: AppLocalizations.of(context)!.planning_pickListNoteOpensHearts,
       child: InkWell(
         // The info box's own corners.
         borderRadius: BorderRadius.circular(BorderRadiusTokens.lg.r),

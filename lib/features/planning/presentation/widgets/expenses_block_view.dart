@@ -1,4 +1,5 @@
 import 'package:attune/core/ui/glass/glass_select.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_text_controller.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
@@ -112,11 +113,11 @@ class ExpensesBlockView extends ConsumerWidget {
             return null;
           } on PlanningStaleVersion {
             context.showInfoSnackbar(
-              'Your partner just changed this expense. Showing theirs.',
+              AppLocalizations.of(context)!.planning_expensePartnerChanged,
             );
             return null;
           } catch (e) {
-            return planningErrorMessage(mapPlanningError(e));
+            return planningErrorText(AppLocalizations.of(context)!, mapPlanningError(e));
           }
         },
       ),
@@ -151,7 +152,7 @@ class ExpensesBlockView extends ConsumerWidget {
     if (bill && !paid && ref.read(planningBillsV2OnProvider)) {
       final picked = await showPlanningBillAmountSheet(
         context,
-        title: 'How much this time?',
+        title: AppLocalizations.of(context)!.planning_expenseHowMuchThisTime,
         lastMinor: item.amountMinor,
         currency: item.currency ?? detail.entry.currency,
       );
@@ -164,7 +165,9 @@ class ExpensesBlockView extends ConsumerWidget {
       if (outcome == TickOutcome.ignored) {
         ref.invalidate(planningEntryProvider(args));
         context.showInfoSnackbar(
-          paid ? 'Showing the latest.' : 'Already paid. Showing the latest.',
+          paid
+              ? AppLocalizations.of(context)!.planning_expenseShowingLatest
+              : AppLocalizations.of(context)!.planning_expenseAlreadyPaidLatest,
         );
         return;
       }
@@ -180,10 +183,19 @@ class ExpensesBlockView extends ConsumerWidget {
               .where((i) => i.id == item.id)
               .firstOrNull;
       final next = now?.dueDate;
+      final l = AppLocalizations.of(context)!;
       context.showInfoSnackbar(
-        '${item.text} paid for ${MyDateFormat.toMonth(item.dueDate!)}.'
-        '${next == null ? '' : ' Next due ${MyDateFormat.toDayMonth(next)}'}',
-        actionLabel: 'Undo',
+        next == null
+            ? l.planning_expenseBillPaid(
+              item.text,
+              MyDateFormat.toMonth(item.dueDate!),
+            )
+            : l.planning_expenseBillPaidNextDue(
+              item.text,
+              MyDateFormat.toMonth(item.dueDate!),
+              MyDateFormat.toDayMonth(next),
+            ),
+        actionLabel: l.planning_expenseUndo,
         onAction: () async {
           try {
             await ctl.setChecked(block.id, now ?? item, false);
@@ -206,7 +218,7 @@ class ExpensesBlockView extends ConsumerWidget {
   ) async {
     final picked = await showPlanningBillAmountSheet(
       context,
-      title: 'Top up',
+      title: AppLocalizations.of(context)!.planning_expenseTopUp,
       lastMinor: item.lastDone?.amountMinor ?? item.amountMinor,
       currency: item.currency ?? detail.entry.currency,
       members: detail.members,
@@ -239,9 +251,10 @@ class ExpensesBlockView extends ConsumerWidget {
       return;
     }
     if (!context.mounted) return;
+    final l = AppLocalizations.of(context)!;
     context.showInfoSnackbar(
-      'Removed ${item.text}',
-      actionLabel: 'Undo',
+      l.planning_expenseRemoved(item.text),
+      actionLabel: l.planning_expenseUndo,
       onAction: () => ctl.restoreItem(block.id, item.id, index: index),
     );
   }
@@ -296,8 +309,10 @@ class ExpensesBlockView extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
             child: Text(
               block.items.isEmpty
-                  ? 'Nothing spent yet.'
-                  : 'Nothing paid by ${planningMemberName(detail.members, view.paidBy)} yet.',
+                  ? AppLocalizations.of(context)!.planning_expenseNothingSpent
+                  : AppLocalizations.of(context)!.planning_expenseNothingPaidBy(
+                    planningMemberName(context, detail.members, view.paidBy),
+                  ),
               style: TextStyle(color: scheme.outline),
             ),
           ),
@@ -316,14 +331,14 @@ class ExpensesBlockView extends ConsumerWidget {
                 ), // InfoRowWidget's leading slot and gap
                 Expanded(
                   child: Text(
-                    'Items',
+                    AppLocalizations.of(context)!.planning_expenseItemsHeader,
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
                 ),
                 Text(
-                  'Prices',
+                  AppLocalizations.of(context)!.planning_expensePricesHeader,
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -378,10 +393,10 @@ class ExpensesBlockView extends ConsumerWidget {
                             Flexible(
                               child: Text(
                               topup
-                                  ? 'Top up'
+                                  ? AppLocalizations.of(context)!.planning_expenseTopUp
                                   : unpay
-                                  ? 'Mark as unpaid'
-                                  : 'Mark as paid',
+                                  ? AppLocalizations.of(context)!.planning_expenseMarkUnpaid
+                                  : AppLocalizations.of(context)!.planning_expenseMarkPaid,
                               style: TextStyle(
                                 color:
                                     unpay
@@ -425,15 +440,15 @@ class ExpensesBlockView extends ConsumerWidget {
                             CustomSemanticsAction(
                                   label:
                                       topup
-                                          ? 'Top up'
+                                          ? AppLocalizations.of(context)!.planning_expenseTopUp
                                           : unpay
-                                          ? 'Mark as unpaid'
-                                          : 'Mark as paid',
+                                          ? AppLocalizations.of(context)!.planning_expenseMarkUnpaid
+                                          : AppLocalizations.of(context)!.planning_expenseMarkPaid,
                                 ):
                                 () => topup
                                     ? _topUp(context, ref, item)
                                     : _togglePaid(context, ref, item),
-                            const CustomSemanticsAction(label: 'Delete'):
+                            CustomSemanticsAction(label: AppLocalizations.of(context)!.planning_expenseDelete):
                                 () => _delete(context, ref, item),
                           },
                           // The app's standard row; the full-width divider between lines
@@ -448,10 +463,12 @@ class ExpensesBlockView extends ConsumerWidget {
                             ),
                             subtitle: [
                               if (item.dueDate != null)
-                                'Due ${formatPlanningRange(item.dueDate, null)}',
+                                AppLocalizations.of(context)!.planning_expenseDue(
+                                  formatPlanningRange(context, item.dueDate, null),
+                                ),
                               // "Last top-up 3 days ago - GH₵200.00".
                               if (topup)
-                                for (final l in [planningTopupLabel(item, today)])
+                                for (final l in [planningTopupLabel(AppLocalizations.of(context)!, item, today)])
                                   if (l != null) l,
                               // "Paid for December - Kofi" (Round 6): who
                               // paid that month, never who ticked it.
@@ -460,12 +477,13 @@ class ExpensesBlockView extends ConsumerWidget {
                                   planningIsRepeatingBill(item) &&
                                   item.lastDone != null)
                                 planningBillPaidLabel(
+                                  AppLocalizations.of(context)!,
                                   item,
                                   who: switch (item.lastDone!.paidBy ??
                                       item.paidBy) {
                                     null => null,
-                                    final p when p == me => 'You',
-                                    final p => planningMemberName(
+                                    final p when p == me => AppLocalizations.of(context)!.planning_expenseYou,
+                                    final p => planningMemberName(context, 
                                       detail.members,
                                       p,
                                     ),
@@ -483,9 +501,9 @@ class ExpensesBlockView extends ConsumerWidget {
                                         const Gap(Spacing.xs),
                                         Semantics(
                                           label: switch (planningBillMonths(item)) {
-                                            3 => 'Repeats every 3 months',
-                                            12 => 'Repeats every year',
-                                            _ => 'Repeats monthly',
+                                            3 => AppLocalizations.of(context)!.planning_expenseRepeatsEvery3Months,
+                                            12 => AppLocalizations.of(context)!.planning_expenseRepeatsEveryYear,
+                                            _ => AppLocalizations.of(context)!.planning_expenseRepeatsMonthly,
                                           },
                                           child: Icon(
                                             Icons.repeat_rounded,
@@ -497,7 +515,7 @@ class ExpensesBlockView extends ConsumerWidget {
                                           ),
                                         ),
                                         if (billsV2)
-                                          for (final tag in [planningBillDueTag(item, today)])
+                                          for (final tag in [planningBillDueTag(AppLocalizations.of(context)!, item, today)])
                                             if (tag != null) ...[
                                               const Gap(Spacing.xs),
                                               Flexible(
@@ -509,7 +527,7 @@ class ExpensesBlockView extends ConsumerWidget {
                                             ],
                                       ],
                                     )
-                                    : (billsV2 && planningBillDueTag(item, today) != null
+                                    : (billsV2 && planningBillDueTag(AppLocalizations.of(context)!, item, today) != null
                                         ? (title) => Row(
                                           children: [
                                             Flexible(child: title),
@@ -517,7 +535,7 @@ class ExpensesBlockView extends ConsumerWidget {
                                             Flexible(
                                               child: _DueTag(
                                                 key: ValueKey('expense-due-tag-${item.id}'),
-                                                text: planningBillDueTag(item, today)!,
+                                                text: planningBillDueTag(AppLocalizations.of(context)!, item, today)!,
                                               ),
                                             ),
                                           ],
@@ -529,7 +547,9 @@ class ExpensesBlockView extends ConsumerWidget {
                             onTap: () => _edit(context, ref, item),
                             leadingWidget: Semantics(
                               label:
-                                  'Paid by ${planningMemberName(detail.members, item.paidBy)}',
+                                  AppLocalizations.of(context)!.planning_expensePaidBySemantics(
+                                    planningMemberName(context, detail.members, item.paidBy),
+                                  ),
                               excludeSemantics: true,
                               child: CircleAvatar(
                                 radius: 14,
@@ -595,7 +615,9 @@ class ExpensesBlockView extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(top: Spacing.sm),
               child: Text(
-                'Paid by ${planningMemberName(detail.members, view.paidBy)}',
+                AppLocalizations.of(context)!.planning_expensePaidBySemantics(
+                  planningMemberName(context, detail.members, view.paidBy),
+                ),
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -606,7 +628,7 @@ class ExpensesBlockView extends ConsumerWidget {
           if (anyPaid && !allPaid) ...[
             _TotalRow(
               icon: Icons.check_circle_outline_rounded,
-              title: 'Paid',
+              title: AppLocalizations.of(context)!.planning_expensePaid,
               emphasis: true,
               amount: money((t) => t.paid),
               roll: roll((t) => t.paid),
@@ -615,7 +637,7 @@ class ExpensesBlockView extends ConsumerWidget {
             AppDivider(),
             _TotalRow(
               icon: Icons.schedule_rounded,
-              title: 'Left to pay',
+              title: AppLocalizations.of(context)!.planning_expenseLeftToPay,
               amount: money((t) => t.total - t.paid),
               roll: roll((t) => t.total - t.paid),
               amountColor: scheme.error,
@@ -627,8 +649,8 @@ class ExpensesBlockView extends ConsumerWidget {
           ],
           _TotalRow(
             icon: Icons.receipt_long_outlined,
-            title: 'Total',
-            subtitle: allPaid ? 'All paid' : '',
+            title: AppLocalizations.of(context)!.planning_expenseTotal,
+            subtitle: allPaid ? AppLocalizations.of(context)!.planning_expenseAllPaid : '',
             amount: money((t) => t.total),
             roll: roll((t) => t.total),
             emphasis: !anyPaid || allPaid,
@@ -643,7 +665,7 @@ class ExpensesBlockView extends ConsumerWidget {
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Add expense'),
+            label: Text(AppLocalizations.of(context)!.planning_expenseAddExpense),
             onPressed: () => _edit(context, ref, null),
           ),
         ),
@@ -652,7 +674,7 @@ class ExpensesBlockView extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(children: [
-          Expanded(child: Text(block.title ?? 'Expenses', style: theme.textTheme.titleMedium)),
+          Expanded(child: Text(block.title ?? AppLocalizations.of(context)!.planning_expenseDefaultTitle, style: theme.textTheme.titleMedium)),
           if (menu != null) menu!,
         ]),
         Gap(tabs ? Spacing.sm : Spacing.lg),
@@ -660,9 +682,15 @@ class ExpensesBlockView extends ConsumerWidget {
         // motion once) when the flag loads after the plan (owner 2026-12-07).
         PlanningTwoTabs(
             showTabs: tabs,
-            tabs: const [
-              AppTabItem(label: 'Bills', icon: Icons.receipt_long_outlined),
-              AppTabItem(label: 'Spent', icon: Icons.pie_chart_outline_rounded),
+            tabs: [
+              AppTabItem(
+                label: AppLocalizations.of(context)!.planning_expenseTabBills,
+                icon: Icons.receipt_long_outlined,
+              ),
+              AppTabItem(
+                label: AppLocalizations.of(context)!.planning_expenseTabSpent,
+                icon: Icons.pie_chart_outline_rounded,
+              ),
             ],
             first: Column(crossAxisAlignment: CrossAxisAlignment.start, children: body),
             second: BillSpendView(block: block, detail: detail),
@@ -948,11 +976,11 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
   Widget _kindPick() => GlassSelect<_Kind>(
     key: const ValueKey('expense-kind-pick'),
     value: _kind,
-    decoration: const InputDecoration(labelText: 'Kind'),
-    items: const [
-      (_Kind.bill, 'Bill'),
-      (_Kind.topup, 'Top-up'),
-      (_Kind.oneOff, 'One-off'),
+    decoration: InputDecoration(labelText: AppLocalizations.of(context)!.planning_expenseKind),
+    items: [
+      (_Kind.bill, AppLocalizations.of(context)!.planning_expenseKindBill),
+      (_Kind.topup, AppLocalizations.of(context)!.planning_expenseKindTopUp),
+      (_Kind.oneOff, AppLocalizations.of(context)!.planning_expenseKindOneOff),
     ],
     onChanged: (k) {
       if (k == _kind) return;
@@ -977,11 +1005,11 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
   Widget _repeatPick() => GlassSelect<String?>(
     key: const ValueKey('expense-repeat-pick'),
     value: _freq,
-    decoration: const InputDecoration(labelText: 'Repeats'),
-    items: const [
-      ('monthly', 'Every month'),
-      ('quarterly', 'Every 3 months'),
-      ('yearly', 'Every year'),
+    decoration: InputDecoration(labelText: AppLocalizations.of(context)!.planning_expenseRepeats),
+    items: [
+      ('monthly', AppLocalizations.of(context)!.planning_expenseEveryMonth),
+      ('quarterly', AppLocalizations.of(context)!.planning_expenseEvery3Months),
+      ('yearly', AppLocalizations.of(context)!.planning_expenseEveryYear),
     ],
     onChanged: (v) {
       _freq = v;
@@ -1000,7 +1028,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
           children: [
             Icon(Icons.repeat_rounded, color: scheme.primary),
             const Gap(Spacing.md),
-            const Expanded(child: Text('Repeats every month')),
+            Expanded(child: Text(AppLocalizations.of(context)!.planning_expenseRepeatsEveryMonth)),
             Switch(value: _repeat, onChanged: _setRepeat),
           ],
         ),
@@ -1037,12 +1065,12 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
           ...planningCommonCurrencies,
         }.toList();
     final labelError =
-        _tried && _label.text.trim().isEmpty ? 'Say what it was for' : null;
+        _tried && _label.text.trim().isEmpty ? AppLocalizations.of(context)!.planning_expenseSayWhatFor : null;
     final amountError =
         _amount.text.isNotEmpty && _amountMinor == null
-            ? 'Enter an amount like 12.50'
+            ? AppLocalizations.of(context)!.planning_expenseEnterAmountLike
             : (_tried && _amount.text.trim().isEmpty
-                ? 'Enter an amount'
+                ? AppLocalizations.of(context)!.planning_expenseEnterAmount
                 : null);
     final byAmount =
         widget.r6 && widget.splitOn ? _mode == _SplitMode.amount : !_equal;
@@ -1052,11 +1080,11 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                 _tried &&
                 (typedShare == null ||
                     (_amountMinor != null && typedShare > _amountMinor!))
-            ? 'Enter their share, up to the amount'
+            ? AppLocalizations.of(context)!.planning_expenseEnterShare
             : null;
     final pctError =
         _pctInvalid || (_tried && _mode == _SplitMode.percent && _pctValue == null)
-            ? 'Enter a percentage from 0 to 100'
+            ? AppLocalizations.of(context)!.planning_expenseEnterPercent
             : null;
     final pctShare =
         _pctValue == null || _amountMinor == null
@@ -1070,8 +1098,8 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
       children: [
         // Done saves; something missing keeps the sheet open and its field says what.
         BottomSheetHeader(
-            actionLabel: 'Save',
-          title: widget.item == null ? 'Add expense' : 'Edit expense',
+            actionLabel: AppLocalizations.of(context)!.commonSave,
+          title: widget.item == null ? AppLocalizations.of(context)!.planning_expenseAddExpense : AppLocalizations.of(context)!.planning_expenseEditExpense,
           // A percentage over 100 keeps the sheet open (_valid); a null
           // onPressed would close it.
           onPressed: _submit,
@@ -1100,8 +1128,8 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                   dictation: true,
                   autofocus: widget.item == null,
                   textCapitalization: TextCapitalization.sentences,
-                  label: 'What for',
-                  hintText: 'Dinner, taxi, tickets…',
+                  label: AppLocalizations.of(context)!.planning_expenseWhatFor,
+                  hintText: AppLocalizations.of(context)!.planning_expenseWhatForHint,
                   labelColor: labelColor,
                   height: height(labelError),
                   errorText: labelError,
@@ -1117,7 +1145,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
                   ],
-                  label: 'Amount',
+                  label: AppLocalizations.of(context)!.planning_expenseAmount,
                   hintText: planningMoneyHint(_currency),
                   labelColor: labelColor,
                   // The suffix holds the box at 48, so the currency sits centred in it.
@@ -1154,8 +1182,8 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                   iconColor: scheme.primary,
                   title:
                       _due == null
-                          ? 'No due date'
-                          : 'Due ${formatPlanningRange(_due, null)}',
+                          ? AppLocalizations.of(context)!.planning_expenseNoDueDate
+                          : AppLocalizations.of(context)!.planning_expenseDue(formatPlanningRange(context, _due, null)),
                   subtitle: '',
                   padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
                   showDivider: false,
@@ -1164,7 +1192,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                       _due == null
                           ? null
                           : IconButton(
-                            tooltip: 'Clear due date',
+                            tooltip: AppLocalizations.of(context)!.planning_expenseClearDueDate,
                             icon: const Icon(Icons.close_rounded),
                             onPressed: () => setState(() => _due = null),
                           ),
@@ -1201,7 +1229,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                 Text(
-                  'Paid by',
+                  AppLocalizations.of(context)!.planning_expensePaidByLabel,
                   // Centred over its choice (owner 2026-12-06).
                   textAlign: TextAlign.center,
                   style: Theme.of(
@@ -1217,9 +1245,9 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                         value: m.id,
                         label: Text(
                           m.id == widget.me
-                              ? 'Me'
+                              ? AppLocalizations.of(context)!.planning_expenseMe
                               : (m.displayName.isEmpty
-                                  ? 'Partner'
+                                  ? AppLocalizations.of(context)!.planning_expensePartner
                                   : m.displayName),
                         ),
                       ),
@@ -1238,11 +1266,11 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                   GlassSelect<_SplitMode>(
                     key: const ValueKey('expense-split-mode'),
                     value: _mode,
-                    decoration: const InputDecoration(labelText: 'Split'),
-                    items: const [
-                      (_SplitMode.equal, 'Equal'),
-                      (_SplitMode.amount, 'An amount'),
-                      (_SplitMode.percent, 'A percentage'),
+                    decoration: InputDecoration(labelText: AppLocalizations.of(context)!.planning_expenseSplit),
+                    items: [
+                      (_SplitMode.equal, AppLocalizations.of(context)!.planning_expenseSplitEqual),
+                      (_SplitMode.amount, AppLocalizations.of(context)!.planning_expenseSplitAmount),
+                      (_SplitMode.percent, AppLocalizations.of(context)!.planning_expenseSplitPercent),
                     ],
                     onChanged: (m) => setState(() => _mode = m),
                   ),
@@ -1257,12 +1285,12 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
                       ],
-                      label: "The other person's share",
+                      label: AppLocalizations.of(context)!.planning_expenseOtherShare,
                       hintText: planningMoneyHint(_currency),
                       labelColor: labelColor,
                       helperText:
                           shareError == null
-                              ? 'What the one who did not pay owes'
+                              ? AppLocalizations.of(context)!.planning_expenseOtherShareHelper
                               : null,
                       errorText: shareError,
                       onChanged: (_) => setState(() {}),
@@ -1279,7 +1307,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                         FilteringTextInputFormatter.digitsOnly,
                         LengthLimitingTextInputFormatter(3),
                       ],
-                      label: "The other person's share (%)",
+                      label: AppLocalizations.of(context)!.planning_expenseOtherSharePercent,
                       hintText: '50',
                       labelColor: labelColor,
                       suffixText: '%',
@@ -1296,7 +1324,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                   const Gap(Spacing.xs),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Split equally'),
+                    title: Text(AppLocalizations.of(context)!.planning_expenseSplitEqually),
                     value: _equal,
                     onChanged: (v) => setState(() => _equal = v),
                   ),
@@ -1310,12 +1338,12 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
                       ],
-                      label: "The other person's share",
+                      label: AppLocalizations.of(context)!.planning_expenseOtherShare,
                       hintText: planningMoneyHint(_currency),
                       labelColor: labelColor,
                       helperText:
                           shareError == null
-                              ? 'What the one who did not pay owes'
+                              ? AppLocalizations.of(context)!.planning_expenseOtherShareHelper
                               : null,
                       errorText: shareError,
                       onChanged: (_) => setState(() {}),

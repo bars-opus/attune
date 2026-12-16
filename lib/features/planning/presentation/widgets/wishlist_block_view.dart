@@ -14,6 +14,7 @@ import 'package:attune/core/ui/motion/petal_bloom.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiet_states/presentation/quiet_state_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -61,9 +62,9 @@ class WishlistBlockView extends ConsumerWidget {
   Future<void> _give(BuildContext context, WidgetRef ref, PlanningItem w, String partner) async {
     final ok = await planningConfirm(
       context,
-      title: 'Mark as given?',
-      message: '$partner will see it as received.',
-      confirmText: 'Mark as given',
+      title: AppLocalizations.of(context)!.planning_wishlistGiveTitle,
+      message: AppLocalizations.of(context)!.planning_wishlistGiveMessage(partner),
+      confirmText: AppLocalizations.of(context)!.planning_wishlistGiveConfirm,
     );
     if (!ok || !context.mounted) return;
     await _run(context, () => _ctl(ref).giveWish(block.id, w));
@@ -82,9 +83,9 @@ class WishlistBlockView extends ConsumerWidget {
   Future<void> _deleteWish(BuildContext context, WidgetRef ref, PlanningItem w) async {
     final ok = await planningConfirm(
       context,
-      title: 'Remove this wish?',
-      message: '"${w.text}" will be removed from the list.',
-      confirmText: 'Remove',
+      title: AppLocalizations.of(context)!.planning_wishlistRemoveWishTitle,
+      message: AppLocalizations.of(context)!.planning_wishlistRemoveWishMessage(w.text),
+      confirmText: AppLocalizations.of(context)!.planning_wishlistRemove,
       destructive: true,
     );
     if (!ok || !context.mounted) return;
@@ -94,9 +95,9 @@ class WishlistBlockView extends ConsumerWidget {
   Future<void> _deleteIdea(BuildContext context, WidgetRef ref, PlanningWishIdea d) async {
     final ok = await planningConfirm(
       context,
-      title: 'Remove this idea?',
-      message: '"${d.text}" will be removed from your ideas.',
-      confirmText: 'Remove',
+      title: AppLocalizations.of(context)!.planning_wishlistRemoveIdeaTitle,
+      message: AppLocalizations.of(context)!.planning_wishlistRemoveIdeaMessage(d.text),
+      confirmText: AppLocalizations.of(context)!.planning_wishlistRemove,
       destructive: true,
     );
     if (!ok || !context.mounted) return;
@@ -110,17 +111,18 @@ class WishlistBlockView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final on = ref.watch(planningWorkspaceR2OnProvider);
     final me = ref.watch(planningCurrentUserIdProvider);
     final partnerMember = detail.members.where((m) => m.id != me).firstOrNull;
-    final partner = planningFirstName(partnerMember?.displayName) ?? 'Your partner';
+    final partner = planningFirstName(partnerMember?.displayName) ?? l.planning_wishlistYourPartner;
     final currency = detail.entry.currency;
 
     final heading = Row(
       children: [
-        Expanded(child: Text(block.title ?? 'Wishlist', style: theme.textTheme.titleMedium)),
+        Expanded(child: Text(block.title ?? l.planning_wishlistTitle, style: theme.textTheme.titleMedium)),
         if (menu != null) menu!,
       ],
     );
@@ -141,7 +143,7 @@ class WishlistBlockView extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           heading,
-          Text('Wishes are added in each plan, not the template.', style: TextStyle(color: scheme.outline)),
+          Text(l.planning_wishlistTemplateNote, style: TextStyle(color: scheme.outline)),
         ],
       );
     }
@@ -154,7 +156,7 @@ class WishlistBlockView extends ConsumerWidget {
     final theirs = gotLast([for (final w in block.items) if (w.wishOwner != null && w.wishOwner != me) w]);
 
     Widget wishMenu(PlanningItem w) => GlassMenuButton<_WishMenu>(
-      tooltip: 'Wish options',
+      tooltip: l.planning_wishlistOptions,
       onSelected: (m) => switch (m) {
         _WishMenu.edit => showWishEditor(context, ref, args: args, block: block, wish: w, currency: currency),
         _WishMenu.delete => _deleteWish(context, ref, w),
@@ -162,10 +164,10 @@ class WishlistBlockView extends ConsumerWidget {
         _ => Future<void>.value(),
       },
       itemBuilder: (_) => [
-        const GlassMenuItem(value: _WishMenu.edit, label: 'Edit'),
+        GlassMenuItem(value: _WishMenu.edit, label: l.planning_wishlistEdit),
         // Only a wish we got ourselves can be undone; a gift stands.
-        if (w.wishGotSelf) const GlassMenuItem(value: _WishMenu.notYet, label: 'Not yet'),
-        const GlassMenuItem(value: _WishMenu.delete, label: 'Remove', destructive: true),
+        if (w.wishGotSelf) GlassMenuItem(value: _WishMenu.notYet, label: l.planning_wishlistNotYet),
+        GlassMenuItem(value: _WishMenu.delete, label: l.planning_wishlistRemove, destructive: true),
       ],
     );
 
@@ -209,13 +211,13 @@ class WishlistBlockView extends ConsumerWidget {
             final who =
                 planningFirstName(detail.members.where((m) => m.id == n.wisher).firstOrNull?.displayName) ?? partner;
             return n.got
-                ? "$who got '${n.text}' — no need to get it."
-                : "$who removed '${n.text}' — it's in your Ideas for $who.";
+                ? l.planning_wishlistNoticeGot(who, n.text)
+                : l.planning_wishlistNoticeRemoved(who, n.text);
           }(),
           onDismiss: () => _run(context, () => _ctl(ref).dismissWishNotice(block.id, n.id)),
         ),
       if (toSort.isNotEmpty) ...[
-        const _SectionTitle(text: 'Ours — to sort'),
+        _SectionTitle(text: l.planning_wishlistSectionOurs),
         AnimatedKeyedColumn(
           // Settles in as the plan opens (owner 2026-12-08).
           cascadeIn: true,
@@ -226,23 +228,23 @@ class WishlistBlockView extends ConsumerWidget {
               children: [
                 if (w.wishGivenAt != null)
                   w.wishGotSelf
-                      ? status(Icons.check_circle_rounded, 'Got it')
-                      : status(Icons.check_circle_outline_rounded, 'Given')
+                      ? status(Icons.check_circle_rounded, l.planning_wishlistGotIt)
+                      : status(Icons.check_circle_outline_rounded, l.planning_wishlistGiven)
                 else
                   TextButton.icon(
                     // An empty circle, as a radio button (owner 2026-12-07).
                     icon: const Icon(Icons.radio_button_unchecked_rounded),
-                    label: const Text('We got it'),
+                    label: Text(l.planning_wishlistWeGotIt),
                     onPressed: () => _got(context, ref, w, true),
                   ),
                 TextButton(
                   onPressed: me == null ? null : () => _run(context, () => _ctl(ref).setWishOwner(block.id, w, me)),
-                  child: const Text('Move to my wishes'),
+                  child: Text(l.planning_wishlistMoveToMine),
                 ),
                 if (partnerMember != null)
                   TextButton(
                     onPressed: () => _run(context, () => _ctl(ref).setWishOwner(block.id, w, partnerMember.id)),
-                    child: Text("Move to $partner's wishes"),
+                    child: Text(l.planning_wishlistMoveToPartner(partner)),
                   ),
               ],
             ),
@@ -251,20 +253,20 @@ class WishlistBlockView extends ConsumerWidget {
           ),
         ),
       ],
-      const _SectionTitle(text: 'My wishes'),
+      _SectionTitle(text: l.planning_wishlistSectionMine),
       AnimatedKeyedColumn(
         // Settles in as the plan opens (owner 2026-12-08).
         cascadeIn: true,
         children: rows(
           mine,
           (w) {
-            if (w.wishGotSelf) return status(Icons.check_circle_rounded, 'Got it');
-            if (w.wishGivenAt != null) return status(Icons.redeem_rounded, 'Received');
+            if (w.wishGotSelf) return status(Icons.check_circle_rounded, l.planning_wishlistGotIt);
+            if (w.wishGivenAt != null) return status(Icons.redeem_rounded, l.planning_wishlistReceived);
             // Bought it myself (owner 2026-12-07).
             return TextButton.icon(
               // An empty circle, as a radio button (owner 2026-12-07).
               icon: const Icon(Icons.radio_button_unchecked_rounded),
-              label: const Text('I got it'),
+              label: Text(l.planning_wishlistIGotIt),
               onPressed: () => _got(context, ref, w, true),
             );
           },
@@ -276,7 +278,7 @@ class WishlistBlockView extends ConsumerWidget {
         alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
           icon: const Icon(Icons.add_rounded),
-          label: const Text('Add a wish'),
+          label: Text(l.planning_wishlistAddWish),
           onPressed: () => showWishEditor(context, ref, args: args, block: block, currency: currency),
         ),
       ),
@@ -287,35 +289,38 @@ class WishlistBlockView extends ConsumerWidget {
         child: AppDivider(),
       ),
       if (theirs.isNotEmpty) ...[
-        _SectionTitle(text: "$partner's wishes"),
+        _SectionTitle(text: l.planning_wishlistSectionPartner(partner)),
         AnimatedKeyedColumn(
           // Settles in as the plan opens (owner 2026-12-08).
           cascadeIn: true,
           children: rows(
             theirs,
             (w) {
-              if (w.wishGotSelf) return status(Icons.check_circle_rounded, '$partner got this');
+              if (w.wishGotSelf) return status(Icons.check_circle_rounded, l.planning_wishlistPartnerGotThis(partner));
               if (w.wishGivenAt != null) {
-                return status(Icons.redeem_rounded, w.claimedByMe ? 'You gave this' : 'Given');
+                return status(
+                  Icons.redeem_rounded,
+                  w.claimedByMe ? l.planning_wishlistYouGave : l.planning_wishlistGivenByPartner,
+                );
               }
-              if (w.claimedByMe) return status(Icons.card_giftcard_rounded, "You're getting this");
+              if (w.claimedByMe) return status(Icons.card_giftcard_rounded, l.planning_wishlistYoureGetting);
               return TextButton.icon(
                 icon: const Icon(Icons.card_giftcard_rounded),
-                label: const Text("I'll get this"),
+                label: Text(l.planning_wishlistIllGet),
                 onPressed: () => _run(context, () => _ctl(ref).claimWish(block.id, w, true)),
               );
             },
             trailing: (w) => w.claimedByMe && w.wishGivenAt == null
                 ? GlassMenuButton<_WishMenu>(
-                    tooltip: 'Gift options',
+                    tooltip: l.planning_wishlistGiftOptions,
                     onSelected: (m) => switch (m) {
                       _WishMenu.give => _give(context, ref, w, partner),
                       _WishMenu.unclaim => _run(context, () => _ctl(ref).claimWish(block.id, w, false)),
                       _ => Future<void>.value(),
                     },
-                    itemBuilder: (_) => const [
-                      GlassMenuItem(value: _WishMenu.give, label: 'Mark as given'),
-                      GlassMenuItem(value: _WishMenu.unclaim, label: 'Not getting it after all'),
+                    itemBuilder: (_) => [
+                      GlassMenuItem(value: _WishMenu.give, label: l.planning_wishlistGiveConfirm),
+                      GlassMenuItem(value: _WishMenu.unclaim, label: l.planning_wishlistNotGetting),
                     ],
                   )
                 : null,
@@ -332,8 +337,8 @@ class WishlistBlockView extends ConsumerWidget {
           header: true,
           child: SemanticContainerWidget(
             key: const ValueKey('wish-ideas-header'),
-            title: 'Ideas for $partner',
-            content: 'Only you can see this.',
+            title: l.planning_wishlistIdeasTitle(partner),
+            content: l.planning_wishlistIdeasPrivate,
             icon: Icons.lock_outline_rounded,
             iconColor: scheme.onSurfaceVariant,
             backgroundColor: Colors.grey.withValues(alpha: 0.1),
@@ -360,15 +365,15 @@ class WishlistBlockView extends ConsumerWidget {
                 onTap: () => showWishIdeaEditor(context, ref,
                     args: args, block: block, idea: d, currency: currency, partner: partner),
                 trailing: GlassMenuButton<_IdeaMenu>(
-                  tooltip: 'Idea options',
+                  tooltip: l.planning_wishlistIdeaOptions,
                   onSelected: (m) => switch (m) {
                     _IdeaMenu.edit => showWishIdeaEditor(context, ref,
                         args: args, block: block, idea: d, currency: currency, partner: partner),
                     _IdeaMenu.delete => _deleteIdea(context, ref, d),
                   },
-                  itemBuilder: (_) => const [
-                    GlassMenuItem(value: _IdeaMenu.edit, label: 'Edit'),
-                    GlassMenuItem(value: _IdeaMenu.delete, label: 'Remove', destructive: true),
+                  itemBuilder: (_) => [
+                    GlassMenuItem(value: _IdeaMenu.edit, label: l.planning_wishlistEdit),
+                    GlassMenuItem(value: _IdeaMenu.delete, label: l.planning_wishlistRemove, destructive: true),
                   ],
                 ),
               )),
@@ -379,7 +384,7 @@ class WishlistBlockView extends ConsumerWidget {
         alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
           icon: const Icon(Icons.lightbulb_outline_rounded),
-          label: const Text('Add an idea'),
+          label: Text(l.planning_wishlistAddIdea),
           onPressed: () =>
               showWishIdeaEditor(context, ref, args: args, block: block, currency: currency, partner: partner),
         ),
@@ -395,7 +400,7 @@ class WishlistBlockView extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(top: Spacing.xs),
           child: Text(
-            'Your gifts for $partner: ${formatPlanningMoney(block.giftsMinor, currency)}',
+            l.planning_wishlistGiftsTotal(partner, formatPlanningMoney(block.giftsMinor, currency)),
             style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ),
@@ -449,7 +454,7 @@ class _Notice extends StatelessWidget {
           Icon(Icons.lightbulb_outline_rounded, size: 18, color: scheme.onSecondaryContainer),
           const Gap(Spacing.sm),
           Expanded(child: Text(text, style: TextStyle(color: scheme.onSecondaryContainer))),
-          IconButton(tooltip: 'Dismiss', icon: const Icon(Icons.close_rounded), onPressed: onDismiss),
+          IconButton(tooltip: AppLocalizations.of(context)!.planning_wishlistDismiss, icon: const Icon(Icons.close_rounded), onPressed: onDismiss),
         ],
       ),
     );
@@ -516,7 +521,7 @@ class _WishRow extends StatelessWidget {
                           Flexible(child: Text(name, style: theme.textTheme.bodyLarge)),
                           if (mostWanted) ...[
                             const Gap(Spacing.xs),
-                            Icon(Icons.star_rounded, size: 18, color: scheme.tertiary, semanticLabel: 'Most wanted'),
+                            Icon(Icons.star_rounded, size: 18, color: scheme.tertiary, semanticLabel: AppLocalizations.of(context)!.planning_wishlistMostWanted),
                           ],
                         ],
                       ),

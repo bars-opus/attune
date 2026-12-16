@@ -13,6 +13,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -42,20 +43,20 @@ Future<void> planDateFromIdea(
 }) async {
   final when = await pickPlanningLink(
     context,
-    title: "When's the date?",
+    title: AppLocalizations.of(context)!.planning_surpriseWhen,
     current: null,
     sheetKey: const ValueKey('planning-date-when-sheet'),
-    options: const [
+    options: [
       PlanningLinkOption(
         id: _pickDate,
-        title: 'Pick the date',
+        title: AppLocalizations.of(context)!.planning_newPlanPickDate,
         subtitle: '',
         icon: Icons.event_rounded,
       ),
       PlanningLinkOption(
         id: _notYet,
-        title: 'Not yet',
-        subtitle: 'Choose it together in the plan',
+        title: AppLocalizations.of(context)!.planning_newPlanDatesLater,
+        subtitle: AppLocalizations.of(context)!.planning_surpriseNotYetHint,
         icon: Icons.schedule_rounded,
       ),
     ],
@@ -227,6 +228,7 @@ class _DateSurpriseSheetState extends ConsumerState<_DateSurpriseSheet> {
   }
 
   Future<List<DateSurprisePick>> _loadPool() async {
+    final l = AppLocalizations.of(context)!;
     try {
       final repo = ref.read(planningRepositoryProvider);
       final d = await repo.getEntry(widget.ideasEntryId);
@@ -240,10 +242,10 @@ class _DateSurpriseSheetState extends ConsumerState<_DateSurpriseSheet> {
           ? const <String, DateTime>{}
           : await repo.ideaLastDates(block).catchError((Object _) => const <String, DateTime>{});
       final today = ref.read(planningTodayProvider);
-      return dateSurprisePool(own, lastPlanned: last, since: today.subtract(const Duration(days: 30)));
+      return dateSurprisePool(own, l: l, lastPlanned: last, since: today.subtract(const Duration(days: 30)));
     } catch (_) {
       // Offline: the library still has plenty.
-      return dateSurprisePool(const []);
+      return dateSurprisePool(const [], l: l);
     }
   }
 
@@ -281,7 +283,7 @@ class _DateSurpriseSheetState extends ConsumerState<_DateSurpriseSheet> {
         key: const ValueKey('surprise-none'),
         padding: const EdgeInsets.symmetric(vertical: Spacing.md),
         child: Text(
-          'No ideas right now.',
+          AppLocalizations.of(context)!.planning_surpriseNone,
           style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.outline),
         ),
       );
@@ -333,7 +335,7 @@ class _DateSurpriseSheetState extends ConsumerState<_DateSurpriseSheet> {
                 if (showActions) ...[
                   const Gap(Spacing.lg),
                   AppButton(
-                    label: 'Plan this date',
+                    label: AppLocalizations.of(context)!.planning_ideaLibPlanThis,
                     iconData: Icons.event_available_rounded,
                     onPressed: () => popPlanningSheet<DateSurprisePick>(context, idea),
                   ),
@@ -341,7 +343,7 @@ class _DateSurpriseSheetState extends ConsumerState<_DateSurpriseSheet> {
                   Center(
                     child: TextButton.icon(
                       icon: const Icon(Icons.casino_outlined),
-                      label: const Text('Another'),
+                      label: Text(AppLocalizations.of(context)!.planning_surpriseAnother),
                       onPressed: _pick,
                     ),
                   ),

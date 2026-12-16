@@ -12,6 +12,7 @@ import 'package:attune/core/widgets/bottom_sheet_header.dart';
 import 'package:attune/core/widgets/buttons/app_button.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
 import 'package:attune/core/widgets/info_row_widget.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -72,7 +73,7 @@ class _DateIdeaSearchFieldState extends ConsumerState<DateIdeaSearchField> {
     },
     child: NoteSearchField(
       key: const ValueKey('date-idea-search'),
-      hintText: 'Search ideas',
+      hintText: AppLocalizations.of(context)!.planning_entScrSearchIdeas,
       controller: _controller,
       onChanged: (q) {
         if (q.isEmpty) _controller.clear();
@@ -158,6 +159,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final dl = AppLocalizations.of(context)!;
     final scheme = theme.colorScheme;
     final query = widget.query.trim();
     final section = widget.searching ? null : _section;
@@ -168,6 +170,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
     // rest offered unless they are on the list another way (a match, or
     // searched away) or only my likes are shown.
     final ideas = dateIdeasMatching(
+      dl,
       query: widget.mineOnly ? '' : query,
       section: section,
       tags: tags,
@@ -179,13 +182,13 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
         (bySection[s] ??= []).add((dateIdeaNameKey(name), row));
     final placed = <String>{};
     for (final i in ideas) {
-      final key = dateIdeaNameKey(i.title);
+      final key = dateIdeaNameKey(i.title(dl));
       final mine = own[key];
       if (mine != null) {
         placed.add(key);
         put(i.section, mine.text, widget.ownRow(mine));
       } else if (!widget.mineOnly && !widget.onList.contains(key)) {
-        put(i.section, i.title, _row(i));
+        put(i.section, i.title(dl), _row(i));
       }
     }
     // A library idea of theirs the search left out of [ideas] (it matched
@@ -203,7 +206,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
     final groups = <(String, String, IconData, List<Widget>)>[
       for (final s in DateIdeaSection.values)
         if (bySection[s] case final rows? when rows.isNotEmpty)
-          (s.name, s.label, s.icon, sorted(rows)),
+          (s.name, s.label(dl), s.icon, sorted(rows)),
     ];
     // Their own wording, first: no section, so none when one is chosen.
     final custom = sorted([
@@ -215,7 +218,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
     if ((custom.isNotEmpty || adding) && section == null && tags.isEmpty) {
       groups.insert(0, (
         _ownGroup,
-        'Your own ideas',
+        AppLocalizations.of(context)!.planning_ideaLibOwnGroup,
         Icons.lightbulb_outline_rounded,
         custom,
       ));
@@ -233,7 +236,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
             for (final s in DateIdeaSection.values)
               AppFilterChip(
                 key: ValueKey('date-idea-section-${s.name}'),
-                label: s.label,
+                label: s.label(dl),
                 avatarIcon: s.icon,
                 selected: _section == s,
                 materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -244,7 +247,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
             for (final t in DateIdeaTag.values)
               AppFilterChip(
                 key: ValueKey('date-idea-tag-${t.name}'),
-                label: t.label,
+                label: t.label(dl),
                 selected: _tags.contains(t),
                 materialTapTargetSize: MaterialTapTargetSize.padded,
                 onSelected:
@@ -260,7 +263,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
             key: const ValueKey('date-idea-none'),
             padding: const EdgeInsets.symmetric(vertical: Spacing.md),
             child: Text(
-              'No ideas match. Try fewer filters.',
+              AppLocalizations.of(context)!.planning_ideaLibNoMatch,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,
@@ -335,7 +338,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
                   TextButton(
                     key: ValueKey('date-idea-more-$key'),
                     onPressed: () => _showAll(key, label),
-                    child: const Text('Show all'),
+                    child: Text(AppLocalizations.of(context)!.planning_progressShowAll),
                   ),
               ],
             ),
@@ -373,7 +376,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
                   child:
                       rows.isEmpty
                           ? Text(
-                            'No ideas here now.',
+                            AppLocalizations.of(context)!.planning_ideaLibNoneHere,
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.bodyMedium,
                           )
@@ -413,17 +416,18 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
 
   Widget _row(DateIdea idea) {
     final theme = Theme.of(context);
+    final dl = AppLocalizations.of(context)!;
     final scheme = theme.colorScheme;
-    final tone = planningTone(context, planningIdeaColor(idea.title));
+    final tone = planningTone(context, planningIdeaColor(idea.title(dl)));
     return InfoRowWidget(
       key: ValueKey('date-idea-${idea.key}'),
-      title: idea.title,
+      title: idea.title(dl),
       titleStyle: theme.textTheme.titleSmall?.copyWith(
         color: scheme.onSurface,
         fontSize: 14.sp,
         fontWeight: FontWeight.normal,
       ),
-      subtitle: idea.about,
+      subtitle: idea.about(dl),
       titleMaxLines: 2,
       subTitleMaxLines: 2,
       showDivider: false,
@@ -434,7 +438,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
           radius: 20,
           backgroundColor: tone.container,
           child: Icon(
-            planningIdeaIcon(idea.title),
+            planningIdeaIcon(idea.title(dl)),
             size: 22,
             color: tone.onContainer,
           ),
@@ -442,7 +446,7 @@ class _DateIdeaLibraryViewState extends State<DateIdeaLibraryView> {
       ),
       trailing: IconButton(
         key: ValueKey('date-idea-heart-${idea.key}'),
-        tooltip: 'Like ${idea.title}',
+        tooltip: AppLocalizations.of(context)!.planning_ideaLibLike(idea.title(dl)),
         icon: Icon(
           Icons.favorite_border_rounded,
           color: scheme.onSurfaceVariant,
@@ -462,6 +466,7 @@ class DateIdeaAboutCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dl = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final muted = theme.textTheme.labelMedium?.copyWith(
@@ -480,13 +485,13 @@ class DateIdeaAboutCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('About this idea', style: muted),
+          Text(AppLocalizations.of(context)!.planning_ideaLibAbout, style: muted),
           const Gap(Spacing.xs),
-          Text(idea.about, style: theme.textTheme.bodyMedium),
+          Text(idea.about(dl), style: theme.textTheme.bodyMedium),
           const Gap(Spacing.md),
-          Text('Things to do', style: muted),
+          Text(AppLocalizations.of(context)!.planning_ideaLibThingsToDo, style: muted),
           const Gap(Spacing.xs),
-          for (final a in idea.activities)
+          for (final a in idea.activities(dl))
             Padding(
               padding: const EdgeInsets.only(bottom: Spacing.xs),
               child: Row(
@@ -531,8 +536,9 @@ class _DateIdeaSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dl = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final tone = planningTone(context, planningIdeaColor(idea.title));
+    final tone = planningTone(context, planningIdeaColor(idea.title(dl)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -552,7 +558,7 @@ class _DateIdeaSheet extends StatelessWidget {
                         radius: 24,
                         backgroundColor: tone.container,
                         child: Icon(
-                          planningIdeaIcon(idea.title),
+                          planningIdeaIcon(idea.title(dl)),
                           size: 26,
                           color: tone.onContainer,
                         ),
@@ -563,11 +569,11 @@ class _DateIdeaSheet extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(idea.title, style: theme.textTheme.titleLarge),
+                          Text(idea.title(dl), style: theme.textTheme.titleLarge),
                           Text(
                             [
-                              idea.section.label,
-                              for (final t in idea.tags) t.label,
+                              idea.section.label(dl),
+                              for (final t in idea.tags) t.label(dl),
                             ].join(' - '),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
@@ -583,7 +589,7 @@ class _DateIdeaSheet extends StatelessWidget {
                 const Gap(Spacing.xl),
                 AppButton(
                   key: const ValueKey('date-idea-sheet-add'),
-                  label: 'Add to our ideas',
+                  label: AppLocalizations.of(context)!.planning_ideaLibAddToOurs,
                   variant: ButtonVariant.outline,
                   iconData: Icons.add_rounded,
                   onPressed:
@@ -593,7 +599,7 @@ class _DateIdeaSheet extends StatelessWidget {
                   const Gap(Spacing.sm),
                   AppButton(
                     key: const ValueKey('date-idea-sheet-plan'),
-                    label: 'Plan this date',
+                    label: AppLocalizations.of(context)!.planning_ideaLibPlanThis,
                     iconData: Icons.event_available_rounded,
                     onPressed:
                         () => popPlanningSheet(context, DateIdeaChoice.plan),

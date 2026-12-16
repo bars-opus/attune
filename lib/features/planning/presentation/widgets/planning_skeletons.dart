@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/card_inkwell.dart';
@@ -25,10 +26,10 @@ Widget _loading(String label, Widget child) =>
 /// A category's plans (or notes): date-section titles over cards of rows,
 /// each a title and a date line.
 class PlanningEntriesSkeleton extends StatelessWidget {
-  const PlanningEntriesSkeleton({super.key, this.label = 'Loading plans'});
+  const PlanningEntriesSkeleton({super.key, this.label});
 
-  /// What screen readers hear, e.g. "Loading notes".
-  final String label;
+  /// What screen readers hear, e.g. "Loading notes"; "Loading plans" when null.
+  final String? label;
 
   static const _sections = [
     [0.6, 0.45, 0.7],
@@ -37,7 +38,7 @@ class PlanningEntriesSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _loading(
-    label,
+    label ?? AppLocalizations.of(context)!.planning_skeletonLoadingPlans,
     ListView(
       physics: const NeverScrollableScrollPhysics(),
       children: [

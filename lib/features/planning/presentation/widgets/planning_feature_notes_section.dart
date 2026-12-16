@@ -8,6 +8,7 @@ import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -65,7 +66,9 @@ class PlanningFeatureNotesSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // One note and Read more, not a note per block (owner 2026-12-10).
     final guide = planningTemplateGuide(templateKey);
+    final guideText = AppLocalizations.of(context)!;
     final blockNotes = planningFeatureNotes(
+      guideText,
       blocks,
       max: PlanningFeature.values.length,
       unavailable: unavailable(ref),
@@ -95,8 +98,8 @@ class PlanningFeatureNotesSection extends ConsumerWidget {
         ),
         SemanticContainerWidget(
           key: const ValueKey('planning-guide-note'),
-          title: guide.heading,
-          content: guide.note,
+          title: guide.heading(guideText),
+          content: guide.note(guideText),
           icon: Icons.lightbulb_outline_rounded,
           // Grey, as the poll composer's note (owner 2026-12-06).
           iconColor: grey,
@@ -107,7 +110,7 @@ class PlanningFeatureNotesSection extends ConsumerWidget {
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Semantics(
               button: true,
-              label: 'Read more: ${guide.title}',
+              label: guideText.planning_notesReadMoreSemantics(guide.title(guideText)),
               onTap: open,
               excludeSemantics: true,
               child: GestureDetector(
@@ -120,7 +123,7 @@ class PlanningFeatureNotesSection extends ConsumerWidget {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Read more',
+                      guideText.planning_notesReadMore,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.primary,
                         fontWeight: FontWeight.w600,

@@ -2,6 +2,7 @@
 // docs/superpowers/plans/2026-12-05-planning-workspace-round5.md, Task 12):
 // one line about this week and a feeling, kept as the goal's story for both
 // of you. Mine for this week can be edited or taken back.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/dictation/dictation_machine.dart'
@@ -23,11 +24,11 @@ import '../planning_providers.dart';
 import '../planning_ui.dart';
 
 /// How a feeling reads, with its face.
-String planningFeelingLabel(PlanningFeeling f) => switch (f) {
-  PlanningFeeling.great => 'Great 😄',
-  PlanningFeeling.good => 'Good 🙂',
-  PlanningFeeling.okay => 'Okay 😐',
-  PlanningFeeling.hard => 'Hard 😕',
+String planningFeelingLabel(AppLocalizations l, PlanningFeeling f) => switch (f) {
+  PlanningFeeling.great => l.planning_goalFeelingGreat,
+  PlanningFeeling.good => l.planning_goalFeelingGood,
+  PlanningFeeling.okay => l.planning_goalFeelingOkay,
+  PlanningFeeling.hard => l.planning_goalFeelingHard,
 };
 
 /// The face alone, for the story.
@@ -107,6 +108,7 @@ class _GoalCheckinSheetState extends ConsumerState<GoalCheckinSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final mine = widget.mine;
     // A tap on any blank part of the sheet puts the keyboard away.
@@ -118,7 +120,7 @@ class _GoalCheckinSheetState extends ConsumerState<GoalCheckinSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const BottomSheetHeader(title: "How's it going?"),
+          BottomSheetHeader(title: l.planning_goalCheckinTitle),
           Flexible(
             child: SingleChildScrollView(
               child: Column(
@@ -128,8 +130,8 @@ class _GoalCheckinSheetState extends ConsumerState<GoalCheckinSheet> {
                   AppTextFormField(
                     controller: _line,
                     dictation: true,
-                    label: 'This week',
-                    hintText: 'One line about this week',
+                    label: l.planning_goalCheckinLabel,
+                    hintText: l.planning_goalCheckinHint,
                     maxLines: 1,
                     maxLength: 140,
                     textInputAction: TextInputAction.done,
@@ -156,7 +158,7 @@ class _GoalCheckinSheetState extends ConsumerState<GoalCheckinSheet> {
                           selected: _feeling == f,
                           button: true,
                           child: AppFilterChip(
-                            label: planningFeelingLabel(f),
+                            label: planningFeelingLabel(l, f),
                             selected: _feeling == f,
                             onSelected: (_) => setState(() => _feeling = f),
                           ),
@@ -165,7 +167,7 @@ class _GoalCheckinSheetState extends ConsumerState<GoalCheckinSheet> {
                   ),
                   const Gap(Spacing.lg),
                   AppButton(
-                    label: 'Save',
+                    label: l.commonSave,
                     isLoading: _busy,
                     isDisabled: !_valid,
                     onPressed: _save,
@@ -185,7 +187,7 @@ class _GoalCheckinSheetState extends ConsumerState<GoalCheckinSheet> {
                                     .deleteGoalCheckin(mine.id),
                               ),
                       child: Text(
-                        'Delete',
+                        l.planning_goalCheckinDelete,
                         style: TextStyle(color: theme.colorScheme.error),
                       ),
                     ),

@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/widgets/charts/app_pie_chart.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class PlanningSpendChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     Color fill(PlanningChartSlice k) => switch (k) {
       PlanningChartSlice.paid || PlanningChartSlice.counted => scheme.primary,
       PlanningChartSlice.unpaid => scheme.primary.withValues(alpha: 0.18),
@@ -43,7 +45,7 @@ class PlanningSpendChart extends StatelessWidget {
             builder:
                 (context, c) => AppPieChart(
                   size: c.maxWidth.clamp(0, 260).toDouble(),
-                  semanticLabel: 'Spending breakdown in ${chart.currency}',
+                  semanticLabel: l.planning_spendSemantics(chart.currency),
                   slices: [
                     for (final s in chart.slices)
                       PieSlice(
@@ -69,21 +71,21 @@ class PlanningSpendChart extends StatelessWidget {
           runSpacing: Spacing.xs,
           children: [
             if (kinds.contains(PlanningChartSlice.paid))
-              _LegendDot(color: fill(PlanningChartSlice.paid), label: 'Paid'),
+              _LegendDot(color: fill(PlanningChartSlice.paid), label: l.planning_spendPaid),
             if (kinds.contains(PlanningChartSlice.unpaid))
               _LegendDot(
                 color: fill(PlanningChartSlice.unpaid),
-                label: 'Not yet paid',
+                label: l.planning_spendUnpaid,
               ),
             if (kinds.contains(PlanningChartSlice.counted))
               _LegendDot(
                 color: fill(PlanningChartSlice.counted),
-                label: 'Counted',
+                label: l.planning_spendCounted,
               ),
             if (kinds.contains(PlanningChartSlice.left))
               _LegendDot(
                 color: fill(PlanningChartSlice.left),
-                label: 'Left in budget',
+                label: l.planning_spendLeft,
               ),
           ],
         ),

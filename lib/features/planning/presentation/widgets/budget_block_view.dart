@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/ui/glass/glass_select.dart';
 import 'package:attune/core/widgets/app_divider.dart';
 import 'package:attune/core/widgets/app_tabs.dart';
@@ -28,12 +29,21 @@ import 'planning_spend_chart.dart';
 import 'planning_two_tabs.dart';
 
 /// How a budget names what it counts, in its Counts row.
-String planningBudgetSourceLabel(PlanningBlock source) => switch (source.type) {
-  _ when source.isGroceries => '${source.title ?? 'Shopping list'} (estimate)',
-  PlanningBlockType.table => '${source.title ?? 'Table'} (table)',
-  PlanningBlockType.wishlist => '${source.title ?? 'Wishlist'} (your gifts)',
-  _ => source.title ?? 'Expenses',
+String planningBudgetSourceLabel(AppLocalizations l, PlanningBlock source) => switch (source.type) {
+  _ when source.isGroceries => l.planning_budgetSourceGroceries(source.title ?? l.planning_budgetShoppingList),
+  PlanningBlockType.table => l.planning_budgetSourceTable(source.title ?? l.planning_tableDefaultTitle),
+  PlanningBlockType.wishlist => l.planning_budgetSourceWishlist(source.title ?? l.planning_budgetWishlist),
+  _ => source.title ?? l.planning_expenseDefaultTitle,
 };
+
+/// A message written around one {amount} placeholder, split into the words
+/// before and after it, for [PlanningRollingMoney]'s prefix and suffix. The
+/// language decides the order.
+(String, String) _aroundAmount(String Function(String amount) message) {
+  const mark = '\u0001';
+  final parts = message(mark).split(mark);
+  return (parts.first, parts.length > 1 ? parts.last : '');
+}
 
 /// A target against what it counts — all of the plan's expense lines, one
 /// Expenses block, or a table's money columns (its Counts row). Spent is
@@ -87,7 +97,7 @@ class BudgetBlockView extends ConsumerWidget {
     } on PlanningStaleVersion {
       if (context.mounted) {
         context.showInfoSnackbar(
-          'Your partner just changed the budget. Showing theirs.',
+          AppLocalizations.of(context)!.planning_budgetPartnerChanged,
         );
       }
     } catch (e) {
@@ -105,14 +115,14 @@ class BudgetBlockView extends ConsumerWidget {
   ) async {
     final chosen = await pickPlanningLink(
       context,
-      title: 'What it counts',
+      title: AppLocalizations.of(context)!.planning_budgetWhatItCounts,
       sheetKey: const ValueKey('planning-budget-source-sheet'),
       current: current ?? '',
       options: [
-        const PlanningLinkOption(
+        PlanningLinkOption(
           id: '',
-          title: 'All expenses',
-          subtitle: 'Every expense in this plan',
+          title: AppLocalizations.of(context)!.planning_budgetAllExpenses,
+          subtitle: AppLocalizations.of(context)!.planning_budgetAllExpensesHint,
           icon: Icons.receipt_long_outlined,
         ),
         for (final b in sources)
@@ -121,18 +131,22 @@ class BudgetBlockView extends ConsumerWidget {
             title:
                 b.title ??
                 switch (b.type) {
-                  _ when b.isGroceries => 'Shopping list',
-                  PlanningBlockType.table => 'Table',
-                  PlanningBlockType.wishlist => 'Wishlist',
-                  _ => 'Expenses',
+                  _ when b.isGroceries => AppLocalizations.of(context)!.planning_budgetShoppingList,
+                  PlanningBlockType.table => AppLocalizations.of(context)!.planning_tableDefaultTitle,
+                  PlanningBlockType.wishlist => AppLocalizations.of(context)!.planning_budgetWishlist,
+                  _ => AppLocalizations.of(context)!.planning_expenseDefaultTitle,
                 },
             subtitle: switch (b.type) {
               _ when b.isGroceries =>
-                '${b.title ?? 'Shopping list'} - estimated total',
-              PlanningBlockType.table => 'Table - all its money columns',
+                AppLocalizations.of(context)!.planning_budgetSubGroceries(
+                  b.title ?? AppLocalizations.of(context)!.planning_budgetShoppingList,
+                ),
+              PlanningBlockType.table => AppLocalizations.of(context)!.planning_budgetSubTable,
               PlanningBlockType.wishlist =>
-                '${b.title ?? 'Wishlist'} - your gifts and ideas',
-              _ => 'Expenses',
+                AppLocalizations.of(context)!.planning_budgetSubWishlist(
+                  b.title ?? AppLocalizations.of(context)!.planning_budgetWishlist,
+                ),
+              _ => AppLocalizations.of(context)!.planning_expenseDefaultTitle,
             },
             icon: switch (b.type) {
               _ when b.isGroceries => Icons.shopping_cart_outlined,
@@ -153,7 +167,7 @@ class BudgetBlockView extends ConsumerWidget {
     } on PlanningStaleVersion {
       if (context.mounted) {
         context.showInfoSnackbar(
-          'Your partner just changed the budget. Showing theirs.',
+          AppLocalizations.of(context)!.planning_budgetPartnerChanged,
         );
       }
     } catch (e) {
@@ -163,6 +177,7 @@ class BudgetBlockView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final blocks =
@@ -196,6 +211,7 @@ class BudgetBlockView extends ConsumerWidget {
     final r6 = ref.watch(planningWorkspaceR6OnProvider);
     final today = ref.watch(planningTodayProvider);
     final chart = planningBudgetChart(
+      AppLocalizations.of(context)!,
       block,
       blocks,
       planCurrency: defaultCurrency,
@@ -211,9 +227,13 @@ class BudgetBlockView extends ConsumerWidget {
             minor: spent,
             currency: _currency,
             prefix:
-                estimate
-                    ? 'No budget set. Estimated total: '
-                    : 'No budget set. Spent so far: ',
+                _aroundAmount(
+                  estimate ? l.planning_budgetNoneEstimated : l.planning_budgetNoneSpent,
+                ).$1,
+            suffix:
+                _aroundAmount(
+                  estimate ? l.planning_budgetNoneEstimated : l.planning_budgetNoneSpent,
+                ).$2,
             style: TextStyle(color: scheme.outline),
           )
         else ...[
@@ -226,26 +246,28 @@ class BudgetBlockView extends ConsumerWidget {
               over: over,
               headline:
                   over
-                      ? '${formatPlanningMoney(spent - target, _currency)} over budget'
-                      : '${formatPlanningMoney(target - spent, _currency)} left',
+                      ? l.planning_budgetOver(formatPlanningMoney(spent - target, _currency))
+                      : l.planning_budgetLeft(formatPlanningMoney(target - spent, _currency)),
               // Rolls up with the arc as it fills.
               headlineBuilder:
                   (style) => PlanningRollingMoney(
                     minor: over ? spent - target : target - spent,
                     currency: _currency,
-                    suffix: over ? ' over budget' : ' left',
+                    prefix: _aroundAmount(over ? l.planning_budgetOver : l.planning_budgetLeft).$1,
+                    suffix: _aroundAmount(over ? l.planning_budgetOver : l.planning_budgetLeft).$2,
                     style: style,
                     textAlign: TextAlign.center,
                   ),
-              caption: 'of ${formatPlanningMoney(target, _currency)}',
-              semanticLabel: 'Budget',
+              caption: l.planning_budgetOf(formatPlanningMoney(target, _currency)),
+              semanticLabel: l.planning_newPlanBudget,
             ),
           ),
           Center(
             child: PlanningRollingMoney(
               minor: spent,
               currency: _currency,
-              suffix: estimate ? ' estimated' : ' spent',
+              prefix: _aroundAmount(estimate ? l.planning_budgetEstimatedAmount : l.planning_budgetSpentAmount).$1,
+              suffix: _aroundAmount(estimate ? l.planning_budgetEstimatedAmount : l.planning_budgetSpentAmount).$2,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -256,8 +278,9 @@ class BudgetBlockView extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Text(
-              'Also ${estimate ? 'estimated' : 'spent'} ${computed.otherCurrencies.map((o) => formatPlanningMoney(o.$2, o.$1)).join(' · ')} '
-              '(not counted)',
+              (estimate ? l.planning_budgetAlsoEstimated : l.planning_budgetAlsoSpent)(
+                computed.otherCurrencies.map((o) => formatPlanningMoney(o.$2, o.$1)).join(' · '),
+              ),
               style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline),
             ),
           ),
@@ -271,7 +294,7 @@ class BudgetBlockView extends ConsumerWidget {
           iconSize: 20,
           iconColor: scheme.primary,
           title:
-              'Counts: ${counted == null ? 'All expenses' : planningBudgetSourceLabel(counted)}',
+              l.planning_budgetCounts(counted == null ? l.planning_budgetAllExpenses : planningBudgetSourceLabel(l, counted)),
           subtitle: '',
           padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
           showDivider: false,
@@ -285,7 +308,7 @@ class BudgetBlockView extends ConsumerWidget {
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             icon: const Icon(Icons.savings_outlined),
-            label: const Text('Set budget'),
+            label: Text(l.planning_budgetSet),
             onPressed: () => _setTarget(context, ref),
           ),
         ),
@@ -297,7 +320,7 @@ class BudgetBlockView extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: Spacing.lg),
               child: Center(
                 child: Text(
-                  'Add at least two amounts to see a breakdown.',
+                  l.planning_budgetBreakdownEmpty,
                   style: TextStyle(color: scheme.outline),
                 ),
               ),
@@ -307,14 +330,14 @@ class BudgetBlockView extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(children: [
-          Expanded(child: Text(block.title ?? 'Budget', style: theme.textTheme.titleMedium)),
+          Expanded(child: Text(block.title ?? l.planning_newPlanBudget, style: theme.textTheme.titleMedium)),
           if (menu != null) menu!,
         ]),
         const Gap(Spacing.sm),
         PlanningTwoTabs(
-          tabs: const [
-            AppTabItem(label: 'Budget', icon: Icons.donut_large_rounded),
-            AppTabItem(label: 'Breakdown', icon: Icons.pie_chart_outline_rounded),
+          tabs: [
+            AppTabItem(label: l.planning_newPlanBudget, icon: Icons.donut_large_rounded),
+            AppTabItem(label: l.planning_budgetTabBreakdown, icon: Icons.pie_chart_outline_rounded),
           ],
           first: progress,
           second: breakdown,
@@ -388,16 +411,19 @@ class _BudgetSheetState extends State<_BudgetSheet> {
     ];
     final hint =
         _currency != widget.currency && leftOut.isNotEmpty
-            ? 'Only $_currency amounts will count. ${leftOut.join(' and ')} won\'t.'
+            ? AppLocalizations.of(context)!.planning_budgetOnlyCurrency(
+              _currency,
+              leftOut.reduce((a, b) => AppLocalizations.of(context)!.planning_budgetAmountsJoin(a, b)),
+            )
             : null;
     final error =
         (_c.text.isNotEmpty || _tried) && parsed == null
-            ? 'Enter an amount like 500'
+            ? AppLocalizations.of(context)!.planning_budgetEnterAmount
             : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BottomSheetHeader(title: 'Set budget', actionLabel: 'Save', onPressed: _done),
+        BottomSheetHeader(title: AppLocalizations.of(context)!.planning_budgetSet, actionLabel: AppLocalizations.of(context)!.commonSave, onPressed: _done),
         AppTextFormField(
           controller: _c,
           autofocus: true,
@@ -406,7 +432,7 @@ class _BudgetSheetState extends State<_BudgetSheet> {
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
           ],
-          label: 'Budget',
+          label: AppLocalizations.of(context)!.planning_newPlanBudget,
           hintText: planningMoneyHint(_currency, 500),
           labelColor: Theme.of(
             context,

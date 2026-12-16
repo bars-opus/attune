@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/core/utils/bottom_sheet_utils.dart';
 import 'package:attune/app/theme/design_tokens.dart';
@@ -63,6 +64,7 @@ class _PlanningLinkSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     // Scrolls if its rows run long (a long name, a wrapped line).
     return SingleChildScrollView(
@@ -100,7 +102,7 @@ class _PlanningLinkSheet extends StatelessWidget {
                     ? Icon(
                       Icons.check_rounded,
                       color: scheme.primary,
-                      semanticLabel: 'Selected',
+                      semanticLabel: l.planning_newPlanSelected,
                     )
                     : const SizedBox.shrink(),
             onTap: () => popPlanningSheet(context, o.id),

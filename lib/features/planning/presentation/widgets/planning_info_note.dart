@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/app_theme.dart';
 import 'package:attune/home/widgets/semantic_container_widget.dart';
 import 'package:flutter/material.dart';
@@ -5,14 +6,31 @@ import 'package:flutter/material.dart';
 /// A block's quiet "what goes here" note while it is empty (Memories, a
 /// date's Idea link): the app's info SemanticContainerWidget.
 class PlanningInfoNote extends StatelessWidget {
-  const PlanningInfoNote({super.key, required this.text});
+  const PlanningInfoNote({super.key, required String this.text}) : _kind = null;
 
-  final String text;
+  /// What a date's Memories hold (owner 2026-12-07).
+  const PlanningInfoNote.memories({super.key})
+    : text = null,
+      _kind = _InfoNoteKind.memories;
+
+  /// What a date's Idea link is for (owner 2026-12-07).
+  const PlanningInfoNote.ideaLink({super.key})
+    : text = null,
+      _kind = _InfoNoteKind.ideaLink;
+
+  final String? text;
+  final _InfoNoteKind? _kind;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l = AppLocalizations.of(context)!;
+    final shown = switch (_kind) {
+      _InfoNoteKind.memories => l.planning_infoMemoriesNote,
+      _InfoNoteKind.ideaLink => l.planning_infoIdeaLinkNote,
+      null => text!,
+    };
     // The card's full width, whatever its column aligns to.
     return SizedBox(
       width: double.infinity,
@@ -25,7 +43,7 @@ class PlanningInfoNote extends StatelessWidget {
         iconColor: scheme.info,
         textTheme: theme.textTheme,
         child: Text(
-          text,
+          shown,
           style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurface),
         ),
       ),
@@ -33,16 +51,7 @@ class PlanningInfoNote extends StatelessWidget {
   }
 }
 
-/// What a date's Memories hold (owner 2026-12-07).
-const planningMemoriesNote =
-    'Keep the moments from this date here: the photos and videos you took '
-    'together. Already shared them online? Just add the link. You can find '
-    'this date again on your calendar and map.';
-
-/// What a date's Idea link is for (owner 2026-12-07).
-const planningIdeaLinkNote =
-    'Saw a date like this online? Add the link to the post, video or photo '
-    'that gave you the idea, so you can both look back at it while you plan.';
+enum _InfoNoteKind { memories, ideaLink }
 
 /// The label a Date nights plan gives its inspiration link.
 const planningIdeaLinkLabel = 'Idea link';

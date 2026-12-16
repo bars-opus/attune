@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/widgets/feedback/export_extensions.dart';
@@ -105,7 +106,8 @@ class PlanningEntryActions extends StatelessWidget {
   final Future<void> Function() onRestore;
   final Widget child;
 
-  String get _pinLabel => entry.pinned ? 'Unpin' : 'Pin';
+  String _pinLabel(AppLocalizations l) =>
+      entry.pinned ? l.planning_entryUnpin : l.planning_entryPin;
 
   Future<void> _togglePin(BuildContext context) async {
     // The screen's context: this row can leave the list while we wait.
@@ -113,54 +115,56 @@ class PlanningEntryActions extends StatelessWidget {
     try {
       await onTogglePin();
     } catch (e) {
-      host.showErrorSnackbar(planningErrorMessage(mapPlanningError(e)));
+      host.showErrorSnackbar(planningErrorText(AppLocalizations.of(host)!, mapPlanningError(e)));
     }
   }
 
   Future<void> _delete(BuildContext context) async {
     // The screen's context: this row leaves the list as soon as it's deleted.
     final host = Navigator.of(context).context;
+    final l = AppLocalizations.of(context)!;
     try {
       await onDelete();
     } catch (e) {
-      host.showErrorSnackbar(planningErrorMessage(mapPlanningError(e)));
+      host.showErrorSnackbar(planningErrorText(AppLocalizations.of(host)!, mapPlanningError(e)));
       return;
     }
     host.showInfoSnackbar(
-      'Deleted ${entry.title}',
-      actionLabel: 'Undo',
+      l.planning_entryDeleted(entry.title),
+      actionLabel: l.planning_entryUndo,
       onAction: () async {
         try {
           await onRestore();
         } catch (e) {
-          host.showErrorSnackbar(planningErrorMessage(mapPlanningError(e)));
+          host.showErrorSnackbar(planningErrorText(AppLocalizations.of(host)!, mapPlanningError(e)));
         }
       },
     );
   }
 
   Future<void> _menu(BuildContext context, Offset at) async {
+    final l = AppLocalizations.of(context)!;
     final action = await showGlassMenu<_EntryAction>(
       context: context,
       // Grown from the finger, as a long-press menu should be.
       anchorRect: Rect.fromCenter(center: at, width: 44, height: 44),
       items: [
         if (onSendInChat != null)
-          const GlassMenuItem(
+          GlassMenuItem(
             value: _EntryAction.sendInChat,
             icon: Icons.send_rounded,
-            label: 'Send in chat',
+            label: l.planning_entrySendInChat,
           ),
         GlassMenuItem(
           value: _EntryAction.pin,
           icon: entry.pinned ? Icons.push_pin_outlined : Icons.push_pin_rounded,
-          label: _pinLabel,
+          label: _pinLabel(l),
         ),
         if (canDelete)
-          const GlassMenuItem(
+          GlassMenuItem(
             value: _EntryAction.delete,
             icon: Icons.delete_outline_rounded,
-            label: 'Delete',
+            label: l.planning_entryDelete,
             destructive: true,
             dividerAbove: true,
           ),
@@ -179,6 +183,7 @@ class PlanningEntryActions extends StatelessWidget {
 
   Widget _swipeBackground(BuildContext context, {required bool delete}) {
     final scheme = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     final bg = delete ? scheme.errorContainer : scheme.primaryContainer;
     final fg = delete ? scheme.onErrorContainer : scheme.onPrimaryContainer;
     return Container(
@@ -197,7 +202,7 @@ class PlanningEntryActions extends StatelessWidget {
             color: fg,
           ),
           const Gap(Spacing.xs),
-          Text(delete ? 'Delete' : _pinLabel, style: TextStyle(color: fg)),
+          Text(delete ? l.planning_entryDelete : _pinLabel(l), style: TextStyle(color: fg)),
         ],
       ),
     );
@@ -207,15 +212,16 @@ class PlanningEntryActions extends StatelessWidget {
   Widget build(BuildContext context) {
     // Merged, so the actions sit on the row a screen reader focuses
     // (the row merges its own title and line), not on the list around it.
+    final l = AppLocalizations.of(context)!;
     final actions = MergeSemantics(
       child: Semantics(
         customSemanticsActions: {
           if (onSendInChat != null)
-            const CustomSemanticsAction(label: 'Send in chat'): () =>
+            CustomSemanticsAction(label: l.planning_entrySendInChat): () =>
                 onSendInChat!(),
-          CustomSemanticsAction(label: _pinLabel): () => _togglePin(context),
+          CustomSemanticsAction(label: _pinLabel(l)): () => _togglePin(context),
           if (canDelete)
-            const CustomSemanticsAction(label: 'Delete'): () => _delete(context),
+            CustomSemanticsAction(label: l.planning_entryDelete): () => _delete(context),
         },
         child: GestureDetector(
           onLongPressStart: (d) => _menu(context, d.globalPosition),

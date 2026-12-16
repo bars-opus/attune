@@ -1,4 +1,5 @@
 import 'package:attune/core/ui/glass/glass_select.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/dictation/dictation_machine.dart' show DictationStopReason;
 import 'package:attune/core/dictation/dictation_providers.dart'
     show dictationMicPendingProvider;
@@ -196,7 +197,9 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
             child: _RowEditor(
               // Numbered as the grid shows it; a new row is the next one.
               title:
-                  'Row ${(row == null ? block.items.length : block.items.indexOf(row)) + 1}',
+                  AppLocalizations.of(context)!.planning_tableRowTitle(
+                    (row == null ? block.items.length : block.items.indexOf(row)) + 1,
+                  ),
               columns: block.columns,
               cells: row?.cells ?? prefill,
               currency: currency,
@@ -225,7 +228,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
     } on PlanningStaleVersion {
       if (context.mounted) {
         context.showInfoSnackbar(
-          'Your partner just changed this row. Showing theirs.',
+          AppLocalizations.of(context)!.planning_tablePartnerChangedRow,
         );
       }
     } catch (e) {
@@ -307,9 +310,10 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
       return;
     }
     if (!context.mounted) return;
+    final l = AppLocalizations.of(context)!;
     context.showInfoSnackbar(
-      'Row removed',
-      actionLabel: 'Undo',
+      l.planning_tableRowRemoved,
+      actionLabel: l.planning_tableUndo,
       onAction: () => ctl.restoreItem(block.id, row.id, index: index),
     );
   }
@@ -335,7 +339,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
     } on PlanningStaleVersion {
       if (context.mounted) {
         context.showInfoSnackbar(
-          'Your partner just changed this row. Showing theirs.',
+          AppLocalizations.of(context)!.planning_tablePartnerChangedRow,
         );
       }
     } catch (e) {
@@ -352,8 +356,8 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
   ) async {
     final card = await showContactFormSheet(
       context,
-      title: 'Add a contact',
-      saveLabel: 'Add',
+      title: AppLocalizations.of(context)!.planning_tableAddContactTitle,
+      saveLabel: AppLocalizations.of(context)!.planning_tableAddContactSave,
     );
     if (card == null || !context.mounted) return;
     await _saveContactCell(context, row, col, card);
@@ -367,20 +371,22 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
     PlanningItem row,
     PlanningTableColumn col,
     ContactCard card,
-  ) => showContactActionsSheet(
+  ) {
+    final l = AppLocalizations.of(context)!;
+    return showContactActionsSheet(
     context,
     card: card,
     extraActions: [
       ...planningSendInChatAction(context, ref, args.relationshipId, card),
       ContactExtraAction(
         key: const ValueKey('contact-edit'),
-        label: 'Edit contact',
+        label: l.planning_tableEditContact,
         icon: Icons.edit_outlined,
         onTap: () async {
           final edited = await showContactFormSheet(
             context,
             initial: card,
-            title: 'Edit contact',
+            title: l.planning_tableEditContact,
           );
           if (edited == null || edited == card || !context.mounted) return;
           await _saveContactCell(context, row, col, edited);
@@ -388,20 +394,21 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
       ),
       ContactExtraAction(
         key: const ValueKey('contact-remove'),
-        label: 'Remove from this row',
+        label: l.planning_tableRemoveContactFromRow,
         icon: Icons.person_remove_outlined,
         onTap: () async {
           await _saveContactCell(context, row, col, null);
           if (!context.mounted) return;
           context.showInfoSnackbar(
-            'Removed ${card.name} from this row',
-            actionLabel: 'Undo',
+            l.planning_tableContactRemovedSnack(card.name),
+            actionLabel: l.planning_tableUndo,
             onAction: () => _saveContactCell(context, row, col, card),
           );
         },
       ),
     ],
   );
+  }
 
   Widget _cell(
     BuildContext context,
@@ -425,7 +432,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
       if (raw == null) {
         return IconButton(
           key: ValueKey('planning-table-add-contact-${row.id}-${col.key}'),
-          tooltip: 'Add a contact to ${col.label}',
+          tooltip: AppLocalizations.of(context)!.planning_tableAddContactTooltip(col.label),
           visualDensity: VisualDensity.compact,
           icon: Icon(Icons.person_add_alt_outlined, color: scheme.outline),
           onPressed: () => _addContact(context, row, col),
@@ -443,7 +450,10 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
             : Icons.radio_button_unchecked_rounded,
         size: 20,
         color: v == true ? scheme.primary : scheme.outline,
-        semanticLabel: v == true ? 'Yes' : 'No',
+        semanticLabel:
+            v == true
+                ? AppLocalizations.of(context)!.planning_tableYes
+                : AppLocalizations.of(context)!.planning_tableNo,
       ),
       PlanningColumnType.money => Text(
         formatPlanningMoney((v as num).toInt(), currency),
@@ -460,7 +470,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
         overflow: TextOverflow.ellipsis,
       ),
       PlanningColumnType.person => Text(
-        planningMemberName(members, v as String),
+        planningMemberName(context, members, v as String),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -583,7 +593,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
       child: Semantics(
         header: true,
         child: Text(
-          planningItineraryHeader(g),
+          planningItineraryHeader(AppLocalizations.of(context)!, g),
           style: theme.textTheme.titleSmall,
         ),
       ),
@@ -603,7 +613,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
         child: TextButton.icon(
           key: ValueKey('planning-day-add-$ymd'),
           icon: const Icon(Icons.add_rounded),
-          label: const Text('Add to this day'),
+          label: Text(AppLocalizations.of(context)!.planning_tableAddToDay),
           onPressed:
               block.items.length >= PlanningLimits.tableRows
                   ? null
@@ -700,7 +710,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
                             ),
                           )
                           : i == 0
-                          ? Text('Total', style: theme.textTheme.labelLarge)
+                          ? Text(AppLocalizations.of(context)!.planning_tableTotal, style: theme.textTheme.labelLarge)
                           : const SizedBox.shrink(),
                     ),
                 ]),
@@ -761,7 +771,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
               button: true,
               selected: _same(_chip, c),
               label:
-                  '${c.label}, ${c.count} ${c.count == 1 ? 'row' : 'rows'}, filter',
+                  AppLocalizations.of(context)!.planning_tableFilterChipSemantics(c.label, c.count),
               excludeSemantics: true,
               child: AppFilterChip(
                 label: '${c.label} ${c.count}',
@@ -803,7 +813,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
       ref.watch(coupleNameProvider(args.relationshipId));
     }
     final counts =
-        r6 ? planningTableCounts(columns, block.items) : <PlanningTableCount>[];
+        r6 ? planningTableCounts(AppLocalizations.of(context)!, columns, block.items) : <PlanningTableCount>[];
     // A chip whose answer no longer exists filters nothing.
     final chip =
         _chip != null && counts.any((c) => _same(_chip, c)) ? _chip : null;
@@ -872,12 +882,12 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
           children: [
             Expanded(
               child: Text(
-                block.title ?? 'Table',
+                block.title ?? AppLocalizations.of(context)!.planning_tableDefaultTitle,
                 style: theme.textTheme.titleMedium,
               ),
             ),
             IconButton(
-              tooltip: 'Edit columns',
+              tooltip: AppLocalizations.of(context)!.planning_tableEditColumnsTooltip,
               icon: const Icon(Icons.view_column_outlined),
               onPressed: () => _editColumns(context, ref),
             ),
@@ -890,7 +900,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
             padding: const EdgeInsets.only(bottom: Spacing.sm),
             child: SearchFormField(
               controller: _query,
-              hintText: 'Search rows',
+              hintText: AppLocalizations.of(context)!.planning_tableSearchRows,
               onChanged: (_) => setState(() => _shown = _pageSize),
               onClearPressed:
                   () => setState(() {
@@ -903,7 +913,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
             child: Text(
-              'No rows match',
+              AppLocalizations.of(context)!.planning_tableNoRowsMatch,
               style: TextStyle(color: theme.colorScheme.outline),
             ),
           )
@@ -925,7 +935,10 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
             child: TextButton(
               onPressed: () => setState(() => _shown += _pageSize),
               child: Text(
-                'Show ${(filtered.length - visible.length).clamp(0, _pageSize)} more of ${filtered.length}',
+                AppLocalizations.of(context)!.planning_tableShowMore(
+                  (filtered.length - visible.length).clamp(0, _pageSize),
+                  filtered.length,
+                ),
               ),
             ),
           ),
@@ -936,7 +949,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
           Padding(
             padding: const EdgeInsets.only(top: Spacing.xs),
             child: Text(
-              'Totals are for all rows',
+              AppLocalizations.of(context)!.planning_tableTotalsForAllRows,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.outline,
               ),
@@ -953,7 +966,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
               child: PlanningRollingMoney(
                 minor: moneyColumns.fold(0, (sum, c) => sum + _total(c)),
                 currency: currency,
-                prefix: 'Total of all: ',
+                prefix: AppLocalizations.of(context)!.planning_tableTotalOfAll,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -965,7 +978,7 @@ class _TableBlockViewState extends ConsumerState<TableBlockView> {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Add row'),
+              label: Text(AppLocalizations.of(context)!.planning_tableAddRow),
               onPressed:
                   columns.isEmpty ? null : () => _editRow(context, ref, null),
             ),
@@ -1125,10 +1138,10 @@ class _RowEditorState extends State<_RowEditor> {
     if (t.isEmpty) return null;
     return switch (c.type) {
       PlanningColumnType.number =>
-        num.tryParse(t.replaceAll(',', '')) == null ? 'Enter a number' : null,
+        num.tryParse(t.replaceAll(',', '')) == null ? AppLocalizations.of(context)!.planning_tableEnterNumber : null,
       PlanningColumnType.money =>
         parsePlanningMoney(t, widget.currency) == null
-            ? 'Enter an amount like 500'
+            ? AppLocalizations.of(context)!.planning_tableEnterAmount
             : null,
       _ => null,
     };
@@ -1145,7 +1158,7 @@ class _RowEditorState extends State<_RowEditor> {
           // Stays put while the fields scroll. Done saves; an unreadable entry
           // keeps the sheet open and its field says why.
           BottomSheetHeader(
-            actionLabel: 'Save',
+            actionLabel: AppLocalizations.of(context)!.commonSave,
             title: widget.title,
             onPressed: () {
               // Any Save (a screen reader's too, with no touch): the words
@@ -1200,7 +1213,7 @@ class _RowEditorState extends State<_RowEditor> {
                           value: _text[c.key]!.text.trim().isEmpty ? null : _text[c.key]!.text,
                           decoration: InputDecoration(labelText: c.label),
                           items: [
-                            (null, 'No answer'),
+                            (null, AppLocalizations.of(context)!.planning_tableNoAnswer),
                             for (final o in widget.picks[c.key]!) (o, o),
                             if (_text[c.key]!.text.trim().isNotEmpty &&
                                 !widget.picks[c.key]!.contains(_text[c.key]!.text))
@@ -1283,7 +1296,7 @@ class _RowEditorState extends State<_RowEditor> {
                         title: c.label,
                         subtitle:
                             _values[c.key] == null
-                                ? 'No date'
+                                ? AppLocalizations.of(context)!.planning_tableNoDate
                                 // The app's date format (owner 2026-12-07).
                                 : MyDateFormat.toDate(
                                   DateTime.parse(_values[c.key] as String),
@@ -1302,7 +1315,7 @@ class _RowEditorState extends State<_RowEditor> {
                             _values[c.key] == null
                                 ? null
                                 : IconButton(
-                                  tooltip: 'Clear ${c.label}',
+                                  tooltip: AppLocalizations.of(context)!.planning_tableClearField(c.label),
                                   icon: const Icon(Icons.close_rounded),
                                   onPressed:
                                       () => setState(() => _values[c.key] = null),
@@ -1344,9 +1357,9 @@ class _RowEditorState extends State<_RowEditor> {
                                   value: m.id,
                                   label: Text(
                                     m.id == widget.me
-                                        ? 'Me'
+                                        ? AppLocalizations.of(context)!.planning_tableMe
                                         : (m.displayName.isEmpty
-                                            ? 'Partner'
+                                            ? AppLocalizations.of(context)!.planning_tablePartner
                                             : m.displayName),
                                   ),
                                 ),
@@ -1372,11 +1385,11 @@ class _RowEditorState extends State<_RowEditor> {
                         value: _values[c.key] as String?,
                         decoration: InputDecoration(labelText: c.label),
                         items: [
-                          (null, 'No answer'),
+                          (null, AppLocalizations.of(context)!.planning_tableNoAnswer),
                           for (final o in c.options) (o, o),
                           if (_values[c.key] is String &&
                               !c.options.contains(_values[c.key]))
-                            (_values[c.key] as String, '${_values[c.key]} (removed)'),
+                            (_values[c.key] as String, AppLocalizations.of(context)!.planning_tableRemovedOption('${_values[c.key]}')),
                         ],
                         onChanged: (v) => setState(() => _values[c.key] = v),
                       ),
@@ -1449,7 +1462,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
   List<(String, String)> get _dateColumns => [
     for (final (i, c) in _cols.indexed)
       if (c.$3 == PlanningColumnType.date)
-        (c.$1, c.$2.text.trim().isEmpty ? 'Column ${i + 1}' : c.$2.text.trim()),
+        (c.$1, c.$2.text.trim().isEmpty ? AppLocalizations.of(context)!.planning_tableColumnN(i + 1) : c.$2.text.trim()),
   ];
 
   /// The grouping as it stands: a removed or retyped column ungroups.
@@ -1479,7 +1492,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Group by day',
+                        AppLocalizations.of(context)!.planning_tableGroupByDay,
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ),
@@ -1578,7 +1591,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                   child: AppTextFormField(
                     key: ValueKey('planning-option-$key-$j'),
                     controller: o,
-                    label: 'Option ${j + 1}',
+                    label: AppLocalizations.of(context)!.planning_tableOptionN(j + 1),
                     labelPadding: const EdgeInsets.only(left: Spacing.lg),
                     labelColor: scheme.onSurface.withValues(alpha: 0.6),
                     height: kMinInteractiveDimension,
@@ -1589,7 +1602,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                         final used = _inUse(key, _original[o] ?? o.text);
                         return IconButton(
                           key: ValueKey('planning-option-remove-$key-$j'),
-                          tooltip: used ? 'In use' : 'Remove option',
+                          tooltip: used ? AppLocalizations.of(context)!.planning_tableOptionInUse : AppLocalizations.of(context)!.planning_tableRemoveOption,
                           icon: const Icon(Icons.close_rounded),
                           onPressed:
                               used
@@ -1615,7 +1628,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Add option'),
+                label: Text(AppLocalizations.of(context)!.planning_tableAddOption),
                 onPressed:
                     () => setState(() {
                       list.add(TextEditingController());
@@ -1634,16 +1647,19 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
     ...widget.columns,
   ], widget.rows);
 
-  static const _typeLabels = {
-    PlanningColumnType.text: 'Text',
-    PlanningColumnType.number: 'Number',
-    PlanningColumnType.money: 'Money',
-    PlanningColumnType.date: 'Date',
-    PlanningColumnType.check: 'Yes / no',
-    PlanningColumnType.person: 'Person',
-    PlanningColumnType.choice: 'Choice',
-    PlanningColumnType.contact: 'Contact',
-  };
+  Map<PlanningColumnType, String> get _typeLabels {
+    final l = AppLocalizations.of(context)!;
+    return {
+      PlanningColumnType.text: l.planning_tableTypeText,
+      PlanningColumnType.number: l.planning_tableTypeNumber,
+      PlanningColumnType.money: l.planning_tableTypeMoney,
+      PlanningColumnType.date: l.planning_tableTypeDate,
+      PlanningColumnType.check: l.planning_tableTypeYesNo,
+      PlanningColumnType.person: l.planning_tableTypePerson,
+      PlanningColumnType.choice: l.planning_tableTypeChoice,
+      PlanningColumnType.contact: l.planning_tableTypeContact,
+    };
+  }
 
   /// At most this many Contact columns in one table, so a row of full
   /// cards fits the server's cells limit (planning_v2_validate_block;
@@ -1692,12 +1708,12 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
             _original[o] != null &&
             _inUse(c.$1, _original[o]!),
       )) {
-        _optionErrors[c.$1] = 'Name every option in use';
+        _optionErrors[c.$1] = AppLocalizations.of(context)!.planning_tableOptionsNameEvery;
       } else if (options.isEmpty) {
-        _optionErrors[c.$1] = 'Add at least one option';
+        _optionErrors[c.$1] = AppLocalizations.of(context)!.planning_tableOptionsAddOne;
       } else if (options.map((o) => o.toLowerCase()).toSet().length !=
           options.length) {
-        _optionErrors[c.$1] = 'Options must differ';
+        _optionErrors[c.$1] = AppLocalizations.of(context)!.planning_tableOptionsDiffer;
       }
     }
     if (_optionErrors.isNotEmpty) {
@@ -1743,7 +1759,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
         children: [
           // Stays put while the columns scroll. Done saves.
           // No title: each field is already labelled Column 1, Column 2…
-          BottomSheetHeader(title: '', actionLabel: 'Save', onPressed: _done),
+          BottomSheetHeader(title: '', actionLabel: AppLocalizations.of(context)!.commonSave, onPressed: _done),
           Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
@@ -1759,7 +1775,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                   for (var i = 0; i < _cols.length; i++) ...[
                     AppTextFormField(
                       controller: _cols[i].$2,
-                      label: 'Column ${i + 1}',
+                      label: AppLocalizations.of(context)!.planning_tableColumnN(i + 1),
                       labelPadding: const EdgeInsets.only(left: Spacing.lg),
                       labelColor: Theme.of(
                         context,
@@ -1769,7 +1785,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                       // Exactly the box (the suffix holds it at 48), so the picker
                       // and remove button sit centred in it; taller while an error shows.
                       height: _unnamed(i) ? null : kMinInteractiveDimension,
-                      errorText: _unnamed(i) ? 'Name this column' : null,
+                      errorText: _unnamed(i) ? AppLocalizations.of(context)!.planning_tableNameColumn : null,
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -1782,7 +1798,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                                 ),
                           ),
                           IconButton(
-                            tooltip: 'Remove column',
+                            tooltip: AppLocalizations.of(context)!.planning_tableRemoveColumn,
                             icon: const Icon(Icons.close_rounded),
                             onPressed:
                                 _cols.length == 1
@@ -1806,7 +1822,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                         bottom: Spacing.xs,
                       ),
                       child: Text(
-                        'A table can have up to $_maxContactColumns Contact columns.',
+                        AppLocalizations.of(context)!.planning_tableMaxContactColumns(_maxContactColumns),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
@@ -1817,7 +1833,7 @@ class _ColumnsEditorState extends State<_ColumnsEditor> {
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
                         icon: const Icon(Icons.add_rounded),
-                        label: const Text('Add column'),
+                        label: Text(AppLocalizations.of(context)!.planning_tableAddColumn),
                         onPressed:
                             () => setState(
                               () => _cols.add((
