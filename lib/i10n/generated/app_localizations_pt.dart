@@ -6954,7 +6954,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String together_ritualIntroBody(String name) {
-    return 'Ele dá a vocês dois algo para esperar com alegria e mantém vocês próximos quando a vida fica corrida. $name responde primeiro.';
+    return 'Ele dá a vocês dois algo para esperar com alegria e mantém vocês próximos quando a vida fica corrida. Primeiro, $name precisa dizer sim.';
   }
 
   @override
@@ -7551,7 +7551,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reminders_repeatsYearly => 'Repete todo ano';
 
   @override
-  String get reminders_sectionRemindUs => 'Avisar vocês';
+  String get reminders_sectionRemindUs => 'Nos avisar';
 
   @override
   String get reminders_remindUsHint => 'Escolham quando vocês dois recebem uma notificação. Escolham quantas quiserem; pelo menos uma fica ativa.';

@@ -2282,7 +2282,7 @@
   "reminders_whenHint": "Scegli il giorno. Disattiva Si ripete ogni anno se accade una sola volta.",
   "reminders_dateLabel": "Data",
   "reminders_repeatsYearly": "Si ripete ogni anno",
-  "reminders_sectionRemindUs": "Avvisateci",
+  "reminders_sectionRemindUs": "Avvisarci",
   "reminders_remindUsHint": "Scegliete quando riceverete entrambi una notifica. Sceglietene quante volete; almeno una resta attiva.",
   "reminders_sectionNote": "Nota",
   "reminders_noteHint": "Aggiungi tutto ciò che aiuta, come un'idea regalo o un posto dove andare.",
@@ -2313,6 +2313,6 @@
   "wins_supportVentDraft": "Ho bisogno di sfogarmi. Puoi solo ascoltarmi per un po'?",
   "wins_supportDecide": "Aiutami a decidere",
   "wins_supportDecideDraft": "Puoi aiutarmi a decidere una cosa?",
-  "wins_supportSit": "Stai solo con me",
+  "wins_supportSit": "Resta semplicemente con me",
   "wins_supportSitDraft": "Puoi stare un po' con me?"
 }

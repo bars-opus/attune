@@ -7082,7 +7082,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get together_freeTimeHeading => 'Tiempo libre juntos';
 
   @override
-  String get together_freeTimePrivacy => 'Solo sale de tu teléfono cuando no estás disponible: nunca títulos, lugares ni personas. Los momentos libres se muestran cuando ambos lo hayan elegido. Al desactivarlo, tus horarios ocupados se eliminan de inmediato.';
+  String get together_freeTimePrivacy => 'De tu teléfono solo sale la información de cuándo no estás disponible: nunca títulos, lugares ni personas. Los momentos libres se muestran cuando ambos lo hayan elegido. Al desactivarlo, tus horarios ocupados se eliminan de inmediato.';
 
   @override
   String get together_couldNotLoadThis => 'No se pudo cargar';
@@ -7551,7 +7551,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminders_repeatsYearly => 'Se repite cada año';
 
   @override
-  String get reminders_sectionRemindUs => 'Avísennos';
+  String get reminders_sectionRemindUs => 'Recordarnos';
 
   @override
   String get reminders_remindUsHint => 'Elijan cuándo recibirán ambos una notificación. Elijan las que quieran; al menos una queda activa.';

@@ -7551,7 +7551,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reminders_repeatsYearly => 'Si ripete ogni anno';
 
   @override
-  String get reminders_sectionRemindUs => 'Avvisateci';
+  String get reminders_sectionRemindUs => 'Avvisarci';
 
   @override
   String get reminders_remindUsHint => 'Scegliete quando riceverete entrambi una notifica. Sceglietene quante volete; almeno una resta attiva.';
@@ -7646,7 +7646,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wins_supportDecideDraft => 'Puoi aiutarmi a decidere una cosa?';
 
   @override
-  String get wins_supportSit => 'Stai solo con me';
+  String get wins_supportSit => 'Resta semplicemente con me';
 
   @override
   String get wins_supportSitDraft => 'Puoi stare un po\' con me?';

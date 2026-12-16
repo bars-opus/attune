@@ -7108,7 +7108,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get together_widgetPrivacy => 'Standardmäßig aus. Zeigt „Next plan“ und die Uhrzeit — keine Namen und keine Titel, außer du schaltest sie ein. Alle, die dein Handy sehen, können es sehen; der Schnellausstieg löscht es.';
 
   @override
-  String get together_liveTitle => 'Heutiger Plan auf meinem Sperrbildschirm';
+  String get together_liveTitle => 'Der Plan für heute Abend auf meinem Sperrbildschirm';
 
   @override
   String get together_livePrivacy => 'Standardmäßig aus. Ein Plan, bei dem ihr beide dabei seid, erscheint als „Next plan“ mit Uhrzeit und einem Countdown ab 4 Stunden vorher — keine Namen und keine Titel, außer du schaltest sie ein. Alle, die dein Handy sehen, können es sehen; der Schnellausstieg löscht es.';
@@ -7349,7 +7349,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String together_whoCanSeeHintPrivate(String name) {
-    return '„Nur beschäftigt“ zeigt $name, dass du beschäftigt bist, ohne Details. „Nur ich“ behältst du für dich.';
+    return '„Nur beschäftigt“ zeigt $name, dass du beschäftigt bist, ohne Details. Mit „Nur ich“ behältst du es für dich.';
   }
 
   @override
@@ -7386,7 +7386,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get together_cantMakeIt => 'Ich kann nicht';
 
   @override
-  String get together_cantMakeItHint => 'Nimmt dich davon runter';
+  String get together_cantMakeItHint => 'Nimmt dich aus dem Termin heraus';
 
   @override
   String get together_saveToPhone => 'In meinem Handykalender speichern';
@@ -7551,7 +7551,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reminders_repeatsYearly => 'Wiederholt sich jedes Jahr';
 
   @override
-  String get reminders_sectionRemindUs => 'Erinnert uns';
+  String get reminders_sectionRemindUs => 'Uns erinnern';
 
   @override
   String get reminders_remindUsHint => 'Wählt, wann ihr beide eine Benachrichtigung bekommt. Wählt so viele, wie ihr wollt; mindestens eine bleibt an.';

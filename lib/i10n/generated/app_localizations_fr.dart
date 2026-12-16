@@ -6716,7 +6716,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get together_feedPrivacyBody => 'Toute personne qui a ce lien peut voir ton calendrier Ensemble. Il n\'est affiché qu\'une seule fois : ajoute-le à ton calendrier maintenant. Tu peux le désactiver ou obtenir un nouveau lien dans Préférences du calendrier.';
 
   @override
-  String get together_feedRefreshNote => 'Google actualise les calendriers auxquels tu es abonné toutes les 12 à 24 heures ; Apple te laisse choisir la fréquence.';
+  String get together_feedRefreshNote => 'Google actualise les abonnements de calendrier toutes les 12 à 24 heures ; Apple te laisse choisir la fréquence.';
 
   @override
   String get together_aiOff => 'L\'aide de l\'IA n\'est pas disponible pour vous deux pour le moment.';
@@ -7395,7 +7395,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get together_saveToPhoneOnlyThis => 'Cette fois seulement : ton calendrier ne peut pas le répéter de la même façon';
 
   @override
-  String get together_saveToPhoneHint => 'Ouvre ton app de calendrier, prêt à enregistrer';
+  String get together_saveToPhoneHint => 'Ouvre ton app de calendrier, prête à enregistrer';
 
   @override
   String get together_calendarAppFailed => 'Impossible d\'ouvrir ton app de calendrier.';
@@ -7551,7 +7551,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reminders_repeatsYearly => 'Se répète chaque année';
 
   @override
-  String get reminders_sectionRemindUs => 'Prévenez-nous';
+  String get reminders_sectionRemindUs => 'Nous rappeler';
 
   @override
   String get reminders_remindUsHint => 'Choisissez quand vous recevrez tous les deux une notification. Choisissez-en autant que vous voulez ; au moins une reste active.';
@@ -7634,10 +7634,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wins_supportTitle => 'Qu\'est-ce qui t\'aiderait ?';
 
   @override
-  String get wins_supportVent => 'J\'ai besoin de me défouler';
+  String get wins_supportVent => 'J\'ai besoin de vider mon sac';
 
   @override
-  String get wins_supportVentDraft => 'J\'ai besoin de me défouler. Peux-tu simplement m\'écouter un moment ?';
+  String get wins_supportVentDraft => 'J\'ai besoin de vider mon sac. Peux-tu simplement m\'écouter un moment ?';
 
   @override
   String get wins_supportDecide => 'Aide-moi à décider';
