@@ -60,32 +60,12 @@ class CommunityQuestion {
     );
   }
 
-  String get typeDisplay {
-    switch (type) {
-      case 'this_or_that': return 'This or That';
-      case 'truth_or_dare':
-        return questionType == 'truth' ? 'Truth' : 'Dare';
-      default: return '';
-    }
-  }
-
   String get typeIcon {
     switch (type) {
       case 'this_or_that': return '🔀';
       case 'truth_or_dare':
         return questionType == 'truth' ? '🗣' : '🎯';
       default: return '📌';
-    }
-  }
-
-  String get toneDisplay {
-    switch (tone) {
-      case 'connecting': return '💙 Connecting';
-      case 'romantic': return '❤️ Romantic';
-      case 'playful': return '😄 Playful';
-      case 'spicy': return '🔥 Spicy';
-      case 'intimate': return '🌙 Intimate';
-      default: return tone;
     }
   }
 

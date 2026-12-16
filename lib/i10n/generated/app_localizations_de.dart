@@ -6684,4 +6684,115 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get toolkit_apology_differentPrefix => 'Next time, I\'ll ';
+
+  @override
+  String get community_vs => 'vs';
+
+  @override
+  String get community_entrySubtitle => 'See what other couples are asking';
+
+  @override
+  String get community_typeThisOrThat => 'This or That';
+
+  @override
+  String get community_typeTruth => 'Truth';
+
+  @override
+  String get community_typeDare => 'Dare';
+
+  @override
+  String get community_filterAll => 'All';
+
+  @override
+  String get community_filterConnecting => 'Connecting';
+
+  @override
+  String get community_filterRomantic => 'Romantic';
+
+  @override
+  String get community_filterPlayful => 'Playful';
+
+  @override
+  String get community_filterSpicy => 'Spicy';
+
+  @override
+  String get community_toneConnecting => '💙 Connecting';
+
+  @override
+  String get community_toneRomantic => '❤️ Romantic';
+
+  @override
+  String get community_tonePlayful => '😄 Playful';
+
+  @override
+  String get community_toneSpicy => '🔥 Spicy';
+
+  @override
+  String get community_toneIntimate => '🌙 Intimate';
+
+  @override
+  String community_loadFailed(String error) {
+    return 'Failed to load community questions: $error';
+  }
+
+  @override
+  String get community_title => 'Community questions';
+
+  @override
+  String get community_search => 'Search questions...';
+
+  @override
+  String get community_emptyTitle => 'No community questions yet';
+
+  @override
+  String get community_emptyBody => 'Browse our featured collection\nor share your own question.';
+
+  @override
+  String get community_browseFeatured => 'Browse featured';
+
+  @override
+  String get community_createQuestion => 'Create and share a question';
+
+  @override
+  String community_saveFailed(String error) {
+    return 'Failed to save: $error';
+  }
+
+  @override
+  String get community_reportTitle => 'Report question';
+
+  @override
+  String get community_reportWhy => 'Why are you reporting this question?';
+
+  @override
+  String get community_cancel => 'Cancel';
+
+  @override
+  String get community_reportThanks => 'Thank you for reporting. We will review it.';
+
+  @override
+  String get community_reasonInappropriate => 'Inappropriate';
+
+  @override
+  String get community_reasonOffensive => 'Offensive';
+
+  @override
+  String get community_report => 'Report';
+
+  @override
+  String community_usedTimes(int count, String 1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return 'Used $_temp0';
+  }
+
+  @override
+  String get community_saved => '✓ Saved';
+
+  @override
+  String get community_save => 'Save →';
 }

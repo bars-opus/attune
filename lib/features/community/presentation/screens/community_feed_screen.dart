@@ -4,6 +4,7 @@ import 'package:attune/features/auth/utility/auth_exports.dart';
 import 'package:attune/features/community/data/models/community_question.dart';
 import 'package:attune/features/community/presentation/providers/community_providers.dart';
 import 'package:attune/features/community/presentation/widgets/community_question_card.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class CommunityFeedScreen extends ConsumerStatefulWidget {
   const CommunityFeedScreen({super.key, this.initialTypeFilter});
@@ -32,7 +33,9 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
   final List<CommunityQuestion> _questions = [];
   bool _isLoading = false;
 
+  // i18n-ignore: these are filter values sent to the server; labels come from _typeLabel/_toneLabel.
   final List<String> _typeFilters = ['All', 'This or That', 'Truth', 'Dare'];
+  // i18n-ignore: filter values sent to the server.
   final List<String> _toneFilters = [
     'All',
     'Connecting',
@@ -40,6 +43,36 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
     'Playful',
     'Spicy',
   ];
+
+  /// The label a person reads for a type filter value.
+  String _typeLabel(AppLocalizations l, String value) {
+    switch (value) {
+      case 'This or That':
+        return l.community_typeThisOrThat;
+      case 'Truth':
+        return l.community_typeTruth;
+      case 'Dare':
+        return l.community_typeDare;
+      default:
+        return l.community_filterAll;
+    }
+  }
+
+  /// The label a person reads for a tone filter value.
+  String _toneLabel(AppLocalizations l, String value) {
+    switch (value) {
+      case 'Connecting':
+        return l.community_filterConnecting;
+      case 'Romantic':
+        return l.community_filterRomantic;
+      case 'Playful':
+        return l.community_filterPlayful;
+      case 'Spicy':
+        return l.community_filterSpicy;
+      default:
+        return l.community_filterAll;
+    }
+  }
 
   @override
   void initState() {
@@ -81,7 +114,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
       setState(() => _isLoading = false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to load community questions: $e')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.community_loadFailed(e))),
         );
       }
     }
@@ -132,7 +165,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
 
     return Scaffold(
       appBar: CircleAppBar(
-        title: const Text('Community questions'),
+        title: const Text(AppLocalizations.of(context)!.community_title),
         leading: CircleCloseButton(
           onPressed: () => Navigator.pop(context),
         ),
@@ -146,7 +179,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
               padding: EdgeInsets.all(Spacing.md.w),
               child: AppTextFormField(
                 controller: _searchController,
-                hintText: 'Search questions...',
+                hintText: AppLocalizations.of(context)!.community_search,
                 // prefixIcon: const Icon(Icons.search, size: 20),
                 onChanged: (value) {
                   _searchQuery = value;
@@ -173,7 +206,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
                             _selectedTypeFilter == label ||
                             (index == 0 && _selectedTypeFilter == null);
                         return _buildFilterChip(
-                          label: label,
+                          label: _typeLabel(AppLocalizations.of(context)!, label),
                           isSelected: isSelected,
                           onTap: () {
                             setState(() {
@@ -200,7 +233,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
                             _selectedToneFilter == label ||
                             (index == 0 && _selectedToneFilter == null);
                         return _buildFilterChip(
-                          label: label,
+                          label: _toneLabel(AppLocalizations.of(context)!, label),
                           isSelected: isSelected,
                           onTap: () {
                             setState(() {
@@ -299,16 +332,16 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
           children: [
             const Icon(Icons.public_outlined, size: 64),
             Gap(Spacing.md.h),
-            Text('No community questions yet', style: textTheme.titleMedium),
+            Text(AppLocalizations.of(context)!.community_emptyTitle, style: textTheme.titleMedium),
             Gap(Spacing.sm.h),
             Text(
-              'Browse our featured collection\nor share your own question.',
+              AppLocalizations.of(context)!.community_emptyBody,
               textAlign: TextAlign.center,
               style: textTheme.bodyMedium,
             ),
             Gap(Spacing.lg.h),
             AppButton(
-              label: 'Browse featured',
+              label: AppLocalizations.of(context)!.community_browseFeatured,
               onPressed: () {
                 // Clear filters to show seeded questions
                 setState(() {
@@ -323,7 +356,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
             ),
             Gap(Spacing.md.h),
             AppButton(
-              label: 'Create and share a question',
+              label: AppLocalizations.of(context)!.community_createQuestion,
               onPressed: () {
                 // Navigate to create custom question
                 Navigator.pop(context);

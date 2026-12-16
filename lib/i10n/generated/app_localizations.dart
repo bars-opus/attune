@@ -12318,6 +12318,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next time, I\'ll '**
   String get toolkit_apology_differentPrefix;
+
+  /// Community question card: between the two options of a This or That question.
+  ///
+  /// In en, this message translates to:
+  /// **'vs'**
+  String get community_vs;
+
+  /// Community questions entry card: default line under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'See what other couples are asking'**
+  String get community_entrySubtitle;
+
+  /// Community questions: game name on a question badge and on the filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'This or That'**
+  String get community_typeThisOrThat;
+
+  /// Community questions: game name on a question badge and on the filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Truth'**
+  String get community_typeTruth;
+
+  /// Community questions: game name on a question badge and on the filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dare'**
+  String get community_typeDare;
+
+  /// Community questions: filter chip that shows everything.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get community_filterAll;
+
+  /// Community questions: tone filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get community_filterConnecting;
+
+  /// Community questions: tone filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic'**
+  String get community_filterRomantic;
+
+  /// Community questions: tone filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful'**
+  String get community_filterPlayful;
+
+  /// Community questions: tone filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Spicy'**
+  String get community_filterSpicy;
+
+  /// Community question card: tone badge. Keep the emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'💙 Connecting'**
+  String get community_toneConnecting;
+
+  /// Community question card: tone badge. Keep the emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'❤️ Romantic'**
+  String get community_toneRomantic;
+
+  /// Community question card: tone badge. Keep the emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'😄 Playful'**
+  String get community_tonePlayful;
+
+  /// Community question card: tone badge. Keep the emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'🔥 Spicy'**
+  String get community_toneSpicy;
+
+  /// Community question card: tone badge. Keep the emoji.
+  ///
+  /// In en, this message translates to:
+  /// **'🌙 Intimate'**
+  String get community_toneIntimate;
+
+  /// Community feed: snackbar when the feed could not load. {error} is the technical reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load community questions: {error}'**
+  String community_loadFailed(String error);
+
+  /// Community feed: app bar title, also the heading of the entry card.
+  ///
+  /// In en, this message translates to:
+  /// **'Community questions'**
+  String get community_title;
+
+  /// Community feed: search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search questions...'**
+  String get community_search;
+
+  /// Community feed: empty-state heading.
+  ///
+  /// In en, this message translates to:
+  /// **'No community questions yet'**
+  String get community_emptyTitle;
+
+  /// Community feed: empty-state text. The line break is intentional.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse our featured collection\nor share your own question.'**
+  String get community_emptyBody;
+
+  /// Community feed: empty-state button that clears the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse featured'**
+  String get community_browseFeatured;
+
+  /// Community feed: empty-state button that closes the feed so the person can write a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Create and share a question'**
+  String get community_createQuestion;
+
+  /// Community question card: snackbar when saving the question failed. {error} is the technical reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save: {error}'**
+  String community_saveFailed(String error);
+
+  /// SAFETY/MODERATION: community question card: title of the report dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Report question'**
+  String get community_reportTitle;
+
+  /// SAFETY/MODERATION: community question card: report dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this question?'**
+  String get community_reportWhy;
+
+  /// Community question card: report dialog cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get community_cancel;
+
+  /// SAFETY/MODERATION: community question card: snackbar after a report is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for reporting. We will review it.'**
+  String get community_reportThanks;
+
+  /// SAFETY/MODERATION: community question card: report reason button (stored as 'inappropriate').
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate'**
+  String get community_reasonInappropriate;
+
+  /// SAFETY/MODERATION: community question card: report reason button (stored as 'offensive').
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive'**
+  String get community_reasonOffensive;
+
+  /// Community question card: tooltip of the report button.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get community_report;
+
+  /// Community question card: how many couples used the question. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'Used {count, plural, =1{1 time} other{{count} times}}'**
+  String community_usedTimes(int count, String 1);
+
+  /// Community question card: save button after the question is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Saved'**
+  String get community_saved;
+
+  /// Community question card: button that saves the question to the couple's own list.
+  ///
+  /// In en, this message translates to:
+  /// **'Save →'**
+  String get community_save;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
