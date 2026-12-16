@@ -8,6 +8,7 @@ import 'package:attune/features/chat/utils/chat_log.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class ChatChannelLoader extends ConsumerStatefulWidget {
   const ChatChannelLoader({super.key, required this.relationshipId});
@@ -76,9 +77,9 @@ class _ConversationUnavailable extends StatelessWidget {
         child: EmptyStateWidget(
           type: EmptyStateType.custom,
           icon: Icons.forum_outlined,
-          title: "This conversation isn't available",
-          subtitle: "It may have ended, or it can't be reached right now.",
-          actionLabel: 'Go back',
+          title: AppLocalizations.of(context)!.chat_channelUnavailableTitle,
+          subtitle: AppLocalizations.of(context)!.chat_channelUnavailableBody,
+          actionLabel: AppLocalizations.of(context)!.chat_goBack,
           onAction: () => _leave(context),
           compact: false,
         ),

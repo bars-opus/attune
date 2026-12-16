@@ -14,12 +14,7 @@ import 'package:flutter/material.dart';
 class ChatCameraScreen extends StatelessWidget {
   const ChatCameraScreen({super.key});
 
-  static const copy = CaptureCameraCopy(
-    cameraDenied: 'Attune needs camera access to take photos and videos.',
-    videoNeedsMicrophone:
-        'Video needs microphone access. Tap for a photo, or allow the '
-        'microphone in Settings.',
-  );
+  static const copy = CaptureCameraCopy(kind: CaptureCopyKind.chat);
 
   @override
   Widget build(BuildContext context) {

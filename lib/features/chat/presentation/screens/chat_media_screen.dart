@@ -9,6 +9,7 @@ import 'package:attune/features/chat/presentation/widgets/chat_cached_picture.da
 import 'package:attune/features/chat/presentation/widgets/voice_message_player.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Reached from Chat settings' "Media, docs and links" row. Five tabs —
 /// Images/Videos use a GridView of thumbnails (tap opens the same
@@ -36,7 +37,7 @@ class ChatMediaScreen extends ConsumerWidget {
         scrollable: true,
         tabs: [
           AppTabItem(
-            label: 'Images',
+            label: AppLocalizations.of(context)!.chat_mediaImages,
             icon: Icons.image_outlined,
             content: _MediaGridTab(
               conversation: conversation,
@@ -44,7 +45,7 @@ class ChatMediaScreen extends ConsumerWidget {
             ),
           ),
           AppTabItem(
-            label: 'Videos',
+            label: AppLocalizations.of(context)!.chat_mediaVideos,
             icon: Icons.videocam_outlined,
             content: _MediaGridTab(
               conversation: conversation,
@@ -52,21 +53,21 @@ class ChatMediaScreen extends ConsumerWidget {
             ),
           ),
           AppTabItem(
-            label: 'Audio',
+            label: AppLocalizations.of(context)!.chat_mediaAudio,
             icon: Icons.mic_none_rounded,
             content: _AudioListTab(conversation: conversation),
           ),
-          const AppTabItem(
-            label: 'Links',
+          AppTabItem(
+            label: AppLocalizations.of(context)!.chat_mediaLinks,
             icon: Icons.link,
-            content: _EmptyMediaTab(icon: Icons.link, message: 'No links yet'),
+            content: _EmptyMediaTab(icon: Icons.link, message: AppLocalizations.of(context)!.chat_mediaNoLinks),
           ),
-          const AppTabItem(
-            label: 'Documents',
+          AppTabItem(
+            label: AppLocalizations.of(context)!.chat_mediaDocuments,
             icon: Icons.insert_drive_file_outlined,
             content: _EmptyMediaTab(
               icon: Icons.insert_drive_file_outlined,
-              message: 'No documents yet',
+              message: AppLocalizations.of(context)!.chat_mediaNoDocuments,
             ),
           ),
         ],
@@ -126,8 +127,8 @@ class _MediaGridTabState extends ConsumerState<_MediaGridTab>
           return Center(
             child: Text(
               widget.mediaType == 'image'
-                  ? "Couldn't load images."
-                  : "Couldn't load videos.",
+                  ? AppLocalizations.of(context)!.chat_mediaImagesLoadFailed
+                  : AppLocalizations.of(context)!.chat_mediaVideosLoadFailed,
             ),
           );
         }
@@ -139,7 +140,7 @@ class _MediaGridTabState extends ConsumerState<_MediaGridTab>
         if (items.isEmpty) {
           return Center(
             child: Text(
-              widget.mediaType == 'image' ? 'No images yet' : 'No videos yet',
+              widget.mediaType == 'image' ? AppLocalizations.of(context)!.chat_mediaNoImages : AppLocalizations.of(context)!.chat_mediaNoVideos,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           );
@@ -304,13 +305,13 @@ class _AudioListTabState extends ConsumerState<_AudioListTab>
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return const Center(child: Text("Couldn't load audio."));
+          return Center(child: Text(AppLocalizations.of(context)!.chat_mediaAudioLoadFailed));
         }
         final items = snapshot.data ?? const <Message>[];
         if (items.isEmpty) {
           return Center(
             child: Text(
-              'No audio yet',
+              AppLocalizations.of(context)!.chat_mediaNoAudio,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           );

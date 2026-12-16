@@ -11742,6 +11742,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Streak camera: shown when camera permission is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune needs camera access to record a streak.'**
+  String get chat_cameraDeniedStreak;
+
+  /// Story camera: shown when camera permission is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune needs camera access to share a story.'**
+  String get chat_cameraDeniedStory;
+
+  /// Chat camera: shown when camera permission is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune needs camera access to take photos and videos.'**
+  String get chat_cameraDeniedChat;
+
+  /// Camera screens: the device reports no camera.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera available.'**
+  String get chat_cameraNone;
+
+  /// Streak camera: snackbar when the microphone is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Video needs microphone access.'**
+  String get chat_cameraMicNeeded;
+
+  /// Story and chat camera: snackbar when the microphone is refused; photos still work.
+  ///
+  /// In en, this message translates to:
+  /// **'Video needs microphone access. Tap for a photo, or allow the microphone in Settings.'**
+  String get chat_cameraMicNeededPhotoOrSettings;
+
+  /// Camera: snackbar when video recording fails to start.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start recording.'**
+  String get chat_cameraRecordStartFailed;
+
+  /// Camera: snackbar when a recording cannot be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that recording.'**
+  String get chat_cameraRecordSaveFailed;
+
+  /// Camera: snackbar when taking a photo fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not take that photo.'**
+  String get chat_cameraPhotoFailed;
+
+  /// Snackbar when a streak clip could not be prepared or sent.
+  ///
+  /// In en, this message translates to:
+  /// **'That streak could not be sent.'**
+  String get chat_streakSendFailed;
+
+  /// Camera: snackbar when a captured photo is rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo could not be sent.'**
+  String get chat_cameraPhotoSendFailed;
+
+  /// Camera: snackbar for any other capture failure.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be captured.'**
+  String get chat_cameraCaptureFailed;
+
+  /// Camera: tooltip on the close button.
+  ///
+  /// In en, this message translates to:
+  /// **'Close camera'**
+  String get chat_cameraClose;
+
+  /// Button that opens the phone's Settings app, after a refused permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get chat_openSettings;
+
+  /// Snackbar action that opens the phone's Settings app.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get chat_settings;
+
+  /// Camera: tooltip on the front/back camera button.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get chat_cameraSwitch;
+
+  /// Camera: hint above the shutter button.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap for photo · Hold for video'**
+  String get chat_cameraShutterHint;
+
+  /// Camera: screen-reader label of the shutter when photos and video are allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo, hold for video'**
+  String get chat_cameraShutterLabelPhotoVideo;
+
+  /// Camera: screen-reader label of the shutter when only video is allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to record'**
+  String get chat_cameraShutterLabelVideo;
+
+  /// Chat loader: empty-state title when the conversation can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation isn\'t available'**
+  String get chat_channelUnavailableTitle;
+
+  /// Chat loader: empty-state text under the title when the conversation can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have ended, or it can\'t be reached right now.'**
+  String get chat_channelUnavailableBody;
+
+  /// Button that leaves an unavailable conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get chat_goBack;
+
+  /// Locked chat screen: error under the invite card when creating an invite fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the invite.'**
+  String get chat_inviteCreateFailed;
+
+  /// Locked chat screen: error when withdrawing your invite fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update your invite.'**
+  String get chat_inviteUpdateFailed;
+
+  /// Locked chat screen: error when loading your invite fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your invite.'**
+  String get chat_inviteLoadFailed;
+
+  /// Locked chat screen: shown when the invite service is not configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Invites are unavailable right now. Please try again later.'**
+  String get chat_invitesUnavailable;
+
+  /// Locked chat screen: title of the invite button.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner'**
+  String get chat_invitePartner;
+
+  /// Locked chat screen: overview while an invite is pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Once your partner accepts and completes their own onboarding, a private chat will open for the two of you.'**
+  String get chat_invitePendingOverview;
+
+  /// Locked chat screen: overview before an invite is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back to Attune. To start bonding with your partner, send them an invite.'**
+  String get chat_inviteNoneOverview;
+
+  /// Locked chat screen: heading while an invite is pending. The line break is intended.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite\nis pending'**
+  String get chat_invitePendingHeading;
+
+  /// Locked chat screen: heading before an invite is sent. The line break is intended.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite\nYour Partner'**
+  String get chat_inviteHeading;
+
+  /// Locked chat screen: line under the heading before an invite is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A private space to build a stronger bond.'**
+  String get chat_inviteSubheading;
+
+  /// Locked chat screen: subtitle of the Personal reflections row. Privacy line: nothing is sent to anyone.
+  ///
+  /// In en, this message translates to:
+  /// **'A private space for your own reflection work. This never sends messages to anyone, just reflections to heal after a breakup or think things through.'**
+  String get chat_personalReflectionsSubtitle;
+
+  /// Locked chat screen: title of the row that opens the personal journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal reflections'**
+  String get chat_personalReflections;
+
+  /// Locked chat screen: subtitle of the Healing entry row.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a private healing journey, even if it wasn\'t tracked in Attune.'**
+  String get chat_healingEntrySubtitle;
+
+  /// Locked chat screen: title of the Healing entry row.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing from a breakup?'**
+  String get chat_healingEntryTitle;
+
+  /// Locked chat screen: subtitle of the row explaining chat is for couples.
+  ///
+  /// In en, this message translates to:
+  /// **'A shared chat opens once you and a partner are both connected.'**
+  String get chat_couplesOnlySubtitle;
+
+  /// Locked chat screen: title of the row explaining chat is for couples.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is for couples'**
+  String get chat_couplesOnlyTitle;
+
+  /// Button that retries a failed action in chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get chat_tryAgain;
+
+  /// Chat home: shown when nobody is signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view your relationship chat.'**
+  String get chat_signInToView;
+
+  /// Chat import screen: error when the import details fail to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Import details are unavailable right now.'**
+  String get chat_importUnavailable;
+
+  /// Chat import screen: error when the chosen file has no readable content.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file could not be read on this device.'**
+  String get chat_importFileUnreadable;
+
+  /// Chat import screen: error when the WhatsApp export can't be parsed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read this WhatsApp export.'**
+  String get chat_importExportUnreadable;
+
+  /// Chat import screen: error when the chosen file differs from the approved one.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the same export that both partners approved.'**
+  String get chat_importChooseSameExport;
+
+  /// Chat import screen: error when any import action fails.
+  ///
+  /// In en, this message translates to:
+  /// **'That import action could not be completed. Please try again.'**
+  String get chat_importActionFailed;
+
+  /// Chat import screen: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import chat history'**
+  String get chat_importTitle;
+
+  /// Chat import screen: title when the partner declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Import not proceeding'**
+  String get chat_importDeclinedTitle;
+
+  /// Chat import screen: text when the partner declined; privacy line, the reason stays private.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner chose not to proceed. Their reason remains private. A new request can be made after the cooldown.'**
+  String get chat_importDeclinedBody;
+
+  /// Chat import screen: title while the partner has not answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner'**
+  String get chat_importWaitingTitle;
+
+  /// Chat import screen: text while the partner has not answered; consent line.
+  ///
+  /// In en, this message translates to:
+  /// **'They can approve or decline privately. There is no automatic approval.'**
+  String get chat_importWaitingBody;
+
+  /// Chat import screen: title when the partner approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Import approved'**
+  String get chat_importApprovedTitle;
+
+  /// Chat import screen: text when the partner approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner can now reselect the approved export and begin the import.'**
+  String get chat_importApprovedBody;
+
+  /// Chat import screen: heading above the list of imports.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported history'**
+  String get chat_importHistory;
+
+  /// Chat import screen: how many messages of an import have been added.
+  ///
+  /// In en, this message translates to:
+  /// **'{imported} of {expected} messages'**
+  String chat_importProgress(int imported, int expected);
+
+  /// Chat import screen: title of the consent explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Before either of you agrees'**
+  String get chat_importConsentTitle;
+
+  /// Chat import screen: consent and safety explanation before either partner agrees. Safety and privacy line, copied as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages will be added with their original dates. Both partners’ words will be checked by the same relationship-intelligence and Safety systems used for new Attune messages. A historical safety match may surface a generic resource notification today. Imported evidence is labeled and receives reduced interpretive confidence. Either partner may decline privately or delete the imported history later.'**
+  String get chat_importConsentBody;
+
+  /// Chat import screen: title when finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get chat_importCompleteTitle;
+
+  /// Chat import screen: title while running.
+  ///
+  /// In en, this message translates to:
+  /// **'Import in progress'**
+  String get chat_importInProgressTitle;
+
+  /// Chat import screen: status while safety checks run. Safety line.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are imported. Safety checks must finish before completion.'**
+  String get chat_importSafetyPending;
+
+  /// Chat import screen: text when finished.
+  ///
+  /// In en, this message translates to:
+  /// **'The imported messages are now part of this relationship chat.'**
+  String get chat_importCompleteBody;
+
+  /// Chat import screen: status while processing.
+  ///
+  /// In en, this message translates to:
+  /// **'The import is being processed safely.'**
+  String get chat_importProcessing;
+
+  /// Chat import screen: button that withdraws consent and deletes the imported messages. Privacy and deletion line.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke consent and remove imported data'**
+  String get chat_importRevoke;
+
+  /// Chat import screen: title of the approve or decline card.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision'**
+  String get chat_importDecisionTitle;
+
+  /// Chat import screen: privacy line on the approve or decline card.
+  ///
+  /// In en, this message translates to:
+  /// **'No message content is shown before you decide. Declining shares no reason.'**
+  String get chat_importDecisionBody;
+
+  /// Chat import screen: approve button.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve import'**
+  String get chat_importApprove;
+
+  /// Chat import screen: decline button.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get chat_importDecline;
+
+  /// Button that deletes an item in chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chat_delete;
+
+  /// Chat import screen: title of the file picking card.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a WhatsApp export'**
+  String get chat_importChooseExport;
+
+  /// Chat import screen: button that asks the partner to agree.
+  ///
+  /// In en, this message translates to:
+  /// **'Request partner consent'**
+  String get chat_importRequestConsent;
+
+  /// Chat import screen: title of the card shown once consent is received.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent received'**
+  String get chat_importConsentReceived;
+
+  /// Chat import screen: button that starts the import.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin import'**
+  String get chat_importBegin;
+
+  /// Chat import screen: button that opens the file picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Select .txt or .zip'**
+  String get chat_importSelectFile;
+
+  /// Chat import screen: button to pick another file.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different export'**
+  String get chat_importChooseDifferent;
+
+  /// Chat import screen: how many messages the chosen export has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 text message} other{{count} text messages}}'**
+  String chat_importTextMessages(int count);
+
+  /// Chat import screen: label of the picker that maps an export name to a person.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” is'**
+  String chat_importWhoIs(String name);
+
+  /// Chat import screen: option for the signed-in person in the mapping picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get chat_importMe;
+
+  /// Insights screen: app bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} insights'**
+  String chat_insightsTitle(String name);
+
+  /// Insights screen: notice that new insights need Plus.
+  ///
+  /// In en, this message translates to:
+  /// **'New insights are part of Plus.'**
+  String get chat_insightsPlus;
+
+  /// Insights screen: empty-state title.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared-pattern insights are ready yet.'**
+  String get chat_insightsEmptyTitle;
+
+  /// Insights screen: empty-state text.
+  ///
+  /// In en, this message translates to:
+  /// **'As more relationship data settles, Attune will surface private reflections here.'**
+  String get chat_insightsEmptyBody;
+
+  /// Insights screen: error title.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights are unavailable right now.'**
+  String get chat_insightsErrorTitle;
+
+  /// Insights screen: error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again shortly.'**
+  String get chat_insightsErrorBody;
+
+  /// Insights screen: label of a translator-pattern insight card.
+  ///
+  /// In en, this message translates to:
+  /// **'Translator pattern'**
+  String get chat_insightTranslator;
+
+  /// Insights screen: label of an insight card of an unknown type.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship insight'**
+  String get chat_insightGeneric;
+
+  /// Media screen: tab for photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get chat_mediaImages;
+
+  /// Media screen: tab for videos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get chat_mediaVideos;
+
+  /// Media screen: tab for voice messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get chat_mediaAudio;
+
+  /// Media screen: tab for links.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get chat_mediaLinks;
+
+  /// Media screen: tab for documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get chat_mediaDocuments;
+
+  /// Media screen: empty links tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No links yet'**
+  String get chat_mediaNoLinks;
+
+  /// Media screen: empty documents tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents yet'**
+  String get chat_mediaNoDocuments;
+
+  /// Media screen: error in the images tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load images.'**
+  String get chat_mediaImagesLoadFailed;
+
+  /// Media screen: error in the videos tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load videos.'**
+  String get chat_mediaVideosLoadFailed;
+
+  /// Media screen: empty images tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No images yet'**
+  String get chat_mediaNoImages;
+
+  /// Media screen: empty videos tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No videos yet'**
+  String get chat_mediaNoVideos;
+
+  /// Media screen: error in the audio tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load audio.'**
+  String get chat_mediaAudioLoadFailed;
+
+  /// Media screen: empty audio tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio yet'**
+  String get chat_mediaNoAudio;
+
+  /// Message search screen: title and search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search messages'**
+  String get chat_searchMessages;
+
+  /// Message search screen: prompt shown before anything is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for messages in this chat'**
+  String get chat_searchPrompt;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

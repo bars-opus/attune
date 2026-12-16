@@ -6378,4 +6378,315 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get partnerTicks_see => 'Ver';
+
+  @override
+  String get chat_cameraDeniedStreak => 'Attune needs camera access to record a streak.';
+
+  @override
+  String get chat_cameraDeniedStory => 'Attune needs camera access to share a story.';
+
+  @override
+  String get chat_cameraDeniedChat => 'Attune needs camera access to take photos and videos.';
+
+  @override
+  String get chat_cameraNone => 'No camera available.';
+
+  @override
+  String get chat_cameraMicNeeded => 'Video needs microphone access.';
+
+  @override
+  String get chat_cameraMicNeededPhotoOrSettings => 'Video needs microphone access. Tap for a photo, or allow the microphone in Settings.';
+
+  @override
+  String get chat_cameraRecordStartFailed => 'Could not start recording.';
+
+  @override
+  String get chat_cameraRecordSaveFailed => 'Could not save that recording.';
+
+  @override
+  String get chat_cameraPhotoFailed => 'Could not take that photo.';
+
+  @override
+  String get chat_streakSendFailed => 'That streak could not be sent.';
+
+  @override
+  String get chat_cameraPhotoSendFailed => 'That photo could not be sent.';
+
+  @override
+  String get chat_cameraCaptureFailed => 'That could not be captured.';
+
+  @override
+  String get chat_cameraClose => 'Close camera';
+
+  @override
+  String get chat_openSettings => 'Open Settings';
+
+  @override
+  String get chat_settings => 'Settings';
+
+  @override
+  String get chat_cameraSwitch => 'Switch camera';
+
+  @override
+  String get chat_cameraShutterHint => 'Tap for photo · Hold for video';
+
+  @override
+  String get chat_cameraShutterLabelPhotoVideo => 'Take photo, hold for video';
+
+  @override
+  String get chat_cameraShutterLabelVideo => 'Hold to record';
+
+  @override
+  String get chat_channelUnavailableTitle => 'This conversation isn\'t available';
+
+  @override
+  String get chat_channelUnavailableBody => 'It may have ended, or it can\'t be reached right now.';
+
+  @override
+  String get chat_goBack => 'Go back';
+
+  @override
+  String get chat_inviteCreateFailed => 'Could not create the invite.';
+
+  @override
+  String get chat_inviteUpdateFailed => 'Could not update your invite.';
+
+  @override
+  String get chat_inviteLoadFailed => 'Could not load your invite.';
+
+  @override
+  String get chat_invitesUnavailable => 'Invites are unavailable right now. Please try again later.';
+
+  @override
+  String get chat_invitePartner => 'Invite your partner';
+
+  @override
+  String get chat_invitePendingOverview => 'Once your partner accepts and completes their own onboarding, a private chat will open for the two of you.';
+
+  @override
+  String get chat_inviteNoneOverview => 'Welcome back to Attune. To start bonding with your partner, send them an invite.';
+
+  @override
+  String get chat_invitePendingHeading => 'Your invite\nis pending';
+
+  @override
+  String get chat_inviteHeading => 'Invite\nYour Partner';
+
+  @override
+  String get chat_inviteSubheading => 'A private space to build a stronger bond.';
+
+  @override
+  String get chat_personalReflectionsSubtitle => 'A private space for your own reflection work. This never sends messages to anyone, just reflections to heal after a breakup or think things through.';
+
+  @override
+  String get chat_personalReflections => 'Personal reflections';
+
+  @override
+  String get chat_healingEntrySubtitle => 'Start a private healing journey, even if it wasn\'t tracked in Attune.';
+
+  @override
+  String get chat_healingEntryTitle => 'Healing from a breakup?';
+
+  @override
+  String get chat_couplesOnlySubtitle => 'A shared chat opens once you and a partner are both connected.';
+
+  @override
+  String get chat_couplesOnlyTitle => 'Chat is for couples';
+
+  @override
+  String get chat_tryAgain => 'Try again';
+
+  @override
+  String get chat_signInToView => 'Sign in to view your relationship chat.';
+
+  @override
+  String get chat_importUnavailable => 'Import details are unavailable right now.';
+
+  @override
+  String get chat_importFileUnreadable => 'The selected file could not be read on this device.';
+
+  @override
+  String get chat_importExportUnreadable => 'We couldn\'t read this WhatsApp export.';
+
+  @override
+  String get chat_importChooseSameExport => 'Choose the same export that both partners approved.';
+
+  @override
+  String get chat_importActionFailed => 'That import action could not be completed. Please try again.';
+
+  @override
+  String get chat_importTitle => 'Import chat history';
+
+  @override
+  String get chat_importDeclinedTitle => 'Import not proceeding';
+
+  @override
+  String get chat_importDeclinedBody => 'Your partner chose not to proceed. Their reason remains private. A new request can be made after the cooldown.';
+
+  @override
+  String get chat_importWaitingTitle => 'Waiting for your partner';
+
+  @override
+  String get chat_importWaitingBody => 'They can approve or decline privately. There is no automatic approval.';
+
+  @override
+  String get chat_importApprovedTitle => 'Import approved';
+
+  @override
+  String get chat_importApprovedBody => 'Your partner can now reselect the approved export and begin the import.';
+
+  @override
+  String get chat_importHistory => 'Imported history';
+
+  @override
+  String chat_importProgress(int imported, int expected) {
+    return '$imported of $expected messages';
+  }
+
+  @override
+  String get chat_importConsentTitle => 'Before either of you agrees';
+
+  @override
+  String get chat_importConsentBody => 'Messages will be added with their original dates. Both partners’ words will be checked by the same relationship-intelligence and Safety systems used for new Attune messages. A historical safety match may surface a generic resource notification today. Imported evidence is labeled and receives reduced interpretive confidence. Either partner may decline privately or delete the imported history later.';
+
+  @override
+  String get chat_importCompleteTitle => 'Import complete';
+
+  @override
+  String get chat_importInProgressTitle => 'Import in progress';
+
+  @override
+  String get chat_importSafetyPending => 'Messages are imported. Safety checks must finish before completion.';
+
+  @override
+  String get chat_importCompleteBody => 'The imported messages are now part of this relationship chat.';
+
+  @override
+  String get chat_importProcessing => 'The import is being processed safely.';
+
+  @override
+  String get chat_importRevoke => 'Revoke consent and remove imported data';
+
+  @override
+  String get chat_importDecisionTitle => 'Your decision';
+
+  @override
+  String get chat_importDecisionBody => 'No message content is shown before you decide. Declining shares no reason.';
+
+  @override
+  String get chat_importApprove => 'Approve import';
+
+  @override
+  String get chat_importDecline => 'Decline';
+
+  @override
+  String get chat_delete => 'Delete';
+
+  @override
+  String get chat_importChooseExport => 'Choose a WhatsApp export';
+
+  @override
+  String get chat_importRequestConsent => 'Request partner consent';
+
+  @override
+  String get chat_importConsentReceived => 'Consent received';
+
+  @override
+  String get chat_importBegin => 'Begin import';
+
+  @override
+  String get chat_importSelectFile => 'Select .txt or .zip';
+
+  @override
+  String get chat_importChooseDifferent => 'Choose a different export';
+
+  @override
+  String chat_importTextMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count text messages',
+      one: '1 text message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chat_importWhoIs(String name) {
+    return '“$name” is';
+  }
+
+  @override
+  String get chat_importMe => 'Me';
+
+  @override
+  String chat_insightsTitle(String name) {
+    return '$name insights';
+  }
+
+  @override
+  String get chat_insightsPlus => 'New insights are part of Plus.';
+
+  @override
+  String get chat_insightsEmptyTitle => 'No shared-pattern insights are ready yet.';
+
+  @override
+  String get chat_insightsEmptyBody => 'As more relationship data settles, Attune will surface private reflections here.';
+
+  @override
+  String get chat_insightsErrorTitle => 'Insights are unavailable right now.';
+
+  @override
+  String get chat_insightsErrorBody => 'Please try again shortly.';
+
+  @override
+  String get chat_insightTranslator => 'Translator pattern';
+
+  @override
+  String get chat_insightGeneric => 'Relationship insight';
+
+  @override
+  String get chat_mediaImages => 'Images';
+
+  @override
+  String get chat_mediaVideos => 'Videos';
+
+  @override
+  String get chat_mediaAudio => 'Audio';
+
+  @override
+  String get chat_mediaLinks => 'Links';
+
+  @override
+  String get chat_mediaDocuments => 'Documents';
+
+  @override
+  String get chat_mediaNoLinks => 'No links yet';
+
+  @override
+  String get chat_mediaNoDocuments => 'No documents yet';
+
+  @override
+  String get chat_mediaImagesLoadFailed => 'Couldn\'t load images.';
+
+  @override
+  String get chat_mediaVideosLoadFailed => 'Couldn\'t load videos.';
+
+  @override
+  String get chat_mediaNoImages => 'No images yet';
+
+  @override
+  String get chat_mediaNoVideos => 'No videos yet';
+
+  @override
+  String get chat_mediaAudioLoadFailed => 'Couldn\'t load audio.';
+
+  @override
+  String get chat_mediaNoAudio => 'No audio yet';
+
+  @override
+  String get chat_searchMessages => 'Search messages';
+
+  @override
+  String get chat_searchPrompt => 'Search for messages in this chat';
 }

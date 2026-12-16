@@ -12,6 +12,7 @@ import 'package:attune/features/chat/domain/services/whatsapp_chat_parser.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class ChatImportScreen extends ConsumerStatefulWidget {
   const ChatImportScreen({super.key, required this.conversation});
@@ -60,7 +61,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Import details are unavailable right now.';
+        _error = AppLocalizations.of(context)!.chat_importUnavailable;
       });
     }
   }
@@ -75,7 +76,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
     final file = result.files.single;
     final Uint8List? bytes = file.bytes;
     if (bytes == null) {
-      _showError('The selected file could not be read on this device.');
+      _showError(AppLocalizations.of(context)!.chat_importFileUnreadable);
       return;
     }
     try {
@@ -91,7 +92,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
     } on ChatImportParseException catch (error) {
       _showError(error.message);
     } catch (_) {
-      _showError("We couldn't read this WhatsApp export.");
+      _showError(AppLocalizations.of(context)!.chat_importExportUnreadable);
     }
   }
 
@@ -127,7 +128,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
     final parsed = _parsed;
     if (parsed == null || !_mappingIsValid(parsed)) return;
     if (parsed.fingerprint != request.fileFingerprint) {
-      _showError('Choose the same export that both partners approved.');
+      _showError(AppLocalizations.of(context)!.chat_importChooseSameExport);
       return;
     }
     await _run(() async {
@@ -165,7 +166,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
       await action();
     } catch (_) {
       _showError(
-        'That import action could not be completed. Please try again.',
+        AppLocalizations.of(context)!.chat_importActionFailed,
       );
     } finally {
       if (mounted) setState(() => _working = false);
@@ -204,7 +205,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
         );
 
     return Scaffold(
-      appBar: CircleAppBar(title: const Text('Import chat history')),
+      appBar: CircleAppBar(title: Text(AppLocalizations.of(context)!.chat_importTitle)),
       body:
           _loading
               ? const Center(child: CircularProgressIndicator())
@@ -223,10 +224,10 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
                   ],
                   const SizedBox(height: 20),
                   if (active == null && declinedInCooldown)
-                    const _StatusCard(
-                      title: 'Import not proceeding',
+                    _StatusCard(
+                      title: AppLocalizations.of(context)!.chat_importDeclinedTitle,
                       body:
-                          'Your partner chose not to proceed. Their reason remains private. A new request can be made after the cooldown.',
+                          AppLocalizations.of(context)!.chat_importDeclinedBody,
                     )
                   else if (active == null)
                     _NewImportCard(
@@ -248,10 +249,10 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
                           onApprove: () => _respond(active, true),
                           onDecline: () => _respond(active, false),
                         )
-                        : const _StatusCard(
-                          title: 'Waiting for your partner',
+                        : _StatusCard(
+                          title: AppLocalizations.of(context)!.chat_importWaitingTitle,
                           body:
-                              'They can approve or decline privately. There is no automatic approval.',
+                              AppLocalizations.of(context)!.chat_importWaitingBody,
                         )
                   else if (active.state == ChatImportRequestState.approved ||
                       active.state == ChatImportRequestState.failed)
@@ -267,10 +268,10 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
                           onMappingChanged: () => setState(() {}),
                           onUpload: () => _upload(active),
                         )
-                        : const _StatusCard(
-                          title: 'Import approved',
+                        : _StatusCard(
+                          title: AppLocalizations.of(context)!.chat_importApprovedTitle,
                           body:
-                              'Your partner can now reselect the approved export and begin the import.',
+                              AppLocalizations.of(context)!.chat_importApprovedBody,
                         )
                   else
                     _ProcessingStatusCard(
@@ -285,14 +286,14 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
                   if (_jobs.isNotEmpty) ...[
                     const SizedBox(height: 24),
                     Text(
-                      'Imported history',
+                      AppLocalizations.of(context)!.chat_importHistory,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     ..._jobs.map(
                       (job) => ListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(
-                          '${job.importedCount} of ${job.expectedCount} messages',
+                          AppLocalizations.of(context)!.chat_importProgress(job.importedCount, job.expectedCount),
                         ),
                         subtitle: Text(job.state.replaceAll('_', ' ')),
                         trailing:
@@ -301,7 +302,7 @@ class _ChatImportScreenState extends ConsumerState<ChatImportScreen> {
                                 : TextButton(
                                   onPressed:
                                       _working ? null : () => _delete(job),
-                                  child: const Text('Delete'),
+                                  child: Text(AppLocalizations.of(context)!.chat_delete),
                                 ),
                       ),
                     ),
@@ -325,12 +326,12 @@ class _DisclosureCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Before either of you agrees',
+            AppLocalizations.of(context)!.chat_importConsentTitle,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 10),
-          const Text(
-            'Messages will be added with their original dates. Both partners’ words will be checked by the same relationship-intelligence and Safety systems used for new Attune messages. A historical safety match may surface a generic resource notification today. Imported evidence is labeled and receives reduced interpretive confidence. Either partner may decline privately or delete the imported history later.',
+          Text(
+            AppLocalizations.of(context)!.chat_importConsentBody,
           ),
         ],
       ),
@@ -373,22 +374,22 @@ class _ProcessingStatusCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            completed ? 'Import complete' : 'Import in progress',
+            completed ? AppLocalizations.of(context)!.chat_importCompleteTitle : AppLocalizations.of(context)!.chat_importInProgressTitle,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
           Text(
             safetyProcessing
-                ? 'Messages are imported. Safety checks must finish before completion.'
+                ? AppLocalizations.of(context)!.chat_importSafetyPending
                 : completed
-                ? 'The imported messages are now part of this relationship chat.'
-                : 'The import is being processed safely.',
+                ? AppLocalizations.of(context)!.chat_importCompleteBody
+                : AppLocalizations.of(context)!.chat_importProcessing,
           ),
           if (!completed) ...[
             const SizedBox(height: 12),
             TextButton(
               onPressed: working ? null : onRevoke,
-              child: const Text('Revoke consent and remove imported data'),
+              child: Text(AppLocalizations.of(context)!.chat_importRevoke),
             ),
           ],
         ],
@@ -415,19 +416,19 @@ class _DecisionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Your decision', style: Theme.of(context).textTheme.titleMedium),
+          Text(AppLocalizations.of(context)!.chat_importDecisionTitle, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          const Text(
-            'No message content is shown before you decide. Declining shares no reason.',
+          Text(
+            AppLocalizations.of(context)!.chat_importDecisionBody,
           ),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: working ? null : onApprove,
-            child: const Text('Approve import'),
+            child: Text(AppLocalizations.of(context)!.chat_importApprove),
           ),
           TextButton(
             onPressed: working ? null : onDecline,
-            child: const Text('Decline'),
+            child: Text(AppLocalizations.of(context)!.chat_importDecline),
           ),
         ],
       ),
@@ -458,7 +459,7 @@ class _NewImportCard extends StatelessWidget {
   final VoidCallback onRequest;
   @override
   Widget build(BuildContext context) => _MappingCard(
-    title: 'Choose a WhatsApp export',
+    title: AppLocalizations.of(context)!.chat_importChooseExport,
     parsed: parsed,
     mapping: mapping,
     currentUserId: currentUserId,
@@ -467,7 +468,7 @@ class _NewImportCard extends StatelessWidget {
     working: working,
     onPick: onPick,
     onMappingChanged: onMappingChanged,
-    actionLabel: 'Request partner consent',
+    actionLabel: AppLocalizations.of(context)!.chat_importRequestConsent,
     onAction: onRequest,
   );
 }
@@ -495,7 +496,7 @@ class _ApprovedUploadCard extends StatelessWidget {
   final VoidCallback onUpload;
   @override
   Widget build(BuildContext context) => _MappingCard(
-    title: 'Consent received',
+    title: AppLocalizations.of(context)!.chat_importConsentReceived,
     parsed: parsed,
     mapping: mapping,
     currentUserId: currentUserId,
@@ -504,7 +505,7 @@ class _ApprovedUploadCard extends StatelessWidget {
     working: working,
     onPick: onPick,
     onMappingChanged: onMappingChanged,
-    actionLabel: 'Begin import',
+    actionLabel: AppLocalizations.of(context)!.chat_importBegin,
     onAction: onUpload,
   );
 }
@@ -552,21 +553,21 @@ class _MappingCard extends StatelessWidget {
               onPressed: working ? null : onPick,
               child: Text(
                 parsed == null
-                    ? 'Select .txt or .zip'
-                    : 'Choose a different export',
+                    ? AppLocalizations.of(context)!.chat_importSelectFile
+                    : AppLocalizations.of(context)!.chat_importChooseDifferent,
               ),
             ),
             if (parsed != null) ...[
               const SizedBox(height: 12),
               Text(
-                MyDateFormat.join(['${parsed!.messages.length} text messages', '${parsed!.firstMessageAt.toLocal().toString().split(' ').first} to ${parsed!.lastMessageAt.toLocal().toString().split(' ').first}']),
+                MyDateFormat.join([AppLocalizations.of(context)!.chat_importTextMessages(parsed!.messages.length), '${parsed!.firstMessageAt.toLocal().toString().split(' ').first} to ${parsed!.lastMessageAt.toLocal().toString().split(' ').first}']),
               ),
               const SizedBox(height: 12),
               ...parsed!.participantLabels.map(
                 (label) => GlassSelect<String?>(
                   value: mapping[label],
-                  decoration: InputDecoration(labelText: '“$label” is'),
-                  items: [(currentUserId, 'Me'), (partnerId, partnerName)],
+                  decoration: InputDecoration(labelText: AppLocalizations.of(context)!.chat_importWhoIs(label)),
+                  items: [(currentUserId, AppLocalizations.of(context)!.chat_importMe), (partnerId, partnerName)],
                   onChanged:
                       working
                           ? null

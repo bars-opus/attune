@@ -10,6 +10,7 @@ import 'package:attune/features/subscriptions/presentation/premium_access.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/premium_notice.dart';
 import 'package:attune/features/subscriptions/presentation/widgets/trial_use_noter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 class ChatInsightsScreen extends StatelessWidget {
   const ChatInsightsScreen({
@@ -24,7 +25,7 @@ class ChatInsightsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CircleAppBar(title: Text('$partnerName insights')),
+      appBar: CircleAppBar(title: Text(AppLocalizations.of(context)!.chat_insightsTitle(partnerName))),
       body: ChatInsightsView(relationshipId: relationshipId, active: true),
     );
   }
@@ -145,8 +146,8 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
                     itemBuilder:
                         (context, index) =>
                             index == 0
-                                ? const PremiumNotice(
-                                  message: 'New insights are part of Plus.',
+                                ? PremiumNotice(
+                                  message: AppLocalizations.of(context)!.chat_insightsPlus,
                                 )
                                 : _insightCard(context, insights[index - 1]),
                   ),
@@ -156,12 +157,12 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
             if (insights.isEmpty) {
               return [
                 filling(
-                  const EmptyStateWidget(
+                  EmptyStateWidget(
                     type: EmptyStateType.custom,
                     icon: Icons.lightbulb_outline,
-                    title: 'No shared-pattern insights are ready yet.',
+                    title: AppLocalizations.of(context)!.chat_insightsEmptyTitle,
                     subtitle:
-                        'As more relationship data settles, Attune will surface private reflections here.',
+                        AppLocalizations.of(context)!.chat_insightsEmptyBody,
                     compact: false,
                   ),
                 ),
@@ -190,8 +191,8 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
           error: (_, __) => [
             filling(
               ErrorStateWidget(
-                title: 'Insights are unavailable right now.',
-                subtitle: 'Please try again shortly.',
+                title: AppLocalizations.of(context)!.chat_insightsErrorTitle,
+                subtitle: AppLocalizations.of(context)!.chat_insightsErrorBody,
                 onPrimaryAction:
                     () => ref.invalidate(
                       chatInsightsProvider(widget.relationshipId),
@@ -242,9 +243,9 @@ class _ChatInsightsViewState extends ConsumerState<ChatInsightsView> {
   String _labelForType(String type) {
     switch (type) {
       case 'translator_pattern':
-        return 'Translator pattern';
+        return AppLocalizations.of(context)!.chat_insightTranslator;
       default:
-        return 'Relationship insight';
+        return AppLocalizations.of(context)!.chat_insightGeneric;
     }
   }
 

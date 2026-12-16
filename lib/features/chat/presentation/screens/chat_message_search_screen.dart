@@ -7,6 +7,7 @@ import 'package:attune/features/chat/presentation/state/chat_state.dart';
 import 'package:debounce_throttle/debounce_throttle.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Live-as-you-type search over this conversation's message history,
 /// reached from Chat settings' "Search" row. Debounced the same way
@@ -96,7 +97,7 @@ class _ChatMessageSearchScreenState
     return Scaffold(
       appBar: CircleAppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Search messages'),
+        title: Text(AppLocalizations.of(context)!.chat_searchMessages),
       ),
       body: Column(
         children: [
@@ -109,7 +110,7 @@ class _ChatMessageSearchScreenState
               controller: _controller,
               focusNode: _focusNode,
               autofocus: true,
-              hintText: 'Search messages',
+              hintText: AppLocalizations.of(context)!.chat_searchMessages,
               isLoading: _isSearching,
               onChanged: (_) {
                 // Rebuild immediately so the empty/prompt state clears the
@@ -131,7 +132,7 @@ class _ChatMessageSearchScreenState
         child: EmptyStateWidget(
           title: '',
           icon: Icons.search,
-          subtitle: 'Search for messages in this chat',
+          subtitle: AppLocalizations.of(context)!.chat_searchPrompt,
           compact: false,
         ),
       );
