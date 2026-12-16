@@ -8178,4 +8178,322 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coupleMap_removeAllMineSub => 'Your stories stay';
+
+  @override
+  String get timeline_typeMilestone => 'Milestone';
+
+  @override
+  String get timeline_typeConflict => 'Conflict';
+
+  @override
+  String get timeline_typeHighlight => 'Highlight';
+
+  @override
+  String get timeline_typeFirst => 'First';
+
+  @override
+  String get timeline_typeAnniversary => 'Anniversary';
+
+  @override
+  String get timeline_typeWin => 'Win';
+
+  @override
+  String get timeline_logAMoment => 'Log a moment';
+
+  @override
+  String timeline_editType(String type) {
+    return 'Edit $type';
+  }
+
+  @override
+  String get timeline_whatHappenedTitle => 'What happened?';
+
+  @override
+  String get timeline_hintMilestone => 'e.g., Got engaged, Moved in together';
+
+  @override
+  String get timeline_hintConflict => 'e.g., Fight about plans, Disagreement about money';
+
+  @override
+  String get timeline_hintHighlight => 'e.g., Perfect date night, She made me laugh';
+
+  @override
+  String get timeline_hintFirst => 'e.g., First kiss, First trip together';
+
+  @override
+  String get timeline_hintAnniversary => 'e.g., 1 year together, Dating anniversary';
+
+  @override
+  String get timeline_hintDefault => 'Enter a title';
+
+  @override
+  String get timeline_you => 'You';
+
+  @override
+  String get timeline_partner => 'Partner';
+
+  @override
+  String timeline_storyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stories',
+      one: '1 story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeline_upcomingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count upcoming',
+      one: 'Upcoming',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timeline_allMonths => 'All months';
+
+  @override
+  String get timeline_reminderFailed => 'Couldn\'t add that reminder — try again from Calendar.';
+
+  @override
+  String get timeline_chooseType => 'Choose what kind of moment it is.';
+
+  @override
+  String get timeline_giveTitle => 'Give it a title.';
+
+  @override
+  String get timeline_saveFailed => 'Couldn\'t save that moment. Please try again.';
+
+  @override
+  String get timeline_revisitTitle => 'Remind us to revisit this next year?';
+
+  @override
+  String get timeline_revisitBody => 'We\'ll nudge you both around this date each year.';
+
+  @override
+  String get timeline_revisitYes => 'Add it';
+
+  @override
+  String get timeline_revisitNo => 'Not now';
+
+  @override
+  String get timeline_whatKind => 'What kind of moment?';
+
+  @override
+  String get timeline_whenWasIt => 'When was it?';
+
+  @override
+  String get timeline_howDidItFeel => 'How did it feel?';
+
+  @override
+  String get timeline_save => 'Save';
+
+  @override
+  String get timeline_whatHappened => 'What happened';
+
+  @override
+  String get timeline_whatHappenedSub => 'A short title you\'ll both recognise. The note is just for detail.';
+
+  @override
+  String get timeline_titleLabel => 'Title';
+
+  @override
+  String get timeline_noteLabel => 'Note (optional)';
+
+  @override
+  String get timeline_noteHint => 'What happened? How did it feel?';
+
+  @override
+  String get timeline_when => 'When';
+
+  @override
+  String get timeline_whenSub => 'The day it happened. It can be years back.';
+
+  @override
+  String get timeline_dateLabel => 'Date';
+
+  @override
+  String get timeline_whoSees => 'Who sees it';
+
+  @override
+  String get timeline_whoSeesSub => 'Just for me keeps it off your partner\'s timeline. It still helps you look back.';
+
+  @override
+  String get timeline_justForMe => 'Just for me';
+
+  @override
+  String get timeline_howItFelt => 'How it felt';
+
+  @override
+  String get timeline_howItFeltSub => 'Optional. Leave it if you\'d rather not say.';
+
+  @override
+  String get timeline_notSet => 'Not set';
+
+  @override
+  String get timeline_moodDifficult => 'Difficult';
+
+  @override
+  String get timeline_moodAmazing => 'Amazing';
+
+  @override
+  String get timeline_typeScreenNote => 'Moments you log show on your shared timeline, so your partner sees them too. A conflict can be kept just for you.';
+
+  @override
+  String get timeline_loadingMonth => 'Loading this month';
+
+  @override
+  String get timeline_today => 'Today';
+
+  @override
+  String get timeline_tomorrow => 'Tomorrow';
+
+  @override
+  String timeline_emptyMonth(String monthName) {
+    return 'Nothing in $monthName yet.';
+  }
+
+  @override
+  String get timeline_emptyMonthSub => 'Tap + to add a moment, a reminder or a plan.';
+
+  @override
+  String timeline_thisWeek(String range) {
+    return 'This week · $range';
+  }
+
+  @override
+  String timeline_weekRange(int w, String range) {
+    return 'Week $w · $range';
+  }
+
+  @override
+  String get timeline_all => 'All';
+
+  @override
+  String timeline_week(int w) {
+    return 'Week $w';
+  }
+
+  @override
+  String timeline_emptyWeek(int week) {
+    return 'Nothing in week $week.';
+  }
+
+  @override
+  String get timeline_noRelationship => 'No active relationship found';
+
+  @override
+  String timeline_loadFailed(String error) {
+    return 'Error loading calendar: $error';
+  }
+
+  @override
+  String get timeline_momentSaved => 'Moment saved.';
+
+  @override
+  String get timeline_addCalendar => 'Add to the calendar';
+
+  @override
+  String get timeline_addCalendarSub => 'A time to keep: dinner at 7, the dentist, a busy afternoon';
+
+  @override
+  String get timeline_startPlan => 'Start a plan';
+
+  @override
+  String get timeline_startPlanSub => 'Lists, a budget and a countdown, in Planning';
+
+  @override
+  String get timeline_logAMomentSub => 'A milestone, conflict, highlight...';
+
+  @override
+  String get timeline_addReminder => 'Add a reminder';
+
+  @override
+  String get timeline_addReminderSub => 'Anniversary, birthday, or any date';
+
+  @override
+  String get timeline_iNoticed => 'I noticed…';
+
+  @override
+  String get timeline_iNoticedSub => 'A thank-you for something specific';
+
+  @override
+  String get timeline_shareWin => 'Share a win';
+
+  @override
+  String get timeline_shareWinSub => 'Good news, big or small';
+
+  @override
+  String timeline_addToDay(String date) {
+    return 'Add to $date';
+  }
+
+  @override
+  String get timeline_legendStory => 'Story';
+
+  @override
+  String get timeline_legendUpcoming => 'Upcoming';
+
+  @override
+  String get timeline_addToThisDay => 'Add to this day';
+
+  @override
+  String get timeline_whatsOn => 'What\'s on';
+
+  @override
+  String get timeline_dayEmpty => 'No moments or plans on this day.';
+
+  @override
+  String get timeline_loadingDay => 'Loading this day';
+
+  @override
+  String get timeline_loadingStories => 'Loading stories';
+
+  @override
+  String get timeline_dayStoriesFailed => 'Couldn\'t load this day\'s stories.';
+
+  @override
+  String get timeline_retry => 'Retry';
+
+  @override
+  String get timeline_monthStoriesFailed => 'Couldn\'t load this month\'s stories.';
+
+  @override
+  String get timeline_loadingMonthStories => 'Loading this month\'s stories';
+
+  @override
+  String get timeline_edit => 'Edit';
+
+  @override
+  String get timeline_delete => 'Delete';
+
+  @override
+  String get timeline_onlyYou => 'Only you can see this';
+
+  @override
+  String get timeline_mood => 'Mood:';
+
+  @override
+  String timeline_loggedBy(String loggedByName) {
+    return 'Logged by: $loggedByName';
+  }
+
+  @override
+  String get timeline_listEmptyTitle => 'Your relationship story starts here.';
+
+  @override
+  String get timeline_listEmptySub => 'Log your first moment — a milestone, a highlight, or even a conflict you worked through together.';
+
+  @override
+  String timeline_storiesFromDay(String label) {
+    return 'Stories from this day, $label';
+  }
+
+  @override
+  String get timeline_storiesWord => 'Stories';
 }

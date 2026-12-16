@@ -4,6 +4,7 @@ import 'package:attune/core/ui/glass/glass_menu.dart';
 import 'package:attune/core/utils/exports/export_screens.dart';
 import 'package:attune/features/timeline/data/models/timeline_event_model.dart';
 import 'package:attune/features/timeline/presentation/providers/timeline_providers.dart';
+import 'package:attune/features/timeline/presentation/widgets/calendar_day_indicators.dart';
 import 'package:attune/features/together/presentation/widgets/together_item_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,14 +17,14 @@ class MomentCard extends ConsumerStatefulWidget {
   final DateTime currentMonth;
 
   /// Shown as "Logged by: …" on the partner's moments.
-  final String partnerName;
+  final String? partnerName;
 
   const MomentCard({
     super.key,
     required this.event,
     required this.currentUserId,
     required this.currentMonth,
-    this.partnerName = 'Partner',
+    this.partnerName,
   });
 
   @override
@@ -65,7 +66,10 @@ class _MomentCardState extends ConsumerState<MomentCard> {
     final formattedDate = DateFormat(
       'MMM d, yyyy',
     ).format(widget.event.occurredAt);
-    final loggedByName = _isOwnEvent ? 'You' : widget.partnerName;
+    final loggedByName =
+        _isOwnEvent
+            ? AppLocalizations.of(context)!.timeline_you
+            : widget.partnerName ?? AppLocalizations.of(context)!.timeline_partner;
 
     return Container(
       margin: EdgeInsets.only(bottom: Spacing.md.h),
@@ -91,7 +95,12 @@ class _MomentCardState extends ConsumerState<MomentCard> {
               ),
               Gap(Spacing.sm.w),
               Text(
-                widget.event.eventTypeDisplay,
+                widget.event.isWin
+                    ? AppLocalizations.of(context)!.timeline_typeWin
+                    : calendarEventTypeLabel(
+                      AppLocalizations.of(context)!,
+                      widget.event.eventType,
+                    ),
                 style: textTheme.labelMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: eventColor,
@@ -124,9 +133,9 @@ class _MomentCardState extends ConsumerState<MomentCard> {
                     }
                   },
                   itemBuilder:
-                      (context) => const [
-                        GlassMenuItem(value: 'edit', label: 'Edit'),
-                        GlassMenuItem(value: 'delete', label: 'Delete', destructive: true),
+                      (context) => [
+                        GlassMenuItem(value: 'edit', label: AppLocalizations.of(context)!.timeline_edit),
+                        GlassMenuItem(value: 'delete', label: AppLocalizations.of(context)!.timeline_delete, destructive: true),
                       ],
                 ),
               if (_isDeleting)
@@ -150,7 +159,7 @@ class _MomentCardState extends ConsumerState<MomentCard> {
                   Gap(Spacing.xs.w),
                   Flexible(
                     child: Text(
-                    'Only you can see this',
+                    AppLocalizations.of(context)!.timeline_onlyYou,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurface.withOpacity(0.6),
                     ),
@@ -175,7 +184,7 @@ class _MomentCardState extends ConsumerState<MomentCard> {
             Gap(Spacing.md.h),
             Row(
               children: [
-                Text('Mood:', style: textTheme.bodySmall),
+                Text(AppLocalizations.of(context)!.timeline_mood, style: textTheme.bodySmall),
                 Gap(Spacing.sm.w),
                 Expanded(
                   child: ClipRRect(
@@ -203,7 +212,7 @@ class _MomentCardState extends ConsumerState<MomentCard> {
           Gap(Spacing.sm.h),
           // Logged by
           Text(
-            'Logged by: $loggedByName',
+            AppLocalizations.of(context)!.timeline_loggedBy(loggedByName),
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurface.withOpacity(0.5),
               fontStyle: FontStyle.italic,

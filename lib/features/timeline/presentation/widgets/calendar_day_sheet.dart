@@ -36,6 +36,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:attune/features/together/presentation/widgets/together_item_list.dart';
 import 'package:attune/core/ui/motion/animated_keyed_column.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/quiz/presentation/providers/quiz_providers.dart'
     as quiz_providers;
 
@@ -157,7 +158,7 @@ class CalendarDaySheet extends ConsumerWidget {
                             // (owner 2026-12-09).
                             CircleIconButton(
                               icon: Icons.add_rounded,
-                              tooltip: 'Add to this day',
+                              tooltip: AppLocalizations.of(context)!.timeline_addToThisDay,
                               onPressed: onAdd,
                             ),
                         ],
@@ -177,7 +178,7 @@ class CalendarDaySheet extends ConsumerWidget {
                       if (items.isNotEmpty)
                         TogetherItemSection(
                           key: const ValueKey('day-items'),
-                          title: "What's on",
+                          title: AppLocalizations.of(context)!.timeline_whatsOn,
                           items: items,
                           relationshipId: rel,
                           closeFirst: true,
@@ -191,7 +192,7 @@ class CalendarDaySheet extends ConsumerWidget {
                       vertical: 24,
                     ),
                     child: Text(
-                      'No moments or plans on this day.',
+                      AppLocalizations.of(context)!.timeline_dayEmpty,
                       style: textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -294,7 +295,7 @@ class _StoriesSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          day.total == 1 ? '1 story' : '${day.total} stories',
+          AppLocalizations.of(context)!.timeline_storyCount(day.total),
           style: textTheme.labelLarge,
         ),
         const SizedBox(height: Spacing.sm),
@@ -440,7 +441,7 @@ class _DaySkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Loading this day',
+    label: AppLocalizations.of(context)!.timeline_loadingDay,
     child: const ExcludeSemantics(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: Spacing.md),
@@ -466,7 +467,7 @@ class _StoriesLoading extends StatelessWidget {
   // below doesn't move when they arrive. A screen reader still hears it.
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Loading stories',
+    label: AppLocalizations.of(context)!.timeline_loadingStories,
     child: const Padding(
       padding: EdgeInsets.only(bottom: 20),
       child: SizedBox.square(dimension: kStoryRingOuterDiameter),
@@ -501,7 +502,7 @@ class _StoriesLoadError extends StatelessWidget {
             const SizedBox(width: Spacing.xs),
             Expanded(
               child: Text(
-                "Couldn't load this day's stories.",
+                AppLocalizations.of(context)!.timeline_dayStoriesFailed,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -510,7 +511,7 @@ class _StoriesLoadError extends StatelessWidget {
             TextButton(
               onPressed: onRetry,
               style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-              child: const Text('Retry'),
+              child: Text(AppLocalizations.of(context)!.timeline_retry),
             ),
           ],
         ),

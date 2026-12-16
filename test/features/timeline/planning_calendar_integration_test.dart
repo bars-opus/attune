@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/planning/data/planning_models.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_strip.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,7 @@ PlanningCalendarEntry _item({bool complete = false}) => PlanningCalendarEntry(
 void main() {
   Future<void> pump(WidgetTester tester, Widget child) => tester.pumpWidget(ScreenUtilInit(
         designSize: const Size(375, 812),
-        builder: (context, child) => MaterialApp(home: Scaffold(body: SingleChildScrollView(child: child))),
+        builder: (context, child) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: SingleChildScrollView(child: child))),
         child: child,
       ));
 

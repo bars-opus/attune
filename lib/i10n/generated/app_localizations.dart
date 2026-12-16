@@ -12547,7 +12547,7 @@ abstract class AppLocalizations {
   /// **'Journal reflections and your own Pulse history'**
   String get subscriptions_soloWhat;
 
-  /// MONEY: paywall sheet: Solo is for one person; couple features need the Couples plan. {couple} is the couple's chosen name in a sentence.
+  /// MONEY: paywall sheet: Solo is for one person; couple features need the Couples plan. {couple} is the couple's chosen name in a sentence. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Just for you — {couple} features need Couples'**
@@ -12577,7 +12577,7 @@ abstract class AppLocalizations {
   /// **'{name} already covers {couple}.'**
   String subscriptions_coveredBy(String name, String couple);
 
-  /// MONEY: paywall sheet: shown when upgrading from Solo to Couples; the remaining Solo time counts toward the new plan.
+  /// MONEY: paywall sheet: shown when upgrading from Solo to Couples; the remaining Solo time counts toward the new plan. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Your Solo time left counts toward it.'**
@@ -12655,37 +12655,37 @@ abstract class AppLocalizations {
   /// **'Couldn\'t restore right now. Try again in a moment.'**
   String get subscriptions_restoreFailed;
 
-  /// MONEY: paywall sheet: shown instead of prices when the person already has the Couples plan.
+  /// MONEY: paywall sheet: shown instead of prices when the person already has the Couples plan. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'You already have Couples.'**
   String get subscriptions_alreadyHaveCouples;
 
-  /// MONEY: paywall sheet: shown instead of prices when the person already has the Solo plan.
+  /// MONEY: paywall sheet: shown instead of prices when the person already has the Solo plan. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'You already have Solo.'**
   String get subscriptions_alreadyHaveSolo;
 
-  /// MONEY: paywall sheet: the person's other plan is billed by Google Play and cannot be replaced from here. {plan} is the plan name (Couples or Solo).
+  /// MONEY: paywall sheet: the person's other plan is billed by Google Play and cannot be replaced from here. {plan} is the plan name (Couples or Solo). "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Your {plan} plan is billed by Google Play. Cancel it there so you don\'t pay for both.'**
   String subscriptions_otherStorePlay(String plan);
 
-  /// MONEY: paywall sheet: the person's other plan is billed by the App Store and cannot be replaced from here. {plan} is the plan name (Couples or Solo).
+  /// MONEY: paywall sheet: the person's other plan is billed by the App Store and cannot be replaced from here. {plan} is the plan name (Couples or Solo). "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Your {plan} plan is billed by the App Store. Cancel it there so you don\'t pay for both.'**
   String subscriptions_otherStoreApple(String plan);
 
-  /// Plan name. Product name: stays "Couples" in every language.
+  /// Plan name. Product name: stays "Couples" in every language. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Couples'**
   String get subscriptions_planCouples;
 
-  /// Plan name for the one-person plan.
+  /// Plan name for the one-person plan. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Solo'**
@@ -12697,19 +12697,19 @@ abstract class AppLocalizations {
   /// **'Free'**
   String get subscriptions_planFree;
 
-  /// Product name on the small Plus badge. Stays "Plus" in every language.
+  /// Product name on the small Plus badge. Stays "Plus" in every language. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Plus'**
   String get subscriptions_plusName;
 
-  /// Screen-reader label for the Plus badge next to a feature. {feature} is the feature's name.
+  /// Screen-reader label for the Plus badge next to a feature. {feature} is the feature's name. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'{feature}, Plus feature'**
   String subscriptions_plusFeature(String feature);
 
-  /// Plus notice: default line shown where a feature needs Plus.
+  /// Plus notice: default line shown where a feature needs Plus. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'This is part of Plus.'**
@@ -12727,13 +12727,13 @@ abstract class AppLocalizations {
   /// **'your partner'**
   String get subscriptions_yourPartnerLower;
 
-  /// MONEY: settings row under Plan during the free month. {date} is when the free month ends.
+  /// MONEY: settings row under Plan during the free month. {date} is when the free month ends. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Couples — free month until {date}'**
   String subscriptions_rowTrial(String date);
 
-  /// MONEY: settings row under Plan when the partner's plan covers the person. {name} is the partner's first name or "your partner".
+  /// MONEY: settings row under Plan when the partner's plan covers the person. {name} is the partner's first name or "your partner". "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Couples — covered by {name}'**
@@ -12757,13 +12757,13 @@ abstract class AppLocalizations {
   /// **'{partner}\'s plan covers {couple}.'**
   String subscriptions_partnerCovers(String partner, String couple);
 
-  /// MONEY: plan screen: heading of the person's own yearly plan. {plan} is the plan name.
+  /// MONEY: plan screen: heading of the person's own yearly plan. {plan} is the plan name. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'{plan} — yearly'**
   String subscriptions_planYearly(String plan);
 
-  /// MONEY: plan screen: heading of the person's own monthly plan. {plan} is the plan name.
+  /// MONEY: plan screen: heading of the person's own monthly plan. {plan} is the plan name. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'{plan} — monthly'**
@@ -12781,7 +12781,7 @@ abstract class AppLocalizations {
   /// **'Ends on {date}'**
   String subscriptions_endsOn(String date);
 
-  /// MONEY: plan screen: a Couples plan with no partner linked; switching or cancelling is done in the store.
+  /// MONEY: plan screen: a Couples plan with no partner linked; switching or cancelling is done in the store. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Your Couples plan is for two. You can switch to Solo or cancel in your store settings.'**
@@ -12811,7 +12811,7 @@ abstract class AppLocalizations {
   /// **'Plan'**
   String get subscriptions_plan;
 
-  /// MONEY/LEGAL: shown when deleting the account: the store subscription continues until cancelled in the store. {plan} is the plan name.
+  /// MONEY/LEGAL: shown when deleting the account: the store subscription continues until cancelled in the store. {plan} is the plan name. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Deleting your account doesn\'t cancel your {plan} plan — the store keeps charging until you cancel it.'**
@@ -12835,7 +12835,7 @@ abstract class AppLocalizations {
   /// **'Manage in the App Store'**
   String get subscriptions_manageAppStore;
 
-  /// Plan screen: button that opens the Solo plans.
+  /// Plan screen: button that opens the Solo plans. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'Switch to Solo'**
@@ -12859,7 +12859,7 @@ abstract class AppLocalizations {
   /// **'Loading plans'**
   String get subscriptions_loadingPlans;
 
-  /// Plan note: button that opens the Solo plans.
+  /// Plan note: button that opens the Solo plans. "Solo", "Couples" and "Plus" are plan names: keep them in English, never translate them.
   ///
   /// In en, this message translates to:
   /// **'See Solo'**
@@ -14946,6 +14946,570 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your stories stay'**
   String get coupleMap_removeAllMineSub;
+
+  /// Moment type name: a milestone. Used as a chip, a label and inside "Edit {type}".
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get timeline_typeMilestone;
+
+  /// Moment type name: a conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict'**
+  String get timeline_typeConflict;
+
+  /// Moment type name: a highlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight'**
+  String get timeline_typeHighlight;
+
+  /// Moment type name: a first time.
+  ///
+  /// In en, this message translates to:
+  /// **'First'**
+  String get timeline_typeFirst;
+
+  /// Moment type name: an anniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary'**
+  String get timeline_typeAnniversary;
+
+  /// Moment type name shown on a card for a shared win.
+  ///
+  /// In en, this message translates to:
+  /// **'Win'**
+  String get timeline_typeWin;
+
+  /// Heading of the moment form before a type is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a moment'**
+  String get timeline_logAMoment;
+
+  /// Heading when editing a moment. {type} is the moment type name, such as Milestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {type}'**
+  String timeline_editType(String type);
+
+  /// Heading of the moment form when a type is chosen but not editing.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get timeline_whatHappenedTitle;
+
+  /// Title field hint for a milestone moment.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Got engaged, Moved in together'**
+  String get timeline_hintMilestone;
+
+  /// Title field hint for a conflict moment.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Fight about plans, Disagreement about money'**
+  String get timeline_hintConflict;
+
+  /// Title field hint for a highlight moment.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Perfect date night, She made me laugh'**
+  String get timeline_hintHighlight;
+
+  /// Title field hint for a first-time moment.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., First kiss, First trip together'**
+  String get timeline_hintFirst;
+
+  /// Title field hint for an anniversary moment.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., 1 year together, Dating anniversary'**
+  String get timeline_hintAnniversary;
+
+  /// Title field hint when no type is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title'**
+  String get timeline_hintDefault;
+
+  /// Moment card: who logged it, when it was the signed-in person.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get timeline_you;
+
+  /// Moment card: who logged it, when the partner's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get timeline_partner;
+
+  /// Number of stories on a day. {count} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 story} other{{count} stories}}'**
+  String timeline_storyCount(int count);
+
+  /// Screen reader label for the upcoming-item dots in a calendar day. {count} is the number of items.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Upcoming} other{{count} upcoming}}'**
+  String timeline_upcomingCount(int count);
+
+  /// Calendar app bar title: the screen listing every month.
+  ///
+  /// In en, this message translates to:
+  /// **'All months'**
+  String get timeline_allMonths;
+
+  /// Snackbar when the yearly reminder for a moment could not be added.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add that reminder — try again from Calendar.'**
+  String get timeline_reminderFailed;
+
+  /// Validation message when no moment type was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what kind of moment it is.'**
+  String get timeline_chooseType;
+
+  /// Validation message when the moment title is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a title.'**
+  String get timeline_giveTitle;
+
+  /// Snackbar when saving a moment failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that moment. Please try again.'**
+  String get timeline_saveFailed;
+
+  /// Dialog title asking whether to add a yearly reminder for the moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind us to revisit this next year?'**
+  String get timeline_revisitTitle;
+
+  /// Dialog body for the yearly reminder question.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll nudge you both around this date each year.'**
+  String get timeline_revisitBody;
+
+  /// Dialog button: add the yearly reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it'**
+  String get timeline_revisitYes;
+
+  /// Dialog button: skip the yearly reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get timeline_revisitNo;
+
+  /// Moment form: step heading for choosing the type.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of moment?'**
+  String get timeline_whatKind;
+
+  /// Moment form: step heading for choosing the date.
+  ///
+  /// In en, this message translates to:
+  /// **'When was it?'**
+  String get timeline_whenWasIt;
+
+  /// Moment form: step heading for the mood.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it feel?'**
+  String get timeline_howDidItFeel;
+
+  /// Moment form: save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get timeline_save;
+
+  /// Moment form: section heading for the title and note.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get timeline_whatHappened;
+
+  /// Moment form: help text under the "What happened" section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'A short title you\'ll both recognise. The note is just for detail.'**
+  String get timeline_whatHappenedSub;
+
+  /// Moment form: title field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get timeline_titleLabel;
+
+  /// Moment form: note field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get timeline_noteLabel;
+
+  /// Moment form: note field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened? How did it feel?'**
+  String get timeline_noteHint;
+
+  /// Moment form: section heading for the date.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get timeline_when;
+
+  /// Moment form: help text under the date heading.
+  ///
+  /// In en, this message translates to:
+  /// **'The day it happened. It can be years back.'**
+  String get timeline_whenSub;
+
+  /// Moment form: date field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get timeline_dateLabel;
+
+  /// Moment form: section heading for visibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees it'**
+  String get timeline_whoSees;
+
+  /// PRIVACY: help text explaining the Just for me switch. Copied exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for me keeps it off your partner\'s timeline. It still helps you look back.'**
+  String get timeline_whoSeesSub;
+
+  /// Moment form: switch that keeps a moment private to the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for me'**
+  String get timeline_justForMe;
+
+  /// Moment form: section heading for the mood slider.
+  ///
+  /// In en, this message translates to:
+  /// **'How it felt'**
+  String get timeline_howItFelt;
+
+  /// Moment form: help text under the mood heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Leave it if you\'d rather not say.'**
+  String get timeline_howItFeltSub;
+
+  /// Moment form: shown in place of the mood number when none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get timeline_notSet;
+
+  /// Moment form: low end label of the mood slider.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficult'**
+  String get timeline_moodDifficult;
+
+  /// Moment form: high end label of the mood slider.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazing'**
+  String get timeline_moodAmazing;
+
+  /// PRIVACY: note on the type picker about who sees moments. Copied exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Moments you log show on your shared timeline, so your partner sees them too. A conflict can be kept just for you.'**
+  String get timeline_typeScreenNote;
+
+  /// Screen reader label while the month loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading this month'**
+  String get timeline_loadingMonth;
+
+  /// Calendar agenda: day lead for today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get timeline_today;
+
+  /// Calendar agenda: day lead for tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get timeline_tomorrow;
+
+  /// Empty month title. {monthName} is the month name, such as March.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in {monthName} yet.'**
+  String timeline_emptyMonth(String monthName);
+
+  /// Empty month help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to add a moment, a reminder or a plan.'**
+  String get timeline_emptyMonthSub;
+
+  /// Week chip heading for the current week. {range} is the day range, such as 8–14 Mar.
+  ///
+  /// In en, this message translates to:
+  /// **'This week · {range}'**
+  String timeline_thisWeek(String range);
+
+  /// Week heading. {w} is the week number, {range} is the day range.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {w} · {range}'**
+  String timeline_weekRange(int w, String range);
+
+  /// Week filter chip: all weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get timeline_all;
+
+  /// Week filter chip. {w} is the week number.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {w}'**
+  String timeline_week(int w);
+
+  /// Empty week message. {week} is the week number.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in week {week}.'**
+  String timeline_emptyWeek(int week);
+
+  /// Error text when the user has no active relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'No active relationship found'**
+  String get timeline_noRelationship;
+
+  /// Error text when the calendar failed to load. {error} is the technical error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading calendar: {error}'**
+  String timeline_loadFailed(String error);
+
+  /// Snackbar after a moment is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moment saved.'**
+  String get timeline_momentSaved;
+
+  /// Add menu row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the calendar'**
+  String get timeline_addCalendar;
+
+  /// Add menu row help text.
+  ///
+  /// In en, this message translates to:
+  /// **'A time to keep: dinner at 7, the dentist, a busy afternoon'**
+  String get timeline_addCalendarSub;
+
+  /// Add menu row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a plan'**
+  String get timeline_startPlan;
+
+  /// Add menu row help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists, a budget and a countdown, in Planning'**
+  String get timeline_startPlanSub;
+
+  /// Add menu row help text.
+  ///
+  /// In en, this message translates to:
+  /// **'A milestone, conflict, highlight...'**
+  String get timeline_logAMomentSub;
+
+  /// Add menu row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reminder'**
+  String get timeline_addReminder;
+
+  /// Add menu row help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary, birthday, or any date'**
+  String get timeline_addReminderSub;
+
+  /// Add menu row title for a thank-you note.
+  ///
+  /// In en, this message translates to:
+  /// **'I noticed…'**
+  String get timeline_iNoticed;
+
+  /// Add menu row help text.
+  ///
+  /// In en, this message translates to:
+  /// **'A thank-you for something specific'**
+  String get timeline_iNoticedSub;
+
+  /// Add menu row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a win'**
+  String get timeline_shareWin;
+
+  /// Add menu row help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Good news, big or small'**
+  String get timeline_shareWinSub;
+
+  /// Disabled heading of the add menu opened from a day. {date} is the formatted date.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {date}'**
+  String timeline_addToDay(String date);
+
+  /// Calendar legend entry for days with stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get timeline_legendStory;
+
+  /// Calendar legend entry for days with upcoming items.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get timeline_legendUpcoming;
+
+  /// Day sheet: button to add something to the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this day'**
+  String get timeline_addToThisDay;
+
+  /// Day sheet: heading for the items on the day.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on'**
+  String get timeline_whatsOn;
+
+  /// Day sheet: empty text.
+  ///
+  /// In en, this message translates to:
+  /// **'No moments or plans on this day.'**
+  String get timeline_dayEmpty;
+
+  /// Screen reader label while the day loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading this day'**
+  String get timeline_loadingDay;
+
+  /// Screen reader label while stories load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading stories'**
+  String get timeline_loadingStories;
+
+  /// Day sheet: error when the day's stories could not load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this day\'s stories.'**
+  String get timeline_dayStoriesFailed;
+
+  /// Retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get timeline_retry;
+
+  /// Error when the month's stories could not load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this month\'s stories.'**
+  String get timeline_monthStoriesFailed;
+
+  /// Screen reader label while the month's stories load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading this month\'s stories'**
+  String get timeline_loadingMonthStories;
+
+  /// Moment card menu: edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get timeline_edit;
+
+  /// Moment card menu: delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get timeline_delete;
+
+  /// PRIVACY: badge on a private moment. Copied exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this'**
+  String get timeline_onlyYou;
+
+  /// Moment card: mood label before the bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood:'**
+  String get timeline_mood;
+
+  /// Moment card: who logged it. {loggedByName} is "You", the partner's name or "Partner".
+  ///
+  /// In en, this message translates to:
+  /// **'Logged by: {loggedByName}'**
+  String timeline_loggedBy(String loggedByName);
+
+  /// Empty timeline title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your relationship story starts here.'**
+  String get timeline_listEmptyTitle;
+
+  /// Empty timeline help text.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first moment — a milestone, a highlight, or even a conflict you worked through together.'**
+  String get timeline_listEmptySub;
+
+  /// Screen reader label for a story row. {label} is the story count, such as 3 stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories from this day, {label}'**
+  String timeline_storiesFromDay(String label);
+
+  /// Subtitle of a story row.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get timeline_storiesWord;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

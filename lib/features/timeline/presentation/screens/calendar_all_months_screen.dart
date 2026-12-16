@@ -61,7 +61,7 @@ class CalendarAllMonthsScreen extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         centerTitle: false,
         title: Text(
-          'All months',
+          AppLocalizations.of(context)!.timeline_allMonths,
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurface.withValues(alpha: 0.8),

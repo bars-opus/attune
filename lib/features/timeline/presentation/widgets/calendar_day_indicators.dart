@@ -27,6 +27,7 @@ import 'package:attune/core/ui/motion/motion_tokens.dart';
 import 'package:attune/core/ui/motion/reduce_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Diameter of one story thumbnail avatar in a date cell. Small enough
 /// that two sit side by side inside a ~40dp grid cell under the day
@@ -91,18 +92,18 @@ IconData calendarEventTypeIcon(String eventType) {
 
 /// Human-readable label per event type, for the legend and for
 /// screen readers.
-String calendarEventTypeLabel(String eventType) {
+String calendarEventTypeLabel(AppLocalizations l, String eventType) {
   switch (eventType) {
     case 'milestone':
-      return 'Milestone';
+      return l.timeline_typeMilestone;
     case 'conflict':
-      return 'Conflict';
+      return l.timeline_typeConflict;
     case 'highlight':
-      return 'Highlight';
+      return l.timeline_typeHighlight;
     case 'first':
-      return 'First';
+      return l.timeline_typeFirst;
     case 'anniversary':
-      return 'Anniversary';
+      return l.timeline_typeAnniversary;
     default:
       return eventType;
   }
@@ -322,7 +323,7 @@ class _EventAvatar extends StatelessWidget {
     final color = calendarEventTypeColor(eventType, colorScheme);
 
     return Semantics(
-      label: calendarEventTypeLabel(eventType),
+      label: calendarEventTypeLabel(AppLocalizations.of(context)!, eventType),
       child: Container(
         width: kCalendarEventAvatarDiameter,
         height: kCalendarEventAvatarDiameter,
@@ -381,7 +382,7 @@ class _UpcomingDots extends StatelessWidget {
       decoration: BoxDecoration(shape: BoxShape.circle, color: c),
     );
     return Semantics(
-      label: colors.length == 1 ? 'Upcoming' : '${colors.length} upcoming',
+      label: AppLocalizations.of(context)!.timeline_upcomingCount(colors.length),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -469,7 +470,7 @@ class CalendarLegend extends StatelessWidget {
     final entries = <Widget>[
       if (hasStories)
         _LegendEntry(
-          label: 'Story',
+          label: AppLocalizations.of(context)!.timeline_legendStory,
           swatch: Container(
             width: 10,
             height: 10,
@@ -482,7 +483,7 @@ class CalendarLegend extends StatelessWidget {
         ),
       for (final type in eventTypes)
         _LegendEntry(
-          label: calendarEventTypeLabel(type),
+          label: calendarEventTypeLabel(AppLocalizations.of(context)!, type),
           swatch: Container(
             width: 10,
             height: 10,
@@ -509,7 +510,7 @@ class CalendarLegend extends StatelessWidget {
         ),
       if (hasUpcoming)
         _LegendEntry(
-          label: 'Upcoming',
+          label: AppLocalizations.of(context)!.timeline_legendUpcoming,
           swatch: Container(
             width: 8,
             height: 8,

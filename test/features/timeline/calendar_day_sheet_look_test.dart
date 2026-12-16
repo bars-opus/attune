@@ -1,3 +1,4 @@
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/together/domain/together_item.dart';
 import 'package:attune/features/together/presentation/widgets/together_item_row.dart';
 import 'package:attune/features/timeline/presentation/widgets/calendar_day_sheet.dart';
@@ -20,7 +21,7 @@ Future<void> _open(WidgetTester t, {List<TogetherItem> items = const [], DateTim
       child: ScreenUtilInit(
         designSize: const Size(390, 844),
         builder:
-            (_, __) => MaterialApp(
+            (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: Builder(
                   builder:
