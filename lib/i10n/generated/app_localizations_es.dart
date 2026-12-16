@@ -6380,296 +6380,296 @@ class AppLocalizationsEs extends AppLocalizations {
   String get partnerTicks_see => 'Ver';
 
   @override
-  String get planning_errClosed => 'Planning is closed for this relationship.';
+  String get planning_errClosed => 'Planes está cerrado para esta relación.';
 
   @override
-  String get planning_errSignInAgain => 'Please sign in again to keep planning.';
+  String get planning_errSignInAgain => 'Inicia sesión de nuevo para seguir haciendo planes.';
 
   @override
-  String get planning_errRemovedByPartner => 'That was removed by your partner.';
+  String get planning_errRemovedByPartner => 'Tu pareja eliminó eso.';
 
   @override
-  String get planning_errPartnerChangedThis => 'Your partner just changed this.';
+  String get planning_errPartnerChangedThis => 'Tu pareja acaba de cambiar esto.';
 
   @override
-  String get planning_errLimitBlocksPerEntry => 'This page is full. Remove a block to add another.';
+  String get planning_errLimitBlocksPerEntry => 'Esta página está llena. Quita un bloque para añadir otro.';
 
   @override
-  String get planning_errLimitItemsPerBlock => 'This list is full. Start a new list to add more.';
+  String get planning_errLimitItemsPerBlock => 'Esta lista está llena. Empieza una lista nueva para añadir más.';
 
   @override
-  String get planning_errLimitCategories => 'You have the most categories allowed. Hide or delete one first.';
+  String get planning_errLimitCategories => 'Ya tienes el máximo de categorías permitidas. Oculta o elimina una primero.';
 
   @override
-  String get planning_errLimitTextTooLong => 'That text is too long. Split it into two blocks.';
+  String get planning_errLimitTextTooLong => 'Ese texto es demasiado largo. Divídelo en dos bloques.';
 
   @override
-  String get planning_errLimitPinned => 'You can pin up to 20 plans here. Unpin one to pin this.';
+  String get planning_errLimitPinned => 'Puedes fijar hasta 20 planes aquí. Desfija uno para fijar este.';
 
   @override
-  String get planning_errLimitTableRows => 'This table is full (500 rows). Start a new table to add more.';
+  String get planning_errLimitTableRows => 'Esta tabla está llena (500 filas). Empieza una tabla nueva para añadir más.';
 
   @override
-  String get planning_errLimitContributions => 'This goal is full (5,000 entries). Start a new one to keep going.';
+  String get planning_errLimitContributions => 'Esta meta está llena (5,000 entradas). Empieza una nueva para seguir.';
 
   @override
-  String get planning_errHabitDayTaken => 'Already counted for that day.';
+  String get planning_errHabitDayTaken => 'Ya está contado para ese día.';
 
   @override
-  String get planning_errPickDuplicate => 'That\'s already on the list.';
+  String get planning_errPickDuplicate => 'Eso ya está en la lista.';
 
   @override
-  String get planning_errGoalBelowZero => 'That would take this goal below zero. Take back a \"Deducted\" line first.';
+  String get planning_errGoalBelowZero => 'Eso dejaría esta meta por debajo de cero. Primero deshaz una línea de «Descontado».';
 
   @override
-  String get planning_errLimitPhotos => 'A photo block holds 10 photos. Add another photo block.';
+  String get planning_errLimitPhotos => 'Un bloque de fotos admite 10 fotos. Añade otro bloque de fotos.';
 
   @override
-  String get planning_errLimitGeneric => 'That is over the limit. Make it shorter and try again.';
+  String get planning_errLimitGeneric => 'Eso supera el límite. Hazlo más corto e inténtalo de nuevo.';
 
   @override
-  String get planning_errInvalidTitle => 'Give it a title (up to 120 characters).';
+  String get planning_errInvalidTitle => 'Ponle un título (hasta 120 caracteres).';
 
   @override
-  String get planning_errInvalidName => 'Give it a name (up to 40 characters).';
+  String get planning_errInvalidName => 'Ponle un nombre (hasta 40 caracteres).';
 
   @override
-  String get planning_errInvalidText => 'Write something (up to 500 characters).';
+  String get planning_errInvalidText => 'Escribe algo (hasta 500 caracteres).';
 
   @override
-  String get planning_errInvalidAttribute => 'Some formatting is not supported. Remove it and save again.';
+  String get planning_errInvalidAttribute => 'Parte del formato no es compatible. Quítalo y guarda de nuevo.';
 
   @override
-  String get planning_errInvalidUrl => 'Enter a web address starting with http:// or https://.';
+  String get planning_errInvalidUrl => 'Escribe una dirección web que empiece por http:// o https://.';
 
   @override
-  String get planning_errInvalidAmount => 'Enter what it was for and an amount like 12.50.';
+  String get planning_errInvalidAmount => 'Escribe para qué fue y un importe como 12.50.';
 
   @override
-  String get planning_errInvalidSplitShare => 'Their share can\'t be more than the amount.';
+  String get planning_errInvalidSplitShare => 'Su parte no puede ser mayor que el importe.';
 
   @override
-  String get planning_errInvalidSplitPct => 'Enter a percentage from 0 to 100';
+  String get planning_errInvalidSplitPct => 'Escribe un porcentaje de 0 a 100';
 
   @override
-  String get planning_errInvalidRepeat => 'A bill can repeat every month only.';
+  String get planning_errInvalidRepeat => 'Una factura solo puede repetirse cada mes.';
 
   @override
-  String get planning_errInvalidLabel => 'Give it a name (up to 120 characters).';
+  String get planning_errInvalidLabel => 'Ponle un nombre (hasta 120 caracteres).';
 
   @override
-  String get planning_errInvalidCurrency => 'Pick a currency.';
+  String get planning_errInvalidCurrency => 'Elige una moneda.';
 
   @override
-  String get planning_errInvalidColumns => 'Give every column a name (up to 40 characters).';
+  String get planning_errInvalidColumns => 'Ponle nombre a cada columna (hasta 40 caracteres).';
 
   @override
-  String get planning_errInvalidPhoto => 'That photo couldn\'t be added. Try another one.';
+  String get planning_errInvalidPhoto => 'No se pudo añadir esa foto. Prueba con otra.';
 
   @override
-  String get planning_errInvalidGeneric => 'That could not be saved. Check it and try again.';
+  String get planning_errInvalidGeneric => 'No se pudo guardar. Revísalo e inténtalo de nuevo.';
 
   @override
-  String get planning_errNetworkError => 'Could not reach Attune. Check your connection and try again.';
+  String get planning_errNetworkError => 'No se pudo conectar con Attune. Revisa tu conexión e inténtalo de nuevo.';
 
   @override
-  String get planning_errPlusRequired => 'This is part of Plus.';
+  String get planning_errPlusRequired => 'Esto forma parte de Plus.';
 
   @override
-  String get planning_homeSearchTooltip => 'Search plans';
+  String get planning_homeSearchTooltip => 'Buscar planes';
 
   @override
-  String get planning_homeAboutTooltip => 'About the couples journal';
+  String get planning_homeAboutTooltip => 'Acerca del diario en pareja';
 
   @override
-  String get planning_homeTabPlanning => 'Planning';
+  String get planning_homeTabPlanning => 'Planes';
 
   @override
-  String get planning_homeTabCalendar => 'Calendar';
+  String get planning_homeTabCalendar => 'Calendario';
 
   @override
-  String get planning_homeLoadingCategories => 'Loading categories';
+  String get planning_homeLoadingCategories => 'Cargando categorías';
 
   @override
   String planning_homeHiddenCount(int count) {
-    return 'Hidden ($count)';
+    return 'Ocultas ($count)';
   }
 
   @override
-  String get planning_homeNewCategory => 'New category';
+  String get planning_homeNewCategory => 'Nueva categoría';
 
   @override
-  String get planning_homeSharedTitle => 'Shared by both of you';
+  String get planning_homeSharedTitle => 'Compartido entre ustedes dos';
 
   @override
-  String get planning_homeSharedBody => 'Everything here is shared: either of you can add, edit or delete any plan, and you both see every change. For thoughts just for you, use your Reflection Journal — only you can see it.';
+  String get planning_homeSharedBody => 'Todo lo de aquí es compartido: cualquiera de ustedes puede añadir, editar o eliminar cualquier plan, y los dos ven cada cambio. Para pensamientos solo tuyos, usa tu Diario de reflexión: solo tú puedes verlo.';
 
   @override
-  String get planning_homeDoneTitle => 'Done with a plan?';
+  String get planning_homeDoneTitle => '¿Terminaron un plan?';
 
   @override
-  String get planning_homeDoneBody => 'Mark it done, or choose \"Put away gently\" in its menu to archive it quietly — no one is notified, its reminders stop, and Reopen brings it back.';
+  String get planning_homeDoneBody => 'Márcalo como hecho, o elige «Dejar a un lado con calma» en su menú para archivarlo sin ruido: nadie recibe aviso, sus recordatorios se detienen y Reabrir lo trae de vuelta.';
 
   @override
-  String get planning_homeStartFromIdea => 'Start from an idea';
+  String get planning_homeStartFromIdea => 'Empieza con una idea';
 
   @override
-  String get planning_homeSuggestedForYou => 'Suggested for you';
+  String get planning_homeSuggestedForYou => 'Sugerido para ti';
 
   @override
-  String get planning_homeMoreIdeas => 'More ideas';
+  String get planning_homeMoreIdeas => 'Más ideas';
 
   @override
-  String get planning_homeBlankCategory => 'Blank category';
+  String get planning_homeBlankCategory => 'Categoría en blanco';
 
   @override
-  String get planning_homeBlankCategoryHint => 'Name it and build its template yourself';
+  String get planning_homeBlankCategoryHint => 'Ponle nombre y arma tú mismo su plantilla';
 
   @override
-  String get planning_homeLoadingIdeas => 'Loading ideas';
+  String get planning_homeLoadingIdeas => 'Cargando ideas';
 
   @override
-  String get planning_homeIdeasError => 'Ideas couldn\'t load. You can still start a blank category.';
+  String get planning_homeIdeasError => 'No se pudieron cargar las ideas. Aún puedes empezar una categoría en blanco.';
 
   @override
-  String get planning_homeOpeningMap => 'Opening the map…';
+  String get planning_homeOpeningMap => 'Abriendo el mapa…';
 
   @override
-  String get planning_newPlanDatesHelp => 'Your dates';
+  String get planning_newPlanDatesHelp => 'Sus fechas';
 
   @override
-  String get planning_newPlanWhereTitle => 'Where are you going?';
+  String get planning_newPlanWhereTitle => '¿A dónde van?';
 
   @override
-  String get planning_newPlanWhenTitle => 'When\'s the day?';
+  String get planning_newPlanWhenTitle => '¿Qué día es?';
 
   @override
-  String get planning_newPlanCreate => 'Create';
+  String get planning_newPlanCreate => 'Crear';
 
   @override
-  String get planning_newPlanNext => 'Next';
+  String get planning_newPlanNext => 'Siguiente';
 
   @override
-  String get planning_newPlanTitleLabel => 'Title';
+  String get planning_newPlanTitleLabel => 'Título';
 
   @override
-  String get planning_newPlanTitleError => 'Give it a title';
+  String get planning_newPlanTitleError => 'Ponle un título';
 
   @override
-  String get planning_newPlanUseTemplate => 'Use template';
+  String get planning_newPlanUseTemplate => 'Usar plantilla';
 
   @override
-  String get planning_newPlanUseTemplatePlus => 'Use template, Plus feature';
+  String get planning_newPlanUseTemplatePlus => 'Usar plantilla, función de Plus';
 
   @override
-  String get planning_newPlanStartBlank => 'Start blank';
+  String get planning_newPlanStartBlank => 'Empezar en blanco';
 
   @override
   String planning_newPlanIdeaPicked(String idea) {
-    return 'We\'ll add what $idea is about and things to try to the plan.';
+    return 'Añadiremos al plan de qué trata $idea y cosas para probar.';
   }
 
   @override
-  String get planning_newPlanBrowseIdeas => 'Need an idea? Browse ideas';
+  String get planning_newPlanBrowseIdeas => '¿Necesitan una idea? Ver ideas';
 
   @override
-  String get planning_newPlanDatesKnown => 'I know them';
+  String get planning_newPlanDatesKnown => 'Las sé';
 
   @override
-  String get planning_newPlanPickDates => 'Pick the dates';
+  String get planning_newPlanPickDates => 'Elegir las fechas';
 
   @override
-  String get planning_newPlanDatesLater => 'Not yet';
+  String get planning_newPlanDatesLater => 'Aún no';
 
   @override
-  String get planning_newPlanDatesLaterSubtitle => 'Choose them together in the plan';
+  String get planning_newPlanDatesLaterSubtitle => 'Elíjanlas juntos en el plan';
 
   @override
-  String get planning_newPlanPickDate => 'Pick the date';
+  String get planning_newPlanPickDate => 'Elegir la fecha';
 
   @override
-  String get planning_newPlanBudget => 'Budget';
+  String get planning_newPlanBudget => 'Presupuesto';
 
   @override
-  String get planning_newPlanDetailMoney => 'How much are you saving toward?';
+  String get planning_newPlanDetailMoney => '¿Para cuánto están ahorrando?';
 
   @override
-  String get planning_newPlanDetailCount => 'What number are you aiming for?';
+  String get planning_newPlanDetailCount => '¿Qué número quieren alcanzar?';
 
   @override
-  String get planning_newPlanDetailChecklist => 'When do you want it done?';
+  String get planning_newPlanDetailChecklist => '¿Para cuándo quieren tenerlo listo?';
 
   @override
-  String get planning_newPlanDetailHabit => 'How many times a week?';
+  String get planning_newPlanDetailHabit => '¿Cuántas veces por semana?';
 
   @override
-  String get planning_newPlanTarget => 'Target';
+  String get planning_newPlanTarget => 'Meta';
 
   @override
-  String get planning_newPlanTargetNumber => 'Target number';
+  String get planning_newPlanTargetNumber => 'Número meta';
 
   @override
-  String get planning_newPlanSavedSoFar => 'Saved so far';
+  String get planning_newPlanSavedSoFar => 'Ahorrado hasta ahora';
 
   @override
-  String get planning_newPlanDoneSoFar => 'Done so far';
+  String get planning_newPlanDoneSoFar => 'Hecho hasta ahora';
 
   @override
-  String get planning_newPlanDestination => 'Destination';
+  String get planning_newPlanDestination => 'Destino';
 
   @override
-  String get planning_newPlanSearchPlace => 'Search for a place';
+  String get planning_newPlanSearchPlace => 'Buscar un lugar';
 
   @override
-  String get planning_newPlanTheDay => 'The day';
+  String get planning_newPlanTheDay => 'El día';
 
   @override
-  String get planning_newPlanWhenLater => 'Not sure yet? Create it now and add the day later.';
+  String get planning_newPlanWhenLater => '¿Aún no están seguros? Créenlo ahora y añadan el día más tarde.';
 
   @override
-  String get planning_newPlanTargetDate => 'Target date';
+  String get planning_newPlanTargetDate => 'Fecha meta';
 
   @override
-  String get planning_newPlanChooseOne => 'Choose one, or tap Skip';
+  String get planning_newPlanChooseOne => 'Elige una opción o toca Omitir';
 
   @override
-  String get planning_newPlanSkip => 'Skip';
+  String get planning_newPlanSkip => 'Omitir';
 
   @override
   String planning_newPlanRange(String start, String end) {
-    return '$start to $end';
+    return 'Del $start al $end';
   }
 
   @override
-  String get planning_newPlanSelected => 'Selected';
+  String get planning_newPlanSelected => 'Seleccionado';
 
   @override
   String planning_newPlanTimesAWeek(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count times a week',
-      one: 'Once a week',
+      other: '$count veces por semana',
+      one: 'Una vez por semana',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_countdownToday => 'Today';
+  String get planning_countdownToday => 'Hoy';
 
   @override
-  String get planning_countdownTomorrow => 'Tomorrow';
+  String get planning_countdownTomorrow => 'Mañana';
 
   @override
-  String get planning_countdownYesterday => 'Yesterday';
+  String get planning_countdownYesterday => 'Ayer';
 
   @override
   String planning_countdownDaysAway(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '$count day',
+      other: '$count días',
+      one: '$count día',
     );
     return '$_temp0';
   }
@@ -6679,8 +6679,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days ago',
-      one: '$count day ago',
+      other: 'hace $count días',
+      one: 'hace $count día',
     );
     return '$_temp0';
   }
@@ -6690,39 +6690,39 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days to go',
-      one: '$count day to go',
+      other: 'faltan $count días',
+      one: 'falta $count día',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_countdownChooseTitle => 'Count to';
+  String get planning_countdownChooseTitle => 'Contar hasta';
 
   @override
-  String get planning_countdownDateFallback => 'Date';
+  String get planning_countdownDateFallback => 'Fecha';
 
   @override
-  String get planning_countdownSingleDate => 'A single date';
+  String get planning_countdownSingleDate => 'Una sola fecha';
 
   @override
-  String get planning_countdownDateRange => 'A start and an end date';
+  String get planning_countdownDateRange => 'Una fecha de inicio y una de fin';
 
   @override
-  String get planning_countdownRemoveDate => 'Remove the date';
+  String get planning_countdownRemoveDate => 'Quitar la fecha';
 
   @override
-  String get planning_countdownPartnerChangedCountdown => 'Your partner just changed the countdown. Showing theirs.';
+  String get planning_countdownPartnerChangedCountdown => 'Tu pareja acaba de cambiar la cuenta regresiva. Se muestra la suya.';
 
   @override
-  String get planning_countdownPartnerChangedDate => 'Your partner just changed this date. Showing theirs.';
+  String get planning_countdownPartnerChangedDate => 'Tu pareja acaba de cambiar esta fecha. Se muestra la suya.';
 
   @override
-  String get planning_countdownDefaultTitle => 'Countdown';
+  String get planning_countdownDefaultTitle => 'Cuenta regresiva';
 
   @override
   String planning_countdownSemantics(String title, String chip, String line, String days) {
-    return 'Countdown, $title. $chip, $line. $days';
+    return 'Cuenta regresiva, $title. $chip, $line. $days';
   }
 
   @override
@@ -6730,10 +6730,10 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
-      other: '$total days',
-      one: '$total day',
+      other: '$total días',
+      one: '$total día',
     );
-    return '$gone of $_temp0 gone.';
+    return '$gone de $_temp0 ya pasaron.';
   }
 
   @override
@@ -6741,3609 +6741,3609 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
-      other: '$total days',
-      one: '$total day',
+      other: '$total días',
+      one: '$total día',
     );
-    return '$day of $_temp0 together.';
+    return 'Día $day de $_temp0 juntos.';
   }
 
   @override
-  String get planning_countdownTogetherNow => 'Together now';
+  String get planning_countdownTogetherNow => 'Juntos ahora';
 
   @override
   String planning_countdownDayOf(int day, int total) {
-    return 'Day $day of $total';
+    return 'Día $day de $total';
   }
 
   @override
-  String get planning_countdownAllDaysGone => 'All its days have gone.';
+  String get planning_countdownAllDaysGone => 'Ya pasaron todos sus días.';
 
   @override
-  String get planning_countdownNoDateYet => 'No date yet';
+  String get planning_countdownNoDateYet => 'Aún sin fecha';
 
   @override
-  String get planning_countdownPickDate => 'Pick a date';
+  String get planning_countdownPickDate => 'Elegir una fecha';
 
   @override
   String planning_countdownNoDateSemantics(String title) {
-    return 'Countdown, $title. No date yet. Pick a date.';
+    return 'Cuenta regresiva, $title. Aún sin fecha. Elige una fecha.';
   }
 
   @override
   String planning_countdownCountsTo(String title) {
-    return 'Counts to: $title';
+    return 'Cuenta hasta: $title';
   }
 
   @override
-  String get planning_countdownAddDateHintPoll => 'Lock a date in the poll and the countdown starts.';
+  String get planning_countdownAddDateHintPoll => 'Fijen una fecha en la encuesta y la cuenta regresiva empieza.';
 
   @override
-  String get planning_countdownAddDateHint => 'Add a date to this plan and the countdown starts.';
+  String get planning_countdownAddDateHint => 'Añadan una fecha a este plan y la cuenta regresiva empieza.';
 
   @override
   String planning_countdownDayUnit(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days',
-      one: 'day',
+      other: 'días',
+      one: 'día',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_countdownToGoCaption => 'to go';
+  String get planning_countdownToGoCaption => 'por delante';
 
   @override
-  String get planning_countdownAgoCaption => 'ago';
+  String get planning_countdownAgoCaption => 'atrás';
 
   @override
   String planning_countdownSaid(String headline, String line) {
-    return 'Countdown. $headline. $line';
+    return 'Cuenta regresiva. $headline. $line';
   }
 
   @override
-  String get planning_countdownThePoll => 'the poll';
+  String get planning_countdownThePoll => 'la encuesta';
 
   @override
   String planning_countdownReadyWorks(String range, String couple) {
-    return '$range works for $couple';
+    return '$range funciona para $couple';
   }
 
   @override
-  String get planning_countdownLockStarts => 'Lock it in and the countdown starts.';
+  String get planning_countdownLockStarts => 'Confírmenla y la cuenta regresiva empieza.';
 
   @override
-  String get planning_countdownPickYourDates => 'Pick your dates';
+  String get planning_countdownPickYourDates => 'Elijan sus fechas';
 
   @override
   String planning_countdownSuggestDates(String poll) {
-    return 'Suggest a few dates in $poll and the countdown starts.';
+    return 'Propongan algunas fechas en $poll y la cuenta regresiva empieza.';
   }
 
   @override
   String planning_countdownMarkDates(String poll) {
-    return 'Mark the dates that work for you in $poll.';
+    return 'Marca las fechas que te funcionan en $poll.';
   }
 
   @override
   String planning_countdownGoTo(String poll) {
-    return 'Go to $poll';
+    return 'Ir a $poll';
   }
 
   @override
   String planning_countdownTogetherSemantics(int day, int total) {
-    return 'Countdown. Together now. Day $day of $total';
+    return 'Cuenta regresiva. Juntos ahora. Día $day de $total';
   }
 
   @override
-  String get planning_countdownLockIt => 'Lock it in';
+  String get planning_countdownLockIt => 'Confirmarlo';
 
   @override
-  String get planning_dateIdea_beach_day_title => 'Beach day';
+  String get planning_dateIdea_beach_day_title => 'Día de playa';
 
   @override
-  String get planning_dateIdea_beach_day_about => 'A whole day by the water with nowhere else to be. Salt air and sand slow you both down.';
+  String get planning_dateIdea_beach_day_about => 'Un día entero junto al agua sin ningún otro lugar donde estar. El aire salado y la arena los hacen bajar el ritmo a los dos.';
 
   @override
-  String get planning_dateIdea_beach_day_activity1 => 'Pack a picnic and a speaker';
+  String get planning_dateIdea_beach_day_activity1 => 'Preparen un picnic y lleven un altavoz';
 
   @override
-  String get planning_dateIdea_beach_day_activity2 => 'Build a sandcastle and judge each other\'s';
+  String get planning_dateIdea_beach_day_activity2 => 'Construyan un castillo de arena y juzguen el del otro';
 
   @override
-  String get planning_dateIdea_beach_day_activity3 => 'Swim, then nap under an umbrella';
+  String get planning_dateIdea_beach_day_activity3 => 'Naden y luego echen una siesta bajo una sombrilla';
 
   @override
-  String get planning_dateIdea_beach_day_activity4 => 'Stay for the sunset';
+  String get planning_dateIdea_beach_day_activity4 => 'Quédense a ver la puesta de sol';
 
   @override
-  String get planning_dateIdea_hiking_title => 'Hiking';
+  String get planning_dateIdea_hiking_title => 'Senderismo';
 
   @override
-  String get planning_dateIdea_hiking_about => 'Pick a trail and walk it side by side. Time on your feet gives you room to talk properly.';
+  String get planning_dateIdea_hiking_about => 'Elijan un sendero y recórranlo lado a lado. Caminar les da espacio para conversar de verdad.';
 
   @override
-  String get planning_dateIdea_hiking_activity1 => 'Choose a trail that suits you both';
+  String get planning_dateIdea_hiking_activity1 => 'Elijan un sendero que les guste a los dos';
 
   @override
-  String get planning_dateIdea_hiking_activity2 => 'Bring water and snacks to share';
+  String get planning_dateIdea_hiking_activity2 => 'Lleven agua y algo para picar y compartir';
 
   @override
-  String get planning_dateIdea_hiking_activity3 => 'Stop at the best view for photos';
+  String get planning_dateIdea_hiking_activity3 => 'Paren en el mejor mirador para sacar fotos';
 
   @override
-  String get planning_dateIdea_hiking_activity4 => 'Swap stories on the way back';
+  String get planning_dateIdea_hiking_activity4 => 'Intercambien historias en el camino de vuelta';
 
   @override
-  String get planning_dateIdea_zoo_title => 'Zoo';
+  String get planning_dateIdea_zoo_title => 'Zoológico';
 
   @override
-  String get planning_dateIdea_zoo_about => 'Wander past the animals like kids again. It is easy to laugh together when a monkey steals the show.';
+  String get planning_dateIdea_zoo_about => 'Paseen entre los animales como niños otra vez. Es fácil reírse juntos cuando un mono se roba el show.';
 
   @override
-  String get planning_dateIdea_zoo_activity1 => 'Pick your favourite animal each';
+  String get planning_dateIdea_zoo_activity1 => 'Que cada uno elija su animal favorito';
 
   @override
-  String get planning_dateIdea_zoo_activity2 => 'Guess what each animal is thinking';
+  String get planning_dateIdea_zoo_activity2 => 'Adivinen qué está pensando cada animal';
 
   @override
-  String get planning_dateIdea_zoo_activity3 => 'Share a snack by the pond';
+  String get planning_dateIdea_zoo_activity3 => 'Compartan algo de comer junto al estanque';
 
   @override
-  String get planning_dateIdea_zoo_activity4 => 'Take a silly photo at the gift shop';
+  String get planning_dateIdea_zoo_activity4 => 'Sáquense una foto tonta en la tienda de regalos';
 
   @override
-  String get planning_dateIdea_picnic_in_the_park_title => 'Picnic in the park';
+  String get planning_dateIdea_picnic_in_the_park_title => 'Picnic en el parque';
 
   @override
-  String get planning_dateIdea_picnic_in_the_park_about => 'Spread a cloth under a tree and eat slowly. Simple food outside feels like a small holiday.';
+  String get planning_dateIdea_picnic_in_the_park_about => 'Extiendan un mantel bajo un árbol y coman sin prisa. La comida sencilla al aire libre se siente como unas pequeñas vacaciones.';
 
   @override
-  String get planning_dateIdea_picnic_in_the_park_activity1 => 'Pack food you both love';
+  String get planning_dateIdea_picnic_in_the_park_activity1 => 'Lleven comida que les encante a los dos';
 
   @override
-  String get planning_dateIdea_picnic_in_the_park_activity2 => 'Bring a blanket and a ball';
+  String get planning_dateIdea_picnic_in_the_park_activity2 => 'Lleven una manta y una pelota';
 
   @override
-  String get planning_dateIdea_picnic_in_the_park_activity3 => 'Put your phones away for an hour';
+  String get planning_dateIdea_picnic_in_the_park_activity3 => 'Guarden los teléfonos por una hora';
 
   @override
-  String get planning_dateIdea_picnic_in_the_park_activity4 => 'Lie back and name shapes in the clouds';
+  String get planning_dateIdea_picnic_in_the_park_activity4 => 'Recuéstense y busquen formas en las nubes';
 
   @override
-  String get planning_dateIdea_sunset_walk_title => 'Sunset walk';
+  String get planning_dateIdea_sunset_walk_title => 'Paseo al atardecer';
 
   @override
-  String get planning_dateIdea_sunset_walk_about => 'Walk as the day cools and the sky changes colour. It is a gentle way to end the day together.';
+  String get planning_dateIdea_sunset_walk_about => 'Caminen mientras el día se refresca y el cielo cambia de color. Es una forma suave de cerrar el día juntos.';
 
   @override
-  String get planning_dateIdea_sunset_walk_activity1 => 'Pick a route with a good view';
+  String get planning_dateIdea_sunset_walk_activity1 => 'Elijan una ruta con buena vista';
 
   @override
-  String get planning_dateIdea_sunset_walk_activity2 => 'Hold hands and walk slowly';
+  String get planning_dateIdea_sunset_walk_activity2 => 'Tómense de la mano y caminen despacio';
 
   @override
-  String get planning_dateIdea_sunset_walk_activity3 => 'Tell each other the best part of your day';
+  String get planning_dateIdea_sunset_walk_activity3 => 'Cuéntense lo mejor de su día';
 
   @override
-  String get planning_dateIdea_sunset_walk_activity4 => 'Take one photo of the sky';
+  String get planning_dateIdea_sunset_walk_activity4 => 'Saquen una foto del cielo';
 
   @override
-  String get planning_dateIdea_stargazing_title => 'Stargazing';
+  String get planning_dateIdea_stargazing_title => 'Observar las estrellas';
 
   @override
-  String get planning_dateIdea_stargazing_about => 'Find a dark spot and look up together. Feeling small under the sky makes your talk go deeper.';
+  String get planning_dateIdea_stargazing_about => 'Busquen un lugar oscuro y miren hacia arriba juntos. Sentirse pequeños bajo el cielo hace que la conversación sea más profunda.';
 
   @override
-  String get planning_dateIdea_stargazing_activity1 => 'Bring a mat and a light blanket';
+  String get planning_dateIdea_stargazing_activity1 => 'Lleven una esterilla y una manta ligera';
 
   @override
-  String get planning_dateIdea_stargazing_activity2 => 'Find the brightest star and name it';
+  String get planning_dateIdea_stargazing_activity2 => 'Encuentren la estrella más brillante y pónganle nombre';
 
   @override
-  String get planning_dateIdea_stargazing_activity3 => 'Share a wish each';
+  String get planning_dateIdea_stargazing_activity3 => 'Pidan un deseo cada uno';
 
   @override
-  String get planning_dateIdea_stargazing_activity4 => 'Stay till you spot a shooting star';
+  String get planning_dateIdea_stargazing_activity4 => 'Quédense hasta ver una estrella fugaz';
 
   @override
-  String get planning_dateIdea_fishing_title => 'Fishing';
+  String get planning_dateIdea_fishing_title => 'Pesca';
 
   @override
-  String get planning_dateIdea_fishing_about => 'Sit by the water with a line in and no hurry. Quiet waiting is good for easy conversation.';
+  String get planning_dateIdea_fishing_about => 'Siéntense junto al agua con la caña echada y sin prisa. La espera tranquila ayuda a conversar con calma.';
 
   @override
-  String get planning_dateIdea_fishing_activity1 => 'Pick a calm spot by a river or lake';
+  String get planning_dateIdea_fishing_activity1 => 'Elijan un lugar tranquilo junto a un río o un lago';
 
   @override
-  String get planning_dateIdea_fishing_activity2 => 'Bring snacks and cold drinks';
+  String get planning_dateIdea_fishing_activity2 => 'Lleven algo para picar y bebidas frías';
 
   @override
-  String get planning_dateIdea_fishing_activity3 => 'See who catches the first fish';
+  String get planning_dateIdea_fishing_activity3 => 'Vean quién pesca el primer pez';
 
   @override
-  String get planning_dateIdea_fishing_activity4 => 'Cook the catch if you can';
+  String get planning_dateIdea_fishing_activity4 => 'Cocinen lo que pesquen, si pueden';
 
   @override
-  String get planning_dateIdea_botanical_garden_title => 'Botanical garden';
+  String get planning_dateIdea_botanical_garden_title => 'Jardín botánico';
 
   @override
-  String get planning_dateIdea_botanical_garden_about => 'Stroll through paths of flowers and unusual trees. It is calm, pretty and easy on the budget.';
+  String get planning_dateIdea_botanical_garden_about => 'Paseen entre caminos de flores y árboles poco comunes. Es tranquilo, bonito y no pesa en el presupuesto.';
 
   @override
-  String get planning_dateIdea_botanical_garden_activity1 => 'Find the strangest plant you can';
+  String get planning_dateIdea_botanical_garden_activity1 => 'Busquen la planta más rara que encuentren';
 
   @override
-  String get planning_dateIdea_botanical_garden_activity2 => 'Sit on a bench and people-watch';
+  String get planning_dateIdea_botanical_garden_activity2 => 'Siéntense en un banco a observar a la gente';
 
   @override
-  String get planning_dateIdea_botanical_garden_activity3 => 'Take photos of each other among the flowers';
+  String get planning_dateIdea_botanical_garden_activity3 => 'Sáquense fotos entre las flores';
 
   @override
-  String get planning_dateIdea_botanical_garden_activity4 => 'Pick a plant to grow at home';
+  String get planning_dateIdea_botanical_garden_activity4 => 'Elijan una planta para cultivar en casa';
 
   @override
-  String get planning_dateIdea_bike_ride_title => 'Bike ride';
+  String get planning_dateIdea_bike_ride_title => 'Paseo en bici';
 
   @override
-  String get planning_dateIdea_bike_ride_about => 'Cycle somewhere you have never been. Moving side by side keeps you both in the same rhythm.';
+  String get planning_dateIdea_bike_ride_about => 'Pedaleen hacia un lugar donde nunca hayan estado. Avanzar lado a lado los mantiene a los dos en el mismo ritmo.';
 
   @override
-  String get planning_dateIdea_bike_ride_activity1 => 'Plan a loop with a stop for a drink';
+  String get planning_dateIdea_bike_ride_activity1 => 'Planeen una vuelta con una parada para tomar algo';
 
   @override
-  String get planning_dateIdea_bike_ride_activity2 => 'Race to the next corner';
+  String get planning_dateIdea_bike_ride_activity2 => 'Hagan una carrera hasta la próxima esquina';
 
   @override
-  String get planning_dateIdea_bike_ride_activity3 => 'Ride slowly and chat';
+  String get planning_dateIdea_bike_ride_activity3 => 'Pedaleen despacio y conversen';
 
   @override
-  String get planning_dateIdea_bike_ride_activity4 => 'Stop at a view for a rest';
+  String get planning_dateIdea_bike_ride_activity4 => 'Paren en un mirador a descansar';
 
   @override
-  String get planning_dateIdea_sunrise_watch_title => 'Sunrise watch';
+  String get planning_dateIdea_sunrise_watch_title => 'Ver el amanecer';
 
   @override
-  String get planning_dateIdea_sunrise_watch_about => 'Get up early and watch the day begin together. A quiet start like this stays in your memory.';
+  String get planning_dateIdea_sunrise_watch_about => 'Levántense temprano y vean empezar el día juntos. Un comienzo tranquilo como este se queda en la memoria.';
 
   @override
-  String get planning_dateIdea_sunrise_watch_activity1 => 'Pick a spot with a clear horizon';
+  String get planning_dateIdea_sunrise_watch_activity1 => 'Elijan un lugar con el horizonte despejado';
 
   @override
-  String get planning_dateIdea_sunrise_watch_activity2 => 'Bring a warm drink and a blanket';
+  String get planning_dateIdea_sunrise_watch_activity2 => 'Lleven una bebida caliente y una manta';
 
   @override
-  String get planning_dateIdea_sunrise_watch_activity3 => 'Say what you hope for the day';
+  String get planning_dateIdea_sunrise_watch_activity3 => 'Digan qué esperan del día';
 
   @override
-  String get planning_dateIdea_sunrise_watch_activity4 => 'Have breakfast afterwards';
+  String get planning_dateIdea_sunrise_watch_activity4 => 'Desayunen después';
 
   @override
-  String get planning_dateIdea_bird_watching_title => 'Bird watching';
+  String get planning_dateIdea_bird_watching_title => 'Observación de aves';
 
   @override
-  String get planning_dateIdea_bird_watching_about => 'Slow down and spot birds in a park or garden. Noticing small things together is a calm way to connect.';
+  String get planning_dateIdea_bird_watching_about => 'Bajen el ritmo y busquen aves en un parque o un jardín. Fijarse juntos en lo pequeño es una forma tranquila de conectar.';
 
   @override
-  String get planning_dateIdea_bird_watching_activity1 => 'Bring a notebook to log what you see';
+  String get planning_dateIdea_bird_watching_activity1 => 'Lleven una libreta para anotar lo que vean';
 
   @override
-  String get planning_dateIdea_bird_watching_activity2 => 'Give each bird a funny name';
+  String get planning_dateIdea_bird_watching_activity2 => 'Pónganle un nombre gracioso a cada ave';
 
   @override
-  String get planning_dateIdea_bird_watching_activity3 => 'Sit still and listen for calls';
+  String get planning_dateIdea_bird_watching_activity3 => 'Quédense quietos y escuchen sus cantos';
 
   @override
-  String get planning_dateIdea_bird_watching_activity4 => 'Compete for the rarest sighting';
+  String get planning_dateIdea_bird_watching_activity4 => 'Compitan por el avistamiento más raro';
 
   @override
-  String get planning_dateIdea_plant_something_together_title => 'Plant something together';
+  String get planning_dateIdea_plant_something_together_title => 'Plantar algo juntos';
 
   @override
-  String get planning_dateIdea_plant_something_together_about => 'Plant a seed, a tree or a pot of herbs that you two look after. Watching it grow gives you a shared project.';
+  String get planning_dateIdea_plant_something_together_about => 'Planten una semilla, un árbol o una maceta de hierbas que cuiden los dos. Verla crecer les da un proyecto compartido.';
 
   @override
-  String get planning_dateIdea_plant_something_together_activity1 => 'Choose a plant you can both enjoy';
+  String get planning_dateIdea_plant_something_together_activity1 => 'Elijan una planta que les guste a los dos';
 
   @override
-  String get planning_dateIdea_plant_something_together_activity2 => 'Dig and pot it together';
+  String get planning_dateIdea_plant_something_together_activity2 => 'Caven y pónganla en la maceta juntos';
 
   @override
-  String get planning_dateIdea_plant_something_together_activity3 => 'Pick a name for it';
+  String get planning_dateIdea_plant_something_together_activity3 => 'Elijan un nombre para ella';
 
   @override
-  String get planning_dateIdea_plant_something_together_activity4 => 'Set a day each week to water it';
+  String get planning_dateIdea_plant_something_together_activity4 => 'Fijen un día a la semana para regarla';
 
   @override
-  String get planning_dateIdea_lakeside_stroll_title => 'Lakeside stroll';
+  String get planning_dateIdea_lakeside_stroll_title => 'Paseo junto al lago';
 
   @override
-  String get planning_dateIdea_lakeside_stroll_about => 'Follow the edge of a lake, river or lagoon at an easy pace. Water makes people unwind.';
+  String get planning_dateIdea_lakeside_stroll_about => 'Sigan la orilla de un lago, un río o una laguna a paso tranquilo. El agua ayuda a relajarse.';
 
   @override
-  String get planning_dateIdea_lakeside_stroll_activity1 => 'Walk the full loop';
+  String get planning_dateIdea_lakeside_stroll_activity1 => 'Den la vuelta completa';
 
   @override
-  String get planning_dateIdea_lakeside_stroll_activity2 => 'Skip stones';
+  String get planning_dateIdea_lakeside_stroll_activity2 => 'Lancen piedras para que reboten';
 
   @override
-  String get planning_dateIdea_lakeside_stroll_activity3 => 'Find a bench to sit on';
+  String get planning_dateIdea_lakeside_stroll_activity3 => 'Busquen un banco donde sentarse';
 
   @override
-  String get planning_dateIdea_lakeside_stroll_activity4 => 'Share a cold drink at the end';
+  String get planning_dateIdea_lakeside_stroll_activity4 => 'Compartan una bebida fría al final';
 
   @override
-  String get planning_dateIdea_bowling_title => 'Bowling';
+  String get planning_dateIdea_bowling_title => 'Bolos';
 
   @override
-  String get planning_dateIdea_bowling_about => 'A few rounds of friendly competition with plenty of laughs. Nobody is good at it, and that is the fun.';
+  String get planning_dateIdea_bowling_about => 'Unas cuantas rondas de competencia amistosa con muchas risas. Nadie es bueno en esto, y de eso se trata la diversión.';
 
   @override
-  String get planning_dateIdea_bowling_activity1 => 'Make up silly team names';
+  String get planning_dateIdea_bowling_activity1 => 'Inventen nombres de equipo graciosos';
 
   @override
-  String get planning_dateIdea_bowling_activity2 => 'Bet a small prize on the winner';
+  String get planning_dateIdea_bowling_activity2 => 'Apuesten un premio pequeño al ganador';
 
   @override
-  String get planning_dateIdea_bowling_activity3 => 'Try a trick shot each';
+  String get planning_dateIdea_bowling_activity3 => 'Intenten un tiro de truco cada uno';
 
   @override
-  String get planning_dateIdea_bowling_activity4 => 'Celebrate every strike with a dance';
+  String get planning_dateIdea_bowling_activity4 => 'Celebren cada pleno con un baile';
 
   @override
-  String get planning_dateIdea_ice_skating_title => 'Ice skating';
+  String get planning_dateIdea_ice_skating_title => 'Patinaje sobre hielo';
 
   @override
-  String get planning_dateIdea_ice_skating_about => 'Hold on, wobble and laugh as you glide around the rink. Helping each other stay upright builds trust.';
+  String get planning_dateIdea_ice_skating_about => 'Agárrense, tambaléense y rían mientras se deslizan por la pista. Ayudarse a mantenerse en pie crea confianza.';
 
   @override
-  String get planning_dateIdea_ice_skating_activity1 => 'Hold hands for the first lap';
+  String get planning_dateIdea_ice_skating_activity1 => 'Tómense de la mano en la primera vuelta';
 
   @override
-  String get planning_dateIdea_ice_skating_activity2 => 'Race one lap each';
+  String get planning_dateIdea_ice_skating_activity2 => 'Hagan una carrera de una vuelta cada uno';
 
   @override
-  String get planning_dateIdea_ice_skating_activity3 => 'Take a break with a hot drink';
+  String get planning_dateIdea_ice_skating_activity3 => 'Descansen con una bebida caliente';
 
   @override
-  String get planning_dateIdea_ice_skating_activity4 => 'Try to skate backwards';
+  String get planning_dateIdea_ice_skating_activity4 => 'Intenten patinar hacia atrás';
 
   @override
-  String get planning_dateIdea_dance_class_title => 'Dance class';
+  String get planning_dateIdea_dance_class_title => 'Clase de baile';
 
   @override
-  String get planning_dateIdea_dance_class_about => 'Learn a few steps together from someone who knows how. Moving in time is a lovely way to connect.';
+  String get planning_dateIdea_dance_class_about => 'Aprendan unos pasos juntos con alguien que sabe enseñarlos. Moverse al mismo compás es una forma preciosa de conectar.';
 
   @override
-  String get planning_dateIdea_dance_class_activity1 => 'Sign up for a beginner class';
+  String get planning_dateIdea_dance_class_activity1 => 'Apúntense a una clase para principiantes';
 
   @override
-  String get planning_dateIdea_dance_class_activity2 => 'Laugh at your own mistakes';
+  String get planning_dateIdea_dance_class_activity2 => 'Ríanse de sus propios errores';
 
   @override
-  String get planning_dateIdea_dance_class_activity3 => 'Practise the steps at home';
+  String get planning_dateIdea_dance_class_activity3 => 'Practiquen los pasos en casa';
 
   @override
-  String get planning_dateIdea_dance_class_activity4 => 'Pick a song to dance to';
+  String get planning_dateIdea_dance_class_activity4 => 'Elijan una canción para bailar';
 
   @override
-  String get planning_dateIdea_swim_together_title => 'Swim together';
+  String get planning_dateIdea_swim_together_title => 'Nadar juntos';
 
   @override
-  String get planning_dateIdea_swim_together_about => 'Spend an afternoon in the pool, the sea or a river. It is a cool, easy way to play and exercise.';
+  String get planning_dateIdea_swim_together_about => 'Pasen una tarde en la piscina, el mar o un río. Es una forma fresca y fácil de jugar y hacer ejercicio.';
 
   @override
-  String get planning_dateIdea_swim_together_activity1 => 'Race each other one length';
+  String get planning_dateIdea_swim_together_activity1 => 'Hagan una carrera de un largo';
 
   @override
-  String get planning_dateIdea_swim_together_activity2 => 'Play a splash game';
+  String get planning_dateIdea_swim_together_activity2 => 'Jueguen a salpicarse';
 
   @override
-  String get planning_dateIdea_swim_together_activity3 => 'Float and chat';
+  String get planning_dateIdea_swim_together_activity3 => 'Floten y conversen';
 
   @override
-  String get planning_dateIdea_swim_together_activity4 => 'Dry off with a cold snack';
+  String get planning_dateIdea_swim_together_activity4 => 'Séquense con algo fresco para picar';
 
   @override
-  String get planning_dateIdea_badminton_or_tennis_title => 'Badminton or tennis';
+  String get planning_dateIdea_badminton_or_tennis_title => 'Bádminton o tenis';
 
   @override
-  String get planning_dateIdea_badminton_or_tennis_about => 'Hit a ball back and forth and keep a friendly score. A little rivalry keeps things lively.';
+  String get planning_dateIdea_badminton_or_tennis_about => 'Pásense la pelota de un lado a otro y lleven un marcador amistoso. Un poco de rivalidad mantiene todo animado.';
 
   @override
-  String get planning_dateIdea_badminton_or_tennis_activity1 => 'Rally for as long as you can';
+  String get planning_dateIdea_badminton_or_tennis_activity1 => 'Hagan un intercambio tan largo como puedan';
 
   @override
-  String get planning_dateIdea_badminton_or_tennis_activity2 => 'Play first to ten points';
+  String get planning_dateIdea_badminton_or_tennis_activity2 => 'Jueguen a diez puntos';
 
   @override
-  String get planning_dateIdea_badminton_or_tennis_activity3 => 'Switch sides to even things out';
+  String get planning_dateIdea_badminton_or_tennis_activity3 => 'Cambien de lado para igualar las cosas';
 
   @override
-  String get planning_dateIdea_badminton_or_tennis_activity4 => 'Loser buys the cold drinks';
+  String get planning_dateIdea_badminton_or_tennis_activity4 => 'Quien pierda invita las bebidas frías';
 
   @override
-  String get planning_dateIdea_morning_run_title => 'Morning run';
+  String get planning_dateIdea_morning_run_title => 'Carrera matutina';
 
   @override
-  String get planning_dateIdea_morning_run_about => 'Run or jog at the same easy pace before the day starts. You finish feeling good and having done it together.';
+  String get planning_dateIdea_morning_run_about => 'Corran o troten al mismo ritmo suave antes de que empiece el día. Terminan sintiéndose bien y habiéndolo hecho juntos.';
 
   @override
-  String get planning_dateIdea_morning_run_activity1 => 'Pick a flat, simple route';
+  String get planning_dateIdea_morning_run_activity1 => 'Elijan una ruta plana y sencilla';
 
   @override
-  String get planning_dateIdea_morning_run_activity2 => 'Set a pace you both enjoy';
+  String get planning_dateIdea_morning_run_activity2 => 'Fijen un ritmo que disfruten los dos';
 
   @override
-  String get planning_dateIdea_morning_run_activity3 => 'Walk to cool down';
+  String get planning_dateIdea_morning_run_activity3 => 'Caminen para enfriar';
 
   @override
-  String get planning_dateIdea_morning_run_activity4 => 'Stretch and have breakfast after';
+  String get planning_dateIdea_morning_run_activity4 => 'Estiren y desayunen después';
 
   @override
-  String get planning_dateIdea_yoga_together_title => 'Yoga together';
+  String get planning_dateIdea_yoga_together_title => 'Yoga juntos';
 
   @override
-  String get planning_dateIdea_yoga_together_about => 'Follow a gentle yoga routine side by side. It stretches your body and slows your mind.';
+  String get planning_dateIdea_yoga_together_about => 'Sigan una rutina suave de yoga lado a lado. Estira el cuerpo y calma la mente.';
 
   @override
-  String get planning_dateIdea_yoga_together_activity1 => 'Roll out two mats or towels';
+  String get planning_dateIdea_yoga_together_activity1 => 'Extiendan dos esterillas o toallas';
 
   @override
-  String get planning_dateIdea_yoga_together_activity2 => 'Follow a beginner video';
+  String get planning_dateIdea_yoga_together_activity2 => 'Sigan un video para principiantes';
 
   @override
-  String get planning_dateIdea_yoga_together_activity3 => 'Try a partner pose';
+  String get planning_dateIdea_yoga_together_activity3 => 'Prueben una postura en pareja';
 
   @override
-  String get planning_dateIdea_yoga_together_activity4 => 'Finish with a few quiet minutes';
+  String get planning_dateIdea_yoga_together_activity4 => 'Terminen con unos minutos de silencio';
 
   @override
-  String get planning_dateIdea_mini_golf_title => 'Mini golf';
+  String get planning_dateIdea_mini_golf_title => 'Minigolf';
 
   @override
-  String get planning_dateIdea_mini_golf_about => 'Putt through silly obstacles and keep score. It is cheap, funny and easy for anyone.';
+  String get planning_dateIdea_mini_golf_about => 'Golpeen la bola entre obstáculos graciosos y lleven la cuenta. Es barato, divertido y fácil para cualquiera.';
 
   @override
-  String get planning_dateIdea_mini_golf_activity1 => 'Name your balls';
+  String get planning_dateIdea_mini_golf_activity1 => 'Pónganles nombre a sus bolas';
 
   @override
-  String get planning_dateIdea_mini_golf_activity2 => 'Give each other a handicap';
+  String get planning_dateIdea_mini_golf_activity2 => 'Denle un hándicap al otro';
 
   @override
-  String get planning_dateIdea_mini_golf_activity3 => 'Take a trick shot on the last hole';
+  String get planning_dateIdea_mini_golf_activity3 => 'Hagan un tiro de truco en el último hoyo';
 
   @override
-  String get planning_dateIdea_mini_golf_activity4 => 'Winner picks the dessert';
+  String get planning_dateIdea_mini_golf_activity4 => 'Quien gane elige el postre';
 
   @override
-  String get planning_dateIdea_rock_climbing_title => 'Rock climbing';
+  String get planning_dateIdea_rock_climbing_title => 'Escalada';
 
   @override
-  String get planning_dateIdea_rock_climbing_about => 'Try an indoor climbing wall and cheer each other on. Trusting each other on the rope builds closeness.';
+  String get planning_dateIdea_rock_climbing_about => 'Prueben un muro de escalada interior y anímense el uno al otro. Confiar el uno en el otro en la cuerda crea cercanía.';
 
   @override
-  String get planning_dateIdea_rock_climbing_activity1 => 'Book a beginner session';
+  String get planning_dateIdea_rock_climbing_activity1 => 'Reserven una sesión para principiantes';
 
   @override
-  String get planning_dateIdea_rock_climbing_activity2 => 'Pick a route each';
+  String get planning_dateIdea_rock_climbing_activity2 => 'Elijan una ruta cada uno';
 
   @override
-  String get planning_dateIdea_rock_climbing_activity3 => 'Cheer from the ground';
+  String get planning_dateIdea_rock_climbing_activity3 => 'Animen desde el suelo';
 
   @override
-  String get planning_dateIdea_rock_climbing_activity4 => 'Share a snack when you are done';
+  String get planning_dateIdea_rock_climbing_activity4 => 'Compartan algo para picar al terminar';
 
   @override
-  String get planning_dateIdea_football_kickabout_title => 'Football kickabout';
+  String get planning_dateIdea_football_kickabout_title => 'Partido de fútbol informal';
 
   @override
-  String get planning_dateIdea_football_kickabout_about => 'Kick a ball around an open field or street. Simple play, with room for friendly competition.';
+  String get planning_dateIdea_football_kickabout_about => 'Pateen una pelota en un campo abierto o en la calle. Juego sencillo, con espacio para una competencia amistosa.';
 
   @override
-  String get planning_dateIdea_football_kickabout_activity1 => 'Take penalties against each other';
+  String get planning_dateIdea_football_kickabout_activity1 => 'Tírense penales el uno al otro';
 
   @override
-  String get planning_dateIdea_football_kickabout_activity2 => 'Play two-touch passing';
+  String get planning_dateIdea_football_kickabout_activity2 => 'Jueguen pases a dos toques';
 
   @override
-  String get planning_dateIdea_football_kickabout_activity3 => 'Set up goals with shoes';
+  String get planning_dateIdea_football_kickabout_activity3 => 'Armen las porterías con zapatos';
 
   @override
-  String get planning_dateIdea_football_kickabout_activity4 => 'Shake hands and call it a draw';
+  String get planning_dateIdea_football_kickabout_activity4 => 'Estréchense la mano y déjenlo en empate';
 
   @override
-  String get planning_dateIdea_roller_skating_title => 'Roller skating';
+  String get planning_dateIdea_roller_skating_title => 'Patinaje sobre ruedas';
 
   @override
-  String get planning_dateIdea_roller_skating_about => 'Strap on skates and roll around a rink or smooth path. It feels playful and a little bit nostalgic.';
+  String get planning_dateIdea_roller_skating_about => 'Pónganse los patines y rueden por una pista o un camino liso. Se siente divertido y un poco nostálgico.';
 
   @override
-  String get planning_dateIdea_roller_skating_activity1 => 'Hold hands for the first lap';
+  String get planning_dateIdea_roller_skating_activity1 => 'Tómense de la mano en la primera vuelta';
 
   @override
-  String get planning_dateIdea_roller_skating_activity2 => 'Pick a throwback playlist';
+  String get planning_dateIdea_roller_skating_activity2 => 'Elijan una playlist de otra época';
 
   @override
-  String get planning_dateIdea_roller_skating_activity3 => 'Try a spin';
+  String get planning_dateIdea_roller_skating_activity3 => 'Prueben un giro';
 
   @override
-  String get planning_dateIdea_roller_skating_activity4 => 'Reward yourselves with a snack';
+  String get planning_dateIdea_roller_skating_activity4 => 'Prémiense con algo para picar';
 
   @override
-  String get planning_dateIdea_couples_workout_title => 'Couples workout';
+  String get planning_dateIdea_couples_workout_title => 'Entrenamiento en pareja';
 
   @override
-  String get planning_dateIdea_couples_workout_about => 'Do a short home workout together and push each other along. Sweating side by side is a quiet kind of teamwork.';
+  String get planning_dateIdea_couples_workout_about => 'Hagan juntos un entrenamiento corto en casa y empújense el uno al otro. Sudar lado a lado es una forma callada de trabajar en equipo.';
 
   @override
-  String get planning_dateIdea_couples_workout_activity1 => 'Pick five simple exercises';
+  String get planning_dateIdea_couples_workout_activity1 => 'Elijan cinco ejercicios sencillos';
 
   @override
-  String get planning_dateIdea_couples_workout_activity2 => 'Count reps for each other';
+  String get planning_dateIdea_couples_workout_activity2 => 'Cuenten las repeticiones del otro';
 
   @override
-  String get planning_dateIdea_couples_workout_activity3 => 'Do a plank challenge';
+  String get planning_dateIdea_couples_workout_activity3 => 'Hagan un reto de plancha';
 
   @override
-  String get planning_dateIdea_couples_workout_activity4 => 'Cool down with water and a stretch';
+  String get planning_dateIdea_couples_workout_activity4 => 'Enfríen con agua y un estiramiento';
 
   @override
-  String get planning_dateIdea_walk_and_talk_title => 'Walk and talk';
+  String get planning_dateIdea_walk_and_talk_title => 'Caminar y conversar';
 
   @override
-  String get planning_dateIdea_walk_and_talk_about => 'Go for a long brisk walk with no destination. Walking makes talking easier, especially about big things.';
+  String get planning_dateIdea_walk_and_talk_about => 'Salgan a dar una caminata larga y enérgica sin destino. Caminar facilita hablar, sobre todo de cosas importantes.';
 
   @override
-  String get planning_dateIdea_walk_and_talk_activity1 => 'Pick a neighbourhood you do not know';
+  String get planning_dateIdea_walk_and_talk_activity1 => 'Elijan un barrio que no conozcan';
 
   @override
-  String get planning_dateIdea_walk_and_talk_activity2 => 'Leave your phones in your pockets';
+  String get planning_dateIdea_walk_and_talk_activity2 => 'Dejen los teléfonos en el bolsillo';
 
   @override
-  String get planning_dateIdea_walk_and_talk_activity3 => 'Ask each other one big question';
+  String get planning_dateIdea_walk_and_talk_activity3 => 'Háganse una pregunta importante';
 
   @override
-  String get planning_dateIdea_walk_and_talk_activity4 => 'End at a snack spot';
+  String get planning_dateIdea_walk_and_talk_activity4 => 'Terminen en un lugar para picar algo';
 
   @override
-  String get planning_dateIdea_video_games_title => 'Video games';
+  String get planning_dateIdea_video_games_title => 'Videojuegos';
 
   @override
-  String get planning_dateIdea_video_games_about => 'Pick a game you can play together, as a team or as rivals. Winning and losing together makes for good stories.';
+  String get planning_dateIdea_video_games_about => 'Elijan un juego para jugar juntos, en equipo o como rivales. Ganar y perder juntos deja buenas historias.';
 
   @override
-  String get planning_dateIdea_video_games_activity1 => 'Choose a co-op game';
+  String get planning_dateIdea_video_games_activity1 => 'Elijan un juego cooperativo';
 
   @override
-  String get planning_dateIdea_video_games_activity2 => 'Have a quick rematch';
+  String get planning_dateIdea_video_games_activity2 => 'Hagan una revancha rápida';
 
   @override
-  String get planning_dateIdea_video_games_activity3 => 'Let the loser pick the snacks';
+  String get planning_dateIdea_video_games_activity3 => 'Que quien pierda elija qué picar';
 
   @override
-  String get planning_dateIdea_video_games_activity4 => 'Teach each other a new game';
+  String get planning_dateIdea_video_games_activity4 => 'Enséñense un juego nuevo';
 
   @override
-  String get planning_dateIdea_puzzle_games_title => 'Puzzle games';
+  String get planning_dateIdea_puzzle_games_title => 'Juegos de ingenio';
 
   @override
-  String get planning_dateIdea_puzzle_games_about => 'Work on riddles, brain teasers or logic puzzles side by side. Solving problems together feels good.';
+  String get planning_dateIdea_puzzle_games_about => 'Resuelvan acertijos, rompecabezas mentales o problemas de lógica lado a lado. Resolver problemas juntos se siente bien.';
 
   @override
-  String get planning_dateIdea_puzzle_games_activity1 => 'Pick a puzzle book or app';
+  String get planning_dateIdea_puzzle_games_activity1 => 'Elijan un libro o una app de acertijos';
 
   @override
-  String get planning_dateIdea_puzzle_games_activity2 => 'Race to solve one each';
+  String get planning_dateIdea_puzzle_games_activity2 => 'Compitan por resolver uno cada uno';
 
   @override
-  String get planning_dateIdea_puzzle_games_activity3 => 'Make up riddles for each other';
+  String get planning_dateIdea_puzzle_games_activity3 => 'Inventen acertijos el uno para el otro';
 
   @override
-  String get planning_dateIdea_puzzle_games_activity4 => 'Celebrate every hard one you crack';
+  String get planning_dateIdea_puzzle_games_activity4 => 'Celebren cada difícil que resuelvan';
 
   @override
-  String get planning_dateIdea_game_night_title => 'Game night';
+  String get planning_dateIdea_game_night_title => 'Noche de juegos';
 
   @override
-  String get planning_dateIdea_game_night_about => 'Clear the table and play your favourite games. It is easy, cheap and always gets you laughing.';
+  String get planning_dateIdea_game_night_about => 'Despejen la mesa y jueguen sus juegos favoritos. Es fácil, barato y siempre los hace reír.';
 
   @override
-  String get planning_dateIdea_game_night_activity1 => 'Pick three games to rotate';
+  String get planning_dateIdea_game_night_activity1 => 'Elijan tres juegos para ir alternando';
 
   @override
-  String get planning_dateIdea_game_night_activity2 => 'Keep a running score';
+  String get planning_dateIdea_game_night_activity2 => 'Lleven un marcador acumulado';
 
   @override
-  String get planning_dateIdea_game_night_activity3 => 'Set a silly prize';
+  String get planning_dateIdea_game_night_activity3 => 'Pongan un premio tonto';
 
   @override
-  String get planning_dateIdea_game_night_activity4 => 'Make snacks to share';
+  String get planning_dateIdea_game_night_activity4 => 'Preparen algo para picar y compartir';
 
   @override
-  String get planning_dateIdea_card_tournament_title => 'Card tournament';
+  String get planning_dateIdea_card_tournament_title => 'Torneo de cartas';
 
   @override
-  String get planning_dateIdea_card_tournament_about => 'Play a few card games and keep a scoreboard across them. Small stakes make it exciting.';
+  String get planning_dateIdea_card_tournament_about => 'Jueguen varios juegos de cartas y lleven un marcador entre todos. Apostar poco lo hace emocionante.';
 
   @override
-  String get planning_dateIdea_card_tournament_activity1 => 'Play three different card games';
+  String get planning_dateIdea_card_tournament_activity1 => 'Jueguen tres juegos de cartas distintos';
 
   @override
-  String get planning_dateIdea_card_tournament_activity2 => 'Keep a scoreboard on paper';
+  String get planning_dateIdea_card_tournament_activity2 => 'Lleven un marcador en papel';
 
   @override
-  String get planning_dateIdea_card_tournament_activity3 => 'Set a prize for the winner';
+  String get planning_dateIdea_card_tournament_activity3 => 'Pongan un premio para quien gane';
 
   @override
-  String get planning_dateIdea_card_tournament_activity4 => 'Teach each other a game';
+  String get planning_dateIdea_card_tournament_activity4 => 'Enséñense un juego';
 
   @override
-  String get planning_dateIdea_trivia_night_title => 'Trivia night';
+  String get planning_dateIdea_trivia_night_title => 'Noche de preguntas y respuestas';
 
   @override
-  String get planning_dateIdea_trivia_night_about => 'Quiz each other on topics you know and topics you do not. You learn what the other one knows.';
+  String get planning_dateIdea_trivia_night_about => 'Hagan preguntas sobre temas que conocen y otros que no. Descubren lo que sabe el otro.';
 
   @override
-  String get planning_dateIdea_trivia_night_activity1 => 'Write ten questions each';
+  String get planning_dateIdea_trivia_night_activity1 => 'Escriban diez preguntas cada uno';
 
   @override
-  String get planning_dateIdea_trivia_night_activity2 => 'Make a category for each other';
+  String get planning_dateIdea_trivia_night_activity2 => 'Inventen una categoría para el otro';
 
   @override
-  String get planning_dateIdea_trivia_night_activity3 => 'Keep score';
+  String get planning_dateIdea_trivia_night_activity3 => 'Lleven la puntuación';
 
   @override
-  String get planning_dateIdea_trivia_night_activity4 => 'Loser does the dishes';
+  String get planning_dateIdea_trivia_night_activity4 => 'Quien pierda lava los platos';
 
   @override
-  String get planning_dateIdea_scavenger_hunt_title => 'Scavenger hunt';
+  String get planning_dateIdea_scavenger_hunt_title => 'Búsqueda del tesoro';
 
   @override
-  String get planning_dateIdea_scavenger_hunt_about => 'Hide clues for each other around the house or neighbourhood. The chase is half the fun.';
+  String get planning_dateIdea_scavenger_hunt_about => 'Escondan pistas el uno para el otro por la casa o el barrio. La búsqueda es la mitad de la diversión.';
 
   @override
-  String get planning_dateIdea_scavenger_hunt_activity1 => 'Write five clues each';
+  String get planning_dateIdea_scavenger_hunt_activity1 => 'Escriban cinco pistas cada uno';
 
   @override
-  String get planning_dateIdea_scavenger_hunt_activity2 => 'Hide a small prize at the end';
+  String get planning_dateIdea_scavenger_hunt_activity2 => 'Escondan un premio pequeño al final';
 
   @override
-  String get planning_dateIdea_scavenger_hunt_activity3 => 'Time each other';
+  String get planning_dateIdea_scavenger_hunt_activity3 => 'Cronométrense';
 
   @override
-  String get planning_dateIdea_scavenger_hunt_activity4 => 'Swap and go again';
+  String get planning_dateIdea_scavenger_hunt_activity4 => 'Cambien de papel y vuelvan a jugar';
 
   @override
-  String get planning_dateIdea_escape_room_title => 'Escape room';
+  String get planning_dateIdea_escape_room_title => 'Sala de escape';
 
   @override
-  String get planning_dateIdea_escape_room_about => 'Work together to crack puzzles before the clock runs out. It shows how well you think as a pair.';
+  String get planning_dateIdea_escape_room_about => 'Trabajen juntos para resolver acertijos antes de que se acabe el tiempo. Muestra qué tan bien piensan como pareja.';
 
   @override
-  String get planning_dateIdea_escape_room_activity1 => 'Book a room that suits beginners';
+  String get planning_dateIdea_escape_room_activity1 => 'Reserven una sala apta para principiantes';
 
   @override
-  String get planning_dateIdea_escape_room_activity2 => 'Split up the puzzles';
+  String get planning_dateIdea_escape_room_activity2 => 'Repártanse los acertijos';
 
   @override
-  String get planning_dateIdea_escape_room_activity3 => 'Share your ideas out loud';
+  String get planning_dateIdea_escape_room_activity3 => 'Digan sus ideas en voz alta';
 
   @override
-  String get planning_dateIdea_escape_room_activity4 => 'Talk about it afterwards';
+  String get planning_dateIdea_escape_room_activity4 => 'Hablen de ello después';
 
   @override
-  String get planning_dateIdea_arcade_visit_title => 'Arcade visit';
+  String get planning_dateIdea_arcade_visit_title => 'Visita a los recreativos';
 
   @override
-  String get planning_dateIdea_arcade_visit_about => 'Spend an afternoon on classic arcade games and prizes. Pure play with nothing to prove.';
+  String get planning_dateIdea_arcade_visit_about => 'Pasen una tarde entre juegos clásicos de arcade y premios. Puro juego, sin nada que demostrar.';
 
   @override
-  String get planning_dateIdea_arcade_visit_activity1 => 'Set a token budget each';
+  String get planning_dateIdea_arcade_visit_activity1 => 'Fijen un presupuesto de fichas cada uno';
 
   @override
-  String get planning_dateIdea_arcade_visit_activity2 => 'Race at a game';
+  String get planning_dateIdea_arcade_visit_activity2 => 'Compitan en un juego';
 
   @override
-  String get planning_dateIdea_arcade_visit_activity3 => 'Try to win a silly prize';
+  String get planning_dateIdea_arcade_visit_activity3 => 'Intenten ganar un premio tonto';
 
   @override
-  String get planning_dateIdea_arcade_visit_activity4 => 'Share one big snack';
+  String get planning_dateIdea_arcade_visit_activity4 => 'Compartan un solo snack grande';
 
   @override
-  String get planning_dateIdea_charades_title => 'Charades';
+  String get planning_dateIdea_charades_title => 'Mímica';
 
   @override
-  String get planning_dateIdea_charades_about => 'Act out words with no sound and guess each other\'s. You will be laughing within minutes.';
+  String get planning_dateIdea_charades_about => 'Representen palabras sin hablar y adivinen las del otro. En minutos estarán riéndose.';
 
   @override
-  String get planning_dateIdea_charades_activity1 => 'Write words on small papers';
+  String get planning_dateIdea_charades_activity1 => 'Escriban palabras en papelitos';
 
   @override
-  String get planning_dateIdea_charades_activity2 => 'Set a one minute timer';
+  String get planning_dateIdea_charades_activity2 => 'Pongan un cronómetro de un minuto';
 
   @override
-  String get planning_dateIdea_charades_activity3 => 'Act out a film or a song';
+  String get planning_dateIdea_charades_activity3 => 'Representen una película o una canción';
 
   @override
-  String get planning_dateIdea_charades_activity4 => 'Try to make each other laugh';
+  String get planning_dateIdea_charades_activity4 => 'Intenten hacerse reír';
 
   @override
-  String get planning_dateIdea_ludo_night_title => 'Ludo night';
+  String get planning_dateIdea_ludo_night_title => 'Noche de parchís';
 
   @override
-  String get planning_dateIdea_ludo_night_about => 'Play a classic board game you both know from childhood. Friendly cheating is encouraged.';
+  String get planning_dateIdea_ludo_night_about => 'Jueguen un juego de mesa clásico que ambos conocen desde la infancia. Se anima la trampa amistosa.';
 
   @override
-  String get planning_dateIdea_ludo_night_activity1 => 'Roll for who starts';
+  String get planning_dateIdea_ludo_night_activity1 => 'Tiren el dado para ver quién empieza';
 
   @override
-  String get planning_dateIdea_ludo_night_activity2 => 'Set a small prize';
+  String get planning_dateIdea_ludo_night_activity2 => 'Pongan un premio pequeño';
 
   @override
-  String get planning_dateIdea_ludo_night_activity3 => 'Play a second round';
+  String get planning_dateIdea_ludo_night_activity3 => 'Jueguen una segunda ronda';
 
   @override
-  String get planning_dateIdea_ludo_night_activity4 => 'Tell childhood game stories';
+  String get planning_dateIdea_ludo_night_activity4 => 'Cuéntense historias de juegos de la infancia';
 
   @override
-  String get planning_dateIdea_draw_and_guess_title => 'Draw and guess';
+  String get planning_dateIdea_draw_and_guess_title => 'Dibujar y adivinar';
 
   @override
-  String get planning_dateIdea_draw_and_guess_about => 'Take turns drawing and guessing what it is. Bad drawings are what make it good.';
+  String get planning_dateIdea_draw_and_guess_about => 'Túrnense para dibujar y adivinar qué es. Los dibujos malos son lo que lo hace bueno.';
 
   @override
-  String get planning_dateIdea_draw_and_guess_activity1 => 'Write ideas on small papers';
+  String get planning_dateIdea_draw_and_guess_activity1 => 'Escriban ideas en papelitos';
 
   @override
-  String get planning_dateIdea_draw_and_guess_activity2 => 'Draw for thirty seconds';
+  String get planning_dateIdea_draw_and_guess_activity2 => 'Dibujen durante treinta segundos';
 
   @override
-  String get planning_dateIdea_draw_and_guess_activity3 => 'Try with your weaker hand';
+  String get planning_dateIdea_draw_and_guess_activity3 => 'Prueben con la mano menos hábil';
 
   @override
-  String get planning_dateIdea_draw_and_guess_activity4 => 'Keep the best drawings';
+  String get planning_dateIdea_draw_and_guess_activity4 => 'Guarden los mejores dibujos';
 
   @override
-  String get planning_dateIdea_jigsaw_puzzle_title => 'Jigsaw puzzle';
+  String get planning_dateIdea_jigsaw_puzzle_title => 'Rompecabezas';
 
   @override
-  String get planning_dateIdea_jigsaw_puzzle_about => 'Spend an evening on a big jigsaw. You work on one thing together, and it ends with something to see.';
+  String get planning_dateIdea_jigsaw_puzzle_about => 'Pasen una tarde con un rompecabezas grande. Trabajan juntos en una sola cosa y termina en algo que se puede ver.';
 
   @override
-  String get planning_dateIdea_jigsaw_puzzle_activity1 => 'Sort the edge pieces first';
+  String get planning_dateIdea_jigsaw_puzzle_activity1 => 'Ordenen primero las piezas del borde';
 
   @override
-  String get planning_dateIdea_jigsaw_puzzle_activity2 => 'Share a pot of tea';
+  String get planning_dateIdea_jigsaw_puzzle_activity2 => 'Compartan una tetera';
 
   @override
-  String get planning_dateIdea_jigsaw_puzzle_activity3 => 'Put on some music';
+  String get planning_dateIdea_jigsaw_puzzle_activity3 => 'Pongan algo de música';
 
   @override
-  String get planning_dateIdea_jigsaw_puzzle_activity4 => 'Frame it if you love it';
+  String get planning_dateIdea_jigsaw_puzzle_activity4 => 'Enmárquenlo si les encanta';
 
   @override
-  String get planning_dateIdea_word_games_title => 'Word games';
+  String get planning_dateIdea_word_games_title => 'Juegos de palabras';
 
   @override
-  String get planning_dateIdea_word_games_about => 'Play Scrabble, word chains or any word game. It is quiet and clever, and a good excuse to talk.';
+  String get planning_dateIdea_word_games_about => 'Jueguen Scrabble, cadenas de palabras o cualquier juego de palabras. Es tranquilo e ingenioso, y una buena excusa para conversar.';
 
   @override
-  String get planning_dateIdea_word_games_activity1 => 'Play a round of Scrabble';
+  String get planning_dateIdea_word_games_activity1 => 'Jueguen una partida de Scrabble';
 
   @override
-  String get planning_dateIdea_word_games_activity2 => 'Try word chains in the car';
+  String get planning_dateIdea_word_games_activity2 => 'Prueben cadenas de palabras en el coche';
 
   @override
-  String get planning_dateIdea_word_games_activity3 => 'Invent a new word and its meaning';
+  String get planning_dateIdea_word_games_activity3 => 'Inventen una palabra nueva y su significado';
 
   @override
-  String get planning_dateIdea_word_games_activity4 => 'Pick a theme for each round';
+  String get planning_dateIdea_word_games_activity4 => 'Elijan un tema para cada ronda';
 
   @override
-  String get planning_dateIdea_oware_or_draughts_title => 'Oware or draughts';
+  String get planning_dateIdea_oware_or_draughts_title => 'Oware o damas';
 
   @override
-  String get planning_dateIdea_oware_or_draughts_about => 'Play a classic strategy game across a board. Thinking in silence next to each other is a nice kind of closeness.';
+  String get planning_dateIdea_oware_or_draughts_about => 'Jueguen un juego de estrategia clásico sobre un tablero. Pensar en silencio uno al lado del otro es una forma bonita de cercanía.';
 
   @override
-  String get planning_dateIdea_oware_or_draughts_activity1 => 'Set up the board with snacks';
+  String get planning_dateIdea_oware_or_draughts_activity1 => 'Preparen el tablero con algo para picar';
 
   @override
-  String get planning_dateIdea_oware_or_draughts_activity2 => 'Play best of three';
+  String get planning_dateIdea_oware_or_draughts_activity2 => 'Jueguen al mejor de tres';
 
   @override
-  String get planning_dateIdea_oware_or_draughts_activity3 => 'Let each other take back one move';
+  String get planning_dateIdea_oware_or_draughts_activity3 => 'Permítanse deshacer una jugada cada uno';
 
   @override
-  String get planning_dateIdea_oware_or_draughts_activity4 => 'Teach the rules to a friend later';
+  String get planning_dateIdea_oware_or_draughts_activity4 => 'Enséñenle las reglas a un amigo más adelante';
 
   @override
-  String get planning_dateIdea_movie_night_at_home_title => 'Movie night at home';
+  String get planning_dateIdea_movie_night_at_home_title => 'Noche de cine en casa';
 
   @override
-  String get planning_dateIdea_movie_night_at_home_about => 'Pick a film, dim the lights and settle in. It is easy and comfortable, and always a good evening.';
+  String get planning_dateIdea_movie_night_at_home_about => 'Elijan una película, bajen las luces y acomódense. Es fácil y cómodo, y siempre es una buena noche.';
 
   @override
-  String get planning_dateIdea_movie_night_at_home_activity1 => 'Take turns choosing the film';
+  String get planning_dateIdea_movie_night_at_home_activity1 => 'Túrnense para elegir la película';
 
   @override
-  String get planning_dateIdea_movie_night_at_home_activity2 => 'Make popcorn or other snacks';
+  String get planning_dateIdea_movie_night_at_home_activity2 => 'Hagan palomitas u otros snacks';
 
   @override
-  String get planning_dateIdea_movie_night_at_home_activity3 => 'Set up pillows and blankets';
+  String get planning_dateIdea_movie_night_at_home_activity3 => 'Preparen almohadas y mantas';
 
   @override
-  String get planning_dateIdea_movie_night_at_home_activity4 => 'Talk about the ending';
+  String get planning_dateIdea_movie_night_at_home_activity4 => 'Hablen del final';
 
   @override
-  String get planning_dateIdea_blanket_fort_title => 'Blanket fort';
+  String get planning_dateIdea_blanket_fort_title => 'Fuerte de mantas';
 
   @override
-  String get planning_dateIdea_blanket_fort_about => 'Build a fort from blankets and cushions and hide in it. You get to be kids again.';
+  String get planning_dateIdea_blanket_fort_about => 'Construyan un fuerte con mantas y cojines y escóndanse dentro. Vuelven a ser niños.';
 
   @override
-  String get planning_dateIdea_blanket_fort_activity1 => 'Use chairs and sheets for the frame';
+  String get planning_dateIdea_blanket_fort_activity1 => 'Usen sillas y sábanas para la estructura';
 
   @override
-  String get planning_dateIdea_blanket_fort_activity2 => 'Add fairy lights if you have them';
+  String get planning_dateIdea_blanket_fort_activity2 => 'Añadan luces de hadas si tienen';
 
   @override
-  String get planning_dateIdea_blanket_fort_activity3 => 'Bring in snacks and pillows';
+  String get planning_dateIdea_blanket_fort_activity3 => 'Metan snacks y almohadas';
 
   @override
-  String get planning_dateIdea_blanket_fort_activity4 => 'Read or watch something inside';
+  String get planning_dateIdea_blanket_fort_activity4 => 'Lean o vean algo dentro';
 
   @override
-  String get planning_dateIdea_breakfast_in_bed_title => 'Breakfast in bed';
+  String get planning_dateIdea_breakfast_in_bed_title => 'Desayuno en la cama';
 
   @override
-  String get planning_dateIdea_breakfast_in_bed_about => 'Make breakfast and bring it to the bed. A slow start makes the whole day feel kinder.';
+  String get planning_dateIdea_breakfast_in_bed_about => 'Preparen el desayuno y llévenlo a la cama. Empezar despacio hace que todo el día se sienta más amable.';
 
   @override
-  String get planning_dateIdea_breakfast_in_bed_activity1 => 'Cook something simple but special';
+  String get planning_dateIdea_breakfast_in_bed_activity1 => 'Cocinen algo sencillo pero especial';
 
   @override
-  String get planning_dateIdea_breakfast_in_bed_activity2 => 'Add flowers or a note';
+  String get planning_dateIdea_breakfast_in_bed_activity2 => 'Añadan flores o una nota';
 
   @override
-  String get planning_dateIdea_breakfast_in_bed_activity3 => 'Eat slowly and talk';
+  String get planning_dateIdea_breakfast_in_bed_activity3 => 'Coman despacio y conversen';
 
   @override
-  String get planning_dateIdea_breakfast_in_bed_activity4 => 'Skip your phones until you are done';
+  String get planning_dateIdea_breakfast_in_bed_activity4 => 'No miren los teléfonos hasta terminar';
 
   @override
-  String get planning_dateIdea_candlelit_dinner_at_home_title => 'Candlelit dinner at home';
+  String get planning_dateIdea_candlelit_dinner_at_home_title => 'Cena a la luz de las velas en casa';
 
   @override
-  String get planning_dateIdea_candlelit_dinner_at_home_about => 'Set the table properly, light candles and cook a good meal. Making an effort at home feels special.';
+  String get planning_dateIdea_candlelit_dinner_at_home_about => 'Pongan la mesa como se debe, enciendan velas y cocinen una buena comida. Esforzarse en casa se siente especial.';
 
   @override
-  String get planning_dateIdea_candlelit_dinner_at_home_activity1 => 'Plan a menu for two';
+  String get planning_dateIdea_candlelit_dinner_at_home_activity1 => 'Planeen un menú para dos';
 
   @override
-  String get planning_dateIdea_candlelit_dinner_at_home_activity2 => 'Set the table with care';
+  String get planning_dateIdea_candlelit_dinner_at_home_activity2 => 'Pongan la mesa con cuidado';
 
   @override
-  String get planning_dateIdea_candlelit_dinner_at_home_activity3 => 'Play soft music';
+  String get planning_dateIdea_candlelit_dinner_at_home_activity3 => 'Pongan música suave';
 
   @override
-  String get planning_dateIdea_candlelit_dinner_at_home_activity4 => 'Share one thing you are grateful for';
+  String get planning_dateIdea_candlelit_dinner_at_home_activity4 => 'Compartan algo por lo que estén agradecidos';
 
   @override
-  String get planning_dateIdea_photo_album_night_title => 'Photo album night';
+  String get planning_dateIdea_photo_album_night_title => 'Noche de álbum de fotos';
 
   @override
-  String get planning_dateIdea_photo_album_night_about => 'Look through old photos and remember good times. Seeing how far you have come feels warm.';
+  String get planning_dateIdea_photo_album_night_about => 'Miren fotos antiguas y recuerden buenos momentos. Ver cuánto han avanzado se siente cálido.';
 
   @override
-  String get planning_dateIdea_photo_album_night_activity1 => 'Pick your favourite photo each';
+  String get planning_dateIdea_photo_album_night_activity1 => 'Elijan su foto favorita cada uno';
 
   @override
-  String get planning_dateIdea_photo_album_night_activity2 => 'Tell the story behind each one';
+  String get planning_dateIdea_photo_album_night_activity2 => 'Cuenten la historia detrás de cada una';
 
   @override
-  String get planning_dateIdea_photo_album_night_activity3 => 'Choose a few to print';
+  String get planning_dateIdea_photo_album_night_activity3 => 'Elijan algunas para imprimir';
 
   @override
-  String get planning_dateIdea_photo_album_night_activity4 => 'Add a new photo of tonight';
+  String get planning_dateIdea_photo_album_night_activity4 => 'Añadan una foto nueva de esta noche';
 
   @override
-  String get planning_dateIdea_indoor_picnic_title => 'Indoor picnic';
+  String get planning_dateIdea_indoor_picnic_title => 'Picnic en casa';
 
   @override
-  String get planning_dateIdea_indoor_picnic_about => 'Spread a cloth on the floor and eat like you are outside. Rain cannot cancel this one.';
+  String get planning_dateIdea_indoor_picnic_about => 'Extiendan un mantel en el suelo y coman como si estuvieran afuera. La lluvia no puede cancelar este.';
 
   @override
-  String get planning_dateIdea_indoor_picnic_activity1 => 'Lay out a cloth or a blanket';
+  String get planning_dateIdea_indoor_picnic_activity1 => 'Extiendan un mantel o una manta';
 
   @override
-  String get planning_dateIdea_indoor_picnic_activity2 => 'Make finger food';
+  String get planning_dateIdea_indoor_picnic_activity2 => 'Preparen comida para comer con las manos';
 
   @override
-  String get planning_dateIdea_indoor_picnic_activity3 => 'Play some music';
+  String get planning_dateIdea_indoor_picnic_activity3 => 'Pongan algo de música';
 
   @override
-  String get planning_dateIdea_indoor_picnic_activity4 => 'Pretend you are on holiday';
+  String get planning_dateIdea_indoor_picnic_activity4 => 'Imaginen que están de vacaciones';
 
   @override
-  String get planning_dateIdea_karaoke_at_home_title => 'Karaoke at home';
+  String get planning_dateIdea_karaoke_at_home_title => 'Karaoke en casa';
 
   @override
-  String get planning_dateIdea_karaoke_at_home_about => 'Sing your favourite songs as badly or as well as you like. It is a great way to be silly together.';
+  String get planning_dateIdea_karaoke_at_home_about => 'Canten sus canciones favoritas tan mal o tan bien como quieran. Es una gran forma de hacer tonterías juntos.';
 
   @override
-  String get planning_dateIdea_karaoke_at_home_activity1 => 'Find lyrics videos online';
+  String get planning_dateIdea_karaoke_at_home_activity1 => 'Busquen videos con letras en internet';
 
   @override
-  String get planning_dateIdea_karaoke_at_home_activity2 => 'Make a playlist of duets';
+  String get planning_dateIdea_karaoke_at_home_activity2 => 'Armen una playlist de duetos';
 
   @override
-  String get planning_dateIdea_karaoke_at_home_activity3 => 'Pick a song for each other';
+  String get planning_dateIdea_karaoke_at_home_activity3 => 'Elijan una canción el uno para el otro';
 
   @override
-  String get planning_dateIdea_karaoke_at_home_activity4 => 'Give each other a score';
+  String get planning_dateIdea_karaoke_at_home_activity4 => 'Pónganse una nota';
 
   @override
-  String get planning_dateIdea_bake_together_title => 'Bake together';
+  String get planning_dateIdea_bake_together_title => 'Hornear juntos';
 
   @override
-  String get planning_dateIdea_bake_together_about => 'Bake a cake, bread or biscuits from scratch. The kitchen smells wonderful and you get something to share.';
+  String get planning_dateIdea_bake_together_about => 'Horneen un pastel, pan o galletas desde cero. La cocina huele de maravilla y tienen algo para compartir.';
 
   @override
-  String get planning_dateIdea_bake_together_activity1 => 'Pick a recipe you have not tried';
+  String get planning_dateIdea_bake_together_activity1 => 'Elijan una receta que no hayan probado';
 
   @override
-  String get planning_dateIdea_bake_together_activity2 => 'Divide up the steps';
+  String get planning_dateIdea_bake_together_activity2 => 'Repártanse los pasos';
 
   @override
-  String get planning_dateIdea_bake_together_activity3 => 'Decorate it together';
+  String get planning_dateIdea_bake_together_activity3 => 'Decórenlo juntos';
 
   @override
-  String get planning_dateIdea_bake_together_activity4 => 'Share a slice with a neighbour';
+  String get planning_dateIdea_bake_together_activity4 => 'Compartan una porción con un vecino';
 
   @override
-  String get planning_dateIdea_read_together_title => 'Read together';
+  String get planning_dateIdea_read_together_title => 'Leer juntos';
 
   @override
-  String get planning_dateIdea_read_together_about => 'Sit side by side and read, or read aloud to each other. It is a calm way to be close.';
+  String get planning_dateIdea_read_together_about => 'Siéntense lado a lado y lean, o léanse en voz alta. Es una forma tranquila de estar cerca.';
 
   @override
-  String get planning_dateIdea_read_together_activity1 => 'Pick one book to read aloud';
+  String get planning_dateIdea_read_together_activity1 => 'Elijan un libro para leer en voz alta';
 
   @override
-  String get planning_dateIdea_read_together_activity2 => 'Swap pages';
+  String get planning_dateIdea_read_together_activity2 => 'Intercambien páginas';
 
   @override
-  String get planning_dateIdea_read_together_activity3 => 'Share a favourite line';
+  String get planning_dateIdea_read_together_activity3 => 'Compartan una frase favorita';
 
   @override
-  String get planning_dateIdea_read_together_activity4 => 'Make tea or a warm drink';
+  String get planning_dateIdea_read_together_activity4 => 'Preparen té o una bebida caliente';
 
   @override
-  String get planning_dateIdea_series_marathon_title => 'Series marathon';
+  String get planning_dateIdea_series_marathon_title => 'Maratón de series';
 
   @override
-  String get planning_dateIdea_series_marathon_about => 'Pick a show and watch several episodes in a row. Having something you both follow gives you something to talk about.';
+  String get planning_dateIdea_series_marathon_about => 'Elijan una serie y vean varios episodios seguidos. Seguir algo juntos les da de qué hablar.';
 
   @override
-  String get planning_dateIdea_series_marathon_activity1 => 'Choose a new series together';
+  String get planning_dateIdea_series_marathon_activity1 => 'Elijan una serie nueva juntos';
 
   @override
-  String get planning_dateIdea_series_marathon_activity2 => 'Prep snacks in advance';
+  String get planning_dateIdea_series_marathon_activity2 => 'Preparen snacks con antelación';
 
   @override
-  String get planning_dateIdea_series_marathon_activity3 => 'Pause to guess what happens';
+  String get planning_dateIdea_series_marathon_activity3 => 'Pausen para adivinar qué pasa';
 
   @override
-  String get planning_dateIdea_series_marathon_activity4 => 'Plan the next evening to continue';
+  String get planning_dateIdea_series_marathon_activity4 => 'Planeen la próxima noche para continuar';
 
   @override
-  String get planning_dateIdea_music_swap_night_title => 'Music swap night';
+  String get planning_dateIdea_music_swap_night_title => 'Noche de intercambio de música';
 
   @override
-  String get planning_dateIdea_music_swap_night_about => 'Take turns playing songs that matter to you and say why. You learn a lot about each other through music.';
+  String get planning_dateIdea_music_swap_night_about => 'Túrnense para poner canciones que les importan y digan por qué. Se aprende mucho el uno del otro a través de la música.';
 
   @override
-  String get planning_dateIdea_music_swap_night_activity1 => 'Choose five songs each';
+  String get planning_dateIdea_music_swap_night_activity1 => 'Elijan cinco canciones cada uno';
 
   @override
-  String get planning_dateIdea_music_swap_night_activity2 => 'Explain what each one means to you';
+  String get planning_dateIdea_music_swap_night_activity2 => 'Expliquen qué significa cada una para ustedes';
 
   @override
-  String get planning_dateIdea_music_swap_night_activity3 => 'Make a shared playlist';
+  String get planning_dateIdea_music_swap_night_activity3 => 'Armen una playlist compartida';
 
   @override
-  String get planning_dateIdea_music_swap_night_activity4 => 'Dance to the best one';
+  String get planning_dateIdea_music_swap_night_activity4 => 'Bailen la mejor';
 
   @override
-  String get planning_dateIdea_dream_home_planning_title => 'Dream home planning';
+  String get planning_dateIdea_dream_home_planning_title => 'Planear la casa soñada';
 
   @override
-  String get planning_dateIdea_dream_home_planning_about => 'Describe the home you would love to share one day and sketch it. It is a gentle way to talk about the future.';
+  String get planning_dateIdea_dream_home_planning_about => 'Describan la casa que les gustaría compartir algún día y dibújenla. Es una forma suave de hablar del futuro.';
 
   @override
-  String get planning_dateIdea_dream_home_planning_activity1 => 'Draw a rough floor plan';
+  String get planning_dateIdea_dream_home_planning_activity1 => 'Dibujen un plano aproximado';
 
   @override
-  String get planning_dateIdea_dream_home_planning_activity2 => 'Pick colours and furniture';
+  String get planning_dateIdea_dream_home_planning_activity2 => 'Elijan colores y muebles';
 
   @override
-  String get planning_dateIdea_dream_home_planning_activity3 => 'Decide where the garden goes';
+  String get planning_dateIdea_dream_home_planning_activity3 => 'Decidan dónde va el jardín';
 
   @override
-  String get planning_dateIdea_dream_home_planning_activity4 => 'Save a list of your top ideas';
+  String get planning_dateIdea_dream_home_planning_activity4 => 'Guarden una lista con sus mejores ideas';
 
   @override
-  String get planning_dateIdea_slow_morning_in_title => 'Slow morning in';
+  String get planning_dateIdea_slow_morning_in_title => 'Mañana tranquila en casa';
 
   @override
-  String get planning_dateIdea_slow_morning_in_about => 'Stay in, sleep a little later and do nothing in particular. Rest together is a gift in a busy week.';
+  String get planning_dateIdea_slow_morning_in_about => 'Quédense en casa, duerman un poco más y no hagan nada en particular. Descansar juntos es un regalo en una semana ajetreada.';
 
   @override
-  String get planning_dateIdea_slow_morning_in_activity1 => 'Make a long breakfast';
+  String get planning_dateIdea_slow_morning_in_activity1 => 'Preparen un desayuno largo';
 
   @override
-  String get planning_dateIdea_slow_morning_in_activity2 => 'Read or listen to music';
+  String get planning_dateIdea_slow_morning_in_activity2 => 'Lean o escuchen música';
 
   @override
-  String get planning_dateIdea_slow_morning_in_activity3 => 'Stay in your pyjamas';
+  String get planning_dateIdea_slow_morning_in_activity3 => 'Quédense en pijama';
 
   @override
-  String get planning_dateIdea_slow_morning_in_activity4 => 'Go for a short walk if you feel like it';
+  String get planning_dateIdea_slow_morning_in_activity4 => 'Den un paseo corto si les apetece';
 
   @override
-  String get planning_dateIdea_art_class_title => 'Art class';
+  String get planning_dateIdea_art_class_title => 'Clase de arte';
 
   @override
-  String get planning_dateIdea_art_class_about => 'Learn to draw or paint with a teacher guiding you. You see each other try something new.';
+  String get planning_dateIdea_art_class_about => 'Aprendan a dibujar o pintar con un profesor que los guíe. Se ven probar algo nuevo el uno al otro.';
 
   @override
-  String get planning_dateIdea_art_class_activity1 => 'Pick a beginner class';
+  String get planning_dateIdea_art_class_activity1 => 'Elijan una clase para principiantes';
 
   @override
-  String get planning_dateIdea_art_class_activity2 => 'Paint the same thing and compare';
+  String get planning_dateIdea_art_class_activity2 => 'Pinten lo mismo y comparen';
 
   @override
-  String get planning_dateIdea_art_class_activity3 => 'Frame your favourite piece';
+  String get planning_dateIdea_art_class_activity3 => 'Enmarquen su obra favorita';
 
   @override
-  String get planning_dateIdea_art_class_activity4 => 'Hang it at home';
+  String get planning_dateIdea_art_class_activity4 => 'Cuélguenla en casa';
 
   @override
-  String get planning_dateIdea_write_poems_title => 'Write poems';
+  String get planning_dateIdea_write_poems_title => 'Escribir poemas';
 
   @override
-  String get planning_dateIdea_write_poems_about => 'Write a short poem for each other and read it aloud. Even clumsy words from the heart mean a lot.';
+  String get planning_dateIdea_write_poems_about => 'Escriban un poema corto el uno para el otro y léanlo en voz alta. Hasta las palabras torpes que salen del corazón significan mucho.';
 
   @override
-  String get planning_dateIdea_write_poems_activity1 => 'Pick a theme or a memory';
+  String get planning_dateIdea_write_poems_activity1 => 'Elijan un tema o un recuerdo';
 
   @override
-  String get planning_dateIdea_write_poems_activity2 => 'Write for ten minutes';
+  String get planning_dateIdea_write_poems_activity2 => 'Escriban durante diez minutos';
 
   @override
-  String get planning_dateIdea_write_poems_activity3 => 'Read yours out loud';
+  String get planning_dateIdea_write_poems_activity3 => 'Lean el suyo en voz alta';
 
   @override
-  String get planning_dateIdea_write_poems_activity4 => 'Keep them in a shared notebook';
+  String get planning_dateIdea_write_poems_activity4 => 'Guárdenlos en un cuaderno compartido';
 
   @override
-  String get planning_dateIdea_paint_together_title => 'Paint together';
+  String get planning_dateIdea_paint_together_title => 'Pintar juntos';
 
   @override
-  String get planning_dateIdea_paint_together_about => 'Set up paper and paints and make something side by side. There is no right or wrong here.';
+  String get planning_dateIdea_paint_together_about => 'Preparen papel y pinturas y hagan algo lado a lado. Aquí no hay nada bueno ni malo.';
 
   @override
-  String get planning_dateIdea_paint_together_activity1 => 'Paint the same view and compare';
+  String get planning_dateIdea_paint_together_activity1 => 'Pinten la misma vista y comparen';
 
   @override
-  String get planning_dateIdea_paint_together_activity2 => 'Try painting with your eyes closed';
+  String get planning_dateIdea_paint_together_activity2 => 'Prueben a pintar con los ojos cerrados';
 
   @override
-  String get planning_dateIdea_paint_together_activity3 => 'Hang your pieces on the wall';
+  String get planning_dateIdea_paint_together_activity3 => 'Cuelguen sus obras en la pared';
 
   @override
-  String get planning_dateIdea_paint_together_activity4 => 'Add dates to them';
+  String get planning_dateIdea_paint_together_activity4 => 'Pónganles fechas';
 
   @override
-  String get planning_dateIdea_pottery_class_title => 'Pottery class';
+  String get planning_dateIdea_pottery_class_title => 'Clase de cerámica';
 
   @override
-  String get planning_dateIdea_pottery_class_about => 'Get your hands dirty shaping clay on a wheel or by hand. You will end up with something you made together.';
+  String get planning_dateIdea_pottery_class_about => 'Ensucien las manos dando forma a la arcilla en un torno o a mano. Terminarán con algo que hicieron juntos.';
 
   @override
-  String get planning_dateIdea_pottery_class_activity1 => 'Book a beginner class';
+  String get planning_dateIdea_pottery_class_activity1 => 'Reserven una clase para principiantes';
 
   @override
-  String get planning_dateIdea_pottery_class_activity2 => 'Make a mug for each other';
+  String get planning_dateIdea_pottery_class_activity2 => 'Háganse una taza el uno al otro';
 
   @override
-  String get planning_dateIdea_pottery_class_activity3 => 'Laugh at the wobbly ones';
+  String get planning_dateIdea_pottery_class_activity3 => 'Ríanse de las que salgan torcidas';
 
   @override
-  String get planning_dateIdea_pottery_class_activity4 => 'Collect them once fired';
+  String get planning_dateIdea_pottery_class_activity4 => 'Recójanlas una vez cocidas';
 
   @override
-  String get planning_dateIdea_photo_walk_title => 'Photo walk';
+  String get planning_dateIdea_photo_walk_title => 'Paseo fotográfico';
 
   @override
-  String get planning_dateIdea_photo_walk_about => 'Walk around with a camera or phone and take pictures of what catches your eye. You see how the other sees the world.';
+  String get planning_dateIdea_photo_walk_about => 'Caminen con una cámara o el teléfono y fotografíen lo que les llame la atención. Descubren cómo ve el mundo el otro.';
 
   @override
-  String get planning_dateIdea_photo_walk_activity1 => 'Pick a theme like doors or colours';
+  String get planning_dateIdea_photo_walk_activity1 => 'Elijan un tema, como puertas o colores';
 
   @override
-  String get planning_dateIdea_photo_walk_activity2 => 'Take turns choosing subjects';
+  String get planning_dateIdea_photo_walk_activity2 => 'Túrnense para elegir qué fotografiar';
 
   @override
-  String get planning_dateIdea_photo_walk_activity3 => 'Take a portrait of each other';
+  String get planning_dateIdea_photo_walk_activity3 => 'Háganse un retrato el uno al otro';
 
   @override
-  String get planning_dateIdea_photo_walk_activity4 => 'Pick your top three at the end';
+  String get planning_dateIdea_photo_walk_activity4 => 'Elijan sus tres mejores al final';
 
   @override
-  String get planning_dateIdea_write_a_song_title => 'Write a song';
+  String get planning_dateIdea_write_a_song_title => 'Escribir una canción';
 
   @override
-  String get planning_dateIdea_write_a_song_about => 'Write the words, or a tune, for a song that is just yours. It does not need to be good to be special.';
+  String get planning_dateIdea_write_a_song_about => 'Escriban la letra, o una melodía, de una canción que sea solo de ustedes. No tiene que ser buena para ser especial.';
 
   @override
-  String get planning_dateIdea_write_a_song_activity1 => 'Choose a topic that matters to you';
+  String get planning_dateIdea_write_a_song_activity1 => 'Elijan un tema que les importe';
 
   @override
-  String get planning_dateIdea_write_a_song_activity2 => 'Write a chorus together';
+  String get planning_dateIdea_write_a_song_activity2 => 'Escriban un estribillo juntos';
 
   @override
-  String get planning_dateIdea_write_a_song_activity3 => 'Hum a melody';
+  String get planning_dateIdea_write_a_song_activity3 => 'Tarareen una melodía';
 
   @override
-  String get planning_dateIdea_write_a_song_activity4 => 'Record it on your phone';
+  String get planning_dateIdea_write_a_song_activity4 => 'Grábenla con el teléfono';
 
   @override
-  String get planning_dateIdea_scrapbook_title => 'Scrapbook';
+  String get planning_dateIdea_scrapbook_title => 'Álbum de recortes';
 
   @override
-  String get planning_dateIdea_scrapbook_about => 'Cut, stick and write memories into a book. It becomes something you can keep for years.';
+  String get planning_dateIdea_scrapbook_about => 'Recorten, peguen y escriban recuerdos en un libro. Se convierte en algo que pueden guardar por años.';
 
   @override
-  String get planning_dateIdea_scrapbook_activity1 => 'Gather photos and tickets';
+  String get planning_dateIdea_scrapbook_activity1 => 'Reúnan fotos y entradas';
 
   @override
-  String get planning_dateIdea_scrapbook_activity2 => 'Write a line under each';
+  String get planning_dateIdea_scrapbook_activity2 => 'Escriban una línea debajo de cada una';
 
   @override
-  String get planning_dateIdea_scrapbook_activity3 => 'Decorate the pages';
+  String get planning_dateIdea_scrapbook_activity3 => 'Decoren las páginas';
 
   @override
-  String get planning_dateIdea_scrapbook_activity4 => 'Leave the last pages blank for later';
+  String get planning_dateIdea_scrapbook_activity4 => 'Dejen las últimas páginas en blanco para después';
 
   @override
-  String get planning_dateIdea_diy_gift_title => 'DIY gift';
+  String get planning_dateIdea_diy_gift_title => 'Regalo hecho a mano';
 
   @override
-  String get planning_dateIdea_diy_gift_about => 'Make a small gift for someone you both love. Making it together is a gift in itself.';
+  String get planning_dateIdea_diy_gift_about => 'Hagan un regalito para alguien a quien quieran los dos. Hacerlo juntos ya es un regalo en sí.';
 
   @override
-  String get planning_dateIdea_diy_gift_activity1 => 'Pick someone to surprise';
+  String get planning_dateIdea_diy_gift_activity1 => 'Elijan a quién sorprender';
 
   @override
-  String get planning_dateIdea_diy_gift_activity2 => 'Choose something easy to make';
+  String get planning_dateIdea_diy_gift_activity2 => 'Elijan algo fácil de hacer';
 
   @override
-  String get planning_dateIdea_diy_gift_activity3 => 'Write a card together';
+  String get planning_dateIdea_diy_gift_activity3 => 'Escriban una tarjeta juntos';
 
   @override
-  String get planning_dateIdea_diy_gift_activity4 => 'Hide it until the day';
+  String get planning_dateIdea_diy_gift_activity4 => 'Escóndanlo hasta el día';
 
   @override
-  String get planning_dateIdea_learn_an_instrument_title => 'Learn an instrument';
+  String get planning_dateIdea_learn_an_instrument_title => 'Aprender un instrumento';
 
   @override
-  String get planning_dateIdea_learn_an_instrument_about => 'Pick up a guitar, keyboard or drum and learn a simple song together. Learning from scratch is easier when you are not alone.';
+  String get planning_dateIdea_learn_an_instrument_about => 'Tomen una guitarra, un teclado o un tambor y aprendan juntos una canción sencilla. Aprender desde cero es más fácil cuando no estás solo.';
 
   @override
-  String get planning_dateIdea_learn_an_instrument_activity1 => 'Find a beginner tutorial';
+  String get planning_dateIdea_learn_an_instrument_activity1 => 'Busquen un tutorial para principiantes';
 
   @override
-  String get planning_dateIdea_learn_an_instrument_activity2 => 'Learn one simple song';
+  String get planning_dateIdea_learn_an_instrument_activity2 => 'Aprendan una canción sencilla';
 
   @override
-  String get planning_dateIdea_learn_an_instrument_activity3 => 'Take turns playing and singing';
+  String get planning_dateIdea_learn_an_instrument_activity3 => 'Túrnense para tocar y cantar';
 
   @override
-  String get planning_dateIdea_learn_an_instrument_activity4 => 'Play it for a friend later';
+  String get planning_dateIdea_learn_an_instrument_activity4 => 'Tóquenla para un amigo más adelante';
 
   @override
-  String get planning_dateIdea_make_a_short_film_title => 'Make a short film';
+  String get planning_dateIdea_make_a_short_film_title => 'Hacer un cortometraje';
 
   @override
-  String get planning_dateIdea_make_a_short_film_about => 'Film a little story on your phones. Planning and acting it together is a lot of fun.';
+  String get planning_dateIdea_make_a_short_film_about => 'Filmen una historia pequeña con sus teléfonos. Planearla y actuarla juntos es muy divertido.';
 
   @override
-  String get planning_dateIdea_make_a_short_film_activity1 => 'Write a short story with a twist';
+  String get planning_dateIdea_make_a_short_film_activity1 => 'Escriban una historia corta con un giro';
 
   @override
-  String get planning_dateIdea_make_a_short_film_activity2 => 'Assign roles';
+  String get planning_dateIdea_make_a_short_film_activity2 => 'Repartan los papeles';
 
   @override
-  String get planning_dateIdea_make_a_short_film_activity3 => 'Film in a few takes';
+  String get planning_dateIdea_make_a_short_film_activity3 => 'Filmen en unas pocas tomas';
 
   @override
-  String get planning_dateIdea_make_a_short_film_activity4 => 'Watch it with popcorn';
+  String get planning_dateIdea_make_a_short_film_activity4 => 'Véanla con palomitas';
 
   @override
-  String get planning_dateIdea_sketch_each_other_title => 'Sketch each other';
+  String get planning_dateIdea_sketch_each_other_title => 'Dibujarse el uno al otro';
 
   @override
-  String get planning_dateIdea_sketch_each_other_about => 'Draw each other\'s portraits, however they turn out. Looking carefully at someone is a kind of care.';
+  String get planning_dateIdea_sketch_each_other_about => 'Dibujen el retrato del otro, salga como salga. Mirar con atención a alguien es una forma de cuidado.';
 
   @override
-  String get planning_dateIdea_sketch_each_other_activity1 => 'Sit facing each other';
+  String get planning_dateIdea_sketch_each_other_activity1 => 'Siéntense frente a frente';
 
   @override
-  String get planning_dateIdea_sketch_each_other_activity2 => 'Draw for ten minutes';
+  String get planning_dateIdea_sketch_each_other_activity2 => 'Dibujen durante diez minutos';
 
   @override
-  String get planning_dateIdea_sketch_each_other_activity3 => 'Swap and compare';
+  String get planning_dateIdea_sketch_each_other_activity3 => 'Intercambien y comparen';
 
   @override
-  String get planning_dateIdea_sketch_each_other_activity4 => 'Keep the sketches';
+  String get planning_dateIdea_sketch_each_other_activity4 => 'Guarden los bocetos';
 
   @override
-  String get planning_dateIdea_bead_making_title => 'Bead making';
+  String get planning_dateIdea_bead_making_title => 'Hacer abalorios';
 
   @override
-  String get planning_dateIdea_bead_making_about => 'String beads into bracelets or necklaces for each other. Small hands-on work lets you chat without pressure.';
+  String get planning_dateIdea_bead_making_about => 'Ensarten cuentas en pulseras o collares el uno para el otro. Un trabajo manual pequeño permite conversar sin presión.';
 
   @override
-  String get planning_dateIdea_bead_making_activity1 => 'Choose colours for each other';
+  String get planning_dateIdea_bead_making_activity1 => 'Elijan colores el uno para el otro';
 
   @override
-  String get planning_dateIdea_bead_making_activity2 => 'Pick a meaning for each colour';
+  String get planning_dateIdea_bead_making_activity2 => 'Elijan un significado para cada color';
 
   @override
-  String get planning_dateIdea_bead_making_activity3 => 'Swap the finished pieces';
+  String get planning_dateIdea_bead_making_activity3 => 'Intercambien las piezas terminadas';
 
   @override
-  String get planning_dateIdea_bead_making_activity4 => 'Wear them out';
+  String get planning_dateIdea_bead_making_activity4 => 'Úsenlas para salir';
 
   @override
-  String get planning_dateIdea_tie_dye_day_title => 'Tie-dye day';
+  String get planning_dateIdea_tie_dye_day_title => 'Día de teñido tie-dye';
 
   @override
-  String get planning_dateIdea_tie_dye_day_about => 'Dye old cloth or tops in bright patterns. You will be surprised by how each one turns out.';
+  String get planning_dateIdea_tie_dye_day_about => 'Tiñan tela vieja o camisetas con estampados vivos. Les sorprenderá cómo sale cada una.';
 
   @override
-  String get planning_dateIdea_tie_dye_day_activity1 => 'Pick plain cotton items';
+  String get planning_dateIdea_tie_dye_day_activity1 => 'Elijan prendas de algodón lisas';
 
   @override
-  String get planning_dateIdea_tie_dye_day_activity2 => 'Fold and tie in different ways';
+  String get planning_dateIdea_tie_dye_day_activity2 => 'Doblen y aten de formas distintas';
 
   @override
-  String get planning_dateIdea_tie_dye_day_activity3 => 'Open them up together';
+  String get planning_dateIdea_tie_dye_day_activity3 => 'Ábranlas juntos';
 
   @override
-  String get planning_dateIdea_tie_dye_day_activity4 => 'Hang them to dry';
+  String get planning_dateIdea_tie_dye_day_activity4 => 'Cuélguenlas para que se sequen';
 
   @override
-  String get planning_dateIdea_try_a_new_restaurant_title => 'Try a new restaurant';
+  String get planning_dateIdea_try_a_new_restaurant_title => 'Probar un restaurante nuevo';
 
   @override
-  String get planning_dateIdea_try_a_new_restaurant_about => 'Pick somewhere neither of you has been and order something you do not usually eat. It is a small adventure over dinner.';
+  String get planning_dateIdea_try_a_new_restaurant_about => 'Elijan un lugar donde no haya estado ninguno de los dos y pidan algo que no suelen comer. Es una pequeña aventura durante la cena.';
 
   @override
-  String get planning_dateIdea_try_a_new_restaurant_activity1 => 'Choose a cuisine you have not tried';
+  String get planning_dateIdea_try_a_new_restaurant_activity1 => 'Elijan una cocina que no hayan probado';
 
   @override
-  String get planning_dateIdea_try_a_new_restaurant_activity2 => 'Order one dish each to share';
+  String get planning_dateIdea_try_a_new_restaurant_activity2 => 'Pidan un plato cada uno para compartir';
 
   @override
-  String get planning_dateIdea_try_a_new_restaurant_activity3 => 'Rate the meal out of ten';
+  String get planning_dateIdea_try_a_new_restaurant_activity3 => 'Pongan nota a la comida del uno al diez';
 
   @override
-  String get planning_dateIdea_try_a_new_restaurant_activity4 => 'Decide if you will come back';
+  String get planning_dateIdea_try_a_new_restaurant_activity4 => 'Decidan si volverían';
 
   @override
-  String get planning_dateIdea_cook_something_new_together_title => 'Cook something new together';
+  String get planning_dateIdea_cook_something_new_together_title => 'Cocinar algo nuevo juntos';
 
   @override
-  String get planning_dateIdea_cook_something_new_together_about => 'Choose a recipe you have never made and cook it side by side. Sharing the work makes the meal taste better.';
+  String get planning_dateIdea_cook_something_new_together_about => 'Elijan una receta que nunca hayan hecho y cocínenla lado a lado. Compartir el trabajo hace que la comida sepa mejor.';
 
   @override
-  String get planning_dateIdea_cook_something_new_together_activity1 => 'Pick a recipe and shop for it';
+  String get planning_dateIdea_cook_something_new_together_activity1 => 'Elijan una receta y compren lo necesario';
 
   @override
-  String get planning_dateIdea_cook_something_new_together_activity2 => 'Split the cooking jobs';
+  String get planning_dateIdea_cook_something_new_together_activity2 => 'Repártanse las tareas de la cocina';
 
   @override
-  String get planning_dateIdea_cook_something_new_together_activity3 => 'Taste as you go';
+  String get planning_dateIdea_cook_something_new_together_activity3 => 'Prueben mientras cocinan';
 
   @override
-  String get planning_dateIdea_cook_something_new_together_activity4 => 'Eat by candlelight';
+  String get planning_dateIdea_cook_something_new_together_activity4 => 'Coman a la luz de las velas';
 
   @override
-  String get planning_dateIdea_street_food_crawl_title => 'Street food crawl';
+  String get planning_dateIdea_street_food_crawl_title => 'Ruta de comida callejera';
 
   @override
-  String get planning_dateIdea_street_food_crawl_about => 'Walk from stall to stall and try a bite at each. It is cheap, tasty and a good way to see your town.';
+  String get planning_dateIdea_street_food_crawl_about => 'Vayan de puesto en puesto y prueben un bocado en cada uno. Es barato, sabroso y una buena forma de conocer su ciudad.';
 
   @override
-  String get planning_dateIdea_street_food_crawl_activity1 => 'Set a small budget each';
+  String get planning_dateIdea_street_food_crawl_activity1 => 'Fijen un presupuesto pequeño cada uno';
 
   @override
-  String get planning_dateIdea_street_food_crawl_activity2 => 'Try something you cannot name';
+  String get planning_dateIdea_street_food_crawl_activity2 => 'Prueben algo que no sepan nombrar';
 
   @override
-  String get planning_dateIdea_street_food_crawl_activity3 => 'Rate each stop';
+  String get planning_dateIdea_street_food_crawl_activity3 => 'Pongan nota a cada parada';
 
   @override
-  String get planning_dateIdea_street_food_crawl_activity4 => 'Finish with something sweet';
+  String get planning_dateIdea_street_food_crawl_activity4 => 'Terminen con algo dulce';
 
   @override
-  String get planning_dateIdea_market_trip_and_cook_title => 'Market trip and cook';
+  String get planning_dateIdea_market_trip_and_cook_title => 'Ir al mercado y cocinar';
 
   @override
-  String get planning_dateIdea_market_trip_and_cook_about => 'Shop at a local market together, then cook with what you bought. Choosing fresh food together is a pleasure.';
+  String get planning_dateIdea_market_trip_and_cook_about => 'Compren juntos en un mercado local y luego cocinen con lo que compraron. Elegir comida fresca juntos es un placer.';
 
   @override
-  String get planning_dateIdea_market_trip_and_cook_activity1 => 'Pick three ingredients each';
+  String get planning_dateIdea_market_trip_and_cook_activity1 => 'Elijan tres ingredientes cada uno';
 
   @override
-  String get planning_dateIdea_market_trip_and_cook_activity2 => 'Haggle together';
+  String get planning_dateIdea_market_trip_and_cook_activity2 => 'Regateen juntos';
 
   @override
-  String get planning_dateIdea_market_trip_and_cook_activity3 => 'Plan the meal on the way home';
+  String get planning_dateIdea_market_trip_and_cook_activity3 => 'Planeen la comida de camino a casa';
 
   @override
-  String get planning_dateIdea_market_trip_and_cook_activity4 => 'Cook and eat it that evening';
+  String get planning_dateIdea_market_trip_and_cook_activity4 => 'Cocínenla y cómanla esa misma noche';
 
   @override
-  String get planning_dateIdea_wine_tasting_title => 'Wine tasting';
+  String get planning_dateIdea_wine_tasting_title => 'Cata de vinos';
 
   @override
-  String get planning_dateIdea_wine_tasting_about => 'Taste a few wines or juices and talk about what you notice. Slowing down to taste makes the evening feel special.';
+  String get planning_dateIdea_wine_tasting_about => 'Prueben unos vinos o jugos y hablen de lo que notan. Bajar el ritmo para saborear hace que la noche se sienta especial.';
 
   @override
-  String get planning_dateIdea_wine_tasting_activity1 => 'Pick three to try';
+  String get planning_dateIdea_wine_tasting_activity1 => 'Elijan tres para probar';
 
   @override
-  String get planning_dateIdea_wine_tasting_activity2 => 'Describe each flavour';
+  String get planning_dateIdea_wine_tasting_activity2 => 'Describan cada sabor';
 
   @override
-  String get planning_dateIdea_wine_tasting_activity3 => 'Pair them with snacks';
+  String get planning_dateIdea_wine_tasting_activity3 => 'Acompáñenlos con algo para picar';
 
   @override
-  String get planning_dateIdea_wine_tasting_activity4 => 'Choose a favourite';
+  String get planning_dateIdea_wine_tasting_activity4 => 'Elijan un favorito';
 
   @override
-  String get planning_dateIdea_pizza_from_scratch_title => 'Pizza from scratch';
+  String get planning_dateIdea_pizza_from_scratch_title => 'Pizza desde cero';
 
   @override
-  String get planning_dateIdea_pizza_from_scratch_about => 'Make dough, roll it out and pile on toppings. Everyone gets exactly the pizza they want.';
+  String get planning_dateIdea_pizza_from_scratch_about => 'Hagan la masa, estírenla y llénenla de ingredientes. Cada uno recibe exactamente la pizza que quiere.';
 
   @override
-  String get planning_dateIdea_pizza_from_scratch_activity1 => 'Make the dough together';
+  String get planning_dateIdea_pizza_from_scratch_activity1 => 'Hagan la masa juntos';
 
   @override
-  String get planning_dateIdea_pizza_from_scratch_activity2 => 'Pick toppings for each other';
+  String get planning_dateIdea_pizza_from_scratch_activity2 => 'Elijan los ingredientes el uno para el otro';
 
   @override
-  String get planning_dateIdea_pizza_from_scratch_activity3 => 'Bake and compare';
+  String get planning_dateIdea_pizza_from_scratch_activity3 => 'Horneen y comparen';
 
   @override
-  String get planning_dateIdea_pizza_from_scratch_activity4 => 'Share a slice with a neighbour';
+  String get planning_dateIdea_pizza_from_scratch_activity4 => 'Compartan una porción con un vecino';
 
   @override
-  String get planning_dateIdea_dessert_crawl_title => 'Dessert crawl';
+  String get planning_dateIdea_dessert_crawl_title => 'Ruta de postres';
 
   @override
-  String get planning_dateIdea_dessert_crawl_about => 'Skip dinner and go from one sweet treat to the next. It is playful and a little bit rebellious.';
+  String get planning_dateIdea_dessert_crawl_about => 'Sáltense la cena y vayan de un dulce al siguiente. Es juguetón y un poquito rebelde.';
 
   @override
-  String get planning_dateIdea_dessert_crawl_activity1 => 'Pick three sweet places';
+  String get planning_dateIdea_dessert_crawl_activity1 => 'Elijan tres lugares de dulces';
 
   @override
-  String get planning_dateIdea_dessert_crawl_activity2 => 'Share one dessert at each';
+  String get planning_dateIdea_dessert_crawl_activity2 => 'Compartan un postre en cada uno';
 
   @override
-  String get planning_dateIdea_dessert_crawl_activity3 => 'Rate them';
+  String get planning_dateIdea_dessert_crawl_activity3 => 'Pónganles nota';
 
   @override
-  String get planning_dateIdea_dessert_crawl_activity4 => 'Choose your overall winner';
+  String get planning_dateIdea_dessert_crawl_activity4 => 'Elijan al ganador absoluto';
 
   @override
-  String get planning_dateIdea_coffee_or_tea_date_title => 'Coffee or tea date';
+  String get planning_dateIdea_coffee_or_tea_date_title => 'Cita de café o té';
 
   @override
-  String get planning_dateIdea_coffee_or_tea_date_about => 'Pick a cosy cafe and sit with a hot drink for as long as you like. No rush, just time to talk.';
+  String get planning_dateIdea_coffee_or_tea_date_about => 'Elijan una cafetería acogedora y siéntense con una bebida caliente todo el tiempo que quieran. Sin prisa, solo tiempo para hablar.';
 
   @override
-  String get planning_dateIdea_coffee_or_tea_date_activity1 => 'Pick a place neither of you knows';
+  String get planning_dateIdea_coffee_or_tea_date_activity1 => 'Elijan un lugar que ninguno conozca';
 
   @override
-  String get planning_dateIdea_coffee_or_tea_date_activity2 => 'Order something new';
+  String get planning_dateIdea_coffee_or_tea_date_activity2 => 'Pidan algo nuevo';
 
   @override
-  String get planning_dateIdea_coffee_or_tea_date_activity3 => 'Ask each other three questions';
+  String get planning_dateIdea_coffee_or_tea_date_activity3 => 'Háganse tres preguntas el uno al otro';
 
   @override
-  String get planning_dateIdea_coffee_or_tea_date_activity4 => 'Leave your phones in your bags';
+  String get planning_dateIdea_coffee_or_tea_date_activity4 => 'Dejen los teléfonos en los bolsos';
 
   @override
-  String get planning_dateIdea_ice_cream_run_title => 'Ice cream run';
+  String get planning_dateIdea_ice_cream_run_title => 'Salida por un helado';
 
   @override
-  String get planning_dateIdea_ice_cream_run_about => 'Walk to your favourite ice cream spot and take your treats somewhere nice. It is cheap, sweet and always a good time.';
+  String get planning_dateIdea_ice_cream_run_about => 'Caminen hasta su heladería favorita y lleven los helados a un sitio agradable. Es barato, dulce y siempre un buen rato.';
 
   @override
-  String get planning_dateIdea_ice_cream_run_activity1 => 'Try a flavour you have never tried';
+  String get planning_dateIdea_ice_cream_run_activity1 => 'Prueben un sabor que nunca hayan probado';
 
   @override
-  String get planning_dateIdea_ice_cream_run_activity2 => 'Swap scoops halfway';
+  String get planning_dateIdea_ice_cream_run_activity2 => 'Intercambien las bolas a la mitad';
 
   @override
-  String get planning_dateIdea_ice_cream_run_activity3 => 'Find a bench to sit on';
+  String get planning_dateIdea_ice_cream_run_activity3 => 'Busquen un banco donde sentarse';
 
   @override
-  String get planning_dateIdea_ice_cream_run_activity4 => 'Walk home slowly';
+  String get planning_dateIdea_ice_cream_run_activity4 => 'Vuelvan a casa despacio';
 
   @override
-  String get planning_dateIdea_backyard_cookout_title => 'Backyard cookout';
+  String get planning_dateIdea_backyard_cookout_title => 'Parrillada en el patio';
 
   @override
-  String get planning_dateIdea_backyard_cookout_about => 'Grill, fry or roast something outside and eat it fresh. Cooking outdoors makes it feel like a party for two.';
+  String get planning_dateIdea_backyard_cookout_about => 'Asen, frían o tuesten algo al aire libre y cómanlo recién hecho. Cocinar afuera lo convierte en una fiesta para dos.';
 
   @override
-  String get planning_dateIdea_backyard_cookout_activity1 => 'Choose what to grill';
+  String get planning_dateIdea_backyard_cookout_activity1 => 'Elijan qué asar';
 
   @override
-  String get planning_dateIdea_backyard_cookout_activity2 => 'Prep sides together';
+  String get planning_dateIdea_backyard_cookout_activity2 => 'Preparen los acompañamientos juntos';
 
   @override
-  String get planning_dateIdea_backyard_cookout_activity3 => 'Eat outside as it gets dark';
+  String get planning_dateIdea_backyard_cookout_activity3 => 'Coman afuera mientras oscurece';
 
   @override
-  String get planning_dateIdea_backyard_cookout_activity4 => 'Share the cleanup';
+  String get planning_dateIdea_backyard_cookout_activity4 => 'Compartan la limpieza';
 
   @override
-  String get planning_dateIdea_brunch_date_title => 'Brunch date';
+  String get planning_dateIdea_brunch_date_title => 'Cita de brunch';
 
   @override
-  String get planning_dateIdea_brunch_date_about => 'Meet late morning for a long, relaxed meal. It is a nice middle ground between breakfast and lunch.';
+  String get planning_dateIdea_brunch_date_about => 'Encuéntrense a media mañana para una comida larga y relajada. Es un buen punto medio entre el desayuno y el almuerzo.';
 
   @override
-  String get planning_dateIdea_brunch_date_activity1 => 'Pick a spot with a good menu';
+  String get planning_dateIdea_brunch_date_activity1 => 'Elijan un lugar con buen menú';
 
   @override
-  String get planning_dateIdea_brunch_date_activity2 => 'Order to share';
+  String get planning_dateIdea_brunch_date_activity2 => 'Pidan para compartir';
 
   @override
-  String get planning_dateIdea_brunch_date_activity3 => 'Linger over a second drink';
+  String get planning_dateIdea_brunch_date_activity3 => 'Alarguen la sobremesa con una segunda bebida';
 
   @override
-  String get planning_dateIdea_brunch_date_activity4 => 'Take a walk afterwards';
+  String get planning_dateIdea_brunch_date_activity4 => 'Den un paseo después';
 
   @override
-  String get planning_dateIdea_cooking_class_title => 'Cooking class';
+  String get planning_dateIdea_cooking_class_title => 'Clase de cocina';
 
   @override
-  String get planning_dateIdea_cooking_class_about => 'Join a class and learn a new dish from a cook. You leave with a new skill and a full stomach.';
+  String get planning_dateIdea_cooking_class_about => 'Apúntense a una clase y aprendan un plato nuevo con un cocinero. Salen con una habilidad nueva y el estómago lleno.';
 
   @override
-  String get planning_dateIdea_cooking_class_activity1 => 'Choose a dish from another culture';
+  String get planning_dateIdea_cooking_class_activity1 => 'Elijan un plato de otra cultura';
 
   @override
-  String get planning_dateIdea_cooking_class_activity2 => 'Work as a team';
+  String get planning_dateIdea_cooking_class_activity2 => 'Trabajen en equipo';
 
   @override
-  String get planning_dateIdea_cooking_class_activity3 => 'Taste each other\'s work';
+  String get planning_dateIdea_cooking_class_activity3 => 'Prueben lo que hizo el otro';
 
   @override
-  String get planning_dateIdea_cooking_class_activity4 => 'Cook it again at home';
+  String get planning_dateIdea_cooking_class_activity4 => 'Cocínenlo de nuevo en casa';
 
   @override
-  String get planning_dateIdea_cook_each_others_favourite_title => 'Cook each other\'s favourite';
+  String get planning_dateIdea_cook_each_others_favourite_title => 'Cocinar el plato favorito del otro';
 
   @override
-  String get planning_dateIdea_cook_each_others_favourite_about => 'Each of you cooks the dish the other loves most. It shows you pay attention to what matters to them.';
+  String get planning_dateIdea_cook_each_others_favourite_about => 'Cada uno cocina el plato que más le gusta al otro. Muestra que prestan atención a lo que le importa.';
 
   @override
-  String get planning_dateIdea_cook_each_others_favourite_activity1 => 'Ask for the recipe and the story';
+  String get planning_dateIdea_cook_each_others_favourite_activity1 => 'Pidan la receta y la historia';
 
   @override
-  String get planning_dateIdea_cook_each_others_favourite_activity2 => 'Cook in the same kitchen';
+  String get planning_dateIdea_cook_each_others_favourite_activity2 => 'Cocinen en la misma cocina';
 
   @override
-  String get planning_dateIdea_cook_each_others_favourite_activity3 => 'Serve each other';
+  String get planning_dateIdea_cook_each_others_favourite_activity3 => 'Sírvanse el uno al otro';
 
   @override
-  String get planning_dateIdea_cook_each_others_favourite_activity4 => 'Say what you liked best';
+  String get planning_dateIdea_cook_each_others_favourite_activity4 => 'Digan qué fue lo que más les gustó';
 
   @override
-  String get planning_dateIdea_fresh_juice_taste_test_title => 'Fresh juice taste test';
+  String get planning_dateIdea_fresh_juice_taste_test_title => 'Cata de jugos naturales';
 
   @override
-  String get planning_dateIdea_fresh_juice_taste_test_about => 'Blend or squeeze different fruits and try combinations. It is healthy, colourful and easy.';
+  String get planning_dateIdea_fresh_juice_taste_test_about => 'Licúen o exprimen distintas frutas y prueben combinaciones. Es saludable, colorido y fácil.';
 
   @override
-  String get planning_dateIdea_fresh_juice_taste_test_activity1 => 'Buy five fruits you like';
+  String get planning_dateIdea_fresh_juice_taste_test_activity1 => 'Compren cinco frutas que les gusten';
 
   @override
-  String get planning_dateIdea_fresh_juice_taste_test_activity2 => 'Mix new combinations';
+  String get planning_dateIdea_fresh_juice_taste_test_activity2 => 'Mezclen combinaciones nuevas';
 
   @override
-  String get planning_dateIdea_fresh_juice_taste_test_activity3 => 'Name each one';
+  String get planning_dateIdea_fresh_juice_taste_test_activity3 => 'Pónganle nombre a cada una';
 
   @override
-  String get planning_dateIdea_fresh_juice_taste_test_activity4 => 'Vote for the best';
+  String get planning_dateIdea_fresh_juice_taste_test_activity4 => 'Voten por la mejor';
 
   @override
-  String get planning_dateIdea_museum_visit_title => 'Museum visit';
+  String get planning_dateIdea_museum_visit_title => 'Visita a un museo';
 
   @override
-  String get planning_dateIdea_museum_visit_about => 'Spend an afternoon looking at things from the past. You will find something to talk about in every room.';
+  String get planning_dateIdea_museum_visit_about => 'Pasen una tarde mirando cosas del pasado. Encontrarán algo de qué hablar en cada sala.';
 
   @override
-  String get planning_dateIdea_museum_visit_activity1 => 'Pick a museum neither of you has visited';
+  String get planning_dateIdea_museum_visit_activity1 => 'Elijan un museo que ninguno haya visitado';
 
   @override
-  String get planning_dateIdea_museum_visit_activity2 => 'Choose one favourite piece each';
+  String get planning_dateIdea_museum_visit_activity2 => 'Elijan una pieza favorita cada uno';
 
   @override
-  String get planning_dateIdea_museum_visit_activity3 => 'Guess the story behind an object';
+  String get planning_dateIdea_museum_visit_activity3 => 'Adivinen la historia detrás de un objeto';
 
   @override
-  String get planning_dateIdea_museum_visit_activity4 => 'Have a snack afterwards';
+  String get planning_dateIdea_museum_visit_activity4 => 'Tomen algo para picar después';
 
   @override
-  String get planning_dateIdea_art_gallery_title => 'Art gallery';
+  String get planning_dateIdea_art_gallery_title => 'Galería de arte';
 
   @override
-  String get planning_dateIdea_art_gallery_about => 'Walk through a gallery and say what you see in each piece. You will learn how the other thinks.';
+  String get planning_dateIdea_art_gallery_about => 'Recorran una galería y digan qué ven en cada obra. Aprenderán cómo piensa el otro.';
 
   @override
-  String get planning_dateIdea_art_gallery_activity1 => 'Pick a piece you both like';
+  String get planning_dateIdea_art_gallery_activity1 => 'Elijan una obra que les guste a los dos';
 
   @override
-  String get planning_dateIdea_art_gallery_activity2 => 'Pick one you both dislike';
+  String get planning_dateIdea_art_gallery_activity2 => 'Elijan una que no les guste a ninguno';
 
   @override
-  String get planning_dateIdea_art_gallery_activity3 => 'Guess what the artist meant';
+  String get planning_dateIdea_art_gallery_activity3 => 'Adivinen qué quiso decir el artista';
 
   @override
-  String get planning_dateIdea_art_gallery_activity4 => 'Buy a small print';
+  String get planning_dateIdea_art_gallery_activity4 => 'Compren una lámina pequeña';
 
   @override
-  String get planning_dateIdea_live_music_title => 'Live music';
+  String get planning_dateIdea_live_music_title => 'Música en vivo';
 
   @override
-  String get planning_dateIdea_live_music_about => 'Go and hear a band, a singer or a choir in person. Sharing a live moment is hard to beat.';
+  String get planning_dateIdea_live_music_about => 'Vayan a escuchar a una banda, un cantante o un coro en persona. Compartir un momento en vivo es difícil de superar.';
 
   @override
-  String get planning_dateIdea_live_music_activity1 => 'Find a local show';
+  String get planning_dateIdea_live_music_activity1 => 'Busquen un concierto local';
 
   @override
-  String get planning_dateIdea_live_music_activity2 => 'Arrive early for a good spot';
+  String get planning_dateIdea_live_music_activity2 => 'Lleguen temprano para tener buen sitio';
 
   @override
-  String get planning_dateIdea_live_music_activity3 => 'Sing along to what you know';
+  String get planning_dateIdea_live_music_activity3 => 'Canten lo que se sepan';
 
   @override
-  String get planning_dateIdea_live_music_activity4 => 'Talk about your favourite song after';
+  String get planning_dateIdea_live_music_activity4 => 'Hablen después de su canción favorita';
 
   @override
-  String get planning_dateIdea_theatre_show_title => 'Theatre show';
+  String get planning_dateIdea_theatre_show_title => 'Función de teatro';
 
   @override
-  String get planning_dateIdea_theatre_show_about => 'See a play, a musical or a dance performance. Dressing up and watching a story live feels like an occasion.';
+  String get planning_dateIdea_theatre_show_about => 'Vean una obra, un musical o un espectáculo de danza. Arreglarse y ver una historia en vivo se siente como una ocasión especial.';
 
   @override
-  String get planning_dateIdea_theatre_show_activity1 => 'Pick a show that suits you both';
+  String get planning_dateIdea_theatre_show_activity1 => 'Elijan una función que les guste a los dos';
 
   @override
-  String get planning_dateIdea_theatre_show_activity2 => 'Dress up a little';
+  String get planning_dateIdea_theatre_show_activity2 => 'Arréglense un poco';
 
   @override
-  String get planning_dateIdea_theatre_show_activity3 => 'Share a snack at the interval';
+  String get planning_dateIdea_theatre_show_activity3 => 'Compartan algo para picar en el intermedio';
 
   @override
-  String get planning_dateIdea_theatre_show_activity4 => 'Discuss the characters after';
+  String get planning_dateIdea_theatre_show_activity4 => 'Comenten después los personajes';
 
   @override
-  String get planning_dateIdea_history_walk_title => 'History walk';
+  String get planning_dateIdea_history_walk_title => 'Paseo histórico';
 
   @override
-  String get planning_dateIdea_history_walk_about => 'Walk through the old part of your town and read its stories. You will see familiar places in a new way.';
+  String get planning_dateIdea_history_walk_about => 'Recorran la parte antigua de su ciudad y lean sus historias. Verán lugares conocidos de una forma nueva.';
 
   @override
-  String get planning_dateIdea_history_walk_activity1 => 'Find a map or a guide online';
+  String get planning_dateIdea_history_walk_activity1 => 'Busquen un mapa o una guía en internet';
 
   @override
-  String get planning_dateIdea_history_walk_activity2 => 'Stop at each old building';
+  String get planning_dateIdea_history_walk_activity2 => 'Paren en cada edificio antiguo';
 
   @override
-  String get planning_dateIdea_history_walk_activity3 => 'Take a photo at every stop';
+  String get planning_dateIdea_history_walk_activity3 => 'Saquen una foto en cada parada';
 
   @override
-  String get planning_dateIdea_history_walk_activity4 => 'Look up one story more afterwards';
+  String get planning_dateIdea_history_walk_activity4 => 'Busquen después una historia más';
 
   @override
-  String get planning_dateIdea_bookshop_browse_title => 'Bookshop browse';
+  String get planning_dateIdea_bookshop_browse_title => 'Visita a una librería';
 
   @override
-  String get planning_dateIdea_bookshop_browse_about => 'Wander through a bookshop and choose a book for each other. A gift of a book says you know them.';
+  String get planning_dateIdea_bookshop_browse_about => 'Paseen por una librería y elijan un libro el uno para el otro. Regalar un libro dice que conoces a la otra persona.';
 
   @override
-  String get planning_dateIdea_bookshop_browse_activity1 => 'Set a small budget';
+  String get planning_dateIdea_bookshop_browse_activity1 => 'Fijen un presupuesto pequeño';
 
   @override
-  String get planning_dateIdea_bookshop_browse_activity2 => 'Choose a book for each other';
+  String get planning_dateIdea_bookshop_browse_activity2 => 'Elijan un libro el uno para el otro';
 
   @override
-  String get planning_dateIdea_bookshop_browse_activity3 => 'Read the first page aloud';
+  String get planning_dateIdea_bookshop_browse_activity3 => 'Lean la primera página en voz alta';
 
   @override
-  String get planning_dateIdea_bookshop_browse_activity4 => 'Have a drink after';
+  String get planning_dateIdea_bookshop_browse_activity4 => 'Tomen algo después';
 
   @override
-  String get planning_dateIdea_learn_a_language_title => 'Learn a language';
+  String get planning_dateIdea_learn_a_language_title => 'Aprender un idioma';
 
   @override
-  String get planning_dateIdea_learn_a_language_about => 'Learn a few phrases in a language you both want to learn. You get to practise on each other.';
+  String get planning_dateIdea_learn_a_language_about => 'Aprendan unas cuantas frases de un idioma que los dos quieran aprender. Pueden practicar el uno con el otro.';
 
   @override
-  String get planning_dateIdea_learn_a_language_activity1 => 'Pick a language';
+  String get planning_dateIdea_learn_a_language_activity1 => 'Elijan un idioma';
 
   @override
-  String get planning_dateIdea_learn_a_language_activity2 => 'Learn ten useful words';
+  String get planning_dateIdea_learn_a_language_activity2 => 'Aprendan diez palabras útiles';
 
   @override
-  String get planning_dateIdea_learn_a_language_activity3 => 'Quiz each other';
+  String get planning_dateIdea_learn_a_language_activity3 => 'Pregúntense el uno al otro';
 
   @override
-  String get planning_dateIdea_learn_a_language_activity4 => 'Use them all week';
+  String get planning_dateIdea_learn_a_language_activity4 => 'Úsenlas toda la semana';
 
   @override
-  String get planning_dateIdea_documentary_night_title => 'Documentary night';
+  String get planning_dateIdea_documentary_night_title => 'Noche de documental';
 
   @override
-  String get planning_dateIdea_documentary_night_about => 'Watch a documentary on a topic you know little about. You will have plenty to talk about afterwards.';
+  String get planning_dateIdea_documentary_night_about => 'Vean un documental sobre un tema que conozcan poco. Tendrán mucho de qué hablar después.';
 
   @override
-  String get planning_dateIdea_documentary_night_activity1 => 'Take turns choosing the topic';
+  String get planning_dateIdea_documentary_night_activity1 => 'Túrnense para elegir el tema';
 
   @override
-  String get planning_dateIdea_documentary_night_activity2 => 'Pause to share what surprised you';
+  String get planning_dateIdea_documentary_night_activity2 => 'Pausen para compartir lo que les sorprendió';
 
   @override
-  String get planning_dateIdea_documentary_night_activity3 => 'Look up one thing it mentioned';
+  String get planning_dateIdea_documentary_night_activity3 => 'Busquen algo que mencionó';
 
   @override
-  String get planning_dateIdea_documentary_night_activity4 => 'Decide what to watch next';
+  String get planning_dateIdea_documentary_night_activity4 => 'Decidan qué ver después';
 
   @override
-  String get planning_dateIdea_open_mic_night_title => 'Open mic night';
+  String get planning_dateIdea_open_mic_night_title => 'Noche de micrófono abierto';
 
   @override
-  String get planning_dateIdea_open_mic_night_about => 'Go to an open mic and listen to local talent. It is lively and cheap, and anything can happen.';
+  String get planning_dateIdea_open_mic_night_about => 'Vayan a un micrófono abierto y escuchen el talento local. Es animado y barato, y todo puede pasar.';
 
   @override
-  String get planning_dateIdea_open_mic_night_activity1 => 'Find a venue near you';
+  String get planning_dateIdea_open_mic_night_activity1 => 'Busquen un local cerca';
 
   @override
-  String get planning_dateIdea_open_mic_night_activity2 => 'Pick a favourite act';
+  String get planning_dateIdea_open_mic_night_activity2 => 'Elijan un número favorito';
 
   @override
-  String get planning_dateIdea_open_mic_night_activity3 => 'Cheer loudly';
+  String get planning_dateIdea_open_mic_night_activity3 => 'Aplaudan con ganas';
 
   @override
-  String get planning_dateIdea_open_mic_night_activity4 => 'Dare each other to perform';
+  String get planning_dateIdea_open_mic_night_activity4 => 'Rétense a actuar';
 
   @override
-  String get planning_dateIdea_local_festival_title => 'Local festival';
+  String get planning_dateIdea_local_festival_title => 'Fiesta local';
 
   @override
-  String get planning_dateIdea_local_festival_about => 'Visit a festival, fair or parade in your area. Joining in with a crowd makes you feel part of something.';
+  String get planning_dateIdea_local_festival_about => 'Visiten un festival, una feria o un desfile de su zona. Unirse a la multitud los hace sentirse parte de algo.';
 
   @override
-  String get planning_dateIdea_local_festival_activity1 => 'Look up what is on this month';
+  String get planning_dateIdea_local_festival_activity1 => 'Miren qué hay este mes';
 
   @override
-  String get planning_dateIdea_local_festival_activity2 => 'Try the festival food';
+  String get planning_dateIdea_local_festival_activity2 => 'Prueben la comida del festival';
 
   @override
-  String get planning_dateIdea_local_festival_activity3 => 'Dance a little';
+  String get planning_dateIdea_local_festival_activity3 => 'Bailen un poco';
 
   @override
-  String get planning_dateIdea_local_festival_activity4 => 'Take a group photo';
+  String get planning_dateIdea_local_festival_activity4 => 'Sáquense una foto de grupo';
 
   @override
-  String get planning_dateIdea_heritage_site_visit_title => 'Heritage site visit';
+  String get planning_dateIdea_heritage_site_visit_title => 'Visita a un sitio histórico';
 
   @override
-  String get planning_dateIdea_heritage_site_visit_about => 'Visit a historic place, castle or monument near you. Understanding where you come from adds depth to your day.';
+  String get planning_dateIdea_heritage_site_visit_about => 'Visiten un lugar histórico, un castillo o un monumento cerca de ustedes. Entender de dónde vienen da profundidad a su día.';
 
   @override
-  String get planning_dateIdea_heritage_site_visit_activity1 => 'Read a short history before you go';
+  String get planning_dateIdea_heritage_site_visit_activity1 => 'Lean una breve historia antes de ir';
 
   @override
-  String get planning_dateIdea_heritage_site_visit_activity2 => 'Join a guided tour if there is one';
+  String get planning_dateIdea_heritage_site_visit_activity2 => 'Súmense a una visita guiada si hay una';
 
   @override
-  String get planning_dateIdea_heritage_site_visit_activity3 => 'Take a photo at the entrance';
+  String get planning_dateIdea_heritage_site_visit_activity3 => 'Saquen una foto en la entrada';
 
   @override
-  String get planning_dateIdea_heritage_site_visit_activity4 => 'Talk about what you learned';
+  String get planning_dateIdea_heritage_site_visit_activity4 => 'Hablen de lo que aprendieron';
 
   @override
-  String get planning_dateIdea_library_afternoon_title => 'Library afternoon';
+  String get planning_dateIdea_library_afternoon_title => 'Tarde en la biblioteca';
 
   @override
-  String get planning_dateIdea_library_afternoon_about => 'Spend a quiet afternoon among the shelves and pick something new. It is free and calming.';
+  String get planning_dateIdea_library_afternoon_about => 'Pasen una tarde tranquila entre estanterías y elijan algo nuevo. Es gratis y relajante.';
 
   @override
-  String get planning_dateIdea_library_afternoon_activity1 => 'Choose a book for each other';
+  String get planning_dateIdea_library_afternoon_activity1 => 'Elijan un libro el uno para el otro';
 
   @override
-  String get planning_dateIdea_library_afternoon_activity2 => 'Read side by side';
+  String get planning_dateIdea_library_afternoon_activity2 => 'Lean lado a lado';
 
   @override
-  String get planning_dateIdea_library_afternoon_activity3 => 'Find a topic neither of you knows';
+  String get planning_dateIdea_library_afternoon_activity3 => 'Busquen un tema que ninguno conozca';
 
   @override
-  String get planning_dateIdea_library_afternoon_activity4 => 'Borrow something to read together';
+  String get planning_dateIdea_library_afternoon_activity4 => 'Pidan prestado algo para leer juntos';
 
   @override
-  String get planning_dateIdea_attend_a_talk_title => 'Attend a talk';
+  String get planning_dateIdea_attend_a_talk_title => 'Asistir a una charla';
 
   @override
-  String get planning_dateIdea_attend_a_talk_about => 'Go to a free talk, lecture or workshop on a topic that interests you. Learning together gives you new things to share.';
+  String get planning_dateIdea_attend_a_talk_about => 'Vayan a una charla, conferencia o taller gratuito sobre un tema que les interese. Aprender juntos les da cosas nuevas que compartir.';
 
   @override
-  String get planning_dateIdea_attend_a_talk_activity1 => 'Look up local events';
+  String get planning_dateIdea_attend_a_talk_activity1 => 'Busquen eventos locales';
 
   @override
-  String get planning_dateIdea_attend_a_talk_activity2 => 'Pick a topic you do not know';
+  String get planning_dateIdea_attend_a_talk_activity2 => 'Elijan un tema que no conozcan';
 
   @override
-  String get planning_dateIdea_attend_a_talk_activity3 => 'Ask one question';
+  String get planning_dateIdea_attend_a_talk_activity3 => 'Hagan una pregunta';
 
   @override
-  String get planning_dateIdea_attend_a_talk_activity4 => 'Chat about it over a drink';
+  String get planning_dateIdea_attend_a_talk_activity4 => 'Comenten la charla con algo de beber';
 
   @override
-  String get planning_dateIdea_spa_day_title => 'Spa day';
+  String get planning_dateIdea_spa_day_title => 'Día de spa';
 
   @override
-  String get planning_dateIdea_spa_day_about => 'Spend a day being pampered at a spa or salon. Rest and care for each other recharges you both.';
+  String get planning_dateIdea_spa_day_about => 'Pasen un día mimándose en un spa o un salón. Descansar y cuidarse el uno al otro los recarga a los dos.';
 
   @override
-  String get planning_dateIdea_spa_day_activity1 => 'Book a massage or facial';
+  String get planning_dateIdea_spa_day_activity1 => 'Reserven un masaje o una limpieza facial';
 
   @override
-  String get planning_dateIdea_spa_day_activity2 => 'Soak in the pool or sauna';
+  String get planning_dateIdea_spa_day_activity2 => 'Relájense en la piscina o la sauna';
 
   @override
-  String get planning_dateIdea_spa_day_activity3 => 'Wear your comfiest clothes';
+  String get planning_dateIdea_spa_day_activity3 => 'Pónganse su ropa más cómoda';
 
   @override
-  String get planning_dateIdea_spa_day_activity4 => 'Stay for lunch afterwards';
+  String get planning_dateIdea_spa_day_activity4 => 'Quédense a almorzar después';
 
   @override
-  String get planning_dateIdea_home_spa_night_title => 'Home spa night';
+  String get planning_dateIdea_home_spa_night_title => 'Noche de spa en casa';
 
   @override
-  String get planning_dateIdea_home_spa_night_about => 'Turn your bathroom into a spa for the evening. It is cheap, easy and it feels indulgent.';
+  String get planning_dateIdea_home_spa_night_about => 'Conviertan su baño en un spa por una noche. Es barato, fácil y se siente como un capricho.';
 
   @override
-  String get planning_dateIdea_home_spa_night_activity1 => 'Make a face mask from kitchen items';
+  String get planning_dateIdea_home_spa_night_activity1 => 'Hagan una mascarilla con cosas de la cocina';
 
   @override
-  String get planning_dateIdea_home_spa_night_activity2 => 'Light candles and play soft music';
+  String get planning_dateIdea_home_spa_night_activity2 => 'Enciendan velas y pongan música suave';
 
   @override
-  String get planning_dateIdea_home_spa_night_activity3 => 'Soak your feet in warm water';
+  String get planning_dateIdea_home_spa_night_activity3 => 'Remojen los pies en agua tibia';
 
   @override
-  String get planning_dateIdea_home_spa_night_activity4 => 'Drink herbal tea';
+  String get planning_dateIdea_home_spa_night_activity4 => 'Tomen una infusión';
 
   @override
-  String get planning_dateIdea_foot_massage_swap_title => 'Foot massage swap';
+  String get planning_dateIdea_foot_massage_swap_title => 'Masaje de pies por turnos';
 
   @override
-  String get planning_dateIdea_foot_massage_swap_about => 'Give each other a gentle foot or hand massage. Caring touch helps both of you unwind.';
+  String get planning_dateIdea_foot_massage_swap_about => 'Háganse el uno al otro un masaje suave de pies o de manos. El contacto cuidadoso ayuda a relajarse a los dos.';
 
   @override
-  String get planning_dateIdea_foot_massage_swap_activity1 => 'Warm some oil or lotion';
+  String get planning_dateIdea_foot_massage_swap_activity1 => 'Calienten un poco de aceite o crema';
 
   @override
-  String get planning_dateIdea_foot_massage_swap_activity2 => 'Massage for ten minutes each';
+  String get planning_dateIdea_foot_massage_swap_activity2 => 'Den masaje diez minutos cada uno';
 
   @override
-  String get planning_dateIdea_foot_massage_swap_activity3 => 'Ask what feels good';
+  String get planning_dateIdea_foot_massage_swap_activity3 => 'Pregunten qué se siente bien';
 
   @override
-  String get planning_dateIdea_foot_massage_swap_activity4 => 'Finish with a warm drink';
+  String get planning_dateIdea_foot_massage_swap_activity4 => 'Terminen con una bebida caliente';
 
   @override
-  String get planning_dateIdea_meditate_together_title => 'Meditate together';
+  String get planning_dateIdea_meditate_together_title => 'Meditar juntos';
 
   @override
-  String get planning_dateIdea_meditate_together_about => 'Sit still and breathe side by side for a few minutes. Doing nothing together is better than it sounds.';
+  String get planning_dateIdea_meditate_together_about => 'Siéntense quietos y respiren lado a lado unos minutos. No hacer nada juntos es mejor de lo que suena.';
 
   @override
-  String get planning_dateIdea_meditate_together_activity1 => 'Pick a short guided session';
+  String get planning_dateIdea_meditate_together_activity1 => 'Elijan una sesión guiada corta';
 
   @override
-  String get planning_dateIdea_meditate_together_activity2 => 'Sit comfortably facing each other';
+  String get planning_dateIdea_meditate_together_activity2 => 'Siéntense cómodos uno frente al otro';
 
   @override
-  String get planning_dateIdea_meditate_together_activity3 => 'Breathe slowly together';
+  String get planning_dateIdea_meditate_together_activity3 => 'Respiren despacio juntos';
 
   @override
-  String get planning_dateIdea_meditate_together_activity4 => 'Share how you feel afterwards';
+  String get planning_dateIdea_meditate_together_activity4 => 'Cuenten después cómo se sienten';
 
   @override
-  String get planning_dateIdea_nap_date_title => 'Nap date';
+  String get planning_dateIdea_nap_date_title => 'Cita de siesta';
 
   @override
-  String get planning_dateIdea_nap_date_about => 'Plan an afternoon nap together. Good rest is underrated, and it is nicer shared.';
+  String get planning_dateIdea_nap_date_about => 'Planeen una siesta juntos por la tarde. Descansar bien está subestimado, y es más agradable en compañía.';
 
   @override
-  String get planning_dateIdea_nap_date_activity1 => 'Close the curtains';
+  String get planning_dateIdea_nap_date_activity1 => 'Cierren las cortinas';
 
   @override
-  String get planning_dateIdea_nap_date_activity2 => 'Put your phones on silent';
+  String get planning_dateIdea_nap_date_activity2 => 'Pongan los teléfonos en silencio';
 
   @override
-  String get planning_dateIdea_nap_date_activity3 => 'Set a thirty minute alarm';
+  String get planning_dateIdea_nap_date_activity3 => 'Pongan una alarma de treinta minutos';
 
   @override
-  String get planning_dateIdea_nap_date_activity4 => 'Wake up with a cold drink';
+  String get planning_dateIdea_nap_date_activity4 => 'Despierten con una bebida fría';
 
   @override
-  String get planning_dateIdea_lazy_sunday_title => 'Lazy Sunday';
+  String get planning_dateIdea_lazy_sunday_title => 'Domingo de pereza';
 
   @override
-  String get planning_dateIdea_lazy_sunday_about => 'Make no plans and go at your own pace all day. It lets you both slow down after a busy week.';
+  String get planning_dateIdea_lazy_sunday_about => 'No hagan planes y vayan a su ritmo todo el día. Les permite bajar el ritmo a los dos después de una semana ajetreada.';
 
   @override
-  String get planning_dateIdea_lazy_sunday_activity1 => 'Sleep in';
+  String get planning_dateIdea_lazy_sunday_activity1 => 'Duerman hasta tarde';
 
   @override
-  String get planning_dateIdea_lazy_sunday_activity2 => 'Make a late breakfast';
+  String get planning_dateIdea_lazy_sunday_activity2 => 'Preparen un desayuno tardío';
 
   @override
-  String get planning_dateIdea_lazy_sunday_activity3 => 'Pick a film for the afternoon';
+  String get planning_dateIdea_lazy_sunday_activity3 => 'Elijan una película para la tarde';
 
   @override
-  String get planning_dateIdea_lazy_sunday_activity4 => 'Stay in your comfy clothes';
+  String get planning_dateIdea_lazy_sunday_activity4 => 'Quédense con su ropa cómoda';
 
   @override
-  String get planning_dateIdea_hammock_afternoon_title => 'Hammock afternoon';
+  String get planning_dateIdea_hammock_afternoon_title => 'Tarde de hamaca';
 
   @override
-  String get planning_dateIdea_hammock_afternoon_about => 'Hang a hammock or lay out a mat in the shade and rest. Gentle breeze, good company, nothing to do.';
+  String get planning_dateIdea_hammock_afternoon_about => 'Cuelguen una hamaca o extiendan una esterilla a la sombra y descansen. Brisa suave, buena compañía y nada que hacer.';
 
   @override
-  String get planning_dateIdea_hammock_afternoon_activity1 => 'Find a shady spot';
+  String get planning_dateIdea_hammock_afternoon_activity1 => 'Busquen un lugar con sombra';
 
   @override
-  String get planning_dateIdea_hammock_afternoon_activity2 => 'Bring a cold drink';
+  String get planning_dateIdea_hammock_afternoon_activity2 => 'Lleven una bebida fría';
 
   @override
-  String get planning_dateIdea_hammock_afternoon_activity3 => 'Listen to the leaves';
+  String get planning_dateIdea_hammock_afternoon_activity3 => 'Escuchen las hojas';
 
   @override
-  String get planning_dateIdea_hammock_afternoon_activity4 => 'Talk about nothing in particular';
+  String get planning_dateIdea_hammock_afternoon_activity4 => 'Hablen de nada en particular';
 
   @override
-  String get planning_dateIdea_tea_and_talk_title => 'Tea and talk';
+  String get planning_dateIdea_tea_and_talk_title => 'Té y conversación';
 
   @override
-  String get planning_dateIdea_tea_and_talk_about => 'Make a pot of tea and have a long, slow conversation. It is a simple way to really catch up.';
+  String get planning_dateIdea_tea_and_talk_about => 'Preparen una tetera y tengan una conversación larga y pausada. Es una forma sencilla de ponerse al día de verdad.';
 
   @override
-  String get planning_dateIdea_tea_and_talk_activity1 => 'Brew something you both like';
+  String get planning_dateIdea_tea_and_talk_activity1 => 'Preparen algo que les guste a los dos';
 
   @override
-  String get planning_dateIdea_tea_and_talk_activity2 => 'Ask about the best part of your week';
+  String get planning_dateIdea_tea_and_talk_activity2 => 'Pregunten por lo mejor de su semana';
 
   @override
-  String get planning_dateIdea_tea_and_talk_activity3 => 'Ask about the hardest part';
+  String get planning_dateIdea_tea_and_talk_activity3 => 'Pregunten por lo más difícil';
 
   @override
-  String get planning_dateIdea_tea_and_talk_activity4 => 'Listen without fixing';
+  String get planning_dateIdea_tea_and_talk_activity4 => 'Escuchen sin tratar de arreglar nada';
 
   @override
-  String get planning_dateIdea_gratitude_evening_title => 'Gratitude evening';
+  String get planning_dateIdea_gratitude_evening_title => 'Noche de gratitud';
 
   @override
-  String get planning_dateIdea_gratitude_evening_about => 'Take turns saying what you are thankful for about each other and your life. It reminds you why you chose each other.';
+  String get planning_dateIdea_gratitude_evening_about => 'Túrnense para decir qué agradecen del otro y de su vida. Les recuerda por qué se eligieron.';
 
   @override
-  String get planning_dateIdea_gratitude_evening_activity1 => 'Write three things each';
+  String get planning_dateIdea_gratitude_evening_activity1 => 'Escriban tres cosas cada uno';
 
   @override
-  String get planning_dateIdea_gratitude_evening_activity2 => 'Read them out loud';
+  String get planning_dateIdea_gratitude_evening_activity2 => 'Léanlas en voz alta';
 
   @override
-  String get planning_dateIdea_gratitude_evening_activity3 => 'Add a few more';
+  String get planning_dateIdea_gratitude_evening_activity3 => 'Añadan algunas más';
 
   @override
-  String get planning_dateIdea_gratitude_evening_activity4 => 'Keep the notes in a jar';
+  String get planning_dateIdea_gratitude_evening_activity4 => 'Guarden las notas en un frasco';
 
   @override
-  String get planning_dateIdea_phone_free_evening_title => 'Phone-free evening';
+  String get planning_dateIdea_phone_free_evening_title => 'Noche sin teléfonos';
 
   @override
-  String get planning_dateIdea_phone_free_evening_about => 'Switch off your phones for the whole evening. Full attention from each other is rare, and it feels good.';
+  String get planning_dateIdea_phone_free_evening_about => 'Apaguen los teléfonos toda la noche. La atención completa del otro es poco común, y se siente bien.';
 
   @override
-  String get planning_dateIdea_phone_free_evening_activity1 => 'Put phones in another room';
+  String get planning_dateIdea_phone_free_evening_activity1 => 'Dejen los teléfonos en otra habitación';
 
   @override
-  String get planning_dateIdea_phone_free_evening_activity2 => 'Cook or play a game';
+  String get planning_dateIdea_phone_free_evening_activity2 => 'Cocinen o jueguen algo';
 
   @override
-  String get planning_dateIdea_phone_free_evening_activity3 => 'Light a candle';
+  String get planning_dateIdea_phone_free_evening_activity3 => 'Enciendan una vela';
 
   @override
-  String get planning_dateIdea_phone_free_evening_activity4 => 'Notice how different it feels';
+  String get planning_dateIdea_phone_free_evening_activity4 => 'Fíjense en lo distinto que se siente';
 
   @override
-  String get planning_dateIdea_pool_day_title => 'Pool day';
+  String get planning_dateIdea_pool_day_title => 'Día de piscina';
 
   @override
-  String get planning_dateIdea_pool_day_about => 'Spend an afternoon lounging by a pool. Cool water and no plans make for an easy day.';
+  String get planning_dateIdea_pool_day_about => 'Pasen una tarde tumbados junto a una piscina. Agua fresca y ningún plan hacen un día fácil.';
 
   @override
-  String get planning_dateIdea_pool_day_activity1 => 'Bring a book and sunscreen';
+  String get planning_dateIdea_pool_day_activity1 => 'Lleven un libro y protector solar';
 
   @override
-  String get planning_dateIdea_pool_day_activity2 => 'Float together for a while';
+  String get planning_dateIdea_pool_day_activity2 => 'Floten juntos un rato';
 
   @override
-  String get planning_dateIdea_pool_day_activity3 => 'Share a cold snack';
+  String get planning_dateIdea_pool_day_activity3 => 'Compartan algo fresco para picar';
 
   @override
-  String get planning_dateIdea_pool_day_activity4 => 'Race a lap for fun';
+  String get planning_dateIdea_pool_day_activity4 => 'Hagan una carrera de un largo por diversión';
 
   @override
-  String get planning_dateIdea_stretch_and_breathe_title => 'Stretch and breathe';
+  String get planning_dateIdea_stretch_and_breathe_title => 'Estirar y respirar';
 
   @override
-  String get planning_dateIdea_stretch_and_breathe_about => 'Do a gentle stretching routine and slow your breathing. Your body will thank you both.';
+  String get planning_dateIdea_stretch_and_breathe_about => 'Hagan una rutina suave de estiramientos y calmen la respiración. Su cuerpo se lo agradecerá a los dos.';
 
   @override
-  String get planning_dateIdea_stretch_and_breathe_activity1 => 'Follow a short video';
+  String get planning_dateIdea_stretch_and_breathe_activity1 => 'Sigan un video corto';
 
   @override
-  String get planning_dateIdea_stretch_and_breathe_activity2 => 'Stretch side by side';
+  String get planning_dateIdea_stretch_and_breathe_activity2 => 'Estiren lado a lado';
 
   @override
-  String get planning_dateIdea_stretch_and_breathe_activity3 => 'Count breaths together';
+  String get planning_dateIdea_stretch_and_breathe_activity3 => 'Cuenten respiraciones juntos';
 
   @override
-  String get planning_dateIdea_stretch_and_breathe_activity4 => 'Finish with a glass of water';
+  String get planning_dateIdea_stretch_and_breathe_activity4 => 'Terminen con un vaso de agua';
 
   @override
-  String get planning_dateIdea_sit_by_the_water_title => 'Sit by the water';
+  String get planning_dateIdea_sit_by_the_water_title => 'Sentarse junto al agua';
 
   @override
-  String get planning_dateIdea_sit_by_the_water_about => 'Find a quiet spot near a lake, river or the sea and just sit. Water is soothing, and silence feels easy there.';
+  String get planning_dateIdea_sit_by_the_water_about => 'Busquen un lugar tranquilo cerca de un lago, un río o el mar y simplemente siéntense. El agua calma, y allí el silencio resulta fácil.';
 
   @override
-  String get planning_dateIdea_sit_by_the_water_activity1 => 'Bring a blanket and some fruit';
+  String get planning_dateIdea_sit_by_the_water_activity1 => 'Lleven una manta y algo de fruta';
 
   @override
-  String get planning_dateIdea_sit_by_the_water_activity2 => 'Watch the water';
+  String get planning_dateIdea_sit_by_the_water_activity2 => 'Miren el agua';
 
   @override
-  String get planning_dateIdea_sit_by_the_water_activity3 => 'Talk or stay quiet';
+  String get planning_dateIdea_sit_by_the_water_activity3 => 'Hablen o quédense callados';
 
   @override
-  String get planning_dateIdea_sit_by_the_water_activity4 => 'Stay until the light changes';
+  String get planning_dateIdea_sit_by_the_water_activity4 => 'Quédense hasta que cambie la luz';
 
   @override
-  String get planning_dateIdea_night_drive_title => 'Night drive';
+  String get planning_dateIdea_night_drive_title => 'Paseo nocturno en coche';
 
   @override
-  String get planning_dateIdea_night_drive_about => 'Drive with the windows down and music on and no plan. Quiet roads at night feel like a secret.';
+  String get planning_dateIdea_night_drive_about => 'Conduzcan con las ventanillas bajadas, música y sin plan. Las carreteras tranquilas de noche parecen un secreto.';
 
   @override
-  String get planning_dateIdea_night_drive_activity1 => 'Pick a playlist you both love';
+  String get planning_dateIdea_night_drive_activity1 => 'Elijan una playlist que les encante a los dos';
 
   @override
-  String get planning_dateIdea_night_drive_activity2 => 'Choose a safe, quiet route';
+  String get planning_dateIdea_night_drive_activity2 => 'Elijan una ruta segura y tranquila';
 
   @override
-  String get planning_dateIdea_night_drive_activity3 => 'Stop for a snack on the way';
+  String get planning_dateIdea_night_drive_activity3 => 'Paren a por algo para picar por el camino';
 
   @override
-  String get planning_dateIdea_night_drive_activity4 => 'Park somewhere with a view';
+  String get planning_dateIdea_night_drive_activity4 => 'Aparquen en un sitio con vistas';
 
   @override
-  String get planning_dateIdea_explore_a_new_town_title => 'Explore a new town';
+  String get planning_dateIdea_explore_a_new_town_title => 'Explorar un pueblo nuevo';
 
   @override
-  String get planning_dateIdea_explore_a_new_town_about => 'Visit a town or neighbourhood you have never been to. Finding it together makes it your own.';
+  String get planning_dateIdea_explore_a_new_town_about => 'Visiten un pueblo o un barrio al que nunca hayan ido. Descubrirlo juntos lo hace suyo.';
 
   @override
-  String get planning_dateIdea_explore_a_new_town_activity1 => 'Pick a place within an hour or two';
+  String get planning_dateIdea_explore_a_new_town_activity1 => 'Elijan un lugar a una o dos horas';
 
   @override
-  String get planning_dateIdea_explore_a_new_town_activity2 => 'Wander without a map for a while';
+  String get planning_dateIdea_explore_a_new_town_activity2 => 'Deambulen un rato sin mapa';
 
   @override
-  String get planning_dateIdea_explore_a_new_town_activity3 => 'Eat at a local spot';
+  String get planning_dateIdea_explore_a_new_town_activity3 => 'Coman en un sitio local';
 
   @override
-  String get planning_dateIdea_explore_a_new_town_activity4 => 'Find one thing to bring home';
+  String get planning_dateIdea_explore_a_new_town_activity4 => 'Encuentren algo para llevarse a casa';
 
   @override
-  String get planning_dateIdea_weekend_getaway_title => 'Weekend getaway';
+  String get planning_dateIdea_weekend_getaway_title => 'Escapada de fin de semana';
 
   @override
-  String get planning_dateIdea_weekend_getaway_about => 'Leave town for a night or two and see somewhere new. A change of scene lets you both really switch off.';
+  String get planning_dateIdea_weekend_getaway_about => 'Salgan de la ciudad una o dos noches y conozcan un lugar nuevo. Cambiar de aires les permite desconectar de verdad a los dos.';
 
   @override
-  String get planning_dateIdea_weekend_getaway_activity1 => 'Choose a place that suits your budget';
+  String get planning_dateIdea_weekend_getaway_activity1 => 'Elijan un lugar que se ajuste a su presupuesto';
 
   @override
-  String get planning_dateIdea_weekend_getaway_activity2 => 'Plan one thing and leave the rest open';
+  String get planning_dateIdea_weekend_getaway_activity2 => 'Planeen una sola cosa y dejen el resto abierto';
 
   @override
-  String get planning_dateIdea_weekend_getaway_activity3 => 'Eat a meal you will remember';
+  String get planning_dateIdea_weekend_getaway_activity3 => 'Coman algo que recordarán';
 
   @override
-  String get planning_dateIdea_weekend_getaway_activity4 => 'Take plenty of photos';
+  String get planning_dateIdea_weekend_getaway_activity4 => 'Saquen muchas fotos';
 
   @override
-  String get planning_dateIdea_hot_air_balloon_title => 'Hot air balloon';
+  String get planning_dateIdea_hot_air_balloon_title => 'Globo aerostático';
 
   @override
-  String get planning_dateIdea_hot_air_balloon_about => 'Float above the countryside at sunrise. It is a bucket list moment you share.';
+  String get planning_dateIdea_hot_air_balloon_about => 'Floten sobre el campo al amanecer. Es un momento de lista de deseos que comparten.';
 
   @override
-  String get planning_dateIdea_hot_air_balloon_activity1 => 'Book a flight on a clear day';
+  String get planning_dateIdea_hot_air_balloon_activity1 => 'Reserven un vuelo en un día despejado';
 
   @override
-  String get planning_dateIdea_hot_air_balloon_activity2 => 'Dress warmly';
+  String get planning_dateIdea_hot_air_balloon_activity2 => 'Abríguense bien';
 
   @override
-  String get planning_dateIdea_hot_air_balloon_activity3 => 'Hold hands as you rise';
+  String get planning_dateIdea_hot_air_balloon_activity3 => 'Tómense de la mano al elevarse';
 
   @override
-  String get planning_dateIdea_hot_air_balloon_activity4 => 'Have breakfast after landing';
+  String get planning_dateIdea_hot_air_balloon_activity4 => 'Desayunen después de aterrizar';
 
   @override
-  String get planning_dateIdea_road_trip_title => 'Road trip';
+  String get planning_dateIdea_road_trip_title => 'Viaje por carretera';
 
   @override
-  String get planning_dateIdea_road_trip_about => 'Pick a direction, fill the tank and go. The journey is the point.';
+  String get planning_dateIdea_road_trip_about => 'Elijan una dirección, llenen el depósito y vayan. El viaje es lo importante.';
 
   @override
-  String get planning_dateIdea_road_trip_activity1 => 'Make a playlist together';
+  String get planning_dateIdea_road_trip_activity1 => 'Armen una playlist juntos';
 
   @override
-  String get planning_dateIdea_road_trip_activity2 => 'Pack snacks and water';
+  String get planning_dateIdea_road_trip_activity2 => 'Lleven snacks y agua';
 
   @override
-  String get planning_dateIdea_road_trip_activity3 => 'Stop at anything interesting';
+  String get planning_dateIdea_road_trip_activity3 => 'Paren en cualquier cosa interesante';
 
   @override
-  String get planning_dateIdea_road_trip_activity4 => 'Take turns driving and navigating';
+  String get planning_dateIdea_road_trip_activity4 => 'Túrnense para conducir y orientar';
 
   @override
-  String get planning_dateIdea_tourist_in_your_city_title => 'Tourist in your city';
+  String get planning_dateIdea_tourist_in_your_city_title => 'Turistas en su ciudad';
 
   @override
-  String get planning_dateIdea_tourist_in_your_city_about => 'Spend a day visiting the places visitors go to, in your own town. You will find things you have never noticed.';
+  String get planning_dateIdea_tourist_in_your_city_about => 'Pasen un día visitando los lugares a los que van los visitantes, en su propia ciudad. Encontrarán cosas en las que nunca se habían fijado.';
 
   @override
-  String get planning_dateIdea_tourist_in_your_city_activity1 => 'Look up the top sights';
+  String get planning_dateIdea_tourist_in_your_city_activity1 => 'Busquen los lugares más destacados';
 
   @override
-  String get planning_dateIdea_tourist_in_your_city_activity2 => 'Take a photo at each';
+  String get planning_dateIdea_tourist_in_your_city_activity2 => 'Saquen una foto en cada uno';
 
   @override
-  String get planning_dateIdea_tourist_in_your_city_activity3 => 'Eat like a tourist';
+  String get planning_dateIdea_tourist_in_your_city_activity3 => 'Coman como turistas';
 
   @override
-  String get planning_dateIdea_tourist_in_your_city_activity4 => 'Rate your own city out of ten';
+  String get planning_dateIdea_tourist_in_your_city_activity4 => 'Pongan nota a su propia ciudad del uno al diez';
 
   @override
-  String get planning_dateIdea_amusement_park_title => 'Amusement park';
+  String get planning_dateIdea_amusement_park_title => 'Parque de atracciones';
 
   @override
-  String get planning_dateIdea_amusement_park_about => 'Ride the rides and eat the snacks like kids. Screaming together brings you closer than you would think.';
+  String get planning_dateIdea_amusement_park_about => 'Suban a las atracciones y coman snacks como niños. Gritar juntos los acerca más de lo que imaginan.';
 
   @override
-  String get planning_dateIdea_amusement_park_activity1 => 'Pick your must-do rides';
+  String get planning_dateIdea_amusement_park_activity1 => 'Elijan las atracciones imprescindibles';
 
   @override
-  String get planning_dateIdea_amusement_park_activity2 => 'Hold hands on the scary one';
+  String get planning_dateIdea_amusement_park_activity2 => 'Tómense de la mano en la que da miedo';
 
   @override
-  String get planning_dateIdea_amusement_park_activity3 => 'Share something sweet';
+  String get planning_dateIdea_amusement_park_activity3 => 'Compartan algo dulce';
 
   @override
-  String get planning_dateIdea_amusement_park_activity4 => 'Win a prize at a stall';
+  String get planning_dateIdea_amusement_park_activity4 => 'Ganen un premio en una caseta';
 
   @override
-  String get planning_dateIdea_boat_ride_title => 'Boat ride';
+  String get planning_dateIdea_boat_ride_title => 'Paseo en barco';
 
   @override
-  String get planning_dateIdea_boat_ride_about => 'Take a boat across a lake, river or the sea. Being on the water changes how everything looks.';
+  String get planning_dateIdea_boat_ride_about => 'Naveguen en barco por un lago, un río o el mar. Estar sobre el agua cambia cómo se ve todo.';
 
   @override
-  String get planning_dateIdea_boat_ride_activity1 => 'Pick a short trip';
+  String get planning_dateIdea_boat_ride_activity1 => 'Elijan un trayecto corto';
 
   @override
-  String get planning_dateIdea_boat_ride_activity2 => 'Bring a light jacket';
+  String get planning_dateIdea_boat_ride_activity2 => 'Lleven una chaqueta ligera';
 
   @override
-  String get planning_dateIdea_boat_ride_activity3 => 'Watch the shore drift by';
+  String get planning_dateIdea_boat_ride_activity3 => 'Vean pasar la orilla';
 
   @override
-  String get planning_dateIdea_boat_ride_activity4 => 'Share a snack on deck';
+  String get planning_dateIdea_boat_ride_activity4 => 'Compartan algo para picar en cubierta';
 
   @override
-  String get planning_dateIdea_camping_title => 'Camping';
+  String get planning_dateIdea_camping_title => 'Acampada';
 
   @override
-  String get planning_dateIdea_camping_about => 'Spend a night under canvas or the stars. You will cook, chat and sleep far from the noise.';
+  String get planning_dateIdea_camping_about => 'Pasen una noche bajo una tienda o bajo las estrellas. Cocinarán, conversarán y dormirán lejos del ruido.';
 
   @override
-  String get planning_dateIdea_camping_activity1 => 'Pick a safe, quiet site';
+  String get planning_dateIdea_camping_activity1 => 'Elijan un sitio seguro y tranquilo';
 
   @override
-  String get planning_dateIdea_camping_activity2 => 'Pack food you can cook easily';
+  String get planning_dateIdea_camping_activity2 => 'Lleven comida fácil de cocinar';
 
   @override
-  String get planning_dateIdea_camping_activity3 => 'Build a fire if it is allowed';
+  String get planning_dateIdea_camping_activity3 => 'Hagan una fogata si está permitido';
 
   @override
-  String get planning_dateIdea_camping_activity4 => 'Wake up early to see the sunrise';
+  String get planning_dateIdea_camping_activity4 => 'Levántense temprano para ver el amanecer';
 
   @override
-  String get planning_dateIdea_volunteer_together_title => 'Volunteer together';
+  String get planning_dateIdea_volunteer_together_title => 'Hacer voluntariado juntos';
 
   @override
-  String get planning_dateIdea_volunteer_together_about => 'Give an afternoon to a cause you both care about. Helping others as a pair feels good and shows what you value.';
+  String get planning_dateIdea_volunteer_together_about => 'Dediquen una tarde a una causa que les importe a los dos. Ayudar a otros en pareja se siente bien y muestra lo que valoran.';
 
   @override
-  String get planning_dateIdea_volunteer_together_activity1 => 'Choose a cause you share';
+  String get planning_dateIdea_volunteer_together_activity1 => 'Elijan una causa que compartan';
 
   @override
-  String get planning_dateIdea_volunteer_together_activity2 => 'Sign up for a short shift';
+  String get planning_dateIdea_volunteer_together_activity2 => 'Apúntense a un turno corto';
 
   @override
-  String get planning_dateIdea_volunteer_together_activity3 => 'Talk about how it felt';
+  String get planning_dateIdea_volunteer_together_activity3 => 'Hablen de cómo se sintieron';
 
   @override
-  String get planning_dateIdea_volunteer_together_activity4 => 'Plan to do it again';
+  String get planning_dateIdea_volunteer_together_activity4 => 'Planeen volver a hacerlo';
 
   @override
-  String get planning_dateIdea_market_wander_title => 'Market wander';
+  String get planning_dateIdea_market_wander_title => 'Paseo por el mercado';
 
   @override
-  String get planning_dateIdea_market_wander_about => 'Stroll through a busy market with no list. Colour, noise and small treasures are everywhere.';
+  String get planning_dateIdea_market_wander_about => 'Paseen por un mercado concurrido sin lista. Hay color, ruido y pequeños tesoros por todas partes.';
 
   @override
-  String get planning_dateIdea_market_wander_activity1 => 'Set a small budget each';
+  String get planning_dateIdea_market_wander_activity1 => 'Fijen un presupuesto pequeño cada uno';
 
   @override
-  String get planning_dateIdea_market_wander_activity2 => 'Find something for each other';
+  String get planning_dateIdea_market_wander_activity2 => 'Encuentren algo el uno para el otro';
 
   @override
-  String get planning_dateIdea_market_wander_activity3 => 'Try a snack from a stall';
+  String get planning_dateIdea_market_wander_activity3 => 'Prueben un snack de un puesto';
 
   @override
-  String get planning_dateIdea_market_wander_activity4 => 'Bargain together';
+  String get planning_dateIdea_market_wander_activity4 => 'Regateen juntos';
 
   @override
-  String get planning_dateIdea_random_bus_ride_title => 'Random bus ride';
+  String get planning_dateIdea_random_bus_ride_title => 'Viaje en autobús al azar';
 
   @override
-  String get planning_dateIdea_random_bus_ride_about => 'Hop on a bus or trotro, ride to the end of the line and see what is there. It costs almost nothing.';
+  String get planning_dateIdea_random_bus_ride_about => 'Súbanse a un autobús o a un trotro, lleguen hasta el final de la línea y vean qué hay. Casi no cuesta nada.';
 
   @override
-  String get planning_dateIdea_random_bus_ride_activity1 => 'Pick a route you have never taken';
+  String get planning_dateIdea_random_bus_ride_activity1 => 'Elijan una ruta que nunca hayan tomado';
 
   @override
-  String get planning_dateIdea_random_bus_ride_activity2 => 'Get off at a stop that looks interesting';
+  String get planning_dateIdea_random_bus_ride_activity2 => 'Bájense en una parada que parezca interesante';
 
   @override
-  String get planning_dateIdea_random_bus_ride_activity3 => 'Find somewhere to eat';
+  String get planning_dateIdea_random_bus_ride_activity3 => 'Busquen dónde comer';
 
   @override
-  String get planning_dateIdea_random_bus_ride_activity4 => 'Find your way home together';
+  String get planning_dateIdea_random_bus_ride_activity4 => 'Encuentren juntos el camino a casa';
 
   @override
-  String get planning_dateIdea_mystery_date_title => 'Mystery date';
+  String get planning_dateIdea_mystery_date_title => 'Cita misteriosa';
 
   @override
-  String get planning_dateIdea_mystery_date_about => 'One of you plans the whole day and keeps it secret. Trusting each other with the surprise is half the fun.';
+  String get planning_dateIdea_mystery_date_about => 'Uno de ustedes planea todo el día y lo mantiene en secreto. Confiar el uno en el otro con la sorpresa es la mitad de la diversión.';
 
   @override
-  String get planning_dateIdea_mystery_date_activity1 => 'Pick who plans';
+  String get planning_dateIdea_mystery_date_activity1 => 'Elijan quién planea';
 
   @override
-  String get planning_dateIdea_mystery_date_activity2 => 'Give only the time to meet';
+  String get planning_dateIdea_mystery_date_activity2 => 'Den solo la hora para encontrarse';
 
   @override
-  String get planning_dateIdea_mystery_date_activity3 => 'Dress for anything';
+  String get planning_dateIdea_mystery_date_activity3 => 'Vístanse para cualquier cosa';
 
   @override
-  String get planning_dateIdea_mystery_date_activity4 => 'Swap roles next time';
+  String get planning_dateIdea_mystery_date_activity4 => 'Cambien de papeles la próxima vez';
 
   @override
-  String get planning_dateIdea_waterfall_trip_title => 'Waterfall trip';
+  String get planning_dateIdea_waterfall_trip_title => 'Visita a una cascada';
 
   @override
-  String get planning_dateIdea_waterfall_trip_about => 'Walk to a waterfall and cool off in the mist. The sound and the green around you refresh you both.';
+  String get planning_dateIdea_waterfall_trip_about => 'Caminen hasta una cascada y refrésquense con la bruma. El sonido y el verde a su alrededor los renuevan a los dos.';
 
   @override
-  String get planning_dateIdea_waterfall_trip_activity1 => 'Pick a safe, well-known trail';
+  String get planning_dateIdea_waterfall_trip_activity1 => 'Elijan un sendero seguro y conocido';
 
   @override
-  String get planning_dateIdea_waterfall_trip_activity2 => 'Bring water and a snack';
+  String get planning_dateIdea_waterfall_trip_activity2 => 'Lleven agua y algo para picar';
 
   @override
-  String get planning_dateIdea_waterfall_trip_activity3 => 'Take photos in the spray';
+  String get planning_dateIdea_waterfall_trip_activity3 => 'Saquen fotos entre la bruma';
 
   @override
-  String get planning_dateIdea_waterfall_trip_activity4 => 'Rest and enjoy the sound';
+  String get planning_dateIdea_waterfall_trip_activity4 => 'Descansen y disfruten del sonido';
 
   @override
-  String get planning_catScrResetTitle => 'Reset the template?';
+  String get planning_catScrResetTitle => '¿Restablecer la plantilla?';
 
   @override
-  String get planning_catScrResetBody => 'New plans will start from Attune\'s version. Plans you already made are not changed.';
+  String get planning_catScrResetBody => 'Los planes nuevos empezarán con la versión de Attune. Los planes que ya hicieron no cambian.';
 
   @override
-  String get planning_catScrResetConfirm => 'Reset';
+  String get planning_catScrResetConfirm => 'Restablecer';
 
   @override
   String planning_catScrDeleteTitle(String name, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Delete $name and its $count plans?',
-      one: 'Delete $name and its 1 plan?',
+      other: '¿Eliminar $name y sus $count planes?',
+      one: '¿Eliminar $name y su plan?',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_catScrDeleteBody => 'You can ask support to restore it within 30 days.';
+  String get planning_catScrDeleteBody => 'Puedes pedirle a soporte que la restaure en un plazo de 30 días.';
 
   @override
-  String get planning_catScrDeleteConfirm => 'Delete';
+  String get planning_catScrDeleteConfirm => 'Eliminar';
 
   @override
-  String get planning_catScrOptionsTooltip => 'Category options';
+  String get planning_catScrOptionsTooltip => 'Opciones de la categoría';
 
   @override
-  String get planning_catScrMenuClosed => 'Done & archived';
+  String get planning_catScrMenuClosed => 'Hechos y archivados';
 
   @override
-  String get planning_catScrMenuEditTemplate => 'Edit template';
+  String get planning_catScrMenuEditTemplate => 'Editar plantilla';
 
   @override
-  String get planning_catScrMenuEdit => 'Rename or restyle';
+  String get planning_catScrMenuEdit => 'Renombrar o cambiar el estilo';
 
   @override
-  String get planning_catScrMenuShow => 'Show on Planning';
+  String get planning_catScrMenuShow => 'Mostrar en Planes';
 
   @override
-  String get planning_catScrMenuHide => 'Hide';
+  String get planning_catScrMenuHide => 'Ocultar';
 
   @override
-  String get planning_catScrMenuReset => 'Reset template';
+  String get planning_catScrMenuReset => 'Restablecer plantilla';
 
   @override
-  String get planning_catScrMenuDelete => 'Delete category';
+  String get planning_catScrMenuDelete => 'Eliminar categoría';
 
   @override
-  String get planning_catScrNewNote => 'New note';
+  String get planning_catScrNewNote => 'Nueva nota';
 
   @override
-  String get planning_catScrNewPlan => 'New plan';
+  String get planning_catScrNewPlan => 'Nuevo plan';
 
   @override
-  String get planning_catScrLoadingNotes => 'Loading notes';
+  String get planning_catScrLoadingNotes => 'Cargando notas';
 
   @override
-  String get planning_catScrLoadingPlans => 'Loading plans';
+  String get planning_catScrLoadingPlans => 'Cargando planes';
 
   @override
-  String get planning_catScrNoNotes => 'No notes yet';
+  String get planning_catScrNoNotes => 'Aún no hay notas';
 
   @override
-  String get planning_catScrNoPlans => 'No plans here yet';
+  String get planning_catScrNoPlans => 'Aún no hay planes aquí';
 
   @override
-  String get planning_catScrNoNotesDetail => 'Write something down; you\'ll both see it.';
+  String get planning_catScrNoNotesDetail => 'Escriban algo; los dos lo verán.';
 
   @override
-  String get planning_catScrNoPlansDetail => 'Start a plan and you\'ll both see it here.';
+  String get planning_catScrNoPlansDetail => 'Empiecen un plan y los dos lo verán aquí.';
 
   @override
-  String get planning_catScrWriteOne => 'Write one';
+  String get planning_catScrWriteOne => 'Escribir una';
 
   @override
-  String get planning_catScrStartOne => 'Start one';
+  String get planning_catScrStartOne => 'Empezar uno';
 
   @override
-  String get planning_catScrLoadingMore => 'Loading more';
+  String get planning_catScrLoadingMore => 'Cargando más';
 
   @override
-  String get planning_catScrLoadMoreFailed => 'Could not load more. Try again';
+  String get planning_catScrLoadMoreFailed => 'No se pudo cargar más. Inténtalo de nuevo';
 
   @override
-  String get planning_catScrNothingFinished => 'Nothing finished yet';
+  String get planning_catScrNothingFinished => 'Aún no hay nada terminado';
 
   @override
-  String get planning_catScrPinned => 'Pinned';
+  String get planning_catScrPinned => 'Fijados';
 
   @override
   String planning_catScrChecklistDone(int done, int total) {
-    return '$done of $total done';
+    return '$done de $total hechos';
   }
 
   @override
-  String get planning_catScrPreviousDates => 'Previous dates';
+  String get planning_catScrPreviousDates => 'Citas anteriores';
 
   @override
   String planning_catScrLovedNudge(String title) {
-    return 'How was $title? Add what you loved.';
+    return '¿Cómo estuvo $title? Añadan lo que les encantó.';
   }
 
   @override
-  String get planning_catScrLoadingDateIdeas => 'Loading date ideas';
+  String get planning_catScrLoadingDateIdeas => 'Cargando ideas de citas';
 
   @override
-  String get planning_catScrSurpriseUs => 'Surprise us';
+  String get planning_catScrSurpriseUs => 'Sorpréndenos';
 
   @override
-  String get planning_catScrBrowseIdeas => 'Browse ideas';
+  String get planning_catScrBrowseIdeas => 'Ver ideas';
 
   @override
-  String get planning_catScrReadyTitle => 'Ready for a date night?';
+  String get planning_catScrReadyTitle => '¿Listos para una noche de cita?';
 
   @override
-  String get planning_catScrReadyBody => 'Browse ideas and plan one you\'ll both love, or tap Surprise us and we\'ll pick one for you.';
+  String get planning_catScrReadyBody => 'Vean ideas y planeen una que les encante a los dos, o toquen Sorpréndenos y elegiremos una por ustedes.';
 
   @override
-  String get planning_catScrIdeasRetry => 'Could not load ideas. Try again';
+  String get planning_catScrIdeasRetry => 'No se pudieron cargar las ideas. Inténtalo de nuevo';
 
   @override
-  String get planning_catScrLikesPrivate => 'Like ideas as you browse. Your likes stay private until you both like the same one.';
+  String get planning_catScrLikesPrivate => 'Marca con «me gusta» las ideas mientras exploras. Tus «me gusta» siguen siendo privados hasta que a los dos les guste la misma.';
 
   @override
-  String get planning_catScrLoading => 'Loading';
+  String get planning_catScrLoading => 'Cargando';
 
   @override
-  String get planning_catScrNoDatesYet => 'Date nights you\'ve had will show here.';
+  String get planning_catScrNoDatesYet => 'Las noches de cita que han tenido aparecerán aquí.';
 
   @override
-  String get planning_guidePlusFaqQ => 'Why did my new plan start blank?';
+  String get planning_guidePlusFaqQ => '¿Por qué mi plan nuevo empezó en blanco?';
 
   @override
-  String get planning_guidePlusFaqA => 'Starting a plan from this template is part of Plus, so without Plus a new plan starts blank, and you can tap Use template to see Plus.';
+  String get planning_guidePlusFaqA => 'Empezar un plan desde esta plantilla forma parte de Plus, así que sin Plus un plan nuevo empieza en blanco, y puedes tocar Usar plantilla para ver Plus.';
 
   @override
-  String get planning_guideOwnPlans_title => 'Your own plans';
+  String get planning_guideOwnPlans_title => 'Tus propios planes';
 
   @override
-  String get planning_guideOwnPlans_heading => 'How your own plans work';
+  String get planning_guideOwnPlans_heading => 'Cómo funcionan tus propios planes';
 
   @override
-  String get planning_guideOwnPlans_blocksTitle => 'The blocks in your plan';
+  String get planning_guideOwnPlans_blocksTitle => 'Los bloques de tu plan';
 
   @override
-  String get planning_guideOwnPlans_note => 'Add the blocks you need with Insert, in the bar at the bottom of your plan.';
+  String get planning_guideOwnPlans_note => 'Añade los bloques que necesites con Insertar, en la barra de la parte inferior de tu plan.';
 
   @override
-  String get planning_guideOwnPlans_about => 'A plan in a category you made starts blank, and you choose the blocks it needs.';
+  String get planning_guideOwnPlans_about => 'Un plan en una categoría que crearon ustedes empieza en blanco, y eligen los bloques que necesita.';
 
   @override
-  String get planning_guideOwnPlans_step1 => 'Tap + on the category page and give your plan a title.';
+  String get planning_guideOwnPlans_step1 => 'Toca + en la página de la categoría y ponle un título a tu plan.';
 
   @override
-  String get planning_guideOwnPlans_step2 => 'Once you are in your plan, tap Insert in the bar at the bottom.';
+  String get planning_guideOwnPlans_step2 => 'Cuando estés dentro de tu plan, toca Insertar en la barra de la parte inferior.';
 
   @override
-  String get planning_guideOwnPlans_step3 => 'Tap a block, such as Checklist, Date, Place or Budget, and it goes where your cursor is.';
+  String get planning_guideOwnPlans_step3 => 'Toca un bloque, como Lista de verificación, Fecha, Lugar o Presupuesto, y se coloca donde esté tu cursor.';
 
   @override
-  String get planning_guideOwnPlans_step4 => 'You can add more blocks as your plan grows.';
+  String get planning_guideOwnPlans_step4 => 'Puedes añadir más bloques a medida que tu plan crezca.';
 
   @override
-  String get planning_guideOwnPlans_step5 => 'Come back any time, and your partner can add and change things too.';
+  String get planning_guideOwnPlans_step5 => 'Vuelve cuando quieras; tu pareja también puede añadir y cambiar cosas.';
 
   @override
-  String get planning_guideOwnPlans_tip1 => 'Start with the one or two blocks you need, and add more later.';
+  String get planning_guideOwnPlans_tip1 => 'Empieza con el bloque o los dos bloques que necesites y añade más después.';
 
   @override
-  String get planning_guideOwnPlans_tip2 => 'A countdown counts to one date, so if your plan has more than one date, tap the countdown to pick which one it uses.';
+  String get planning_guideOwnPlans_tip2 => 'Una cuenta regresiva cuenta hasta una sola fecha, así que si tu plan tiene más de una fecha, toca la cuenta regresiva para elegir cuál usa.';
 
   @override
-  String get planning_guideOwnPlans_faq1Q => 'Can I make every new plan start with the same blocks?';
+  String get planning_guideOwnPlans_faq1Q => '¿Puedo hacer que cada plan nuevo empiece con los mismos bloques?';
 
   @override
-  String get planning_guideOwnPlans_faq1A => 'Yes, tap Edit template in the category\'s menu, and new plans can then start from it.';
+  String get planning_guideOwnPlans_faq1A => 'Sí, toca Editar plantilla en el menú de la categoría, y los planes nuevos podrán empezar desde ella.';
 
   @override
-  String get planning_guideOwnPlans_faq2Q => 'Where does a new block go?';
+  String get planning_guideOwnPlans_faq2Q => '¿Dónde se coloca un bloque nuevo?';
 
   @override
-  String get planning_guideOwnPlans_faq2A => 'It goes where your cursor is, and if there is no cursor, it goes after the block you last tapped, or at the end.';
+  String get planning_guideOwnPlans_faq2A => 'Se coloca donde esté tu cursor, y si no hay cursor, va después del último bloque que tocaste, o al final.';
 
   @override
-  String get planning_guideOwnPlans_faq3Q => 'Will a date show on my calendar?';
+  String get planning_guideOwnPlans_faq3Q => '¿Aparecerá una fecha en mi calendario?';
 
   @override
-  String get planning_guideOwnPlans_faq3A => 'Yes, a date you set in a Date block shows in the Calendar tab.';
+  String get planning_guideOwnPlans_faq3A => 'Sí, una fecha que pongas en un bloque Fecha aparece en la pestaña Calendario.';
 
   @override
-  String get planning_guideOwnPlans_faq4Q => 'Can I move or delete a block?';
+  String get planning_guideOwnPlans_faq4Q => '¿Puedo mover o eliminar un bloque?';
 
   @override
-  String get planning_guideOwnPlans_faq4A => 'Yes, open the block\'s menu and tap Move up, Move down or Delete.';
+  String get planning_guideOwnPlans_faq4A => 'Sí, abre el menú del bloque y toca Subir, Bajar o Eliminar.';
 
   @override
-  String get planning_guideDateNights_title => 'Date nights';
+  String get planning_guideDateNights_title => 'Noches de cita';
 
   @override
-  String get planning_guideDateNights_heading => 'How planning a date night works';
+  String get planning_guideDateNights_heading => 'Cómo funciona planear una noche de cita';
 
   @override
-  String get planning_guideDateNights_blocksTitle => 'The blocks in your date night plan';
+  String get planning_guideDateNights_blocksTitle => 'Los bloques de tu plan de noche de cita';
 
   @override
-  String get planning_guideDateNights_note => 'Plan a night out, count down to it, and keep your memories of it.';
+  String get planning_guideDateNights_note => 'Planeen una noche fuera, cuenten los días que faltan y guarden sus recuerdos de ella.';
 
   @override
-  String get planning_guideDateNights_about => 'Date nights helps you plan a night out, and afterwards it keeps what you loved and your photos.';
+  String get planning_guideDateNights_about => 'Noches de cita les ayuda a planear una noche fuera y, después, guarda lo que les encantó y sus fotos.';
 
   @override
-  String get planning_guideDateNights_step1 => 'When you create a date night plan, you are asked \"When\'s the date?\", and if you are not sure yet, you can tap Skip.';
+  String get planning_guideDateNights_step1 => 'Cuando creas un plan de noche de cita, te preguntan «¿Cuándo es la cita?», y si aún no estás seguro, puedes tocar Omitir.';
 
   @override
-  String get planning_guideDateNights_step2 => 'Fill in Where, and then write your plan in The plan.';
+  String get planning_guideDateNights_step2 => 'Rellena Where y luego escribe tu plan en The plan.';
 
   @override
-  String get planning_guideDateNights_step3 => 'If you have a link for the idea, add it in Idea link.';
+  String get planning_guideDateNights_step3 => 'Si tienes un enlace de la idea, añádelo en Idea link.';
 
   @override
-  String get planning_guideDateNights_step4 => 'Add what you expect to spend in Expenses, which starts with Food, Drinks and Transport.';
+  String get planning_guideDateNights_step4 => 'Añade lo que esperas gastar en Gastos, que empieza con Food, Drinks y Transport.';
 
   @override
-  String get planning_guideDateNights_step5 => 'After the night, write what you loved and add your photos or videos to Memories.';
+  String get planning_guideDateNights_step5 => 'Después de la noche, escribe lo que te encantó y añade tus fotos o videos a Memories.';
 
   @override
-  String get planning_guideDateNights_tip1 => 'If you are not sure what to do, tap Browse ideas or Surprise us on the Date nights page.';
+  String get planning_guideDateNights_tip1 => 'Si no saben qué hacer, toquen Ver ideas o Sorpréndenos en la página de Noches de cita.';
 
   @override
-  String get planning_guideDateNights_tip2 => 'Add the date as soon as you know it, because the countdown starts then.';
+  String get planning_guideDateNights_tip2 => 'Añade la fecha en cuanto la sepas, porque la cuenta regresiva empieza entonces.';
 
   @override
-  String get planning_guideDateNights_tip3 => 'Write what you loved soon after the night, since small things are easy to forget.';
+  String get planning_guideDateNights_tip3 => 'Escribe lo que te encantó poco después de la noche, porque las cosas pequeñas se olvidan fácilmente.';
 
   @override
-  String get planning_guideDateNights_faq1Q => 'Can I plan a date night before I know the date?';
+  String get planning_guideDateNights_faq1Q => '¿Puedo planear una noche de cita antes de saber la fecha?';
 
   @override
-  String get planning_guideDateNights_faq1A => 'Yes, tap Skip when your date night plan asks for the date, and you can add the date later.';
+  String get planning_guideDateNights_faq1A => 'Sí, toca Omitir cuando tu plan de noche de cita pida la fecha, y podrás añadirla más tarde.';
 
   @override
-  String get planning_guideDateNights_faq2Q => 'Will the date show on my calendar?';
+  String get planning_guideDateNights_faq2Q => '¿Aparecerá la fecha en mi calendario?';
 
   @override
-  String get planning_guideDateNights_faq2A => 'Yes, the date in When shows in the Calendar tab.';
+  String get planning_guideDateNights_faq2A => 'Sí, la fecha de When aparece en la pestaña Calendario.';
 
   @override
-  String get planning_guideDateNights_faq3Q => 'Does my date night show on the map?';
+  String get planning_guideDateNights_faq3Q => '¿Mi noche de cita aparece en el mapa?';
 
   @override
-  String get planning_guideDateNights_faq3A => 'Yes, once Where has a place, it shows as a pin on the Map tab, and when you tap the pin, it opens your date night plan.';
+  String get planning_guideDateNights_faq3A => 'Sí, en cuanto Where tiene un lugar, aparece como un marcador en la pestaña Mapa, y al tocar el marcador se abre tu plan de noche de cita.';
 
   @override
-  String get planning_guideDateNights_faq4Q => 'Can my partner see the ideas I like?';
+  String get planning_guideDateNights_faq4Q => '¿Puede mi pareja ver las ideas que me gustan?';
 
   @override
-  String get planning_guideDateNights_faq4A => 'No, your likes are private, and an idea only shows as liked when your partner likes it too.';
+  String get planning_guideDateNights_faq4A => 'No, tus «me gusta» son privados, y una idea solo aparece como que gusta cuando a tu pareja también le gusta.';
 
   @override
-  String get planning_guideDateNights_faq5Q => 'What does Surprise us do?';
+  String get planning_guideDateNights_faq5Q => '¿Qué hace Sorpréndenos?';
 
   @override
-  String get planning_guideDateNights_faq5A => 'It picks a date idea at random and skips any idea you planned in the last 30 days, and you can tap Another to pick again.';
+  String get planning_guideDateNights_faq5A => 'Elige una idea de cita al azar y omite cualquier idea que hayan planeado en los últimos 30 días, y puedes tocar Otra para elegir de nuevo.';
 
   @override
-  String get planning_guideDateNights_faq6Q => 'Can I add a video to Memories?';
+  String get planning_guideDateNights_faq6Q => '¿Puedo añadir un video a Memories?';
 
   @override
-  String get planning_guideDateNights_faq6A => 'Yes, tap Add a video, and a video can be up to 3 minutes long.';
+  String get planning_guideDateNights_faq6A => 'Sí, toca Añadir un video, y un video puede durar hasta 3 minutos.';
 
   @override
-  String get planning_guideDiet_title => 'Diet';
+  String get planning_guideDiet_title => 'Dieta';
 
   @override
-  String get planning_guideDiet_heading => 'How planning your meals works';
+  String get planning_guideDiet_heading => 'Cómo funciona planear tus comidas';
 
   @override
-  String get planning_guideDiet_blocksTitle => 'The blocks in your meal plan';
+  String get planning_guideDiet_blocksTitle => 'Los bloques de tu plan de comidas';
 
   @override
-  String get planning_guideDiet_note => 'Plan your meals for the week and cook at home more often.';
+  String get planning_guideDiet_note => 'Planea tus comidas de la semana y cocina en casa más a menudo.';
 
   @override
-  String get planning_guideDiet_about => 'Diet helps you plan your meals for the week, and it also counts how often you cook at home.';
+  String get planning_guideDiet_about => 'Dieta te ayuda a planear tus comidas de la semana, y también cuenta cuántas veces cocinas en casa.';
 
   @override
-  String get planning_guideDiet_step1 => 'When you create a meal plan, you are asked how many times a week you want to cook at home, and you can pick from 1 to 7.';
+  String get planning_guideDiet_step1 => 'Cuando creas un plan de comidas, te preguntan cuántas veces por semana quieres cocinar en casa, y puedes elegir de 1 a 7.';
 
   @override
-  String get planning_guideDiet_step2 => 'Fill in the Meal plan table for each day.';
+  String get planning_guideDiet_step2 => 'Rellena la tabla Meal plan para cada día.';
 
   @override
-  String get planning_guideDiet_step3 => 'Add what you need to buy to Shopping.';
+  String get planning_guideDiet_step3 => 'Añade lo que necesitas comprar a Shopping.';
 
   @override
-  String get planning_guideDiet_step4 => 'Each time you cook at home, tap Did it today on Cook at home.';
+  String get planning_guideDiet_step4 => 'Cada vez que cocines en casa, toca Hecho hoy en Cook at home.';
 
   @override
-  String get planning_guideDiet_step5 => 'If you forgot a day, tap Another day and pick it.';
+  String get planning_guideDiet_step5 => 'Si olvidaste un día, toca Otro día y elígelo.';
 
   @override
-  String get planning_guideDiet_tip1 => 'Pick a number you can keep, and tap Times a week whenever you want to change it.';
+  String get planning_guideDiet_tip1 => 'Elige un número que puedas mantener, y toca Veces por semana cuando quieras cambiarlo.';
 
   @override
-  String get planning_guideDiet_tip2 => 'A new week starts every Monday, and last week does not carry over.';
+  String get planning_guideDiet_tip2 => 'Una semana nueva empieza cada lunes, y la semana pasada no se acumula.';
 
   @override
-  String get planning_guideDiet_faq1Q => 'How many times a week can I choose?';
+  String get planning_guideDiet_faq1Q => '¿Cuántas veces por semana puedo elegir?';
 
   @override
-  String get planning_guideDiet_faq1A => 'You can choose from once a week up to 7 times a week.';
+  String get planning_guideDiet_faq1A => 'Puedes elegir desde una vez por semana hasta 7 veces por semana.';
 
   @override
-  String get planning_guideDiet_faq2Q => 'Can my partner mark a day too?';
+  String get planning_guideDiet_faq2Q => '¿Puede mi pareja marcar también un día?';
 
   @override
-  String get planning_guideDiet_faq2A => 'Yes, you or your partner can tap Did it today, and each day counts once.';
+  String get planning_guideDiet_faq2A => 'Sí, tú o tu pareja pueden tocar Hecho hoy, y cada día cuenta una vez.';
 
   @override
-  String get planning_guideDiet_faq3Q => 'I forgot to tap yesterday, can I fix it?';
+  String get planning_guideDiet_faq3Q => 'Olvidé tocar ayer, ¿puedo arreglarlo?';
 
   @override
-  String get planning_guideDiet_faq3A => 'Yes, tap Another day, and you can pick any of the last 7 days.';
+  String get planning_guideDiet_faq3A => 'Sí, toca Otro día y puedes elegir cualquiera de los últimos 7 días.';
 
   @override
-  String get planning_guideDiet_faq4Q => 'When does the week start again?';
+  String get planning_guideDiet_faq4Q => '¿Cuándo vuelve a empezar la semana?';
 
   @override
-  String get planning_guideDiet_faq4A => 'It starts again every Monday.';
+  String get planning_guideDiet_faq4A => 'Vuelve a empezar cada lunes.';
 
   @override
-  String get planning_guideDiet_faq5Q => 'Can I see how it has been going?';
+  String get planning_guideDiet_faq5Q => '¿Puedo ver cómo ha ido?';
 
   @override
-  String get planning_guideDiet_faq5A => 'Yes, Progress over time shows each past week as a bar.';
+  String get planning_guideDiet_faq5A => 'Sí, Progreso con el tiempo muestra cada semana pasada como una barra.';
 
   @override
-  String get planning_guideEvents_title => 'Events';
+  String get planning_guideEvents_title => 'Eventos';
 
   @override
-  String get planning_guideEvents_heading => 'How planning an event works';
+  String get planning_guideEvents_heading => 'Cómo funciona planear un evento';
 
   @override
-  String get planning_guideEvents_blocksTitle => 'The blocks in your event plan';
+  String get planning_guideEvents_blocksTitle => 'Los bloques de tu plan de evento';
 
   @override
-  String get planning_guideEvents_note => 'Plan a big day, such as a wedding or a birthday, with everything in one place.';
+  String get planning_guideEvents_note => 'Planeen un gran día, como una boda o un cumpleaños, con todo en un solo lugar.';
 
   @override
-  String get planning_guideEvents_about => 'Events is for big days you plan with your partner, and it keeps the date, costs, bookings and guests in one plan.';
+  String get planning_guideEvents_about => 'Eventos es para los grandes días que planean con su pareja, y reúne la fecha, los costos, las reservas y los invitados en un solo plan.';
 
   @override
-  String get planning_guideEvents_step1 => 'When you create an event plan, you pick what you are celebrating, and then you add the day if you know it.';
+  String get planning_guideEvents_step1 => 'Cuando creas un plan de evento, eliges qué celebras, y luego añades el día si lo sabes.';
 
   @override
-  String get planning_guideEvents_step2 => 'On the cover, tap the name to rename your event.';
+  String get planning_guideEvents_step2 => 'En la portada, toca el nombre para renombrar tu evento.';
 
   @override
-  String get planning_guideEvents_step3 => 'Add your amounts in Expenses, whose lines start with no amounts.';
+  String get planning_guideEvents_step3 => 'Añade tus importes en Gastos, cuyas líneas empiezan sin importes.';
 
   @override
-  String get planning_guideEvents_step4 => 'Work through To book, and tick each thing once it is booked.';
+  String get planning_guideEvents_step4 => 'Repasa To book y marca cada cosa cuando esté reservada.';
 
   @override
-  String get planning_guideEvents_step5 => 'Add your guests to the Guests table.';
+  String get planning_guideEvents_step5 => 'Añade a tus invitados a la tabla Guests.';
 
   @override
-  String get planning_guideEvents_tip1 => 'Pick the kind when you start, because the To book list and the costs are made for that kind.';
+  String get planning_guideEvents_tip1 => 'Elige el tipo al empezar, porque la lista To book y los costos están hechos para ese tipo.';
 
   @override
-  String get planning_guideEvents_tip2 => 'Tap a count above the guest list, such as Coming, to see just those guests.';
+  String get planning_guideEvents_tip2 => 'Toca un número encima de la lista de invitados, como Coming, para ver solo a esos invitados.';
 
   @override
-  String get planning_guideEvents_tip3 => 'Add your caterer, your venue and your other suppliers to Suppliers, so you or your partner can call or text them from your event plan in one tap.';
+  String get planning_guideEvents_tip3 => 'Añade a tu proveedor de catering, tu local y tus otros proveedores a Suppliers, para que tú o tu pareja puedan llamarlos o escribirles desde su plan de evento con un toque.';
 
   @override
-  String get planning_guideEvents_faq1Q => 'What kinds of event can I pick?';
+  String get planning_guideEvents_faq1Q => '¿Qué tipos de evento puedo elegir?';
 
   @override
-  String get planning_guideEvents_faq1A => 'You can pick Wedding, Birthday, Anniversary, Engagement, Baby shower, Graduation, Party or Something else.';
+  String get planning_guideEvents_faq1A => 'Puedes elegir Boda, Cumpleaños, Aniversario, Compromiso, Baby shower, Graduación, Fiesta u Otra cosa.';
 
   @override
-  String get planning_guideEvents_faq2Q => 'Can I change the kind later?';
+  String get planning_guideEvents_faq2Q => '¿Puedo cambiar el tipo más adelante?';
 
   @override
-  String get planning_guideEvents_faq2A => 'Yes, tap the kind under the name on the cover, and your lists stay as they are.';
+  String get planning_guideEvents_faq2A => 'Sí, toca el tipo debajo del nombre en la portada, y tus listas se quedan como están.';
 
   @override
-  String get planning_guideEvents_faq3Q => 'Does an anniversary have a guest list?';
+  String get planning_guideEvents_faq3Q => '¿Un aniversario tiene lista de invitados?';
 
   @override
-  String get planning_guideEvents_faq3A => 'No, if you pick Anniversary when you start, your event plan has no Guests table.';
+  String get planning_guideEvents_faq3A => 'No, si eliges Aniversario al empezar, tu plan de evento no tiene tabla Guests.';
 
   @override
-  String get planning_guideEvents_faq4Q => 'How many guests can I add?';
+  String get planning_guideEvents_faq4Q => '¿Cuántos invitados puedo añadir?';
 
   @override
-  String get planning_guideEvents_faq4A => 'You can add up to 500.';
+  String get planning_guideEvents_faq4A => 'Puedes añadir hasta 500.';
 
   @override
-  String get planning_guideEvents_faq5Q => 'How do I see only the guests who are coming?';
+  String get planning_guideEvents_faq5Q => '¿Cómo veo solo a los invitados que vienen?';
 
   @override
-  String get planning_guideEvents_faq5A => 'Tap Coming above the list, and tap it again to see everyone.';
+  String get planning_guideEvents_faq5A => 'Toca Coming encima de la lista, y tócalo otra vez para ver a todos.';
 
   @override
-  String get planning_guideEvents_faq6Q => 'Can I skip the questions?';
+  String get planning_guideEvents_faq6Q => '¿Puedo omitir las preguntas?';
 
   @override
-  String get planning_guideEvents_faq6A => 'Yes, tap Skip, and your event plan then starts from the template as it is.';
+  String get planning_guideEvents_faq6A => 'Sí, toca Omitir, y tu plan de evento empezará desde la plantilla tal como está.';
 
   @override
-  String get planning_guideBaby_title => 'Baby';
+  String get planning_guideBaby_title => 'Bebé';
 
   @override
-  String get planning_guideBaby_heading => 'How planning for your baby works';
+  String get planning_guideBaby_heading => 'Cómo funciona planear para su bebé';
 
   @override
-  String get planning_guideBaby_blocksTitle => 'The blocks in your baby plan';
+  String get planning_guideBaby_blocksTitle => 'Los bloques de tu plan del bebé';
 
   @override
-  String get planning_guideBaby_note => 'Get ready for your baby together, with the due date, the hospital bag and the nursery in one place.';
+  String get planning_guideBaby_note => 'Prepárense juntos para su bebé, con la fecha del parto, la bolsa del hospital y el cuarto del bebé en un solo lugar.';
 
   @override
-  String get planning_guideBaby_about => 'Baby is for the months before your baby arrives, and it keeps the due date, what to pack, who to call and the names you like in one plan.';
+  String get planning_guideBaby_about => 'Bebé es para los meses antes de que llegue su bebé, y reúne en un solo plan la fecha del parto, qué empacar, a quién llamar y los nombres que les gustan.';
 
   @override
-  String get planning_guideBaby_step1 => 'When you create a baby plan, add the due date if you know it, and the countdown counts to it.';
+  String get planning_guideBaby_step1 => 'Cuando creas un plan del bebé, añade la fecha del parto si la sabes, y la cuenta regresiva cuenta hasta ella.';
 
   @override
-  String get planning_guideBaby_step2 => 'Tick off the hospital bag as you pack it, starting with what you need for mum.';
+  String get planning_guideBaby_step2 => 'Marca la bolsa del hospital a medida que la prepares, empezando por lo que necesita la mamá.';
 
   @override
-  String get planning_guideBaby_step3 => 'Add your midwife, your hospital and anyone else you may need to call to Midwife & hospital.';
+  String get planning_guideBaby_step3 => 'Añade a tu partera, tu hospital y a cualquier otra persona a quien puedas necesitar llamar en Midwife & hospital.';
 
   @override
-  String get planning_guideBaby_step4 => 'Work through the Nursery list as you get each thing ready.';
+  String get planning_guideBaby_step4 => 'Repasa la lista Nursery a medida que tengas cada cosa lista.';
 
   @override
-  String get planning_guideBaby_step5 => 'Add names to Names we like, and heart the ones you love.';
+  String get planning_guideBaby_step5 => 'Añade nombres a Names we like y pon un corazón a los que te encanten.';
 
   @override
-  String get planning_guideBaby_tip1 => 'Pack the hospital bag a few weeks before the due date, so it is ready if your baby comes early.';
+  String get planning_guideBaby_tip1 => 'Prepara la bolsa del hospital unas semanas antes de la fecha del parto, para que esté lista si su bebé llega antes.';
 
   @override
-  String get planning_guideBaby_tip2 => 'Put the hospital and the midwife in first, so you or your partner can call them in one tap when the day comes.';
+  String get planning_guideBaby_tip2 => 'Pon primero el hospital y a la partera, para que tú o tu pareja puedan llamarlos con un toque cuando llegue el día.';
 
   @override
-  String get planning_guideBaby_faq1Q => 'Can my partner see the names I heart?';
+  String get planning_guideBaby_faq1Q => '¿Puede mi pareja ver los nombres a los que pongo corazón?';
 
   @override
-  String get planning_guideBaby_faq1A => 'No, your hearts are private, and a name shows as loved only when you both heart it.';
+  String get planning_guideBaby_faq1A => 'No, tus corazones son privados, y un nombre solo aparece como querido cuando los dos le ponen corazón.';
 
   @override
-  String get planning_guideBaby_faq2Q => 'What if the due date changes?';
+  String get planning_guideBaby_faq2Q => '¿Y si cambia la fecha del parto?';
 
   @override
-  String get planning_guideBaby_faq2A => 'Tap the due date and change it, and the countdown changes with it.';
+  String get planning_guideBaby_faq2A => 'Toca la fecha del parto y cámbiala, y la cuenta regresiva cambia con ella.';
 
   @override
-  String get planning_guideBaby_faq3Q => 'Can I add things to the hospital bag?';
+  String get planning_guideBaby_faq3Q => '¿Puedo añadir cosas a la bolsa del hospital?';
 
   @override
-  String get planning_guideBaby_faq3A => 'Yes, tap Add item at the bottom of the list, and you can delete the things you do not need.';
+  String get planning_guideBaby_faq3A => 'Sí, toca Añadir elemento al final de la lista, y puedes eliminar lo que no necesites.';
 
   @override
-  String get planning_guideBaby_faq4Q => 'Will the due date show on my calendar?';
+  String get planning_guideBaby_faq4Q => '¿La fecha del parto aparecerá en mi calendario?';
 
   @override
-  String get planning_guideBaby_faq4A => 'Yes, the due date shows in the Calendar tab.';
+  String get planning_guideBaby_faq4A => 'Sí, la fecha del parto aparece en la pestaña Calendario.';
 
   @override
-  String get planning_guideFamily_title => 'Family';
+  String get planning_guideFamily_title => 'Familia';
 
   @override
-  String get planning_guideFamily_heading => 'How planning for your family works';
+  String get planning_guideFamily_heading => 'Cómo funciona planear para su familia';
 
   @override
-  String get planning_guideFamily_blocksTitle => 'The blocks in your family plan';
+  String get planning_guideFamily_blocksTitle => 'Los bloques de tu plan familiar';
 
   @override
-  String get planning_guideFamily_note => 'Keep track of the kids\' visits, fees and activities, and who to call, in one place.';
+  String get planning_guideFamily_note => 'Lleven en un solo lugar las visitas, los pagos y las actividades de los niños, y a quién llamar.';
 
   @override
-  String get planning_guideFamily_about => 'Family is for running family life together, such as the kids\' appointments, school fees and activities, and the people you call for them.';
+  String get planning_guideFamily_about => 'Familia es para llevar juntos la vida familiar, como las citas médicas, las cuotas del colegio y las actividades de los niños, y las personas a las que llaman por ellos.';
 
   @override
-  String get planning_guideFamily_step1 => 'Tap + and give your family plan a title, such as This term.';
+  String get planning_guideFamily_step1 => 'Toca + y ponle un título a tu plan familiar, como Este trimestre.';
 
   @override
-  String get planning_guideFamily_step2 => 'Tick off the Kids list as you go, and add each child\'s own things to it.';
+  String get planning_guideFamily_step2 => 'Marca la lista Kids a medida que avances, y añade a ella las cosas propias de cada niño.';
 
   @override
-  String get planning_guideFamily_step3 => 'Set the next appointment, such as the doctor or the dentist, and it shows in the Calendar tab.';
+  String get planning_guideFamily_step3 => 'Fija la próxima cita, como la del médico o el dentista, y aparece en la pestaña Calendario.';
 
   @override
-  String get planning_guideFamily_step4 => 'Add the school, the doctor, the babysitter and anyone else you call to Who to call.';
+  String get planning_guideFamily_step4 => 'Añade el colegio, al médico, a la niñera y a cualquier otra persona a quien llames en A quién llamar.';
 
   @override
-  String get planning_guideFamily_tip1 => 'Start a new family plan each term, so each one keeps only what is happening now.';
+  String get planning_guideFamily_tip1 => 'Empiecen un plan familiar nuevo cada trimestre, para que cada uno guarde solo lo que está pasando ahora.';
 
   @override
-  String get planning_guideFamily_tip2 => 'Add a contact to a to-do, such as Pay the school fees, so the school is one tap away when you need it.';
+  String get planning_guideFamily_tip2 => 'Añade un contacto a un pendiente, como Pagar la cuota del colegio, para tener el colegio a un toque cuando lo necesites.';
 
   @override
-  String get planning_guideFamily_faq1Q => 'Can my partner add to it too?';
+  String get planning_guideFamily_faq1Q => '¿Puede mi pareja añadir cosas también?';
 
   @override
-  String get planning_guideFamily_faq1A => 'Yes, plans are shared, so your partner can add, change or tick things off.';
+  String get planning_guideFamily_faq1A => 'Sí, los planes son compartidos, así que tu pareja puede añadir, cambiar o marcar cosas.';
 
   @override
-  String get planning_guideFamily_faq2Q => 'How do I call someone in Who to call?';
+  String get planning_guideFamily_faq2Q => '¿Cómo llamo a alguien en A quién llamar?';
 
   @override
-  String get planning_guideFamily_faq2A => 'Tap the call button next to their name, or tap their name to text, email or save them to your phone.';
+  String get planning_guideFamily_faq2A => 'Toca el botón de llamada junto a su nombre, o toca su nombre para escribirle, enviarle un correo o guardarlo en tu teléfono.';
 
   @override
-  String get planning_guideFamily_faq3Q => 'Can I have more than one appointment?';
+  String get planning_guideFamily_faq3Q => '¿Puedo tener más de una cita?';
 
   @override
-  String get planning_guideFamily_faq3A => 'Yes, tap Insert and then Date to add another date, and each one shows in the Calendar tab.';
+  String get planning_guideFamily_faq3A => 'Sí, toca Insertar y luego Fecha para añadir otra fecha, y cada una aparece en la pestaña Calendario.';
 
   @override
-  String get planning_guideEveryday_title => 'Everyday';
+  String get planning_guideEveryday_title => 'Día a día';
 
   @override
-  String get planning_guideEveryday_heading => 'How your everyday plans work';
+  String get planning_guideEveryday_heading => 'Cómo funcionan tus planes del día a día';
 
   @override
-  String get planning_guideEveryday_blocksTitle => 'The blocks in your everyday plan';
+  String get planning_guideEveryday_blocksTitle => 'Los bloques de tu plan del día a día';
 
   @override
-  String get planning_guideEveryday_note => 'A blank page for small notes and things you want to remember.';
+  String get planning_guideEveryday_note => 'Una página en blanco para notas pequeñas y cosas que quieres recordar.';
 
   @override
-  String get planning_guideEveryday_about => 'Everyday starts as one blank page, and you can use it for anything that does not fit another category.';
+  String get planning_guideEveryday_about => 'Día a día empieza como una página en blanco, y puedes usarlo para cualquier cosa que no encaje en otra categoría.';
 
   @override
-  String get planning_guideEveryday_step1 => 'Tap + and give your everyday plan a title.';
+  String get planning_guideEveryday_step1 => 'Toca + y ponle un título a tu plan del día a día.';
 
   @override
-  String get planning_guideEveryday_step2 => 'Write straight into the page.';
+  String get planning_guideEveryday_step2 => 'Escribe directamente en la página.';
 
   @override
-  String get planning_guideEveryday_step3 => 'Tap Home to add headings, colours and lists.';
+  String get planning_guideEveryday_step3 => 'Toca Inicio para añadir encabezados, colores y listas.';
 
   @override
-  String get planning_guideEveryday_step4 => 'Tap Insert to add a block, such as a checklist or a date, and it goes where your cursor is.';
+  String get planning_guideEveryday_step4 => 'Toca Insertar para añadir un bloque, como una lista de verificación o una fecha, y se coloca donde esté tu cursor.';
 
   @override
-  String get planning_guideEveryday_tip1 => 'Start with words only, and add blocks when you need them.';
+  String get planning_guideEveryday_tip1 => 'Empieza solo con palabras, y añade bloques cuando los necesites.';
 
   @override
-  String get planning_guideEveryday_faq1Q => 'Can I add a checklist later?';
+  String get planning_guideEveryday_faq1Q => '¿Puedo añadir una lista de verificación más tarde?';
 
   @override
-  String get planning_guideEveryday_faq1A => 'Yes, tap Insert and then Checklist, and it goes where your cursor is.';
+  String get planning_guideEveryday_faq1A => 'Sí, toca Insertar y luego Lista de verificación, y se coloca donde esté tu cursor.';
 
   @override
-  String get planning_guideEveryday_faq2Q => 'Can my partner write in it too?';
+  String get planning_guideEveryday_faq2Q => '¿Puede mi pareja escribir en él también?';
 
   @override
-  String get planning_guideEveryday_faq2A => 'Yes, plans are shared, so your partner can add, change or delete things in it.';
+  String get planning_guideEveryday_faq2A => 'Sí, los planes son compartidos, así que tu pareja puede añadir, cambiar o eliminar cosas en él.';
 
   @override
-  String get planning_guideEveryday_faq3Q => 'Can I put a plan away without deleting it?';
+  String get planning_guideEveryday_faq3Q => '¿Puedo dejar un plan a un lado sin eliminarlo?';
 
   @override
-  String get planning_guideEveryday_faq3A => 'Yes, tap Put away gently in the plan\'s menu, and it moves to Done & archived, where you can open it and tap Reopen to bring it back.';
+  String get planning_guideEveryday_faq3A => 'Sí, toca Dejar a un lado con calma en el menú del plan, y pasa a Hechos y archivados, donde puedes abrirlo y tocar Reabrir para recuperarlo.';
 
   @override
-  String get planning_guideGoals_title => 'Goals';
+  String get planning_guideGoals_title => 'Metas';
 
   @override
-  String get planning_guideGoals_heading => 'How your goals work';
+  String get planning_guideGoals_heading => 'Cómo funcionan tus metas';
 
   @override
-  String get planning_guideGoals_blocksTitle => 'The blocks in your goal plan';
+  String get planning_guideGoals_blocksTitle => 'Los bloques de tu plan de meta';
 
   @override
-  String get planning_guideGoals_note => 'Pick something to work toward and track it together with your partner.';
+  String get planning_guideGoals_note => 'Elige algo por lo que trabajar y síguelo junto con tu pareja.';
 
   @override
-  String get planning_guideGoals_about => 'Goals helps you work toward something with your partner, whether it is money, a number, a list of steps or a habit.';
+  String get planning_guideGoals_about => 'Metas te ayuda a trabajar por algo con tu pareja, ya sea dinero, un número, una lista de pasos o un hábito.';
 
   @override
-  String get planning_guideGoals_step1 => 'When you create a goal plan, you are asked to pick a kind, which can be Reach an amount, Reach a number, Finish steps or Build a habit.';
+  String get planning_guideGoals_step1 => 'Cuando creas un plan de meta, te piden elegir un tipo, que puede ser Alcanzar un importe, Alcanzar un número, Completar pasos o Crear un hábito.';
 
   @override
-  String get planning_guideGoals_step2 => 'Next you pick a target date, and money and number goals also ask for a target, while a habit asks how many times a week.';
+  String get planning_guideGoals_step2 => 'Después eliges una fecha meta, y las metas de dinero y de número también piden un objetivo, mientras que un hábito pregunta cuántas veces por semana.';
 
   @override
-  String get planning_guideGoals_step3 => 'Each time you put money or a number toward your goal, tap Add.';
+  String get planning_guideGoals_step3 => 'Cada vez que pongas dinero o un número para tu meta, toca Añadir.';
 
   @override
-  String get planning_guideGoals_step4 => 'Tick off the items in Steps, and a Finish steps goal moves along with each tick.';
+  String get planning_guideGoals_step4 => 'Marca los elementos de Steps, y una meta de Completar pasos avanza con cada marca.';
 
   @override
-  String get planning_guideGoals_step5 => 'Write why it matters to you under Why this matters to us.';
+  String get planning_guideGoals_step5 => 'Escribe por qué te importa debajo de Why this matters to us.';
 
   @override
-  String get planning_guideGoals_tip1 => 'If you are building a habit, tap Did it today each time you do it.';
+  String get planning_guideGoals_tip1 => 'Si estás creando un hábito, toca Hecho hoy cada vez que lo hagas.';
 
   @override
-  String get planning_guideGoals_tip2 => 'Look at Progress over time to see how your goal has moved.';
+  String get planning_guideGoals_tip2 => 'Mira Progreso con el tiempo para ver cómo ha avanzado tu meta.';
 
   @override
-  String get planning_guideGoals_tip3 => 'Start small, because a small step each week still counts.';
+  String get planning_guideGoals_tip3 => 'Empieza poco a poco, porque un paso pequeño cada semana también cuenta.';
 
   @override
-  String get planning_guideGoals_faq1Q => 'What kinds of goal are there?';
+  String get planning_guideGoals_faq1Q => '¿Qué tipos de meta hay?';
 
   @override
-  String get planning_guideGoals_faq1A => 'There are four kinds, which are Reach an amount, Reach a number, Finish steps and Build a habit.';
+  String get planning_guideGoals_faq1A => 'Hay cuatro tipos: Alcanzar un importe, Alcanzar un número, Completar pasos y Crear un hábito.';
 
   @override
-  String get planning_guideGoals_faq2Q => 'Can I change the kind later?';
+  String get planning_guideGoals_faq2Q => '¿Puedo cambiar el tipo más adelante?';
 
   @override
-  String get planning_guideGoals_faq2A => 'Yes, tap Change kind in the goal\'s menu, but once you have added something, a money goal cannot swap with a number or a habit.';
+  String get planning_guideGoals_faq2A => 'Sí, toca Cambiar el tipo en el menú de la meta, pero una vez que hayas añadido algo, una meta de dinero no se puede cambiar por una de número ni por un hábito.';
 
   @override
-  String get planning_guideGoals_faq3Q => 'Does it show who added what?';
+  String get planning_guideGoals_faq3Q => '¿Muestra quién añadió qué?';
 
   @override
-  String get planning_guideGoals_faq3A => 'Yes, each entry shows who added it and when, and nothing is added up per person.';
+  String get planning_guideGoals_faq3A => 'Sí, cada entrada muestra quién la añadió y cuándo, y nada se suma por persona.';
 
   @override
-  String get planning_guideGoals_faq4Q => 'What happens when the goal is reached?';
+  String get planning_guideGoals_faq4Q => '¿Qué pasa cuando se alcanza la meta?';
 
   @override
-  String get planning_guideGoals_faq4A => 'You and your partner each see a small celebration once, and a Goal reached card then shows at the top of your goal plan.';
+  String get planning_guideGoals_faq4A => 'Tú y tu pareja ven una pequeña celebración una vez, y luego aparece una tarjeta de Meta alcanzada en la parte superior de su plan de meta.';
 
   @override
-  String get planning_guideGoals_faq5Q => 'Can I add a weekly check-in?';
+  String get planning_guideGoals_faq5Q => '¿Puedo añadir un check-in semanal?';
 
   @override
-  String get planning_guideGoals_faq5A => 'Yes, turn on Weekly check-in in the goal\'s menu, and then you and your partner can each add one line and a feeling, but it stays off until you turn it on.';
+  String get planning_guideGoals_faq5A => 'Sí, activa Check-in semanal en el menú de la meta, y entonces tú y tu pareja pueden añadir cada uno una línea y un sentimiento, pero queda desactivado hasta que lo actives.';
 
   @override
-  String get planning_guideGoals_faq6Q => 'Can I take back an amount I added?';
+  String get planning_guideGoals_faq6Q => '¿Puedo deshacer un importe que añadí?';
 
   @override
-  String get planning_guideGoals_faq6A => 'Yes, swipe it right, and tap Undo if you change your mind.';
+  String get planning_guideGoals_faq6A => 'Sí, deslízalo hacia la derecha, y toca Deshacer si cambias de opinión.';
 
   @override
-  String get planning_guideGroceries_title => 'Groceries';
+  String get planning_guideGroceries_title => 'Supermercado';
 
   @override
-  String get planning_guideGroceries_heading => 'How your groceries list works';
+  String get planning_guideGroceries_heading => 'Cómo funciona tu lista del supermercado';
 
   @override
-  String get planning_guideGroceries_blocksTitle => 'The blocks in your groceries list';
+  String get planning_guideGroceries_blocksTitle => 'Los bloques de tu lista del supermercado';
 
   @override
-  String get planning_guideGroceries_note => 'A shopping list that you share with your partner.';
+  String get planning_guideGroceries_note => 'Una lista de compras que compartes con tu pareja.';
 
   @override
-  String get planning_guideGroceries_about => 'Groceries is a shopping list that you and your partner share.';
+  String get planning_guideGroceries_about => 'Supermercado es una lista de compras que tú y tu pareja comparten.';
 
   @override
-  String get planning_guideGroceries_step1 => 'When you create a groceries list, you are asked for your budget for the shop.';
+  String get planning_guideGroceries_step1 => 'Cuando creas una lista del supermercado, te piden tu presupuesto para la compra.';
 
   @override
-  String get planning_guideGroceries_step2 => 'Add what you need, and each item goes under its aisle, such as Produce or Dairy.';
+  String get planning_guideGroceries_step2 => 'Añade lo que necesites, y cada artículo va bajo su pasillo, como Produce o Dairy.';
 
   @override
-  String get planning_guideGroceries_step3 => 'Tap an item to add how many and a price, and the list then shows an Estimated total.';
+  String get planning_guideGroceries_step3 => 'Toca un artículo para añadir cuántos y un precio, y la lista muestra entonces un Total estimado.';
 
   @override
-  String get planning_guideGroceries_step4 => 'When you are at the shop, tap I\'m at the shop, and your partner gets a message asking what to add.';
+  String get planning_guideGroceries_step4 => 'Cuando estés en la tienda, toca Estoy en la tienda, y tu pareja recibe un mensaje preguntando qué añadir.';
 
   @override
-  String get planning_guideGroceries_step5 => 'When you finish, tap Done shopping and type what it came to.';
+  String get planning_guideGroceries_step5 => 'Cuando termines, toca Compras terminadas y escribe cuánto fue.';
 
   @override
-  String get planning_guideGroceries_tip1 => 'If an item is in the wrong aisle, tap it and pick its aisle, and the list remembers it next time.';
+  String get planning_guideGroceries_tip1 => 'Si un artículo está en el pasillo equivocado, tócalo y elige su pasillo, y la lista lo recuerda la próxima vez.';
 
   @override
-  String get planning_guideGroceries_tip2 => 'If you often buy the same things, open Bought before and tap Add again.';
+  String get planning_guideGroceries_tip2 => 'Si sueles comprar las mismas cosas, abre Comprado antes y toca Añadir de nuevo.';
 
   @override
-  String get planning_guideGroceries_faq1Q => 'What does my partner get when I\'m at the shop?';
+  String get planning_guideGroceries_faq1Q => '¿Qué recibe mi pareja cuando estoy en la tienda?';
 
   @override
-  String get planning_guideGroceries_faq1A => 'They get a message asking if there is anything to add, and what they add shows in your shop view, marked New.';
+  String get planning_guideGroceries_faq1A => 'Recibe un mensaje preguntando si hay algo que añadir, y lo que añada aparece en tu vista de compra, marcado como Nuevo.';
 
   @override
-  String get planning_guideGroceries_faq2Q => 'Can I untick something I ticked by mistake?';
+  String get planning_guideGroceries_faq2Q => '¿Puedo desmarcar algo que marqué por error?';
 
   @override
-  String get planning_guideGroceries_faq2A => 'Yes, in the shop view, tap the item again.';
+  String get planning_guideGroceries_faq2A => 'Sí, en la vista de compra, toca el artículo otra vez.';
 
   @override
-  String get planning_guideGroceries_faq3Q => 'Where do the aisles come from?';
+  String get planning_guideGroceries_faq3Q => '¿De dónde salen los pasillos?';
 
   @override
-  String get planning_guideGroceries_faq3A => 'The app picks one from the item\'s name, such as Produce or Dairy, and anything it does not know goes under Other.';
+  String get planning_guideGroceries_faq3A => 'La app elige uno a partir del nombre del artículo, como Produce o Dairy, y todo lo que no reconozca va bajo Other.';
 
   @override
-  String get planning_guideGroceries_faq4Q => 'Can I log what I spent?';
+  String get planning_guideGroceries_faq4Q => '¿Puedo registrar lo que gasté?';
 
   @override
-  String get planning_guideGroceries_faq4A => 'Yes, turn on Log it as a shared expense in Done shopping, and it goes to Home & bills if you have that plan, and if not, it goes to the expenses in your groceries list.';
+  String get planning_guideGroceries_faq4A => 'Sí, activa Registrarlo como gasto compartido en Compras terminadas, y va a Casa y facturas si tienen ese plan, y si no, va a los gastos de tu lista del supermercado.';
 
   @override
-  String get planning_guideGroceries_faq5Q => 'Can I price an item by the kilo?';
+  String get planning_guideGroceries_faq5Q => '¿Puedo poner el precio de un artículo por kilo?';
 
   @override
-  String get planning_guideGroceries_faq5A => 'Yes, pick a unit, such as kg or pack, and the price is then per unit.';
+  String get planning_guideGroceries_faq5A => 'Sí, elige una unidad, como kg o paquete, y el precio pasa a ser por unidad.';
 
   @override
-  String get planning_guideHomeBills_title => 'Home & bills';
+  String get planning_guideHomeBills_title => 'Casa y facturas';
 
   @override
-  String get planning_guideHomeBills_heading => 'How planning your home and bills works';
+  String get planning_guideHomeBills_heading => 'Cómo funciona planear su casa y sus facturas';
 
   @override
-  String get planning_guideHomeBills_blocksTitle => 'The blocks in your home and bills plan';
+  String get planning_guideHomeBills_blocksTitle => 'Los bloques de tu plan de casa y facturas';
 
   @override
-  String get planning_guideHomeBills_note => 'Keep track of the bills you share each month.';
+  String get planning_guideHomeBills_note => 'Lleven la cuenta de las facturas que comparten cada mes.';
 
   @override
-  String get planning_guideHomeBills_about => 'Home & bills keeps the bills for your home in one place, so you can see what is due, what is paid and what is left.';
+  String get planning_guideHomeBills_about => 'Casa y facturas reúne las facturas de su casa en un solo lugar, para que puedan ver qué vence, qué está pagado y qué queda.';
 
   @override
-  String get planning_guideHomeBills_step1 => 'When you create a home and bills plan, you are asked for your monthly budget.';
+  String get planning_guideHomeBills_step1 => 'Cuando creas un plan de casa y facturas, te piden tu presupuesto mensual.';
 
   @override
-  String get planning_guideHomeBills_step2 => 'Bills starts with Rent, Electricity, Water, Internet and TV, and you tap a bill to add its amount.';
+  String get planning_guideHomeBills_step2 => 'Bills empieza con Rent, Electricity, Water, Internet y TV, y tocas una factura para añadir su importe.';
 
   @override
-  String get planning_guideHomeBills_step3 => 'Give each bill a due date, and it then shows in the Calendar tab.';
+  String get planning_guideHomeBills_step3 => 'Ponle una fecha de vencimiento a cada factura, y aparece en la pestaña Calendario.';
 
   @override
-  String get planning_guideHomeBills_step4 => 'When you pay a bill, swipe it left to mark it paid.';
+  String get planning_guideHomeBills_step4 => 'Cuando pagues una factura, deslízala hacia la izquierda para marcarla como pagada.';
 
   @override
-  String get planning_guideHomeBills_step5 => 'Tap Add expense for any other bill.';
+  String get planning_guideHomeBills_step5 => 'Toca Añadir gasto para cualquier otra factura.';
 
   @override
-  String get planning_guideHomeBills_tip1 => 'Give each bill a due date, and you get a reminder the day before it is due.';
+  String get planning_guideHomeBills_tip1 => 'Ponle una fecha de vencimiento a cada factura, y recibes un recordatorio el día antes de que venza.';
 
   @override
-  String get planning_guideHomeBills_tip2 => 'Tap Split costs in the plan\'s menu to share costs, and you can split each line equally or by an amount.';
+  String get planning_guideHomeBills_tip2 => 'Toca Dividir gastos en el menú del plan para compartir los costos, y puedes dividir cada línea por igual o por un importe.';
 
   @override
-  String get planning_guideHomeBills_tip3 => 'You can also split a line by a percentage.';
+  String get planning_guideHomeBills_tip3 => 'También puedes dividir una línea por un porcentaje.';
 
   @override
-  String get planning_guideHomeBills_faq1Q => 'Does a bill repeat?';
+  String get planning_guideHomeBills_faq1Q => '¿Una factura se repite?';
 
   @override
-  String get planning_guideHomeBills_faq1A => 'Yes, a bill with a due date repeats every month here, and once you pay it, it moves to its next due date.';
+  String get planning_guideHomeBills_faq1A => 'Sí, una factura con fecha de vencimiento se repite cada mes aquí, y cuando la pagas, pasa a su siguiente fecha de vencimiento.';
 
   @override
-  String get planning_guideHomeBills_faq2Q => 'Can a bill repeat every 3 months or every year?';
+  String get planning_guideHomeBills_faq2Q => '¿Una factura puede repetirse cada 3 meses o cada año?';
 
   @override
-  String get planning_guideHomeBills_faq2A => 'Yes, open the bill and pick one under Repeats.';
+  String get planning_guideHomeBills_faq2A => 'Sí, abre la factura y elige una opción en Se repite.';
 
   @override
-  String get planning_guideHomeBills_faq3Q => 'I marked a bill paid by mistake, can I take it back?';
+  String get planning_guideHomeBills_faq3Q => 'Marqué una factura como pagada por error, ¿puedo deshacerlo?';
 
   @override
-  String get planning_guideHomeBills_faq3A => 'Yes, swipe it left again soon after to mark it unpaid.';
+  String get planning_guideHomeBills_faq3A => 'Sí, deslízala hacia la izquierda otra vez poco después para marcarla como no pagada.';
 
   @override
-  String get planning_guideHomeBills_faq4Q => 'Will I get a reminder?';
+  String get planning_guideHomeBills_faq4Q => '¿Recibiré un recordatorio?';
 
   @override
-  String get planning_guideHomeBills_faq4A => 'Yes, it comes on the morning of the day before a bill is due.';
+  String get planning_guideHomeBills_faq4A => 'Sí, llega por la mañana del día antes de que venza una factura.';
 
   @override
-  String get planning_guideHomeBills_faq5Q => 'What is a top-up?';
+  String get planning_guideHomeBills_faq5Q => '¿Qué es una recarga?';
 
   @override
-  String get planning_guideHomeBills_faq5A => 'A top-up is for things you pay ahead, such as electricity or data, so it has no due date, and you swipe it left to top it up and then say how much and who paid.';
+  String get planning_guideHomeBills_faq5A => 'Una recarga es para cosas que pagas por adelantado, como la electricidad o los datos, así que no tiene fecha de vencimiento, y la deslizas hacia la izquierda para recargarla y luego dices cuánto y quién pagó.';
 
   @override
-  String get planning_guideHomeBills_faq6Q => 'Where can I keep the number for our landlord or a plumber?';
+  String get planning_guideHomeBills_faq6Q => '¿Dónde puedo guardar el número de nuestro casero o de un plomero?';
 
   @override
-  String get planning_guideHomeBills_faq6A => 'Add them to Useful numbers in your home and bills plan, and you or your partner can then call or text them in one tap.';
+  String get planning_guideHomeBills_faq6A => 'Añádelos a Useful numbers en tu plan de casa y facturas, y tú o tu pareja podrán llamarlos o escribirles con un toque.';
 
   @override
-  String get planning_guideNotes_title => 'Notes';
+  String get planning_guideNotes_title => 'Notas';
 
   @override
-  String get planning_guideNotes_heading => 'How your notes work';
+  String get planning_guideNotes_heading => 'Cómo funcionan tus notas';
 
   @override
-  String get planning_guideNotes_blocksTitle => 'The blocks in your note';
+  String get planning_guideNotes_blocksTitle => 'Los bloques de tu nota';
 
   @override
-  String get planning_guideNotes_note => 'A blank page to write on, with room to add more when you need it.';
+  String get planning_guideNotes_note => 'Una página en blanco para escribir, con espacio para añadir más cuando lo necesites.';
 
   @override
-  String get planning_guideNotes_about => 'Notes is a blank page that you share, where you write what you want and add blocks when you need them.';
+  String get planning_guideNotes_about => 'Notas es una página en blanco que comparten, donde escriben lo que quieran y añaden bloques cuando los necesitan.';
 
   @override
-  String get planning_guideNotes_step1 => 'Tap + to start a new note.';
+  String get planning_guideNotes_step1 => 'Toca + para empezar una nota nueva.';
 
   @override
-  String get planning_guideNotes_step2 => 'Write straight into the page.';
+  String get planning_guideNotes_step2 => 'Escribe directamente en la página.';
 
   @override
-  String get planning_guideNotes_step3 => 'Tap Home to add headings, colours and lists.';
+  String get planning_guideNotes_step3 => 'Toca Inicio para añadir encabezados, colores y listas.';
 
   @override
-  String get planning_guideNotes_step4 => 'Tap Insert to add a checklist, a table, a date or more, and it goes where your cursor is.';
+  String get planning_guideNotes_step4 => 'Toca Insertar para añadir una lista de verificación, una tabla, una fecha o más, y se coloca donde esté tu cursor.';
 
   @override
-  String get planning_guideNotes_tip1 => 'Add blocks only when you need them, because a blank page is fine.';
+  String get planning_guideNotes_tip1 => 'Añade bloques solo cuando los necesites, porque una página en blanco está bien.';
 
   @override
-  String get planning_guideNotes_tip2 => 'Your partner can add to your notes too.';
+  String get planning_guideNotes_tip2 => 'Tu pareja también puede añadir cosas a tus notas.';
 
   @override
-  String get planning_guideNotes_faq1Q => 'Can my partner change my note?';
+  String get planning_guideNotes_faq1Q => '¿Puede mi pareja cambiar mi nota?';
 
   @override
-  String get planning_guideNotes_faq1A => 'Yes, notes are shared, so your partner can add, change or delete things in it.';
+  String get planning_guideNotes_faq1A => 'Sí, las notas son compartidas, así que tu pareja puede añadir, cambiar o eliminar cosas en ella.';
 
   @override
-  String get planning_guideNotes_faq2Q => 'Can I add a checklist or a photo?';
+  String get planning_guideNotes_faq2Q => '¿Puedo añadir una lista de verificación o una foto?';
 
   @override
-  String get planning_guideNotes_faq2A => 'Yes, tap Insert and then Checklist or Photos.';
+  String get planning_guideNotes_faq2A => 'Sí, toca Insertar y luego Lista de verificación o Fotos.';
 
   @override
-  String get planning_guideNotes_faq3Q => 'How many photos can one Photos block hold?';
+  String get planning_guideNotes_faq3Q => '¿Cuántas fotos admite un bloque de Fotos?';
 
   @override
-  String get planning_guideNotes_faq3A => 'It can hold up to 10.';
+  String get planning_guideNotes_faq3A => 'Admite hasta 10.';
 
   @override
-  String get planning_guideNotes_faq4Q => 'I deleted a note by mistake, can I get it back?';
+  String get planning_guideNotes_faq4Q => 'Eliminé una nota por error, ¿puedo recuperarla?';
 
   @override
-  String get planning_guideNotes_faq4A => 'Yes, tap Undo right after you swipe it away.';
+  String get planning_guideNotes_faq4A => 'Sí, toca Deshacer justo después de deslizarla para quitarla.';
 
   @override
-  String get planning_guideTodos_title => 'To-dos';
+  String get planning_guideTodos_title => 'Pendientes';
 
   @override
-  String get planning_guideTodos_heading => 'How your to-dos work';
+  String get planning_guideTodos_heading => 'Cómo funcionan tus pendientes';
 
   @override
-  String get planning_guideTodos_blocksTitle => 'The blocks in your to-do list';
+  String get planning_guideTodos_blocksTitle => 'Los bloques de tu lista de pendientes';
 
   @override
-  String get planning_guideTodos_note => 'A short list of things to do this week.';
+  String get planning_guideTodos_note => 'Una lista corta de cosas por hacer esta semana.';
 
   @override
-  String get planning_guideTodos_about => 'To-dos is a short list of things to do, and its items also show in the To-dos list on the Planning page.';
+  String get planning_guideTodos_about => 'Pendientes es una lista corta de cosas por hacer, y sus elementos también aparecen en la lista de Pendientes de la página Planes.';
 
   @override
-  String get planning_guideTodos_step1 => 'When you create a to-do list, it starts with 3 to 5 to-dos picked from your About us answers.';
+  String get planning_guideTodos_step1 => 'Cuando creas una lista de pendientes, empieza con de 3 a 5 pendientes elegidos a partir de tus respuestas de Sobre nosotros.';
 
   @override
-  String get planning_guideTodos_step2 => 'Tap an item to give it a due date or to say who is on it.';
+  String get planning_guideTodos_step2 => 'Toca un elemento para darle una fecha de vencimiento o decir quién se encarga.';
 
   @override
-  String get planning_guideTodos_step3 => 'You can also give it a reminder or a repeat.';
+  String get planning_guideTodos_step3 => 'También puedes darle un recordatorio o una repetición.';
 
   @override
-  String get planning_guideTodos_step4 => 'Tick an item when it is done, and swipe it right to remove it.';
+  String get planning_guideTodos_step4 => 'Marca un elemento cuando esté hecho, y deslízalo hacia la derecha para quitarlo.';
 
   @override
-  String get planning_guideTodos_step5 => 'On the Planning page, tap See all on To-dos to see every to-do.';
+  String get planning_guideTodos_step5 => 'En la página Planes, toca Ver todo en Pendientes para ver todos los pendientes.';
 
   @override
-  String get planning_guideTodos_tip1 => 'Say who is on an item, and then only that person gets its reminder.';
+  String get planning_guideTodos_tip1 => 'Di quién se encarga de un elemento, y entonces solo esa persona recibe su recordatorio.';
 
   @override
-  String get planning_guideTodos_tip2 => 'Remove the starter to-dos that do not fit you by swiping them right.';
+  String get planning_guideTodos_tip2 => 'Quita los pendientes iniciales que no te encajen deslizándolos hacia la derecha.';
 
   @override
-  String get planning_guideTodos_faq1Q => 'Where do I see all my to-dos?';
+  String get planning_guideTodos_faq1Q => '¿Dónde veo todos mis pendientes?';
 
   @override
-  String get planning_guideTodos_faq1A => 'On the Planning page, tap See all on To-dos, which lists open items that have a due date or someone on them, and bills with a due date show there too.';
+  String get planning_guideTodos_faq1A => 'En la página Planes, toca Ver todo en Pendientes, que lista los elementos abiertos que tienen fecha de vencimiento o alguien encargado, y las facturas con fecha de vencimiento también aparecen allí.';
 
   @override
-  String get planning_guideTodos_faq2Q => 'Does an item in my to-do list need a date to show there?';
+  String get planning_guideTodos_faq2Q => '¿Un elemento de mi lista de pendientes necesita una fecha para aparecer allí?';
 
   @override
-  String get planning_guideTodos_faq2A => 'No, every open item in a to-do list shows in the list.';
+  String get planning_guideTodos_faq2A => 'No, todo elemento abierto de una lista de pendientes aparece en la lista.';
 
   @override
-  String get planning_guideTodos_faq3Q => 'When do reminders come?';
+  String get planning_guideTodos_faq3Q => '¿Cuándo llegan los recordatorios?';
 
   @override
-  String get planning_guideTodos_faq3A => 'They come on the morning a to-do is due, and the person on it gets one, but if nobody is on it, you and your partner each get one.';
+  String get planning_guideTodos_faq3A => 'Llegan por la mañana del día en que vence un pendiente, y la persona encargada recibe uno, pero si nadie se encarga, ustedes dos reciben uno cada uno.';
 
   @override
-  String get planning_guideTodos_faq4Q => 'Will I be reminded again if it is overdue?';
+  String get planning_guideTodos_faq4Q => '¿Me lo recordarán otra vez si está vencido?';
 
   @override
-  String get planning_guideTodos_faq4A => 'Once, because an overdue to-do gets one more reminder within a week, and after that it is not reminded again.';
+  String get planning_guideTodos_faq4A => 'Una vez: un pendiente vencido recibe un recordatorio más en el plazo de una semana, y después no se vuelve a recordar.';
 
   @override
-  String get planning_guideTodos_faq5Q => 'What if nobody has taken an item?';
+  String get planning_guideTodos_faq5Q => '¿Qué pasa si nadie ha tomado un elemento?';
 
   @override
-  String get planning_guideTodos_faq5A => 'If it is due within a week, it shows under Needs you in the Calendar tab.';
+  String get planning_guideTodos_faq5A => 'Si vence en menos de una semana, aparece en Te necesitan en la pestaña Calendario.';
 
   @override
-  String get planning_guideTodos_faq6Q => 'Can I turn reminders off?';
+  String get planning_guideTodos_faq6Q => '¿Puedo desactivar los recordatorios?';
 
   @override
-  String get planning_guideTodos_faq6A => 'Yes, go to Settings, then Notifications, and turn off To-do reminders.';
+  String get planning_guideTodos_faq6A => 'Sí, ve a Ajustes, luego a Notificaciones, y desactiva Recordatorios de pendientes.';
 
   @override
-  String get planning_guideTrips_title => 'Trips';
+  String get planning_guideTrips_title => 'Viajes';
 
   @override
-  String get planning_guideTrips_heading => 'How planning a trip works';
+  String get planning_guideTrips_heading => 'Cómo funciona planear un viaje';
 
   @override
-  String get planning_guideTrips_blocksTitle => 'The blocks in your trip plan';
+  String get planning_guideTrips_blocksTitle => 'Los bloques de tu plan de viaje';
 
   @override
-  String get planning_guideTrips_note => 'Plan a trip with its dates, places, costs and what to pack.';
+  String get planning_guideTrips_note => 'Planeen un viaje con sus fechas, lugares, costos y qué empacar.';
 
   @override
-  String get planning_guideTrips_about => 'Trips keeps everything for a trip in one plan, including the dates, the places, the costs and the packing list.';
+  String get planning_guideTrips_about => 'Viajes reúne todo lo de un viaje en un solo plan, incluidas las fechas, los lugares, los costos y la lista de equipaje.';
 
   @override
-  String get planning_guideTrips_step1 => 'When you create a trip plan, you are asked if you know your dates, and you can also say where you are going.';
+  String get planning_guideTrips_step1 => 'Cuando creas un plan de viaje, te preguntan si sabes tus fechas, y también puedes decir a dónde van.';
 
   @override
-  String get planning_guideTrips_step2 => 'Once you have created your trip plan, add photos to the Cover so they show at the top.';
+  String get planning_guideTrips_step2 => 'Una vez que hayas creado tu plan de viaje, añade fotos a Cover para que aparezcan arriba.';
 
   @override
-  String get planning_guideTrips_step3 => 'If you do not have dates yet, tap Suggest dates in Pick dates, and then tap Works for me on the ones you can do.';
+  String get planning_guideTrips_step3 => 'Si aún no tienes fechas, toca Proponer fechas en Pick dates, y luego toca Me funciona en las que puedas.';
 
   @override
-  String get planning_guideTrips_step4 => 'Add what the trip costs to Expenses, which starts with Flights and Stay.';
+  String get planning_guideTrips_step4 => 'Añade lo que cuesta el viaje a Gastos, que empieza con Flights y Stay.';
 
   @override
-  String get planning_guideTrips_step5 => 'Plan each day in the Itinerary, and tick off the Packing list before you go.';
+  String get planning_guideTrips_step5 => 'Planea cada día en Itinerary, y marca la Packing list antes de ir.';
 
   @override
-  String get planning_guideTrips_tip1 => 'Once your trip has its dates, the Itinerary shows each day of the trip.';
+  String get planning_guideTrips_tip1 => 'Una vez que tu viaje tiene sus fechas, Itinerary muestra cada día del viaje.';
 
   @override
-  String get planning_guideTrips_tip2 => 'Tap Add to this day to add a plan to that day.';
+  String get planning_guideTrips_tip2 => 'Toca Añadir a este día para añadir un plan a ese día.';
 
   @override
-  String get planning_guideTrips_tip3 => 'Add your hotel, your driver or your guide to Trip contacts, so you or your partner can call or text them from your trip plan in one tap.';
+  String get planning_guideTrips_tip3 => 'Añade tu hotel, tu conductor o tu guía a Trip contacts, para que tú o tu pareja puedan llamarlos o escribirles desde su plan de viaje con un toque.';
 
   @override
-  String get planning_guideTrips_faq1Q => 'What if I do not know the dates yet?';
+  String get planning_guideTrips_faq1Q => '¿Qué pasa si aún no sé las fechas?';
 
   @override
-  String get planning_guideTrips_faq1A => 'Tap Not yet, and your trip plan keeps Pick dates so you can choose dates later.';
+  String get planning_guideTrips_faq1A => 'Toca Aún no, y tu plan de viaje conserva Pick dates para que puedas elegir las fechas más tarde.';
 
   @override
-  String get planning_guideTrips_faq2Q => 'Why is there no Pick dates?';
+  String get planning_guideTrips_faq2Q => '¿Por qué no hay Pick dates?';
 
   @override
-  String get planning_guideTrips_faq2A => 'You gave your dates when you created your trip plan, so they are in Dates and there is nothing to pick.';
+  String get planning_guideTrips_faq2A => 'Pusiste tus fechas al crear tu plan de viaje, así que están en Dates y no hay nada que elegir.';
 
   @override
-  String get planning_guideTrips_faq3Q => 'Can my partner pick dates too?';
+  String get planning_guideTrips_faq3Q => '¿Puede mi pareja elegir fechas también?';
 
   @override
-  String get planning_guideTrips_faq3A => 'Yes, you each tap Works for me on the dates you can do, and when you both pick the same one, tap Lock it in and it becomes the date of your trip plan.';
+  String get planning_guideTrips_faq3A => 'Sí, cada uno toca Me funciona en las fechas que puede, y cuando los dos eligen la misma, toca Confirmarlo y se convierte en la fecha de su plan de viaje.';
 
   @override
-  String get planning_guideTrips_faq4Q => 'Does the itinerary group things by day?';
+  String get planning_guideTrips_faq4Q => '¿El itinerario agrupa las cosas por día?';
 
   @override
-  String get planning_guideTrips_faq4A => 'Yes, rows sit under their day and rows with no day sit at the end, and once your trip has its dates, empty days show too, for trips up to 31 days.';
+  String get planning_guideTrips_faq4A => 'Sí, las filas se colocan bajo su día y las filas sin día quedan al final, y una vez que tu viaje tiene sus fechas, también aparecen los días vacíos, en viajes de hasta 31 días.';
 
   @override
-  String get planning_guideTrips_faq5Q => 'Does my trip show on the calendar and map?';
+  String get planning_guideTrips_faq5Q => '¿Mi viaje aparece en el calendario y en el mapa?';
 
   @override
-  String get planning_guideTrips_faq5A => 'Yes, the trip\'s dates show in the Calendar tab, and a trip with a Destination shows as a pin on the Map tab.';
+  String get planning_guideTrips_faq5A => 'Sí, las fechas del viaje aparecen en la pestaña Calendario, y un viaje con un Destination aparece como un marcador en la pestaña Mapa.';
 
   @override
-  String get planning_guideTrips_faq6Q => 'Do my photos keep their location?';
+  String get planning_guideTrips_faq6Q => '¿Mis fotos conservan su ubicación?';
 
   @override
-  String get planning_guideTrips_faq6A => 'No, location details are taken out before photos are saved.';
+  String get planning_guideTrips_faq6A => 'No, los datos de ubicación se quitan antes de guardar las fotos.';
 
   @override
-  String get planning_guideWishlist_title => 'Wishlist';
+  String get planning_guideWishlist_title => 'Lista de deseos';
 
   @override
-  String get planning_guideWishlist_heading => 'How your wishlist works';
+  String get planning_guideWishlist_heading => 'Cómo funciona tu lista de deseos';
 
   @override
-  String get planning_guideWishlist_blocksTitle => 'The blocks in your wishlist';
+  String get planning_guideWishlist_blocksTitle => 'Los bloques de tu lista de deseos';
 
   @override
-  String get planning_guideWishlist_note => 'Share what you would love, so gifts are easy to choose.';
+  String get planning_guideWishlist_note => 'Comparte lo que te encantaría, para que elegir regalos sea fácil.';
 
   @override
-  String get planning_guideWishlist_about => 'Wishlist is a place for things you would love to have, and for gift ideas for your partner.';
+  String get planning_guideWishlist_about => 'Lista de deseos es un lugar para las cosas que te encantaría tener y para ideas de regalo para tu pareja.';
 
   @override
-  String get planning_guideWishlist_step1 => 'When you create a wishlist, you are asked for your gift budget.';
+  String get planning_guideWishlist_step1 => 'Cuando creas una lista de deseos, te piden tu presupuesto para regalos.';
 
   @override
-  String get planning_guideWishlist_step2 => 'Tap Add a wish and give it a name, and add a link, a price or notes if you like.';
+  String get planning_guideWishlist_step2 => 'Toca Añadir un deseo y ponle un nombre, y añade un enlace, un precio o notas si quieres.';
 
   @override
-  String get planning_guideWishlist_step3 => 'When you plan to buy one of your partner\'s wishes, tap I\'ll get this, and your partner will not see it.';
+  String get planning_guideWishlist_step3 => 'Cuando pienses comprar uno de los deseos de tu pareja, toca Yo lo compro, y tu pareja no lo verá.';
 
   @override
-  String get planning_guideWishlist_step4 => 'Keep gift ideas for your partner with Add an idea, which only you can see.';
+  String get planning_guideWishlist_step4 => 'Guarda ideas de regalo para tu pareja con Añadir una idea, que solo tú puedes ver.';
 
   @override
-  String get planning_guideWishlist_step5 => 'If you bought one of your own wishes, tap I got it.';
+  String get planning_guideWishlist_step5 => 'Si compraste uno de tus propios deseos, toca Ya lo conseguí.';
 
   @override
-  String get planning_guideWishlist_tip1 => 'Add a link to a wish, and it can show a picture of the item.';
+  String get planning_guideWishlist_tip1 => 'Añade un enlace a un deseo, y puede mostrar una imagen del artículo.';
 
   @override
-  String get planning_guideWishlist_tip2 => 'Turn on Most wanted for the wishes you want most, and they show a star.';
+  String get planning_guideWishlist_tip2 => 'Activa Más deseado en los deseos que más quieres, y muestran una estrella.';
 
   @override
-  String get planning_guideWishlist_faq1Q => 'Will my partner know I am getting a gift?';
+  String get planning_guideWishlist_faq1Q => '¿Sabrá mi pareja que le voy a comprar un regalo?';
 
   @override
-  String get planning_guideWishlist_faq1A => 'No, your partner does not see that anyone is getting it.';
+  String get planning_guideWishlist_faq1A => 'No, tu pareja no ve que alguien lo vaya a comprar.';
 
   @override
-  String get planning_guideWishlist_faq2Q => 'How does my partner find out I gave it?';
+  String get planning_guideWishlist_faq2Q => '¿Cómo se entera mi pareja de que lo regalé?';
 
   @override
-  String get planning_guideWishlist_faq2A => 'Open the wish\'s menu and tap Mark as given, and your partner then sees it as Received.';
+  String get planning_guideWishlist_faq2A => 'Abre el menú del deseo y toca Marcar como regalado, y tu pareja lo verá como Recibido.';
 
   @override
-  String get planning_guideWishlist_faq3Q => 'What if my partner removes a wish I was getting?';
+  String get planning_guideWishlist_faq3Q => '¿Qué pasa si mi pareja quita un deseo que yo iba a comprar?';
 
   @override
-  String get planning_guideWishlist_faq3A => 'It moves to your Ideas, and you also see a short note about it.';
+  String get planning_guideWishlist_faq3A => 'Pasa a tus Ideas, y también ves una nota breve al respecto.';
 
   @override
-  String get planning_guideWishlist_faq4Q => 'Can my partner see my Ideas?';
+  String get planning_guideWishlist_faq4Q => '¿Puede mi pareja ver mis Ideas?';
 
   @override
-  String get planning_guideWishlist_faq4A => 'No, only you can see them.';
+  String get planning_guideWishlist_faq4A => 'No, solo tú puedes verlas.';
 
   @override
-  String get planning_guideWishlist_faq5Q => 'I bought my own wish, what do I do?';
+  String get planning_guideWishlist_faq5Q => 'Compré uno de mis propios deseos, ¿qué hago?';
 
   @override
-  String get planning_guideWishlist_faq5A => 'Tap I got it, and it moves to the bottom, marked Got it, so your partner sees you got it and nobody buys it twice, and if you change your mind, tap Not yet in the wish\'s menu.';
+  String get planning_guideWishlist_faq5A => 'Toca Ya lo conseguí, y pasa al final, marcado como Conseguido, para que tu pareja vea que lo conseguiste y nadie lo compre dos veces, y si cambias de opinión, toca Aún no en el menú del deseo.';
 
   @override
-  String get planning_guideWishlist_faq6Q => 'What is Ours — to sort?';
+  String get planning_guideWishlist_faq6Q => '¿Qué es Nuestros — por clasificar?';
 
   @override
-  String get planning_guideWishlist_faq6A => 'Wishes that belong to nobody yet sit there, and you can move each one to My wishes or to your partner\'s wishes.';
+  String get planning_guideWishlist_faq6A => 'Allí quedan los deseos que todavía no son de nadie, y puedes mover cada uno a Mis deseos o a los deseos de tu pareja.';
 
   @override
   String planning_progressStepCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count steps',
-      one: '$count step',
+      other: '$count pasos',
+      one: '$count paso',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_progressPaceFirstStepLead => 'Tick off a first step';
+  String get planning_progressPaceFirstStepLead => 'Marca un primer paso';
 
   @override
-  String get planning_progressPaceFirstAmountLead => 'Add a first amount';
+  String get planning_progressPaceFirstAmountLead => 'Añade un primer importe';
 
   @override
-  String get planning_progressPaceFirstRest => 'to see your pace';
+  String get planning_progressPaceFirstRest => 'para ver tu ritmo';
 
   @override
-  String get planning_progressPaceOverdueLead => 'The date has passed';
+  String get planning_progressPaceOverdueLead => 'La fecha ya pasó';
 
   @override
-  String get planning_progressPaceOverdueRest => 'pick a new one when you\'re ready';
+  String get planning_progressPaceOverdueRest => 'elige una nueva cuando estés listo';
 
   @override
-  String get planning_progressPaceTodayLead => 'The date is today';
+  String get planning_progressPaceTodayLead => 'La fecha es hoy';
 
   @override
   String planning_progressPaceTodayRest(String amount) {
-    return '$amount to go';
+    return 'faltan $amount';
   }
 
   @override
-  String get planning_progressPaceOnTrackLead => 'On track';
+  String get planning_progressPaceOnTrackLead => 'Vas bien';
 
   @override
   String planning_progressPaceOnTrackRest(String date) {
-    return 'for $date';
+    return 'para el $date';
   }
 
   @override
-  String get planning_progressPaceAheadLead => 'Ahead of pace';
+  String get planning_progressPaceAheadLead => 'Por delante del ritmo';
 
   @override
   String planning_progressPaceAheadRest(String date) {
-    return 'done by $date at this rate';
+    return 'listo para el $date a este ritmo';
   }
 
   @override
-  String get planning_progressPaceBehindLead => 'A little behind';
+  String get planning_progressPaceBehindLead => 'Un poco atrasado';
 
   @override
   String planning_progressPaceBehindDayRest(String amount) {
-    return 'about $amount a day would get you there';
+    return 'unos $amount al día te llevarían allí';
   }
 
   @override
   String planning_progressPaceBehindWeekRest(String amount) {
-    return 'about $amount a week would get you there';
+    return 'unos $amount a la semana te llevarían allí';
   }
 
   @override
-  String get planning_progressKindMoneyTitle => 'Reach an amount';
+  String get planning_progressKindMoneyTitle => 'Alcanzar un importe';
 
   @override
-  String get planning_progressKindMoneySubtitle => 'Add money toward a target';
+  String get planning_progressKindMoneySubtitle => 'Suma dinero hacia una meta';
 
   @override
-  String get planning_progressKindCountTitle => 'Reach a number';
+  String get planning_progressKindCountTitle => 'Alcanzar un número';
 
   @override
-  String get planning_progressKindCountSubtitle => 'Workouts, books, anything you count';
+  String get planning_progressKindCountSubtitle => 'Entrenamientos, libros, lo que quieras contar';
 
   @override
-  String get planning_progressKindChecklistTitle => 'Finish steps';
+  String get planning_progressKindChecklistTitle => 'Completar pasos';
 
   @override
-  String get planning_progressKindChecklistSubtitle => 'Fills up as this plan\'s checklist is ticked';
+  String get planning_progressKindChecklistSubtitle => 'Se llena a medida que se marca la lista de verificación de este plan';
 
   @override
-  String get planning_progressKindHabitTitle => 'Build a habit';
+  String get planning_progressKindHabitTitle => 'Crear un hábito';
 
   @override
-  String get planning_progressKindHabitSubtitle => 'A few times a week, fresh every Monday';
+  String get planning_progressKindHabitSubtitle => 'Unas cuantas veces por semana, de nuevo cada lunes';
 
   @override
-  String get planning_progressKindPickerTitle => 'What kind of goal?';
+  String get planning_progressKindPickerTitle => '¿Qué tipo de meta?';
 
   @override
-  String get planning_progressTimesAWeek => 'Times a week';
+  String get planning_progressTimesAWeek => 'Veces por semana';
 
   @override
-  String get planning_progressPartnerChangedProgress => 'Your partner just changed the progress. Showing theirs.';
+  String get planning_progressPartnerChangedProgress => 'Tu pareja acaba de cambiar el progreso. Se muestra el suyo.';
 
   @override
-  String get planning_progressPartnerChangedTarget => 'Your partner just changed the target. Showing theirs.';
+  String get planning_progressPartnerChangedTarget => 'Tu pareja acaba de cambiar la meta. Se muestra la suya.';
 
   @override
-  String get planning_progressKindCantHold => 'That kind can\'t hold what\'s already added.';
+  String get planning_progressKindCantHold => 'Ese tipo no admite lo que ya se ha añadido.';
 
   @override
-  String get planning_progressWhoYou => 'You';
+  String get planning_progressWhoYou => 'Tú';
 
   @override
-  String get planning_progressWhoSomeone => 'Someone';
+  String get planning_progressWhoSomeone => 'Alguien';
 
   @override
-  String get planning_progressToday => 'Today';
+  String get planning_progressToday => 'Hoy';
 
   @override
-  String get planning_progressYesterday => 'Yesterday';
+  String get planning_progressYesterday => 'Ayer';
 
   @override
-  String get planning_progressAddTitle => 'Add to the goal';
+  String get planning_progressAddTitle => 'Añadir a la meta';
 
   @override
-  String get planning_progressAmount => 'Amount';
+  String get planning_progressAmount => 'Importe';
 
   @override
-  String get planning_progressAdd => 'Add';
+  String get planning_progressAdd => 'Añadir';
 
   @override
-  String get planning_progressDeductTitle => 'Deduct from the goal';
+  String get planning_progressDeductTitle => 'Descontar de la meta';
 
   @override
-  String get planning_progressDeduct => 'Deduct';
+  String get planning_progressDeduct => 'Descontar';
 
   @override
-  String get planning_progressDeductNoteHint => 'What it was for';
+  String get planning_progressDeductNoteHint => 'Para qué fue';
 
   @override
-  String get planning_progressNoteHintDefault => 'Birthday money';
+  String get planning_progressNoteHintDefault => 'Dinero de cumpleaños';
 
   @override
-  String get planning_progressNoteLabel => 'Note (optional)';
+  String get planning_progressNoteLabel => 'Nota (opcional)';
 
   @override
   String planning_progressInGoal(String amount) {
-    return '$amount in this goal';
+    return '$amount en esta meta';
   }
 
   @override
-  String get planning_progressChangeTargetTitle => 'Change the target';
+  String get planning_progressChangeTargetTitle => 'Cambiar la meta';
 
   @override
-  String get planning_progressSetTargetTitle => 'Set the target';
+  String get planning_progressSetTargetTitle => 'Fijar la meta';
 
   @override
-  String get planning_progressTargetLabel => 'Target';
+  String get planning_progressTargetLabel => 'Meta';
 
   @override
-  String get planning_progressTrackTitle => 'Track';
+  String get planning_progressTrackTitle => 'Seguir';
 
   @override
-  String get planning_progressChecklistDefault => 'Checklist';
+  String get planning_progressChecklistDefault => 'Lista de verificación';
 
   @override
-  String get planning_progressNoStepsYet => 'No steps yet';
+  String get planning_progressNoStepsYet => 'Aún no hay pasos';
 
   @override
-  String get planning_progressRemoved => 'Removed';
+  String get planning_progressRemoved => 'Quitado';
 
   @override
-  String get planning_progressCountedAlready => 'Already counted for that day';
+  String get planning_progressCountedAlready => 'Ya contado para ese día';
 
   @override
   String planning_progressCountedAlreadyBy(String name) {
-    return '$name already counted that day';
+    return '$name ya contó ese día';
   }
 
   @override
-  String get planning_progressWhichDay => 'Which day?';
+  String get planning_progressWhichDay => '¿Qué día?';
 
   @override
-  String get planning_progressAlreadyCounted => 'Already counted';
+  String get planning_progressAlreadyCounted => 'Ya contado';
 
   @override
   String planning_progressThisWeek(int count) {
-    return '$count this week';
+    return '$count esta semana';
   }
 
   @override
   String planning_progressThisWeekOf(int count, int per) {
-    return '$count of $per this week';
+    return '$count de $per esta semana';
   }
 
   @override
-  String get planning_progressThisWeekSuffix => 'this week';
+  String get planning_progressThisWeekSuffix => 'esta semana';
 
   @override
   String planning_progressThisWeekOfSuffix(int per) {
-    return 'of $per this week';
+    return 'de $per esta semana';
   }
 
   @override
-  String get planning_progressWeekDone => 'That\'s this week done';
+  String get planning_progressWeekDone => 'Con esto, esta semana está completa';
 
   @override
-  String get planning_progressCountedToday => 'Counted today';
+  String get planning_progressCountedToday => 'Contado hoy';
 
   @override
-  String get planning_progressDidItToday => 'Did it today';
+  String get planning_progressDidItToday => 'Hecho hoy';
 
   @override
-  String get planning_progressAnotherDay => 'Another day';
+  String get planning_progressAnotherDay => 'Otro día';
 
   @override
-  String get planning_progressLatest60 => 'Showing the latest 60';
+  String get planning_progressLatest60 => 'Se muestran los últimos 60';
 
   @override
-  String get planning_progressRowCounted => 'Counted';
+  String get planning_progressRowCounted => 'Contado';
 
   @override
-  String get planning_progressRowDeducted => 'Deducted';
+  String get planning_progressRowDeducted => 'Descontado';
 
   @override
-  String get planning_progressRowAdded => 'Added';
+  String get planning_progressRowAdded => 'Añadido';
 
   @override
   String planning_progressSemCounted(String who, String when) {
-    return 'Counted, added by $who, $when';
+    return 'Contado, añadido por $who, $when';
   }
 
   @override
   String planning_progressSemDeducted(String amount, String who, String when) {
-    return '$amount deducted by $who, $when';
+    return '$amount descontado por $who, $when';
   }
 
   @override
   String planning_progressSemAdded(String amount, String who, String when) {
-    return '$amount, added by $who, $when';
+    return '$amount, añadido por $who, $when';
   }
 
   @override
-  String get planning_progressAddStepsPrompt => 'Add steps to a checklist in this plan';
+  String get planning_progressAddStepsPrompt => 'Añade pasos a una lista de verificación de este plan';
 
   @override
   String planning_progressStepsDone(int done, int total) {
-    return '$done of $total done';
+    return '$done de $total hechos';
   }
 
   @override
   String planning_progressSoFar(String amount) {
-    return '$amount so far';
+    return '$amount hasta ahora';
   }
 
   @override
-  String get planning_progressSoFarSuffix => 'so far';
+  String get planning_progressSoFarSuffix => 'hasta ahora';
 
   @override
   String planning_progressAmountOf(String current, String target) {
-    return '$current of $target';
+    return '$current de $target';
   }
 
   @override
   String planning_progressSemSummary(String summary, int percent) {
-    return '$summary, $percent percent';
+    return '$summary, $percent por ciento';
   }
 
   @override
-  String get planning_progressDefaultTitle => 'Progress';
+  String get planning_progressDefaultTitle => 'Progreso';
 
   @override
-  String get planning_progressReached => 'Reached 🎉';
+  String get planning_progressReached => 'Alcanzada 🎉';
 
   @override
   String planning_progressFollowsTitle(String name) {
-    return 'Follows your $name checklist';
+    return 'Sigue tu lista de verificación $name';
   }
 
   @override
   String planning_progressFollowsBody(String name) {
-    return 'Each item you tick on $name counts as one step toward this goal.';
+    return 'Cada elemento que marques en $name cuenta como un paso hacia esta meta.';
   }
 
   @override
   String planning_progressFollowsBodyChoose(String name) {
-    return 'Each item you tick on $name counts as one step toward this goal. Tap to follow a different checklist.';
+    return 'Cada elemento que marques en $name cuenta como un paso hacia esta meta. Toca para seguir otra lista de verificación.';
   }
 
   @override
@@ -10352,151 +10352,151 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get planning_progressSetTarget => 'Set target';
+  String get planning_progressSetTarget => 'Fijar meta';
 
   @override
-  String get planning_progressChangeTarget => 'Change target';
+  String get planning_progressChangeTarget => 'Cambiar meta';
 
   @override
   String planning_progressDaySemCounted(String weekday) {
-    return '$weekday, counted';
+    return '$weekday, contado';
   }
 
   @override
   String planning_progressDaySemNotYet(String weekday) {
-    return '$weekday, not yet';
+    return '$weekday, aún no';
   }
 
   @override
-  String get planning_progressOverTime => 'Progress over time';
+  String get planning_progressOverTime => 'Progreso con el tiempo';
 
   @override
-  String get planning_progressCheckinTitle => 'How\'s it going?';
+  String get planning_progressCheckinTitle => '¿Cómo va?';
 
   @override
-  String get planning_progressCheckinBody => 'Add a line for this week';
+  String get planning_progressCheckinBody => 'Añade una línea para esta semana';
 
   @override
-  String get planning_progressCheckinNotThisWeek => 'Not this week';
+  String get planning_progressCheckinNotThisWeek => 'Esta semana no';
 
   @override
-  String get planning_progressStoryTitle => 'How it\'s been going';
+  String get planning_progressStoryTitle => 'Cómo ha ido';
 
   @override
   String planning_progressWeekOf(String date) {
-    return 'Week of $date';
+    return 'Semana del $date';
   }
 
   @override
-  String get planning_progressShowAll => 'Show all';
+  String get planning_progressShowAll => 'Mostrar todo';
 
   @override
-  String get planning_guideSectionAbout => 'What it\'s for';
+  String get planning_guideSectionAbout => 'Para qué sirve';
 
   @override
-  String get planning_guideSectionSteps => 'How to use it';
+  String get planning_guideSectionSteps => 'Cómo usarlo';
 
   @override
-  String get planning_guideSectionTips => 'Tips';
+  String get planning_guideSectionTips => 'Consejos';
 
   @override
   String planning_contactShareSent(String name, String chatName) {
-    return '$name was sent to $chatName.';
+    return 'Se envió $name a $chatName.';
   }
 
   @override
-  String get planning_contactShareContactFailed => 'Your chat isn’t available right now, so the contact wasn’t sent.';
+  String get planning_contactShareContactFailed => 'Su chat no está disponible en este momento, así que el contacto no se envió.';
 
   @override
-  String get planning_contactSharePlanFailed => 'Your chat isn’t available right now, so the plan wasn’t sent.';
+  String get planning_contactSharePlanFailed => 'Su chat no está disponible en este momento, así que el plan no se envió.';
 
   @override
-  String get planning_contactShareSendInChat => 'Send in chat';
+  String get planning_contactShareSendInChat => 'Enviar en el chat';
 
   @override
-  String get planning_uiItemChanged => 'Your partner just changed this item. Showing theirs.';
+  String get planning_uiItemChanged => 'Tu pareja acaba de cambiar este elemento. Se muestra el suyo.';
 
   @override
-  String get planning_uiSummaryStart => 'Start planning together';
+  String get planning_uiSummaryStart => 'Empiecen a planear juntos';
 
   @override
   String planning_uiSummaryOverdue(String title) {
-    return '$title was due';
+    return '$title vencía';
   }
 
   @override
   String planning_uiSummaryOverdueOn(String title, String date) {
-    return '$title was due $date';
+    return '$title vencía el $date';
   }
 
   @override
-  String get planning_uiPickDate => 'Pick a date';
+  String get planning_uiPickDate => 'Elegir una fecha';
 
   @override
-  String get planning_uiCouldNotLoad => 'Could not load this';
+  String get planning_uiCouldNotLoad => 'No se pudo cargar esto';
 
   @override
-  String get planning_uiClosed => 'Planning is closed';
+  String get planning_uiClosed => 'Planes está cerrado';
 
   @override
-  String get planning_uiNewFromPartner => 'New from your partner';
+  String get planning_uiNewFromPartner => 'Novedad de tu pareja';
 
   @override
-  String get planning_uiUrlHint => 'Enter a web address, like airbnb.com/rooms/1';
+  String get planning_uiUrlHint => 'Escribe una dirección web, como airbnb.com/rooms/1';
 
   @override
-  String get planning_uiMemberPartner => 'Partner';
+  String get planning_uiMemberPartner => 'Pareja';
 
   @override
-  String get planning_uiMemberSomeone => 'Someone';
+  String get planning_uiMemberSomeone => 'Alguien';
 
   @override
-  String get planning_uiUnavailable => 'Planning unavailable.';
+  String get planning_uiUnavailable => 'Planes no disponible.';
 
   @override
   String planning_tableRowTitle(int n) {
-    return 'Row $n';
+    return 'Fila $n';
   }
 
   @override
-  String get planning_tablePartnerChangedRow => 'Your partner just changed this row. Showing theirs.';
+  String get planning_tablePartnerChangedRow => 'Tu pareja acaba de cambiar esta fila. Se muestra la suya.';
 
   @override
-  String get planning_tableRowRemoved => 'Row removed';
+  String get planning_tableRowRemoved => 'Fila eliminada';
 
   @override
-  String get planning_tableUndo => 'Undo';
+  String get planning_tableUndo => 'Deshacer';
 
   @override
-  String get planning_tableAddContactTitle => 'Add a contact';
+  String get planning_tableAddContactTitle => 'Añadir un contacto';
 
   @override
-  String get planning_tableAddContactSave => 'Add';
+  String get planning_tableAddContactSave => 'Añadir';
 
   @override
-  String get planning_tableEditContact => 'Edit contact';
+  String get planning_tableEditContact => 'Editar contacto';
 
   @override
-  String get planning_tableRemoveContactFromRow => 'Remove from this row';
+  String get planning_tableRemoveContactFromRow => 'Quitar de esta fila';
 
   @override
   String planning_tableContactRemovedSnack(String name) {
-    return 'Removed $name from this row';
+    return 'Se quitó a $name de esta fila';
   }
 
   @override
   String planning_tableAddContactTooltip(String column) {
-    return 'Add a contact to $column';
+    return 'Añadir un contacto a $column';
   }
 
   @override
-  String get planning_tableYes => 'Yes';
+  String get planning_tableYes => 'Sí';
 
   @override
   String get planning_tableNo => 'No';
 
   @override
-  String get planning_tableAddToDay => 'Add to this day';
+  String get planning_tableAddToDay => 'Añadir a este día';
 
   @override
   String get planning_tableTotal => 'Total';
@@ -10506,179 +10506,179 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count rows',
-      one: '1 row',
+      other: '$count filas',
+      one: '1 fila',
     );
-    return '$label, $_temp0, filter';
+    return '$label, $_temp0, filtro';
   }
 
   @override
-  String get planning_tableDefaultTitle => 'Table';
+  String get planning_tableDefaultTitle => 'Tabla';
 
   @override
-  String get planning_tableEditColumnsTooltip => 'Edit columns';
+  String get planning_tableEditColumnsTooltip => 'Editar columnas';
 
   @override
-  String get planning_tableSearchRows => 'Search rows';
+  String get planning_tableSearchRows => 'Buscar filas';
 
   @override
-  String get planning_tableNoRowsMatch => 'No rows match';
+  String get planning_tableNoRowsMatch => 'Ninguna fila coincide';
 
   @override
   String planning_tableShowMore(int shown, int total) {
-    return 'Show $shown more of $total';
+    return 'Mostrar $shown más de $total';
   }
 
   @override
-  String get planning_tableTotalsForAllRows => 'Totals are for all rows';
+  String get planning_tableTotalsForAllRows => 'Los totales son de todas las filas';
 
   @override
   String planning_tableTotalOfAll(String amount) {
-    return 'Total of all: $amount';
+    return 'Total de todo: $amount';
   }
 
   @override
-  String get planning_tableAddRow => 'Add row';
+  String get planning_tableAddRow => 'Añadir fila';
 
   @override
-  String get planning_tableEnterNumber => 'Enter a number';
+  String get planning_tableEnterNumber => 'Escribe un número';
 
   @override
-  String get planning_tableEnterAmount => 'Enter an amount like 500';
+  String get planning_tableEnterAmount => 'Escribe un importe como 500';
 
   @override
-  String get planning_tableNoAnswer => 'No answer';
+  String get planning_tableNoAnswer => 'Sin respuesta';
 
   @override
-  String get planning_tableNoDate => 'No date';
+  String get planning_tableNoDate => 'Sin fecha';
 
   @override
   String planning_tableClearField(String column) {
-    return 'Clear $column';
+    return 'Borrar $column';
   }
 
   @override
-  String get planning_tableMe => 'Me';
+  String get planning_tableMe => 'Yo';
 
   @override
-  String get planning_tablePartner => 'Partner';
+  String get planning_tablePartner => 'Pareja';
 
   @override
   String planning_tableRemovedOption(String option) {
-    return '$option (removed)';
+    return '$option (eliminada)';
   }
 
   @override
   String planning_tableColumnN(int n) {
-    return 'Column $n';
+    return 'Columna $n';
   }
 
   @override
-  String get planning_tableGroupByDay => 'Group by day';
+  String get planning_tableGroupByDay => 'Agrupar por día';
 
   @override
   String planning_tableOptionN(int n) {
-    return 'Option $n';
+    return 'Opción $n';
   }
 
   @override
-  String get planning_tableOptionInUse => 'In use';
+  String get planning_tableOptionInUse => 'En uso';
 
   @override
-  String get planning_tableRemoveOption => 'Remove option';
+  String get planning_tableRemoveOption => 'Quitar opción';
 
   @override
-  String get planning_tableAddOption => 'Add option';
+  String get planning_tableAddOption => 'Añadir opción';
 
   @override
-  String get planning_tableTypeText => 'Text';
+  String get planning_tableTypeText => 'Texto';
 
   @override
-  String get planning_tableTypeNumber => 'Number';
+  String get planning_tableTypeNumber => 'Número';
 
   @override
-  String get planning_tableTypeMoney => 'Money';
+  String get planning_tableTypeMoney => 'Dinero';
 
   @override
-  String get planning_tableTypeDate => 'Date';
+  String get planning_tableTypeDate => 'Fecha';
 
   @override
-  String get planning_tableTypeYesNo => 'Yes / no';
+  String get planning_tableTypeYesNo => 'Sí / no';
 
   @override
-  String get planning_tableTypePerson => 'Person';
+  String get planning_tableTypePerson => 'Persona';
 
   @override
-  String get planning_tableTypeChoice => 'Choice';
+  String get planning_tableTypeChoice => 'Elección';
 
   @override
-  String get planning_tableTypeContact => 'Contact';
+  String get planning_tableTypeContact => 'Contacto';
 
   @override
-  String get planning_tableOptionsNameEvery => 'Name every option in use';
+  String get planning_tableOptionsNameEvery => 'Pon nombre a cada opción en uso';
 
   @override
-  String get planning_tableOptionsAddOne => 'Add at least one option';
+  String get planning_tableOptionsAddOne => 'Añade al menos una opción';
 
   @override
-  String get planning_tableOptionsDiffer => 'Options must differ';
+  String get planning_tableOptionsDiffer => 'Las opciones deben ser distintas';
 
   @override
-  String get planning_tableNameColumn => 'Name this column';
+  String get planning_tableNameColumn => 'Ponle nombre a esta columna';
 
   @override
-  String get planning_tableRemoveColumn => 'Remove column';
+  String get planning_tableRemoveColumn => 'Quitar columna';
 
   @override
   String planning_tableMaxContactColumns(int max) {
-    return 'A table can have up to $max Contact columns.';
+    return 'Una tabla puede tener hasta $max columnas de Contacto.';
   }
 
   @override
-  String get planning_tableAddColumn => 'Add column';
+  String get planning_tableAddColumn => 'Añadir columna';
 
   @override
-  String get planning_infoMemoriesNote => 'Keep the moments from this date here: the photos and videos you took together. Already shared them online? Just add the link. You can find this date again on your calendar and map.';
+  String get planning_infoMemoriesNote => 'Guarden aquí los momentos de esta cita: las fotos y los videos que tomaron juntos. ¿Ya los compartieron en línea? Solo añadan el enlace. Podrán encontrar esta cita de nuevo en su calendario y en el mapa.';
 
   @override
-  String get planning_infoIdeaLinkNote => 'Saw a date like this online? Add the link to the post, video or photo that gave you the idea, so you can both look back at it while you plan.';
+  String get planning_infoIdeaLinkNote => '¿Vieron una cita así en línea? Añadan el enlace a la publicación, el video o la foto que les dio la idea, para que los dos puedan volver a verla mientras planean.';
 
   @override
-  String get planning_notesReadMore => 'Read more';
+  String get planning_notesReadMore => 'Leer más';
 
   @override
   String planning_notesReadMoreSemantics(String title) {
-    return 'Read more: $title';
+    return 'Leer más: $title';
   }
 
   @override
-  String get planning_metaHandBackTitle => 'Hand it back';
+  String get planning_metaHandBackTitle => 'Devolverlo';
 
   @override
-  String get planning_metaHandBackLabel => 'A note (optional)';
+  String get planning_metaHandBackLabel => 'Una nota (opcional)';
 
   @override
-  String get planning_metaHandBackHint => 'Busy this week';
+  String get planning_metaHandBackHint => 'Ocupado esta semana';
 
   @override
   String planning_metaDue(String date) {
-    return 'Due $date';
+    return 'Vence el $date';
   }
 
   @override
   String planning_metaRepeatsTurnsSemantics(String turn) {
-    return 'Repeats, taking turns, $turn';
+    return 'Se repite, por turnos, $turn';
   }
 
   @override
-  String get planning_metaRepeats => 'Repeats';
+  String get planning_metaRepeats => 'Se repite';
 
   @override
-  String get planning_metaHasNotes => 'Has notes';
+  String get planning_metaHasNotes => 'Tiene notas';
 
   @override
   String planning_metaContactSemantics(String name) {
-    return 'Contact: $name';
+    return 'Contacto: $name';
   }
 
   @override
@@ -10686,509 +10686,509 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
-      other: '$done of $total steps done',
-      one: '$done of $total step done',
+      other: '$done de $total pasos hechos',
+      one: '$done de $total paso hecho',
     );
     return '$_temp0';
   }
 
   @override
   String planning_metaTickedThis(String name) {
-    return '$name ticked this';
+    return 'Marcado por: $name';
   }
 
   @override
   String planning_metaSentHeart(String name) {
-    return '$name sent a heart';
+    return '$name envió un corazón';
   }
 
   @override
   String planning_metaAsked(String name) {
-    return 'Asked $name';
+    return 'Pedido a $name';
   }
 
   @override
   String planning_metaHandedBack(String name) {
-    return '$name handed this back';
+    return '$name lo devolvió';
   }
 
   @override
   String planning_metaHandedBackNote(String name, String note) {
-    return '$name handed this back: $note';
+    return '$name lo devolvió: $note';
   }
 
   @override
   String planning_metaAskedYou(String name) {
-    return '$name asked you';
+    return '$name te lo pidió';
   }
 
   @override
-  String get planning_metaHandBack => 'Hand back';
+  String get planning_metaHandBack => 'Devolver';
 
   @override
-  String get planning_metaHeartSent => 'Heart sent';
+  String get planning_metaHeartSent => 'Corazón enviado';
 
   @override
-  String get planning_metaSendHeart => 'Send a heart';
+  String get planning_metaSendHeart => 'Enviar un corazón';
 
   @override
-  String get planning_recentPinned => 'Pinned';
+  String get planning_recentPinned => 'Fijados';
 
   @override
-  String get planning_recentTitle => 'Recent';
+  String get planning_recentTitle => 'Recientes';
 
   @override
-  String get planning_recentSeeAll => 'See all';
+  String get planning_recentSeeAll => 'Ver todo';
 
   @override
-  String get planning_searchHint => 'Search your plans';
+  String get planning_searchHint => 'Busca en tus planes';
 
   @override
-  String get planning_searchPromptTitle => 'Search your couples journal';
+  String get planning_searchPromptTitle => 'Busca en su diario en pareja';
 
   @override
-  String get planning_searchPromptSubtitle => 'Find words in your plans: titles, notes and list items. It needs a connection.';
+  String get planning_searchPromptSubtitle => 'Encuentra palabras en sus planes: títulos, notas y elementos de listas. Necesita conexión.';
 
   @override
-  String get planning_searchFailedSubtitle => 'Your plans are still here when you clear the search.';
+  String get planning_searchFailedSubtitle => 'Sus planes siguen aquí cuando borres la búsqueda.';
 
   @override
-  String get planning_snoozeTitle => 'Remind me again';
+  String get planning_snoozeTitle => 'Recuérdamelo de nuevo';
 
   @override
-  String get planning_snoozeNotNow => 'Not now';
+  String get planning_snoozeNotNow => 'Ahora no';
 
   @override
-  String get planning_snoozeInHour => 'In 1 hour';
+  String get planning_snoozeInHour => 'En 1 hora';
 
   @override
-  String get planning_snoozeTomorrow => 'Tomorrow morning';
+  String get planning_snoozeTomorrow => 'Mañana por la mañana';
 
   @override
   String planning_spendSemantics(String currency) {
-    return 'Spending breakdown in $currency';
+    return 'Desglose de gastos en $currency';
   }
 
   @override
-  String get planning_spendPaid => 'Paid';
+  String get planning_spendPaid => 'Pagado';
 
   @override
-  String get planning_spendUnpaid => 'Not yet paid';
+  String get planning_spendUnpaid => 'Aún sin pagar';
 
   @override
-  String get planning_spendCounted => 'Counted';
+  String get planning_spendCounted => 'Contado';
 
   @override
-  String get planning_spendLeft => 'Left in budget';
+  String get planning_spendLeft => 'Queda del presupuesto';
 
   @override
-  String get planning_guideAboutSubtitle => 'What it\'s for';
+  String get planning_guideAboutSubtitle => 'Para qué sirve';
 
   @override
-  String get planning_guideStepsTitle => 'How to use it';
+  String get planning_guideStepsTitle => 'Cómo usarlo';
 
   @override
   String planning_guideBlocksTitle(String thing) {
-    return 'The blocks in your $thing';
+    return 'Los bloques de tu $thing';
   }
 
   @override
-  String get planning_guideTipsTitle => 'Tips';
+  String get planning_guideTipsTitle => 'Consejos';
 
   @override
-  String get planning_skeletonLoadingPlans => 'Loading plans';
+  String get planning_skeletonLoadingPlans => 'Cargando planes';
 
   @override
-  String get planning_coverRename => 'Rename';
+  String get planning_coverRename => 'Renombrar';
 
   @override
-  String get planning_coverRenameLabel => 'Title';
+  String get planning_coverRenameLabel => 'Título';
 
   @override
-  String get planning_coverChangeKindHint => 'Change the kind of event';
+  String get planning_coverChangeKindHint => 'Cambiar el tipo de evento';
 
   @override
-  String get planning_coverKindPrompt => 'What kind of event?';
+  String get planning_coverKindPrompt => '¿Qué tipo de evento?';
 
   @override
-  String get planning_entryPin => 'Pin';
+  String get planning_entryPin => 'Fijar';
 
   @override
-  String get planning_entryUnpin => 'Unpin';
+  String get planning_entryUnpin => 'Desfijar';
 
   @override
-  String get planning_entryDelete => 'Delete';
+  String get planning_entryDelete => 'Eliminar';
 
   @override
-  String get planning_entrySendInChat => 'Send in chat';
+  String get planning_entrySendInChat => 'Enviar en el chat';
 
   @override
   String planning_entryDeleted(String title) {
-    return 'Deleted $title';
+    return 'Se eliminó $title';
   }
 
   @override
-  String get planning_entryUndo => 'Undo';
+  String get planning_entryUndo => 'Deshacer';
 
   @override
-  String get planning_ribbonHighlightNone => 'No highlight';
+  String get planning_ribbonHighlightNone => 'Sin resaltado';
 
   @override
-  String get planning_ribbonTextColourDefault => 'Default text colour';
+  String get planning_ribbonTextColourDefault => 'Color de texto predeterminado';
 
   @override
   String planning_ribbonHighlightToken(String color) {
-    return 'Highlight $color';
+    return 'Resaltar en $color';
   }
 
   @override
   String planning_ribbonTextToken(String color) {
-    return 'Text $color';
+    return 'Texto $color';
   }
 
   @override
-  String get planning_ribbonColorYellow => 'yellow';
+  String get planning_ribbonColorYellow => 'amarillo';
 
   @override
-  String get planning_ribbonColorGreen => 'green';
+  String get planning_ribbonColorGreen => 'verde';
 
   @override
-  String get planning_ribbonColorBlue => 'blue';
+  String get planning_ribbonColorBlue => 'azul';
 
   @override
-  String get planning_ribbonColorPink => 'pink';
+  String get planning_ribbonColorPink => 'rosa';
 
   @override
-  String get planning_ribbonColorPurple => 'purple';
+  String get planning_ribbonColorPurple => 'morado';
 
   @override
-  String get planning_ribbonParagraphStyle => 'Paragraph style';
+  String get planning_ribbonParagraphStyle => 'Estilo de párrafo';
 
   @override
-  String get planning_ribbonNormalText => 'Normal text';
+  String get planning_ribbonNormalText => 'Texto normal';
 
   @override
   String planning_ribbonHeadingLevel(int level) {
-    return 'Heading $level';
+    return 'Encabezado $level';
   }
 
   @override
-  String get planning_ribbonHeadingsOwnSize => 'Headings have their own size. Choose Normal text in Heading to size it.';
+  String get planning_ribbonHeadingsOwnSize => 'Los encabezados tienen su propio tamaño. Elige Texto normal en Encabezado para cambiar su tamaño.';
 
   @override
-  String get planning_ribbonTextSize => 'Text size';
+  String get planning_ribbonTextSize => 'Tamaño del texto';
 
   @override
-  String get planning_ribbonSizeSmall => 'Small';
+  String get planning_ribbonSizeSmall => 'Pequeño';
 
   @override
   String get planning_ribbonSizeNormal => 'Normal';
 
   @override
-  String get planning_ribbonSizeLarge => 'Large';
+  String get planning_ribbonSizeLarge => 'Grande';
 
   @override
-  String get planning_ribbonSizeHuge => 'Huge';
+  String get planning_ribbonSizeHuge => 'Enorme';
 
   @override
-  String get planning_ribbonTapIntoText => 'Tap into text to format it';
+  String get planning_ribbonTapIntoText => 'Toca el texto para darle formato';
 
   @override
-  String get planning_ribbonHeading => 'Heading';
+  String get planning_ribbonHeading => 'Encabezado';
 
   @override
-  String get planning_ribbonHighlight => 'Highlight';
+  String get planning_ribbonHighlight => 'Resaltado';
 
   @override
-  String get planning_ribbonTextColour => 'Text colour';
+  String get planning_ribbonTextColour => 'Color del texto';
 
   @override
-  String get planning_ribbonHome => 'Home';
+  String get planning_ribbonHome => 'Inicio';
 
   @override
-  String get planning_ribbonInsert => 'Insert';
+  String get planning_ribbonInsert => 'Insertar';
 
   @override
-  String get planning_billAmountError => 'Enter an amount like 250';
+  String get planning_billAmountError => 'Escribe un importe como 250';
 
   @override
-  String get planning_billAmountLabel => 'Amount';
+  String get planning_billAmountLabel => 'Importe';
 
   @override
-  String get planning_billAmountPaidBy => 'Paid by';
+  String get planning_billAmountPaidBy => 'Pagado por';
 
   @override
-  String get planning_billSpendYou => 'You';
+  String get planning_billSpendYou => 'Tú';
 
   @override
-  String get planning_billSpendMonth => 'Month';
+  String get planning_billSpendMonth => 'Mes';
 
   @override
-  String get planning_billSpendQuarter => 'Quarter';
+  String get planning_billSpendQuarter => 'Trimestre';
 
   @override
-  String get planning_billSpendYear => 'Year';
+  String get planning_billSpendYear => 'Año';
 
   @override
-  String get planning_billSpendPrevious => 'Previous';
+  String get planning_billSpendPrevious => 'Anterior';
 
   @override
-  String get planning_billSpendNext => 'Next';
+  String get planning_billSpendNext => 'Siguiente';
 
   @override
-  String get planning_billSpendLoadError => 'Couldn\'t load what was spent.';
+  String get planning_billSpendLoadError => 'No se pudo cargar lo gastado.';
 
   @override
-  String get planning_billSpendLoading => 'Loading what was spent';
+  String get planning_billSpendLoading => 'Cargando lo gastado';
 
   @override
-  String get planning_billSpendEmpty => 'Nothing paid in this period.';
+  String get planning_billSpendEmpty => 'No se pagó nada en este período.';
 
   @override
   String get planning_billSpendTotal => 'Total';
 
   @override
-  String get planning_toolTrayText => 'Text';
+  String get planning_toolTrayText => 'Texto';
 
   @override
-  String get planning_toolTrayChecklist => 'Checklist';
+  String get planning_toolTrayChecklist => 'Lista de verificación';
 
   @override
-  String get planning_toolTrayDate => 'Date';
+  String get planning_toolTrayDate => 'Fecha';
 
   @override
-  String get planning_toolTrayTable => 'Table';
+  String get planning_toolTrayTable => 'Tabla';
 
   @override
-  String get planning_toolTrayPhotos => 'Photos';
+  String get planning_toolTrayPhotos => 'Fotos';
 
   @override
-  String get planning_toolTrayLink => 'Link';
+  String get planning_toolTrayLink => 'Enlace';
 
   @override
-  String get planning_toolTrayPlace => 'Place';
+  String get planning_toolTrayPlace => 'Lugar';
 
   @override
-  String get planning_toolTrayExpenses => 'Expenses';
+  String get planning_toolTrayExpenses => 'Gastos';
 
   @override
-  String get planning_toolTrayBudget => 'Budget';
+  String get planning_toolTrayBudget => 'Presupuesto';
 
   @override
-  String get planning_toolTrayDatePoll => 'Date poll';
+  String get planning_toolTrayDatePoll => 'Encuesta de fechas';
 
   @override
-  String get planning_toolTrayCountdown => 'Countdown';
+  String get planning_toolTrayCountdown => 'Cuenta regresiva';
 
   @override
-  String get planning_toolTrayProgress => 'Progress';
+  String get planning_toolTrayProgress => 'Progreso';
 
   @override
-  String get planning_toolTrayDualClock => 'Dual clock';
+  String get planning_toolTrayDualClock => 'Reloj doble';
 
   @override
-  String get planning_toolTrayContacts => 'Contacts';
+  String get planning_toolTrayContacts => 'Contactos';
 
   @override
-  String get planning_toolTrayWishlist => 'Wishlist';
+  String get planning_toolTrayWishlist => 'Lista de deseos';
 
   @override
-  String get planning_toolTrayPickList => 'Heart privately';
+  String get planning_toolTrayPickList => 'Corazón en privado';
 
   @override
-  String get planning_toolTrayBlock => 'Block';
+  String get planning_toolTrayBlock => 'Bloque';
 
   @override
-  String get planning_conflictTitle => 'Your partner just changed this';
+  String get planning_conflictTitle => 'Tu pareja acaba de cambiar esto';
 
   @override
-  String get planning_conflictTheirVersion => 'Their version:';
+  String get planning_conflictTheirVersion => 'Su versión:';
 
   @override
-  String get planning_conflictYourVersion => 'Your version:';
+  String get planning_conflictYourVersion => 'Tu versión:';
 
   @override
-  String get planning_conflictEmpty => '(empty)';
+  String get planning_conflictEmpty => '(vacío)';
 
   @override
-  String get planning_conflictKeepMine => 'Keep mine';
+  String get planning_conflictKeepMine => 'Conservar la mía';
 
   @override
-  String get planning_conflictUseTheirs => 'Use theirs';
+  String get planning_conflictUseTheirs => 'Usar la suya';
 
   @override
-  String get planning_conflictCopyMine => 'Copy mine, then use theirs';
+  String get planning_conflictCopyMine => 'Copiar la mía y usar la suya';
 
   @override
-  String get planning_dateBlockChanged => 'Your partner just changed this date. Showing theirs.';
+  String get planning_dateBlockChanged => 'Tu pareja acaba de cambiar esta fecha. Se muestra la suya.';
 
   @override
-  String get planning_dateBlockSingle => 'A single date';
+  String get planning_dateBlockSingle => 'Una sola fecha';
 
   @override
-  String get planning_dateBlockRange => 'A start and an end date';
+  String get planning_dateBlockRange => 'Una fecha de inicio y una de fin';
 
   @override
-  String get planning_dateBlockRemove => 'Remove the date';
+  String get planning_dateBlockRemove => 'Quitar la fecha';
 
   @override
-  String get planning_dateBlockEditHint => 'Change or remove the date';
+  String get planning_dateBlockEditHint => 'Cambiar o quitar la fecha';
 
   @override
-  String get planning_dateBlockPick => 'Pick a date';
+  String get planning_dateBlockPick => 'Elegir una fecha';
 
   @override
-  String get planning_datePollSuggest => 'Suggest dates';
+  String get planning_datePollSuggest => 'Proponer fechas';
 
   @override
-  String get planning_datePollRemoved => 'Dates removed';
+  String get planning_datePollRemoved => 'Fechas eliminadas';
 
   @override
-  String get planning_datePollEmpty => 'Suggest a few dates and vote on what works.';
+  String get planning_datePollEmpty => 'Propongan algunas fechas y voten cuál les funciona.';
 
   @override
   String planning_datePollWorksFor(String name) {
-    return 'Works for $name';
+    return 'Le funciona a $name';
   }
 
   @override
-  String get planning_datePollWorksForMe => 'Works for me';
+  String get planning_datePollWorksForMe => 'Me funciona';
 
   @override
-  String get planning_dualClockWaiting => 'Your partner\'s time shows here when they share their location.';
+  String get planning_dualClockWaiting => 'La hora de tu pareja aparece aquí cuando comparta su ubicación.';
 
   @override
-  String get planning_dualClockYou => 'You';
+  String get planning_dualClockYou => 'Tú';
 
   @override
-  String get planning_dualClockThem => 'Them';
+  String get planning_dualClockThem => 'Tu pareja';
 
   @override
-  String get planning_doneShoppingTitle => 'Done shopping';
+  String get planning_doneShoppingTitle => 'Compras terminadas';
 
   @override
-  String get planning_doneShoppingTotalLabel => 'What it came to';
+  String get planning_doneShoppingTotalLabel => 'Cuánto fue';
 
   @override
-  String get planning_doneShoppingTotalError => 'Type the total';
+  String get planning_doneShoppingTotalError => 'Escribe el total';
 
   @override
-  String get planning_doneShoppingLog => 'Log it as a shared expense';
+  String get planning_doneShoppingLog => 'Registrarlo como gasto compartido';
 
   @override
-  String get planning_doneShoppingGoesUnknown => 'Goes to Home & bills if you have it, or this plan\'s expenses';
+  String get planning_doneShoppingGoesUnknown => 'Va a Casa y facturas si lo tienen, o a los gastos de este plan';
 
   @override
   String planning_doneShoppingGoesBills(String title) {
-    return 'Goes to $title in Home & bills';
+    return 'Va a $title en Casa y facturas';
   }
 
   @override
-  String get planning_doneShoppingGoesPlan => 'Goes to this plan\'s expenses';
+  String get planning_doneShoppingGoesPlan => 'Va a los gastos de este plan';
 
   @override
-  String get planning_goalFeelingGreat => 'Great 😄';
+  String get planning_goalFeelingGreat => 'Genial 😄';
 
   @override
-  String get planning_goalFeelingGood => 'Good 🙂';
+  String get planning_goalFeelingGood => 'Bien 🙂';
 
   @override
-  String get planning_goalFeelingOkay => 'Okay 😐';
+  String get planning_goalFeelingOkay => 'Regular 😐';
 
   @override
-  String get planning_goalFeelingHard => 'Hard 😕';
+  String get planning_goalFeelingHard => 'Difícil 😕';
 
   @override
-  String get planning_goalCheckinTitle => 'How\'s it going?';
+  String get planning_goalCheckinTitle => '¿Cómo va?';
 
   @override
-  String get planning_goalCheckinLabel => 'This week';
+  String get planning_goalCheckinLabel => 'Esta semana';
 
   @override
-  String get planning_goalCheckinHint => 'One line about this week';
+  String get planning_goalCheckinHint => 'Una línea sobre esta semana';
 
   @override
-  String get planning_goalCheckinDelete => 'Delete';
+  String get planning_goalCheckinDelete => 'Eliminar';
 
   @override
   String planning_goalReachedWinTitle(String title) {
-    return 'We reached: $title';
+    return 'Alcanzamos: $title';
   }
 
   @override
-  String get planning_goalReachedTitle => 'Goal reached';
+  String get planning_goalReachedTitle => 'Meta alcanzada';
 
   @override
   String planning_goalReachedBody(String couple, String title) {
-    return '$couple reached \"$title\"';
+    return '$couple alcanzaron «$title»';
   }
 
   @override
-  String get planning_goalReachedShare => 'Share a win';
+  String get planning_goalReachedShare => 'Compartir un logro';
 
   @override
-  String get planning_goalReachedClose => 'Close';
+  String get planning_goalReachedClose => 'Cerrar';
 
   @override
-  String get planning_placeBlockChoose => 'Choose a place';
+  String get planning_placeBlockChoose => 'Elegir un lugar';
 
   @override
-  String get planning_placeBlockChange => 'Change place';
+  String get planning_placeBlockChange => 'Cambiar lugar';
 
   @override
-  String get planning_placeBlockOpenMaps => 'Open in Maps';
+  String get planning_placeBlockOpenMaps => 'Abrir en Mapas';
 
   @override
-  String get planning_placeBlockSearchUnavailable => 'Search isn\'t available right now. You can still save the name.';
+  String get planning_placeBlockSearchUnavailable => 'La búsqueda no está disponible ahora mismo. Aún puedes guardar el nombre.';
 
   @override
   String planning_placeBlockUseTyped(String typed) {
-    return 'Use \"$typed\"';
+    return 'Usar «$typed»';
   }
 
   @override
-  String get planning_placeBlockNoPin => 'Without a map pin';
+  String get planning_placeBlockNoPin => 'Sin marcador en el mapa';
 
   @override
-  String get planning_categoryEditorEdit => 'Edit category';
+  String get planning_categoryEditorEdit => 'Editar categoría';
 
   @override
-  String get planning_categoryEditorName => 'Name';
+  String get planning_categoryEditorName => 'Nombre';
 
   @override
-  String get planning_categoryEditorNameHint => 'Moving house';
+  String get planning_categoryEditorNameHint => 'Mudanza';
 
   @override
-  String get planning_categoryEditorIconHeading => 'Icon';
+  String get planning_categoryEditorIconHeading => 'Ícono';
 
   @override
   String planning_categoryEditorIconLabel(String name) {
-    return 'Icon $name';
+    return 'Ícono $name';
   }
 
   @override
-  String get planning_categoryEditorColourHeading => 'Colour';
+  String get planning_categoryEditorColourHeading => 'Color';
 
   @override
   String planning_categoryEditorColourLabel(String name) {
-    return 'Colour $name';
+    return 'Color $name';
   }
 
   @override
-  String get planning_startPlanTitle => 'Start a plan';
+  String get planning_startPlanTitle => 'Empezar un plan';
 
   @override
-  String get planning_startPlanIntro => 'Which kind of plan? It opens in Planning, ready for lists, a budget and a countdown.';
+  String get planning_startPlanIntro => '¿Qué tipo de plan? Se abre en Planes, listo para listas, un presupuesto y una cuenta regresiva.';
 
   @override
-  String get planning_startPlanLoadError => 'Couldn\'t load your plans.';
+  String get planning_startPlanLoadError => 'No se pudieron cargar tus planes.';
 
   @override
   String planning_categoryTilePlans(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count plans',
+      other: '$count planes',
       one: '$count plan',
     );
     return '$_temp0';
@@ -11196,206 +11196,206 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String planning_categoryTileMore(String name) {
-    return 'More for $name';
+    return 'Más para $name';
   }
 
   @override
-  String get planning_categoryTileOpen => 'Open';
+  String get planning_categoryTileOpen => 'Abrir';
 
   @override
-  String get planning_categoryTileMoveUp => 'Move up';
+  String get planning_categoryTileMoveUp => 'Subir';
 
   @override
-  String get planning_categoryTileMoveDown => 'Move down';
+  String get planning_categoryTileMoveDown => 'Bajar';
 
   @override
-  String get planning_categoryTileHide => 'Hide';
+  String get planning_categoryTileHide => 'Ocultar';
 
   @override
-  String get planning_categoryTileShow => 'Show again';
+  String get planning_categoryTileShow => 'Mostrar de nuevo';
 
   @override
-  String get planning_contactFieldAdd => 'Add a contact';
+  String get planning_contactFieldAdd => 'Añadir un contacto';
 
   @override
-  String get planning_contactFieldEdit => 'Edit contact';
+  String get planning_contactFieldEdit => 'Editar contacto';
 
   @override
-  String get planning_contactFieldAddSave => 'Add';
+  String get planning_contactFieldAddSave => 'Añadir';
 
   @override
-  String get planning_contactFieldNone => 'No contact yet';
+  String get planning_contactFieldNone => 'Aún sin contacto';
 
   @override
   String planning_contactFieldRemove(String name) {
-    return 'Remove $name';
+    return 'Quitar a $name';
   }
 
   @override
   String planning_contactCall(String name) {
-    return 'Call $name';
+    return 'Llamar a $name';
   }
 
   @override
-  String get planning_contactChipHint => 'Opens what you can do with this contact';
+  String get planning_contactChipHint => 'Abre lo que puedes hacer con este contacto';
 
   @override
-  String get planning_entScrRemindAgain => 'We\'ll remind you again.';
+  String get planning_entScrRemindAgain => 'Te lo recordaremos de nuevo.';
 
   @override
   String planning_entScrOfflineRemoved(String name) {
-    return 'Something you changed offline was removed by $name.';
+    return '$name eliminó algo que cambiaste sin conexión.';
   }
 
   @override
-  String get planning_entScrOfflineRemovedNoName => 'Something you changed offline was removed by your partner.';
+  String get planning_entScrOfflineRemovedNoName => 'Tu pareja eliminó algo que cambiaste sin conexión.';
 
   @override
   String planning_entScrConflictTitle(String name) {
-    return '$name changed this too';
+    return '$name también cambió esto';
   }
 
   @override
-  String get planning_entScrConflictTitleNoName => 'Your partner changed this too';
+  String get planning_entScrConflictTitleNoName => 'Tu pareja también cambió esto';
 
   @override
-  String get planning_entScrPutAwaySnack => 'Put away. It\'s in Done & archived.';
+  String get planning_entScrPutAwaySnack => 'Guardado a un lado. Está en Hechos y archivados.';
 
   @override
-  String get planning_entScrUndo => 'Undo';
+  String get planning_entScrUndo => 'Deshacer';
 
   @override
   String planning_entScrDeleted(String title) {
-    return 'Deleted $title';
+    return 'Se eliminó $title';
   }
 
   @override
-  String get planning_entScrBlockRemoved => 'Block removed';
+  String get planning_entScrBlockRemoved => 'Bloque eliminado';
 
   @override
-  String get planning_entScrAddLinkTitle => 'Add a link';
+  String get planning_entScrAddLinkTitle => 'Añadir un enlace';
 
   @override
-  String get planning_entScrAddLinkLabel => 'Web address';
+  String get planning_entScrAddLinkLabel => 'Dirección web';
 
   @override
   String get planning_entScrAddLinkHint => 'airbnb.com/rooms/…';
 
   @override
-  String get planning_entScrChoosingTitle => 'What are you choosing?';
+  String get planning_entScrChoosingTitle => '¿Qué están eligiendo?';
 
   @override
-  String get planning_entScrChoosingNames => 'Names';
+  String get planning_entScrChoosingNames => 'Nombres';
 
   @override
-  String get planning_entScrChoosingNamesHint => 'Hearts stay private until you both love one';
+  String get planning_entScrChoosingNamesHint => 'Los corazones son privados hasta que a los dos les encante uno';
 
   @override
   String get planning_entScrChoosingIdeas => 'Ideas';
 
   @override
-  String get planning_entScrChoosingIdeasHint => 'Likes stay private until you both like one';
+  String get planning_entScrChoosingIdeasHint => 'Los «me gusta» son privados hasta que a los dos les guste uno';
 
   @override
-  String get planning_entScrGoalMoney => 'Saving money';
+  String get planning_entScrGoalMoney => 'Ahorrar dinero';
 
   @override
-  String get planning_entScrGoalMoneyHint => 'Add amounts toward a target';
+  String get planning_entScrGoalMoneyHint => 'Suma importes hacia una meta';
 
   @override
-  String get planning_entScrGoalCount => 'Counting something';
+  String get planning_entScrGoalCount => 'Contar algo';
 
   @override
-  String get planning_entScrGoalCountHint => 'Workouts, books, nights cooked at home';
+  String get planning_entScrGoalCountHint => 'Entrenamientos, libros, noches cocinando en casa';
 
   @override
-  String get planning_entScrGoalChecklist => 'Following a checklist';
+  String get planning_entScrGoalChecklist => 'Seguir una lista de verificación';
 
   @override
-  String get planning_entScrGoalChecklistHint => 'Fills up as this plan\'s checklist is ticked';
+  String get planning_entScrGoalChecklistHint => 'Se llena a medida que se marca la lista de verificación de este plan';
 
   @override
-  String get planning_entScrNewerVersion => 'This block needs a newer version of Attune.';
+  String get planning_entScrNewerVersion => 'Este bloque necesita una versión más reciente de Attune.';
 
   @override
-  String get planning_entScrSearchIdeas => 'Search ideas';
+  String get planning_entScrSearchIdeas => 'Buscar ideas';
 
   @override
-  String get planning_entScrPlanOptions => 'Plan options';
+  String get planning_entScrPlanOptions => 'Opciones del plan';
 
   @override
-  String get planning_entScrMenuSendInChat => 'Send in chat';
+  String get planning_entScrMenuSendInChat => 'Enviar en el chat';
 
   @override
-  String get planning_entScrMenuDone => 'Mark done';
+  String get planning_entScrMenuDone => 'Marcar como hecho';
 
   @override
-  String get planning_entScrMenuReopen => 'Reopen';
+  String get planning_entScrMenuReopen => 'Reabrir';
 
   @override
-  String get planning_entScrMenuPutAway => 'Put away gently';
+  String get planning_entScrMenuPutAway => 'Dejar a un lado con calma';
 
   @override
-  String get planning_entScrMenuNext => 'Start next one';
+  String get planning_entScrMenuNext => 'Empezar el siguiente';
 
   @override
-  String get planning_entScrMenuSplitOn => 'Split costs';
+  String get planning_entScrMenuSplitOn => 'Dividir gastos';
 
   @override
-  String get planning_entScrMenuSplitOff => 'Stop splitting costs';
+  String get planning_entScrMenuSplitOff => 'Dejar de dividir gastos';
 
   @override
   String planning_entScrMenuTellMe(String name) {
-    return 'Tell me when $name changes this plan';
+    return 'Avisarme cuando $name cambie este plan';
   }
 
   @override
-  String get planning_entScrMenuTellMeNoName => 'Tell me when your partner changes this plan';
+  String get planning_entScrMenuTellMeNoName => 'Avisarme cuando tu pareja cambie este plan';
 
   @override
-  String get planning_entScrMenuDelete => 'Delete';
+  String get planning_entScrMenuDelete => 'Eliminar';
 
   @override
-  String get planning_entScrLoadingPlan => 'Loading plan';
+  String get planning_entScrLoadingPlan => 'Cargando plan';
 
   @override
   String planning_entScrBlockOptions(String name) {
-    return 'Options for $name';
+    return 'Opciones de $name';
   }
 
   @override
-  String get planning_entScrBlockEditLink => 'Edit link';
+  String get planning_entScrBlockEditLink => 'Editar enlace';
 
   @override
-  String get planning_entScrBlockChangeKind => 'Change kind';
+  String get planning_entScrBlockChangeKind => 'Cambiar el tipo';
 
   @override
-  String get planning_entScrBlockCheckin => 'Weekly check-in';
+  String get planning_entScrBlockCheckin => 'Check-in semanal';
 
   @override
-  String get planning_entScrBlockUp => 'Move up';
+  String get planning_entScrBlockUp => 'Subir';
 
   @override
-  String get planning_entScrBlockDown => 'Move down';
+  String get planning_entScrBlockDown => 'Bajar';
 
   @override
-  String get planning_entScrSortDue => 'Due soonest';
+  String get planning_entScrSortDue => 'Los que vencen antes';
 
   @override
-  String get planning_entScrSortAdded => 'Order added';
+  String get planning_entScrSortAdded => 'Orden de adición';
 
   @override
-  String get planning_entScrSortLowest => 'Lowest to highest';
+  String get planning_entScrSortLowest => 'De menor a mayor';
 
   @override
-  String get planning_entScrSortHighest => 'Highest to lowest';
+  String get planning_entScrSortHighest => 'De mayor a menor';
 
   @override
-  String get planning_entScrPaidByAnyone => 'Paid by anyone';
+  String get planning_entScrPaidByAnyone => 'Pagado por cualquiera';
 
   @override
   String planning_entScrPaidBy(String name) {
-    return 'Paid by $name';
+    return 'Pagado por $name';
   }
 
   @override
@@ -11403,71 +11403,71 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count changes waiting to sync',
-      one: '1 change waiting to sync',
+      other: '$count cambios esperando sincronizarse',
+      one: '1 cambio esperando sincronizarse',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_entScrRetrySync => 'Retry sync';
+  String get planning_entScrRetrySync => 'Reintentar sincronización';
 
   @override
   String planning_entScrChangesDropped(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count changes couldn\'t be saved',
-      one: '1 change couldn\'t be saved',
+      other: '$count cambios no se pudieron guardar',
+      one: '1 cambio no se pudo guardar',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_entScrTemplateNote => 'Template. New plans start from this.';
+  String get planning_entScrTemplateNote => 'Plantilla. Los planes nuevos empiezan desde aquí.';
 
   @override
-  String get planning_entScrShowDate => 'Show the date';
+  String get planning_entScrShowDate => 'Mostrar la fecha';
 
   @override
   String planning_entScrChecklistDone(int done, int total) {
-    return '$done of $total done';
+    return '$done de $total hechos';
   }
 
   @override
-  String get planning_entScrShowChecklist => 'Show the checklist';
+  String get planning_entScrShowChecklist => 'Mostrar la lista de verificación';
 
   @override
-  String get planning_entScrSettleTitle => 'Settle up?';
+  String get planning_entScrSettleTitle => '¿Saldar cuentas?';
 
   @override
-  String get planning_entScrSettleBody => 'Marks everything so far as paid back. New expenses start a fresh balance.';
+  String get planning_entScrSettleBody => 'Marca todo lo anterior como devuelto. Los gastos nuevos empiezan con un saldo nuevo.';
 
   @override
-  String get planning_entScrSettleConfirm => 'Settle';
+  String get planning_entScrSettleConfirm => 'Saldar';
 
   @override
-  String get planning_entScrAllEven => 'All even';
+  String get planning_entScrAllEven => 'Todo a mano';
 
   @override
   String planning_entScrOwes(String debtor, String creditor, String amount) {
-    return '$debtor owes $creditor $amount';
+    return '$debtor le debe $amount a $creditor';
   }
 
   @override
-  String get planning_entScrMarkSettled => 'Mark settled';
+  String get planning_entScrMarkSettled => 'Marcar como saldado';
 
   @override
-  String get planning_entScrTitleHint => 'Title';
+  String get planning_entScrTitleHint => 'Título';
 
   @override
   String planning_spendChangeUp(String period, int percent) {
     String _temp0 = intl.Intl.selectLogic(
       period,
       {
-        'month': 'Up $percent% on last month',
-        'quarter': 'Up $percent% on last quarter',
-        'other': 'Up $percent% on last year',
+        'month': '$percent% más que el mes pasado',
+        'quarter': '$percent% más que el trimestre pasado',
+        'other': '$percent% más que el año pasado',
       },
     );
     return '$_temp0';
@@ -11478,9 +11478,9 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       period,
       {
-        'month': 'Down $percent% on last month',
-        'quarter': 'Down $percent% on last quarter',
-        'other': 'Down $percent% on last year',
+        'month': '$percent% menos que el mes pasado',
+        'quarter': '$percent% menos que el trimestre pasado',
+        'other': '$percent% menos que el año pasado',
       },
     );
     return '$_temp0';
@@ -11491,75 +11491,75 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       period,
       {
-        'month': 'Same as last month',
-        'quarter': 'Same as last quarter',
-        'other': 'Same as last year',
+        'month': 'Igual que el mes pasado',
+        'quarter': 'Igual que el trimestre pasado',
+        'other': 'Igual que el año pasado',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_billDueToday => 'Due today';
+  String get planning_billDueToday => 'Vence hoy';
 
   @override
   String planning_billDueInDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Due in $count days',
-      one: 'Due in 1 day',
+      other: 'Vence en $count días',
+      one: 'Vence en 1 día',
     );
     return '$_temp0';
   }
 
   @override
-  String get planning_topupToday => 'Last top-up today';
+  String get planning_topupToday => 'Última recarga hoy';
 
   @override
-  String get planning_topupYesterday => 'Last top-up yesterday';
+  String get planning_topupYesterday => 'Última recarga ayer';
 
   @override
   String planning_topupDaysAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Last top-up $count days ago',
-      one: 'Last top-up 1 day ago',
+      other: 'Última recarga hace $count días',
+      one: 'Última recarga hace 1 día',
     );
     return '$_temp0';
   }
 
   @override
   String planning_topupOnDate(String date) {
-    return 'Last top-up on $date';
+    return 'Última recarga el $date';
   }
 
   @override
   String planning_billPaidFor(String month) {
-    return 'Paid for $month';
+    return 'Pagado por $month';
   }
 
   @override
-  String get planning_billPaid => 'Paid';
+  String get planning_billPaid => 'Pagado';
 
   @override
-  String get planning_itineraryNoDay => 'No day yet';
+  String get planning_itineraryNoDay => 'Aún sin día';
 
   @override
   String planning_itineraryDayNumber(int number) {
-    return 'Day $number';
+    return 'Día $number';
   }
 
   @override
-  String get planning_pickBothLove => 'You both love this';
+  String get planning_pickBothLove => 'Les encanta a los dos';
 
   @override
-  String get planning_pickBothLiked => 'You both liked this';
+  String get planning_pickBothLiked => 'Les gustó a los dos';
 
   @override
   String planning_pickLastTime(String date) {
-    return 'Last time: $date';
+    return 'Última vez: $date';
   }
 
   @override
@@ -11567,10 +11567,10 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       weeks,
       locale: localeName,
-      other: '$weeks weeks shown',
-      one: '1 week shown',
+      other: '$weeks semanas mostradas',
+      one: '1 semana mostrada',
     );
-    return 'This week $count; $_temp0';
+    return 'Esta semana $count; $_temp0';
   }
 
   @override
@@ -11578,1123 +11578,1123 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       weeks,
       locale: localeName,
-      other: '$weeks weeks shown',
-      one: '1 week shown',
+      other: '$weeks semanas mostradas',
+      one: '1 semana mostrada',
     );
-    return 'This week $count of $target; $_temp0';
+    return 'Esta semana $count de $target; $_temp0';
   }
 
   @override
-  String get planning_historyNoProgress => 'No progress yet';
+  String get planning_historyNoProgress => 'Aún sin progreso';
 
   @override
   String planning_historyFromTo(String from, String fromDate, String to, String toDate) {
-    return 'From $from on $fromDate to $to on $toDate';
+    return 'De $from el $fromDate a $to el $toDate';
   }
 
   @override
   String planning_historyFromToTarget(String from, String fromDate, String to, String toDate, String target) {
-    return 'From $from on $fromDate to $to on $toDate, target $target';
+    return 'De $from el $fromDate a $to el $toDate, meta $target';
   }
 
   @override
   String planning_expenseRowN(int number) {
-    return 'Row $number';
+    return 'Fila $number';
   }
 
   @override
-  String get planning_expenseLeftInBudget => 'Left in budget';
+  String get planning_expenseLeftInBudget => 'Queda del presupuesto';
 
   @override
-  String get planning_expenseOther => 'Other';
+  String get planning_expenseOther => 'Otros';
 
   @override
-  String get planning_expensePartnerChanged => 'Your partner just changed this expense. Showing theirs.';
+  String get planning_expensePartnerChanged => 'Tu pareja acaba de cambiar este gasto. Se muestra el suyo.';
 
   @override
-  String get planning_expenseHowMuchThisTime => 'How much this time?';
+  String get planning_expenseHowMuchThisTime => '¿Cuánto esta vez?';
 
   @override
-  String get planning_expenseShowingLatest => 'Showing the latest.';
+  String get planning_expenseShowingLatest => 'Se muestra lo más reciente.';
 
   @override
-  String get planning_expenseAlreadyPaidLatest => 'Already paid. Showing the latest.';
+  String get planning_expenseAlreadyPaidLatest => 'Ya está pagado. Se muestra lo más reciente.';
 
   @override
   String planning_expenseBillPaid(String item, String month) {
-    return '$item paid for $month.';
+    return '$item pagado por $month.';
   }
 
   @override
   String planning_expenseBillPaidNextDue(String item, String month, String date) {
-    return '$item paid for $month. Next due $date';
+    return '$item pagado por $month. Próximo vencimiento: $date';
   }
 
   @override
-  String get planning_expenseUndo => 'Undo';
+  String get planning_expenseUndo => 'Deshacer';
 
   @override
-  String get planning_expenseTopUp => 'Top up';
+  String get planning_expenseTopUp => 'Recargar';
 
   @override
   String planning_expenseRemoved(String name) {
-    return 'Removed $name';
+    return 'Se quitó $name';
   }
 
   @override
-  String get planning_expenseNothingSpent => 'Nothing spent yet.';
+  String get planning_expenseNothingSpent => 'Aún no se ha gastado nada.';
 
   @override
   String planning_expenseNothingPaidBy(String name) {
-    return 'Nothing paid by $name yet.';
+    return '$name aún no ha pagado nada.';
   }
 
   @override
-  String get planning_expenseItemsHeader => 'Items';
+  String get planning_expenseItemsHeader => 'Conceptos';
 
   @override
-  String get planning_expensePricesHeader => 'Prices';
+  String get planning_expensePricesHeader => 'Precios';
 
   @override
-  String get planning_expenseMarkUnpaid => 'Mark as unpaid';
+  String get planning_expenseMarkUnpaid => 'Marcar como no pagado';
 
   @override
-  String get planning_expenseMarkPaid => 'Mark as paid';
+  String get planning_expenseMarkPaid => 'Marcar como pagado';
 
   @override
-  String get planning_expenseDelete => 'Delete';
+  String get planning_expenseDelete => 'Eliminar';
 
   @override
   String planning_expenseDue(String date) {
-    return 'Due $date';
+    return 'Vence el $date';
   }
 
   @override
-  String get planning_expenseYou => 'You';
+  String get planning_expenseYou => 'Tú';
 
   @override
-  String get planning_expenseRepeatsEvery3Months => 'Repeats every 3 months';
+  String get planning_expenseRepeatsEvery3Months => 'Se repite cada 3 meses';
 
   @override
-  String get planning_expenseRepeatsEveryYear => 'Repeats every year';
+  String get planning_expenseRepeatsEveryYear => 'Se repite cada año';
 
   @override
-  String get planning_expenseRepeatsMonthly => 'Repeats monthly';
+  String get planning_expenseRepeatsMonthly => 'Se repite cada mes';
 
   @override
   String planning_expensePaidBySemantics(String name) {
-    return 'Paid by $name';
+    return 'Pagado por $name';
   }
 
   @override
-  String get planning_expensePaid => 'Paid';
+  String get planning_expensePaid => 'Pagado';
 
   @override
-  String get planning_expenseLeftToPay => 'Left to pay';
+  String get planning_expenseLeftToPay => 'Por pagar';
 
   @override
   String get planning_expenseTotal => 'Total';
 
   @override
-  String get planning_expenseAllPaid => 'All paid';
+  String get planning_expenseAllPaid => 'Todo pagado';
 
   @override
-  String get planning_expenseAddExpense => 'Add expense';
+  String get planning_expenseAddExpense => 'Añadir gasto';
 
   @override
-  String get planning_expenseEditExpense => 'Edit expense';
+  String get planning_expenseEditExpense => 'Editar gasto';
 
   @override
-  String get planning_expenseDefaultTitle => 'Expenses';
+  String get planning_expenseDefaultTitle => 'Gastos';
 
   @override
-  String get planning_expenseTabBills => 'Bills';
+  String get planning_expenseTabBills => 'Facturas';
 
   @override
-  String get planning_expenseTabSpent => 'Spent';
+  String get planning_expenseTabSpent => 'Gastado';
 
   @override
-  String get planning_expenseKind => 'Kind';
+  String get planning_expenseKind => 'Tipo';
 
   @override
-  String get planning_expenseKindBill => 'Bill';
+  String get planning_expenseKindBill => 'Factura';
 
   @override
-  String get planning_expenseKindTopUp => 'Top-up';
+  String get planning_expenseKindTopUp => 'Recarga';
 
   @override
-  String get planning_expenseKindOneOff => 'One-off';
+  String get planning_expenseKindOneOff => 'Único';
 
   @override
-  String get planning_expenseRepeats => 'Repeats';
+  String get planning_expenseRepeats => 'Se repite';
 
   @override
-  String get planning_expenseEveryMonth => 'Every month';
+  String get planning_expenseEveryMonth => 'Cada mes';
 
   @override
-  String get planning_expenseEvery3Months => 'Every 3 months';
+  String get planning_expenseEvery3Months => 'Cada 3 meses';
 
   @override
-  String get planning_expenseEveryYear => 'Every year';
+  String get planning_expenseEveryYear => 'Cada año';
 
   @override
-  String get planning_expenseRepeatsEveryMonth => 'Repeats every month';
+  String get planning_expenseRepeatsEveryMonth => 'Se repite cada mes';
 
   @override
-  String get planning_expenseSayWhatFor => 'Say what it was for';
+  String get planning_expenseSayWhatFor => 'Di para qué fue';
 
   @override
-  String get planning_expenseEnterAmountLike => 'Enter an amount like 12.50';
+  String get planning_expenseEnterAmountLike => 'Escribe un importe como 12.50';
 
   @override
-  String get planning_expenseEnterAmount => 'Enter an amount';
+  String get planning_expenseEnterAmount => 'Escribe un importe';
 
   @override
-  String get planning_expenseEnterShare => 'Enter their share, up to the amount';
+  String get planning_expenseEnterShare => 'Escribe su parte, hasta el importe';
 
   @override
-  String get planning_expenseEnterPercent => 'Enter a percentage from 0 to 100';
+  String get planning_expenseEnterPercent => 'Escribe un porcentaje de 0 a 100';
 
   @override
-  String get planning_expenseWhatFor => 'What for';
+  String get planning_expenseWhatFor => 'Para qué';
 
   @override
-  String get planning_expenseWhatForHint => 'Dinner, taxi, tickets…';
+  String get planning_expenseWhatForHint => 'Cena, taxi, entradas…';
 
   @override
-  String get planning_expenseAmount => 'Amount';
+  String get planning_expenseAmount => 'Importe';
 
   @override
-  String get planning_expenseNoDueDate => 'No due date';
+  String get planning_expenseNoDueDate => 'Sin fecha de vencimiento';
 
   @override
-  String get planning_expenseClearDueDate => 'Clear due date';
+  String get planning_expenseClearDueDate => 'Borrar fecha de vencimiento';
 
   @override
-  String get planning_expensePaidByLabel => 'Paid by';
+  String get planning_expensePaidByLabel => 'Pagado por';
 
   @override
-  String get planning_expenseMe => 'Me';
+  String get planning_expenseMe => 'Yo';
 
   @override
-  String get planning_expensePartner => 'Partner';
+  String get planning_expensePartner => 'Pareja';
 
   @override
-  String get planning_expenseSplit => 'Split';
+  String get planning_expenseSplit => 'Dividir';
 
   @override
-  String get planning_expenseSplitEqual => 'Equal';
+  String get planning_expenseSplitEqual => 'Por igual';
 
   @override
-  String get planning_expenseSplitAmount => 'An amount';
+  String get planning_expenseSplitAmount => 'Un importe';
 
   @override
-  String get planning_expenseSplitPercent => 'A percentage';
+  String get planning_expenseSplitPercent => 'Un porcentaje';
 
   @override
-  String get planning_expenseOtherShare => 'The other person\'s share';
+  String get planning_expenseOtherShare => 'La parte de la otra persona';
 
   @override
-  String get planning_expenseOtherShareHelper => 'What the one who did not pay owes';
+  String get planning_expenseOtherShareHelper => 'Lo que debe quien no pagó';
 
   @override
-  String get planning_expenseOtherSharePercent => 'The other person\'s share (%)';
+  String get planning_expenseOtherSharePercent => 'La parte de la otra persona (%)';
 
   @override
-  String get planning_expenseSplitEqually => 'Split equally';
+  String get planning_expenseSplitEqually => 'Dividir por igual';
 
   @override
-  String get planning_ideaLibOwnGroup => 'Your own ideas';
+  String get planning_ideaLibOwnGroup => 'Sus propias ideas';
 
   @override
-  String get planning_ideaLibNoMatch => 'No ideas match. Try fewer filters.';
+  String get planning_ideaLibNoMatch => 'Ninguna idea coincide. Prueba con menos filtros.';
 
   @override
-  String get planning_ideaLibNoneHere => 'No ideas here now.';
+  String get planning_ideaLibNoneHere => 'Ahora no hay ideas aquí.';
 
   @override
   String planning_ideaLibLike(String title) {
-    return 'Like $title';
+    return 'Me gusta $title';
   }
 
   @override
-  String get planning_ideaLibAbout => 'About this idea';
+  String get planning_ideaLibAbout => 'Sobre esta idea';
 
   @override
-  String get planning_ideaLibThingsToDo => 'Things to do';
+  String get planning_ideaLibThingsToDo => 'Cosas por hacer';
 
   @override
-  String get planning_ideaLibAddToOurs => 'Add to our ideas';
+  String get planning_ideaLibAddToOurs => 'Añadir a nuestras ideas';
 
   @override
-  String get planning_ideaLibPlanThis => 'Plan this date';
+  String get planning_ideaLibPlanThis => 'Planear esta cita';
 
   @override
-  String get planning_itemDetailsYourPartner => 'your partner';
+  String get planning_itemDetailsYourPartner => 'tu pareja';
 
   @override
-  String get planning_itemDetailsWhoMe => 'Me';
+  String get planning_itemDetailsWhoMe => 'Yo';
 
   @override
-  String get planning_itemDetailsDelete => 'Delete';
+  String get planning_itemDetailsDelete => 'Eliminar';
 
   @override
-  String get planning_itemDetailsRemindMeAt => 'Remind me at';
+  String get planning_itemDetailsRemindMeAt => 'Recordármelo a las';
 
   @override
   String planning_itemDetailsAskedOnSave(String name) {
-    return '$name will be asked when you save';
+    return 'Se le preguntará a $name al guardar';
   }
 
   @override
   String planning_itemDetailsAsk(String name) {
-    return 'Ask $name';
+    return 'Pedir a $name';
   }
 
   @override
   String planning_itemDetailsWhoHintSolo(String couple) {
-    return 'Choose \"$couple\" when it\'s for both of you.';
+    return 'Elige «$couple» cuando sea para los dos.';
   }
 
   @override
   String planning_itemDetailsWhoHintPick(String couple) {
-    return 'Pick who will do it, or \"$couple\" if either of you can.';
+    return 'Elige quién lo hará, o «$couple» si cualquiera de los dos puede.';
   }
 
   @override
   String planning_itemDetailsWhoHintPickAsk(String couple, String name) {
-    return 'Pick who will do it, or \"$couple\" if either of you can. Ask $name sends it to $name to accept or decline.';
+    return 'Elige quién lo hará, o «$couple» si cualquiera de los dos puede. Pedir a $name se lo envía a $name para que acepte o rechace.';
   }
 
   @override
-  String get planning_itemDetailsAddDueDate => 'Add a due date';
+  String get planning_itemDetailsAddDueDate => 'Añadir una fecha de vencimiento';
 
   @override
   String planning_itemDetailsDue(String date) {
-    return 'Due $date';
+    return 'Vence el $date';
   }
 
   @override
-  String get planning_itemDetailsClearDueDate => 'Clear due date';
+  String get planning_itemDetailsClearDueDate => 'Borrar fecha de vencimiento';
 
   @override
-  String get planning_itemDetailsPriceEach => 'Price each';
+  String get planning_itemDetailsPriceEach => 'Precio unitario';
 
   @override
   String planning_itemDetailsPricePerUnit(String unit) {
-    return 'Price per $unit';
+    return 'Precio por $unit';
   }
 
   @override
-  String get planning_itemDetailsPriceError => 'Type a price';
+  String get planning_itemDetailsPriceError => 'Escribe un precio';
 
   @override
-  String get planning_itemDetailsAisle => 'Aisle';
+  String get planning_itemDetailsAisle => 'Pasillo';
 
   @override
-  String get planning_itemDetailsNoUnit => 'No unit';
+  String get planning_itemDetailsNoUnit => 'Sin unidad';
 
   @override
-  String get planning_itemDetailsQuantity => 'Quantity';
+  String get planning_itemDetailsQuantity => 'Cantidad';
 
   @override
-  String get planning_itemDetailsQuantityError => 'Type a number';
+  String get planning_itemDetailsQuantityError => 'Escribe un número';
 
   @override
-  String get planning_itemDetailsUnit => 'Unit';
+  String get planning_itemDetailsUnit => 'Unidad';
 
   @override
-  String get planning_itemDetailsTakeTurns => 'Take turns';
+  String get planning_itemDetailsTakeTurns => 'Turnarse';
 
   @override
   String planning_itemDetailsTurnsYouFirst(String partner) {
-    return 'Swaps between you and $partner each time it\'s done';
+    return 'Se alterna entre tú y $partner cada vez que se hace';
   }
 
   @override
   String planning_itemDetailsTurnsPartnerFirst(String partner) {
-    return 'Swaps between $partner and you each time it\'s done';
+    return 'Se alterna entre $partner y tú cada vez que se hace';
   }
 
   @override
-  String get planning_itemDetailsImportant => 'Important';
+  String get planning_itemDetailsImportant => 'Importante';
 
   @override
-  String get planning_itemDetailsRepeatNever => 'Never';
+  String get planning_itemDetailsRepeatNever => 'Nunca';
 
   @override
-  String get planning_itemDetailsRepeatDaily => 'Every day';
+  String get planning_itemDetailsRepeatDaily => 'Cada día';
 
   @override
-  String get planning_itemDetailsRepeatWeekly => 'Every week';
+  String get planning_itemDetailsRepeatWeekly => 'Cada semana';
 
   @override
-  String get planning_itemDetailsRepeatMonthly => 'Every month';
+  String get planning_itemDetailsRepeatMonthly => 'Cada mes';
 
   @override
-  String get planning_itemDetailsRepeatDays => 'Chosen days';
+  String get planning_itemDetailsRepeatDays => 'Días elegidos';
 
   @override
-  String get planning_itemDetailsRepeat => 'Repeat';
+  String get planning_itemDetailsRepeat => 'Repetir';
 
   @override
-  String get planning_itemDetailsStartsToday => 'No due date yet, so it starts today.';
+  String get planning_itemDetailsStartsToday => 'Aún no tiene fecha de vencimiento, así que empieza hoy.';
 
   @override
   String planning_itemDetailsDaySelected(String day) {
-    return '$day, selected';
+    return '$day, seleccionado';
   }
 
   @override
-  String get planning_itemDetailsReminderMorning => 'On the day, in the morning';
+  String get planning_itemDetailsReminderMorning => 'Ese día, por la mañana';
 
   @override
-  String get planning_itemDetailsReminderDayOf => 'On the day, at a set time';
+  String get planning_itemDetailsReminderDayOf => 'Ese día, a una hora fija';
 
   @override
-  String get planning_itemDetailsReminderDayBefore => 'The day before, at a set time';
+  String get planning_itemDetailsReminderDayBefore => 'El día antes, a una hora fija';
 
   @override
-  String get planning_itemDetailsReminderNone => 'No reminder';
+  String get planning_itemDetailsReminderNone => 'Sin recordatorio';
 
   @override
-  String get planning_itemDetailsReminder => 'Reminder';
+  String get planning_itemDetailsReminder => 'Recordatorio';
 
   @override
-  String get planning_itemDetailsReminderNeedsDue => 'Add a due date above to get this reminder.';
+  String get planning_itemDetailsReminderNeedsDue => 'Añade arriba una fecha de vencimiento para recibir este recordatorio.';
 
   @override
   String planning_itemDetailsRemindAt(String time) {
-    return 'Remind at $time';
+    return 'Recordar a las $time';
   }
 
   @override
-  String get planning_itemDetailsRemoveStep => 'Remove step';
+  String get planning_itemDetailsRemoveStep => 'Quitar paso';
 
   @override
-  String get planning_itemDetailsNewStep => 'New step';
+  String get planning_itemDetailsNewStep => 'Paso nuevo';
 
   @override
-  String get planning_itemDetailsAddStep => 'Add a step';
+  String get planning_itemDetailsAddStep => 'Añade un paso';
 
   @override
   String planning_itemDetailsStepsMax(int count) {
-    return '$count steps at most.';
+    return 'Máximo $count pasos.';
   }
 
   @override
   String planning_itemDetailsAddedBy(String name) {
-    return 'Added by $name';
+    return 'Añadido por $name';
   }
 
   @override
-  String get planning_itemDetailsAdded => 'Added';
+  String get planning_itemDetailsAdded => 'Añadido';
 
   @override
   String planning_itemDetailsLastDoneBy(String name) {
-    return 'Last done by $name';
+    return 'Última vez hecho por $name';
   }
 
   @override
-  String get planning_itemDetailsLastDone => 'Last done';
+  String get planning_itemDetailsLastDone => 'Última vez hecho';
 
   @override
-  String get planning_itemDetailsSave => 'Save';
+  String get planning_itemDetailsSave => 'Guardar';
 
   @override
-  String get planning_itemDetailsCardItem => 'The item';
+  String get planning_itemDetailsCardItem => 'El elemento';
 
   @override
-  String get planning_itemDetailsCardItemHint => 'What it is and how much you need. Turn on Important to keep it at the top of its section.';
+  String get planning_itemDetailsCardItemHint => 'Qué es y cuánto necesitan. Activa Importante para mantenerlo arriba de su sección.';
 
   @override
-  String get planning_itemDetailsItemLabel => 'Item';
+  String get planning_itemDetailsItemLabel => 'Elemento';
 
   @override
-  String get planning_itemDetailsItemHint => 'Milk';
+  String get planning_itemDetailsItemHint => 'Leche';
 
   @override
-  String get planning_itemDetailsItemError => 'Type the item';
+  String get planning_itemDetailsItemError => 'Escribe el elemento';
 
   @override
-  String get planning_itemDetailsCardWhere => 'Where it goes';
+  String get planning_itemDetailsCardWhere => 'Dónde va';
 
   @override
-  String get planning_itemDetailsCardWhereAisleHint => 'Pick its aisle and your list follows the shop, so you can go round in order.';
+  String get planning_itemDetailsCardWhereAisleHint => 'Elige su pasillo y tu lista sigue la tienda, para que puedan recorrerla en orden.';
 
   @override
-  String get planning_itemDetailsCardWhereSectionHint => 'Give it a section, like Dairy, and it sits with the other dairy items in your list.';
+  String get planning_itemDetailsCardWhereSectionHint => 'Ponle una sección, como Lácteos, y queda junto a los otros lácteos de tu lista.';
 
   @override
-  String get planning_itemDetailsSectionLabel => 'Section (optional)';
+  String get planning_itemDetailsSectionLabel => 'Sección (opcional)';
 
   @override
-  String get planning_itemDetailsSectionHint => 'Like Produce or Dairy';
+  String get planning_itemDetailsSectionHint => 'Como Frutas y verduras o Lácteos';
 
   @override
-  String get planning_itemDetailsCardWho => 'Who\'s on it';
+  String get planning_itemDetailsCardWho => 'Quién se encarga';
 
   @override
-  String get planning_itemDetailsCardWhen => 'When';
+  String get planning_itemDetailsCardWhen => 'Cuándo';
 
   @override
-  String get planning_itemDetailsCardWhenHint => 'Add a due date to get a reminder. Repeat brings it back each time it\'s ticked off.';
+  String get planning_itemDetailsCardWhenHint => 'Añade una fecha de vencimiento para recibir un recordatorio. Repetir lo trae de vuelta cada vez que se marca.';
 
   @override
-  String get planning_itemDetailsCardWhenHintBasic => 'A due date shows when it needs doing.';
+  String get planning_itemDetailsCardWhenHintBasic => 'Una fecha de vencimiento muestra cuándo hay que hacerlo.';
 
   @override
-  String get planning_itemDetailsCardSteps => 'Steps';
+  String get planning_itemDetailsCardSteps => 'Pasos';
 
   @override
-  String get planning_itemDetailsCardStepsHint => 'Break it into smaller steps and tick each off as you go.';
+  String get planning_itemDetailsCardStepsHint => 'Divídelo en pasos más pequeños y marca cada uno a medida que avanzas.';
 
   @override
-  String get planning_itemDetailsCardContact => 'Contact';
+  String get planning_itemDetailsCardContact => 'Contacto';
 
   @override
-  String get planning_itemDetailsCardContactHint => 'Who to call about it, like the plumber. When they have a number, the item shows a call button.';
+  String get planning_itemDetailsCardContactHint => 'A quién llamar para esto, como el plomero. Cuando tiene un número, el elemento muestra un botón de llamada.';
 
   @override
-  String get planning_itemDetailsCardNotes => 'Notes';
+  String get planning_itemDetailsCardNotes => 'Notas';
 
   @override
-  String get planning_itemDetailsCardNotesHint => 'Anything worth remembering: a brand, a size, a link.';
+  String get planning_itemDetailsCardNotesHint => 'Todo lo que valga la pena recordar: una marca, una talla, un enlace.';
 
   @override
-  String get planning_itemDetailsNotesHint => 'Anything worth remembering';
+  String get planning_itemDetailsNotesHint => 'Todo lo que valga la pena recordar';
 
   @override
-  String get planning_surpriseFinding => 'Finding a date idea';
+  String get planning_surpriseFinding => 'Buscando una idea de cita';
 
   @override
-  String get planning_surprisePicking => 'Picking a date for you…';
+  String get planning_surprisePicking => 'Eligiendo una cita para ustedes…';
 
   @override
-  String get planning_surpriseThingsToTry => 'Things to try';
+  String get planning_surpriseThingsToTry => 'Cosas para probar';
 
   @override
-  String get planning_surpriseWhen => 'When\'s the date?';
+  String get planning_surpriseWhen => '¿Cuándo es la cita?';
 
   @override
-  String get planning_surpriseNotYetHint => 'Choose it together in the plan';
+  String get planning_surpriseNotYetHint => 'Elíjanla juntos en el plan';
 
   @override
-  String get planning_surpriseNone => 'No ideas right now.';
+  String get planning_surpriseNone => 'Ahora no hay ideas.';
 
   @override
-  String get planning_surpriseAnother => 'Another';
+  String get planning_surpriseAnother => 'Otra';
 
   @override
-  String get planning_featureNote_shoppingTitle => 'At the shop';
+  String get planning_featureNote_shoppingTitle => 'En la tienda';
 
   @override
-  String get planning_featureNote_shoppingBody => 'Tap \"I\'m at the shop\" to let your partner know, and then shop aisle by aisle. If you add prices, you can see an Estimated total before you go.';
+  String get planning_featureNote_shoppingBody => 'Toca «Estoy en la tienda» para avisar a tu pareja, y luego compra pasillo por pasillo. Si añades precios, puedes ver un Total estimado antes de ir.';
 
   @override
-  String get planning_featureNote_checklistTitle => 'More than a tick';
+  String get planning_featureNote_checklistTitle => 'Más que una marca';
 
   @override
-  String get planning_featureNote_checklistBody => 'Tap an item to give it a due date, a reminder, a repeat or someone who\'s on it, and swipe right to remove one.';
+  String get planning_featureNote_checklistBody => 'Toca un elemento para darle una fecha de vencimiento, un recordatorio, una repetición o a alguien que se encargue, y desliza hacia la derecha para quitar uno.';
 
   @override
-  String get planning_featureNote_goalTitle => 'Track your goal';
+  String get planning_featureNote_goalTitle => 'Sigue tu meta';
 
   @override
-  String get planning_featureNote_goalBody => 'Tap Add each time you put something toward it, and once there\'s a target and a date, the line above says how you\'re pacing. If you need to take a contribution back, swipe it right.';
+  String get planning_featureNote_goalBody => 'Toca Añadir cada vez que aportes algo, y cuando haya una meta y una fecha, la línea de arriba dice cómo vas de ritmo. Si necesitas deshacer una aportación, deslízala hacia la derecha.';
 
   @override
-  String get planning_featureNote_stepsTitle => 'Steps add up';
+  String get planning_featureNote_stepsTitle => 'Los pasos suman';
 
   @override
-  String get planning_featureNote_stepsBody => 'Each item you tick on the checklist it follows moves the goal along, and once there\'s a date, the line above says how you\'re pacing.';
+  String get planning_featureNote_stepsBody => 'Cada elemento que marques en la lista de verificación que sigue avanza la meta, y cuando haya una fecha, la línea de arriba dice cómo vas de ritmo.';
 
   @override
-  String get planning_featureNote_habitTitle => 'A fresh week, every week';
+  String get planning_featureNote_habitTitle => 'Una semana nueva, cada semana';
 
   @override
-  String get planning_featureNote_habitBody => 'Tap Did it today each time, or Another day for one you missed, and the week starts again every Monday.';
+  String get planning_featureNote_habitBody => 'Toca Hecho hoy cada vez, u Otro día para uno que olvidaste, y la semana vuelve a empezar cada lunes.';
 
   @override
-  String get planning_featureNote_budgetTitle => 'Budget and Breakdown';
+  String get planning_featureNote_budgetTitle => 'Presupuesto y Desglose';
 
   @override
-  String get planning_featureNote_budgetBody => 'Tap Counts to choose what it adds up, which can be every expense in the plan or a single list, and Breakdown shows where the money goes.';
+  String get planning_featureNote_budgetBody => 'Toca Cuenta para elegir qué suma, que puede ser todos los gastos del plan o una sola lista, y Desglose muestra a dónde va el dinero.';
 
   @override
-  String get planning_featureNote_expensesTitle => 'Paid or still to pay';
+  String get planning_featureNote_expensesTitle => 'Pagado o por pagar';
 
   @override
-  String get planning_featureNote_expensesBody => 'Swipe left to mark an expense paid, or swipe right to delete it, and the totals show what\'s paid and what\'s left to pay.';
+  String get planning_featureNote_expensesBody => 'Desliza hacia la izquierda para marcar un gasto como pagado, o hacia la derecha para eliminarlo, y los totales muestran lo pagado y lo que queda por pagar.';
 
   @override
-  String get planning_featureNote_datePollTitle => 'Pick dates together';
+  String get planning_featureNote_datePollTitle => 'Elijan fechas juntos';
 
   @override
-  String get planning_featureNote_datePollBody => 'Suggest a few dates and tap Works for me on the ones you can do, and once everyone\'s in on one, Lock it in makes it the plan\'s date.';
+  String get planning_featureNote_datePollBody => 'Propongan algunas fechas y toquen Me funciona en las que puedan, y cuando todos coincidan en una, Confirmarlo la convierte en la fecha del plan.';
 
   @override
-  String get planning_featureNote_countdownTitle => 'Counting down';
+  String get planning_featureNote_countdownTitle => 'La cuenta regresiva';
 
   @override
-  String get planning_featureNote_countdownBody => 'Tap the countdown to count to one of the plan\'s dates or to a date of its own, and it shows how many days are left.';
+  String get planning_featureNote_countdownBody => 'Toca la cuenta regresiva para contar hasta una de las fechas del plan o hasta una fecha propia, y muestra cuántos días faltan.';
 
   @override
-  String get planning_featureNote_dualClockTitle => 'Your time and theirs';
+  String get planning_featureNote_dualClockTitle => 'Tu hora y la suya';
 
   @override
-  String get planning_featureNote_dualClockBody => 'This shows your time and your partner\'s time, with their city, and it fills in when your partner shares their location.';
+  String get planning_featureNote_dualClockBody => 'Esto muestra tu hora y la de tu pareja, con su ciudad, y se completa cuando tu pareja comparte su ubicación.';
 
   @override
-  String get planning_featureNote_wishlistTitle => 'Gifts stay a surprise';
+  String get planning_featureNote_wishlistTitle => 'Los regalos siguen siendo sorpresa';
 
   @override
-  String get planning_featureNote_wishlistBody => 'Tap I\'ll get this on your partner\'s wish, which stays a surprise until you mark it given, or tap I got it on your own wish once you\'ve bought it yourself. Ideas for your partner are gifts you\'re thinking of getting them, and only you can see them.';
+  String get planning_featureNote_wishlistBody => 'Toca Yo lo compro en un deseo de tu pareja, que sigue siendo sorpresa hasta que lo marques como regalado, o toca Ya lo conseguí en un deseo tuyo cuando lo hayas comprado tú. Las ideas para tu pareja son regalos que estás pensando comprarle, y solo tú puedes verlas.';
 
   @override
-  String get planning_featureNote_pickListTitle => 'Hearts stay private';
+  String get planning_featureNote_pickListTitle => 'Los corazones son privados';
 
   @override
-  String get planning_featureNote_pickListBody => 'What you heart or like stays private until you both pick the same one, and then it shows as a match for you both.';
+  String get planning_featureNote_pickListBody => 'Lo que marcas con corazón o «me gusta» es privado hasta que los dos eligen lo mismo, y entonces aparece como una coincidencia para ambos.';
 
   @override
-  String get planning_featureNote_contactsTitle => 'Who to call';
+  String get planning_featureNote_contactsTitle => 'A quién llamar';
 
   @override
-  String get planning_featureNote_contactsBody => 'Tap a contact to call, text or email them, or to save them to your phone, and swipe right to remove one.';
+  String get planning_featureNote_contactsBody => 'Toca un contacto para llamarlo, escribirle, enviarle un correo o guardarlo en tu teléfono, y desliza hacia la derecha para quitar uno.';
 
   @override
-  String get planning_featureNote_tableTitle => 'Make the table yours';
+  String get planning_featureNote_tableTitle => 'Haz tuya la tabla';
 
   @override
-  String get planning_featureNote_tableBody => 'Tap the columns button to add money, dates, yes or no, and more. To edit a row, tap it, and to delete it, swipe it right.';
+  String get planning_featureNote_tableBody => 'Toca el botón de columnas para añadir dinero, fechas, sí o no, y más. Para editar una fila, tócala, y para eliminarla, deslízala hacia la derecha.';
 
   @override
-  String get planning_featureNote_placeTitle => 'Find your way there';
+  String get planning_featureNote_placeTitle => 'Encuentren el camino';
 
   @override
-  String get planning_featureNote_placeBody => 'Tap Open in Maps to get there, and use the pencil to change the place.';
+  String get planning_featureNote_placeBody => 'Toca Abrir en Mapas para llegar, y usa el lápiz para cambiar el lugar.';
 
   @override
-  String get planning_featureNote_linkTitle => 'Links open in place';
+  String get planning_featureNote_linkTitle => 'Los enlaces se abren aquí';
 
   @override
-  String get planning_featureNote_linkBody => 'A link shows a preview, and YouTube links play right here, and you can change it with Edit link in the block\'s menu.';
+  String get planning_featureNote_linkBody => 'Un enlace muestra una vista previa, y los enlaces de YouTube se reproducen aquí mismo, y puedes cambiarlo con Editar enlace en el menú del bloque.';
 
   @override
-  String get planning_featureNote_photoTitle => 'Your photos';
+  String get planning_featureNote_photoTitle => 'Tus fotos';
 
   @override
-  String get planning_featureNote_photoBody => 'You can add up to 10 photos, and location details are taken out before they are saved. Swipe the pile to browse, and tap one to open it.';
+  String get planning_featureNote_photoBody => 'Puedes añadir hasta 10 fotos, y los datos de ubicación se quitan antes de guardarlas. Desliza la pila para verlas y toca una para abrirla.';
 
   @override
-  String get planning_featureNote_dateTitle => 'On your calendar';
+  String get planning_featureNote_dateTitle => 'En tu calendario';
 
   @override
-  String get planning_featureNote_dateBody => 'A date you set here shows on your shared calendar, with a countdown under it, and you can pick a single day or a start and an end.';
+  String get planning_featureNote_dateBody => 'Una fecha que pongas aquí aparece en su calendario compartido, con una cuenta regresiva debajo, y puedes elegir un solo día o un inicio y un fin.';
 
   @override
-  String get planning_featureNote_textTitle => 'Write it your way';
+  String get planning_featureNote_textTitle => 'Escribe a tu manera';
 
   @override
-  String get planning_featureNote_textBody => 'Tap into the text and use Home for headings, colours and lists, and Insert adds a checklist, a date or more where your cursor is.';
+  String get planning_featureNote_textBody => 'Toca el texto y usa Inicio para encabezados, colores y listas, e Insertar añade una lista de verificación, una fecha o más donde esté tu cursor.';
 
   @override
-  String get planning_eventType_wedding => 'Wedding';
+  String get planning_eventType_wedding => 'Boda';
 
   @override
-  String get planning_eventWhen_wedding => 'When\'s the wedding?';
+  String get planning_eventWhen_wedding => '¿Cuándo es la boda?';
 
   @override
-  String get planning_eventType_birthday => 'Birthday';
+  String get planning_eventType_birthday => 'Cumpleaños';
 
   @override
-  String get planning_eventWhen_birthday => 'When\'s the birthday?';
+  String get planning_eventWhen_birthday => '¿Cuándo es el cumpleaños?';
 
   @override
-  String get planning_eventType_anniversary => 'Anniversary';
+  String get planning_eventType_anniversary => 'Aniversario';
 
   @override
-  String get planning_eventWhen_anniversary => 'When\'s the anniversary?';
+  String get planning_eventWhen_anniversary => '¿Cuándo es el aniversario?';
 
   @override
-  String get planning_eventType_engagement => 'Engagement';
+  String get planning_eventType_engagement => 'Compromiso';
 
   @override
-  String get planning_eventWhen_engagement => 'When\'s the engagement?';
+  String get planning_eventWhen_engagement => '¿Cuándo es el compromiso?';
 
   @override
   String get planning_eventType_babyShower => 'Baby shower';
 
   @override
-  String get planning_eventWhen_babyShower => 'When\'s the baby shower?';
+  String get planning_eventWhen_babyShower => '¿Cuándo es el baby shower?';
 
   @override
-  String get planning_eventType_graduation => 'Graduation';
+  String get planning_eventType_graduation => 'Graduación';
 
   @override
-  String get planning_eventWhen_graduation => 'When\'s the graduation?';
+  String get planning_eventWhen_graduation => '¿Cuándo es la graduación?';
 
   @override
-  String get planning_eventType_party => 'Party';
+  String get planning_eventType_party => 'Fiesta';
 
   @override
-  String get planning_eventWhen_party => 'When\'s the party?';
+  String get planning_eventWhen_party => '¿Cuándo es la fiesta?';
 
   @override
-  String get planning_eventType_other => 'Something else';
+  String get planning_eventType_other => 'Otra cosa';
 
   @override
-  String get planning_eventWhen_other => 'When\'s the day?';
+  String get planning_eventWhen_other => '¿Qué día es?';
 
   @override
-  String get planning_starter_goalPrompt => 'What are you working toward?';
+  String get planning_starter_goalPrompt => '¿Por qué están trabajando?';
 
   @override
-  String get planning_starter_datesPrompt => 'Do you know your dates?';
+  String get planning_starter_datesPrompt => '¿Ya saben sus fechas?';
 
   @override
-  String get planning_starter_eventPrompt => 'What are you celebrating?';
+  String get planning_starter_eventPrompt => '¿Qué están celebrando?';
 
   @override
-  String get planning_starter_dateNightPrompt => 'When\'s the date?';
+  String get planning_starter_dateNightPrompt => '¿Cuándo es la cita?';
 
   @override
-  String get planning_starter_dateNightLabel => 'The date';
+  String get planning_starter_dateNightLabel => 'La fecha';
 
   @override
-  String get planning_starter_babyPrompt => 'When\'s the due date?';
+  String get planning_starter_babyPrompt => '¿Cuándo es la fecha del parto?';
 
   @override
-  String get planning_starter_babyLabel => 'Due date';
+  String get planning_starter_babyLabel => 'Fecha del parto';
 
   @override
-  String get planning_starter_dietPrompt => 'How many times a week do you want to cook at home?';
+  String get planning_starter_dietPrompt => '¿Cuántas veces por semana quieren cocinar en casa?';
 
   @override
-  String get planning_starter_groceriesPrompt => 'What\'s your budget for the shop?';
+  String get planning_starter_groceriesPrompt => '¿Cuál es su presupuesto para la compra?';
 
   @override
-  String get planning_starter_wishlistPrompt => 'What\'s your gift budget?';
+  String get planning_starter_wishlistPrompt => '¿Cuál es su presupuesto para regalos?';
 
   @override
-  String get planning_starter_homeBillsPrompt => 'What\'s your monthly budget?';
+  String get planning_starter_homeBillsPrompt => '¿Cuál es su presupuesto mensual?';
 
   @override
-  String get planning_titleHint_trips => 'Lisbon in May';
+  String get planning_titleHint_trips => 'Lisboa en mayo';
 
   @override
-  String get planning_titleHint_events => 'Harold\'s 30th birthday';
+  String get planning_titleHint_events => 'Los 30 de Harold';
 
   @override
-  String get planning_titleHint_dateNights => 'Picnic by the lake';
+  String get planning_titleHint_dateNights => 'Picnic junto al lago';
 
   @override
-  String get planning_titleHint_goals => 'Run a 10k by June';
+  String get planning_titleHint_goals => 'Correr 10 km antes de junio';
 
   @override
-  String get planning_titleHint_groceries => 'Shopping for the week';
+  String get planning_titleHint_groceries => 'Compras de la semana';
 
   @override
-  String get planning_titleHint_homeBills => 'Bills for September';
+  String get planning_titleHint_homeBills => 'Facturas de septiembre';
 
   @override
-  String get planning_titleHint_baby => 'Getting ready for baby';
+  String get planning_titleHint_baby => 'Preparándonos para el bebé';
 
   @override
-  String get planning_titleHint_family => 'This school term';
+  String get planning_titleHint_family => 'Este trimestre del colegio';
 
   @override
-  String get planning_titleHint_wedding => 'Our wedding day';
+  String get planning_titleHint_wedding => 'El día de nuestra boda';
 
   @override
-  String get planning_titleHint_wishlist => 'Things we\'d love for Christmas';
+  String get planning_titleHint_wishlist => 'Cosas que nos encantaría recibir en Navidad';
 
   @override
-  String get planning_titleHint_diet => 'Eating well this month';
+  String get planning_titleHint_diet => 'Comer bien este mes';
 
   @override
-  String get planning_titleHint_everyday => 'Saturday errands';
+  String get planning_titleHint_everyday => 'Recados del sábado';
 
   @override
-  String get planning_titleHint_nextVisit => 'Your visit in March';
+  String get planning_titleHint_nextVisit => 'Tu visita en marzo';
 
   @override
-  String get planning_titleHint_notes => 'Ideas for the living room';
+  String get planning_titleHint_notes => 'Ideas para la sala';
 
   @override
-  String get planning_titleHint_todos => 'This weekend';
+  String get planning_titleHint_todos => 'Este fin de semana';
 
   @override
-  String get planning_titleHint_default => 'Our next plan';
+  String get planning_titleHint_default => 'Nuestro próximo plan';
 
   @override
-  String get planning_inlineTextGone => 'Your partner removed this block.';
+  String get planning_inlineTextGone => 'Tu pareja eliminó este bloque.';
 
   @override
   String planning_budgetSourceGroceries(String title) {
-    return '$title (estimate)';
+    return '$title (estimado)';
   }
 
   @override
   String planning_budgetSourceTable(String title) {
-    return '$title (table)';
+    return '$title (tabla)';
   }
 
   @override
   String planning_budgetSourceWishlist(String title) {
-    return '$title (your gifts)';
+    return '$title (tus regalos)';
   }
 
   @override
-  String get planning_budgetShoppingList => 'Shopping list';
+  String get planning_budgetShoppingList => 'Lista de compras';
 
   @override
-  String get planning_budgetWishlist => 'Wishlist';
+  String get planning_budgetWishlist => 'Lista de deseos';
 
   @override
   String planning_budgetSubGroceries(String title) {
-    return '$title - estimated total';
+    return '$title - total estimado';
   }
 
   @override
-  String get planning_budgetSubTable => 'Table - all its money columns';
+  String get planning_budgetSubTable => 'Tabla - todas sus columnas de dinero';
 
   @override
   String planning_budgetSubWishlist(String title) {
-    return '$title - your gifts and ideas';
+    return '$title - tus regalos e ideas';
   }
 
   @override
-  String get planning_budgetPartnerChanged => 'Your partner just changed the budget. Showing theirs.';
+  String get planning_budgetPartnerChanged => 'Tu pareja acaba de cambiar el presupuesto. Se muestra el suyo.';
 
   @override
-  String get planning_budgetWhatItCounts => 'What it counts';
+  String get planning_budgetWhatItCounts => 'Qué cuenta';
 
   @override
-  String get planning_budgetAllExpenses => 'All expenses';
+  String get planning_budgetAllExpenses => 'Todos los gastos';
 
   @override
-  String get planning_budgetAllExpensesHint => 'Every expense in this plan';
+  String get planning_budgetAllExpensesHint => 'Todos los gastos de este plan';
 
   @override
   String planning_budgetNoneEstimated(String amount) {
-    return 'No budget set. Estimated total: $amount';
+    return 'Sin presupuesto. Total estimado: $amount';
   }
 
   @override
   String planning_budgetNoneSpent(String amount) {
-    return 'No budget set. Spent so far: $amount';
+    return 'Sin presupuesto. Gastado hasta ahora: $amount';
   }
 
   @override
   String planning_budgetOver(String amount) {
-    return '$amount over budget';
+    return '$amount por encima del presupuesto';
   }
 
   @override
   String planning_budgetLeft(String amount) {
-    return '$amount left';
+    return 'Quedan $amount';
   }
 
   @override
   String planning_budgetOf(String amount) {
-    return 'of $amount';
+    return 'de $amount';
   }
 
   @override
   String planning_budgetEstimatedAmount(String amount) {
-    return '$amount estimated';
+    return '$amount estimados';
   }
 
   @override
   String planning_budgetSpentAmount(String amount) {
-    return '$amount spent';
+    return '$amount gastados';
   }
 
   @override
   String planning_budgetAlsoEstimated(String amounts) {
-    return 'Also estimated $amounts (not counted)';
+    return 'También estimado $amounts (no se cuenta)';
   }
 
   @override
   String planning_budgetAlsoSpent(String amounts) {
-    return 'Also spent $amounts (not counted)';
+    return 'También gastado $amounts (no se cuenta)';
   }
 
   @override
   String planning_budgetCounts(String source) {
-    return 'Counts: $source';
+    return 'Cuenta: $source';
   }
 
   @override
-  String get planning_budgetSet => 'Set budget';
+  String get planning_budgetSet => 'Fijar presupuesto';
 
   @override
-  String get planning_budgetBreakdownEmpty => 'Add at least two amounts to see a breakdown.';
+  String get planning_budgetBreakdownEmpty => 'Añade al menos dos importes para ver un desglose.';
 
   @override
-  String get planning_budgetTabBreakdown => 'Breakdown';
+  String get planning_budgetTabBreakdown => 'Desglose';
 
   @override
   String planning_budgetOnlyCurrency(String currency, String left) {
-    return 'Only $currency amounts will count. $left won\'t.';
+    return 'Solo contarán los importes en $currency. Lo de $left no contará.';
   }
 
   @override
   String planning_budgetAmountsJoin(String first, String second) {
-    return '$first and $second';
+    return '$first y $second';
   }
 
   @override
-  String get planning_budgetEnterAmount => 'Enter an amount like 500';
+  String get planning_budgetEnterAmount => 'Escribe un importe como 500';
 
   @override
   String planning_checklistRemoved(String item) {
-    return 'Removed $item';
+    return 'Se quitó $item';
   }
 
   @override
-  String get planning_checklistImportant => 'Important';
+  String get planning_checklistImportant => 'Importante';
 
   @override
   String planning_checklistAssignedTo(String name) {
-    return 'Assigned to $name';
+    return 'Asignado a $name';
   }
 
   @override
   String planning_checklistSemDone(String item) {
-    return '$item, done';
+    return '$item, hecho';
   }
 
   @override
   String planning_checklistSemNotDone(String item) {
-    return '$item, not done';
+    return '$item, sin hacer';
   }
 
   @override
   String planning_checklistSemPriceDone(String item, String price) {
-    return '$item, $price, done';
+    return '$item, $price, hecho';
   }
 
   @override
   String planning_checklistSemPriceNotDone(String item, String price) {
-    return '$item, $price, not done';
+    return '$item, $price, sin hacer';
   }
 
   @override
-  String get planning_checklistMoveUp => 'Move up';
+  String get planning_checklistMoveUp => 'Subir';
 
   @override
-  String get planning_checklistMoveDown => 'Move down';
+  String get planning_checklistMoveDown => 'Bajar';
 
   @override
-  String get planning_checklistReorder => 'Reorder';
+  String get planning_checklistReorder => 'Reordenar';
 
   @override
   String planning_checklistDue(String date) {
-    return 'Due $date';
+    return 'Vence el $date';
   }
 
   @override
-  String get planning_checklistYourPartner => 'Your partner';
+  String get planning_checklistYourPartner => 'Tu pareja';
 
   @override
   String planning_checklistOfflineNotTold(String name) {
-    return 'You\'re offline, so $name wasn\'t told.';
+    return 'Estás sin conexión, así que $name no recibió el aviso.';
   }
 
   @override
-  String get planning_checklistAtTheShopButton => 'I\'m at the shop';
+  String get planning_checklistAtTheShopButton => 'Estoy en la tienda';
 
   @override
-  String get planning_checklistYouAtShop => 'You\'re at the shop';
+  String get planning_checklistYouAtShop => 'Estás en la tienda';
 
   @override
   String planning_checklistPartnerAtShop(String name) {
-    return '$name\'s at the shop';
+    return '$name está en la tienda';
   }
 
   @override
   String planning_checklistShopSince(String time) {
-    return 'since $time';
+    return 'desde las $time';
   }
 
   @override
-  String get planning_checklistOpenShop => 'Open shop view';
+  String get planning_checklistOpenShop => 'Abrir la vista de compra';
 
   @override
-  String get planning_checklistShoppingList => 'Shopping list';
+  String get planning_checklistShoppingList => 'Lista de compras';
 
   @override
-  String get planning_checklistEstimatedTotal => 'Estimated total';
+  String get planning_checklistEstimatedTotal => 'Total estimado';
 
   @override
   String planning_checklistStillToBuy(int count) {
-    return '$count still to buy';
+    return '$count por comprar';
   }
 
   @override
   String planning_checklistWithoutPrice(int count) {
-    return '$count without a price';
+    return '$count sin precio';
   }
 
   @override
-  String get planning_checklistBoughtBefore => 'Bought before';
+  String get planning_checklistBoughtBefore => 'Comprado antes';
 
   @override
   String planning_checklistAddAgainSem(String item) {
-    return 'Add $item again';
+    return 'Añadir $item de nuevo';
   }
 
   @override
-  String get planning_checklistAddAgain => 'Add again';
+  String get planning_checklistAddAgain => 'Añadir de nuevo';
 
   @override
-  String get planning_checklistShowAll => 'Show all';
+  String get planning_checklistShowAll => 'Mostrar todo';
 
   @override
-  String get planning_checklistAddItem => 'Add item';
+  String get planning_checklistAddItem => 'Añadir elemento';
 
   @override
-  String get planning_checklistDefaultTitle => 'Checklist';
+  String get planning_checklistDefaultTitle => 'Lista de verificación';
 
   @override
   String planning_checklistDoneCount(int count) {
-    return '$count done';
+    return '$count hechos';
   }
 
   @override
-  String get planning_contactsEmpty => 'Keep the people this plan needs here, like the caterer or the hotel, so either of you can call them in one tap.';
+  String get planning_contactsEmpty => 'Guarden aquí a las personas que necesita este plan, como el proveedor de catering o el hotel, para que cualquiera de los dos pueda llamarlas con un toque.';
 
   @override
   String planning_contactsRemoved(String name) {
-    return 'Removed $name';
+    return 'Se quitó a $name';
   }
 
   @override
-  String get planning_contactsRemoveFromPlan => 'Remove from this plan';
+  String get planning_contactsRemoveFromPlan => 'Quitar de este plan';
 
   @override
-  String get planning_contactsOpenHint => 'Opens what you can do with this contact';
+  String get planning_contactsOpenHint => 'Abre lo que puedes hacer con este contacto';
 
   @override
   String planning_contactsText(String name) {
-    return 'Send a text to $name';
+    return 'Enviar un mensaje a $name';
   }
 
   @override
-  String get planning_linkAdd => 'Add link';
+  String get planning_linkAdd => 'Añadir enlace';
 
   @override
-  String get planning_linkPlayVideo => 'Play video';
+  String get planning_linkPlayVideo => 'Reproducir video';
 
   @override
-  String get planning_linkOpenYoutube => 'Open in YouTube';
+  String get planning_linkOpenYoutube => 'Abrir en YouTube';
 
   @override
   String planning_pickListBothLoveName(String name) {
-    return 'You both love $name';
+    return 'A los dos les encanta $name';
   }
 
   @override
-  String get planning_pickListBothLiked => 'You both liked this';
+  String get planning_pickListBothLiked => 'Les gustó a los dos';
 
   @override
-  String get planning_pickListAlreadyOnList => 'That\'s already on the list.';
+  String get planning_pickListAlreadyOnList => 'Eso ya está en la lista.';
 
   @override
   String planning_pickListAddedToIdeas(String title) {
-    return 'Added $title to your ideas';
+    return 'Se añadió $title a sus ideas';
   }
 
   @override
   String planning_pickListRemoved(String item) {
-    return 'Removed $item';
+    return 'Se quitó $item';
   }
 
   @override
   String planning_pickListAddedBy(String name) {
-    return 'Added by $name';
+    return 'Añadido por $name';
   }
 
   @override
-  String get planning_pickListAddedByYou => 'Added by you';
+  String get planning_pickListAddedByYou => 'Añadido por ti';
 
   @override
-  String get planning_pickListPartnerChanged => 'Your partner just changed this. Showing theirs.';
+  String get planning_pickListPartnerChanged => 'Tu pareja acaba de cambiar esto. Se muestra lo suyo.';
 
   @override
-  String get planning_pickListLovedPrivate => 'Loved, only you can see this';
+  String get planning_pickListLovedPrivate => 'Te encanta, solo tú puedes verlo';
 
   @override
-  String get planning_pickListLikedPrivate => 'Liked, only you can see this';
+  String get planning_pickListLikedPrivate => 'Te gusta, solo tú puedes verlo';
 
   @override
   String planning_pickListLoveName(String name) {
-    return 'Love $name';
+    return 'Me encanta $name';
   }
 
   @override
   String planning_pickListLikeIdea(String idea) {
-    return 'Like $idea';
+    return 'Me gusta $idea';
   }
 
   @override
-  String get planning_pickListNew => 'New';
+  String get planning_pickListNew => 'Nuevo';
 
   @override
-  String get planning_pickListDefaultTitleNames => 'Names we like';
+  String get planning_pickListDefaultTitleNames => 'Nombres que nos gustan';
 
   @override
   String get planning_pickListDefaultTitleIdeas => 'Ideas';
 
   @override
-  String get planning_pickListLoadingList => 'Loading the list';
+  String get planning_pickListLoadingList => 'Cargando la lista';
 
   @override
-  String get planning_pickListAddNameLabel => 'Add a name';
+  String get planning_pickListAddNameLabel => 'Añadir un nombre';
 
   @override
-  String get planning_pickListAddIdeaLabel => 'Add an idea';
+  String get planning_pickListAddIdeaLabel => 'Añadir una idea';
 
   @override
-  String get planning_pickListAddNameTooltip => 'Add name';
+  String get planning_pickListAddNameTooltip => 'Añadir nombre';
 
   @override
-  String get planning_pickListAddIdeaTooltip => 'Add idea';
+  String get planning_pickListAddIdeaTooltip => 'Añadir idea';
 
   @override
-  String get planning_pickListTemplateNoteNames => 'Hearts are added in each plan, not the template.';
+  String get planning_pickListTemplateNoteNames => 'Los corazones se añaden en cada plan, no en la plantilla.';
 
   @override
-  String get planning_pickListTemplateNoteIdeas => 'Likes are added in each plan, not the template.';
+  String get planning_pickListTemplateNoteIdeas => 'Los «me gusta» se añaden en cada plan, no en la plantilla.';
 
   @override
-  String get planning_pickListPrivacyNames => 'Your hearts are private. A name shows here as loved only when you both heart it.';
+  String get planning_pickListPrivacyNames => 'Tus corazones son privados. Un nombre aparece aquí como querido solo cuando los dos le ponen corazón.';
 
   @override
-  String get planning_pickListPrivacyIdeas => 'Your likes are private. An idea shows as liked only when you both like it.';
+  String get planning_pickListPrivacyIdeas => 'Tus «me gusta» son privados. Una idea aparece como que gusta solo cuando a los dos les gusta.';
 
   @override
-  String get planning_pickListOnlyMyHearts => 'Only my hearts';
+  String get planning_pickListOnlyMyHearts => 'Solo mis corazones';
 
   @override
-  String get planning_pickListOnlyMyLikes => 'Only my likes';
+  String get planning_pickListOnlyMyLikes => 'Solo mis «me gusta»';
 
   @override
-  String get planning_pickListSearchNames => 'Search names';
+  String get planning_pickListSearchNames => 'Buscar nombres';
 
   @override
-  String get planning_pickListSearchIdeas => 'Search ideas';
+  String get planning_pickListSearchIdeas => 'Buscar ideas';
 
   @override
   String planning_pickListSearchCountNames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count names',
-      one: '$count name',
+      other: '$count nombres',
+      one: '$count nombre',
     );
     return '$_temp0';
   }
@@ -12711,361 +12711,361 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get planning_pickListWriteSomething => 'Write something';
+  String get planning_pickListWriteSomething => 'Escribe algo';
 
   @override
-  String get planning_pickListSheetNameTitle => 'Name';
+  String get planning_pickListSheetNameTitle => 'Nombre';
 
   @override
   String get planning_pickListSheetIdea => 'Idea';
 
   @override
-  String get planning_pickListSheetNote => 'Note';
+  String get planning_pickListSheetNote => 'Nota';
 
   @override
-  String get planning_pickListSheetNoteHintNames => 'What it means, who it honours…';
+  String get planning_pickListSheetNoteHintNames => 'Qué significa, a quién homenajea…';
 
   @override
-  String get planning_pickListSheetNoteHintIdeas => 'Anything to remember';
+  String get planning_pickListSheetNoteHintIdeas => 'Algo que recordar';
 
   @override
-  String get planning_pickListSheetLink => 'Link (optional)';
+  String get planning_pickListSheetLink => 'Enlace (opcional)';
 
   @override
   String get planning_pickListSheetLinkHint => 'instagram.com/p/…';
 
   @override
-  String get planning_pickListSheetDelete => 'Delete';
+  String get planning_pickListSheetDelete => 'Eliminar';
 
   @override
-  String get planning_pickListSheetPlanDate => 'Plan this date';
+  String get planning_pickListSheetPlanDate => 'Planear esta cita';
 
   @override
-  String get planning_pickListNoteOpensHearts => 'Opens how hearts work';
+  String get planning_pickListNoteOpensHearts => 'Abre cómo funcionan los corazones';
 
   @override
-  String get planning_noteWritePlaceholder => 'Write something…';
+  String get planning_noteWritePlaceholder => 'Escribe algo…';
 
   @override
-  String get planning_noteTooLong => 'That text is too long to save. Split it into two blocks.';
+  String get planning_noteTooLong => 'Ese texto es demasiado largo para guardarlo. Divídelo en dos bloques.';
 
   @override
-  String get planning_noteFormattingRemoved => 'Some formatting is not supported here and was removed.';
+  String get planning_noteFormattingRemoved => 'Parte del formato no es compatible aquí y se quitó.';
 
   @override
-  String get planning_noteCopied => 'Your text is copied.';
+  String get planning_noteCopied => 'Tu texto está copiado.';
 
   @override
-  String get planning_tripCoverNone => 'No cover photo yet. Use the camera to add one.';
+  String get planning_tripCoverNone => 'Aún no hay foto de portada. Usa la cámara para añadir una.';
 
   @override
-  String get planning_tripCoverOne => 'Cover photo. Double tap to open.';
+  String get planning_tripCoverOne => 'Foto de portada. Toca dos veces para abrir.';
 
   @override
   String planning_tripCoverMany(int index, int total) {
-    return 'Cover photo $index of $total. Swipe for more. Double tap to open.';
+    return 'Foto de portada $index de $total. Desliza para ver más. Toca dos veces para abrir.';
   }
 
   @override
-  String get planning_tripCoverSeeOnMap => 'See on map';
+  String get planning_tripCoverSeeOnMap => 'Ver en el mapa';
 
   @override
-  String get planning_tripCoverEdit => 'Edit cover';
+  String get planning_tripCoverEdit => 'Editar portada';
 
   @override
-  String get planning_tripCoverAddPhotos => 'Add photos';
+  String get planning_tripCoverAddPhotos => 'Añadir fotos';
 
   @override
-  String get planning_tripCoverAddFromLink => 'Add from a link';
+  String get planning_tripCoverAddFromLink => 'Añadir desde un enlace';
 
   @override
-  String get planning_tripCoverRemove => 'Remove this photo';
+  String get planning_tripCoverRemove => 'Quitar esta foto';
 
   @override
-  String get planning_wishlistGiveTitle => 'Mark as given?';
+  String get planning_wishlistGiveTitle => '¿Marcar como regalado?';
 
   @override
   String planning_wishlistGiveMessage(String partner) {
-    return '$partner will see it as received.';
+    return '$partner lo verá como recibido.';
   }
 
   @override
-  String get planning_wishlistGiveConfirm => 'Mark as given';
+  String get planning_wishlistGiveConfirm => 'Marcar como regalado';
 
   @override
-  String get planning_wishlistRemoveWishTitle => 'Remove this wish?';
+  String get planning_wishlistRemoveWishTitle => '¿Quitar este deseo?';
 
   @override
   String planning_wishlistRemoveWishMessage(String wish) {
-    return '\"$wish\" will be removed from the list.';
+    return '«$wish» se quitará de la lista.';
   }
 
   @override
-  String get planning_wishlistRemove => 'Remove';
+  String get planning_wishlistRemove => 'Quitar';
 
   @override
-  String get planning_wishlistRemoveIdeaTitle => 'Remove this idea?';
+  String get planning_wishlistRemoveIdeaTitle => '¿Quitar esta idea?';
 
   @override
   String planning_wishlistRemoveIdeaMessage(String idea) {
-    return '\"$idea\" will be removed from your ideas.';
+    return '«$idea» se quitará de tus ideas.';
   }
 
   @override
-  String get planning_wishlistYourPartner => 'Your partner';
+  String get planning_wishlistYourPartner => 'Tu pareja';
 
   @override
-  String get planning_wishlistTitle => 'Wishlist';
+  String get planning_wishlistTitle => 'Lista de deseos';
 
   @override
-  String get planning_wishlistTemplateNote => 'Wishes are added in each plan, not the template.';
+  String get planning_wishlistTemplateNote => 'Los deseos se añaden en cada plan, no en la plantilla.';
 
   @override
-  String get planning_wishlistOptions => 'Wish options';
+  String get planning_wishlistOptions => 'Opciones del deseo';
 
   @override
-  String get planning_wishlistEdit => 'Edit';
+  String get planning_wishlistEdit => 'Editar';
 
   @override
-  String get planning_wishlistNotYet => 'Not yet';
+  String get planning_wishlistNotYet => 'Aún no';
 
   @override
   String planning_wishlistNoticeGot(String who, String wish) {
-    return '$who got \'$wish\' — no need to get it.';
+    return '$who consiguió «$wish»: no hace falta comprarlo.';
   }
 
   @override
   String planning_wishlistNoticeRemoved(String who, String wish) {
-    return '$who removed \'$wish\' — it\'s in your Ideas for $who.';
+    return '$who quitó «$wish»: está en tus Ideas para $who.';
   }
 
   @override
-  String get planning_wishlistSectionOurs => 'Ours — to sort';
+  String get planning_wishlistSectionOurs => 'Nuestros — por clasificar';
 
   @override
-  String get planning_wishlistGotIt => 'Got it';
+  String get planning_wishlistGotIt => 'Conseguido';
 
   @override
-  String get planning_wishlistGiven => 'Given';
+  String get planning_wishlistGiven => 'Regalado';
 
   @override
-  String get planning_wishlistWeGotIt => 'We got it';
+  String get planning_wishlistWeGotIt => 'Lo conseguimos';
 
   @override
-  String get planning_wishlistMoveToMine => 'Move to my wishes';
+  String get planning_wishlistMoveToMine => 'Pasar a mis deseos';
 
   @override
   String planning_wishlistMoveToPartner(String partner) {
-    return 'Move to $partner\'s wishes';
+    return 'Pasar a los deseos de $partner';
   }
 
   @override
-  String get planning_wishlistSectionMine => 'My wishes';
+  String get planning_wishlistSectionMine => 'Mis deseos';
 
   @override
-  String get planning_wishlistReceived => 'Received';
+  String get planning_wishlistReceived => 'Recibido';
 
   @override
-  String get planning_wishlistIGotIt => 'I got it';
+  String get planning_wishlistIGotIt => 'Ya lo conseguí';
 
   @override
-  String get planning_wishlistAddWish => 'Add a wish';
+  String get planning_wishlistAddWish => 'Añadir un deseo';
 
   @override
   String planning_wishlistSectionPartner(String partner) {
-    return '$partner\'s wishes';
+    return 'Deseos de $partner';
   }
 
   @override
   String planning_wishlistPartnerGotThis(String partner) {
-    return '$partner got this';
+    return '$partner lo consiguió';
   }
 
   @override
-  String get planning_wishlistYouGave => 'You gave this';
+  String get planning_wishlistYouGave => 'Lo regalaste tú';
 
   @override
-  String get planning_wishlistGivenByPartner => 'Given';
+  String get planning_wishlistGivenByPartner => 'Regalado';
 
   @override
-  String get planning_wishlistYoureGetting => 'You\'re getting this';
+  String get planning_wishlistYoureGetting => 'Lo vas a comprar tú';
 
   @override
-  String get planning_wishlistIllGet => 'I\'ll get this';
+  String get planning_wishlistIllGet => 'Yo lo compro';
 
   @override
-  String get planning_wishlistGiftOptions => 'Gift options';
+  String get planning_wishlistGiftOptions => 'Opciones del regalo';
 
   @override
-  String get planning_wishlistNotGetting => 'Not getting it after all';
+  String get planning_wishlistNotGetting => 'Al final no lo compro';
 
   @override
   String planning_wishlistIdeasTitle(String partner) {
-    return 'Ideas for $partner';
+    return 'Ideas para $partner';
   }
 
   @override
-  String get planning_wishlistIdeasPrivate => 'Only you can see this.';
+  String get planning_wishlistIdeasPrivate => 'Solo tú puedes ver esto.';
 
   @override
-  String get planning_wishlistIdeaOptions => 'Idea options';
+  String get planning_wishlistIdeaOptions => 'Opciones de la idea';
 
   @override
-  String get planning_wishlistAddIdea => 'Add an idea';
+  String get planning_wishlistAddIdea => 'Añadir una idea';
 
   @override
   String planning_wishlistGiftsTotal(String partner, String amount) {
-    return 'Your gifts for $partner: $amount';
+    return 'Tus regalos para $partner: $amount';
   }
 
   @override
-  String get planning_wishlistDismiss => 'Dismiss';
+  String get planning_wishlistDismiss => 'Descartar';
 
   @override
-  String get planning_wishlistMostWanted => 'Most wanted';
+  String get planning_wishlistMostWanted => 'Más deseado';
 
   @override
-  String get planning_wishEditorAddWish => 'Add a wish';
+  String get planning_wishEditorAddWish => 'Añadir un deseo';
 
   @override
-  String get planning_wishEditorEditWish => 'Edit wish';
+  String get planning_wishEditorEditWish => 'Editar deseo';
 
   @override
-  String get planning_wishEditorChanged => 'This wish just changed. Showing the latest.';
+  String get planning_wishEditorChanged => 'Este deseo acaba de cambiar. Se muestra lo más reciente.';
 
   @override
   String planning_wishEditorAddIdea(String partner) {
-    return 'Add an idea for $partner';
+    return 'Añadir una idea para $partner';
   }
 
   @override
-  String get planning_wishEditorEditIdea => 'Edit idea';
+  String get planning_wishEditorEditIdea => 'Editar idea';
 
   @override
-  String get planning_wishEditorNameError => 'Name the wish';
+  String get planning_wishEditorNameError => 'Ponle nombre al deseo';
 
   @override
-  String get planning_wishEditorPriceError => 'Enter a price like 12.50';
+  String get planning_wishEditorPriceError => 'Escribe un precio como 12.50';
 
   @override
-  String get planning_wishEditorSave => 'Save';
+  String get planning_wishEditorSave => 'Guardar';
 
   @override
-  String get planning_wishEditorName => 'Name';
+  String get planning_wishEditorName => 'Nombre';
 
   @override
-  String get planning_wishEditorNameHint => 'Headphones, a weekend away…';
+  String get planning_wishEditorNameHint => 'Unos auriculares, un fin de semana fuera…';
 
   @override
-  String get planning_wishEditorLink => 'Link (optional)';
+  String get planning_wishEditorLink => 'Enlace (opcional)';
 
   @override
-  String get planning_wishEditorLinkHint => 'shop.example/item';
+  String get planning_wishEditorLinkHint => 'tienda.ejemplo/articulo';
 
   @override
-  String get planning_wishEditorPrice => 'Price (optional)';
+  String get planning_wishEditorPrice => 'Precio (opcional)';
 
   @override
-  String get planning_wishEditorNotes => 'Size, colour or notes';
+  String get planning_wishEditorNotes => 'Talla, color o notas';
 
   @override
-  String get planning_wishEditorNotesHint => 'Medium, in blue';
+  String get planning_wishEditorNotesHint => 'Mediano, en azul';
 
   @override
-  String get planning_wishEditorMostWanted => 'Most wanted';
+  String get planning_wishEditorMostWanted => 'Más deseado';
 
   @override
-  String get planning_photoVideoUnreadable => 'That video couldn\'t be read. Try a different one.';
+  String get planning_photoVideoUnreadable => 'No se pudo leer ese video. Prueba con otro.';
 
   @override
-  String get planning_photoVideoTooBig => 'That video is too big. Try a shorter one.';
+  String get planning_photoVideoTooBig => 'Ese video es demasiado grande. Prueba con uno más corto.';
 
   @override
-  String get planning_photoVideoTooLong => 'Videos can be up to 3 minutes. Trim it a little shorter.';
+  String get planning_photoVideoTooLong => 'Los videos pueden durar hasta 3 minutos. Recórtalo un poco.';
 
   @override
-  String get planning_photoVideoTypeUnsupported => 'That video type can\'t be used. Try another.';
+  String get planning_photoVideoTypeUnsupported => 'No se puede usar ese tipo de video. Prueba con otro.';
 
   @override
-  String get planning_photoVideoUnusable => 'That video couldn\'t be used. Try another.';
+  String get planning_photoVideoUnusable => 'No se pudo usar ese video. Prueba con otro.';
 
   @override
-  String get planning_photoRejectedOne => 'A photo couldn\'t be used. Try JPEG or PNG.';
+  String get planning_photoRejectedOne => 'No se pudo usar una foto. Prueba con JPEG o PNG.';
 
   @override
   String planning_photoRejectedMany(int count) {
-    return '$count photos couldn\'t be used. Try JPEG or PNG.';
+    return 'No se pudieron usar $count fotos. Prueba con JPEG o PNG.';
   }
 
   @override
-  String get planning_photoLinkTitle => 'Add from a link';
+  String get planning_photoLinkTitle => 'Añadir desde un enlace';
 
   @override
-  String get planning_photoLinkLabel => 'Web address';
+  String get planning_photoLinkLabel => 'Dirección web';
 
   @override
-  String get planning_photoLinkHint => 'A Pinterest pin, a page or an image';
+  String get planning_photoLinkHint => 'Un pin de Pinterest, una página o una imagen';
 
   @override
-  String get planning_photoRemoveVideoTitle => 'Remove this video?';
+  String get planning_photoRemoveVideoTitle => '¿Quitar este video?';
 
   @override
-  String get planning_photoRemovePhotoTitle => 'Remove this photo?';
+  String get planning_photoRemovePhotoTitle => '¿Quitar esta foto?';
 
   @override
-  String get planning_photoRemoveMessage => 'It is removed for both of you.';
+  String get planning_photoRemoveMessage => 'Se quita para los dos.';
 
   @override
-  String get planning_photoRemoveConfirm => 'Remove';
+  String get planning_photoRemoveConfirm => 'Quitar';
 
   @override
-  String get planning_photoBlockTitle => 'Photos';
+  String get planning_photoBlockTitle => 'Fotos';
 
   @override
   String planning_photoSemMany(String media) {
-    return '$media. Swipe to browse. Double tap to open.';
+    return '$media. Desliza para ver. Toca dos veces para abrir.';
   }
 
   @override
   String planning_photoSemOne(String media) {
-    return '$media. Double tap to open.';
+    return '$media. Toca dos veces para abrir.';
   }
 
   @override
   String planning_photoAddingProgress(int n, int total) {
-    return 'Adding $n of $total';
+    return 'Añadiendo $n de $total';
   }
 
   @override
-  String get planning_photoAddingVideo => 'Adding the video…';
+  String get planning_photoAddingVideo => 'Añadiendo el video…';
 
   @override
-  String get planning_photoGettingPicture => 'Getting the picture…';
+  String get planning_photoGettingPicture => 'Obteniendo la imagen…';
 
   @override
-  String get planning_photoAddPhotos => 'Add photos';
+  String get planning_photoAddPhotos => 'Añadir fotos';
 
   @override
-  String get planning_photoAddVideo => 'Add a video';
+  String get planning_photoAddVideo => 'Añadir un video';
 
   @override
   String planning_photoViewerCount(int current, int total) {
-    return '$current of $total';
+    return '$current de $total';
   }
 
   @override
-  String get planning_photoRemoveVideoTip => 'Remove video';
+  String get planning_photoRemoveVideoTip => 'Quitar video';
 
   @override
-  String get planning_photoRemovePhotoTip => 'Remove photo';
+  String get planning_photoRemovePhotoTip => 'Quitar foto';
 
   @override
   String planning_photoCountPhotos(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count photos',
-      one: '$count photo',
+      other: '$count fotos',
+      one: '$count foto',
     );
     return '$_temp0';
   }
@@ -13083,112 +13083,112 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String planning_photoCountBoth(String photos, String videos) {
-    return '$photos and $videos';
+    return '$photos y $videos';
   }
 
   @override
-  String get planning_photoLinkLimit => 'This holds up to 10 photos. Remove one to add another.';
+  String get planning_photoLinkLimit => 'Aquí caben hasta 10 fotos. Quita una para añadir otra.';
 
   @override
-  String get planning_photoLinkRateLimited => 'Too many links at once. Try again in a minute.';
+  String get planning_photoLinkRateLimited => 'Demasiados enlaces a la vez. Inténtalo de nuevo en un minuto.';
 
   @override
-  String get planning_photoLinkTooBig => 'That picture is too big. Try a smaller one.';
+  String get planning_photoLinkTooBig => 'Esa imagen es demasiado grande. Prueba con una más pequeña.';
 
   @override
-  String get planning_photoLinkBlockRemoved => 'This photo block was removed.';
+  String get planning_photoLinkBlockRemoved => 'Este bloque de fotos se eliminó.';
 
   @override
-  String get planning_photoLinkStillWorking => 'Still getting it. It\'ll appear here if it works.';
+  String get planning_photoLinkStillWorking => 'Aún se está obteniendo. Aparecerá aquí si funciona.';
 
   @override
-  String get planning_photoLinkNoImage => 'Couldn\'t find a picture at that link. Try the image\'s own address.';
+  String get planning_photoLinkNoImage => 'No se encontró una imagen en ese enlace. Prueba con la dirección de la propia imagen.';
 
   @override
-  String get planning_photoLinkFailed => 'Couldn\'t add that photo right now. Try again in a moment.';
+  String get planning_photoLinkFailed => 'No se pudo añadir esa foto ahora mismo. Inténtalo de nuevo en un momento.';
 
   @override
-  String get planning_dateIdeaSection_outdoors => 'Outdoors & nature';
+  String get planning_dateIdeaSection_outdoors => 'Aire libre y naturaleza';
 
   @override
-  String get planning_dateIdeaSection_active => 'Active & sporty';
+  String get planning_dateIdeaSection_active => 'Activo y deportivo';
 
   @override
-  String get planning_dateIdeaSection_games => 'Games & play';
+  String get planning_dateIdeaSection_games => 'Juegos y diversión';
 
   @override
-  String get planning_dateIdeaSection_home => 'Cosy at home';
+  String get planning_dateIdeaSection_home => 'Acogedor en casa';
 
   @override
-  String get planning_dateIdeaSection_creative => 'Creative';
+  String get planning_dateIdeaSection_creative => 'Creativo';
 
   @override
-  String get planning_dateIdeaSection_food => 'Food & drink';
+  String get planning_dateIdeaSection_food => 'Comida y bebida';
 
   @override
-  String get planning_dateIdeaSection_culture => 'Culture & learning';
+  String get planning_dateIdeaSection_culture => 'Cultura y aprendizaje';
 
   @override
-  String get planning_dateIdeaSection_relax => 'Relax & pamper';
+  String get planning_dateIdeaSection_relax => 'Relax y mimos';
 
   @override
-  String get planning_dateIdeaSection_adventure => 'Adventures & outings';
+  String get planning_dateIdeaSection_adventure => 'Aventuras y salidas';
 
   @override
-  String get planning_dateIdeaFilter_free => 'Free';
+  String get planning_dateIdeaFilter_free => 'Gratis';
 
   @override
-  String get planning_dateIdeaFilter_atHome => 'At home';
+  String get planning_dateIdeaFilter_atHome => 'En casa';
 
   @override
-  String get planning_dateIdeaFilter_daytime => 'Daytime';
+  String get planning_dateIdeaFilter_daytime => 'De día';
 
   @override
-  String get planning_dateIdeaFilter_evening => 'Evening';
+  String get planning_dateIdeaFilter_evening => 'Por la noche';
 
   @override
-  String get planning_dateIdeaFilter_rainyDay => 'Rainy day';
+  String get planning_dateIdeaFilter_rainyDay => 'Día de lluvia';
 
   @override
-  String get planning_recentLoadingMore => 'Loading more';
+  String get planning_recentLoadingMore => 'Cargando más';
 
   @override
-  String get planning_shopNew => 'New';
+  String get planning_shopNew => 'Nuevo';
 
   @override
-  String get planning_shopLoadingList => 'Loading list';
+  String get planning_shopLoadingList => 'Cargando lista';
 
   @override
-  String get planning_shopTitleFallback => 'Shopping list';
+  String get planning_shopTitleFallback => 'Lista de compras';
 
   @override
-  String get planning_shopAllTicked => 'Everything\'s ticked off.';
+  String get planning_shopAllTicked => 'Todo está marcado.';
 
   @override
-  String get planning_shopAddItem => 'Add item';
+  String get planning_shopAddItem => 'Añadir elemento';
 
   @override
-  String get planning_shopAddItemHint => 'Milk';
+  String get planning_shopAddItemHint => 'Leche';
 
   @override
   String planning_shopEstimatedTotal(String amount) {
-    return 'Estimated total $amount';
+    return 'Total estimado $amount';
   }
 
   @override
-  String get planning_shopDone => 'Done shopping';
+  String get planning_shopDone => 'Compras terminadas';
 
   @override
-  String get planning_shopNothingLogged => 'Nothing was logged. Try again.';
+  String get planning_shopNothingLogged => 'No se registró nada. Inténtalo de nuevo.';
 
   @override
   String planning_shopLogged(String amount, String plan) {
-    return 'Logged $amount in $plan';
+    return 'Se registró $amount en $plan';
   }
 
   @override
-  String get planning_shopThisPlan => 'this plan';
+  String get planning_shopThisPlan => 'este plan';
 
   @override
-  String get planning_shopOffline => 'You\'re offline. The trip stays open until you\'re back.';
+  String get planning_shopOffline => 'Estás sin conexión. La compra sigue abierta hasta que vuelvas.';
 }
