@@ -6380,659 +6380,659 @@ class AppLocalizationsPt extends AppLocalizations {
   String get partnerTicks_see => 'Ver';
 
   @override
-  String get healing_journeyTitle => 'Healing journey';
+  String get healing_journeyTitle => 'Jornada de cura';
 
   @override
-  String get healing_docsTooltip => 'Docs';
+  String get healing_docsTooltip => 'Documentação';
 
   @override
   String healing_loadError(String error) {
-    return 'Error: $error';
+    return 'Erro: $error';
   }
 
   @override
-  String get healing_journeyComplete => '✨ Journey complete';
+  String get healing_journeyComplete => '✨ Jornada concluída';
 
   @override
   String healing_stageOfFive(int stage) {
-    return 'Stage $stage of 5';
+    return 'Etapa $stage de 5';
   }
 
   @override
-  String get healing_continueArrow => 'Continue →';
+  String get healing_continueArrow => 'Continuar →';
 
   @override
-  String get healing_emptyTitle => 'When you\'re ready, a healing journey is available. This private journey is here for you when you need it.';
+  String get healing_emptyTitle => 'Quando chegar a hora certa para você, há uma jornada de cura disponível. Esta jornada privada está aqui para você quando precisar.';
 
   @override
-  String get healing_emptySubtitle => 'Healing Mode becomes available after an ended relationship or a previously saved journey.';
+  String get healing_emptySubtitle => 'O modo Cura fica disponível depois de um relacionamento que terminou ou de uma jornada salva anteriormente.';
 
   @override
-  String get healing_startJourney => 'Start journey';
+  String get healing_startJourney => 'Começar jornada';
 
   @override
-  String get healing_stageLabelReflect => 'Reflect';
+  String get healing_stageLabelReflect => 'Refletir';
 
   @override
-  String get healing_stageLabelPostMortem => 'Post-mortem';
+  String get healing_stageLabelPostMortem => 'Balanço';
 
   @override
-  String get healing_stageLabelPatterns => 'Patterns';
+  String get healing_stageLabelPatterns => 'Padrões';
 
   @override
-  String get healing_stageLabelPortrait => 'Portrait';
+  String get healing_stageLabelPortrait => 'Retrato';
 
   @override
-  String get healing_stageLabelReadiness => 'Readiness';
+  String get healing_stageLabelReadiness => 'Preparo';
 
   @override
-  String get healing_stageTitleReflection => 'Reflection';
+  String get healing_stageTitleReflection => 'Reflexão';
 
   @override
-  String get healing_stageTitleRelationshipReflection => 'Relationship reflection';
+  String get healing_stageTitleRelationshipReflection => 'Reflexão sobre o relacionamento';
 
   @override
-  String get healing_stageTitlePatternAwareness => 'Pattern awareness';
+  String get healing_stageTitlePatternAwareness => 'Consciência de padrões';
 
   @override
-  String get healing_stageTitlePortrait => 'Your personal pattern portrait';
+  String get healing_stageTitlePortrait => 'Seu retrato de padrões pessoais';
 
   @override
-  String get healing_stageTitleReadiness => 'Readiness check-in';
+  String get healing_stageTitleReadiness => 'Check-in de preparo';
 
   @override
-  String get healing_stageDescReflection => 'Take a moment to reflect on what you learned from this relationship.';
+  String get healing_stageDescReflection => 'Reserve um momento para refletir sobre o que você aprendeu com este relacionamento.';
 
   @override
-  String get healing_stageDescPostMortem => 'A grounded, non-blaming observation about patterns that were present.';
+  String get healing_stageDescPostMortem => 'Uma observação equilibrada, sem culpa, sobre os padrões que estavam presentes.';
 
   @override
-  String get healing_stageDescPatterns => 'Your quiz dimensions and relationship tendencies, with clear source labels.';
+  String get healing_stageDescPatterns => 'As dimensões dos seus quizzes e suas tendências nos relacionamentos, com a origem de cada uma indicada.';
 
   @override
-  String get healing_stageDescPortrait => 'A warm synthesis of how you show up in relationships.';
+  String get healing_stageDescPortrait => 'Uma síntese acolhedora de como você se apresenta nos relacionamentos.';
 
   @override
-  String get healing_stageDescReadiness => 'Seven self-reflection questions to check in with yourself.';
+  String get healing_stageDescReadiness => 'Sete perguntas de autorreflexão para fazer um check-in com você.';
 
   @override
-  String get healing_retakeButton => 'Retake readiness check-in';
+  String get healing_retakeButton => 'Refazer o check-in de preparo';
 
   @override
   String healing_retakeInDays(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'You can retake this in $days days.',
-      one: 'You can retake this in 1 day.',
+      other: 'Você poderá refazer em $days dias.',
+      one: 'Você poderá refazer em 1 dia.',
     );
     return '$_temp0';
   }
 
   @override
-  String get healing_notTakenYet => 'Not taken yet';
+  String get healing_notTakenYet => 'Ainda não feito';
 
   @override
   String healing_styleWithTraits(String primary, String secondary) {
-    return '$primary with $secondary traits';
+    return '$primary com traços $secondary';
   }
 
   @override
   String healing_styleTendency(String style) {
-    return '$style tendency';
+    return 'Tendência $style';
   }
 
   @override
   String healing_styleWithSupport(String primary, String secondary) {
-    return '$primary with $secondary support';
+    return '$primary com apoio $secondary';
   }
 
   @override
-  String get healing_patternsHeading => 'Here is what to watch for next time:';
+  String get healing_patternsHeading => 'Veja a que prestar atenção da próxima vez:';
 
   @override
-  String get healing_patternsNote => 'These are patterns, not labels. You can grow and change.';
+  String get healing_patternsNote => 'Estes são padrões, não rótulos. Você pode crescer e mudar.';
 
   @override
-  String get healing_attachmentStyle => 'Attachment style';
+  String get healing_attachmentStyle => 'Estilo de apego';
 
   @override
-  String get healing_basedOnAttachmentQuiz => 'Based on your attachment quiz';
+  String get healing_basedOnAttachmentQuiz => 'Com base no seu quiz de apego';
 
   @override
-  String get healing_completeAttachmentQuiz => 'Complete your attachment quiz for insights';
+  String get healing_completeAttachmentQuiz => 'Faça seu quiz de apego para ver insights';
 
   @override
-  String get healing_communicationTendency => 'Communication tendency';
+  String get healing_communicationTendency => 'Tendência de comunicação';
 
   @override
-  String get healing_basedOnCommunicationQuiz => 'Based on your communication quiz';
+  String get healing_basedOnCommunicationQuiz => 'Com base no seu quiz de comunicação';
 
   @override
-  String get healing_completeCommunicationQuiz => 'Complete your communication quiz for insights';
+  String get healing_completeCommunicationQuiz => 'Faça seu quiz de comunicação para ver insights';
 
   @override
-  String get healing_conflictTendency => 'In conflict, you tend to:';
+  String get healing_conflictTendency => 'Em um conflito, você costuma:';
 
   @override
-  String get healing_basedOnConflictQuiz => 'Based on your conflict quiz';
+  String get healing_basedOnConflictQuiz => 'Com base no seu quiz de conflito';
 
   @override
-  String get healing_completeConflictQuiz => 'Complete your conflict quiz for insights';
+  String get healing_completeConflictQuiz => 'Faça seu quiz de conflito para ver insights';
 
   @override
-  String get healing_skipForNow => 'Skip for now';
+  String get healing_skipForNow => 'Pular por enquanto';
 
   @override
-  String get healing_skip => 'Skip';
+  String get healing_skip => 'Pular';
 
   @override
   String healing_saveFailed(String error) {
-    return 'Failed to save: $error';
+    return 'Não foi possível salvar: $error';
   }
 
   @override
   String healing_completeFailed(String error) {
-    return 'Failed to complete: $error';
+    return 'Não foi possível concluir: $error';
   }
 
   @override
   String healing_submitFailed(String error) {
-    return 'Failed to submit: $error';
+    return 'Não foi possível enviar: $error';
   }
 
   @override
-  String get healing_portraitTitle => 'Personal pattern portrait';
+  String get healing_portraitTitle => 'Retrato de padrões pessoais';
 
   @override
-  String get healing_portraitCreating => 'Creating your portrait...';
+  String get healing_portraitCreating => 'Criando seu retrato...';
 
   @override
-  String get healing_portraitHowYouShowUp => 'How you show up in relationships:';
+  String get healing_portraitHowYouShowUp => 'Como você se apresenta nos relacionamentos:';
 
   @override
-  String get healing_portraitFamiliar => 'What part of this feels familiar?';
+  String get healing_portraitFamiliar => 'O que nisso parece familiar para você?';
 
   @override
-  String get healing_portraitHint => 'Write your thoughts here...';
+  String get healing_portraitHint => 'Escreva seus pensamentos aqui...';
 
   @override
-  String get healing_portraitNone => 'No portrait available yet.';
+  String get healing_portraitNone => 'Ainda não há retrato disponível.';
 
   @override
-  String get healing_portraitContinueOwnPace => 'Continue at your own pace.';
+  String get healing_portraitContinueOwnPace => 'Continue no seu ritmo.';
 
   @override
-  String get healing_portraitReady => 'Ready to see a grounded portrait of your relationship tendencies?';
+  String get healing_portraitReady => 'Quer ver um retrato equilibrado das suas tendências nos relacionamentos?';
 
   @override
-  String get healing_portraitSave => 'Save portrait →';
+  String get healing_portraitSave => 'Salvar retrato →';
 
   @override
-  String get healing_portraitGenerate => 'Generate portrait';
+  String get healing_portraitGenerate => 'Gerar retrato';
 
   @override
-  String get healing_anticipation1 => 'Reading back through what you shared...';
+  String get healing_anticipation1 => 'Relendo o que você compartilhou...';
 
   @override
-  String get healing_anticipation2 => 'Noticing patterns...';
+  String get healing_anticipation2 => 'Percebendo padrões...';
 
   @override
-  String get healing_anticipation3 => 'Looking for what this revealed...';
+  String get healing_anticipation3 => 'Procurando o que isso revelou...';
 
   @override
-  String get healing_anticipation4 => 'Putting it into words...';
+  String get healing_anticipation4 => 'Colocando em palavras...';
 
   @override
-  String get healing_postMortemPattern => 'One pattern that surfaced:';
+  String get healing_postMortemPattern => 'Um padrão que surgiu:';
 
   @override
   String healing_confidence(String level) {
     String _temp0 = intl.Intl.selectLogic(
       level,
       {
-        'high': 'Confidence: HIGH',
-        'medium': 'Confidence: MEDIUM',
-        'low': 'Confidence: LOW',
-        'other': 'Confidence: $level',
+        'high': 'Confiança: ALTA',
+        'medium': 'Confiança: MÉDIA',
+        'low': 'Confiança: BAIXA',
+        'other': 'Confiança: $level',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get healing_basedOnAvailableData => 'Based on available data';
+  String get healing_basedOnAvailableData => 'Com base nos dados disponíveis';
 
   @override
-  String get healing_postMortemNotJudgment => 'This is based on shared data. It is not a judgment.';
+  String get healing_postMortemNotJudgment => 'Isto se baseia em dados compartilhados. Não é um julgamento.';
 
   @override
-  String get healing_postMortemNotEnough => 'There is not enough information for a grounded reflection yet.';
+  String get healing_postMortemNotEnough => 'Ainda não há informações suficientes para uma reflexão fundamentada.';
 
   @override
-  String get healing_postMortemReady => 'Ready for a grounded reflection on the relationship dynamic?';
+  String get healing_postMortemReady => 'Quer ver uma reflexão fundamentada sobre a dinâmica do relacionamento?';
 
   @override
-  String get healing_postMortemPrivate => 'This analysis is private and based on shared data.';
+  String get healing_postMortemPrivate => 'Esta análise é privada e se baseia em dados compartilhados.';
 
   @override
-  String get healing_postMortemGenerate => 'Generate reflection';
+  String get healing_postMortemGenerate => 'Gerar reflexão';
 
   @override
-  String get healing_scaleNotAtAll => 'Not at all';
+  String get healing_scaleNotAtAll => 'Nada';
 
   @override
-  String get healing_scaleALittle => 'A little';
+  String get healing_scaleALittle => 'Um pouco';
 
   @override
-  String get healing_scaleSomewhat => 'Somewhat';
+  String get healing_scaleSomewhat => 'Mais ou menos';
 
   @override
-  String get healing_scaleMostly => 'Mostly';
+  String get healing_scaleMostly => 'Em grande parte';
 
   @override
-  String get healing_scaleCompletely => 'Completely';
+  String get healing_scaleCompletely => 'Totalmente';
 
   @override
-  String get healing_readinessQ1 => 'I have made space to reflect on the relationship.';
+  String get healing_readinessQ1 => 'Abri espaço para refletir sobre o relacionamento.';
 
   @override
-  String get healing_readinessQ2 => 'I can describe my own part in the relationship dynamic without taking all the blame.';
+  String get healing_readinessQ2 => 'Consigo descrever minha parte na dinâmica do relacionamento sem assumir toda a culpa.';
 
   @override
-  String get healing_readinessQ3 => 'I can name qualities and boundaries that matter to me in a future relationship.';
+  String get healing_readinessQ3 => 'Consigo nomear qualidades e limites que importam para mim em um relacionamento futuro.';
 
   @override
-  String get healing_readinessQ4 => 'Interest in meeting someone new feels like a choice, not only an escape from this ending.';
+  String get healing_readinessQ4 => 'O interesse em conhecer alguém novo parece uma escolha, e não apenas uma fuga deste fim.';
 
   @override
-  String get healing_readinessQ5 => 'Thoughts about the ending feel manageable enough for everyday life.';
+  String get healing_readinessQ5 => 'Os pensamentos sobre o fim do relacionamento estão administráveis o bastante para o dia a dia.';
 
   @override
-  String get healing_readinessQ6 => 'I feel curious, rather than pressured, about meeting someone new.';
+  String get healing_readinessQ6 => 'Sinto curiosidade, e não pressão, em conhecer alguém novo.';
 
   @override
-  String get healing_readinessQ7 => 'I can spend time on my own without it deciding my worth.';
+  String get healing_readinessQ7 => 'Consigo passar tempo na minha própria companhia sem que isso defina meu valor.';
 
   @override
-  String get healing_readinessHeading => 'Check in with yourself';
+  String get healing_readinessHeading => 'Faça um check-in consigo';
 
   @override
-  String get healing_readinessDisclaimer => 'This check-in reflects your answers today. It cannot determine whether you are healed or ready.';
+  String get healing_readinessDisclaimer => 'Este check-in reflete as suas respostas de hoje. Ele não pode determinar se a cura já aconteceu nem se é a hora certa para você.';
 
   @override
-  String get healing_readinessCompleteWithoutScore => 'Complete without score';
+  String get healing_readinessCompleteWithoutScore => 'Concluir sem pontuação';
 
   @override
-  String get healing_readinessSubmit => 'Submit';
+  String get healing_readinessSubmit => 'Enviar';
 
   @override
-  String get healing_readinessDoneTitle => 'Check-in complete';
+  String get healing_readinessDoneTitle => 'Check-in concluído';
 
   @override
-  String get healing_readinessScoreLabel => 'Check-in score';
+  String get healing_readinessScoreLabel => 'Pontuação do check-in';
 
   @override
   String healing_readinessScoringVersion(String version) {
-    return 'Scoring version: $version';
+    return 'Versão da pontuação: $version';
   }
 
   @override
-  String get healing_readinessNotClinical => 'This is a self-reflection indicator, not a clinical assessment.';
+  String get healing_readinessNotClinical => 'Este é um indicador de autorreflexão, não uma avaliação clínica.';
 
   @override
-  String get healing_readinessToCompletion => 'Continue to journey completion →';
+  String get healing_readinessToCompletion => 'Continuar para a conclusão da jornada →';
 
   @override
-  String get healing_readinessBack => 'Back to journey';
+  String get healing_readinessBack => 'Voltar à jornada';
 
   @override
-  String get healing_resultMoreToExplore => 'Your answers suggest there may be more you want to explore. Go at your own pace.';
+  String get healing_resultMoreToExplore => 'Suas respostas sugerem que pode haver mais coisas que você queira explorar. Vá no seu ritmo.';
 
   @override
-  String get healing_resultComplete => 'Your check-in is complete. Healing stays here whenever you want it.';
+  String get healing_resultComplete => 'Seu check-in está concluído. A Cura continua aqui sempre que você quiser.';
 
   @override
-  String get healing_reflectionTitle => 'Reflection';
+  String get healing_reflectionTitle => 'Reflexão';
 
   @override
-  String get healing_reflectionSave => 'Save';
+  String get healing_reflectionSave => 'Salvar';
 
   @override
-  String get healing_reflectionPrivateNote => 'This is private to you. Your answers will not be shared.';
+  String get healing_reflectionPrivateNote => 'Isto é privado, só seu. Suas respostas não serão compartilhadas.';
 
   @override
-  String get healing_reflectionIntro => 'Take a moment to reflect on what you learned.';
+  String get healing_reflectionIntro => 'Reserve um momento para refletir sobre o que você aprendeu.';
 
   @override
-  String get healing_reflectionHint => 'Type your answer';
+  String get healing_reflectionHint => 'Digite sua resposta';
 
   @override
-  String get healing_reflectionExamples => 'Examples';
+  String get healing_reflectionExamples => 'Exemplos';
 
   @override
-  String get healing_reflectionSaved => 'Progress saved';
+  String get healing_reflectionSaved => 'Progresso salvo';
 
   @override
-  String get healing_reflectionComplete => 'Complete reflection →';
+  String get healing_reflectionComplete => 'Concluir reflexão →';
 
   @override
-  String get healing_reflectionQ1 => 'What do you want to understand about what happened?';
+  String get healing_reflectionQ1 => 'O que você quer entender sobre o que aconteceu?';
 
   @override
-  String get healing_reflectionQ2 => 'What did you learn about yourself?';
+  String get healing_reflectionQ2 => 'O que você aprendeu sobre você?';
 
   @override
-  String get healing_reflectionQ3 => 'What would you like to carry forward?';
+  String get healing_reflectionQ3 => 'O que você gostaria de levar adiante?';
 
   @override
-  String get healing_reflectionEx1a => 'Whether it ended because of something fixable or something fundamental';
+  String get healing_reflectionEx1a => 'Se terminou por algo que tinha conserto ou por algo fundamental';
 
   @override
-  String get healing_reflectionEx1b => 'My part in how things went, not just theirs';
+  String get healing_reflectionEx1b => 'A minha parte em como as coisas foram, e não só a do outro';
 
   @override
-  String get healing_reflectionEx1c => 'Why I stayed as long as I did';
+  String get healing_reflectionEx1c => 'Por que fiquei tanto tempo';
 
   @override
-  String get healing_reflectionEx2a => 'I go quiet instead of saying what I actually need';
+  String get healing_reflectionEx2a => 'Eu fico em silêncio em vez de dizer o que realmente preciso';
 
   @override
-  String get healing_reflectionEx2b => 'I mistook intensity for closeness';
+  String get healing_reflectionEx2b => 'Confundi intensidade com proximidade';
 
   @override
-  String get healing_reflectionEx2c => 'I\'m more capable of being alone than I thought';
+  String get healing_reflectionEx2c => 'Dou conta de estar a sós melhor do que eu pensava';
 
   @override
-  String get healing_reflectionEx3a => 'Speaking up earlier instead of waiting until I\'m resentful';
+  String get healing_reflectionEx3a => 'Falar mais cedo em vez de esperar até sentir ressentimento';
 
   @override
-  String get healing_reflectionEx3b => 'That it\'s okay to need reassurance sometimes';
+  String get healing_reflectionEx3b => 'Que não tem problema precisar de reafirmação às vezes';
 
   @override
-  String get healing_reflectionEx3c => 'A clearer sense of what I won\'t compromise on next time';
+  String get healing_reflectionEx3c => 'Uma noção mais clara do que não vou negociar da próxima vez';
 
   @override
-  String get healing_selfReportError => 'Could not start your healing journey. Please try again.';
+  String get healing_selfReportError => 'Não foi possível iniciar sua jornada de cura. Tente de novo.';
 
   @override
-  String get healing_selfReportTitle => 'Healing from a breakup?';
+  String get healing_selfReportTitle => 'Curando-se de um término?';
 
   @override
-  String get healing_selfReportBody => 'Start a private healing journey, even if it wasn\'t tracked in Attune.';
+  String get healing_selfReportBody => 'Comece uma jornada de cura privada, mesmo que o término não tenha sido registrado no Attune.';
 
   @override
-  String get healing_selfReportDateHint => 'If you don\'t remember the exact date, you can select any date in that month that\'s closer.';
+  String get healing_selfReportDateHint => 'Se você não lembra a data exata, pode escolher qualquer data desse mês que seja a mais próxima.';
 
   @override
-  String get healing_selfReportHappenedOn => 'Happened on:';
+  String get healing_selfReportHappenedOn => 'Aconteceu em:';
 
   @override
-  String get healing_selfReportWhen => 'When did this happen?';
+  String get healing_selfReportWhen => 'Quando isso aconteceu?';
 
   @override
-  String get healing_selfReportStart => 'Start healing journey';
+  String get healing_selfReportStart => 'Começar jornada de cura';
 
   @override
-  String get healing_fairUse => 'That\'s a lot for today — more tomorrow.';
+  String get healing_fairUse => 'Foi muita coisa por hoje — amanhã tem mais.';
 
   @override
   String healing_generateFailed(String error) {
-    return 'Failed to generate: $error';
+    return 'Não foi possível gerar: $error';
   }
 
   @override
-  String get pulse_dimCommunication => 'Communication';
+  String get pulse_dimCommunication => 'Comunicação';
 
   @override
-  String get pulse_dimCommunicationShort => 'Comm';
+  String get pulse_dimCommunicationShort => 'Com.';
 
   @override
-  String get pulse_dimCommunicationDesc => 'How clearly and kindly you express yourselves';
+  String get pulse_dimCommunicationDesc => 'Com que clareza e carinho vocês se expressam';
 
   @override
-  String get pulse_dimConnection => 'Connection';
+  String get pulse_dimConnection => 'Conexão';
 
   @override
-  String get pulse_dimConnectionShort => 'Conn';
+  String get pulse_dimConnectionShort => 'Cone.';
 
   @override
-  String get pulse_dimConnectionDesc => 'Emotional closeness and warmth';
+  String get pulse_dimConnectionDesc => 'Proximidade emocional e carinho';
 
   @override
-  String get pulse_dimConflictHealth => 'Conflict Health';
+  String get pulse_dimConflictHealth => 'Saúde nos conflitos';
 
   @override
-  String get pulse_dimConflictHealthShort => 'Conflict';
+  String get pulse_dimConflictHealthShort => 'Conflito';
 
   @override
-  String get pulse_dimConflictHealthDesc => 'How well you navigate disagreements';
+  String get pulse_dimConflictHealthDesc => 'Como vocês lidam com os desentendimentos';
 
   @override
-  String get pulse_dimAlignment => 'Alignment';
+  String get pulse_dimAlignment => 'Alinhamento';
 
   @override
-  String get pulse_dimAlignmentShort => 'Align';
+  String get pulse_dimAlignmentShort => 'Alin.';
 
   @override
-  String get pulse_dimAlignmentDesc => 'Shared values and direction';
+  String get pulse_dimAlignmentDesc => 'Valores e direção em comum';
 
   @override
-  String get pulse_dimEmotionalSafety => 'Emotional safety';
+  String get pulse_dimEmotionalSafety => 'Segurança emocional';
 
   @override
-  String get pulse_conflictHealthTitle => 'Conflict health';
+  String get pulse_conflictHealthTitle => 'Saúde nos conflitos';
 
   @override
   String pulse_weightLine(int percent) {
-    return 'Counts for $percent% of the shared score.';
+    return 'Conta $percent% da pontuação compartilhada.';
   }
 
   @override
-  String get pulse_emotionalSafetyPrivateNote => 'Emotional safety is not part of the shared score. Each of you sees your own in Your week.';
+  String get pulse_emotionalSafetyPrivateNote => 'A segurança emocional não faz parte da pontuação compartilhada. Cada um de vocês vê a sua em Sua semana.';
 
   @override
   String pulse_scoreOutOf(int score) {
-    return 'Score: $score/100';
+    return 'Pontuação: $score/100';
   }
 
   @override
-  String get pulse_limitedData => 'Limited data — this will improve with more logged moments and time as we learn from your conversations.';
+  String get pulse_limitedData => 'Poucos dados — isso vai melhorar com mais momentos registrados e com o tempo, à medida que aprendemos com as suas conversas.';
 
   @override
-  String get pulse_close => 'Close';
+  String get pulse_close => 'Fechar';
 
   @override
-  String get pulse_refreshUnderHour => 'You can refresh again in under an hour.';
+  String get pulse_refreshUnderHour => 'Você poderá atualizar de novo em menos de uma hora.';
 
   @override
   String pulse_refreshInHours(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: '1 hour',
+      other: '$hours horas',
+      one: '1 hora',
     );
-    return 'You can refresh again in about $_temp0.';
+    return 'Você poderá atualizar de novo em cerca de $_temp0.';
   }
 
   @override
-  String get pulse_refreshFailed => 'Couldn\'t refresh Pulse. Try again.';
+  String get pulse_refreshFailed => 'Não foi possível atualizar o Pulse. Tente de novo.';
 
   @override
-  String get pulse_checkinCompleteTitle => 'Check-in complete';
+  String get pulse_checkinCompleteTitle => 'Check-in concluído';
 
   @override
-  String get pulse_checkinSavedTitle => 'Check-in saved';
+  String get pulse_checkinSavedTitle => 'Check-in salvo';
 
   @override
-  String get pulse_checkinSavedBody => 'Your weekly reflection has been saved. Only you can see your answers; they show in Your week on Pulse.';
+  String get pulse_checkinSavedBody => 'Sua reflexão semanal foi salva. Só você pode ver suas respostas; elas aparecem em Sua semana, no Pulse.';
 
   @override
-  String get pulse_backToChat => 'Back to chat';
+  String get pulse_backToChat => 'Voltar à conversa';
 
   @override
-  String get pulse_weeklyCheckin => 'Weekly check-in';
+  String get pulse_weeklyCheckin => 'Check-in semanal';
 
   @override
-  String get pulse_bannerBody => 'A private weekly check-in, just for you. It takes about 60 seconds.';
+  String get pulse_bannerBody => 'Um check-in semanal privado, só para você. Leva cerca de 60 segundos.';
 
   @override
-  String get pulse_openCheckin => 'Open check-in';
+  String get pulse_openCheckin => 'Abrir check-in';
 
   @override
-  String get pulse_pausedTitle => 'Pulse is paused';
+  String get pulse_pausedTitle => 'O Pulse está em pausa';
 
   @override
-  String get pulse_pausedBody => 'Nothing is computed or shown while your relationship is paused.';
+  String get pulse_pausedBody => 'Nada é calculado nem mostrado enquanto o relacionamento de vocês está em pausa.';
 
   @override
-  String get pulse_yourWeeksTitle => 'Your weeks';
+  String get pulse_yourWeeksTitle => 'Suas semanas';
 
   @override
-  String get pulse_yourWeeksEmpty => 'Your weeks show here after your first check-ins.';
+  String get pulse_yourWeeksEmpty => 'Suas semanas aparecem aqui depois dos seus primeiros check-ins.';
 
   @override
-  String get pulse_yourWeeksLocked => 'Your weeks are part of Solo.';
+  String get pulse_yourWeeksLocked => 'Suas semanas fazem parte do Solo.';
 
   @override
-  String get pulse_yourWeeksIntro => 'Emotional safety, week by week. Only you see this.';
+  String get pulse_yourWeeksIntro => 'Segurança emocional, semana a semana. Só você vê isto.';
 
   @override
-  String get pulse_yourWeeksSubtitle => 'Your own score, week by week';
+  String get pulse_yourWeeksSubtitle => 'Sua própria pontuação, semana a semana';
 
   @override
-  String get pulse_identityHint => '\"Choose a couple tag like Japerl34\" or \"TeamNogre\".';
+  String get pulse_identityHint => '\"Escolha uma tag de casal como Japerl34\" ou \"TeamNogre\".';
 
   @override
-  String get pulse_nameUpdateFailed => 'Couldn\'t update the name — try again.';
+  String get pulse_nameUpdateFailed => 'Não foi possível atualizar o nome — tente de novo.';
 
   @override
-  String get pulse_photoRejected => 'That photo couldn\'t be used — try a different one.';
+  String get pulse_photoRejected => 'Não foi possível usar essa foto — tente outra.';
 
   @override
-  String get pulse_photoUpdated => 'Chat photo updated.';
+  String get pulse_photoUpdated => 'Foto da conversa atualizada.';
 
   @override
-  String get pulse_photoUpdateFailed => 'Couldn\'t update the photo — try again.';
+  String get pulse_photoUpdateFailed => 'Não foi possível atualizar a foto — tente de novo.';
 
   @override
-  String get pulse_editChatIdentity => 'Edit chat identity';
+  String get pulse_editChatIdentity => 'Editar identidade da conversa';
 
   @override
-  String get pulse_changePhoto => 'Change photo';
+  String get pulse_changePhoto => 'Trocar foto';
 
   @override
-  String get pulse_coupleNameLabel => 'Couple name';
+  String get pulse_coupleNameLabel => 'Nome do casal';
 
   @override
-  String get pulse_coupleNameHint => 'e.g. Japerl34';
+  String get pulse_coupleNameHint => 'ex.: Japerl34';
 
   @override
-  String get pulse_saving => 'Saving…';
+  String get pulse_saving => 'Salvando…';
 
   @override
-  String get pulse_saved => 'Saved';
+  String get pulse_saved => 'Salvo';
 
   @override
-  String get pulse_nameVisibleToBoth => 'Visible to both of you. Either partner can change this at any time.';
+  String get pulse_nameVisibleToBoth => 'Visível para vocês dois. Qualquer um dos dois pode mudar isso a qualquer momento.';
 
   @override
-  String get pulse_lastUpdatedLabel => 'Last updated date';
+  String get pulse_lastUpdatedLabel => 'Data da última atualização';
 
   @override
   String pulse_loadError(String error) {
-    return 'Error: $error';
+    return 'Erro: $error';
   }
 
   @override
-  String get pulse_scoreCardTitle => 'Score';
+  String get pulse_scoreCardTitle => 'Pontuação';
 
   @override
-  String get pulse_learnMore => 'Learn more';
+  String get pulse_learnMore => 'Saiba mais';
 
   @override
-  String get pulse_relationshipCenter => 'Relationship Center';
+  String get pulse_relationshipCenter => 'Central do Relacionamento';
 
   @override
-  String get pulse_dimensionsTitle => 'Dimensions';
+  String get pulse_dimensionsTitle => 'Dimensões';
 
   @override
-  String get pulse_historyLocked => 'Pulse history is part of Plus.';
+  String get pulse_historyLocked => 'O histórico do Pulse faz parte do Plus.';
 
   @override
-  String get pulse_noScoreTitle => 'No score yet';
+  String get pulse_noScoreTitle => 'Ainda sem pontuação';
 
   @override
-  String get pulse_noScoreBody => 'Your first Pulse score appears once you have a little shared history — log moments, chat and play games together.';
+  String get pulse_noScoreBody => 'Sua primeira pontuação do Pulse aparece quando vocês tiverem um pouco de histórico compartilhado — registrem momentos, conversem e joguem juntos.';
 
   @override
-  String get pulse_earlyTitle => 'Early days';
+  String get pulse_earlyTitle => 'Começo de caminho';
 
   @override
-  String get pulse_earlyBody => 'Based on early data. It gets more accurate as you log more moments, keep chatting and play together.';
+  String get pulse_earlyBody => 'Com base em poucos dados. Fica mais preciso conforme vocês registram mais momentos, continuam conversando e jogam juntos.';
 
   @override
-  String get pulse_noDataTitle => 'No pulse score yet';
+  String get pulse_noDataTitle => 'Ainda sem pontuação do Pulse';
 
   @override
-  String get pulse_noDataBody => 'Log a moment together\nto start your relationship pulse.';
+  String get pulse_noDataBody => 'Registrem um momento juntos\npara começar o pulso do relacionamento.';
 
   @override
-  String get pulse_startCheckin => 'Start check-in';
+  String get pulse_startCheckin => 'Começar check-in';
 
   @override
-  String get pulse_logFirstMoment => 'Log your first moment';
+  String get pulse_logFirstMoment => 'Registrar seu primeiro momento';
 
   @override
-  String get pulse_notYet => 'Not yet';
+  String get pulse_notYet => 'Ainda não';
 
   @override
-  String get pulse_checkinRowSubtitle => 'Five quick questions. Takes about 60 seconds.';
+  String get pulse_checkinRowSubtitle => 'Cinco perguntas rápidas. Leva cerca de 60 segundos.';
 
   @override
-  String get pulse_outsidePerspectiveTitle => 'A trained outside perspective';
+  String get pulse_outsidePerspectiveTitle => 'Um olhar externo especializado';
 
   @override
-  String get pulse_outsidePerspectiveSubtitle => 'What couples counselling is, and how to find it';
+  String get pulse_outsidePerspectiveSubtitle => 'O que é a terapia de casal e como encontrá-la';
 
   @override
-  String get pulse_tipsTitle => 'Relationship tips';
+  String get pulse_tipsTitle => 'Dicas de relacionamento';
 
   @override
   String pulse_tipsSubtitle(String couple) {
-    return 'Ideas curated for $couple';
+    return 'Ideias selecionadas para $couple';
   }
 
   @override
-  String get pulse_attachmentTitle => 'Attachment style';
+  String get pulse_attachmentTitle => 'Estilo de apego';
 
   @override
-  String get pulse_attachmentSubtitle => 'How you tend to show up in closeness';
+  String get pulse_attachmentSubtitle => 'Como você costuma se mostrar na proximidade';
 
   @override
   String get pulse_statPulse => 'Pulse';
 
   @override
-  String get pulse_statThisWeek => 'This week';
+  String get pulse_statThisWeek => 'Esta semana';
 
   @override
-  String get pulse_statConfidence => 'Confidence';
+  String get pulse_statConfidence => 'Confiança';
 
   @override
-  String get pulse_confidenceHigh => 'High';
+  String get pulse_confidenceHigh => 'Alta';
 
   @override
-  String get pulse_confidenceMedium => 'Medium';
+  String get pulse_confidenceMedium => 'Média';
 
   @override
-  String get pulse_confidenceLow => 'Low';
+  String get pulse_confidenceLow => 'Baixa';
 
   @override
-  String get pulse_confidenceEarly => 'Early';
+  String get pulse_confidenceEarly => 'Inicial';
 
   @override
-  String get pulse_tabSettings => 'Settings';
+  String get pulse_tabSettings => 'Configurações';
 
   @override
   String get pulse_tabPulse => 'Pulse';
@@ -7041,22 +7041,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pulse_tabInsights => 'Insights';
 
   @override
-  String get pulse_chatDetails => 'Chat details';
+  String get pulse_chatDetails => 'Detalhes da conversa';
 
   @override
-  String get pulse_docsTooltip => 'Docs';
+  String get pulse_docsTooltip => 'Documentação';
 
   @override
-  String get pulse_chatSettingsUnavailable => 'Chat settings are unavailable right now.';
+  String get pulse_chatSettingsUnavailable => 'As configurações da conversa não estão disponíveis agora.';
 
   @override
   String pulse_submitFailed(String error) {
-    return 'Failed to submit: $error';
+    return 'Não foi possível enviar: $error';
   }
 
   @override
   String pulse_checkinWeekOf(String range) {
-    return 'Week of $range';
+    return 'Semana de $range';
   }
 
   @override
@@ -7064,23 +7064,23 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       who,
       {
-        'named': 'Five quick questions about your week with $name.',
-        'other': 'Five quick questions about your week with your partner.',
+        'named': 'Cinco perguntas rápidas sobre a sua semana com $name.',
+        'other': 'Cinco perguntas rápidas sobre a sua semana com seu parceiro.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get pulse_checkinNoWrong => 'Answer how it actually felt. There are no right or wrong answers.';
+  String get pulse_checkinNoWrong => 'Responda como foi de verdade. Não existem respostas certas ou erradas.';
 
   @override
   String pulse_checkinQ1(String who, String name) {
     String _temp0 = intl.Intl.selectLogic(
       who,
       {
-        'named': 'How well did you and $name express yourselves this week?',
-        'other': 'How well did you and your partner express yourselves this week?',
+        'named': 'Como você e $name se expressaram nesta semana?',
+        'other': 'Como você e seu parceiro se expressaram nesta semana?',
       },
     );
     return '$_temp0';
@@ -7091,23 +7091,23 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       who,
       {
-        'named': 'How close did you feel to $name this week?',
-        'other': 'How close did you feel to your partner this week?',
+        'named': 'Que nível de proximidade você sentiu com $name nesta semana?',
+        'other': 'Que nível de proximidade você sentiu com seu parceiro nesta semana?',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get pulse_checkinQ3 => 'If there were any disagreements this week, how well did you handle them together?';
+  String get pulse_checkinQ3 => 'Se houve desentendimentos nesta semana, como vocês lidaram com eles juntos?';
 
   @override
   String pulse_checkinQ4(String who, String name) {
     String _temp0 = intl.Intl.selectLogic(
       who,
       {
-        'named': 'Did you and $name feel like you are moving in the same direction?',
-        'other': 'Did you and your partner feel like you are moving in the same direction?',
+        'named': 'Você e $name sentiram que estão caminhando na mesma direção?',
+        'other': 'Você e seu parceiro sentiram que estão caminhando na mesma direção?',
       },
     );
     return '$_temp0';
@@ -7118,802 +7118,802 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       who,
       {
-        'named': 'How safe did you feel being yourself with $name this week?',
-        'other': 'How safe did you feel being yourself with your partner this week?',
+        'named': 'Que nível de segurança você sentiu para ser quem é com $name nesta semana?',
+        'other': 'Que nível de segurança você sentiu para ser quem é com seu parceiro nesta semana?',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get pulse_checkinSubmit => 'Submit check-in';
+  String get pulse_checkinSubmit => 'Enviar check-in';
 
   @override
-  String get pulse_scalePoor => 'Poor';
+  String get pulse_scalePoor => 'Ruim';
 
   @override
-  String get pulse_scaleExcellent => 'Excellent';
+  String get pulse_scaleExcellent => 'Excelente';
 
   @override
-  String get pulse_checkinNA => 'N/A — no disagreements this week';
+  String get pulse_checkinNA => 'N/A — sem desentendimentos nesta semana';
 
   @override
-  String get pulse_numberViewCaption => 'Your relationship pulse this week';
+  String get pulse_numberViewCaption => 'O pulso do seu relacionamento nesta semana';
 
   @override
-  String get pulse_ringOutOf => 'out of 100';
+  String get pulse_ringOutOf => 'de 100';
 
   @override
-  String get pulse_trendTitle => '4-week trend';
+  String get pulse_trendTitle => 'Tendência de 4 semanas';
 
   @override
-  String get pulse_trendWeek1 => 'Week 1';
+  String get pulse_trendWeek1 => 'Semana 1';
 
   @override
-  String get pulse_trendWeek2 => 'Week 2';
+  String get pulse_trendWeek2 => 'Semana 2';
 
   @override
-  String get pulse_trendWeek3 => 'Week 3';
+  String get pulse_trendWeek3 => 'Semana 3';
 
   @override
-  String get pulse_trendCurrent => 'Current';
+  String get pulse_trendCurrent => 'Atual';
 
   @override
-  String get pulse_viewRing => 'Ring';
+  String get pulse_viewRing => 'Anel';
 
   @override
   String get pulse_viewRadar => 'Radar';
 
   @override
-  String get pulse_viewNumber => 'Number';
+  String get pulse_viewNumber => 'Número';
 
   @override
-  String get pulse_yourWeekTitle => 'Your week';
+  String get pulse_yourWeekTitle => 'Sua semana';
 
   @override
-  String get pulse_yourWeekPrivate => 'Only you can see this.';
+  String get pulse_yourWeekPrivate => 'Só você pode ver isto.';
 
   @override
-  String get pulse_yourWeekNone => 'No check-in this week yet.';
+  String get pulse_yourWeekNone => 'Nenhum check-in nesta semana ainda.';
 
   @override
-  String get pulse_yourWeekSafetyNote => 'From your check-in and the moments you both logged.';
+  String get pulse_yourWeekSafetyNote => 'A partir do seu check-in e dos momentos que vocês dois registraram.';
 
   @override
-  String get pulse_yourAnswers => 'Your answers';
+  String get pulse_yourAnswers => 'Suas respostas';
 
   @override
-  String get pulse_yourWeekSafetyAnswer => 'Emotional safety answer';
+  String get pulse_yourWeekSafetyAnswer => 'Resposta sobre segurança emocional';
 
   @override
-  String get pulse_yourWeekNotThisWeek => 'Not this week';
+  String get pulse_yourWeekNotThisWeek => 'Não nesta semana';
 
   @override
-  String get reflectionJournal_prompt1 => 'What\'s one thing that surprised you today?';
+  String get reflectionJournal_prompt1 => 'O que te surpreendeu hoje?';
 
   @override
-  String get reflectionJournal_prompt2 => 'What moment today do you want to remember?';
+  String get reflectionJournal_prompt2 => 'Que momento de hoje você quer guardar na memória?';
 
   @override
-  String get reflectionJournal_prompt3 => 'What\'s taking up the most space in your mind right now?';
+  String get reflectionJournal_prompt3 => 'O que está ocupando mais espaço na sua mente agora?';
 
   @override
-  String get reflectionJournal_prompt4 => 'What did you notice about how you reacted to something today?';
+  String get reflectionJournal_prompt4 => 'O que você percebeu sobre como reagiu a alguma coisa hoje?';
 
   @override
-  String get reflectionJournal_prompt5 => 'What\'s something you didn\'t say out loud today, but wish you had?';
+  String get reflectionJournal_prompt5 => 'O que você não disse em voz alta hoje, mas gostaria de ter dito?';
 
   @override
-  String get reflectionJournal_prompt6 => 'What made today feel different from yesterday?';
+  String get reflectionJournal_prompt6 => 'O que fez o dia de hoje ser diferente do de ontem?';
 
   @override
-  String get reflectionJournal_prompt7 => 'What\'s a conversation that\'s still sitting with you?';
+  String get reflectionJournal_prompt7 => 'Que conversa ainda está ecoando em você?';
 
   @override
-  String get reflectionJournal_prompt8 => 'What\'s something small that went well today?';
+  String get reflectionJournal_prompt8 => 'O que de pequeno deu certo hoje?';
 
   @override
-  String get reflectionJournal_prompt9 => 'What are you carrying into tomorrow?';
+  String get reflectionJournal_prompt9 => 'O que você está levando para amanhã?';
 
   @override
-  String get reflectionJournal_prompt10 => 'What did you learn about yourself this week?';
+  String get reflectionJournal_prompt10 => 'O que você aprendeu sobre você nesta semana?';
 
   @override
-  String get reflectionJournal_prompt11 => 'What\'s something you noticed but didn\'t act on?';
+  String get reflectionJournal_prompt11 => 'O que você percebeu, mas não colocou em prática?';
 
   @override
-  String get reflectionJournal_prompt12 => 'What\'s a feeling you had today that you haven\'t named yet?';
+  String get reflectionJournal_prompt12 => 'Que sentimento você teve hoje e ainda não nomeou?';
 
   @override
-  String get reflectionJournal_prompt13 => 'What\'s something you\'re avoiding thinking about?';
+  String get reflectionJournal_prompt13 => 'Sobre o que você está evitando pensar?';
 
   @override
-  String get reflectionJournal_prompt14 => 'What\'s one thing you\'d tell yourself from this morning?';
+  String get reflectionJournal_prompt14 => 'O que você diria a você, desde esta manhã?';
 
   @override
-  String get reflectionJournal_prompt15 => 'What\'s changed in how you see things lately?';
+  String get reflectionJournal_prompt15 => 'O que mudou no jeito como você vê as coisas ultimamente?';
 
   @override
-  String get reflectionJournal_prompt16 => 'What\'s something you did today that felt like you?';
+  String get reflectionJournal_prompt16 => 'O que você fez hoje que parecia muito com você?';
 
   @override
-  String get reflectionJournal_prompt17 => 'What\'s a moment today when you felt most like yourself?';
+  String get reflectionJournal_prompt17 => 'Em que momento de hoje você se sentiu mais você?';
 
   @override
-  String get reflectionJournal_prompt18 => 'What\'s something you\'re still figuring out?';
+  String get reflectionJournal_prompt18 => 'O que você ainda está descobrindo?';
 
   @override
-  String get reflectionJournal_prompt19 => 'What\'s a pattern you\'ve noticed in yourself this month?';
+  String get reflectionJournal_prompt19 => 'Que padrão você notou em você neste mês?';
 
   @override
-  String get reflectionJournal_prompt20 => 'What\'s something you wish someone had asked you today?';
+  String get reflectionJournal_prompt20 => 'O que você gostaria que alguém tivesse te perguntado hoje?';
 
   @override
-  String get reflectionJournal_prompt21 => 'What\'s a decision you made today, and how did it feel?';
+  String get reflectionJournal_prompt21 => 'Que decisão você tomou hoje, e como foi isso?';
 
   @override
-  String get reflectionJournal_prompt22 => 'What\'s something you\'re proud of that no one else noticed?';
+  String get reflectionJournal_prompt22 => 'De que você se orgulha e mais ninguém percebeu?';
 
   @override
-  String get reflectionJournal_prompt23 => 'What\'s weighing on you that you haven\'t written down yet?';
+  String get reflectionJournal_prompt23 => 'O que está pesando em você e ainda não foi escrito?';
 
   @override
-  String get reflectionJournal_prompt24 => 'What\'s a memory that came up unexpectedly today?';
+  String get reflectionJournal_prompt24 => 'Que lembrança surgiu inesperadamente hoje?';
 
   @override
-  String get reflectionJournal_prompt25 => 'What\'s something you needed today that you didn\'t get?';
+  String get reflectionJournal_prompt25 => 'O que você precisava hoje e não recebeu?';
 
   @override
-  String get reflectionJournal_prompt26 => 'What\'s a boundary you held, or wish you had?';
+  String get reflectionJournal_prompt26 => 'Que limite você manteve, ou gostaria de ter mantido?';
 
   @override
-  String get reflectionJournal_prompt27 => 'What\'s something you\'re curious about in yourself right now?';
+  String get reflectionJournal_prompt27 => 'O que desperta a sua curiosidade em você agora?';
 
   @override
-  String get reflectionJournal_prompt28 => 'What\'s a moment today you\'d like to understand better?';
+  String get reflectionJournal_prompt28 => 'Que momento de hoje você gostaria de entender melhor?';
 
   @override
-  String get reflectionJournal_prompt29 => 'What\'s something that felt harder than it should have today?';
+  String get reflectionJournal_prompt29 => 'O que pareceu mais difícil do que deveria hoje?';
 
   @override
-  String get reflectionJournal_prompt30 => 'What\'s a small thing that brought you comfort today?';
+  String get reflectionJournal_prompt30 => 'Que coisa pequena te trouxe conforto hoje?';
 
   @override
-  String get reflectionJournal_prompt31 => 'What\'s something you\'re ready to let go of?';
+  String get reflectionJournal_prompt31 => 'Do que você quer se desapegar?';
 
   @override
-  String get reflectionJournal_prompt32 => 'What\'s a question you keep circling back to?';
+  String get reflectionJournal_prompt32 => 'Que pergunta fica voltando à sua cabeça?';
 
   @override
-  String get reflectionJournal_purposePromptUnderstand1 => 'What\'s a moment today when you felt most like yourself?';
+  String get reflectionJournal_purposePromptUnderstand1 => 'Em que momento de hoje você se sentiu mais você?';
 
   @override
-  String get reflectionJournal_purposePromptUnderstand2 => 'What\'s something you care about that shaped your day?';
+  String get reflectionJournal_purposePromptUnderstand2 => 'O que é importante para você e moldou o seu dia?';
 
   @override
-  String get reflectionJournal_purposePromptUnderstand3 => 'What would you like to understand better about yourself right now?';
+  String get reflectionJournal_purposePromptUnderstand3 => 'O que você gostaria de entender melhor sobre você agora?';
 
   @override
-  String get reflectionJournal_purposePromptWorkThrough1 => 'What\'s on your mind that you\'d like to work through?';
+  String get reflectionJournal_purposePromptWorkThrough1 => 'O que está na sua cabeça e você gostaria de elaborar?';
 
   @override
-  String get reflectionJournal_purposePromptWorkThrough2 => 'What happened, in your own words, and how did it feel?';
+  String get reflectionJournal_purposePromptWorkThrough2 => 'O que aconteceu, nas suas palavras, e como foi para você?';
 
   @override
-  String get reflectionJournal_purposePromptWorkThrough3 => 'What\'s the hardest part of what you\'re carrying right now?';
+  String get reflectionJournal_purposePromptWorkThrough3 => 'Qual é a parte mais difícil do que você está carregando agora?';
 
   @override
-  String get reflectionJournal_purposePromptPatterns1 => 'When did a familiar feeling show up today, and what set it off?';
+  String get reflectionJournal_purposePromptPatterns1 => 'Quando um sentimento familiar apareceu hoje, e o que o provocou?';
 
   @override
-  String get reflectionJournal_purposePromptPatterns2 => 'What keeps coming up for you lately?';
+  String get reflectionJournal_purposePromptPatterns2 => 'O que anda voltando para você ultimamente?';
 
   @override
-  String get reflectionJournal_purposePromptPatterns3 => 'What tends to lift your mood, and what tends to drain it?';
+  String get reflectionJournal_purposePromptPatterns3 => 'O que costuma melhorar o seu humor, e o que costuma esgotá-lo?';
 
   @override
-  String get reflectionJournal_signOutTitle => 'Journal writing not saved';
+  String get reflectionJournal_signOutTitle => 'Texto do diário não salvo';
 
   @override
-  String get reflectionJournal_signOutBody => 'Some journal writing isn\'t saved yet. If you sign out now it will be deleted from this phone.';
+  String get reflectionJournal_signOutBody => 'Alguns textos do diário ainda não foram salvos. Se você sair agora, eles serão apagados deste celular.';
 
   @override
-  String get reflectionJournal_signOutConfirm => 'Sign out anyway';
+  String get reflectionJournal_signOutConfirm => 'Sair mesmo assim';
 
   @override
-  String get reflectionJournal_signOutCancel => 'Keep me signed in';
+  String get reflectionJournal_signOutCancel => 'Manter minha sessão';
 
   @override
-  String get reflectionJournal_startFirstReflection => 'Start your first reflection';
+  String get reflectionJournal_startFirstReflection => 'Comece sua primeira reflexão';
 
   @override
-  String get reflectionJournal_newEntry => 'New entry';
+  String get reflectionJournal_newEntry => 'Nova entrada';
 
   @override
   String reflectionJournal_listJoin(String start, String last) {
-    return '$start and $last';
+    return '$start e $last';
   }
 
   @override
-  String get reflectionJournal_blockText => 'Text';
+  String get reflectionJournal_blockText => 'Texto';
 
   @override
-  String get reflectionJournal_blockPhoto => 'Photo';
+  String get reflectionJournal_blockPhoto => 'Foto';
 
   @override
-  String get reflectionJournal_needsConnectionKept => 'That needs a connection. Your writing is kept.';
+  String get reflectionJournal_needsConnectionKept => 'Isso precisa de conexão. O que você escreveu foi mantido.';
 
   @override
-  String get reflectionJournal_conflictGone => 'This part was removed on another device';
+  String get reflectionJournal_conflictGone => 'Esta parte foi removida em outro dispositivo';
 
   @override
-  String get reflectionJournal_conflictKept => 'This part couldn\'t be saved';
+  String get reflectionJournal_conflictKept => 'Não foi possível salvar esta parte';
 
   @override
-  String get reflectionJournal_conflictChanged => 'You changed this on another device';
+  String get reflectionJournal_conflictChanged => 'Você alterou isto em outro dispositivo';
 
   @override
-  String get reflectionJournal_textCopied => 'Your text is copied.';
+  String get reflectionJournal_textCopied => 'Seu texto foi copiado.';
 
   @override
   String reflectionJournal_entryFull(int parts, int photos) {
-    return 'This entry is full ($parts parts, $photos photos).';
+    return 'Esta entrada está cheia ($parts partes, $photos fotos).';
   }
 
   @override
-  String get reflectionJournal_actionFailed => 'Couldn\'t do that. Please try again.';
+  String get reflectionJournal_actionFailed => 'Não foi possível fazer isso. Tente de novo.';
 
   @override
-  String get reflectionJournal_photosNeedConnection => 'Photos need a connection.';
+  String get reflectionJournal_photosNeedConnection => 'Fotos precisam de conexão.';
 
   @override
-  String get reflectionJournal_photoRejected => 'That photo couldn\'t be used.';
+  String get reflectionJournal_photoRejected => 'Não foi possível usar essa foto.';
 
   @override
-  String get reflectionJournal_photoAddFailed => 'Couldn\'t add this photo — try again.';
+  String get reflectionJournal_photoAddFailed => 'Não foi possível adicionar esta foto — tente de novo.';
 
   @override
-  String get reflectionJournal_retry => 'Retry';
+  String get reflectionJournal_retry => 'Tentar de novo';
 
   @override
-  String get reflectionJournal_deleteEntryTitle => 'Delete this entry?';
+  String get reflectionJournal_deleteEntryTitle => 'Excluir esta entrada?';
 
   @override
-  String get reflectionJournal_deleteEntryBody => 'This can\'t be undone. The entry, its photos and its reflection will be permanently removed.';
+  String get reflectionJournal_deleteEntryBody => 'Isso não pode ser desfeito. A entrada, as fotos e a reflexão dela serão removidas definitivamente.';
 
   @override
-  String get reflectionJournal_delete => 'Delete';
+  String get reflectionJournal_delete => 'Excluir';
 
   @override
-  String get reflectionJournal_deleteEntryFailed => 'Couldn\'t delete it. Please try again.';
+  String get reflectionJournal_deleteEntryFailed => 'Não foi possível excluir. Tente de novo.';
 
   @override
-  String get reflectionJournal_entryOptions => 'Entry options';
+  String get reflectionJournal_entryOptions => 'Opções da entrada';
 
   @override
-  String get reflectionJournal_pin => 'Pin';
+  String get reflectionJournal_pin => 'Fixar';
 
   @override
-  String get reflectionJournal_unpin => 'Unpin';
+  String get reflectionJournal_unpin => 'Desafixar';
 
   @override
-  String get reflectionJournal_loadingEntry => 'Loading entry';
+  String get reflectionJournal_loadingEntry => 'Carregando entrada';
 
   @override
-  String get reflectionJournal_entryOpenFailed => 'Couldn\'t open this entry';
+  String get reflectionJournal_entryOpenFailed => 'Não foi possível abrir esta entrada';
 
   @override
-  String get reflectionJournal_tryAgain => 'Try again';
+  String get reflectionJournal_tryAgain => 'Tentar de novo';
 
   @override
-  String get reflectionJournal_reflectionsSolo => 'Reflections are part of Solo.';
+  String get reflectionJournal_reflectionsSolo => 'As reflexões fazem parte do Solo.';
 
   @override
   String reflectionJournal_blockOptions(String kind) {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'photo': 'Options for photo',
-        'other': 'Options for text',
+        'photo': 'Opções da foto',
+        'other': 'Opções do texto',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get reflectionJournal_moveUp => 'Move up';
+  String get reflectionJournal_moveUp => 'Mover para cima';
 
   @override
-  String get reflectionJournal_moveDown => 'Move down';
+  String get reflectionJournal_moveDown => 'Mover para baixo';
 
   @override
-  String get reflectionJournal_remove => 'Remove';
+  String get reflectionJournal_remove => 'Remover';
 
   @override
-  String get reflectionJournal_placeholder => 'Write what’s on your mind…';
+  String get reflectionJournal_placeholder => 'Escreva o que está na sua cabeça…';
 
   @override
-  String get reflectionJournal_renameFailed => 'Couldn\'t rename it. Please try again.';
+  String get reflectionJournal_renameFailed => 'Não foi possível renomear. Tente de novo.';
 
   @override
-  String get reflectionJournal_dismissPrompt => 'Dismiss prompt';
+  String get reflectionJournal_dismissPrompt => 'Dispensar sugestão';
 
   @override
-  String get reflectionJournal_aReflection => 'A reflection';
+  String get reflectionJournal_aReflection => 'Uma reflexão';
 
   @override
-  String get reflectionJournal_tabEntries => 'Entries';
+  String get reflectionJournal_tabEntries => 'Entradas';
 
   @override
-  String get reflectionJournal_tabPatterns => 'Patterns';
+  String get reflectionJournal_tabPatterns => 'Padrões';
 
   @override
-  String get reflectionJournal_title => 'Personal reflection journal';
+  String get reflectionJournal_title => 'Diário de reflexão pessoal';
 
   @override
-  String get reflectionJournal_searchTooltip => 'Search entries';
+  String get reflectionJournal_searchTooltip => 'Buscar entradas';
 
   @override
-  String get reflectionJournal_helpTooltip => 'Journal help';
+  String get reflectionJournal_helpTooltip => 'Ajuda do diário';
 
   @override
-  String get reflectionJournal_startEntryFailed => 'Couldn\'t start a new entry. Please try again.';
+  String get reflectionJournal_startEntryFailed => 'Não foi possível começar uma nova entrada. Tente de novo.';
 
   @override
-  String get reflectionJournal_loadingEntries => 'Loading entries';
+  String get reflectionJournal_loadingEntries => 'Carregando entradas';
 
   @override
-  String get reflectionJournal_somethingWrong => 'Something went wrong';
+  String get reflectionJournal_somethingWrong => 'Algo deu errado';
 
   @override
-  String get reflectionJournal_entriesLoadFailed => 'We couldn\'t load your entries right now.';
+  String get reflectionJournal_entriesLoadFailed => 'Não foi possível carregar suas entradas agora.';
 
   @override
-  String get reflectionJournal_emptyTitle => 'Your journal is empty';
+  String get reflectionJournal_emptyTitle => 'Seu diário está vazio';
 
   @override
-  String get reflectionJournal_emptyBody => 'Write your first entry whenever you\'re ready.';
+  String get reflectionJournal_emptyBody => 'Escreva sua primeira entrada quando quiser.';
 
   @override
-  String get reflectionJournal_writeEntry => 'Write an entry';
+  String get reflectionJournal_writeEntry => 'Escrever uma entrada';
 
   @override
-  String get reflectionJournal_offlineNote => 'You\'re offline. Entries written on this phone are shown.';
+  String get reflectionJournal_offlineNote => 'Você está offline. As entradas escritas neste celular estão sendo mostradas.';
 
   @override
-  String get reflectionJournal_pinned => 'Pinned';
+  String get reflectionJournal_pinned => 'Fixadas';
 
   @override
-  String get reflectionJournal_loadingPatterns => 'Loading patterns';
+  String get reflectionJournal_loadingPatterns => 'Carregando padrões';
 
   @override
-  String get reflectionJournal_patternsLoadFailed => 'We couldn\'t load your patterns right now. Please try again in a moment.';
+  String get reflectionJournal_patternsLoadFailed => 'Não foi possível carregar seus padrões agora. Tente de novo em instantes.';
 
   @override
-  String get reflectionJournal_patternsNotEnoughTitle => 'Not enough entries yet';
+  String get reflectionJournal_patternsNotEnoughTitle => 'Ainda não há entradas suficientes';
 
   @override
-  String get reflectionJournal_patternsNotEnoughBody => 'Once you\'ve written a few entries, patterns across them will show up here.';
+  String get reflectionJournal_patternsNotEnoughBody => 'Depois que você escrever algumas entradas, os padrões entre elas aparecerão aqui.';
 
   @override
-  String get reflectionJournal_patternsSolo => 'Patterns are part of Solo.';
+  String get reflectionJournal_patternsSolo => 'Os padrões fazem parte do Solo.';
 
   @override
-  String get reflectionJournal_patternsPausedTitle => 'Patterns are paused for now';
+  String get reflectionJournal_patternsPausedTitle => 'Os padrões estão em pausa por ora';
 
   @override
-  String get reflectionJournal_patternsPausedBody => 'Your entries are saved and stay private to you.';
+  String get reflectionJournal_patternsPausedBody => 'Suas entradas estão salvas e continuam privadas, só suas.';
 
   @override
-  String get reflectionJournal_deleteRowFailed => 'Couldn\'t delete that. Please try again.';
+  String get reflectionJournal_deleteRowFailed => 'Não foi possível excluir. Tente de novo.';
 
   @override
-  String get reflectionJournal_entryDeleted => 'Entry deleted';
+  String get reflectionJournal_entryDeleted => 'Entrada excluída';
 
   @override
-  String get reflectionJournal_undo => 'Undo';
+  String get reflectionJournal_undo => 'Desfazer';
 
   @override
-  String get reflectionJournal_restoreFailed => 'Couldn\'t bring it back.';
+  String get reflectionJournal_restoreFailed => 'Não foi possível restaurar.';
 
   @override
-  String get reflectionJournal_notSavedYet => 'Not saved yet';
+  String get reflectionJournal_notSavedYet => 'Ainda não salvo';
 
   @override
-  String get reflectionJournal_hasPhoto => 'Has a photo';
+  String get reflectionJournal_hasPhoto => 'Tem uma foto';
 
   @override
-  String get reflectionJournal_photoNotAdded => 'Photo not added yet';
+  String get reflectionJournal_photoNotAdded => 'Foto ainda não adicionada';
 
   @override
-  String get reflectionJournal_discard => 'Discard';
+  String get reflectionJournal_discard => 'Descartar';
 
   @override
-  String get reflectionJournal_privacyTitle => 'Your private space';
+  String get reflectionJournal_privacyTitle => 'Seu espaço privado';
 
   @override
-  String get reflectionJournal_gotIt => 'Got it';
+  String get reflectionJournal_gotIt => 'Entendi';
 
   @override
-  String get reflectionJournal_privacyDiary => 'Write here like a diary.';
+  String get reflectionJournal_privacyDiary => 'Escreva aqui como em um diário.';
 
   @override
   String reflectionJournal_privacyOnlyYouPartner(String who, String name) {
     String _temp0 = intl.Intl.selectLogic(
       who,
       {
-        'named': 'Only you can read your entries. $name can\'t see them.',
-        'other': 'Only you can read your entries. Your partner can\'t see them.',
+        'named': 'Só você pode ler suas entradas. $name não consegue vê-las.',
+        'other': 'Só você pode ler suas entradas. Seu parceiro não consegue vê-las.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get reflectionJournal_privacyOnlyYou => 'Only you can read your entries.';
+  String get reflectionJournal_privacyOnlyYou => 'Só você pode ler suas entradas.';
 
   @override
-  String get reflectionJournal_privacyAi => 'AI reads them only to show you your own patterns.';
+  String get reflectionJournal_privacyAi => 'A IA os lê apenas para mostrar a você os seus próprios padrões.';
 
   @override
-  String get reflectionJournal_privacyNothingShared => 'Nothing here is ever shared with anyone.';
+  String get reflectionJournal_privacyNothingShared => 'Nada daqui é compartilhado com ninguém.';
 
   @override
-  String get reflectionJournal_saved => 'Saved';
+  String get reflectionJournal_saved => 'Salvo';
 
   @override
-  String get reflectionJournal_searchHint => 'Search your entries';
+  String get reflectionJournal_searchHint => 'Buscar nas suas entradas';
 
   @override
-  String get reflectionJournal_searchPromptTitle => 'Search your journal';
+  String get reflectionJournal_searchPromptTitle => 'Busque no seu diário';
 
   @override
-  String get reflectionJournal_searchPromptBody => 'Find words in your titles and writing. Only you can search your entries, and it needs a connection.';
+  String get reflectionJournal_searchPromptBody => 'Encontre palavras nos seus títulos e textos. Só você pode buscar nas suas entradas, e é preciso estar conectado.';
 
   @override
-  String get reflectionJournal_searchFailed => 'Your entries are still here when you clear the search.';
+  String get reflectionJournal_searchFailed => 'Suas entradas continuam aqui quando você limpar a busca.';
 
   @override
-  String get reflectionJournal_searchPending => 'Entries not saved yet aren\'t searched until they are.';
+  String get reflectionJournal_searchPending => 'As entradas ainda não salvas não entram na busca até serem salvas.';
 
   @override
-  String get quiz_attachmentQ1 => 'I worry about whether my partner really cares about me.';
+  String get quiz_attachmentQ1 => 'Eu me preocupo se meu parceiro realmente se importa comigo.';
 
   @override
-  String get quiz_attachmentQ2 => 'I prefer not to rely on my partner too much.';
+  String get quiz_attachmentQ2 => 'Prefiro não depender muito do meu parceiro.';
 
   @override
-  String get quiz_attachmentQ3 => 'I often wonder if my partner truly wants to be with me.';
+  String get quiz_attachmentQ3 => 'Muitas vezes me pergunto se meu parceiro realmente quer ficar comigo.';
 
   @override
-  String get quiz_attachmentQ4 => 'I find it hard to let myself depend on someone I am with.';
+  String get quiz_attachmentQ4 => 'Tenho dificuldade de me permitir depender de quem está comigo.';
 
   @override
-  String get quiz_attachmentQ5 => 'I feel comfortable sharing my feelings with my partner.';
+  String get quiz_attachmentQ5 => 'Sinto-me à vontade para compartilhar meus sentimentos com meu parceiro.';
 
   @override
-  String get quiz_attachmentQ6 => 'I get uncomfortable when a partner wants to be very close.';
+  String get quiz_attachmentQ6 => 'Fico desconfortável quando um parceiro quer ficar muito perto.';
 
   @override
-  String get quiz_attachmentQ7 => 'I need a lot of reassurance that my partner loves me.';
+  String get quiz_attachmentQ7 => 'Preciso de muita garantia de que meu parceiro me ama.';
 
   @override
-  String get quiz_attachmentQ8 => 'I find it easy to be emotionally open with my partner.';
+  String get quiz_attachmentQ8 => 'É fácil para mim ser emocionalmente aberto com meu parceiro.';
 
   @override
-  String get quiz_attachmentQ9 => 'I worry a lot that my partner will not want to stay with me.';
+  String get quiz_attachmentQ9 => 'Me preocupo muito com a possibilidade de meu parceiro não querer ficar comigo.';
 
   @override
-  String get quiz_attachmentQ10 => 'I keep my guard up even in relationships I really care about.';
+  String get quiz_attachmentQ10 => 'Mantenho a guarda alta mesmo em relacionamentos que realmente me importam.';
 
   @override
-  String get quiz_attachmentQ11 => 'When my partner is away I find myself worrying about them.';
+  String get quiz_attachmentQ11 => 'Quando meu parceiro está longe, me pego preocupado com ele.';
 
   @override
-  String get quiz_attachmentQ12 => 'I feel suffocated when someone gets too close too fast.';
+  String get quiz_attachmentQ12 => 'Sinto-me sufocado quando alguém se aproxima demais, rápido demais.';
 
   @override
-  String get quiz_attachmentQ13 => 'I feel secure knowing my partner is there for me.';
+  String get quiz_attachmentQ13 => 'Sinto-me seguro sabendo que meu parceiro está ali por mim.';
 
   @override
-  String get quiz_attachmentQ14 => 'I find it difficult to trust a partner completely.';
+  String get quiz_attachmentQ14 => 'Tenho dificuldade de confiar totalmente em um parceiro.';
 
   @override
-  String get quiz_attachmentQ15 => 'Small things my partner does can make me feel unloved.';
+  String get quiz_attachmentQ15 => 'Pequenas coisas que meu parceiro faz podem me fazer sentir não amado.';
 
   @override
-  String get quiz_attachmentQ16 => 'Being emotionally intimate with someone feels natural to me.';
+  String get quiz_attachmentQ16 => 'A intimidade emocional com alguém me parece natural.';
 
   @override
-  String get quiz_attachmentQ17 => 'I often feel like my partner does not want to be as close as I do.';
+  String get quiz_attachmentQ17 => 'Muitas vezes sinto que meu parceiro não quer ficar tão perto quanto eu quero.';
 
   @override
-  String get quiz_attachmentQ18 => 'I tend to keep my romantic partner at a certain distance.';
+  String get quiz_attachmentQ18 => 'Costumo manter meu parceiro romântico a uma certa distância.';
 
   @override
-  String get quiz_attachmentQ19 => 'I do not often worry about being abandoned by the person I am with.';
+  String get quiz_attachmentQ19 => 'Não costumo me preocupar em ser abandonado pela pessoa com quem estou.';
 
   @override
-  String get quiz_attachmentQ20 => 'Opening up fully to a partner makes me feel exposed.';
+  String get quiz_attachmentQ20 => 'Abrir-me por completo para um parceiro me faz sentir exposto.';
 
   @override
-  String get quiz_attachmentQ21 => 'I sometimes feel my partner does not value me as much as I value them.';
+  String get quiz_attachmentQ21 => 'Às vezes sinto que meu parceiro não me valoriza tanto quanto eu o valorizo.';
 
   @override
-  String get quiz_attachmentQ22 => 'I am comfortable with my partner knowing most things about me.';
+  String get quiz_attachmentQ22 => 'Fico à vontade com meu parceiro sabendo a maior parte das coisas sobre mim.';
 
   @override
-  String get quiz_attachmentQ23 => 'I get anxious when my partner does not respond quickly.';
+  String get quiz_attachmentQ23 => 'Fico ansioso quando meu parceiro não responde rápido.';
 
   @override
-  String get quiz_attachmentQ24 => 'I value my independence more than closeness in a relationship.';
+  String get quiz_attachmentQ24 => 'Valorizo minha independência mais do que a proximidade em um relacionamento.';
 
   @override
-  String get quiz_attachmentQ25 => 'I feel relaxed and confident in my relationship most of the time.';
+  String get quiz_attachmentQ25 => 'Na maior parte do tempo me sinto relaxado e confiante no meu relacionamento.';
 
   @override
-  String get quiz_communicationQ1 => 'I express my needs clearly and directly.';
+  String get quiz_communicationQ1 => 'Expresso minhas necessidades de forma clara e direta.';
 
   @override
-  String get quiz_communicationQ2 => 'I hold back my true feelings to avoid disagreement.';
+  String get quiz_communicationQ2 => 'Guardo meus sentimentos verdadeiros para evitar desentendimentos.';
 
   @override
-  String get quiz_communicationQ3 => 'When I strongly disagree, I interrupt before the other person has finished.';
+  String get quiz_communicationQ3 => 'Quando discordo com força, interrompo antes de a outra pessoa terminar.';
 
   @override
-  String get quiz_communicationQ4 => 'When I am frustrated, I sometimes use sarcasm instead of saying what is wrong.';
+  String get quiz_communicationQ4 => 'Quando estou frustrado, às vezes uso sarcasmo em vez de dizer o que está errado.';
 
   @override
-  String get quiz_communicationQ5 => 'I feel able to set a boundary respectfully.';
+  String get quiz_communicationQ5 => 'Sinto que consigo estabelecer um limite com respeito.';
 
   @override
-  String get quiz_communicationQ6 => 'I find it hard to say no when I do not want to agree.';
+  String get quiz_communicationQ6 => 'Tenho dificuldade de dizer não quando não quero concordar.';
 
   @override
-  String get quiz_communicationQ7 => 'When something goes wrong, I quickly focus on what the other person did wrong.';
+  String get quiz_communicationQ7 => 'Quando algo dá errado, logo me concentro no que a outra pessoa fez de errado.';
 
   @override
-  String get quiz_communicationQ8 => 'I sometimes agree to something and show my resentment later.';
+  String get quiz_communicationQ8 => 'Às vezes concordo com algo e demonstro meu ressentimento depois.';
 
   @override
-  String get quiz_communicationQ9 => 'I make room for another person\'s view while explaining my own.';
+  String get quiz_communicationQ9 => 'Abro espaço para o ponto de vista do outro enquanto explico o meu.';
 
   @override
-  String get quiz_communicationQ10 => 'I avoid raising an issue even when it matters to me.';
+  String get quiz_communicationQ10 => 'Evito levantar um assunto mesmo quando ele importa para mim.';
 
   @override
-  String get quiz_communicationQ11 => 'When I am frustrated, my words can become harsh or dismissive.';
+  String get quiz_communicationQ11 => 'Quando estou frustrado, minhas palavras podem ficar ásperas ou desdenhosas.';
 
   @override
-  String get quiz_communicationQ12 => 'I sometimes show displeasure by becoming deliberately unresponsive instead of explaining it.';
+  String get quiz_communicationQ12 => 'Às vezes demonstro desagrado ficando propositalmente sem responder, em vez de explicar.';
 
   @override
-  String get quiz_communicationQ13 => 'I can disagree without attacking the other person\'s character.';
+  String get quiz_communicationQ13 => 'Consigo discordar sem atacar o caráter da outra pessoa.';
 
   @override
-  String get quiz_communicationQ14 => 'I set aside my own needs even when I would prefer to speak up.';
+  String get quiz_communicationQ14 => 'Deixo minhas próprias necessidades de lado mesmo quando preferiria me manifestar.';
 
   @override
-  String get quiz_communicationQ15 => 'I take over conversations when I feel strongly about something.';
+  String get quiz_communicationQ15 => 'Domino as conversas quando sinto algo com muita intensidade.';
 
   @override
-  String get quiz_communicationQ16 => 'When I feel hurt, I sometimes make an indirect critical remark.';
+  String get quiz_communicationQ16 => 'Quando me sinto magoado, às vezes faço uma crítica indireta.';
 
   @override
-  String get quiz_communicationQ17 => 'I can ask for what I need without demanding it.';
+  String get quiz_communicationQ17 => 'Consigo pedir o que preciso sem exigir.';
 
   @override
-  String get quiz_communicationQ18 => 'I struggle to speak up when other people may disagree.';
+  String get quiz_communicationQ18 => 'Tenho dificuldade de me manifestar quando outras pessoas podem discordar.';
 
   @override
-  String get quiz_communicationQ19 => 'During conflict, I make accusations about the other person\'s behavior.';
+  String get quiz_communicationQ19 => 'Durante um conflito, faço acusações sobre o comportamento da outra pessoa.';
 
   @override
-  String get quiz_communicationQ20 => 'I avoid addressing an issue directly but let my frustration show in other ways.';
+  String get quiz_communicationQ20 => 'Evito tratar de um assunto diretamente, mas deixo minha frustração aparecer de outras maneiras.';
 
   @override
-  String get quiz_conflictQ1 => 'During disagreement, I try to understand the concerns behind each person\'s position.';
+  String get quiz_conflictQ1 => 'Em um desacordo, tento entender as preocupações por trás da posição de cada pessoa.';
 
   @override
-  String get quiz_conflictQ2 => 'When an outcome matters strongly to me, I push firmly for my preferred position.';
+  String get quiz_conflictQ2 => 'Quando um resultado é muito importante para mim, defendo com firmeza a posição que prefiro.';
 
   @override
-  String get quiz_conflictQ3 => 'I sometimes step back from disagreement rather than address it immediately.';
+  String get quiz_conflictQ3 => 'Às vezes me afasto de um desacordo em vez de tratá-lo de imediato.';
 
   @override
-  String get quiz_conflictQ4 => 'I sometimes set aside what I want to preserve harmony.';
+  String get quiz_conflictQ4 => 'Às vezes deixo de lado o que quero para preservar a harmonia.';
 
   @override
-  String get quiz_conflictQ5 => 'I look for a middle ground that each person can accept.';
+  String get quiz_conflictQ5 => 'Procuro um meio-termo que cada pessoa possa aceitar.';
 
   @override
-  String get quiz_conflictQ6 => 'I invest time in finding an option that addresses everyone\'s important needs.';
+  String get quiz_conflictQ6 => 'Invisto tempo em encontrar uma opção que atenda às necessidades importantes de todos.';
 
   @override
-  String get quiz_conflictQ7 => 'In disagreement, I argue strongly for the outcome I believe is right.';
+  String get quiz_conflictQ7 => 'Em um desacordo, defendo com veemência o resultado que acredito ser o certo.';
 
   @override
-  String get quiz_conflictQ8 => 'I postpone difficult conversations when engaging feels unhelpful or overwhelming.';
+  String get quiz_conflictQ8 => 'Adio conversas difíceis quando me envolver parece inútil ou demais para mim.';
 
   @override
-  String get quiz_conflictQ9 => 'I may go along with another person\'s preference even when mine is different.';
+  String get quiz_conflictQ9 => 'Posso aceitar a preferência de outra pessoa mesmo quando a minha é diferente.';
 
   @override
-  String get quiz_conflictQ10 => 'I am willing to give up part of what I want to reach an agreement.';
+  String get quiz_conflictQ10 => 'Estou disposto a abrir mão de parte do que quero para chegar a um acordo.';
 
   @override
-  String get quiz_conflictQ11 => 'I invite open discussion so we can solve the problem together.';
+  String get quiz_conflictQ11 => 'Convido a uma conversa aberta para resolvermos o problema juntos.';
 
   @override
-  String get quiz_conflictQ12 => 'When there is limited time, I am comfortable pressing for a clear decision.';
+  String get quiz_conflictQ12 => 'Quando há pouco tempo, sinto-me à vontade para insistir em uma decisão clara.';
 
   @override
-  String get quiz_conflictQ13 => 'I withdraw from a disagreement when I do not feel ready to continue it.';
+  String get quiz_conflictQ13 => 'Eu me retiro de um desacordo quando não me sinto pronto para continuar.';
 
   @override
-  String get quiz_conflictQ14 => 'I may yield because the relationship feels more important than the issue.';
+  String get quiz_conflictQ14 => 'Posso ceder porque o relacionamento parece mais importante do que o assunto.';
 
   @override
-  String get quiz_conflictQ15 => 'I suggest that each person adjust their position to move forward.';
+  String get quiz_conflictQ15 => 'Sugiro que cada pessoa ajuste sua posição para seguir em frente.';
 
   @override
-  String get quiz_conflictQ16 => 'I work with the other person to create a solution neither of us had considered at first.';
+  String get quiz_conflictQ16 => 'Trabalho com a outra pessoa para criar uma solução que nenhum de nós havia considerado no início.';
 
   @override
-  String get quiz_conflictQ17 => 'I stand my ground when I believe an important principle is at stake.';
+  String get quiz_conflictQ17 => 'Mantenho minha posição quando acredito que um princípio importante está em jogo.';
 
   @override
-  String get quiz_conflictQ18 => 'I prefer to leave some disagreements alone rather than resolve every issue.';
+  String get quiz_conflictQ18 => 'Prefiro deixar alguns desacordos de lado a resolver todas as questões.';
 
   @override
-  String get quiz_attachmentName_secure => 'Secure';
+  String get quiz_attachmentName_secure => 'Seguro';
 
   @override
-  String get quiz_attachmentName_anxious => 'Anxious';
+  String get quiz_attachmentName_anxious => 'Ansioso';
 
   @override
-  String get quiz_attachmentName_avoidant => 'Avoidant';
+  String get quiz_attachmentName_avoidant => 'Evitativo';
 
   @override
-  String get quiz_attachmentName_fearful => 'Fearful-avoidant';
+  String get quiz_attachmentName_fearful => 'Temeroso-evitativo';
 
   @override
-  String get quiz_attachmentName_anxiousSecure => 'Anxious-secure';
+  String get quiz_attachmentName_anxiousSecure => 'Ansioso-seguro';
 
   @override
-  String get quiz_attachmentName_secureAvoidant => 'Secure-avoidant';
+  String get quiz_attachmentName_secureAvoidant => 'Seguro-evitativo';
 
   @override
-  String get quiz_attachmentName_anxiousAvoidant => 'Anxious-avoidant';
+  String get quiz_attachmentName_anxiousAvoidant => 'Ansioso-evitativo';
 
   @override
-  String get quiz_attachmentName_avoidantAnxious => 'Avoidant-anxious';
+  String get quiz_attachmentName_avoidantAnxious => 'Evitativo-ansioso';
 
   @override
-  String get quiz_attachmentName_fearfulSecure => 'Cautiously secure';
+  String get quiz_attachmentName_fearfulSecure => 'Seguro com cautela';
 
   @override
-  String get quiz_attachmentPoetic_secure => 'You approach relationships from a place of groundedness. You can be close without losing yourself, and give space without fear. You trust that people who care about you will stay — and that trust makes you easy to love.';
+  String get quiz_attachmentPoetic_secure => 'Você encara os relacionamentos a partir de um lugar firme. Consegue estar perto sem se perder e dar espaço sem medo. Você confia que quem se importa com você vai ficar — e essa confiança faz de você alguém fácil de amar.';
 
   @override
-  String get quiz_attachmentPoetic_anxious => 'You feel everything deeply in relationships — the warmth, the connection, and the uncertainty. Your sensitivity is real and it makes you attentive and caring. In moments of distance, your mind can race toward the worst. That is your nervous system, not the truth of the situation.';
+  String get quiz_attachmentPoetic_anxious => 'Você sente tudo com profundidade nos relacionamentos — o carinho, a conexão e a incerteza. Sua sensibilidade é real e faz de você alguém atento e cuidadoso. Nos momentos de distância, sua mente pode correr para o pior. Isso é o seu sistema nervoso, não a verdade da situação.';
 
   @override
-  String get quiz_attachmentPoetic_avoidant => 'You value your independence and you have learned to rely on yourself. Closeness can feel complicated — not because you do not care, but because you care in ways that are hard to show. Your self-sufficiency is a strength, and so is learning when to let someone in.';
+  String get quiz_attachmentPoetic_avoidant => 'Você valoriza sua independência e aprendeu a contar consigo. A proximidade pode parecer complicada — não porque você não se importe, mas porque você se importa de formas difíceis de mostrar. Sua autossuficiência é uma força, e aprender a hora de deixar alguém entrar também é.';
 
   @override
-  String get quiz_attachmentPoetic_fearful => 'You want closeness and find it frightening at the same time. This is one of the most human experiences there is — wanting connection while also protecting yourself from it. You are not broken. You are someone who has learned caution, and who can learn trust.';
+  String get quiz_attachmentPoetic_fearful => 'Você deseja proximidade e, ao mesmo tempo, a acha assustadora. Esta é uma das experiências mais humanas que existem — querer conexão e ao mesmo tempo se proteger dela. Não há nada de quebrado em você. Você aprendeu a ter cautela, e pode aprender a confiar.';
 
   @override
-  String get quiz_attachmentPoetic_anxiousSecure => 'You are mostly grounded in your relationships but you feel things more intensely than others in moments of uncertainty. Your warmth and attentiveness are genuine strengths. When stress rises, reassurance helps you return to your steady self.';
+  String get quiz_attachmentPoetic_anxiousSecure => 'Você se sente, na maior parte do tempo, firme nos seus relacionamentos, mas sente as coisas com mais intensidade do que os outros nos momentos de incerteza. Seu carinho e sua atenção são forças genuínas. Quando o estresse aumenta, a reafirmação ajuda você a voltar ao seu equilíbrio.';
 
   @override
-  String get quiz_attachmentPoetic_secureAvoidant => 'You are mostly comfortable in relationships but you guard your independence carefully. You can connect deeply when you choose to and you need space to feel like yourself. Your self-awareness about what you need is one of your greatest relational assets.';
+  String get quiz_attachmentPoetic_secureAvoidant => 'Você se sente, na maior parte do tempo, à vontade nos relacionamentos, mas protege com cuidado a sua independência. Você consegue se conectar profundamente quando escolhe e precisa de espaço para se sentir você. Sua consciência do que precisa é um dos seus maiores trunfos nos relacionamentos.';
 
   @override
-  String get quiz_attachmentPoetic_anxiousAvoidant => 'You experience both the pull toward connection and the discomfort of closeness. This creates a push-pull dynamic in your relationships that can be exhausting for you. Understanding this pattern is the first step toward something more settled.';
+  String get quiz_attachmentPoetic_anxiousAvoidant => 'Você vive tanto a atração pela conexão quanto o desconforto da proximidade. Isso cria uma dinâmica de vai e volta nos seus relacionamentos que pode ser exaustiva para você. Entender esse padrão é o primeiro passo para algo mais estável.';
 
   @override
-  String get quiz_attachmentPoetic_avoidantAnxious => 'You tend to keep distance in relationships but when something threatens the bond you do care about, anxiety surfaces quickly. Your independence is real and so is your capacity for connection — they just need the right conditions to coexist.';
+  String get quiz_attachmentPoetic_avoidantAnxious => 'Você tende a manter distância nos relacionamentos, mas, quando algo ameaça o vínculo com quem você realmente se importa, a ansiedade aparece rápido. Sua independência é real, e sua capacidade de conexão também — elas só precisam das condições certas para coexistir.';
 
   @override
-  String get quiz_attachmentPoetic_fearfulSecure => 'You sit in the middle of the attachment landscape — neither strongly secure nor strongly insecure. You can connect and you have some uncertainty about it. This balance means you are open to growth in either direction.';
+  String get quiz_attachmentPoetic_fearfulSecure => 'Você está no meio do panorama do apego — nem fortemente seguro, nem fortemente inseguro. Você consegue se conectar e tem alguma incerteza em relação a isso. Esse equilíbrio significa que você está aberto ao crescimento nas duas direções.';
 
   @override
-  String get quiz_attachmentPractice_secure1 => 'You can ask for what you need without excessive worry about the response';
+  String get quiz_attachmentPractice_secure1 => 'Você consegue pedir o que precisa sem preocupação excessiva com a resposta';
 
   @override
-  String get quiz_attachmentPractice_secure2 => 'You give your partner space without reading it as rejection';
+  String get quiz_attachmentPractice_secure2 => 'Você dá espaço ao seu parceiro sem ler isso como rejeição';
 
   @override
-  String get quiz_attachmentPractice_secure3 => 'You repair conflict relatively well because you trust the relationship can survive disagreement';
+  String get quiz_attachmentPractice_secure3 => 'Você repara os conflitos com relativa facilidade, porque confia que o relacionamento pode sobreviver a um desacordo';
 
   @override
-  String get quiz_attachmentPractice_anxious1 => 'You may check in more than you intend to when things feel uncertain';
+  String get quiz_attachmentPractice_anxious1 => 'Você pode fazer mais check-ins do que pretende quando as coisas parecem incertas';
 
   @override
-  String get quiz_attachmentPractice_anxious2 => 'Small signals from your partner can carry a lot of weight for you emotionally';
+  String get quiz_attachmentPractice_anxious2 => 'Pequenos sinais do seu parceiro podem ter muito peso emocional para você';
 
   @override
-  String get quiz_attachmentPractice_anxious3 => 'Explicit reassurance helps you — asking for it directly is more effective than hoping it appears';
+  String get quiz_attachmentPractice_anxious3 => 'A garantia explícita ajuda você — pedi-la diretamente é mais eficaz do que esperar que ela apareça';
 
   @override
-  String get quiz_attachmentPractice_avoidant1 => 'Deep conversations or emotional intensity can feel draining rather than connecting';
+  String get quiz_attachmentPractice_avoidant1 => 'Conversas profundas ou intensidade emocional podem parecer desgastantes em vez de aproximar';
 
   @override
-  String get quiz_attachmentPractice_avoidant2 => 'You may withdraw when a partner needs more closeness than feels comfortable';
+  String get quiz_attachmentPractice_avoidant2 => 'Você pode se afastar quando um parceiro precisa de mais proximidade do que é confortável para você';
 
   @override
-  String get quiz_attachmentPractice_avoidant3 => 'The best relationships for you have clear space and do not require constant emotional availability';
+  String get quiz_attachmentPractice_avoidant3 => 'Os melhores relacionamentos para você têm espaço claro e não exigem disponibilidade emocional constante';
 
   @override
-  String get quiz_attachmentPractice_fearful1 => 'You may find yourself wanting closeness and then pulling away when it arrives';
+  String get quiz_attachmentPractice_fearful1 => 'Você pode se pegar querendo proximidade e depois se afastando quando ela chega';
 
   @override
-  String get quiz_attachmentPractice_fearful2 => 'Trust builds very slowly for you and that is valid — it needs to be earned over time';
+  String get quiz_attachmentPractice_fearful2 => 'A confiança se constrói bem devagar para você, e isso é legítimo — ela precisa ser conquistada com o tempo';
 
   @override
-  String get quiz_attachmentPractice_fearful3 => 'Therapy or structured self-reflection tends to produce the most meaningful shifts for this style';
+  String get quiz_attachmentPractice_fearful3 => 'A terapia ou a autorreflexão estruturada costumam produzir as mudanças mais significativas para este estilo';
 
   @override
-  String get quiz_attachmentPractice_anxiousSecure1 => 'You are mostly settled but benefit from occasional check-ins where your partner explicitly affirms the connection';
+  String get quiz_attachmentPractice_anxiousSecure1 => 'Você está, na maior parte do tempo, estável, mas se beneficia de check-ins ocasionais em que seu parceiro afirme a conexão de forma explícita';
 
   @override
-  String get quiz_attachmentPractice_anxiousSecure2 => 'You notice distance more quickly than your partner probably realises';
+  String get quiz_attachmentPractice_anxiousSecure2 => 'Você percebe a distância mais rápido do que seu parceiro provavelmente imagina';
 
   @override
-  String get quiz_attachmentPractice_anxiousSecure3 => 'Your instinct to reach out in uncertainty is healthy — watch that it does not tip into over-reassurance-seeking';
+  String get quiz_attachmentPractice_anxiousSecure3 => 'Seu instinto de buscar contato na incerteza é saudável — fique atento para que ele não vire uma busca excessiva por reafirmação';
 
   @override
-  String get quiz_attachmentPractice_secureAvoidant1 => 'You thrive when relationships have clear boundaries around time and space';
+  String get quiz_attachmentPractice_secureAvoidant1 => 'Você vai bem quando os relacionamentos têm limites claros de tempo e espaço';
 
   @override
-  String get quiz_attachmentPractice_secureAvoidant2 => 'You express care more through actions than words — make sure your partner knows how to read that';
+  String get quiz_attachmentPractice_secureAvoidant2 => 'Você expressa carinho mais por ações do que por palavras — garanta que seu parceiro saiba como interpretar isso';
 
   @override
-  String get quiz_attachmentPractice_secureAvoidant3 => 'You are more emotionally available than you seem — letting people see that occasionally goes a long way';
+  String get quiz_attachmentPractice_secureAvoidant3 => 'Você está mais disponível emocionalmente do que parece — deixar as pessoas verem isso de vez em quando faz muita diferença';
 
   @override
-  String get quiz_attachmentPractice_anxiousAvoidant1 => 'You may find yourself frustrated by wanting more while also feeling overwhelmed when you get it';
+  String get quiz_attachmentPractice_anxiousAvoidant1 => 'Você pode se frustrar por querer mais e, ao mesmo tempo, se sentir sobrecarregado quando recebe';
 
   @override
-  String get quiz_attachmentPractice_anxiousAvoidant2 => 'Naming this dynamic out loud to a partner can reduce a lot of confusion between you';
+  String get quiz_attachmentPractice_anxiousAvoidant2 => 'Nomear essa dinâmica em voz alta para o parceiro pode reduzir muita confusão entre vocês';
 
   @override
-  String get quiz_attachmentPractice_anxiousAvoidant3 => 'Self-compassion is more useful here than self-analysis — this pattern usually has deep roots';
+  String get quiz_attachmentPractice_anxiousAvoidant3 => 'A autocompaixão é mais útil aqui do que a autoanálise — esse padrão costuma ter raízes profundas';
 
   @override
-  String get quiz_attachmentPractice_avoidantAnxious1 => 'You tend to be fine until something specific triggers concern — then anxiety comes quickly';
+  String get quiz_attachmentPractice_avoidantAnxious1 => 'Você costuma ficar bem até que algo específico desperte preocupação — então a ansiedade vem rápido';
 
   @override
-  String get quiz_attachmentPractice_avoidantAnxious2 => 'Understanding your specific triggers is more useful than addressing avoidance or anxiety in general';
+  String get quiz_attachmentPractice_avoidantAnxious2 => 'Entender seus gatilhos específicos é mais útil do que tratar a evitação ou a ansiedade em geral';
 
   @override
-  String get quiz_attachmentPractice_avoidantAnxious3 => 'Partners who respect your need for space while being consistent tend to work well for you';
+  String get quiz_attachmentPractice_avoidantAnxious3 => 'Parceiros que respeitam sua necessidade de espaço e ao mesmo tempo são consistentes costumam funcionar bem para você';
 
   @override
-  String get quiz_attachmentPractice_fearfulSecure1 => 'You have flexibility in how you relate — use it';
+  String get quiz_attachmentPractice_fearfulSecure1 => 'Você tem flexibilidade na forma de se relacionar — use-a';
 
   @override
-  String get quiz_attachmentPractice_fearfulSecure2 => 'You are not locked into one pattern which means you can move toward security with intentional practice';
+  String get quiz_attachmentPractice_fearfulSecure2 => 'Você não está preso a um único padrão, o que significa que pode caminhar rumo à segurança com prática intencional';
 
   @override
-  String get quiz_attachmentPractice_fearfulSecure3 => 'Notice what conditions bring out your more secure versus less secure side';
+  String get quiz_attachmentPractice_fearfulSecure3 => 'Perceba que condições fazem surgir o seu lado mais seguro e o menos seguro';
 
   @override
-  String get quiz_attachmentCaveat => 'Written for a general population; if you\'re autistic or ADHD some items may not fit.';
+  String get quiz_attachmentCaveat => 'Escrito para a população em geral; se você é autista ou tem TDAH, alguns itens podem não se aplicar.';
 
   @override
-  String get quiz_resumeTitle => 'Continue where you left off?';
+  String get quiz_resumeTitle => 'Continuar de onde parou?';
 
   @override
   String quiz_resumeAnswered(int answered, int total) {
-    return 'You completed $answered of $total questions.';
+    return 'Você respondeu $answered de $total perguntas.';
   }
 
   @override
   String quiz_resumeLastSaved(String when) {
-    return 'Last saved: $when';
+    return 'Último salvamento: $when';
   }
 
   @override
@@ -7921,8 +7921,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days ago',
-      one: '1 day ago',
+      other: 'há $count dias',
+      one: 'há 1 dia',
     );
     return '$_temp0';
   }
@@ -7932,8 +7932,8 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hours ago',
-      one: '1 hour ago',
+      other: 'há $count horas',
+      one: 'há 1 hora',
     );
     return '$_temp0';
   }
@@ -7943,152 +7943,152 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes ago',
-      one: '1 minute ago',
+      other: 'há $count minutos',
+      one: 'há 1 minuto',
     );
     return '$_temp0';
   }
 
   @override
-  String get quiz_savedJustNow => 'just now';
+  String get quiz_savedJustNow => 'agora há pouco';
 
   @override
-  String get quiz_resumeCommunication => 'You have a communication style quiz in progress.';
+  String get quiz_resumeCommunication => 'Você tem um quiz de estilo de comunicação em andamento.';
 
   @override
-  String get quiz_resumeConflict => 'You have a conflict style quiz in progress.';
+  String get quiz_resumeConflict => 'Você tem um quiz de estilo de conflito em andamento.';
 
   @override
-  String get quiz_startOver => 'Start over';
+  String get quiz_startOver => 'Recomeçar';
 
   @override
-  String get quiz_exitTitle => 'Exit quiz?';
+  String get quiz_exitTitle => 'Sair do quiz?';
 
   @override
-  String get quiz_exitBody => 'Your progress will be saved. You can continue later.';
+  String get quiz_exitBody => 'Seu progresso será salvo. Você pode continuar depois.';
 
   @override
-  String get quiz_exitConfirm => 'Exit';
+  String get quiz_exitConfirm => 'Sair';
 
   @override
-  String get quiz_answerAll => 'Please answer all questions before submitting.';
+  String get quiz_answerAll => 'Responda a todas as perguntas antes de enviar.';
 
   @override
-  String get quiz_invalidAnswer => 'Invalid answer detected. Please retry.';
+  String get quiz_invalidAnswer => 'Resposta inválida detectada. Tente de novo.';
 
   @override
-  String get quiz_attachmentStyleTitle => 'Attachment style';
+  String get quiz_attachmentStyleTitle => 'Estilo de apego';
 
   @override
-  String get quiz_communicationStyleTitle => 'Communication style';
+  String get quiz_communicationStyleTitle => 'Estilo de comunicação';
 
   @override
-  String get quiz_conflictStyleTitle => 'Conflict style';
+  String get quiz_conflictStyleTitle => 'Estilo de conflito';
 
   @override
-  String get quiz_loveLanguageTitle => 'What feels loving';
+  String get quiz_loveLanguageTitle => 'O que parece amor';
 
   @override
   String get quiz_titleDefault => 'Quiz';
 
   @override
   String quiz_questionCount(int count, int minutes) {
-    return '$count questions · about $minutes minutes';
+    return '$count perguntas · cerca de $minutes minutos';
   }
 
   @override
-  String get quiz_loveLanguageCount => 'Five ratings · under a minute';
+  String get quiz_loveLanguageCount => 'Cinco avaliações · menos de um minuto';
 
   @override
-  String get quiz_entryAttachment => 'This quiz helps you understand how you tend to show up in relationships — and why.';
+  String get quiz_entryAttachment => 'Este quiz ajuda você a entender como costuma se mostrar nos relacionamentos — e por quê.';
 
   @override
-  String get quiz_entryLoveLanguage => 'What feels loving to you right now. Based on a popular framework, not a science. Change it any time.';
+  String get quiz_entryLoveLanguage => 'O que parece amor para você agora. Baseado em um modelo popular, não em uma ciência. Você pode mudar quando quiser.';
 
   @override
-  String get quiz_entryCommunication => 'Understand your natural communication patterns under different conditions.';
+  String get quiz_entryCommunication => 'Entenda seus padrões naturais de comunicação em diferentes condições.';
 
   @override
-  String get quiz_entryConflict => 'This reflection can help you notice approaches you may use during disagreement. Your response can change with the situation, relationship, culture, and sense of safety.';
+  String get quiz_entryConflict => 'Esta reflexão pode ajudar você a perceber as abordagens que talvez use durante um desacordo. Sua resposta pode mudar conforme a situação, o relacionamento, a cultura e a sensação de segurança.';
 
   @override
-  String get quiz_entryNoRightAnswers => 'There are no right or wrong answers. Answer how you actually feel, not how you think you should feel.';
+  String get quiz_entryNoRightAnswers => 'Não existem respostas certas ou erradas. Responda como você realmente se sente, não como acha que deveria se sentir.';
 
   @override
-  String get quiz_entryPrivate => 'Your result is private. You choose whether to share it.';
+  String get quiz_entryPrivate => 'Seu resultado é privado. Você decide se quer compartilhá-lo.';
 
   @override
-  String get quiz_entryStart => 'Start quiz →';
+  String get quiz_entryStart => 'Começar quiz →';
 
   @override
-  String get quiz_saveFailedTitle => 'Could not save your result';
+  String get quiz_saveFailedTitle => 'Não foi possível salvar seu resultado';
 
   @override
-  String get quiz_saveFailedBody => 'Your answers are still saved on this device. You can try again now or go back and resume later.';
+  String get quiz_saveFailedBody => 'Suas respostas continuam salvas neste dispositivo. Você pode tentar de novo agora ou voltar e retomar depois.';
 
   @override
-  String get quiz_back => 'Back';
+  String get quiz_back => 'Voltar';
 
   @override
-  String get quiz_tryAgain => 'Try again';
+  String get quiz_tryAgain => 'Tentar de novo';
 
   @override
-  String get quiz_analysing => 'Analysing your answers...';
+  String get quiz_analysing => 'Analisando suas respostas...';
 
   @override
-  String get quiz_loadingAttachment => 'Understanding how you show up in relationships';
+  String get quiz_loadingAttachment => 'Entendendo como você se mostra nos relacionamentos';
 
   @override
-  String get quiz_loadingAttachmentSemantics => 'Saving your result';
+  String get quiz_loadingAttachmentSemantics => 'Salvando seu resultado';
 
   @override
-  String get quiz_loadingCommunication => 'Understanding how you communicate';
+  String get quiz_loadingCommunication => 'Entendendo como você se comunica';
 
   @override
-  String get quiz_loadingCommunicationSemantics => 'Saving your communication style result';
+  String get quiz_loadingCommunicationSemantics => 'Salvando seu resultado de estilo de comunicação';
 
   @override
-  String get quiz_loadingConflict => 'Understanding how you respond to conflict';
+  String get quiz_loadingConflict => 'Entendendo como você reage a conflitos';
 
   @override
-  String get quiz_loadingConflictSemantics => 'Saving your conflict style result';
+  String get quiz_loadingConflictSemantics => 'Salvando seu resultado de estilo de conflito';
 
   @override
-  String get quiz_comingSoon => 'Coming soon';
+  String get quiz_comingSoon => 'Em breve';
 
   @override
-  String get quiz_comingSoonBody => 'This reflection is being checked by a clinician before it opens.';
+  String get quiz_comingSoonBody => 'Esta reflexão está sendo revisada por um profissional clínico antes de ser aberta.';
 
   @override
   String quiz_screenCounter(int current, int total) {
-    return 'Screen $current of $total';
+    return 'Tela $current de $total';
   }
 
   @override
-  String get quiz_previous => '← Previous';
+  String get quiz_previous => '← Anterior';
 
   @override
-  String get quiz_submit => 'Submit';
+  String get quiz_submit => 'Enviar';
 
   @override
-  String get quiz_next => 'Next →';
+  String get quiz_next => 'Próxima →';
 
   @override
   String quiz_questionNumber(int number) {
-    return 'Q$number';
+    return 'P$number';
   }
 
   @override
-  String get quiz_stronglyDisagree => 'Strongly\ndisagree';
+  String get quiz_stronglyDisagree => 'Discordo\nplenamente';
 
   @override
-  String get quiz_stronglyAgree => 'Strongly\nagree';
+  String get quiz_stronglyAgree => 'Concordo\nplenamente';
 
   @override
-  String get quiz_scaleLow => 'No, not really';
+  String get quiz_scaleLow => 'Não, nem um pouco';
 
   @override
-  String get quiz_scaleHigh => 'Yes, definitely';
+  String get quiz_scaleHigh => 'Sim, com certeza';
 
   @override
   String quiz_scaleLegend(String low, int points, String high) {
@@ -8097,304 +8097,304 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String quiz_answerHint(String high, String low) {
-    return 'If that\'s a clear yes, pick \"$high\". If it\'s a clear no, pick \"$low\". Anywhere in between is fine too — go with whatever\'s closest.';
+    return 'Se for um sim claro, escolha \"$high\". Se for um não claro, escolha \"$low\". Qualquer ponto entre os dois também serve — fique com o que estiver mais perto.';
   }
 
   @override
-  String get quiz_readMore => 'Read more';
+  String get quiz_readMore => 'Ler mais';
 
   @override
-  String get quiz_commNameAssertive => 'Assertive';
+  String get quiz_commNameAssertive => 'Assertividade';
 
   @override
-  String get quiz_commNamePassive => 'Passive';
+  String get quiz_commNamePassive => 'Passividade';
 
   @override
-  String get quiz_commNameAggressive => 'Aggressive';
+  String get quiz_commNameAggressive => 'Agressividade';
 
   @override
-  String get quiz_commNamePassiveAggressive => 'Passive-Aggressive';
+  String get quiz_commNamePassiveAggressive => 'Passivo-agressividade';
 
   @override
   String quiz_commMixed(String primary, String secondary) {
-    return 'Mixed: $primary + $secondary';
+    return 'Misto: $primary + $secondary';
   }
 
   @override
   String quiz_commSummaryTie(String primary, String secondary) {
-    return 'Your answers show a mixed pattern, with $primary and $secondary tied.';
+    return 'Suas respostas mostram um padrão misto, com $primary e $secondary empatados.';
   }
 
   @override
   String quiz_commSummaryMixed(String primary, String secondary) {
-    return 'Your answers show a mixed pattern, with $primary and $secondary close together.';
+    return 'Suas respostas mostram um padrão misto, com $primary e $secondary em valores próximos.';
   }
 
   @override
   String quiz_commSummaryLean(String primary, String secondary) {
-    return 'Your answers lean most toward $primary, with $secondary also present.';
+    return 'Suas respostas se inclinam mais para $primary, com $secondary também presente.';
   }
 
   @override
-  String get quiz_commDescAssertive => 'Your answers suggest you often try to express needs directly while making room for the other person\'s perspective.';
+  String get quiz_commDescAssertive => 'Suas respostas sugerem que você costuma tentar expressar suas necessidades diretamente, abrindo espaço para a perspectiva da outra pessoa.';
 
   @override
-  String get quiz_commDescPassive => 'Your answers suggest you may sometimes hold back needs or disagreement, especially when speaking up feels difficult.';
+  String get quiz_commDescPassive => 'Suas respostas sugerem que você às vezes pode guardar suas necessidades ou sua discordância, principalmente quando se manifestar parece difícil.';
 
   @override
-  String get quiz_commDescAggressive => 'Your answers suggest that strong feelings may sometimes come through as interruption, accusation, or forceful language. This is a pattern to notice, not a judgment about you.';
+  String get quiz_commDescAggressive => 'Suas respostas sugerem que sentimentos fortes às vezes podem aparecer como interrupção, acusação ou linguagem agressiva. Este é um padrão para observar, não um julgamento sobre você.';
 
   @override
-  String get quiz_commDescPassiveAggressive => 'Your answers suggest that frustration may sometimes come out indirectly rather than being named openly. This is a pattern to notice, not a fixed label.';
+  String get quiz_commDescPassiveAggressive => 'Suas respostas sugerem que a frustração às vezes pode sair de forma indireta, em vez de ser nomeada abertamente. Este é um padrão para observar, não um rótulo fixo.';
 
   @override
-  String get quiz_conflictNameCollaborating => 'Collaborating';
+  String get quiz_conflictNameCollaborating => 'Colaboração';
 
   @override
-  String get quiz_conflictNameCompeting => 'Competing';
+  String get quiz_conflictNameCompeting => 'Competição';
 
   @override
-  String get quiz_conflictNameAvoiding => 'Avoiding';
+  String get quiz_conflictNameAvoiding => 'Esquiva';
 
   @override
-  String get quiz_conflictNameAccommodating => 'Accommodating';
+  String get quiz_conflictNameAccommodating => 'Acomodação';
 
   @override
-  String get quiz_conflictNameCompromising => 'Compromising';
+  String get quiz_conflictNameCompromising => 'Conciliação';
 
   @override
   String quiz_conflictTied(String primary, String secondary) {
-    return 'Tied: $primary + $secondary';
+    return 'Empate: $primary + $secondary';
   }
 
   @override
   String quiz_conflictMixed(String primary, String secondary) {
-    return 'Mixed: $primary + $secondary';
+    return 'Misto: $primary + $secondary';
   }
 
   @override
   String quiz_conflictSummaryTie(String primary, String secondary) {
-    return 'Your answers place $primary and $secondary tied at the top.';
+    return 'Suas respostas colocam $primary e $secondary empatados no topo.';
   }
 
   @override
   String quiz_conflictSummaryMixed(String primary, String secondary) {
-    return 'Your answers show a mixed pattern, with $primary and $secondary close together.';
+    return 'Suas respostas mostram um padrão misto, com $primary e $secondary em valores próximos.';
   }
 
   @override
   String quiz_conflictSummaryLean(String primary, String secondary) {
-    return 'Your answers lean most toward $primary, with $secondary also present.';
+    return 'Suas respostas se inclinam mais para $primary, com $secondary também presente.';
   }
 
   @override
-  String get quiz_conflictDescCollaborating => 'Your answers suggest you often try to understand the concerns involved and work toward a solution that addresses important needs on each side.';
+  String get quiz_conflictDescCollaborating => 'Suas respostas sugerem que você costuma tentar entender as preocupações envolvidas e buscar uma solução que atenda às necessidades importantes de cada lado.';
 
   @override
-  String get quiz_conflictDescCompeting => 'Your answers suggest you may press firmly for your preferred outcome, especially when the issue, timing, or principle feels important.';
+  String get quiz_conflictDescCompeting => 'Suas respostas sugerem que você pode defender com firmeza o resultado que prefere, principalmente quando o assunto, o momento ou o princípio parecem importantes.';
 
   @override
-  String get quiz_conflictDescAvoiding => 'Your answers suggest you may sometimes step back, postpone, or leave a disagreement alone. Context and safety can shape when this feels available or protective.';
+  String get quiz_conflictDescAvoiding => 'Suas respostas sugerem que você às vezes pode se afastar, adiar ou deixar um desacordo de lado. O contexto e a segurança podem influenciar quando isso parece possível ou protetor.';
 
   @override
-  String get quiz_conflictDescAccommodating => 'Your answers suggest you may sometimes set aside your preference to support harmony or the other person\'s concerns.';
+  String get quiz_conflictDescAccommodating => 'Suas respostas sugerem que você às vezes pode deixar sua preferência de lado para apoiar a harmonia ou as preocupações da outra pessoa.';
 
   @override
-  String get quiz_conflictDescCompromising => 'Your answers suggest you often look for a workable middle ground in which each person adjusts something.';
+  String get quiz_conflictDescCompromising => 'Suas respostas sugerem que você costuma buscar um meio-termo viável, em que cada pessoa ajusta alguma coisa.';
 
   @override
-  String get quiz_resultPrimary => 'Primary';
+  String get quiz_resultPrimary => 'Principal';
 
   @override
-  String get quiz_resultSecondary => 'Secondary';
+  String get quiz_resultSecondary => 'Secundário';
 
   @override
-  String get quiz_resultTopTendency => 'Top tendency';
+  String get quiz_resultTopTendency => 'Tendência principal';
 
   @override
-  String get quiz_resultAlsoTied => 'Also tied';
+  String get quiz_resultAlsoTied => 'Também empatado';
 
   @override
-  String get quiz_yourSpectrum => 'Your spectrum';
+  String get quiz_yourSpectrum => 'Seu espectro';
 
   @override
-  String get quiz_theirSpectrum => 'Their spectrum';
+  String get quiz_theirSpectrum => 'O espectro do seu parceiro';
 
   @override
-  String get quiz_whatThisMeans => 'What this means';
+  String get quiz_whatThisMeans => 'O que isso significa';
 
   @override
-  String get quiz_retake => 'Retake quiz';
+  String get quiz_retake => 'Refazer quiz';
 
   @override
-  String get quiz_backToProfile => 'Back to profile';
+  String get quiz_backToProfile => 'Voltar ao perfil';
 
   @override
-  String get quiz_especially => 'Especially';
+  String get quiz_especially => 'Principalmente';
 
   @override
-  String get quiz_commSnapshotTitle => 'Your communication snapshot';
+  String get quiz_commSnapshotTitle => 'Seu retrato de comunicação';
 
   @override
-  String get quiz_conflictSnapshotTitle => 'Your conflict snapshot';
+  String get quiz_conflictSnapshotTitle => 'Seu retrato de conflito';
 
   @override
-  String get quiz_commLimitation => 'This reflects how you answered today. Communication can change with context, safety, culture, and relationship dynamics.';
+  String get quiz_commLimitation => 'Isto reflete como você respondeu hoje. A comunicação pode mudar com o contexto, a segurança, a cultura e a dinâmica do relacionamento.';
 
   @override
-  String get quiz_conflictLimitation => 'This reflects how you answered today. Conflict responses can change with context, power, safety, culture, and relationship dynamics.';
+  String get quiz_conflictLimitation => 'Isto reflete como você respondeu hoje. As respostas a conflitos podem mudar com o contexto, o poder, a segurança, a cultura e a dinâmica do relacionamento.';
 
   @override
-  String get quiz_attachmentYourStyle => 'Your attachment style';
+  String get quiz_attachmentYourStyle => 'Seu estilo de apego';
 
   @override
-  String get quiz_spectrumSecure => 'Secure';
+  String get quiz_spectrumSecure => 'Seguro';
 
   @override
-  String get quiz_spectrumAnxious => 'Anxious';
+  String get quiz_spectrumAnxious => 'Ansioso';
 
   @override
-  String get quiz_spectrumAvoidant => 'Avoidant';
+  String get quiz_spectrumAvoidant => 'Evitativo';
 
   @override
-  String get quiz_spectrumFearful => 'Fearful';
+  String get quiz_spectrumFearful => 'Temeroso';
 
   @override
-  String get quiz_attachmentInPractice => 'What this means in practice';
+  String get quiz_attachmentInPractice => 'O que isso significa na prática';
 
   @override
-  String get quiz_attachmentSnapshot => 'This is a snapshot, not a label. Attachment styles shift with growth, therapy, and experience.';
+  String get quiz_attachmentSnapshot => 'Este é um retrato do momento, não um rótulo. Os estilos de apego mudam com o crescimento, a terapia e a experiência.';
 
   @override
-  String get quiz_frameworkNote => 'Based on a popular framework, not a science.';
+  String get quiz_frameworkNote => 'Baseado em um modelo popular, não em uma ciência.';
 
   @override
-  String get quiz_loveIntro => 'What feels loving to you right now? Rate each one. You can change it any time.';
+  String get quiz_loveIntro => 'O que parece amor para você agora? Avalie cada item. Você pode mudar quando quiser.';
 
   @override
-  String get quiz_loveEspeciallyOptional => 'Especially (optional)';
+  String get quiz_loveEspeciallyOptional => 'Principalmente (opcional)';
 
   @override
-  String get quiz_loveSaveFailed => 'Couldn\'t save. Try again.';
+  String get quiz_loveSaveFailed => 'Não foi possível salvar. Tente de novo.';
 
   @override
-  String get quiz_loveResultTitle => 'What feels loving to me right now';
+  String get quiz_loveResultTitle => 'O que parece amor para mim agora';
 
   @override
-  String get quiz_loveEarlier => 'From your earlier answers. Change them any time.';
+  String get quiz_loveEarlier => 'A partir das suas respostas anteriores. Você pode mudá-las quando quiser.';
 
   @override
-  String get quiz_loveChange => 'Change';
+  String get quiz_loveChange => 'Alterar';
 
   @override
-  String get quiz_lovingWayWords => 'Words';
+  String get quiz_lovingWayWords => 'Palavras';
 
   @override
-  String get quiz_lovingWayInlineWords => 'words';
+  String get quiz_lovingWayInlineWords => 'palavras';
 
   @override
-  String get quiz_lovingWayTime => 'Time together';
+  String get quiz_lovingWayTime => 'Tempo juntos';
 
   @override
-  String get quiz_lovingWayInlineTime => 'time together';
+  String get quiz_lovingWayInlineTime => 'tempo juntos';
 
   @override
-  String get quiz_lovingWayHelp => 'Help';
+  String get quiz_lovingWayHelp => 'Ajuda';
 
   @override
-  String get quiz_lovingWayInlineHelp => 'help';
+  String get quiz_lovingWayInlineHelp => 'ajuda';
 
   @override
-  String get quiz_lovingWayTouch => 'Touch';
+  String get quiz_lovingWayTouch => 'Toque';
 
   @override
-  String get quiz_lovingWayInlineTouch => 'touch';
+  String get quiz_lovingWayInlineTouch => 'toque';
 
   @override
-  String get quiz_lovingWayGifts => 'Small gifts';
+  String get quiz_lovingWayGifts => 'Pequenos presentes';
 
   @override
-  String get quiz_lovingWayInlineGifts => 'small gifts';
+  String get quiz_lovingWayInlineGifts => 'pequenos presentes';
 
   @override
-  String get quiz_lovingRatingNotReally => 'Not really';
+  String get quiz_lovingRatingNotReally => 'Nem tanto';
 
   @override
-  String get quiz_lovingRatingALittle => 'A little';
+  String get quiz_lovingRatingALittle => 'Um pouco';
 
   @override
-  String get quiz_lovingRatingALot => 'A lot';
+  String get quiz_lovingRatingALot => 'Muito';
 
   @override
-  String get quiz_lovingMomentStressed => 'When stressed';
+  String get quiz_lovingMomentStressed => 'Sob estresse';
 
   @override
-  String get quiz_lovingMomentSad => 'When sad';
+  String get quiz_lovingMomentSad => 'Na tristeza';
 
   @override
-  String get quiz_lovingMomentCelebrating => 'When celebrating';
+  String get quiz_lovingMomentCelebrating => 'Nas comemorações';
 
   @override
-  String get quiz_lovingMomentEveryday => 'Everyday';
+  String get quiz_lovingMomentEveryday => 'No dia a dia';
 
   @override
   String quiz_lovingSummaryALot(String ways) {
-    return 'A lot: $ways';
+    return 'Muito: $ways';
   }
 
   @override
   String quiz_lovingSummaryALittle(String ways) {
-    return 'A little: $ways';
+    return 'Um pouco: $ways';
   }
 
   @override
-  String get quiz_lovingSummaryNone => 'Not set yet';
+  String get quiz_lovingSummaryNone => 'Ainda não definido';
 
   @override
-  String get quiz_partnerLoveTitle => 'What feels loving to them';
+  String get quiz_partnerLoveTitle => 'O que parece amor para o seu parceiro';
 
   @override
-  String get quiz_partnerCommTitle => 'Partner\'s communication style';
+  String get quiz_partnerCommTitle => 'Estilo de comunicação do parceiro';
 
   @override
-  String get quiz_partnerConflictTitle => 'Partner\'s conflict style';
+  String get quiz_partnerConflictTitle => 'Estilo de conflito do parceiro';
 
   @override
-  String get quiz_partnerDefaultTitle => 'Partner\'s quiz result';
+  String get quiz_partnerDefaultTitle => 'Resultado do quiz do parceiro';
 
   @override
-  String get quiz_partnerAttachmentStays => 'Attachment results stay with the person who took them.';
+  String get quiz_partnerAttachmentStays => 'Os resultados de apego ficam com a pessoa que fez o quiz.';
 
   @override
-  String get quiz_partnerNotAvailable => 'Result not available';
+  String get quiz_partnerNotAvailable => 'Resultado indisponível';
 
   @override
-  String get quiz_partnerCommNote => 'Your partner shared this with you. This reflects how they answered that day and can change with context, safety, culture, and relationship dynamics.';
+  String get quiz_partnerCommNote => 'Seu parceiro compartilhou isto com você. Isto reflete como ele respondeu naquele dia e pode mudar com o contexto, a segurança, a cultura e a dinâmica do relacionamento.';
 
   @override
-  String get quiz_partnerConflictNote => 'Your partner shared this with you. This reflects how they answered that day. Conflict responses can change with context, power, safety, culture, and relationship dynamics.';
+  String get quiz_partnerConflictNote => 'Seu parceiro compartilhou isto com você. Isto reflete como ele respondeu naquele dia. As respostas a conflitos podem mudar com o contexto, o poder, a segurança, a cultura e a dinâmica do relacionamento.';
 
   @override
-  String get quiz_shareDone => 'Result shared with partner';
+  String get quiz_shareDone => 'Resultado compartilhado com o parceiro';
 
   @override
   String quiz_shareFailed(String error) {
-    return 'Failed to share: $error';
+    return 'Não foi possível compartilhar: $error';
   }
 
   @override
-  String get quiz_sharePrivateAgain => 'Result is private again';
+  String get quiz_sharePrivateAgain => 'O resultado voltou a ser privado';
 
   @override
-  String get quiz_shareStopFailed => 'Could not stop sharing. Try again.';
+  String get quiz_shareStopFailed => 'Não foi possível parar de compartilhar. Tente de novo.';
 
   @override
   String quiz_shareConfirmTitle(String who, String name) {
     String _temp0 = intl.Intl.selectLogic(
       who,
       {
-        'named': 'Share with $name?',
-        'other': 'Share with your partner?',
+        'named': 'Compartilhar com $name?',
+        'other': 'Compartilhar com seu parceiro?',
       },
     );
     return '$_temp0';
@@ -8405,32 +8405,32 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       kind,
       {
-        'conflict': 'They will see your five tendency scores and summary. They will not see your individual answers or previous results. You can stop sharing at any time.',
-        'communication': 'They will see your four tendency scores and summary. They will not see your individual answers or previous results. You can stop sharing at any time.',
-        'other': 'They will see your current quiz result and summary. They will not see your individual answers or previous results. You can stop sharing at any time.',
+        'conflict': 'Seu parceiro verá suas cinco pontuações de tendência e o resumo. Não verá suas respostas individuais nem resultados anteriores. Você pode parar de compartilhar a qualquer momento.',
+        'communication': 'Seu parceiro verá suas quatro pontuações de tendência e o resumo. Não verá suas respostas individuais nem resultados anteriores. Você pode parar de compartilhar a qualquer momento.',
+        'other': 'Seu parceiro verá seu resultado atual do quiz e o resumo. Não verá suas respostas individuais nem resultados anteriores. Você pode parar de compartilhar a qualquer momento.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get quiz_shareConfirmYes => 'Yes, share it';
+  String get quiz_shareConfirmYes => 'Sim, compartilhar';
 
   @override
-  String get quiz_shareSharedLabel => 'Shared with partner';
+  String get quiz_shareSharedLabel => 'Compartilhado com o parceiro';
 
   @override
-  String get quiz_shareStop => 'Stop sharing';
+  String get quiz_shareStop => 'Parar de compartilhar';
 
   @override
-  String get quiz_shareButton => 'Share with partner';
+  String get quiz_shareButton => 'Compartilhar com o parceiro';
 
   @override
-  String get reflectionJournal_partRemovedSnack => 'This part was removed on another device.';
+  String get reflectionJournal_partRemovedSnack => 'Esta parte foi removida em outro dispositivo.';
 
   @override
-  String get reflectionJournal_textTooLong => 'That text is too long to save.';
+  String get reflectionJournal_textTooLong => 'Esse texto é longo demais para ser salvo.';
 
   @override
-  String get reflectionJournal_saveRetrying => 'Couldn\'t save. We\'ll try again.';
+  String get reflectionJournal_saveRetrying => 'Não foi possível salvar. Vamos tentar de novo.';
 }
