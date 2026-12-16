@@ -13758,6 +13758,1194 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get help_skip;
+
+  /// Live location duration sheet: choice for 15 minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'For 15 minutes'**
+  String get location_for15Minutes;
+
+  /// Live location duration sheet: choice for 1 hour.
+  ///
+  /// In en, this message translates to:
+  /// **'For 1 hour'**
+  String get location_for1Hour;
+
+  /// Live location duration sheet: choice for 8 hours.
+  ///
+  /// In en, this message translates to:
+  /// **'For 8 hours'**
+  String get location_for8Hours;
+
+  /// Live location card: the latest point arrived within the last minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated just now'**
+  String get location_updatedJustNow;
+
+  /// Live location card: age of the latest point, under an hour. {minutes} is the number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {minutes, plural, =1{1 minute ago} other{{minutes} minutes ago}}'**
+  String location_updatedMinutesAgo(int minutes);
+
+  /// Live location card: age of the latest point, an hour or more. {hours} is the number of hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {hours, plural, =1{1 hour ago} other{{hours} hours ago}}'**
+  String location_updatedHoursAgo(int hours);
+
+  /// SAFETY: said when Stop could not reach the server while sharing a live location. {time} is the time sharing ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune couldn\'t reach the internet to stop sharing. Your partner may still see your last location until you\'re back online. Sharing stops then, or at {time} at the latest.'**
+  String location_stopFailed(String time);
+
+  /// Request location: shown when a request was sent less than an hour ago. {time} is when the next one is allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked a little while ago. You can ask again after {time}.'**
+  String location_requestTooSoon(String time);
+
+  /// Request location: shown for a paused or ended couple, or a chat that is not a couple's.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t ask where your partner is in this chat right now.'**
+  String get location_requestNotOpen;
+
+  /// Request location: shown when the request could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request wasn\'t sent. Check your connection and try again.'**
+  String get location_requestFailed;
+
+  /// Request card shown to the person who asked, when the partner's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked your partner where they are'**
+  String get location_youAskedPartner;
+
+  /// Request card shown to the person who asked. {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked {name} where they are'**
+  String location_youAskedName(String name);
+
+  /// Request card shown to the person who was asked, when the partner's name is unknown. A soft ask: no status.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner would like to know where you are'**
+  String get location_partnerWouldLikePartner;
+
+  /// Request card shown to the person who was asked. {name} is the partner's first name. A soft ask: no status.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} would like to know where you are'**
+  String location_partnerWouldLikeName(String name);
+
+  /// SAFETY: shown once before the first live share and the first location request. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your location only because you want to. No one, including your partner, should pressure you into it. If you feel pressured or unsafe, help is here.'**
+  String get location_firstUseNote;
+
+  /// SAFETY: shown under the first-use note. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'In an emergency, call your local emergency number. Attune is not an emergency service.'**
+  String get location_emergency;
+
+  /// SAFETY: private note for someone asked for their location three or more times in a day. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'Being asked often where you are? You never have to share.'**
+  String get location_frequentRequestNote;
+
+  /// Send location: subtitle under "Send your current location" when the fix is within a metre.
+  ///
+  /// In en, this message translates to:
+  /// **'Accurate to about 1 metre'**
+  String get location_accuracyOneMetre;
+
+  /// Send location: subtitle when the fix is a kilometre or more off. {km} is the number, such as 1.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Accurate to about {km} km'**
+  String location_accuracyKm(String km);
+
+  /// Send location: subtitle with the fix's accuracy in metres. {metres} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'Accurate to about {metres} metres'**
+  String location_accuracyMetres(int metres);
+
+  /// Distance in thousands of kilometres, such as 5.1k km. {thousands} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{thousands}k km'**
+  String location_distanceThousandKm(String thousands);
+
+  /// Distance in kilometres, such as 412 km.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String location_distanceKm(int km);
+
+  /// A travel time under an hour, such as 25 min.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String location_durationMinutes(int minutes);
+
+  /// A travel time of an hour or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String location_durationHours(int hours);
+
+  /// A clock time in the morning, such as 9:05am. {time} is hours and minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}am'**
+  String location_clockAm(String time);
+
+  /// A clock time in the afternoon or evening, such as 3:15pm. {time} is hours and minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}pm'**
+  String location_clockPm(String time);
+
+  /// Distance line when the two are within a few hundred metres.
+  ///
+  /// In en, this message translates to:
+  /// **'Practically together'**
+  String get location_practicallyTogether;
+
+  /// Distance line: how long to reach the partner. {time} is a duration such as 25 min.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} away'**
+  String location_away(String time);
+
+  /// Distance line: how long to reach the partner on foot. {time} is a duration such as 25 min.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} away on foot'**
+  String location_awayOnFoot(String time);
+
+  /// Distance line: how long to reach the partner by road. {time} is a duration such as 3 hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} by road'**
+  String location_byRoad(String time);
+
+  /// Distance detail when the partner's name is unknown. {city} is the partner's city.
+  ///
+  /// In en, this message translates to:
+  /// **'They in {city}'**
+  String location_theyInCity(String city);
+
+  /// Distance detail. {name} is the partner's first name, {city} their city.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} in {city}'**
+  String location_nameInCity(String name, String city);
+
+  /// Distance line when the couple's reunion is today.
+  ///
+  /// In en, this message translates to:
+  /// **'Together today'**
+  String get location_togetherToday;
+
+  /// Distance line when the couple's reunion is tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Together tomorrow'**
+  String get location_togetherTomorrow;
+
+  /// Distance line counting down to a reunion. {days} is two or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days until you\'re together'**
+  String location_daysUntilTogether(int days);
+
+  /// Distance detail under a reunion countdown. {distance} is such as 412 km.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} apart for now'**
+  String location_apartForNow(String distance);
+
+  /// Distance line or detail. {distance} is such as 412 km.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} apart'**
+  String location_apart(String distance);
+
+  /// Distance line: the partner's local time. {time} is such as 3:15pm.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} where they are'**
+  String location_clockWhereTheyAre(String time);
+
+  /// Distance detail: the partner's local time. {time} is such as 3:15pm.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} there'**
+  String location_clockThere(String time);
+
+  /// Fallback for the partner's name inside a sentence when it is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'your partner'**
+  String get location_yourPartnerLower;
+
+  /// Android notification title while a live location share runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location'**
+  String get location_notifTitle;
+
+  /// Android notification channel name for live location sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location'**
+  String get location_notifChannel;
+
+  /// Notification text while a live location share runs. {chatName} is the partner's chat name, {until} the time sharing ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location with {chatName} until {until}'**
+  String location_notifText(String chatName, String until);
+
+  /// Chat banner while a live share runs. {until} is the time sharing ends.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re sharing your location until {until}'**
+  String location_bannerSharing(String until);
+
+  /// Chat banner: button that stops live sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get location_stop;
+
+  /// Live location bubble title for the sender while sharing. {until} is the time sharing ends.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re sharing live location · until {until}'**
+  String location_bubbleMineUntil(String until);
+
+  /// Live location bubble title for the partner's share. {name} is the sender's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is sharing live location · until {until}'**
+  String location_bubbleTheirsUntil(String name, String until);
+
+  /// Live location bubble title after sharing ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location ended'**
+  String get location_bubbleEnded;
+
+  /// Live location bubble title when state is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location'**
+  String get location_bubbleTitle;
+
+  /// Live location bubble: name of the map for the sender.
+  ///
+  /// In en, this message translates to:
+  /// **'Your live location'**
+  String get location_bubbleMapMine;
+
+  /// Live location bubble: name of the map for the partner's share. {name} is the sender's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s location'**
+  String location_bubbleMapTheirs(String name);
+
+  /// Screen-reader label of a location map. {mapLabel} is the map's name.
+  ///
+  /// In en, this message translates to:
+  /// **'A map of {mapLabel}'**
+  String location_mapOf(String mapLabel);
+
+  /// Screen-reader hint on a location map that opens the Maps app.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens it in Maps'**
+  String get location_opensInMaps;
+
+  /// SAFETY: live location bubble: the partner's phone stopped sending, so the point may be out of date. {name} is the sender's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s phone hasn\'t sent an update for a while, so this may not be where they are now.'**
+  String location_bubbleStale(String name);
+
+  /// Live location bubble: button that stops sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get location_stopSharing;
+
+  /// Location notes: link to the support resources.
+  ///
+  /// In en, this message translates to:
+  /// **'See support options'**
+  String get location_seeSupport;
+
+  /// Frequent request note: button that puts the note away for a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss this note'**
+  String get location_dismissNote;
+
+  /// SAFETY: first-use note: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you ask or share'**
+  String get location_beforeYouAsk;
+
+  /// First-use note: button that goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get location_continue;
+
+  /// First-use note: button that closes the note.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get location_notNow;
+
+  /// Location request card: button that shares the person's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get location_shareMine;
+
+  /// Chat distance row: title when the person has not started sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Share how far apart you are'**
+  String get location_shareDistance;
+
+  /// Chat distance row: subtitle explaining that only a distance is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows distance, never a location'**
+  String get location_shareDistanceSub;
+
+  /// Chat distance row: subtitle when nothing more is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Together'**
+  String get location_together;
+
+  /// Send location preview: tooltip of the close button.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get location_close;
+
+  /// Send location preview: button that adds a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get location_addPhoto;
+
+  /// Send location preview: note under the chosen photo.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo will be sent with the place.'**
+  String get location_photoSentNote;
+
+  /// Send location preview: button that removes the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the photo'**
+  String get location_removePhoto;
+
+  /// Place bubble: label for the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get location_photo;
+
+  /// Place bubble: screen-reader hint for the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens it full screen'**
+  String get location_opensFullScreen;
+
+  /// Place bubble: screen-reader description. {label} is the place's name.
+  ///
+  /// In en, this message translates to:
+  /// **'A shared location, {label}'**
+  String location_sharedLocation(String label);
+
+  /// Place bubble: screen-reader description with a note. {label} is the place's name, {note} the sender's note.
+  ///
+  /// In en, this message translates to:
+  /// **'A shared location, {label}, with a note: {note}'**
+  String location_sharedLocationNote(String label, String note);
+
+  /// Place bubble: screen-reader description with a photo. {described} is the description so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{described}, and a photo'**
+  String location_describedPhoto(String described);
+
+  /// Chat: row title that asks the partner where they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Request location'**
+  String get location_requestTitle;
+
+  /// Chat: row subtitle while the request is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your request'**
+  String get location_requestSending;
+
+  /// Chat: row subtitle. {name} is the partner's first name or "your partner". The partner chooses whether to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} where they are. They choose whether to share'**
+  String location_requestSub(String name);
+
+  /// Send location: error when a searched place has no map point.
+  ///
+  /// In en, this message translates to:
+  /// **'That place couldn\'t be found on the map. Try another one.'**
+  String get location_placeNotFound;
+
+  /// Send location: hint of the note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get location_addNote;
+
+  /// Send location: error when the photo upload failed so nothing was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location wasn\'t sent because the photo couldn\'t be uploaded. Check your connection and try again.'**
+  String get location_sendPhotoFailed;
+
+  /// Send location: error when sending failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location wasn\'t sent. Check your connection and try again.'**
+  String get location_sendFailed;
+
+  /// Send location: tooltip of the refresh button.
+  ///
+  /// In en, this message translates to:
+  /// **'Find where you are again'**
+  String get location_refresh;
+
+  /// Send location: tab name for choosing a point on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Precise location'**
+  String get location_preciseTab;
+
+  /// Send location: tab name for nearby places.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby places'**
+  String get location_nearbyTab;
+
+  /// PRIVACY: send location: title of the explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'What is shared'**
+  String get location_whatIsShared;
+
+  /// Send location: tooltip of the recentre button.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to where you are'**
+  String get location_backToMe;
+
+  /// Send location: search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or enter an address'**
+  String get location_searchHint;
+
+  /// Send location: row title for sending the pinned point.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this location'**
+  String get location_sendThis;
+
+  /// Send location: row subtitle for the pinned point.
+  ///
+  /// In en, this message translates to:
+  /// **'The point under the pin on the map'**
+  String get location_sendThisSub;
+
+  /// Send location: row title for sending where the person is.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your current location'**
+  String get location_sendCurrent;
+
+  /// Send location and live share: shown while the position is found.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding where you are'**
+  String get location_finding;
+
+  /// Send location: shown when the position could not be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location couldn\'t be found just now. Tap refresh at the top to try again, or search for a place in Nearby places.'**
+  String get location_notFoundNow;
+
+  /// Send location: hint under the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map to choose a point.'**
+  String get location_moveMap;
+
+  /// Send location: heading of the search results.
+  ///
+  /// In en, this message translates to:
+  /// **'Search results'**
+  String get location_searchResults;
+
+  /// Send location: error when search is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Search isn\'t available right now. Try again in a moment.'**
+  String get location_searchUnavailable;
+
+  /// Send location: hint before the person has typed enough.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep typing to search for a place.'**
+  String get location_keepTyping;
+
+  /// Send location: empty search result.
+  ///
+  /// In en, this message translates to:
+  /// **'No places match that search.'**
+  String get location_noMatch;
+
+  /// Send location: shown while nearby places load.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding nearby places'**
+  String get location_findingNearby;
+
+  /// Send location: shown when nearby places could not load.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby places can\'t be shown right now. You can still search for a place.'**
+  String get location_nearbyUnavailable;
+
+  /// Send location: empty nearby list.
+  ///
+  /// In en, this message translates to:
+  /// **'No nearby places found'**
+  String get location_noNearby;
+
+  /// Send location: hint when there are no nearby places. "Precise location" is the tab name location_preciseTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place, or move the map in Precise location to choose a point.'**
+  String get location_searchOrMove;
+
+  /// Send location: screen-reader label while places load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading places'**
+  String get location_loadingPlaces;
+
+  /// Send location: shown when the phone's location service is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off on this phone, so your current location is not shown. You can still search for a place, or turn location on in Settings.'**
+  String get location_serviceOff;
+
+  /// Send location: shown when Attune has no location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune can\'t see where you are, so your current location is not shown. You can still search for a place, or allow location for Attune in Settings.'**
+  String get location_noPermission;
+
+  /// Send location: button that opens the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get location_openSettings;
+
+  /// PRIVACY: send location: first paragraph of what is shared. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the place you choose is sent, once, when you tap send. Your partner sees it in the chat as a small map with its name and your note, and can open it in Maps.'**
+  String get location_explainOne;
+
+  /// PRIVACY: send location: second paragraph; nothing updates after sending; delete within 5 minutes. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune never shares where you are on its own, and nothing updates after you send it. Within 5 minutes of sending, you can delete the message, and its place is deleted with it. After that, it stays in the chat.'**
+  String get location_explainTwo;
+
+  /// PRIVACY: send location: third paragraph about live location durations and deletion. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'If you choose to share your live location, your partner sees where you are as you move, for 15 minutes, 1 hour or 8 hours. Only your latest location is kept, and it is deleted when sharing stops.'**
+  String get location_explainThree;
+
+  /// Live share: shown when Attune has no location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune can\'t see where you are, so your live location can\'t be shared. To share it, allow location for Attune in Settings.'**
+  String get location_liveNoAccess;
+
+  /// Live share: shown when the position could not be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location couldn\'t be found just now, so nothing was shared. Try again in a moment.'**
+  String get location_liveNoFix;
+
+  /// Live share: shown when sharing failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your live location wasn\'t shared. Check your connection and try again.'**
+  String get location_liveFailed;
+
+  /// Live share: row title and sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share live location'**
+  String get location_shareLive;
+
+  /// Live share: row subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner sees where you are as you move, for as long as you choose'**
+  String get location_shareLiveSub;
+
+  /// Live share sheet: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get location_share;
+
+  /// PRIVACY: live share sheet: what the partner sees and that sharing can stop any time. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner sees where you are in the chat, updating as you move, until the time you choose. You can stop sharing at any time.'**
+  String get location_liveExplainOne;
+
+  /// PRIVACY: live share sheet: only the latest point is kept and deleted when sharing stops. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your latest location is kept, and it is deleted when sharing stops. Sharing also stops if you turn location off or sign out.'**
+  String get location_liveExplainTwo;
+
+  /// Home-screen widget: line shown when there is no distance to show.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show yet'**
+  String get couple_widgetNothingYet;
+
+  /// Home-screen widget: headline of a reunion countdown of several days. {days} is the number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String couple_widgetDays(int days);
+
+  /// Home-screen widget: caption under the day count of a reunion countdown.
+  ///
+  /// In en, this message translates to:
+  /// **'until you\'re together'**
+  String get couple_widgetUntilTogether;
+
+  /// Sharing sheet: switch title that puts the distance widget on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show distance on my home screen'**
+  String get coupleMap_widgetToggle;
+
+  /// PRIVACY: sharing sheet: switch subtitle for the home-screen widget; the widget holds no names or places and is cleared by quick exit.
+  ///
+  /// In en, this message translates to:
+  /// **'No names or places. Cleared by quick exit.'**
+  String get coupleMap_widgetToggleSub;
+
+  /// Sharing sheet: caption above the preview of the home-screen widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home screen shows roughly this'**
+  String get coupleMap_widgetPreview;
+
+  /// Sharing sheet: how to add the widget on iPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold your home screen, tap +, then find Attune'**
+  String get coupleMap_widgetHowToIos;
+
+  /// Sharing sheet: how to add the widget on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold your home screen, tap Widgets, then find Attune'**
+  String get coupleMap_widgetHowToAndroid;
+
+  /// Sharing sheet: snackbar when changing the sharing setting failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update your area. Try again.'**
+  String get coupleMap_updateFailed;
+
+  /// Sharing sheet: snackbar when there were no pinned places to remove.
+  ///
+  /// In en, this message translates to:
+  /// **'No places to remove'**
+  String get coupleMap_noPlacesToRemove;
+
+  /// Sharing sheet: snackbar after pinned places were removed. {count} is how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count, plural, =1{1 place} other{{count} places}}'**
+  String coupleMap_removedPlaces(int count);
+
+  /// Sharing sheet: subtitle of the Resume row while a timed pause runs. {left} is the time left, such as 42 min.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · {left} left'**
+  String coupleMap_pausedLeft(String left);
+
+  /// Story pin: the place name when the position is only approximate. {place} is the place name.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · approximate'**
+  String coupleMap_approximate(String place);
+
+  /// Story camera: screen-reader label of the pin switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to our map'**
+  String get coupleMap_pinToMap;
+
+  /// Story camera: screen-reader label of the pin switch with its status. {sub} is the status line.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to our map. {sub}'**
+  String coupleMap_pinToMapSub(String sub);
+
+  /// Couple map: neutral label of the sharing chip while its state is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing'**
+  String get coupleMap_sharing;
+
+  /// Couple map: sharing chip when sharing is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get coupleMap_chipOff;
+
+  /// Couple map: sharing chip when sharing is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get coupleMap_chipPaused;
+
+  /// Couple map: sharing chip during a timed pause. {left} is the time left, such as 42 min.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · {left}'**
+  String coupleMap_chipPausedFor(String left);
+
+  /// Couple map: sharing chip when the phone's location permission is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for Attune'**
+  String get coupleMap_chipLocationOff;
+
+  /// Couple map: sharing chip while sharing. {name} is the partner's first name or "your partner".
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing my area with {name}'**
+  String coupleMap_chipSharingWith(String name);
+
+  /// A time left, such as 42 min.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String coupleMap_minutes(int minutes);
+
+  /// A time left, such as 1 h.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String coupleMap_hours(int hours);
+
+  /// A time left, such as 7 h 5 min.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String coupleMap_hoursMinutes(int hours, int minutes);
+
+  /// PRIVACY: couple map: shown instead of the distance card when sharing is off. Says only the neighbourhood is shared, never the address.
+  ///
+  /// In en, this message translates to:
+  /// **'See how far apart you are — shares your neighbourhood, never your address'**
+  String get coupleMap_noticeNotSharing;
+
+  /// Couple map: shown when location permission is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location for Attune to share your area'**
+  String get coupleMap_noticeLocationOff;
+
+  /// Couple map: shown when the partner's position is not available. The same line for every reason (paused, stopped, never shared) on purpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Just you on the map right now'**
+  String get coupleMap_noticeJustYou;
+
+  /// Couple map distance card: headline when the two are together.
+  ///
+  /// In en, this message translates to:
+  /// **'Together'**
+  String get coupleMap_together;
+
+  /// Couple map distance card: headline when together. {city} is the city.
+  ///
+  /// In en, this message translates to:
+  /// **'Together · {city}'**
+  String coupleMap_togetherIn(String city);
+
+  /// Couple map distance card: detail naming the partner's city.
+  ///
+  /// In en, this message translates to:
+  /// **'in {city}'**
+  String coupleMap_inCity(String city);
+
+  /// Couple map: tooltip of the back button.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get coupleMap_back;
+
+  /// Couple map: tooltip of the button that switches to satellite view.
+  ///
+  /// In en, this message translates to:
+  /// **'Satellite view'**
+  String get coupleMap_satellite;
+
+  /// Couple map: tooltip of the button that switches to the map view.
+  ///
+  /// In en, this message translates to:
+  /// **'Map view'**
+  String get coupleMap_mapView;
+
+  /// Couple map: tooltip of the story filter showing both people's stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories: both of you'**
+  String get coupleMap_storiesBoth;
+
+  /// Couple map: tooltip of the story filter showing the person's own stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories: mine'**
+  String get coupleMap_storiesMine;
+
+  /// Couple map: tooltip of the story filter showing the partner's stories. {name} is the partner's first name or "your partner".
+  ///
+  /// In en, this message translates to:
+  /// **'Stories: {name}\'s'**
+  String coupleMap_storiesPartner(String name);
+
+  /// Couple map: tooltip of the button that fits both people on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Recentre on us'**
+  String get coupleMap_recentre;
+
+  /// Couple map: tooltip of the button that opens the list.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get coupleMap_list;
+
+  /// Couple map: tooltip of the zoom-in button.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get coupleMap_zoomIn;
+
+  /// Couple map: tooltip of the zoom-out button.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get coupleMap_zoomOut;
+
+  /// Couple map: hint shown while no story is pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories you pin from the camera appear here'**
+  String get coupleMap_pinHint;
+
+  /// Story camera: status under the pin switch when sharing is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your area is paused'**
+  String get coupleMap_pinPaused;
+
+  /// Story camera: status when the place is near the person's home area.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks near your home area'**
+  String get coupleMap_pinNearHome;
+
+  /// Story camera: status when the place could not be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find this place'**
+  String get coupleMap_pinNotFound;
+
+  /// Story camera: status that asks for location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location for Attune to pin places'**
+  String get coupleMap_pinAllow;
+
+  /// Story camera: status that asks to turn location on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location to pin places'**
+  String get coupleMap_pinTurnOn;
+
+  /// Story camera: status while the place is looked up.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding this place…'**
+  String get coupleMap_pinFinding;
+
+  /// Story camera: screen-reader hint that the pill asks for location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for location'**
+  String get coupleMap_asksLocation;
+
+  /// Story camera: screen-reader hint that the pill opens the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Settings'**
+  String get coupleMap_opensSettings;
+
+  /// Couple map list: name of the person's own row.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get coupleMap_you;
+
+  /// Couple map list: subtitle of the person's own row while sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your area is shared'**
+  String get coupleMap_areaShared;
+
+  /// Couple map list: heading of the section of pinned stories.
+  ///
+  /// In en, this message translates to:
+  /// **'On the map'**
+  String get coupleMap_onMap;
+
+  /// Couple map list: title of the list sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'On our map'**
+  String get coupleMap_onOurMap;
+
+  /// Couple map: error when the map could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your map. Try again.'**
+  String get coupleMap_loadFailed;
+
+  /// Couple map: screen-reader label while the map loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your map…'**
+  String get coupleMap_loading;
+
+  /// Couple map: screen-reader label of the sharing chip. {label} is the chip text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing: {label}'**
+  String coupleMap_chipSemantics(String label);
+
+  /// Couple map: screen-reader hint of the sharing chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens sharing settings'**
+  String get coupleMap_chipHint;
+
+  /// Sharing sheet: dialog title for setting the home area.
+  ///
+  /// In en, this message translates to:
+  /// **'Use where you are right now as your home area?'**
+  String get coupleMap_homeConfirmTitle;
+
+  /// PRIVACY: sharing sheet: dialog text; the home area stays on this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays on this phone. Pins near it start off.'**
+  String get coupleMap_homeConfirmBody;
+
+  /// Sharing sheet: dialog button that sets the home area.
+  ///
+  /// In en, this message translates to:
+  /// **'Use here'**
+  String get coupleMap_useHere;
+
+  /// Sharing sheet: dialog cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get coupleMap_cancel;
+
+  /// Sharing sheet: error when the position could not be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find where you are. Try again.'**
+  String get coupleMap_homeNotFound;
+
+  /// Sharing sheet: dialog title for removing all pinned places.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all your places?'**
+  String get coupleMap_removeAllTitle;
+
+  /// Sharing sheet: dialog text: the stories stay, only the pins are removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories stay.'**
+  String get coupleMap_removeAllBody;
+
+  /// Sharing sheet: dialog button that removes all pins.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all'**
+  String get coupleMap_removeAll;
+
+  /// Sharing sheet: pause option that lasts until the person resumes.
+  ///
+  /// In en, this message translates to:
+  /// **'Until you turn it back on'**
+  String get coupleMap_untilTurnedOn;
+
+  /// Sharing sheet: note that sharing returns the next time the app opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Then back at your next open'**
+  String get coupleMap_backNextOpen;
+
+  /// Sharing sheet: switch title for sharing the approximate area.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my approximate area'**
+  String get coupleMap_shareArea;
+
+  /// PRIVACY: sharing sheet: switch subtitle; only the neighbourhood is shared, never the address; it updates when the app opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Your neighbourhood, never your address. Updates when you open Attune.'**
+  String get coupleMap_shareAreaSub;
+
+  /// Sharing sheet: option that pauses sharing for 1 hour.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause for 1 hour'**
+  String get coupleMap_pause1;
+
+  /// Sharing sheet: option that pauses sharing for 8 hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause for 8 hours'**
+  String get coupleMap_pause8;
+
+  /// Sharing sheet: option that pauses sharing until the person resumes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause until I resume'**
+  String get coupleMap_pauseUntil;
+
+  /// Sharing sheet: row that resumes sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get coupleMap_resume;
+
+  /// Sharing sheet: subtitle of the Resume row when the pause has no end time.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused until you resume'**
+  String get coupleMap_pausedUntilResume;
+
+  /// SAFETY: sharing sheet: pausing hides both people from each other and no one is told. Copied exactly; do not reword.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing hides you from each other. Nobody is told.'**
+  String get coupleMap_pauseNote;
+
+  /// Sharing sheet: switch title for the home-area warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me near home'**
+  String get coupleMap_warnHome;
+
+  /// PRIVACY: sharing sheet: switch subtitle; the home area is kept on this phone only.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses where you are now. Kept on this phone only.'**
+  String get coupleMap_warnHomeSub;
+
+  /// Sharing sheet: title of the row once the home area is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Home area set'**
+  String get coupleMap_homeSet;
+
+  /// Sharing sheet: subtitle of the home-area row.
+  ///
+  /// In en, this message translates to:
+  /// **'Pins near it start off'**
+  String get coupleMap_homeSetSub;
+
+  /// Sharing sheet: row that clears the home area.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear home area'**
+  String get coupleMap_clearHome;
+
+  /// Sharing sheet: subtitle of the clear row.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget it on this phone'**
+  String get coupleMap_clearHomeSub;
+
+  /// Sharing sheet: row that removes all of the person's pinned places.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all my places'**
+  String get coupleMap_removeAllMine;
+
+  /// Sharing sheet: subtitle of the remove-all row.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories stay'**
+  String get coupleMap_removeAllMineSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

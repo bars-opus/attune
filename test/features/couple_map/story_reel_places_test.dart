@@ -1,4 +1,5 @@
 // test/features/couple_map/story_reel_places_test.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/auth/providers/auth_provider.dart';
 import 'package:attune/features/chat/domain/services/chat_image_cache.dart';
 import 'package:attune/features/couple_map/domain/story_place.dart';
@@ -50,7 +51,7 @@ Future<FakeStoryPlacesGateway> _pump(
         // A delete evicts the story's media (Wave 4).
         chatImageCacheProvider.overrideWithValue(NoopImageCache()),
       ],
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
         home: Builder(
           builder:
               (context) => Scaffold(

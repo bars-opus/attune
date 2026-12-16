@@ -22,6 +22,11 @@ import 'package:go_router/go_router.dart';
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
 import 'live_location_fakes.dart';
 import 'location_request_fakes.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 const _note =
     'Share your location only because you want to. No one, including your '
@@ -77,7 +82,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: withScreenUtil(MaterialApp.router(routerConfig: router)),
+        child: withScreenUtil(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router)),
       ),
     );
     await tester.pumpAndSettle();
@@ -106,19 +111,19 @@ void main() {
   group('wording', () {
     test('the card reads from each side, with a fallback name', () {
       expect(
-        locationRequestCardText(isMine: false, partnerName: 'Kofi'),
+        locationRequestCardText(_l10n, isMine: false, partnerName: 'Kofi'),
         'Kofi would like to know where you are',
       );
       expect(
-        locationRequestCardText(isMine: true, partnerName: 'Ama'),
+        locationRequestCardText(_l10n, isMine: true, partnerName: 'Ama'),
         'You asked Ama where they are',
       );
       expect(
-        locationRequestCardText(isMine: false, partnerName: 'Your partner'),
+        locationRequestCardText(_l10n, isMine: false, partnerName: 'Your partner'),
         'Your partner would like to know where you are',
       );
       expect(
-        locationRequestCardText(isMine: true, partnerName: null),
+        locationRequestCardText(_l10n, isMine: true, partnerName: null),
         'You asked your partner where they are',
       );
     });
@@ -126,7 +131,7 @@ void main() {
     test('the hour reads as a plain sentence with the app\'s time format', () {
       final at = DateTime(2026, 12, 11, 9, 40);
       expect(
-        locationRequestTooSoonSentence(at),
+        locationRequestTooSoonSentence(_l10n, at),
         'You asked a little while ago. You can ask again after '
         '${MyDateFormat.toTime(at)}.',
       );
@@ -239,7 +244,7 @@ void main() {
       );
       await tester.tap(find.text('Request location'));
       await tester.pumpAndSettle();
-      expect(find.text(locationRequestNotOpenSentence), findsOneWidget);
+      expect(find.text(locationRequestNotOpenSentence(_l10n)), findsOneWidget);
     });
 
     testWidgets('the row is a 44 dp target', (tester) async {

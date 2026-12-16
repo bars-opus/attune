@@ -1,3 +1,4 @@
+import 'package:attune/core/utils/device_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/location/data/presence_sampler.dart';
@@ -101,9 +102,9 @@ class GeolocatorLiveLocationTracker implements LiveLocationTracker {
           distanceFilter: liveDistanceFilterMetres,
           intervalDuration: liveMinSendGap,
           foregroundNotificationConfig: ForegroundNotificationConfig(
-            notificationTitle: 'Sharing your location',
+            notificationTitle: deviceLocalizations().location_notifTitle,
             notificationText: notificationText,
-            notificationChannelName: 'Live location',
+            notificationChannelName: deviceLocalizations().location_notifChannel,
             setOngoing: true,
             enableWakeLock: true,
           ),

@@ -1,4 +1,5 @@
 // test/features/couple_map/distance_card_test.dart
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/features/couple_map/domain/couple_map_copy.dart';
 import 'package:attune/features/couple_map/presentation/providers/couple_map_providers.dart';
 import 'package:attune/features/couple_map/presentation/widgets/distance_card.dart';
@@ -20,7 +21,7 @@ Future<void> _pump(WidgetTester t, Widget w, {double width = 390}) async {
     ScreenUtilInit(
       designSize: const Size(390, 844),
       builder:
-          (_, __) => MaterialApp(
+          (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: Align(alignment: Alignment.bottomCenter, child: w),
             ),

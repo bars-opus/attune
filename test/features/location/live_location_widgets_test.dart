@@ -16,6 +16,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
 import 'live_location_fakes.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 void main() {
   late FakeLiveGateway gateway;
@@ -59,7 +64,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: Scaffold(body: Center(child: child))),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: Center(child: child))),
         ),
       ),
     );
@@ -379,7 +384,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tracker.watching, isFalse);
       expect(
-        find.text(liveStopFailedSentence(now.add(const Duration(hours: 1)))),
+        find.text(liveStopFailedSentence(_l10n, now.add(const Duration(hours: 1)))),
         findsOneWidget,
       );
       expect(pending.value.tokens.keys, ['share-1']);

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:attune/features/couple_map/domain/map_geometry.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 
 /// Where this phone is, read on purpose for the location picker.
@@ -121,14 +122,14 @@ const double pinOffPositionMetres = 15;
 
 /// "Accurate to about 12 metres", the subtitle under "Send your current
 /// location" (from the fix's own accuracy).
-String accuracySentence(double accuracyM) {
+String accuracySentence(AppLocalizations l, double accuracyM) {
   final m = accuracyM.isFinite && accuracyM > 0 ? accuracyM.round() : 0;
-  if (m <= 1) return 'Accurate to about 1 metre';
+  if (m <= 1) return l.location_accuracyOneMetre;
   if (m >= 1000) {
     final km = (m / 1000).toStringAsFixed(m >= 10000 ? 0 : 1);
-    return 'Accurate to about $km km';
+    return l.location_accuracyKm(km);
   }
-  return 'Accurate to about $m metres';
+  return l.location_accuracyMetres(m);
 }
 
 /// Cuts [value] to at most [max] characters (code points), trimmed.

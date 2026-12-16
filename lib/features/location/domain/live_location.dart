@@ -1,17 +1,26 @@
 import 'package:attune/core/utils/date_formatter.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 
 /// How long a live share lasts: one of three, never open-ended (the server
 /// refuses anything else).
 enum LiveShareDuration {
-  fifteenMinutes(15, 'For 15 minutes'),
-  oneHour(60, 'For 1 hour'),
-  eightHours(480, 'For 8 hours');
+  fifteenMinutes(15),
+  oneHour(60),
+  eightHours(480);
 
-  const LiveShareDuration(this.minutes, this.label);
+  const LiveShareDuration(this.minutes);
 
   final int minutes;
-  final String label;
+}
+
+extension LiveShareDurationLabel on LiveShareDuration {
+  /// "For 15 minutes", as the duration sheet reads it.
+  String label(AppLocalizations l) => switch (this) {
+    LiveShareDuration.fifteenMinutes => l.location_for15Minutes,
+    LiveShareDuration.oneHour => l.location_for1Hour,
+    LiveShareDuration.eightHours => l.location_for8Hours,
+  };
 }
 
 /// One live share as the server holds it: its times and, only while it is
@@ -124,13 +133,11 @@ const liveStaleAfter = Duration(minutes: 10);
 
 /// "Updated just now" / "Updated 4 minutes ago" / "Updated 2 hours ago",
 /// from the share's latest point (final review I-2).
-String liveUpdatedSentence(DateTime pointAt, DateTime now) {
+String liveUpdatedSentence(AppLocalizations l, DateTime pointAt, DateTime now) {
   final age = now.difference(pointAt);
-  if (age.inMinutes < 1) return 'Updated just now';
-  if (age.inMinutes == 1) return 'Updated 1 minute ago';
-  if (age.inMinutes < 60) return 'Updated ${age.inMinutes} minutes ago';
-  if (age.inHours == 1) return 'Updated 1 hour ago';
-  return 'Updated ${age.inHours} hours ago';
+  if (age.inMinutes < 1) return l.location_updatedJustNow;
+  if (age.inMinutes < 60) return l.location_updatedMinutesAgo(age.inMinutes);
+  return l.location_updatedHoursAgo(age.inHours);
 }
 
 /// True when the latest point is older than [liveStaleAfter]: the phone
@@ -139,7 +146,5 @@ bool liveIsStale(DateTime pointAt, DateTime now) =>
     now.difference(pointAt) > liveStaleAfter;
 
 /// Said when Stop could not reach the server (final review I-3).
-String liveStopFailedSentence(DateTime endsAt) =>
-    "Attune couldn't reach the internet to stop sharing. Your partner may "
-    "still see your last location until you're back online. Sharing stops "
-    'then, or at ${liveUntilTime(endsAt)} at the latest.';
+String liveStopFailedSentence(AppLocalizations l, DateTime endsAt) =>
+    l.location_stopFailed(liveUntilTime(endsAt));

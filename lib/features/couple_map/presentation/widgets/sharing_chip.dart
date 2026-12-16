@@ -2,6 +2,7 @@ import 'package:attune/app/theme/design_tokens.dart';
 import 'package:attune/features/couple_map/presentation/widgets/glass_surface.dart';
 import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:flutter/material.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// Top left, always visible: who can see you right now (spec §3.1).
 class SharingChip extends StatelessWidget {
@@ -37,8 +38,8 @@ class SharingChip extends StatelessWidget {
     };
     return Semantics(
       button: true,
-      label: 'Sharing: $label',
-      hint: 'Opens sharing settings',
+      label: AppLocalizations.of(context)!.coupleMap_chipSemantics(label),
+      hint: AppLocalizations.of(context)!.coupleMap_chipHint,
       onTap: onTap,
       excludeSemantics: true,
       // A 48 dp hit area around a 44 dp chip, like the glass buttons beside

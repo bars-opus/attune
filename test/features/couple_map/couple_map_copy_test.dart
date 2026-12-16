@@ -4,6 +4,11 @@ import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:attune/features/location/domain/location_access.dart';
 import 'package:attune/features/location/domain/partner_distance.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 final _now = DateTime.utc(2026, 10, 16, 12);
 
@@ -33,7 +38,7 @@ void main() {
     String label(
       PresenceState s, {
       LocationAccess access = LocationAccess.granted,
-    }) => sharingChipLabel(s, access: access, partnerName: 'Kofi', now: _now);
+    }) => sharingChipLabel(_l10n, s, access: access, partnerName: 'Kofi', now: _now);
 
     test(
       'off',
@@ -96,11 +101,11 @@ void main() {
   });
 
   test('pause remaining: minutes under an hour, then hours and minutes', () {
-    expect(pauseRemainingLabel(const Duration(seconds: 20)), '1 min');
-    expect(pauseRemainingLabel(const Duration(minutes: 59)), '59 min');
-    expect(pauseRemainingLabel(const Duration(hours: 1)), '1 h');
+    expect(pauseRemainingLabel(_l10n, const Duration(seconds: 20)), '1 min');
+    expect(pauseRemainingLabel(_l10n, const Duration(minutes: 59)), '59 min');
+    expect(pauseRemainingLabel(_l10n, const Duration(hours: 1)), '1 h');
     expect(
-      pauseRemainingLabel(const Duration(hours: 7, minutes: 5)),
+      pauseRemainingLabel(_l10n, const Duration(hours: 7, minutes: 5)),
       '7 h 5 min',
     );
   });
@@ -113,14 +118,14 @@ void main() {
         CoupleMapNotice.notSharing,
       );
       expect(
-        noticeText(CoupleMapNotice.notSharing),
+        noticeText(_l10n, CoupleMapNotice.notSharing),
         'See how far apart you are — shares your neighbourhood, never your address',
       );
     });
     test('sharing, no partner row: one neutral line, never a reason', () {
       final n = coupleMapNotice(_p(partner: false), LocationAccess.granted);
       expect(n, CoupleMapNotice.justYou);
-      expect(noticeText(n!), 'Just you on the map right now');
+      expect(noticeText(_l10n, n!), 'Just you on the map right now');
     });
     test('paused (partner hidden by symmetry): the same neutral line', () {
       final p = CoupleMapPresence.fromRows([
@@ -137,7 +142,7 @@ void main() {
         CoupleMapNotice.locationOff,
       );
       expect(
-        noticeText(CoupleMapNotice.locationOff),
+        noticeText(_l10n, CoupleMapNotice.locationOff),
         'Turn on location for Attune to share your area',
       );
     });
@@ -147,7 +152,7 @@ void main() {
     });
     test('no copy anywhere mentions waiting, a reason, or a time', () {
       for (final n in CoupleMapNotice.values) {
-        final t = noticeText(n).toLowerCase();
+        final t = noticeText(_l10n, n).toLowerCase();
         for (final banned in [
           'waiting',
           'paused',
@@ -172,7 +177,7 @@ void main() {
           partnerUtcOffsetMinutes: 60,
         );
         final c = distanceCardCopy(
-          d,
+          _l10n, d,
           partnerName: 'Kofi',
           myUtcOffsetMinutes: 0,
           now: DateTime.utc(2026, 9, 2, 22, 15),
@@ -190,7 +195,7 @@ void main() {
         daysUntilTogether: 12,
       );
       final c = distanceCardCopy(
-        d,
+        _l10n, d,
         myUtcOffsetMinutes: 0,
         now: DateTime.utc(2026, 9, 2, 14, 15),
       );
@@ -203,13 +208,13 @@ void main() {
         partnerCity: 'Kumasi',
         partnerUtcOffsetMinutes: 0,
       );
-      final c = distanceCardCopy(d, myUtcOffsetMinutes: 0, now: _now);
+      final c = distanceCardCopy(_l10n, d, myUtcOffsetMinutes: 0, now: _now);
       expect(c.headline, '6 hours by road');
       expect(c.details, '300 km apart · in Kumasi');
     });
     test('together: "Together · city", warm accent, no number', () {
       const d = PartnerDistance(km: 2, partnerCity: 'Accra', together: true);
-      final c = distanceCardCopy(d, now: _now);
+      final c = distanceCardCopy(_l10n, d, now: _now);
       expect(c.headline, 'Together · Accra');
       expect(c.details, isEmpty);
       expect(c.together, isTrue);
@@ -217,7 +222,7 @@ void main() {
     test('together with no city', () {
       expect(
         distanceCardCopy(
-          const PartnerDistance(km: 1, together: true),
+          _l10n, const PartnerDistance(km: 1, together: true),
           now: _now,
         ).headline,
         'Together',

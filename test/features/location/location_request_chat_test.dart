@@ -3,6 +3,7 @@
 // no seen or delivery tick for the one asking; and the one asked opens the
 // location picker from the card, with live location and without a
 // request row of their own.
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:attune/core/utils/location/models/parsed_address.dart';
 import 'package:attune/features/chat/domain/entities/message.dart';
 import 'package:attune/features/chat/presentation/screens/chat_screen.dart';
@@ -90,7 +91,7 @@ void main() {
     Future<void> pumpBubble(WidgetTester tester, Widget bubble) async {
       await tester.pumpWidget(
         ProviderScope(
-          child: withScreenUtil(MaterialApp(home: Scaffold(body: bubble))),
+          child: withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: bubble))),
         ),
       );
       await tester.pumpAndSettle();
@@ -124,7 +125,7 @@ void main() {
             placeMapTokenProvider.overrideWithValue('pk.test'),
           ],
           child: withScreenUtil(
-            MaterialApp(
+            MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
               home: Scaffold(
                 body: MessageBubble(
                   message: Message(
@@ -212,7 +213,7 @@ void main() {
       readAt: DateTime(2026, 12, 11, 9, 2),
     );
     await tester.pumpWidget(
-      withScreenUtil(MaterialApp(home: MessageInfoScreen(message: message))),
+      withScreenUtil(MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: MessageInfoScreen(message: message))),
     );
     await tester.pumpAndSettle();
     expect(find.text('Delivered'), findsNothing);
@@ -247,7 +248,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: withScreenUtil(
-          MaterialApp(home: ChatScreen(conversation: convo)),
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: ChatScreen(conversation: convo)),
         ),
       ),
     );

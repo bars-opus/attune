@@ -8,6 +8,7 @@ import 'package:attune/features/location/presentation/providers/location_request
 import 'package:attune/features/location/presentation/widgets/send_location_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// "Request location" in the location picker (SendLocationSheet.leadingRows,
 /// next to "Share live location"). A soft ask: the partner sees "Kofi
@@ -49,11 +50,11 @@ class _RequestLocationRowState extends ConsumerState<RequestLocationRow> {
       case LocationRequestStatus.sent:
         Navigator.of(context).pop(const SendLocationResult(requestSent: true));
       case LocationRequestStatus.tooSoon:
-        _say(locationRequestTooSoonSentence(outcome.nextAt!));
+        _say(locationRequestTooSoonSentence(AppLocalizations.of(context)!, outcome.nextAt!));
       case LocationRequestStatus.notOpen:
-        _say(locationRequestNotOpenSentence);
+        _say(locationRequestNotOpenSentence(AppLocalizations.of(context)!));
       case LocationRequestStatus.failed:
-        _say(locationRequestFailedSentence);
+        _say(locationRequestFailedSentence(AppLocalizations.of(context)!));
     }
   }
 
@@ -65,15 +66,15 @@ class _RequestLocationRowState extends ConsumerState<RequestLocationRow> {
 
   @override
   Widget build(BuildContext context) {
-    final name = locationPartnerName(widget.partnerName) ?? 'your partner';
+    final name = locationPartnerName(widget.partnerName) ?? AppLocalizations.of(context)!.location_yourPartnerLower;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 44),
       child: InfoRowWidget(
-        title: 'Request location',
+        title: AppLocalizations.of(context)!.location_requestTitle,
         subtitle:
             _busy
-                ? 'Sending your request'
-                : 'Ask $name where they are. They choose whether to share',
+                ? AppLocalizations.of(context)!.location_requestSending
+                : AppLocalizations.of(context)!.location_requestSub(name),
         icon: Icons.person_pin_circle_outlined,
         onTap: _busy ? null : () => unawaited(_request()),
         disableTrailing: true,

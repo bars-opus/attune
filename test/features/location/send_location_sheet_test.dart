@@ -17,6 +17,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/chat_test_harness.dart' show withScreenUtil;
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 const _here = MapPoint(5.6037, -0.1870);
 
@@ -193,7 +198,7 @@ class _Harness {
           }),
         ],
         child: withScreenUtil(
-          MaterialApp(
+          MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             home: Scaffold(
               body: Builder(
                 builder:
@@ -619,8 +624,8 @@ void main() {
   });
 
   test('the accuracy sentence reads plainly', () {
-    expect(accuracySentence(12.4), 'Accurate to about 12 metres');
-    expect(accuracySentence(0.5), 'Accurate to about 1 metre');
-    expect(accuracySentence(1500), 'Accurate to about 1.5 km');
+    expect(accuracySentence(_l10n, 12.4), 'Accurate to about 12 metres');
+    expect(accuracySentence(_l10n, 0.5), 'Accurate to about 1 metre');
+    expect(accuracySentence(_l10n, 1500), 'Accurate to about 1.5 km');
   });
 }

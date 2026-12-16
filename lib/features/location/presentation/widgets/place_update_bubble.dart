@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// A place a partner chose to share: a small map picture with the pin, the
 /// name and the note.
@@ -119,8 +120,8 @@ class PlaceUpdateBubble extends StatelessWidget {
                   key: const ValueKey('place-photo-button'),
                   container: true,
                   button: true,
-                  label: 'Photo',
-                  hint: 'Opens it full screen',
+                  label: AppLocalizations.of(context)!.location_photo,
+                  hint: AppLocalizations.of(context)!.location_opensFullScreen,
                   onTap: onPhotoTap,
                   excludeSemantics: true,
                   child: GestureDetector(
@@ -176,13 +177,13 @@ class PlaceUpdateBubble extends StatelessWidget {
 
     final described =
         note == null
-            ? 'A shared location, $label'
-            : 'A shared location, $label, with a note: $note';
+            ? AppLocalizations.of(context)!.location_sharedLocation(label)
+            : AppLocalizations.of(context)!.location_sharedLocationNote(label, note);
     return Semantics(
       container: true,
       button: tappable,
-      label: photo == null ? described : '$described, and a photo',
-      hint: tappable ? 'Opens it in Maps' : null,
+      label: photo == null ? described : AppLocalizations.of(context)!.location_describedPhoto(described),
+      hint: tappable ? AppLocalizations.of(context)!.location_opensInMaps : null,
       child: InkWell(
         onTap: tappable ? _openMap : null,
         borderRadius: BorderRadius.circular(BorderRadiusTokens.md.r),

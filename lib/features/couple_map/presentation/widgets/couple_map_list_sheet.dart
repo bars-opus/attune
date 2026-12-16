@@ -43,7 +43,12 @@ class CoupleMapListContent extends StatelessWidget {
     final partnerLine = [
       if (partner?.city case final c?) c,
       if (offset != null)
-        '${formatClock(now.toUtc().add(Duration(minutes: offset)))} there',
+        AppLocalizations.of(context)!.location_clockThere(
+          formatClock(
+            AppLocalizations.of(context)!,
+            now.toUtc().add(Duration(minutes: offset)),
+          ),
+        ),
     ].join(' · ');
     final n = notice;
     final presenceCard = CardInkWell(
@@ -54,8 +59,8 @@ class CoupleMapListContent extends StatelessWidget {
             InfoRowWidget(
               // M3's secondary-text colour: meets WCAG AA at 12 sp.
               subTitleFontColor: Theme.of(context).colorScheme.onSurfaceVariant,
-              title: 'You',
-              subtitle: self.city ?? 'Your area is shared',
+              title: AppLocalizations.of(context)!.coupleMap_you,
+              subtitle: self.city ?? AppLocalizations.of(context)!.coupleMap_areaShared,
               icon: Icons.person_pin_circle_outlined,
               showAvatar: false,
               showDivider: partner != null || n != null,
@@ -65,7 +70,7 @@ class CoupleMapListContent extends StatelessWidget {
               // M3's secondary-text colour: meets WCAG AA at 12 sp.
               subTitleFontColor: Theme.of(context).colorScheme.onSurfaceVariant,
               title: partnerName,
-              subtitle: partnerLine.isEmpty ? 'On the map' : partnerLine,
+              subtitle: partnerLine.isEmpty ? AppLocalizations.of(context)!.coupleMap_onMap : partnerLine,
               icon: Icons.favorite_border,
               showAvatar: false,
               showDivider: n != null,
@@ -76,7 +81,7 @@ class CoupleMapListContent extends StatelessWidget {
                 // M3's secondary-text colour: meets WCAG AA at 12 sp.
                 subTitleFontColor:
                     Theme.of(context).colorScheme.onSurfaceVariant,
-                title: noticeText(n),
+                title: noticeText(AppLocalizations.of(context)!, n),
                 subtitle: '',
                 icon: Icons.near_me_outlined,
                 showAvatar: false,
@@ -160,7 +165,7 @@ class _CoupleMapListSheet extends ConsumerWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const BottomSheetHeader(title: 'On our map'),
+          BottomSheetHeader(title: AppLocalizations.of(context)!.coupleMap_onOurMap),
           Flexible(
             child: SingleChildScrollView(
               child: CoupleMapListContent(

@@ -7462,4 +7462,720 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get help_skip => 'Skip';
+
+  @override
+  String get location_for15Minutes => 'For 15 minutes';
+
+  @override
+  String get location_for1Hour => 'For 1 hour';
+
+  @override
+  String get location_for8Hours => 'For 8 hours';
+
+  @override
+  String get location_updatedJustNow => 'Updated just now';
+
+  @override
+  String location_updatedMinutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes ago',
+      one: '1 minute ago',
+    );
+    return 'Updated $_temp0';
+  }
+
+  @override
+  String location_updatedHoursAgo(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours ago',
+      one: '1 hour ago',
+    );
+    return 'Updated $_temp0';
+  }
+
+  @override
+  String location_stopFailed(String time) {
+    return 'Attune couldn\'t reach the internet to stop sharing. Your partner may still see your last location until you\'re back online. Sharing stops then, or at $time at the latest.';
+  }
+
+  @override
+  String location_requestTooSoon(String time) {
+    return 'You asked a little while ago. You can ask again after $time.';
+  }
+
+  @override
+  String get location_requestNotOpen => 'You can\'t ask where your partner is in this chat right now.';
+
+  @override
+  String get location_requestFailed => 'Your request wasn\'t sent. Check your connection and try again.';
+
+  @override
+  String get location_youAskedPartner => 'You asked your partner where they are';
+
+  @override
+  String location_youAskedName(String name) {
+    return 'You asked $name where they are';
+  }
+
+  @override
+  String get location_partnerWouldLikePartner => 'Your partner would like to know where you are';
+
+  @override
+  String location_partnerWouldLikeName(String name) {
+    return '$name would like to know where you are';
+  }
+
+  @override
+  String get location_firstUseNote => 'Share your location only because you want to. No one, including your partner, should pressure you into it. If you feel pressured or unsafe, help is here.';
+
+  @override
+  String get location_emergency => 'In an emergency, call your local emergency number. Attune is not an emergency service.';
+
+  @override
+  String get location_frequentRequestNote => 'Being asked often where you are? You never have to share.';
+
+  @override
+  String get location_accuracyOneMetre => 'Accurate to about 1 metre';
+
+  @override
+  String location_accuracyKm(String km) {
+    return 'Accurate to about $km km';
+  }
+
+  @override
+  String location_accuracyMetres(int metres) {
+    return 'Accurate to about $metres metres';
+  }
+
+  @override
+  String location_distanceThousandKm(String thousands) {
+    return '${thousands}k km';
+  }
+
+  @override
+  String location_distanceKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String location_durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String location_durationHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String location_clockAm(String time) {
+    return '${time}am';
+  }
+
+  @override
+  String location_clockPm(String time) {
+    return '${time}pm';
+  }
+
+  @override
+  String get location_practicallyTogether => 'Practically together';
+
+  @override
+  String location_away(String time) {
+    return '$time away';
+  }
+
+  @override
+  String location_awayOnFoot(String time) {
+    return '$time away on foot';
+  }
+
+  @override
+  String location_byRoad(String time) {
+    return '$time by road';
+  }
+
+  @override
+  String location_theyInCity(String city) {
+    return 'They in $city';
+  }
+
+  @override
+  String location_nameInCity(String name, String city) {
+    return '$name in $city';
+  }
+
+  @override
+  String get location_togetherToday => 'Together today';
+
+  @override
+  String get location_togetherTomorrow => 'Together tomorrow';
+
+  @override
+  String location_daysUntilTogether(int days) {
+    return '$days days until you\'re together';
+  }
+
+  @override
+  String location_apartForNow(String distance) {
+    return '$distance apart for now';
+  }
+
+  @override
+  String location_apart(String distance) {
+    return '$distance apart';
+  }
+
+  @override
+  String location_clockWhereTheyAre(String time) {
+    return '$time where they are';
+  }
+
+  @override
+  String location_clockThere(String time) {
+    return '$time there';
+  }
+
+  @override
+  String get location_yourPartnerLower => 'your partner';
+
+  @override
+  String get location_notifTitle => 'Sharing your location';
+
+  @override
+  String get location_notifChannel => 'Live location';
+
+  @override
+  String location_notifText(String chatName, String until) {
+    return 'Sharing your location with $chatName until $until';
+  }
+
+  @override
+  String location_bannerSharing(String until) {
+    return 'You\'re sharing your location until $until';
+  }
+
+  @override
+  String get location_stop => 'Stop';
+
+  @override
+  String location_bubbleMineUntil(String until) {
+    return 'You\'re sharing live location · until $until';
+  }
+
+  @override
+  String location_bubbleTheirsUntil(String name, String until) {
+    return '$name is sharing live location · until $until';
+  }
+
+  @override
+  String get location_bubbleEnded => 'Live location ended';
+
+  @override
+  String get location_bubbleTitle => 'Live location';
+
+  @override
+  String get location_bubbleMapMine => 'Your live location';
+
+  @override
+  String location_bubbleMapTheirs(String name) {
+    return '$name\'s location';
+  }
+
+  @override
+  String location_mapOf(String mapLabel) {
+    return 'A map of $mapLabel';
+  }
+
+  @override
+  String get location_opensInMaps => 'Opens it in Maps';
+
+  @override
+  String location_bubbleStale(String name) {
+    return '$name\'s phone hasn\'t sent an update for a while, so this may not be where they are now.';
+  }
+
+  @override
+  String get location_stopSharing => 'Stop sharing';
+
+  @override
+  String get location_seeSupport => 'See support options';
+
+  @override
+  String get location_dismissNote => 'Dismiss this note';
+
+  @override
+  String get location_beforeYouAsk => 'Before you ask or share';
+
+  @override
+  String get location_continue => 'Continue';
+
+  @override
+  String get location_notNow => 'Not now';
+
+  @override
+  String get location_shareMine => 'Share my location';
+
+  @override
+  String get location_shareDistance => 'Share how far apart you are';
+
+  @override
+  String get location_shareDistanceSub => 'Shows distance, never a location';
+
+  @override
+  String get location_together => 'Together';
+
+  @override
+  String get location_close => 'Close';
+
+  @override
+  String get location_addPhoto => 'Add a photo';
+
+  @override
+  String get location_photoSentNote => 'The photo will be sent with the place.';
+
+  @override
+  String get location_removePhoto => 'Remove the photo';
+
+  @override
+  String get location_photo => 'Photo';
+
+  @override
+  String get location_opensFullScreen => 'Opens it full screen';
+
+  @override
+  String location_sharedLocation(String label) {
+    return 'A shared location, $label';
+  }
+
+  @override
+  String location_sharedLocationNote(String label, String note) {
+    return 'A shared location, $label, with a note: $note';
+  }
+
+  @override
+  String location_describedPhoto(String described) {
+    return '$described, and a photo';
+  }
+
+  @override
+  String get location_requestTitle => 'Request location';
+
+  @override
+  String get location_requestSending => 'Sending your request';
+
+  @override
+  String location_requestSub(String name) {
+    return 'Ask $name where they are. They choose whether to share';
+  }
+
+  @override
+  String get location_placeNotFound => 'That place couldn\'t be found on the map. Try another one.';
+
+  @override
+  String get location_addNote => 'Add a note';
+
+  @override
+  String get location_sendPhotoFailed => 'Your location wasn\'t sent because the photo couldn\'t be uploaded. Check your connection and try again.';
+
+  @override
+  String get location_sendFailed => 'Your location wasn\'t sent. Check your connection and try again.';
+
+  @override
+  String get location_refresh => 'Find where you are again';
+
+  @override
+  String get location_preciseTab => 'Precise location';
+
+  @override
+  String get location_nearbyTab => 'Nearby places';
+
+  @override
+  String get location_whatIsShared => 'What is shared';
+
+  @override
+  String get location_backToMe => 'Go back to where you are';
+
+  @override
+  String get location_searchHint => 'Search or enter an address';
+
+  @override
+  String get location_sendThis => 'Send this location';
+
+  @override
+  String get location_sendThisSub => 'The point under the pin on the map';
+
+  @override
+  String get location_sendCurrent => 'Send your current location';
+
+  @override
+  String get location_finding => 'Finding where you are';
+
+  @override
+  String get location_notFoundNow => 'Your location couldn\'t be found just now. Tap refresh at the top to try again, or search for a place in Nearby places.';
+
+  @override
+  String get location_moveMap => 'Move the map to choose a point.';
+
+  @override
+  String get location_searchResults => 'Search results';
+
+  @override
+  String get location_searchUnavailable => 'Search isn\'t available right now. Try again in a moment.';
+
+  @override
+  String get location_keepTyping => 'Keep typing to search for a place.';
+
+  @override
+  String get location_noMatch => 'No places match that search.';
+
+  @override
+  String get location_findingNearby => 'Finding nearby places';
+
+  @override
+  String get location_nearbyUnavailable => 'Nearby places can\'t be shown right now. You can still search for a place.';
+
+  @override
+  String get location_noNearby => 'No nearby places found';
+
+  @override
+  String get location_searchOrMove => 'Search for a place, or move the map in Precise location to choose a point.';
+
+  @override
+  String get location_loadingPlaces => 'Loading places';
+
+  @override
+  String get location_serviceOff => 'Location is turned off on this phone, so your current location is not shown. You can still search for a place, or turn location on in Settings.';
+
+  @override
+  String get location_noPermission => 'Attune can\'t see where you are, so your current location is not shown. You can still search for a place, or allow location for Attune in Settings.';
+
+  @override
+  String get location_openSettings => 'Open Settings';
+
+  @override
+  String get location_explainOne => 'Only the place you choose is sent, once, when you tap send. Your partner sees it in the chat as a small map with its name and your note, and can open it in Maps.';
+
+  @override
+  String get location_explainTwo => 'Attune never shares where you are on its own, and nothing updates after you send it. Within 5 minutes of sending, you can delete the message, and its place is deleted with it. After that, it stays in the chat.';
+
+  @override
+  String get location_explainThree => 'If you choose to share your live location, your partner sees where you are as you move, for 15 minutes, 1 hour or 8 hours. Only your latest location is kept, and it is deleted when sharing stops.';
+
+  @override
+  String get location_liveNoAccess => 'Attune can\'t see where you are, so your live location can\'t be shared. To share it, allow location for Attune in Settings.';
+
+  @override
+  String get location_liveNoFix => 'Your location couldn\'t be found just now, so nothing was shared. Try again in a moment.';
+
+  @override
+  String get location_liveFailed => 'Your live location wasn\'t shared. Check your connection and try again.';
+
+  @override
+  String get location_shareLive => 'Share live location';
+
+  @override
+  String get location_shareLiveSub => 'Your partner sees where you are as you move, for as long as you choose';
+
+  @override
+  String get location_share => 'Share';
+
+  @override
+  String get location_liveExplainOne => 'Your partner sees where you are in the chat, updating as you move, until the time you choose. You can stop sharing at any time.';
+
+  @override
+  String get location_liveExplainTwo => 'Only your latest location is kept, and it is deleted when sharing stops. Sharing also stops if you turn location off or sign out.';
+
+  @override
+  String get couple_widgetNothingYet => 'Nothing to show yet';
+
+  @override
+  String couple_widgetDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get couple_widgetUntilTogether => 'until you\'re together';
+
+  @override
+  String get coupleMap_widgetToggle => 'Show distance on my home screen';
+
+  @override
+  String get coupleMap_widgetToggleSub => 'No names or places. Cleared by quick exit.';
+
+  @override
+  String get coupleMap_widgetPreview => 'Your home screen shows roughly this';
+
+  @override
+  String get coupleMap_widgetHowToIos => 'Touch and hold your home screen, tap +, then find Attune';
+
+  @override
+  String get coupleMap_widgetHowToAndroid => 'Touch and hold your home screen, tap Widgets, then find Attune';
+
+  @override
+  String get coupleMap_updateFailed => 'Couldn\'t update your area. Try again.';
+
+  @override
+  String get coupleMap_noPlacesToRemove => 'No places to remove';
+
+  @override
+  String coupleMap_removedPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return 'Removed $_temp0';
+  }
+
+  @override
+  String coupleMap_pausedLeft(String left) {
+    return 'Paused · $left left';
+  }
+
+  @override
+  String coupleMap_approximate(String place) {
+    return '$place · approximate';
+  }
+
+  @override
+  String get coupleMap_pinToMap => 'Pin to our map';
+
+  @override
+  String coupleMap_pinToMapSub(String sub) {
+    return 'Pin to our map. $sub';
+  }
+
+  @override
+  String get coupleMap_sharing => 'Sharing';
+
+  @override
+  String get coupleMap_chipOff => 'Off';
+
+  @override
+  String get coupleMap_chipPaused => 'Paused';
+
+  @override
+  String coupleMap_chipPausedFor(String left) {
+    return 'Paused · $left';
+  }
+
+  @override
+  String get coupleMap_chipLocationOff => 'Location is off for Attune';
+
+  @override
+  String coupleMap_chipSharingWith(String name) {
+    return 'Sharing my area with $name';
+  }
+
+  @override
+  String coupleMap_minutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String coupleMap_hours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String coupleMap_hoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get coupleMap_noticeNotSharing => 'See how far apart you are — shares your neighbourhood, never your address';
+
+  @override
+  String get coupleMap_noticeLocationOff => 'Turn on location for Attune to share your area';
+
+  @override
+  String get coupleMap_noticeJustYou => 'Just you on the map right now';
+
+  @override
+  String get coupleMap_together => 'Together';
+
+  @override
+  String coupleMap_togetherIn(String city) {
+    return 'Together · $city';
+  }
+
+  @override
+  String coupleMap_inCity(String city) {
+    return 'in $city';
+  }
+
+  @override
+  String get coupleMap_back => 'Back';
+
+  @override
+  String get coupleMap_satellite => 'Satellite view';
+
+  @override
+  String get coupleMap_mapView => 'Map view';
+
+  @override
+  String get coupleMap_storiesBoth => 'Stories: both of you';
+
+  @override
+  String get coupleMap_storiesMine => 'Stories: mine';
+
+  @override
+  String coupleMap_storiesPartner(String name) {
+    return 'Stories: $name\'s';
+  }
+
+  @override
+  String get coupleMap_recentre => 'Recentre on us';
+
+  @override
+  String get coupleMap_list => 'List';
+
+  @override
+  String get coupleMap_zoomIn => 'Zoom in';
+
+  @override
+  String get coupleMap_zoomOut => 'Zoom out';
+
+  @override
+  String get coupleMap_pinHint => 'Stories you pin from the camera appear here';
+
+  @override
+  String get coupleMap_pinPaused => 'Your area is paused';
+
+  @override
+  String get coupleMap_pinNearHome => 'This looks near your home area';
+
+  @override
+  String get coupleMap_pinNotFound => 'Couldn\'t find this place';
+
+  @override
+  String get coupleMap_pinAllow => 'Allow location for Attune to pin places';
+
+  @override
+  String get coupleMap_pinTurnOn => 'Turn on location to pin places';
+
+  @override
+  String get coupleMap_pinFinding => 'Finding this place…';
+
+  @override
+  String get coupleMap_asksLocation => 'Asks for location';
+
+  @override
+  String get coupleMap_opensSettings => 'Opens Settings';
+
+  @override
+  String get coupleMap_you => 'You';
+
+  @override
+  String get coupleMap_areaShared => 'Your area is shared';
+
+  @override
+  String get coupleMap_onMap => 'On the map';
+
+  @override
+  String get coupleMap_onOurMap => 'On our map';
+
+  @override
+  String get coupleMap_loadFailed => 'Couldn\'t load your map. Try again.';
+
+  @override
+  String get coupleMap_loading => 'Loading your map…';
+
+  @override
+  String coupleMap_chipSemantics(String label) {
+    return 'Sharing: $label';
+  }
+
+  @override
+  String get coupleMap_chipHint => 'Opens sharing settings';
+
+  @override
+  String get coupleMap_homeConfirmTitle => 'Use where you are right now as your home area?';
+
+  @override
+  String get coupleMap_homeConfirmBody => 'It stays on this phone. Pins near it start off.';
+
+  @override
+  String get coupleMap_useHere => 'Use here';
+
+  @override
+  String get coupleMap_cancel => 'Cancel';
+
+  @override
+  String get coupleMap_homeNotFound => 'Couldn\'t find where you are. Try again.';
+
+  @override
+  String get coupleMap_removeAllTitle => 'Remove all your places?';
+
+  @override
+  String get coupleMap_removeAllBody => 'Your stories stay.';
+
+  @override
+  String get coupleMap_removeAll => 'Remove all';
+
+  @override
+  String get coupleMap_untilTurnedOn => 'Until you turn it back on';
+
+  @override
+  String get coupleMap_backNextOpen => 'Then back at your next open';
+
+  @override
+  String get coupleMap_shareArea => 'Share my approximate area';
+
+  @override
+  String get coupleMap_shareAreaSub => 'Your neighbourhood, never your address. Updates when you open Attune.';
+
+  @override
+  String get coupleMap_pause1 => 'Pause for 1 hour';
+
+  @override
+  String get coupleMap_pause8 => 'Pause for 8 hours';
+
+  @override
+  String get coupleMap_pauseUntil => 'Pause until I resume';
+
+  @override
+  String get coupleMap_resume => 'Resume';
+
+  @override
+  String get coupleMap_pausedUntilResume => 'Paused until you resume';
+
+  @override
+  String get coupleMap_pauseNote => 'Pausing hides you from each other. Nobody is told.';
+
+  @override
+  String get coupleMap_warnHome => 'Warn me near home';
+
+  @override
+  String get coupleMap_warnHomeSub => 'Uses where you are now. Kept on this phone only.';
+
+  @override
+  String get coupleMap_homeSet => 'Home area set';
+
+  @override
+  String get coupleMap_homeSetSub => 'Pins near it start off';
+
+  @override
+  String get coupleMap_clearHome => 'Clear home area';
+
+  @override
+  String get coupleMap_clearHomeSub => 'Forget it on this phone';
+
+  @override
+  String get coupleMap_removeAllMine => 'Remove all my places';
+
+  @override
+  String get coupleMap_removeAllMineSub => 'Your stories stay';
 }

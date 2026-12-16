@@ -5,6 +5,11 @@ import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:attune/features/location/domain/distance_copy.dart';
 import 'package:attune/features/location/domain/partner_distance.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 final now = DateTime(2026, 10, 16, 12);
 
@@ -102,7 +107,7 @@ void main() {
       final b = build(presence(km: 12));
       expect(
         b.payload.headline,
-        distanceCopy(const PartnerDistance(km: 12)).headline,
+        distanceCopy(_l10n, const PartnerDistance(km: 12)).headline,
       );
       expect(b.payload.caption, isNull);
       expect(b.hasMap, isFalse);
@@ -113,7 +118,7 @@ void main() {
       final far = build(presence(km: 400, offset: mine + 60));
       expect(
         far.payload.headline,
-        distanceCopy(const PartnerDistance(km: 400)).headline,
+        distanceCopy(_l10n, const PartnerDistance(km: 400)).headline,
       );
       expect(far.payload.caption, '400 km apart');
       expect(far.payload.clockLine, isTrue);
@@ -238,7 +243,7 @@ void main() {
   group('resolveCoupleWidget', () {
     test('distant: the live clock leads', () {
       final v = resolveCoupleWidget(build(presence()).payload, now);
-      final there = formatClock(now.toUtc().add(const Duration(minutes: 60)));
+      final there = formatClock(_l10n, now.toUtc().add(const Duration(minutes: 60)));
       expect(v.headline, '$there there');
       expect(v.caption, '5.1k km apart');
       expect(v.clockLine, isNull);

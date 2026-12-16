@@ -1,4 +1,5 @@
 // Shared map-tab harness (couple_map_tab_test + accessibility_test).
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'dart:async';
 
 import 'package:attune/features/auth/providers/auth_provider.dart';
@@ -125,7 +126,7 @@ class TabHarness {
     child: ScreenUtilInit(
       designSize: const Size(390, 844),
       builder:
-          (_, __) => MaterialApp(
+          (_, __) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
             theme: ThemeData.light(),
             darkTheme: ThemeData.dark(),
             themeMode: themeMode,

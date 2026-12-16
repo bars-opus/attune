@@ -7,9 +7,16 @@ import 'package:attune/features/location/domain/couple_map_presence.dart';
 import 'package:attune/features/location/domain/distance_copy.dart';
 import 'package:attune/features/location/domain/partner_distance.dart';
 import 'package:attune/features/location/domain/reunion.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
+import 'dart:ui' show Locale;
 
-const neutralHeadline = 'Nothing to show yet';
+// The widget's lines are written ahead of time for the home screen and
+// mirrored natively, so they stay English for now (the words still come from
+// the language files).
+AppLocalizations get _en => lookupAppLocalizations(const Locale('en'));
+
+String get neutralHeadline => _en.couple_widgetNothingYet;
 
 String dateKey(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-'
@@ -161,9 +168,9 @@ CoupleWidgetBuild buildCoupleWidget({
   // (reminders changed) must not stay up longer (spec §4.2).
   final validUntilMs =
       (readAt ?? now).add(CoupleWidgetConfig.validFor).millisecondsSinceEpoch;
-  final apart = '${formatKm(d.km)} apart';
+  final apart = _en.location_apart(formatKm(_en, d.km));
   final offset = d.partnerUtcOffsetMinutes;
-  final copy = distanceCopy(d, now: now);
+  final copy = distanceCopy(_en, d, now: now);
   GeoPoint? at(PresenceArea a) =>
       a.cellLat == null || a.cellLng == null
           ? null
@@ -248,11 +255,13 @@ CoupleWidgetView resolveCoupleWidget(CoupleWidgetPayload stored, DateTime now) {
   final clock =
       offset == null
           ? null
-          : '${formatClock(now.toUtc().add(Duration(minutes: offset)))} there';
+          : _en.location_clockThere(
+            formatClock(_en, now.toUtc().add(Duration(minutes: offset))),
+          );
   String countdown(int d) => switch (d) {
-    0 => 'Together today',
-    1 => 'Together tomorrow',
-    _ => "$d days until you're together",
+    0 => _en.location_togetherToday,
+    1 => _en.location_togetherTomorrow,
+    _ => _en.location_daysUntilTogether(d),
   };
   if (p.hasDistance) {
     if (days != null) {
@@ -277,9 +286,9 @@ CoupleWidgetView resolveCoupleWidget(CoupleWidgetPayload stored, DateTime now) {
     return days <= 1
         ? CoupleWidgetView(headline: countdown(days))
         : CoupleWidgetView(
-          headline: '$days days',
-          caption: "until you're together",
+          headline: _en.couple_widgetDays(days),
+          caption: _en.couple_widgetUntilTogether,
         );
   }
-  return const CoupleWidgetView(headline: neutralHeadline, neutral: true);
+  return CoupleWidgetView(headline: neutralHeadline, neutral: true);
 }

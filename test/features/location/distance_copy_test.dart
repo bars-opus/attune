@@ -1,6 +1,11 @@
 import 'package:attune/features/location/domain/distance_copy.dart';
 import 'package:attune/features/location/domain/partner_distance.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:ui' show Locale;
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 
 void main() {
   group('what the row says', () {
@@ -8,7 +13,7 @@ void main() {
       'within the country it speaks in hours by road, naming their city',
       () {
         final copy = distanceCopy(
-          const PartnerDistance(km: 300, partnerCity: 'Kumasi'),
+          _l10n, const PartnerDistance(km: 300, partnerCity: 'Kumasi'),
           partnerName: 'Kofi',
         );
         expect(copy.headline, '6 hours by road');
@@ -18,7 +23,7 @@ void main() {
 
     test('far apart with no known time zone: the distance, then the city', () {
       final copy = distanceCopy(
-        const PartnerDistance(km: 900, partnerCity: 'Lagos'),
+        _l10n, const PartnerDistance(km: 900, partnerCity: 'Lagos'),
       );
       expect(copy.headline, '900 km apart');
       expect(copy.detail, 'Lagos');
@@ -28,13 +33,13 @@ void main() {
       // GPS drift alone spans this. A number here would be both absurd and
       // a movement sensor -- it would twitch while someone sat still.
       expect(
-        distanceCopy(const PartnerDistance(km: 0.4)).headline,
+        distanceCopy(_l10n, const PartnerDistance(km: 0.4)).headline,
         'Practically together',
       );
     });
 
     test('across a city it speaks in minutes, not kilometres', () {
-      final copy = distanceCopy(const PartnerDistance(km: 12));
+      final copy = distanceCopy(_l10n, const PartnerDistance(km: 12));
       expect(copy.headline, contains('min'));
       expect(copy.headline, isNot(contains('km')));
     });
@@ -43,7 +48,7 @@ void main() {
       // The strongest thing this can say to a long-distance couple: the
       // distance is temporary, and here is when it ends.
       final copy = distanceCopy(
-        const PartnerDistance(km: 5100, daysUntilTogether: 12),
+        _l10n, const PartnerDistance(km: 5100, daysUntilTogether: 12),
       );
 
       expect(copy.headline, "12 days until you're together");
@@ -56,7 +61,7 @@ void main() {
 
     test('far apart with nothing booked leads with their clock', () {
       final copy = distanceCopy(
-        const PartnerDistance(km: 5100, partnerUtcOffsetMinutes: 60),
+        _l10n, const PartnerDistance(km: 5100, partnerUtcOffsetMinutes: 60),
         now: DateTime.utc(2026, 9, 2, 22, 15),
       );
       expect(copy.headline, '11:15pm where they are');
