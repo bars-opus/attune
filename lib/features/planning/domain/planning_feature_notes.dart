@@ -1,6 +1,8 @@
 // "How this plan works" (owner 2026-12-06): after the last block of a plan
 // in a template category, a short note per feature the plan has. Written
 // once per feature, never per template; static, never saved anywhere.
+import 'package:attune/i10n/generated/app_localizations.dart';
+
 import '../data/planning_models.dart';
 
 /// What a note explains: a block kind, with the shopping list and a habit
@@ -87,6 +89,7 @@ const _priority = [
 /// isn't there. A shopping list then reads as a plain checklist; the rest
 /// get no note.
 List<PlanningFeatureNote> planningFeatureNotes(
+  AppLocalizations l,
   List<PlanningBlock> blocks, {
   int max = 4,
   Set<PlanningFeature> unavailable = const {},
@@ -106,102 +109,32 @@ List<PlanningFeatureNote> planningFeatureNotes(
       )).take(max).toSet();
   return [
     for (final f in order)
-      if (kept.contains(f)) planningFeatureNote(f),
+      if (kept.contains(f)) planningFeatureNote(l, f),
   ];
 }
 
 /// One feature's note. Every sentence is true of the app as it is.
-PlanningFeatureNote planningFeatureNote(PlanningFeature f) {
+PlanningFeatureNote planningFeatureNote(AppLocalizations l, PlanningFeature f) {
   final (title, body) = switch (f) {
-    PlanningFeature.shoppingList => (
-      'At the shop',
-      'Tap "I\'m at the shop" to let your partner know, and then shop aisle by aisle. '
-          'If you add prices, you can see an Estimated total before you go.',
-    ),
-    PlanningFeature.checklist => (
-      'More than a tick',
-      "Tap an item to give it a due date, a reminder, a repeat or someone who's on it, and swipe right to remove one.",
-    ),
-    PlanningFeature.goal => (
-      'Track your goal',
-      "Tap Add each time you put something toward it, and once there's a target and a date, the line above says how you're pacing. "
-          'If you need to take a contribution back, swipe it right.',
-    ),
-    PlanningFeature.steps => (
-      'Steps add up',
-      'Each item you tick on the checklist it follows moves the goal along, '
-          "and once there's a date, the line above says how you're pacing.",
-    ),
-    PlanningFeature.habit => (
-      'A fresh week, every week',
-      'Tap Did it today each time, or Another day for one you missed, and the week starts again every Monday.',
-    ),
-    PlanningFeature.budget => (
-      'Budget and Breakdown',
-      'Tap Counts to choose what it adds up, which can be every expense in the plan or a single list, and Breakdown shows where the money goes.',
-    ),
-    PlanningFeature.expenses => (
-      'Paid or still to pay',
-      'Swipe left to mark an expense paid, or swipe right to delete it, '
-          "and the totals show what's paid and what's left to pay.",
-    ),
-    PlanningFeature.datePoll => (
-      'Pick dates together',
-      'Suggest a few dates and tap Works for me on the ones you can do, '
-          "and once everyone's in on one, Lock it in makes it the plan's date.",
-    ),
-    PlanningFeature.countdown => (
-      'Counting down',
-      "Tap the countdown to count to one of the plan's dates or to a date of its own, and it shows how many days are left.",
-    ),
-    PlanningFeature.dualClock => (
-      'Your time and theirs',
-      "This shows your time and your partner's time, with their city, and it fills in when your partner shares their location.",
-    ),
-    PlanningFeature.wishlist => (
-      'Gifts stay a surprise',
-      // I got it and what Ideas are for (owner 2026-12-08).
-      "Tap I'll get this on your partner's wish, which stays a surprise until you mark it given, or tap I got it on your own wish once you've bought it yourself. "
-          "Ideas for your partner are gifts you're thinking of getting them, and only you can see them.",
-    ),
-    PlanningFeature.pickList => (
-      'Hearts stay private',
-      'What you heart or like stays private until you both pick the same one, and then it shows as a match for you both.',
-    ),
-    PlanningFeature.contacts => (
-      'Who to call',
-      'Tap a contact to call, text or email them, or to save them to your phone, '
-          'and swipe right to remove one.',
-    ),
-    PlanningFeature.table => (
-      'Make the table yours',
-      'Tap the columns button to add money, dates, yes or no, and more. '
-          'To edit a row, tap it, and to delete it, swipe it right.',
-    ),
-    PlanningFeature.place => (
-      'Find your way there',
-      'Tap Open in Maps to get there, and use the pencil to change the place.',
-    ),
-    PlanningFeature.link => (
-      'Links open in place',
-      'A link shows a preview, and YouTube links play right here, '
-          "and you can change it with Edit link in the block's menu.",
-    ),
-    PlanningFeature.photo => (
-      'Your photos',
-      'You can add up to 10 photos, and location details are taken out before they are saved. '
-          'Swipe the pile to browse, and tap one to open it.',
-    ),
-    PlanningFeature.date => (
-      'On your calendar',
-      'A date you set here shows on your shared calendar, with a countdown under it, '
-          'and you can pick a single day or a start and an end.',
-    ),
-    PlanningFeature.text => (
-      'Write it your way',
-      'Tap into the text and use Home for headings, colours and lists, '
-          'and Insert adds a checklist, a date or more where your cursor is.',
-    ),
+    PlanningFeature.shoppingList => (l.planning_featureNote_shoppingTitle, l.planning_featureNote_shoppingBody),
+    PlanningFeature.checklist => (l.planning_featureNote_checklistTitle, l.planning_featureNote_checklistBody),
+    PlanningFeature.goal => (l.planning_featureNote_goalTitle, l.planning_featureNote_goalBody),
+    PlanningFeature.steps => (l.planning_featureNote_stepsTitle, l.planning_featureNote_stepsBody),
+    PlanningFeature.habit => (l.planning_featureNote_habitTitle, l.planning_featureNote_habitBody),
+    PlanningFeature.budget => (l.planning_featureNote_budgetTitle, l.planning_featureNote_budgetBody),
+    PlanningFeature.expenses => (l.planning_featureNote_expensesTitle, l.planning_featureNote_expensesBody),
+    PlanningFeature.datePoll => (l.planning_featureNote_datePollTitle, l.planning_featureNote_datePollBody),
+    PlanningFeature.countdown => (l.planning_featureNote_countdownTitle, l.planning_featureNote_countdownBody),
+    PlanningFeature.dualClock => (l.planning_featureNote_dualClockTitle, l.planning_featureNote_dualClockBody),
+    PlanningFeature.wishlist => (l.planning_featureNote_wishlistTitle, l.planning_featureNote_wishlistBody),
+    PlanningFeature.pickList => (l.planning_featureNote_pickListTitle, l.planning_featureNote_pickListBody),
+    PlanningFeature.contacts => (l.planning_featureNote_contactsTitle, l.planning_featureNote_contactsBody),
+    PlanningFeature.table => (l.planning_featureNote_tableTitle, l.planning_featureNote_tableBody),
+    PlanningFeature.place => (l.planning_featureNote_placeTitle, l.planning_featureNote_placeBody),
+    PlanningFeature.date => (l.planning_featureNote_dateTitle, l.planning_featureNote_dateBody),
+    PlanningFeature.link => (l.planning_featureNote_linkTitle, l.planning_featureNote_linkBody),
+    PlanningFeature.photo => (l.planning_featureNote_photoTitle, l.planning_featureNote_photoBody),
+    PlanningFeature.text => (l.planning_featureNote_textTitle, l.planning_featureNote_textBody),
   };
   return (feature: f, title: title, body: body);
 }

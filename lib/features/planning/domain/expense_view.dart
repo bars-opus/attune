@@ -2,6 +2,7 @@ import '../data/planning_models.dart';
 import 'planning_bills.dart';
 import 'planning_groceries.dart';
 import 'planning_money.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// How an Expenses block's lines are ordered on this device.
 /// [due] (Bills v2): unpaid lines by due date, soonest (most overdue)
@@ -125,11 +126,13 @@ typedef PlanningChartLine = ({String label, int minor, String currency, Planning
 /// left out, never converted, and [otherCurrencies] says so. With [today]
 /// (Round 6), a bill that repeats is paid while this month's is.
 PlanningChart? planningExpenseChart(
+  AppLocalizations l,
   List<PlanningItem> items, {
   ({int minor, String currency})? budgetLeft,
   int limit = 8,
   DateTime? today,
 }) => _chart(
+  l,
   [
     for (final i in items)
       if (i.amountMinor != null && i.currency != null)
@@ -171,6 +174,7 @@ String planningTableCurrency(
 /// With [today] (Round 6), a bill that repeats is paid while this month's
 /// is, as in the Expenses view.
 PlanningChart? planningBudgetChart(
+  AppLocalizations l,
   PlanningBlock budget,
   List<PlanningBlock> blocks, {
   required String planCurrency,
@@ -194,7 +198,7 @@ PlanningChart? planningBudgetChart(
       });
       final label = text == null ? null : row.cells[text.key];
       lines.add((
-        label: label is String && label.trim().isNotEmpty ? label : 'Row ${n + 1}',
+        label: label is String && label.trim().isNotEmpty ? label : l.planning_expenseRowN(n + 1),
         minor: minor,
         // A table's money reads in its budget's currency (owner 2026-12-07).
         currency: currency,
@@ -261,6 +265,7 @@ PlanningChart? planningBudgetChart(
   }
   final target = budget.targetMinor;
   return _chart(
+    l,
     lines,
     currency: currency,
     budgetLeft: target == null ? null : (minor: target - (computed?.spentMinor ?? 0), currency: currency),
@@ -272,11 +277,13 @@ PlanningChart? planningBudgetChart(
 /// biggest first, in the currency with the most spent.
 /// [currency] (the total's first) when given, so the two agree.
 PlanningChart? planningSpendChartFrom(
+  AppLocalizations l,
   List<PlanningChartLine> lines, {
   String? currency,
-}) => _chart(lines, currency: currency);
+}) => _chart(l, lines, currency: currency);
 
 PlanningChart? _chart(
+  AppLocalizations l,
   List<PlanningChartLine> lines, {
   String? currency,
   ({int minor, String currency})? budgetLeft,
@@ -307,7 +314,7 @@ PlanningChart? _chart(
     });
   var slices = [for (final (_, l) in indexed) l];
   final left = hasLeft
-      ? (label: 'Left in budget', value: budgetLeft.minor / divisor, kind: PlanningChartSlice.left)
+      ? (label: l.planning_expenseLeftInBudget, value: budgetLeft.minor / divisor, kind: PlanningChartSlice.left)
       : null;
   final room = left == null ? limit : limit - 1;
   if (slices.length > room) {
@@ -316,7 +323,7 @@ PlanningChart? _chart(
     slices = [
       ...slices.take(room - 1),
       (
-        label: 'Other',
+        label: l.planning_expenseOther,
         value: rest.fold<double>(0, (sum, l) => sum + l.value),
         // Paid (or counted) only if all of them are.
         kind: kinds.length == 1 ? kinds.single : PlanningChartSlice.unpaid,

@@ -5,6 +5,7 @@ library;
 
 import 'dart:math';
 
+import 'package:attune/i10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 
 import '../data/planning_models.dart';
@@ -28,9 +29,9 @@ class DateSurprisePick {
   bool get matched => item?.matched ?? false;
 
   /// What it is: their note, else the library's.
-  String? get about {
+  String? about(AppLocalizations l) {
     final note = item?.details.notes?.trim();
-    return note != null && note.isNotEmpty ? note : library?.about;
+    return note != null && note.isNotEmpty ? note : library?.about(l);
   }
 
   String get key => dateIdeaNameKey(title);
@@ -41,6 +42,7 @@ class DateSurprisePick {
 /// out, as before (a date not repeated within a month).
 List<DateSurprisePick> dateSurprisePool(
   List<PlanningItem> own, {
+  required AppLocalizations l,
   List<DateIdea> library = dateIdeaLibrary,
   Map<String, DateTime> lastPlanned = const {},
   DateTime? since,
@@ -59,9 +61,9 @@ List<DateSurprisePick> dateSurprisePool(
           item: i,
           library: dateIdeaNamed(i.text),
         ),
-    for (final l in library)
-      if (!mine.contains(dateIdeaNameKey(l.title)))
-        DateSurprisePick(title: l.title, library: l),
+    for (final idea in library)
+      if (!mine.contains(dateIdeaNameKey(idea.title(l))))
+        DateSurprisePick(title: idea.title(l), library: idea),
   ];
 }
 

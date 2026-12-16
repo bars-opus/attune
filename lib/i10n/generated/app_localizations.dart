@@ -11742,6 +11742,12534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get partnerTicks_see;
+
+  /// Error shown when the couple's planning is closed (relationship ended or archived).
+  ///
+  /// In en, this message translates to:
+  /// **'Planning is closed for this relationship.'**
+  String get planning_errClosed;
+
+  /// Error shown when the planning session is no longer signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to keep planning.'**
+  String get planning_errSignInAgain;
+
+  /// Error shown when the plan or item you opened no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'That was removed by your partner.'**
+  String get planning_errRemovedByPartner;
+
+  /// Error shown when saving a plan that your partner saved first.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this.'**
+  String get planning_errPartnerChangedThis;
+
+  /// Error when a plan page has the most blocks allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is full. Remove a block to add another.'**
+  String get planning_errLimitBlocksPerEntry;
+
+  /// Error when a list block has the most items allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This list is full. Start a new list to add more.'**
+  String get planning_errLimitItemsPerBlock;
+
+  /// Error when the most categories are in use.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the most categories allowed. Hide or delete one first.'**
+  String get planning_errLimitCategories;
+
+  /// Error when a text block is over its length limit.
+  ///
+  /// In en, this message translates to:
+  /// **'That text is too long. Split it into two blocks.'**
+  String get planning_errLimitTextTooLong;
+
+  /// Error when 20 plans are already pinned in a category.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pin up to 20 plans here. Unpin one to pin this.'**
+  String get planning_errLimitPinned;
+
+  /// Error when a table block has 500 rows.
+  ///
+  /// In en, this message translates to:
+  /// **'This table is full (500 rows). Start a new table to add more.'**
+  String get planning_errLimitTableRows;
+
+  /// Error when a saving goal has 5,000 entries.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal is full (5,000 entries). Start a new one to keep going.'**
+  String get planning_errLimitContributions;
+
+  /// Error when a habit already has a mark for that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Already counted for that day.'**
+  String get planning_errHabitDayTaken;
+
+  /// Error when a name or idea is already on the pick list.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s already on the list.'**
+  String get planning_errPickDuplicate;
+
+  /// Error when a take-out would take an amount goal below zero. Deducted is the name of a goal line type.
+  ///
+  /// In en, this message translates to:
+  /// **'That would take this goal below zero. Take back a \"Deducted\" line first.'**
+  String get planning_errGoalBelowZero;
+
+  /// Error when a photo block already holds 10 photos.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo block holds 10 photos. Add another photo block.'**
+  String get planning_errLimitPhotos;
+
+  /// Error for any other limit reached.
+  ///
+  /// In en, this message translates to:
+  /// **'That is over the limit. Make it shorter and try again.'**
+  String get planning_errLimitGeneric;
+
+  /// Error when a title is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a title (up to 120 characters).'**
+  String get planning_errInvalidTitle;
+
+  /// Error when a name is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name (up to 40 characters).'**
+  String get planning_errInvalidName;
+
+  /// Error when text is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something (up to 500 characters).'**
+  String get planning_errInvalidText;
+
+  /// Error when text formatting is not accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Some formatting is not supported. Remove it and save again.'**
+  String get planning_errInvalidAttribute;
+
+  /// Error when a web address is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address starting with http:// or https://.'**
+  String get planning_errInvalidUrl;
+
+  /// Error when an expense is missing its description or amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what it was for and an amount like 12.50.'**
+  String get planning_errInvalidAmount;
+
+  /// Error when a split share is more than the expense amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Their share can\'t be more than the amount.'**
+  String get planning_errInvalidSplitShare;
+
+  /// Error when a split percentage is out of range.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage from 0 to 100'**
+  String get planning_errInvalidSplitPct;
+
+  /// Error when a bill is set to repeat other than monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'A bill can repeat every month only.'**
+  String get planning_errInvalidRepeat;
+
+  /// Error when a label is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name (up to 120 characters).'**
+  String get planning_errInvalidLabel;
+
+  /// Error when no currency is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a currency.'**
+  String get planning_errInvalidCurrency;
+
+  /// Error when a table column has no name or too long a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Give every column a name (up to 40 characters).'**
+  String get planning_errInvalidColumns;
+
+  /// Error when a photo path is rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo couldn\'t be added. Try another one.'**
+  String get planning_errInvalidPhoto;
+
+  /// Error for any other rejected input.
+  ///
+  /// In en, this message translates to:
+  /// **'That could not be saved. Check it and try again.'**
+  String get planning_errInvalidGeneric;
+
+  /// Error when the network or server cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach Attune. Check your connection and try again.'**
+  String get planning_errNetworkError;
+
+  /// Error text when an action needs the Plus plan (the paywall normally opens instead).
+  ///
+  /// In en, this message translates to:
+  /// **'This is part of Plus.'**
+  String get planning_errPlusRequired;
+
+  /// Tooltip on the search button in the couples journal app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Search plans'**
+  String get planning_homeSearchTooltip;
+
+  /// Tooltip on the info button in the couples journal app bar that opens the documentation.
+  ///
+  /// In en, this message translates to:
+  /// **'About the couples journal'**
+  String get planning_homeAboutTooltip;
+
+  /// Label of the Planning tab on the couples journal home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get planning_homeTabPlanning;
+
+  /// Label of the Calendar tab on the couples journal home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get planning_homeTabCalendar;
+
+  /// Accessibility label of the skeleton shown while the journal categories load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading categories'**
+  String get planning_homeLoadingCategories;
+
+  /// Row that expands the list of hidden planning categories; count is how many are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden ({count})'**
+  String planning_homeHiddenCount(int count);
+
+  /// Row at the end of the categories list and the title of the new category sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get planning_homeNewCategory;
+
+  /// Title of the info box on the journal home explaining that the journal is shared by the couple.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by both of you'**
+  String get planning_homeSharedTitle;
+
+  /// Body of the shared journal info box on the journal home.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything here is shared: either of you can add, edit or delete any plan, and you both see every change. For thoughts just for you, use your Reflection Journal — only you can see it.'**
+  String get planning_homeSharedBody;
+
+  /// Title of the info box on the journal home about finishing or archiving a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Done with a plan?'**
+  String get planning_homeDoneTitle;
+
+  /// Body of the info box about finishing or archiving a plan; Put away gently and Reopen are menu actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark it done, or choose \"Put away gently\" in its menu to archive it quietly — no one is notified, its reminders stop, and Reopen brings it back.'**
+  String get planning_homeDoneBody;
+
+  /// Heading above the list of gallery ideas in the new category sheet when none are suggested, and while they load.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from an idea'**
+  String get planning_homeStartFromIdea;
+
+  /// Heading above the suggested gallery ideas in the new category sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get planning_homeSuggestedForYou;
+
+  /// Heading above the remaining gallery ideas in the new category sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'More ideas'**
+  String get planning_homeMoreIdeas;
+
+  /// Row in the new category sheet that starts an empty category.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank category'**
+  String get planning_homeBlankCategory;
+
+  /// Subtitle of the Blank category row.
+  ///
+  /// In en, this message translates to:
+  /// **'Name it and build its template yourself'**
+  String get planning_homeBlankCategoryHint;
+
+  /// Accessibility label of the skeleton shown while gallery ideas load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ideas'**
+  String get planning_homeLoadingIdeas;
+
+  /// Calm error line in the new category sheet when the gallery ideas fail to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas couldn\'t load. You can still start a blank category.'**
+  String get planning_homeIdeasError;
+
+  /// Text shown briefly while swiping towards the Map tab, before the map opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the map…'**
+  String get planning_homeOpeningMap;
+
+  /// New plan sheet: help text at the top of the date range picker for trip dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dates'**
+  String get planning_newPlanDatesHelp;
+
+  /// New plan sheet: header of the trip destination step.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going?'**
+  String get planning_newPlanWhereTitle;
+
+  /// New plan sheet: header of the event date step when no event type is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the day?'**
+  String get planning_newPlanWhenTitle;
+
+  /// New plan sheet: header button on the last step, makes the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get planning_newPlanCreate;
+
+  /// New plan sheet: header button that goes to the next step.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get planning_newPlanNext;
+
+  /// New plan sheet: label of the plan title field.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get planning_newPlanTitleLabel;
+
+  /// New plan sheet: error under the title field when Next is tapped with no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a title'**
+  String get planning_newPlanTitleError;
+
+  /// New plan sheet: segmented choice to start the plan from a template.
+  ///
+  /// In en, this message translates to:
+  /// **'Use template'**
+  String get planning_newPlanUseTemplate;
+
+  /// New plan sheet: screen reader label of the Plus mark on the locked Use template choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use template, Plus feature'**
+  String get planning_newPlanUseTemplatePlus;
+
+  /// New plan sheet: segmented choice to start a plan with no template.
+  ///
+  /// In en, this message translates to:
+  /// **'Start blank'**
+  String get planning_newPlanStartBlank;
+
+  /// New plan sheet: shown under the title once a date idea is picked; {idea} is the idea's title in lower case.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll add what {idea} is about and things to try to the plan.'**
+  String planning_newPlanIdeaPicked(String idea);
+
+  /// New plan sheet: button that closes the sheet and opens the date idea library.
+  ///
+  /// In en, this message translates to:
+  /// **'Need an idea? Browse ideas'**
+  String get planning_newPlanBrowseIdeas;
+
+  /// New plan sheet: trip dates choice for when the dates are known.
+  ///
+  /// In en, this message translates to:
+  /// **'I know them'**
+  String get planning_newPlanDatesKnown;
+
+  /// New plan sheet: subtitle of the trip dates choice before dates are picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the dates'**
+  String get planning_newPlanPickDates;
+
+  /// New plan sheet: trip dates choice for when the dates are not known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get planning_newPlanDatesLater;
+
+  /// New plan sheet: subtitle of the Not yet dates choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose them together in the plan'**
+  String get planning_newPlanDatesLaterSubtitle;
+
+  /// New plan sheet: subtitle of a single-date choice before a date is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the date'**
+  String get planning_newPlanPickDate;
+
+  /// New plan sheet: label of the budget amount field.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get planning_newPlanBudget;
+
+  /// New plan sheet: header of the goal step for a money goal.
+  ///
+  /// In en, this message translates to:
+  /// **'How much are you saving toward?'**
+  String get planning_newPlanDetailMoney;
+
+  /// New plan sheet: header of the goal step for a counting goal.
+  ///
+  /// In en, this message translates to:
+  /// **'What number are you aiming for?'**
+  String get planning_newPlanDetailCount;
+
+  /// New plan sheet: header of the goal step for a checklist goal.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you want it done?'**
+  String get planning_newPlanDetailChecklist;
+
+  /// New plan sheet: header of the goal step for a habit goal.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times a week?'**
+  String get planning_newPlanDetailHabit;
+
+  /// New plan sheet: label of the money goal's target amount field.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get planning_newPlanTarget;
+
+  /// New plan sheet: label of the counting goal's target number field.
+  ///
+  /// In en, this message translates to:
+  /// **'Target number'**
+  String get planning_newPlanTargetNumber;
+
+  /// New plan sheet: label of the money goal's amount saved so far.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved so far'**
+  String get planning_newPlanSavedSoFar;
+
+  /// New plan sheet: label of the counting goal's number done so far.
+  ///
+  /// In en, this message translates to:
+  /// **'Done so far'**
+  String get planning_newPlanDoneSoFar;
+
+  /// New plan sheet: title of the trip destination choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get planning_newPlanDestination;
+
+  /// New plan sheet: subtitle of the destination choice before a place is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place'**
+  String get planning_newPlanSearchPlace;
+
+  /// New plan sheet: title of the event day choice.
+  ///
+  /// In en, this message translates to:
+  /// **'The day'**
+  String get planning_newPlanTheDay;
+
+  /// New plan sheet: hint under the event day choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure yet? Create it now and add the day later.'**
+  String get planning_newPlanWhenLater;
+
+  /// New plan sheet: title of the goal's target date row.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get planning_newPlanTargetDate;
+
+  /// New plan sheet: error shown when Next is tapped on a question step with nothing chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one, or tap Skip'**
+  String get planning_newPlanChooseOne;
+
+  /// New plan sheet: button under a question that makes the plan from the template as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get planning_newPlanSkip;
+
+  /// New plan sheet: a date range of different days, {start} and {end} are short dates.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String planning_newPlanRange(String start, String end);
+
+  /// New plan sheet: screen reader label of the check mark on the chosen option.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get planning_newPlanSelected;
+
+  /// New plan sheet: a wheel row for how many times a week a habit happens.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Once a week} other{{count} times a week}}'**
+  String planning_newPlanTimesAWeek(int count);
+
+  /// Countdown: label when the counted date is today (chip and big headline).
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get planning_countdownToday;
+
+  /// Countdown: label when the counted date is tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get planning_countdownTomorrow;
+
+  /// Countdown: short label when the counted date was yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get planning_countdownYesterday;
+
+  /// Countdown: short label for how many days until the date.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String planning_countdownDaysAway(int count);
+
+  /// Countdown: how many days ago the date was.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day ago} other{{count} days ago}}'**
+  String planning_countdownDaysAgo(int count);
+
+  /// Countdown chip: days left until the date.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day to go} other{{count} days to go}}'**
+  String planning_countdownDaysToGo(int count);
+
+  /// Countdown: header of the sheet where the person picks which date the countdown counts to.
+  ///
+  /// In en, this message translates to:
+  /// **'Count to'**
+  String get planning_countdownChooseTitle;
+
+  /// Countdown: name used for a plan date that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get planning_countdownDateFallback;
+
+  /// Countdown: option to count to one date.
+  ///
+  /// In en, this message translates to:
+  /// **'A single date'**
+  String get planning_countdownSingleDate;
+
+  /// Countdown: option to count to a date range (start and end).
+  ///
+  /// In en, this message translates to:
+  /// **'A start and an end date'**
+  String get planning_countdownDateRange;
+
+  /// Countdown: option to clear the plan's date.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the date'**
+  String get planning_countdownRemoveDate;
+
+  /// Countdown snackbar: the partner saved a change at the same time, so their version is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed the countdown. Showing theirs.'**
+  String get planning_countdownPartnerChangedCountdown;
+
+  /// Countdown snackbar: the partner changed the date at the same time, so their version is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this date. Showing theirs.'**
+  String get planning_countdownPartnerChangedDate;
+
+  /// Countdown: title shown when the block has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get planning_countdownDefaultTitle;
+
+  /// Countdown panel screen-reader label: title, chip, date line, and days gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown, {title}. {chip}, {line}. {days}'**
+  String planning_countdownSemantics(String title, String chip, String line, String days);
+
+  /// Countdown screen-reader text: how many of the counted days have gone.
+  ///
+  /// In en, this message translates to:
+  /// **'{gone} of {total, plural, one{{total} day} other{{total} days}} gone.'**
+  String planning_countdownDaysGone(int gone, int total);
+
+  /// Countdown screen-reader text while the couple is together on the trip or visit.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} of {total, plural, one{{total} day} other{{total} days}} together.'**
+  String planning_countdownDaysTogether(int day, int total);
+
+  /// Countdown chip/headline while the visit or trip is happening.
+  ///
+  /// In en, this message translates to:
+  /// **'Together now'**
+  String get planning_countdownTogetherNow;
+
+  /// Countdown: which day of the visit it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of {total}'**
+  String planning_countdownDayOf(int day, int total);
+
+  /// Countdown screen-reader text when the counted date has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'All its days have gone.'**
+  String get planning_countdownAllDaysGone;
+
+  /// Countdown chip when no date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'No date yet'**
+  String get planning_countdownNoDateYet;
+
+  /// Countdown: button/heading to choose the date to count to.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get planning_countdownPickDate;
+
+  /// Countdown panel screen-reader label when there is no date.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown, {title}. No date yet. Pick a date.'**
+  String planning_countdownNoDateSemantics(String title);
+
+  /// Countdown row naming the plan date it counts to.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts to: {title}'**
+  String planning_countdownCountsTo(String title);
+
+  /// Countdown with no date while the plan has a date poll.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock a date in the poll and the countdown starts.'**
+  String get planning_countdownAddDateHintPoll;
+
+  /// Countdown with no date.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a date to this plan and the countdown starts.'**
+  String get planning_countdownAddDateHint;
+
+  /// Countdown big number caption: the unit under the number (day or days).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{day} other{days}}'**
+  String planning_countdownDayUnit(int count);
+
+  /// Countdown big number caption under the days: days still to go.
+  ///
+  /// In en, this message translates to:
+  /// **'to go'**
+  String get planning_countdownToGoCaption;
+
+  /// Countdown big number caption under the days: days that have passed.
+  ///
+  /// In en, this message translates to:
+  /// **'ago'**
+  String get planning_countdownAgoCaption;
+
+  /// Countdown screen-reader label: headline then the quiet line.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown. {headline}. {line}'**
+  String planning_countdownSaid(String headline, String line);
+
+  /// Countdown: name used for a date poll that has no title, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'the poll'**
+  String get planning_countdownThePoll;
+
+  /// Countdown headline: the date option both partners chose.
+  ///
+  /// In en, this message translates to:
+  /// **'{range} works for {couple}'**
+  String planning_countdownReadyWorks(String range, String couple);
+
+  /// Countdown: line under the date both partners chose.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock it in and the countdown starts.'**
+  String get planning_countdownLockStarts;
+
+  /// Countdown headline while the date poll is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your dates'**
+  String get planning_countdownPickYourDates;
+
+  /// Countdown: the date poll has no options yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a few dates in {poll} and the countdown starts.'**
+  String planning_countdownSuggestDates(String poll);
+
+  /// Countdown: the date poll has options to vote on.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the dates that work for you in {poll}.'**
+  String planning_countdownMarkDates(String poll);
+
+  /// Countdown button that scrolls to the date poll.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {poll}'**
+  String planning_countdownGoTo(String poll);
+
+  /// Countdown screen-reader label while together.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown. Together now. Day {day} of {total}'**
+  String planning_countdownTogetherSemantics(int day, int total);
+
+  /// Countdown button that locks the date option both partners chose.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock it in'**
+  String get planning_countdownLockIt;
+
+  /// Date idea library: the name of the "Beach day" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Beach day'**
+  String get planning_dateIdea_beach_day_title;
+
+  /// Date idea library: a sentence or two saying what the "Beach day" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole day by the water with nowhere else to be. Salt air and sand slow you both down.'**
+  String get planning_dateIdea_beach_day_about;
+
+  /// Date idea library: thing to do number 1 on the "Beach day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack a picnic and a speaker'**
+  String get planning_dateIdea_beach_day_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Beach day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a sandcastle and judge each other\'s'**
+  String get planning_dateIdea_beach_day_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Beach day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim, then nap under an umbrella'**
+  String get planning_dateIdea_beach_day_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Beach day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay for the sunset'**
+  String get planning_dateIdea_beach_day_activity4;
+
+  /// Date idea library: the name of the "Hiking" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiking'**
+  String get planning_dateIdea_hiking_title;
+
+  /// Date idea library: a sentence or two saying what the "Hiking" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a trail and walk it side by side. Time on your feet gives you room to talk properly.'**
+  String get planning_dateIdea_hiking_about;
+
+  /// Date idea library: thing to do number 1 on the "Hiking" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a trail that suits you both'**
+  String get planning_dateIdea_hiking_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Hiking" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring water and snacks to share'**
+  String get planning_dateIdea_hiking_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Hiking" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at the best view for photos'**
+  String get planning_dateIdea_hiking_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Hiking" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap stories on the way back'**
+  String get planning_dateIdea_hiking_activity4;
+
+  /// Date idea library: the name of the "Zoo" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoo'**
+  String get planning_dateIdea_zoo_title;
+
+  /// Date idea library: a sentence or two saying what the "Zoo" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Wander past the animals like kids again. It is easy to laugh together when a monkey steals the show.'**
+  String get planning_dateIdea_zoo_about;
+
+  /// Date idea library: thing to do number 1 on the "Zoo" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your favourite animal each'**
+  String get planning_dateIdea_zoo_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Zoo" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess what each animal is thinking'**
+  String get planning_dateIdea_zoo_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Zoo" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a snack by the pond'**
+  String get planning_dateIdea_zoo_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Zoo" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a silly photo at the gift shop'**
+  String get planning_dateIdea_zoo_activity4;
+
+  /// Date idea library: the name of the "Picnic in the park" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Picnic in the park'**
+  String get planning_dateIdea_picnic_in_the_park_title;
+
+  /// Date idea library: a sentence or two saying what the "Picnic in the park" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread a cloth under a tree and eat slowly. Simple food outside feels like a small holiday.'**
+  String get planning_dateIdea_picnic_in_the_park_about;
+
+  /// Date idea library: thing to do number 1 on the "Picnic in the park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack food you both love'**
+  String get planning_dateIdea_picnic_in_the_park_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Picnic in the park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a blanket and a ball'**
+  String get planning_dateIdea_picnic_in_the_park_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Picnic in the park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Put your phones away for an hour'**
+  String get planning_dateIdea_picnic_in_the_park_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Picnic in the park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie back and name shapes in the clouds'**
+  String get planning_dateIdea_picnic_in_the_park_activity4;
+
+  /// Date idea library: the name of the "Sunset walk" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset walk'**
+  String get planning_dateIdea_sunset_walk_title;
+
+  /// Date idea library: a sentence or two saying what the "Sunset walk" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk as the day cools and the sky changes colour. It is a gentle way to end the day together.'**
+  String get planning_dateIdea_sunset_walk_about;
+
+  /// Date idea library: thing to do number 1 on the "Sunset walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a route with a good view'**
+  String get planning_dateIdea_sunset_walk_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Sunset walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold hands and walk slowly'**
+  String get planning_dateIdea_sunset_walk_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Sunset walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell each other the best part of your day'**
+  String get planning_dateIdea_sunset_walk_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Sunset walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take one photo of the sky'**
+  String get planning_dateIdea_sunset_walk_activity4;
+
+  /// Date idea library: the name of the "Stargazing" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Stargazing'**
+  String get planning_dateIdea_stargazing_title;
+
+  /// Date idea library: a sentence or two saying what the "Stargazing" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a dark spot and look up together. Feeling small under the sky makes your talk go deeper.'**
+  String get planning_dateIdea_stargazing_about;
+
+  /// Date idea library: thing to do number 1 on the "Stargazing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a mat and a light blanket'**
+  String get planning_dateIdea_stargazing_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Stargazing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the brightest star and name it'**
+  String get planning_dateIdea_stargazing_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Stargazing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a wish each'**
+  String get planning_dateIdea_stargazing_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Stargazing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay till you spot a shooting star'**
+  String get planning_dateIdea_stargazing_activity4;
+
+  /// Date idea library: the name of the "Fishing" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing'**
+  String get planning_dateIdea_fishing_title;
+
+  /// Date idea library: a sentence or two saying what the "Fishing" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit by the water with a line in and no hurry. Quiet waiting is good for easy conversation.'**
+  String get planning_dateIdea_fishing_about;
+
+  /// Date idea library: thing to do number 1 on the "Fishing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a calm spot by a river or lake'**
+  String get planning_dateIdea_fishing_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Fishing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring snacks and cold drinks'**
+  String get planning_dateIdea_fishing_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Fishing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'See who catches the first fish'**
+  String get planning_dateIdea_fishing_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Fishing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook the catch if you can'**
+  String get planning_dateIdea_fishing_activity4;
+
+  /// Date idea library: the name of the "Botanical garden" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Botanical garden'**
+  String get planning_dateIdea_botanical_garden_title;
+
+  /// Date idea library: a sentence or two saying what the "Botanical garden" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Stroll through paths of flowers and unusual trees. It is calm, pretty and easy on the budget.'**
+  String get planning_dateIdea_botanical_garden_about;
+
+  /// Date idea library: thing to do number 1 on the "Botanical garden" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the strangest plant you can'**
+  String get planning_dateIdea_botanical_garden_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Botanical garden" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit on a bench and people-watch'**
+  String get planning_dateIdea_botanical_garden_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Botanical garden" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photos of each other among the flowers'**
+  String get planning_dateIdea_botanical_garden_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Botanical garden" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a plant to grow at home'**
+  String get planning_dateIdea_botanical_garden_activity4;
+
+  /// Date idea library: the name of the "Bike ride" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bike ride'**
+  String get planning_dateIdea_bike_ride_title;
+
+  /// Date idea library: a sentence or two saying what the "Bike ride" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle somewhere you have never been. Moving side by side keeps you both in the same rhythm.'**
+  String get planning_dateIdea_bike_ride_about;
+
+  /// Date idea library: thing to do number 1 on the "Bike ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a loop with a stop for a drink'**
+  String get planning_dateIdea_bike_ride_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Bike ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Race to the next corner'**
+  String get planning_dateIdea_bike_ride_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Bike ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride slowly and chat'**
+  String get planning_dateIdea_bike_ride_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Bike ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at a view for a rest'**
+  String get planning_dateIdea_bike_ride_activity4;
+
+  /// Date idea library: the name of the "Sunrise watch" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise watch'**
+  String get planning_dateIdea_sunrise_watch_title;
+
+  /// Date idea library: a sentence or two saying what the "Sunrise watch" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Get up early and watch the day begin together. A quiet start like this stays in your memory.'**
+  String get planning_dateIdea_sunrise_watch_about;
+
+  /// Date idea library: thing to do number 1 on the "Sunrise watch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a spot with a clear horizon'**
+  String get planning_dateIdea_sunrise_watch_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Sunrise watch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a warm drink and a blanket'**
+  String get planning_dateIdea_sunrise_watch_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Sunrise watch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you hope for the day'**
+  String get planning_dateIdea_sunrise_watch_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Sunrise watch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Have breakfast afterwards'**
+  String get planning_dateIdea_sunrise_watch_activity4;
+
+  /// Date idea library: the name of the "Bird watching" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bird watching'**
+  String get planning_dateIdea_bird_watching_title;
+
+  /// Date idea library: a sentence or two saying what the "Bird watching" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow down and spot birds in a park or garden. Noticing small things together is a calm way to connect.'**
+  String get planning_dateIdea_bird_watching_about;
+
+  /// Date idea library: thing to do number 1 on the "Bird watching" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a notebook to log what you see'**
+  String get planning_dateIdea_bird_watching_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Bird watching" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each bird a funny name'**
+  String get planning_dateIdea_bird_watching_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Bird watching" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit still and listen for calls'**
+  String get planning_dateIdea_bird_watching_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Bird watching" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Compete for the rarest sighting'**
+  String get planning_dateIdea_bird_watching_activity4;
+
+  /// Date idea library: the name of the "Plant something together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant something together'**
+  String get planning_dateIdea_plant_something_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Plant something together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant a seed, a tree or a pot of herbs that you two look after. Watching it grow gives you a shared project.'**
+  String get planning_dateIdea_plant_something_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Plant something together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plant you can both enjoy'**
+  String get planning_dateIdea_plant_something_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Plant something together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dig and pot it together'**
+  String get planning_dateIdea_plant_something_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Plant something together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a name for it'**
+  String get planning_dateIdea_plant_something_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Plant something together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a day each week to water it'**
+  String get planning_dateIdea_plant_something_together_activity4;
+
+  /// Date idea library: the name of the "Lakeside stroll" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lakeside stroll'**
+  String get planning_dateIdea_lakeside_stroll_title;
+
+  /// Date idea library: a sentence or two saying what the "Lakeside stroll" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the edge of a lake, river or lagoon at an easy pace. Water makes people unwind.'**
+  String get planning_dateIdea_lakeside_stroll_about;
+
+  /// Date idea library: thing to do number 1 on the "Lakeside stroll" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk the full loop'**
+  String get planning_dateIdea_lakeside_stroll_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Lakeside stroll" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip stones'**
+  String get planning_dateIdea_lakeside_stroll_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Lakeside stroll" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a bench to sit on'**
+  String get planning_dateIdea_lakeside_stroll_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Lakeside stroll" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a cold drink at the end'**
+  String get planning_dateIdea_lakeside_stroll_activity4;
+
+  /// Date idea library: the name of the "Bowling" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowling'**
+  String get planning_dateIdea_bowling_title;
+
+  /// Date idea library: a sentence or two saying what the "Bowling" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'A few rounds of friendly competition with plenty of laughs. Nobody is good at it, and that is the fun.'**
+  String get planning_dateIdea_bowling_about;
+
+  /// Date idea library: thing to do number 1 on the "Bowling" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make up silly team names'**
+  String get planning_dateIdea_bowling_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Bowling" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bet a small prize on the winner'**
+  String get planning_dateIdea_bowling_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Bowling" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a trick shot each'**
+  String get planning_dateIdea_bowling_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Bowling" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrate every strike with a dance'**
+  String get planning_dateIdea_bowling_activity4;
+
+  /// Date idea library: the name of the "Ice skating" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice skating'**
+  String get planning_dateIdea_ice_skating_title;
+
+  /// Date idea library: a sentence or two saying what the "Ice skating" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold on, wobble and laugh as you glide around the rink. Helping each other stay upright builds trust.'**
+  String get planning_dateIdea_ice_skating_about;
+
+  /// Date idea library: thing to do number 1 on the "Ice skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold hands for the first lap'**
+  String get planning_dateIdea_ice_skating_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Ice skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Race one lap each'**
+  String get planning_dateIdea_ice_skating_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Ice skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break with a hot drink'**
+  String get planning_dateIdea_ice_skating_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Ice skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to skate backwards'**
+  String get planning_dateIdea_ice_skating_activity4;
+
+  /// Date idea library: the name of the "Dance class" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Dance class'**
+  String get planning_dateIdea_dance_class_title;
+
+  /// Date idea library: a sentence or two saying what the "Dance class" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a few steps together from someone who knows how. Moving in time is a lovely way to connect.'**
+  String get planning_dateIdea_dance_class_about;
+
+  /// Date idea library: thing to do number 1 on the "Dance class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up for a beginner class'**
+  String get planning_dateIdea_dance_class_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Dance class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Laugh at your own mistakes'**
+  String get planning_dateIdea_dance_class_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Dance class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise the steps at home'**
+  String get planning_dateIdea_dance_class_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Dance class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a song to dance to'**
+  String get planning_dateIdea_dance_class_activity4;
+
+  /// Date idea library: the name of the "Swim together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim together'**
+  String get planning_dateIdea_swim_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Swim together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend an afternoon in the pool, the sea or a river. It is a cool, easy way to play and exercise.'**
+  String get planning_dateIdea_swim_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Swim together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Race each other one length'**
+  String get planning_dateIdea_swim_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Swim together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a splash game'**
+  String get planning_dateIdea_swim_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Swim together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Float and chat'**
+  String get planning_dateIdea_swim_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Swim together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry off with a cold snack'**
+  String get planning_dateIdea_swim_together_activity4;
+
+  /// Date idea library: the name of the "Badminton or tennis" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Badminton or tennis'**
+  String get planning_dateIdea_badminton_or_tennis_title;
+
+  /// Date idea library: a sentence or two saying what the "Badminton or tennis" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit a ball back and forth and keep a friendly score. A little rivalry keeps things lively.'**
+  String get planning_dateIdea_badminton_or_tennis_about;
+
+  /// Date idea library: thing to do number 1 on the "Badminton or tennis" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rally for as long as you can'**
+  String get planning_dateIdea_badminton_or_tennis_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Badminton or tennis" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play first to ten points'**
+  String get planning_dateIdea_badminton_or_tennis_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Badminton or tennis" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch sides to even things out'**
+  String get planning_dateIdea_badminton_or_tennis_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Badminton or tennis" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Loser buys the cold drinks'**
+  String get planning_dateIdea_badminton_or_tennis_activity4;
+
+  /// Date idea library: the name of the "Morning run" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning run'**
+  String get planning_dateIdea_morning_run_title;
+
+  /// Date idea library: a sentence or two saying what the "Morning run" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Run or jog at the same easy pace before the day starts. You finish feeling good and having done it together.'**
+  String get planning_dateIdea_morning_run_about;
+
+  /// Date idea library: thing to do number 1 on the "Morning run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a flat, simple route'**
+  String get planning_dateIdea_morning_run_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Morning run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a pace you both enjoy'**
+  String get planning_dateIdea_morning_run_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Morning run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to cool down'**
+  String get planning_dateIdea_morning_run_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Morning run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch and have breakfast after'**
+  String get planning_dateIdea_morning_run_activity4;
+
+  /// Date idea library: the name of the "Yoga together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga together'**
+  String get planning_dateIdea_yoga_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Yoga together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a gentle yoga routine side by side. It stretches your body and slows your mind.'**
+  String get planning_dateIdea_yoga_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Yoga together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll out two mats or towels'**
+  String get planning_dateIdea_yoga_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Yoga together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a beginner video'**
+  String get planning_dateIdea_yoga_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Yoga together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a partner pose'**
+  String get planning_dateIdea_yoga_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Yoga together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with a few quiet minutes'**
+  String get planning_dateIdea_yoga_together_activity4;
+
+  /// Date idea library: the name of the "Mini golf" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mini golf'**
+  String get planning_dateIdea_mini_golf_title;
+
+  /// Date idea library: a sentence or two saying what the "Mini golf" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Putt through silly obstacles and keep score. It is cheap, funny and easy for anyone.'**
+  String get planning_dateIdea_mini_golf_about;
+
+  /// Date idea library: thing to do number 1 on the "Mini golf" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your balls'**
+  String get planning_dateIdea_mini_golf_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Mini golf" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each other a handicap'**
+  String get planning_dateIdea_mini_golf_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Mini golf" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a trick shot on the last hole'**
+  String get planning_dateIdea_mini_golf_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Mini golf" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner picks the dessert'**
+  String get planning_dateIdea_mini_golf_activity4;
+
+  /// Date idea library: the name of the "Rock climbing" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rock climbing'**
+  String get planning_dateIdea_rock_climbing_title;
+
+  /// Date idea library: a sentence or two saying what the "Rock climbing" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Try an indoor climbing wall and cheer each other on. Trusting each other on the rope builds closeness.'**
+  String get planning_dateIdea_rock_climbing_about;
+
+  /// Date idea library: thing to do number 1 on the "Rock climbing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a beginner session'**
+  String get planning_dateIdea_rock_climbing_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Rock climbing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a route each'**
+  String get planning_dateIdea_rock_climbing_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Rock climbing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer from the ground'**
+  String get planning_dateIdea_rock_climbing_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Rock climbing" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a snack when you are done'**
+  String get planning_dateIdea_rock_climbing_activity4;
+
+  /// Date idea library: the name of the "Football kickabout" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Football kickabout'**
+  String get planning_dateIdea_football_kickabout_title;
+
+  /// Date idea library: a sentence or two saying what the "Football kickabout" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick a ball around an open field or street. Simple play, with room for friendly competition.'**
+  String get planning_dateIdea_football_kickabout_about;
+
+  /// Date idea library: thing to do number 1 on the "Football kickabout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take penalties against each other'**
+  String get planning_dateIdea_football_kickabout_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Football kickabout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play two-touch passing'**
+  String get planning_dateIdea_football_kickabout_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Football kickabout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up goals with shoes'**
+  String get planning_dateIdea_football_kickabout_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Football kickabout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake hands and call it a draw'**
+  String get planning_dateIdea_football_kickabout_activity4;
+
+  /// Date idea library: the name of the "Roller skating" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Roller skating'**
+  String get planning_dateIdea_roller_skating_title;
+
+  /// Date idea library: a sentence or two saying what the "Roller skating" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Strap on skates and roll around a rink or smooth path. It feels playful and a little bit nostalgic.'**
+  String get planning_dateIdea_roller_skating_about;
+
+  /// Date idea library: thing to do number 1 on the "Roller skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold hands for the first lap'**
+  String get planning_dateIdea_roller_skating_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Roller skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a throwback playlist'**
+  String get planning_dateIdea_roller_skating_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Roller skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a spin'**
+  String get planning_dateIdea_roller_skating_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Roller skating" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward yourselves with a snack'**
+  String get planning_dateIdea_roller_skating_activity4;
+
+  /// Date idea library: the name of the "Couples workout" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couples workout'**
+  String get planning_dateIdea_couples_workout_title;
+
+  /// Date idea library: a sentence or two saying what the "Couples workout" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Do a short home workout together and push each other along. Sweating side by side is a quiet kind of teamwork.'**
+  String get planning_dateIdea_couples_workout_about;
+
+  /// Date idea library: thing to do number 1 on the "Couples workout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick five simple exercises'**
+  String get planning_dateIdea_couples_workout_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Couples workout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Count reps for each other'**
+  String get planning_dateIdea_couples_workout_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Couples workout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Do a plank challenge'**
+  String get planning_dateIdea_couples_workout_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Couples workout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool down with water and a stretch'**
+  String get planning_dateIdea_couples_workout_activity4;
+
+  /// Date idea library: the name of the "Walk and talk" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk and talk'**
+  String get planning_dateIdea_walk_and_talk_title;
+
+  /// Date idea library: a sentence or two saying what the "Walk and talk" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Go for a long brisk walk with no destination. Walking makes talking easier, especially about big things.'**
+  String get planning_dateIdea_walk_and_talk_about;
+
+  /// Date idea library: thing to do number 1 on the "Walk and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a neighbourhood you do not know'**
+  String get planning_dateIdea_walk_and_talk_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Walk and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave your phones in your pockets'**
+  String get planning_dateIdea_walk_and_talk_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Walk and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask each other one big question'**
+  String get planning_dateIdea_walk_and_talk_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Walk and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'End at a snack spot'**
+  String get planning_dateIdea_walk_and_talk_activity4;
+
+  /// Date idea library: the name of the "Video games" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Video games'**
+  String get planning_dateIdea_video_games_title;
+
+  /// Date idea library: a sentence or two saying what the "Video games" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a game you can play together, as a team or as rivals. Winning and losing together makes for good stories.'**
+  String get planning_dateIdea_video_games_about;
+
+  /// Date idea library: thing to do number 1 on the "Video games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a co-op game'**
+  String get planning_dateIdea_video_games_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Video games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a quick rematch'**
+  String get planning_dateIdea_video_games_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Video games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the loser pick the snacks'**
+  String get planning_dateIdea_video_games_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Video games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Teach each other a new game'**
+  String get planning_dateIdea_video_games_activity4;
+
+  /// Date idea library: the name of the "Puzzle games" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle games'**
+  String get planning_dateIdea_puzzle_games_title;
+
+  /// Date idea library: a sentence or two saying what the "Puzzle games" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Work on riddles, brain teasers or logic puzzles side by side. Solving problems together feels good.'**
+  String get planning_dateIdea_puzzle_games_about;
+
+  /// Date idea library: thing to do number 1 on the "Puzzle games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a puzzle book or app'**
+  String get planning_dateIdea_puzzle_games_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Puzzle games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Race to solve one each'**
+  String get planning_dateIdea_puzzle_games_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Puzzle games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make up riddles for each other'**
+  String get planning_dateIdea_puzzle_games_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Puzzle games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrate every hard one you crack'**
+  String get planning_dateIdea_puzzle_games_activity4;
+
+  /// Date idea library: the name of the "Game night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Game night'**
+  String get planning_dateIdea_game_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Game night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the table and play your favourite games. It is easy, cheap and always gets you laughing.'**
+  String get planning_dateIdea_game_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Game night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick three games to rotate'**
+  String get planning_dateIdea_game_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Game night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a running score'**
+  String get planning_dateIdea_game_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Game night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a silly prize'**
+  String get planning_dateIdea_game_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Game night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make snacks to share'**
+  String get planning_dateIdea_game_night_activity4;
+
+  /// Date idea library: the name of the "Card tournament" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Card tournament'**
+  String get planning_dateIdea_card_tournament_title;
+
+  /// Date idea library: a sentence or two saying what the "Card tournament" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a few card games and keep a scoreboard across them. Small stakes make it exciting.'**
+  String get planning_dateIdea_card_tournament_about;
+
+  /// Date idea library: thing to do number 1 on the "Card tournament" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play three different card games'**
+  String get planning_dateIdea_card_tournament_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Card tournament" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a scoreboard on paper'**
+  String get planning_dateIdea_card_tournament_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Card tournament" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a prize for the winner'**
+  String get planning_dateIdea_card_tournament_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Card tournament" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Teach each other a game'**
+  String get planning_dateIdea_card_tournament_activity4;
+
+  /// Date idea library: the name of the "Trivia night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Trivia night'**
+  String get planning_dateIdea_trivia_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Trivia night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz each other on topics you know and topics you do not. You learn what the other one knows.'**
+  String get planning_dateIdea_trivia_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Trivia night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write ten questions each'**
+  String get planning_dateIdea_trivia_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Trivia night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a category for each other'**
+  String get planning_dateIdea_trivia_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Trivia night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep score'**
+  String get planning_dateIdea_trivia_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Trivia night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Loser does the dishes'**
+  String get planning_dateIdea_trivia_night_activity4;
+
+  /// Date idea library: the name of the "Scavenger hunt" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scavenger hunt'**
+  String get planning_dateIdea_scavenger_hunt_title;
+
+  /// Date idea library: a sentence or two saying what the "Scavenger hunt" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide clues for each other around the house or neighbourhood. The chase is half the fun.'**
+  String get planning_dateIdea_scavenger_hunt_about;
+
+  /// Date idea library: thing to do number 1 on the "Scavenger hunt" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write five clues each'**
+  String get planning_dateIdea_scavenger_hunt_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Scavenger hunt" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide a small prize at the end'**
+  String get planning_dateIdea_scavenger_hunt_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Scavenger hunt" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Time each other'**
+  String get planning_dateIdea_scavenger_hunt_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Scavenger hunt" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap and go again'**
+  String get planning_dateIdea_scavenger_hunt_activity4;
+
+  /// Date idea library: the name of the "Escape room" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Escape room'**
+  String get planning_dateIdea_escape_room_title;
+
+  /// Date idea library: a sentence or two saying what the "Escape room" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Work together to crack puzzles before the clock runs out. It shows how well you think as a pair.'**
+  String get planning_dateIdea_escape_room_about;
+
+  /// Date idea library: thing to do number 1 on the "Escape room" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a room that suits beginners'**
+  String get planning_dateIdea_escape_room_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Escape room" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Split up the puzzles'**
+  String get planning_dateIdea_escape_room_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Escape room" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your ideas out loud'**
+  String get planning_dateIdea_escape_room_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Escape room" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about it afterwards'**
+  String get planning_dateIdea_escape_room_activity4;
+
+  /// Date idea library: the name of the "Arcade visit" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcade visit'**
+  String get planning_dateIdea_arcade_visit_title;
+
+  /// Date idea library: a sentence or two saying what the "Arcade visit" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend an afternoon on classic arcade games and prizes. Pure play with nothing to prove.'**
+  String get planning_dateIdea_arcade_visit_about;
+
+  /// Date idea library: thing to do number 1 on the "Arcade visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a token budget each'**
+  String get planning_dateIdea_arcade_visit_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Arcade visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Race at a game'**
+  String get planning_dateIdea_arcade_visit_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Arcade visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to win a silly prize'**
+  String get planning_dateIdea_arcade_visit_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Arcade visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share one big snack'**
+  String get planning_dateIdea_arcade_visit_activity4;
+
+  /// Date idea library: the name of the "Charades" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Charades'**
+  String get planning_dateIdea_charades_title;
+
+  /// Date idea library: a sentence or two saying what the "Charades" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Act out words with no sound and guess each other\'s. You will be laughing within minutes.'**
+  String get planning_dateIdea_charades_about;
+
+  /// Date idea library: thing to do number 1 on the "Charades" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write words on small papers'**
+  String get planning_dateIdea_charades_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Charades" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a one minute timer'**
+  String get planning_dateIdea_charades_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Charades" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Act out a film or a song'**
+  String get planning_dateIdea_charades_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Charades" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to make each other laugh'**
+  String get planning_dateIdea_charades_activity4;
+
+  /// Date idea library: the name of the "Ludo night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ludo night'**
+  String get planning_dateIdea_ludo_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Ludo night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a classic board game you both know from childhood. Friendly cheating is encouraged.'**
+  String get planning_dateIdea_ludo_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Ludo night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll for who starts'**
+  String get planning_dateIdea_ludo_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Ludo night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a small prize'**
+  String get planning_dateIdea_ludo_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Ludo night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a second round'**
+  String get planning_dateIdea_ludo_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Ludo night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell childhood game stories'**
+  String get planning_dateIdea_ludo_night_activity4;
+
+  /// Date idea library: the name of the "Draw and guess" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw and guess'**
+  String get planning_dateIdea_draw_and_guess_title;
+
+  /// Date idea library: a sentence or two saying what the "Draw and guess" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns drawing and guessing what it is. Bad drawings are what make it good.'**
+  String get planning_dateIdea_draw_and_guess_about;
+
+  /// Date idea library: thing to do number 1 on the "Draw and guess" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write ideas on small papers'**
+  String get planning_dateIdea_draw_and_guess_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Draw and guess" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw for thirty seconds'**
+  String get planning_dateIdea_draw_and_guess_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Draw and guess" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try with your weaker hand'**
+  String get planning_dateIdea_draw_and_guess_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Draw and guess" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the best drawings'**
+  String get planning_dateIdea_draw_and_guess_activity4;
+
+  /// Date idea library: the name of the "Jigsaw puzzle" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Jigsaw puzzle'**
+  String get planning_dateIdea_jigsaw_puzzle_title;
+
+  /// Date idea library: a sentence or two saying what the "Jigsaw puzzle" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend an evening on a big jigsaw. You work on one thing together, and it ends with something to see.'**
+  String get planning_dateIdea_jigsaw_puzzle_about;
+
+  /// Date idea library: thing to do number 1 on the "Jigsaw puzzle" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort the edge pieces first'**
+  String get planning_dateIdea_jigsaw_puzzle_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Jigsaw puzzle" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a pot of tea'**
+  String get planning_dateIdea_jigsaw_puzzle_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Jigsaw puzzle" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on some music'**
+  String get planning_dateIdea_jigsaw_puzzle_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Jigsaw puzzle" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame it if you love it'**
+  String get planning_dateIdea_jigsaw_puzzle_activity4;
+
+  /// Date idea library: the name of the "Word games" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Word games'**
+  String get planning_dateIdea_word_games_title;
+
+  /// Date idea library: a sentence or two saying what the "Word games" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Scrabble, word chains or any word game. It is quiet and clever, and a good excuse to talk.'**
+  String get planning_dateIdea_word_games_about;
+
+  /// Date idea library: thing to do number 1 on the "Word games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a round of Scrabble'**
+  String get planning_dateIdea_word_games_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Word games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try word chains in the car'**
+  String get planning_dateIdea_word_games_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Word games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Invent a new word and its meaning'**
+  String get planning_dateIdea_word_games_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Word games" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a theme for each round'**
+  String get planning_dateIdea_word_games_activity4;
+
+  /// Date idea library: the name of the "Oware or draughts" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Oware or draughts'**
+  String get planning_dateIdea_oware_or_draughts_title;
+
+  /// Date idea library: a sentence or two saying what the "Oware or draughts" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a classic strategy game across a board. Thinking in silence next to each other is a nice kind of closeness.'**
+  String get planning_dateIdea_oware_or_draughts_about;
+
+  /// Date idea library: thing to do number 1 on the "Oware or draughts" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the board with snacks'**
+  String get planning_dateIdea_oware_or_draughts_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Oware or draughts" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play best of three'**
+  String get planning_dateIdea_oware_or_draughts_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Oware or draughts" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Let each other take back one move'**
+  String get planning_dateIdea_oware_or_draughts_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Oware or draughts" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Teach the rules to a friend later'**
+  String get planning_dateIdea_oware_or_draughts_activity4;
+
+  /// Date idea library: the name of the "Movie night at home" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Movie night at home'**
+  String get planning_dateIdea_movie_night_at_home_title;
+
+  /// Date idea library: a sentence or two saying what the "Movie night at home" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a film, dim the lights and settle in. It is easy and comfortable, and always a good evening.'**
+  String get planning_dateIdea_movie_night_at_home_about;
+
+  /// Date idea library: thing to do number 1 on the "Movie night at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns choosing the film'**
+  String get planning_dateIdea_movie_night_at_home_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Movie night at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make popcorn or other snacks'**
+  String get planning_dateIdea_movie_night_at_home_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Movie night at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up pillows and blankets'**
+  String get planning_dateIdea_movie_night_at_home_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Movie night at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about the ending'**
+  String get planning_dateIdea_movie_night_at_home_activity4;
+
+  /// Date idea library: the name of the "Blanket fort" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Blanket fort'**
+  String get planning_dateIdea_blanket_fort_title;
+
+  /// Date idea library: a sentence or two saying what the "Blanket fort" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a fort from blankets and cushions and hide in it. You get to be kids again.'**
+  String get planning_dateIdea_blanket_fort_about;
+
+  /// Date idea library: thing to do number 1 on the "Blanket fort" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Use chairs and sheets for the frame'**
+  String get planning_dateIdea_blanket_fort_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Blanket fort" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add fairy lights if you have them'**
+  String get planning_dateIdea_blanket_fort_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Blanket fort" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in snacks and pillows'**
+  String get planning_dateIdea_blanket_fort_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Blanket fort" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read or watch something inside'**
+  String get planning_dateIdea_blanket_fort_activity4;
+
+  /// Date idea library: the name of the "Breakfast in bed" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast in bed'**
+  String get planning_dateIdea_breakfast_in_bed_title;
+
+  /// Date idea library: a sentence or two saying what the "Breakfast in bed" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Make breakfast and bring it to the bed. A slow start makes the whole day feel kinder.'**
+  String get planning_dateIdea_breakfast_in_bed_about;
+
+  /// Date idea library: thing to do number 1 on the "Breakfast in bed" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook something simple but special'**
+  String get planning_dateIdea_breakfast_in_bed_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Breakfast in bed" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add flowers or a note'**
+  String get planning_dateIdea_breakfast_in_bed_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Breakfast in bed" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat slowly and talk'**
+  String get planning_dateIdea_breakfast_in_bed_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Breakfast in bed" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip your phones until you are done'**
+  String get planning_dateIdea_breakfast_in_bed_activity4;
+
+  /// Date idea library: the name of the "Candlelit dinner at home" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Candlelit dinner at home'**
+  String get planning_dateIdea_candlelit_dinner_at_home_title;
+
+  /// Date idea library: a sentence or two saying what the "Candlelit dinner at home" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the table properly, light candles and cook a good meal. Making an effort at home feels special.'**
+  String get planning_dateIdea_candlelit_dinner_at_home_about;
+
+  /// Date idea library: thing to do number 1 on the "Candlelit dinner at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a menu for two'**
+  String get planning_dateIdea_candlelit_dinner_at_home_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Candlelit dinner at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the table with care'**
+  String get planning_dateIdea_candlelit_dinner_at_home_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Candlelit dinner at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play soft music'**
+  String get planning_dateIdea_candlelit_dinner_at_home_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Candlelit dinner at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share one thing you are grateful for'**
+  String get planning_dateIdea_candlelit_dinner_at_home_activity4;
+
+  /// Date idea library: the name of the "Photo album night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo album night'**
+  String get planning_dateIdea_photo_album_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Photo album night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Look through old photos and remember good times. Seeing how far you have come feels warm.'**
+  String get planning_dateIdea_photo_album_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Photo album night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your favourite photo each'**
+  String get planning_dateIdea_photo_album_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Photo album night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the story behind each one'**
+  String get planning_dateIdea_photo_album_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Photo album night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a few to print'**
+  String get planning_dateIdea_photo_album_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Photo album night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new photo of tonight'**
+  String get planning_dateIdea_photo_album_night_activity4;
+
+  /// Date idea library: the name of the "Indoor picnic" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Indoor picnic'**
+  String get planning_dateIdea_indoor_picnic_title;
+
+  /// Date idea library: a sentence or two saying what the "Indoor picnic" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread a cloth on the floor and eat like you are outside. Rain cannot cancel this one.'**
+  String get planning_dateIdea_indoor_picnic_about;
+
+  /// Date idea library: thing to do number 1 on the "Indoor picnic" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay out a cloth or a blanket'**
+  String get planning_dateIdea_indoor_picnic_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Indoor picnic" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make finger food'**
+  String get planning_dateIdea_indoor_picnic_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Indoor picnic" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play some music'**
+  String get planning_dateIdea_indoor_picnic_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Indoor picnic" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretend you are on holiday'**
+  String get planning_dateIdea_indoor_picnic_activity4;
+
+  /// Date idea library: the name of the "Karaoke at home" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Karaoke at home'**
+  String get planning_dateIdea_karaoke_at_home_title;
+
+  /// Date idea library: a sentence or two saying what the "Karaoke at home" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Sing your favourite songs as badly or as well as you like. It is a great way to be silly together.'**
+  String get planning_dateIdea_karaoke_at_home_about;
+
+  /// Date idea library: thing to do number 1 on the "Karaoke at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find lyrics videos online'**
+  String get planning_dateIdea_karaoke_at_home_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Karaoke at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a playlist of duets'**
+  String get planning_dateIdea_karaoke_at_home_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Karaoke at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a song for each other'**
+  String get planning_dateIdea_karaoke_at_home_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Karaoke at home" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each other a score'**
+  String get planning_dateIdea_karaoke_at_home_activity4;
+
+  /// Date idea library: the name of the "Bake together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bake together'**
+  String get planning_dateIdea_bake_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Bake together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Bake a cake, bread or biscuits from scratch. The kitchen smells wonderful and you get something to share.'**
+  String get planning_dateIdea_bake_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Bake together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a recipe you have not tried'**
+  String get planning_dateIdea_bake_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Bake together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Divide up the steps'**
+  String get planning_dateIdea_bake_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Bake together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Decorate it together'**
+  String get planning_dateIdea_bake_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Bake together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a slice with a neighbour'**
+  String get planning_dateIdea_bake_together_activity4;
+
+  /// Date idea library: the name of the "Read together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Read together'**
+  String get planning_dateIdea_read_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Read together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit side by side and read, or read aloud to each other. It is a calm way to be close.'**
+  String get planning_dateIdea_read_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Read together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one book to read aloud'**
+  String get planning_dateIdea_read_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Read together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap pages'**
+  String get planning_dateIdea_read_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Read together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a favourite line'**
+  String get planning_dateIdea_read_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Read together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make tea or a warm drink'**
+  String get planning_dateIdea_read_together_activity4;
+
+  /// Date idea library: the name of the "Series marathon" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Series marathon'**
+  String get planning_dateIdea_series_marathon_title;
+
+  /// Date idea library: a sentence or two saying what the "Series marathon" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a show and watch several episodes in a row. Having something you both follow gives you something to talk about.'**
+  String get planning_dateIdea_series_marathon_about;
+
+  /// Date idea library: thing to do number 1 on the "Series marathon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new series together'**
+  String get planning_dateIdea_series_marathon_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Series marathon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep snacks in advance'**
+  String get planning_dateIdea_series_marathon_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Series marathon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause to guess what happens'**
+  String get planning_dateIdea_series_marathon_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Series marathon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the next evening to continue'**
+  String get planning_dateIdea_series_marathon_activity4;
+
+  /// Date idea library: the name of the "Music swap night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Music swap night'**
+  String get planning_dateIdea_music_swap_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Music swap night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns playing songs that matter to you and say why. You learn a lot about each other through music.'**
+  String get planning_dateIdea_music_swap_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Music swap night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose five songs each'**
+  String get planning_dateIdea_music_swap_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Music swap night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain what each one means to you'**
+  String get planning_dateIdea_music_swap_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Music swap night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a shared playlist'**
+  String get planning_dateIdea_music_swap_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Music swap night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dance to the best one'**
+  String get planning_dateIdea_music_swap_night_activity4;
+
+  /// Date idea library: the name of the "Dream home planning" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Dream home planning'**
+  String get planning_dateIdea_dream_home_planning_title;
+
+  /// Date idea library: a sentence or two saying what the "Dream home planning" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the home you would love to share one day and sketch it. It is a gentle way to talk about the future.'**
+  String get planning_dateIdea_dream_home_planning_about;
+
+  /// Date idea library: thing to do number 1 on the "Dream home planning" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a rough floor plan'**
+  String get planning_dateIdea_dream_home_planning_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Dream home planning" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick colours and furniture'**
+  String get planning_dateIdea_dream_home_planning_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Dream home planning" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide where the garden goes'**
+  String get planning_dateIdea_dream_home_planning_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Dream home planning" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a list of your top ideas'**
+  String get planning_dateIdea_dream_home_planning_activity4;
+
+  /// Date idea library: the name of the "Slow morning in" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow morning in'**
+  String get planning_dateIdea_slow_morning_in_title;
+
+  /// Date idea library: a sentence or two saying what the "Slow morning in" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in, sleep a little later and do nothing in particular. Rest together is a gift in a busy week.'**
+  String get planning_dateIdea_slow_morning_in_about;
+
+  /// Date idea library: thing to do number 1 on the "Slow morning in" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a long breakfast'**
+  String get planning_dateIdea_slow_morning_in_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Slow morning in" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read or listen to music'**
+  String get planning_dateIdea_slow_morning_in_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Slow morning in" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in your pyjamas'**
+  String get planning_dateIdea_slow_morning_in_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Slow morning in" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Go for a short walk if you feel like it'**
+  String get planning_dateIdea_slow_morning_in_activity4;
+
+  /// Date idea library: the name of the "Art class" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Art class'**
+  String get planning_dateIdea_art_class_title;
+
+  /// Date idea library: a sentence or two saying what the "Art class" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn to draw or paint with a teacher guiding you. You see each other try something new.'**
+  String get planning_dateIdea_art_class_about;
+
+  /// Date idea library: thing to do number 1 on the "Art class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a beginner class'**
+  String get planning_dateIdea_art_class_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Art class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint the same thing and compare'**
+  String get planning_dateIdea_art_class_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Art class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame your favourite piece'**
+  String get planning_dateIdea_art_class_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Art class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang it at home'**
+  String get planning_dateIdea_art_class_activity4;
+
+  /// Date idea library: the name of the "Write poems" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Write poems'**
+  String get planning_dateIdea_write_poems_title;
+
+  /// Date idea library: a sentence or two saying what the "Write poems" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short poem for each other and read it aloud. Even clumsy words from the heart mean a lot.'**
+  String get planning_dateIdea_write_poems_about;
+
+  /// Date idea library: thing to do number 1 on the "Write poems" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a theme or a memory'**
+  String get planning_dateIdea_write_poems_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Write poems" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write for ten minutes'**
+  String get planning_dateIdea_write_poems_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Write poems" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read yours out loud'**
+  String get planning_dateIdea_write_poems_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Write poems" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep them in a shared notebook'**
+  String get planning_dateIdea_write_poems_activity4;
+
+  /// Date idea library: the name of the "Paint together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint together'**
+  String get planning_dateIdea_paint_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Paint together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up paper and paints and make something side by side. There is no right or wrong here.'**
+  String get planning_dateIdea_paint_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Paint together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint the same view and compare'**
+  String get planning_dateIdea_paint_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Paint together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try painting with your eyes closed'**
+  String get planning_dateIdea_paint_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Paint together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang your pieces on the wall'**
+  String get planning_dateIdea_paint_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Paint together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dates to them'**
+  String get planning_dateIdea_paint_together_activity4;
+
+  /// Date idea library: the name of the "Pottery class" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pottery class'**
+  String get planning_dateIdea_pottery_class_title;
+
+  /// Date idea library: a sentence or two saying what the "Pottery class" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your hands dirty shaping clay on a wheel or by hand. You will end up with something you made together.'**
+  String get planning_dateIdea_pottery_class_about;
+
+  /// Date idea library: thing to do number 1 on the "Pottery class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a beginner class'**
+  String get planning_dateIdea_pottery_class_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Pottery class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a mug for each other'**
+  String get planning_dateIdea_pottery_class_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Pottery class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Laugh at the wobbly ones'**
+  String get planning_dateIdea_pottery_class_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Pottery class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect them once fired'**
+  String get planning_dateIdea_pottery_class_activity4;
+
+  /// Date idea library: the name of the "Photo walk" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo walk'**
+  String get planning_dateIdea_photo_walk_title;
+
+  /// Date idea library: a sentence or two saying what the "Photo walk" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk around with a camera or phone and take pictures of what catches your eye. You see how the other sees the world.'**
+  String get planning_dateIdea_photo_walk_about;
+
+  /// Date idea library: thing to do number 1 on the "Photo walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a theme like doors or colours'**
+  String get planning_dateIdea_photo_walk_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Photo walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns choosing subjects'**
+  String get planning_dateIdea_photo_walk_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Photo walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a portrait of each other'**
+  String get planning_dateIdea_photo_walk_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Photo walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your top three at the end'**
+  String get planning_dateIdea_photo_walk_activity4;
+
+  /// Date idea library: the name of the "Write a song" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a song'**
+  String get planning_dateIdea_write_a_song_title;
+
+  /// Date idea library: a sentence or two saying what the "Write a song" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the words, or a tune, for a song that is just yours. It does not need to be good to be special.'**
+  String get planning_dateIdea_write_a_song_about;
+
+  /// Date idea library: thing to do number 1 on the "Write a song" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a topic that matters to you'**
+  String get planning_dateIdea_write_a_song_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Write a song" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a chorus together'**
+  String get planning_dateIdea_write_a_song_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Write a song" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hum a melody'**
+  String get planning_dateIdea_write_a_song_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Write a song" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Record it on your phone'**
+  String get planning_dateIdea_write_a_song_activity4;
+
+  /// Date idea library: the name of the "Scrapbook" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrapbook'**
+  String get planning_dateIdea_scrapbook_title;
+
+  /// Date idea library: a sentence or two saying what the "Scrapbook" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut, stick and write memories into a book. It becomes something you can keep for years.'**
+  String get planning_dateIdea_scrapbook_about;
+
+  /// Date idea library: thing to do number 1 on the "Scrapbook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Gather photos and tickets'**
+  String get planning_dateIdea_scrapbook_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Scrapbook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a line under each'**
+  String get planning_dateIdea_scrapbook_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Scrapbook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Decorate the pages'**
+  String get planning_dateIdea_scrapbook_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Scrapbook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the last pages blank for later'**
+  String get planning_dateIdea_scrapbook_activity4;
+
+  /// Date idea library: the name of the "DIY gift" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'DIY gift'**
+  String get planning_dateIdea_diy_gift_title;
+
+  /// Date idea library: a sentence or two saying what the "DIY gift" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a small gift for someone you both love. Making it together is a gift in itself.'**
+  String get planning_dateIdea_diy_gift_about;
+
+  /// Date idea library: thing to do number 1 on the "DIY gift" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick someone to surprise'**
+  String get planning_dateIdea_diy_gift_activity1;
+
+  /// Date idea library: thing to do number 2 on the "DIY gift" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose something easy to make'**
+  String get planning_dateIdea_diy_gift_activity2;
+
+  /// Date idea library: thing to do number 3 on the "DIY gift" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a card together'**
+  String get planning_dateIdea_diy_gift_activity3;
+
+  /// Date idea library: thing to do number 4 on the "DIY gift" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide it until the day'**
+  String get planning_dateIdea_diy_gift_activity4;
+
+  /// Date idea library: the name of the "Learn an instrument" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn an instrument'**
+  String get planning_dateIdea_learn_an_instrument_title;
+
+  /// Date idea library: a sentence or two saying what the "Learn an instrument" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up a guitar, keyboard or drum and learn a simple song together. Learning from scratch is easier when you are not alone.'**
+  String get planning_dateIdea_learn_an_instrument_about;
+
+  /// Date idea library: thing to do number 1 on the "Learn an instrument" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a beginner tutorial'**
+  String get planning_dateIdea_learn_an_instrument_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Learn an instrument" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn one simple song'**
+  String get planning_dateIdea_learn_an_instrument_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Learn an instrument" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns playing and singing'**
+  String get planning_dateIdea_learn_an_instrument_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Learn an instrument" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play it for a friend later'**
+  String get planning_dateIdea_learn_an_instrument_activity4;
+
+  /// Date idea library: the name of the "Make a short film" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a short film'**
+  String get planning_dateIdea_make_a_short_film_title;
+
+  /// Date idea library: a sentence or two saying what the "Make a short film" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Film a little story on your phones. Planning and acting it together is a lot of fun.'**
+  String get planning_dateIdea_make_a_short_film_about;
+
+  /// Date idea library: thing to do number 1 on the "Make a short film" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short story with a twist'**
+  String get planning_dateIdea_make_a_short_film_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Make a short film" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign roles'**
+  String get planning_dateIdea_make_a_short_film_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Make a short film" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Film in a few takes'**
+  String get planning_dateIdea_make_a_short_film_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Make a short film" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch it with popcorn'**
+  String get planning_dateIdea_make_a_short_film_activity4;
+
+  /// Date idea library: the name of the "Sketch each other" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sketch each other'**
+  String get planning_dateIdea_sketch_each_other_title;
+
+  /// Date idea library: a sentence or two saying what the "Sketch each other" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw each other\'s portraits, however they turn out. Looking carefully at someone is a kind of care.'**
+  String get planning_dateIdea_sketch_each_other_about;
+
+  /// Date idea library: thing to do number 1 on the "Sketch each other" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit facing each other'**
+  String get planning_dateIdea_sketch_each_other_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Sketch each other" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw for ten minutes'**
+  String get planning_dateIdea_sketch_each_other_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Sketch each other" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap and compare'**
+  String get planning_dateIdea_sketch_each_other_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Sketch each other" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the sketches'**
+  String get planning_dateIdea_sketch_each_other_activity4;
+
+  /// Date idea library: the name of the "Bead making" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bead making'**
+  String get planning_dateIdea_bead_making_title;
+
+  /// Date idea library: a sentence or two saying what the "Bead making" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'String beads into bracelets or necklaces for each other. Small hands-on work lets you chat without pressure.'**
+  String get planning_dateIdea_bead_making_about;
+
+  /// Date idea library: thing to do number 1 on the "Bead making" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose colours for each other'**
+  String get planning_dateIdea_bead_making_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Bead making" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a meaning for each colour'**
+  String get planning_dateIdea_bead_making_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Bead making" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap the finished pieces'**
+  String get planning_dateIdea_bead_making_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Bead making" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear them out'**
+  String get planning_dateIdea_bead_making_activity4;
+
+  /// Date idea library: the name of the "Tie-dye day" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tie-dye day'**
+  String get planning_dateIdea_tie_dye_day_title;
+
+  /// Date idea library: a sentence or two saying what the "Tie-dye day" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Dye old cloth or tops in bright patterns. You will be surprised by how each one turns out.'**
+  String get planning_dateIdea_tie_dye_day_about;
+
+  /// Date idea library: thing to do number 1 on the "Tie-dye day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick plain cotton items'**
+  String get planning_dateIdea_tie_dye_day_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Tie-dye day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold and tie in different ways'**
+  String get planning_dateIdea_tie_dye_day_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Tie-dye day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open them up together'**
+  String get planning_dateIdea_tie_dye_day_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Tie-dye day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang them to dry'**
+  String get planning_dateIdea_tie_dye_day_activity4;
+
+  /// Date idea library: the name of the "Try a new restaurant" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a new restaurant'**
+  String get planning_dateIdea_try_a_new_restaurant_title;
+
+  /// Date idea library: a sentence or two saying what the "Try a new restaurant" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick somewhere neither of you has been and order something you do not usually eat. It is a small adventure over dinner.'**
+  String get planning_dateIdea_try_a_new_restaurant_about;
+
+  /// Date idea library: thing to do number 1 on the "Try a new restaurant" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a cuisine you have not tried'**
+  String get planning_dateIdea_try_a_new_restaurant_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Try a new restaurant" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Order one dish each to share'**
+  String get planning_dateIdea_try_a_new_restaurant_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Try a new restaurant" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the meal out of ten'**
+  String get planning_dateIdea_try_a_new_restaurant_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Try a new restaurant" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide if you will come back'**
+  String get planning_dateIdea_try_a_new_restaurant_activity4;
+
+  /// Date idea library: the name of the "Cook something new together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook something new together'**
+  String get planning_dateIdea_cook_something_new_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Cook something new together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a recipe you have never made and cook it side by side. Sharing the work makes the meal taste better.'**
+  String get planning_dateIdea_cook_something_new_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Cook something new together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a recipe and shop for it'**
+  String get planning_dateIdea_cook_something_new_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Cook something new together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cooking jobs'**
+  String get planning_dateIdea_cook_something_new_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Cook something new together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste as you go'**
+  String get planning_dateIdea_cook_something_new_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Cook something new together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat by candlelight'**
+  String get planning_dateIdea_cook_something_new_together_activity4;
+
+  /// Date idea library: the name of the "Street food crawl" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Street food crawl'**
+  String get planning_dateIdea_street_food_crawl_title;
+
+  /// Date idea library: a sentence or two saying what the "Street food crawl" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk from stall to stall and try a bite at each. It is cheap, tasty and a good way to see your town.'**
+  String get planning_dateIdea_street_food_crawl_about;
+
+  /// Date idea library: thing to do number 1 on the "Street food crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a small budget each'**
+  String get planning_dateIdea_street_food_crawl_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Street food crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try something you cannot name'**
+  String get planning_dateIdea_street_food_crawl_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Street food crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate each stop'**
+  String get planning_dateIdea_street_food_crawl_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Street food crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with something sweet'**
+  String get planning_dateIdea_street_food_crawl_activity4;
+
+  /// Date idea library: the name of the "Market trip and cook" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Market trip and cook'**
+  String get planning_dateIdea_market_trip_and_cook_title;
+
+  /// Date idea library: a sentence or two saying what the "Market trip and cook" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop at a local market together, then cook with what you bought. Choosing fresh food together is a pleasure.'**
+  String get planning_dateIdea_market_trip_and_cook_about;
+
+  /// Date idea library: thing to do number 1 on the "Market trip and cook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick three ingredients each'**
+  String get planning_dateIdea_market_trip_and_cook_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Market trip and cook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Haggle together'**
+  String get planning_dateIdea_market_trip_and_cook_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Market trip and cook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the meal on the way home'**
+  String get planning_dateIdea_market_trip_and_cook_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Market trip and cook" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook and eat it that evening'**
+  String get planning_dateIdea_market_trip_and_cook_activity4;
+
+  /// Date idea library: the name of the "Wine tasting" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine tasting'**
+  String get planning_dateIdea_wine_tasting_title;
+
+  /// Date idea library: a sentence or two saying what the "Wine tasting" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste a few wines or juices and talk about what you notice. Slowing down to taste makes the evening feel special.'**
+  String get planning_dateIdea_wine_tasting_about;
+
+  /// Date idea library: thing to do number 1 on the "Wine tasting" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick three to try'**
+  String get planning_dateIdea_wine_tasting_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Wine tasting" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe each flavour'**
+  String get planning_dateIdea_wine_tasting_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Wine tasting" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair them with snacks'**
+  String get planning_dateIdea_wine_tasting_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Wine tasting" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a favourite'**
+  String get planning_dateIdea_wine_tasting_activity4;
+
+  /// Date idea library: the name of the "Pizza from scratch" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pizza from scratch'**
+  String get planning_dateIdea_pizza_from_scratch_title;
+
+  /// Date idea library: a sentence or two saying what the "Pizza from scratch" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Make dough, roll it out and pile on toppings. Everyone gets exactly the pizza they want.'**
+  String get planning_dateIdea_pizza_from_scratch_about;
+
+  /// Date idea library: thing to do number 1 on the "Pizza from scratch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the dough together'**
+  String get planning_dateIdea_pizza_from_scratch_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Pizza from scratch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick toppings for each other'**
+  String get planning_dateIdea_pizza_from_scratch_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Pizza from scratch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bake and compare'**
+  String get planning_dateIdea_pizza_from_scratch_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Pizza from scratch" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a slice with a neighbour'**
+  String get planning_dateIdea_pizza_from_scratch_activity4;
+
+  /// Date idea library: the name of the "Dessert crawl" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Dessert crawl'**
+  String get planning_dateIdea_dessert_crawl_title;
+
+  /// Date idea library: a sentence or two saying what the "Dessert crawl" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip dinner and go from one sweet treat to the next. It is playful and a little bit rebellious.'**
+  String get planning_dateIdea_dessert_crawl_about;
+
+  /// Date idea library: thing to do number 1 on the "Dessert crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick three sweet places'**
+  String get planning_dateIdea_dessert_crawl_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Dessert crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share one dessert at each'**
+  String get planning_dateIdea_dessert_crawl_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Dessert crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate them'**
+  String get planning_dateIdea_dessert_crawl_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Dessert crawl" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your overall winner'**
+  String get planning_dateIdea_dessert_crawl_activity4;
+
+  /// Date idea library: the name of the "Coffee or tea date" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee or tea date'**
+  String get planning_dateIdea_coffee_or_tea_date_title;
+
+  /// Date idea library: a sentence or two saying what the "Coffee or tea date" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a cosy cafe and sit with a hot drink for as long as you like. No rush, just time to talk.'**
+  String get planning_dateIdea_coffee_or_tea_date_about;
+
+  /// Date idea library: thing to do number 1 on the "Coffee or tea date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a place neither of you knows'**
+  String get planning_dateIdea_coffee_or_tea_date_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Coffee or tea date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Order something new'**
+  String get planning_dateIdea_coffee_or_tea_date_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Coffee or tea date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask each other three questions'**
+  String get planning_dateIdea_coffee_or_tea_date_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Coffee or tea date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave your phones in your bags'**
+  String get planning_dateIdea_coffee_or_tea_date_activity4;
+
+  /// Date idea library: the name of the "Ice cream run" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice cream run'**
+  String get planning_dateIdea_ice_cream_run_title;
+
+  /// Date idea library: a sentence or two saying what the "Ice cream run" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to your favourite ice cream spot and take your treats somewhere nice. It is cheap, sweet and always a good time.'**
+  String get planning_dateIdea_ice_cream_run_about;
+
+  /// Date idea library: thing to do number 1 on the "Ice cream run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a flavour you have never tried'**
+  String get planning_dateIdea_ice_cream_run_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Ice cream run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap scoops halfway'**
+  String get planning_dateIdea_ice_cream_run_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Ice cream run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a bench to sit on'**
+  String get planning_dateIdea_ice_cream_run_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Ice cream run" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk home slowly'**
+  String get planning_dateIdea_ice_cream_run_activity4;
+
+  /// Date idea library: the name of the "Backyard cookout" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Backyard cookout'**
+  String get planning_dateIdea_backyard_cookout_title;
+
+  /// Date idea library: a sentence or two saying what the "Backyard cookout" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Grill, fry or roast something outside and eat it fresh. Cooking outdoors makes it feel like a party for two.'**
+  String get planning_dateIdea_backyard_cookout_about;
+
+  /// Date idea library: thing to do number 1 on the "Backyard cookout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to grill'**
+  String get planning_dateIdea_backyard_cookout_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Backyard cookout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep sides together'**
+  String get planning_dateIdea_backyard_cookout_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Backyard cookout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat outside as it gets dark'**
+  String get planning_dateIdea_backyard_cookout_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Backyard cookout" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the cleanup'**
+  String get planning_dateIdea_backyard_cookout_activity4;
+
+  /// Date idea library: the name of the "Brunch date" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Brunch date'**
+  String get planning_dateIdea_brunch_date_title;
+
+  /// Date idea library: a sentence or two saying what the "Brunch date" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet late morning for a long, relaxed meal. It is a nice middle ground between breakfast and lunch.'**
+  String get planning_dateIdea_brunch_date_about;
+
+  /// Date idea library: thing to do number 1 on the "Brunch date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a spot with a good menu'**
+  String get planning_dateIdea_brunch_date_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Brunch date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Order to share'**
+  String get planning_dateIdea_brunch_date_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Brunch date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Linger over a second drink'**
+  String get planning_dateIdea_brunch_date_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Brunch date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a walk afterwards'**
+  String get planning_dateIdea_brunch_date_activity4;
+
+  /// Date idea library: the name of the "Cooking class" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking class'**
+  String get planning_dateIdea_cooking_class_title;
+
+  /// Date idea library: a sentence or two saying what the "Cooking class" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a class and learn a new dish from a cook. You leave with a new skill and a full stomach.'**
+  String get planning_dateIdea_cooking_class_about;
+
+  /// Date idea library: thing to do number 1 on the "Cooking class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a dish from another culture'**
+  String get planning_dateIdea_cooking_class_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Cooking class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Work as a team'**
+  String get planning_dateIdea_cooking_class_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Cooking class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste each other\'s work'**
+  String get planning_dateIdea_cooking_class_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Cooking class" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook it again at home'**
+  String get planning_dateIdea_cooking_class_activity4;
+
+  /// Date idea library: the name of the "Cook each other's favourite" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook each other\'s favourite'**
+  String get planning_dateIdea_cook_each_others_favourite_title;
+
+  /// Date idea library: a sentence or two saying what the "Cook each other's favourite" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Each of you cooks the dish the other loves most. It shows you pay attention to what matters to them.'**
+  String get planning_dateIdea_cook_each_others_favourite_about;
+
+  /// Date idea library: thing to do number 1 on the "Cook each other's favourite" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for the recipe and the story'**
+  String get planning_dateIdea_cook_each_others_favourite_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Cook each other's favourite" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook in the same kitchen'**
+  String get planning_dateIdea_cook_each_others_favourite_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Cook each other's favourite" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Serve each other'**
+  String get planning_dateIdea_cook_each_others_favourite_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Cook each other's favourite" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you liked best'**
+  String get planning_dateIdea_cook_each_others_favourite_activity4;
+
+  /// Date idea library: the name of the "Fresh juice taste test" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh juice taste test'**
+  String get planning_dateIdea_fresh_juice_taste_test_title;
+
+  /// Date idea library: a sentence or two saying what the "Fresh juice taste test" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Blend or squeeze different fruits and try combinations. It is healthy, colourful and easy.'**
+  String get planning_dateIdea_fresh_juice_taste_test_about;
+
+  /// Date idea library: thing to do number 1 on the "Fresh juice taste test" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy five fruits you like'**
+  String get planning_dateIdea_fresh_juice_taste_test_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Fresh juice taste test" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix new combinations'**
+  String get planning_dateIdea_fresh_juice_taste_test_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Fresh juice taste test" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Name each one'**
+  String get planning_dateIdea_fresh_juice_taste_test_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Fresh juice taste test" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote for the best'**
+  String get planning_dateIdea_fresh_juice_taste_test_activity4;
+
+  /// Date idea library: the name of the "Museum visit" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum visit'**
+  String get planning_dateIdea_museum_visit_title;
+
+  /// Date idea library: a sentence or two saying what the "Museum visit" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend an afternoon looking at things from the past. You will find something to talk about in every room.'**
+  String get planning_dateIdea_museum_visit_about;
+
+  /// Date idea library: thing to do number 1 on the "Museum visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a museum neither of you has visited'**
+  String get planning_dateIdea_museum_visit_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Museum visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one favourite piece each'**
+  String get planning_dateIdea_museum_visit_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Museum visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess the story behind an object'**
+  String get planning_dateIdea_museum_visit_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Museum visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a snack afterwards'**
+  String get planning_dateIdea_museum_visit_activity4;
+
+  /// Date idea library: the name of the "Art gallery" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Art gallery'**
+  String get planning_dateIdea_art_gallery_title;
+
+  /// Date idea library: a sentence or two saying what the "Art gallery" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk through a gallery and say what you see in each piece. You will learn how the other thinks.'**
+  String get planning_dateIdea_art_gallery_about;
+
+  /// Date idea library: thing to do number 1 on the "Art gallery" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a piece you both like'**
+  String get planning_dateIdea_art_gallery_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Art gallery" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one you both dislike'**
+  String get planning_dateIdea_art_gallery_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Art gallery" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess what the artist meant'**
+  String get planning_dateIdea_art_gallery_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Art gallery" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy a small print'**
+  String get planning_dateIdea_art_gallery_activity4;
+
+  /// Date idea library: the name of the "Live music" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Live music'**
+  String get planning_dateIdea_live_music_title;
+
+  /// Date idea library: a sentence or two saying what the "Live music" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Go and hear a band, a singer or a choir in person. Sharing a live moment is hard to beat.'**
+  String get planning_dateIdea_live_music_about;
+
+  /// Date idea library: thing to do number 1 on the "Live music" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a local show'**
+  String get planning_dateIdea_live_music_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Live music" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive early for a good spot'**
+  String get planning_dateIdea_live_music_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Live music" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sing along to what you know'**
+  String get planning_dateIdea_live_music_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Live music" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about your favourite song after'**
+  String get planning_dateIdea_live_music_activity4;
+
+  /// Date idea library: the name of the "Theatre show" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre show'**
+  String get planning_dateIdea_theatre_show_title;
+
+  /// Date idea library: a sentence or two saying what the "Theatre show" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'See a play, a musical or a dance performance. Dressing up and watching a story live feels like an occasion.'**
+  String get planning_dateIdea_theatre_show_about;
+
+  /// Date idea library: thing to do number 1 on the "Theatre show" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a show that suits you both'**
+  String get planning_dateIdea_theatre_show_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Theatre show" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dress up a little'**
+  String get planning_dateIdea_theatre_show_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Theatre show" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a snack at the interval'**
+  String get planning_dateIdea_theatre_show_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Theatre show" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Discuss the characters after'**
+  String get planning_dateIdea_theatre_show_activity4;
+
+  /// Date idea library: the name of the "History walk" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'History walk'**
+  String get planning_dateIdea_history_walk_title;
+
+  /// Date idea library: a sentence or two saying what the "History walk" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk through the old part of your town and read its stories. You will see familiar places in a new way.'**
+  String get planning_dateIdea_history_walk_about;
+
+  /// Date idea library: thing to do number 1 on the "History walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a map or a guide online'**
+  String get planning_dateIdea_history_walk_activity1;
+
+  /// Date idea library: thing to do number 2 on the "History walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at each old building'**
+  String get planning_dateIdea_history_walk_activity2;
+
+  /// Date idea library: thing to do number 3 on the "History walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo at every stop'**
+  String get planning_dateIdea_history_walk_activity3;
+
+  /// Date idea library: thing to do number 4 on the "History walk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up one story more afterwards'**
+  String get planning_dateIdea_history_walk_activity4;
+
+  /// Date idea library: the name of the "Bookshop browse" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookshop browse'**
+  String get planning_dateIdea_bookshop_browse_title;
+
+  /// Date idea library: a sentence or two saying what the "Bookshop browse" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Wander through a bookshop and choose a book for each other. A gift of a book says you know them.'**
+  String get planning_dateIdea_bookshop_browse_about;
+
+  /// Date idea library: thing to do number 1 on the "Bookshop browse" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a small budget'**
+  String get planning_dateIdea_bookshop_browse_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Bookshop browse" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a book for each other'**
+  String get planning_dateIdea_bookshop_browse_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Bookshop browse" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the first page aloud'**
+  String get planning_dateIdea_bookshop_browse_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Bookshop browse" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a drink after'**
+  String get planning_dateIdea_bookshop_browse_activity4;
+
+  /// Date idea library: the name of the "Learn a language" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a language'**
+  String get planning_dateIdea_learn_a_language_title;
+
+  /// Date idea library: a sentence or two saying what the "Learn a language" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a few phrases in a language you both want to learn. You get to practise on each other.'**
+  String get planning_dateIdea_learn_a_language_about;
+
+  /// Date idea library: thing to do number 1 on the "Learn a language" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a language'**
+  String get planning_dateIdea_learn_a_language_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Learn a language" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn ten useful words'**
+  String get planning_dateIdea_learn_a_language_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Learn a language" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz each other'**
+  String get planning_dateIdea_learn_a_language_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Learn a language" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Use them all week'**
+  String get planning_dateIdea_learn_a_language_activity4;
+
+  /// Date idea library: the name of the "Documentary night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentary night'**
+  String get planning_dateIdea_documentary_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Documentary night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a documentary on a topic you know little about. You will have plenty to talk about afterwards.'**
+  String get planning_dateIdea_documentary_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Documentary night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns choosing the topic'**
+  String get planning_dateIdea_documentary_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Documentary night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause to share what surprised you'**
+  String get planning_dateIdea_documentary_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Documentary night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up one thing it mentioned'**
+  String get planning_dateIdea_documentary_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Documentary night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide what to watch next'**
+  String get planning_dateIdea_documentary_night_activity4;
+
+  /// Date idea library: the name of the "Open mic night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open mic night'**
+  String get planning_dateIdea_open_mic_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Open mic night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to an open mic and listen to local talent. It is lively and cheap, and anything can happen.'**
+  String get planning_dateIdea_open_mic_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Open mic night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a venue near you'**
+  String get planning_dateIdea_open_mic_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Open mic night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a favourite act'**
+  String get planning_dateIdea_open_mic_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Open mic night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer loudly'**
+  String get planning_dateIdea_open_mic_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Open mic night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dare each other to perform'**
+  String get planning_dateIdea_open_mic_night_activity4;
+
+  /// Date idea library: the name of the "Local festival" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Local festival'**
+  String get planning_dateIdea_local_festival_title;
+
+  /// Date idea library: a sentence or two saying what the "Local festival" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit a festival, fair or parade in your area. Joining in with a crowd makes you feel part of something.'**
+  String get planning_dateIdea_local_festival_about;
+
+  /// Date idea library: thing to do number 1 on the "Local festival" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up what is on this month'**
+  String get planning_dateIdea_local_festival_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Local festival" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the festival food'**
+  String get planning_dateIdea_local_festival_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Local festival" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dance a little'**
+  String get planning_dateIdea_local_festival_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Local festival" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a group photo'**
+  String get planning_dateIdea_local_festival_activity4;
+
+  /// Date idea library: the name of the "Heritage site visit" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Heritage site visit'**
+  String get planning_dateIdea_heritage_site_visit_title;
+
+  /// Date idea library: a sentence or two saying what the "Heritage site visit" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit a historic place, castle or monument near you. Understanding where you come from adds depth to your day.'**
+  String get planning_dateIdea_heritage_site_visit_about;
+
+  /// Date idea library: thing to do number 1 on the "Heritage site visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a short history before you go'**
+  String get planning_dateIdea_heritage_site_visit_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Heritage site visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a guided tour if there is one'**
+  String get planning_dateIdea_heritage_site_visit_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Heritage site visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo at the entrance'**
+  String get planning_dateIdea_heritage_site_visit_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Heritage site visit" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about what you learned'**
+  String get planning_dateIdea_heritage_site_visit_activity4;
+
+  /// Date idea library: the name of the "Library afternoon" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Library afternoon'**
+  String get planning_dateIdea_library_afternoon_title;
+
+  /// Date idea library: a sentence or two saying what the "Library afternoon" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend a quiet afternoon among the shelves and pick something new. It is free and calming.'**
+  String get planning_dateIdea_library_afternoon_about;
+
+  /// Date idea library: thing to do number 1 on the "Library afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a book for each other'**
+  String get planning_dateIdea_library_afternoon_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Library afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read side by side'**
+  String get planning_dateIdea_library_afternoon_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Library afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a topic neither of you knows'**
+  String get planning_dateIdea_library_afternoon_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Library afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow something to read together'**
+  String get planning_dateIdea_library_afternoon_activity4;
+
+  /// Date idea library: the name of the "Attend a talk" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Attend a talk'**
+  String get planning_dateIdea_attend_a_talk_title;
+
+  /// Date idea library: a sentence or two saying what the "Attend a talk" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a free talk, lecture or workshop on a topic that interests you. Learning together gives you new things to share.'**
+  String get planning_dateIdea_attend_a_talk_about;
+
+  /// Date idea library: thing to do number 1 on the "Attend a talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up local events'**
+  String get planning_dateIdea_attend_a_talk_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Attend a talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a topic you do not know'**
+  String get planning_dateIdea_attend_a_talk_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Attend a talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask one question'**
+  String get planning_dateIdea_attend_a_talk_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Attend a talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat about it over a drink'**
+  String get planning_dateIdea_attend_a_talk_activity4;
+
+  /// Date idea library: the name of the "Spa day" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Spa day'**
+  String get planning_dateIdea_spa_day_title;
+
+  /// Date idea library: a sentence or two saying what the "Spa day" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend a day being pampered at a spa or salon. Rest and care for each other recharges you both.'**
+  String get planning_dateIdea_spa_day_about;
+
+  /// Date idea library: thing to do number 1 on the "Spa day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a massage or facial'**
+  String get planning_dateIdea_spa_day_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Spa day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Soak in the pool or sauna'**
+  String get planning_dateIdea_spa_day_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Spa day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear your comfiest clothes'**
+  String get planning_dateIdea_spa_day_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Spa day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay for lunch afterwards'**
+  String get planning_dateIdea_spa_day_activity4;
+
+  /// Date idea library: the name of the "Home spa night" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Home spa night'**
+  String get planning_dateIdea_home_spa_night_title;
+
+  /// Date idea library: a sentence or two saying what the "Home spa night" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your bathroom into a spa for the evening. It is cheap, easy and it feels indulgent.'**
+  String get planning_dateIdea_home_spa_night_about;
+
+  /// Date idea library: thing to do number 1 on the "Home spa night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a face mask from kitchen items'**
+  String get planning_dateIdea_home_spa_night_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Home spa night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Light candles and play soft music'**
+  String get planning_dateIdea_home_spa_night_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Home spa night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Soak your feet in warm water'**
+  String get planning_dateIdea_home_spa_night_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Home spa night" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink herbal tea'**
+  String get planning_dateIdea_home_spa_night_activity4;
+
+  /// Date idea library: the name of the "Foot massage swap" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Foot massage swap'**
+  String get planning_dateIdea_foot_massage_swap_title;
+
+  /// Date idea library: a sentence or two saying what the "Foot massage swap" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each other a gentle foot or hand massage. Caring touch helps both of you unwind.'**
+  String get planning_dateIdea_foot_massage_swap_about;
+
+  /// Date idea library: thing to do number 1 on the "Foot massage swap" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm some oil or lotion'**
+  String get planning_dateIdea_foot_massage_swap_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Foot massage swap" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Massage for ten minutes each'**
+  String get planning_dateIdea_foot_massage_swap_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Foot massage swap" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask what feels good'**
+  String get planning_dateIdea_foot_massage_swap_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Foot massage swap" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with a warm drink'**
+  String get planning_dateIdea_foot_massage_swap_activity4;
+
+  /// Date idea library: the name of the "Meditate together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditate together'**
+  String get planning_dateIdea_meditate_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Meditate together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit still and breathe side by side for a few minutes. Doing nothing together is better than it sounds.'**
+  String get planning_dateIdea_meditate_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Meditate together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a short guided session'**
+  String get planning_dateIdea_meditate_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Meditate together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit comfortably facing each other'**
+  String get planning_dateIdea_meditate_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Meditate together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe slowly together'**
+  String get planning_dateIdea_meditate_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Meditate together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share how you feel afterwards'**
+  String get planning_dateIdea_meditate_together_activity4;
+
+  /// Date idea library: the name of the "Nap date" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nap date'**
+  String get planning_dateIdea_nap_date_title;
+
+  /// Date idea library: a sentence or two saying what the "Nap date" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan an afternoon nap together. Good rest is underrated, and it is nicer shared.'**
+  String get planning_dateIdea_nap_date_about;
+
+  /// Date idea library: thing to do number 1 on the "Nap date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the curtains'**
+  String get planning_dateIdea_nap_date_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Nap date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Put your phones on silent'**
+  String get planning_dateIdea_nap_date_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Nap date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a thirty minute alarm'**
+  String get planning_dateIdea_nap_date_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Nap date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up with a cold drink'**
+  String get planning_dateIdea_nap_date_activity4;
+
+  /// Date idea library: the name of the "Lazy Sunday" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lazy Sunday'**
+  String get planning_dateIdea_lazy_sunday_title;
+
+  /// Date idea library: a sentence or two saying what the "Lazy Sunday" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Make no plans and go at your own pace all day. It lets you both slow down after a busy week.'**
+  String get planning_dateIdea_lazy_sunday_about;
+
+  /// Date idea library: thing to do number 1 on the "Lazy Sunday" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep in'**
+  String get planning_dateIdea_lazy_sunday_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Lazy Sunday" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a late breakfast'**
+  String get planning_dateIdea_lazy_sunday_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Lazy Sunday" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a film for the afternoon'**
+  String get planning_dateIdea_lazy_sunday_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Lazy Sunday" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in your comfy clothes'**
+  String get planning_dateIdea_lazy_sunday_activity4;
+
+  /// Date idea library: the name of the "Hammock afternoon" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammock afternoon'**
+  String get planning_dateIdea_hammock_afternoon_title;
+
+  /// Date idea library: a sentence or two saying what the "Hammock afternoon" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang a hammock or lay out a mat in the shade and rest. Gentle breeze, good company, nothing to do.'**
+  String get planning_dateIdea_hammock_afternoon_about;
+
+  /// Date idea library: thing to do number 1 on the "Hammock afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a shady spot'**
+  String get planning_dateIdea_hammock_afternoon_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Hammock afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a cold drink'**
+  String get planning_dateIdea_hammock_afternoon_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Hammock afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the leaves'**
+  String get planning_dateIdea_hammock_afternoon_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Hammock afternoon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about nothing in particular'**
+  String get planning_dateIdea_hammock_afternoon_activity4;
+
+  /// Date idea library: the name of the "Tea and talk" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea and talk'**
+  String get planning_dateIdea_tea_and_talk_title;
+
+  /// Date idea library: a sentence or two saying what the "Tea and talk" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a pot of tea and have a long, slow conversation. It is a simple way to really catch up.'**
+  String get planning_dateIdea_tea_and_talk_about;
+
+  /// Date idea library: thing to do number 1 on the "Tea and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Brew something you both like'**
+  String get planning_dateIdea_tea_and_talk_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Tea and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the best part of your week'**
+  String get planning_dateIdea_tea_and_talk_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Tea and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the hardest part'**
+  String get planning_dateIdea_tea_and_talk_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Tea and talk" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen without fixing'**
+  String get planning_dateIdea_tea_and_talk_activity4;
+
+  /// Date idea library: the name of the "Gratitude evening" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude evening'**
+  String get planning_dateIdea_gratitude_evening_title;
+
+  /// Date idea library: a sentence or two saying what the "Gratitude evening" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns saying what you are thankful for about each other and your life. It reminds you why you chose each other.'**
+  String get planning_dateIdea_gratitude_evening_about;
+
+  /// Date idea library: thing to do number 1 on the "Gratitude evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Write three things each'**
+  String get planning_dateIdea_gratitude_evening_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Gratitude evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read them out loud'**
+  String get planning_dateIdea_gratitude_evening_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Gratitude evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a few more'**
+  String get planning_dateIdea_gratitude_evening_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Gratitude evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the notes in a jar'**
+  String get planning_dateIdea_gratitude_evening_activity4;
+
+  /// Date idea library: the name of the "Phone-free evening" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone-free evening'**
+  String get planning_dateIdea_phone_free_evening_title;
+
+  /// Date idea library: a sentence or two saying what the "Phone-free evening" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off your phones for the whole evening. Full attention from each other is rare, and it feels good.'**
+  String get planning_dateIdea_phone_free_evening_about;
+
+  /// Date idea library: thing to do number 1 on the "Phone-free evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Put phones in another room'**
+  String get planning_dateIdea_phone_free_evening_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Phone-free evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook or play a game'**
+  String get planning_dateIdea_phone_free_evening_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Phone-free evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Light a candle'**
+  String get planning_dateIdea_phone_free_evening_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Phone-free evening" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice how different it feels'**
+  String get planning_dateIdea_phone_free_evening_activity4;
+
+  /// Date idea library: the name of the "Pool day" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool day'**
+  String get planning_dateIdea_pool_day_title;
+
+  /// Date idea library: a sentence or two saying what the "Pool day" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend an afternoon lounging by a pool. Cool water and no plans make for an easy day.'**
+  String get planning_dateIdea_pool_day_about;
+
+  /// Date idea library: thing to do number 1 on the "Pool day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a book and sunscreen'**
+  String get planning_dateIdea_pool_day_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Pool day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Float together for a while'**
+  String get planning_dateIdea_pool_day_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Pool day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a cold snack'**
+  String get planning_dateIdea_pool_day_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Pool day" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Race a lap for fun'**
+  String get planning_dateIdea_pool_day_activity4;
+
+  /// Date idea library: the name of the "Stretch and breathe" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch and breathe'**
+  String get planning_dateIdea_stretch_and_breathe_title;
+
+  /// Date idea library: a sentence or two saying what the "Stretch and breathe" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Do a gentle stretching routine and slow your breathing. Your body will thank you both.'**
+  String get planning_dateIdea_stretch_and_breathe_about;
+
+  /// Date idea library: thing to do number 1 on the "Stretch and breathe" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a short video'**
+  String get planning_dateIdea_stretch_and_breathe_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Stretch and breathe" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch side by side'**
+  String get planning_dateIdea_stretch_and_breathe_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Stretch and breathe" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Count breaths together'**
+  String get planning_dateIdea_stretch_and_breathe_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Stretch and breathe" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish with a glass of water'**
+  String get planning_dateIdea_stretch_and_breathe_activity4;
+
+  /// Date idea library: the name of the "Sit by the water" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit by the water'**
+  String get planning_dateIdea_sit_by_the_water_title;
+
+  /// Date idea library: a sentence or two saying what the "Sit by the water" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a quiet spot near a lake, river or the sea and just sit. Water is soothing, and silence feels easy there.'**
+  String get planning_dateIdea_sit_by_the_water_about;
+
+  /// Date idea library: thing to do number 1 on the "Sit by the water" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a blanket and some fruit'**
+  String get planning_dateIdea_sit_by_the_water_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Sit by the water" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the water'**
+  String get planning_dateIdea_sit_by_the_water_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Sit by the water" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk or stay quiet'**
+  String get planning_dateIdea_sit_by_the_water_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Sit by the water" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay until the light changes'**
+  String get planning_dateIdea_sit_by_the_water_activity4;
+
+  /// Date idea library: the name of the "Night drive" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Night drive'**
+  String get planning_dateIdea_night_drive_title;
+
+  /// Date idea library: a sentence or two saying what the "Night drive" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive with the windows down and music on and no plan. Quiet roads at night feel like a secret.'**
+  String get planning_dateIdea_night_drive_about;
+
+  /// Date idea library: thing to do number 1 on the "Night drive" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a playlist you both love'**
+  String get planning_dateIdea_night_drive_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Night drive" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a safe, quiet route'**
+  String get planning_dateIdea_night_drive_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Night drive" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop for a snack on the way'**
+  String get planning_dateIdea_night_drive_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Night drive" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Park somewhere with a view'**
+  String get planning_dateIdea_night_drive_activity4;
+
+  /// Date idea library: the name of the "Explore a new town" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore a new town'**
+  String get planning_dateIdea_explore_a_new_town_title;
+
+  /// Date idea library: a sentence or two saying what the "Explore a new town" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit a town or neighbourhood you have never been to. Finding it together makes it your own.'**
+  String get planning_dateIdea_explore_a_new_town_about;
+
+  /// Date idea library: thing to do number 1 on the "Explore a new town" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a place within an hour or two'**
+  String get planning_dateIdea_explore_a_new_town_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Explore a new town" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wander without a map for a while'**
+  String get planning_dateIdea_explore_a_new_town_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Explore a new town" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat at a local spot'**
+  String get planning_dateIdea_explore_a_new_town_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Explore a new town" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find one thing to bring home'**
+  String get planning_dateIdea_explore_a_new_town_activity4;
+
+  /// Date idea library: the name of the "Weekend getaway" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend getaway'**
+  String get planning_dateIdea_weekend_getaway_title;
+
+  /// Date idea library: a sentence or two saying what the "Weekend getaway" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave town for a night or two and see somewhere new. A change of scene lets you both really switch off.'**
+  String get planning_dateIdea_weekend_getaway_about;
+
+  /// Date idea library: thing to do number 1 on the "Weekend getaway" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place that suits your budget'**
+  String get planning_dateIdea_weekend_getaway_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Weekend getaway" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan one thing and leave the rest open'**
+  String get planning_dateIdea_weekend_getaway_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Weekend getaway" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat a meal you will remember'**
+  String get planning_dateIdea_weekend_getaway_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Weekend getaway" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take plenty of photos'**
+  String get planning_dateIdea_weekend_getaway_activity4;
+
+  /// Date idea library: the name of the "Hot air balloon" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot air balloon'**
+  String get planning_dateIdea_hot_air_balloon_title;
+
+  /// Date idea library: a sentence or two saying what the "Hot air balloon" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Float above the countryside at sunrise. It is a bucket list moment you share.'**
+  String get planning_dateIdea_hot_air_balloon_about;
+
+  /// Date idea library: thing to do number 1 on the "Hot air balloon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a flight on a clear day'**
+  String get planning_dateIdea_hot_air_balloon_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Hot air balloon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dress warmly'**
+  String get planning_dateIdea_hot_air_balloon_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Hot air balloon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold hands as you rise'**
+  String get planning_dateIdea_hot_air_balloon_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Hot air balloon" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Have breakfast after landing'**
+  String get planning_dateIdea_hot_air_balloon_activity4;
+
+  /// Date idea library: the name of the "Road trip" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Road trip'**
+  String get planning_dateIdea_road_trip_title;
+
+  /// Date idea library: a sentence or two saying what the "Road trip" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a direction, fill the tank and go. The journey is the point.'**
+  String get planning_dateIdea_road_trip_about;
+
+  /// Date idea library: thing to do number 1 on the "Road trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a playlist together'**
+  String get planning_dateIdea_road_trip_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Road trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack snacks and water'**
+  String get planning_dateIdea_road_trip_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Road trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at anything interesting'**
+  String get planning_dateIdea_road_trip_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Road trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns driving and navigating'**
+  String get planning_dateIdea_road_trip_activity4;
+
+  /// Date idea library: the name of the "Tourist in your city" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist in your city'**
+  String get planning_dateIdea_tourist_in_your_city_title;
+
+  /// Date idea library: a sentence or two saying what the "Tourist in your city" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend a day visiting the places visitors go to, in your own town. You will find things you have never noticed.'**
+  String get planning_dateIdea_tourist_in_your_city_about;
+
+  /// Date idea library: thing to do number 1 on the "Tourist in your city" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up the top sights'**
+  String get planning_dateIdea_tourist_in_your_city_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Tourist in your city" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo at each'**
+  String get planning_dateIdea_tourist_in_your_city_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Tourist in your city" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat like a tourist'**
+  String get planning_dateIdea_tourist_in_your_city_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Tourist in your city" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your own city out of ten'**
+  String get planning_dateIdea_tourist_in_your_city_activity4;
+
+  /// Date idea library: the name of the "Amusement park" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Amusement park'**
+  String get planning_dateIdea_amusement_park_title;
+
+  /// Date idea library: a sentence or two saying what the "Amusement park" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride the rides and eat the snacks like kids. Screaming together brings you closer than you would think.'**
+  String get planning_dateIdea_amusement_park_about;
+
+  /// Date idea library: thing to do number 1 on the "Amusement park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your must-do rides'**
+  String get planning_dateIdea_amusement_park_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Amusement park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold hands on the scary one'**
+  String get planning_dateIdea_amusement_park_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Amusement park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share something sweet'**
+  String get planning_dateIdea_amusement_park_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Amusement park" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a prize at a stall'**
+  String get planning_dateIdea_amusement_park_activity4;
+
+  /// Date idea library: the name of the "Boat ride" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Boat ride'**
+  String get planning_dateIdea_boat_ride_title;
+
+  /// Date idea library: a sentence or two saying what the "Boat ride" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a boat across a lake, river or the sea. Being on the water changes how everything looks.'**
+  String get planning_dateIdea_boat_ride_about;
+
+  /// Date idea library: thing to do number 1 on the "Boat ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a short trip'**
+  String get planning_dateIdea_boat_ride_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Boat ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a light jacket'**
+  String get planning_dateIdea_boat_ride_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Boat ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the shore drift by'**
+  String get planning_dateIdea_boat_ride_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Boat ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a snack on deck'**
+  String get planning_dateIdea_boat_ride_activity4;
+
+  /// Date idea library: the name of the "Camping" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Camping'**
+  String get planning_dateIdea_camping_title;
+
+  /// Date idea library: a sentence or two saying what the "Camping" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend a night under canvas or the stars. You will cook, chat and sleep far from the noise.'**
+  String get planning_dateIdea_camping_about;
+
+  /// Date idea library: thing to do number 1 on the "Camping" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a safe, quiet site'**
+  String get planning_dateIdea_camping_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Camping" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack food you can cook easily'**
+  String get planning_dateIdea_camping_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Camping" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a fire if it is allowed'**
+  String get planning_dateIdea_camping_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Camping" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up early to see the sunrise'**
+  String get planning_dateIdea_camping_activity4;
+
+  /// Date idea library: the name of the "Volunteer together" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteer together'**
+  String get planning_dateIdea_volunteer_together_title;
+
+  /// Date idea library: a sentence or two saying what the "Volunteer together" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Give an afternoon to a cause you both care about. Helping others as a pair feels good and shows what you value.'**
+  String get planning_dateIdea_volunteer_together_about;
+
+  /// Date idea library: thing to do number 1 on the "Volunteer together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a cause you share'**
+  String get planning_dateIdea_volunteer_together_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Volunteer together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up for a short shift'**
+  String get planning_dateIdea_volunteer_together_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Volunteer together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about how it felt'**
+  String get planning_dateIdea_volunteer_together_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Volunteer together" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan to do it again'**
+  String get planning_dateIdea_volunteer_together_activity4;
+
+  /// Date idea library: the name of the "Market wander" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Market wander'**
+  String get planning_dateIdea_market_wander_title;
+
+  /// Date idea library: a sentence or two saying what the "Market wander" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Stroll through a busy market with no list. Colour, noise and small treasures are everywhere.'**
+  String get planning_dateIdea_market_wander_about;
+
+  /// Date idea library: thing to do number 1 on the "Market wander" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a small budget each'**
+  String get planning_dateIdea_market_wander_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Market wander" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find something for each other'**
+  String get planning_dateIdea_market_wander_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Market wander" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a snack from a stall'**
+  String get planning_dateIdea_market_wander_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Market wander" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bargain together'**
+  String get planning_dateIdea_market_wander_activity4;
+
+  /// Date idea library: the name of the "Random bus ride" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Random bus ride'**
+  String get planning_dateIdea_random_bus_ride_title;
+
+  /// Date idea library: a sentence or two saying what the "Random bus ride" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Hop on a bus or trotro, ride to the end of the line and see what is there. It costs almost nothing.'**
+  String get planning_dateIdea_random_bus_ride_about;
+
+  /// Date idea library: thing to do number 1 on the "Random bus ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a route you have never taken'**
+  String get planning_dateIdea_random_bus_ride_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Random bus ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get off at a stop that looks interesting'**
+  String get planning_dateIdea_random_bus_ride_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Random bus ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find somewhere to eat'**
+  String get planning_dateIdea_random_bus_ride_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Random bus ride" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your way home together'**
+  String get planning_dateIdea_random_bus_ride_activity4;
+
+  /// Date idea library: the name of the "Mystery date" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mystery date'**
+  String get planning_dateIdea_mystery_date_title;
+
+  /// Date idea library: a sentence or two saying what the "Mystery date" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'One of you plans the whole day and keeps it secret. Trusting each other with the surprise is half the fun.'**
+  String get planning_dateIdea_mystery_date_about;
+
+  /// Date idea library: thing to do number 1 on the "Mystery date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who plans'**
+  String get planning_dateIdea_mystery_date_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Mystery date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Give only the time to meet'**
+  String get planning_dateIdea_mystery_date_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Mystery date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dress for anything'**
+  String get planning_dateIdea_mystery_date_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Mystery date" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap roles next time'**
+  String get planning_dateIdea_mystery_date_activity4;
+
+  /// Date idea library: the name of the "Waterfall trip" date idea, shown in the idea list and used as the plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Waterfall trip'**
+  String get planning_dateIdea_waterfall_trip_title;
+
+  /// Date idea library: a sentence or two saying what the "Waterfall trip" date idea is.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to a waterfall and cool off in the mist. The sound and the green around you refresh you both.'**
+  String get planning_dateIdea_waterfall_trip_about;
+
+  /// Date idea library: thing to do number 1 on the "Waterfall trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a safe, well-known trail'**
+  String get planning_dateIdea_waterfall_trip_activity1;
+
+  /// Date idea library: thing to do number 2 on the "Waterfall trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring water and a snack'**
+  String get planning_dateIdea_waterfall_trip_activity2;
+
+  /// Date idea library: thing to do number 3 on the "Waterfall trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photos in the spray'**
+  String get planning_dateIdea_waterfall_trip_activity3;
+
+  /// Date idea library: thing to do number 4 on the "Waterfall trip" date idea, shown as a bullet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest and enjoy the sound'**
+  String get planning_dateIdea_waterfall_trip_activity4;
+
+  /// Confirm dialog title in a planning category's menu: reset its plan template.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the template?'**
+  String get planning_catScrResetTitle;
+
+  /// Confirm dialog body for resetting a category's template to the built-in one.
+  ///
+  /// In en, this message translates to:
+  /// **'New plans will start from Attune\'s version. Plans you already made are not changed.'**
+  String get planning_catScrResetBody;
+
+  /// Confirm button that resets a category's template.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get planning_catScrResetConfirm;
+
+  /// Confirm dialog title for deleting a planning category; name is the category, count is how many plans it holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Delete {name} and its 1 plan?} other{Delete {name} and its {count} plans?}}'**
+  String planning_catScrDeleteTitle(String name, int count);
+
+  /// Confirm dialog body for deleting a planning category: it can be restored by support for 30 days.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask support to restore it within 30 days.'**
+  String get planning_catScrDeleteBody;
+
+  /// Confirm button that deletes a planning category.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get planning_catScrDeleteConfirm;
+
+  /// Tooltip and label of the three-dot menu button in a planning category's app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Category options'**
+  String get planning_catScrOptionsTooltip;
+
+  /// Menu item in a category's options that opens its done and archived plans; also the title of that screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Done & archived'**
+  String get planning_catScrMenuClosed;
+
+  /// Menu item in a category's options that opens the plan template for editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get planning_catScrMenuEditTemplate;
+
+  /// Menu item in a category's options that opens the sheet to change its name, icon and colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename or restyle'**
+  String get planning_catScrMenuEdit;
+
+  /// Menu item in a category's options that shows a hidden category on Planning's home again.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on Planning'**
+  String get planning_catScrMenuShow;
+
+  /// Menu item in a category's options that hides the category from Planning's home.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get planning_catScrMenuHide;
+
+  /// Menu item in a category's options that resets its template to Attune's version.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset template'**
+  String get planning_catScrMenuReset;
+
+  /// Menu item in a category's options that deletes the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category'**
+  String get planning_catScrMenuDelete;
+
+  /// Tooltip of the add button on the Notes category screen.
+  ///
+  /// In en, this message translates to:
+  /// **'New note'**
+  String get planning_catScrNewNote;
+
+  /// Tooltip of the add button on a planning category screen.
+  ///
+  /// In en, this message translates to:
+  /// **'New plan'**
+  String get planning_catScrNewPlan;
+
+  /// Screen reader label while the notes list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading notes'**
+  String get planning_catScrLoadingNotes;
+
+  /// Screen reader label while a category's plans load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plans'**
+  String get planning_catScrLoadingPlans;
+
+  /// Empty state title on the Notes category screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes yet'**
+  String get planning_catScrNoNotes;
+
+  /// Empty state title on a planning category screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans here yet'**
+  String get planning_catScrNoPlans;
+
+  /// Empty state line on the Notes category screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something down; you\'ll both see it.'**
+  String get planning_catScrNoNotesDetail;
+
+  /// Empty state line on a planning category screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a plan and you\'ll both see it here.'**
+  String get planning_catScrNoPlansDetail;
+
+  /// Empty state button on the Notes category screen that starts a new note.
+  ///
+  /// In en, this message translates to:
+  /// **'Write one'**
+  String get planning_catScrWriteOne;
+
+  /// Empty state button on a planning category screen that starts a new plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start one'**
+  String get planning_catScrStartOne;
+
+  /// Screen reader label while the next page of plans or dates loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more'**
+  String get planning_catScrLoadingMore;
+
+  /// Button shown when the next page of a list failed to load; tapping retries.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more. Try again'**
+  String get planning_catScrLoadMoreFailed;
+
+  /// Empty state on the Done and archived screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing finished yet'**
+  String get planning_catScrNothingFinished;
+
+  /// Section title above the pinned plans in a category list.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get planning_catScrPinned;
+
+  /// Part of a plan row's subtitle: how many checklist items are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String planning_catScrChecklistDone(int done, int total);
+
+  /// Row title and screen title for past date nights in the Date nights category.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous dates'**
+  String get planning_catScrPreviousDates;
+
+  /// Reminder card in Date nights for a recent date with nothing written yet; title is the date night's name.
+  ///
+  /// In en, this message translates to:
+  /// **'How was {title}? Add what you loved.'**
+  String planning_catScrLovedNudge(String title);
+
+  /// Screen reader label while the date ideas card loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading date ideas'**
+  String get planning_catScrLoadingDateIdeas;
+
+  /// Button on the date ideas card that picks a random date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise us'**
+  String get planning_catScrSurpriseUs;
+
+  /// Button on the date ideas card that opens the ideas list.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse ideas'**
+  String get planning_catScrBrowseIdeas;
+
+  /// Heading of the date ideas card in the Date nights category.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for a date night?'**
+  String get planning_catScrReadyTitle;
+
+  /// Body of the date ideas card in the Date nights category; Surprise us is the button's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse ideas and plan one you\'ll both love, or tap Surprise us and we\'ll pick one for you.'**
+  String get planning_catScrReadyBody;
+
+  /// Button on the date ideas card when the ideas failed to load; tapping retries.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load ideas. Try again'**
+  String get planning_catScrIdeasRetry;
+
+  /// Privacy note on the date ideas card before any matching likes exist.
+  ///
+  /// In en, this message translates to:
+  /// **'Like ideas as you browse. Your likes stay private until you both like the same one.'**
+  String get planning_catScrLikesPrivate;
+
+  /// Screen reader label while the previous dates list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get planning_catScrLoading;
+
+  /// Empty state on the Previous dates screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Date nights you\'ve had will show here.'**
+  String get planning_catScrNoDatesYet;
+
+  /// The Plus question (or its answer) shown at the end of every template guide to a couple without Plus, explaining why a new plan started blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did my new plan start blank?'**
+  String get planning_guidePlusFaqQ;
+
+  /// The Plus question (or its answer) shown at the end of every template guide to a couple without Plus, explaining why a new plan started blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a plan from this template is part of Plus, so without Plus a new plan starts blank, and you can tap Use template to see Plus.'**
+  String get planning_guidePlusFaqA;
+
+  /// Title of the your own plans template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own plans'**
+  String get planning_guideOwnPlans_title;
+
+  /// Heading of the note on a plan for the ownPlans template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How your own plans work'**
+  String get planning_guideOwnPlans_heading;
+
+  /// Title of the part of the your own plans template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your plan'**
+  String get planning_guideOwnPlans_blocksTitle;
+
+  /// The one-line note on a plan for the ownPlans template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the blocks you need with Insert, in the bar at the bottom of your plan.'**
+  String get planning_guideOwnPlans_note;
+
+  /// The "What it's for" text at the top of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'A plan in a category you made starts blank, and you choose the blocks it needs.'**
+  String get planning_guideOwnPlans_about;
+
+  /// Step 1 of "How to use it" in the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + on the category page and give your plan a title.'**
+  String get planning_guideOwnPlans_step1;
+
+  /// Step 2 of "How to use it" in the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you are in your plan, tap Insert in the bar at the bottom.'**
+  String get planning_guideOwnPlans_step2;
+
+  /// Step 3 of "How to use it" in the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a block, such as Checklist, Date, Place or Budget, and it goes where your cursor is.'**
+  String get planning_guideOwnPlans_step3;
+
+  /// Step 4 of "How to use it" in the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add more blocks as your plan grows.'**
+  String get planning_guideOwnPlans_step4;
+
+  /// Step 5 of "How to use it" in the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back any time, and your partner can add and change things too.'**
+  String get planning_guideOwnPlans_step5;
+
+  /// Tip 1 in the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with the one or two blocks you need, and add more later.'**
+  String get planning_guideOwnPlans_tip1;
+
+  /// Tip 2 in the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'A countdown counts to one date, so if your plan has more than one date, tap the countdown to pick which one it uses.'**
+  String get planning_guideOwnPlans_tip2;
+
+  /// Question 1 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I make every new plan start with the same blocks?'**
+  String get planning_guideOwnPlans_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Edit template in the category\'s menu, and new plans can then start from it.'**
+  String get planning_guideOwnPlans_faq1A;
+
+  /// Question 2 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does a new block go?'**
+  String get planning_guideOwnPlans_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes where your cursor is, and if there is no cursor, it goes after the block you last tapped, or at the end.'**
+  String get planning_guideOwnPlans_faq2A;
+
+  /// Question 3 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Will a date show on my calendar?'**
+  String get planning_guideOwnPlans_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, a date you set in a Date block shows in the Calendar tab.'**
+  String get planning_guideOwnPlans_faq3A;
+
+  /// Question 4 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I move or delete a block?'**
+  String get planning_guideOwnPlans_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the your own plans template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, open the block\'s menu and tap Move up, Move down or Delete.'**
+  String get planning_guideOwnPlans_faq4A;
+
+  /// Title of the date nights template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Date nights'**
+  String get planning_guideDateNights_title;
+
+  /// Heading of the note on a plan for the dateNights template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How planning a date night works'**
+  String get planning_guideDateNights_heading;
+
+  /// Title of the part of the date nights template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your date night plan'**
+  String get planning_guideDateNights_blocksTitle;
+
+  /// The one-line note on a plan for the dateNights template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a night out, count down to it, and keep your memories of it.'**
+  String get planning_guideDateNights_note;
+
+  /// The "What it's for" text at the top of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Date nights helps you plan a night out, and afterwards it keeps what you loved and your photos.'**
+  String get planning_guideDateNights_about;
+
+  /// Step 1 of "How to use it" in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a date night plan, you are asked \"When\'s the date?\", and if you are not sure yet, you can tap Skip.'**
+  String get planning_guideDateNights_step1;
+
+  /// Step 2 of "How to use it" in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in Where, and then write your plan in The plan.'**
+  String get planning_guideDateNights_step2;
+
+  /// Step 3 of "How to use it" in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have a link for the idea, add it in Idea link.'**
+  String get planning_guideDateNights_step3;
+
+  /// Step 4 of "How to use it" in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you expect to spend in Expenses, which starts with Food, Drinks and Transport.'**
+  String get planning_guideDateNights_step4;
+
+  /// Step 5 of "How to use it" in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'After the night, write what you loved and add your photos or videos to Memories.'**
+  String get planning_guideDateNights_step5;
+
+  /// Tip 1 in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are not sure what to do, tap Browse ideas or Surprise us on the Date nights page.'**
+  String get planning_guideDateNights_tip1;
+
+  /// Tip 2 in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the date as soon as you know it, because the countdown starts then.'**
+  String get planning_guideDateNights_tip2;
+
+  /// Tip 3 in the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you loved soon after the night, since small things are easy to forget.'**
+  String get planning_guideDateNights_tip3;
+
+  /// Question 1 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I plan a date night before I know the date?'**
+  String get planning_guideDateNights_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Skip when your date night plan asks for the date, and you can add the date later.'**
+  String get planning_guideDateNights_faq1A;
+
+  /// Question 2 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Will the date show on my calendar?'**
+  String get planning_guideDateNights_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, the date in When shows in the Calendar tab.'**
+  String get planning_guideDateNights_faq2A;
+
+  /// Question 3 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my date night show on the map?'**
+  String get planning_guideDateNights_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, once Where has a place, it shows as a pin on the Map tab, and when you tap the pin, it opens your date night plan.'**
+  String get planning_guideDateNights_faq3A;
+
+  /// Question 4 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see the ideas I like?'**
+  String get planning_guideDateNights_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'No, your likes are private, and an idea only shows as liked when your partner likes it too.'**
+  String get planning_guideDateNights_faq4A;
+
+  /// Question 5 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What does Surprise us do?'**
+  String get planning_guideDateNights_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'It picks a date idea at random and skips any idea you planned in the last 30 days, and you can tap Another to pick again.'**
+  String get planning_guideDateNights_faq5A;
+
+  /// Question 6 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I add a video to Memories?'**
+  String get planning_guideDateNights_faq6Q;
+
+  /// Answer to question 6 in the FAQs of the date nights template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Add a video, and a video can be up to 3 minutes long.'**
+  String get planning_guideDateNights_faq6A;
+
+  /// Title of the diet template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet'**
+  String get planning_guideDiet_title;
+
+  /// Heading of the note on a plan for the diet template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How planning your meals works'**
+  String get planning_guideDiet_heading;
+
+  /// Title of the part of the diet template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your meal plan'**
+  String get planning_guideDiet_blocksTitle;
+
+  /// The one-line note on a plan for the diet template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your meals for the week and cook at home more often.'**
+  String get planning_guideDiet_note;
+
+  /// The "What it's for" text at the top of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet helps you plan your meals for the week, and it also counts how often you cook at home.'**
+  String get planning_guideDiet_about;
+
+  /// Step 1 of "How to use it" in the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a meal plan, you are asked how many times a week you want to cook at home, and you can pick from 1 to 7.'**
+  String get planning_guideDiet_step1;
+
+  /// Step 2 of "How to use it" in the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the Meal plan table for each day.'**
+  String get planning_guideDiet_step2;
+
+  /// Step 3 of "How to use it" in the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you need to buy to Shopping.'**
+  String get planning_guideDiet_step3;
+
+  /// Step 4 of "How to use it" in the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time you cook at home, tap Did it today on Cook at home.'**
+  String get planning_guideDiet_step4;
+
+  /// Step 5 of "How to use it" in the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If you forgot a day, tap Another day and pick it.'**
+  String get planning_guideDiet_step5;
+
+  /// Tip 1 in the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a number you can keep, and tap Times a week whenever you want to change it.'**
+  String get planning_guideDiet_tip1;
+
+  /// Tip 2 in the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'A new week starts every Monday, and last week does not carry over.'**
+  String get planning_guideDiet_tip2;
+
+  /// Question 1 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times a week can I choose?'**
+  String get planning_guideDiet_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose from once a week up to 7 times a week.'**
+  String get planning_guideDiet_faq1A;
+
+  /// Question 2 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner mark a day too?'**
+  String get planning_guideDiet_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, you or your partner can tap Did it today, and each day counts once.'**
+  String get planning_guideDiet_faq2A;
+
+  /// Question 3 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgot to tap yesterday, can I fix it?'**
+  String get planning_guideDiet_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Another day, and you can pick any of the last 7 days.'**
+  String get planning_guideDiet_faq3A;
+
+  /// Question 4 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When does the week start again?'**
+  String get planning_guideDiet_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'It starts again every Monday.'**
+  String get planning_guideDiet_faq4A;
+
+  /// Question 5 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I see how it has been going?'**
+  String get planning_guideDiet_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the diet template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Progress over time shows each past week as a bar.'**
+  String get planning_guideDiet_faq5A;
+
+  /// Title of the events template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get planning_guideEvents_title;
+
+  /// Heading of the note on a plan for the events template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How planning an event works'**
+  String get planning_guideEvents_heading;
+
+  /// Title of the part of the events template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your event plan'**
+  String get planning_guideEvents_blocksTitle;
+
+  /// The one-line note on a plan for the events template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a big day, such as a wedding or a birthday, with everything in one place.'**
+  String get planning_guideEvents_note;
+
+  /// The "What it's for" text at the top of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Events is for big days you plan with your partner, and it keeps the date, costs, bookings and guests in one plan.'**
+  String get planning_guideEvents_about;
+
+  /// Step 1 of "How to use it" in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create an event plan, you pick what you are celebrating, and then you add the day if you know it.'**
+  String get planning_guideEvents_step1;
+
+  /// Step 2 of "How to use it" in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'On the cover, tap the name to rename your event.'**
+  String get planning_guideEvents_step2;
+
+  /// Step 3 of "How to use it" in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your amounts in Expenses, whose lines start with no amounts.'**
+  String get planning_guideEvents_step3;
+
+  /// Step 4 of "How to use it" in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Work through To book, and tick each thing once it is booked.'**
+  String get planning_guideEvents_step4;
+
+  /// Step 5 of "How to use it" in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your guests to the Guests table.'**
+  String get planning_guideEvents_step5;
+
+  /// Tip 1 in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the kind when you start, because the To book list and the costs are made for that kind.'**
+  String get planning_guideEvents_tip1;
+
+  /// Tip 2 in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a count above the guest list, such as Coming, to see just those guests.'**
+  String get planning_guideEvents_tip2;
+
+  /// Tip 3 in the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your caterer, your venue and your other suppliers to Suppliers, so you or your partner can call or text them from your event plan in one tap.'**
+  String get planning_guideEvents_tip3;
+
+  /// Question 1 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What kinds of event can I pick?'**
+  String get planning_guideEvents_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pick Wedding, Birthday, Anniversary, Engagement, Baby shower, Graduation, Party or Something else.'**
+  String get planning_guideEvents_faq1A;
+
+  /// Question 2 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change the kind later?'**
+  String get planning_guideEvents_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap the kind under the name on the cover, and your lists stay as they are.'**
+  String get planning_guideEvents_faq2A;
+
+  /// Question 3 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Does an anniversary have a guest list?'**
+  String get planning_guideEvents_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'No, if you pick Anniversary when you start, your event plan has no Guests table.'**
+  String get planning_guideEvents_faq3A;
+
+  /// Question 4 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'How many guests can I add?'**
+  String get planning_guideEvents_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 500.'**
+  String get planning_guideEvents_faq4A;
+
+  /// Question 5 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I see only the guests who are coming?'**
+  String get planning_guideEvents_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Coming above the list, and tap it again to see everyone.'**
+  String get planning_guideEvents_faq5A;
+
+  /// Question 6 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I skip the questions?'**
+  String get planning_guideEvents_faq6Q;
+
+  /// Answer to question 6 in the FAQs of the events template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Skip, and your event plan then starts from the template as it is.'**
+  String get planning_guideEvents_faq6A;
+
+  /// Title of the baby template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby'**
+  String get planning_guideBaby_title;
+
+  /// Heading of the note on a plan for the baby template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How planning for your baby works'**
+  String get planning_guideBaby_heading;
+
+  /// Title of the part of the baby template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your baby plan'**
+  String get planning_guideBaby_blocksTitle;
+
+  /// The one-line note on a plan for the baby template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready for your baby together, with the due date, the hospital bag and the nursery in one place.'**
+  String get planning_guideBaby_note;
+
+  /// The "What it's for" text at the top of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby is for the months before your baby arrives, and it keeps the due date, what to pack, who to call and the names you like in one plan.'**
+  String get planning_guideBaby_about;
+
+  /// Step 1 of "How to use it" in the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a baby plan, add the due date if you know it, and the countdown counts to it.'**
+  String get planning_guideBaby_step1;
+
+  /// Step 2 of "How to use it" in the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick off the hospital bag as you pack it, starting with what you need for mum.'**
+  String get planning_guideBaby_step2;
+
+  /// Step 3 of "How to use it" in the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your midwife, your hospital and anyone else you may need to call to Midwife & hospital.'**
+  String get planning_guideBaby_step3;
+
+  /// Step 4 of "How to use it" in the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Work through the Nursery list as you get each thing ready.'**
+  String get planning_guideBaby_step4;
+
+  /// Step 5 of "How to use it" in the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add names to Names we like, and heart the ones you love.'**
+  String get planning_guideBaby_step5;
+
+  /// Tip 1 in the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack the hospital bag a few weeks before the due date, so it is ready if your baby comes early.'**
+  String get planning_guideBaby_tip1;
+
+  /// Tip 2 in the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the hospital and the midwife in first, so you or your partner can call them in one tap when the day comes.'**
+  String get planning_guideBaby_tip2;
+
+  /// Question 1 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see the names I heart?'**
+  String get planning_guideBaby_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'No, your hearts are private, and a name shows as loved only when you both heart it.'**
+  String get planning_guideBaby_faq1A;
+
+  /// Question 2 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What if the due date changes?'**
+  String get planning_guideBaby_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the due date and change it, and the countdown changes with it.'**
+  String get planning_guideBaby_faq2A;
+
+  /// Question 3 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I add things to the hospital bag?'**
+  String get planning_guideBaby_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Add item at the bottom of the list, and you can delete the things you do not need.'**
+  String get planning_guideBaby_faq3A;
+
+  /// Question 4 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Will the due date show on my calendar?'**
+  String get planning_guideBaby_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the baby template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, the due date shows in the Calendar tab.'**
+  String get planning_guideBaby_faq4A;
+
+  /// Title of the family template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get planning_guideFamily_title;
+
+  /// Heading of the note on a plan for the family template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How planning for your family works'**
+  String get planning_guideFamily_heading;
+
+  /// Title of the part of the family template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your family plan'**
+  String get planning_guideFamily_blocksTitle;
+
+  /// The one-line note on a plan for the family template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep track of the kids\' visits, fees and activities, and who to call, in one place.'**
+  String get planning_guideFamily_note;
+
+  /// The "What it's for" text at the top of the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Family is for running family life together, such as the kids\' appointments, school fees and activities, and the people you call for them.'**
+  String get planning_guideFamily_about;
+
+  /// Step 1 of "How to use it" in the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + and give your family plan a title, such as This term.'**
+  String get planning_guideFamily_step1;
+
+  /// Step 2 of "How to use it" in the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick off the Kids list as you go, and add each child\'s own things to it.'**
+  String get planning_guideFamily_step2;
+
+  /// Step 3 of "How to use it" in the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the next appointment, such as the doctor or the dentist, and it shows in the Calendar tab.'**
+  String get planning_guideFamily_step3;
+
+  /// Step 4 of "How to use it" in the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the school, the doctor, the babysitter and anyone else you call to Who to call.'**
+  String get planning_guideFamily_step4;
+
+  /// Tip 1 in the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new family plan each term, so each one keeps only what is happening now.'**
+  String get planning_guideFamily_tip1;
+
+  /// Tip 2 in the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact to a to-do, such as Pay the school fees, so the school is one tap away when you need it.'**
+  String get planning_guideFamily_tip2;
+
+  /// Question 1 in the FAQs of the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner add to it too?'**
+  String get planning_guideFamily_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, plans are shared, so your partner can add, change or tick things off.'**
+  String get planning_guideFamily_faq1A;
+
+  /// Question 2 in the FAQs of the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I call someone in Who to call?'**
+  String get planning_guideFamily_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the call button next to their name, or tap their name to text, email or save them to your phone.'**
+  String get planning_guideFamily_faq2A;
+
+  /// Question 3 in the FAQs of the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I have more than one appointment?'**
+  String get planning_guideFamily_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the family template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Insert and then Date to add another date, and each one shows in the Calendar tab.'**
+  String get planning_guideFamily_faq3A;
+
+  /// Title of the everyday template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday'**
+  String get planning_guideEveryday_title;
+
+  /// Heading of the note on a plan for the everyday template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How your everyday plans work'**
+  String get planning_guideEveryday_heading;
+
+  /// Title of the part of the everyday template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your everyday plan'**
+  String get planning_guideEveryday_blocksTitle;
+
+  /// The one-line note on a plan for the everyday template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'A blank page for small notes and things you want to remember.'**
+  String get planning_guideEveryday_note;
+
+  /// The "What it's for" text at the top of the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday starts as one blank page, and you can use it for anything that does not fit another category.'**
+  String get planning_guideEveryday_about;
+
+  /// Step 1 of "How to use it" in the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + and give your everyday plan a title.'**
+  String get planning_guideEveryday_step1;
+
+  /// Step 2 of "How to use it" in the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Write straight into the page.'**
+  String get planning_guideEveryday_step2;
+
+  /// Step 3 of "How to use it" in the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Home to add headings, colours and lists.'**
+  String get planning_guideEveryday_step3;
+
+  /// Step 4 of "How to use it" in the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Insert to add a block, such as a checklist or a date, and it goes where your cursor is.'**
+  String get planning_guideEveryday_step4;
+
+  /// Tip 1 in the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with words only, and add blocks when you need them.'**
+  String get planning_guideEveryday_tip1;
+
+  /// Question 1 in the FAQs of the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I add a checklist later?'**
+  String get planning_guideEveryday_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Insert and then Checklist, and it goes where your cursor is.'**
+  String get planning_guideEveryday_faq1A;
+
+  /// Question 2 in the FAQs of the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner write in it too?'**
+  String get planning_guideEveryday_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, plans are shared, so your partner can add, change or delete things in it.'**
+  String get planning_guideEveryday_faq2A;
+
+  /// Question 3 in the FAQs of the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I put a plan away without deleting it?'**
+  String get planning_guideEveryday_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the everyday template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Put away gently in the plan\'s menu, and it moves to Done & archived, where you can open it and tap Reopen to bring it back.'**
+  String get planning_guideEveryday_faq3A;
+
+  /// Title of the goals template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get planning_guideGoals_title;
+
+  /// Heading of the note on a plan for the goals template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How your goals work'**
+  String get planning_guideGoals_heading;
+
+  /// Title of the part of the goals template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your goal plan'**
+  String get planning_guideGoals_blocksTitle;
+
+  /// The one-line note on a plan for the goals template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick something to work toward and track it together with your partner.'**
+  String get planning_guideGoals_note;
+
+  /// The "What it's for" text at the top of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals helps you work toward something with your partner, whether it is money, a number, a list of steps or a habit.'**
+  String get planning_guideGoals_about;
+
+  /// Step 1 of "How to use it" in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a goal plan, you are asked to pick a kind, which can be Reach an amount, Reach a number, Finish steps or Build a habit.'**
+  String get planning_guideGoals_step1;
+
+  /// Step 2 of "How to use it" in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Next you pick a target date, and money and number goals also ask for a target, while a habit asks how many times a week.'**
+  String get planning_guideGoals_step2;
+
+  /// Step 3 of "How to use it" in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time you put money or a number toward your goal, tap Add.'**
+  String get planning_guideGoals_step3;
+
+  /// Step 4 of "How to use it" in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick off the items in Steps, and a Finish steps goal moves along with each tick.'**
+  String get planning_guideGoals_step4;
+
+  /// Step 5 of "How to use it" in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Write why it matters to you under Why this matters to us.'**
+  String get planning_guideGoals_step5;
+
+  /// Tip 1 in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are building a habit, tap Did it today each time you do it.'**
+  String get planning_guideGoals_tip1;
+
+  /// Tip 2 in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at Progress over time to see how your goal has moved.'**
+  String get planning_guideGoals_tip2;
+
+  /// Tip 3 in the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Start small, because a small step each week still counts.'**
+  String get planning_guideGoals_tip3;
+
+  /// Question 1 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What kinds of goal are there?'**
+  String get planning_guideGoals_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'There are four kinds, which are Reach an amount, Reach a number, Finish steps and Build a habit.'**
+  String get planning_guideGoals_faq1A;
+
+  /// Question 2 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change the kind later?'**
+  String get planning_guideGoals_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Change kind in the goal\'s menu, but once you have added something, a money goal cannot swap with a number or a habit.'**
+  String get planning_guideGoals_faq2A;
+
+  /// Question 3 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Does it show who added what?'**
+  String get planning_guideGoals_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, each entry shows who added it and when, and nothing is added up per person.'**
+  String get planning_guideGoals_faq3A;
+
+  /// Question 4 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when the goal is reached?'**
+  String get planning_guideGoals_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You and your partner each see a small celebration once, and a Goal reached card then shows at the top of your goal plan.'**
+  String get planning_guideGoals_faq4A;
+
+  /// Question 5 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I add a weekly check-in?'**
+  String get planning_guideGoals_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, turn on Weekly check-in in the goal\'s menu, and then you and your partner can each add one line and a feeling, but it stays off until you turn it on.'**
+  String get planning_guideGoals_faq5A;
+
+  /// Question 6 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I take back an amount I added?'**
+  String get planning_guideGoals_faq6Q;
+
+  /// Answer to question 6 in the FAQs of the goals template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, swipe it right, and tap Undo if you change your mind.'**
+  String get planning_guideGoals_faq6A;
+
+  /// Title of the groceries template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get planning_guideGroceries_title;
+
+  /// Heading of the note on a plan for the groceries template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How your groceries list works'**
+  String get planning_guideGroceries_heading;
+
+  /// Title of the part of the groceries template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your groceries list'**
+  String get planning_guideGroceries_blocksTitle;
+
+  /// The one-line note on a plan for the groceries template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'A shopping list that you share with your partner.'**
+  String get planning_guideGroceries_note;
+
+  /// The "What it's for" text at the top of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries is a shopping list that you and your partner share.'**
+  String get planning_guideGroceries_about;
+
+  /// Step 1 of "How to use it" in the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a groceries list, you are asked for your budget for the shop.'**
+  String get planning_guideGroceries_step1;
+
+  /// Step 2 of "How to use it" in the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you need, and each item goes under its aisle, such as Produce or Dairy.'**
+  String get planning_guideGroceries_step2;
+
+  /// Step 3 of "How to use it" in the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to add how many and a price, and the list then shows an Estimated total.'**
+  String get planning_guideGroceries_step3;
+
+  /// Step 4 of "How to use it" in the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you are at the shop, tap I\'m at the shop, and your partner gets a message asking what to add.'**
+  String get planning_guideGroceries_step4;
+
+  /// Step 5 of "How to use it" in the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you finish, tap Done shopping and type what it came to.'**
+  String get planning_guideGroceries_step5;
+
+  /// Tip 1 in the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If an item is in the wrong aisle, tap it and pick its aisle, and the list remembers it next time.'**
+  String get planning_guideGroceries_tip1;
+
+  /// Tip 2 in the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If you often buy the same things, open Bought before and tap Add again.'**
+  String get planning_guideGroceries_tip2;
+
+  /// Question 1 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What does my partner get when I\'m at the shop?'**
+  String get planning_guideGroceries_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'They get a message asking if there is anything to add, and what they add shows in your shop view, marked New.'**
+  String get planning_guideGroceries_faq1A;
+
+  /// Question 2 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I untick something I ticked by mistake?'**
+  String get planning_guideGroceries_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, in the shop view, tap the item again.'**
+  String get planning_guideGroceries_faq2A;
+
+  /// Question 3 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do the aisles come from?'**
+  String get planning_guideGroceries_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'The app picks one from the item\'s name, such as Produce or Dairy, and anything it does not know goes under Other.'**
+  String get planning_guideGroceries_faq3A;
+
+  /// Question 4 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I log what I spent?'**
+  String get planning_guideGroceries_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, turn on Log it as a shared expense in Done shopping, and it goes to Home & bills if you have that plan, and if not, it goes to the expenses in your groceries list.'**
+  String get planning_guideGroceries_faq4A;
+
+  /// Question 5 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I price an item by the kilo?'**
+  String get planning_guideGroceries_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the groceries template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, pick a unit, such as kg or pack, and the price is then per unit.'**
+  String get planning_guideGroceries_faq5A;
+
+  /// Title of the home and bills template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Home & bills'**
+  String get planning_guideHomeBills_title;
+
+  /// Heading of the note on a plan for the homeBills template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How planning your home and bills works'**
+  String get planning_guideHomeBills_heading;
+
+  /// Title of the part of the home and bills template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your home and bills plan'**
+  String get planning_guideHomeBills_blocksTitle;
+
+  /// The one-line note on a plan for the homeBills template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep track of the bills you share each month.'**
+  String get planning_guideHomeBills_note;
+
+  /// The "What it's for" text at the top of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Home & bills keeps the bills for your home in one place, so you can see what is due, what is paid and what is left.'**
+  String get planning_guideHomeBills_about;
+
+  /// Step 1 of "How to use it" in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a home and bills plan, you are asked for your monthly budget.'**
+  String get planning_guideHomeBills_step1;
+
+  /// Step 2 of "How to use it" in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills starts with Rent, Electricity, Water, Internet and TV, and you tap a bill to add its amount.'**
+  String get planning_guideHomeBills_step2;
+
+  /// Step 3 of "How to use it" in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each bill a due date, and it then shows in the Calendar tab.'**
+  String get planning_guideHomeBills_step3;
+
+  /// Step 4 of "How to use it" in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you pay a bill, swipe it left to mark it paid.'**
+  String get planning_guideHomeBills_step4;
+
+  /// Step 5 of "How to use it" in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add expense for any other bill.'**
+  String get planning_guideHomeBills_step5;
+
+  /// Tip 1 in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each bill a due date, and you get a reminder the day before it is due.'**
+  String get planning_guideHomeBills_tip1;
+
+  /// Tip 2 in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Split costs in the plan\'s menu to share costs, and you can split each line equally or by an amount.'**
+  String get planning_guideHomeBills_tip2;
+
+  /// Tip 3 in the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also split a line by a percentage.'**
+  String get planning_guideHomeBills_tip3;
+
+  /// Question 1 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Does a bill repeat?'**
+  String get planning_guideHomeBills_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, a bill with a due date repeats every month here, and once you pay it, it moves to its next due date.'**
+  String get planning_guideHomeBills_faq1A;
+
+  /// Question 2 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can a bill repeat every 3 months or every year?'**
+  String get planning_guideHomeBills_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, open the bill and pick one under Repeats.'**
+  String get planning_guideHomeBills_faq2A;
+
+  /// Question 3 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'I marked a bill paid by mistake, can I take it back?'**
+  String get planning_guideHomeBills_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, swipe it left again soon after to mark it unpaid.'**
+  String get planning_guideHomeBills_faq3A;
+
+  /// Question 4 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Will I get a reminder?'**
+  String get planning_guideHomeBills_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it comes on the morning of the day before a bill is due.'**
+  String get planning_guideHomeBills_faq4A;
+
+  /// Question 5 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a top-up?'**
+  String get planning_guideHomeBills_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'A top-up is for things you pay ahead, such as electricity or data, so it has no due date, and you swipe it left to top it up and then say how much and who paid.'**
+  String get planning_guideHomeBills_faq5A;
+
+  /// Question 6 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Where can I keep the number for our landlord or a plumber?'**
+  String get planning_guideHomeBills_faq6Q;
+
+  /// Answer to question 6 in the FAQs of the home and bills template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add them to Useful numbers in your home and bills plan, and you or your partner can then call or text them in one tap.'**
+  String get planning_guideHomeBills_faq6A;
+
+  /// Title of the notes template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get planning_guideNotes_title;
+
+  /// Heading of the note on a plan for the notes template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How your notes work'**
+  String get planning_guideNotes_heading;
+
+  /// Title of the part of the notes template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your note'**
+  String get planning_guideNotes_blocksTitle;
+
+  /// The one-line note on a plan for the notes template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'A blank page to write on, with room to add more when you need it.'**
+  String get planning_guideNotes_note;
+
+  /// The "What it's for" text at the top of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes is a blank page that you share, where you write what you want and add blocks when you need them.'**
+  String get planning_guideNotes_about;
+
+  /// Step 1 of "How to use it" in the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to start a new note.'**
+  String get planning_guideNotes_step1;
+
+  /// Step 2 of "How to use it" in the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Write straight into the page.'**
+  String get planning_guideNotes_step2;
+
+  /// Step 3 of "How to use it" in the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Home to add headings, colours and lists.'**
+  String get planning_guideNotes_step3;
+
+  /// Step 4 of "How to use it" in the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Insert to add a checklist, a table, a date or more, and it goes where your cursor is.'**
+  String get planning_guideNotes_step4;
+
+  /// Tip 1 in the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add blocks only when you need them, because a blank page is fine.'**
+  String get planning_guideNotes_tip1;
+
+  /// Tip 2 in the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner can add to your notes too.'**
+  String get planning_guideNotes_tip2;
+
+  /// Question 1 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner change my note?'**
+  String get planning_guideNotes_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, notes are shared, so your partner can add, change or delete things in it.'**
+  String get planning_guideNotes_faq1A;
+
+  /// Question 2 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I add a checklist or a photo?'**
+  String get planning_guideNotes_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Insert and then Checklist or Photos.'**
+  String get planning_guideNotes_faq2A;
+
+  /// Question 3 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'How many photos can one Photos block hold?'**
+  String get planning_guideNotes_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'It can hold up to 10.'**
+  String get planning_guideNotes_faq3A;
+
+  /// Question 4 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'I deleted a note by mistake, can I get it back?'**
+  String get planning_guideNotes_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the notes template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tap Undo right after you swipe it away.'**
+  String get planning_guideNotes_faq4A;
+
+  /// Title of the todos template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get planning_guideTodos_title;
+
+  /// Heading of the note on a plan for the todos template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How your to-dos work'**
+  String get planning_guideTodos_heading;
+
+  /// Title of the part of the todos template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your to-do list'**
+  String get planning_guideTodos_blocksTitle;
+
+  /// The one-line note on a plan for the todos template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'A short list of things to do this week.'**
+  String get planning_guideTodos_note;
+
+  /// The "What it's for" text at the top of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos is a short list of things to do, and its items also show in the To-dos list on the Planning page.'**
+  String get planning_guideTodos_about;
+
+  /// Step 1 of "How to use it" in the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a to-do list, it starts with 3 to 5 to-dos picked from your About us answers.'**
+  String get planning_guideTodos_step1;
+
+  /// Step 2 of "How to use it" in the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to give it a due date or to say who is on it.'**
+  String get planning_guideTodos_step2;
+
+  /// Step 3 of "How to use it" in the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also give it a reminder or a repeat.'**
+  String get planning_guideTodos_step3;
+
+  /// Step 4 of "How to use it" in the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick an item when it is done, and swipe it right to remove it.'**
+  String get planning_guideTodos_step4;
+
+  /// Step 5 of "How to use it" in the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Planning page, tap See all on To-dos to see every to-do.'**
+  String get planning_guideTodos_step5;
+
+  /// Tip 1 in the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Say who is on an item, and then only that person gets its reminder.'**
+  String get planning_guideTodos_tip1;
+
+  /// Tip 2 in the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the starter to-dos that do not fit you by swiping them right.'**
+  String get planning_guideTodos_tip2;
+
+  /// Question 1 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I see all my to-dos?'**
+  String get planning_guideTodos_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Planning page, tap See all on To-dos, which lists open items that have a due date or someone on them, and bills with a due date show there too.'**
+  String get planning_guideTodos_faq1A;
+
+  /// Question 2 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Does an item in my to-do list need a date to show there?'**
+  String get planning_guideTodos_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'No, every open item in a to-do list shows in the list.'**
+  String get planning_guideTodos_faq2A;
+
+  /// Question 3 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When do reminders come?'**
+  String get planning_guideTodos_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'They come on the morning a to-do is due, and the person on it gets one, but if nobody is on it, you and your partner each get one.'**
+  String get planning_guideTodos_faq3A;
+
+  /// Question 4 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Will I be reminded again if it is overdue?'**
+  String get planning_guideTodos_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Once, because an overdue to-do gets one more reminder within a week, and after that it is not reminded again.'**
+  String get planning_guideTodos_faq4A;
+
+  /// Question 5 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What if nobody has taken an item?'**
+  String get planning_guideTodos_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is due within a week, it shows under Needs you in the Calendar tab.'**
+  String get planning_guideTodos_faq5A;
+
+  /// Question 6 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I turn reminders off?'**
+  String get planning_guideTodos_faq6Q;
+
+  /// Answer to question 6 in the FAQs of the todos template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, go to Settings, then Notifications, and turn off To-do reminders.'**
+  String get planning_guideTodos_faq6A;
+
+  /// Title of the trips template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get planning_guideTrips_title;
+
+  /// Heading of the note on a plan for the trips template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How planning a trip works'**
+  String get planning_guideTrips_heading;
+
+  /// Title of the part of the trips template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your trip plan'**
+  String get planning_guideTrips_blocksTitle;
+
+  /// The one-line note on a plan for the trips template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a trip with its dates, places, costs and what to pack.'**
+  String get planning_guideTrips_note;
+
+  /// The "What it's for" text at the top of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips keeps everything for a trip in one plan, including the dates, the places, the costs and the packing list.'**
+  String get planning_guideTrips_about;
+
+  /// Step 1 of "How to use it" in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a trip plan, you are asked if you know your dates, and you can also say where you are going.'**
+  String get planning_guideTrips_step1;
+
+  /// Step 2 of "How to use it" in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you have created your trip plan, add photos to the Cover so they show at the top.'**
+  String get planning_guideTrips_step2;
+
+  /// Step 3 of "How to use it" in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If you do not have dates yet, tap Suggest dates in Pick dates, and then tap Works for me on the ones you can do.'**
+  String get planning_guideTrips_step3;
+
+  /// Step 4 of "How to use it" in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what the trip costs to Expenses, which starts with Flights and Stay.'**
+  String get planning_guideTrips_step4;
+
+  /// Step 5 of "How to use it" in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan each day in the Itinerary, and tick off the Packing list before you go.'**
+  String get planning_guideTrips_step5;
+
+  /// Tip 1 in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Once your trip has its dates, the Itinerary shows each day of the trip.'**
+  String get planning_guideTrips_tip1;
+
+  /// Tip 2 in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add to this day to add a plan to that day.'**
+  String get planning_guideTrips_tip2;
+
+  /// Tip 3 in the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your hotel, your driver or your guide to Trip contacts, so you or your partner can call or text them from your trip plan in one tap.'**
+  String get planning_guideTrips_tip3;
+
+  /// Question 1 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I do not know the dates yet?'**
+  String get planning_guideTrips_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Not yet, and your trip plan keeps Pick dates so you can choose dates later.'**
+  String get planning_guideTrips_faq1A;
+
+  /// Question 2 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is there no Pick dates?'**
+  String get planning_guideTrips_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave your dates when you created your trip plan, so they are in Dates and there is nothing to pick.'**
+  String get planning_guideTrips_faq2A;
+
+  /// Question 3 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner pick dates too?'**
+  String get planning_guideTrips_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, you each tap Works for me on the dates you can do, and when you both pick the same one, tap Lock it in and it becomes the date of your trip plan.'**
+  String get planning_guideTrips_faq3A;
+
+  /// Question 4 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the itinerary group things by day?'**
+  String get planning_guideTrips_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, rows sit under their day and rows with no day sit at the end, and once your trip has its dates, empty days show too, for trips up to 31 days.'**
+  String get planning_guideTrips_faq4A;
+
+  /// Question 5 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Does my trip show on the calendar and map?'**
+  String get planning_guideTrips_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, the trip\'s dates show in the Calendar tab, and a trip with a Destination shows as a pin on the Map tab.'**
+  String get planning_guideTrips_faq5A;
+
+  /// Question 6 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Do my photos keep their location?'**
+  String get planning_guideTrips_faq6Q;
+
+  /// Answer to question 6 in the FAQs of the trips template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'No, location details are taken out before photos are saved.'**
+  String get planning_guideTrips_faq6A;
+
+  /// Title of the wishlist template guide, the sheet heading opened by Read more on a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get planning_guideWishlist_title;
+
+  /// Heading of the note on a plan for the wishlist template, above the one-line note.
+  ///
+  /// In en, this message translates to:
+  /// **'How your wishlist works'**
+  String get planning_guideWishlist_heading;
+
+  /// Title of the part of the wishlist template guide that lists what each block in the plan does.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your wishlist'**
+  String get planning_guideWishlist_blocksTitle;
+
+  /// The one-line note on a plan for the wishlist template, above Read more.
+  ///
+  /// In en, this message translates to:
+  /// **'Share what you would love, so gifts are easy to choose.'**
+  String get planning_guideWishlist_note;
+
+  /// The "What it's for" text at the top of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist is a place for things you would love to have, and for gift ideas for your partner.'**
+  String get planning_guideWishlist_about;
+
+  /// Step 1 of "How to use it" in the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you create a wishlist, you are asked for your gift budget.'**
+  String get planning_guideWishlist_step1;
+
+  /// Step 2 of "How to use it" in the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add a wish and give it a name, and add a link, a price or notes if you like.'**
+  String get planning_guideWishlist_step2;
+
+  /// Step 3 of "How to use it" in the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'When you plan to buy one of your partner\'s wishes, tap I\'ll get this, and your partner will not see it.'**
+  String get planning_guideWishlist_step3;
+
+  /// Step 4 of "How to use it" in the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep gift ideas for your partner with Add an idea, which only you can see.'**
+  String get planning_guideWishlist_step4;
+
+  /// Step 5 of "How to use it" in the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'If you bought one of your own wishes, tap I got it.'**
+  String get planning_guideWishlist_step5;
+
+  /// Tip 1 in the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link to a wish, and it can show a picture of the item.'**
+  String get planning_guideWishlist_tip1;
+
+  /// Tip 2 in the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Most wanted for the wishes you want most, and they show a star.'**
+  String get planning_guideWishlist_tip2;
+
+  /// Question 1 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Will my partner know I am getting a gift?'**
+  String get planning_guideWishlist_faq1Q;
+
+  /// Answer to question 1 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'No, your partner does not see that anyone is getting it.'**
+  String get planning_guideWishlist_faq1A;
+
+  /// Question 2 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'How does my partner find out I gave it?'**
+  String get planning_guideWishlist_faq2Q;
+
+  /// Answer to question 2 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the wish\'s menu and tap Mark as given, and your partner then sees it as Received.'**
+  String get planning_guideWishlist_faq2A;
+
+  /// Question 3 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What if my partner removes a wish I was getting?'**
+  String get planning_guideWishlist_faq3Q;
+
+  /// Answer to question 3 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'It moves to your Ideas, and you also see a short note about it.'**
+  String get planning_guideWishlist_faq3A;
+
+  /// Question 4 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Can my partner see my Ideas?'**
+  String get planning_guideWishlist_faq4Q;
+
+  /// Answer to question 4 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'No, only you can see them.'**
+  String get planning_guideWishlist_faq4A;
+
+  /// Question 5 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'I bought my own wish, what do I do?'**
+  String get planning_guideWishlist_faq5Q;
+
+  /// Answer to question 5 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap I got it, and it moves to the bottom, marked Got it, so your partner sees you got it and nobody buys it twice, and if you change your mind, tap Not yet in the wish\'s menu.'**
+  String get planning_guideWishlist_faq5A;
+
+  /// Question 6 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'What is Ours — to sort?'**
+  String get planning_guideWishlist_faq6Q;
+
+  /// Answer to question 6 in the FAQs of the wishlist template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishes that belong to nobody yet sit there, and you can move each one to My wishes or to your partner\'s wishes.'**
+  String get planning_guideWishlist_faq6A;
+
+  /// A number of steps in a goal or checklist, e.g. "3 steps".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} step} other{{count} steps}}'**
+  String planning_progressStepCount(int count);
+
+  /// First line of the pace note on a steps goal that has no progress yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick off a first step'**
+  String get planning_progressPaceFirstStepLead;
+
+  /// First line of the pace note on an amount or number goal that has no progress yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a first amount'**
+  String get planning_progressPaceFirstAmountLead;
+
+  /// Second line of the pace note when a goal has no progress yet.
+  ///
+  /// In en, this message translates to:
+  /// **'to see your pace'**
+  String get planning_progressPaceFirstRest;
+
+  /// First line of the pace note when the goal date is in the past.
+  ///
+  /// In en, this message translates to:
+  /// **'The date has passed'**
+  String get planning_progressPaceOverdueLead;
+
+  /// Second line of the pace note when the goal date has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'pick a new one when you\'re ready'**
+  String get planning_progressPaceOverdueRest;
+
+  /// First line of the pace note when the goal date is today.
+  ///
+  /// In en, this message translates to:
+  /// **'The date is today'**
+  String get planning_progressPaceTodayLead;
+
+  /// Second line of the pace note on the goal date; amount is what is left, e.g. "2 steps".
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String planning_progressPaceTodayRest(String amount);
+
+  /// First line of the pace note when the goal is on track.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get planning_progressPaceOnTrackLead;
+
+  /// Second line of the pace note when on track; date is the goal date.
+  ///
+  /// In en, this message translates to:
+  /// **'for {date}'**
+  String planning_progressPaceOnTrackRest(String date);
+
+  /// First line of the pace note when the goal is ahead of pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead of pace'**
+  String get planning_progressPaceAheadLead;
+
+  /// Second line of the pace note when ahead; date is when the goal would finish.
+  ///
+  /// In en, this message translates to:
+  /// **'done by {date} at this rate'**
+  String planning_progressPaceAheadRest(String date);
+
+  /// First line of the pace note when the goal is behind pace.
+  ///
+  /// In en, this message translates to:
+  /// **'A little behind'**
+  String get planning_progressPaceBehindLead;
+
+  /// Second line of the pace note when behind; amount needed per day.
+  ///
+  /// In en, this message translates to:
+  /// **'about {amount} a day would get you there'**
+  String planning_progressPaceBehindDayRest(String amount);
+
+  /// Second line of the pace note when behind; amount needed per week.
+  ///
+  /// In en, this message translates to:
+  /// **'about {amount} a week would get you there'**
+  String planning_progressPaceBehindWeekRest(String amount);
+
+  /// Goal kind option: a money goal, in the kind picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach an amount'**
+  String get planning_progressKindMoneyTitle;
+
+  /// Description under the money goal kind option.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money toward a target'**
+  String get planning_progressKindMoneySubtitle;
+
+  /// Goal kind option: a counted goal, in the kind picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a number'**
+  String get planning_progressKindCountTitle;
+
+  /// Description under the counted goal kind option.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts, books, anything you count'**
+  String get planning_progressKindCountSubtitle;
+
+  /// Goal kind option: a steps goal, in the kind picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish steps'**
+  String get planning_progressKindChecklistTitle;
+
+  /// Description under the steps goal kind option.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills up as this plan\'s checklist is ticked'**
+  String get planning_progressKindChecklistSubtitle;
+
+  /// Goal kind option: a weekly habit goal, in the kind picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a habit'**
+  String get planning_progressKindHabitTitle;
+
+  /// Description under the habit goal kind option.
+  ///
+  /// In en, this message translates to:
+  /// **'A few times a week, fresh every Monday'**
+  String get planning_progressKindHabitSubtitle;
+
+  /// Title of the sheet where you pick a goal kind.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of goal?'**
+  String get planning_progressKindPickerTitle;
+
+  /// Title and field label of the dialog for a habit weekly target (1 to 7), and the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Times a week'**
+  String get planning_progressTimesAWeek;
+
+  /// Snackbar when your partner changed the goal at the same time as you.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed the progress. Showing theirs.'**
+  String get planning_progressPartnerChangedProgress;
+
+  /// Snackbar when your partner changed the goal target at the same time as you.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed the target. Showing theirs.'**
+  String get planning_progressPartnerChangedTarget;
+
+  /// Snackbar when you change a goal to a kind that cannot hold the amounts already added.
+  ///
+  /// In en, this message translates to:
+  /// **'That kind can\'t hold what\'s already added.'**
+  String get planning_progressKindCantHold;
+
+  /// Who added something in a goal: the person reading.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get planning_progressWhoYou;
+
+  /// Who added something in a goal: a member who has left.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get planning_progressWhoSomeone;
+
+  /// Shown in place of a date in a goal contribution row, and as a day choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get planning_progressToday;
+
+  /// Day choice in the "Which day?" sheet for a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get planning_progressYesterday;
+
+  /// Title of the dialog for adding an amount to a goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the goal'**
+  String get planning_progressAddTitle;
+
+  /// Field label for an amount in the goal dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get planning_progressAmount;
+
+  /// Button that adds an amount to a goal, and the check-in prompt button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get planning_progressAdd;
+
+  /// Title of the dialog for taking an amount out of a goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduct from the goal'**
+  String get planning_progressDeductTitle;
+
+  /// Button that takes an amount out of a goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduct'**
+  String get planning_progressDeduct;
+
+  /// Hint in the note field when deducting from a goal.
+  ///
+  /// In en, this message translates to:
+  /// **'What it was for'**
+  String get planning_progressDeductNoteHint;
+
+  /// Example hint in the note field when adding to a goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday money'**
+  String get planning_progressNoteHintDefault;
+
+  /// Label of the optional note field in the goal amount dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get planning_progressNoteLabel;
+
+  /// Helper line under the amount field when deducting; amount is what the goal holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in this goal'**
+  String planning_progressInGoal(String amount);
+
+  /// Title of the dialog for changing a goal target.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the target'**
+  String get planning_progressChangeTargetTitle;
+
+  /// Title of the dialog for setting a goal target.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the target'**
+  String get planning_progressSetTargetTitle;
+
+  /// Field label for the goal target amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get planning_progressTargetLabel;
+
+  /// Title of the sheet where you choose which checklist a steps goal follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Track'**
+  String get planning_progressTrackTitle;
+
+  /// Name of a checklist that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get planning_progressChecklistDefault;
+
+  /// Under a checklist in the picker when it has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps yet'**
+  String get planning_progressNoStepsYet;
+
+  /// Snackbar after a goal contribution is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get planning_progressRemoved;
+
+  /// Snackbar when a habit day was already counted and we do not know by whom.
+  ///
+  /// In en, this message translates to:
+  /// **'Already counted for that day'**
+  String get planning_progressCountedAlready;
+
+  /// Snackbar when a habit day was already counted; name is who counted it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already counted that day'**
+  String planning_progressCountedAlreadyBy(String name);
+
+  /// Title of the sheet where you pick the day to count a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day?'**
+  String get planning_progressWhichDay;
+
+  /// Under a day in the "Which day?" sheet when it was already counted.
+  ///
+  /// In en, this message translates to:
+  /// **'Already counted'**
+  String get planning_progressAlreadyCounted;
+
+  /// Habit summary read by screen readers; count of times this week.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} this week'**
+  String planning_progressThisWeek(int count);
+
+  /// Habit summary read by screen readers; count so far and the weekly target.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {per} this week'**
+  String planning_progressThisWeekOf(int count, int per);
+
+  /// Text after the rolling count of times a habit was done this week.
+  ///
+  /// In en, this message translates to:
+  /// **'this week'**
+  String get planning_progressThisWeekSuffix;
+
+  /// Text after the rolling count of habit times; per is the weekly target.
+  ///
+  /// In en, this message translates to:
+  /// **'of {per} this week'**
+  String planning_progressThisWeekOfSuffix(int per);
+
+  /// Quiet note when a habit reached its weekly target.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s this week done'**
+  String get planning_progressWeekDone;
+
+  /// Disabled button when a habit is already counted today.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted today'**
+  String get planning_progressCountedToday;
+
+  /// Button that counts a habit for today.
+  ///
+  /// In en, this message translates to:
+  /// **'Did it today'**
+  String get planning_progressDidItToday;
+
+  /// Button to count a habit for an earlier day.
+  ///
+  /// In en, this message translates to:
+  /// **'Another day'**
+  String get planning_progressAnotherDay;
+
+  /// Note under a goal list that has more than 60 entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the latest 60'**
+  String get planning_progressLatest60;
+
+  /// Label of a habit mark that has no text.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted'**
+  String get planning_progressRowCounted;
+
+  /// Label of a deduction that has no text.
+  ///
+  /// In en, this message translates to:
+  /// **'Deducted'**
+  String get planning_progressRowDeducted;
+
+  /// Label of an added amount that has no text.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get planning_progressRowAdded;
+
+  /// Screen reader label for a habit mark; who added it and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted, added by {who}, {when}'**
+  String planning_progressSemCounted(String who, String when);
+
+  /// Screen reader label for a deduction.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} deducted by {who}, {when}'**
+  String planning_progressSemDeducted(String amount, String who, String when);
+
+  /// Screen reader label for an added amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, added by {who}, {when}'**
+  String planning_progressSemAdded(String amount, String who, String when);
+
+  /// Summary of a steps goal whose checklist has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'Add steps to a checklist in this plan'**
+  String get planning_progressAddStepsPrompt;
+
+  /// Summary of a steps goal.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String planning_progressStepsDone(int done, int total);
+
+  /// Summary of a goal with no target; amount is how much has been added.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} so far'**
+  String planning_progressSoFar(String amount);
+
+  /// Text after the rolling amount of a goal with no target.
+  ///
+  /// In en, this message translates to:
+  /// **'so far'**
+  String get planning_progressSoFarSuffix;
+
+  /// Summary of a goal with a target.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {target}'**
+  String planning_progressAmountOf(String current, String target);
+
+  /// Screen reader label for how far a goal is.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary}, {percent} percent'**
+  String planning_progressSemSummary(String summary, int percent);
+
+  /// Title of a goal that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get planning_progressDefaultTitle;
+
+  /// Shown when a goal is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached 🎉'**
+  String get planning_progressReached;
+
+  /// Title of the note saying which checklist a steps goal follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your {name} checklist'**
+  String planning_progressFollowsTitle(String name);
+
+  /// Body of the note on a steps goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Each item you tick on {name} counts as one step toward this goal.'**
+  String planning_progressFollowsBody(String name);
+
+  /// Body of the note on a steps goal when there is more than one checklist to choose from.
+  ///
+  /// In en, this message translates to:
+  /// **'Each item you tick on {name} counts as one step toward this goal. Tap to follow a different checklist.'**
+  String planning_progressFollowsBodyChoose(String name);
+
+  /// Screen reader label for the checklist note.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}. {body}'**
+  String planning_progressFollowsSem(String title, String body);
+
+  /// Button that sets the goal target.
+  ///
+  /// In en, this message translates to:
+  /// **'Set target'**
+  String get planning_progressSetTarget;
+
+  /// Button that changes the goal target.
+  ///
+  /// In en, this message translates to:
+  /// **'Change target'**
+  String get planning_progressChangeTarget;
+
+  /// Screen reader label for a counted day dot in the habit week.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, counted'**
+  String planning_progressDaySemCounted(String weekday);
+
+  /// Screen reader label for an uncounted day dot in the habit week.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, not yet'**
+  String planning_progressDaySemNotYet(String weekday);
+
+  /// Heading above the goal chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress over time'**
+  String get planning_progressOverTime;
+
+  /// Title of the weekly check-in prompt on a goal.
+  ///
+  /// In en, this message translates to:
+  /// **'How\'s it going?'**
+  String get planning_progressCheckinTitle;
+
+  /// Body of the weekly check-in prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line for this week'**
+  String get planning_progressCheckinBody;
+
+  /// Button that puts the check-in prompt off until next week.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this week'**
+  String get planning_progressCheckinNotThisWeek;
+
+  /// Heading of the list of goal check-ins.
+  ///
+  /// In en, this message translates to:
+  /// **'How it\'s been going'**
+  String get planning_progressStoryTitle;
+
+  /// Under a check-in line; the week it belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String planning_progressWeekOf(String date);
+
+  /// Button that shows all goal check-ins.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get planning_progressShowAll;
+
+  /// Subtitle of the first part of a template guide, above the text saying what the plan type is for.
+  ///
+  /// In en, this message translates to:
+  /// **'What it\'s for'**
+  String get planning_guideSectionAbout;
+
+  /// Title of the numbered steps part of a template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use it'**
+  String get planning_guideSectionSteps;
+
+  /// Title of the tips part of a template guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get planning_guideSectionTips;
+
+  /// Snackbar after a contact card or a plan was sent to the couple's chat. name is the contact or plan name; chatName is the chat's name (the couple's chosen name, or Couples).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was sent to {chatName}.'**
+  String planning_contactShareSent(String name, String chatName);
+
+  /// Error snackbar when a contact card could not be sent to the couple's chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat isn’t available right now, so the contact wasn’t sent.'**
+  String get planning_contactShareContactFailed;
+
+  /// Error snackbar when a plan could not be sent to the couple's chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat isn’t available right now, so the plan wasn’t sent.'**
+  String get planning_contactSharePlanFailed;
+
+  /// Action on a contact's actions sheet that sends the contact card to the couple's chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Send in chat'**
+  String get planning_contactShareSendInChat;
+
+  /// Calm snackbar when a checklist item was changed by the partner first, so the partner's version is shown instead of the edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this item. Showing theirs.'**
+  String get planning_uiItemChanged;
+
+  /// The Planning line on the Conversations card when the couple has no plans yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Start planning together'**
+  String get planning_uiSummaryStart;
+
+  /// The Planning line on the Conversations card for an overdue item without a date.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was due'**
+  String planning_uiSummaryOverdue(String title);
+
+  /// The Planning line on the Conversations card for an overdue item that had a due date. date is a short date such as Mar 3.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was due {date}'**
+  String planning_uiSummaryOverdueOn(String title, String date);
+
+  /// Shown where a plan's date is still empty; tapping it opens the date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get planning_uiPickDate;
+
+  /// Title of the Planning error state when a screen failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this'**
+  String get planning_uiCouldNotLoad;
+
+  /// Title of the Planning error state when the relationship has ended, so Planning can no longer be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning is closed'**
+  String get planning_uiClosed;
+
+  /// Screen reader label of the small dot on a plan or category that has something new from the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'New from your partner'**
+  String get planning_uiNewFromPartner;
+
+  /// Validation message under a web address field when the text is not a usable link.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address, like airbnb.com/rooms/1'**
+  String get planning_uiUrlHint;
+
+  /// Name shown for a plan member who has no display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get planning_uiMemberPartner;
+
+  /// Name shown when a plan member can't be found.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get planning_uiMemberSomeone;
+
+  /// Empty state title when a Planning link opens without its plan (for example after the app was restored).
+  ///
+  /// In en, this message translates to:
+  /// **'Planning unavailable.'**
+  String get planning_uiUnavailable;
+
+  /// Title of the row editor sheet in a planning table, numbered as the grid shows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n}'**
+  String planning_tableRowTitle(int n);
+
+  /// Snackbar in a planning table when the partner saved the same row first, so their version is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this row. Showing theirs.'**
+  String get planning_tablePartnerChangedRow;
+
+  /// Snackbar after a table row is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Row removed'**
+  String get planning_tableRowRemoved;
+
+  /// Snackbar action in a planning table that takes back a removal.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get planning_tableUndo;
+
+  /// Title of the contact form opened from an empty contact cell in a planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact'**
+  String get planning_tableAddContactTitle;
+
+  /// Save button of the contact form opened from an empty contact cell in a planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get planning_tableAddContactSave;
+
+  /// Action in a table contact cell's menu, and the title of the form it opens, to change that contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit contact'**
+  String get planning_tableEditContact;
+
+  /// Action in a table contact cell's menu that clears the contact from the row.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this row'**
+  String get planning_tableRemoveContactFromRow;
+
+  /// Snackbar after a contact is cleared from a table row.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {name} from this row'**
+  String planning_tableContactRemovedSnack(String name);
+
+  /// Tooltip of the add button in an empty contact cell of a planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact to {column}'**
+  String planning_tableAddContactTooltip(String column);
+
+  /// Screen reader label of a ticked yes/no cell in a planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get planning_tableYes;
+
+  /// Screen reader label of an unticked yes/no cell in a planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get planning_tableNo;
+
+  /// Button under a day's rows in a day-by-day planning table that adds a row to that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this day'**
+  String get planning_tableAddToDay;
+
+  /// Label of the totals row at the bottom of a planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get planning_tableTotal;
+
+  /// Screen reader label of a count chip that filters a planning table to the rows with that answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count, plural, =1{1 row} other{{count} rows}}, filter'**
+  String planning_tableFilterChipSemantics(String label, int count);
+
+  /// Heading of a planning table block that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get planning_tableDefaultTitle;
+
+  /// Tooltip of the button that opens the column editor of a planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit columns'**
+  String get planning_tableEditColumnsTooltip;
+
+  /// Placeholder of the search field above a long planning table.
+  ///
+  /// In en, this message translates to:
+  /// **'Search rows'**
+  String get planning_tableSearchRows;
+
+  /// Shown in place of a planning table when the search or filter matches no row.
+  ///
+  /// In en, this message translates to:
+  /// **'No rows match'**
+  String get planning_tableNoRowsMatch;
+
+  /// Button under a long planning table that reveals more rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {shown} more of {total}'**
+  String planning_tableShowMore(int shown, int total);
+
+  /// Note under a filtered planning table: money totals still count every row.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals are for all rows'**
+  String get planning_tableTotalsForAllRows;
+
+  /// Prefix before the combined money amount of a planning table with several money columns; the amount follows directly.
+  ///
+  /// In en, this message translates to:
+  /// **'Total of all: '**
+  String get planning_tableTotalOfAll;
+
+  /// Button under a planning table that adds a row.
+  ///
+  /// In en, this message translates to:
+  /// **'Add row'**
+  String get planning_tableAddRow;
+
+  /// Error under a number field in the table row editor when the text is not a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get planning_tableEnterNumber;
+
+  /// Error under a money field in the table row editor when the text is not an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 500'**
+  String get planning_tableEnterAmount;
+
+  /// The empty choice in a pick list in the table row editor.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get planning_tableNoAnswer;
+
+  /// Shown in a table row editor date field when no date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get planning_tableNoDate;
+
+  /// Tooltip of the button that clears a date field in the table row editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {column}'**
+  String planning_tableClearField(String column);
+
+  /// Segment in the table row editor's person field for the current user.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get planning_tableMe;
+
+  /// Segment in the table row editor's person field for a partner with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get planning_tablePartner;
+
+  /// A choice value in the table row editor that the column no longer offers.
+  ///
+  /// In en, this message translates to:
+  /// **'{option} (removed)'**
+  String planning_tableRemovedOption(String option);
+
+  /// Label of a column's name field in the column editor, and the fallback name of an unnamed date column.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {n}'**
+  String planning_tableColumnN(int n);
+
+  /// Switch in the column editor that turns a table with a date column into a day-by-day plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by day'**
+  String get planning_tableGroupByDay;
+
+  /// Label of a choice option's field in the column editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {n}'**
+  String planning_tableOptionN(int n);
+
+  /// Tooltip of the disabled remove button of a choice option that rows still use.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get planning_tableOptionInUse;
+
+  /// Tooltip of the button that removes a choice option in the column editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove option'**
+  String get planning_tableRemoveOption;
+
+  /// Button in the column editor that adds an answer to a choice column.
+  ///
+  /// In en, this message translates to:
+  /// **'Add option'**
+  String get planning_tableAddOption;
+
+  /// Column type name in the column editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get planning_tableTypeText;
+
+  /// Column type name in the column editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get planning_tableTypeNumber;
+
+  /// Column type name in the column editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get planning_tableTypeMoney;
+
+  /// Column type name in the column editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get planning_tableTypeDate;
+
+  /// Column type name in the column editor for a tick box column.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes / no'**
+  String get planning_tableTypeYesNo;
+
+  /// Column type name in the column editor for a column that picks one of the two people.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get planning_tableTypePerson;
+
+  /// Column type name in the column editor for a column with a list of answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get planning_tableTypeChoice;
+
+  /// Column type name in the column editor for a column of contact cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get planning_tableTypeContact;
+
+  /// Error under a choice column's options: an option that rows use was left empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Name every option in use'**
+  String get planning_tableOptionsNameEvery;
+
+  /// Error under a choice column's options when it has none.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one option'**
+  String get planning_tableOptionsAddOne;
+
+  /// Error under a choice column's options when two have the same name.
+  ///
+  /// In en, this message translates to:
+  /// **'Options must differ'**
+  String get planning_tableOptionsDiffer;
+
+  /// Error under a column name field in the column editor when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Name this column'**
+  String get planning_tableNameColumn;
+
+  /// Tooltip of the button that removes a column in the column editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove column'**
+  String get planning_tableRemoveColumn;
+
+  /// Note in the column editor explaining why Contact is no longer offered as a column type.
+  ///
+  /// In en, this message translates to:
+  /// **'A table can have up to {max} Contact columns.'**
+  String planning_tableMaxContactColumns(int max);
+
+  /// Button in the column editor that adds a column.
+  ///
+  /// In en, this message translates to:
+  /// **'Add column'**
+  String get planning_tableAddColumn;
+
+  /// Planning date night plan: the quiet info note shown in an empty Memories block, saying what goes there.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the moments from this date here: the photos and videos you took together. Already shared them online? Just add the link. You can find this date again on your calendar and map.'**
+  String get planning_infoMemoriesNote;
+
+  /// Planning date night plan: the quiet info note under the Idea link block, saying what the link is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Saw a date like this online? Add the link to the post, video or photo that gave you the idea, so you can both look back at it while you plan.'**
+  String get planning_infoIdeaLinkNote;
+
+  /// Planning plan screen: underlined link at the end of the template guide note at the foot of a plan; opens the full guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get planning_notesReadMore;
+
+  /// Planning plan screen: screen reader label of the Read more link under the guide note; names the guide it opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more: {title}'**
+  String planning_notesReadMoreSemantics(String title);
+
+  /// Planning checklist item: title of the sheet where you hand back an item your partner asked you to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand it back'**
+  String get planning_metaHandBackTitle;
+
+  /// Planning checklist item: label of the optional note field in the hand-it-back sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A note (optional)'**
+  String get planning_metaHandBackLabel;
+
+  /// Planning checklist item: example text inside the optional note field when handing an item back.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy this week'**
+  String get planning_metaHandBackHint;
+
+  /// Planning checklist item: the due date line under an item.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String planning_metaDue(String date);
+
+  /// Planning checklist item: screen reader label of the take-turns mark on a repeating item; the turn is 'Your turn' or the partner's turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats, taking turns, {turn}'**
+  String planning_metaRepeatsTurnsSemantics(String turn);
+
+  /// Planning checklist item: screen reader label of the repeat icon on an item that repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get planning_metaRepeats;
+
+  /// Planning checklist item: screen reader label of the notes icon on an item that has notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Has notes'**
+  String get planning_metaHasNotes;
+
+  /// Planning checklist item: screen reader label of the contact (who to call) shown on an item.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact: {name}'**
+  String planning_metaContactSemantics(String name);
+
+  /// Planning checklist item: screen reader label of the sub-steps progress shown as done/total.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, one{{done} of {total} step done} other{{done} of {total} steps done}}'**
+  String planning_metaStepsDoneSemantics(int done, int total);
+
+  /// Planning checklist item: who ticked the item off; the name is a first name, 'You' or 'Your partner'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ticked this'**
+  String planning_metaTickedThis(String name);
+
+  /// Planning checklist item: shown on an item you ticked when your partner sent a heart for it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a heart'**
+  String planning_metaSentHeart(String name);
+
+  /// Planning checklist item: shown on an item you asked your partner to do, while they have not answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked {name}'**
+  String planning_metaAsked(String name);
+
+  /// Planning checklist item: shown when your partner handed back an item you asked them to do, without a note.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} handed this back'**
+  String planning_metaHandedBack(String name);
+
+  /// Planning checklist item: shown when your partner handed back an item you asked them to do, with their note.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} handed this back: {note}'**
+  String planning_metaHandedBackNote(String name, String note);
+
+  /// Planning checklist item: shown when your partner asked you to do the item; Accept and Hand back buttons follow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked you'**
+  String planning_metaAskedYou(String name);
+
+  /// Planning checklist item: button to hand back an item your partner asked you to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand back'**
+  String get planning_metaHandBack;
+
+  /// Planning checklist item: tooltip of the heart button after you sent a heart; tapping takes it back.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart sent'**
+  String get planning_metaHeartSent;
+
+  /// Planning checklist item: tooltip of the heart button on your partner's ticked item.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a heart'**
+  String get planning_metaSendHeart;
+
+  /// Planning home and Recent screen: screen reader label of the pin icon on a pinned plan, and the heading of the pinned group.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get planning_recentPinned;
+
+  /// Planning home: heading of the list of recently used plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get planning_recentTitle;
+
+  /// Planning home Recent: button that opens the full list of plans.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get planning_recentSeeAll;
+
+  /// Planning couples journal search: hint inside the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your plans'**
+  String get planning_searchHint;
+
+  /// Planning couples journal search: title shown before anything is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your couples journal'**
+  String get planning_searchPromptTitle;
+
+  /// Planning couples journal search: line under the title, saying what search covers and that it needs internet.
+  ///
+  /// In en, this message translates to:
+  /// **'Find words in your plans: titles, notes and list items. It needs a connection.'**
+  String get planning_searchPromptSubtitle;
+
+  /// Planning couples journal search: reassurance shown under the error when a search could not run.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plans are still here when you clear the search.'**
+  String get planning_searchFailedSubtitle;
+
+  /// Planning reminder snooze sheet: title, offered after opening a plan from a reminder notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me again'**
+  String get planning_snoozeTitle;
+
+  /// Planning reminder snooze sheet: button that closes the sheet without a new reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get planning_snoozeNotNow;
+
+  /// Planning reminder snooze sheet: option to be reminded again in one hour; the time is shown under it.
+  ///
+  /// In en, this message translates to:
+  /// **'In 1 hour'**
+  String get planning_snoozeInHour;
+
+  /// Planning reminder snooze sheet: option to be reminded again at 09:00 tomorrow; the time is shown under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow morning'**
+  String get planning_snoozeTomorrow;
+
+  /// Planning budget pie chart: screen reader label of the chart; the currency code of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending breakdown in {currency}'**
+  String planning_spendSemantics(String currency);
+
+  /// Planning budget pie chart: legend entry for the amount already paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get planning_spendPaid;
+
+  /// Planning budget pie chart: legend entry for the amount planned but not yet paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet paid'**
+  String get planning_spendUnpaid;
+
+  /// Planning budget pie chart: legend entry for amounts counted towards the total.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted'**
+  String get planning_spendCounted;
+
+  /// Planning budget pie chart: legend entry for the part of the budget not yet used.
+  ///
+  /// In en, this message translates to:
+  /// **'Left in budget'**
+  String get planning_spendLeft;
+
+  /// Planning template guide (manual-style sheet): subtitle of the first section, which explains what the plan is for.
+  ///
+  /// In en, this message translates to:
+  /// **'What it\'s for'**
+  String get planning_guideAboutSubtitle;
+
+  /// Planning template guide: title of the numbered steps section.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use it'**
+  String get planning_guideStepsTitle;
+
+  /// Planning template guide: title of the section that explains the plan's blocks; the thing is the kind of plan in lower case.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocks in your {thing}'**
+  String planning_guideBlocksTitle(String thing);
+
+  /// Planning template guide: title of the tips section.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get planning_guideTipsTitle;
+
+  /// Planning plans list: screen reader label while the plans load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plans'**
+  String get planning_skeletonLoadingPlans;
+
+  /// Planning event plan cover: title of the rename sheet and screen reader hint on the event name.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get planning_coverRename;
+
+  /// Planning event plan cover: label of the name field in the rename sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get planning_coverRenameLabel;
+
+  /// Planning event plan cover: screen reader hint on the kind pill under the event name.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the kind of event'**
+  String get planning_coverChangeKindHint;
+
+  /// Planning event plan cover: shown on the kind pill when no kind is chosen yet, and as the title of the kind picker sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of event?'**
+  String get planning_coverKindPrompt;
+
+  /// Planning plan row menu, swipe action and screen reader action: pin the plan to the top.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get planning_entryPin;
+
+  /// Planning plan row menu, swipe action and screen reader action: remove the pin from the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get planning_entryUnpin;
+
+  /// Planning plan row menu, swipe action and screen reader action: delete the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get planning_entryDelete;
+
+  /// Planning plan row menu and screen reader action: send the plan to the partner in chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Send in chat'**
+  String get planning_entrySendInChat;
+
+  /// Planning plan row: snackbar after deleting a plan, with an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {title}'**
+  String planning_entryDeleted(String title);
+
+  /// Planning plan row: snackbar action that restores the deleted plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get planning_entryUndo;
+
+  /// Planning text ribbon: tooltip of the swatch that clears the highlight.
+  ///
+  /// In en, this message translates to:
+  /// **'No highlight'**
+  String get planning_ribbonHighlightNone;
+
+  /// Planning text ribbon: tooltip of the swatch that resets the text colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Default text colour'**
+  String get planning_ribbonTextColourDefault;
+
+  /// Planning text ribbon: tooltip of a highlight colour swatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight {color}'**
+  String planning_ribbonHighlightToken(String color);
+
+  /// Planning text ribbon: tooltip of a text colour swatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Text {color}'**
+  String planning_ribbonTextToken(String color);
+
+  /// Planning text ribbon: colour name yellow, in lower case, used inside the swatch tooltips.
+  ///
+  /// In en, this message translates to:
+  /// **'yellow'**
+  String get planning_ribbonColorYellow;
+
+  /// Planning text ribbon: colour name green, in lower case, used inside the swatch tooltips.
+  ///
+  /// In en, this message translates to:
+  /// **'green'**
+  String get planning_ribbonColorGreen;
+
+  /// Planning text ribbon: colour name blue, in lower case, used inside the swatch tooltips.
+  ///
+  /// In en, this message translates to:
+  /// **'blue'**
+  String get planning_ribbonColorBlue;
+
+  /// Planning text ribbon: colour name pink, in lower case, used inside the swatch tooltips.
+  ///
+  /// In en, this message translates to:
+  /// **'pink'**
+  String get planning_ribbonColorPink;
+
+  /// Planning text ribbon: colour name purple, in lower case, used inside the swatch tooltips.
+  ///
+  /// In en, this message translates to:
+  /// **'purple'**
+  String get planning_ribbonColorPurple;
+
+  /// Planning text ribbon: title of the sheet that picks normal text or a heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraph style'**
+  String get planning_ribbonParagraphStyle;
+
+  /// Planning text ribbon: paragraph style option for ordinary text.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal text'**
+  String get planning_ribbonNormalText;
+
+  /// Planning text ribbon: paragraph style option for a heading of level 1, 2 or 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading {level}'**
+  String planning_ribbonHeadingLevel(int level);
+
+  /// Planning text ribbon: snackbar when text size is tapped while the cursor is in a heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Headings have their own size. Choose Normal text in Heading to size it.'**
+  String get planning_ribbonHeadingsOwnSize;
+
+  /// Planning text ribbon: title of the text size sheet and tooltip of its toolbar button.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get planning_ribbonTextSize;
+
+  /// Planning text ribbon: text size option, small.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get planning_ribbonSizeSmall;
+
+  /// Planning text ribbon: text size option, normal (clears the size).
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get planning_ribbonSizeNormal;
+
+  /// Planning text ribbon: text size option, large.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get planning_ribbonSizeLarge;
+
+  /// Planning text ribbon: text size option, huge.
+  ///
+  /// In en, this message translates to:
+  /// **'Huge'**
+  String get planning_ribbonSizeHuge;
+
+  /// Planning text ribbon: hint shown on the Home tab while no text is being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap into text to format it'**
+  String get planning_ribbonTapIntoText;
+
+  /// Planning text ribbon: tooltip of the toolbar button that opens the paragraph style sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get planning_ribbonHeading;
+
+  /// Planning text ribbon: tooltip of the toolbar button that opens the highlight colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight'**
+  String get planning_ribbonHighlight;
+
+  /// Planning text ribbon: tooltip of the toolbar button that opens the text colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Text colour'**
+  String get planning_ribbonTextColour;
+
+  /// Planning text ribbon: tab that formats the text under the cursor.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get planning_ribbonHome;
+
+  /// Planning text ribbon: tab that adds a block to the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get planning_ribbonInsert;
+
+  /// Bill amount sheet: error under the amount field when what was typed is not an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 250'**
+  String get planning_billAmountError;
+
+  /// Bill amount sheet: label of the amount field.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get planning_billAmountLabel;
+
+  /// Bill amount sheet: label of the pick for which member paid the top-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get planning_billAmountPaidBy;
+
+  /// Bill spending view: names the signed-in person in the line saying who paid what.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get planning_billSpendYou;
+
+  /// Bill spending view: the Month choice of the period switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get planning_billSpendMonth;
+
+  /// Bill spending view: the Quarter (three months) choice of the period switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get planning_billSpendQuarter;
+
+  /// Bill spending view: the Year choice of the period switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get planning_billSpendYear;
+
+  /// Bill spending view: tooltip of the arrow that goes to the earlier period.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get planning_billSpendPrevious;
+
+  /// Bill spending view: tooltip of the arrow that goes to the later period.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get planning_billSpendNext;
+
+  /// Bill spending view: shown when the spending for the period could not be loaded, next to Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load what was spent.'**
+  String get planning_billSpendLoadError;
+
+  /// Bill spending view: screen reader label of the loading skeleton.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading what was spent'**
+  String get planning_billSpendLoading;
+
+  /// Bill spending view: empty state when no bill was paid in the chosen month, quarter or year.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing paid in this period.'**
+  String get planning_billSpendEmpty;
+
+  /// Bill spending view: title of the row with the total spent in the period.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get planning_billSpendTotal;
+
+  /// Plan blocks: name of the Text block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get planning_toolTrayText;
+
+  /// Plan blocks: name of the Checklist block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get planning_toolTrayChecklist;
+
+  /// Plan blocks: name of the Date block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get planning_toolTrayDate;
+
+  /// Plan blocks: name of the Table block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get planning_toolTrayTable;
+
+  /// Plan blocks: name of the Photos block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get planning_toolTrayPhotos;
+
+  /// Plan blocks: name of the Link block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get planning_toolTrayLink;
+
+  /// Plan blocks: name of the Place block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get planning_toolTrayPlace;
+
+  /// Plan blocks: name of the Expenses block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get planning_toolTrayExpenses;
+
+  /// Plan blocks: name of the Budget block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get planning_toolTrayBudget;
+
+  /// Plan blocks: name of the Date poll block (partners vote on dates), in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Date poll'**
+  String get planning_toolTrayDatePoll;
+
+  /// Plan blocks: name of the Countdown block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get planning_toolTrayCountdown;
+
+  /// Plan blocks: name of the Progress block, in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get planning_toolTrayProgress;
+
+  /// Plan blocks: name of the Dual clock block (both partners' local times), in the Insert tray and as its default heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual clock'**
+  String get planning_toolTrayDualClock;
+
+  /// Plan blocks: name of the Contacts block (who to call for this plan), in the Insert tray.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get planning_toolTrayContacts;
+
+  /// Plan blocks: name of the Wishlist block, in the Insert tray.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get planning_toolTrayWishlist;
+
+  /// Plan blocks: name of the pick list block where each partner hearts options privately, in the Insert tray.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart privately'**
+  String get planning_toolTrayPickList;
+
+  /// Plan blocks: generic name for a block of a kind this app version does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get planning_toolTrayBlock;
+
+  /// Conflict sheet: default title when the partner saved a newer version of what is being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this'**
+  String get planning_conflictTitle;
+
+  /// Conflict sheet: heading above the partner's version of the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Their version:'**
+  String get planning_conflictTheirVersion;
+
+  /// Conflict sheet: heading above the signed-in person's own version of the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your version:'**
+  String get planning_conflictYourVersion;
+
+  /// Conflict sheet: shown in place of a version that has no text.
+  ///
+  /// In en, this message translates to:
+  /// **'(empty)'**
+  String get planning_conflictEmpty;
+
+  /// Conflict sheet: button that keeps my version and replaces the partner's.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get planning_conflictKeepMine;
+
+  /// Conflict sheet: button that takes the partner's version and drops mine.
+  ///
+  /// In en, this message translates to:
+  /// **'Use theirs'**
+  String get planning_conflictUseTheirs;
+
+  /// Conflict sheet: button that copies my version to the clipboard, then takes the partner's.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy mine, then use theirs'**
+  String get planning_conflictCopyMine;
+
+  /// Date block: snackbar when saving a date failed because the partner changed it first.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this date. Showing theirs.'**
+  String get planning_dateBlockChanged;
+
+  /// Date block: choice row that sets one date.
+  ///
+  /// In en, this message translates to:
+  /// **'A single date'**
+  String get planning_dateBlockSingle;
+
+  /// Date block: choice row that sets a start and an end date.
+  ///
+  /// In en, this message translates to:
+  /// **'A start and an end date'**
+  String get planning_dateBlockRange;
+
+  /// Date block: choice row that removes the date.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the date'**
+  String get planning_dateBlockRemove;
+
+  /// Date block: screen reader hint on the date text, which opens the choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Change or remove the date'**
+  String get planning_dateBlockEditHint;
+
+  /// Date block: default heading when no date is set yet, which asks for one.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get planning_dateBlockPick;
+
+  /// Date poll block: button and picker title for suggesting a range of dates to vote on.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest dates'**
+  String get planning_datePollSuggest;
+
+  /// Date poll block: snackbar after a suggested date option was deleted (has an Undo action).
+  ///
+  /// In en, this message translates to:
+  /// **'Dates removed'**
+  String get planning_datePollRemoved;
+
+  /// Date poll block: empty state before any date was suggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a few dates and vote on what works.'**
+  String get planning_datePollEmpty;
+
+  /// Date poll block: screen reader label of a member's initials, meaning the option works for that member.
+  ///
+  /// In en, this message translates to:
+  /// **'Works for {name}'**
+  String planning_datePollWorksFor(String name);
+
+  /// Date poll block: chip to mark a date option as working for me.
+  ///
+  /// In en, this message translates to:
+  /// **'Works for me'**
+  String get planning_datePollWorksForMe;
+
+  /// Dual clock block: shown while the partner is not sharing their location.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner\'s time shows here when they share their location.'**
+  String get planning_dualClockWaiting;
+
+  /// Dual clock block: caption under my own local time.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get planning_dualClockYou;
+
+  /// Dual clock block: caption under the partner's local time, and the title when their city is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Them'**
+  String get planning_dualClockThem;
+
+  /// Done shopping sheet: title of the sheet that asks what the shop came to.
+  ///
+  /// In en, this message translates to:
+  /// **'Done shopping'**
+  String get planning_doneShoppingTitle;
+
+  /// Done shopping sheet: label of the field for the shop's total.
+  ///
+  /// In en, this message translates to:
+  /// **'What it came to'**
+  String get planning_doneShoppingTotalLabel;
+
+  /// Done shopping sheet: error when it is logged as an expense but no total was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the total'**
+  String get planning_doneShoppingTotalError;
+
+  /// Done shopping sheet: switch to log the shop's total as a shared expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it as a shared expense'**
+  String get planning_doneShoppingLog;
+
+  /// Done shopping sheet: where the expense is logged when the trip is unknown (started offline); the server decides.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to Home & bills if you have it, or this plan\'s expenses'**
+  String get planning_doneShoppingGoesUnknown;
+
+  /// Done shopping sheet: the expense is logged to a bill line in Home & bills.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to {title} in Home & bills'**
+  String planning_doneShoppingGoesBills(String title);
+
+  /// Done shopping sheet: the expense is logged in this plan's expenses block.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to this plan\'s expenses'**
+  String get planning_doneShoppingGoesPlan;
+
+  /// Goal check-in: the Great feeling chip, with its face.
+  ///
+  /// In en, this message translates to:
+  /// **'Great 😄'**
+  String get planning_goalFeelingGreat;
+
+  /// Goal check-in: the Good feeling chip, with its face.
+  ///
+  /// In en, this message translates to:
+  /// **'Good 🙂'**
+  String get planning_goalFeelingGood;
+
+  /// Goal check-in: the Okay feeling chip, with its face.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay 😐'**
+  String get planning_goalFeelingOkay;
+
+  /// Goal check-in: the Hard feeling chip, with its face.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard 😕'**
+  String get planning_goalFeelingHard;
+
+  /// Goal check-in sheet: title.
+  ///
+  /// In en, this message translates to:
+  /// **'How\'s it going?'**
+  String get planning_goalCheckinTitle;
+
+  /// Goal check-in sheet: label of the one-line field about this week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get planning_goalCheckinLabel;
+
+  /// Goal check-in sheet: placeholder of the one-line field.
+  ///
+  /// In en, this message translates to:
+  /// **'One line about this week'**
+  String get planning_goalCheckinHint;
+
+  /// Goal check-in sheet: button that deletes my check-in for this week.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get planning_goalCheckinDelete;
+
+  /// Goal reached card: the title prefilled when sharing the reached goal as a win (cut to 80 characters).
+  ///
+  /// In en, this message translates to:
+  /// **'We reached: {title}'**
+  String planning_goalReachedWinTitle(String title);
+
+  /// Goal reached card: heading of the card at the top of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get planning_goalReachedTitle;
+
+  /// Goal reached card: says the couple reached the goal; couple is the chosen couple name.
+  ///
+  /// In en, this message translates to:
+  /// **'{couple} reached \"{title}\"'**
+  String planning_goalReachedBody(String couple, String title);
+
+  /// Goal reached card: button that opens Share a win.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a win'**
+  String get planning_goalReachedShare;
+
+  /// Goal reached card: button that closes the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get planning_goalReachedClose;
+
+  /// Place block: button to pick the place, shown while none is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place'**
+  String get planning_placeBlockChoose;
+
+  /// Place block: tooltip of the edit button next to the chosen place.
+  ///
+  /// In en, this message translates to:
+  /// **'Change place'**
+  String get planning_placeBlockChange;
+
+  /// Place block: button that opens the place in the phone's maps app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps'**
+  String get planning_placeBlockOpenMaps;
+
+  /// Place picker: shown when the place search failed; the typed name can still be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Search isn\'t available right now. You can still save the name.'**
+  String get planning_placeBlockSearchUnavailable;
+
+  /// Place picker: row that keeps what was typed as the place name.
+  ///
+  /// In en, this message translates to:
+  /// **'Use \"{typed}\"'**
+  String planning_placeBlockUseTyped(String typed);
+
+  /// Place picker: subtitle of the row that keeps the typed name with no map location.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a map pin'**
+  String get planning_placeBlockNoPin;
+
+  /// Category editor sheet: title when changing an existing category.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get planning_categoryEditorEdit;
+
+  /// Category editor sheet: label of the category name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get planning_categoryEditorName;
+
+  /// Category editor sheet: example name shown as the field's placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving house'**
+  String get planning_categoryEditorNameHint;
+
+  /// Category editor sheet: heading above the icon choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get planning_categoryEditorIconHeading;
+
+  /// Category editor sheet: screen reader label of one icon choice; name is the icon's own name.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon {name}'**
+  String planning_categoryEditorIconLabel(String name);
+
+  /// Category editor sheet: heading above the colour choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get planning_categoryEditorColourHeading;
+
+  /// Category editor sheet: screen reader label of one colour choice; name is the colour's own name.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {name}'**
+  String planning_categoryEditorColourLabel(String name);
+
+  /// Start a plan sheet (from the calendar's +): title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a plan'**
+  String get planning_startPlanTitle;
+
+  /// Start a plan sheet: explains that the chosen kind of plan opens in Planning.
+  ///
+  /// In en, this message translates to:
+  /// **'Which kind of plan? It opens in Planning, ready for lists, a budget and a countdown.'**
+  String get planning_startPlanIntro;
+
+  /// Start a plan sheet: shown when the categories could not be loaded, next to Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your plans.'**
+  String get planning_startPlanLoadError;
+
+  /// Planning category row: how many plans are in the category.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} plan} other{{count} plans}}'**
+  String planning_categoryTilePlans(int count);
+
+  /// Planning category row: tooltip of the menu button; name is the category name.
+  ///
+  /// In en, this message translates to:
+  /// **'More for {name}'**
+  String planning_categoryTileMore(String name);
+
+  /// Planning category row menu: opens the category.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get planning_categoryTileOpen;
+
+  /// Planning category row menu: moves the category up the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get planning_categoryTileMoveUp;
+
+  /// Planning category row menu: moves the category down the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get planning_categoryTileMoveDown;
+
+  /// Planning category row menu: hides the category from the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get planning_categoryTileHide;
+
+  /// Planning category row menu: brings a hidden category back.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get planning_categoryTileShow;
+
+  /// Plan contact field: row (and sheet title) for adding a contact when none is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contact'**
+  String get planning_contactFieldAdd;
+
+  /// Plan contact field: title of the contact form when a contact is already set.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit contact'**
+  String get planning_contactFieldEdit;
+
+  /// Plan contact field: save button of the contact form when adding a new contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get planning_contactFieldAddSave;
+
+  /// Plan contact field: subtitle under a table column's name when it has no contact.
+  ///
+  /// In en, this message translates to:
+  /// **'No contact yet'**
+  String get planning_contactFieldNone;
+
+  /// Plan contact field: tooltip of the clear button; name is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String planning_contactFieldRemove(String name);
+
+  /// Plan contact: tooltip of the call button; name is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String planning_contactCall(String name);
+
+  /// Plan contact chip: screen reader hint on a contact name in a table cell.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens what you can do with this contact'**
+  String get planning_contactChipHint;
+
+  /// Snackbar after choosing when to be reminded again about a checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll remind you again.'**
+  String get planning_entScrRemindAgain;
+
+  /// Snackbar when an edit made offline was removed by the partner; name is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Something you changed offline was removed by {name}.'**
+  String planning_entScrOfflineRemoved(String name);
+
+  /// Snackbar when an edit made offline was removed by the partner, when their name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Something you changed offline was removed by your partner.'**
+  String get planning_entScrOfflineRemovedNoName;
+
+  /// Title of the sheet that asks which version to keep when the partner edited the same item; name is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed this too'**
+  String planning_entScrConflictTitle(String name);
+
+  /// Title of the sheet that asks which version to keep when the partner edited the same item, when their name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner changed this too'**
+  String get planning_entScrConflictTitleNoName;
+
+  /// Snackbar after a plan is put away gently; Done & archived is the list where it now sits.
+  ///
+  /// In en, this message translates to:
+  /// **'Put away. It\'s in Done & archived.'**
+  String get planning_entScrPutAwaySnack;
+
+  /// Action on the snackbars after a plan or a block is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get planning_entScrUndo;
+
+  /// Snackbar after a plan is deleted; title is the plan's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {title}'**
+  String planning_entScrDeleted(String title);
+
+  /// Snackbar after a block is removed from a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Block removed'**
+  String get planning_entScrBlockRemoved;
+
+  /// Title of the dialog that asks for a web address to add as a link block.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get planning_entScrAddLinkTitle;
+
+  /// Field label in the add a link dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get planning_entScrAddLinkLabel;
+
+  /// Example web address shown as the hint in the add a link dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'airbnb.com/rooms/…'**
+  String get planning_entScrAddLinkHint;
+
+  /// Title of the sheet that asks what a new pick list is for.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you choosing?'**
+  String get planning_entScrChoosingTitle;
+
+  /// Option in the pick list sheet: choosing names (for example for a baby).
+  ///
+  /// In en, this message translates to:
+  /// **'Names'**
+  String get planning_entScrChoosingNames;
+
+  /// Subtitle of the Names option: private likes until both partners pick the same one.
+  ///
+  /// In en, this message translates to:
+  /// **'Hearts stay private until you both love one'**
+  String get planning_entScrChoosingNamesHint;
+
+  /// Option in the pick list sheet: choosing ideas.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas'**
+  String get planning_entScrChoosingIdeas;
+
+  /// Subtitle of the Ideas option: private likes until both partners pick the same one.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes stay private until you both like one'**
+  String get planning_entScrChoosingIdeasHint;
+
+  /// Default title written into a new pick list block when the couple is choosing names.
+  ///
+  /// In en, this message translates to:
+  /// **'Names we like'**
+  String get planning_entScrPickListNames;
+
+  /// Default title written into a new pick list block when the couple is choosing ideas.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas'**
+  String get planning_entScrPickListIdeas;
+
+  /// Option when adding a goal: save money toward a target.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving money'**
+  String get planning_entScrGoalMoney;
+
+  /// Subtitle of the Saving money goal option.
+  ///
+  /// In en, this message translates to:
+  /// **'Add amounts toward a target'**
+  String get planning_entScrGoalMoneyHint;
+
+  /// Option when adding a goal: count things.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting something'**
+  String get planning_entScrGoalCount;
+
+  /// Subtitle of the Counting something goal option, with examples.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts, books, nights cooked at home'**
+  String get planning_entScrGoalCountHint;
+
+  /// Option when adding a goal: follow the plan's checklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Following a checklist'**
+  String get planning_entScrGoalChecklist;
+
+  /// Subtitle of the Following a checklist goal option.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills up as this plan\'s checklist is ticked'**
+  String get planning_entScrGoalChecklistHint;
+
+  /// Shown in place of a block type this version of the app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'This block needs a newer version of Attune.'**
+  String get planning_entScrNewerVersion;
+
+  /// Tooltip of the search button on the date ideas page.
+  ///
+  /// In en, this message translates to:
+  /// **'Search ideas'**
+  String get planning_entScrSearchIdeas;
+
+  /// Tooltip of the three-dot menu button on a plan's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan options'**
+  String get planning_entScrPlanOptions;
+
+  /// Plan menu item that sends the plan as a card in the couple's chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Send in chat'**
+  String get planning_entScrMenuSendInChat;
+
+  /// Plan menu item that marks the plan done.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get planning_entScrMenuDone;
+
+  /// Plan menu item that makes a done or archived plan active again.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get planning_entScrMenuReopen;
+
+  /// Plan menu item that archives the plan quietly, with no notice to anyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Put away gently'**
+  String get planning_entScrMenuPutAway;
+
+  /// Plan menu item that copies the plan into a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Start next one'**
+  String get planning_entScrMenuNext;
+
+  /// Plan menu item that starts splitting the plan's costs between the two of you.
+  ///
+  /// In en, this message translates to:
+  /// **'Split costs'**
+  String get planning_entScrMenuSplitOn;
+
+  /// Plan menu item that stops splitting the plan's costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop splitting costs'**
+  String get planning_entScrMenuSplitOff;
+
+  /// Checked plan menu item: whether to be told when the partner changes the plan; name is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when {name} changes this plan'**
+  String planning_entScrMenuTellMe(String name);
+
+  /// Checked plan menu item: whether to be told when the partner changes the plan, when their name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when your partner changes this plan'**
+  String get planning_entScrMenuTellMeNoName;
+
+  /// Menu item that deletes the plan or a block.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get planning_entScrMenuDelete;
+
+  /// Screen reader label while a plan loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plan'**
+  String get planning_entScrLoadingPlan;
+
+  /// Tooltip of the menu button on a block; name is the block's title or type.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String planning_entScrBlockOptions(String name);
+
+  /// Block menu item that edits a link block's address.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit link'**
+  String get planning_entScrBlockEditLink;
+
+  /// Block menu item that changes a goal's kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Change kind'**
+  String get planning_entScrBlockChangeKind;
+
+  /// Checked block menu item: whether a goal asks how it is going each week.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly check-in'**
+  String get planning_entScrBlockCheckin;
+
+  /// Block menu item that moves the block up the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get planning_entScrBlockUp;
+
+  /// Block menu item that moves the block down the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get planning_entScrBlockDown;
+
+  /// Expenses block menu item: order lines by due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soonest'**
+  String get planning_entScrSortDue;
+
+  /// Expenses block menu item: order lines as they were added.
+  ///
+  /// In en, this message translates to:
+  /// **'Order added'**
+  String get planning_entScrSortAdded;
+
+  /// Expenses block menu item: order lines by amount, smallest first.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest to highest'**
+  String get planning_entScrSortLowest;
+
+  /// Expenses block menu item: order lines by amount, largest first.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest to lowest'**
+  String get planning_entScrSortHighest;
+
+  /// Expenses block menu item: show lines paid by either of you.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by anyone'**
+  String get planning_entScrPaidByAnyone;
+
+  /// Expenses block menu item: only show lines paid by this person.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {name}'**
+  String planning_entScrPaidBy(String name);
+
+  /// Pill on a plan: how many offline changes have not reached the server yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 change waiting to sync} other{{count} changes waiting to sync}}'**
+  String planning_entScrChangesWaiting(int count);
+
+  /// Button next to the waiting changes pill that tries to send them again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry sync'**
+  String get planning_entScrRetrySync;
+
+  /// Pill on a plan: how many offline changes were rejected by the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 change couldn\'t be saved} other{{count} changes couldn\'t be saved}}'**
+  String planning_entScrChangesDropped(int count);
+
+  /// Banner on a category's template page.
+  ///
+  /// In en, this message translates to:
+  /// **'Template. New plans start from this.'**
+  String get planning_entScrTemplateNote;
+
+  /// Screen reader hint of the date pill, which scrolls to the date block.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the date'**
+  String get planning_entScrShowDate;
+
+  /// Pill on a plan: how many checklist items are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String planning_entScrChecklistDone(int done, int total);
+
+  /// Screen reader hint of the checklist pill, which scrolls to the checklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the checklist'**
+  String get planning_entScrShowChecklist;
+
+  /// Confirm dialog title for marking split costs as paid back.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up?'**
+  String get planning_entScrSettleTitle;
+
+  /// Confirm dialog body for settling split costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks everything so far as paid back. New expenses start a fresh balance.'**
+  String get planning_entScrSettleBody;
+
+  /// Confirm button that settles split costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle'**
+  String get planning_entScrSettleConfirm;
+
+  /// Split card text when nobody owes anything.
+  ///
+  /// In en, this message translates to:
+  /// **'All even'**
+  String get planning_entScrAllEven;
+
+  /// Split card line: who owes whom how much; amount is a formatted money value.
+  ///
+  /// In en, this message translates to:
+  /// **'{debtor} owes {creditor} {amount}'**
+  String planning_entScrOwes(String debtor, String creditor, String amount);
+
+  /// Button on the split card that settles the balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark settled'**
+  String get planning_entScrMarkSettled;
+
+  /// Hint of the plan title field when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get planning_entScrTitleHint;
+
+  /// Spent tab: how much more was paid in this period than in the one before it. Shown under the total or a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'{period, select, month{Up {percent}% on last month} quarter{Up {percent}% on last quarter} other{Up {percent}% on last year}}'**
+  String planning_spendChangeUp(String period, int percent);
+
+  /// Spent tab: how much less was paid in this period than in the one before it.
+  ///
+  /// In en, this message translates to:
+  /// **'{period, select, month{Down {percent}% on last month} quarter{Down {percent}% on last quarter} other{Down {percent}% on last year}}'**
+  String planning_spendChangeDown(String period, int percent);
+
+  /// Spent tab: the amount paid is the same as in the period before.
+  ///
+  /// In en, this message translates to:
+  /// **'{period, select, month{Same as last month} quarter{Same as last quarter} other{Same as last year}}'**
+  String planning_spendChangeSame(String period);
+
+  /// Small tag on a bill whose due date is today.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get planning_billDueToday;
+
+  /// Small tag on a bill due within the next week.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Due in 1 day} other{Due in {count} days}}'**
+  String planning_billDueInDays(int count);
+
+  /// Line on a top-up item: the last top-up was made today.
+  ///
+  /// In en, this message translates to:
+  /// **'Last top-up today'**
+  String get planning_topupToday;
+
+  /// Line on a top-up item: the last top-up was made yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Last top-up yesterday'**
+  String get planning_topupYesterday;
+
+  /// Line on a top-up item: the last top-up was made some days ago (up to a month).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Last top-up 1 day ago} other{Last top-up {count} days ago}}'**
+  String planning_topupDaysAgo(int count);
+
+  /// Line on a top-up item: the last top-up was made more than a month ago, on this day and month.
+  ///
+  /// In en, this message translates to:
+  /// **'Last top-up on {date}'**
+  String planning_topupOnDate(String date);
+
+  /// Line on a bill: the month the last payment was for.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for {month}'**
+  String planning_billPaidFor(String month);
+
+  /// Line on a bill with a payment that has no month it was for.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get planning_billPaid;
+
+  /// Trip itinerary: heading over the rows that have no day yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No day yet'**
+  String get planning_itineraryNoDay;
+
+  /// Trip itinerary: heading over a day of the trip, followed by its date.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {number}'**
+  String planning_itineraryDayNumber(int number);
+
+  /// Heading over the baby names both partners chose.
+  ///
+  /// In en, this message translates to:
+  /// **'You both love this'**
+  String get planning_pickBothLove;
+
+  /// Heading over the ideas both partners chose.
+  ///
+  /// In en, this message translates to:
+  /// **'You both liked this'**
+  String get planning_pickBothLiked;
+
+  /// Date night idea: the month and year it was last done.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time: {date}'**
+  String planning_pickLastTime(String date);
+
+  /// Screen reader summary of a habit goal chart without a weekly target: this week's count and how many weeks the chart shows.
+  ///
+  /// In en, this message translates to:
+  /// **'This week {count}; {weeks, plural, one{1 week shown} other{{weeks} weeks shown}}'**
+  String planning_historyThisWeek(int count, int weeks);
+
+  /// Screen reader summary of a habit goal chart with a weekly target: this week's count, the target and how many weeks the chart shows.
+  ///
+  /// In en, this message translates to:
+  /// **'This week {count} of {target}; {weeks, plural, one{1 week shown} other{{weeks} weeks shown}}'**
+  String planning_historyThisWeekOf(int count, int target, int weeks);
+
+  /// Screen reader summary of a goal chart that has no progress yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No progress yet'**
+  String get planning_historyNoProgress;
+
+  /// Screen reader summary of a goal progress chart: where it started and where it is now.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} on {fromDate} to {to} on {toDate}'**
+  String planning_historyFromTo(String from, String fromDate, String to, String toDate);
+
+  /// Screen reader summary of a goal progress chart with a target: where it started, where it is now and the target.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} on {fromDate} to {to} on {toDate}, target {target}'**
+  String planning_historyFromToTarget(String from, String fromDate, String to, String toDate, String target);
+
+  /// Budget breakdown chart: name of a table row that has no text, by its position.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {number}'**
+  String planning_expenseRowN(int number);
+
+  /// Budget breakdown chart: the slice for what is left of the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Left in budget'**
+  String get planning_expenseLeftInBudget;
+
+  /// Budget breakdown chart: the slice that groups the smallest amounts together.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get planning_expenseOther;
+
+  /// Snackbar in an Expenses block when the partner saved the same expense first, so their version is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this expense. Showing theirs.'**
+  String get planning_expensePartnerChanged;
+
+  /// Title of the sheet that asks the amount when paying a repeating bill.
+  ///
+  /// In en, this message translates to:
+  /// **'How much this time?'**
+  String get planning_expenseHowMuchThisTime;
+
+  /// Snackbar when a bill was already changed elsewhere and the latest state is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the latest.'**
+  String get planning_expenseShowingLatest;
+
+  /// Snackbar when a bill was already paid by the partner and the latest state is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid. Showing the latest.'**
+  String get planning_expenseAlreadyPaidLatest;
+
+  /// Snackbar after a repeating bill is marked paid and has no next due date.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} paid for {month}.'**
+  String planning_expenseBillPaid(String item, String month);
+
+  /// Snackbar after a repeating bill is marked paid; says when it is next due.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} paid for {month}. Next due {date}'**
+  String planning_expenseBillPaidNextDue(String item, String month, String date);
+
+  /// Snackbar action in an Expenses block that takes back a payment or removal.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get planning_expenseUndo;
+
+  /// Title of the amount sheet for a prepaid line, and the swipe action and row action that adds money to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up'**
+  String get planning_expenseTopUp;
+
+  /// Snackbar after an expense line is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {name}'**
+  String planning_expenseRemoved(String name);
+
+  /// Empty state of an Expenses block with no lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing spent yet.'**
+  String get planning_expenseNothingSpent;
+
+  /// Empty state of an Expenses block filtered to one person who paid nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing paid by {name} yet.'**
+  String planning_expenseNothingPaidBy(String name);
+
+  /// Column heading above the expense lines' names.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get planning_expenseItemsHeader;
+
+  /// Column heading above the expense lines' amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices'**
+  String get planning_expensePricesHeader;
+
+  /// Swipe action and screen reader action on a paid expense line.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as unpaid'**
+  String get planning_expenseMarkUnpaid;
+
+  /// Swipe action and screen reader action on an unpaid expense line.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get planning_expenseMarkPaid;
+
+  /// Screen reader action that deletes an expense line.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get planning_expenseDelete;
+
+  /// Due date shown under an expense line, and in the expense editor's due date row.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String planning_expenseDue(String date);
+
+  /// Who paid a bill, when it was the current user, in the Paid for line under a repeating bill.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get planning_expenseYou;
+
+  /// Screen reader label of the repeat icon on a bill that repeats every 3 months.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats every 3 months'**
+  String get planning_expenseRepeatsEvery3Months;
+
+  /// Screen reader label of the repeat icon on a bill that repeats every year.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats every year'**
+  String get planning_expenseRepeatsEveryYear;
+
+  /// Screen reader label of the repeat icon on a bill that repeats every month.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats monthly'**
+  String get planning_expenseRepeatsMonthly;
+
+  /// Screen reader label of the initial circle on an expense line, and the note above totals filtered to one person.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {name}'**
+  String planning_expensePaidBySemantics(String name);
+
+  /// Label of the paid subtotal row under an Expenses block.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get planning_expensePaid;
+
+  /// Label of the left-to-pay subtotal row under an Expenses block.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get planning_expenseLeftToPay;
+
+  /// Label of the total row under an Expenses block.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get planning_expenseTotal;
+
+  /// Subtitle of the total row when every expense is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'All paid'**
+  String get planning_expenseAllPaid;
+
+  /// Button under an Expenses block, and the title of the editor sheet for a new expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get planning_expenseAddExpense;
+
+  /// Title of the expense editor sheet when changing an existing line.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get planning_expenseEditExpense;
+
+  /// Heading of an Expenses block that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get planning_expenseDefaultTitle;
+
+  /// Tab of an Expenses block that lists bills by due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get planning_expenseTabBills;
+
+  /// Tab of an Expenses block that shows what has been spent as a chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get planning_expenseTabSpent;
+
+  /// Label of the picker for the kind of expense line in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get planning_expenseKind;
+
+  /// Expense kind: a bill that repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get planning_expenseKindBill;
+
+  /// Expense kind: money added to a prepaid line.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-up'**
+  String get planning_expenseKindTopUp;
+
+  /// Expense kind: a single payment that does not repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'One-off'**
+  String get planning_expenseKindOneOff;
+
+  /// Label of the picker for how often a bill repeats in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get planning_expenseRepeats;
+
+  /// Repeat choice in the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get planning_expenseEveryMonth;
+
+  /// Repeat choice in the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 3 months'**
+  String get planning_expenseEvery3Months;
+
+  /// Repeat choice in the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get planning_expenseEveryYear;
+
+  /// Label of the switch in the expense editor that makes a bill repeat every month.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats every month'**
+  String get planning_expenseRepeatsEveryMonth;
+
+  /// Error under the What for field of the expense editor when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it was for'**
+  String get planning_expenseSayWhatFor;
+
+  /// Error under the Amount field of the expense editor when the text is not an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 12.50'**
+  String get planning_expenseEnterAmountLike;
+
+  /// Error under the Amount field of the expense editor when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount'**
+  String get planning_expenseEnterAmount;
+
+  /// Error under the other person's share field when it is missing or higher than the amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter their share, up to the amount'**
+  String get planning_expenseEnterShare;
+
+  /// Error under the percentage field of the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage from 0 to 100'**
+  String get planning_expenseEnterPercent;
+
+  /// Label of the field that names an expense in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'What for'**
+  String get planning_expenseWhatFor;
+
+  /// Placeholder of the What for field in the expense editor, with examples.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner, taxi, tickets…'**
+  String get planning_expenseWhatForHint;
+
+  /// Label of the amount field in the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get planning_expenseAmount;
+
+  /// Shown in the expense editor's due date row when none is set.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get planning_expenseNoDueDate;
+
+  /// Tooltip of the button that clears the due date in the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear due date'**
+  String get planning_expenseClearDueDate;
+
+  /// Heading above the choice of who paid in the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get planning_expensePaidByLabel;
+
+  /// Segment in the expense editor's Paid by choice for the current user.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get planning_expenseMe;
+
+  /// Segment in the expense editor's Paid by choice for a partner with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get planning_expensePartner;
+
+  /// Label of the picker for how an expense is split between the two people.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get planning_expenseSplit;
+
+  /// Split choice: half each.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal'**
+  String get planning_expenseSplitEqual;
+
+  /// Split choice: the other person's share is a set amount.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount'**
+  String get planning_expenseSplitAmount;
+
+  /// Split choice: the other person's share is a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'A percentage'**
+  String get planning_expenseSplitPercent;
+
+  /// Label of the field for what the person who did not pay owes.
+  ///
+  /// In en, this message translates to:
+  /// **'The other person\'s share'**
+  String get planning_expenseOtherShare;
+
+  /// Helper text under the other person's share field.
+  ///
+  /// In en, this message translates to:
+  /// **'What the one who did not pay owes'**
+  String get planning_expenseOtherShareHelper;
+
+  /// Label of the field for the other person's share as a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'The other person\'s share (%)'**
+  String get planning_expenseOtherSharePercent;
+
+  /// Switch in the expense editor: split the amount half and half.
+  ///
+  /// In en, this message translates to:
+  /// **'Split equally'**
+  String get planning_expenseSplitEqually;
+
+  /// Date idea library: heading of the group with the couple's own ideas.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own ideas'**
+  String get planning_ideaLibOwnGroup;
+
+  /// Date idea library: empty state when filters or search match no idea.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideas match. Try fewer filters.'**
+  String get planning_ideaLibNoMatch;
+
+  /// Date idea library: empty state in the Show all sheet when the category has no ideas left.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideas here now.'**
+  String get planning_ideaLibNoneHere;
+
+  /// Date idea library: screen-reader tooltip of the heart button on an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Like {title}'**
+  String planning_ideaLibLike(String title);
+
+  /// Date idea card: label above the idea's description.
+  ///
+  /// In en, this message translates to:
+  /// **'About this idea'**
+  String get planning_ideaLibAbout;
+
+  /// Date idea card: label above the list of things to do on this idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to do'**
+  String get planning_ideaLibThingsToDo;
+
+  /// Date idea sheet: button that adds the library idea to the couple's own ideas.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to our ideas'**
+  String get planning_ideaLibAddToOurs;
+
+  /// Date idea sheet: button that starts a date plan from the idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan this date'**
+  String get planning_ideaLibPlanThis;
+
+  /// Item details sheet (edit a to-do, list item or similar): stands in for the partner's first name when it is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'your partner'**
+  String get planning_itemDetailsYourPartner;
+
+  /// Item details sheet (edit a to-do, list item or similar): button under Notes that deletes the item.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get planning_itemDetailsDelete;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the time wheel for the reminder time.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at'**
+  String get planning_itemDetailsRemindMeAt;
+
+  /// Item details sheet (edit a to-do, list item or similar): note under the Who segments after choosing Ask; {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be asked when you save'**
+  String planning_itemDetailsAskedOnSave(String name);
+
+  /// Item details sheet (edit a to-do, list item or similar): button to ask the partner to do the item; {name} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name}'**
+  String planning_itemDetailsAsk(String name);
+
+  /// Item details sheet (edit a to-do, list item or similar): hint under Who's on it when there is no partner yet; {couple} is the couple's chat name.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose \"{couple}\" when it\'s for both of you.'**
+  String planning_itemDetailsWhoHintSolo(String couple);
+
+  /// Item details sheet (edit a to-do, list item or similar): hint under Who's on it; {couple} is the couple's chat name.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who will do it, or \"{couple}\" if either of you can.'**
+  String planning_itemDetailsWhoHintPick(String couple);
+
+  /// Item details sheet (edit a to-do, list item or similar): hint under Who's on it when asking is possible; {couple} is the couple's chat name, {name} the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who will do it, or \"{couple}\" if either of you can. Ask {name} sends it to {name} to accept or decline.'**
+  String planning_itemDetailsWhoHintPickAsk(String couple, String name);
+
+  /// Item details sheet (edit a to-do, list item or similar): row title before a due date is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a due date'**
+  String get planning_itemDetailsAddDueDate;
+
+  /// Item details sheet (edit a to-do, list item or similar): row title once a due date is set; {date} is the date or date range.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String planning_itemDetailsDue(String date);
+
+  /// Item details sheet (edit a to-do, list item or similar): tooltip of the button that removes the due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear due date'**
+  String get planning_itemDetailsClearDueDate;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the price field before a unit is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Price each'**
+  String get planning_itemDetailsPriceEach;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the price field once a unit such as kg is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per {unit}'**
+  String planning_itemDetailsPricePerUnit(String unit);
+
+  /// Item details sheet (edit a to-do, list item or similar): error under the price field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a price'**
+  String get planning_itemDetailsPriceError;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the shop aisle picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Aisle'**
+  String get planning_itemDetailsAisle;
+
+  /// Item details sheet (edit a to-do, list item or similar): unit choice for an item with no unit.
+  ///
+  /// In en, this message translates to:
+  /// **'No unit'**
+  String get planning_itemDetailsNoUnit;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the quantity field.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get planning_itemDetailsQuantity;
+
+  /// Item details sheet (edit a to-do, list item or similar): error under the quantity field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a number'**
+  String get planning_itemDetailsQuantityError;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the unit picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get planning_itemDetailsUnit;
+
+  /// Item details sheet (edit a to-do, list item or similar): switch title for a repeating item that the two of them do in turns.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns'**
+  String get planning_itemDetailsTakeTurns;
+
+  /// Item details sheet (edit a to-do, list item or similar): note under Take turns when it is the viewer's turn; {partner} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps between you and {partner} each time it\'s done'**
+  String planning_itemDetailsTurnsYouFirst(String partner);
+
+  /// Item details sheet (edit a to-do, list item or similar): note under Take turns when it is the partner's turn; {partner} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps between {partner} and you each time it\'s done'**
+  String planning_itemDetailsTurnsPartnerFirst(String partner);
+
+  /// Item details sheet (edit a to-do, list item or similar): switch title that keeps the item at the top of its section.
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get planning_itemDetailsImportant;
+
+  /// Item details sheet (edit a to-do, list item or similar): repeat choice, does not repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get planning_itemDetailsRepeatNever;
+
+  /// Item details sheet (edit a to-do, list item or similar): repeat choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get planning_itemDetailsRepeatDaily;
+
+  /// Item details sheet (edit a to-do, list item or similar): repeat choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get planning_itemDetailsRepeatWeekly;
+
+  /// Item details sheet (edit a to-do, list item or similar): repeat choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get planning_itemDetailsRepeatMonthly;
+
+  /// Item details sheet (edit a to-do, list item or similar): repeat choice that lets the person pick weekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen days'**
+  String get planning_itemDetailsRepeatDays;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the repeat picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get planning_itemDetailsRepeat;
+
+  /// Item details sheet (edit a to-do, list item or similar): note under Repeat when a repeat set the due date to today.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date yet, so it starts today.'**
+  String get planning_itemDetailsStartsToday;
+
+  /// Item details sheet (edit a to-do, list item or similar): screen reader label of a chosen weekday chip; {day} is the full weekday name.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, selected'**
+  String planning_itemDetailsDaySelected(String day);
+
+  /// Item details sheet (edit a to-do, list item or similar): reminder choice.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day, in the morning'**
+  String get planning_itemDetailsReminderMorning;
+
+  /// Item details sheet (edit a to-do, list item or similar): reminder choice.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day, at a set time'**
+  String get planning_itemDetailsReminderDayOf;
+
+  /// Item details sheet (edit a to-do, list item or similar): reminder choice.
+  ///
+  /// In en, this message translates to:
+  /// **'The day before, at a set time'**
+  String get planning_itemDetailsReminderDayBefore;
+
+  /// Item details sheet (edit a to-do, list item or similar): reminder choice.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get planning_itemDetailsReminderNone;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the reminder picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get planning_itemDetailsReminder;
+
+  /// Item details sheet (edit a to-do, list item or similar): helper under the reminder picker when there is no due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a due date above to get this reminder.'**
+  String get planning_itemDetailsReminderNeedsDue;
+
+  /// Item details sheet (edit a to-do, list item or similar): row title showing the chosen reminder time; {time} is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind at {time}'**
+  String planning_itemDetailsRemindAt(String time);
+
+  /// Item details sheet (edit a to-do, list item or similar): tooltip of the button that removes a step.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove step'**
+  String get planning_itemDetailsRemoveStep;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the new step field.
+  ///
+  /// In en, this message translates to:
+  /// **'New step'**
+  String get planning_itemDetailsNewStep;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the new step field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a step'**
+  String get planning_itemDetailsAddStep;
+
+  /// Item details sheet (edit a to-do, list item or similar): shown instead of the new step field once the step limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} steps at most.'**
+  String planning_itemDetailsStepsMax(int count);
+
+  /// Item details sheet (edit a to-do, list item or similar): footer line before the date the item was added; {name} is who added it.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by {name}'**
+  String planning_itemDetailsAddedBy(String name);
+
+  /// Item details sheet (edit a to-do, list item or similar): footer line before the date the item was added, when the adder is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get planning_itemDetailsAdded;
+
+  /// Item details sheet (edit a to-do, list item or similar): footer line before the date a repeating item was last done; {name} is who did it.
+  ///
+  /// In en, this message translates to:
+  /// **'Last done by {name}'**
+  String planning_itemDetailsLastDoneBy(String name);
+
+  /// Item details sheet (edit a to-do, list item or similar): footer line before the date a repeating item was last done, when unknown who.
+  ///
+  /// In en, this message translates to:
+  /// **'Last done'**
+  String get planning_itemDetailsLastDone;
+
+  /// Item details sheet (edit a to-do, list item or similar): header button that saves the item.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get planning_itemDetailsSave;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the first card.
+  ///
+  /// In en, this message translates to:
+  /// **'The item'**
+  String get planning_itemDetailsCardItem;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the first card.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is and how much you need. Turn on Important to keep it at the top of its section.'**
+  String get planning_itemDetailsCardItemHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the item name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get planning_itemDetailsItemLabel;
+
+  /// Item details sheet (edit a to-do, list item or similar): example shown in the empty item name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get planning_itemDetailsItemHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): error under the item name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the item'**
+  String get planning_itemDetailsItemError;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the card for the section or aisle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it goes'**
+  String get planning_itemDetailsCardWhere;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the where card when the list has aisles.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick its aisle and your list follows the shop, so you can go round in order.'**
+  String get planning_itemDetailsCardWhereAisleHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the where card when the list has sections.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a section, like Dairy, and it sits with the other dairy items in your list.'**
+  String get planning_itemDetailsCardWhereSectionHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): label of the section field.
+  ///
+  /// In en, this message translates to:
+  /// **'Section (optional)'**
+  String get planning_itemDetailsSectionLabel;
+
+  /// Item details sheet (edit a to-do, list item or similar): example in the empty section field.
+  ///
+  /// In en, this message translates to:
+  /// **'Like Produce or Dairy'**
+  String get planning_itemDetailsSectionHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the card for who does the item.
+  ///
+  /// In en, this message translates to:
+  /// **'Who\'s on it'**
+  String get planning_itemDetailsCardWho;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the card for the due date, repeat and reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get planning_itemDetailsCardWhen;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the When card with the full workspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a due date to get a reminder. Repeat brings it back each time it\'s ticked off.'**
+  String get planning_itemDetailsCardWhenHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the When card in the basic view.
+  ///
+  /// In en, this message translates to:
+  /// **'A due date shows when it needs doing.'**
+  String get planning_itemDetailsCardWhenHintBasic;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the steps card.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get planning_itemDetailsCardSteps;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the steps card.
+  ///
+  /// In en, this message translates to:
+  /// **'Break it into smaller steps and tick each off as you go.'**
+  String get planning_itemDetailsCardStepsHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the contact card.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get planning_itemDetailsCardContact;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the contact card.
+  ///
+  /// In en, this message translates to:
+  /// **'Who to call about it, like the plumber. When they have a number, the item shows a call button.'**
+  String get planning_itemDetailsCardContactHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): title of the notes card.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get planning_itemDetailsCardNotes;
+
+  /// Item details sheet (edit a to-do, list item or similar): hint of the notes card.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything worth remembering: a brand, a size, a link.'**
+  String get planning_itemDetailsCardNotesHint;
+
+  /// Item details sheet (edit a to-do, list item or similar): placeholder of the empty notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything worth remembering'**
+  String get planning_itemDetailsNotesHint;
+
+  /// Date surprise: screen-reader label while the app is picking a random date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a date idea'**
+  String get planning_surpriseFinding;
+
+  /// Date surprise: text under the turning icon while a date idea is being picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Picking a date for you…'**
+  String get planning_surprisePicking;
+
+  /// Date surprise reveal: heading above a few activities for the picked date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to try'**
+  String get planning_surpriseThingsToTry;
+
+  /// Sheet header when planning a date from an idea: asks whether to pick the date now.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the date?'**
+  String get planning_surpriseWhen;
+
+  /// Subtitle of the Not yet option: the date is chosen later, together, inside the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose it together in the plan'**
+  String get planning_surpriseNotYetHint;
+
+  /// Date surprise sheet: empty state when there is no idea to suggest.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideas right now.'**
+  String get planning_surpriseNone;
+
+  /// Date surprise sheet: button that picks a different random date idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Another'**
+  String get planning_surpriseAnother;
+
+  /// Plan page, "How this plan works" section: heading of the note about the shopping block.
+  ///
+  /// In en, this message translates to:
+  /// **'At the shop'**
+  String get planning_featureNote_shoppingTitle;
+
+  /// Plan page, "How this plan works" section: the note about the shopping block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"I\'m at the shop\" to let your partner know, and then shop aisle by aisle. If you add prices, you can see an Estimated total before you go.'**
+  String get planning_featureNote_shoppingBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the checklist block.
+  ///
+  /// In en, this message translates to:
+  /// **'More than a tick'**
+  String get planning_featureNote_checklistTitle;
+
+  /// Plan page, "How this plan works" section: the note about the checklist block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to give it a due date, a reminder, a repeat or someone who\'s on it, and swipe right to remove one.'**
+  String get planning_featureNote_checklistBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the goal block.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your goal'**
+  String get planning_featureNote_goalTitle;
+
+  /// Plan page, "How this plan works" section: the note about the goal block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add each time you put something toward it, and once there\'s a target and a date, the line above says how you\'re pacing. If you need to take a contribution back, swipe it right.'**
+  String get planning_featureNote_goalBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the steps block.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps add up'**
+  String get planning_featureNote_stepsTitle;
+
+  /// Plan page, "How this plan works" section: the note about the steps block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Each item you tick on the checklist it follows moves the goal along, and once there\'s a date, the line above says how you\'re pacing.'**
+  String get planning_featureNote_stepsBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the habit block.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh week, every week'**
+  String get planning_featureNote_habitTitle;
+
+  /// Plan page, "How this plan works" section: the note about the habit block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Did it today each time, or Another day for one you missed, and the week starts again every Monday.'**
+  String get planning_featureNote_habitBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the budget block.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget and Breakdown'**
+  String get planning_featureNote_budgetTitle;
+
+  /// Plan page, "How this plan works" section: the note about the budget block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Counts to choose what it adds up, which can be every expense in the plan or a single list, and Breakdown shows where the money goes.'**
+  String get planning_featureNote_budgetBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the expenses block.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid or still to pay'**
+  String get planning_featureNote_expensesTitle;
+
+  /// Plan page, "How this plan works" section: the note about the expenses block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left to mark an expense paid, or swipe right to delete it, and the totals show what\'s paid and what\'s left to pay.'**
+  String get planning_featureNote_expensesBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the datePoll block.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick dates together'**
+  String get planning_featureNote_datePollTitle;
+
+  /// Plan page, "How this plan works" section: the note about the datePoll block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a few dates and tap Works for me on the ones you can do, and once everyone\'s in on one, Lock it in makes it the plan\'s date.'**
+  String get planning_featureNote_datePollBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the countdown block.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting down'**
+  String get planning_featureNote_countdownTitle;
+
+  /// Plan page, "How this plan works" section: the note about the countdown block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the countdown to count to one of the plan\'s dates or to a date of its own, and it shows how many days are left.'**
+  String get planning_featureNote_countdownBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the dualClock block.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time and theirs'**
+  String get planning_featureNote_dualClockTitle;
+
+  /// Plan page, "How this plan works" section: the note about the dualClock block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'This shows your time and your partner\'s time, with their city, and it fills in when your partner shares their location.'**
+  String get planning_featureNote_dualClockBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the wishlist block.
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts stay a surprise'**
+  String get planning_featureNote_wishlistTitle;
+
+  /// Plan page, "How this plan works" section: the note about the wishlist block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap I\'ll get this on your partner\'s wish, which stays a surprise until you mark it given, or tap I got it on your own wish once you\'ve bought it yourself. Ideas for your partner are gifts you\'re thinking of getting them, and only you can see them.'**
+  String get planning_featureNote_wishlistBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the pickList block.
+  ///
+  /// In en, this message translates to:
+  /// **'Hearts stay private'**
+  String get planning_featureNote_pickListTitle;
+
+  /// Plan page, "How this plan works" section: the note about the pickList block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'What you heart or like stays private until you both pick the same one, and then it shows as a match for you both.'**
+  String get planning_featureNote_pickListBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the contacts block.
+  ///
+  /// In en, this message translates to:
+  /// **'Who to call'**
+  String get planning_featureNote_contactsTitle;
+
+  /// Plan page, "How this plan works" section: the note about the contacts block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a contact to call, text or email them, or to save them to your phone, and swipe right to remove one.'**
+  String get planning_featureNote_contactsBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the table block.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the table yours'**
+  String get planning_featureNote_tableTitle;
+
+  /// Plan page, "How this plan works" section: the note about the table block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the columns button to add money, dates, yes or no, and more. To edit a row, tap it, and to delete it, swipe it right.'**
+  String get planning_featureNote_tableBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the place block.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your way there'**
+  String get planning_featureNote_placeTitle;
+
+  /// Plan page, "How this plan works" section: the note about the place block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Open in Maps to get there, and use the pencil to change the place.'**
+  String get planning_featureNote_placeBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the link block.
+  ///
+  /// In en, this message translates to:
+  /// **'Links open in place'**
+  String get planning_featureNote_linkTitle;
+
+  /// Plan page, "How this plan works" section: the note about the link block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'A link shows a preview, and YouTube links play right here, and you can change it with Edit link in the block\'s menu.'**
+  String get planning_featureNote_linkBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the photo block.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos'**
+  String get planning_featureNote_photoTitle;
+
+  /// Plan page, "How this plan works" section: the note about the photo block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 10 photos, and location details are taken out before they are saved. Swipe the pile to browse, and tap one to open it.'**
+  String get planning_featureNote_photoBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the date block.
+  ///
+  /// In en, this message translates to:
+  /// **'On your calendar'**
+  String get planning_featureNote_dateTitle;
+
+  /// Plan page, "How this plan works" section: the note about the date block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'A date you set here shows on your shared calendar, with a countdown under it, and you can pick a single day or a start and an end.'**
+  String get planning_featureNote_dateBody;
+
+  /// Plan page, "How this plan works" section: heading of the note about the text block.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it your way'**
+  String get planning_featureNote_textTitle;
+
+  /// Plan page, "How this plan works" section: the note about the text block. Names of buttons in it (such as Add or Counts) match the button labels in that block.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap into the text and use Home for headings, colours and lists, and Insert adds a checklist, a date or more where your cursor is.'**
+  String get planning_featureNote_textBody;
+
+  /// Events: name of the kind of day "Wedding", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding'**
+  String get planning_eventType_wedding;
+
+  /// New plan sheet for an event of kind "Wedding": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the wedding?'**
+  String get planning_eventWhen_wedding;
+
+  /// Events: name of the kind of day "Birthday", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get planning_eventType_birthday;
+
+  /// New plan sheet for an event of kind "Birthday": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the birthday?'**
+  String get planning_eventWhen_birthday;
+
+  /// Events: name of the kind of day "Anniversary", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary'**
+  String get planning_eventType_anniversary;
+
+  /// New plan sheet for an event of kind "Anniversary": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the anniversary?'**
+  String get planning_eventWhen_anniversary;
+
+  /// Events: name of the kind of day "Engagement", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement'**
+  String get planning_eventType_engagement;
+
+  /// New plan sheet for an event of kind "Engagement": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the engagement?'**
+  String get planning_eventWhen_engagement;
+
+  /// Events: name of the kind of day "Baby shower", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby shower'**
+  String get planning_eventType_babyShower;
+
+  /// New plan sheet for an event of kind "Baby shower": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the baby shower?'**
+  String get planning_eventWhen_babyShower;
+
+  /// Events: name of the kind of day "Graduation", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation'**
+  String get planning_eventType_graduation;
+
+  /// New plan sheet for an event of kind "Graduation": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the graduation?'**
+  String get planning_eventWhen_graduation;
+
+  /// Events: name of the kind of day "Party", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get planning_eventType_party;
+
+  /// New plan sheet for an event of kind "Party": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the party?'**
+  String get planning_eventWhen_party;
+
+  /// Events: name of the kind of day "Something else", on the kind picker and the event cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get planning_eventType_other;
+
+  /// New plan sheet for an event of kind "Something else": the question above the date wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the day?'**
+  String get planning_eventWhen_other;
+
+  /// New plan sheet, Goals: question asked before the goal kind.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working toward?'**
+  String get planning_starter_goalPrompt;
+
+  /// New plan sheet, Trips and Next visit: question asked before choosing dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you know your dates?'**
+  String get planning_starter_datesPrompt;
+
+  /// New plan sheet, Events: question asked before the kind of day.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you celebrating?'**
+  String get planning_starter_eventPrompt;
+
+  /// New plan sheet, Date nights: question asked before the date.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the date?'**
+  String get planning_starter_dateNightPrompt;
+
+  /// New plan sheet, Date nights: name of the date row before a date is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'The date'**
+  String get planning_starter_dateNightLabel;
+
+  /// New plan sheet, Baby: question asked before the due date.
+  ///
+  /// In en, this message translates to:
+  /// **'When\'s the due date?'**
+  String get planning_starter_babyPrompt;
+
+  /// New plan sheet, Baby: name of the date row before a date is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get planning_starter_babyLabel;
+
+  /// New plan sheet, Diet: question asked before how many times a week.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times a week do you want to cook at home?'**
+  String get planning_starter_dietPrompt;
+
+  /// New plan sheet, Groceries: question asked before the budget amount.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your budget for the shop?'**
+  String get planning_starter_groceriesPrompt;
+
+  /// New plan sheet, Wishlist: question asked before the budget amount.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your gift budget?'**
+  String get planning_starter_wishlistPrompt;
+
+  /// New plan sheet, Home and bills: question asked before the budget amount.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your monthly budget?'**
+  String get planning_starter_homeBillsPrompt;
+
+  /// New plan sheet: example shown in the empty title field, for the trips kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Lisbon in May'**
+  String get planning_titleHint_trips;
+
+  /// New plan sheet: example shown in the empty title field, for the events kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Harold\'s 30th birthday'**
+  String get planning_titleHint_events;
+
+  /// New plan sheet: example shown in the empty title field, for the dateNights kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Picnic by the lake'**
+  String get planning_titleHint_dateNights;
+
+  /// New plan sheet: example shown in the empty title field, for the goals kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a 10k by June'**
+  String get planning_titleHint_goals;
+
+  /// New plan sheet: example shown in the empty title field, for the groceries kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping for the week'**
+  String get planning_titleHint_groceries;
+
+  /// New plan sheet: example shown in the empty title field, for the homeBills kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills for September'**
+  String get planning_titleHint_homeBills;
+
+  /// New plan sheet: example shown in the empty title field, for the baby kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting ready for baby'**
+  String get planning_titleHint_baby;
+
+  /// New plan sheet: example shown in the empty title field, for the family kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'This school term'**
+  String get planning_titleHint_family;
+
+  /// New plan sheet: example shown in the empty title field, for the wedding kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Our wedding day'**
+  String get planning_titleHint_wedding;
+
+  /// New plan sheet: example shown in the empty title field, for the wishlist kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Things we\'d love for Christmas'**
+  String get planning_titleHint_wishlist;
+
+  /// New plan sheet: example shown in the empty title field, for the diet kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Eating well this month'**
+  String get planning_titleHint_diet;
+
+  /// New plan sheet: example shown in the empty title field, for the everyday kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday errands'**
+  String get planning_titleHint_everyday;
+
+  /// New plan sheet: example shown in the empty title field, for the nextVisit kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit in March'**
+  String get planning_titleHint_nextVisit;
+
+  /// New plan sheet: example shown in the empty title field, for the notes kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas for the living room'**
+  String get planning_titleHint_notes;
+
+  /// New plan sheet: example shown in the empty title field, for the todos kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get planning_titleHint_todos;
+
+  /// New plan sheet: example shown in the empty title field, for the default kind of plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Our next plan'**
+  String get planning_titleHint_default;
+
+  /// Text block on a plan: snackbar shown when saving found the block was removed by the partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner removed this block.'**
+  String get planning_inlineTextGone;
+
+  /// Budget block: how a shopping list is named in the Counts row, when its estimated total is what the budget counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} (estimate)'**
+  String planning_budgetSourceGroceries(String title);
+
+  /// Budget block: how a table is named in the Counts row.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} (table)'**
+  String planning_budgetSourceTable(String title);
+
+  /// Budget block: how a wishlist is named in the Counts row.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} (your gifts)'**
+  String planning_budgetSourceWishlist(String title);
+
+  /// Budget block: name used for a shopping list that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get planning_budgetShoppingList;
+
+  /// Budget block: name used for a wishlist that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get planning_budgetWishlist;
+
+  /// Budget block, what-it-counts sheet: subtitle of a shopping list option.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} - estimated total'**
+  String planning_budgetSubGroceries(String title);
+
+  /// Budget block, what-it-counts sheet: subtitle of a table option.
+  ///
+  /// In en, this message translates to:
+  /// **'Table - all its money columns'**
+  String get planning_budgetSubTable;
+
+  /// Budget block, what-it-counts sheet: subtitle of a wishlist option.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} - your gifts and ideas'**
+  String planning_budgetSubWishlist(String title);
+
+  /// Budget snackbar: the partner saved a change at the same time, so their version is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed the budget. Showing theirs.'**
+  String get planning_budgetPartnerChanged;
+
+  /// Budget block: header of the sheet where the person chooses which expenses the budget counts.
+  ///
+  /// In en, this message translates to:
+  /// **'What it counts'**
+  String get planning_budgetWhatItCounts;
+
+  /// Budget block: option to count every expense in the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'All expenses'**
+  String get planning_budgetAllExpenses;
+
+  /// Budget block: subtitle of the All expenses option.
+  ///
+  /// In en, this message translates to:
+  /// **'Every expense in this plan'**
+  String get planning_budgetAllExpensesHint;
+
+  /// Budget block with no target, counting a shopping list: the estimated total.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget set. Estimated total: {amount}'**
+  String planning_budgetNoneEstimated(String amount);
+
+  /// Budget block with no target: the amount spent so far.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget set. Spent so far: {amount}'**
+  String planning_budgetNoneSpent(String amount);
+
+  /// Budget gauge headline when spending is above the target.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over budget'**
+  String planning_budgetOver(String amount);
+
+  /// Budget gauge headline: what is left of the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String planning_budgetLeft(String amount);
+
+  /// Budget gauge caption: the budget target.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String planning_budgetOf(String amount);
+
+  /// Budget block under the gauge: the estimated total of a shopping list.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} estimated'**
+  String planning_budgetEstimatedAmount(String amount);
+
+  /// Budget block under the gauge: the amount spent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} spent'**
+  String planning_budgetSpentAmount(String amount);
+
+  /// Budget block: estimated totals in other currencies, shown but not added to the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Also estimated {amounts} (not counted)'**
+  String planning_budgetAlsoEstimated(String amounts);
+
+  /// Budget block: amounts spent in other currencies, shown but not added to the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Also spent {amounts} (not counted)'**
+  String planning_budgetAlsoSpent(String amounts);
+
+  /// Budget block row naming what the budget counts; tap to change.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts: {source}'**
+  String planning_budgetCounts(String source);
+
+  /// Budget block button and sheet header to set the budget amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Set budget'**
+  String get planning_budgetSet;
+
+  /// Budget block, Breakdown tab: empty state when there is too little to chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least two amounts to see a breakdown.'**
+  String get planning_budgetBreakdownEmpty;
+
+  /// Budget block: tab that shows a chart of what the budget counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown'**
+  String get planning_budgetTabBreakdown;
+
+  /// Set budget sheet: warns that after switching currency, amounts in other currencies are left out of the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {currency} amounts will count. {left} won\'t.'**
+  String planning_budgetOnlyCurrency(String currency, String left);
+
+  /// Joins two amounts in a list of amounts, used to build 'A and B and C'.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String planning_budgetAmountsJoin(String first, String second);
+
+  /// Set budget sheet: error under the amount field when the amount cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 500'**
+  String get planning_budgetEnterAmount;
+
+  /// Snackbar after a checklist item is removed; item is its text.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {item}'**
+  String planning_checklistRemoved(String item);
+
+  /// Screen reader label of the star on an important checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get planning_checklistImportant;
+
+  /// Screen reader label of the initial showing who a checklist item is assigned to.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to {name}'**
+  String planning_checklistAssignedTo(String name);
+
+  /// Screen reader label of a ticked checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}, done'**
+  String planning_checklistSemDone(String item);
+
+  /// Screen reader label of an unticked checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}, not done'**
+  String planning_checklistSemNotDone(String item);
+
+  /// Screen reader label of a ticked shopping item that has a price.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}, {price}, done'**
+  String planning_checklistSemPriceDone(String item, String price);
+
+  /// Screen reader label of an unticked shopping item that has a price.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}, {price}, not done'**
+  String planning_checklistSemPriceNotDone(String item, String price);
+
+  /// Screen reader action that moves a checklist item up.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get planning_checklistMoveUp;
+
+  /// Screen reader action that moves a checklist item down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get planning_checklistMoveDown;
+
+  /// Tooltip on the drag handle that reorders a checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder'**
+  String get planning_checklistReorder;
+
+  /// Under a checklist item that has a due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String planning_checklistDue(String date);
+
+  /// Name used for the partner when no name is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get planning_checklistYourPartner;
+
+  /// Snackbar when you start a shopping trip without a connection; name is your partner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline, so {name} wasn\'t told.'**
+  String planning_checklistOfflineNotTold(String name);
+
+  /// Button that tells your partner you are at the shop.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m at the shop'**
+  String get planning_checklistAtTheShopButton;
+
+  /// Banner on a shopping list while you are shopping.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re at the shop'**
+  String get planning_checklistYouAtShop;
+
+  /// Banner on a shopping list while your partner is shopping.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s at the shop'**
+  String planning_checklistPartnerAtShop(String name);
+
+  /// Banner on a shopping list: when the shopping trip started.
+  ///
+  /// In en, this message translates to:
+  /// **'since {time}'**
+  String planning_checklistShopSince(String time);
+
+  /// Button that opens the shop view of a shopping list.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shop view'**
+  String get planning_checklistOpenShop;
+
+  /// Title of a shopping list that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get planning_checklistShoppingList;
+
+  /// Label above the estimated total of a shopping list.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total'**
+  String get planning_checklistEstimatedTotal;
+
+  /// Under the estimated total: how many items are not bought yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} still to buy'**
+  String planning_checklistStillToBuy(int count);
+
+  /// Under the estimated total: how many items have no price.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a price'**
+  String planning_checklistWithoutPrice(int count);
+
+  /// Button that shows the items already bought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought before'**
+  String get planning_checklistBoughtBefore;
+
+  /// Screen reader label of the button that puts a bought item back on the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {item} again'**
+  String planning_checklistAddAgainSem(String item);
+
+  /// Button that puts a bought item back on the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Add again'**
+  String get planning_checklistAddAgain;
+
+  /// Button that shows all bought items.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get planning_checklistShowAll;
+
+  /// Hint and screen reader label of the field that adds a checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get planning_checklistAddItem;
+
+  /// Title of a checklist that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get planning_checklistDefaultTitle;
+
+  /// Button that shows the items ticked off; count is how many.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} done'**
+  String planning_checklistDoneCount(int count);
+
+  /// Contacts block: empty state explaining what the block is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the people this plan needs here, like the caterer or the hotel, so either of you can call them in one tap.'**
+  String get planning_contactsEmpty;
+
+  /// Contacts block snackbar after a contact is removed from the plan; has an Undo button.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {name}'**
+  String planning_contactsRemoved(String name);
+
+  /// Contacts block: action in a contact's sheet that removes the contact from this plan (the contact card is not deleted elsewhere).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this plan'**
+  String get planning_contactsRemoveFromPlan;
+
+  /// Contacts block: screen-reader hint on a contact row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens what you can do with this contact'**
+  String get planning_contactsOpenHint;
+
+  /// Contacts block: tooltip of the quick text-message button on a contact row.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a text to {name}'**
+  String planning_contactsText(String name);
+
+  /// Link block: title of the web address dialog when the block has no link yet, and the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get planning_linkAdd;
+
+  /// Link block: screen-reader label of the YouTube video preview that plays the video when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get planning_linkPlayVideo;
+
+  /// Link block: button under a YouTube video that opens it in the YouTube app or browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in YouTube'**
+  String get planning_linkOpenYoutube;
+
+  /// Snackbar when you and your partner both hearted the same name; name is the name.
+  ///
+  /// In en, this message translates to:
+  /// **'You both love {name}'**
+  String planning_pickListBothLoveName(String name);
+
+  /// Snackbar when you and your partner both liked the same idea.
+  ///
+  /// In en, this message translates to:
+  /// **'You both liked this'**
+  String get planning_pickListBothLiked;
+
+  /// Snackbar when you add a name or idea that is already on the list.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s already on the list.'**
+  String get planning_pickListAlreadyOnList;
+
+  /// Snackbar after a library date idea is added to the couple ideas list.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {title} to your ideas'**
+  String planning_pickListAddedToIdeas(String title);
+
+  /// Snackbar after a name or idea is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {item}'**
+  String planning_pickListRemoved(String item);
+
+  /// Line in the idea sheet saying who added the idea; name is the member name.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by {name}'**
+  String planning_pickListAddedBy(String name);
+
+  /// Line in the idea sheet when you added the idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get planning_pickListAddedByYou;
+
+  /// Snackbar when your partner changed the same name or idea at the same time.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner just changed this. Showing theirs.'**
+  String get planning_pickListPartnerChanged;
+
+  /// Tooltip on a heart you have given a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Loved, only you can see this'**
+  String get planning_pickListLovedPrivate;
+
+  /// Tooltip on a like you have given an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Liked, only you can see this'**
+  String get planning_pickListLikedPrivate;
+
+  /// Tooltip on the heart button of a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Love {name}'**
+  String planning_pickListLoveName(String name);
+
+  /// Tooltip on the like button of an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Like {idea}'**
+  String planning_pickListLikeIdea(String idea);
+
+  /// Small badge on a new match.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get planning_pickListNew;
+
+  /// Title of a names list that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Names we like'**
+  String get planning_pickListDefaultTitleNames;
+
+  /// Title of an ideas list that has no title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas'**
+  String get planning_pickListDefaultTitleIdeas;
+
+  /// Screen reader label of the skeleton shown while a names or ideas list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the list'**
+  String get planning_pickListLoadingList;
+
+  /// Label of the field that adds a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name'**
+  String get planning_pickListAddNameLabel;
+
+  /// Label of the field that adds an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an idea'**
+  String get planning_pickListAddIdeaLabel;
+
+  /// Tooltip of the button that adds a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Add name'**
+  String get planning_pickListAddNameTooltip;
+
+  /// Tooltip of the button that adds an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Add idea'**
+  String get planning_pickListAddIdeaTooltip;
+
+  /// Info note on a names template.
+  ///
+  /// In en, this message translates to:
+  /// **'Hearts are added in each plan, not the template.'**
+  String get planning_pickListTemplateNoteNames;
+
+  /// Info note on an ideas template.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes are added in each plan, not the template.'**
+  String get planning_pickListTemplateNoteIdeas;
+
+  /// Info note on a names list about hearts being private.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hearts are private. A name shows here as loved only when you both heart it.'**
+  String get planning_pickListPrivacyNames;
+
+  /// Info note on an ideas list about likes being private.
+  ///
+  /// In en, this message translates to:
+  /// **'Your likes are private. An idea shows as liked only when you both like it.'**
+  String get planning_pickListPrivacyIdeas;
+
+  /// Filter chip on a names list.
+  ///
+  /// In en, this message translates to:
+  /// **'Only my hearts'**
+  String get planning_pickListOnlyMyHearts;
+
+  /// Filter chip on an ideas list.
+  ///
+  /// In en, this message translates to:
+  /// **'Only my likes'**
+  String get planning_pickListOnlyMyLikes;
+
+  /// Hint of the search field of a names list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search names'**
+  String get planning_pickListSearchNames;
+
+  /// Hint of the search field of an ideas list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search ideas'**
+  String get planning_pickListSearchIdeas;
+
+  /// Number of names found by a search.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} name} other{{count} names}}'**
+  String planning_pickListSearchCountNames(int count);
+
+  /// Number of ideas found by a search.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} idea} other{{count} ideas}}'**
+  String planning_pickListSearchCountIdeas(int count);
+
+  /// Error under the name or idea field when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something'**
+  String get planning_pickListWriteSomething;
+
+  /// Title of the sheet that edits a name, and the label of its name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get planning_pickListSheetNameTitle;
+
+  /// Label of the idea field in the idea sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea'**
+  String get planning_pickListSheetIdea;
+
+  /// Label of the note field in the name and idea sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get planning_pickListSheetNote;
+
+  /// Hint of the note field when editing a name.
+  ///
+  /// In en, this message translates to:
+  /// **'What it means, who it honours…'**
+  String get planning_pickListSheetNoteHintNames;
+
+  /// Hint of the note field when editing an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to remember'**
+  String get planning_pickListSheetNoteHintIdeas;
+
+  /// Label of the optional link field in the idea sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Link (optional)'**
+  String get planning_pickListSheetLink;
+
+  /// Example hint of the link field in the idea sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'instagram.com/p/…'**
+  String get planning_pickListSheetLinkHint;
+
+  /// Row that deletes a name or idea in its sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get planning_pickListSheetDelete;
+
+  /// Button in the idea sheet that turns the idea into a date plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan this date'**
+  String get planning_pickListSheetPlanDate;
+
+  /// Screen reader hint on the privacy note that opens the manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens how hearts work'**
+  String get planning_pickListNoteOpensHearts;
+
+  /// Plan text block: placeholder shown in an empty text block.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something…'**
+  String get planning_noteWritePlaceholder;
+
+  /// Plan text block warning snackbar when the text is over the save limit.
+  ///
+  /// In en, this message translates to:
+  /// **'That text is too long to save. Split it into two blocks.'**
+  String get planning_noteTooLong;
+
+  /// Plan text block snackbar when pasted formatting that the editor cannot keep was dropped on save.
+  ///
+  /// In en, this message translates to:
+  /// **'Some formatting is not supported here and was removed.'**
+  String get planning_noteFormattingRemoved;
+
+  /// Plan text block snackbar after the person's own version is copied to the clipboard when resolving a save conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Your text is copied.'**
+  String get planning_noteCopied;
+
+  /// Trip cover hero: screen reader label of the blank cover before any photo is added.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover photo yet. Use the camera to add one.'**
+  String get planning_tripCoverNone;
+
+  /// Trip cover hero: screen reader label of the cover when it has one photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover photo. Double tap to open.'**
+  String get planning_tripCoverOne;
+
+  /// Trip cover hero: screen reader label of the cover when it has several photos; {index} is the shown photo's number.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover photo {index} of {total}. Swipe for more. Double tap to open.'**
+  String planning_tripCoverMany(int index, int total);
+
+  /// Trip cover hero: button over the cover that opens the trip destination in maps.
+  ///
+  /// In en, this message translates to:
+  /// **'See on map'**
+  String get planning_tripCoverSeeOnMap;
+
+  /// Trip cover hero: tooltip of the camera button over the cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit cover'**
+  String get planning_tripCoverEdit;
+
+  /// Trip cover hero: camera menu item that adds photos from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get planning_tripCoverAddPhotos;
+
+  /// Trip cover hero: camera menu item that adds a photo from a web link.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from a link'**
+  String get planning_tripCoverAddFromLink;
+
+  /// Trip cover hero: camera menu item that removes the shown cover photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this photo'**
+  String get planning_tripCoverRemove;
+
+  /// Wishlist block: title of the confirm dialog for marking a gift as given.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as given?'**
+  String get planning_wishlistGiveTitle;
+
+  /// Wishlist block: message of the Mark as given dialog; {partner} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} will see it as received.'**
+  String planning_wishlistGiveMessage(String partner);
+
+  /// Wishlist block: confirm button and menu item for marking a gift as given.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as given'**
+  String get planning_wishlistGiveConfirm;
+
+  /// Wishlist block: title of the confirm dialog for removing a wish.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this wish?'**
+  String get planning_wishlistRemoveWishTitle;
+
+  /// Wishlist block: message of the remove wish dialog; {wish} is the wish's name.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{wish}\" will be removed from the list.'**
+  String planning_wishlistRemoveWishMessage(String wish);
+
+  /// Wishlist block: confirm button and menu item that removes a wish or idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get planning_wishlistRemove;
+
+  /// Wishlist block: title of the confirm dialog for removing a private gift idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this idea?'**
+  String get planning_wishlistRemoveIdeaTitle;
+
+  /// Wishlist block: message of the remove idea dialog; {idea} is the idea's name.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{idea}\" will be removed from your ideas.'**
+  String planning_wishlistRemoveIdeaMessage(String idea);
+
+  /// Wishlist block: stands in for the partner's first name when it is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner'**
+  String get planning_wishlistYourPartner;
+
+  /// Wishlist block: heading when the block has no title of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get planning_wishlistTitle;
+
+  /// Wishlist block: shown on a template's wishlist block.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishes are added in each plan, not the template.'**
+  String get planning_wishlistTemplateNote;
+
+  /// Wishlist block: tooltip of the menu on a wish.
+  ///
+  /// In en, this message translates to:
+  /// **'Wish options'**
+  String get planning_wishlistOptions;
+
+  /// Wishlist block: menu item that edits a wish or idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get planning_wishlistEdit;
+
+  /// Wishlist block: menu item that undoes Got it on a wish.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get planning_wishlistNotYet;
+
+  /// Wishlist block: private notice when the wisher got the wish themselves; {who} is the wisher's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} got \'{wish}\' — no need to get it.'**
+  String planning_wishlistNoticeGot(String who, String wish);
+
+  /// Wishlist block: private notice when the wisher removed a wish the viewer was getting; {who} is the wisher's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} removed \'{wish}\' — it\'s in your Ideas for {who}.'**
+  String planning_wishlistNoticeRemoved(String who, String wish);
+
+  /// Wishlist block: section title for wishes not yet assigned to either of them.
+  ///
+  /// In en, this message translates to:
+  /// **'Ours — to sort'**
+  String get planning_wishlistSectionOurs;
+
+  /// Wishlist block: status shown on a wish that has been got.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get planning_wishlistGotIt;
+
+  /// Wishlist block: status shown on a wish that was given as a gift.
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get planning_wishlistGiven;
+
+  /// Wishlist block: button on a shared wish saying they got it.
+  ///
+  /// In en, this message translates to:
+  /// **'We got it'**
+  String get planning_wishlistWeGotIt;
+
+  /// Wishlist block: button that moves a shared wish to the viewer's wishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to my wishes'**
+  String get planning_wishlistMoveToMine;
+
+  /// Wishlist block: button that moves a shared wish to the partner's wishes; {partner} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {partner}\'s wishes'**
+  String planning_wishlistMoveToPartner(String partner);
+
+  /// Wishlist block: section title for the viewer's own wishes.
+  ///
+  /// In en, this message translates to:
+  /// **'My wishes'**
+  String get planning_wishlistSectionMine;
+
+  /// Wishlist block: status shown on the viewer's wish that the partner gave.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get planning_wishlistReceived;
+
+  /// Wishlist block: button on the viewer's own wish saying they bought it themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'I got it'**
+  String get planning_wishlistIGotIt;
+
+  /// Wishlist block: button that opens the wish editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a wish'**
+  String get planning_wishlistAddWish;
+
+  /// Wishlist block: section title for the partner's wishes; {partner} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner}\'s wishes'**
+  String planning_wishlistSectionPartner(String partner);
+
+  /// Wishlist block: status on the partner's wish that they got themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} got this'**
+  String planning_wishlistPartnerGotThis(String partner);
+
+  /// Wishlist block: status on the partner's wish the viewer gave.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave this'**
+  String get planning_wishlistYouGave;
+
+  /// Wishlist block: status on the partner's wish that someone else gave.
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get planning_wishlistGivenByPartner;
+
+  /// Wishlist block: status on the partner's wish the viewer will get.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re getting this'**
+  String get planning_wishlistYoureGetting;
+
+  /// Wishlist block: button on the partner's wish to say the viewer will get it.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll get this'**
+  String get planning_wishlistIllGet;
+
+  /// Wishlist block: tooltip of the menu on a wish the viewer is getting.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift options'**
+  String get planning_wishlistGiftOptions;
+
+  /// Wishlist block: menu item that undoes I'll get this.
+  ///
+  /// In en, this message translates to:
+  /// **'Not getting it after all'**
+  String get planning_wishlistNotGetting;
+
+  /// Wishlist block: title of the private ideas box; {partner} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas for {partner}'**
+  String planning_wishlistIdeasTitle(String partner);
+
+  /// Wishlist block: text of the private ideas box.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this.'**
+  String get planning_wishlistIdeasPrivate;
+
+  /// Wishlist block: tooltip of the menu on a private idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea options'**
+  String get planning_wishlistIdeaOptions;
+
+  /// Wishlist block: button that adds a private gift idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an idea'**
+  String get planning_wishlistAddIdea;
+
+  /// Wishlist block: total the viewer has spent on gifts; {partner} is the partner's first name, {amount} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your gifts for {partner}: {amount}'**
+  String planning_wishlistGiftsTotal(String partner, String amount);
+
+  /// Wishlist block: tooltip of the button that dismisses a notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get planning_wishlistDismiss;
+
+  /// Wishlist block: screen reader label of the star on a most wanted wish.
+  ///
+  /// In en, this message translates to:
+  /// **'Most wanted'**
+  String get planning_wishlistMostWanted;
+
+  /// Wish editor sheet: title when adding a wish.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a wish'**
+  String get planning_wishEditorAddWish;
+
+  /// Wish editor sheet: title when editing a wish.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit wish'**
+  String get planning_wishEditorEditWish;
+
+  /// Wish editor sheet: snackbar when the wish was changed elsewhere while editing.
+  ///
+  /// In en, this message translates to:
+  /// **'This wish just changed. Showing the latest.'**
+  String get planning_wishEditorChanged;
+
+  /// Wish editor sheet: title when adding a private idea; {partner} is the partner's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an idea for {partner}'**
+  String planning_wishEditorAddIdea(String partner);
+
+  /// Wish editor sheet: title when editing a private idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit idea'**
+  String get planning_wishEditorEditIdea;
+
+  /// Wish editor sheet: error under the name field when empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the wish'**
+  String get planning_wishEditorNameError;
+
+  /// Wish editor sheet: error under the price field when it cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price like 12.50'**
+  String get planning_wishEditorPriceError;
+
+  /// Wish editor sheet: header button that saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get planning_wishEditorSave;
+
+  /// Wish editor sheet: label of the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get planning_wishEditorName;
+
+  /// Wish editor sheet: example in the empty name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Headphones, a weekend away…'**
+  String get planning_wishEditorNameHint;
+
+  /// Wish editor sheet: label of the link field.
+  ///
+  /// In en, this message translates to:
+  /// **'Link (optional)'**
+  String get planning_wishEditorLink;
+
+  /// Wish editor sheet: example in the empty link field.
+  ///
+  /// In en, this message translates to:
+  /// **'shop.example/item'**
+  String get planning_wishEditorLinkHint;
+
+  /// Wish editor sheet: label of the price field.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (optional)'**
+  String get planning_wishEditorPrice;
+
+  /// Wish editor sheet: label of the notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Size, colour or notes'**
+  String get planning_wishEditorNotes;
+
+  /// Wish editor sheet: example in the empty notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium, in blue'**
+  String get planning_wishEditorNotesHint;
+
+  /// Wish editor sheet: switch that marks the wish as most wanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Most wanted'**
+  String get planning_wishEditorMostWanted;
+
+  /// Photo block: warning when a picked video cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'That video couldn\'t be read. Try a different one.'**
+  String get planning_photoVideoUnreadable;
+
+  /// Photo block: warning when a video is too large.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is too big. Try a shorter one.'**
+  String get planning_photoVideoTooBig;
+
+  /// Photo block: warning when a video is longer than 3 minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos can be up to 3 minutes. Trim it a little shorter.'**
+  String get planning_photoVideoTooLong;
+
+  /// Photo block: warning when a video's type is not supported.
+  ///
+  /// In en, this message translates to:
+  /// **'That video type can\'t be used. Try another.'**
+  String get planning_photoVideoTypeUnsupported;
+
+  /// Photo block: warning for any other video problem.
+  ///
+  /// In en, this message translates to:
+  /// **'That video couldn\'t be used. Try another.'**
+  String get planning_photoVideoUnusable;
+
+  /// Photo block: warning when one picked photo could not be used.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo couldn\'t be used. Try JPEG or PNG.'**
+  String get planning_photoRejectedOne;
+
+  /// Photo block: warning when several picked photos could not be used; {count} is how many.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} photos couldn\'t be used. Try JPEG or PNG.'**
+  String planning_photoRejectedMany(int count);
+
+  /// Photo block: title of the dialog that asks for a web address, and the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from a link'**
+  String get planning_photoLinkTitle;
+
+  /// Photo block: label of the web address field.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get planning_photoLinkLabel;
+
+  /// Photo block: hint of the web address field.
+  ///
+  /// In en, this message translates to:
+  /// **'A Pinterest pin, a page or an image'**
+  String get planning_photoLinkHint;
+
+  /// Photo block: title of the confirm dialog for removing a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this video?'**
+  String get planning_photoRemoveVideoTitle;
+
+  /// Photo block: title of the confirm dialog for removing a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this photo?'**
+  String get planning_photoRemovePhotoTitle;
+
+  /// Photo block: message of the remove photo or video dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed for both of you.'**
+  String get planning_photoRemoveMessage;
+
+  /// Photo block: confirm button of the remove photo or video dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get planning_photoRemoveConfirm;
+
+  /// Photo block: heading when the block has no title of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get planning_photoBlockTitle;
+
+  /// Photo block: screen reader label of a stack of several photos or videos; {media} says what it holds, like 3 photos.
+  ///
+  /// In en, this message translates to:
+  /// **'{media}. Swipe to browse. Double tap to open.'**
+  String planning_photoSemMany(String media);
+
+  /// Photo block: screen reader label of a stack with one photo or video; {media} says what it holds, like 1 photo.
+  ///
+  /// In en, this message translates to:
+  /// **'{media}. Double tap to open.'**
+  String planning_photoSemOne(String media);
+
+  /// Photo block: progress while several photos upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding {n} of {total}'**
+  String planning_photoAddingProgress(int n, int total);
+
+  /// Photo block: progress while a video uploads.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding the video…'**
+  String get planning_photoAddingVideo;
+
+  /// Photo block: progress while a picture is fetched from a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the picture…'**
+  String get planning_photoGettingPicture;
+
+  /// Photo block: button that adds photos from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get planning_photoAddPhotos;
+
+  /// Photo block: button that adds a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a video'**
+  String get planning_photoAddVideo;
+
+  /// Photo block: title of the full-screen viewer; {current} is the shown photo's number.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String planning_photoViewerCount(int current, int total);
+
+  /// Photo block: tooltip of the delete button in the viewer on a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove video'**
+  String get planning_photoRemoveVideoTip;
+
+  /// Photo block: tooltip of the delete button in the viewer on a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get planning_photoRemovePhotoTip;
+
+  /// Photo block: how many photos a stack holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo} other{{count} photos}}'**
+  String planning_photoCountPhotos(int count);
+
+  /// Photo block: how many videos a stack holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} video} other{{count} videos}}'**
+  String planning_photoCountVideos(int count);
+
+  /// Photo block: a stack with both; {photos} is like 2 photos, {videos} like 1 video.
+  ///
+  /// In en, this message translates to:
+  /// **'{photos} and {videos}'**
+  String planning_photoCountBoth(String photos, String videos);
+
+  /// Photo block: error when a photo block is full.
+  ///
+  /// In en, this message translates to:
+  /// **'This holds up to 10 photos. Remove one to add another.'**
+  String get planning_photoLinkLimit;
+
+  /// Photo block: error when too many links were sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many links at once. Try again in a minute.'**
+  String get planning_photoLinkRateLimited;
+
+  /// Photo block: error when a linked picture is too large.
+  ///
+  /// In en, this message translates to:
+  /// **'That picture is too big. Try a smaller one.'**
+  String get planning_photoLinkTooBig;
+
+  /// Photo block: error when the photo block no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo block was removed.'**
+  String get planning_photoLinkBlockRemoved;
+
+  /// Photo block: message when a linked picture is still being fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Still getting it. It\'ll appear here if it works.'**
+  String get planning_photoLinkStillWorking;
+
+  /// Photo block: error when a link holds no usable picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find a picture at that link. Try the image\'s own address.'**
+  String get planning_photoLinkNoImage;
+
+  /// Photo block: generic error when a photo from a link could not be added.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add that photo right now. Try again in a moment.'**
+  String get planning_photoLinkFailed;
+
+  /// Date ideas library: name of the section "Outdoors & nature" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoors & nature'**
+  String get planning_dateIdeaSection_outdoors;
+
+  /// Date ideas library: name of the section "Active & sporty" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Active & sporty'**
+  String get planning_dateIdeaSection_active;
+
+  /// Date ideas library: name of the section "Games & play" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Games & play'**
+  String get planning_dateIdeaSection_games;
+
+  /// Date ideas library: name of the section "Cosy at home" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosy at home'**
+  String get planning_dateIdeaSection_home;
+
+  /// Date ideas library: name of the section "Creative" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative'**
+  String get planning_dateIdeaSection_creative;
+
+  /// Date ideas library: name of the section "Food & drink" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & drink'**
+  String get planning_dateIdeaSection_food;
+
+  /// Date ideas library: name of the section "Culture & learning" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Culture & learning'**
+  String get planning_dateIdeaSection_culture;
+
+  /// Date ideas library: name of the section "Relax & pamper" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Relax & pamper'**
+  String get planning_dateIdeaSection_relax;
+
+  /// Date ideas library: name of the section "Adventures & outings" (a group of ideas), shown as a tab or filter and under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventures & outings'**
+  String get planning_dateIdeaSection_adventure;
+
+  /// Date ideas library: filter chip "Free" that narrows the ideas, also shown as a label under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planning_dateIdeaFilter_free;
+
+  /// Date ideas library: filter chip "At home" that narrows the ideas, also shown as a label under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'At home'**
+  String get planning_dateIdeaFilter_atHome;
+
+  /// Date ideas library: filter chip "Daytime" that narrows the ideas, also shown as a label under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytime'**
+  String get planning_dateIdeaFilter_daytime;
+
+  /// Date ideas library: filter chip "Evening" that narrows the ideas, also shown as a label under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get planning_dateIdeaFilter_evening;
+
+  /// Date ideas library: filter chip "Rainy day" that narrows the ideas, also shown as a label under an idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainy day'**
+  String get planning_dateIdeaFilter_rainyDay;
+
+  /// Planning Recent screen: screen reader label of the placeholder shown while more plans load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more'**
+  String get planning_recentLoadingMore;
+
+  /// Shopping trip screen: small badge on an item the partner added during this trip.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get planning_shopNew;
+
+  /// Shopping trip screen: screen reader label of the placeholder shown while the list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading list'**
+  String get planning_shopLoadingList;
+
+  /// Shopping trip screen: title when the list has no name of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get planning_shopTitleFallback;
+
+  /// Shopping trip screen: shown when every item on the list is ticked off.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything\'s ticked off.'**
+  String get planning_shopAllTicked;
+
+  /// Shopping trip screen: label of the field that adds an item to the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get planning_shopAddItem;
+
+  /// Shopping trip screen: example item shown as a hint in the add item field.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get planning_shopAddItemHint;
+
+  /// Shopping trip screen: the estimated cost of what is left on the list; {amount} is a formatted money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total {amount}'**
+  String planning_shopEstimatedTotal(String amount);
+
+  /// Shopping trip screen: button that ends the shopping trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Done shopping'**
+  String get planning_shopDone;
+
+  /// Shopping trip screen: snackbar when the trip's spending could not be logged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was logged. Try again.'**
+  String get planning_shopNothingLogged;
+
+  /// Shopping trip screen: snackbar after the trip's spending is logged; {amount} is a formatted money amount, {plan} is the plan's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {amount} in {plan}'**
+  String planning_shopLogged(String amount, String plan);
+
+  /// Shopping trip screen: stands in for the plan's title in the logged snackbar when the plan has none.
+  ///
+  /// In en, this message translates to:
+  /// **'this plan'**
+  String get planning_shopThisPlan;
+
+  /// Shopping trip screen: snackbar when the trip cannot end because there is no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. The trip stays open until you\'re back.'**
+  String get planning_shopOffline;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

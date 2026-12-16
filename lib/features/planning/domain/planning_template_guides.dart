@@ -3,8 +3,15 @@
 // it's for, how to use it, its blocks, tips, FAQs) instead of a stack of
 // notes. The blocks part comes from the plan's own blocks
 // (planningFeatureNotes), so it stays true as the plan changes.
+// The words come from AppLocalizations (planning_guide* keys): each field
+// holds a function of the localisations, so the guide follows the language.
 // Wording: the plain-language rules in
 // docs/superpowers/specs/2026-12-10-planning-template-guides-design.md.
+
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+/// A guide's words, in the language of [l].
+typedef PlanningGuideText = String Function(AppLocalizations l);
 
 /// A Planning switch a line of a guide depends on: the line is left out
 /// while it's off, so no guide describes what isn't there.
@@ -40,11 +47,18 @@ enum PlanningGuideFlag {
 
 /// One line of a guide, and the switches it needs, all on (empty: always
 /// shown).
-typedef PlanningGuideLine = ({String text, Set<PlanningGuideFlag> needs});
+typedef PlanningGuideLine = ({
+  PlanningGuideText text,
+  Set<PlanningGuideFlag> needs,
+});
 
 /// One question and its answer, and the switches it needs, all on.
 typedef PlanningGuideFaq =
-    ({String question, String answer, Set<PlanningGuideFlag> needs});
+    ({
+      PlanningGuideText question,
+      PlanningGuideText answer,
+      Set<PlanningGuideFlag> needs,
+    });
 
 /// What a template's guide says beyond its blocks.
 class PlanningTemplateGuide {
@@ -52,7 +66,7 @@ class PlanningTemplateGuide {
     required this.key,
     required this.title,
     required this.heading,
-    required this.thing,
+    required this.blocksTitle,
     required this.note,
     required this.about,
     required this.steps,
@@ -64,21 +78,21 @@ class PlanningTemplateGuide {
   final String key;
 
   /// The guide's title ("Trips").
-  final String title;
+  final PlanningGuideText title;
 
   /// The note's heading on the plan, naming the category (owner
   /// 2026-12-10): "How planning a trip works", never "How this plan works".
-  final String heading;
+  final PlanningGuideText heading;
 
-  /// What a plan here is called in a sentence, after "your" ("trip plan",
-  /// "wishlist"): the guide says "The blocks in your trip plan".
-  final String thing;
+  /// The title of the blocks part, naming what a plan here is called
+  /// ("The blocks in your trip plan", "The blocks in your wishlist").
+  final PlanningGuideText blocksTitle;
 
   /// The one line on the plan, above Read more.
-  final String note;
+  final PlanningGuideText note;
 
   /// What it's for: one or two sentences.
-  final String about;
+  final PlanningGuideText about;
 
   /// How to use it well, in order.
   final List<PlanningGuideLine> steps;
@@ -91,11 +105,10 @@ class PlanningTemplateGuide {
 /// for whom "Use template" wears the Plus mark (planning_new_plan_sheet).
 /// Notes always start from their template, free; a couple's own category
 /// has no template.
-const PlanningGuideFaq planningTemplatePlusFaq = (
-  question: 'Why did my new plan start blank?',
+final PlanningGuideFaq planningTemplatePlusFaq = (
+  question: (l) => l.planning_guidePlusFaqQ,
   answer:
-      'Starting a plan from this template is part of Plus, so without Plus a '
-      'new plan starts blank, and you can tap Use template to see Plus.',
+      (l) => l.planning_guidePlusFaqA,
   needs: {PlanningGuideFlag.templateNeedsPlus},
 );
 
@@ -109,156 +122,156 @@ PlanningTemplateGuide planningTemplateGuide(String? templateKey) =>
     planningTemplateGuides[ownPlansGuideKey]!;
 
 /// Every guide, by key.
-const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
+final Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ownPlansGuideKey: PlanningTemplateGuide(
     key: ownPlansGuideKey,
-    title: 'Your own plans',
-    heading: 'How your own plans work',
-    thing: 'plan',
+    title: (l) => l.planning_guideOwnPlans_title,
+    heading: (l) => l.planning_guideOwnPlans_heading,
+    blocksTitle: (l) => l.planning_guideOwnPlans_blocksTitle,
     note:
-        'Add the blocks you need with Insert, in the bar at the bottom of your plan.',
+        (l) => l.planning_guideOwnPlans_note,
     about:
-        'A plan in a category you made starts blank, and you choose the blocks it needs.',
+        (l) => l.planning_guideOwnPlans_about,
     steps: [
       (
-        text: 'Tap + on the category page and give your plan a title.',
+        text: (l) => l.planning_guideOwnPlans_step1,
         needs: {},
       ),
       (
-        text: 'Once you are in your plan, tap Insert in the bar at the bottom.',
+        text: (l) => l.planning_guideOwnPlans_step2,
         needs: {},
       ),
       (
         text:
-            'Tap a block, such as Checklist, Date, Place or Budget, and it goes where your cursor is.',
+            (l) => l.planning_guideOwnPlans_step3,
         needs: {},
       ),
-      (text: 'You can add more blocks as your plan grows.', needs: {}),
+      (text: (l) => l.planning_guideOwnPlans_step4, needs: {}),
       (
         text:
-            'Come back any time, and your partner can add and change things too.',
+            (l) => l.planning_guideOwnPlans_step5,
         needs: {},
       ),
     ],
     tips: [
       (
-        text: 'Start with the one or two blocks you need, and add more later.',
+        text: (l) => l.planning_guideOwnPlans_tip1,
         needs: {},
       ),
       (
         text:
-            'A countdown counts to one date, so if your plan has more than one date, tap the countdown to pick which one it uses.',
+            (l) => l.planning_guideOwnPlans_tip2,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'Can I make every new plan start with the same blocks?',
+        question: (l) => l.planning_guideOwnPlans_faq1Q,
         answer:
-            "Yes, tap Edit template in the category's menu, and new plans can then start from it.",
+            (l) => l.planning_guideOwnPlans_faq1A,
         needs: {},
       ),
       (
-        question: 'Where does a new block go?',
+        question: (l) => l.planning_guideOwnPlans_faq2Q,
         answer:
-            'It goes where your cursor is, and if there is no cursor, it goes after the block you last tapped, or at the end.',
+            (l) => l.planning_guideOwnPlans_faq2A,
         needs: {},
       ),
       (
-        question: 'Will a date show on my calendar?',
+        question: (l) => l.planning_guideOwnPlans_faq3Q,
         answer:
-            'Yes, a date you set in a Date block shows in the Calendar tab.',
+            (l) => l.planning_guideOwnPlans_faq3A,
         needs: {},
       ),
       (
-        question: 'Can I move or delete a block?',
+        question: (l) => l.planning_guideOwnPlans_faq4Q,
         answer:
-            "Yes, open the block's menu and tap Move up, Move down or Delete.",
+            (l) => l.planning_guideOwnPlans_faq4A,
         needs: {},
       ),
     ],
   ),
   'date_nights': PlanningTemplateGuide(
     key: 'date_nights',
-    title: 'Date nights',
-    heading: 'How planning a date night works',
-    thing: 'date night plan',
-    note: 'Plan a night out, count down to it, and keep your memories of it.',
+    title: (l) => l.planning_guideDateNights_title,
+    heading: (l) => l.planning_guideDateNights_heading,
+    blocksTitle: (l) => l.planning_guideDateNights_blocksTitle,
+    note: (l) => l.planning_guideDateNights_note,
     about:
-        'Date nights helps you plan a night out, and afterwards it keeps what you loved and your photos.',
+        (l) => l.planning_guideDateNights_about,
     steps: [
       (
         text:
-            'When you create a date night plan, you are asked "When\'s the date?", and if you are not sure yet, you can tap Skip.',
+            (l) => l.planning_guideDateNights_step1,
         needs: {},
       ),
-      (text: 'Fill in Where, and then write your plan in The plan.', needs: {}),
+      (text: (l) => l.planning_guideDateNights_step2, needs: {}),
       (
-        text: 'If you have a link for the idea, add it in Idea link.',
-        needs: {},
-      ),
-      (
-        text:
-            'Add what you expect to spend in Expenses, which starts with Food, Drinks and Transport.',
+        text: (l) => l.planning_guideDateNights_step3,
         needs: {},
       ),
       (
         text:
-            'After the night, write what you loved and add your photos or videos to Memories.',
+            (l) => l.planning_guideDateNights_step4,
+        needs: {},
+      ),
+      (
+        text:
+            (l) => l.planning_guideDateNights_step5,
         needs: {},
       ),
     ],
     tips: [
       (
         text:
-            'If you are not sure what to do, tap Browse ideas or Surprise us on the Date nights page.',
+            (l) => l.planning_guideDateNights_tip1,
         needs: {PlanningGuideFlag.r7},
       ),
       (
         text:
-            'Add the date as soon as you know it, because the countdown starts then.',
+            (l) => l.planning_guideDateNights_tip2,
         needs: {},
       ),
       (
         text:
-            'Write what you loved soon after the night, since small things are easy to forget.',
+            (l) => l.planning_guideDateNights_tip3,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'Can I plan a date night before I know the date?',
+        question: (l) => l.planning_guideDateNights_faq1Q,
         answer:
-            'Yes, tap Skip when your date night plan asks for the date, and you can add the date later.',
+            (l) => l.planning_guideDateNights_faq1A,
         needs: {},
       ),
       (
-        question: 'Will the date show on my calendar?',
-        answer: 'Yes, the date in When shows in the Calendar tab.',
+        question: (l) => l.planning_guideDateNights_faq2Q,
+        answer: (l) => l.planning_guideDateNights_faq2A,
         needs: {},
       ),
       (
-        question: 'Does my date night show on the map?',
+        question: (l) => l.planning_guideDateNights_faq3Q,
         answer:
-            'Yes, once Where has a place, it shows as a pin on the Map tab, and when you tap the pin, it opens your date night plan.',
+            (l) => l.planning_guideDateNights_faq3A,
         needs: {},
       ),
       (
-        question: 'Can my partner see the ideas I like?',
+        question: (l) => l.planning_guideDateNights_faq4Q,
         answer:
-            'No, your likes are private, and an idea only shows as liked when your partner likes it too.',
+            (l) => l.planning_guideDateNights_faq4A,
         needs: {PlanningGuideFlag.r6, PlanningGuideFlag.r7},
       ),
       (
-        question: 'What does Surprise us do?',
+        question: (l) => l.planning_guideDateNights_faq5Q,
         answer:
-            'It picks a date idea at random and skips any idea you planned in the last 30 days, and you can tap Another to pick again.',
+            (l) => l.planning_guideDateNights_faq5A,
         needs: {PlanningGuideFlag.r7},
       ),
       (
-        question: 'Can I add a video to Memories?',
+        question: (l) => l.planning_guideDateNights_faq6Q,
         answer:
-            'Yes, tap Add a video, and a video can be up to 3 minutes long.',
+            (l) => l.planning_guideDateNights_faq6A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -266,67 +279,67 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'diet': PlanningTemplateGuide(
     key: 'diet',
-    title: 'Diet',
-    heading: 'How planning your meals works',
-    thing: 'meal plan',
-    note: 'Plan your meals for the week and cook at home more often.',
+    title: (l) => l.planning_guideDiet_title,
+    heading: (l) => l.planning_guideDiet_heading,
+    blocksTitle: (l) => l.planning_guideDiet_blocksTitle,
+    note: (l) => l.planning_guideDiet_note,
     about:
-        'Diet helps you plan your meals for the week, and it also counts how often you cook at home.',
+        (l) => l.planning_guideDiet_about,
     steps: [
       (
         text:
-            'When you create a meal plan, you are asked how many times a week you want to cook at home, and you can pick from 1 to 7.',
+            (l) => l.planning_guideDiet_step1,
         needs: {},
       ),
-      (text: 'Fill in the Meal plan table for each day.', needs: {}),
-      (text: 'Add what you need to buy to Shopping.', needs: {}),
+      (text: (l) => l.planning_guideDiet_step2, needs: {}),
+      (text: (l) => l.planning_guideDiet_step3, needs: {}),
       (
-        text: 'Each time you cook at home, tap Did it today on Cook at home.',
+        text: (l) => l.planning_guideDiet_step4,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        text: 'If you forgot a day, tap Another day and pick it.',
+        text: (l) => l.planning_guideDiet_step5,
         needs: {PlanningGuideFlag.r5},
       ),
     ],
     tips: [
       (
         text:
-            'Pick a number you can keep, and tap Times a week whenever you want to change it.',
+            (l) => l.planning_guideDiet_tip1,
         needs: {PlanningGuideFlag.r5},
       ),
       (
         text:
-            'A new week starts every Monday, and last week does not carry over.',
+            (l) => l.planning_guideDiet_tip2,
         needs: {PlanningGuideFlag.r5},
       ),
     ],
     faqs: [
       (
-        question: 'How many times a week can I choose?',
-        answer: 'You can choose from once a week up to 7 times a week.',
+        question: (l) => l.planning_guideDiet_faq1Q,
+        answer: (l) => l.planning_guideDiet_faq1A,
         needs: {},
       ),
       (
-        question: 'Can my partner mark a day too?',
+        question: (l) => l.planning_guideDiet_faq2Q,
         answer:
-            'Yes, you or your partner can tap Did it today, and each day counts once.',
+            (l) => l.planning_guideDiet_faq2A,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        question: 'I forgot to tap yesterday, can I fix it?',
+        question: (l) => l.planning_guideDiet_faq3Q,
         answer:
-            'Yes, tap Another day, and you can pick any of the last 7 days.',
+            (l) => l.planning_guideDiet_faq3A,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        question: 'When does the week start again?',
-        answer: 'It starts again every Monday.',
+        question: (l) => l.planning_guideDiet_faq4Q,
+        answer: (l) => l.planning_guideDiet_faq4A,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        question: 'Can I see how it has been going?',
-        answer: 'Yes, Progress over time shows each past week as a bar.',
+        question: (l) => l.planning_guideDiet_faq5Q,
+        answer: (l) => l.planning_guideDiet_faq5A,
         needs: {PlanningGuideFlag.r5},
       ),
       planningTemplatePlusFaq,
@@ -334,81 +347,81 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'events': PlanningTemplateGuide(
     key: 'events',
-    title: 'Events',
-    heading: 'How planning an event works',
-    thing: 'event plan',
+    title: (l) => l.planning_guideEvents_title,
+    heading: (l) => l.planning_guideEvents_heading,
+    blocksTitle: (l) => l.planning_guideEvents_blocksTitle,
     note:
-        'Plan a big day, such as a wedding or a birthday, with everything in one place.',
+        (l) => l.planning_guideEvents_note,
     about:
-        'Events is for big days you plan with your partner, and it keeps the date, costs, bookings and guests in one plan.',
+        (l) => l.planning_guideEvents_about,
     steps: [
       (
         text:
-            'When you create an event plan, you pick what you are celebrating, and then you add the day if you know it.',
+            (l) => l.planning_guideEvents_step1,
         needs: {},
       ),
-      (text: 'On the cover, tap the name to rename your event.', needs: {}),
+      (text: (l) => l.planning_guideEvents_step2, needs: {}),
       (
         text:
-            'Add your amounts in Expenses, whose lines start with no amounts.',
+            (l) => l.planning_guideEvents_step3,
         needs: {},
       ),
       (
-        text: 'Work through To book, and tick each thing once it is booked.',
+        text: (l) => l.planning_guideEvents_step4,
         needs: {},
       ),
-      (text: 'Add your guests to the Guests table.', needs: {}),
+      (text: (l) => l.planning_guideEvents_step5, needs: {}),
     ],
     tips: [
       (
         text:
-            'Pick the kind when you start, because the To book list and the costs are made for that kind.',
+            (l) => l.planning_guideEvents_tip1,
         needs: {},
       ),
       (
         text:
-            'Tap a count above the guest list, such as Coming, to see just those guests.',
+            (l) => l.planning_guideEvents_tip2,
         needs: {PlanningGuideFlag.r6},
       ),
       (
         text:
-            'Add your caterer, your venue and your other suppliers to Suppliers, so you or your partner can call or text them from your event plan in one tap.',
+            (l) => l.planning_guideEvents_tip3,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'What kinds of event can I pick?',
+        question: (l) => l.planning_guideEvents_faq1Q,
         answer:
-            'You can pick Wedding, Birthday, Anniversary, Engagement, Baby shower, Graduation, Party or Something else.',
+            (l) => l.planning_guideEvents_faq1A,
         needs: {},
       ),
       (
-        question: 'Can I change the kind later?',
+        question: (l) => l.planning_guideEvents_faq2Q,
         answer:
-            'Yes, tap the kind under the name on the cover, and your lists stay as they are.',
+            (l) => l.planning_guideEvents_faq2A,
         needs: {},
       ),
       (
-        question: 'Does an anniversary have a guest list?',
+        question: (l) => l.planning_guideEvents_faq3Q,
         answer:
-            'No, if you pick Anniversary when you start, your event plan has no Guests table.',
+            (l) => l.planning_guideEvents_faq3A,
         needs: {},
       ),
       (
-        question: 'How many guests can I add?',
-        answer: 'You can add up to 500.',
+        question: (l) => l.planning_guideEvents_faq4Q,
+        answer: (l) => l.planning_guideEvents_faq4A,
         needs: {},
       ),
       (
-        question: 'How do I see only the guests who are coming?',
-        answer: 'Tap Coming above the list, and tap it again to see everyone.',
+        question: (l) => l.planning_guideEvents_faq5Q,
+        answer: (l) => l.planning_guideEvents_faq5A,
         needs: {PlanningGuideFlag.r6},
       ),
       (
-        question: 'Can I skip the questions?',
+        question: (l) => l.planning_guideEvents_faq6Q,
         answer:
-            'Yes, tap Skip, and your event plan then starts from the template as it is.',
+            (l) => l.planning_guideEvents_faq6A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -418,73 +431,73 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   // from the category gallery; both start with a Contacts block.
   'baby': PlanningTemplateGuide(
     key: 'baby',
-    title: 'Baby',
-    heading: 'How planning for your baby works',
-    thing: 'baby plan',
+    title: (l) => l.planning_guideBaby_title,
+    heading: (l) => l.planning_guideBaby_heading,
+    blocksTitle: (l) => l.planning_guideBaby_blocksTitle,
     note:
-        'Get ready for your baby together, with the due date, the hospital bag and the nursery in one place.',
+        (l) => l.planning_guideBaby_note,
     about:
-        'Baby is for the months before your baby arrives, and it keeps the due date, what to pack, who to call and the names you like in one plan.',
+        (l) => l.planning_guideBaby_about,
     steps: [
       (
         text:
-            'When you create a baby plan, add the due date if you know it, and the countdown counts to it.',
+            (l) => l.planning_guideBaby_step1,
         needs: {},
       ),
       (
         text:
-            'Tick off the hospital bag as you pack it, starting with what you need for mum.',
+            (l) => l.planning_guideBaby_step2,
         needs: {},
       ),
       (
         text:
-            'Add your midwife, your hospital and anyone else you may need to call to Midwife & hospital.',
+            (l) => l.planning_guideBaby_step3,
         needs: {},
       ),
       (
-        text: 'Work through the Nursery list as you get each thing ready.',
+        text: (l) => l.planning_guideBaby_step4,
         needs: {},
       ),
       (
         text:
-            'Add names to Names we like, and heart the ones you love.',
+            (l) => l.planning_guideBaby_step5,
         needs: {PlanningGuideFlag.r6},
       ),
     ],
     tips: [
       (
         text:
-            'Pack the hospital bag a few weeks before the due date, so it is ready if your baby comes early.',
+            (l) => l.planning_guideBaby_tip1,
         needs: {},
       ),
       (
         text:
-            'Put the hospital and the midwife in first, so you or your partner can call them in one tap when the day comes.',
+            (l) => l.planning_guideBaby_tip2,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'Can my partner see the names I heart?',
+        question: (l) => l.planning_guideBaby_faq1Q,
         answer:
-            'No, your hearts are private, and a name shows as loved only when you both heart it.',
+            (l) => l.planning_guideBaby_faq1A,
         needs: {PlanningGuideFlag.r6},
       ),
       (
-        question: 'What if the due date changes?',
+        question: (l) => l.planning_guideBaby_faq2Q,
         answer:
-            'Tap the due date and change it, and the countdown changes with it.',
+            (l) => l.planning_guideBaby_faq2A,
         needs: {},
       ),
       (
-        question: 'Can I add things to the hospital bag?',
+        question: (l) => l.planning_guideBaby_faq3Q,
         answer:
-            'Yes, tap Add item at the bottom of the list, and you can delete the things you do not need.',
+            (l) => l.planning_guideBaby_faq3A,
         needs: {},
       ),
       (
-        question: 'Will the due date show on my calendar?',
-        answer: 'Yes, the due date shows in the Calendar tab.',
+        question: (l) => l.planning_guideBaby_faq4Q,
+        answer: (l) => l.planning_guideBaby_faq4A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -492,63 +505,63 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'family': PlanningTemplateGuide(
     key: 'family',
-    title: 'Family',
-    heading: 'How planning for your family works',
-    thing: 'family plan',
+    title: (l) => l.planning_guideFamily_title,
+    heading: (l) => l.planning_guideFamily_heading,
+    blocksTitle: (l) => l.planning_guideFamily_blocksTitle,
     note:
-        "Keep track of the kids' visits, fees and activities, and who to call, in one place.",
+        (l) => l.planning_guideFamily_note,
     about:
-        "Family is for running family life together, such as the kids' appointments, school fees and activities, and the people you call for them.",
+        (l) => l.planning_guideFamily_about,
     steps: [
       (
-        text: 'Tap + and give your family plan a title, such as This term.',
+        text: (l) => l.planning_guideFamily_step1,
         needs: {},
       ),
       (
         text:
-            "Tick off the Kids list as you go, and add each child's own things to it.",
+            (l) => l.planning_guideFamily_step2,
         needs: {},
       ),
       (
         text:
-            'Set the next appointment, such as the doctor or the dentist, and it shows in the Calendar tab.',
+            (l) => l.planning_guideFamily_step3,
         needs: {},
       ),
       (
         text:
-            'Add the school, the doctor, the babysitter and anyone else you call to Who to call.',
+            (l) => l.planning_guideFamily_step4,
         needs: {},
       ),
     ],
     tips: [
       (
         text:
-            'Start a new family plan each term, so each one keeps only what is happening now.',
+            (l) => l.planning_guideFamily_tip1,
         needs: {},
       ),
       (
         text:
-            'Add a contact to a to-do, such as Pay the school fees, so the school is one tap away when you need it.',
+            (l) => l.planning_guideFamily_tip2,
         needs: {PlanningGuideFlag.r1},
       ),
     ],
     faqs: [
       (
-        question: 'Can my partner add to it too?',
+        question: (l) => l.planning_guideFamily_faq1Q,
         answer:
-            'Yes, plans are shared, so your partner can add, change or tick things off.',
+            (l) => l.planning_guideFamily_faq1A,
         needs: {},
       ),
       (
-        question: 'How do I call someone in Who to call?',
+        question: (l) => l.planning_guideFamily_faq2Q,
         answer:
-            'Tap the call button next to their name, or tap their name to text, email or save them to your phone.',
+            (l) => l.planning_guideFamily_faq2A,
         needs: {},
       ),
       (
-        question: 'Can I have more than one appointment?',
+        question: (l) => l.planning_guideFamily_faq3Q,
         answer:
-            'Yes, tap Insert and then Date to add another date, and each one shows in the Calendar tab.',
+            (l) => l.planning_guideFamily_faq3A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -556,45 +569,45 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'everyday': PlanningTemplateGuide(
     key: 'everyday',
-    title: 'Everyday',
-    heading: 'How your everyday plans work',
-    thing: 'everyday plan',
-    note: 'A blank page for small notes and things you want to remember.',
+    title: (l) => l.planning_guideEveryday_title,
+    heading: (l) => l.planning_guideEveryday_heading,
+    blocksTitle: (l) => l.planning_guideEveryday_blocksTitle,
+    note: (l) => l.planning_guideEveryday_note,
     about:
-        'Everyday starts as one blank page, and you can use it for anything that does not fit another category.',
+        (l) => l.planning_guideEveryday_about,
     steps: [
-      (text: 'Tap + and give your everyday plan a title.', needs: {}),
-      (text: 'Write straight into the page.', needs: {}),
-      (text: 'Tap Home to add headings, colours and lists.', needs: {}),
+      (text: (l) => l.planning_guideEveryday_step1, needs: {}),
+      (text: (l) => l.planning_guideEveryday_step2, needs: {}),
+      (text: (l) => l.planning_guideEveryday_step3, needs: {}),
       (
         text:
-            'Tap Insert to add a block, such as a checklist or a date, and it goes where your cursor is.',
+            (l) => l.planning_guideEveryday_step4,
         needs: {},
       ),
     ],
     tips: [
       (
-        text: 'Start with words only, and add blocks when you need them.',
+        text: (l) => l.planning_guideEveryday_tip1,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'Can I add a checklist later?',
+        question: (l) => l.planning_guideEveryday_faq1Q,
         answer:
-            'Yes, tap Insert and then Checklist, and it goes where your cursor is.',
+            (l) => l.planning_guideEveryday_faq1A,
         needs: {},
       ),
       (
-        question: 'Can my partner write in it too?',
+        question: (l) => l.planning_guideEveryday_faq2Q,
         answer:
-            'Yes, plans are shared, so your partner can add, change or delete things in it.',
+            (l) => l.planning_guideEveryday_faq2A,
         needs: {},
       ),
       (
-        question: 'Can I put a plan away without deleting it?',
+        question: (l) => l.planning_guideEveryday_faq3Q,
         answer:
-            "Yes, tap Put away gently in the plan's menu, and it moves to Done & archived, where you can open it and tap Reopen to bring it back.",
+            (l) => l.planning_guideEveryday_faq3A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -602,87 +615,87 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'goals': PlanningTemplateGuide(
     key: 'goals',
-    title: 'Goals',
-    heading: 'How your goals work',
-    thing: 'goal plan',
+    title: (l) => l.planning_guideGoals_title,
+    heading: (l) => l.planning_guideGoals_heading,
+    blocksTitle: (l) => l.planning_guideGoals_blocksTitle,
     note:
-        'Pick something to work toward and track it together with your partner.',
+        (l) => l.planning_guideGoals_note,
     about:
-        'Goals helps you work toward something with your partner, whether it is money, a number, a list of steps or a habit.',
+        (l) => l.planning_guideGoals_about,
     steps: [
       (
         text:
-            'When you create a goal plan, you are asked to pick a kind, which can be Reach an amount, Reach a number, Finish steps or Build a habit.',
+            (l) => l.planning_guideGoals_step1,
         needs: {},
       ),
       (
         text:
-            'Next you pick a target date, and money and number goals also ask for a target, while a habit asks how many times a week.',
+            (l) => l.planning_guideGoals_step2,
         needs: {},
       ),
       (
-        text: 'Each time you put money or a number toward your goal, tap Add.',
+        text: (l) => l.planning_guideGoals_step3,
         needs: {},
       ),
       (
         text:
-            'Tick off the items in Steps, and a Finish steps goal moves along with each tick.',
+            (l) => l.planning_guideGoals_step4,
         needs: {},
       ),
       (
-        text: 'Write why it matters to you under Why this matters to us.',
+        text: (l) => l.planning_guideGoals_step5,
         needs: {},
       ),
     ],
     tips: [
       (
         text:
-            'If you are building a habit, tap Did it today each time you do it.',
+            (l) => l.planning_guideGoals_tip1,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        text: 'Look at Progress over time to see how your goal has moved.',
+        text: (l) => l.planning_guideGoals_tip2,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        text: 'Start small, because a small step each week still counts.',
+        text: (l) => l.planning_guideGoals_tip3,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'What kinds of goal are there?',
+        question: (l) => l.planning_guideGoals_faq1Q,
         answer:
-            'There are four kinds, which are Reach an amount, Reach a number, Finish steps and Build a habit.',
+            (l) => l.planning_guideGoals_faq1A,
         needs: {},
       ),
       (
-        question: 'Can I change the kind later?',
+        question: (l) => l.planning_guideGoals_faq2Q,
         answer:
-            "Yes, tap Change kind in the goal's menu, but once you have added something, a money goal cannot swap with a number or a habit.",
+            (l) => l.planning_guideGoals_faq2A,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        question: 'Does it show who added what?',
+        question: (l) => l.planning_guideGoals_faq3Q,
         answer:
-            'Yes, each entry shows who added it and when, and nothing is added up per person.',
+            (l) => l.planning_guideGoals_faq3A,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        question: 'What happens when the goal is reached?',
+        question: (l) => l.planning_guideGoals_faq4Q,
         answer:
-            'You and your partner each see a small celebration once, and a Goal reached card then shows at the top of your goal plan.',
+            (l) => l.planning_guideGoals_faq4A,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        question: 'Can I add a weekly check-in?',
+        question: (l) => l.planning_guideGoals_faq5Q,
         answer:
-            "Yes, turn on Weekly check-in in the goal's menu, and then you and your partner can each add one line and a feeling, but it stays off until you turn it on.",
+            (l) => l.planning_guideGoals_faq5A,
         needs: {PlanningGuideFlag.r5},
       ),
       (
-        question: 'Can I take back an amount I added?',
-        answer: 'Yes, swipe it right, and tap Undo if you change your mind.',
+        question: (l) => l.planning_guideGoals_faq6Q,
+        answer: (l) => l.planning_guideGoals_faq6A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -690,77 +703,77 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'groceries': PlanningTemplateGuide(
     key: 'groceries',
-    title: 'Groceries',
-    heading: 'How your groceries list works',
-    thing: 'groceries list',
-    note: 'A shopping list that you share with your partner.',
-    about: 'Groceries is a shopping list that you and your partner share.',
+    title: (l) => l.planning_guideGroceries_title,
+    heading: (l) => l.planning_guideGroceries_heading,
+    blocksTitle: (l) => l.planning_guideGroceries_blocksTitle,
+    note: (l) => l.planning_guideGroceries_note,
+    about: (l) => l.planning_guideGroceries_about,
     steps: [
       (
         text:
-            'When you create a groceries list, you are asked for your budget for the shop.',
+            (l) => l.planning_guideGroceries_step1,
         needs: {},
       ),
       (
         text:
-            'Add what you need, and each item goes under its aisle, such as Produce or Dairy.',
+            (l) => l.planning_guideGroceries_step2,
         needs: {PlanningGuideFlag.r3},
       ),
       (
         text:
-            'Tap an item to add how many and a price, and the list then shows an Estimated total.',
+            (l) => l.planning_guideGroceries_step3,
         needs: {PlanningGuideFlag.r1, PlanningGuideFlag.r3},
       ),
       (
         text:
-            "When you are at the shop, tap I'm at the shop, and your partner gets a message asking what to add.",
+            (l) => l.planning_guideGroceries_step4,
         needs: {PlanningGuideFlag.r3},
       ),
       (
-        text: 'When you finish, tap Done shopping and type what it came to.',
+        text: (l) => l.planning_guideGroceries_step5,
         needs: {PlanningGuideFlag.r3},
       ),
     ],
     tips: [
       (
         text:
-            'If an item is in the wrong aisle, tap it and pick its aisle, and the list remembers it next time.',
+            (l) => l.planning_guideGroceries_tip1,
         needs: {PlanningGuideFlag.r3},
       ),
       (
         text:
-            'If you often buy the same things, open Bought before and tap Add again.',
+            (l) => l.planning_guideGroceries_tip2,
         needs: {PlanningGuideFlag.r3},
       ),
     ],
     faqs: [
       (
-        question: "What does my partner get when I'm at the shop?",
+        question: (l) => l.planning_guideGroceries_faq1Q,
         answer:
-            'They get a message asking if there is anything to add, and what they add shows in your shop view, marked New.',
+            (l) => l.planning_guideGroceries_faq1A,
         needs: {PlanningGuideFlag.r3},
       ),
       (
-        question: 'Can I untick something I ticked by mistake?',
-        answer: 'Yes, in the shop view, tap the item again.',
+        question: (l) => l.planning_guideGroceries_faq2Q,
+        answer: (l) => l.planning_guideGroceries_faq2A,
         needs: {PlanningGuideFlag.r3},
       ),
       (
-        question: 'Where do the aisles come from?',
+        question: (l) => l.planning_guideGroceries_faq3Q,
         answer:
-            "The app picks one from the item's name, such as Produce or Dairy, and anything it does not know goes under Other.",
+            (l) => l.planning_guideGroceries_faq3A,
         needs: {PlanningGuideFlag.r3},
       ),
       (
-        question: 'Can I log what I spent?',
+        question: (l) => l.planning_guideGroceries_faq4Q,
         answer:
-            'Yes, turn on Log it as a shared expense in Done shopping, and it goes to Home & bills if you have that plan, and if not, it goes to the expenses in your groceries list.',
+            (l) => l.planning_guideGroceries_faq4A,
         needs: {PlanningGuideFlag.r3},
       ),
       (
-        question: 'Can I price an item by the kilo?',
+        question: (l) => l.planning_guideGroceries_faq5Q,
         answer:
-            'Yes, pick a unit, such as kg or pack, and the price is then per unit.',
+            (l) => l.planning_guideGroceries_faq5A,
         needs: {PlanningGuideFlag.r1, PlanningGuideFlag.r3},
       ),
       planningTemplatePlusFaq,
@@ -768,79 +781,79 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'home_bills': PlanningTemplateGuide(
     key: 'home_bills',
-    title: 'Home & bills',
-    heading: 'How planning your home and bills works',
-    thing: 'home and bills plan',
-    note: 'Keep track of the bills you share each month.',
+    title: (l) => l.planning_guideHomeBills_title,
+    heading: (l) => l.planning_guideHomeBills_heading,
+    blocksTitle: (l) => l.planning_guideHomeBills_blocksTitle,
+    note: (l) => l.planning_guideHomeBills_note,
     about:
-        'Home & bills keeps the bills for your home in one place, so you can see what is due, what is paid and what is left.',
+        (l) => l.planning_guideHomeBills_about,
     steps: [
       (
         text:
-            'When you create a home and bills plan, you are asked for your monthly budget.',
+            (l) => l.planning_guideHomeBills_step1,
         needs: {},
       ),
       (
         text:
-            'Bills starts with Rent, Electricity, Water, Internet and TV, and you tap a bill to add its amount.',
+            (l) => l.planning_guideHomeBills_step2,
         needs: {},
       ),
       (
         text:
-            'Give each bill a due date, and it then shows in the Calendar tab.',
+            (l) => l.planning_guideHomeBills_step3,
         needs: {},
       ),
-      (text: 'When you pay a bill, swipe it left to mark it paid.', needs: {}),
-      (text: 'Tap Add expense for any other bill.', needs: {}),
+      (text: (l) => l.planning_guideHomeBills_step4, needs: {}),
+      (text: (l) => l.planning_guideHomeBills_step5, needs: {}),
     ],
     tips: [
       (
         text:
-            'Give each bill a due date, and you get a reminder the day before it is due.',
+            (l) => l.planning_guideHomeBills_tip1,
         needs: {},
       ),
       (
         text:
-            "Tap Split costs in the plan's menu to share costs, and you can split each line equally or by an amount.",
+            (l) => l.planning_guideHomeBills_tip2,
         needs: {},
       ),
       (
-        text: 'You can also split a line by a percentage.',
+        text: (l) => l.planning_guideHomeBills_tip3,
         needs: {PlanningGuideFlag.r6},
       ),
     ],
     faqs: [
       (
-        question: 'Does a bill repeat?',
+        question: (l) => l.planning_guideHomeBills_faq1Q,
         answer:
-            'Yes, a bill with a due date repeats every month here, and once you pay it, it moves to its next due date.',
+            (l) => l.planning_guideHomeBills_faq1A,
         needs: {PlanningGuideFlag.r6},
       ),
       (
-        question: 'Can a bill repeat every 3 months or every year?',
-        answer: 'Yes, open the bill and pick one under Repeats.',
+        question: (l) => l.planning_guideHomeBills_faq2Q,
+        answer: (l) => l.planning_guideHomeBills_faq2A,
         needs: {PlanningGuideFlag.r6, PlanningGuideFlag.billsV2},
       ),
       (
-        question: 'I marked a bill paid by mistake, can I take it back?',
-        answer: 'Yes, swipe it left again soon after to mark it unpaid.',
+        question: (l) => l.planning_guideHomeBills_faq3Q,
+        answer: (l) => l.planning_guideHomeBills_faq3A,
         needs: {},
       ),
       (
-        question: 'Will I get a reminder?',
-        answer: 'Yes, it comes on the morning of the day before a bill is due.',
+        question: (l) => l.planning_guideHomeBills_faq4Q,
+        answer: (l) => l.planning_guideHomeBills_faq4A,
         needs: {},
       ),
       (
-        question: 'What is a top-up?',
+        question: (l) => l.planning_guideHomeBills_faq5Q,
         answer:
-            'A top-up is for things you pay ahead, such as electricity or data, so it has no due date, and you swipe it left to top it up and then say how much and who paid.',
+            (l) => l.planning_guideHomeBills_faq5A,
         needs: {PlanningGuideFlag.r6, PlanningGuideFlag.billsV2},
       ),
       (
-        question: 'Where can I keep the number for our landlord or a plumber?',
+        question: (l) => l.planning_guideHomeBills_faq6Q,
         answer:
-            'Add them to Useful numbers in your home and bills plan, and you or your partner can then call or text them in one tap.',
+            (l) => l.planning_guideHomeBills_faq6A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -848,131 +861,131 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'notes': PlanningTemplateGuide(
     key: 'notes',
-    title: 'Notes',
-    heading: 'How your notes work',
-    thing: 'note',
-    note: 'A blank page to write on, with room to add more when you need it.',
+    title: (l) => l.planning_guideNotes_title,
+    heading: (l) => l.planning_guideNotes_heading,
+    blocksTitle: (l) => l.planning_guideNotes_blocksTitle,
+    note: (l) => l.planning_guideNotes_note,
     about:
-        'Notes is a blank page that you share, where you write what you want and add blocks when you need them.',
+        (l) => l.planning_guideNotes_about,
     steps: [
-      (text: 'Tap + to start a new note.', needs: {}),
-      (text: 'Write straight into the page.', needs: {}),
-      (text: 'Tap Home to add headings, colours and lists.', needs: {}),
+      (text: (l) => l.planning_guideNotes_step1, needs: {}),
+      (text: (l) => l.planning_guideNotes_step2, needs: {}),
+      (text: (l) => l.planning_guideNotes_step3, needs: {}),
       (
         text:
-            'Tap Insert to add a checklist, a table, a date or more, and it goes where your cursor is.',
+            (l) => l.planning_guideNotes_step4,
         needs: {},
       ),
     ],
     tips: [
       (
         text:
-            'Add blocks only when you need them, because a blank page is fine.',
+            (l) => l.planning_guideNotes_tip1,
         needs: {},
       ),
-      (text: 'Your partner can add to your notes too.', needs: {}),
+      (text: (l) => l.planning_guideNotes_tip2, needs: {}),
     ],
     faqs: [
       (
-        question: 'Can my partner change my note?',
+        question: (l) => l.planning_guideNotes_faq1Q,
         answer:
-            'Yes, notes are shared, so your partner can add, change or delete things in it.',
+            (l) => l.planning_guideNotes_faq1A,
         needs: {},
       ),
       (
-        question: 'Can I add a checklist or a photo?',
-        answer: 'Yes, tap Insert and then Checklist or Photos.',
+        question: (l) => l.planning_guideNotes_faq2Q,
+        answer: (l) => l.planning_guideNotes_faq2A,
         needs: {},
       ),
       (
-        question: 'How many photos can one Photos block hold?',
-        answer: 'It can hold up to 10.',
+        question: (l) => l.planning_guideNotes_faq3Q,
+        answer: (l) => l.planning_guideNotes_faq3A,
         needs: {},
       ),
       (
-        question: 'I deleted a note by mistake, can I get it back?',
-        answer: 'Yes, tap Undo right after you swipe it away.',
+        question: (l) => l.planning_guideNotes_faq4Q,
+        answer: (l) => l.planning_guideNotes_faq4A,
         needs: {},
       ),
     ],
   ),
   'todos': PlanningTemplateGuide(
     key: 'todos',
-    title: 'To-dos',
-    heading: 'How your to-dos work',
-    thing: 'to-do list',
-    note: 'A short list of things to do this week.',
+    title: (l) => l.planning_guideTodos_title,
+    heading: (l) => l.planning_guideTodos_heading,
+    blocksTitle: (l) => l.planning_guideTodos_blocksTitle,
+    note: (l) => l.planning_guideTodos_note,
     about:
-        'To-dos is a short list of things to do, and its items also show in the To-dos list on the Planning page.',
+        (l) => l.planning_guideTodos_about,
     steps: [
       (
         text:
-            'When you create a to-do list, it starts with 3 to 5 to-dos picked from your About us answers.',
+            (l) => l.planning_guideTodos_step1,
         needs: {},
       ),
       (
-        text: 'Tap an item to give it a due date or to say who is on it.',
+        text: (l) => l.planning_guideTodos_step2,
         needs: {},
       ),
       (
-        text: 'You can also give it a reminder or a repeat.',
+        text: (l) => l.planning_guideTodos_step3,
         needs: {PlanningGuideFlag.r1},
       ),
       (
-        text: 'Tick an item when it is done, and swipe it right to remove it.',
+        text: (l) => l.planning_guideTodos_step4,
         needs: {},
       ),
       (
-        text: 'On the Planning page, tap See all on To-dos to see every to-do.',
+        text: (l) => l.planning_guideTodos_step5,
         needs: {},
       ),
     ],
     tips: [
       (
         text:
-            'Say who is on an item, and then only that person gets its reminder.',
+            (l) => l.planning_guideTodos_tip1,
         needs: {},
       ),
       (
         text:
-            'Remove the starter to-dos that do not fit you by swiping them right.',
+            (l) => l.planning_guideTodos_tip2,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'Where do I see all my to-dos?',
+        question: (l) => l.planning_guideTodos_faq1Q,
         answer:
-            'On the Planning page, tap See all on To-dos, which lists open items that have a due date or someone on them, and bills with a due date show there too.',
+            (l) => l.planning_guideTodos_faq1A,
         needs: {},
       ),
       (
-        question: 'Does an item in my to-do list need a date to show there?',
-        answer: 'No, every open item in a to-do list shows in the list.',
+        question: (l) => l.planning_guideTodos_faq2Q,
+        answer: (l) => l.planning_guideTodos_faq2A,
         needs: {},
       ),
       (
-        question: 'When do reminders come?',
+        question: (l) => l.planning_guideTodos_faq3Q,
         answer:
-            'They come on the morning a to-do is due, and the person on it gets one, but if nobody is on it, you and your partner each get one.',
+            (l) => l.planning_guideTodos_faq3A,
         needs: {},
       ),
       (
-        question: 'Will I be reminded again if it is overdue?',
+        question: (l) => l.planning_guideTodos_faq4Q,
         answer:
-            'Once, because an overdue to-do gets one more reminder within a week, and after that it is not reminded again.',
+            (l) => l.planning_guideTodos_faq4A,
         needs: {},
       ),
       (
-        question: 'What if nobody has taken an item?',
+        question: (l) => l.planning_guideTodos_faq5Q,
         answer:
-            'If it is due within a week, it shows under Needs you in the Calendar tab.',
+            (l) => l.planning_guideTodos_faq5A,
         needs: {},
       ),
       (
-        question: 'Can I turn reminders off?',
+        question: (l) => l.planning_guideTodos_faq6Q,
         answer:
-            'Yes, go to Settings, then Notifications, and turn off To-do reminders.',
+            (l) => l.planning_guideTodos_faq6A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -980,89 +993,89 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'trips': PlanningTemplateGuide(
     key: 'trips',
-    title: 'Trips',
-    heading: 'How planning a trip works',
-    thing: 'trip plan',
-    note: 'Plan a trip with its dates, places, costs and what to pack.',
+    title: (l) => l.planning_guideTrips_title,
+    heading: (l) => l.planning_guideTrips_heading,
+    blocksTitle: (l) => l.planning_guideTrips_blocksTitle,
+    note: (l) => l.planning_guideTrips_note,
     about:
-        'Trips keeps everything for a trip in one plan, including the dates, the places, the costs and the packing list.',
+        (l) => l.planning_guideTrips_about,
     steps: [
       (
         text:
-            'When you create a trip plan, you are asked if you know your dates, and you can also say where you are going.',
+            (l) => l.planning_guideTrips_step1,
         needs: {},
       ),
       (
         text:
-            'Once you have created your trip plan, add photos to the Cover so they show at the top.',
+            (l) => l.planning_guideTrips_step2,
         needs: {},
       ),
       (
         text:
-            'If you do not have dates yet, tap Suggest dates in Pick dates, and then tap Works for me on the ones you can do.',
+            (l) => l.planning_guideTrips_step3,
         needs: {},
       ),
       (
         text:
-            'Add what the trip costs to Expenses, which starts with Flights and Stay.',
+            (l) => l.planning_guideTrips_step4,
         needs: {},
       ),
       (
         text:
-            'Plan each day in the Itinerary, and tick off the Packing list before you go.',
+            (l) => l.planning_guideTrips_step5,
         needs: {},
       ),
     ],
     tips: [
       (
         text:
-            'Once your trip has its dates, the Itinerary shows each day of the trip.',
+            (l) => l.planning_guideTrips_tip1,
         needs: {PlanningGuideFlag.r7},
       ),
       (
-        text: 'Tap Add to this day to add a plan to that day.',
+        text: (l) => l.planning_guideTrips_tip2,
         needs: {PlanningGuideFlag.r7},
       ),
       (
         text:
-            'Add your hotel, your driver or your guide to Trip contacts, so you or your partner can call or text them from your trip plan in one tap.',
+            (l) => l.planning_guideTrips_tip3,
         needs: {},
       ),
     ],
     faqs: [
       (
-        question: 'What if I do not know the dates yet?',
+        question: (l) => l.planning_guideTrips_faq1Q,
         answer:
-            'Tap Not yet, and your trip plan keeps Pick dates so you can choose dates later.',
+            (l) => l.planning_guideTrips_faq1A,
         needs: {},
       ),
       (
-        question: 'Why is there no Pick dates?',
+        question: (l) => l.planning_guideTrips_faq2Q,
         answer:
-            'You gave your dates when you created your trip plan, so they are in Dates and there is nothing to pick.',
+            (l) => l.planning_guideTrips_faq2A,
         needs: {},
       ),
       (
-        question: 'Can my partner pick dates too?',
+        question: (l) => l.planning_guideTrips_faq3Q,
         answer:
-            'Yes, you each tap Works for me on the dates you can do, and when you both pick the same one, tap Lock it in and it becomes the date of your trip plan.',
+            (l) => l.planning_guideTrips_faq3A,
         needs: {},
       ),
       (
-        question: 'Does the itinerary group things by day?',
+        question: (l) => l.planning_guideTrips_faq4Q,
         answer:
-            'Yes, rows sit under their day and rows with no day sit at the end, and once your trip has its dates, empty days show too, for trips up to 31 days.',
+            (l) => l.planning_guideTrips_faq4A,
         needs: {PlanningGuideFlag.r7},
       ),
       (
-        question: 'Does my trip show on the calendar and map?',
+        question: (l) => l.planning_guideTrips_faq5Q,
         answer:
-            "Yes, the trip's dates show in the Calendar tab, and a trip with a Destination shows as a pin on the Map tab.",
+            (l) => l.planning_guideTrips_faq5A,
         needs: {},
       ),
       (
-        question: 'Do my photos keep their location?',
-        answer: 'No, location details are taken out before photos are saved.',
+        question: (l) => l.planning_guideTrips_faq6Q,
+        answer: (l) => l.planning_guideTrips_faq6A,
         needs: {},
       ),
       planningTemplatePlusFaq,
@@ -1070,81 +1083,81 @@ const Map<String, PlanningTemplateGuide> planningTemplateGuides = {
   ),
   'wishlist': PlanningTemplateGuide(
     key: 'wishlist',
-    title: 'Wishlist',
-    heading: 'How your wishlist works',
-    thing: 'wishlist',
-    note: 'Share what you would love, so gifts are easy to choose.',
+    title: (l) => l.planning_guideWishlist_title,
+    heading: (l) => l.planning_guideWishlist_heading,
+    blocksTitle: (l) => l.planning_guideWishlist_blocksTitle,
+    note: (l) => l.planning_guideWishlist_note,
     about:
-        'Wishlist is a place for things you would love to have, and for gift ideas for your partner.',
+        (l) => l.planning_guideWishlist_about,
     steps: [
       (
-        text: 'When you create a wishlist, you are asked for your gift budget.',
+        text: (l) => l.planning_guideWishlist_step1,
         needs: {},
       ),
       (
         text:
-            'Tap Add a wish and give it a name, and add a link, a price or notes if you like.',
+            (l) => l.planning_guideWishlist_step2,
         needs: {PlanningGuideFlag.r2},
       ),
       (
         text:
-            "When you plan to buy one of your partner's wishes, tap I'll get this, and your partner will not see it.",
+            (l) => l.planning_guideWishlist_step3,
         needs: {PlanningGuideFlag.r2},
       ),
       (
         text:
-            'Keep gift ideas for your partner with Add an idea, which only you can see.',
+            (l) => l.planning_guideWishlist_step4,
         needs: {PlanningGuideFlag.r2},
       ),
       (
-        text: 'If you bought one of your own wishes, tap I got it.',
+        text: (l) => l.planning_guideWishlist_step5,
         needs: {PlanningGuideFlag.r2},
       ),
     ],
     tips: [
       (
-        text: 'Add a link to a wish, and it can show a picture of the item.',
+        text: (l) => l.planning_guideWishlist_tip1,
         needs: {PlanningGuideFlag.r2},
       ),
       (
         text:
-            'Turn on Most wanted for the wishes you want most, and they show a star.',
+            (l) => l.planning_guideWishlist_tip2,
         needs: {PlanningGuideFlag.r2},
       ),
     ],
     faqs: [
       (
-        question: 'Will my partner know I am getting a gift?',
-        answer: 'No, your partner does not see that anyone is getting it.',
+        question: (l) => l.planning_guideWishlist_faq1Q,
+        answer: (l) => l.planning_guideWishlist_faq1A,
         needs: {PlanningGuideFlag.r2},
       ),
       (
-        question: 'How does my partner find out I gave it?',
+        question: (l) => l.planning_guideWishlist_faq2Q,
         answer:
-            "Open the wish's menu and tap Mark as given, and your partner then sees it as Received.",
+            (l) => l.planning_guideWishlist_faq2A,
         needs: {PlanningGuideFlag.r2},
       ),
       (
-        question: 'What if my partner removes a wish I was getting?',
+        question: (l) => l.planning_guideWishlist_faq3Q,
         answer:
-            'It moves to your Ideas, and you also see a short note about it.',
+            (l) => l.planning_guideWishlist_faq3A,
         needs: {PlanningGuideFlag.r2},
       ),
       (
-        question: 'Can my partner see my Ideas?',
-        answer: 'No, only you can see them.',
+        question: (l) => l.planning_guideWishlist_faq4Q,
+        answer: (l) => l.planning_guideWishlist_faq4A,
         needs: {PlanningGuideFlag.r2},
       ),
       (
-        question: 'I bought my own wish, what do I do?',
+        question: (l) => l.planning_guideWishlist_faq5Q,
         answer:
-            "Tap I got it, and it moves to the bottom, marked Got it, so your partner sees you got it and nobody buys it twice, and if you change your mind, tap Not yet in the wish's menu.",
+            (l) => l.planning_guideWishlist_faq5A,
         needs: {PlanningGuideFlag.r2},
       ),
       (
-        question: 'What is Ours — to sort?',
+        question: (l) => l.planning_guideWishlist_faq6Q,
         answer:
-            "Wishes that belong to nobody yet sit there, and you can move each one to My wishes or to your partner's wishes.",
+            (l) => l.planning_guideWishlist_faq6A,
         needs: {PlanningGuideFlag.r2},
       ),
       planningTemplatePlusFaq,

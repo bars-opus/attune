@@ -5,44 +5,72 @@
 // exact answer create_planning_entry takes (p_answers). The server fills the
 // new plan from it in the same call.
 import 'package:attune/features/planning/data/planning_models.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
+
+enum StarterPrompt {
+  goal,
+  dates,
+  event,
+  dateNight,
+  baby,
+  diet,
+  groceries,
+  wishlist,
+  homeBills,
+}
 
 sealed class PlanningStarterQuestion {
-  const PlanningStarterQuestion(this.prompt);
-  final String prompt;
+  const PlanningStarterQuestion(this.promptKind);
+  final StarterPrompt promptKind;
+
+  /// The question, in [l]'s language.
+  String prompt(AppLocalizations l) => switch (promptKind) {
+    StarterPrompt.goal => l.planning_starter_goalPrompt,
+    StarterPrompt.dates => l.planning_starter_datesPrompt,
+    StarterPrompt.event => l.planning_starter_eventPrompt,
+    StarterPrompt.dateNight => l.planning_starter_dateNightPrompt,
+    StarterPrompt.baby => l.planning_starter_babyPrompt,
+    StarterPrompt.diet => l.planning_starter_dietPrompt,
+    StarterPrompt.groceries => l.planning_starter_groceriesPrompt,
+    StarterPrompt.wishlist => l.planning_starter_wishlistPrompt,
+    StarterPrompt.homeBills => l.planning_starter_homeBillsPrompt,
+  };
 }
 
 /// Goals: the kind, then one detail (an amount, a number, times a week).
 final class GoalQuestion extends PlanningStarterQuestion {
-  const GoalQuestion() : super('What are you working toward?');
+  const GoalQuestion() : super(StarterPrompt.goal);
 }
 
 /// Trips, Next visit: "I know them" (a range) or "Not yet".
 final class DatesQuestion extends PlanningStarterQuestion {
-  const DatesQuestion() : super('Do you know your dates?');
+  const DatesQuestion() : super(StarterPrompt.dates);
 }
 
 /// Baby, Date nights: one date.
 final class DateQuestion extends PlanningStarterQuestion {
-  const DateQuestion({required String prompt, required this.label})
-    : super(prompt);
+  const DateQuestion(super.promptKind);
 
-  /// The row's name before a date is picked ("The day", "Due date").
-  final String label;
+  /// The row's name before a date is picked ("The date", "Due date").
+  String label(AppLocalizations l) => switch (promptKind) {
+    StarterPrompt.baby => l.planning_starter_babyLabel,
+    _ => l.planning_starter_dateNightLabel,
+  };
 }
 
 /// Events (owner 2026-12-08): the kind of day, then its date if known.
 final class EventQuestion extends PlanningStarterQuestion {
-  const EventQuestion() : super('What are you celebrating?');
+  const EventQuestion() : super(StarterPrompt.event);
 }
 
 /// Diet: 1 to 7.
 final class TimesAWeekQuestion extends PlanningStarterQuestion {
-  const TimesAWeekQuestion({required String prompt}) : super(prompt);
+  const TimesAWeekQuestion() : super(StarterPrompt.diet);
 }
 
 /// Groceries, Wishlist, Home & bills: an amount in the plan's currency.
 final class BudgetQuestion extends PlanningStarterQuestion {
-  const BudgetQuestion({required String prompt}) : super(prompt);
+  const BudgetQuestion(super.promptKind);
 }
 
 /// The question for a category's template key (seed or gallery key), or
@@ -54,22 +82,12 @@ PlanningStarterQuestion? planningStarterQuestion(
   'trips' || 'next_visit' => const DatesQuestion(),
   'events' => const EventQuestion(),
   // Date nights v2 (plan 2026-12-07-date-nights-v2): fills When.
-  'date_nights' => const DateQuestion(
-    prompt: "When's the date?",
-    label: 'The date',
-  ),
-  'baby' => const DateQuestion(
-    prompt: "When's the due date?",
-    label: 'Due date',
-  ),
-  'diet' => const TimesAWeekQuestion(
-    prompt: 'How many times a week do you want to cook at home?',
-  ),
-  'groceries' => const BudgetQuestion(
-    prompt: "What's your budget for the shop?",
-  ),
-  'wishlist' => const BudgetQuestion(prompt: "What's your gift budget?"),
-  'home_bills' => const BudgetQuestion(prompt: "What's your monthly budget?"),
+  'date_nights' => const DateQuestion(StarterPrompt.dateNight),
+  'baby' => const DateQuestion(StarterPrompt.baby),
+  'diet' => const TimesAWeekQuestion(),
+  'groceries' => const BudgetQuestion(StarterPrompt.groceries),
+  'wishlist' => const BudgetQuestion(StarterPrompt.wishlist),
+  'home_bills' => const BudgetQuestion(StarterPrompt.homeBills),
   _ => null,
 };
 

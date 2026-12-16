@@ -6,6 +6,7 @@ library;
 import 'package:attune/core/contacts/contact_card.dart';
 
 import '../data/planning_models.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// One count chip. [value] is the choice it filters to (null: "No answer");
 /// a check column's count has [isCheck] and no value.
@@ -28,13 +29,11 @@ class PlanningTableCount {
   bool get isNoAnswer => !isCheck && value == null;
 }
 
-/// The label of the "no answer" count.
-const planningNoAnswerLabel = 'No answer';
-
 /// Per choice column, each option in order with how many rows chose it,
 /// then "No answer" (blank or a removed option) when there are any; per
 /// check column, the ticked rows. Always over all [rows].
 List<PlanningTableCount> planningTableCounts(
+  AppLocalizations l,
   List<PlanningTableColumn> cols,
   List<PlanningItem> rows,
 ) {
@@ -65,7 +64,7 @@ List<PlanningTableCount> planningTableCounts(
         out.add(
           PlanningTableCount(
             columnKey: c.key,
-            label: planningNoAnswerLabel,
+            label: l.planning_tableNoAnswer,
             count: none,
           ),
         );

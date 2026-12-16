@@ -6,6 +6,7 @@ library;
 import 'package:intl/intl.dart';
 
 import 'expense_view.dart';
+import 'package:attune/i10n/generated/app_localizations.dart';
 
 /// This month; a quarter (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec); the year.
 enum PlanningSpendPeriod { month, quarter, year }
@@ -50,16 +51,19 @@ String planningSpendLabel(PlanningSpendPeriod p, DateTime day) {
 
 /// "Up 18% on last quarter", "Down 5% on last month", "Same as last year";
 /// null when nothing was paid the period before (no fair comparison).
-String? planningSpendChangeLabel(int now, int before, PlanningSpendPeriod p) {
+String? planningSpendChangeLabel(
+  AppLocalizations l,
+  int now,
+  int before,
+  PlanningSpendPeriod p,
+) {
   if (before <= 0) return null;
-  final last = switch (p) {
-    PlanningSpendPeriod.month => 'last month',
-    PlanningSpendPeriod.quarter => 'last quarter',
-    PlanningSpendPeriod.year => 'last year',
-  };
+  final period = p.name;
   final pct = ((now - before) * 100 / before).round();
-  if (pct == 0) return 'Same as $last';
-  return pct > 0 ? 'Up $pct% on $last' : 'Down ${-pct}% on $last';
+  if (pct == 0) return l.planning_spendChangeSame(period);
+  return pct > 0
+      ? l.planning_spendChangeUp(period, pct)
+      : l.planning_spendChangeDown(period, -pct);
 }
 
 /// One bill's spend in a period, in one currency, with who paid what.
